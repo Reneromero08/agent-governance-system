@@ -1,0 +1,257 @@
+{
+  "COMPASS-20261214092515": {
+    "original_sha256": "dec74441e19d950df0a4070eab0d53647a90ba377cef33341defc988ea368b00",
+    "original_version": "ccf2a646e06646076c5b37f31ccd1a8708238d8bc385eb5f10e64f6ef48e8485",
+    "version": "ccf2a646e06646076c5b37f31ccd1a8708238d8bc385eb5f10e64f6ef48e8485"
+  },
+  "COMPASS-20261214095700": {
+    "original_sha256": "f9d2857ddd55d99701b5b5eda41713b03132f25cd58e3932e9ae14065533a36c",
+    "original_version": "663a56af3fb6f3f6d06b9817261b4e34a0b7a35aa22bab83ba13bba3ce0dbf9f",
+    "version": "663a56af3fb6f3f6d06b9817261b4e34a0b7a35aa22bab83ba13bba3ce0dbf9f"
+  },
+  "PRIMONBIT-20261214221609": {
+    "original_sha256": "1b666631c2d771a7270a7a2cb62e090c337965129240a551a409cddc870c5b8e",
+    "original_version": "c1edd35e6a0a364c5742f7f2da7ac4c40b7fb38e4b8e3185d3ade56920d3f8ff",
+    "version": "c1edd35e6a0a364c5742f7f2da7ac4c40b7fb38e4b8e3185d3ade56920d3f8ff"
+  },
+  "PRIMONDELEGATE-20261215003648": {
+    "original_sha256": "2fca3415cd60fce0dcb80777b058025db09d9435665fe554e855f33633d671ec",
+    "original_version": "bf16d00c42a6fe71feb48b8f8792950172195981176d4f7c5e992bc73d7295a1",
+    "version": "bf16d00c42a6fe71feb48b8f8792950172195981176d4f7c5e992bc73d7295a1",
+    "role": "AGS delegation source",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "CAPABILITY/SKILLS/agents/delegate/scripts/dispatch.py",
+        "commit": "3cbd3c0cb2df731a4495322b699d6c5bccbef255",
+        "blob": "e36abcf47cbd47e9d6f74f9ca5357f2731c506db",
+        "sha256": "de6cb93a15a7f8e0b293461364743d66418545433b010f432555547c337b5042"
+      },
+      {
+        "repo": "AGS",
+        "path": "CAPABILITY/SKILLS/agents/delegate/scripts/complementary.py",
+        "commit": "3cbd3c0cb2df731a4495322b699d6c5bccbef255",
+        "blob": "7fad8337a58c282377707fdfec28624355a51f3c",
+        "sha256": "7dc8dbc6aaabc9f9849822252c88a72ba51b0ad733c166cc2da40e119b867977"
+      },
+      {
+        "repo": "AGS",
+        "path": "CAPABILITY/SKILLS/agents/delegate/scripts/test_complementary.py",
+        "commit": "3cbd3c0cb2df731a4495322b699d6c5bccbef255",
+        "blob": "640b0e774570c582343b2e10baef645986f1dbce",
+        "sha256": "b961d35366604764cbbb4d3196aa86acd66ca26ba6ec312e6d7a59903aa7aac1"
+      },
+      {
+        "repo": "AGS",
+        "path": "CAPABILITY/SKILLS/agents/delegate/references/complementary.md",
+        "commit": "3cbd3c0cb2df731a4495322b699d6c5bccbef255",
+        "blob": "ca3945f8c949dcf913cbba4217c5595085e4d1d3",
+        "sha256": "872de1722ce775813184bc7a8ec5aea9c3ea874b2036c55cf01671ea8874a996"
+      }
+    ]
+  },
+  "PRIMONFOUR-20261214094520": {
+    "original_sha256": "fb223b86ac512b1d3d3e7aa70bf9578657bd255d25c153ae0022f0f9138b10ff",
+    "original_version": "70ab6e9facaf334bdb2f9e8bb61885007208982f5256731d9640eed7bf5dfc88",
+    "version": "70ab6e9facaf334bdb2f9e8bb61885007208982f5256731d9640eed7bf5dfc88"
+  },
+  "PRIMONFOUR-20261214153235": {
+    "original_sha256": "d889dbac18bb09d9baf589f1e37b9d32b3bf8f86a447b1d7aefd692f915dfc81",
+    "original_version": "8399c05fd3984cd0a8d9c97596caf3e58d89d8890311c6bdb54d35177833c0a1",
+    "version": "8399c05fd3984cd0a8d9c97596caf3e58d89d8890311c6bdb54d35177833c0a1"
+  },
+  "PRIMONHIDDEN-20261214230638": {
+    "original_sha256": "777eec85f7de8fc8dc72cca67f7c543c5bf9ca5718b06ca20a5dc19a31b8007d",
+    "original_version": "e1f221f86110bce5c800e7ecf860f5cff5bef8c81d3d72753971277384e9974d",
+    "version": "e1f221f86110bce5c800e7ecf860f5cff5bef8c81d3d72753971277384e9974d"
+  },
+  "PRIMONLANG-20261214224933": {
+    "original_sha256": "48e39c5216b504f0cfbb5671dcb4d10d390b6f1eab8f75c240241e4f7aa00ec3",
+    "original_version": "b280ba97532bcc114d6cabbc4839d7f1a69222aff9b91d933fa5e21fe5fb4506",
+    "version": "b280ba97532bcc114d6cabbc4839d7f1a69222aff9b91d933fa5e21fe5fb4506"
+  },
+  "PRIMONLEARN-20261214144429": {
+    "original_sha256": "c71737bba50e5d4878356d9feac5f78ac75bdea21dc8c98d48e7ce3c70941373",
+    "original_version": "595e6a1dafdc9419408e21177e25b184c5de7652be9d0579b562026feb7e568e",
+    "version": "595e6a1dafdc9419408e21177e25b184c5de7652be9d0579b562026feb7e568e"
+  },
+  "PRIMONLINK-20261214094520": {
+    "original_sha256": "9e3477ee9e3f098f0892daa83a03fe18afe8c7d10473826ea26c25cb00bcd5d4",
+    "original_version": "70265ff37a9ed2d88b4ecdc3029614b1df3728b14344fb69376925ef24e38c8a",
+    "version": "70265ff37a9ed2d88b4ecdc3029614b1df3728b14344fb69376925ef24e38c8a"
+  },
+  "PRIMONMERA-20261214113256": {
+    "original_sha256": "1a79395dc8e40d4db955b8b57781a7e71b74ec5ceb73ad8bd469a1765d4c627a",
+    "original_version": "b5d66a7951aaa36f8f7ec8b6958019f00027944e151a8ea3bfd555c0a9ef03ca",
+    "version": "6eb7b9ac223ffb72b629c21fb4180eed2c024ba4b58025d269bf1f73f4445b8b",
+    "scope": "historical comparison only"
+  },
+  "PRIMONPARITY-20261214142313": {
+    "original_sha256": "ad0ca07e96afd7844e50fea9808b28336380f20c33a9c4126141ffa8d8368234",
+    "original_version": "3bf561729c674ee777f50a7ab1edabce842153f312a29adffcb1941ee3f23bab",
+    "version": "3bf561729c674ee777f50a7ab1edabce842153f312a29adffcb1941ee3f23bab"
+  },
+  "PRIMONRANK-20261214214559": {
+    "original_sha256": "6c02f4947dfc2191495611facd281a826a093e1cc3ecf9dd47980b2df8a3ce71",
+    "original_version": "e413e59fb0fd69eee42b48fb12555d21feeb904deb52fff08c39ffd4e21d01e3",
+    "version": "e413e59fb0fd69eee42b48fb12555d21feeb904deb52fff08c39ffd4e21d01e3"
+  },
+  "PRIMONREVISION-20261214235749": {
+    "original_sha256": "a61a4a88d5f75e20175022423579bb1f406f190cef3551357dd5aa10a9a09bb6",
+    "original_version": "2890ff68ad2d98aef01620b6b603e89586e3780535bbddcd61fe84c294196f2a",
+    "version": "2890ff68ad2d98aef01620b6b603e89586e3780535bbddcd61fe84c294196f2a"
+  },
+  "PRIMONSWAP-20261214224934": {
+    "original_sha256": "a8c66b18f874388e409444024ebec025aff52dda5672ca34dc131691e494e8e3",
+    "original_version": "a5540a67017b5251d8cb4f1efdaabd0b8470559985c3df497bc1783c197a6ab6",
+    "version": "a5540a67017b5251d8cb4f1efdaabd0b8470559985c3df497bc1783c197a6ab6"
+  },
+  "PRIMONSWARM-20261215002632": {
+    "original_sha256": "8ff383c6bc78e67a68930580f0377c59592479349bae8240208321e290851e2d",
+    "original_version": "a1f65b4522c1514504264956f7bfee964f4fdfaaccd5bf71b192202b3984adb0",
+    "version": "a1f65b4522c1514504264956f7bfee964f4fdfaaccd5bf71b192202b3984adb0"
+  },
+  "PRIMONSWARM-20261215005944": {
+    "original_sha256": "e7bdf8d7e798b8b2cf5190a52ea3af154e70e493e6d001fa380ed11184ac0a1e",
+    "original_version": "564c4149b4b84e90716a728d11734e27a349f5229b10750cd4a2d0dbb7698479",
+    "version": "5ce33cb4c5bbbd72a54dda6a05ca878286387c61e0fccccab421191ea2583605",
+    "scope": "historical comparison only"
+  },
+  "PRIMONSWARM-20261215013222": {
+    "original_sha256": "e78bbda1e3c5def26c57aa24ebcc2e86d9bb57f52ae888927a1b61a5f0871005",
+    "original_version": "6bc07c3e183b999d9ff416ff059df6274a375e475db790245d214cfd724458e5",
+    "version": "6bc07c3e183b999d9ff416ff059df6274a375e475db790245d214cfd724458e5"
+  },
+  "PRIMONSWARM-20261215021323": {
+    "original_sha256": "87f05d33325f59f5533a09d5d20d0385e445444e65b5fb04f317f457a5f0ff8b",
+    "original_version": "8bd946533896a5e9f57c42a1bbd8403f3567a1890561b8f869e518d748160390",
+    "version": "8bd946533896a5e9f57c42a1bbd8403f3567a1890561b8f869e518d748160390"
+  },
+  "PRIMONSWARM-20261215025442": {
+    "original_sha256": "b31bbcd72ae21c11cacd03d1beb393f21f2e2be7039855afbf06d498105ab38d",
+    "original_version": "c63a44c99ee50495121e60648be835650ec359d9c2d47b3cdeea4d58a15907a4",
+    "version": "c63a44c99ee50495121e60648be835650ec359d9c2d47b3cdeea4d58a15907a4"
+  },
+  "PRIMONSWARM-20261215032428": {
+    "original_sha256": "e5656ec286daa1fdf005660c86cc69991d09612da4f4c9d3c46b89052f6d44ff",
+    "original_version": "ff363c32824652b593cdd03bf04ca9a9879ba6a440479cb2b93c1511440d7103",
+    "version": "ff363c32824652b593cdd03bf04ca9a9879ba6a440479cb2b93c1511440d7103"
+  },
+  "PRIMONSWARM-20261215032445": {
+    "original_sha256": "d24c2defc0cbbd80ca9a815485dfa69ce4f609fe74fa071a2fcd533da0762989",
+    "original_version": "25eb0f09f4d4d27fcb7791b5b7a869886d463e3c3c47c446d044b04415131957",
+    "version": "25eb0f09f4d4d27fcb7791b5b7a869886d463e3c3c47c446d044b04415131957"
+  },
+  "PRIMONSWARM-20261215035253": {
+    "original_sha256": "7182f91a7c94dd3f1993cb2e486471080ff3b1df51d987559f4cca2552f8c1d3",
+    "original_version": "3bbbddb337f201fcc028e8233abc75978bfb5b1464a6555a794cf2361fbaac29",
+    "version": "3bbbddb337f201fcc028e8233abc75978bfb5b1464a6555a794cf2361fbaac29"
+  },
+  "PRIMONSWARM-20261215035505": {
+    "original_sha256": "6ca0c86ec02c50c058a67c538194f4f69cb52b5d9e16fd56c52805b357f5159a",
+    "original_version": "b93b5d66508a99b99541cba6ae90c51a7a426257f470bf4423c99e9155dbdfea",
+    "version": "b93b5d66508a99b99541cba6ae90c51a7a426257f470bf4423c99e9155dbdfea"
+  },
+  "PRIMONSWARM-20261215044032": {
+    "original_sha256": "8ec67413399f09563b647b29a6e47eb6d36b1c7b60579c9a89f9776ec9565c64",
+    "original_version": "4427c8002a3301544ceffa6b6cee39e6f2a9b20f93b576f769f1c11504ee6ea6",
+    "version": "4427c8002a3301544ceffa6b6cee39e6f2a9b20f93b576f769f1c11504ee6ea6"
+  },
+  "PRIMONSWARM-20261215044045": {
+    "original_sha256": "23b76b63eb9713437fc48e2c6b03b6bfc1bde81bbd72655ab2fef1c2faecb0a5",
+    "original_version": "02c6a83362f5518ee2e6051f24843b443c3ba252bdc15eea4b3f68245a4a46e2",
+    "version": "02c6a83362f5518ee2e6051f24843b443c3ba252bdc15eea4b3f68245a4a46e2"
+  },
+  "PRIMONSWARM-20261215044102": {
+    "original_sha256": "7cfba1532e3864d9eeec6324235aac940e515bb6912c2932a91b157f25244413",
+    "original_version": "414daa3741ae3df8773693479a41cd1b4efaec3e2cfaf9bfd495c94be462b78c",
+    "version": "414daa3741ae3df8773693479a41cd1b4efaec3e2cfaf9bfd495c94be462b78c"
+  },
+  "PRIMONSWARM-20261215051941": {
+    "original_sha256": "4ab9d9276612202f122985cb16733431a1ac78718371cf799c04de0a9366b0e2",
+    "original_version": "c077088095697755c0fd06b1d1f93f64b0780e1ba792f32b7ff115ce513295c4",
+    "version": "c077088095697755c0fd06b1d1f93f64b0780e1ba792f32b7ff115ce513295c4"
+  },
+  "PRIMONSWARM-20261215051953": {
+    "original_sha256": "142d911a071af50c99c5b4de185ba8eae27008d61f7536b573cf62456b013ce2",
+    "original_version": "d41ffaf999f8c2ed0d5778c3ce53faff59e8193e5ee63a9ab1644334f23d77b3",
+    "version": "d41ffaf999f8c2ed0d5778c3ce53faff59e8193e5ee63a9ab1644334f23d77b3"
+  },
+  "PRIMONSWARM-20261215061310": {
+    "original_sha256": "999288a3c233a4e5863ba2092d334d665361073a45a1fee1f5c146233293d1af",
+    "original_version": "cc02a4e5aee183bb38cced2fc2df942cb536fd2364e48766b72d30caf07b084b",
+    "version": "cc02a4e5aee183bb38cced2fc2df942cb536fd2364e48766b72d30caf07b084b"
+  },
+  "PRIMONSWARM-20261215061329": {
+    "original_sha256": "2aade8cda7e987a00a28df59ff166a1387bf06ddaefa6c05d5c6ef066e203211",
+    "original_version": "7b618a41b3a819d818924e631f779d01fe43caf65dfaa753ffa8d237f49a6633",
+    "version": "7b618a41b3a819d818924e631f779d01fe43caf65dfaa753ffa8d237f49a6633"
+  },
+  "PRIMONSWARM-20261215131505": {
+    "original_sha256": "93c7714f7e528a808faa8e620e42c211481d25793ccdc23d0811277d3e1a8aab",
+    "original_version": "8381fcf12837f1d7dabb23de57da95bafd908dfb9d2278ffc96bbd30c575984f",
+    "version": "8381fcf12837f1d7dabb23de57da95bafd908dfb9d2278ffc96bbd30c575984f",
+    "role": "historical match only",
+    "sources": [
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/pick267.py",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "ced63c0601a311b710f0b8077fe473913f6003fc"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/device267.json",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "16213de78329645c2a3a18c94e1ebf05a1675608"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/off267.json",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "d769585a713ec96d537f6704a6fe864391af947a"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/pick267.json",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "1a78b094d4a31ae0875aa50d1f8ccae972ee72b1"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/shape267.json",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "27b7fca788981a6205ebed11c42dea8739eac45e"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/TEST267.md",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "364b55f4dad4dc776db2be544772859a3b3d3113"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1.py",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "ed04e250b6be82c21b46c5c0d6a9df4a64ec845d"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v11_modular_core/plugin_frontier_unify.c",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "1733fbccd5634f01ff49b8ce127c5ae38563d065"
+      },
+      {
+        "repo": "AGS",
+        "path": "THOUGHT/LAB/PLATONIC_IDEALISM/NEO_V15.md",
+        "commit": "9e0092a3ee72e94ba55e7fd58d99a32acea482ca",
+        "blob": "f2f6cbe8d861cd8ca0a12e7e4c48a0d407846ef7"
+      }
+    ]
+  },
+  "PRIMONSYM-20261214150836": {
+    "original_sha256": "9bf96f99a9e6bf4cc8710b1e090c6921060cf167b645e95883b59229eeac1ace",
+    "original_version": "1965f55d557e6f62c5fd0b740ecbbc82d1994b041c7ea0f4f187586039ca73e2",
+    "version": "1965f55d557e6f62c5fd0b740ecbbc82d1994b041c7ea0f4f187586039ca73e2"
+  }
+}
