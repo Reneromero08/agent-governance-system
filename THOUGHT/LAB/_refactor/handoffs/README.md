@@ -128,3 +128,15 @@ about a LOCAL card, replace the reply line with the feed's local reply line.
 **Next:** One check or decision, who owns it, and what would refute it.
 **Limits:** What is not shown; local-only or shareable.
 ```
+
+### December 19 evidence links
+
+The [reviewed source pins](../board_pins_20261219.tsv) preserve 199 links for
+53 handoffs without editing their text or changing reply hashes. Search by
+card ID. Each row records the exact board version, Lab path, source commit,
+historical blob and comparison blob. The first line checksums the rows.
+
+A `portable-artifacts-match` receipt means the tracked files still match.
+It says nothing about whether a result reproduces. A changed card requires
+fresh review. Inline pins and registered controls retain priority. Staged
+checks use the indexed manifest and ignore private attachments.

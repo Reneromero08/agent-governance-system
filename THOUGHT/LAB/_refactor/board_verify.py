@@ -75,10 +75,30 @@ def _parse_attachments(raw):
     return result
 
 
+PORTABLE = Path("_refactor/board_pins_20261219.tsv")
+REVIEWED = b"b045b231849041db16ae34e64a3a3e0fe1e5a2bff9f95bce277017269e7a8b24"
+
+
 def _local_rows():
-    path = LAB / LOCAL_ATTACHMENTS
+    return _read_rows(LOCAL_ATTACHMENTS)
+
+
+def _portable_rows(staged=False):
+    if not staged:
+        return _read_rows(PORTABLE)
+    result = subprocess.run(["git", "show", f":./{PORTABLE}"], cwd=LAB,
+                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    return _reviewed_rows(result.stdout) if not result.returncode else {}
+
+
+def _reviewed_rows(raw):
+    return _parse_attachments(raw) if raw.startswith(REVIEWED + b"\n") else {}
+
+
+def _read_rows(relative):
+    path = LAB / relative
     current = LAB
-    for part in LOCAL_ATTACHMENTS.parts:
+    for part in relative.parts:
         current = current / part
         try:
             info = current.lstat()
@@ -111,7 +131,7 @@ def _local_rows():
     finally:
         if fd >= 0:
             os.close(fd)
-    data = _parse_attachments(raw)
+    data = _reviewed_rows(raw) if relative == PORTABLE else _parse_attachments(raw)
     _ATTACHMENT_CACHE[key] = (signature, data)
     return data
 
@@ -127,11 +147,15 @@ def _local_match(body, tag=None, snapshot=None):
     return snapshot.get((card_id, version), {}), card_id
 
 
-def artifacts(body, staged=False, tag=None, snapshot=None):
+def artifacts(body, staged=False, tag=None, snapshot=None, portable=None):
     inline = _inline_artifacts(body)
-    if inline or staged:
+    if inline:
         return inline
-    rows, _ = _local_match(body, tag, snapshot)
+    if portable is None:
+        portable = _portable_rows(staged)
+    rows, _ = _local_match(body, tag, portable)
+    if not rows and not staged:
+        rows, _ = _local_match(body, tag, snapshot)
     return {path: values[2] for path, values in rows.items()}
 
 
@@ -159,11 +183,9 @@ def inventory(names, staged=False):
 def drift(posts, staged=False):
     pins = {}
     snapshot = {} if staged else _local_rows()
+    portable = _portable_rows(staged)
     for tag, msg in posts.items():
-        if staged:
-            files = artifacts(msg.body, staged=True, tag=tag) if "**Artifact" in msg.body else {}
-        else:
-            files = artifacts(msg.body, tag=tag, snapshot=snapshot)
+        files = artifacts(msg.body, staged=staged, tag=tag, snapshot=snapshot, portable=portable)
         if files:
             pins[tag] = files
     current = inventory({path for files in pins.values() for path in files}, staged)
@@ -240,7 +262,10 @@ def receipt(msg, changes):
     elif inline:
         data = dict(card=msg.tag, version=msg.version, artifacts=inline, status="artifacts-match")
     else:
-        rows, card_id = _local_match(msg.body, msg.tag)
+        rows, card_id = _local_match(msg.body, msg.tag, _portable_rows())
+        source = "portable" if rows else "local"
+        if not rows:
+            rows, card_id = _local_match(msg.body, msg.tag)
         body_version = hashlib.sha256(msg.body.encode()).hexdigest()
         if not rows or card_id != msg.tag or msg.version != body_version:
             raise ValueError("No registered control or artifact hashes. Manual review required")
@@ -248,12 +273,12 @@ def receipt(msg, changes):
         # Do not trust an earlier corrections() map for local attachments.
         current = inventory(set(files))
         if any(current.get(path) != blob for path, blob in files.items()):
-            raise ValueError("Local attached artifacts changed, dirty or missing. Review before reuse")
+            raise ValueError(f"{source.title()} attached artifacts changed, dirty or missing. Review before reuse")
         attachments = {
             path: {"source_commit": values[0], "historical_git_blob": values[1]}
             for path, values in rows.items()
         }
         data = dict(card=msg.tag, version=msg.version, artifacts=files,
-                    attachments=attachments, status="local-artifacts-match")
+                    attachments=attachments, status=f"{source}-artifacts-match")
     data["receipt_sha256"] = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
     return data
