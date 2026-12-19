@@ -1,0 +1,229 @@
+{
+  "affinity": [
+    7
+  ],
+  "boots": [
+    {
+      "elapsed": 5.36298,
+      "elf": "d00ad5a46bb3eb0b48833e0eaef22b4d707dcff02794e1d97be832824db6d5d1",
+      "index": 1,
+      "loaded": "dcf55f4bd28265a9b1f1a96f9af56c75345e6b7765bf2b966aec573de39dfefb",
+      "serial": "ffe9075ca36c62e827e03a2eed2d0074e038284e667d51cebffa564f6cbd507b",
+      "status": 1
+    },
+    {
+      "elapsed": 5.21413,
+      "elf": "bf2cfc25f5dc31c427a06a580ea014ac9f15d6d9df160db3b10af8390cee41ca",
+      "index": 2,
+      "loaded": "6281c0ec21ab0b0ada31a63916fa904d8e3e328317b78db158dd8003d1d74dc0",
+      "serial": "43d64b46ed72fde420c09c294ecf3a82eb1482f5ce0f15ea6f87407f3ee0717b",
+      "status": 1
+    },
+    {
+      "elapsed": 5.1545,
+      "elf": "b620afb3839e164fc941a358ab6d56ac1431a059986ee6af9b3feb2ec0a98f3d",
+      "index": 3,
+      "loaded": "5a0879a39efda9570e3b74383f3e8e0dd2265e12496a8068ace20ef0af909597",
+      "serial": "900de49a8cb2e6d3582b4665bfaf078248db82174401d9ca91cb74051ea2323f",
+      "status": 1
+    },
+    {
+      "elapsed": 5.16728,
+      "elf": "34540a20240b3dc7111b774545007374987dc48f3696ca2034385768a30229ae",
+      "index": 4,
+      "loaded": "5651ab279bd505af75f9d354fd17de9fdd970c73f86f47098f47381da20abf63",
+      "serial": "444bc87d0578f7b0e8651784f99514a8938c29129b059cc4d40571371d2b5745",
+      "status": 1
+    },
+    {
+      "elapsed": 5.17846,
+      "elf": "9dbd94f6580dc4b0f165102186519f01fdd2f027959a2f4cc13e267d47592512",
+      "index": 5,
+      "loaded": "19457bfbc9637e69fdaaf5765b2dee719bedfa0d3f57f43382d92c47ed53431e",
+      "serial": "1090607b8f9319047c1e64f0c7c893cfc5c090f61dc08fc916aabb3b1b4422cb",
+      "status": 1
+    },
+    {
+      "elapsed": 3.36461,
+      "elf": "c6c870c763158b4118f36977822cf5a54954fabe5817a63eaf010316cd4e9b08",
+      "index": 6,
+      "loaded": "78187c46c733f642d142b3e720b069abec7cf7bf7647ccad1d46181bdc74c829",
+      "serial": "6d3199dad6ad12bd3986eae60461a5981ecfaaf1ea278314de9b6fcf890934be",
+      "status": 1
+    },
+    {
+      "elapsed": 3.32699,
+      "elf": "3503b8c102ff189449729ccde95d3876952986b9125bd1797f4b241afa1031bb",
+      "index": 7,
+      "loaded": "3c43c8749028781592ea47c5130be13f128d7f3c6a544a64c78298d8ce75413d",
+      "serial": "b9c087d6b0d2c668bae98c19abf8ca9a842f25305509781ddf0a992b77cfc587",
+      "status": 1
+    },
+    {
+      "elapsed": 3.30598,
+      "elf": "7a54a676a21025fb4c9be50a29b50753162ac74f44ffd2ce061c53ee5d491b81",
+      "index": 8,
+      "loaded": "3534d61a53251c58e5fd038765d91a3eb07453dead68408783d47af9f960aaef",
+      "serial": "672a96a297f0f8dab8cf2d5cbc55af9c2b911f90c85f49c133bf76a05ccfba18",
+      "status": 1
+    },
+    {
+      "elapsed": 0.10846,
+      "elf": "06858a3a6acef05859471e5c24357a607203f279fa316910dec92ef7a05d9e4c",
+      "index": 9,
+      "loaded": "f8a039a0fea3877f2eba8cb0529537b2585712308d32fb2c8a4e1ce83553b50a",
+      "serial": "61adfda1a9d5274078f0b8b78a792990589f9e7b3d0c947d893f30a143ddc897",
+      "status": 1
+    },
+    {
+      "elapsed": 2.88463,
+      "elf": "e574fe89e0b774b8916164be31f1dc3f1d5262f9d5eb8f00bdc5cf713dbaa6ba",
+      "index": 12,
+      "loaded": "580c821e52a926f2f6c937114a0472fd97704980036ab701e939a85ef0640397",
+      "serial": "f476f6ea205859daae40e9b138e2ae74235c28f4e6e63d43ecedc72528964e02",
+      "status": 1
+    },
+    {
+      "elapsed": 2.83024,
+      "elf": "fbc9ac0f87cb03417943f25b37b6d02e0cd5d8e9a9986d41276515a3f7c1e3a5",
+      "index": 13,
+      "loaded": "342c862821e890cb0cb151d034d7939bd4b34b91b30fc120d487793974130124",
+      "serial": "3bf4616e6015c24035857f5ccc28ae4ed4d098c852899be7f1121d6ef00a6899",
+      "status": 1
+    },
+    {
+      "elapsed": 0.15383,
+      "elf": "39de6421b99f89b27f107785a3889211d87c19207388d94e6ec7d4582e5dd120",
+      "index": 14,
+      "loaded": "b70e5fea3bbde1163c9f2cddb76a817410c12421d22e5b563ccd3cfa455c94fb",
+      "serial": "88b95f7ae372154ca44fbbdab8a7ca544652c8e5d7ed77ea5a332407df25da48",
+      "status": 1
+    },
+    {
+      "elapsed": 2.85832,
+      "elf": "af3117ea9dfc6e599cc7dfa0b70b194d0b6dd80a516afb5d0e06a2aae786f874",
+      "index": 16,
+      "loaded": "342c862821e890cb0cb151d034d7939bd4b34b91b30fc120d487793974130124",
+      "serial": "3bf4616e6015c24035857f5ccc28ae4ed4d098c852899be7f1121d6ef00a6899",
+      "status": 1
+    },
+    {
+      "elapsed": 0.16071,
+      "elf": "420db1f0c3cfe034fe43117775bfcf9b9fe74a880d5fde694aef72c3a5ef0d67",
+      "index": 17,
+      "loaded": "b70e5fea3bbde1163c9f2cddb76a817410c12421d22e5b563ccd3cfa455c94fb",
+      "serial": "88b95f7ae372154ca44fbbdab8a7ca544652c8e5d7ed77ea5a332407df25da48",
+      "status": 1
+    },
+    {
+      "elapsed": 2.93325,
+      "elf": "88ca75e2029b68d03512d3a8336b3270bf8e4a926e9c290e8ded3d9821db4072",
+      "index": 15,
+      "loaded": "580c821e52a926f2f6c937114a0472fd97704980036ab701e939a85ef0640397",
+      "serial": "f476f6ea205859daae40e9b138e2ae74235c28f4e6e63d43ecedc72528964e02",
+      "status": 1
+    },
+    {
+      "elapsed": 0.15733,
+      "elf": "0994a24be20412ba17c15846f057933abcdba68fc2d2c523f6c72e2d496b7f47",
+      "index": 20,
+      "loaded": "b70e5fea3bbde1163c9f2cddb76a817410c12421d22e5b563ccd3cfa455c94fb",
+      "serial": "88b95f7ae372154ca44fbbdab8a7ca544652c8e5d7ed77ea5a332407df25da48",
+      "status": 1
+    },
+    {
+      "elapsed": 2.98487,
+      "elf": "ef28088a2000eb588a5ca9d060862adca035fad5dc6f7c8ece21fffc1c9bc249",
+      "index": 18,
+      "loaded": "580c821e52a926f2f6c937114a0472fd97704980036ab701e939a85ef0640397",
+      "serial": "f476f6ea205859daae40e9b138e2ae74235c28f4e6e63d43ecedc72528964e02",
+      "status": 1
+    },
+    {
+      "elapsed": 2.97778,
+      "elf": "2f03e487b422a574ce73849b84fcb76a513d686119e84624b8cdc13324a65571",
+      "index": 19,
+      "loaded": "342c862821e890cb0cb151d034d7939bd4b34b91b30fc120d487793974130124",
+      "serial": "3bf4616e6015c24035857f5ccc28ae4ed4d098c852899be7f1121d6ef00a6899",
+      "status": 1
+    }
+  ],
+  "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "generated": {
+    "audit-tree.inc": "d61fedcd83f095c17a8cb5eaf6b479bde505911d9ba235b6bdf5a18603901cae",
+    "fixed.inc": "ba0083cd5e1d95ffe4fb354fe54dc8772e276454ed11d691e460833804b86f40",
+    "grouped.inc": "49436d7b87e1e4dcb6f45ccbc59c1963a7dd5773753d7f9ce42883b2b50153be",
+    "leaves.inc": "631591e24cbfc13867ed260e9d0c60014f6edd20efc71d4de5f09f8a9e35b788",
+    "legacy.inc": "e04baa3ddca549ec56bff51248726cf9b4124fda65ff83fbcbd15b972d84db11",
+    "original.inc": "2ffc3b7a6d6609501912ffe058ae9a90b51c86356156e0eab76ad4345514fdb5",
+    "recursive.inc": "305601fdac82730ff7ec88e36cfa041b305cd975689ef528cc548fe72a895b19",
+    "step.inc": "4a63be0b82d9c66f3898bb7ab8f98a51ee3239f0bb71bf772c509b6c445aa2e3"
+  },
+  "inputs": {
+    "kernel.c": "88adab9b8f1537a1a5e84a5634e98d0648cc46c05eed9f954f9a82041d956c60",
+    "optimized.h": "c65cc26fcef42bea70a96b381e8c07523ebe55e9c6e442ef3cafbe62a8252565",
+    "results.json": "2f6f9f2e26063a4c3124dc387cccea78524ccec5cbdefb614f869d9cb4340b0a",
+    "run.py": "7f80e49272046e40b743d8d3ab8f6d3d7005a6ea61ac833cc36a89650567a573"
+  },
+  "kernels": {
+    "compact": {
+      "sections": {
+        ".bss": 0,
+        ".comment": 39,
+        ".data": 0,
+        ".eh_frame": 328,
+        ".note.GNU-stack": 0,
+        ".rodata": 61568,
+        ".text": 1035
+      },
+      "sha256": "4bb3fb46329f0fc01faa79ac92ece6fbedac7e1b84f25189e167b6ec07468a1b"
+    },
+    "grouped": {
+      "sections": {
+        ".bss": 0,
+        ".comment": 39,
+        ".data": 0,
+        ".eh_frame": 352,
+        ".note.GNU-stack": 0,
+        ".rodata": 66884,
+        ".text": 1051
+      },
+      "sha256": "e0611f2907cba9777f23e0fd964193d5f417229a57e3102482d38869522dd196"
+    },
+    "legacy": {
+      "sections": {
+        ".bss": 0,
+        ".comment": 39,
+        ".data": 0,
+        ".eh_frame": 216,
+        ".note.GNU-stack": 0,
+        ".rodata": 61568,
+        ".text": 1135
+      },
+      "sha256": "17beed3afe8640a853a0f36464a084f2357f8cf7632c281704a6dc2779f2eecb"
+    }
+  },
+  "profile": [
+    "qemu-system-x86_64",
+    "-kernel",
+    null,
+    "-display",
+    "none",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-device",
+    "isa-debug-exit,iobase=0xf4,iosize=0x04"
+  ],
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
+  "sources": {
+    "audit.c": "86c6e0ab0fb6af6e5c4d2de816886e4a215c293b17100ed4d863d59a4160f926",
+    "bench.c": "4d2598f5580a7d1e63b5adb4bdb42d0ab7930560591a0e57b8f0a57286c7fa74",
+    "sweep.c": "ed7077706ee07505aa85bd1505addb16ef6ec91d725919504c38b8bb178c039f",
+    "tree.c": "ba0f2189bf62e37d1d47a9a5a0a7097f486b0fc632613f5b946ce27279078e2d",
+    "tree.h": "249340f36b37e86e22f5ae66480b5db7aa7ca080da2dcd088ce76f04b9cd0e78",
+    "wall.c": "ac7a0a0f843d105469ac7adb76a18c7a5d432a54c7c133b8fad1a0ea63c50ba5"
+  }
+}

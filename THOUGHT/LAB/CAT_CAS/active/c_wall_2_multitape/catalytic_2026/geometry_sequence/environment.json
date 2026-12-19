@@ -1,0 +1,70 @@
+{
+  "profile": [
+    "qemu-system-x86_64",
+    "-kernel",
+    null,
+    "-display",
+    "none",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-device",
+    "isa-debug-exit,iobase=0xf4,iosize=0x04"
+  ],
+  "affinity": [
+    7
+  ],
+  "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
+  "generator": "fc944b33474c8369d4212047f95259f1f02aff65f6abe8b7a6c926c2a1aff807",
+  "tables": "7864dd27fb6ebea4a55a432c614ca0f637eb98040fa11aca1558ce3a9ae1ef7a",
+  "guest": "e224b03124ed89fadc18a30f1db8a93fefe1616bdebdce6e35e63e4f868d0d7b",
+  "sequence": "a040638fbd76edf8eb85f57bdd6712aacd04797fe84a6cac165aaaa912396d9d",
+  "boots": [
+    {
+      "boot": 1,
+      "seconds": 11.1059,
+      "elf_sha256": "c9fded03ef0f36d0cad52d518a52ef9b0e680d02392f5696f2c105f7f7e2a50e",
+      "serial_sha256": "624f370a24ea182577a9cb6f7eff6db0972944a468b28f3c077be762d1d985c8",
+      "exit_code": 1
+    },
+    {
+      "boot": 2,
+      "seconds": 11.3001,
+      "elf_sha256": "0240351e2b58eb5670eeaec70fb479eb11c3cfa77991b01f8ded6fe8e4a2cd90",
+      "serial_sha256": "45f2cfd22b5418d5b90db29dc465a6c62c7be2f4e47260afff7194d1081c7428",
+      "exit_code": 1
+    },
+    {
+      "boot": 3,
+      "seconds": 12.259,
+      "elf_sha256": "b806752fe3a8ac2ce24e767f09f0224f953c9e19e58b0f66c43f8d2bf8e373e7",
+      "serial_sha256": "4d427dd038d8c9e9ab4b9ce4eb86302d8e4af891be074f0284b074b5f4db1747",
+      "exit_code": 1
+    },
+    {
+      "boot": 4,
+      "seconds": 12.1916,
+      "elf_sha256": "4aa5cdb750f2c83520163f57435490ab553e8f1174ccf3719c9dac3a82a69dfe",
+      "serial_sha256": "cc1d6fcab495e9781553f7dd2ec364dfbac8601f7d1339fb9240f12624f04d6a",
+      "exit_code": 1
+    },
+    {
+      "boot": 5,
+      "seconds": 11.5329,
+      "elf_sha256": "74304fe83d430f21698df34289f79d5757684ce133b52a19ba2df6133a2716eb",
+      "serial_sha256": "30868e753a04273405056cef8f24b74e9fe3ec78bf02d07d82de4b3ff294d572",
+      "exit_code": 1
+    }
+  ],
+  "control": {
+    "boot": 0,
+    "seconds": 0.1117,
+    "elf_sha256": "64d51d44f40381e9422e0924fbb4632ddf702ed8e5fc293837eb4db2d6f0e608",
+    "serial_sha256": "20661c40f3eb9ff722823f45a6db0b201eb9aa011528f73a0d6b61ed0129e276",
+    "exit_code": 1
+  },
+  "control_source": "729123746c2e1f42217763aa1a84c5fdbc97328d6cf38238f2e20db477607ad9"
+}

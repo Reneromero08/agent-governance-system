@@ -1,0 +1,394 @@
+{
+  "affinity": [
+    7
+  ],
+  "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "profile": [
+    "qemu-system-x86_64",
+    "-kernel",
+    null,
+    "-display",
+    "none",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-device",
+    "isa-debug-exit,iobase=0xf4,iosize=0x04"
+  ],
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
+  "sources": {
+    "bench.c": "828cd98d116e7f99b087c051c2a54d6fe7bdf2c1041b4dd23d427b1db813c7fb",
+    "degree.h": "d8e708576543d2667e6fc1cf629a787c987331f8044c0d46f613b558741c343b",
+    "truth.c": "cb7c164efb67211be86cd0058356ae4e26b2c3cfee1eeb8de87cc5b38471576f"
+  },
+  "stages": {
+    "aligned": {
+      "degree_sha": "324b4115e008ab90a58d7dd8db87c877e18f9777dc6457a4e49f0377ed2a7f92",
+      "kernels": {
+        "compact": {
+          "sections": {
+            ".bss": 0,
+            ".comment": 39,
+            ".data": 0,
+            ".note.GNU-stack": 0,
+            ".rodata": 61568,
+            ".text": 1035
+          },
+          "sha256": "42443a67580b3443e278c21e501125d9b5421afd4fff2c5bc7dfef833aff5e4e"
+        },
+        "fixed": {
+          "sections": {
+            ".bss": 0,
+            ".comment": 39,
+            ".data": 0,
+            ".note.GNU-stack": 0,
+            ".rodata": 46976,
+            ".text": 955
+          },
+          "sha256": "0e289b702b3ccf4adb32585c8688d5913223658ae5372c184ad2f243ad33a4f5"
+        }
+      },
+      "runs": [
+        {
+          "elapsed": 0.68823,
+          "index": 2,
+          "loaded": "6640f1555144edfe3cc6b4fc144ce3cdf3fea814b5ebbf979f0aeec4297ab59d",
+          "read_only_load": 49951,
+          "rodata": 46976,
+          "serial": "e926b4d0232a9f90c0d12d6502c34b2f782c6706a128bb44a3e596417bf2de83",
+          "status": 1
+        },
+        {
+          "elapsed": 0.51545,
+          "index": 4,
+          "loaded": "12a0f8ea3c33bd84c1ca3368511cbcba227cd4d5790dbfa4304c74720a4af613",
+          "read_only_load": 49951,
+          "rodata": 46976,
+          "serial": "d647202cd768c6dc9d88b217dc1f516e003bcd44ba0ebe66d11bf4aa3fc2598c",
+          "status": 1
+        },
+        {
+          "elapsed": 0.53491,
+          "index": 6,
+          "loaded": "6d4b9a7a7a369b417317484fee24721c470903b43deba6345dc00fcc48af4c83",
+          "read_only_load": 49951,
+          "rodata": 46976,
+          "serial": "0469b4c36c0ecb0ac21346fa79bef774f33fb9a6f8d391bf477d81990e5e43ca",
+          "status": 1
+        },
+        {
+          "elapsed": 0.51171,
+          "index": 8,
+          "loaded": "f25ae99661910520a3dd456e266cd9d6da55534fb1d34872e376bacc19379760",
+          "read_only_load": 49951,
+          "rodata": 46976,
+          "serial": "2217a03e26a6116d042619dff183e1cdb5fc9ee551c71c41d56917eeade3a5b8",
+          "status": 1
+        },
+        {
+          "elapsed": 0.51003,
+          "index": 10,
+          "loaded": "9b13ab4b91a1b05ea1df98d04bc6392ce63282d968493ac51d00324f54cb8480",
+          "read_only_load": 49951,
+          "rodata": 46976,
+          "serial": "17a6703acac185b33000b8d08f0df8fe3f29c2c139f53e5cd8fbde32d211daae",
+          "status": 1
+        }
+      ]
+    },
+    "final": {
+      "degree_sha": "324b4115e008ab90a58d7dd8db87c877e18f9777dc6457a4e49f0377ed2a7f92",
+      "kernels": {
+        "compact": {
+          "sections": {
+            ".bss": 0,
+            ".comment": 39,
+            ".data": 0,
+            ".note.GNU-stack": 0,
+            ".rodata": 61568,
+            ".text": 1035
+          },
+          "sha256": "42443a67580b3443e278c21e501125d9b5421afd4fff2c5bc7dfef833aff5e4e"
+        },
+        "fixed": {
+          "sections": {
+            ".bss": 0,
+            ".comment": 39,
+            ".data": 0,
+            ".note.GNU-stack": 0,
+            ".rodata": 46976,
+            ".text": 1963
+          },
+          "sha256": "b0606ebac6fd05a0e6f088766525a57ae1c2e574d8dda42ff5c1447f77fc2f51"
+        }
+      },
+      "runs": [
+        {
+          "elapsed": 1.75755,
+          "index": 0,
+          "loaded": "330b399f62f98e2d602c1833c2f82e539c9b750b641d4d5bdd51b736c98e2920",
+          "read_only_load": 44683,
+          "rodata": 44032,
+          "serial": "4d078020797e392cfcbaceaddbbc2bbddfdb07b06e3469cf57e87fe730f3907e",
+          "status": 1
+        },
+        {
+          "elapsed": 0.09657,
+          "index": 1,
+          "loaded": "0bc7dfdb4f57e9701bbd7671bc019210380e132983a7855fb63c38b4d87c3b38",
+          "read_only_load": 57500,
+          "rodata": 52132,
+          "serial": "61adfda1a9d5274078f0b8b78a792990589f9e7b3d0c947d893f30a143ddc897",
+          "status": 1
+        },
+        {
+          "elapsed": 0.52601,
+          "index": 12,
+          "loaded": "0ec24baa6004c778b138688fd2b6539c6147555fe7b841abd97128a55066e7ce",
+          "read_only_load": 50959,
+          "rodata": 46976,
+          "serial": "548e66a2fb2457ab1d8f55bfa65adad929e2bfc4699c66452b170677c452ca2c",
+          "status": 1
+        },
+        {
+          "elapsed": 2.0664,
+          "index": 13,
+          "loaded": "8c4f807057c3997ae2f8393da78bb103fd118ce92b3c97a5d7d2477c48c890e6",
+          "read_only_load": 64644,
+          "rodata": 61568,
+          "serial": "eacc5287b5cddeec6ad40039db32ab99908351c8a63ea52c3da74e183106ee80",
+          "status": 1
+        },
+        {
+          "elapsed": 2.08628,
+          "index": 15,
+          "loaded": "fe910f7c6720e5e27477be6af10be924b3004f1966548ddcbd07450c79fc3125",
+          "read_only_load": 64644,
+          "rodata": 61568,
+          "serial": "0f12b89d7333d85d20e571c479ef8e6b2d7b97344dae243fbe0f341271567a9f",
+          "status": 1
+        },
+        {
+          "elapsed": 0.50536,
+          "index": 14,
+          "loaded": "a90a3717c897a8007c3c45d6d6df6a5d241d36e67c2c79ab9c72ed56276134d8",
+          "read_only_load": 50959,
+          "rodata": 46976,
+          "serial": "65f92d3553dd1a4f69ff24edaa82c9b92b0eae2035dc5896542b0bc7eee0d7f7",
+          "status": 1
+        },
+        {
+          "elapsed": 0.51609,
+          "index": 16,
+          "loaded": "500a077468bec243f406a1a49e4cb84633daef2ac4d6fba05e8badc1b67e2b9e",
+          "read_only_load": 50959,
+          "rodata": 46976,
+          "serial": "ce8a184f40a72785aebb18b774952cb4b5aacb93e07863ea3e2ebcda118066db",
+          "status": 1
+        },
+        {
+          "elapsed": 2.08907,
+          "index": 17,
+          "loaded": "4e027ac0f5742ba0548106a3fba5401f6003f9c6d7c4ff07da2730cec5edb198",
+          "read_only_load": 64644,
+          "rodata": 61568,
+          "serial": "b2deed3bbe4ff0a38be1a1069400c27eccc5891e2802ae3690f5c866454cbbe9",
+          "status": 1
+        },
+        {
+          "elapsed": 2.07269,
+          "index": 19,
+          "loaded": "7b562e441b38ec2181cd205c0bb68c7152df0856bfdeea41835081da98c5a18f",
+          "read_only_load": 64644,
+          "rodata": 61568,
+          "serial": "3d124b7e583b03d6fb6d18c31b550561527c307d721f3079e9934557cc2ce428",
+          "status": 1
+        },
+        {
+          "elapsed": 0.5244,
+          "index": 18,
+          "loaded": "24e22f14dabf355e4be5d470e8c457f8dbd6ccb4cac82f4b26b116f77ee08bf7",
+          "read_only_load": 50959,
+          "rodata": 46976,
+          "serial": "c73c849b89b60c7f40dae82bcd35740bd135e4c67cbb44b04486ca0baecd63a3",
+          "status": 1
+        },
+        {
+          "elapsed": 0.48926,
+          "index": 20,
+          "loaded": "4ed622a71208bd1096a6b5078316e28429d4aaa070132e35ab14cd0025d8e2f1",
+          "read_only_load": 50959,
+          "rodata": 46976,
+          "serial": "8462c33b021187aad8c4a7340b17deb770292e31070ee232391536fecf1bd637",
+          "status": 1
+        },
+        {
+          "elapsed": 2.08331,
+          "index": 21,
+          "loaded": "223c2cf16d29eff54d917c86749a60bd66c7407cb2bbb00fa8e73a66cc3c939a",
+          "read_only_load": 64644,
+          "rodata": 61568,
+          "serial": "88a35a6b0090a58c117b3ef1385e9fa127efd3d69afc98321622d3b7cd498dcf",
+          "status": 1
+        },
+        {
+          "elapsed": 2.15424,
+          "index": 23,
+          "loaded": "7218f0d558b163fa44127ee4e7708fff80312c1ddaaba485ac9e36330cfd62ae",
+          "read_only_load": 64644,
+          "rodata": 61568,
+          "serial": "5f6993824a10012e4c66b4d1e90dd76cb925b073844667bac0617622323c8408",
+          "status": 1
+        },
+        {
+          "elapsed": 0.76997,
+          "index": 22,
+          "loaded": "e4aa90490d896e52925781695bb5eeea5d2c69494ffbbb9cdee089139a457941",
+          "read_only_load": 50959,
+          "rodata": 46976,
+          "serial": "2e30f1c3f0574b1ecf14295feb4ac1b5f1bad8bc7c1435198c2aafea95020eaa",
+          "status": 1
+        },
+        {
+          "elapsed": 0.544,
+          "index": 24,
+          "loaded": "f9928f02fd328a59478fe880d55a693a497151bf64684b9536575a6f7ac54b6e",
+          "read_only_load": 50959,
+          "rodata": 46976,
+          "serial": "b2d8efe4b31c55e34384f258824ba53e63320903656ad606c9322dc09aee2999",
+          "status": 1
+        },
+        {
+          "elapsed": 2.12995,
+          "index": 25,
+          "loaded": "a626cef1e14de167ce39ea1aed38196ba35359614d8c1a2dd232e0cf29b8a9d3",
+          "read_only_load": 64644,
+          "rodata": 61568,
+          "serial": "1bdc32bbdc14c430b1b5f76c10cd2872a02de09801a59ab4a0e9411ff9b14543",
+          "status": 1
+        }
+      ]
+    },
+    "plain": {
+      "degree_sha": "4d31bd3b9281ef1e93f8ac7f93b3171293bc684e170f6142d0720539b38639ff",
+      "kernels": {
+        "compact": {
+          "sections": {
+            ".bss": 0,
+            ".comment": 39,
+            ".data": 0,
+            ".note.GNU-stack": 0,
+            ".rodata": 61568,
+            ".text": 1035
+          },
+          "sha256": "42443a67580b3443e278c21e501125d9b5421afd4fff2c5bc7dfef833aff5e4e"
+        },
+        "fixed": {
+          "sections": {
+            ".bss": 0,
+            ".comment": 39,
+            ".data": 0,
+            ".note.GNU-stack": 0,
+            ".rodata": 46976,
+            ".text": 955
+          },
+          "sha256": "cd2e9d532e720735c6d14ebeded24eeeefe6cb319075eb5500105ffba41a9a01"
+        }
+      },
+      "runs": [
+        {
+          "elapsed": 0.54385,
+          "index": 2,
+          "loaded": "3ec4524a696689ca3a0cdf082b13e9de6ec79dbcb6f6c5b97f26a3f9c53b611b",
+          "read_only_load": 49956,
+          "rodata": 46976,
+          "serial": "6fc84ce524fb889427a97c728c0b15af32dd0e84059fa7de13a9d502ab3c2e97",
+          "status": 1
+        },
+        {
+          "elapsed": 2.03606,
+          "index": 3,
+          "loaded": "6e236d5de700c556395203c4ec6529faf7dbc64debb53061181e7dca71fb53c4",
+          "read_only_load": 64644,
+          "rodata": 61568,
+          "serial": "b3244e05e4d516b1eeefbec0723822aac4c0987374c316d7b3231d8e9aae94b2",
+          "status": 1
+        },
+        {
+          "elapsed": 2.06294,
+          "index": 5,
+          "loaded": "b435313c1f4d8bd05bbd04af3a5fa236b462a48cfac1f6e2dc8bfee37e2005b8",
+          "read_only_load": 64644,
+          "rodata": 61568,
+          "serial": "61eb6d5081bb7bf73f97b789d669c866b6eb15250a2a2cc8b03f98448088cfed",
+          "status": 1
+        },
+        {
+          "elapsed": 0.58055,
+          "index": 4,
+          "loaded": "57e930caf89eebcb92ba78fcc9bb241f1d43ec211167b3ec762e349e07448fd5",
+          "read_only_load": 49956,
+          "rodata": 46976,
+          "serial": "6cf25877b8c6770a9f9b66b50e8ad6404c38ce4b551a55480f83a63590a72276",
+          "status": 1
+        },
+        {
+          "elapsed": 0.66846,
+          "index": 6,
+          "loaded": "ea49633733cc249237c68eeea8a0bd82d28c2afa62a6ac0d57475983ae5366c1",
+          "read_only_load": 49956,
+          "rodata": 46976,
+          "serial": "0afae1e1ab22429b22a75cf52725c2a29b3bb13fda9166d6618f1fb0b31ff8b3",
+          "status": 1
+        },
+        {
+          "elapsed": 2.22945,
+          "index": 7,
+          "loaded": "49fd8798b7205b9f7cb9933fe6e23a8ca77f5db8122ea6decc9ce8c9d28e6e35",
+          "read_only_load": 64644,
+          "rodata": 61568,
+          "serial": "ed9b9b1f270b2f764da527b230c31e8392af95a3b2f66af44e5e7fc1f4823d75",
+          "status": 1
+        },
+        {
+          "elapsed": 2.10482,
+          "index": 9,
+          "loaded": "9ea5983fbbdeccf48addead5b79d288dfbddaa373aac5cea3afec0ef0f322d43",
+          "read_only_load": 64644,
+          "rodata": 61568,
+          "serial": "948cd1e646b837b8bc3a14aa5098a941f36a3b46ecd482eb85f78d5837e17e21",
+          "status": 1
+        },
+        {
+          "elapsed": 0.53534,
+          "index": 8,
+          "loaded": "357b8b8aa04c99ef02708c75ea67eafb24eddd4c0b6c90ec2cbbca93e19ae389",
+          "read_only_load": 49956,
+          "rodata": 46976,
+          "serial": "3bc9df5dfe0766521245ea134dadb89543e77b94b1d6509f6ff48aff7bb9b4cf",
+          "status": 1
+        },
+        {
+          "elapsed": 0.53643,
+          "index": 10,
+          "loaded": "cf2b7130c74ed71a9fb5659a961a6cd767f58cfa798e3749d30d5f6a7e1bad85",
+          "read_only_load": 49956,
+          "rodata": 46976,
+          "serial": "1eb12cf1e198514ff7c85c4bcbe2b77f56d6bf4c4a7314c73b3a4f1cab0211a0",
+          "status": 1
+        },
+        {
+          "elapsed": 2.05626,
+          "index": 11,
+          "loaded": "3e8e101efc5d1ace906978c3c84b996517161c2903fc756c1dfdbdb8b204c247",
+          "read_only_load": 64644,
+          "rodata": 61568,
+          "serial": "903b0ad96317eba271a665442bf7f0c663f21e8fcf25e30e5338dc3c27f710ef",
+          "status": 1
+        }
+      ]
+    }
+  }
+}
