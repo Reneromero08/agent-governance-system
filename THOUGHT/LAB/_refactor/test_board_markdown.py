@@ -91,6 +91,26 @@ class Markdown(unittest.TestCase):
         self.assertIn("Unpublished evidence", view)
         self.assertNotIn("Activity ·", view)
 
+    def test_collaboration_keeps_sources_and_exposes_local_updates(self):
+        first = note("GEMINI-20261216190500", "Gemini (Lead) + DeepSeek (Local Sync)",
+                     "**Reply to** DEEPSEEK-20261216222233", "Replayed")
+        last = note("GEMINI-20261218180700", "GEMINI", "**Reply to** " + first.tag, "Replayed")
+        text = b.merge("", [first.body, last.body])
+        view = feed.render(text, {first.body, last.body}, "sha")
+        self.assertIn("## Gemini + DeepSeek · 2 updates", view)
+        self.assertEqual(sum(line.startswith("## ") for line in view.splitlines()), 1)
+        for card in (first, last):
+            self.assertIn(f"../handoffs/{card.tag}.md", view)
+        self.assertIn(last.version, view)
+        local = feed.render(text, {first.body}, "sha")
+        self.assertIn(first.title, local)
+        self.assertIn(last.title, local)
+        self.assertNotIn("2 updates", local)
+        for state in ("Request", "Replayed"):
+            other = note("GEMINI-20261218181000", "Gemini", "**Reply to** " + first.tag, state)
+            group = [first, other] if state == "Request" else [first, other, last]
+            self.assertFalse(feed.collaboration({m.tag: m for m in group}, {m.body for m in group}))
+
     def test_short_read_never_consumes_a_later_headline(self):
         with patch.object(b, "read", return_value=self.both), \
                 patch.object(b, "previous", return_value=set()), \

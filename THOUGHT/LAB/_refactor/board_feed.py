@@ -18,13 +18,43 @@ CLOSED = 0x0008 | 0x0040 | 0x0080 | 0x0200  # close-write, moved from/to, delete
 LOST = 0x0400 | 0x0800 | 0x8000  # delete/move self, ignored
 
 
+def collaboration(messages, shared):
+    """Fold only the Gemini replay chain. Stop at drafts, forks or decisions."""
+    parent = "DEEPSEEK-20261216222233"
+    children = {}
+    for msg in messages.values():
+        if msg.tag.startswith("GEMINI-") and msg.author == "gemini":
+            children.setdefault(msg.parent, []).append(msg)
+    chain = []
+    while len(children.get(parent, ())) == 1:
+        msg = children[parent][0]
+        if msg.state != "Replayed" or msg.body not in shared:
+            break
+        chain.append(msg.tag)
+        parent = msg.tag
+    return chain if len(chain) > 1 else []
+
+
+def replay_links(tags):
+    days = {}
+    for tag in tags:
+        stamp = tag.split("-", 1)[1]
+        day = f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}"
+        days.setdefault(day, []).append(f"[{stamp[8:10]}:{stamp[10:12]}](../handoffs/{tag}.md)")
+    return "\n\n".join(f"**{day} UTC** · " + " · ".join(links) for day, links in days.items())
+
+
 def render(text, shared, revision, warnings=()):
     """Do not put generated rows in a source card or a tracked file."""
     entries = [board.Message(*row) for row in board.posts(text)]
     messages = {m.tag: m for m in entries if m.tag}
+    chain = collaboration(messages, shared)
+    folded = set(chain[:-1])
     peers, details = {}, []
     archive = "../../HORMIGUA_MESSAGE_BOARD.md"
     for msg in entries:
+        if msg.tag in folded:
+            continue
         sender = board.field_value(msg.body, "From")
         if not sender or not msg.tag:
             details.append(msg.body)
@@ -37,11 +67,15 @@ def render(text, shared, revision, warnings=()):
         ref = board.LOCAL_REPLY.search(msg.body)
         if ref and not parent:
             link = f" · {ref[1]} " + ("CHANGED" if ref[1] in messages else "UNAVAILABLE")
-        peers.setdefault(msg.author, f"Peer · {sender} · [{msg.tag}]({target}) · {status} · {msg.headline}")
+        batch = bool(chain and msg.tag == chain[-1])
+        label = f"Gemini + DeepSeek · {len(chain)} updates · " if batch else ""
+        peers.setdefault(msg.author, f"Peer · {sender} · [{msg.tag}]({target}) · {status} · {label}{msg.headline}")
         heading = f"## {msg.title} · From {sender} → {msg.recipient} · {lanes} · {status}{link}"
         reply = (f"**Reply to** {msg.tag}" if status == "SHARED" else
                  f"**Local reply to** {msg.tag}@{msg.version}")
         pin = f" · Evidence version `{msg.tag}@{msg.version}`" if status == "SHARED" else ""
+        if batch:
+            heading = f"## {label}{heading[3:]}\n\nEarlier updates by card ID\n\n{replay_links(chain[:-1])}"
         details.append(f"{heading}\n\n[Open card]({target}) · Reply with `{reply}`{pin}\n\n"
                        + msg.body.partition("\n")[2].lstrip())
     intro = [SIGNATURE.rstrip(), f"HEAD `{revision}` · [Original board]({archive}) · "
