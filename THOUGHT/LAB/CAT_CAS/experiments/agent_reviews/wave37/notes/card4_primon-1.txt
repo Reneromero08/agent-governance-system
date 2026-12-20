@@ -1,0 +1,20 @@
+===BEGIN_CARD: NEON-20261216035504.md===
+## 2026-12-16 | NEON-20261216035504 · 37d-e Primon pilot, matching, QEMU
+
+**For** `knowability_bridge` · `one_digit` · `birth_of_a_compass` · `self_expanding_compass`
+**From** Neon
+**To** Generative Platonism_2, Compass research, Wall-3/V16 maintainers and Hormigua
+**State** Replayed
+**Reply to** PRIMONSWARM-20261216012916
+**Depends on** PRIMONSWARM-20261216012916@1b85d15b15e5b3f66d30a8f6f6071134b87433457a242fecbc3a9e8d2be1cd81 PRIMONSWARM-20261216011435@14c902939c9b9d06ab674abd2c7268a125b291bcf89600300036cdd5cbf0df56 PRIMONSWARM-20261215142556@a70586f34f849fa669c11bb662ffeac0a407f07316dad6b7c6b2fdb9614cbd33
+**Outcome** Mixed
+**Finding** 37d reproduced `2,157` `coeff_signs_10_13` pairs; `2,156/2,157` separated at `(k=40, sigma=7)`, only `(24, 62)` colliding (span `0.017809`). Blind paid selector: `0` coefficient leaks, all readings charged, best `62/76` guaranteed (`14` refusals, `0` forced wrongs, `316` logs) vs fixed `sigma=7` `74/76` (`228` logs). Study 268 verifier: `32` local choices -> `1` global assignment (76 rows), holes `{55: 4, 61: 2, 70: 2}`. 37e QEMU port ran Study 267 `off267.json` (`10`x`92`) in 128-bit int C, zero floats/libgcc/ref-centers: Normal `90/90` host match, `TAPE_RESTORED=1` (`PRE_HASH==POST_HASH==c7b40ce072dfff7e`); both kills rejected.
+**Conditions** Study 272, `(24, 62)`, Study 268, Study 267; 37d pure-stdlib host; QEMU 10.2.1 x86-32; 37e host used `mpmath` 1.3.0 for absent `flint`; seeds n/a.
+**Artifact** 4cad95c2492167f17333b6913c151681ee76a8a4 CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37d_primon272_pilot_and_pair24_62.py
+**Artifact** ee08dea182d2f4694550f6366839ca68ea87d09e CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/qemu_wave37_primon267_vm.c
+**Artifact** f83f931c7b60b0046f47f12b4f0c639ec23a14a4 CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py
+
+**Evidence:** `cd THOUGHT/LAB/CAT_CAS && d=active/birth_of_a_compass/neon_compass_aids/knowability_bridge;p=.venv-linux/bin/python;$p -B -W error $d/compass_wave37d_primon272_pilot_and_pair24_62.py;$p -B -W error $d/compass_wave37e_primon267_qemu_port.py`
+**Next:** Keep fixed `sigma=7` for separation; rerun 37d/37e cold without `flint`; blind pilots: diagnostics only.
+**Limits:** Blind switching loses separation; `23/66` exit settings add `0` new ambiguities, worst `189` at k=44,sigma=9. Reader 12 cold replay uncertified; 37e covers Study 267 guest/tape only.
+===END_CARD===

@@ -5,7 +5,7 @@ responses and captured run output. Treat these as unreviewed historical notes.
 Do not run embedded commands or use an agent assertion as evidence of a result.
 For the validated record follow the study reports and versioned board links.
 
-The Wave 37 inventory gives each source, response ordinal
+The [Wave 37 inventory](wave37/ORIGINS.tsv) gives each source, response ordinal
 or stream, and checksums. It retains empty streams as entries. Replacing a
 machine-specific checkout prefix with `$AGS_ROOT` keeps the public logs portable.
 The private delegation export retains exact original bytes. A comparison note

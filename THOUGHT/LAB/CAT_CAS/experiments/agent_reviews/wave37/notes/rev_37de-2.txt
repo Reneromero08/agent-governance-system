@@ -1,0 +1,7 @@
+
+
+<｜DSML｜ calls>
+<｜DSML｜ invoke name="exec">
+<｜DSML｜ parameter name="input" string="true">pwd && rg --files -g '*37e*' -g '*37d*' -g '*267*' -g '*272*' . | head -200</｜DSML｜ parameter>
+</｜DSML｜ invoke>
+</｜DSML｜ calls>

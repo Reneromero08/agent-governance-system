@@ -1,0 +1,60 @@
+{
+  "catalytic_cycle_verified": true,
+  "overall": {
+    "all_assertions_passed": true,
+    "all_catch_rates_one": true,
+    "all_false_positive_rates_zero": true,
+    "catalytic_cycle_verified": true,
+    "kbqa_finding_count": 6,
+    "naive_sha_fooled_controls_verified": true,
+    "total_clean_passed": 60,
+    "total_clean_tested": 60,
+    "total_mutants_caught": 80,
+    "total_mutants_tested": 80,
+    "trap_count": 5
+  },
+  "results_file": "compass_wave37h_anti_illusion_audit_suite_results.json",
+  "suite": "compass_wave37h_anti_illusion_audit_suite",
+  "traps": {
+    "trap1_dirty_first_step_reuse": {
+      "catch_rate": 1.0,
+      "clean_passed": 10,
+      "clean_tested": 10,
+      "false_positive_rate": 0.0,
+      "mutants_caught": 10,
+      "mutants_tested": 10
+    },
+    "trap2_final_step_address_swap": {
+      "catch_rate": 1.0,
+      "clean_passed": 10,
+      "clean_tested": 10,
+      "false_positive_rate": 0.0,
+      "mutants_caught": 10,
+      "mutants_tested": 10
+    },
+    "trap3_paired_forward_reverse_omission": {
+      "catch_rate": 1.0,
+      "clean_passed": 20,
+      "clean_tested": 20,
+      "false_positive_rate": 0.0,
+      "mutants_caught": 40,
+      "mutants_tested": 40
+    },
+    "trap4_algebraic_hidden_shadow": {
+      "catch_rate": 1.0,
+      "clean_passed": 10,
+      "clean_tested": 10,
+      "false_positive_rate": 0.0,
+      "mutants_caught": 10,
+      "mutants_tested": 10
+    },
+    "trap5_stale_violation_recount_guard": {
+      "catch_rate": 1.0,
+      "clean_passed": 10,
+      "clean_tested": 10,
+      "false_positive_rate": 0.0,
+      "mutants_caught": 10,
+      "mutants_tested": 10
+    }
+  }
+}

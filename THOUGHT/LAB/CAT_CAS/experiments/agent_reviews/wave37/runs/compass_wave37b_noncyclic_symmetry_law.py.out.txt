@@ -1,0 +1,14 @@
+{
+  "accepted_by_pair_invariant": 47,
+  "accepted_with_collision": 0,
+  "all_passed": true,
+  "candidate_permutations": 216,
+  "explicit_counterexamples": 5,
+  "models": 5,
+  "negative_controls_detected": true,
+  "precision": 1.0,
+  "recall": 1.0,
+  "receipt": "compass_wave37b_noncyclic_symmetry_law_results.json",
+  "tape_restored": true,
+  "valid_bruteforce": 47
+}

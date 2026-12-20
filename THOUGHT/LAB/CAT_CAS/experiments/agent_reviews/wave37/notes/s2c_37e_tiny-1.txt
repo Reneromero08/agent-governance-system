@@ -1,0 +1,177 @@
+===BEGIN_SNIPPET===
+def _derive_study267_mpmath(study_dir):
+    import json, re
+    from fractions import Fraction
+    from pathlib import Path
+    import mpmath as mp
+
+    mp.mp.dps = 80
+    root = Path(study_dir)
+    load = lambda n: json.loads((root / n).read_text(encoding="ascii"))
+    dev, shape, offj = load("device267.json"), load("shape267.json"), load("off267.json")
+    cols = offj["columns"]
+    if len(cols) != 10 or any(len(c) != 92 for c in cols):
+        raise ValueError("off267.json must contain 10 columns of 92 ticks")
+    off = [[int(t) for t in c] for c in cols]
+    if any(t < -0x8000000000000000 or t > 0x7FFFFFFFFFFFFFFF for c in off for t in c):
+        raise ValueError("off267.json tick outside signed int64")
+
+    def fk(obj, names):
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                if str(k).lower() in names:
+                    return v
+            for v in obj.values():
+                r = fk(v, names)
+                if r is not None:
+                    return r
+        elif isinstance(obj, list):
+            for v in obj:
+                r = fk(v, names)
+                if r is not None:
+                    return r
+        return None
+
+    def irows(v):
+        ok = lambda t: isinstance(t, int) and not isinstance(t, bool)
+        if isinstance(v, list) and len(v) == 92 and all(ok(t) for t in v):
+            return [list(v)]
+        if isinstance(v, list) and v and all(isinstance(r, list) and len(r) == 92
+                                            and all(ok(t) for t in r) for r in v):
+            return [list(r) for r in v]
+        return None
+
+    def addrows(v, out):
+        rr = irows(v)
+        if rr is not None:
+            out.extend(rr)
+        elif isinstance(v, list):
+            for x in v:
+                addrows(x, out)
+        elif isinstance(v, dict):
+            for x in v.values():
+                addrows(x, out)
+
+    rows = irows(fk(dev, {"rows", "matrix", "design_rows"})) or []
+    extra = fk(dev, {"extra", "extras", "angle_rows", "rows_extra"})
+    if extra is not None:
+        more = []
+        addrows(extra, more)
+        rows += [r for r in more if r not in rows]
+
+    def wire(t, w):
+        pos, s = 0, t
+        def take(n=0, sign=False):
+            nonlocal pos
+            if not n:
+                if pos != len(s):
+                    raise ValueError("trailing wire bits")
+                return None
+            pos += n
+            if pos > len(s):
+                raise ValueError("truncated wire")
+            v = int(s[pos - n:pos], 2)
+            return v - (1 << (n - 1)) if sign else v
+        ni = take(9)
+        for _ in range(ni):
+            take(14)
+        take()
+        s, pos = w, 0
+        m = take(4)
+        for _ in range(m):
+            take(8)
+        out = []
+        for _ in range(5 + m):
+            mask = [take(1) for _ in range(ni)]
+            out.append([take(40, True) if b else 0 for b in mask])
+        take()
+        return out
+
+    if len(rows) != 9:
+        for src in (dev, shape):
+            ts, ws = fk(src, {"time", "time_wire"}), fk(src, {"proof", "proof_wire", "wire"})
+            if isinstance(ts, str) and isinstance(ws, str):
+                try:
+                    wr = wire(ts, ws)
+                except Exception:
+                    wr = []
+                if len(wr) == 9:
+                    rows = wr
+                    break
+    if len(rows) != 9:
+        raise ValueError("could not recover 9x92 study 267 rows")
+
+    def mpf(x):
+        if isinstance(x, dict):
+            for k in ("value", "real", "re", "v"):
+                if k in x:
+                    return mpf(x[k])
+            if len(x) == 1:
+                return mpf(next(iter(x.values())))
+            if "numerator" in x and "denominator" in x:
+                return mpf(x["numerator"]) / mpf(x["denominator"])
+        if isinstance(x, str):
+            s = x.strip()
+            if "/" in s:
+                a, b = s.split("/", 1)
+                return mp.mpf(a) / mp.mpf(b)
+            return mp.mpf(s)
+        if isinstance(x, float):
+            return mp.mpf(repr(x))
+        return mp.mpf(x)
+
+    ln = {"logs", "log", "log_values", "log_magnitudes", "magnitudes",
+          "observations", "measurements", "ys"}
+    lr = fk(dev, ln)
+    if not (isinstance(lr, list) and len(lr) == 92):
+        lr = fk(shape, ln)
+    if not (isinstance(lr, list) and len(lr) == 92):
+        raise ValueError("could not recover 92 study 267 log magnitudes")
+    logs = [mpf(x) for x in lr]
+
+    jc = {}
+    for obj in (dev, shape):
+        if not isinstance(obj, dict):
+            continue
+        tab = [obj] + [obj.get(k) for k in ("constants", "params", "parameters", "config")]
+        for d in tab:
+            if isinstance(d, dict):
+                for k, v in d.items():
+                    if str(k).upper() in ("C", "D", "UNIT", "SCALE"):
+                        jc[str(k).upper()] = v
+
+    env = {"F": Fraction, "Fraction": Fraction}
+    for _ in range(2):
+        for fn in ("observer258.py", "posterior260.py", "thin258.py", "frame257.py", "double261.py",
+                   "offer262.py", "cut262.py", "joint266.py", "shape267.py", "pick267.py"):
+            p = root / fn
+            if not p.is_file():
+                continue
+            txt = p.read_text(encoding="ascii", errors="ignore")
+            for k, e in re.findall(r"(?m)^([A-Z][A-Z0-9_]*)\s*=\s*([^#\n]+)$", txt):
+                if k in ("C", "D", "UNIT", "SCALE", "GAIN", "E"):
+                    try:
+                        env[k] = eval(e.strip(), {"__builtins__": {}}, env)
+                    except Exception:
+                        pass
+
+    def asint(v):
+        if isinstance(v, dict) and "numerator" in v and "denominator" in v:
+            v = Fraction(int(v["numerator"]), int(v["denominator"]))
+        if isinstance(v, (int, bool)):
+            return int(v)
+        if isinstance(v, float) and v.is_integer():
+            return int(v)
+        if isinstance(v, str):
+            return int(v, 0)
+        if isinstance(v, Fraction) and v.denominator == 1:
+            return v.numerator
+        raise ValueError("non-integral or unsupported constant: %r" % (v,))
+
+    def cst(n, d):
+        return asint(jc[n] if n in jc else env.get(n, d))
+
+    return {"off": off, "rows": rows, "logs": logs,
+            "C": cst("C", 1), "D": cst("D", 2000),
+            "UNIT": cst("UNIT", 10 ** 15), "SCALE": cst("SCALE", 10 ** 12)}
+===END_SNIPPET===

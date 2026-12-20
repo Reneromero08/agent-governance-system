@@ -1,0 +1,49 @@
+## Read-only review report
+
+**Outcome:** `role_1_ready` is `false` because two child-process probes exited with code `1`; the harness itself did not crash.
+
+### Observed causal chain
+
+- `role_1_status: "NOT_READY"` follows from `_finalize()`, which marks readiness only when every assertion is true.
+- Failed assertions:
+  - `probe_a_process_ok`
+  - `probe_a_twelve_returned`
+  - `probe_b_process_ok`
+  - `probe_b_recorded_behavior_verified`
+- Reported probe exits: `probe_a_exit_code: 1`, `probe_b_exit_code: 1`.
+- All other assertions passed, including archive extraction, allowed-prefix extraction, retention file presence, and byte-exact restoration.
+
+### Relevant source locations
+
+- `PROBE_A_BOOTSTRAP`: imports `certify`, calls `certify.twelve()`, then prints the JSON marker. If `twelve` is missing/non-callable, it prints the marker and raises `SystemExit(2)`. Observed exit is `1`, so the failure occurred during import, call, or result serialization—not the missing-entry branch.
+- `PROBE_B_BOOTSTRAP`: executes `play.py check` through `runpy.run_path(..., run_name="__main__")`.
+- Frozen Reader 12 `play.py`: `launch(...)` uses `subprocess.run(..., check=True)` for each check phase. Any failing child raises, causing the outer probe to exit `1`.
+- `run_isolated_probe()`: launches both probes as `sys.executable -I -B -c ...`, with `cwd=reader_dir` and the environment from `_build_clean_env()`.
+- `_build_clean_env()`: strips `PYTHONPATH`/user-site-style settings and sets `PYTHONNOUSERSITE=1`, while retaining explicit `sys.executable`.
+
+### What is ruled out by the supplied evidence
+
+- Not a timeout: exits are explicit code `1`.
+- Not missing probe-B entry: `probe_b_entry_found: true`.
+- Not missing retention artifact: `probe_b_retention12_holo_present: true`.
+- Not a Probe-A marker parsing failure alone: an unreachable/missing `certify.twelve` would exit `2`; exit `1` indicates an earlier exception.
+- Not source modification: `source_byte_exact_restoration: true`.
+
+### Unresolved facts and gaps
+
+The decisive diagnostics are truncated from the supplied RESULTS JSON immediately inside Probe A. Without them, the exact exception is not established. Required missing evidence:
+
+1. `probes.probe_a.stderr`, `launch_error`, and `timed_out`
+2. `probes.probe_b.stderr`, `launch_error`, and `timed_out`
+3. The truncated remainder of `_finalize()` and any harness assertions referencing captured probe output
+4. Frozen `certify.py` (entrypoint signature and imports) and the other Reader 12 phase modules
+
+Two concrete possibilities remain consistent with the visible exit codes:
+
+- Probe A fails during `import certify` or `certify.twelve()` before marker emission.
+- Probe B’s `play.py` launches a check phase that exits nonzero, or fails before launching phases.
+- A shared dependency/environment cause is possible because both probes fail under the sanitized `-I` child environment, but this is not proven by the visible output.
+
+A harness-side diagnosability defect is visible: top-level `"errors": []` is empty even though both isolated probes failed. That does not itself cause `role_1_ready: false`, but it hides the failure in the summary.
+
+This is not `APPROVED_AS_IS`. Under the explicit read-only exploration instructions I cannot emit a replacement file or assert a fix; the supplied evidence is also insufficient to identify the exact invocation/parsing defect without the truncated stderr and frozen Reader 12 sources.

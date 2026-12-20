@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37a_witness_targeted_repair.py", line 896, in <module>
+    benchmark()
+    ~~~~~~~~~^^
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37a_witness_targeted_repair.py", line 700, in benchmark
+    key_list = [int(value) for value in key]
+                ~~~^^^^^^^
+ValueError: invalid literal for int() with base 10: 'singles'

@@ -1,0 +1,107 @@
+**Read-only result.** No files, tools or shell were used, so the repository locations below are taken from the supplied KBQA evidence and remain unverified. This is a candidate suite/codec design; integration choices remain with the coordinating agent.
+
+## Shared audit-suite contract
+
+Each detector returns `PASS`, `FAIL`, or `UNKNOWN`, plus `trap_id`, observed value, reference value, first differing step, witness and input-seed receipt. Missing instrumentation or an unsupported state model returns `UNKNOWN`, never `PASS`.
+
+Every detector uses an oracle independent of the path under audit:
+
+- an unoptimized reference formula or state transition;
+- an ordered sequence rather than a final digest;
+- an independently recomputed count rather than a cached solver score;
+- an exact symbolic reconstruction rather than absence of a named array.
+
+A negative control is accepted only when the detector returns `FAIL` on the mutant and `PASS` on the clean reference. The detector must not use the implementation’s own final tape hash or trace as its only oracle.
+
+## Trap 1 — dirty-first-step reuse (`KBQA-20261215163244`)
+
+- **Trap:** Two successive maps reuse word 3450; skipping forward translation and extracting from the post-undo word restores the word later, leaving tape and final trace identical to the control.
+- **Executable detector:** At every map boundary, record the word version actually consumed by extraction. Maintain a logical write/read version trace and require the extraction operand to equal `forward_translate(pre_state, map_id)`, not the pre-state or post-undo state. An independent reference transition computes the required operand.
+- **Why final artifacts are insufficient:** The detector must observe the first-step operand or extraction witness. If the optimized path exposes neither, a black-box final-tape comparison cannot distinguish the fault and must return `UNKNOWN`.
+- **Negative control:** The supplied `shadow_control` mutant, reproduced for route seed 11,389 and the five reported tape seeds. The fixture should deliberately assert that mutant and control have identical final tapes while the detector rejects only the mutant.
+- **Unresolved:** The extraction hook or trace format available in the native engine is not supplied. A reference-only shadow comparison cannot catch an unexposed internal step.
+
+Supplied locations: `.../v16/shadow_control.py`, `shadow_control.json`, `README.md`, `REVERSIBLE.md`.
+
+## Trap 2 — final-step address swap (`KBQA-20261215171441`)
+
+- **Trap:** Swapping two valid positions only on the last stage preserved the ordered numerical digest and complete restoration; only an independent ordered address digest rejected it.
+- **Executable detector:** Compare the exact ordered sequence of physical addresses actually consumed with the independently planned sequence. Prefer sequence equality when the full trace is available; a domain-separated ordered address digest is the compact fallback and carries the usual hash assumption.
+- **Availability guard:** Before the arithmetic stage borrows a position, independently record that the position is free and matches the intended allocation plan. Checking that both swapped positions are merely valid misses the fault.
+- **Negative control:** The supplied occupied-search mutant that swaps the last-stage positions while preserving numerical digest, restoration and validity.
+- **Limit carried forward:** Neither the address digest nor numerical digest attests execution by an untrusted producer; trusted code and immutable masks are assumed.
+
+Supplied locations: `.../v16/occupied_search.py`, `occupied_search.json`, `OCCUPIED.md`, `check_occupied.py`.
+
+## Trap 3 — paired forward/reverse omission (`KBQA-20261215183033`, `KBQA-20261215214713`)
+
+- **Trap:** Omitting the same nonzero K2 contribution on forward and inverse paths closes every tape byte but corrupts arithmetic on two distinct initial states. In the cavity case, dropping endpoint zero from both scatter and inverse changed the intermediate violation count from 3 to 2 while both runs ended at 2 with identical tapes.
+- **Executable detector for the K2 case:** Require an independent forward formula and inverse formula, not only composition `G(F(x)) == x`. For each nonzero contribution and at least two distinct sensitive initial states, compare the implementation’s intermediate result with the independent formula. A paired omission leaves composition intact, so the formula comparison is the rejecting oracle.
+- **Executable detector for the cavity case:** Recompute signed message contributions from the current endpoint set at every routed boundary, then compare the intermediate residual/violation count with an independently calculated count before allowing the routed stage to commit. Also compute the incidence sum from messages afresh rather than trusting a carried incremental sum.
+- **Controls:** Paired nonzero K2 omission, forward-only omission, inverse-only omission, and the seed `1967784736` endpoint-zero omission. The paired mutant must pass round-trip checks and fail the independent formula check. Forward-only and inverse-only omissions provide additional sensitivity checks.
+- **Limit:** An incidence sum catches a missing contribution but can still pass a consistently wrong message equation. It is a second check, not a replacement for the reference formula.
+
+Supplied locations: `.../v16/check_power.py`, `check_power.json`, `scale_frontier.py`; `check_cavity_steps.py`, `check_cavity_steps.json`, `check_cavity.py`, `check_cavity.json`, `CAVITY.md`, `cavity_engine.h`.
+
+## Trap 4 — joint hidden shadow in surviving variables (`KBQA-20261215214825`)
+
+- **Trap:** Removing the 2,400-byte preimage array does not eliminate recovery of initial `T`. Before the sweep, `field = H − T − S` and `sum = S − H (mod 2^32)`, so `−(field + sum)` recovers every initial `T`. Neither variable need reveal `T` alone; the joint pair does.
+- **Executable detector:** Model the affine state evolution over `Z/2^32`. If survivors are `y = A x + b` and a target initial word is `T = c x + t`, search for a row vector `a` such that
+  - `a A ≡ c (mod 2^32)`, and
+  - `a b ≡ t (mod 2^32)` for the affine constant check,
+  
+  giving the reconstruction `T ≡ a·y + t − a·b (mod 2^32)`. Solve the congruence as a module equation over `Z/2^32` using Smith normal form or an equivalent exact integer method; ordinary Gaussian elimination over a field is insufficient because even coefficients are noninvertible.
+- **Verdicts:** A relation is a `FAIL` for a zero-shadow claim, with the recovery formula as witness. No relation proves only “no affine reconstruction by these survivors”; it is not a general information-theoretic lower bound.
+- **Negative controls:** The leaky survivor set `{field, sum}` after deleting the preimage array must fail. A singleton scan that accepts the pair because each variable alone is insufficient must itself fail. A clean survivor set with target coefficient outside the survivor row-span should pass under the affine model.
+- **Scope warning:** The supplied isolated-decoder argument—choosing `T = −s` for observation `T + s`—identifies decoder ambiguity under restricted inputs, not proof that surviving engine state contains no shadow. The detector must not accept that argument as evidence of zero-shadow storage.
+- **Gap:** For nonlinear updates, pure-stdlib affine elimination can provide counterexample witnesses but not generally decide every possible reconstruction. Those cases require `UNKNOWN` or additional verified structure.
+
+Supplied locations: `.../v16/cavity_engine.h`, `CAVITY.md`, `check_cavity_steps.json`, `check_cavity_steps.py`.
+
+## Trap 5 — stale Lanczos/solver violation count (`KBQA-20261215205835`)
+
+- **Trap:** On certain OP22, OP24 and adaptive low-steering OP29 witnesses, the raw threshold skips every refinement and leaves the initial count, reporting 2,768 violations where exactly 346 signed triples are violated.
+- **Executable guard:** At every solver return, routed-call return, bus/seal boundary and residual acceptance, independently evaluate every signed triple against the actual final assignment and compute `count_ref = Σ violated(triple, assignment)`. Compare with the reported count and require the reported result to be derived after the last assignment mutation. A generation counter or full recount invalidates stale cached scores.
+- **Acceptance rule:** If `count_ref > 0`, a claim of residual/SAT acceptance is `FAIL`; positive count is `UNKNOWN`, not a solution. Zero count may be accepted only after the independent clause check. A path marked `refinement_skipped` must still recount; it may not return the initial count as a residual.
+- **Assignment-independent oracle:** Include fixtures containing all eight sign patterns for triples and verify the counting implementation against the direct truth-table result for every pattern. This detects a counting path that systematically omits or mis-scores a pattern even when a particular witness happens not to expose it.
+- **Negative controls:** The `check_basis.json` cutoff control reporting 2,768 against a true count of 346; the cavity stage control where 3 becomes 2; and clean recount paths. The reported fact that threshold 345 failed while 410 passed is a finite regression observation, not a justification for relying on threshold selection—the guard must recount structurally.
+- **Gap:** Final SAT assignments have a separate checker from the diagnostic verifier. The suite should retain independently implemented counting and clause-checking paths to avoid a common-mode bug, while recognizing that neither attests a malicious producer.
+
+Supplied locations: `.../v16/check_basis.json`, `basis_frontier.py`, `run_basis.py`, `BASIS.md`, `check_cavity_steps.py`.
+
+## Compact GF(2^16) Reed–Solomon rollback codec
+
+The supplied release establishes the baseline: full snapshot restored 78/78 changed tapes, the two-word method 36, and the hybrid 48. The codec below removes the fixed two-erasure assumption without requiring a full original tape copy.
+
+**Field layer.** Use `GF(2^16)` with XOR addition and a degree-16 primitive polynomial reduction. The initialization self-test must verify that the chosen nonzero generator has multiplicative order 65,535 before accepting the field configuration. Python `array('H')` can hold logarithm/antilogarithm tables compactly; multiplication and inversion then use only stdlib containers and integer operations.
+
+**Code construction.** Use an evaluation Reed–Solomon code with `n = k + r` symbols, `n ≤ 65,535`. Data occupies the first `k` symbols; `r` parity symbols are stored separately as the rollback redundancy. Evaluation points are distinct nonzero field elements. Encode the `k` data symbols by lagrangian interpolation of the unique polynomial of degree `< k`, then store its values at the `r` parity points. Any `k` surviving symbols determine the polynomial, so any up to `r` erased symbols can be reconstructed exactly. This is maximum-distance-separable for erasures and permits any useful `r`, not only a two-word scheme.
+
+**Word accounting.** Each 32-bit tape word is two 16-bit symbols. If both halves of each modified 32-bit word are marked erased, `r` parity symbols support `floor(r/2)` simultaneously modified 32-bit words per block. Halfword-granular dirty tracking allows up to `r` modified halfwords. For example, a block of 64 data words with 8 parity symbols—four parity words—supports four fully modified 32-bit words at roughly 6.25% data-parity overhead, with configuration and dirty-set metadata counted separately. Actual overhead depends on the chosen block size and worst-case dirty words per block.
+
+**Rollback protocol.**
+
+1. Before a checkpoint block can be modified, compute and reserve its `r` parity symbols outside the block’s writable data region. Record codec parameters and checkpoint identity.
+2. Track every modified position in the dirty set. If parity is updated in place for a moving checkpoint, update it by the linear contribution of each write; for rollback to a fixed checkpoint, leave parity unchanged and mark dirty positions.
+3. On rollback, validate checkpoint identity and parameters, obtain the dirty locations, and if their count exceeds `r`, fail closed. Recover the polynomial from any `k` surviving coordinates, reconstruct erased coordinates, verify every untouched surviving coordinate matches the reconstructed codeword, then restore the dirty positions and clear their marks.
+4. Missing dirty location metadata, a tag mismatch, an inconsistent surviving coordinate, or more than `r` erasures returns failure/`UNKNOWN`; it must not silently restore a guessed tape.
+
+**Scope limits.** This is an erasure code for known overwritten positions. Unknown corruption at surviving coordinates requires additional error-correction redundancy, and the case of exactly `k` surviving symbols with one corrupted survivor is not detectable without an extra check. “Compact” counts parity symbols plus persistent dirty-set and configuration metadata, not parity alone.
+
+**Codec controls.**
+
+- Field arithmetic self-test: order, inverse, associativity, distributivity and deterministic multiplication vectors.
+- Exhaustive small `(k, r)` encode/recover tests with every erasure set up to size `r`, including data and parity positions.
+- Multi-word regressions specifically covering 3, 4 and more changed 32-bit words, which the V16 two-word baseline cannot guarantee.
+- Negative controls: `r + 1` erasures must fail explicitly; an unmarked overwritten halfword must not be silently restored; corrupted surviving coordinates must trigger the consistency check or `UNKNOWN`.
+- V16 integration oracle: use the full snapshot restoration as the exact expected result for the 78 changed tapes, recording the dirty-word distribution to choose `k` and `r`. The two-word and hybrid counts are baselines, not correctness oracles.
+
+Supplied baseline locations: `.../v16/v16_release.json`, `RELEASE.md`, `v16.py`, `README.md`.
+
+## Main gaps requiring coordinator verification
+
+1. No repository file, test schema, function signature, hash or seed was independently inspected; all locations and numbers above come from the supplied KBQA text.
+2. The five-trap mapping is clear, but `KBQA-20261215233056` is a mixed release report rather than a fifth trap; it supplies the rollback baseline and 78/36/48 counts.
+3. The exact implementation of V16’s “two-word method” and tape word layout is not supplied. The codec accounting above assumes the `mod 2^32` arithmetic words and 32-bit tape-word interpretation suggested by the evidence; byte- or 16-bit-word layouts would change parity accounting.
+4. Dirty-set persistence, checkpoint granularity and whether parity must survive the same overwrite domain as data are unresolved interface decisions.
+5. Trap 1 requires an extraction-operand hook or trace witness; trap 4 is exact only for an affine state model; trap 3’s incidence sum does not certify a consistently wrong message equation; and trap 5 requires an independently implemented clause/count oracle to avoid common-mode verification.

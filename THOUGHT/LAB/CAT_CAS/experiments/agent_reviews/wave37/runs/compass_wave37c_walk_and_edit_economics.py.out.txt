@@ -1,0 +1,74 @@
+{
+  "edit_vs_search": {
+    "capacity_lower_bound": "2*m <= 3*d + 2",
+    "grid_cases_regret_free": "468/468",
+    "representative_m": 7,
+    "representative_rule": "P_edit < 4 * P_search",
+    "strict_rule": "edit iff P_edit < d_min(m) * P_search; equality -> search"
+  },
+  "landscapes": 120,
+  "pairwise_win_loss_ties": [
+    {
+      "a_wins": 0,
+      "b_wins": 60,
+      "pair": "greedy_descent vs tabu_last_1",
+      "ties": 60
+    },
+    {
+      "a_wins": 0,
+      "b_wins": 90,
+      "pair": "greedy_descent vs exclude_all_visited",
+      "ties": 30
+    },
+    {
+      "a_wins": 0,
+      "b_wins": 120,
+      "pair": "greedy_descent vs accept_uphill_incumbent",
+      "ties": 0
+    },
+    {
+      "a_wins": 0,
+      "b_wins": 30,
+      "pair": "tabu_last_1 vs exclude_all_visited",
+      "ties": 90
+    },
+    {
+      "a_wins": 0,
+      "b_wins": 60,
+      "pair": "tabu_last_1 vs accept_uphill_incumbent",
+      "ties": 60
+    },
+    {
+      "a_wins": 0,
+      "b_wins": 30,
+      "pair": "exclude_all_visited vs accept_uphill_incumbent",
+      "ties": 90
+    }
+  ],
+  "result_file": "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37c_walk_and_edit_economics_results.json",
+  "result_sha256": "1851499d1cee59f95a101ee08964c4322113c1e4507fcc7ac59dec416917e566",
+  "status": "PASS",
+  "tape_restored": true,
+  "walk_showdown": {
+    "accept_uphill_incumbent": {
+      "cost_per_solve": 11.358333,
+      "solved": 120,
+      "total_excursions": 1363
+    },
+    "exclude_all_visited": {
+      "cost_per_solve": 11.022222,
+      "solved": 90,
+      "total_excursions": 992
+    },
+    "greedy_descent": {
+      "cost_per_solve": null,
+      "solved": 0,
+      "total_excursions": 5084
+    },
+    "tabu_last_1": {
+      "cost_per_solve": 39.583333,
+      "solved": 60,
+      "total_excursions": 2375
+    }
+  }
+}

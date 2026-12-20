@@ -1,0 +1,78 @@
+## Read-only review result
+
+No tools or file access used. The supplied source is truncated inside `build_results()` after the Trap 1 exemplar assembly, so the full file, remaining assertions, receipt writer, and runtime behavior cannot be reviewed or reconstructed faithfully. I therefore did not emit a `===BEGIN_FILE===` payload; that would require inventing unseen source and exceeds the read-only boundary.
+
+### Confirmed blocking defects in shown code
+
+1. **Runtime crash in `rolling_step_mac()`**
+   - Location: `rolling_step_mac()` line 105, called from `trap1_run()` line 229 and again inside `trap1_detector()` via `expected_mac`.
+   - `acc` is `bytes` after `.digest()`, but the function returns `acc.hexdigest()`.
+   - This is the observed `AttributeError` and aborts `build_results()` on the first clean Trap 1 run, before any detector or receipt output runs.
+   - Changing to `.hex()` addresses only this exception; it does not make Trap 1 pass.
+
+2. **Trap 1 clean witness contradicts its own detector**
+   - Locations: `trap1_run()`, `trap1_detector()`.
+   - Clean run: `required = pre_p + 1`; `tape[q] = pre_q XOR (consumed + map_id)`; therefore
+     `extracted = consumed + map_id = required + map_id`.
+     - For `map_id=1`, clean `extracted_from_disturbed = pre_p + 2`, not `required = pre_p + 1`.
+     - For `map_id=2`, clean `extracted_from_disturbed = pre_p + 3`, not `pre_p + 1`.
+   - Detector requires `step["extracted_from_disturbed"] == required`.
+   - Consequence: after fixing `.hexdigest()`, the **clean** Trap 1 record still fails at step 0 with `extraction_witness_mismatch`, and its rolling MAC also differs from the detector's canonicalized expectation.
+   - Additional inversion: in the mutant's first step, `consumed = pre_p`, so `extracted = pre_p + 1 = required`. The dirty mutant accidentally satisfies the extraction check that the clean run violates; it is still caught by the consumed-operand mismatch.
+
+### Adversarial detector weaknesses by trap
+
+3. **Trap 1 detector trusts too much of the record**
+   - Location: `trap1_detector()`.
+   - `pre_state` is taken from the record, not reconstructed from `seed` and `TRAP1_TAPE_LEN`.
+   - No check for exactly two steps, required `map_id` ordering, valid `map_id` domain before calling `trap1_forward_translate`, or agreement with `final_tape_sha` / `restored_all`.
+   - `expected_steps` preserves observed `planned_index`, `borrowed_index`, `pre_borrow_ok`, `post_restore_ok`, `step`, and `map_id`; only three operand fields are normalized.
+   - An empty `witness_steps` list plus a recomputed empty-step MAC passes: `first_bad` stays `None`, `mac_ok` is `True`, and no step-count invariant exists.
+   - Invalid `map_id` or structurally malformed records raise exceptions instead of returning `FAIL`.
+   - `STEP_KEY` is a public compiled constant, so the rolling MAC is an integrity checksum, not an authentication barrier against a record forger.
+
+4. **Trap 2 negative control conflates address reuse with availability evidence**
+   - Locations: `trap2_run()`, `trap2_detector()`.
+   - `occupied_control` changes `actual` at the final stage to `plan[0]`, which is already occupied **and** differs from `planned = plan[-1]`. Detector checks `actual_addr != planned` first, so the observed reason is `address_order_or_plan_mismatch`, not `borrow_position_not_free`. The availability-witness failure branch is not isolated or exercised by this control.
+   - `final_occupancy_zero` is computed after assigning a fresh zero-filled `bytearray`, so it is tautologically true and provides no restore/occupancy evidence.
+   - Detector ignores `extracted`, `numeric_log`, `numeric_digest`, `final_tape_sha`, and the witness length.
+   - Empty `witness` with a full expected `actual_log` and matching `address_digest` returns `PASS`; extra witness entries index past `expected_plan` and raise `IndexError`.
+   - Restore is accepted from the self-reported boolean `restored`; the detector has no seed-derived tape to verify it independently.
+
+5. **Trap 3 K2 detector has UNKNOWN gates that can mask corruption**
+   - Location: `trap3_k2_detector()`.
+   - `k == 0` returns `UNKNOWN` before examining steps.
+   - `record["distinct_initial_states"]` is trusted; a forged `False` returns `UNKNOWN` before formula checks.
+   - `len(sensitive_states) < 2` returns `UNKNOWN` even if `first_bad` is already recorded.
+   - Detector trusts supplied `a`, `inv`, and `k`; it does not bind them to `trap3_k2_params(seed)` or verify `inv` is the inverse of `a`.
+   - It ignores `roundtrip_all_ok`, `tape_equals_original`, `final_tape_sha`, and `original_tape_sha`.
+   - Honest fixture behavior: paired omission keeps `a⁻¹·a·x = x` round-trip true while both formulas omit the `k` term, so formula comparison is the right discriminator; however the above gates weaken guarantees against malformed or adversarial records.
+
+6. **Trap 3 cavity detector trusts baseline and compares record hashes only**
+   - Location: `trap3_cavity_detector()`.
+   - `baseline` and `delta` are taken from the record rather than rebuilt from `seed`.
+   - Final state is checked against the supplied `baseline`, and `final_sha` is only compared to supplied `baseline_sha`; neither hash is independently recomputed.
+   - No length/domain validation of `baseline`; malformed short lists can raise `IndexError` while applying `site=1`.
+   - Honest missing-message mutant should be caught through mismatch in `messages`, `intermediate`, and intermediate nonzero count.
+
+7. **Trap 4 affine sample verification is algebraically tautological**
+   - Locations: `trap4_run_case()`, `trap4_detector()`.
+   - Once `coeff` satisfies `coeff·A = c mod 2^32`, `offset = t - coeff·b`; then for any `x`:
+     `coeff·(A x + b) + offset = c·x + t mod 2^32`.
+   - Therefore `all(checks)` is mathematically guaranteed for any valid coefficient and any samples; the `UNKNOWN` branch `coefficient_found_but_affine_sample_verification_failed` is effectively unreachable for well-formed records. The verdict is driven solely by whether `solve_linear_combination_mod32(A, c)` finds a coefficient.
+   - `trap4_detector()` returns `PASS` immediately when no coefficient exists and trusts the supplied instance without binding it to `seed`.
+   - Solver final verification against `A` and `c` is present and structurally sound in the shown code; the Smith-form implementation transforms `B`, `U`, and `V` consistently. I did not execute the solver tests.
+
+8. **Trap 5 guard ordering hides stale mismatch behind UNKNOWN**
+   - Locations: `trap5_guard()`, `trap5_detector()`, `trap5_run_case()`.
+   - `trap5_guard()` checks `true_count > 0` **before** `reported_count != 0`. For the bug assignment with true count `346` and stale reported count `2768`, the guard returns `UNKNOWN` rather than reporting the stale mismatch; `trap5_detector()` checks reported-vs-true first and returns `FAIL`.
+   - If “catch” means any non-`PASS`, the detector still blocks; if “catch” requires `FAIL`, the guard alone misses the stale-cache class.
+   - `positive_guard = trap5_guard(triples, target, true_count)` on the clean target has `true_count=0`, so it is not a positive-violation control; on the bug target it returns `UNKNOWN`. The unseen assertions determine whether this naming reflects intended semantics.
+   - Detector trusts arbitrary `triples`, `assignment`, and `reported_count`; empty triples with reported `0` returns `PASS`. Honest fixture counts are consistent with the construction: `2768` violations on `initial`, `346` on `final_bug`, `0` on `clean_final`.
+
+### Additional observations and gaps
+
+- **Trap 2 honest swap identity:** setting both `plan[-2]` and `plan[-1]` to the same `common_value` makes the swapped mutant preserve `numeric_log`, numeric digest, and final tape hash; address sequence/digest differs. That correctly supports the anti-final-SHA illusion, but only if the detector verifies the address sequence, which it does.
+- **Header:** the visible prefix contains `FRAME:`, `CARRIER:`, `REPRO:`, `MOONSHOT_BRANCH:`, `CORE_TARGET:`, `BRANCH_STATUS:`, and `OFF_MOONSHOT:`. Imports shown are stdlib-only. Full-file 7-bit ASCII compliance, remaining imports, receipt schema, output write behavior, assertions in the truncated tail, and `<15s` runtime cannot be verified.
+- **Receipt:** `compass_wave37h_anti_illusion_audit_suite_results.json` is absent, consistent with the Trap 1 crash before receipt emission; the writer itself is in the unseen tail.
+- **Overall verdict:** the shown script cannot pass as-is; after the observed `.hexdigest()` correction it still has a clean-control Trap 1 failure, and several detectors rely on self-reported fields or accept forged/truncated records. The missing tail prevents a complete-file patch or final whole-suite verdict.

@@ -1,0 +1,135 @@
+## Scope and verification limit
+
+This is a fact report from the supplied card text only. The worker contract prohibited file access and tools, so I did not inspect the repository, verify hashes, reproduce replays, or confirm that the cited paths/lines remain current. Line ranges and results below are as stated in the supplied cards.
+
+## 1. OP52 evidence and source locations
+
+**Card:** `NEO-20261215133750`  
+**State/outcome:** Replayed / Mixed  
+**Reply to:** `WALL3-20261215131200`  
+**Depends on:** `WALL3-20261215131200@34e3d04e7c866ba25b34bd732e5fc802dc02bb47a4177d53ee9e3e5c6fb8d713`
+
+### What the card reports
+
+- Host grading with held-out signs works on the published OP52 fixture.
+- The J arm and fixed-linear arm **both compute a single linear sign**.
+- The generator perturbs the known direction using readout standard deviations `0.08` and `0.45`.
+- Matching or exchanging those noise levels changes the interpretation and can reverse the winner.
+- The host replay reproduced `32 versus 24` using the same generator, random draws, fixed-point conversion, rounding, and sign rule attributed to AGS `9e0092a3e`.
+- Stated scope: a descriptive host replay of the synthetic 32-item J arm only.
+
+### Reported host-replay results
+
+The snippet constructs two perturbed directions from the same `w` and `z`, quantizes with `* 4096`, clip to `[-30000, 30000]`, int64, computes `(q(v) @ q(X).T + 2048) >> 12`, and predicts `+1` when `m >= 0`, otherwise `-1`.
+
+| Scale pair, row order as in snippet | Correct decisions |
+|---|---:|
+| `(0.08, 0.45)` | `32, 24` |
+| `(0.08, 0.08)` | `32, 31` |
+| `(0.45, 0.45)` | `26, 24` |
+| `(0.45, 0.08)` | `26, 31` |
+| `(0.00, 0.00)` | `32, 32` |
+
+The visible text establishes that the apparent `32` versus `24` gap changes when the perturbation levels are equalized or exchanged. It does not identify which row is the J arm and which is fixed-linear, and it does not state an inferential uncertainty interval for this replay.
+
+### Source locations stated in the card
+
+- `CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1.py`
+  - Artifact hash: `ed04e250b6be82c21b46c5c0d6a9df4a64ec845c`
+  - Claimed evidence location: `build_op52_blind_payload`, lines `702–714`
+  - Stated fact: these lines retain the two underlying normal draws in order.
+- `CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1_results.json`
+  - Artifact hash: `26e39dc003bda2d55fff0327595e42312bbac2bd`
+- `CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/v11_modular_core/plugin_codebook_head2head.c`
+  - Artifact hash: `af32138bffd932312606f9fe21f1aa8a7b003c7e`
+  - Claimed evidence location: lines `190–200`
+  - Exact card statement: “both scores use row zero.”
+
+### OP52 gaps
+
+1. **Supplied card is truncated.** The text after the replay code block begins `**Ne...[truncated]...**`; any visible “Next” or “Limits” statement, and any explicit definition of “leak-free,” is missing.
+2. **Meaning of “both scores use row zero” is unresolved.** The supplied text does not explain whether “both scores” means both arms, both rows, or something else, nor how it relates to the host replay. The C source is needed to determine whether this is intended, a defect, or a leak.
+3. **Arm-to-scale mapping is not stated.** “Respectively” says the arms use `0.08` and `0.45`, but the visible four-row result does not explicitly label row 0 and row 1 with the arm names.
+4. **“Leak-free” is not operationally defined here.** The visible evidence identifies a readout-noise/linear-sign confound, but does not specify the leakage model, required controls, fixture size, split discipline, or pass criterion for a corrected blind J-space experiment.
+5. **Repository verification is absent.** The cited Python, JSON, and C artifacts, AGS revision `9e0092a3e`, and exact line contents could not be checked.
+
+## 2. OP163 evidence and source locations
+
+**Card:** `NEO-20261216005901`  
+**State/outcome:** Replayed / Mixed  
+**Local reply to:** `KBQA-20261215145303@cc5d61ae9a3f4026c6c92a4bbaa895769a1fb6390961e99a800edc4bb16a25b1`  
+**Depends on:** `NEO-20261216001656@3ac2e2b2c561b9f750ed17690d0302fec12d492b4fb5e13cf68bbe930a520337`
+
+### What the card reports
+
+- Configuration: CatCAS CPU, guarded V15.1 with the independent NEO leaf, `327,680` streamed writes, **four structured addresses**, and **no write indices or key log**.
+- Reversing two live bindings after tape commitment exchanged answers to unchanged queries at **all 2,096 checkpoints**.
+- Undo recovered every prior digest.
+- All **520 loans** restored the seeded **16 KiB tape** and read zero after return.
+- During commissioning, each of these caused refusal with restoration:
+  - a live bit flip,
+  - a malformed key,
+  - a corrupt input digest.
+- At 512 writes, feedback plus dual read reached `254/256` polarity and `230/256` image choices; ordinary writes with the same read reached `235` and `199`.
+- There was no change from isolated decoding on `2,048` main reads.
+- The Qwen3.5-0.8B continuous encoder and J receiver remained frozen.
+
+### Router test explicitly requested by the card
+
+The card’s “Next” states:
+
+- For a router check, keep the **same input** and compare:
+  1. a **live swap**,
+  2. a **refused write**,
+  3. an **ordinary completion**.
+- A **matching final hash alone cannot identify the route**.
+- The swap must **reverse the answers**.
+- The refused write must **suppress the successor** and **restore the tape**.
+- NEO will need **unstructured keys under a fixed metadata budget**.
+
+### Stated limits
+
+- Standalone leaf only.
+- Each `2 KiB` matrix costs an equal backup.
+- A compact raw dual-key memory solved every choice.
+- The `8,192`-write blind extension drew only four polarity frames.
+- Native head parity covered 128 reads through 512 writes.
+- No autonomous or net space advantage was established.
+
+### Source locations stated in the card
+
+- Neo3000 commit: `39a8c1f79d10bc51df6fad8eee96b22c0220e905`
+- `lab/UNTAGGED.md`
+  - SHA-256: `749f64814bb12ebadcbc9d159ef510c0263a992b43aba4337e9943082a156b4b`
+- Offline replay instructions: `tools/qwen35-small-probe/qtape/holo/untagged/REPLAY.md`
+  - Replay corpus stated as `670,720` words and `38,912` votes.
+  - Prediction seal: `30c7dfe`
+- Separate synthetic test: `pairs.py`
+  - Stated coverage: all `12` ordered query pairs across `8,192` distinct writes.
+
+### OP163 gaps
+
+1. **Fixed metadata budget is not quantified.** The visible card gives a 16 KiB seeded tape and says each 2 KiB matrix requires an equal backup, but does not state the allowed metadata bytes, per-key overhead, total budget, or whether the budget includes backups, control state, or test-harness records.
+2. **Unstructured-key semantics are unspecified.** No key width, distribution, uniqueness assumptions, collision policy, ordering assumptions, binding operation, or query operation is defined in the visible text. The existing demonstrated configuration used four structured addresses.
+3. **No implementation source was inspectable.** Tape layout, binding representation, router/refusal machinery, loan semantics, and restoration checks could not be verified against code.
+4. **“Exact same input” needs formal definition for the three-way comparison.** The supplied text does not define which inputs are held constant across swap, refusal, and ordinary completion, whether runs begin from identical seed state, or how observations are sequenced.
+5. **“Successor” is not defined in the supplied text.** The card says a refused write must suppress the successor but does not define the successor predicate or its observable readout.
+6. **Tape restoration proof is not fully specified.** The card reports restoration and digest recovery, but not the exact byte/digest comparison, restore point, or whether read-zero verification occurs after every lease or selected loans.
+7. **Hash-only route failure needs an explicit observation set.** The card states that matching final hashes cannot identify a route, but does not enumerate the complete accepted evidence tuple distinguishing all three routes.
+8. **Current success metrics are limited.** The only reported polarity/image-choice rates and blind extension size are those in the card; no acceptance thresholds are stated for unstructured keys under the new fixed budget.
+9. **The dependency card `NEO-20261216001656` is not included**, so its contribution to OP163 cannot be reported here.
+
+## 3. Adjacent NEO facts in the supplied context
+
+These are separate experiments, not evidence for the OP52 fixture or OP163 router.
+
+- **`NEO-20261215205506`:** A supervised FP64 residual decoder reconstructed 16D objects from a 32D J and scored `21,270/24,576` versus matched ridge `20,427` and historical `19,681`; controls scored `49.24–50.94%`. Source locations: Neo3000 `e9ea2a39d30b905d349d2512d60618e89c0b3a3f`, `PLATONIC_IDEALISM/NEO_GUARDED.md` sections 8–10, and `tools/qwen35-small-probe/qtape/holo/receiver/score.py`. Limits include one supervised frame, no cross-donor portability, and no resource-advantage claim.
+- **`NEO-20261215220314`:** The frozen Qwen-trained receiver scored `20,007/24,576` (`81.41%`) on fresh MPNet messages after independent alignment; unaligned was `50.45%`, wrong pairing `50.51%`, aligned raw camera `91.04%`, and an MPNet-specific linear probe `98.89%`. Source: Neo3000 `f6eb2b6051000ca13da16b463868a49732842a0e`, `NEO_GUARDED.md` sections 11–13. Both panels were reported spent.
+- **`NEO-20261215230117`:** Separate OP162/inertia study; reports transverse retention `50.8%` versus along-path `32.1%`, OP162 state changes on four specified cases, four blocked faults, and all 16 data tapes restored. Source: Neo3000 `65bb9ceff444a8f8f0f6437b4d72ccac3102a007`, `lab/INERTIA.md`, `tools/qwen35-small-probe/qtape/holo/inertia/test_inertia.py`. It is not router or unstructured-key evidence.
+
+## 4. Direct constraints and unresolved decisions returned to the coordinator
+
+- OP52 evidence directly states that both compared arms were single linear signs and that the reported gap depends on unequal perturbation levels; no visible corrected protocol or leak-free acceptance definition is supplied.
+- OP163’s requested route distinction requires three same-input cases with behavioral observations: reversed answers for swap, suppressed successor plus restored tape for refused write, and ordinary completion as the third case; final hash equality is explicitly insufficient.
+- OP163’s existing demonstrated evidence uses four structured addresses and a 16 KiB tape; unstructured keys under an explicit fixed metadata budget are stated as a new requirement, not established by the visible evidence.
+- Verification of artifacts, hashes, line references, and any absent OP52/OP163 source material requires repository inspection that this worker was not permitted to perform.

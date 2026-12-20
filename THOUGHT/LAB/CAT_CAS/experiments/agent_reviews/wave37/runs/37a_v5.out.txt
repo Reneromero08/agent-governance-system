@@ -1,0 +1,4 @@
+compass_wave37a panels=96 failing=79 blind_won=72 informed_won=70 witness_won=69 active_won=69
+witness_attempts=388 active_attempts=387 witness_projections=1315 active_projections=2250 lookahead=1248
+claimed_winners=280 verified=280 physical_events=24138684 tape_restored=True negative_controls=True,True
+receipt=$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37a_witness_targeted_repair_results.json payload_sha256=d692695ab7c27ec8ce59f80712ea237235cea766d6ce1d2e786d9f893636a783

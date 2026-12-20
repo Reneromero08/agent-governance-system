@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37h_anti_illusion_audit_suite.py", line 1686, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37h_anti_illusion_audit_suite.py", line 1658, in main
+    results = build_results()
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37h_anti_illusion_audit_suite.py", line 1144, in build_results
+    clean = trap1_run(seed, False)
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37h_anti_illusion_audit_suite.py", line 229, in trap1_run
+    "step_mac": rolling_step_mac(witness_steps),
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37h_anti_illusion_audit_suite.py", line 105, in rolling_step_mac
+    return acc.hexdigest()
+           ^^^^^^^^^^^^^
+AttributeError: 'bytes' object has no attribute 'hexdigest'

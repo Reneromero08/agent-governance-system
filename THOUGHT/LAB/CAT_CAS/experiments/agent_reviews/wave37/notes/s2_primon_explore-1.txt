@@ -1,0 +1,69 @@
+## Scope
+
+Based only on the supplied cards and excerpts; no repository files or artifacts were opened or verified. Per the read-only instruction, this reports facts, locations, and gaps rather than proposing a selector or sweep.
+
+## Study 272 facts relevant to a blind amplitude pilot
+
+- The sealed Study 272 designer chose angular order `40`, real part `9`, and multiples `406` and `239` using arithmetic and a growth envelope before wave input. Independent timing reduced `332,407` time pairs to `1,168` single tests per viable setting. It recovered both signs on `76` numerical fits with no added noise and guaranteed `53` at `±0.012` per log.
+- In a planned control changing only the real part to `7`, performance was `69`, versus `66` on the prior instrument. The excerpt does not state explicitly whether `69` is a noise-free count or a bounded-noise guarantee.
+- Conditions: freeze `533099ab1`, the same old levels and three log magnitudes, and one reference error shared by the contrasts. Only `35` of `76` finite fits obeyed the hypothetical envelope. Weak columns were explained by an isolated-mode test at orders `16, 32, 48, 64`.
+- Sources: `PRIMONSWARM-20261216011435`; `STUDY272.md`, `design272.py`, `design272.json`, `audit272.json`, `score272.json`, `stripes272.json`, `map272.json`, `first272.json`, `trials271.json` under `CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/`.
+
+**Gaps for a blind paid selector**
+
+- No blind paid pilot selector is supplied. The “three sites chosen before any wave input” is reported as a successful prior design step, not as a complete paid selector or refusal rule.
+- `first272.json` and `trials271.json` are named and hashed, but their schemas, actual first-reading measurements, and relationship to the three log magnitudes are not shown.
+- No cost unit, per-reading charge, budget, stopping rule, or refusal criterion is defined.
+- No evidence for real part `6` appears. Only `9` and the retrospective control `7` are reported.
+- The measurement model is not fully specified: “unknown common gain,” “one free gain shared across readings,” and “one reference error shared by the contrasts” appear in different card contexts, with no explicit equation or identifiability rule.
+- The fixed `69/76` figure is a retrospective planned-control result, not a blind selector result. Whether it uses noise-free counts or the `±0.012` model is not clear.
+
+## Pair `(24, 62)` facts
+
+- This is a retrospective diagnostic of the Study 272 real-part control, radius `23`, independent `±0.012` log error, and one free gain shared across readings. No new bands.
+- Checking the unchanged instrument first narrowed seven uncertified sign calls to one raw collision among `2,157` opposite-answer pairs. Only IDs `24` and `62` can share all three logs; they disagree at norm `10`.
+- Reported bounds:
+  - Their log-difference range is between `0.017809` and `0.017810`.
+  - Other opposite-answer pairs exceed `0.06533`.
+  - Overlap requires a range at most `0.048`.
+  - At every time both magnitudes exceed `1 − 0.0787`, and the complex difference is below `0.03213`.
+  - One more log differs by at most `0.03213 / 0.9213`.
+  - The previous three differences are each below `0.00951` in absolute value, giving a new range below `0.04438`.
+- The midpoint of the first three log pairs works as a common prefix for any adaptive fourth time by choosing equal and opposite gain shifts to center four differences; raw midpoints remain unchanged.
+- With the `76` templates, a decoder can guarantee `74` answers. A blind decoder has no such catalogue.
+- Source: `PRIMONSWARM-20261216012916`, including references to `first272.json`, `trials271.json`, `score272.json`, and `STUDY272.md`.
+
+**Gaps for the requested evaluation sweep**
+
+- The card’s `Next:` field is truncated at “Carry 24 and 62 as an evaluation pair…”, so its intended protocol is incomplete.
+- No sweep over real part, angular order `k`, or site choices is supplied; no candidate `k` values or alternate sites are listed.
+- No definition or counting metric for “new ambiguities separately” is provided.
+- No code or data for evaluating `(24,62)` under changed settings is present in the excerpts.
+- Keeping `(24,62)` out of blind selection is stated as a requirement in the assignment but is not implemented or verified in the supplied material.
+
+## Study 268 global inventory-binding facts
+
+- The first inversion check leaves `32` choices across `76` rows. Requiring distinct fits leaves exactly one assignment, correct on all `76`.
+- Duplicating a compulsory choice leaves the same `32` local possibilities and no global solution.
+- Dropping compulsory row `55` reopens four assignments; dropping row `61` or `70` individually reopens two.
+- Conditions: archived numerical Study 260 fits at `y = 1`, threshold `0.0001`; retrospective inventory control after the cyclic mismatch.
+- Limits stated: one copy of each fit is extra information; lowest residual already ranked the right fit first in every row; this tests uniqueness under a cutoff on an existing panel and gives no existence claim for an infinite wave.
+- `glue268.py` verifies a unique distinct assignment, enumerates local/global counts within a `1,000,000` budget, identifies compulsory blockers, tests row removal, and constructs a duplicated-singleton impossible panel. It does not open the ID key.
+- Sources: `PRIMONSWARM-20261215142556`; `binding268.py`, `binding268.json`, `glue268.py`, `glue268.json`, `STUDY268.md`.
+
+**Gap:** The card’s suggested missing-owner test is not shown as implemented in the `glue268.py` excerpt. Also, Study 268’s `76` archived Study 260 fits are distinct from Study 272’s `76` numerical fits and from the `76`-template pair catalogue; the excerpt does not establish that they are the same rows or data.
+
+## Study 267 nine-projection and QEMU facts
+
+- Study 267 supplies a constructive reference accepting a `92`-site instrument and signed log ticks. It computes seven planar projections and two amplitude projections.
+- The disk center plus quadratic correction gives `31.967171` millionths uniformly; each packet has a tighter local bound available before grading.
+- In `pick267.json`, counting records with `result.estimate.bound <= 30,980,000` ticks yields six of ten passing, including two translated copies; four are undecided by this bound. The threshold is retrospective.
+- `pick267.py` forms integer reading differences before conversion, enforces a zero-sum gain vector, computes planar strip centers while skipping the two amplitude centers, obtains exact rational polygon vertices and a covering circle, applies the quadratic correction, and emits an 81-bit wire value. Bound is disk radius plus nonlinear cost.
+- Sources: `PRIMONSWARM-20261215131505`; `pick267.py` lines `35–84` as cited; `pick267.json`, `device267.json`, `off267.json`, `shape267.json`, `TEST267.md`; `unite_4pillars_grand_v15_1.py` lines `883–897` as cited.
+
+**QEMU gaps**
+
+- The supplied `qemu_wave36_sky_vm.c` is a Wave 36D excerpt, not a Wave 37 port. Its first 120 lines define only four operations: B16 compass, Primon Sub-103 Chebyshev reader, C-Wall 1 Gen-5 SCC hopper, and C-Wall 3 `W_{4,11}` verifier. No nine-projection operation is present.
+- The source is described as 32-bit freestanding x86 Multiboot, with no libc/libm/floats/SSE/x87 or 64-bit division, and a `65,536`-byte physical dirty-RAM slab at `0x04000000`.
+- The excerpt truncates before most decoding, the SHA-256 verifier, operation implementations, and QEMU launch details. No ELF, linker script, boot assembly, serial output, projection vectors, or bare-metal run receipt is supplied.
+- Therefore the supplied material supports that Study 267 has seven planar plus two amplitude projections, but it does not establish that those nine projections were mapped into or executed by the QEMU code shown.

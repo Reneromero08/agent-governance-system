@@ -1,0 +1,180 @@
+## Scope
+
+Read-only response from the supplied snippets only; I did not open files or run tools. References below are to those snippets and the supplied COMPASS cards.
+
+## 1. Exact symmetry law visible in `mixed73.py`
+
+Relevant primitives, as supplied:
+
+- `rates = coordinates(blind(g, rng))` partitions site indices into rate groups.
+- `bundles = blocks(sensor(z, len(rates), 73))` partitions labels by the extra anonymous setting.
+- `permitted(rates, bundles, pi)` requires, for every bundle \(B\),
+  \[
+  \{\operatorname{category}(\pi^{-1}(j)) : j \in B\}
+  \]
+  to be a singleton. In words: every old bundle is assigned whole to one rate group.
+- `sample(rates, bundles, seed)` assigns exactly `len(bundles)//len(rates)` whole bundles to each rate group, then shuffles labels inside each group.
+
+For the mixed case \(q=6k\), \(k\in\{2,3\}\):
+
+- `sensor(z,k,salt)` is equal at two positions \(i,j\) iff
+  \[
+  k(z_i-z_j)\equiv 0\pmod q
+  \iff z_i\equiv z_j\pmod{6},
+  \]
+  because \(q/\gcd(k,q)=6\).
+- Thus its bundles are the residue-mod-6 classes of the intercept table:
+  \[
+  B_r(z)=\{i:z_i\equiv r\pmod 6\}.
+  \]
+- `mixed73.py::twins` confirms the resulting equivalence: over all 924 destination six-sets, `permitted(rates, old, perm) == legal([z[i] for i in perm], g)`.
+
+So a permutation \(\pi\), with new table \(z^\pi_i=z_{\pi(i)}\), is valid exactly when
+\[
+\forall r,\quad \pi^{-1}(B_r(z))\subseteq R_a
+\]
+for some rate group \(R_a\). This is the H-preserving condition implemented by `permitted`. It is **not cyclic**: residue bundles may be reallocated to different rate groups; only bundle wholeness is preserved.
+
+In the equal-size mixed case, with \(k\) rate groups of size 6 and six bundles of size \(k\), the full H-preserving set is
+\[
+N_H(k)=\frac{6!}{\bigl((6/k)!\bigr)^k}\,(6!)^k.
+\]
+For \(k=2\), \(N_H=10{,}368{,}000\); for \(k=3\), \(N_H=33{,}592{,}320{,}000\). Under equal sizes, `sample`'s support is exactly this `permitted` set; it is not a larger feasible set.
+
+## 2. Deterministic witness-targeted generator
+
+Input: two colliding valid worlds \(w_1=(g,z_1)\), \(w_2=(g,z_2)\), a common rate partition \(R\), and the derived partitions
+\[
+B_1=\text{blocks}(\text{sensor}(z_1,k,\text{salt})),\qquad
+B_2=\text{blocks}(\text{sensor}(z_2,k,\text{salt})).
+\]
+Orientation matters: the generator produces \(\pi\) valid for \(w_1\) and invalid for \(w_2\). Swapping the arguments reverses the orientation.
+
+### Algorithm
+
+1. **Check feasibility.**  
+   Verify both worlds are legal under the identity, so each \(B_1\) and \(B_2\) block is contained in a rate group. Compare the partitions as sets of blocks, not list order.
+
+2. **Existence test.**  
+   If every \(B_{2,s}\) is contained in a single \(B_{1,r}\), the two residue partitions are identical (equal block sizes). Then every `permitted` permutation for \(B_1\) is also permitted for \(B_2\); return `INSEPARABLE_BY_THIS_SENSOR`. A finer probe or a different discriminator is required.
+
+3. **Choose a crossing witness.**  
+   Select the lexicographically first block \(B_{2,s}\) that is not contained in any single \(B_{1,r}\). Choose the lexicographically first pair \(r<r'\) with
+   \[
+   B_{2,s}\cap B_{1,r}\neq\varnothing,\qquad
+   B_{2,s}\cap B_{1,r'}\neq\varnothing.
+   \]
+
+4. **Allocate whole \(B_1\) bundles to rate groups.**  
+   Find the lexicographically smallest map \(a\) from \(B_1\) bundle indices to rate-group indices satisfying
+   \[
+   \sum_{r:\,a(r)=a}|B_{1,r}|=|R_a|
+   \quad\text{for every rate group }R_a,
+   \]
+   and \(a(r)\neq a(r')\).  
+   For \(q=6k\), \(k=2\) or \(3\), this is a tiny exact bin allocation over six bundles; lexicographic backtracking or a deterministic small flow solves it.
+
+5. **Build \(\pi\) deterministically.**  
+   For each rate group \(R_a\), let
+   \[
+   L_a=\bigcup_{r:\,a(r)=a} B_{1,r}.
+   \]
+   Sort \(R_a\) and \(L_a\) increasingly and set
+   \[
+   \pi(R_a[t])=L_a[t]\quad\text{for }t=0,\ldots,5.
+   \]
+   This is a bijection of \(\{0,\ldots,q-1\}\).
+
+6. **Return \(\pi\).** The new table is \(z_1\circ\pi\), i.e. `[z1[i] for i in pi]` in `mixed73.py` notation.
+
+### Proof of separation
+
+- Because all elements of \(B_{1,r}\) are mapped by \(\pi^{-1}\) into the single rate group \(R_{a(r)}\), `permitted(R,B1,pi)` is true. Hence, by the twin equivalence, `legal([z1[i] for i in pi], g)` is true.
+- Since \(B_{2,s}\) contains elements from \(B_{1,r}\) and \(B_{1,r'}\), and those bundles were allocated to different rate groups, \(\pi^{-1}(B_{2,s})\) intersects at least two rate groups. Therefore `permitted(R,B2,pi)` is false, so `legal([z2[i] for i in pi], g)` is false.
+
+Thus \(\pi\) is H-preserving under \(w_1\), separates the two worlds by validity, and is constructed directly with no rejection sampling.
+
+### Worked twin instance
+
+From `mixed73.py::twins`, \(q=12\), \(g=[6(i\bmod 2)]\), \(z=\mathrm{id}\), and \(w\) swaps positions/values 2 and 6. The rate groups are even and odd indices. The old bundles are
+
+\[
+B_1=\{\{0,6\},\{1,7\},\{2,8\},\{3,9\},\{4,10\},\{5,11\}\},
+\]
+
+while for \(w\),
+
+\[
+B_2=\{\{0,2\},\{1,7\},\{3,9\},\{4,10\},\{5,11\},\{6,8\}\}.
+\]
+
+\(B_{2,0}=\{0,2\}\) intersects \(B_{1,0}=\{0,6\}\) and \(B_{1,2}=\{2,8\}\). Assigning those two \(B_1\) bundles to different rate groups makes \(w\) invalid while keeping \(z\) valid. The peer example
+`[1,0,2,3,4,5,7,6,8,9,10,11]` is one such separator; the lexicographic allocator above may produce a different but equally separating permutation. The twin code already verifies the two-world discrepancy for this construction pattern.
+
+### Important limit
+
+This constructs a **separating edit**, not an edit guaranteed safe for both worlds. The identity is valid for both when both worlds are legal; changing bundle allocation can distinguish them, but only testing/observing the chosen orientation tells which world is actual. If the requirement were “one edit valid under both”, the generator should not manufacture a separator; it would need to preserve both bundle partitions simultaneously.
+
+## 3. Active witness selector
+
+The exact place where an active choice is available is `reuse73.py::search`. Currently it chooses the lowest failed plan bit:
+
+```python
+pos = next(bits(bad))
+prefix.append(pos)
+alive &= cut(pos)
+```
+
+Instead, for the current alive candidate-plan bitmask `alive` and current `bad` deficit bitset, consider the candidate failed witnesses `p ∈ bits(bad)`.
+
+For each candidate \(p\):
+
+- Let \(M_p=\text{cut}(p)\) be the surviving-plan mask returned by `cut`.
+- The newly pruned plans are
+  \[
+  N(p)=\bigl(\text{alive}\ \&\ \sim M_p\bigr).\text{bit\_count}().
+  \]
+- The pair-check cost is the actual work charged in `cut`:
+  \[
+  c(p)=\texttt{len(detectors)},
+  \]
+  because `cut` executes `work += len(detectors)`. `probes` is a separate probe count.
+- Define the active witness score
+  \[
+  \rho(p)=\frac{N(p)}{c(p)}.
+  \]
+
+Choose
+\[
+p^*=\arg\max_{p\in\text{bits}(\text{bad})}\rho(p),
+\]
+comparing ratios by exact cross-multiplication rather than floating point. Deterministic tie-breaking: lower \(c(p)\), then larger \(N(p)\), then smaller integer position \(p\).
+
+Every failed bit in `bad` should prune at least the currently failing plan, so the current witness is always a fallback. This score directly maximizes pruned plans per reported single-pair contact comparison.
+
+### Cost caveat
+
+If evaluating `cut(p)` for every candidate to compute the score calls `preview` and incurs work, that scoring cost must be included in the strategy's economics; otherwise the selector can spend more pair checks choosing than it saves. The clean alternatives are:
+
+- cache `preview`/cut masks per \((\pi,p)\) and score only cached or newly obtained evidence;
+- charge all selector `preview` calls to `work/probes`;
+- restrict candidates to a small deterministic subset of `bits(bad)` and account for its cost.
+
+Which accounting rule to use is a coordinator decision; the raw ratio above is the exact objective requested.
+
+## 4. Integration facts and gaps
+
+Supported by the supplied snippets:
+
+- `mixed73.py::twins` already establishes `permitted == legal` on the 924 six-set layouts and displays one separating pair.
+- `mixed73.py::sample` generates only `permitted` permutations under equal-size assumptions; the witness-targeted generator stays inside that same symmetry set and changes selection, not the feasible set.
+- `reuse73.py::hit`, `cut`, and `search` expose `alive`, `bad`, `members`, and `work += len(detectors)`, enough to express the selector without editing peer files.
+- The COMPASS-20261216011613 card records the refuted uniform-enlargement result: 70 solved failures versus 72, with one arm gaining one case and losing three while paying 1,182 extra readings. It explicitly recommends targeting a specific remaining failure. The construction above is targeted but still assumes a pair whose partitions differ.
+
+Gaps / unresolved from missing source text:
+
+1. The full 96 mixed panels and 228 Reader 73 records are not in the supplied excerpts, so the exact adapter extracting a colliding pair `(w1,w2)` from each panel is unverified.
+2. The construction requires both worlds to share the same rate partition \(R\) and for their sensor bundles to refine \(R\). The snippets establish this for `twins`; they do not establish it for every panel.
+3. If \(B_1=B_2\), no permutation based solely on this `permitted` predicate can separate the worlds. How many remaining failures fall in this class is unknown.
+4. `preview` and the exact contents of `detectors` are not shown; \(c(p)=\texttt{len(detectors)}\) follows from `work += len(detectors)`, but whether other probe/contact costs should be weighted is not specified.
+5. For non-equal bundle sizes or rate groups, the simple equal-capacity allocation must be replaced by a general exact flow/backtracking check against `permitted`; the snippets only guarantee the equal-width case used by `sample`.

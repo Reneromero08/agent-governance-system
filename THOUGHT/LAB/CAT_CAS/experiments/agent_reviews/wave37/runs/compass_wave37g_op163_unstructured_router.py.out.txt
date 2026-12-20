@@ -1,0 +1,42 @@
+{
+  "assertions_failed": [],
+  "assertions_failed_count": 0,
+  "assertions_total": 142,
+  "memory_recall_by_M": {
+    "128": 0.984375,
+    "256": 0.96484375,
+    "32": 1.0,
+    "512": 0.84765625,
+    "64": 1.0
+  },
+  "memory_restored_all_M": true,
+  "metadata_budget_bytes": 256,
+  "module": "compass_wave37g_op163_unstructured_router.py",
+  "raw_dual_key_recall_by_M": {
+    "128": 1.0,
+    "256": 1.0,
+    "32": 1.0,
+    "512": 1.0,
+    "64": 1.0
+  },
+  "receipt_file": "compass_wave37g_op163_unstructured_router_results.json",
+  "router_B_swap_checkpoints": 64,
+  "router_B_swap_reversal_rate": 1.0,
+  "router_C_all_successors_suppressed": true,
+  "router_C_all_tapes_restored": true,
+  "router_C_fault_classes": [
+    "corrupt_digest",
+    "malformed_key",
+    "live_bit_flip"
+  ],
+  "router_certificates_pairwise_distinct": true,
+  "router_final_hash_all_routes_baseline": true,
+  "router_final_hash_alone_cannot_distinguish": true,
+  "router_final_hashes": {
+    "A": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+    "B": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087",
+    "C": "d4f558ed83fea795ad9a6e2b482b9008139a5eb3fab00d1e67111503cd652087"
+  },
+  "status": "PASS",
+  "tape_bytes": 16384
+}

@@ -1,0 +1,14 @@
+WAVE 37D PRIMON 272 + PAIR 24/62 + STUDY 268
+answers: definition=coeff_signs_10_13 opposite_pairs=2157
+baseline sigma7: guaranteed=4/76 collisions=[[0, 45], [0, 66], [0, 74], [1, 6], [1, 32], [1, 44], [1, 59], [3, 8], [3, 18], [3, 58], [4, 12], [4, 19], [4, 36], [4, 54], [4, 56], [5, 24], [5, 34], [5, 53], [5, 70], [6, 10], [6, 20], [6, 27], [6, 51], [6, 63], [6, 65], [7, 13], [7, 31], [7, 41], [7, 62], [7, 68], [8, 11], [8, 49], [8, 69], [9, 36], [9, 56], [9, 67], [10, 23], [10, 28], [10, 32], [10, 44], [10, 59], [11, 18], [11, 42], [12, 15], [12, 22], [12, 30], [12, 60], [12, 73], [13, 21], [13, 29], [13, 61], [14, 23], [14, 28], [14, 32], [14, 44], [15, 19], [15, 36], [15, 56], [16, 31], [16, 41], [16, 68], [17, 45], [17, 54], [17, 66], [17, 74], [18, 49], [19, 22], [19, 60], [19, 73], [20, 32], [20, 44], [20, 59], [21, 31], [21, 41], [21, 62], [21, 68], [22, 36], [22, 54], [22, 66], [23, 33], [23, 43], [23, 47], [23, 55], [23, 71], [24, 34], [24, 53], [24, 62], [25, 40], [25, 64], [25, 69], [27, 32], [27, 59], [27, 72], [28, 33], [28, 43], [28, 47], [28, 55], [28, 71], [29, 31], [29, 35], [29, 50], [29, 75], [30, 36], [30, 56], [31, 38], [31, 61], [32, 43], [32, 51], [32, 63], [32, 65], [33, 40], [33, 64], [33, 69], [34, 42], [34, 62], [34, 70], [36, 46], [36, 60], [36, 73], [37, 72], [38, 41], [38, 68], [39, 45], [39, 54], [39, 66], [39, 74], [40, 47], [40, 55], [40, 58], [42, 49], [42, 53], [43, 44], [44, 71], [45, 52], [46, 67], [47, 69], [49, 58], [50, 61], [51, 59], [51, 72], [52, 74], [53, 62], [53, 70], [56, 60], [56, 73], [58, 64], [58, 69], [59, 63], [59, 65], [61, 68], [61, 75], [62, 70], [63, 72], [65, 72]]
+fixed sigma9: guaranteed=0/76 logs=228 | fixed sigma7: guaranteed=4/76 logs=228
+pilot pilot_keep7_or_switch9_T8eps: guaranteed=1/76 refusals=75 forced_wrongs=0 total_logs=316
+pilot pilot_keep7_or_switch5_T8eps: guaranteed=28/76 refusals=48 forced_wrongs=0 total_logs=316
+pilot pilot_keep7_or_switch6_T8eps: guaranteed=6/76 refusals=70 forced_wrongs=0 total_logs=316
+pilot pilot_9_keep7_5_T4_T16eps: guaranteed=16/76 refusals=60 forced_wrongs=0 total_logs=271
+pilot pilot_9_keep7_6_T4_T16eps: guaranteed=5/76 refusals=71 forced_wrongs=0 total_logs=271
+pair 24/62: span=0.017809 min_mag=1.017981 max_complex_diff=0.010230 max_fourth_span=0.026907
+sweep: 66 conditions, zero_new=0, total_new=10776, worst(k=12,sigma=9.0)=393
+study268: local=32 global=1 duplicate=0 graded=76 owners=[55, 61] holes={'70': 2, '55': 4, '61': 2}
+tape: sha256=52f32f0c3b5173b531af791e0a600a45f340970d516ce7228827aadfa6a4ec0d restored=True corrupt_rejected=True
+checks_passed=False saved=$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37d_primon272_pilot_and_pair24_62_results.json

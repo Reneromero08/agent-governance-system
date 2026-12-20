@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 1604, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 1494, in main
+    packet = _derive_packet(study_dir, refs)
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 1210, in _derive_packet
+    p267 = _import_pick267(study_dir)
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 921, in _import_pick267
+    import pick267 as p267
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/pick267.py", line 16, in <module>
+    from shape267 import instrument,round_checked,interp,ball,UNIT
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/shape267.py", line 16, in <module>
+    from joint266 import Family,grade,read,kernel,verify,UNIT,ball,E
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/joint266.py", line 15, in <module>
+    from codec265 import solve,subset,take
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/codec265.py", line 15, in <module>
+    from angle264 import Family,objective,verify,TARGET
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/angle264.py", line 19, in <module>
+    from prices264 import (Family,incumbent,AXES,D,UNIT,C,E,CAP,TARGET,SRC as BASE,
+                           terms,circle,ball,bounds,fit)
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/prices264.py", line 19, in <module>
+    from sites262 import Frame
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/sites262.py", line 16, in <module>
+    from double261 import X,Y,H,E,N,ball,bounds,SCALE,cache
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/double261.py", line 23, in <module>
+    from posterior260 import E,nearest,N
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/posterior260.py", line 19, in <module>
+    from flint import arb,ctx,fmpz_mat
+ImportError: cannot import name 'fmpz_mat' from 'flint' (unknown location)

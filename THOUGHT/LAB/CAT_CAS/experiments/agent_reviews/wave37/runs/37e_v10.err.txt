@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 1461, in _run_qemu
+    cp = subprocess.run(
+        cmd,
+    ...<3 lines>...
+        check=False,
+    )
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/usr/bin/qemu-system-i386', '-machine', 'pc', '-m', '128M', '-display', 'none', '-no-reboot', '-serial', 'stdio', '-monitor', 'none', '-device', 'isa-debug-exit,iobase=0xf4,iosize=0x04', '-kernel', '$AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/wave37_primon267_qemu/wave37_primon267_mode0.elf']' timed out after 20 seconds
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 1659, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 1568, in main
+    guest = _run_qemu(elf_path)
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 1469, in _run_qemu
+    raise RuntimeError("QEMU boot timed out for %s" % elf_path) from exc
+RuntimeError: QEMU boot timed out for $AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/wave37_primon267_qemu/wave37_primon267_mode0.elf

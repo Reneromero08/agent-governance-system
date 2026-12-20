@@ -1,0 +1,26 @@
+**Verdict:** Runtime output is clean (`status: PASS`, empty stderr, counts match the script’s assertions), and I found no arithmetic/runtime crash. However, under the assignment’s “any weak control” bar, this is **not cleanly approvable** because several headline verifications are self-certified or tautological. No patch was authored because this worker task is explicitly read-only.
+
+### Walk fairness and incumbent preservation
+- **Charging is genuinely uniform in the implementation.** `run_walk` increments `steps` exactly once for every accepted transition, regardless of descent/lateral/uphill/backtrack/revisit; there is no alternate cost path. Every policy runs through this same loop, uses the same per-landscape `budget`, and shares the same stop condition.
+- **Incumbent preservation is shared and correctly specified.** `run_walk` initializes the incumbent at `start`, replaces it only when `new_cost < incumbent_cost`, and returns the preserved `incumbent_state`/`incumbent_cost`. Solved episodes assert the incumbent and final path node are the unique goal.
+- **Reported counts are consistent:** solved counts `0 / 60 / 90 / 120`; total excursions `5084 / 2375 / 992 / 1363`; pairwise outcomes show `a_wins == 0` throughout with ties `60, 30, 0, 90, 60, 90`.
+- **Weak/fairness caveats:**
+  - The `fairness` flags (`all_transitions_charged_equally`, `same_budget_per_landscape_for_every_policy`, `same_incumbent_preservation_register`) and `incumbent_register.shared_by_all_policies` are hard-coded `True` literals in `run_walk_showdown`; `main` “verifies” those literals rather than measuring a charge ledger. Current code supports them, but the verification is not independent evidence.
+  - `pair_stats` treats two unsolved policies as a tie without regard to their differing excursion counts; cost awareness applies only when both solve. The detailed breakdown does expose `both_fail`, so this is a limitation of the win metric, not hidden data.
+  - `cost_per_solve` uses all excursions in the numerator but only solved episodes in the denominator. This favors a policy that solves fewer landscapes cheaply (`exclude_all_visited`: `992/90 = 11.022222`) over one solving all 120 (`accept_uphill_incumbent`: `1363/120 = 11.358333`). The solved counts and total excursions are also reported, so the number is labeled, but it is not an all-in cost per attempted landscape.
+
+### Edit-versus-search economics
+- **Depth formula is internally correct.** `required_search_depth` computes `ceil((2m - 2)/3)` and checks it equals `floor(2m/3)`; the capacity inequality and minimality assertions hold algebraically for the tested `m = 0..12`.
+- **The regret/optimality evidence is circular.** In `route_decision`, `oracle_cost = min(edit_cost, search_cost)`, the route is chosen by `edit_cost < search_cost`, and `regret = chosen_cost - oracle_cost`. Therefore `regret == 0` is an identity for every input; `468/468 regret-free` cannot fail under this construction.
+- **The threshold cross-check is not independent.** `expected_edit = (p_edit < depth * p_search)` duplicates the same condition used to choose the route and the same depth formula used to declare the threshold. It checks branch consistency, not whether `d_min` corresponds to a real search or edit procedure.
+- **Some claims are hard-coded rather than derived:** `regret_free_fraction: 1.0` and `optimality_verified_100_percent: True` are literals, not computed evidence.
+- **The normalized rule is overbroad at zero search price:** the returned text says `edit iff P_edit / P_search < d_min(m)`, but `P_search = 0` is accepted by `route_decision` and produces division by zero. The tested grid avoids zero, so runtime is unaffected.
+- **No substantive edit/search mechanism is linked to the walk suite.** Within this file, `m`, `d_min`, pin-swap edit price, and search price exist only in the arithmetic model. The script does not derive `m` from the 120 landscapes, execute a pin-swap edit, or run a search producing depth `d_min`. Likewise, `clock == "cyclic"/"non_cyclic"` only changes landscape parameters; no clock dynamics are implemented. That limits the “on Compass repairs” claim to a synthetic model description.
+
+### Tape and runtime/header facts
+- `catalytic_tape_cycle` has a reversible per-byte disturbance/restoration, checks every byte changes, verifies SHA-256 restoration, and includes corruption and omitted-restoration negative controls. The borrowed copy is independent of the mutated tape; extraction is not used to drive restoration.
+- Mandatory headers (`FRAME`, `CARRIER`, `REPRO`, `MOONSHOT_BRANCH`, `CORE_TARGET`, `BRANCH_STATUS`, `OFF_MOONSHOT`) are present; imports are stdlib-only; source appears ASCII; workload is small.
+- The supplied Results JSON is truncated after the `P_edit=6, P_search=5` cell, and no independent execution or SHA recomputation was possible in this read-only pass.
+
+### Unresolved for the coordinator
+Whether these circular/self-certified controls require code changes, or are acceptable as explicitly modeled arithmetic and implementation-backed fairness. If a patch is required, the read-only boundary prevented authoring the requested replacement file.

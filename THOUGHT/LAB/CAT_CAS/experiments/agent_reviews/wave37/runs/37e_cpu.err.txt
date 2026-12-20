@@ -1,0 +1,1 @@
+active/birth_of_a_compass/automorphic_instruments/compass_cpu.sh: line 22: TMPDIR: Set TMPDIR to the managed Lab Scratch payload

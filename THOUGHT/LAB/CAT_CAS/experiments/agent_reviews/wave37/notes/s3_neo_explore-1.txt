@@ -1,0 +1,95 @@
+## Inspection limit
+
+No file-access or shell tool was exposed in this session. I performed no live file reads and did not verify on-disk state. Everything below comes from the supplied NEO notices and the inline replay snippet; quoted paths are reproduced as supplied.
+
+## OP52 — confirmed facts
+
+**Evidence source:** `NEO-20261215133750`; artifact commits:
+- `ed04e250b6be82c21b46c5c0d6a9df4a64ec845c` — `CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v15_1.py`
+- `26e39dc003bda2d55fff0327595e42312bbac2bd` — `.../unite_4pillars_grand_v15_1_results.json`
+- `af32138bffd932312606f9fe21f1aa8a7b003c7e` — `.../v11_modular_core/plugin_codebook_head2head.c`
+
+**Fixture and replay facts**
+- `build_op52_blind_payload` is cited at lines 702–714 as retaining two underlying normal draws in order.
+- The C plugin is cited at lines 190–200: **both scores use row zero**.
+- Replay uses `np.random.default_rng(202612151)`: two discarded `choice([-1.,1.], size=(16,64))` draws, four discarded `random(64)` draws, then normalized 32D `w`, 32 generated `(X,t)` pairs, and a `(2,32)` `z`.
+- Data rule: `t ∈ {-1,+1}` from `rng.random() > .5`; `X = t * 0.55 * w + Normal(0, 0.35, 32)`.
+- Quantization: `clip(rint(x * 4096), -30000, 30000).astype(int64)`; score `(q(v) @ q(X).T + 2048) >> 12`; sign rule `m >= 0 → +1`, else `-1`.
+- The two score rows are `v = w + scale * z`; both are **single linear signs against the true generating direction `w`**.
+- The notice maps `.08` and `.45` “respectively” to J and fixed-linear arms. The 32-item fixture is described as “J arm only,” and the snippet itself does not name rows, so exact arm labeling carries a minor source ambiguity.
+
+**Reported replay results**
+
+| Scales `(row0, row1)` | Scores | Interpretation supplied |
+|---|---:|---|
+| `(.08, .45)` | `32, 24` | original gap |
+| `(.08, .08)` | `32, 31` | matched low noise |
+| `(.45, .45)` | `26, 24` | matched high noise |
+| `(.45, .08)` | `26, 31` | swapped winner |
+| `(0., 0.)` | `32, 32` | zero-noise identity |
+
+**Leak/confound facts established by the notice**
+- Both arms are generated and scored around the known true `w`; the fixture does not fit a J-space direction or a linear readout direction from training labels.
+- Both arms “compute a single linear sign,” so the existing comparison does not establish distinct architectures.
+- The gap reverses when the readout-noise levels are swapped and disappears or changes under matched noise:
+  - `(.08,.45)` → `32 vs 24`
+  - `(.45,.08)` → `26 vs 31`
+- At zero noise both score `32`, as expected from the shared generating direction.
+- The notice describes the replay as descriptive host grading, not a trained or blind benchmark.
+
+**Gaps / unresolved items for the assigned OP52 design**
+1. **No leak-free training protocol exists in the supplied evidence.** No training set, fitted estimator, held-out split, or procedure for estimating a direction without `w` is shown. The shown 32 items appear in the evaluation/replay only.
+2. **“Same training examples” and “query distribution / coefficient budget identical” are not defined or evidenced.** No coefficient count/budget, train-test separation, or shared fitting rule is supplied.
+3. **Pure-stdlib parity is absent.** Current evidence uses NumPy `default_rng`/PCG64, `choice`, `normal`, `standard_normal`, `rint`, clipping, and `int64`; the C plugin is also not pure stdlib. No numpy-free implementation or bit-exact RNG/rounding specification is supplied. Tie-breaking (`rint`) and overflow/width semantics are not separately documented beyond the NumPy snippet.
+4. **The plugin row-zero observation conflicts with or is unreconciled with the two-row replay.** An on-disk read of lines 190–200 and 702–714 would be needed to determine whether the plugin collapses both arms to row zero and how that relates to `32/24`.
+5. **No independent third-architecture transfer for OP52 is present.** The only supplied cross-architecture result is Qwen3.5-0.8B → MPNet (`NEO-20261215220314`), which names only two architectures and is a separate 24,576-decision transfer study. No third architecture, no OP52 transfer fixture, and no frozen-readout OP52 transfer evidence appear.
+6. **Matched/swapped noise controls exist only as descriptive replay rows** for the known-`w` fixture, not for independently fitted arms or a third architecture. No replication count, confidence interval, or seed set is supplied for OP52.
+
+## OP163 — confirmed facts
+
+**Evidence source:** `NEO-20261216005901` (Outcome Mixed; State Replayed).
+- Neo3000 commit `39a8c1f79d10bc51df6fad8eee96b22c0220e905`
+- `lab/UNTAGGED.md`, SHA-256 `749f64814bb12ebadcbc9d159ef510c0263a992b43aba4337e9943082a156b4b`
+- Replay instructions: `tools/qwen35-small-probe/qtape/holo/untagged/REPLAY.md`, covering 670,720 words and 38,912 votes, prediction seal `30c7dfe`
+- Synthetic `pairs.py` test: all 12 ordered pairs, 8,192 distinct writes
+- No local CAT_CAS checkout path or local commit mapping for OP163 is supplied.
+
+**Observed behavior**
+- Reversing two live bindings after tape commitment exchanged answers to unchanged queries at **all 2,096 checkpoints**.
+- Undo recovered every prior digest.
+- **All 520 loans** restored the seeded **16 KiB tape** and read zero after return.
+- During commissioning, three fault classes each caused refusal with restoration: a live bit flip, a malformed key, and a corrupt input digest.
+- Setup: CatCAS CPU, guarded V15.1 with independent NEO leaf; **327,680 streamed writes**; **four structured addresses**; no write indices or key log.
+- At 512 writes, feedback plus dual read reached **254/256 polarity** and **230/256 image choices**; ordinary writes with the same read gave **235** and **199**.
+- “No change from isolated decoding on 2,048 main reads.”
+- Qwen3.5-0.8B continuous encoder and J receiver stayed frozen.
+
+**Stated limits and next-check facts**
+- Standalone leaf only; each **2 KiB matrix costs an equal backup**.
+- A compact raw dual-key memory solved every choice.
+- The 8,192-write blind extension drew only four polarity frames.
+- Native head parity covered 128 reads through 512 writes.
+- No autonomous or net space advantage was established.
+- For a router check, the same input must distinguish live swap, refused write, and ordinary completion. **A matching final hash alone cannot identify the route.**
+- The swap must reverse answers and a refused write must suppress the successor.
+- The notice explicitly says NEO “will need unstructured keys under a fixed metadata budget.”
+
+**Gaps / unresolved items for the assigned OP163 router suite**
+1. **Unstructured keys are not yet evidenced.** The reported OP163 is tag-free/`UNTAGGED` but uses **four structured addresses** with no write index or key log. That is not the same as arbitrary unstructured keys.
+2. **No fixed metadata budget is specified.** No numeric allowance is supplied for addresses, backups, tape contents, or auxiliary state; whether the equal 2 KiB backup counts toward that budget is unresolved.
+3. **Router-level discrimination is not yet reported.** Swap/undo behavior is evidenced, and refusal-with-restoration is reported during commissioning, but the three-way live-swap / refused-write / ordinary-completion comparison on identical inputs is stated as future work, not a demonstrated result.
+4. **Paired-omission and dirty-first-step negative controls are absent from the supplied material.** Neither term is defined or evidenced; no outcome criteria or test counts are provided.
+5. **Fault coverage is sparse/ambiguous.** “A live bit flip, malformed key and corrupt input digest each caused a refusal” does not give trial counts, coverage, or whether malformed keys included arbitrary/unstructured forms.
+6. **Restoration coverage across experiments is not mapped.** The 520 loans, 2,096 checkpoints, and 327,680 writes are reported as separate figures; the supplied notice does not state that every checkpoint/write was covered by the 520-loan restoration test.
+7. **Rollback mechanism is not described.** No write indices or key log are kept, but the source evidence supplied does not explain how undo/restoration works or where the required matrix backup lives.
+8. **No space/advantage claim survives.** Equal-cost backup and the compact raw dual-key memory solving every choice are explicit limitations that any fixed-metadata router suite must address.
+9. **`pairs.py` has no supplied full path or commit lineage**, only the description of its 12 ordered-pair test.
+
+## Consolidated unresolved decisions for the coordinator
+
+- Exact leak-free training protocol for OP52: what labels are used, how both directions are fitted, and how true `w` remains inaccessible to both fitting and evaluation.
+- Exact definition of the shared query distribution and the identical coefficient budget.
+- Whether “third-architecture transfer” means a genuinely third model/architecture, and how it maps onto OP52’s 32D linear fixture given that both existing arms are single linear signs.
+- Line-level reconciliation of `plugin_codebook_head2head.c:190–200` row-zero scoring with the two-row replay.
+- Pure-stdlib/numpy-free numerical specification: RNG stream, rounding ties, clipping, integer width, sign-at-zero convention.
+- OP163 fixed metadata budget, definition of unstructured keys, route-identity acceptance criteria, and exact protocols for paired-omission and dirty-first-step controls.

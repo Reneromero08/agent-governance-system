@@ -1,0 +1,192 @@
+## Read-only report
+
+No files or tools were opened; all source locations below are quoted from the supplied KBQA cards and are not independently verified. The supplied context contains **six** refuted KBQA findings, not five, so the suite specification below covers all six (T1–T6).
+
+## 1. Compact GF(2^16) Reed–Solomon rollback codec
+
+### Reference model
+
+Let \(C=(c_0,\dots,c_{N-1})\) be the clean reference tape to restore, and \(R=C\oplus E\) the dirty tape, where \(E\) has nonzero values at the changed words. “Seeded dirty tape” is treated as: the initial seeded tape is \(C\); later operations dirty it into \(R\). If the seed alone can regenerate \(C\), then the syndromes are unnecessary; the compact codec only makes sense when \(C\) is not otherwise available.
+
+Store only:
+- \(2t\) syndromes per RS codeword, and
+- a 32-byte SHA-256 digest of \(C\).
+
+All arithmetic is over GF(2^16), characteristic 2, so subtraction is XOR.
+
+### Field and generator
+
+Use a primitive binary polynomial of degree 16, with candidate
+
+\[
+p(x)=x^{16}+x^{12}+x^3+x+1 \quad(\texttt{0x1100B}),
+\]
+
+and \(\alpha=[x]\). Initialization must verify that \(\alpha\) has exact order \(65535\): \(\alpha^{65535}=1\) and \(\alpha^{65535/q}\ne1\) for \(q\in\{3,5,17,257\}\). If the candidate fails, another primitive polynomial is required. Log/antilog tables of size 65,536 are sufficient and fit pure-stdlib Python; SHA-256 uses `hashlib`.
+
+### Two tape profiles
+
+| Tape | Symbol layout | RS layout | Syndromes at \(t=8\) | RS bytes | SHA-256 | Total | Reduction vs 16 KiB |
+|---|---|---|---|---:|---:|---:|---:|
+| 8192 × 16-bit | one GF(2^16) symbol per 16-bit word, \(N=8192\) | one codeword | \(2t=16\) | 32 B | 32 B | **64 B** | 256× |
+| 4096 × 32-bit | low and high 16-bit halves as two aligned GF(2^16) symbols, each \(N=4096\) | two interleaved codewords | \(16\) per codeword, \(32\) total | 64 B | 32 B | **96 B** | ≈170.7× |
+
+For general \(t\): 16-bit profile stores \(4t\) bytes of syndromes plus 32 B hash; 32-bit profile stores \(8t\) bytes plus 32 B hash. Thus for 32-bit tapes, “\(2t\) syndromes” is **per 16-bit interleave**, not total. A single 16-syndrome GF(2^16) code cannot guarantee correction of 8 arbitrary 32-bit words, because each corrupted 32-bit word can produce two 16-bit symbol errors.
+
+The profile constants—field polynomial, \(N\), \(t\), endianness, word width, interleave mapping, and hash domain prefix—must be fixed out-of-band or else a small header is needed, which would exceed the stated 64/96-byte budget. The SHA-256 input should be domain-separated, e.g. hash of `domain || profile || canonical tape bytes`.
+
+### Encoding
+
+For each interleave, define syndromes
+
+\[
+S_j=\sum_{i=0}^{N-1} c_i\,\alpha^{ij}\in\mathrm{GF}(2^{16}),\qquad j=1,\ldots,2t,
+\]
+
+and store each \(S_j\) as a fixed-endian 16-bit value. Fine.
+
+This is a parity-check/syndrome-only encoding of an arbitrary tape; the clean tape is not required to be a standard systematic codeword, and parity symbols themselves need not be stored. The parity-check columns are
+
+\[
+v(X_i)=(X_i,X_i^2,\ldots,X_i^{2t}),\qquad X_i=\alpha^i.
+\]
+
+Since \(N\le8192<65535\), the \(X_i\) are distinct; any \(2t\) columns form a nonsingular Vandermonde matrix. Hence the syndrome kernel has minimum Hamming weight at least \(2t+1\), giving unique correction of any error pattern of weight \(\le t\).
+
+### Decoding: BM + Chien + Forney
+
+Given dirty tape \(R\), compute received syndromes
+
+\[
+R_j=\sum_{i=0}^{N-1} r_i\alpha^{ij},\qquad
+\Delta_j=R_j\oplus S_j=\sum_k e_k X_k^j.
+\]
+
+1. **All-zero discrepancy.** If every \(\Delta_j=0\), R is already consistent with the stored syndromes. Verify its SHA-256; accept only on match. Otherwise refuse. This catches a nonzero kernel perturbation of weight \(\ge2t+1\).
+
+2. **Berlekamp–Massey.** Run BM on \(\Delta_1,\ldots,\Delta_{2t}\) to obtain
+
+   \[
+   \Lambda(z)=\prod_{k=1}^{v}(1+X_kz)
+   =1+\lambda_1z+\cdots+\lambda_vz^v.
+   \]
+
+   If \(v>t\), refuse. BM’s degree \(v\) is the tentative number of errors; it must later equal the number of distinct Chien roots and nonzero Forney magnitudes.
+
+3. **Chien search.** Scan \(i=0,\ldots,N-1\) and test
+
+   \[
+   \Lambda(\alpha^{-i})=0.
+   \]
+
+   Collect distinct positions \(i_k\); require exactly \(v\) valid in-range roots, no duplicates, and no zero Forney magnitude. Otherwise refuse. Error locators are \(X_k=\alpha^{i_k}\). Positions are derived from syndromes, not from using borrowed tape contents as addresses.
+
+4. **Forney.** Define
+
+   \[
+   \Delta(z)=\sum_{j=1}^{2t}\Delta_j z^{j-1},\qquad
+   \Omega(z)=\Delta(z)\Lambda(z)\bmod z^{2t}.
+   \]
+
+   With this index convention,
+
+   \[
+   e_k=\frac{\Omega(z_k)}{\Lambda'(z_k)},\qquad z_k=X_k^{-1}.
+   \]
+
+   Here \(\Lambda'(z)=\lambda_1+\lambda_3z^2+\lambda_5z^4+\cdots\) in characteristic 2. Require \(\Lambda'(z_k)\ne0\) and \(e_k\ne0\). Correct by XOR: \(c_i=r_i\oplus e_k\).
+
+5. **Independent verification.** Recompute the syndromes from the candidate and require agreement with the stored \(S_j\). Then recompute SHA-256 and accept only on exact match. Decode on a copy and commit only after verification, so a refusal leaves the dirty tape untouched.
+
+### Correction, refusal, and limits
+
+- **Within guarantee:** any \(\le t\) arbitrary corrupted symbols/words are recovered exactly and bit-for-bit, with unique error support.
+- **Above \(t\):** BM may return a plausible lower-degree locator and miscorrect. SHA-256 rejects every candidate different from \(C\), except with SHA-256 second-preimage/collision probability. This is cryptographic “zero false repairs,” not an information-theoretic absolute.
+- **Kernel test:** a nonzero syndrome-kernel vector has weight at least \(2t+1\). Constructing \(R=C\oplus k\) leaves all syndromes unchanged; without the hash the decoder would accept \(R\) as clean. The hash must reject it.
+- **16-bit profile:** a received tape at distance \(>t\) cannot be corrected to \(C\) by any weight-\(\le t\) error pattern, so no hash-passing wrong repair exists outside hash failure.
+- **32-bit profile caveat:** two interleaves each with radius \(t\) can exactly repair some \(>t\) *word*-weight patterns when half-errors are split across the halves—for example, 5 low-half errors and 4 high-half errors at distinct word positions when \(t=8\). That is an exact repair, not a false repair, but it does not literally “refuse \(>t\).” To enforce strict refusal, compute the union of nonzero correction positions across both halves and refuse when its word count exceeds \(t\). This is a policy decision.
+- **Complexity:** syndrome generation \(O(Nt)\), Chien \(O(Nt)\), BM \(O(t^2)\), Forney \(O(t^2)\), syndrome recheck \(O(Nt)\); total \(O(Nt+t^2)\), effectively \(O(Nt)\) for \(N\gg t\). At \(t=8\), both profiles process 8192 16-bit symbols with 16 syndromes each per interleave; work and memory are small.
+- **Not provided by the codec:** physical address order, execution of intermediate arithmetic, solver residue correctness, or absence of shadow storage. The SHA-256 digest is an integrity check, not a keyed MAC; if an adversary can rewrite both the tape and stored digest, it provides no authenticity.
+
+## 2. Wave 37 anti-illusion catalytic audit suite
+
+A restoration claim is accepted only when all of these are separately witnessed:
+
+1. **Restoration:** final tape/catalyst equals the reference byte-for-byte.
+2. **Physical path:** intended ordered addresses and pre-borrow availability are checked independently of numerical results.
+3. **Semantic correctness:** an independent formula/proof/message check validates each stage and final answer, not merely tape closure.
+4. **Freshness:** cached counts and skipped-refinement flags are recounted before commitment; positive residual/count is `UNKNOWN`, not success.
+5. **Non-retention:** surviving variables do not jointly reconstruct a removed preimage/initial word beyond the declared footprint.
+
+No single final digest or final tape may serve as both witness and validator. Each trap requires a negative mutant that must be rejected and a clean control that must be accepted.
+
+### Trap coverage
+
+**T1 — KBQA-20261215163244: dirty first step hidden by exact final tape/trace.**
+On route seed 11,389, two successive maps reuse word 3,450; omitting forward translation while extracting against the post-undo word leaves an off-by-one intermediate, then restores it. Trace and final tape match the control; five tape seeds reproduced it.
+Required oracle: a per-step intermediate witness at the reuse point recording the actual pre-translation operand and post-undo value, not derivable from final tape or result trace.
+Sources: `v16/shadow_control.py`, `v16/shadow_control.json` prefix `4a3186e446b00072…`, `v16/REVERSIBLE.md`, `v16/README.md`.
+Codec scope: SHA-256 restoration cannot attest that the forward translation occurred.
+
+**T2 — KBQA-20261215171441: final-step address swap survives numerical and tape checks.**
+Swapping two valid positions only on the last stage preserved an exact ordered numerical digest and complete restoration; an independent ordered address digest rejected it.
+Required oracle: digest over the ordered physical address sequence, not a multiset/sorted sum, plus a pre-borrow availability check before either word is used by arithmetic.
+Sources: `v16/occupied_search.py`, `v16/occupied_search.json`, `v16/OCCUPIED.md`, replay `v16/check_occupied.py --verify`.
+Codec scope: independent address checks remain mandatory; final-byte hash does not attest the intended route.
+
+**T3 — KBQA-20261215183033: paired omission preserves primary tape and changes answer.**
+Omitting the same nonzero \(K_2\) contribution on forward and reverse paths of OP11 stage A closed every tape byte and corrupted arithmetic on two initial states; forward-only and inverse-only omissions were detected and repaired. An independent formula rejected both.
+Required oracle: independent arithmetic formula or solver certificate for each decision, plus the paired-omission negative control in every accumulator search. Tape comparison and receipt hash agreement are insufficient.
+Sources: `v16/check_power.py`, `v16/check_power.json` prefix `0af45b80d2ec7705`, `v16/scale_frontier.py`.
+Limit: the diagnostic verifier is separate from the public proof checker.
+
+**T4 — KBQA-20261215205835: stale violation count after skipped refinement.**
+Frozen OP22, OP24, and adaptive low-steering OP29 can report 2768 for a witness that violates exactly 346 signed triples because the raw threshold skips refinements and leaves the initial count; seven failures reproduced. The correction mark skipped refinement, retain the best scored raw signs, recount before bus/seal, and reject inconsistent answers.
+Required oracle: freshness/refinement-skipped flag, signed-triple recount after every routed call, positive residual treated as `UNKNOWN`, and an assignment-independent oracle using complete sets of all eight sign patterns. The 345 threshold failed; 410 passed corresponding controls.
+Sources: `v16/check_basis.json` prefix `3b4ba59b02639ddd`, `v16/run_basis.py --demo cutoff`, `v16/basis_frontier.py --full`, `v16/BASIS.md`.
+
+**T5 — KBQA-20261215214713: exact final tape hid a wrong Bethe count.**
+At seed 1967784736, skipping endpoint zero of the first triple in both scatter and inverse changed the intermediate violation count from 3 to 2; both runs finished at 2 with identical primary tape bytes. A separate signed-message sum detected the missing contribution before the routed stage committed.
+Required oracle: stage-by-stage signed-message ledger before routed commit, plus recomputation of the individual message equation; the source notes that a consistently wrong message equation can still pass an incidence sum check.
+Sources: `v16/check_cavity_steps.py`, `v16/check_cavity_steps.json` prefix `dc7eaf12c75a4102`, `v16/check_cavity.py`, `v16/check_cavity.json` prefix `950f0bd20c3a60a7`, `v16/CAVITY.md`.
+
+**T6 — KBQA-20261215214825: removing the preimage array still leaves the full original word recoverable.**
+Just before a live sweep, \(\text{field}=H-T-S\) and \(\text{sum}=S-H\pmod{2^{32}}\), hence \(-\text{field}-\text{sum}=T\). Eliminating the 2,400-byte array alone does not establish zero-shadow storage. For a decoder seeing only \(T+s\) and clean state, choosing \(T=-s\) forces a different state for each possible sum.
+Required oracle: joint linear/algebraic analysis of all surviving variables, rank/recoverability test under an isolated decoder that receives only declared surviving state, and tests with arbitrary initial words. Reject any zero-shadow claim if the removed word is recoverable.
+Sources: `v16/cavity_engine.h` hash `d66425174ca6d3d8`, `v16/CAVITY.md`, `v16/check_cavity_steps.json`.
+Limits: the argument assumes arbitrary initial words and forbids other reads; it gives no general catalytic lower bound.
+Codec scope: RS syndromes and SHA-256 intentionally encode information about \(C\); they must be declared as 64/96 B of retained storage, not as zero-shadow storage.
+
+### Codec-specific audit checks
+
+- Test 0, 1, \(t\), \(t+1\), \(t+2\), and \(>2t\) word changes, including positions 0 and \(N-1\), both interleave halves, and full-word versus half-word changes.
+- Include crafted \(>t\) patterns that cause BM to produce a plausible low-degree miscorrection so the SHA-256 refusal path is exercised, not only the \(v>t\) path.
+- Include a nonzero syndrome-kernel perturbation of weight \(2t+1\) (17 for \(t=8\)): all syndromes remain consistent; SHA-256 must refuse.
+- Verify refusal is atomic: input tape and check bytes unchanged after `REFUSED`.
+- For 32-bit tapes, explicitly test the union-weight policy for split-half \(t+1\) patterns.
+- Confirm acceptance only after syndrome recheck and SHA-256 match; never return an unverified candidate.
+
+## 3. V16 78-case spectrum: known facts and gaps
+
+Supplied release facts from `v16/v16_release.json` (SHA-256 `cb3d64488b774ff0472284797b6d71871aae4afd407dcf08aefbe6c4d4ab81ce`), `v16/RELEASE.md`, and `v16/README.md`:
+
+- Full snapshot restored **78/78** changed tapes; two-word method **36/78**; hybrid **48/78**.
+- Each profile passed 222 registered cases and 15 OP57 cases with 12 declared registry additions.
+- Four separate million-stage sequences matched independent traces; all 234 routes stopped; OP64 returned a checked SAT assignment on the connected 524,287-variable case.
+- OP56 median ratios: 25.09× guest computation, 1.11× end-to-end.
+
+The **exact 78-case spectrum is not present in the supplied context**. Missing are the per-case clean/dirty tapes, changed-word counts, whether counted at 16-bit or 32-bit granularity, changed indices, and which cases require more than 2 words. Therefore the codec cannot yet be claimed to recover 78/78: with \(t=8\), it recovers a case only if that case has at most 8 changed words, and otherwise must refuse or at minimum never falsely accept. The 36/78 two-word result is an aggregate baseline, not a confirmed histogram.
+
+The test specification against that spectrum is: for every one of the 78 cases, compute the exact word-level error weight \(w\) from the clean/dirty pair; record `RESTORED` for \(w\le t\), and `REFUSED` (or at least no false repair) for \(w>t\). Comparing the codec’s per-case result with the full-snapshot, two-word, and hybrid baselines requires the missing case manifest. A t=8 result of 78/78 is conditional on every one of the 78 cases having \(w\le8\).
+
+## Unresolved gaps and decisions for the coordinator
+
+1. **Count mismatch:** context has six refuted traps; the assignment says five. The suite above covers all six.
+2. **Missing 78-case artifacts:** no histogram or per-case dirty/clean states are supplied, so 78/78 and the appropriate \(t\) cannot be verified from this report alone.
+3. **Word-width ambiguity in the spectrum:** it is not stated whether the 78 changed tapes are 16-bit or 32-bit and whether changed counts are words or 16-bit symbols; storage is 64 B versus 96 B at \(t=8\).
+4. **“Seeded dirty” meaning:** whether the codec encodes the initial clean reference or a later dirty baseline changes what SHA-256 represents; the design assumes the former.
+5. **Profile metadata:** to stay at exactly 64/96 bytes, field polynomial, \(N\), \(t\), width, interleave layout, endianness, and hash domain must be fixed out-of-band. Otherwise a header is required.
+6. **Strict refusal on 32-bit split errors:** without a union-weight gate the codec can exactly repair some \(>t\)-word split-half patterns; strict “refuse all \(>t\)” requires that gate.
+7. **SHA-256 trust:** zero false repair assumes a trusted, immutable stored digest and computational collision/second-preimage resistance. It is not authentication against an adversary able to rewrite the checks.
+8. **Scope of non-retention audit:** T6 covers only declared surviving variables under the isolated-decoder model; Python runtime copies and unzeroed memory are outside that model, and the source gives no general catalytic lower bound.
+9. **Source status:** KBQA context states the V16 control files are uncommitted; none of those files, hashes, or replays was inspected here.

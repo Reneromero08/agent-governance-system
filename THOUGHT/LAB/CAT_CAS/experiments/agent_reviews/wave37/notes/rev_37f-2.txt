@@ -1,0 +1,51 @@
+## Scope
+
+Read-only review of the supplied source and execution text only. The source ends mid-line inside `build_donor_findings`, and the results JSON is truncated, so `main`, tape initialization, receipt-chain hashing, result writing, and the remainder of donor reporting could not be checked. No complete fixed file can be produced from the supplied excerpt.
+
+## Confirmed controls
+
+- **No visible leakage into either fit.** In `generate_task_data`, `oracle_direction` (`w`) and `signs` (`c`) are local to their branches and are not returned. `run_blind_benchmark` calls `fit_readout(arm, data["train_x"], data["train_y"], RIDGE_LAMBDA)` only; neither generator parameters nor dataset seeds enter `fit_readout`.
+- **Parameter-count parity is real.** Both arms use `PARAM_COUNT = DIM + 1 = 13`: 12 slopes plus one unpenalized intercept, identical standardization and ridge value, and both solve the same normal-equation form. Parity is explicitly asserted for parameter count, slope length, training digest, and feature length.
+- **Blind readout noise is shared across arms.** `readout_noise_vector(task, dataset_seed, draw)` does not contain arm or regime, so both arms use the same 12 Gaussian draws per task/seed. `NOISE_DRAWS = 12` for both. Matched scales are `0.08/0.08`, `0.25/0.25`, `0.45/0.45`; the swapped control is `j_space=0.45`, `linear=0.08`.
+- **Reported blind results match the reported findings.** `linear_sign`: linear wins every matched regime. `curved_bilinear`: J-space wins every matched regime. Swapped winners are linear on `linear_sign` and J-space on `curved_bilinear`, consistent with the accuracy tables.
+- **Donor negative finding is honest.** The output correctly reports that aligned transfer does not beat both controls by more than `0.05` in every clean receiver/task cell; `curved_bilinear/linear` is `0.506510` aligned vs `0.497396` scrambled, a `0.009114` difference.
+- **Tape integrity path is coherent.** Header format is 8-byte magic plus two 32-bit integers; extraction checks magic, loan ID, length, decoded payload, and exact spec equality. Restoration verifies both full bytes and SHA-256. The three tape fault controls fail before `completed_loans` increments and restore the tape. Output confirms all four negative kills and `all_restores_verified: true`.
+
+## Findings and weak controls
+
+1. **Vacuous anchor-distinctness assertion in `run_donor_benchmark`.**  
+   `anchor_digest = rows_digest(anchors_x)` hashes only feature doubles. The comparisons use `data["train_digest"]` and `data["test_digest"]`, produced by `split_digest`, which hashes a label integer before every row. The digest formats differ, so the inequality checks would pass even if the anchor rows were identical to training or test rows. The checks do not verify the stated distinctness property.
+
+2. **`local_known_w_refutation` is not a matched-noise replay.**  
+   - J-space is always assigned `z0` with norm `4.2`; linear is always assigned `z1` with norm `5.7`.
+   - In matched regimes, each arm still receives a different noise draw, and the same two draws are reused across all sigma cases. This confounds arm identity with noise sample and magnitude.
+   - It uses one 32-item deterministic fixture, not the NEO fixture. Output differs materially from `neo_reported_refutation`: zero `28/28` vs `32/32`, matched `0.08` `29/29` vs `32/31`, matched `0.45` `28/21` vs `26/24`, swapped `28/29` vs `26/31`.
+   - `neo_reported_refutation` merely re-encodes supplied constants; it is not computed evidence. The output labels it as supplied, but the local function does not reproduce or validate those numbers.
+
+3. **`oracle_returned` is a literal self-report, not an anti-leak assertion.**  
+   `generate_task_data` always returns `"oracle_returned": False`; it would not detect an oracle returned under another key or embedded in another object. Actual code inspection still supports no leakage into `fit_readout`, but the assertion itself is weak.
+
+4. **Noise matching is relative to fitted weight norm.**  
+   Evaluation uses `coeffs[j] = weight_scale * (unit_weights[j] + sigma * noise[j])`, so the absolute perturbation depends on each arm's fitted slope norm. The procedure is identical across arms and explicitly described in the protocol, but equal `sigma` does not mean equal absolute coefficient perturbation. The phrase “both arms remain coefficient-matched” is therefore imprecise if read as value-level matching; only parameter count and procedure are matched.
+
+5. **Curved-task inductive-bias caveat is not stated in `honest_findings`.**  
+   The J-space map `x_i + x_i*x_{i+1}` contains the exact cyclic interaction monomials used by `curved_bilinear`, whereas the linear arm has only first-order terms. The signs `c_i` are not leaked, but the J-space arm has a fixed structural prior aligned with the task. The protocol JSON discloses the map and task formula, but the headline finding does not call out this built-in advantage.
+
+6. **Blind benchmark has no clean (`sigma=0`) regime and only one swap direction.**  
+   The blind table contains matched `.08/.08`, `.25/.25`, `.45/.45` and one swapped `.45/.08`; it has no inverse `.08/.45` blind cell. Clean baselines exist only for the donor controls and known-`w` fixture. This is a coverage limitation, not evidence of leakage.
+
+7. **Donor findings only summarize clean controls.**  
+   `build_donor_findings` reads only `clean_0.0`. The `matched_0.08` donor cells are generated and stored but are not summarized in the visible findings. The truncated JSON prevents checking the noisy donor values.
+
+8. **Unique receipt accounting cannot be reconciled from the visible source.**  
+   Visible normal successful tape loans total `48` blind (`2 tasks × 4 regimes × 2 arms × 3 seeds`) plus `24` donor (`2 tasks × 2 arms × 3 controls × 2 regimes`) = `72`. STDOUT reports `normal_loans_completed: 73`. The three negative-control faults do not increment `completed_loans`. One successful loan must be outside the visible excerpt or the count is inconsistent; `main` is truncated.
+
+## Gaps
+
+- Missing remainder of `build_donor_findings`, `main`, tape construction (including the claimed 16 KiB size), header assertions, receipt-chain hashing, assertion accounting, known-`w` integration, and results-file generation.
+- Results JSON is truncated before donor and negative-control details.
+- No runtime/elapsed value appears; the `<15s` requirement cannot be verified from supplied text.
+- Pure 7-bit ASCII compliance is verified only for the visible portion.
+- `STDERR` is empty and STDOUT says `status: PASS` with `245` assertions, `73` normal loans, all four negative kills, and matching seed/final SHA-256 values, but that does not resolve the anchor-digest or known-`w` control weaknesses.
+
+`VERDICT: APPROVED_AS_IS` is not supported by the supplied evidence. Coordinator judgment is required because the source is incomplete and at least one verification assertion is vacuous.

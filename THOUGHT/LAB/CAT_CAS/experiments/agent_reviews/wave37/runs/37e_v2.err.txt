@@ -1,0 +1,1 @@
+Expected disk-backed Scratch at $AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/wave37_delegate, got fuseblk

@@ -1,0 +1,101 @@
+Read-only report based only on the supplied excerpts; no files were opened.
+
+## Study 268 facts
+
+Sources are under `CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/`: `glue268.py`, `binding268.py`/`binding268.json`, `glue268.json`, and `STUDY268.md`. Supporting summary: `PRIMONSWARM-20261215142556`.
+
+Conditions: archived numerical Study 260 fits at `y = 1`, cutoff `0.0001`, one copy of each fit available, retrospective inventory control after the cyclic mismatch.
+
+### Current implementation in `glue268.py`
+
+- `count(options)` computes  
+  `local = prod(len(line) for line in options)`  
+  and refuses if `local` is outside `(0, 1_000_000]`. It then enumerates the full Cartesian product and keeps tuples whose entries are all distinct:
+  `whole = [list(xs) for xs in product(*options) if len(set(xs)) == len(xs)]`.
+- `run()` extracts `options = [line[0]["kept"] for line in panel["decisions"]]`.
+- It requires `len(whole) == 1` (`"Unresolved assignment"`), then grades the assignment with `panel["keys"]` and requires the graded list to equal `range(76)`.
+- `blockers` is built for each alternate option `c != solution[i]`: it requires exactly one row `j` whose option list is exactly `[c]`, and records row `j` as the owner of that alternative. Multiple or zero such owners raise `"No unique forced owner"`.
+- For each blocker owner, `holes` removes that owner row and calls `count(sub)` again, recording the number of distinct-valued assignments for the remaining rows.
+- The forced-duplicate test takes the two lowest-ID blocker rows `u, v`, replaces `v`'s options with `options[u]`, requires the resulting panel to have no global assignments (`"Empty is not unique"`), and stores `impossible=count(bad)[0]`.
+
+### Reported results
+
+From the supplied Study 268 finding/evidence:
+
+| Panel/test | Result |
+|---|---|
+| Original 76-row panel | 32 local possibilities; exactly 1 valid global assignment; correct on all 76 rows |
+| Forced duplicate of two compulsory choices | Same 32 local possibilities; 0 global assignments |
+| Drop compulsory row 55 | 4 valid assignments for the remaining rows |
+| Drop compulsory row 61 | 2 valid assignments |
+| Drop compulsory row 70 | 2 valid assignments |
+
+The excerpt does not print the `local` field directly, but “32 choices” and “same 32 local possibilities” are consistent with `local = 32`.
+
+### Important implementation details/gaps
+
+- `glue268.py` does **not** use bipartite matching; it enumerates the Cartesian product. A guard limits that to 1,000,000 local tuples.
+- `impossible` is **not** the global count for the duplicated panel. `count(bad)` returns `(local, whole)`, and `run()` stores `count(bad)[0]`, the local product. Under the reported 32 local possibilities, `glue268.json` would record `impossible = 32`, while the actual global count for that panel is 0 and is only checked by `need`, not stored in its own field.
+- The row-removal sensitivity counts are over **75 rows and 76 fit columns**. They count injective assignments of the remaining rows into the retained fit inventory, not perfect matchings covering all 76 fits. Removing a fit column itself is a different test and is not shown.
+- `count()` does not deduplicate duplicate labels within one row’s option list; repeated entries would be enumerated repeatedly.
+- `blockers` assumes every non-solution option belongs to a fit whose compulsory owner is a singleton row in the original panel. This is stronger than general uniqueness: a unique matching can exist with alternates ruled out only by Hall/matching constraints, without a singleton owner. The current code raises rather than handling that case.
+- The excerpt does not show `binding268.json` or `binding268.py`, so the actual option-list lengths, option multiplicities, column universe, and whether `local = 32` exactly cannot be independently verified.
+
+## Exact verifier specification
+
+### Graph formulation
+
+Let rows be \(R\), fit inventory be \(C\), and allowed sets be \(S_i \subseteq C\).
+
+- For the original 76-row panel, a valid joint assignment is an injective map \(R \to C\). If \(|R|=|C|=76\), this is exactly a **perfect matching** in the bipartite graph \(G=(R,C,E)\), where \(E=\{(i,c):c\in S_i\}\).
+- If \(n=75\) after dropping an owner row while retaining all 76 fits, valid assignments are **row-saturating matchings**, not perfect matchings.
+- A row-saturating matching of \(n<m\) columns can be converted into a square perfect-matching count by adding one dummy row connected to every column. Each injection then corresponds to exactly one perfect matching: the dummy row is matched to the unique unused fit.
+- If a fit column is removed from the inventory while a row whose only option is that fit remains, the graph has no matching covering all rows; the exact global count is 0.
+
+### Exact counting
+
+For a chosen row \(r\),
+
+\[
+N(G)=\sum_{c\in S_r} N\bigl(G-\{r\}-\{c\}\bigr),
+\]
+
+with \(N=1\) when no rows remain and \(N=0\) if any row is empty or no matching saturates all rows. Exact speedups that remain valid:
+
+- detect impossibility first with maximum bipartite matching;
+- factor the count as a product over disconnected bipartite components;
+- peel forced degree-1 rows when the matrix is square, and remove forced degree-1 columns only when every column must be covered;
+- choose a minimum-degree row for branching;
+- memoize residual subgraphs.
+
+Exact counting of perfect matchings is #P-complete in general. There is no polynomial-time worst-case guarantee for exact counts; “fast” here comes from sparsity, forced reductions, components, and feasibility pruning. The current panel, with only 32 local possibilities, is already trivial for enumeration.
+
+### Unique-versus-multiple certification
+
+If only uniqueness needs to be certified, it is polynomial:
+
+1. Find one maximum/perfect matching \(M\), e.g. by Hopcroft–Karp, \(O(E\sqrt V)\).
+2. For each nonmatching edge \((r_i,c)\) where \(c\) is matched to row \(r_j\), add a directed arc \(i\to j\) on the row set.
+3. \(M\) is the unique perfect matching iff this directed graph has no directed cycle.
+
+A directed cycle is an \(M\)-alternating cycle; toggling it gives a second assignment. This test distinguishes exactly 1 from at least 2 without enumerating assignments. Exact counts beyond “at least two” require the recurrence above.
+
+### Sensitivity-test semantics
+
+- **Original panel:** square 76-row/76-fit perfect-matching count must be exactly 1.
+- **Forced duplicate:** two rows are forced to the same singleton fit. Hall obstruction with maximum matching size below the number of rows; exact count must be 0 and the verifier must report refusal/no matching, never uniqueness.
+- **Dropping owner row:** remove the row only, retain all 76 fits. Count injections via a rectangular matching or the dummy-row construction. Reported values are 4 for row 55, 2 for row 61, and 2 for row 70.
+- **Missing fit/column test:** remove the fit rather than the owner row. This is a different sensitivity test and is not performed by `glue268.py`; retaining the forced owner row makes the assignment impossible.
+
+A structured result should separate `local_possibilities`, `global_assignments`, `unique`, and a refusal reason (`no_matching`, `duplicate_forced_choice`, etc.). This avoids the `impossible`-field ambiguity in `glue268.py`.
+
+## Unresolved gaps
+
+1. `binding268.json` contents and `binding268.py` are not supplied, so the exact option structure, fit-ID universe, and per-row multiplicities are unverified.
+2. `glue268.py` checks distinctness only; it does not explicitly assert that options range over exactly the same 76 inventory IDs represented by `panel["keys"]`.
+3. The blocker/singleton-owner construction is narrower than general bipartite uniqueness; general Hall-constrained alternatives are untested.
+4. Row-removal counts are rectangular 75-by-76 injection counts, not full-inventory perfect matchings. The intended meaning of “missing owner” versus “missing fit column” should be fixed explicitly.
+5. No existing test in the excerpt demonstrates a non-unique panel with multiple valid global assignments, an option-duplicate case, a >1,000,000-local-product panel, or a missing fit column.
+6. The shown code is a retrospective checker; it contains no gate that prevents a later query when the global count is not exactly 1. That gating requirement is stated in `Next` but is not implemented in the supplied excerpt.
+
+Research-Gate: diagnostic historical agent comparison without independent validation

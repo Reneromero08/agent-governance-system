@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37h_anti_illusion_audit_suite.py", line 1686, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37h_anti_illusion_audit_suite.py", line 1658, in main
+    results = build_results()
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37h_anti_illusion_audit_suite.py", line 1159, in build_results
+    require(clean_det["verdict"] == "PASS", "trap1 false positive on clean seed")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37h_anti_illusion_audit_suite.py", line 36, in require
+    raise AssertionError(message)
+AssertionError: trap1 false positive on clean seed

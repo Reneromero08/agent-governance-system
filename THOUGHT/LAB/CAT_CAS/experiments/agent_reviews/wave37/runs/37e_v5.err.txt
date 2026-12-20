@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 1608, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 1498, in main
+    packet = _derive_packet(study_dir, refs)
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 1221, in _derive_packet
+    raise RuntimeError("Unable to derive exact Study 267 packet: %s" % last_error)
+RuntimeError: Unable to derive exact Study 267 packet: 'arb_mat' object has no attribute 'det'

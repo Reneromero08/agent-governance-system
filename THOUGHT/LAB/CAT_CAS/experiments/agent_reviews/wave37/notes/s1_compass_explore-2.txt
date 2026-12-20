@@ -1,0 +1,152 @@
+## Verdict
+
+**No.** Preserving the common-intercept pairwise agreement count \(H(i,j)\) does **not** guarantee uniform separation once the clock/target action is non-cyclic. It fails already for the Klein four-group \(\mathbb Z_2\times\mathbb Z_2\), and the same construction lifts to \(D_4\) and \(S_3\). The cyclic case works only because a finite cyclic group has a **unique subgroup of each order**; the cardinality \(H(i,j)\) therefore determines the actual image/kernel subgroup. On non-cyclic groups, equal-sized subgroups and cosets are generally different, and \(H\) forgets which one occurs.
+
+## Why \(H\) is sufficient in the cyclic case
+
+For affine addresses on a clock group \(G\),
+\[
+A_i(g)=a_i+\rho_i(g),
+\]
+the common-intercept equality set of a pair is
+\[
+K_{ij}=\{g\in G:\rho_i(g)=\rho_j(g)\},
+\qquad H(i,j)=|K_{ij}|.
+\]
+The actual equality equation with intercepts is
+\[
+\rho_i(g)-\rho_j(g)=a_j-a_i.
+\]
+It has a solution iff
+\[
+a_j-a_i\in \operatorname{Im}(\rho_i-\rho_j),
+\]
+and then the solutions form a coset of \(K_{ij}\).
+
+For \(G=\mathbb Z_q\) and linear rates, \(\operatorname{Im}(\rho_i-\rho_j)\) is the unique subgroup of order \(q/H(i,j)\). Thus \(H\) determines both the kernel and the image subgroup, so it determines solvability. This uniqueness disappears in non-cyclic groups.
+
+## Explicit counterexample on \(\mathbb Z_2\times\mathbb Z_2\)
+
+Let the phase/symbol group be
+\[
+V=\mathbb F_2^2=\{0,p,q,r\},\qquad p+q=r,\ p+q+r=0.
+\]
+Take four rate maps \(\rho_i:V\to V\) defined through the homomorphism
+\[
+\chi(x_1,x_2)=x_1\in\mathbb F_2
+\]
+by
+\[
+\rho_i(g)=\chi(g)\,u_i,
+\]
+with
+\[
+u_0=0,\quad u_1=p,\quad u_2=q,\quad u_3=r.
+\]
+Let \(L:V\to V\) be the order-three linear map
+\[
+L(p)=q,\qquad L(q)=r,\qquad L(r)=p,
+\]
+and set intercepts
+\[
+a_i=L(u_i).
+\]
+Explicitly,
+\[
+a_0=0,\quad a_1=q,\quad a_2=r,\quad a_3=p.
+\]
+Define the valid table by
+\[
+A_i(g)=a_i+\chi(g)u_i.
+\]
+
+On the two phases with \(\chi(g)=0\), the column is
+\[
+(a_0,a_1,a_2,a_3)=(0,q,r,p),
+\]
+a permutation of \(V\). On the two phases with \(\chi(g)=1\), the column is
+\[
+(a_i+u_i)=(0,r,p,q),
+\]
+also a permutation of \(V\). Hence the table is uniformly separated.
+
+For every pair \(i\ne j\),
+\[
+K_{ij}=\ker\bigl((u_i-u_j)\chi\bigr)=\ker\chi,
+\]
+so
+\[
+H(i,j)=2\quad(i\ne j),\qquad H(i,i)=4.
+\]
+Thus every off-diagonal entry of \(H\) is equal to \(2\); the entire \(H\)-matrix has full \(S_4\) symmetry.
+
+Now apply the intercept permutation swapping indices \(0\) and \(1\):
+\[
+(a_0,a_1,a_2,a_3)\longmapsto(a'_0,a'_1,a'_2,a'_3)=(q,0,r,p),
+\]
+leaving all rates \(\rho_i\) fixed. Every \(H(i,j)\) is unchanged. On a phase with \(\chi(g)=1\), the new column is
+\[
+(a'_i+u_i)=(q,p,p,q),
+\]
+which has only two distinct values and two collisions. Therefore uniform separation fails while the complete pairwise agreement-count matrix \(H(i,j)\) is preserved.
+
+Equivalently, after the swap, for pair \((1,2)\) and pair \((0,3)\),
+\[
+a'_i-a'_j\in \operatorname{Im}(\rho_i-\rho_j),
+\]
+so the shifted equality coset becomes nonempty. \(H\) recorded only the size of the kernel, not which line in \(V\) was the image.
+
+## \(D_4\) and \(S_3\)
+
+The same construction works for any finite group \(G\) having a surjection onto \(C_2\). Choose one such character \(\chi:G\to\mathbb F_2\), use the same target \(V=\mathbb F_2^2\), the same \(u_i\), the same \(L\), and define
+\[
+\rho_i(g)=\chi(g)u_i,\qquad A_i(g)=a_i+\chi(g)u_i.
+\]
+The table is valid for exactly the same two-column reason: the \(\chi=0\) column is \(a_i\), and the \(\chi=1\) column is \(a_i+u_i=(L+I)u_i\), and \(L+I\) is invertible because \(L\) has no nonzero fixed vector.
+
+- **\(D_4\)**: let \(\chi(r^k s^\varepsilon)=\varepsilon\bmod 2\). Then \(\ker\chi\) is the rotation subgroup \(C_4\), of size \(4\). For every \(i\ne j\),
+  \[
+  H(i,j)=|\ker\chi|=4,\qquad H(i,i)=8.
+  \]
+  Swapping intercepts \(0\) and \(1\) breaks validity on the \(\chi=1\) coset.
+
+- **\(S_3\)**: let \(\chi=\operatorname{sgn}\). Then \(\ker\chi=A_3\), of size \(3\). For every \(i\ne j\),
+  \[
+  H(i,j)=3,\qquad H(i,i)=6.
+  \]
+  Again the same intercept swap creates collisions on the odd-permutation coset.
+
+These examples already factor through \(C_2\); noncommutativity is not even needed for the failure. The defect is the loss of **which subgroup/coset** realizes the image, not merely noncommutativity.
+
+## Exact replacement invariant
+
+For affine homomorphic rates, replace the scalar \(H(i,j)\) by the pair-indexed **subgroup-plus-coset datum**
+\[
+\boxed{\ \mathcal I(i,j)=
+\Bigl(\operatorname{Im}(\rho_i-\rho_j),\; a_j-a_i+\operatorname{Im}(\rho_i-\rho_j)\Bigr)
+\ }
+\]
+for every \(i<j\). Equivalently, retain the actual common-intercept coincidence subgroup
+\[
+K_{ij}=\ker(\rho_i-\rho_j)
+\]
+as a **specific subgroup**, not merely its order, together with the relative intercept coset in the quotient by the image. Uniform separation is exactly the nonzero-coset condition
+\[
+a_j-a_i\notin \operatorname{Im}(\rho_i-\rho_j)
+\quad\text{for all }i\ne j.
+\]
+A sufficient and minimal invariant for deciding legality of every re-pairing of rates and intercepts is therefore the whole family of image subgroups together with the intercept-difference classes modulo those subgroups.
+
+For a nonabelian or nonlinear clock action, the coordinate-free version is the **orbit–coset profile**: for each pair \((i,j)\), record the actual coincidence set
+\[
+\{x\in X:A_i(x)=A_j(x)\}
+\]
+as a (possibly empty) union of clock orbits/cosets, with its stabilizer/coset transport structure, rather than only its cardinality. The cardinality \(H(i,j)\) is a projection of this profile and is injective only when every order determines a unique subgroup/coset—true for cyclic clocks, false for \(\mathbb Z_2\times\mathbb Z_2\), \(D_4\), and \(S_3\).
+
+## Source locations and gaps
+
+- Primary claim and cyclic theorem: `CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_to_preserve/protocol.md`, `proof73.py`, `induce73.py`, `tests73.py`, `learning73.holo`, `choices73.holo`, `audit73.py` (COMPASS-20261216011609).
+- Failure of larger feasible sets / extra anonymous probe: `followup.md`, `mixed73.py`, `mixed73.json` (COMPASS-20261216011613).
+- Pair-cut and contact checks: `reuse73.py`, `matrix73.py`, `menu73.py`, `scores73.holo`, `REPORT.md` (COMPASS-20261216011612).
+
+**Gap:** The supplied text of COMPASS-20261216011609 is truncated before the passage describing the “5-symbol counterexample”; I could not independently verify that example’s definitions. The counterexamples above are derived mathematically from the visible cyclic formulation and do not depend on that truncated passage. Five symbols alone would not cause this failure if the structure were cyclic \(C_5\); a genuine 5-symbol counterexample must carry a non-cyclic action or non-unique orbit/coset structure.

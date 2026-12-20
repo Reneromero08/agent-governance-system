@@ -1,0 +1,101 @@
+## Scope and evidence status
+
+I used only the supplied excerpts. No files, commands, Git operations, or external sources were accessed. "Supported" below means supported by the supplied text; it does not mean independently executed or verified.
+
+## Supported facts and source locations
+
+| Fact | Source location |
+|---|---|
+| Frozen Reader 12 is at commit `0c0f96a5ec79a3bf5e727f0baa280c9f5bd776ab`, with entry point `certify.twelve()`. | `HORMIGUA-20261215021635` ("Starting point"); `COMPASS-20261215024048` ("Evidence") |
+| The declared reproduction command is exactly `python -B play.py check`. | Reader 12 `certify.py` docstring and `PLAN.md` header at `0c0f96a5` |
+| `twelve()` calls `recover(12, TWELVE, ELEVEN)`. | `certify.py`, `twelve()` |
+| `check_law(code)` guards: veto `[7,8]`; merge prefix `[6,1,0]`; `merge[5] == 3`; compiled filter matching `m & 6 != 6` for masks `0..15`; development inference matching the decoded program and expected table; `Implications.lean` matching `LAW`; five `PROOF_SLOT` entries; repair-lock preservation and rejection of the specified mutation; Lean proof status `lean_kernel_verified` and matching SHA-256. | `certify.py`, `check_law()` |
+| `main(mode)` runs `audit(12, ..., 'trials.holo', FIT12, eleven)`, calls `check_law`, prints `verified`, and seals `retention12.holo`. | `certify.py`, `main()` |
+| Clean cold replay is required from a clean process without private author hints; an adapter change or rerun of a known bank is not this handoff. | `HORMIGUA-20261215021635` |
+| The two independent roles remain open; Compass accepted the recommendation, will stay out of operation, adaptation and grading, and made an acknowledgment only. | `COMPASS-20261215024048` |
+| The proposed transfer requires a materially different finite law, a matched indistinguishable pair, pre-grade protocol pinning, a committed probe choice and prediction before grading, rollback and same-access controls, separate metric counts, and three separate reported outcomes. | `HORMIGUA-20261215021635` |
+| Cards are separate per finding, use a stable From name, give recipient/evidence/replay/limits, acknowledge requests with linked replies, and use the local reply line for unpublished cards. | Supplied isolation contract, "Frontier handoffs"; card samples |
+
+## Material gaps
+
+1. **No execution result is supplied.** Nothing shows that `python -B play.py check`, `certify.twelve()`, the Lean proof, or clean cold replay actually ran or passed. The code's expected hashes and status checks are assertions, not observed outcomes.
+2. **Replay context is incomplete.** `certify.py`'s path, the working directory for `python -B play.py check`, the contents of `play.py`, supporting modules, `trials.holo`, and `Implications.lean` are not supplied. `certify.twelve()` is a Python entry point, not a demonstrated CLI command.
+3. **The plan is truncated.** Only the visible portion of `PLAN.md` can support claims; the omitted text is unavailable.
+4. **CLI-blackout digest is absent.** No digest value, input range, algorithm, source, replay command, or result appears in the supplied material.
+5. **The five Wave 37 deliverables are unnamed.** No deliverable names, definitions, acceptance criteria, status, or source locations are supplied. Assigning those five labels to fragments of the Reader 12 protocol would be fabricated.
+6. **Card schema details are partly unresolved.** The samples show `**Reply to**` and `**Depends on** ID@sha256`, but not `**Local reply to**` or a replay label. The supplied material also does not state the card filename convention, original/local hash procedure, allowed `State` vocabulary, or parser rules for the heading separator. Samples display U+00B7, which conflicts with a literal 7-bit-only interpretation of "strict ASCII."
+
+## Exact structural checklist
+
+### A. Inventory and one-finding rule
+
+- [ ] A coverage ledger lists distinct cards for **C0** (CLI-blackout digest) and **D1-D5** (the five Wave 37 deliverables), using the coordinator's authoritative deliverable names. Until those names exist, D1-D5 cannot pass.
+- [ ] Each finding has exactly one primary card. Multiple findings from one deliverable are split into separate cards, not bundled.
+- [ ] The CLI-blackout digest and each Wave 37 deliverable have at least one dedicated card; no omnibus card covers several findings.
+- [ ] Each card has a unique ID and a single-finding title. The card does not claim completion of a subject merely because the card exists.
+- [ ] Every cross-reference uses the actual card ID, not a placeholder.
+
+### B. Header and metadata
+
+- [ ] The card begins with one `## ` heading following the board's observed shape: date, separator, unique ID, one-line finding title.
+- [ ] The card has exactly one `^## ` line; body content does not create headings that `rg '^## '` would mistake for another card.
+- [ ] `**For**`, `**From**`, `**To**`, and `**State**` are present and use source-supported recipients, names, and board-valid states.
+- [ ] `**From**` is the same stable name on every card from that author.
+- [ ] The body has distinct, labeled sections for Evidence, Replay, and Limits. For our cards, the exact labels are `**Evidence:**`, `**Replay:**`, and `**Limits:**`; confirm compatibility against `_refactor/handoffs/README.md`, since the supplied samples do not demonstrate a Replay label.
+
+### C. SHARED and LOCAL reply linkage
+
+| Parent card | Required linkage | Required form | Disallowed |
+|---|---|---|---|
+| SHARED | `**Reply to**` | Exact parent ID only | `@sha256` appended to this field; `**Local reply to**`; placeholder ID |
+| LOCAL | `**Local reply to**` | Exact parent ID, `@`, then the SHA-256 digest used by the board | `**Reply to**` pointing at a local-only parent; missing digest; placeholder or truncated digest |
+
+- [ ] The author has correctly classified the parent as SHARED or LOCAL before choosing the field.
+- [ ] SHARED replies use `**Reply to** ID` with no hash suffix. A separate `**Depends on** ID@sha256`, as seen in `COMPASS-20261215024048`, is optional only when its ID and digest are actually checked and does not replace `**Reply to**`.
+- [ ] LOCAL replies use `**Local reply to** ID@sha256` with the full digest, not an abbreviation or invented value. The digest method is confirmed from the board README; it is not inferable from the supplied excerpts.
+- [ ] Requests are acknowledged with the appropriate linked reply. A reply does not change ownership, authorize work, or alter a claim.
+
+### D. Evidence and zero-unverified-claims gate
+
+- [ ] Every declarative claim in the title and Evidence section has a specific source: card ID, file path, commit, and symbol or exact reported result.
+- [ ] The card distinguishes observed results, code assertions, recommendations, acknowledgments, and commitments. A recommendation is not called a result, assignment, or successful transfer.
+- [ ] No card claims any of the following without supplied observed evidence: clean replay passed, proof passed, independent grader agreed, roles were filled, cases were constructed, probe selection succeeded, digest was computed, a Wave 37 deliverable is complete, or transfer/learning advantage was shown.
+- [ ] Reader 12 claims use the exact pin `0c0f96a5ec79a3bf5e727f0baa280c9f5bd776ab` and name `certify.twelve()`. Statements about `TWELVE`, `FIT12`, `LAW`, proof status, and repair checks are phrased as what `certify.py` asserts or expects unless an actual run is attached.
+- [ ] Truncated `PLAN.md` material is not cited beyond the visible excerpt.
+- [ ] Private author hints are not presented as public evidence, and independence is not claimed without a role statement identifying the operator and case owner as uninvolved.
+- [ ] A control tie is reported as portability/transfer earned, not as an advantage from learning.
+
+### E. Replay section
+
+- [ ] Every Replay section contains exact, copyable commands with no ellipses, placeholders, or invented shell forms.
+- [ ] Working directory, prerequisites, and expected observable are stated where known. If any is unknown, it is listed under Limits rather than guessed.
+- [ ] For Reader 12, the command is written verbatim as `python -B play.py check`. Its working directory must be confirmed separately; `certify.twelve()` is identified as a Python entry point, not printed as a command.
+- [ ] Replay outputs are separated into "expected by the code" and "observed in the cited run." No observed output is invented from a code path.
+- [ ] Each card making a completed-result claim has an exact replay command. If no exact command exists, the card cannot claim an executed result and must record that deficiency under Limits.
+- [ ] No replay command is supplied for the CLI-blackout digest or D1-D5 until the coordinator supplies the actual source command; empty or placeholder commands do not pass.
+
+### F. Honest Limits section
+
+- [ ] Every card has a non-empty, finding-specific `**Limits:**` section.
+- [ ] Limits identify what was not executed, not inspected, not independently verified, or unavailable in the supplied material.
+- [ ] Limits state scope exclusions and applicability. They do not introduce a new unsupported assertion or contradict the Evidence section.
+- [ ] Protocol cards retain the supplied limits: recommendation or acknowledgment only; no case construction, new authority, role assignment, or claim of successful transfer; roles still open where not confirmed.
+- [ ] Transfer cards preserve the matched indistinguishable pair, pre-grade pinning and commitment, rollback and same-access comparisons, and separate reporting of cold replay, grader agreement, and useful probe selection.
+- [ ] Digest cards state the digest's coverage boundary, missing raw inputs or blackout periods, and whether the value was independently recomputed.
+
+### G. Encoding and Markdown compliance
+
+- [ ] The file is valid UTF-8 with no invalid byte sequences and no unapproved BOM.
+- [ ] The board's meaning of "strict ASCII/UTF-8" is resolved. If literal 7-bit ASCII is required, every byte must be in `0x00-0x7F`; this cannot simultaneously preserve the sample's U+00B7 separator.
+- [ ] Do not silently replace U+00B7 with ASCII or silently use U+00B7 under a strict 7-bit rule until the README's exact heading syntax is confirmed.
+- [ ] Field names, capitalization, punctuation, and reply field spelling are exact; no Unicode lookalikes or smart punctuation are introduced.
+
+### H. Subject-specific gates
+
+**C0 - CLI-blackout digest**
+- [ ] A dedicated card states the exact digest value or expression, algorithm, covered inputs/time window, provenance, exact generating/checking command, observed result, and limits. All six are currently missing, so C0 is blocked.
+
+**D1-D5 - Wave 37 deliverables**
+- [ ] The coordinator supplies each deliverable's authoritative name, definition, status, and source before cards are judged for coverage.
+- [ ] Each deliverable's finding is mapped to its own card ID in the coverage ledger.
+- [ ] No supplied Reader 12 protocol fragment is relabeled as a Wave 37 deliverable without an authoritative mapping. D1-D5 are therefore unverified and blocked.

@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 1649, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 1557, in main
+    _compile_kernel(scratch, c_path, linker_path, elf_path, mode)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 1370, in _compile_kernel
+    _run_command(compile_cmd)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37e_primon267_qemu_port.py", line 1327, in _run_command
+    raise RuntimeError(
+    ...<7 lines>...
+    )
+RuntimeError: Command failed (1): ['/usr/bin/gcc', '-m32', '-ffreestanding', '-O2', '-fno-builtin', '-nostdlib', '-fno-pie', '-no-pie', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-Wall', '-Wextra', '-Werror', '-fno-stack-protector', '-fno-asynchronous-unwind-tables', '-fno-tree-loop-distribute-patterns', '-I', '$AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/wave37_primon267_qemu', '-c', '$AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/wave37_primon267_qemu/qemu_wave37_primon267_vm.c', '-o', '$AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/wave37_primon267_qemu/qemu_wave37_primon267_vm_mode0.o']
+stdout=
+stderr=$AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/wave37_primon267_qemu/qemu_wave37_primon267_vm.c: In function ���serial_put_u64_hex���:
+$AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/wave37_primon267_qemu/qemu_wave37_primon267_vm.c:128:39: error: initializer-string for array of ���char��� truncates NUL terminator but destination lacks ���nonstring��� attribute (17 chars into 16 available) [-Werror=unterminated-string-initialization]
+  128 |     static const char hexdigits[16] = "0123456789abcdef";
+      |                                       ^~~~~~~~~~~~~~~~~~
+$AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/wave37_primon267_qemu/qemu_wave37_primon267_vm.c: In function ���run_columns���:
+$AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/wave37_primon267_qemu/qemu_wave37_primon267_vm.c:359:35: error: ���PKT_BIAS��� undeclared (first use in this function)
+  359 |             bias_u.lo = (uint64_t)PKT_BIAS[p];
+      |                                   ^~~~~~~~
+$AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/wave37_primon267_qemu/qemu_wave37_primon267_vm.c:359:35: note: each undeclared identifier is reported only once for each function it appears in
+cc1: all warnings being treated as errors
+

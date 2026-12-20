@@ -1,0 +1,14 @@
+WAVE 37D PRIMON 272 + PAIR 24/62 + STUDY 268
+answers: definition=coeff_signs_10_13 opposite_pairs=2157
+baseline sigma7: guaranteed=74/76 collisions=[[24, 62]]
+fixed sigma9: guaranteed=59/76 logs=228 | fixed sigma7: guaranteed=74/76 logs=228
+pilot pilot_keep7_or_switch9_T8eps: guaranteed=56/76 refusals=20 forced_wrongs=0 total_logs=316
+pilot pilot_keep7_or_switch5_T8eps: guaranteed=62/76 refusals=14 forced_wrongs=0 total_logs=316
+pilot pilot_keep7_or_switch6_T8eps: guaranteed=62/76 refusals=14 forced_wrongs=0 total_logs=316
+pilot pilot_9_keep7_5_T4_T16eps: guaranteed=52/76 refusals=24 forced_wrongs=0 total_logs=271
+pilot pilot_9_keep7_6_T4_T16eps: guaranteed=52/76 refusals=24 forced_wrongs=0 total_logs=271
+pair 24/62: span=0.017809 min_mag=0.937392 max_complex_diff=0.009802 max_fourth_span=0.026907
+sweep: 66 conditions, zero_new=23, total_new=1424, worst(k=44,sigma=9.0)=189
+study268: local=32 global=1 duplicate=0 graded=76 owners=[55, 61] holes={'70': 2, '55': 4, '61': 2}
+tape: sha256=51057b450bb18cfb90c02ca65c93d8ac30e6ab268d0a3580e3423280cf81ab0b restored=True corrupt_rejected=True
+checks_passed=True saved=$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37d_primon272_pilot_and_pair24_62_results.json

@@ -1,0 +1,114 @@
+## Evidence limit
+
+Per the read-only, no-tools instruction, I did not open files or run commands. I cannot verify that the artifact paths exist, read their contents, or confirm their hashes. The facts below come only from the supplied cards and code fragments.
+
+## (a) Fair, all-excursion-costed walk benchmark
+
+### Supplied facts
+
+From **COMPASS-20261215133827**:
+
+- Reader 69 kept the previous skill across all 48 retests and restored the parent.
+- Removing the adaptive choice of search rule while retaining the first operation matched coverage.
+- The card separates two controls: **retained-solution/incumbent effects** and **search-policy effects**.
+- Disposition of accept-worse was deferred pending a test on **Reader 68 openings**.
+- Reader 69’s frozen objective was blind measurement transfer; it had **no walks or uphill edges**. It therefore supplies controls and a warning about confounds, not walk measurements.
+- The card’s stated comparison costs **all excursions** and contrasts:
+  1. last-reference ban,
+  2. all-visited exclusion,
+  3. accepting uphill steps,
+  with the **same preserved incumbent**.
+- It records no walk data and makes no claim about Wall-3 policy or hardware.
+
+Named source locations, unverified here:
+
+- `THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_from_its_own_discoveries/protocol.md`
+- `.../learning_from_its_own_discoveries/REPORT.md`
+- `.../learning_from_its_own_discoveries/audit69.py`
+- `.../learning_from_its_own_discoveries/tally69.py` — named in Evidence, but no hash is supplied for it.
+
+### Benchmark contract
+
+1. **Hold the incumbent mechanism fixed.**  
+   All three arms use the same incumbent representation, update rule, restoration rule, and termination condition. In the uphill arm, accepting a worse current state must not overwrite the preserved incumbent. Comparing an incumbent-preserving arm against another arm with different retention would repeat the confound Reader 69 separated.
+
+2. **Pin the three policy definitions before running.**  
+   The card names last-reference ban and all-visited exclusion but does not define their state memory, ban duration, or interaction with restoration. Their operational definitions must come from the source policy or a frozen specification. This is a concrete evidence gap, not something to infer from the names.
+
+3. **Charge every excursion in the same units.**  
+   Count every proposal or evaluation, rejected move, reversal, repeated visit, uphill move that later returns no improvement, and any paid restoration. If restoration to the incumbent is free in the model, declare it free for every arm. Do not count only moves contributing to the final path or successful excursions.
+
+4. **Compare final retained incumbents, not current locations.**  
+   For each run, success and final quality refer to the preserved incumbent. Primary economic outcomes are paired total cost to reach the target/improvement, success within a common budget, and final incumbent quality at exhaustion. Failed or budget-limited runs must remain in the results. Excursion count, uphill steps, unique states, and revisit count are diagnostics, not substitutes for total cost.
+
+5. **Use identical instances and openings.**  
+   Pair arms on the same Reader 68 openings, objective, graph/neighborhood, and budget, with predeclared seeds and tie-breaking. Report the paired cost distribution and failures, not only the best trajectories or arms.
+
+6. **Answer the deferred question only in a walkable domain.**  
+   The domain must contain actual walk edges and objective-worsening steps. Reader 69’s blind measurement-transfer results cannot supply those edges or establish an accept-worse result.
+
+### Gaps
+
+- No Reader 68 opening data, transition rule, walk algorithm, or objective values appear in the supplied text.
+- No definition of “last-reference ban” or “all-visited exclusion” is supplied.
+- No walk cost unit, budget, restoration cost, or empirical outcome is supplied.
+- The card states the comparison but gives no evidence that any arm wins under all-excursion accounting.
+
+## (b) Exact edit-versus-deeper-search economics on witnessed ambiguities
+
+### Supplied facts
+
+From **COMPASS-20261215125047**:
+
+- On the remaining two linked menus, opposite signs of a single bit produce the same transcript for **every adaptive order** under the existing instrument.
+- The comparison holds the same anchor and site sets.
+- All **118 legal probe-and-gain combinations per menu** were checked.
+- At most two triples can separate the ambiguity, with “one erasable per sign” as stated by the card.
+- Each edit can add at most one distinguishing triple, so the one- and two-swap edit counts are minimal under those conditions.
+- No repeated triple is used.
+- After Reader 66’s rule reordered one and two triples, both trees reached the eleven-contact lower bound over 18,484 events.
+- The recorded open comparison is explicitly: **alter the instrument versus buy more search on a witnessed ambiguity**.
+
+Named source locations, unverified here:
+
+- `THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_escape/extend68.py`
+- `.../learning_to_escape/extend68.holo`
+- `.../learning_to_escape/repair68.py`
+- `.../learning_to_escape/repair68.holo`
+- `.../learning_to_escape/REPORT.md`
+
+### Benchmark contract
+
+1. **Trigger only on a certified witness.**  
+   A case enters the benchmark only when the two proposed signs are shown to yield identical transcripts for every legal adaptive action under the current instrument, with anchor and site sets held fixed. Exhaustive checking of the legal action set—here the 118 probe/gain combinations—is the supplied precedent for certification.
+
+2. **Keep edit cost count-based.**  
+   Under the stated conditions, each edit adds at most one distinguishing triple and one or two swaps are minimal. Charge the actual edit operations, calibration or verification readings, and every subsequent probe/contact. Do not treat a swap as free merely because it adds a triple. Use no repeated triple.
+
+3. **Define the exact decision by total cost-to-go.**  
+   Let state \(s\) contain the current transcript, consistent hypotheses, instrument \(I\), and remaining task; let \(E(s,I)\) be minimum total cost to a correct terminal decision. For worst-case economics:
+   \[
+   E(s,I)=\min\left\{
+     S(s,I),\;
+     \min_{e\in \text{legal edits}}
+       \bigl[c_{\text{edit}}(s,I,e)+E(s_e,I_e)\bigr]
+   \right\},
+   \]
+   where \(S(s,I)\) is the minimum cost of deeper search without editing, including all observations and failed branches. Choose edit now exactly when an edit branch attains the minimum; otherwise search. Ties require a predeclared rule. The expected-cost version is identical except that \(S\) and \(E\) use an explicit prior and expectation. This comparison includes searching first and editing later; comparing one edit against an unlimited search heuristic is not exact.
+
+4. **Make the no-edit branch finite and honest.**  
+   If deeper search can never distinguish the certified pair and distinction is required for task success, that branch has infinite cost, not zero or an arbitrarily large budget. If deeper search can solve the task by another route, that terminal predicate must be specified. The supplied card does not state which interpretation applies, so the benchmark must fix it from the task definition.
+
+5. **Measure external effects and preserve the blind baseline.**  
+   An edit or extra probe may change outcomes beyond the witnessed case. **COMPASS-20261216011613** is a relevant supplied warning: one extra anonymous context recovered false refusals, but an enlarged feasible set solved 70 failures versus 72 for whole-group permutations at ten draws and paid 1,182 extra readings on one arm. Total-cost comparison must therefore include effects on other live cases or on held-out cases, and retain a no-witness/no-edit baseline rather than scoring only the targeted witness. Source locations named there include `.../learning_what_to_preserve/mixed73.py`, `mixed73.json`, and `followup.md`.
+
+### Gaps
+
+- The card reports search after reordering, but no quantitative cost of the one- or two-swap edits and no direct edit-versus-search experiment.
+- It does not say whether “deeper search” can bypass the indistinguishable pair or whether only an edit can separate it.
+- It does not specify worst-case versus expected economics, search budget, terminal task predicate, or how an edit affects other menus.
+- The eleven-contact lower bound and 18,484 events are properties of the supplied post-edit trees; they are not an edit-versus-search result.
+
+## Bottom line
+
+The supplied evidence supports the **structure and controls** of both benchmarks: fixed incumbent retention for the walk comparison, and certified witnessed ambiguity plus exhaustive total-cost accounting for the edit-versus-search comparison. It does not supply the concrete policy definitions, Reader 68 walk domain, edit prices, priors, or search-cost measurements needed to execute either benchmark or report a winner.

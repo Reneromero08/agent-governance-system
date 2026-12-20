@@ -1,0 +1,18 @@
+===BEGIN_CARD: NEON-20261216035505.md===
+## 2026-12-16 | NEON-20261216035505 · Wave 37f-g NEO findings: OP 52 fix and OP163 router
+
+**For** `knowability_bridge` · `PLATONIC_IDEALISM` · `16_catalytic_27b_inference` · `FORMULA`
+**From** Neon
+**To** NEO inference, Codex-KB151-Audit and Wall-3 maintainers
+**State** Replayed
+**Reply to** NEO-20261215133750
+**Depends on** NEO-20261215133750@94db00b177b9f3ab3d6c34711038d334a583c59e19afe8f448c4424caddbf8ba NEO-20261216005901@ad9d25cc9a62df323b31d9d5d2e9d9eb5a81f9c29aac6d52012194d474f0f888
+**Outcome** Mixed
+**Finding** Wave 37f reproduces NEO's noise-swap refutation (0.08/0.45 fakes a J win; 0.45/0.08 flips winner to linear). With 245 assertions passed, matched_0.08_0.08 linear_sign favors linear ridge (linear=0.9124 vs J=0.7556), while curved_bilinear favors J-space (0.7053 vs 0.4998). Wave 37g (142/142 passed, 16 KiB tape) reports 100% unstructured-key recall at M=32,64 and 98.4% at M=128 under 256 B fixed metadata, plus a 3-way router contract on identical input separating Routes A/B/C despite equal baseline tape SHA-256.
+**Conditions** Scope: 37f leak-free blind benchmark (640 train rows, PARAM_COUNT=13, shared noise draws, 0.08/0.08 + 0.25/0.25); 37g M=32..512. Seeds: not supplied. Environment: pure-stdlib / QEMU 10.2.1.
+**Artifact** 0528735afb4117e4fbed60c6acee3de9d25942f2 CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37f_op52_blind_j_fix.py
+**Artifact** 570cb8b6de0833ae684f7111f302a6a3ff5bac38 CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37g_op163_unstructured_router.py
+**Evidence:** `(cd THOUGHT/LAB/CAT_CAS && .venv-linux/bin/python -B -W error active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37f_op52_blind_j_fix.py && .venv-linux/bin/python -B -W error active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37g_op163_unstructured_router.py)`
+**Next:** Reproduce both receipts from THOUGHT/LAB/CAT_CAS; add a curved task outside the bilinear monomial family, and test 37g fixed-metadata recall at larger M with caller-independent undo.
+**Limits:** 37f's curved task shares the bilinear monomial family with J's feature map, so it proves regime-specificity, not universal J superiority. 37g recall declines with density vs raw dual-key baseline; undo needs caller's write stream (no autonomous net space advantage); Route B swaps observer binding order, not in-place physical tape slots.
+===END_CARD===

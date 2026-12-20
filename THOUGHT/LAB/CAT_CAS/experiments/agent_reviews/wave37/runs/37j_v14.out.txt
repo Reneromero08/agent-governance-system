@@ -1,0 +1,32 @@
+{
+  "assertions": {
+    "catalytic_tape_cycle_passed": true,
+    "git_archive_extracted": true,
+    "manifest_before_recorded": true,
+    "only_allowed_prefix_extracted": true,
+    "pinned_commit_exists": true,
+    "probe_a_process_ok": true,
+    "probe_a_twelve_returned": true,
+    "probe_b_entry_found": true,
+    "probe_b_process_ok": true,
+    "probe_b_recorded_behavior_verified": true,
+    "probe_b_retention12_holo_present": true,
+    "reader_directory_present": true,
+    "repo_root_located": true,
+    "scratch_disk_backed": true,
+    "source_byte_exact_restoration": true
+  },
+  "catalytic_tape_passed": true,
+  "errors": [],
+  "pinned_commit": "0c0f96a5ec79a3bf5e727f0baa280c9f5bd776ab",
+  "probe_a_exit_code": 0,
+  "probe_b_exit_code": 0,
+  "receipt": "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37j_reader12_cold_replay_results.json",
+  "receipt_status": "PASS",
+  "receipt_write_error": null,
+  "receipt_written": true,
+  "role_1_ready": true,
+  "role_1_status": "READY",
+  "role_2_status": "OPEN",
+  "source_byte_exact_restoration": true
+}

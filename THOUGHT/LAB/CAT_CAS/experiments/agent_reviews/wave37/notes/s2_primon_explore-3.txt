@@ -1,0 +1,136 @@
+## Scope and source-grounded facts
+
+This design covers only the Study 267 **9 integer projection centers** for the actual `off267.json` columns. It does not port the later rational geometry, quadratic correction, or the 81-bit wire in `pick267.decide`.
+
+Source anchors from the supplied text:
+
+- `pick267.py::decide` computes one center per weight row using
+  `net = moved/SCALE - (logs - logs[0])`, `u = Σ(net_j * w_j) * C * UNIT / D`, and `round_checked(u)`.
+- Its return splits the centers exactly as:
+  - planar centers: `centers[:3] + centers[5:]` — seven values;
+  - amplitude centers: `centers[3:5]` — two values.
+  Hence the 9 projections are the 9 entries of `rows` returned by `shape267.instrument`, in their existing order.
+- `logs` are not in `off267.json`; `pick267.run` derives them from the public device as
+  `abs(m.f.sensor(j)[0]).log()`. They are required to reproduce `pick267.json` centers.
+- `geom267.py` contains exact rational polygon/circle helpers and `N = 10**15`; it does not contain the 9 projection rows. The rows come from `shape267.instrument`; `geom267` only consumes the later normals/widths.
+- The Study 267 card reports ten `pick267.json` records, six of ten passing a retrospective bound of 30,980,000 ticks. That bound belongs to the full `decide` result, not to the 9 centers alone.
+- `qemu_wave36_sky_vm.c` establishes the reusable bare-metal pattern: 65,536 bytes at `0x04000000`, COM1 serial, in-guest SHA-256, no floats/SSE/x87, no 64-bit division helpers, compiled with `-m32 -ffreestanding -nostdlib -fno-pie -no-pie`.
+
+## Design
+
+### 1. Sealed packet
+
+The packet is a canonical little-endian binary input container built only from allowed public inputs:
+
+- `off267.json` columns, decoded to signed 92-element integer vectors;
+- the 9×92 integer `rows` from `shape267.instrument(device267.json)`, with row order preserved;
+- public constants `SCALE`, `C`, `D`, `UNIT`;
+- public instrument log baselines as certified fixed-point enclosures;
+- column digests/identifiers derived from the input column bytes;
+- header metadata and a SHA-256 seal over the canonical payload.
+
+It must contain **no** values copied from `pick267.json`: no `centers`, `plain`, `estimate`, `bound`, `offset`, or code string. The packet builder must not open `pick267.json`. `pick267.json` is read only by the host verifier after serial capture.
+
+Required header fields:
+
+- magic, version, total length;
+- `n_sites = 92`, `n_columns`, `n_rows = 9`, `P` fractional bits for log baselines;
+- declared signed widths for ticks, weights and baseline integers;
+- `SCALE`, `C`, `D`, `UNIT`, with type/width tags;
+- section offsets/lengths;
+- final SHA-256 seal.
+
+Payload sections:
+
+1. `W[9][92]`: signed integer projection weights. The VM independently verifies every row sums to zero.
+2. For each column: its input digest/key plus `T[92]` signed integer ticks.
+3. `G[92]`, `E[92]`, `P`: each `G_j` is a signed fixed-point integer and `E_j` a nonnegative integer such that
+   `|g_j - G_j / 2^P| <= E_j / 2^P`.
+   `G,E` describe the public instrument baseline, not a projection result.
+4. Seal.
+
+A separate, unsealed control selector is used for the kill run so the normal packet contents and digest do not change.
+
+### 2. Projection arithmetic and width accounting
+
+For column `c` and row `r`, with `W_r` summing to zero, define the exact integer
+
+```text
+A[r,c] = Σ_j W[r,j] * ( ((T[c,j] - T[c,0]) * 2^P) - SCALE * (G[j] - G[0]) )
+```
+
+The anchor terms are exact because `Σ W[r,j] = 0`. Let
+
+```text
+Num = A[r,c] * C * UNIT
+Err = SCALE * C * UNIT * Σ_j |W[r,j]| * E[j]
+Den = SCALE * 2^P * D
+```
+
+Then the true projection lies in the rational interval
+
+```text
+[ (Num - Err)/Den, (Num + Err)/Den ].
+```
+
+The VM computes this interval and emits a center only if the reference rounding rule maps the entire interval to one integer. Otherwise it emits an explicit unresolved or width-overflow status for that entry and no guessed center.
+
+Width accounting is explicit at every stage, not left to C overflow:
+
+- signed values are handled through unsigned limbs and separate signs, avoiding undefined signed overflow;
+- 64×64 products are formed exactly as 128-bit results from 32-bit limbs, without `__muldi3`-style helpers;
+- accumulators have checked width and fail closed on overflow;
+- products and sums for `A`, `Num`, `Err`, and `Den` use the same checked multi-limb arithmetic;
+- division and rounding are implemented with custom unsigned long division/floor-and-remainder logic, not 64-bit or 128-bit compiler division helpers;
+- a preflight bit-bound computation uses the packet’s maxima and declared widths before arithmetic.
+
+The design minimum is exact 128-bit accumulation, but strictly speaking the constants and `P` determine whether 128 bits suffices. If any proved bound exceeds 128 bits, the implementation must either use the same checked wider-limb representation or reject the packet; it must never truncate.
+
+### 3. Borrowed dirty RAM protocol
+
+The working region is the existing 65,536-byte slab at `0x04000000`.
+
+1. Parse and validate the packet in initrd/read-only memory. Do not touch the slab if the seal, lengths, widths, or row-zero constraints fail.
+2. Copy the full 65,536 bytes of the slab to a separate restore buffer outside the slab. Compute the pre-borrow SHA-256.
+3. Use the slab for actual working state: staged centered column values, weights/log table copies if needed, and per-row accumulators. The kill control must be able to detect that these writes did not happen.
+4. Compute the 9 centers per column into a separate result buffer outside the slab.
+5. Restore the entire 65,536-byte slab from the backup on every normal exit path, including arithmetic failures.
+6. Compare the restored slab byte-for-byte with the backup and verify its SHA-256 equals the pre-borrow hash.
+7. Emit the serial output frame only after restore verification succeeds. If restore verification fails, emit only a fatal status and no centers.
+
+The backup must not overlap `0x04000000..0x0400ffff`. The supplied source does not give the linker/memory map needed to reserve it, so that remains a harness-level gap.
+
+### 4. Suppressed-write kill control
+
+The kill run uses the same sealed packet with a separate `suppress_slab_writes` control.
+
+All slab writes pass through a controlled store wrapper. Before projection arithmetic, the VM performs a double-write liveness check on a fixed slab word:
+
+- write pattern `A`, read it back, require exact equality;
+- write `~A`, read it back, require exact equality.
+
+When writes are suppressed, both reads return the original dirty word and cannot match both distinct patterns. The VM then emits a `KILL_DETECTED` failure status, emits no centers, and verifies that the slab remained byte-for-byte unchanged.
+
+This makes the control meaningful: a normal run depends on real slab writes; suppressing them cannot silently produce a valid result.
+
+### 5. Host-side comparison
+
+After normal QEMU serial capture:
+
+1. Parse the VM output frame and verify packet seal, slab pre/post equality, write-liveness success, status `OK`, and result statuses.
+2. Only then open `pick267.json`.
+3. Match each column by its input key/digest or canonical order.
+4. Compare the 9 emitted centers exactly against `record["result"]["centers"]`.
+5. Report exact matches, unresolved entries, and reference `ok:false` cases separately.
+
+The guest has no access to `pick267.json` and cannot compare against reference answers.
+
+## Gaps and unresolved decisions
+
+1. **Log baselines are essential.** A packet containing only `off267.json` columns and the 9 weight rows cannot reproduce `pick267.py` centers. The design therefore includes public instrument log enclosures `G,E`. If the coordinator intends a strictly columns-plus-weights packet, the public device/log baseline must instead be compiled into the VM image; otherwise the projection values are not computable.
+2. **Missing source definitions.** The supplied text does not include `shape267.py`, `device267.json`, `shape267.json`, `off267.json`, `pick267.json`, `double261.SCALE`, `prices264.C,D`, `UNIT`, `round_checked`, `pack/read_column`, `peel227` sealing, or the `arb` precision used by Study 267. Their actual types, widths, and rounding semantics determine the final packet widths and whether 128 bits suffice.
+3. **Rounding rule.** `round_checked` is only named, not shown. The port must use its exact nearest-integer/tie behavior. Until that rule is known, interval endpoints that straddle a rounding boundary should fail closed rather than guess.
+4. **Actual numeric ranges.** The signed widths of `T`, `W`, `G`, `C`, `D`, `UNIT`, and the centers are not given. The 64/128-bit accounting design is explicit, but the concrete bound and whether a wider extension is required must be measured from the artifacts.
+5. **Output scope.** The design assumes host comparison targets `result.centers` only. If “9-projection port” is expected to reproduce any part of `plain`, `estimate`, bounds, or the 81-bit wire, additional rational geometry/quadratic-correction code is needed and is not covered here.
+6. **QEMU harness details.** The supplied header shows the slab, serial helpers and compile shape, but not the initrd module handoff, packet loading address, control flag delivery, or memory available for the 64 KiB restore buffer. Those must be fixed by the existing Wave 36 launcher or a Lab-specific harness.
+7. **Reference record failures.** The supplied text does not show whether all ten `pick267.json` records have `result.ok = true` and populated `centers`, or what the port should emit when the reference failed later in geometry. This should be resolved before defining pass/fail counts.

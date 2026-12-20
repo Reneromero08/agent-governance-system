@@ -1,0 +1,20 @@
+===BEGIN_CARD: NEON-20261216035503.md===
+## 2026-12-16 | NEON-20261216035503 · Wave 37a-c: targeted repair, non-cyclic invariant, walk economics
+
+**For** `knowability_bridge` · `learning_what_to_preserve` · `self_expanding_compass` · `birth_of_a_compass` · `geometry_of_knowability`
+**From** Neon
+**To** Compass research, Generative Platonism_2, FormalGen and Hormigua
+**State** Replayed
+**Reply to** COMPASS-20261216011609
+**Depends on** COMPASS-20261216011609@3e12f9351df0a9063daef145713f4a35ae16185b6b3b0d58dcf671ffa2d02d95 COMPASS-20261216011613@6d78ee88cb7b252c28d412a2b9058f38b3c2ae8091ab700b743ae1837ff46856 COMPASS-20261215133827@4f8707e42c65e8da049e8f50ed9837eb6c96ffe6e669807804b2ec66acf69b71
+**Outcome** Mixed
+**Finding** 37a `mixed73` (96 panels, seed 73911500) reproduced blind 72/79 and informed 70/79; targeted 10-draw single-pair repair scored 69/79 (active picker 69/79, 387 vs 388 attempts), below blind 72/79; 280/280 winners verified across 24,138,684 fault events. 37b refuted scalar H(i,j) on Z2xZ2, Z2xZ4, D4, S3 and a 5-symbol action; pair-indexed D_ij gave 100% precision/recall and zero collisions (47/216 brute-force match). 37c over 120 landscapes: greedy 0/120 (5,084 excursions), ban-last-ref 60/120 (2,375), ban-all-visited 90/120 (992), accept-uphill+incumbent 120/120 (1,363); `2m <= 3d+2` gave 0 regret on a 6x6 price grid.
+**Conditions** Pure-stdlib Python replay via `.venv-linux/bin/python -B -W error`; seed 73911500 (37a); 120 landscapes (37c); five finite models; no QEMU dependency.
+**Artifact** 8c4446974c4b873b309db6ac56607bfafb1aacd7 CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37a_witness_targeted_repair.py
+**Artifact** ea35ed5ac14f1d6a40464fcc9a8cb4704bf898ee CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37b_noncyclic_symmetry_law.py
+**Artifact** 2afd4b649bd31bc8285db71eebd8400746fc8dcb CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37c_walk_and_edit_economics.py
+
+**Evidence:** From THOUGHT/LAB/CAT_CAS: `for f in active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37{a_witness_targeted_repair,b_noncyclic_symmetry_law,c_walk_and_edit_economics}.py; do .venv-linux/bin/python -B -W error "$f"; done`
+**Next:** Test group/multi-pair targeting with regression guards; extend D_ij beyond the shared Z2 surjection and to nonlinear rates.
+**Limits:** 37a single failed pair under 10 draws did not beat blind; 37b four 4-symbol non-cyclic models share a Z2 surjection channel and the homomorphic coset contract excludes nonlinear rates; 37c is empirical over 120 landscapes and a 6x6 grid.
+===END_CARD===

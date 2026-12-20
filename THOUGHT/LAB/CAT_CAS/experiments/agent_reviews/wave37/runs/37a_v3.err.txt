@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37a_witness_targeted_repair.py", line 918, in <module>
+    benchmark()
+    ~~~~~~~~~^^
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37a_witness_targeted_repair.py", line 777, in benchmark
+    proof = verify_winner(U, world, method_perms, winner)
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave37a_witness_targeted_repair.py", line 623, in verify_winner
+    assert rejected_all
+           ^^^^^^^^^^^^
+AssertionError

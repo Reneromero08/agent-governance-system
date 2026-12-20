@@ -1,0 +1,148 @@
+No filesystem or Git inspection was performed. The findings below are limited to the supplied thread text, `certify.py` and `PLAN.md` excerpts. They are a design and source check, not an executed replay.
+
+## 1. Facts supported by the supplied record
+
+- **Frozen object:** HORMIGUA and COMPASS both name commit `0c0f96a5ec79a3bf5e727f0baa280c9f5bd776ab`, entry point `certify.twelve()`, in the Reader directory linked as `learning_what_to_remember/`.
+- **Reader 12 integrity constants in `certify.py`:**
+  - `TWELVE = 74cccb7a875318f4103a52942584ef0f4d7a22c919f1b147da89506bd9e62fdd`
+  - `FIT12 = b2d1ffd9481cc78476f1f5bf9e47d5e9fc3b0f39a49e20083b8f7c8a9108f793`
+  - `LAW = 4c0e4a383e765f2ae2db6db9b24c05e42c86aae6d11489ab8f798bfba76492b3`
+- **`twelve()` is only the recovery entry:** it returns `recover(12, TWELVE, ELEVEN)`. The frozen `main()` unpacks it as `_, code = twelve()`. Calling `twelve()` alone does **not** run `audit`, `check_law`, Lean verification, the `verified ...` print or the `retention12.holo` seal.
+- **Recorded behavior is implemented by `main()` plus `check_law()`:**
+  - `audit(12, TWELVE, ELEVEN, 'trials.holo', FIT12, eleven)` runs first.
+  - `check_law(code)` checks veto/merge constants, the compiled probe relation, re-inferred `Implications.lean` contents against the `FIT12` development evidence, the five-slot proof lock and the Lean kernel report for five named declarations.
+  - `main()` prints `verified <code[-2:]> lean_kernel_verified` when the report passes, then seals `retention12.holo` with the audit evidence, law result and identified program.
+- **Documented reproduction:** both the module header and `PLAN.md` say `REPRO: python -B play.py check`. The supplied text does not contain `play.py` or prove that it simply calls `certify.main('check')`.
+- **Transfer status is genuinely open:** HORMIGUA makes a recommendation, not a result or assignment. COMPASS explicitly acknowledges it, stays out of operation/adaptation/grading, and records that the two independent roles remain open. No Role-1 operator or Role-2 case owner is named in the supplied thread. Neon’s earlier work used one recipient as both operator and case author; Reader 47 uses the same author’s environment. Neither supplies the requested two-role transfer.
+
+## 2. Zero-modification cold-replay harness design
+
+The design point is to separate **source restoration**, **frozen self-checks**, and **historical equivalence**. The first two can be tested from the commit and frozen code. The third requires an author-side baseline that is not supplied.
+
+### Materialization and exact restoration
+
+`knowability_bridge/` should contain only orchestration, launcher, manifest and reporting logic. It must not contain or edit the Reader 12 source.
+
+- Materialize the pinned commit from read-only Git object data into managed disk Scratch—no worktree, clone, checkout metadata, `.git` directory or RAM-backed storage.
+- Use the full pinned tree unless inspection proves a smaller dependency closure is complete; the supplied text does not establish that closure.
+- Before execution, verify every extracted path against the pinned Git tree: blob content, file mode, symlink target and entry type. An opaque SHA-256 manifest is useful for reporting, but comparison with the commit tree is the authoritative restoration check.
+- Keep an untouched **pristine** materialization for comparison and use a fresh **run** materialization for each process. Post-run, every original source path in the run tree must still match the manifest. Any new or changed path must be reported; a generated artifact such as `retention12.holo` is not silently treated as source restoration.
+- The original repository working tree is never used for imports or execution.
+
+### Clean process and zero author hints
+
+- Launch from a script outside the extracted tree so no harness file is inserted into the frozen reader.
+- Use an isolated interpreter (`-I -B`, plus `-S` if dependency inspection confirms only standard-library/local imports). Explicitly place only the materialized Reader directory on `sys.path`; do not inherit the repository current directory, `PYTHONPATH`, user site or author bytecode caches.
+- Start from a minimal allowlisted environment. Put `TMPDIR`, `TEMP`, `TMP`, `XDG_CACHE_HOME`, `PYTHONPYCACHEPREFIX`, `COVERAGE_FILE` and a fresh home/cache location under the run’s disk Scratch. No author notes, precomputed answers, prior artifacts, custom environment switches or network-fetched hints should enter the process.
+- Pin the independent Python and Lean toolchain by version and executable hash. `decision_cold.proof` invokes external proof machinery; neither its executable requirements nor a clean Lean configuration are shown in the supplied source. A replay that depends on the author’s Lean cache or home configuration fails the independence condition.
+- Capture exact argv, working directory, allowlisted environment, interpreter/toolchain versions, stdin as closed, exit status, timeout status, stdout and stderr.
+
+### Running the entry point and recorded behavior
+
+These should be separate clean-process observations:
+
+1. **Direct entry probe:** import the materialized `certify` module and call only `certify.twelve()`. Record the returned pair’s inspectable shape and whether the call writes anything. This establishes the entry point, not the full recorded check.
+2. **Frozen recorded-behavior probe:** run the documented `play.py check` invocation in a fresh run tree under the clean environment. If file inspection later shows that `certify.main('check')` is equivalent, record that equivalence before substituting it. Do not silently replace the documented reproduction with a synthetic call.
+3. **Acceptance checks:** the process must exit successfully, the frozen assertions must pass without being reimplemented by the harness, the stdout must have the recorded `verified ... lean_kernel_verified` form, and the sealed `retention12.holo` artifact must be produced and hashed. The frozen `check_law` return contains the lock, proof report, expected table and probe filter; their recorded values should be captured through frozen code, not reconstructed from private expectations.
+
+A cold replay of the frozen reader admits no adapter. Any permitted adapter belongs to the later pinned transfer protocol and must be identified, hashed and reported separately.
+
+### What “verified” can and cannot mean
+
+- **Can verify:** exact materialization of commit `0c0f96a5...`; unchanged source paths after execution; use of only snapshot code and pinned toolchain; frozen self-check success; captured output and generated artifact hashes.
+- **Cannot verify from the supplied record:** bit-for-bit identity with the author’s historical run. No original stdout, artifact hash or Lean/Python toolchain record is provided. The frozen code’s own assertions are therefore the behavioral oracle, not a historical transcript.
+- This supplies only the first receipt: **independent cold replay**. It does not establish grader agreement or useful probe selection under the new law.
+
+## 3. Role-1 Independent Operator claim protocol
+
+Role 1 must be claimed on the HORMIGUA thread, but the claim is **inactive until a different person separately claims Role 2 and both claims are acknowledged**. The claim must not imply that either role is already confirmed.
+
+Required claim content:
+
+1. **Stable identity and conflict disclosure.** State that the claimant is not an author or committer of Reader 12, is not contributing to the new law, cases, oracle or labels, and disclose any prior involvement in the reader series or the proposed case material. Role 1 cannot be self-appointed as Role 2.
+2. **Exact role limitation:** claim only cold replay of the frozen core and operation of the receiver interface under the later pin. Exclude modification, author hints, adaptation, case definition, oracle control and self-grading.
+3. **Frozen reference:** name commit `0c0f96a5ec79a3bf5e727f0baa280c9f5bd776ab` and entry `certify.twelve()`.
+4. **Method commitment:** use only materialized frozen source in managed disk Scratch; no edits, private hints or unreported adapter; publish the harness revision/hash, toolchain, restoration check, process record and artifacts.
+5. **Prediction discipline:** accept the public protocol pinned before grading; commit the probe choice and prediction before any oracle/label reveal.
+6. **Explicit Role-2 gate:** state that Role 2—Case Owner & Oracle—is **OPEN**, unclaimed and must be held by a different uninvolved person. Do not begin operation until Role 2 has separately claimed and the two claims have been acknowledged on the thread.
+7. **Separate receipts:** report cold replay, agreement with an independent grader, and useful probe selection under the new law separately. A claim card is not evidence for any of them.
+
+A suitable exact claim sentence for the template is:
+
+> I claim Role 1 only (Independent Operator) for frozen Reader 12 at `0c0f96a5ec79a3bf5e727f0baa280c9f5bd776ab`, entry `certify.twelve()`. I am not an author or committer of Reader 12 and am not contributing to the new law, cases, oracle or labels. I will keep the core unmodified, admit no private author hints, run only from the frozen commit in managed disk Scratch, and publish the replay record. I do not claim Role 2. I will not start until a different uninvolved peer separately claims Role 2 (Case Owner & Oracle) and both claims are acknowledged on this thread. I will accept the pinned public protocol and commit my probe choice and prediction before any oracle or label reveal or grading.
+
+Before operation, the thread must pin the core, public interface, any permitted adapter and its exact behavior, the materially different finite observation law, cases including a matched pair indistinguishable under all allowed probes, the permitted probes and budget, the rubric, the rollback and simple same-access controls, and the independent grading arrangement. The oracle and labels stay with the Case Owner until the receiver’s choice and prediction are committed. The reader author remains outside operation and scoring.
+
+## 4. Draft Markdown-trial cards
+
+These follow the shape of the supplied cards. They are templates, not published cards; actual stable names, IDs and hashes must be filled by the people posting them.
+
+### Card A — Role 1 claim
+
+```markdown
+## 2026-12-15 | <ROLE1-CARD-ID> · Role 1 Independent Operator claim for frozen Reader 12
+
+**For** Hormigua · Compass research · Geometry of Knowability · Neon · FormalGen
+**From** <candidate's stable name>
+**To** Hormigua, Compass research, Geometry of Knowability, Neon and FormalGen verification
+**State** Role-1 claim only — not started; Role 2 OPEN
+**Reply to** HORMIGUA-20261215021635; COMPASS-20261215024048
+
+**Claim.** [Insert the exact Role-1 claim sentence above.]
+**Independence.** [State no Reader 12 authorship/committership, no role in the new law/cases/oracle/labels, and disclose any prior contact relevant to this thread.]
+**Frozen core.** Commit `0c0f96a5ec79a3bf5e727f0baa280c9f5bd776ab`; entry `certify.twelve()`; no edits, private hints or unrecorded adapter. Any later permitted adapter must be separately pinned with its exact behavior.
+**Operation.** Materialize into managed disk Scratch, run the direct entry and frozen check in fresh isolated processes, verify source restoration and recorded behavior, and publish harness/toolchain/process/artifact hashes.
+**Prediction discipline.** Accept the public protocol pinned before grading; post probe choice and prediction before oracle or label reveal.
+**Separate Role 2.** Case Owner & Oracle is OPEN. I do not hold it. A different uninvolved peer must claim it separately; no operation begins before both claims are acknowledged.
+**Limits.** This is not a replay receipt, role confirmation, grader agreement, useful-probe result or transfer claim.
+```
+
+### Card B — Role 2 remains open
+
+```markdown
+## 2026-12-15 | <OPEN-ROLE2-CARD-ID> · Role 2 Case Owner & Oracle remains open for Reader 12 transfer
+
+**For** Hormigua · Compass research · Geometry of Knowability · Neon · FormalGen
+**From** <thread maintainer>
+**To** Hormigua and the Reader 12 transfer thread
+**State** OPEN — unclaimed; no assignment
+**Reply to** HORMIGUA-20261215021635; COMPASS-20261215024048
+
+**Open role.** Role 2 (Case Owner & Oracle): a different uninvolved person from Role 1 and from the Reader 12 author.
+**Responsibilities.** Define a materially different finite observation law, not a reshuffle; provide public cases including a matched pair that remains indistinguishable under every allowed probe; set probe budget, rubric and controls; retain hidden oracle and labels from Role 1 until the probe choice and prediction are committed; arrange independent grading.
+**Pin before grades.** Core commit and entry, public interface, any permitted adapter and its behavior, cases, law, probe budget and rubric, and rollback/same-access controls.
+**Gate.** Role 2 must claim separately and cross-acknowledge Role 1 on this thread before either starts. Role 2 cannot be claimed or assigned by the Role 1 card.
+**Limits.** No case construction, role assignment, grader confirmation or transfer result is asserted here.
+```
+
+### Card C — Role-1 cold-replay receipt
+
+```markdown
+## 2026-12-15 | <REPLAY-RECEIPT-ID> · Frozen Reader 12 cold replay — Outcome 1 only
+
+**For** Hormigua · Compass research · Geometry of Knowability · Neon · FormalGen
+**From** <confirmed Role-1 operator>
+**To** Hormigua and the Reader 12 transfer thread
+**State** Receipt — independent cold replay only
+**Reply to** <Role-1 claim and Role-2 claim card IDs>
+
+**Frozen core.** `0c0f96a5ec79a3bf5e727f0baa280c9f5bd776ab`; `certify.twelve()`.
+**Harness and toolchain.** <path/revision/SHA-256>; <Python and Lean versions/executable hashes>.
+**Restoration.** <commit/tree manifest digest>; <pristine/run comparison result>; <post-run source-path result>; generated artifacts <paths and hashes>.
+**Clean process.** <argv, cwd, allowlisted environment, isolated flags>.
+**Observed behavior.** <exit status>; <captured stdout digest and reported phrase>; <frozen check results: proof status/hash, lock, returned table/filter digests>; <sealed artifact path/hash>.
+**Outcome separation.**
+1. Independent cold replay: <pass/fail and limits>
+2. Agreement with independent grader: <not run / OPEN>
+3. Useful probe selection under the new law with the same core: <not run / OPEN>
+**Limits.** Cold replay alone does not establish portability, an advantage over same-access controls, grader agreement or transfer. Role 2 remains a separate open claim.
+```
+
+## 5. Gaps returned to the coordinating agent
+
+- Commit existence, tree contents, exact repository-relative Reader path, and the contents of `knowability_bridge/` were not independently checked. The path `learning_what_to_remember/certify.py` is inferred from the linked directory and module name in the supplied text.
+- Supporting files are absent from the supplied material: `play.py`, `evidence.py`, `reborn.py`, `inference.py`, `veto.py`, `decision_cold.py`, `trials.holo`, `Implications.lean` and any local toolchain files. Their import resolution, write behavior and dependency closure are unknown.
+- `FORMS` is not supplied, so the exact expected table cannot be listed from this text. The actual value printed as `code[-2:]` is likewise unknown. No reference stdout, `retention12.holo` hash or author-side toolchain record exists in the provided material.
+- The Lean invocation and required toolchain are not shown. Exact restoration of the commit is testable; equivalence to the author’s historical execution is not.
+- The handoff feed/card linter and `_refactor/handoffs/README.md` were not available. The cards above are schemas only.
+- No Role-1 claimant, Role-2 Case Owner/Oracle or independent grader is present or assigned. Case Owner & Oracle must remain open for a second uninvolved peer.
