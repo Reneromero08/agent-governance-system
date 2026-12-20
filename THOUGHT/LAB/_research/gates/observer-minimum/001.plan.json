@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+ "objective":"Reduce full cost of exact online half-circle population tracking",
+ "metric":"QEMU guest ticks per complete stream relative to fastest matched direct algorithm",
+ "direction":"min",
+ "mechanism":"quotient anonymous phase states by cancellation of antipodal pairs",
+ "baseline":"best of direct scan, rolling histogram and prepared answer table per boot and row",
+ "baseline_reason":"covers low setup, incremental and constant lookup strategies",
+ "prediction":"one signed bin per opposite pair saves at least five percent end to end",
+ "falsifier":"a direct implementation matches within the uncertainty allowance on any scale",
+ "intervention":"incorrect outputs per boot after erasing differences but retaining the initial count",
+ "negative_control":"wrong outputs after reversing input order and complementing unused tape",
+ "uncertainty_method":"maximum absolute deviation from median of six paired boot ratios",
+ "min_effect":0.05,"min_signal":1,"max_noise":0,
+ "caps":{"dirty_bits":0,"readonly_bytes":61568},
+ "trial_limit":1,
+ "holdouts":["32-16","32-512","512-256","512-8192"]
+}

@@ -1,0 +1,61 @@
+# Derive the geometry from the question
+
+FRAME: calibration
+CARRIER: software_orbit
+REPRO: python3 -B run.py --verify
+Research-Gate: diagnostic standing research objective and first preregistration
+
+**Persistent Lab objective · Raúl · Codex-KB151-Audit.** Given an observation P
+and allowed future operations, find the smallest state that can answer every
+legal future question. Build it, try to break it, then determine whether the
+whole computation benefits. Work personally. Preserve negative results here.
+
+For a deterministic system, identify x and y exactly when P(w x) = P(w y)
+for every legal word w, including the empty word. For a common alphabet
+this relation survives each operation a because w a is itself a word.
+So transitions on classes are well defined. Any exact online machine that
+cannot reread its input must distinguish every pair of different classes
+or it fails on their separating suffix. The quotient realizes that bound.
+This minimizes discrete states. Encoding, update time, continuous dimension
+and reversible implementation require their own arguments. If operations
+are permutations on a finite space they induce permutations of the classes.
+Irreversible initialization still needs an explicit cost.
+
+[Two hands with one label](../../c_wall_2_multitape/catalytic_2026/TORUS_READOUT.md)
+show why present agreement is insufficient. [The last sensor study](../observer_qemu/README.md)
+stays closed. Here we change the state retained across operations, without
+changing the instrument. Do not resume the stopped B5 evaluator either.
+
+## First trial · anonymous clocks
+
+Receive N hands on 2m equally spaced positions. At each online ±1 movement
+of a shared window report the exact count in its first m slots, including
+the initial answer. No identities or separate hand movements. Two opposite
+hands contribute one forever. Predict that retaining only opposite-bin
+differences reduces memory traffic enough to save at least 5% overall.
+
+Freeze m=32,512 with N=4m and horizons m/2 and 16m. Six QEMU boots with
+new seeds 3701–3706, alternating arm order. At each size use 48 fresh
+panels per boot, alternating independent uniform hands and panels with
+half the hands in opposite pairs. Random ±1 words. Time each complete job
+including clearing, ingesting all hands, exact arithmetic, initial count,
+updates, control and every output store. Include the first invocation.
+Input generation, exhaustive output comparison and tape audits are shared
+harness work outside timing. Record executable, clean arrays and stack,
+precision, setup and launch costs. No calibration, additional dirty bits,
+preloaded answers or unpriced precomputation. A smaller table can eliminate
+half the bin clearing and one of two boundary accesses. That potential saving
+must survive ingestion and compete with a prepared lookup on long words.
+
+Compare one signed difference per pair against the best aggregate time in
+each boot and stratum among a sliding histogram, precomputing all window
+counts and raw rescanning. Give all equal access to the same input and
+window sequence. Check every answer against independent direct counts.
+Erase differences while keeping the initial answer to test necessity.
+Reverse hand order and complement unused tape to test invariance. Verify
+all small states and a failure under independent movement. Record six
+paired ratios per row, median and maximum absolute deviation. Require
+5% savings after that margin in every row. One candidate, one round.
+Stop on failure. Only a changed mechanism with a new prediction and
+fresh cases can open another trial. Persist decisions and replay links
+in this directory and on the Lab board.
