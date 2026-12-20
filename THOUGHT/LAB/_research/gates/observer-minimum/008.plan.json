@@ -1,0 +1,42 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/007",
+  "change": "Move only one variable-length boundary at each step. Charge local work against direct methods that retain hot changes.",
+  "objective": "Reduce end-to-end QEMU time on a single 220-step walk at 624 clean bytes",
+  "metric": "two-stack ticks divided by fastest matched direct aggregate per boot at 4096 ticks per word",
+  "direction": "min",
+  "mechanism": "opposing Rice stacks with a shared gap and 128 time-limited sign bits",
+  "baseline": "best of packed, last change, mixed width plus last, tagged overflow plus last",
+  "baseline_reason": "Equal access, no ranking, exact hot-cache hits on reversals and alternatives for overflow",
+  "prediction": "Local stack conversion recovers enough overflow traffic to save five percent across paired workloads",
+  "falsifier": "A faster direct control, an insufficient margin or any stack read above the proved budget",
+  "intervention": "fraction of stack jobs using exactly 512 plus span logical reads",
+  "negative_control": "errors under half-turn complementation with complemented dirty guard",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "readonly_bytes": 61568,
+    "clean_bytes": 624
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "pool-random",
+    "pool-sweep",
+    "pool-bounce",
+    "pool-center",
+    "pool-band",
+    "lru-random",
+    "lru-sweep",
+    "lru-bounce",
+    "lru-center",
+    "lru-band",
+    "side-random",
+    "side-sweep",
+    "side-bounce",
+    "side-center",
+    "side-band"
+  ]
+}
