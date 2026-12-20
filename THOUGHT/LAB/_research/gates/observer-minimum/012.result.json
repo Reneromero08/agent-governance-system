@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/pair_pairs.json",
+  "sha256": "ef8d77d6ae7ad9c5d4e80f66df6fc4db50473bf0f10cfce9a8215a16125452d4",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/pair.py --verify",
+  "limits": "Promised disjoint pairs with stable order. Six QEMU boots. Raw SHA256 8e439f9b451c401ca21c6e55013b5899d3314a21f872c596ea71166d6397ebf5"
+}

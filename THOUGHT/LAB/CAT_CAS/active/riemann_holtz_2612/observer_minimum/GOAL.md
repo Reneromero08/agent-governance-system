@@ -183,3 +183,13 @@ pure cleanup. All 24 QEMU pairs favored restoration over checkpoint
 replay and direct register reversal over restoration. Stop local tuning.
 Before another test, eliminate the dirty offset algebraically and check
 whether the resulting clean recurrence already fits.
+
+## Trial 012 · disjoint alternatives
+
+[An exact one-bit handoff gap](PAIR.md) · [Full timings](PAIR_TABLES.md)
+
+Input-dependent legal questions change the memory bound. With disjoint
+candidate pairs, a selected member identifies both the pair and the
+borrowed selector. Direct needs one more clean bit or a late source
+probe in the worst case. Free choice of when to read gave direct all
+18 QEMU timing pairs. Preserve the space result and stop local tuning.
