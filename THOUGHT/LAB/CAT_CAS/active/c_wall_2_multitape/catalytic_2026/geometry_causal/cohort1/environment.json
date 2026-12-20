@@ -1,0 +1,486 @@
+{
+  "admission": "50238093e830bfdc0a64e3cc74eeb9a018c935e76b40261a6cc921a9bb711e9a",
+  "affinity": [
+    7
+  ],
+  "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "first_seed": 97,
+  "objects": {
+    "direct": {
+      "sections": {
+        ".bss": 0,
+        ".comment": 39,
+        ".data": 0,
+        ".note.GNU-stack": 0,
+        ".text": 289
+      },
+      "sha": "ec522269cab1230d4b5251fd1429f2718d9d5ca744cf70997ee16688d1e2e693",
+      "stack": {
+        "evaluate": 4,
+        "visit": 48
+      }
+    },
+    "direct-audit": {
+      "sections": {
+        ".bss": 12,
+        ".comment": 39,
+        ".data": 0,
+        ".note.GNU-stack": 0,
+        ".text": 385
+      },
+      "sha": "4e950f0a617471a2b8a0be499399f415422c586a9dea9e6dcf93cc4dce0b7043",
+      "stack": {
+        "evaluate": 4,
+        "visit": 48
+      }
+    },
+    "split": {
+      "sections": {
+        ".bss": 0,
+        ".comment": 39,
+        ".data": 0,
+        ".note.GNU-stack": 0,
+        ".rodata": 45824,
+        ".text": 1745
+      },
+      "sha": "4f787390ddd1e74e3ea9b3b8ac362a75727395efc7f05ebe3910657233f6ade2",
+      "stack": {
+        "evaluate": 32,
+        "step17": 60,
+        "transpose": 16,
+        "visit": 64
+      }
+    },
+    "split-audit": {
+      "sections": {
+        ".bss": 12,
+        ".comment": 39,
+        ".data": 0,
+        ".note.GNU-stack": 0,
+        ".rodata": 45824,
+        ".text": 1857
+      },
+      "sha": "13ef241be69b49f5a3ac15039f402447464a7cf52bfdc7688ee4cf8e1442b36a",
+      "stack": {
+        "evaluate": 32,
+        "step17": 60,
+        "transpose": 16,
+        "visit": 64
+      }
+    },
+    "table": {
+      "sections": {
+        ".bss": 0,
+        ".comment": 39,
+        ".data": 0,
+        ".note.GNU-stack": 0,
+        ".rodata": 56064,
+        ".text": 1697
+      },
+      "sha": "d2c87222fe91c35b838e91fd5aecd26502523d8ef36a44eb1bd8b9ba5c109185",
+      "stack": {
+        "evaluate": 32,
+        "step17": 56,
+        "transpose": 16,
+        "visit": 64
+      }
+    },
+    "table-audit": {
+      "sections": {
+        ".bss": 12,
+        ".comment": 39,
+        ".data": 0,
+        ".note.GNU-stack": 0,
+        ".rodata": 56064,
+        ".text": 1809
+      },
+      "sha": "c861559c079ac39f7210b64839b73aaaf6d1dd550d64c7fc4e53aaa033fc5933",
+      "stack": {
+        "evaluate": 32,
+        "step17": 56,
+        "transpose": 16,
+        "visit": 64
+      }
+    },
+    "uniform": {
+      "sections": {
+        ".bss": 0,
+        ".comment": 39,
+        ".data": 0,
+        ".note.GNU-stack": 0,
+        ".rodata": 42752,
+        ".text": 1921
+      },
+      "sha": "b74253e3cf7d2cd5ec3430703b824a088659b167d7badd8d25d321a41e9659fc",
+      "stack": {
+        "evaluate": 32,
+        "step17": 60,
+        "transpose": 16,
+        "visit": 64
+      }
+    },
+    "uniform-audit": {
+      "sections": {
+        ".bss": 12,
+        ".comment": 39,
+        ".data": 0,
+        ".note.GNU-stack": 0,
+        ".rodata": 42752,
+        ".text": 2033
+      },
+      "sha": "861bc1883cf49f705c6d671cb4c91d3bc5e6af502fb820649c4571f07e3fc12b",
+      "stack": {
+        "evaluate": 32,
+        "step17": 60,
+        "transpose": 16,
+        "visit": 64
+      }
+    }
+  },
+  "profile": [
+    "qemu-system-x86_64",
+    "-kernel",
+    null,
+    "-display",
+    "none",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-device",
+    "isa-debug-exit,iobase=0xf4,iosize=0x04"
+  ],
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
+  "runs": [
+    {
+      "arm": "direct",
+      "block": -1,
+      "elapsed": 0.567161,
+      "loaded": "40058f45bd05cfe076bbd981c2f7c06a988c7871badb5434f70fed87f7230dd8",
+      "rodata": 6,
+      "serial": "0cadac1ece726601c9da0116c9ec16b8e87a6cb1ae3425dd0e685f4b49acc213",
+      "span": 4096
+    },
+    {
+      "arm": "uniform",
+      "block": -1,
+      "elapsed": 1.093429,
+      "loaded": "6428c40db49ef632955e6817258121976c5a9bf52bb76425db4311d81c7a6671",
+      "rodata": 42758,
+      "serial": "0cadac1ece726601c9da0116c9ec16b8e87a6cb1ae3425dd0e685f4b49acc213",
+      "span": 49152
+    },
+    {
+      "arm": "split",
+      "block": -1,
+      "elapsed": 1.057121,
+      "loaded": "fb263717b16e6e1e9dd141ef3f74b2e280d78446ab344cc33056bc0e7bc7e1b8",
+      "rodata": 45830,
+      "serial": "0cadac1ece726601c9da0116c9ec16b8e87a6cb1ae3425dd0e685f4b49acc213",
+      "span": 53248
+    },
+    {
+      "arm": "table",
+      "block": -1,
+      "elapsed": 1.005712,
+      "loaded": "fe6afa7544c5c8e73dc140c1860cb670dd168914014d580f4f14cff54a65adae",
+      "rodata": 56070,
+      "serial": "0cadac1ece726601c9da0116c9ec16b8e87a6cb1ae3425dd0e685f4b49acc213",
+      "span": 61440
+    },
+    {
+      "arm": "direct",
+      "block": 0,
+      "elapsed": 0.179552,
+      "loaded": "444461339a95b8776baa36270ae368d1ed0565c203531a248144fc47ade9d769",
+      "rodata": 6,
+      "serial": "d29e34803ad308a5bcc410aa3028ed2b1d0cc4f161c8232f3f9e3fc004d1a4ef",
+      "span": 4096
+    },
+    {
+      "arm": "uniform",
+      "block": 0,
+      "elapsed": 0.247245,
+      "loaded": "ae0f85b93be4a7ea74829b15d28f01465eb87b276c3a6dd2a095547f98e6d9fc",
+      "rodata": 42758,
+      "serial": "78d043ab5d68e66258f410a2314e217c578e2805df936d76814c3311c754a8a6",
+      "span": 49152
+    },
+    {
+      "arm": "table",
+      "block": 0,
+      "elapsed": 0.23538,
+      "loaded": "ef51155c473f7277ffae83f8f3ea937cacd049a7d8f1e5750a3ab05e6cee4362",
+      "rodata": 56070,
+      "serial": "4cc8ecfc095b45cdbcaa495c815d8f476e888964844f4f889fdcda347c0045a0",
+      "span": 61440
+    },
+    {
+      "arm": "split",
+      "block": 0,
+      "elapsed": 0.244954,
+      "loaded": "ee9e526bb937497b6f2c7249d655a929ad0649078d0f701c1d5d17e0144cd69c",
+      "rodata": 45830,
+      "serial": "823af45b6dfb3829cbf9787f3eba79eb33806c2c9e1f9659dcd841c59e7b45b5",
+      "span": 53248
+    },
+    {
+      "arm": "uniform",
+      "block": 1,
+      "elapsed": 0.251456,
+      "loaded": "c1b69acf6430afb0724e49391d8e09fe6687f7ea2d658ae932bcc7452a586fec",
+      "rodata": 42758,
+      "serial": "7abb4a958507fd8209758aeb7063cc5e84aac9767543a6a4b0c12277cef0f6cd",
+      "span": 49152
+    },
+    {
+      "arm": "split",
+      "block": 1,
+      "elapsed": 0.244593,
+      "loaded": "4a3e5ab2171739e2ad635e0249fad701a64f60d9468be50ef9b1cd9204416277",
+      "rodata": 45830,
+      "serial": "7cbe6bcedeade7e673a1d77670ac8b6c9201bb5f3dc977fec3bc1e5fb364548e",
+      "span": 53248
+    },
+    {
+      "arm": "direct",
+      "block": 1,
+      "elapsed": 0.17964,
+      "loaded": "dc94db8f09927426fe1e860408441d185ce303cab81e54fb3b960bb4265744d8",
+      "rodata": 6,
+      "serial": "db3fb17bec590b204f44461dd4c270cd964778bac7dbe0b1a6cc77ec2acd4371",
+      "span": 4096
+    },
+    {
+      "arm": "table",
+      "block": 1,
+      "elapsed": 0.235916,
+      "loaded": "0f303816f1cb6f22677f607438550deb86577e6c4f66ec2c5aa163024b144de8",
+      "rodata": 56070,
+      "serial": "1f9cb9e36f405f2c8ea14ad90781a436d21b17759c2d388908e7cea19335cd55",
+      "span": 61440
+    },
+    {
+      "arm": "split",
+      "block": 2,
+      "elapsed": 0.242775,
+      "loaded": "00e72187f2abc0408e6b8c4fa978719a082bad52ec50c736277d4720c9538879",
+      "rodata": 45830,
+      "serial": "b63906264689e024430e2258a21b57ad139931a3a9c99528b2999f15291909c8",
+      "span": 53248
+    },
+    {
+      "arm": "table",
+      "block": 2,
+      "elapsed": 0.243503,
+      "loaded": "f067e625b7a091ecf037870312500047a02ee96ede0a2fa8efc667448b8e18cd",
+      "rodata": 56070,
+      "serial": "490f42b5b4baa2a7513c2936bf4204c8b0f1f6aaebe803dbad2cc4ad63464a5b",
+      "span": 61440
+    },
+    {
+      "arm": "uniform",
+      "block": 2,
+      "elapsed": 0.253562,
+      "loaded": "7a363cf752acb7cf4ab800ae8ebf67c7980c1587f92890e563f33eb01b709588",
+      "rodata": 42758,
+      "serial": "34023dc024a1629f5ca4f87162073912e3a45199c3020302e8d438e519f5b8e0",
+      "span": 49152
+    },
+    {
+      "arm": "direct",
+      "block": 2,
+      "elapsed": 0.178143,
+      "loaded": "4664681a630f7afd97c20d45d51a89f70bc07b9cd272b95767fc90f6486a6171",
+      "rodata": 6,
+      "serial": "12be68ee5832077cf4bf8eec035b13cd0eff6e70582c54d17f4dfb6f20c24bb0",
+      "span": 4096
+    },
+    {
+      "arm": "table",
+      "block": 3,
+      "elapsed": 0.235611,
+      "loaded": "c1268d86c4a285c5e81a52e717cc3ddbd39dbbf3ed507b5b42dd12c99735f448",
+      "rodata": 56070,
+      "serial": "1228cb6cfc6feada52682fc8135692e96e82b6dcedf24bafc14e7b7f9f5b0377",
+      "span": 61440
+    },
+    {
+      "arm": "direct",
+      "block": 3,
+      "elapsed": 0.176183,
+      "loaded": "ba3f87355c95fe10bebe59946bb3cad287c8c0b62b73228071c2cc912972d430",
+      "rodata": 6,
+      "serial": "f22385d5c106426bcb0c08daef9a7b64579b64f904836e002f3ad0d6000bdc7c",
+      "span": 4096
+    },
+    {
+      "arm": "split",
+      "block": 3,
+      "elapsed": 0.244688,
+      "loaded": "9b18cad65551e16906806dad410278c392d811f974c90448a046e5ec5fc41430",
+      "rodata": 45830,
+      "serial": "6adf754d5833af1286356020f8e97e0fc6c6637342af758c47bb848030d6b602",
+      "span": 53248
+    },
+    {
+      "arm": "uniform",
+      "block": 3,
+      "elapsed": 0.246042,
+      "loaded": "101c42520329aa1598aea25dbe8a1fd8afb08a3fc613a802cb594ff0780ee282",
+      "rodata": 42758,
+      "serial": "24836fafc5043b21abfc3efecdca35a9e67ee905775f396a1c831d4110103039",
+      "span": 49152
+    },
+    {
+      "arm": "direct",
+      "block": 4,
+      "elapsed": 0.178064,
+      "loaded": "bd0bbdbb5d60a78a7c7c9162cae794573eec2a7611a80d48ed747efd5d6f6abf",
+      "rodata": 6,
+      "serial": "c9dc16c2c18b611e903d01d5d4a8de93780aa423f84afef8d307be2dede80f76",
+      "span": 4096
+    },
+    {
+      "arm": "uniform",
+      "block": 4,
+      "elapsed": 0.251136,
+      "loaded": "722f06789ddb0c3e877c01eb5257fced318b52179e75b06d4106c3ff6443c3d6",
+      "rodata": 42758,
+      "serial": "ede9a895f1303af22eeafde4367f26a8ec98d2b82d2f46ac4eab85c459aa8ebd",
+      "span": 49152
+    },
+    {
+      "arm": "table",
+      "block": 4,
+      "elapsed": 0.234873,
+      "loaded": "97eb7b7df0a3747a34397c24859fec00bc01d8373c901fd5d4a2ddee0aaf4dc7",
+      "rodata": 56070,
+      "serial": "685908a1b67dd95fc5dacc8d0e4ab65811fa81a52a9b3925a0ff59fe4c081087",
+      "span": 61440
+    },
+    {
+      "arm": "split",
+      "block": 4,
+      "elapsed": 0.245419,
+      "loaded": "f7b100916458979d20cb46a3a08bededc5a4d618e9022aa48ce5950579845627",
+      "rodata": 45830,
+      "serial": "f092121f8d6d85b7bede47f86a4950cc23c68104454d6202675ccbf454ffabb7",
+      "span": 53248
+    },
+    {
+      "arm": "uniform",
+      "block": 5,
+      "elapsed": 0.249368,
+      "loaded": "63362db375787a65a8e31b0a19143884c7ba07c13a20487141fcc50df97c9cef",
+      "rodata": 42758,
+      "serial": "bf0eb8cab8b0efd08c2479fa5dcf52c225c17afc532d41b94e7adfc9242805b9",
+      "span": 49152
+    },
+    {
+      "arm": "split",
+      "block": 5,
+      "elapsed": 0.243374,
+      "loaded": "7e34b222614cd1f391ad4a39f71c454a4667ffd9d994f8f48681d0159e36ac94",
+      "rodata": 45830,
+      "serial": "7791320269ebe8a1167f320aaa931d92cd0a3aec379fb7e88059bf696c3adf9a",
+      "span": 53248
+    },
+    {
+      "arm": "direct",
+      "block": 5,
+      "elapsed": 0.173714,
+      "loaded": "5f177f23ad3647658524d9c0899128f75f9be68d8671a3e1a51595de0d7c222e",
+      "rodata": 6,
+      "serial": "c4a9a2931b49b275e6e7dae045205d654b55ef9f171bd5379e0cd43ae5de7435",
+      "span": 4096
+    },
+    {
+      "arm": "table",
+      "block": 5,
+      "elapsed": 0.235415,
+      "loaded": "b383e21391b32077b4ba903f9b29cec46816916d4f8414a981ece783a857bdd7",
+      "rodata": 56070,
+      "serial": "59869baec144701f749c73e49bc630edb4c8578ab248725a60508ea1ff7df675",
+      "span": 61440
+    },
+    {
+      "arm": "split",
+      "block": 6,
+      "elapsed": 0.243181,
+      "loaded": "958b3a14de860391b055d9185f4158dc4a417a7154bfba6883c5ea7cdf359cb5",
+      "rodata": 45830,
+      "serial": "db784e1a8410cc11f955d1400adcb4850c819689cafa54d46f20f4d3d003d291",
+      "span": 53248
+    },
+    {
+      "arm": "table",
+      "block": 6,
+      "elapsed": 0.236321,
+      "loaded": "8aa3ad2db2039c0e1c046c15bb5c57380808f3b5aac13565859ee6ce213aa013",
+      "rodata": 56070,
+      "serial": "9212673e5596ea7189bb3c44f3689982c2dccc297cfaf1040053726047fb4084",
+      "span": 61440
+    },
+    {
+      "arm": "uniform",
+      "block": 6,
+      "elapsed": 0.250283,
+      "loaded": "6fab5fa3f7e93b30cf5d91f09871bb6268c11c6faed82e9a4f6628ed5b763970",
+      "rodata": 42758,
+      "serial": "8d154b8982e8be985796faf1bbfd6daf5b612c4da7848ddb9cd8e87e22253980",
+      "span": 49152
+    },
+    {
+      "arm": "direct",
+      "block": 6,
+      "elapsed": 0.175015,
+      "loaded": "9d827a6b165c431aeab357a3c2a8a9a3ffd86b38d88215d070fa1e466c5fbc03",
+      "rodata": 6,
+      "serial": "e22d0d35459ca78405e5a5ad9a6b767853f93af1bcaffecc32ebd8bc3b318e08",
+      "span": 4096
+    },
+    {
+      "arm": "table",
+      "block": 7,
+      "elapsed": 0.245741,
+      "loaded": "359bc2ff240023762dc336a8d96418e7f83416368fd452275f75ea88fa6b0db0",
+      "rodata": 56070,
+      "serial": "b5e1ef4300e0a8f32dd412791f3d2be87f964905f16736b0da154e4bf8fa341a",
+      "span": 61440
+    },
+    {
+      "arm": "direct",
+      "block": 7,
+      "elapsed": 0.177389,
+      "loaded": "405b228f8c2b7c60164196f22a5185c6339ad1d9f3812e77966f59ef7ef47a28",
+      "rodata": 6,
+      "serial": "a6fc1b377344cfba4e414a642b0a848890b569691447ef1a377389baad534f72",
+      "span": 4096
+    },
+    {
+      "arm": "split",
+      "block": 7,
+      "elapsed": 0.2489,
+      "loaded": "66a8a782c89ff5125a10596d42b12c206f07c73749828681407176e8376872b4",
+      "rodata": 45830,
+      "serial": "e2af1e33544d12aea17d4f607eeb5fb692bfada2f253d57e3d44a58d7e6a1e04",
+      "span": 53248
+    },
+    {
+      "arm": "uniform",
+      "block": 7,
+      "elapsed": 0.253364,
+      "loaded": "1d1dfc3dcd64c7e801c87f8018e3a1734d68dbfe00c8e13ce9af0d2c9db451bc",
+      "rodata": 42758,
+      "serial": "ef1cb256c7ae096a849c226cafc96250bcb1cb9fc412d8e3f2bac665d9e9cf27",
+      "span": 49152
+    }
+  ],
+  "sources": {
+    "contract.py": "4c0798976059f436c8e0722fc51f41761e91d6a6346afa09951f9de47893338e",
+    "guest.c": "c532a4e36258dd41c2ccfc78e4fd77d23e4762aa998d56463c1617ecbc2343b5",
+    "tree.c": "e0eff4802f7042f3f481d61bea7dd61cdf37c9cea1f2755715ec9a9c8897e30f"
+  }
+}

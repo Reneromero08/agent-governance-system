@@ -1,0 +1,110 @@
+[
+  {
+    "certificate": "1e18e2c3654458684a2e8d4afff35911cfb7d5f0de5546999170883d7641d031",
+    "gl5_s6_canonical_key_hex": "0x4222180841615",
+    "id": "z1-6",
+    "rank": 3,
+    "status": "SAT",
+    "u": 994247,
+    "v": 864073
+  },
+  {
+    "certificate": "37f95a8396ac4038743ff97a3aaba1c204f3f343b0bbedf067714965d9b9d655",
+    "gl5_s6_canonical_key_hex": "0x4222180212218",
+    "id": "z1-53",
+    "rank": 3,
+    "status": "SAT",
+    "u": 237033,
+    "v": 540761
+  },
+  {
+    "certificate": "4ec1c3519aebed2a8142f6e38abcd3feab30320b5ff50b6745004342a056cbba",
+    "gl5_s6_canonical_key_hex": "0x4222180241545",
+    "id": "z1-99",
+    "rank": 4,
+    "status": "UNSAT",
+    "u": 558637,
+    "v": 938776
+  },
+  {
+    "certificate": "03c9599f623a693831e3ffa1d02e4ebb34f2bb7ccea572149b0d32a51ae63df5",
+    "gl5_s6_canonical_key_hex": "0x42110c0422218",
+    "id": "z1-116",
+    "rank": 3,
+    "status": "SAT",
+    "u": 112871,
+    "v": 678548
+  },
+  {
+    "certificate": "2d80e5a0302ed302a5bfdc64921e28f6f65dbf2bebde6431d7830dadd1b8076d",
+    "gl5_s6_canonical_key_hex": "0x2110804220ef",
+    "id": "z1-124",
+    "rank": 4,
+    "status": "UNSAT",
+    "u": 747225,
+    "v": 811922
+  },
+  {
+    "certificate": "560c9b81411021c20fc574a4ea3847316ecd10785cd22f8162a2aaecb1a63de7",
+    "gl5_s6_canonical_key_hex": "0x422218022950a",
+    "id": "z1-141",
+    "rank": 4,
+    "status": "UNSAT",
+    "u": 476881,
+    "v": 1006537
+  },
+  {
+    "certificate": "500f0ce840898311bcaa28531a8836839ec55b02cc4059a82e98fe175c280bc1",
+    "gl5_s6_canonical_key_hex": "0x42221802428a5",
+    "id": "z1-154",
+    "rank": 4,
+    "status": "UNSAT",
+    "u": 264129,
+    "v": 1026327
+  },
+  {
+    "certificate": "ce10e826198087bf0a00cf914ebaa0ed1000223eed0da67ea153571e82b9be3a",
+    "gl5_s6_canonical_key_hex": "0x211080442214",
+    "id": "z1-195",
+    "rank": 3,
+    "status": "SAT",
+    "u": 861817,
+    "v": 709661
+  },
+  {
+    "certificate": "7950523fdbae5dd5327c10b846397ebbd27d63ffec42c10c77a61650b9c4008d",
+    "gl5_s6_canonical_key_hex": "0x42221802414e8",
+    "id": "z1-276",
+    "rank": 4,
+    "status": "UNSAT",
+    "u": 244457,
+    "v": 1047846
+  },
+  {
+    "certificate": "0739523add29c7a416fba6bb58dbab2fa711965db20fe88a43603d6846f5e71f",
+    "gl5_s6_canonical_key_hex": "0x42110c0443886",
+    "id": "z1-362",
+    "rank": 4,
+    "status": "UNSAT",
+    "u": 743548,
+    "v": 829241
+  },
+  {
+    "certificate": "5e52dd94dc1618bbdc3df12689868a3812c99bb5c284a79ea51d66de104215fe",
+    "gl5_s6_canonical_key_hex": "0x42221802415a2",
+    "id": "z1-596",
+    "rank": 4,
+    "status": "UNSAT",
+    "u": 481582,
+    "v": 794610
+  },
+  {
+    "certificate": "07532705ae435d05714700e1c0d30e2b960024c281c83e811b102a3de89a2e88",
+    "gl5_s6_canonical_key_hex": "0x4222180240468",
+    "id": "z1-620",
+    "rank": 4,
+    "status": "UNSAT",
+    "u": 174430,
+    "v": 428298
+  }
+]
