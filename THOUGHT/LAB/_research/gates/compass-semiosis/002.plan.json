@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis","replaces":"compass-semiosis/001",
+ "change":"Remove supplied button correspondence. Infer arbitrary partial response tables and actively buy a calibration row before transfer.",
+ "objective":"Make more reliable one-read decisions on unseen states",
+ "metric":"sum over 1024 pairs of +1 for both starts correct, -1 for any incorrect release, 0 for abstention",
+ "direction":"max",
+ "mechanism":"infer minimum predictive supports and choose calibration maximizing worst-case unanimous coverage",
+ "baseline":"best bank total among raw exhaustive minimum tables with maximum ambiguity sampling, first fit, nearest and greedy tree",
+ "baseline_reason":"Gives raw recomputation the same simplicity bias and query budget, plus an oracle choice among four complete policies.",
+ "prediction":"anticipating the consequences of a query adds at least 20 net decisions in each bank",
+ "falsifier":"any bank ties or falls short, or removing the active response leaves comparable utility",
+ "intervention":"net decision loss after removing the extra calibration row",
+ "negative_control":"changed final plans after reversing initial row order",
+ "uncertainty_method":"exact registered panels only, no sampling inference beyond paired census",
+ "min_effect":20,"min_signal":10,"max_noise":0,
+ "caps":{"training rows":16,"extra rows":1,"terminal reads per start":1,"candidate states":176,"support masks per lamp per fit":256},
+ "trial_limit":1,"holdouts":["arbitrary79","interaction79"]
+}
