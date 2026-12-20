@@ -1,0 +1,20 @@
+{
+ "scope":"CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+ "replaces":"observer-minimum/001",
+ "change":"Replace exact counts and adjacent cursor moves by existential range queries at arbitrary offsets. Collapse permanently occupied blocks before any query.",
+ "objective":"Reduce full CPU cost of online circular range existence across phase resolutions and occupancy regimes",
+ "metric":"host CPython process CPU ns for complete jobs relative to fastest direct aggregate",
+ "direction":"min",
+ "mechanism":"canonical gaps in the future occupancy function with shared full blocks",
+ "baseline":"best sorted successor, endpoint arrays or prepared adjacent endpoint pairs",
+ "baseline_reason":"includes preprocessing and the direct one-read sufficient summary without saturation collapse",
+ "prediction":"shared full blocks skip enough endpoint reads to save at least five percent across all regimes",
+ "falsifier":"a matched direct index competes within the margin on any scale or population",
+ "intervention":"errors per seed when all residual gaps are erased",
+ "negative_control":"wrong answers after a common rotation of data and starts",
+ "uncertainty_method":"maximum absolute deviation from median of seven paired seed ratios",
+ "min_effect":0.05,"min_signal":1,"max_noise":0,
+ "caps":{"dirty_bits":0,"phase_bits":32},
+ "trial_limit":1,
+ "holdouts":["256-light","256-dense","256-cluster","4096-light","4096-dense","4096-cluster","16384-light","16384-dense","16384-cluster"]
+}
