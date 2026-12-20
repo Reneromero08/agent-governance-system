@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis","replaces":"compass-semiosis/005",
+ "change":"Choose the initial experiment by the value of contingent rescues and isolate moves outside every optimal fixed pair.",
+ "objective":"Increase actual guarded repairs by anticipating what a failed probe teaches",
+ "metric":"final successes per 7680 reset goals after one test and one execution",
+ "direction":"max",
+ "mechanism":"optimize first choice by immediate success plus the joint masses of optimal pattern-specific rescues",
+ "baseline":"best panel total of optimal-pair endpoints with exact recourse, greedy with recourse, inherited with recourse and best fixed pair",
+ "baseline_reason":"Even a fixed pair can hedge failures. Allow either ordering and full feedback after choosing an endpoint.",
+ "prediction":"at least 39 additional repairs per panel and some strict sacrifices of immediate and fixed-pair value",
+ "falsifier":"any panel below margin, no strict sacrifices, or nonzero independent-model value of adaptation",
+ "intervention":"positive part of gain over restricting first choice to endpoints of any best fixed pair with exact recourse",
+ "negative_control":"number of goals with positive model gain over fixed pairs on independent full-mask machines",
+ "uncertainty_method":"exact finite paired counts only, no population inference",
+ "min_effect":39,"min_signal":39,"max_noise":0,
+ "caps":{"visible rows":12,"sandbox tests":7680,"terminal flips":7680,"inherited training flips":2048},
+ "trial_limit":1,"holdouts":["six83","twelve83"]
+}
