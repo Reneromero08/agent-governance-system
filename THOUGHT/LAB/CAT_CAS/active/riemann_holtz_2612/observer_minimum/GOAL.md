@@ -163,3 +163,13 @@ the tape. Update the tape transformation before discarding its last
 witness. The direct and aligned observers have the same information
 minimum in this example. A catalytic benefit would require lower total
 transition cost against a direct observer with identical reuse rights.
+
+## Trial 010 · computing through the return step
+
+[Shared AND-tree operations in QEMU](FUSE.md) · [All timing controls](FUSE_TABLES.md)
+
+The restored byte can supply a necessary masked operand. A charged
+snapshot also allows XADD to compute a result and return the original
+register value simultaneously, followed by a tape store. Both mechanisms
+passed the exhaustive byte checks. The best shared arm lost all 48
+matched comparisons to direct computation. Stop local tuning.

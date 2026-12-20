@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/fuse_pairs.json",
+  "sha256": "9e5dea60440e3d48e073a8fbba7b286a9c2627ce71006737c0b483fdf3fa147f",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/fuse.py --verify",
+  "limits": "Exact AND-tree jobs with eight dirty bits, six QEMU boots. Raw SHA256 97f8335320229a487a691a4c395c2eb0e3dc188abdaebe1461acd81c4f83118f"
+}
