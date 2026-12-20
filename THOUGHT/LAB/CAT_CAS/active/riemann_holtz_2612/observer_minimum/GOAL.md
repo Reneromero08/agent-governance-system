@@ -59,3 +59,14 @@ paired ratios per row, median and maximum absolute deviation. Require
 Stop on failure. Only a changed mechanism with a new prediction and
 fresh cases can open another trial. Persist decisions and replay links
 in this directory and on the Lab board.
+
+## Decision ledger
+
+- [Anonymous clocks](README.md) · exact state count, all 24 timed comparisons
+  lost. The registered trial is closed.
+- [Nonlinear reversible phases](SHEAR.md) · one-bit readout, exact minimum
+  and constructive witnesses. Direct moment updates can implement the same
+  transitions. Close by equivalence before spending a timing budget.
+- The research goal remains open. For each new mechanism derive the best
+  direct sufficient statistics first. Require a concrete operation or memory
+  separation that survives their use before registering measurements.
