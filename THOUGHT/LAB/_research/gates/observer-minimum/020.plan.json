@@ -1,0 +1,35 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/019",
+  "change": "Hide both observation times and questions. Switch representations causally from the observed history.",
+  "objective": "Maintain an exact evolving field and handle surprise questions at minimum total cost without foreknowledge.",
+  "metric": "Paired total time ratio of fastest two-way policy to fastest reusable direct strategy including terminal finish and checks",
+  "direction": "min",
+  "mechanism": "Use compact phase checkpoints through quiet periods and retain detailed scores across nearby requests.",
+  "baseline": "Best eager natural or rotated words, deferred rotated words, phase reconstruction per observation or a permanent first-demand switch",
+  "baseline_reason": "Direct gets the same lazy work, reusable phase or word state and access to the current request.",
+  "prediction": "Two-way switching may absorb unpredictable bursts while skipping quiet layers, reducing total time by five percent.",
+  "falsifier": "Incorrect answers, future dependence, failed final state or return, weak stale-state intervention or missed timing margin",
+  "intervention": "Fraction of post-zero requests whose answers differ when applied to the immediately preceding layer",
+  "negative_control": "Faults under changed guards and changed future events including any difference in the state at the shared cut",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 0.1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "readonly_bytes": 61568,
+    "clean_bytes": 256
+  },
+  "trial_limit": 2,
+  "holdouts": [
+    "20951-20956-32-sparse",
+    "20951-20956-32-dense",
+    "20951-20956-32-burst",
+    "20951-20956-32-boundary",
+    "20951-20956-64-sparse",
+    "20951-20956-64-dense",
+    "20951-20956-64-burst",
+    "20951-20956-64-boundary"
+  ]
+}
