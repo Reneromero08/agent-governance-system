@@ -1,0 +1,35 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/018",
+  "change": "Advance the same nonlinear trajectory between late questions. Vary the number of layers per observation.",
+  "objective": "Update a live field without rebuilding and minimize the total cost of the exact observed trajectory.",
+  "metric": "Total time ratio of updated signed bytes to the fastest direct strategy including one terminal scan and per-answer checks",
+  "direction": "min",
+  "mechanism": "Evolve mask-ordered score pairs in place with group origins and no input rereads after initialization.",
+  "baseline": "Fastest in-place direct word layout, from-input rebuild, or where applicable phase-plane and demand-driven tile methods",
+  "baseline_reason": "Direct can retain its own state or skip unobserved intermediate results. Compare on the same input trajectories and questions.",
+  "prediction": "In-place score pairs should avoid replay. Test for at least five percent savings over direct including all rebasing and reads.",
+  "falsifier": "Any invalid output or recovery, weak stale-state effect, or missed timing margin.",
+  "intervention": "Fraction of post-initial answers that change if read from the previous observed field instead.",
+  "negative_control": "Faults on the repeated sequence under inverted guards, including all score and return comparisons",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 0.1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "readonly_bytes": 61568,
+    "clean_bytes": 256
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "19841-19846-32-layer-uniform",
+    "19841-19846-32-layer-planted",
+    "19841-19846-32-stage-uniform",
+    "19841-19846-32-stage-planted",
+    "19841-19846-64-layer-uniform",
+    "19841-19846-64-layer-planted",
+    "19841-19846-64-stage-uniform",
+    "19841-19846-64-stage-planted"
+  ]
+}
