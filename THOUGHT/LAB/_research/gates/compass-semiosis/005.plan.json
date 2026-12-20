@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis","replaces":"compass-semiosis/004",
+ "change":"Branch to a distinct repair after a failed first test using a joint predictive law over interventions.",
+ "objective":"Rescue failed guarded repairs with one different switch at matched cost",
+ "metric":"successful final guarded changes per 7680 goals including identical first successes",
+ "direction":"max",
+ "mechanism":"posterior reranking by the actual two-lamp failure pattern after an inherited first choice",
+ "baseline":"best bank of exact binary failure posterior, unconditional posterior and inherited runner-up",
+ "baseline_reason":"Even a single failure bit changes probabilities. Give that rival identical priors and budget.",
+ "prediction":"at least 39 extra repairs per bank against the best rival",
+ "falsifier":"any bank below margin, no recovery over static or any spurious independent reranking",
+ "intervention":"positive part of gain versus removing all update information except switch exclusion",
+ "negative_control":"ranking changes on independent tables with the matched independent model",
+ "uncertainty_method":"exact paired finite panels with signed wins and losses, no population inference",
+ "min_effect":39,"min_signal":39,"max_noise":0,
+ "caps":{"visible rows":12,"sandbox tests":7680,"terminal flips":7680,"inherited training flips":2048},
+ "trial_limit":1,"holdouts":["six82","twelve82"]
+}
