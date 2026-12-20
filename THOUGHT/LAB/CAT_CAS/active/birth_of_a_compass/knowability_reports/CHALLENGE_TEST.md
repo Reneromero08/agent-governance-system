@@ -45,3 +45,12 @@ Test a one-query deadline against the full certificate. One exact pass,
 no tuning. Any false certificate, missed relevant change, or incorrect
 precise alarm refutes the corresponding claim. No claim of speed, noise
 robustness, or autonomous invention of the audit interface.
+
+## Pre-scoring deduction after the freeze at 896cf5f81
+
+The proposed universal cost is false. In one undivided cell with n >= 4
+and exactly one request, every single pair leaves the requested vertex
+swappable either inside the pair or outside it. Two incident edges work.
+At n = 3 the complementary pair works. Retain the original prediction in
+the census. Test the conjecture that this is the only exception separately.
+No change to the learner's search, cases or budget.
