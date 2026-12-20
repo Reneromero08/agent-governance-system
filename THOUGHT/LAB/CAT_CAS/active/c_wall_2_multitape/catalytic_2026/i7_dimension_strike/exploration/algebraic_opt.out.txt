@@ -1,0 +1,13 @@
+ALGEBRAIC_PLANE_PROBE
+orbit_reps 157 bad 21 sat 136 mass 74996600
+exact_D4_mismatches 0 proofs_verified 21 sat_witnesses_verified 136
+invariant slot_submatrix_rank_profile bad_classes 14 sat_classes 53 shared_classes 4 bad_in_shared 8
+invariant minor_profile bad_classes 3 sat_classes 18 shared_classes 3 bad_in_shared 21
+invariant determinantal_sieve bad_classes 3 sat_classes 18 shared_classes 3 bad_in_shared 21
+invariant pfaffian_klein_quadratic bad_classes 4 sat_classes 12 shared_classes 4 bad_in_shared 21
+invariant linear_delta_matroid bad_classes 14 sat_classes 13 shared_classes 5 bad_in_shared 11
+invariant compact_slot_pair_parity bad_classes 2 sat_classes 2 shared_classes 0 bad_in_shared 0
+compact_confusion 21 0 0 136
+control_planes 961 distinct_sat_classes 65 exact_sat_checked 65 false_positives 0
+negative_controls_all_passed True
+RESULT_JSON_SHA256 5739bf522488690a51cdf7e199d17ccc3295693de3f5fe92566203a569f47211

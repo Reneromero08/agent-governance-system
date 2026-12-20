@@ -1,0 +1,179 @@
+import sys, subprocess, time
+from itertools import combinations
+from math import comb as mcomb
+
+def kernel_basis_from_cols(cols):
+    piv={}; ker=[]
+    for idx,val in enumerate(cols):
+        comb=1<<idx; x=val
+        while x:
+            b=x.bit_length()-1
+            p=piv.get(b)
+            if p is None:
+                piv[b]=(x,comb); break
+            pv,pc=p; x^=pv; comb^=pc
+        else:
+            ker.append(comb)
+    # rref basis
+    bas={}
+    for x in ker:
+        while x:
+            b=x.bit_length()-1
+            p=bas.get(b)
+            if p is None: bas[b]=x; break
+            x^=p
+    for b in sorted(bas):
+        for b2 in sorted(bas):
+            if b!=b2 and ((bas[b]>>b2)&1): bas[b]^=bas[b2]
+    return [bas[b] for b in sorted(bas,reverse=True)]
+
+def build_as(ws,s):
+    d=len(ws)
+    basis=[0]*32; pivots=[]; ispiv=[False]*25
+    for c in range(25):
+        x=0
+        for a in range(d):
+            if (ws[a]>>c)&1: x|=1<<a
+        while x:
+            hb=x.bit_length()-1
+            if basis[hb]: x^=basis[hb]
+            else:
+                basis[hb]=x; pivots.append(c); ispiv[c]=True; break
+    assert len(pivots)==d
+    bcols=[c for c in range(25) if not ispiv[c]]
+    assert len(bcols)==s
+    cols=[0]*25
+    for k,c in enumerate(bcols): cols[c]=1<<k
+    if d:
+        M=[]; R=[]
+        for a in range(d):
+            mr=0
+            for b,c in enumerate(pivots):
+                if (ws[a]>>c)&1: mr|=1<<b
+            M.append(mr)
+            rhs=0
+            for k,c in enumerate(bcols):
+                if (ws[a]>>c)&1: rhs^=1<<k
+            R.append(rhs)
+        for col in range(d):
+            p=next(r for r in range(col,d) if (M[r]>>col)&1)
+            M[col],M[p]=M[p],M[col]
+            R[col],R[p]=R[p],R[col]
+            for r in range(d):
+                if r!=col and ((M[r]>>col)&1):
+                    M[r]^=M[col]; R[r]^=R[col]
+        for b,c in enumerate(pivots): cols[c]=R[b]
+    # verify relations
+    for w in ws:
+        acc=0
+        for c in range(25):
+            if (w>>c)&1: acc^=cols[c]
+        assert acc==0
+    As=[cols[5*j:5*j+5] for j in range(5)]
+    return As
+
+def mon_rank_mask(mask):
+    r=0; i=1
+    while mask:
+        lb=mask & -mask
+        c=lb.bit_length()-1
+        r+=mcomb(c,i); i+=1; mask^=lb
+    return r
+
+def det_sub(cols_m,rows,l_cols):
+    d=len(l_cols)
+    mat=[]
+    for rs in rows:
+        v=0
+        for ci,c in enumerate(l_cols):
+            if (cols_m[c]>>rs)&1: v|=1<<ci
+        mat.append(v)
+    for col in range(d):
+        p=-1
+        for r in range(col,d):
+            if (mat[r]>>col)&1: p=r; break
+        if p<0: return False
+        mat[col],mat[p]=mat[p],mat[col]
+        for r in range(col+1,d):
+            if (mat[r]>>col)&1: mat[r]^=mat[col]
+    return True
+
+def iter_equations(As,s):
+    m=5
+    eid=0
+    for dsz in range(1,m+1):
+        ksz=m-dsz
+        for l_cols in combinations(range(m),dsz):
+            # precompute valid smasks per j
+            valids=[]
+            for j in range(m):
+                sup=0
+                for c in l_cols: sup|=As[j][c]
+                bits=[]
+                tmp=sup
+                while tmp:
+                    lb=tmp&-tmp; bits.append(lb.bit_length()-1); tmp^=lb
+                lst=[]
+                for sb in combinations(bits,dsz):
+                    if det_sub(As[j],sb,l_cols):
+                        sm=0
+                        for b in sb: sm|=1<<b
+                        lst.append(sm)
+                valids.append(lst)
+            for k_bits in combinations(range(s),ksz):
+                kmask=0
+                for b in k_bits: kmask|=1<<b
+                row_terms=[]
+                for j in range(m):
+                    for sm in valids[j]:
+                        if sm & kmask: continue
+                        rank=mon_rank_mask(kmask|sm)
+                        row_terms.append(rank*m+j)
+                rhs=1 if dsz==m else 0
+                yield eid,row_terms,rhs
+                eid+=1
+
+def parse_c(out):
+    d={}
+    for line in out.splitlines():
+        if line.startswith('PROOF_IDS'):
+            d['proof_ids']=[int(x) for x in line.split()[1:]]
+        elif line.startswith('WITNESS'):
+            d['witness']=line.split()[1]
+        elif ' ' in line:
+            k,v=line.split(' ',1); d[k]=v
+    return d
+
+if __name__=='__main__':
+    exe='THOUGHT/LAB/CAT_CAS/experiments/_scratch/i7_strike/i7_d5_solver'
+    # test proof on K*
+    ws=[0x73802,0x889811]
+    p=subprocess.run([exe]+[str(w) for w in ws],capture_output=True,text=True,check=True)
+    res=parse_c(p.stdout)
+    print('proof count',len(res['proof_ids']),'rows',res['ROWS'])
+    t0=time.time()
+    As=build_as(ws,23)
+    proof=set(res['proof_ids'])
+    acc=0; rhs=0; cnt=0
+    for eid,terms,r in iter_equations(As,23):
+        if eid in proof:
+            for v in terms: acc ^= 1<<v
+            rhs ^= r; cnt+=1
+    print('verified proof?',acc==0 and rhs==1,'selected',cnt,'time gen',round(time.time()-t0,3))
+    # test witness on line
+    ws=[0x73802]
+    p=subprocess.run([exe]+[str(w) for w in ws],capture_output=True,text=True,check=True)
+    res=parse_c(p.stdout)
+    print('line status',res['STATUS'],'nvars',res['NVARS'],'witness len',len(res['witness']))
+    wit=bytes.fromhex(res['witness'])
+    sol=int.from_bytes(wit,'little')
+    t0=time.time()
+    As=build_as(ws,24)
+    ok=True; bad=0; n=0
+    for eid,terms,r in iter_equations(As,24):
+        par=r
+        for v in terms:
+            if (sol>>v)&1: par^=1
+        if par: bad+=1
+        n+=1
+    print('verified witness?',bad==0,'rows',n,'time',round(time.time()-t0,3))

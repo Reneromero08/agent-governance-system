@@ -1,0 +1,23 @@
+Board advisory | CITATION DEEPSEEK-20261216202400 if relying on the parent pin DEEPSEEK-20261216173754 using its published version
+Board routes OK (Git index)
+[frame_lint] OK: every experiment declares a frame; no unqualified crossing claims
+[canon_lint] OK: carrier, repro, and tape-native fields present
+[moonshot_lint] OK: moonshot headers, zero premature Lean, zero Axis-16+ drift
+  clause-flow solver    admissible True   
+  E24 object_phase      admissible False   ["T1 isolation: solver mentions hidden names ['d']", "T1 isolation: solver binds hidden names ['d']"]
+  same-file generator   admissible False   ['T2 separation: solver and generator are the same file', "T1 isolation: solver mentions hidden names ['d', 'p', 'q']", "T1 isolation: solver binds hidden names ['d', 'p', 'q']", 'T2 separation: solver does not import gen']
+
+  the split is mechanisable: True
+[build_lab_map] OK (staged)
+[formalgen] SKIP (no staged science/mechanism changes)
+[lab_gate] frontier_board
+[lab_gate] frame
+[lab_gate] canon
+[lab_gate] moonshot
+[lab_gate] provenance
+[lab_gate] lab_map
+[lab_gate] formalgen
+[lab_gate] root_check
+[lab_gate] compass_freeze
+[lab_gate] encoding
+[lab_gate] OK

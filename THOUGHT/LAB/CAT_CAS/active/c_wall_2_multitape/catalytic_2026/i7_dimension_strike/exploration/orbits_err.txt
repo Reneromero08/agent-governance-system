@@ -1,0 +1,3 @@
+dim 1 classes 4 labeled 30525 incidence 30525
+dim 2 classes 157 labeled 74996600 incidence 224989800
+dim 3 classes 7052 labeled 10515705000 incidence 73609935000

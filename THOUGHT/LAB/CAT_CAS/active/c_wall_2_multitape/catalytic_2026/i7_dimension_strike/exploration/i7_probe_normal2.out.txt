@@ -1,0 +1,7 @@
+I7_DIMENSION_PROBE
+I7_kernel_dim 11 nonzero_words 2047 forbidden 0 D5 UNSAT proof_count 3105 proof_verified True
+Kstar_search_tested 54 Kstar ['0x73802', '0x889811'] third 0x8fa013 Kstar_D5 UNSAT proof_count 303 proof_verified True
+proper_subspaces 4 all_SAT True lines_verified 3
+fresh_total 14 fresh_counts {'SAT': 3, 'UNSAT': 11}
+controls_symmetry_ok True proof_mutations_rejected True witness_mutations_rejected True forbidden_gate 32 / 32
+RESULT_JSON_SHA256 3793d5e7cf82b11d17e35b915b5aa25b6ceac6e0d925ad47d02f7e94bf45acb3

@@ -1,0 +1,219 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <time.h>
+
+static uint32_t comb_table[32][8];
+static inline uint32_t Ctab(int n,int k){ if(k<0||k>n) return 0; return comb_table[n][k]; }
+static void init_comb(void){
+    memset(comb_table,0,sizeof(comb_table));
+    for(int n=0;n<26;n++){
+        comb_table[n][0]=1;
+        for(int k=1;k<=n && k<8;k++) comb_table[n][k]=comb_table[n-1][k-1]+comb_table[n-1][k];
+    }
+}
+static inline uint32_t mon_rank_mask(uint32_t mask){
+    uint32_t r=0; int i=1; uint32_t mm=mask;
+    while(mm){ int c=__builtin_ctz(mm); mm&=mm-1; r+=Ctab(c,i); i++; }
+    return r;
+}
+static uint64_t As[5][5];
+static int det_sub(const uint64_t *cols_m,const int *rows,int d,const int *l_cols){
+    uint32_t mat[5];
+    for(int r=0;r<d;r++){
+        uint32_t v=0; int rs=rows[r];
+        for(int ci=0;ci<d;ci++){ int c=l_cols[ci]; if((cols_m[c]>>rs)&1ULL) v|=1u<<ci; }
+        mat[r]=v;
+    }
+    for(int col=0;col<d;col++){
+        int p=-1;
+        for(int r=col;r<d;r++) if((mat[r]>>col)&1){ p=r; break; }
+        if(p<0) return 0;
+        uint32_t t=mat[col]; mat[col]=mat[p]; mat[p]=t;
+        for(int r=col+1;r<d;r++) if((mat[r]>>col)&1) mat[r]^=mat[col];
+    }
+    return 1;
+}
+typedef struct { uint32_t *a; int n, cap; } Row;
+static void row_init(Row *r){ r->a=NULL; r->n=0; r->cap=0; }
+static void row_push(Row *r,uint32_t v){
+    if(r->n==r->cap){ r->cap=r->cap? r->cap*2:4; r->a=realloc(r->a,sizeof(uint32_t)*(size_t)r->cap); if(!r->a){fprintf(stderr,"oom\n");exit(2);} }
+    r->a[r->n++]=v;
+}
+static void row_sort(Row *r){
+    int n=r->n;
+    for(int gap=n/2;gap>0;gap/=2){
+        for(int i=gap;i<n;i++){
+            uint32_t tmp=r->a[i]; int j=i;
+            while(j>=gap && r->a[j-gap]>tmp){ r->a[j]=r->a[j-gap]; j-=gap; }
+            r->a[j]=tmp;
+        }
+    }
+}
+static Row *piv=NULL;
+static uint8_t *piv_rhs=NULL;
+static uint64_t max_rowlen=0,total_xors=0,total_new=0;
+static int reduce_row(Row *r,int rhs,int *out_rhs){
+    row_sort(r);
+    while(r->n>0){
+        uint32_t p=r->a[r->n-1];
+        if(piv[p].n==0){
+            piv[p].a=malloc(sizeof(uint32_t)*(size_t)r->n);
+            if(!piv[p].a){ fprintf(stderr,"oom piv\n"); exit(2); }
+            memcpy(piv[p].a,r->a,sizeof(uint32_t)*(size_t)r->n);
+            piv[p].n=r->n; piv[p].cap=r->n; piv_rhs[p]=(uint8_t)rhs; total_new++;
+            return 0;
+        }
+        Row nr; row_init(&nr);
+        int i=0,j=0,pa=piv[p].n; uint32_t *pb=piv[p].a;
+        while(i<r->n || j<pa){
+            uint32_t x;
+            if(j>=pa) x=r->a[i++];
+            else if(i>=r->n) x=pb[j++];
+            else if(r->a[i]<pb[j]) x=r->a[i++];
+            else if(pb[j]<r->a[i]) x=pb[j++];
+            else { x=r->a[i]; i++; j++; continue; }
+            row_push(&nr,x);
+        }
+        rhs ^= piv_rhs[p];
+        free(r->a); *r=nr; total_xors++;
+        if((uint64_t)r->n>max_rowlen) max_rowlen=(uint64_t)r->n;
+        if(r->n>2000000){ fprintf(stderr,"row explosion %d\n",r->n); exit(2); }
+    }
+    *out_rhs=rhs;
+    return 1;
+}
+static int next_comb(int *c,int k,int n){
+    if(k<=0) return 0;
+    int i=k-1;
+    while(i>=0 && c[i]==n-k+i) i--;
+    if(i<0) return 0;
+    c[i]++;
+    for(int j=i+1;j<k;j++) c[j]=c[j-1]+1;
+    return 1;
+}
+static int build_columns(uint32_t *ws,int d,uint64_t *cols){
+    int s=25-d;
+    int pivs[5];
+    // find pivot coord combination with invertible dxd relation submatrix
+    int comb[5];
+    for(int t=0;t<d;t++) comb[t]=t;
+    int found=0;
+    do {
+        uint32_t mat[5];
+        for(int a=0;a<d;a++){
+            uint32_t row=0;
+            for(int b=0;b<d;b++) if((ws[a]>>comb[b])&1) row|=1u<<b;
+            mat[a]=row;
+        }
+        // compute rank over F2 small
+        int pivcol[5]; memset(pivcol,-1,sizeof(pivcol)); int rk=0;
+        for(int col=0;col<d;col++){
+            int p=-1; for(int r=rk;r<d;r++) if((mat[r]>>col)&1){p=r;break;}
+            if(p<0) continue;
+            uint32_t t=mat[rk]; mat[rk]=mat[p]; mat[p]=t;
+            for(int r=0;r<d;r++) if(r!=rk && ((mat[r]>>col)&1)) mat[r]^=mat[rk];
+            pivcol[col]=rk; rk++;
+        }
+        if(rk==d){ for(int b=0;b<d;b++) pivs[b]=comb[b]; found=1; break; }
+    } while(next_comb(comb,d,25));
+    if(!found){ fprintf(stderr,"dependent kernel basis\n"); return 0; }
+    int ispiv[25]; memset(ispiv,0,sizeof(ispiv));
+    for(int b=0;b<d;b++) ispiv[pivs[b]]=1;
+    int basis[25],nb=0;
+    for(int c=0;c<25;c++) if(!ispiv[c]) basis[nb++]=c;
+    if(nb!=s){ fprintf(stderr,"basis mismatch\n"); return 0; }
+    for(int c=0;c<25;c++) cols[c]=0;
+    for(int k=0;k<nb;k++) cols[basis[k]]=1ULL<<k;
+    // build augmented rows M | RHS per equation a
+    uint32_t M[5]; uint64_t R[5];
+    for(int a=0;a<d;a++){
+        uint32_t mrow=0;
+        for(int b=0;b<d;b++) if((ws[a]>>pivs[b])&1) mrow|=1u<<b;
+        M[a]=mrow;
+        uint64_t rhs=0;
+        for(int k=0;k<nb;k++){ int c=basis[k]; if((ws[a]>>c)&1) rhs ^= 1ULL<<k; }
+        R[a]=rhs;
+    }
+    // Gauss-Jordan solve M * C = R over variables columns b; transform rows
+    for(int col=0;col<d;col++){
+        int p=-1; for(int r=col;r<d;r++) if((M[r]>>col)&1){p=r;break;}
+        if(p<0){ fprintf(stderr,"singular pivot matrix\n"); return 0; }
+        uint32_t tm=M[col]; M[col]=M[p]; M[p]=tm;
+        uint64_t tr=R[col]; R[col]=R[p]; R[p]=tr;
+        for(int r=0;r<d;r++) if(r!=col && ((M[r]>>col)&1)){ M[r]^=M[col]; R[r]^=R[col]; }
+    }
+    // Now M=I, R[col] = solution for special column pivs[col]
+    for(int b=0;b<d;b++) cols[pivs[b]]=R[b];
+    for(int a=0;a<d;a++){
+        uint64_t acc=0;
+        for(int c=0;c<25;c++) if((ws[a]>>c)&1) acc ^= cols[c];
+        if(acc){ fprintf(stderr,"relation verify fail\n"); return 0; }
+    }
+    return 1;
+}
+int main(int argc,char **argv){
+    if(argc<2){ fprintf(stderr,"usage: %s word1 [word2 ...]\n",argv[0]); return 1; }
+    int d=argc-1;
+    if(d<1||d>4){ fprintf(stderr,"dim out of range\n"); return 1; }
+    uint32_t ws[5];
+    for(int i=0;i<d;i++) ws[i]=(uint32_t)strtoul(argv[i+1],0,0);
+    init_comb();
+    int s=25-d, m=5;
+    uint32_t M=Ctab(s,m);
+    uint32_t nvars=M*m;
+    uint64_t cols[25];
+    if(!build_columns(ws,d,cols)) return 1;
+    for(int j=0;j<m;j++) for(int c=0;c<m;c++) As[j][c]=cols[5*j+c];
+    piv=calloc(nvars,sizeof(Row)); piv_rhs=calloc(nvars,1);
+    if(!piv||!piv_rhs){ fprintf(stderr,"oom alloc\n"); return 2; }
+    clock_t t0=clock();
+    uint64_t rows=0,dep=0; int contradiction=0;
+    Row row; row_init(&row);
+    for(int dsz=1; dsz<=m && !contradiction; dsz++){
+        int ksz=m-dsz;
+        int lc[5]; for(int t=0;t<dsz;t++) lc[t]=t;
+        do {
+            uint64_t sup[5]={0,0,0,0,0};
+            for(int j=0;j<m;j++){
+                uint64_t uu=0; for(int t=0;t<dsz;t++) uu|=As[j][lc[t]];
+                sup[j]=uu;
+            }
+            int kb[5];
+            if(ksz>0) for(int t=0;t<ksz;t++) kb[t]=t;
+            do {
+                uint32_t kmask=0;
+                if(ksz>0) for(int t=0;t<ksz;t++) kmask|=1u<<kb[t];
+                row.n=0;
+                for(int j=0;j<m;j++){
+                    uint64_t avm=sup[j] & ~(uint64_t)kmask & ((1ULL<<s)-1);
+                    int bits[25],nb=0; uint64_t tmp=avm;
+                    while(tmp){ int b=__builtin_ctzll(tmp); tmp&=tmp-1; bits[nb++]=b; }
+                    if(nb<dsz) continue;
+                    int idx[5]; for(int t=0;t<dsz;t++) idx[t]=t;
+                    do {
+                        int sb[5]; uint32_t smask=0;
+                        for(int t=0;t<dsz;t++){ sb[t]=bits[idx[t]]; smask|=1u<<sb[t]; }
+                        if(det_sub(As[j],sb,dsz,lc)){
+                            uint32_t S=kmask|smask;
+                            uint32_t rank=mon_rank_mask(S);
+                            row_push(&row,rank*(uint32_t)m+(uint32_t)j);
+                        }
+                    } while(next_comb(idx,dsz,nb));
+                }
+                rows++;
+                int rhs=(dsz==m)?1:0; int outrhs=0;
+                if(reduce_row(&row,rhs,&outrhs)){
+                    dep++;
+                    if(outrhs){ contradiction=1; break; }
+                }
+            } while(ksz>0 && next_comb(kb,ksz,s));
+        } while(next_comb(lc,dsz,m));
+    }
+    double dt=(double)(clock()-t0)/CLOCKS_PER_SEC;
+    printf("d=%d s=%d nvars=%u rows=%llu pivots=%llu deps=%llu contradiction=%d maxrow=%llu xors=%llu time=%.3f\n",
+        d,s,nvars,(unsigned long long)rows,(unsigned long long)total_new,(unsigned long long)dep,
+        contradiction,(unsigned long long)max_rowlen,(unsigned long long)total_xors,dt);
+    return contradiction?0:3;
+}

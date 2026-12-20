@@ -1,0 +1,16 @@
+I6_GLUING_STRIKE
+split_manifest_sha256 851a5054114cd54989653b811e89e4c9363b4273d48066e9bf356ec1a3144103
+s10_train n=16 sat=16 unsat=0
+s10_held_out n=16 sat=16 unsat=0
+s10_total n=32 sat=32 unsat=0
+s11_train n=32 sat=5 unsat=27
+s11_held_out n=32 sat=4 unsat=28
+s11_total n=64 sat=9 unsat=55
+train_cores 29 observed_radii [3, 4] R_star 4
+M_ball_R3 heldout_tp=6 fp=0 tn=20 fn=22 precision=1.0 recall=0.21428571428571427 control_false_kills=0 all_sat_false_kills=0
+M_ball_R4 heldout_tp=27 fp=0 tn=20 fn=1 precision=1.0 recall=0.9642857142857143 control_false_kills=0 all_sat_false_kills=0
+M_homog_Dm heldout_tp=28 fp=0 tn=20 fn=0 precision=1.0 recall=1.0 control_false_kills=0 all_sat_false_kills=0
+local_only_control recall=0.0 false_kills=0
+corrupted_proof_control 12 / 12
+symmetry_lift_audit 9 / 9
+RESULT_JSON_SHA256 6edadd949e3c7c5c77f2d5c9b993c020ce677f0bed174bd792b0280641b82875
