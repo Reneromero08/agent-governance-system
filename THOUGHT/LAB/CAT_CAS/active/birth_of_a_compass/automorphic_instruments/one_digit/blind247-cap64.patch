@@ -1,0 +1,13 @@
+diff --git a/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/blind247.py b/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/blind247.py
+index cb5b86449493b3a917d64a8c7ce96176a56596e8..f042ca05131059525bb1e332e293f1237655a6b2 100644
+--- a/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/blind247.py
++++ b/THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/blind247.py
+@@ -164,7 +164,7 @@ def discover(width, initial, ask):
+             min(((0, m.bit_count()) for m, v in s if m and v),
+                 default=(1, 0)), s)):
+         reps.append(groups[sig][0])
+-    reps = reps[:12]
++    reps = reps[:64]
+     for r in reps:
+         true_masks = [m for m, v in obs[r].items() if m and v]
+         if not true_masks:
