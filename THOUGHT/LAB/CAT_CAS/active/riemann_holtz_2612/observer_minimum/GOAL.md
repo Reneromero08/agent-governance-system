@@ -84,3 +84,10 @@ against direct sufficient statistics and fresh cases before measurement.
 restore only borrowed bits, and compare computation, reads and clean state
 against direct QEMU algorithms. The earlier reconstruction lower bound is
 conditional on removal of the source and a requirement to recover it.
+
+[Verified read-only result and workspace tradeoff](READONLY.md) · [All methods](READONLY_TABLES.md)
+
+Reopened objective completed. The readable source removes the recovery
+field. Two indexed probes per move suffice with a current count. The
+moving interval cut rereads on local walks but missed all timing margins.
+Close trial 003 and retain its direct baselines for future experiments.

@@ -1,0 +1,930 @@
+{
+  "hist-32-16-random": {
+    "hscan": {
+      "ticks": 32105.21,
+      "source_reads": 544.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 1
+    },
+    "hroll": {
+      "ticks": 28173.96,
+      "source_reads": 64.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 1
+    },
+    "hfull": {
+      "ticks": 27864.08,
+      "source_reads": 94.0,
+      "misses": 0,
+      "array_bytes": 128,
+      "frame_bytes": 40,
+      "wins": 2
+    },
+    "hhalf": {
+      "ticks": 27279.79,
+      "source_reads": 94.0,
+      "misses": 0,
+      "array_bytes": 64,
+      "frame_bytes": 32,
+      "wins": 2
+    },
+    "last_edge": {
+      "ticks": 35002.0,
+      "source_reads": 49.39,
+      "misses": 626,
+      "array_bytes": 0,
+      "frame_bytes": 44,
+      "wins": 0
+    },
+    "h8": {
+      "ticks": 44255.08,
+      "source_reads": 42.42,
+      "misses": 375,
+      "array_bytes": 16,
+      "frame_bytes": 48,
+      "wins": 0
+    },
+    "hwide": {
+      "ticks": 46444.25,
+      "source_reads": 42.42,
+      "misses": 375,
+      "array_bytes": 32,
+      "frame_bytes": 60,
+      "wins": 0
+    }
+  },
+  "list-32-16-random": {
+    "lscan": {
+      "ticks": 49809.71,
+      "source_reads": 2176.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 36,
+      "wins": 0
+    },
+    "lroll": {
+      "ticks": 32140.67,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 128,
+      "frame_bytes": 28,
+      "wins": 6
+    },
+    "lfull": {
+      "ticks": 37323.75,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 128,
+      "frame_bytes": 28,
+      "wins": 0
+    },
+    "lhalf": {
+      "ticks": 44490.96,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 64,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "ldiff": {
+      "ticks": 40411.71,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 64,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "l8": {
+      "ticks": 54584.25,
+      "source_reads": 794.67,
+      "misses": 375,
+      "array_bytes": 16,
+      "frame_bytes": 56,
+      "wins": 0
+    },
+    "lwide": {
+      "ticks": 51388.38,
+      "source_reads": 794.67,
+      "misses": 375,
+      "array_bytes": 32,
+      "frame_bytes": 64,
+      "wins": 0
+    }
+  },
+  "hist-32-16-sweep": {
+    "hscan": {
+      "ticks": 5640.96,
+      "source_reads": 544.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "hroll": {
+      "ticks": 1293.46,
+      "source_reads": 64.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 6
+    },
+    "hfull": {
+      "ticks": 1507.75,
+      "source_reads": 94.0,
+      "misses": 0,
+      "array_bytes": 128,
+      "frame_bytes": 40,
+      "wins": 0
+    },
+    "hhalf": {
+      "ticks": 1603.33,
+      "source_reads": 94.0,
+      "misses": 0,
+      "array_bytes": 64,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "last_edge": {
+      "ticks": 1709.71,
+      "source_reads": 64.0,
+      "misses": 1152,
+      "array_bytes": 0,
+      "frame_bytes": 44,
+      "wins": 0
+    },
+    "h8": {
+      "ticks": 1957.92,
+      "source_reads": 64.0,
+      "misses": 1152,
+      "array_bytes": 16,
+      "frame_bytes": 48,
+      "wins": 0
+    },
+    "hwide": {
+      "ticks": 1977.96,
+      "source_reads": 64.0,
+      "misses": 1152,
+      "array_bytes": 32,
+      "frame_bytes": 60,
+      "wins": 0
+    }
+  },
+  "list-32-16-sweep": {
+    "lscan": {
+      "ticks": 20527.29,
+      "source_reads": 2176.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 36,
+      "wins": 0
+    },
+    "lroll": {
+      "ticks": 2869.04,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 128,
+      "frame_bytes": 28,
+      "wins": 5
+    },
+    "lfull": {
+      "ticks": 3189.71,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 128,
+      "frame_bytes": 28,
+      "wins": 1
+    },
+    "lhalf": {
+      "ticks": 3917.38,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 64,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "ldiff": {
+      "ticks": 3516.54,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 64,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "l8": {
+      "ticks": 24379.92,
+      "source_reads": 2176.0,
+      "misses": 1152,
+      "array_bytes": 16,
+      "frame_bytes": 56,
+      "wins": 0
+    },
+    "lwide": {
+      "ticks": 22537.62,
+      "source_reads": 2176.0,
+      "misses": 1152,
+      "array_bytes": 32,
+      "frame_bytes": 64,
+      "wins": 0
+    }
+  },
+  "hist-32-512-random": {
+    "hscan": {
+      "ticks": 161213.62,
+      "source_reads": 16416.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "hroll": {
+      "ticks": 19075.04,
+      "source_reads": 1056.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "hfull": {
+      "ticks": 8025.92,
+      "source_reads": 94.0,
+      "misses": 0,
+      "array_bytes": 128,
+      "frame_bytes": 40,
+      "wins": 6
+    },
+    "hhalf": {
+      "ticks": 11699.71,
+      "source_reads": 94.0,
+      "misses": 0,
+      "array_bytes": 64,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "last_edge": {
+      "ticks": 32342.62,
+      "source_reads": 540.28,
+      "misses": 18298,
+      "array_bytes": 0,
+      "frame_bytes": 44,
+      "wins": 0
+    },
+    "h8": {
+      "ticks": 21756.0,
+      "source_reads": 167.44,
+      "misses": 4876,
+      "array_bytes": 16,
+      "frame_bytes": 48,
+      "wins": 0
+    },
+    "hwide": {
+      "ticks": 21648.08,
+      "source_reads": 114.17,
+      "misses": 2958,
+      "array_bytes": 32,
+      "frame_bytes": 60,
+      "wins": 0
+    }
+  },
+  "list-32-512-random": {
+    "lscan": {
+      "ticks": 611223.04,
+      "source_reads": 65664.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 36,
+      "wins": 0
+    },
+    "lroll": {
+      "ticks": 16147.42,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 128,
+      "frame_bytes": 28,
+      "wins": 0
+    },
+    "lfull": {
+      "ticks": 9845.08,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 128,
+      "frame_bytes": 28,
+      "wins": 6
+    },
+    "lhalf": {
+      "ticks": 13821.04,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 64,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "ldiff": {
+      "ticks": 17055.46,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 64,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "l8": {
+      "ticks": 115584.92,
+      "source_reads": 8796.44,
+      "misses": 4876,
+      "array_bytes": 16,
+      "frame_bytes": 56,
+      "wins": 0
+    },
+    "lwide": {
+      "ticks": 75059.12,
+      "source_reads": 5386.67,
+      "misses": 2958,
+      "array_bytes": 32,
+      "frame_bytes": 64,
+      "wins": 0
+    }
+  },
+  "hist-32-512-sweep": {
+    "hscan": {
+      "ticks": 162357.54,
+      "source_reads": 16416.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "hroll": {
+      "ticks": 19404.96,
+      "source_reads": 1056.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "hfull": {
+      "ticks": 8193.96,
+      "source_reads": 94.0,
+      "misses": 0,
+      "array_bytes": 128,
+      "frame_bytes": 40,
+      "wins": 6
+    },
+    "hhalf": {
+      "ticks": 11914.0,
+      "source_reads": 94.0,
+      "misses": 0,
+      "array_bytes": 64,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "last_edge": {
+      "ticks": 29800.42,
+      "source_reads": 1056.0,
+      "misses": 36864,
+      "array_bytes": 0,
+      "frame_bytes": 44,
+      "wins": 0
+    },
+    "h8": {
+      "ticks": 39323.29,
+      "source_reads": 1056.0,
+      "misses": 36864,
+      "array_bytes": 16,
+      "frame_bytes": 48,
+      "wins": 0
+    },
+    "hwide": {
+      "ticks": 40353.12,
+      "source_reads": 1056.0,
+      "misses": 36864,
+      "array_bytes": 32,
+      "frame_bytes": 60,
+      "wins": 0
+    }
+  },
+  "list-32-512-sweep": {
+    "lscan": {
+      "ticks": 617662.58,
+      "source_reads": 65664.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 36,
+      "wins": 0
+    },
+    "lroll": {
+      "ticks": 16406.42,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 128,
+      "frame_bytes": 28,
+      "wins": 0
+    },
+    "lfull": {
+      "ticks": 9664.71,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 128,
+      "frame_bytes": 28,
+      "wins": 6
+    },
+    "lhalf": {
+      "ticks": 14027.62,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 64,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "ldiff": {
+      "ticks": 17183.42,
+      "source_reads": 128.0,
+      "misses": 0,
+      "array_bytes": 64,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "l8": {
+      "ticks": 747190.33,
+      "source_reads": 65664.0,
+      "misses": 36864,
+      "array_bytes": 16,
+      "frame_bytes": 56,
+      "wins": 0
+    },
+    "lwide": {
+      "ticks": 681954.71,
+      "source_reads": 65664.0,
+      "misses": 36864,
+      "array_bytes": 32,
+      "frame_bytes": 64,
+      "wins": 0
+    }
+  },
+  "hist-512-256-random": {
+    "hscan": {
+      "ticks": 1173089.62,
+      "source_reads": 131584.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "hroll": {
+      "ticks": 14349.83,
+      "source_reads": 1024.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 6
+    },
+    "hfull": {
+      "ticks": 19867.46,
+      "source_reads": 1534.0,
+      "misses": 0,
+      "array_bytes": 2048,
+      "frame_bytes": 40,
+      "wins": 0
+    },
+    "hhalf": {
+      "ticks": 18065.25,
+      "source_reads": 1534.0,
+      "misses": 0,
+      "array_bytes": 1024,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "last_edge": {
+      "ticks": 23419.46,
+      "source_reads": 767.67,
+      "misses": 9204,
+      "array_bytes": 0,
+      "frame_bytes": 44,
+      "wins": 0
+    },
+    "h8": {
+      "ticks": 16648.46,
+      "source_reads": 584.56,
+      "misses": 2612,
+      "array_bytes": 16,
+      "frame_bytes": 48,
+      "wins": 0
+    },
+    "hwide": {
+      "ticks": 16344.75,
+      "source_reads": 559.86,
+      "misses": 1723,
+      "array_bytes": 512,
+      "frame_bytes": 60,
+      "wins": 0
+    }
+  },
+  "list-512-256-random": {
+    "lscan": {
+      "ticks": 4883973.79,
+      "source_reads": 526336.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 36,
+      "wins": 0
+    },
+    "lroll": {
+      "ticks": 39939.96,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 2048,
+      "frame_bytes": 28,
+      "wins": 6
+    },
+    "lfull": {
+      "ticks": 45234.04,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 2048,
+      "frame_bytes": 28,
+      "wins": 0
+    },
+    "lhalf": {
+      "ticks": 57206.62,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 1024,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "ldiff": {
+      "ticks": 49845.17,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 1024,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "l8": {
+      "ticks": 767463.25,
+      "source_reads": 76344.89,
+      "misses": 2612,
+      "array_bytes": 16,
+      "frame_bytes": 56,
+      "wins": 0
+    },
+    "lwide": {
+      "ticks": 479947.04,
+      "source_reads": 51057.78,
+      "misses": 1723,
+      "array_bytes": 512,
+      "frame_bytes": 64,
+      "wins": 0
+    }
+  },
+  "hist-512-256-sweep": {
+    "hscan": {
+      "ticks": 1175332.75,
+      "source_reads": 131584.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "hroll": {
+      "ticks": 15153.04,
+      "source_reads": 1024.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 5
+    },
+    "hfull": {
+      "ticks": 21136.25,
+      "source_reads": 1534.0,
+      "misses": 0,
+      "array_bytes": 2048,
+      "frame_bytes": 40,
+      "wins": 0
+    },
+    "hhalf": {
+      "ticks": 18327.33,
+      "source_reads": 1534.0,
+      "misses": 0,
+      "array_bytes": 1024,
+      "frame_bytes": 32,
+      "wins": 1
+    },
+    "last_edge": {
+      "ticks": 21794.54,
+      "source_reads": 1024.0,
+      "misses": 18432,
+      "array_bytes": 0,
+      "frame_bytes": 44,
+      "wins": 0
+    },
+    "h8": {
+      "ticks": 25858.38,
+      "source_reads": 1024.0,
+      "misses": 18432,
+      "array_bytes": 16,
+      "frame_bytes": 48,
+      "wins": 0
+    },
+    "hwide": {
+      "ticks": 27016.17,
+      "source_reads": 1024.0,
+      "misses": 18432,
+      "array_bytes": 512,
+      "frame_bytes": 60,
+      "wins": 0
+    }
+  },
+  "list-512-256-sweep": {
+    "lscan": {
+      "ticks": 4984860.46,
+      "source_reads": 526336.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 36,
+      "wins": 0
+    },
+    "lroll": {
+      "ticks": 40629.08,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 2048,
+      "frame_bytes": 28,
+      "wins": 6
+    },
+    "lfull": {
+      "ticks": 44680.58,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 2048,
+      "frame_bytes": 28,
+      "wins": 0
+    },
+    "lhalf": {
+      "ticks": 57172.71,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 1024,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "ldiff": {
+      "ticks": 50700.79,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 1024,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "l8": {
+      "ticks": 5369273.5,
+      "source_reads": 526336.0,
+      "misses": 18432,
+      "array_bytes": 16,
+      "frame_bytes": 56,
+      "wins": 0
+    },
+    "lwide": {
+      "ticks": 5391658.5,
+      "source_reads": 526336.0,
+      "misses": 18432,
+      "array_bytes": 512,
+      "frame_bytes": 64,
+      "wins": 0
+    }
+  },
+  "hist-512-8192-random": {
+    "hscan": {
+      "ticks": 36027377.92,
+      "source_reads": 4194816.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "hroll": {
+      "ticks": 304997.17,
+      "source_reads": 16896.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "hfull": {
+      "ticks": 127696.25,
+      "source_reads": 1534.0,
+      "misses": 0,
+      "array_bytes": 2048,
+      "frame_bytes": 40,
+      "wins": 6
+    },
+    "hhalf": {
+      "ticks": 186782.17,
+      "source_reads": 1534.0,
+      "misses": 0,
+      "array_bytes": 1024,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "last_edge": {
+      "ticks": 517969.17,
+      "source_reads": 8704.11,
+      "misses": 294916,
+      "array_bytes": 0,
+      "frame_bytes": 44,
+      "wins": 0
+    },
+    "h8": {
+      "ticks": 345546.08,
+      "source_reads": 2578.28,
+      "misses": 74386,
+      "array_bytes": 16,
+      "frame_bytes": 48,
+      "wins": 0
+    },
+    "hwide": {
+      "ticks": 311967.04,
+      "source_reads": 791.56,
+      "misses": 10064,
+      "array_bytes": 512,
+      "frame_bytes": 60,
+      "wins": 0
+    }
+  },
+  "list-512-8192-random": {
+    "lscan": {
+      "ticks": 154662690.21,
+      "source_reads": 16779264.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 36,
+      "wins": 0
+    },
+    "lroll": {
+      "ticks": 256106.29,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 2048,
+      "frame_bytes": 28,
+      "wins": 0
+    },
+    "lfull": {
+      "ticks": 150290.92,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 2048,
+      "frame_bytes": 28,
+      "wins": 6
+    },
+    "lhalf": {
+      "ticks": 219576.5,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 1024,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "ldiff": {
+      "ticks": 272719.29,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 1024,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "l8": {
+      "ticks": 21424708.17,
+      "source_reads": 2117916.44,
+      "misses": 74386,
+      "array_bytes": 16,
+      "frame_bytes": 56,
+      "wins": 0
+    },
+    "lwide": {
+      "ticks": 3068601.17,
+      "source_reads": 288312.89,
+      "misses": 10064,
+      "array_bytes": 512,
+      "frame_bytes": 64,
+      "wins": 0
+    }
+  },
+  "hist-512-8192-sweep": {
+    "hscan": {
+      "ticks": 35960586.75,
+      "source_reads": 4194816.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "hroll": {
+      "ticks": 302922.08,
+      "source_reads": 16896.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "hfull": {
+      "ticks": 125932.58,
+      "source_reads": 1534.0,
+      "misses": 0,
+      "array_bytes": 2048,
+      "frame_bytes": 40,
+      "wins": 6
+    },
+    "hhalf": {
+      "ticks": 182827.79,
+      "source_reads": 1534.0,
+      "misses": 0,
+      "array_bytes": 1024,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "last_edge": {
+      "ticks": 466819.75,
+      "source_reads": 16896.0,
+      "misses": 589824,
+      "array_bytes": 0,
+      "frame_bytes": 44,
+      "wins": 0
+    },
+    "h8": {
+      "ticks": 614605.46,
+      "source_reads": 16896.0,
+      "misses": 589824,
+      "array_bytes": 16,
+      "frame_bytes": 48,
+      "wins": 0
+    },
+    "hwide": {
+      "ticks": 639329.17,
+      "source_reads": 16896.0,
+      "misses": 589824,
+      "array_bytes": 512,
+      "frame_bytes": 60,
+      "wins": 0
+    }
+  },
+  "list-512-8192-sweep": {
+    "lscan": {
+      "ticks": 153386264.21,
+      "source_reads": 16779264.0,
+      "misses": 0,
+      "array_bytes": 0,
+      "frame_bytes": 36,
+      "wins": 0
+    },
+    "lroll": {
+      "ticks": 251307.08,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 2048,
+      "frame_bytes": 28,
+      "wins": 0
+    },
+    "lfull": {
+      "ticks": 151083.33,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 2048,
+      "frame_bytes": 28,
+      "wins": 6
+    },
+    "lhalf": {
+      "ticks": 220015.88,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 1024,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "ldiff": {
+      "ticks": 274071.33,
+      "source_reads": 2048.0,
+      "misses": 0,
+      "array_bytes": 1024,
+      "frame_bytes": 32,
+      "wins": 0
+    },
+    "l8": {
+      "ticks": 166302594.21,
+      "source_reads": 16779264.0,
+      "misses": 589824,
+      "array_bytes": 16,
+      "frame_bytes": 56,
+      "wins": 0
+    },
+    "lwide": {
+      "ticks": 164567036.75,
+      "source_reads": 16779264.0,
+      "misses": 589824,
+      "array_bytes": 512,
+      "frame_bytes": 64,
+      "wins": 0
+    }
+  }
+}

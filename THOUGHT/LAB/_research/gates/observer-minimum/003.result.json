@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/readonly_pairs.json",
+  "sha256": "d6f3bbd4eb851748d45b8ac6128c26924c579b1d667c36ec4b90f27e3c0ab0b3",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/readonly.py --verify",
+  "limits": "Six QEMU boots, online unit steps, both read-only formats. Raw SHA256 1137420ac059012f1060c17c90b80840196dd1ce5e83e83ce3873f7d6c7e3e25"
+}
