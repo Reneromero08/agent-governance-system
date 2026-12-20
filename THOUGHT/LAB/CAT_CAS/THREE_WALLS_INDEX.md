@@ -1,6 +1,6 @@
 # THREE_WALLS_INDEX.md -- Canonical Wall Map (`C-Wall 0..4`)
 
-**Updated:** 2026-12-16
+**Updated:** 2026-12-20
 **Scope:** Navigation front door (mirrors Obsidian `Core/The Wall/THE_WALL.md`). Historical lineage lives in `THOUGHT/LAB/CAT_CAS/CHANGELOG.md`.
 
 ---
@@ -10,6 +10,14 @@
 A **Wall** is a boundary projection `W : X -> X / ~` that keeps an invariant `I` readable while hiding an orthogonal relation `Q` (`pi(x1) = pi(x2)` while `Q(x1) != Q(x2)`). Four modes: **Representation** (`D = 0`, absent), **Access** (`D > 0`, unreached), **Computational** (complexity barrier), and **Operational** (gate).
 
 ---
+
+### Which observation breaks a symmetry?
+
+[Riemann, the critical line, L-functions, the torus and conformal maps](active/riemann_holtz_2612/PHASE_BALANCE.md)
+gives an exact pair with equal zero heights and identical finite positivity matrices.
+One different log length separates them. [Wall 3](active/c_wall_2_multitape/catalytic_2026/PHASE_CANCELLATION.md)
+tests the related question of when locally compatible shifts fail a global parity check.
+Both are representation tests. The complexity questions below remain open.
 
 ## 2. The 5 Active Open Complexity Walls (`C-Wall 0..4`)
 

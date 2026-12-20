@@ -9,6 +9,12 @@ OFF_MOONSHOT: finite calibration prototypes and literature memos; no wall crossi
 
 Date: 2026-12-16.
 
+## Phase geometry and global cancellation
+
+[Finite checks, source reconciliation and proof limits](PHASE_CANCELLATION.md)
+connect the torus readout to Wall 3, including a separate 13-bit witness and
+an independent reconstruction of the 17- and 30-bit readouts.
+
 ## Files and exact replay commands
 
 From `THOUGHT/LAB/CAT_CAS/` with the repository venv Python

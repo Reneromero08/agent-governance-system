@@ -1,0 +1,754 @@
+{
+  "date_utc": "2026-12-20",
+  "source_sha256": {
+    "Gemini_Riemann-Zeros-and-Torus-Geometry_20261219-1622.md": "a2b1964c7784a414d4b0db7218abc98aa40492771bfed9613438579bb41bca4b",
+    "THOUGHT_LAB_COMPLETE_SESSION_2026-12-19.zip": "3dc21338e729f14e96cd179219c0077941e68771cc79bd6e6ecb52852f8f9b6b",
+    "final_session_report_2026.md": "c26898b2041a1f76c9297fa0fbde18a548ac76b84108274dcdc4c97fc9297120"
+  },
+  "manifest_matches": 34,
+  "inner_version_sha256": {
+    "riemann_torus_conformal_report/README.md": "c53fefeadbe33d9885b4bdc0796451953a18c1d8eca3277ec6eb0a5561916c60",
+    "riemann_torus_conformal_report/fig1_conformal_maps.png": "0831dedc8ece1a80648dd1493060845d100e4ace16d7df1b3a9dd3e9b944dac0",
+    "riemann_torus_conformal_report/fig2_landau_prime_resonance.png": "c863519917eaa934989d82546a8e0cdd3b2854cd9c59b2d96e0298cfda9693b8",
+    "riemann_torus_conformal_report/fig3_epstein_torus_bifurcation.png": "b7a5778b5f9695d37114bcf1e790a8ad547af198c3db5f80326f5baf3f2946b4",
+    "riemann_torus_conformal_report/fig4_eh02_winding_and_gates.png": "38a226de47fcf05068c097535ac9eb5c1d9f225bc50261c434ab2687f301bfba",
+    "riemann_torus_conformal_report/generate_riemann_report_figures.py": "123abdf0d3983c1345c571a4ac7f2cb628e942bfa9546928dba47baef42e5363",
+    "riemann_torus_conformal_report/riemann-torus-conformal-report.md": "1e33d0574964afafe7dfd1b920b6899e5cb6b75d85654cd0c5817adc4921fb8a"
+  },
+  "scope": "Provenance only for the export. Numerical, mathematical and coverage limits in PHASE_BALANCE.md and PHASE_CANCELLATION.md. No cryptanalysis replay.",
+  "turn_prompt_answer_lines_1_based": [
+    [
+      1,
+      3,
+      179
+    ],
+    [
+      2,
+      3066,
+      3074
+    ],
+    [
+      3,
+      3082,
+      3090
+    ],
+    [
+      4,
+      3104,
+      3112
+    ],
+    [
+      5,
+      3120,
+      3128
+    ],
+    [
+      6,
+      3138,
+      3236
+    ],
+    [
+      7,
+      3275,
+      3283
+    ],
+    [
+      8,
+      3316,
+      3487
+    ],
+    [
+      9,
+      3512,
+      3522
+    ],
+    [
+      10,
+      3560,
+      3568
+    ],
+    [
+      11,
+      3612,
+      3620
+    ],
+    [
+      12,
+      3642,
+      3650
+    ],
+    [
+      13,
+      3697,
+      3764
+    ],
+    [
+      14,
+      3779,
+      3787
+    ],
+    [
+      15,
+      3797,
+      3805
+    ],
+    [
+      16,
+      3822,
+      3830
+    ],
+    [
+      17,
+      3860,
+      3868
+    ],
+    [
+      18,
+      3882,
+      3890
+    ],
+    [
+      19,
+      3920,
+      3928
+    ],
+    [
+      20,
+      3960,
+      3968
+    ],
+    [
+      21,
+      3978,
+      3986
+    ],
+    [
+      22,
+      4012,
+      4020
+    ],
+    [
+      23,
+      4044,
+      4052
+    ],
+    [
+      24,
+      4077,
+      4085
+    ],
+    [
+      25,
+      4091,
+      4099
+    ],
+    [
+      26,
+      4129,
+      4137
+    ],
+    [
+      27,
+      4170,
+      4178
+    ],
+    [
+      28,
+      4210,
+      4218
+    ],
+    [
+      29,
+      4238,
+      4246
+    ],
+    [
+      30,
+      4274,
+      4282
+    ],
+    [
+      31,
+      4299,
+      4307
+    ],
+    [
+      32,
+      4334,
+      4342
+    ],
+    [
+      33,
+      4361,
+      4369
+    ],
+    [
+      34,
+      4405,
+      4413
+    ],
+    [
+      35,
+      4421,
+      4429
+    ],
+    [
+      36,
+      4437,
+      4445
+    ],
+    [
+      37,
+      4457,
+      4465
+    ],
+    [
+      38,
+      4475,
+      4483
+    ],
+    [
+      39,
+      4491,
+      4499
+    ],
+    [
+      40,
+      4509,
+      4519
+    ],
+    [
+      41,
+      4535,
+      4543
+    ],
+    [
+      42,
+      4558,
+      4566
+    ],
+    [
+      43,
+      4578,
+      4586
+    ],
+    [
+      44,
+      4596,
+      4611
+    ],
+    [
+      45,
+      4623,
+      4631
+    ],
+    [
+      46,
+      4644,
+      4652
+    ],
+    [
+      47,
+      4668,
+      4676
+    ],
+    [
+      48,
+      4701,
+      4709
+    ],
+    [
+      49,
+      4733,
+      4741
+    ],
+    [
+      50,
+      4758,
+      4766
+    ],
+    [
+      51,
+      4799,
+      4807
+    ],
+    [
+      52,
+      4831,
+      4839
+    ],
+    [
+      53,
+      4867,
+      4875
+    ],
+    [
+      54,
+      4888,
+      4896
+    ],
+    [
+      55,
+      4915,
+      4923
+    ],
+    [
+      56,
+      4941,
+      4949
+    ],
+    [
+      57,
+      4962,
+      4970
+    ],
+    [
+      58,
+      4995,
+      5003
+    ],
+    [
+      59,
+      5024,
+      5032
+    ],
+    [
+      60,
+      5083,
+      5091
+    ],
+    [
+      61,
+      5105,
+      5113
+    ],
+    [
+      62,
+      5152,
+      5160
+    ]
+  ],
+  "versions": [
+    "3.14.4",
+    "2.3.5",
+    "1.16.3",
+    "1.3.0",
+    "Lean 4.35.0"
+  ],
+  "lab_inputs": {
+    "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/m5_plane_law/heldout_manifest.json": "e08f532469b68c8486ae50be98abdb0e8cd26a2bdb869e5d7a41134b04b1921e",
+    "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/m5_plane_law/validation_manifest.json": "6a10ef309b7f67147572b29e9792b0fe930b609a42a9d49e256b657a9597eee2",
+    "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i6_gluing_results.json": "6605ccaaba54bc544bee702414d3ad1846555f2f3cf588f64a2dfea2fb52f60a",
+    "CAT_CAS/active/entropy_hardening/eh02_zero_puncture_functor.py": "d9b5e02be913f7a00c78fd90bd0cf3fe005be4f7bebf933468c94938251b5e7b"
+  },
+  "local_replay": {
+    "CAT_CAS/active/riemann_holtz_2612/phase_balance.py": {
+      "sha256": "a3446c064d7e0fd67d20f74035de51d706469a9a0d3155a53ae60cc40a773c52",
+      "output": [
+        "Epstein Li 7.215581836904179 -14.61437362570441",
+        "DH Li 1..80 minimum 0.09763614680951967",
+        "x, mean, leading 2 -0.1555047 -0.1546017",
+        "x, mean, leading 2.71828 0.0019748 -0.0",
+        "x, mean, leading 3 -0.195931 -0.2000727",
+        "x, mean, leading 4 -0.1099493 -0.1093199",
+        "x, mean, leading 5 -0.2278616 -0.2270352",
+        "x, mean, leading 6 0.0139914 -0.0",
+        "x, mean, leading 7 -0.2286294 -0.2319945",
+        "critical k and aspect 49.7801925093925961170679 7.05550795544818276247461",
+        "50 0.528711822573515697782569 0.471288177426484302217431 0.249175631244506954413202",
+        "100 0.813367836786153061675599 0.186632163213846938324401 0.151800598867966935977849",
+        "DH (0.808517182456637385553352 + 85.6993484853775921719293j)",
+        "EH02 0 0 1 1 1"
+      ]
+    },
+    "CAT_CAS/active/riemann_holtz_2612/prime_phase_forms.py": {
+      "sha256": "cb905e646ef402b93e951355954eb74266ca2447bf8497f26302c68fe30e9e76",
+      "output": [
+        "polynomial 1 2 6.5 5.08470494 5.08470494",
+        "polynomial 1 9 0.5 2.66678406 2.66678406",
+        "polynomial 1 2 7.62706 2.54235247 2.54235247",
+        "polynomial 2 2 6.5 5.08470494 5.08470494",
+        "polynomial 2 9 0.5 2.66678406 2.66678406",
+        "polynomial 2 2 7.62706 0.0 0.0",
+        "polynomial 3 2 6.5 5.08470494 5.08470494",
+        "polynomial 3 9 0.5 2.66678406 2.66678406",
+        "polynomial 3 2 7.62706 -2.54235247 -2.54235247",
+        "all / fourth 0.4711474700040852 0.8304829508729805",
+        "RMS 0.08883259822007729",
+        "0.6 0.0975072 0.0929266 0.1032462",
+        "0.7 0.1414995 0.1138264 0.1439111",
+        "0.8 0.2884882 0.199611 0.2832191",
+        "0.9 0.6836556 0.4593843 0.6704464",
+        "zeta 0.423158939 0.423158939 3.446e-06 3.446e-06",
+        "chi 1.291140287 1.291140287 5.5189e-05 5.5189e-05",
+        "DH -0.786403134 1.129742397 1.9252e-05 -0.298479852",
+        "Z100 2.781051116 3.274547403 -0.696148821 -0.73073513",
+        "Delta 1.454196453 1.454196453 3.2022e-05 3.2022e-05",
+        "RS 2.75640496 2.75640496 4.6901e-05 4.6901e-05"
+      ]
+    },
+    "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/phase_cap_checks.py": {
+      "sha256": "04bb54b86808af0caf8189eef1774263282cd80de1afeb1202094955cf309406",
+      "output": [
+        "I5 volume bound 3 1.9339108",
+        "I5 volume bound 4 1.1022491",
+        "I5 volume bound 5 0.7907704",
+        "I5 volume bound 6 0.6475797",
+        "I5 volume bound 7 0.5751605",
+        "I5 volume bound 8 0.5368656",
+        "I5 volume bound 9 0.5162001",
+        "I5 volume bound 10 0.5049626",
+        "I5 volume bound 11 0.4988456",
+        "I5 volume bound 12 0.4955235",
+        "ThirteenCap 262144, exact restoration",
+        "10 triples, rank 1100 contradiction rows 404",
+        "m, bits, equations, unknowns, rank 6 17 2240 1680 1008",
+        "m, bits, equations, unknowns, rank 8 30 18480 9702 5168",
+        "m, construction saving, claimed saving 15 2 2",
+        "m, construction saving, claimed saving 16 -2 2",
+        "m, construction saving, claimed saving 17 -2 2",
+        "m, construction saving, claimed saving 31 -2 2",
+        "m, construction saving, claimed saving 32 0 2"
+      ]
+    },
+    "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/ThirteenCap.lean": {
+      "sha256": "743adac49f7920dceeda334e8fce296a8b74ade8674e3fa292e525bc0f92e956",
+      "output": [
+        "PASS"
+      ]
+    }
+  },
+  "source_replay": {
+    "cwall3_anf4_obstruction_s8.py": {
+      "sha256": "3de97406469547f3ad6efa321beaca0e6058653244e8b5657438bc130f9db9ac",
+      "stdout": [
+        "[Regression] H_2 (m=3, s=6, t=4): consistent=True, rank=208/256",
+        "",
+        "=== Unrestricted GF(2) Truth-Table Solver at (m=4, s=8, t=5) ===",
+        "  F_16 witness (1, 1, 2, 4): consistent=False, rank=1100/1280 (0.077s)",
+        "  F_16 witness (1, 2, 2, 1): consistent=False, rank=1100/1280 (0.078s)",
+        "  F_16 witness (1, 3, 2, 5): consistent=False, rank=1081/1280 (0.057s)",
+        "  F_16 witness (2, 3, 4, 7): consistent=False, rank=1077/1280 (0.082s)",
+        "  F_16 witness (3, 5, 7, 11): consistent=False, rank=1100/1280 (0.083s)",
+        "",
+        "Total elapsed: 0.379s"
+      ]
+    },
+    "cwall3_hns_unconditional_attack.py": {
+      "sha256": "f561a0a457d888f5237d0ce48ddfbf537ff55c19c6660af73532ce04fecdb0a6",
+      "stdout": [
+        "=== C-Wall 3 Unconditional Subspace-Singularity Attack (m=4, s=8, t=5) ===",
+        "Desarguesian F_16-spread (t=5 in F_2^8): valid=False, triple_collisions=10/10",
+        "Random partial 4-spreads (500 trials): valid=0/500, min_triple_collisions=2/10",
+        "Elapsed: 0.019s"
+      ]
+    },
+    "cwall3_m5_non_f2m_search.py": {
+      "sha256": "3dc04e3cf9760dba9bb33277a4d1d54841855f9c551782ca512975686ba8b053",
+      "stdout": [
+        "====================================================================================",
+        "C-WALL 3 EXACT I5 + CHUNK-PENCIL VERIFIER & NON-F_{2^m}-LINEAR SEARCH (m=5)",
+        "====================================================================================",
+        "[REGRESSION] H_2 (m=3, s=6)        : dim(K)= 3 | I5=PASS (forb=0) | ChunkPencil=PASS (0/100 sat) | hist={(4, 1): 7}",
+        "[REGRESSION] Ten.lean (m=4, s=10)  : dim(K)= 6 | I5=PASS (forb=0) | ChunkPencil=PASS (0/100 sat) | hist={(4, 1): 3, (4, 2): 24, (5, 3): 36}",
+        "",
+        "[SEARCH m=5, s=14, k=11, total_words=2047]",
+        "  trials=20, best_forbidden_words=644, I5_admissible=0, chunk_pencil_pass=0",
+        "  Best candidate check: I5=FAIL (forb=644), ChunkPencil=FAIL (118/150 sat)",
+        "  Top (supp, rank) counts: {(2, 1): 3, (3, 2): 9, (4, 2): 12, (4, 3): 18, (5, 2): 7, (5, 3): 126, (5, 4): 146, (6, 2): 5}",
+        "",
+        "[SEARCH m=5, s=13, k=12, total_words=4095]",
+        "  trials=12, best_forbidden_words=1396, I5_admissible=0, chunk_pencil_pass=0",
+        "  Best candidate check: I5=FAIL (forb=1396), ChunkPencil=FAIL (103/150 sat)",
+        "  Top (supp, rank) counts: {(2, 1): 2, (3, 2): 4, (4, 1): 1, (4, 2): 18, (4, 3): 46, (5, 2): 20, (5, 3): 256, (5, 4): 336}",
+        "",
+        "Completed in 12.21s."
+      ]
+    },
+    "cwall3_s8_dual_structure.py": {
+      "sha256": "5e5e36db1918f7f1fabe6a6a327cf997c51c6a75b4c57cf1aa736e5a1506919b",
+      "stdout": [
+        "=== Unrestricted GF(2) Sweep: 25 Random General-Linear 5-Tuples at (m=4, s=8, t=5) ===",
+        "Result: SAT = 0/25",
+        "Rank distribution: min=1089, max=1104, mean=1099.9 / 1280",
+        "Elapsed: 2.482s"
+      ]
+    },
+    "cwall3_s9_unrestricted_breakthrough_search.py": {
+      "sha256": "35522d5aef1e2285dbdd88558935168c929ccf095a869dcec085dc74cc9cd4dd",
+      "stdout": [
+        "=== Unrestricted GF(2) Breakthrough Search at (m=4, s=9, t=5) ===",
+        "Family A (10 random general-linear): SAT=0, ranks=[2228, 2228, 2225, 2228, 2228, 2228, 2228, 2228, 2228, 2228]",
+        "Family B (10 lifted F_16 witnesses): SAT=0, ranks=[2228, 2228, 2228, 2228, 2228, 2228, 2228, 2228, 2228, 2228]",
+        "Total elapsed: 9.156s"
+      ]
+    },
+    "cwall3_triple_disjoint_exact.py": {
+      "sha256": "bdbf5baefb034b045bf27ca04eb98da9ea60efa8d48659c48490df6b12ec69d1",
+      "stdout": [
+        "=== Exact Algebraic Check: 5 Triple-Disjoint m-Subspaces in F_2^{2m} ===",
+        "  m=2 (F_4, s=4): valid F_4-scalar 5-tuples = 12, witness = (1, 2, 2, 1)",
+        "  m=3 (F_8, s=6): valid F_8-scalar 5-tuples = 1140, witness = (1, 1, 2, 4)",
+        "  m=4 (F_16, s=8): valid F_16-scalar 5-tuples = 36036, witness = (1, 1, 2, 4)",
+        "Elapsed: 0.082s"
+      ]
+    },
+    "cwall3_unconditional_lower_bound.py": {
+      "sha256": "51fde046a454efc34318c5233c1ee710a0d630061c5ad64655092ae509efa19f",
+      "stdout": [
+        "=== C-Wall 3 Unconditional Singleton Bound vs. Best Known & I5 Barrier ===",
+        "  m | Uncond 2m | Best Known | Lucas-Dyadic | I5 vol/var | I5 ceil",
+        "------------------------------------------------------------------",
+        "  3 |         6 |          6 |            6 |     0.7740 |       1",
+        "  4 |         8 |         10 |           12 |     0.6462 |       1",
+        "  5 |        10 |         13 |           15 |     0.5615 |       1",
+        "  6 |        12 |         17 |           18 |     0.5000 |       1",
+        "  7 |        14 |          - |           21 |     0.4528 |       1",
+        "  8 |        16 |         30 |           32 |     0.4152 |       1",
+        "  9 |        18 |          - |           36 |     0.3844 |       1",
+        " 10 |        20 |          - |           40 |     0.3585 |       1",
+        " 11 |        22 |          - |           44 |     0.3364 |       1",
+        " 12 |        24 |          - |           48 |     0.3173 |       1",
+        "",
+        "Summary:",
+        "  1. Universal d >= 4 Lemma => s*(m) >= 2m unconditionally (no F_2-compression needed).",
+        "  2. Pure I5-volume counting caps at <= 2 bits/variable for all m in [3, 12].",
+        "  3. Breaking s*(m) > 2m unconditionally requires subspace-singularity / HNS rank bounds."
+      ]
+    },
+    "gl2_rankin_selberg_holtz_bench.py": {
+      "sha256": "c320a49422bf0ff9c6b8151a17ff1130a871dff483c5fd9c1fd8cf878b317b38",
+      "stdout": [
+        "=== GL(2) & Rankin-Selberg Benchmark (N = 300) ===",
+        "Ramanujan tau(1..7) verified: [1, -24, 252, -1472, 4830, -6048, -16744]",
+        "Multiplicativity max error:   0.00e+00",
+        "Rankin-Selberg Lambda >= 0:   PASS (min_all = 0.000000, min_nonzero = 0.001187)",
+        "Holtz S_RS(300) / (2*300):   0.471147",
+        "Holtz weighted sum (1/a-1/N): 3.779470",
+        "Prime-side Gabor sum W_9 (omega0=0.00):  L(s,Delta)=-0.075530 | L(s,Delta x Delta)=+0.097150",
+        "Prime-side Gabor sum W_2 (omega0=85.70): L(s,Delta)=+0.121195 | L(s,Delta x Delta)=-0.010124",
+        "Elapsed: 0.007s"
+      ]
+    },
+    "gl2_sym2_offline_zero_test.py": {
+      "sha256": "bc6e6b509a5b64a803f9f7fa5a6404f06d3dc3d622c288901388da8c071e9e1e",
+      "stdout": [
+        "=== GL(2) Rankin-Selberg Holtz j^4-Sampling vs. Off-Line Zero (max_j=8, N=4096) ===",
+        "Estimated Rankin-Selberg constant c0 = -1.930604, gamma = 9.222379",
+        "",
+        " j |  y=j^4 | |R_gen|*j^2 |   beta=0.65 |   beta=0.75 |   beta=0.85 |   beta=0.95",
+        "--------------------------------------------------------------------------------",
+        " 2 |     16 |      0.6836 |      0.7153 |      0.7249 |      0.7374 |      0.7537",
+        " 3 |     81 |      0.3216 |      0.2781 |      0.2537 |      0.2157 |      0.1566",
+        " 4 |    256 |      0.1464 |      0.1796 |      0.2025 |      0.2412 |      0.3064",
+        " 5 |    625 |      0.0127 |      0.0463 |      0.1003 |      0.2036 |      0.4007",
+        " 6 |   1296 |      0.0744 |      0.0065 |      0.0640 |      0.2076 |      0.4998",
+        " 7 |   2401 |      0.0366 |      0.1047 |      0.1864 |      0.3657 |      0.7591",
+        " 8 |   4096 |      0.1170 |      0.0986 |      0.0788 |      0.0384 |      0.0425",
+        "",
+        "Max rescaled |R(j^4)|*j^2 (genuine L(s, Delta x Delta)): 0.6836",
+        "  beta=0.65: max=0.7153 (ratio vs genuine = 1.05x)",
+        "  beta=0.75: max=0.7249 (ratio vs genuine = 1.06x)",
+        "  beta=0.85: max=0.7374 (ratio vs genuine = 1.08x)",
+        "  beta=0.95: max=0.7591 (ratio vs genuine = 1.11x)",
+        "Elapsed: 0.373s"
+      ]
+    },
+    "gl2_sym2_windowed_holtz_j12.py": {
+      "sha256": "fa2e199d07cd0fbbe8d16d39036d11544739372d5476f670faa672d1f86eed79",
+      "stdout": [
+        "=== Windowed Holtz j^4-Sampling on L(s, Delta x Delta) (j=5..12, N=20736) ===",
+        "c0 = -1.931434, gamma = 9.222379",
+        "",
+        " j |  y=j^4 | |R_gen|*j^2 |    b=0.60 |    b=0.70 |    b=0.80 |    b=0.90",
+        "------------------------------------------------------------------------",
+        " 5 |    625 |      0.0335 |    0.0092 |    0.0483 |    0.1229 |    0.2656",
+        " 6 |   1296 |      0.1042 |    0.0567 |    0.0073 |    0.0933 |    0.2982",
+        " 7 |   2401 |      0.0041 |    0.0419 |    0.0970 |    0.2180 |    0.4836",
+        " 8 |   4096 |      0.0639 |    0.0512 |    0.0374 |    0.0090 |    0.0483",
+        " 9 |   6561 |      0.0294 |    0.0171 |    0.0841 |    0.2474 |    0.6456",
+        "10 |  10000 |      0.0869 |    0.1452 |    0.2328 |    0.4519 |    0.9991",
+        "11 |  14641 |      0.1250 |    0.0717 |    0.0122 |    0.2282 |    0.7833",
+        "12 |  20736 |      0.1517 |    0.2046 |    0.2925 |    0.5262 |    1.1467",
+        "",
+        "Windowed RMS |R(j^4)|*j^2 (j=5..12):",
+        "  Genuine L(s, Delta x Delta): 0.0888",
+        "  Off-line beta=0.60:          0.0975  (1.10x genuine)",
+        "  Off-line beta=0.70:          0.1415  (1.59x genuine)",
+        "  Off-line beta=0.80:          0.2885  (3.25x genuine)",
+        "  Off-line beta=0.90:          0.6837  (7.70x genuine)",
+        "Elapsed: 4.454s"
+      ]
+    },
+    "selberg_two_lock_weil_bench.py": {
+      "sha256": "0e18676344a6dd5e02a6f16c8ef3999b8290f5526f180fdf00ed7fd3ac5d2cc5",
+      "stdout": [
+        "============================================================================================================",
+        "SELBERG-CLASS TWO-LOCK WEIL POSITIVITY BENCH (EULER PRODUCT vs. POLE BALANCE ON THE BOHR TORUS)",
+        "============================================================================================================",
+        "",
+        "=== Bench 1: Minimal W_2 Gabor-Hat Witness (isolates Lock 1: Bohr-torus inter-prime cross-coupling) (N=2, delta=0.5, a=6.5, omega0=85.699348, n_max=1808) ===",
+        "  zeta    (comp_L1=  0.0%) | min_eig= +0.423148 | no_comp_min_eig= +0.423148 | breakdown: pole= -0.0000, arch= +0.8707, (i)= -0.4476, (ii)=+0.0000, (iii)= +0.0000",
+        "  L_chi5  (comp_L1=  0.0%) | min_eig= +1.291120 | no_comp_min_eig= +1.291120 | breakdown: pole= +0.0000, arch= +1.4072, (i)= -0.1161, (ii)=+0.0000, (iii)= +0.0000",
+        "  f_DH    (comp_L1= 70.7%) | min_eig= -0.786423 | no_comp_min_eig= +1.129722 | breakdown: pole= +0.0000, arch= +1.4072, (i)= -0.2775, (ii)=+0.0281, (iii)= -1.9442",
+        "  Z_100   (comp_L1= 58.8%) | min_eig= +2.780996 | no_comp_min_eig= +3.274492 | breakdown: pole= +0.0000, arch= +3.7385, (i)= -0.0541, (ii)=-0.2636, (iii)= -0.6399",
+        "",
+        "=== Bench 2: Minimal W_9 Unmodulated Hat Witness (exposes Lock 2: small-prime density / pole balance) (N=9, delta=0.5, a=0.5, omega0=0.000000, n_max=148) ===",
+        "  zeta    (comp_L1=  0.0%) | min_eig= +0.000003 | no_comp_min_eig= +0.000003 | breakdown: pole= +5.7980, arch= -1.8133, (i)= -3.9847, (ii)=+0.0000, (iii)= +0.0000",
+        "  L_chi5  (comp_L1=  0.0%) | min_eig= +0.000055 | no_comp_min_eig= +0.000055 | breakdown: pole= +0.0000, arch= -0.2115, (i)= +0.2116, (ii)=+0.0000, (iii)= +0.0000",
+        "  f_DH    (comp_L1= 59.5%) | min_eig= +0.000019 | no_comp_min_eig= -0.298483 | breakdown: pole= +0.0000, arch= -0.2103, (i)= +0.1602, (ii)=+0.3733, (iii)= -0.3231",
+        "  Z_100   (comp_L1= 40.5%) | min_eig= -0.696167 | no_comp_min_eig= -0.730754 | breakdown: pole= -2.4128, arch= +1.0079, (i)= +0.6733, (ii)=+0.0012, (iii)= +0.0343",
+        "",
+        "Completed in 190.27s."
+      ]
+    },
+    "verify_cat_cas_cap_hybrid.py": {
+      "sha256": "faef80cd346d4fd17b65525b7baa2888a4fd73875cfe1668bf69d78aa4f87f7b",
+      "stdout": [
+        "====================================================================================",
+        "CHECK 1: THEOREM I.1 — (m=5, s=13, t=6) HEXACODE-HYBRID 'THIRTEEN'",
+        "====================================================================================",
+        "  [PASS] GF(2) degree<=5 solve: rank=1289/2816, nnz=604/1782",
+        "  [PASS] EXHAUSTIVE 262,144 / 262,144 states verified: 0 errors + exact reversible tape restoration.",
+        "  [PASS] EXHAUSTIVE maximality: 0 / 8,191 1-vector extensions of K_12 pass I5. (0.35s)",
+        "",
+        "====================================================================================",
+        "CHECK 2: THEOREM I.2 — (m=6, s=17, t=7) 'SEVENTEEN' & EXACT CAP CEILING t_max(s_2=5)=7",
+        "====================================================================================",
+        "  [PASS] 5-row 2-bit cap B2_7 verified: 0 support-2 and 0 support-3 kernel words (d >= 4).",
+        "  [PASS] GF(2) degree<=6 solve: rank=1008/2240, nnz=366/1680",
+        "  [PASS] EXHAUSTIVE 8,388,608 / 8,388,608 states verified: 0 errors!",
+        "  [PASS] EXHAUSTIVE symmetry-broken proof: t_max(s_2=5) = 7 (no t=8 cap; 171365 nodes, 0.40s)",
+        "",
+        "====================================================================================",
+        "CHECK 3: THEOREM I.3 — (m=8, s=30, t=9) VIA 16-POINT AFFINE OVOID Q^-(3,4) IN AG(3,4)",
+        "====================================================================================",
+        "  [PASS] Affine ovoid Q^-(3,4) \\ {inf} in AG(3,4): 16 points, 0 / 560 collinear triples.",
+        "  [PASS] GF(2) degree<=8 solve: rank=5168/12320, nnz=2178/9702",
+        "  [PASS] Independent evaluation across ALL 256 inputs x 512 random 30-bit tapes (131,072 states): 0 errors! (1.85s)",
+        "",
+        "====================================================================================",
+        "CHECK 4: THEOREM I.4 — NON-COMPRESSED M_13 / M_13^T IMPOSSIBILITY AT (m=5, s=12)",
+        "====================================================================================",
+        "  [PASS] M_13 unique [6,2,4]_2 orbit verified across 10 random rank-5 completions: ALWAYS 104 / 8,191 forbidden I5 words (0.08s).",
+        "  [PASS] M_13^T fails I5 trivially (cols {3,4} span all of E_6^2, containing support-2 words).",
+        "",
+        "====================================================================================",
+        "ALL THEOREM I CAP-HYBRID CHECKS PASSED WITH 0 ERRORS IN 2.68s.",
+        "===================================================================================="
+      ]
+    },
+    "verify_cat_cas_theorems.py": {
+      "sha256": "9d6cbb2831c82e79c4800180f3a85a1ec0f583936fb6badfa498463eb056880d",
+      "stdout": [
+        "============================================================================",
+        "CHECK 1: THEOREM A — EXACT 4-LINE CLOSED-FORM Sym^r-LIFT IDENTITY IN F_2[G^r]",
+        "============================================================================",
+        "  [PASS] (r=2, d=2): ALL 3 multisets satisfy coset ideals E_0..E_2 and deg-2 == e_M",
+        "  [PASS] (r=3, d=2): ALL 4 multisets satisfy coset ideals E_0..E_3 and deg-3 == e_M",
+        "  [PASS] (r=4, d=2): ALL 5 multisets satisfy coset ideals E_0..E_4 and deg-4 == e_M",
+        "  [PASS] (r=5, d=2): ALL 6 multisets satisfy coset ideals E_0..E_5 and deg-5 == e_M",
+        "  [PASS] (r=2, d=3): ALL 6 multisets satisfy coset ideals E_0..E_2 and deg-2 == e_M",
+        "  [PASS] (r=3, d=3): ALL 10 multisets satisfy coset ideals E_0..E_3 and deg-3 == e_M",
+        "  [PASS] (r=2, d=4): ALL 10 multisets satisfy coset ideals E_0..E_2 and deg-2 == e_M",
+        "  [PASS] Negative controls (NK1): drop_perm failed 8 slot-r cosets; drop_shift failed 16 slot-r cosets",
+        "  [SUMMARY] Theorem A verified across 7 (r,d) pairs (44 multisets, 0 errors).",
+        "",
+        "============================================================================",
+        "CHECK 2: THEOREM B — UNIVERSAL UNRESTRICTED-BOOLEAN RANK-SATURATION & LAB CORPUS",
+        "============================================================================",
+        "  [PASS] Anchor Ten              (m=4, s=10, d=6): HNS_1D_2D, F_2-compressed Type (3, 2) (matches SAT)",
+        "  [PASS] Anchor B4_STAR          (m=4, s=11, d=5): HNS_1D_2D, F_2-compressed Type (2, 1) (matches SAT)",
+        "  [PASS] Anchor W4_11            (m=4, s=11, d=5): HNS_1D_2D, F_2-compressed Type (2, 1) (matches SAT)",
+        "  [PASS] Anchor A10_QUAD30_FLOOR (m=4, s=10, d=6): 1D_SAT    -> explicit |supp(D*)|= 16 (z=0, alpha=(4,)) kills arbitrary deg-10 f_0..f_4",
+        "  [PASS] Anchor A11              (m=4, s=11, d=5): 2D_SAT    -> explicit |supp(D*)|= 32 (z=0, alpha=(1, 3)) kills arbitrary deg-11 f_0..f_4",
+        "  [PASS] Anchor PURE_I6          (m=4, s=11, d=5): 2D_SAT    -> explicit |supp(D*)|= 32 (z=0, alpha=(1, 3)) kills arbitrary deg-11 f_0..f_4",
+        "  [PASS] Anchor I7_M5_S14        (m=5, s=14, d=11): 0/2047 bad 1D; K* 2D-saturated -> |supp(D*)|=64 (z=1, alpha=(1, 3)) kills arbitrary deg-14 f_0..f_5!",
+        "  [PASS] Standalone K* (m=5, s=23): |supp(D*)|=64 kills arbitrary deg-23 f_0..f_5; NK2 (1 dropped term) rejected!",
+        "  [PASS] Lab m=5 held-out manifest (64 planes): exact match {'z0_nr4': 32, 'z0_nr5': 30, 'z0_nr3': 1, 'z1_nr3': 1} (30 UNSAT / 34 SAT)",
+        "  [PASS] Lab m=5 validation manifest (6 planes): exact match {'z1_nr4': 3, 'z1_nr3': 2, 'z2_nr2': 1} (3 UNSAT / 3 SAT, 0 errs)",
+        "  [PASS] Lab m=4 census (96 tuples): TP=55, TN=41, FP=0, FN=0 (100.0% exact!); ALL 41 SAT F_2-compressed: {(3, 2): 33, (2, 1): 8}",
+        "",
+        "============================================================================",
+        "CHECK 3: THEOREMS C & C' — MERSENNE COLLAPSE & CLOSED-FORM P_d = J + I + S",
+        "============================================================================",
+        "  [PASS] Closed-form P_3 = J_7 + I_7 + S_7 (m=7, s=46): det=1, row wt=5 >= 4, row0 wt=7, all 8 slots span F_2^3",
+        "  [PASS] Closed-form P_4 = J_15 + I_15 + S_15 (m=15, s=221): det=1, row wt=13 >= 8, row0 wt=15, all 16 slots span F_2^4",
+        "  [PASS] Closed-form P_5 = J_31 + I_31 + S_31 (m=31, s=956): det=1, row wt=29 >= 16, row0 wt=31, all 32 slots span F_2^5",
+        "  [PASS] K*_3 (m=7, s=46): ALL 7 1D words (z=0, rk=4 < 7); ALL 7 2D planes (z=0, nr=6 < 7); 3D (z=0, nr=7 SATURATED!)",
+        "  [PASS] K*_3 witness D* in F_2[U] (dim U=53, |supp(D*)|=2976): bar_Sigma(D*)=128/128 == N_(F_2^7), 0 nonzero cosets on ALL 8 slots L_0..L_7!",
+        "  [PASS] Negative control (NK3): dropping 1 term breaks bar_Sigma (127/128) and ALL 8 slots ([1, 1, 1, 1, 1, 1, 1, 1])",
+        "  [PASS] m=3 Vacuity Corollary: 0/168 GL_3(F_2) matrices have 4 rows wt>=2; 133 1D words -> 0/1036 saturated 2D planes.",
+        "",
+        "============================================================================",
+        "CHECK 4: THEOREMS D & E — s*(4) = 10 OPTIMALITY & ALL-m >= 4 BOUND s*(m) >= 3m - 3",
+        "============================================================================",
+        "  [PASS] Char-2 adjugate identity adj(tI + B) = t^2 I + t(tr(B)I + B) + adj(B) verified on 200/200 GF(2^16) trials",
+        "  [PASS] Exhaustive Type (2,1) Pigeonhole at m=4: ALL 35/35 2D subspaces R yield wt-2 z in R_tilde^perp => dim(K) <= 5 (s >= 11)",
+        "  [PASS] Exhaustive Type (2,1) Pigeonhole at m=5: ALL 155/155 2D subspaces R yield wt-2 z in R_tilde^perp => dim(K) <= 11 (s >= 14)",
+        "  [PASS] Type (3,2) at m=4: 0/6 weight-3 zero-sum words in (F_2^2)^5 survive 1D => Singleton dim(K) <= 6 (Ten.lean sharp!)",
+        "  [PASS] S_right^(4) (dim 7, m=4): 0/2000 random P in GL_4(F_2) survive 1D check (proved 0 for ALL P over F_2-bar!)",
+        "  [PASS] S_left^(4)  (dim 7, m=4): 0/2000 random P in GL_4(F_2) survive 1D check (proved 0 for ALL P over F_2-bar!)",
+        "  [PASS] S_right^(5) (dim 13, m=5): 0/1000 random P in GL_5(F_2) survive 1D on K_{0,5}",
+        "  [PASS] Theorem E lower bounds vs Theorem 11 (2m): m=4: 8->9 (comp>=10), m=5: 10->12 (comp>=13), m=6: 12->15 (comp>=16), m=7: 14->18 (comp>=19)",
+        "",
+        "ALL CHECKS PASSED (0 ERRORS)."
+      ]
+    },
+    "verify_cat_cas_theorems_part2.py": {
+      "sha256": "f57df9d27a966d9b46dd188a34428ed6cd6107ba555d1710206c6b9d266ff967",
+      "stdout": [
+        "=== [1] THEOREM F: UNIVERSAL CLOSED-FORM LUCAS-DYADIC CATALYTIC AND_m ===",
+        "  [PASS] Lucas dyadic multinomial uniqueness verified for c = 2, 3, 4.",
+        "  [PASS] m=1, q=2, s=1: EXHAUSTIVE 4/4 states verified (0 errors).",
+        "  [PASS] m=2, q=3, s=4: EXHAUSTIVE 64/64 states verified (0 errors).",
+        "  [PASS] m=3, q=4, s=6: EXHAUSTIVE 512/512 states verified (0 errors).",
+        "  [PASS] m=4, q=5, s=12 (tri=10, save=-2, punctured): 256/256 checks (16 random X x ALL 16 y, 0 errors).",
+        "  [PASS] m=5, q=6, s=15 (tri=15, save=+0, punctured): 512/512 checks (16 random X x ALL 32 y, 0 errors).",
+        "  [PASS] m=6, q=7, s=18 (tri=21, save=+3, punctured): 1024/1024 checks (16 random X x ALL 64 y, 0 errors).",
+        "  [PASS] m=7, q=8, s=21 (tri=28, save=+7, SYMMETRIC f_0=...=f_m): 1024/1024 checks (8 random X x ALL 128 y, 0 errors).",
+        "  [PASS] m= 8, q= 9, s=32 (tri= 36, save= +4, punctured): 130/130 checks (all-1s, all wt-7, random, 0 errors).",
+        "  [PASS] m= 9, q=10, s=36 (tri= 45, save= +9, punctured): 140/140 checks (all-1s, all wt-8, random, 0 errors).",
+        "  [PASS] m=15, q=16, s=60 (tri=120, save=+60, SYMMETRIC f_0=...=f_m): 200/200 checks (all-1s, all wt-14, random, 0 errors).",
+        "  [PASS] Reversible catalytic circuit m=6, s=18: 512/512 runs (dirty tape 100% restored, output exact).",
+        "  [PASS] Reversible catalytic circuit m=7, s=21: 1024/1024 runs (dirty tape 100% restored, output exact).",
+        "",
+        "=== [2] THEOREM G: HNS-INHERITANCE, SPHERE-PACKING & CONWAY'S HEXACODE ===",
+        "  Compressed F_2 lower bounds by m (Type (b+1, b)):",
+        "    m= 5: min_comp=13 (attained at b=[2]) | b=0:15, b=1:14, b=2:13, b=3:14, b=4:15",
+        "    m= 6: min_comp=17 (attained at b=[1, 2]) | b=0:18, b=1:17, b=2:17, b=3:18, b=4:20, b=5:18",
+        "    m= 7: min_comp=20 (attained at b=[1, 2]) | b=0:21, b=1:20, b=2:20, b=3:22, b=4:25, b=5:24, ..., b=6:22",
+        "    m= 8: min_comp=23 (attained at b=[1, 2]) | b=0:24, b=1:23, b=2:23, b=3:26, b=4:30, b=5:30, ..., b=7:26",
+        "    m= 9: min_comp=26 (attained at b=[1, 2]) | b=0:27, b=1:26, b=2:26, b=3:30, b=4:35, b=5:36, ..., b=8:30",
+        "    m=15: min_comp=44 (attained at b=[1]) | b=0:45, b=1:44, b=2:45, b=3:54, b=4:65, b=5:72, ..., b=14:54",
+        "  [PASS] NEON-20261214152004 (m=5, s=13) exhaustive F_2-compression audit:",
+        "         Unique Type (3,2) row- and col-compression; ZERO hits for b in {0, 1, 3, 4}.",
+        "  [PASS] NEON-20261214152004 subkernel K_C: dim(K_C) = 6, weight distribution = {4: 45, 6: 18}",
+        "         (Exact Conway Hexacode [6, 3, 4]_4 weight enumerator: 1 + 45 z^4 + 18 z^6!)",
+        "",
+        "=== [3] THEOREM H: ALL-m >= 4 KILL OF S_right^(m) AND S_left^(m) ===",
+        "  [PASS] m=4 (dim=7, s=9): S_right^(4) killed (z=2, rk=2 > 1); S_left^(4) killed (z=3, rk=1 > 0).",
+        "  [PASS] m=5 (dim=13, s=12): S_right^(5) killed (z=3, rk=2 > 1); S_left^(5) killed (z=4, rk=1 > 0).",
+        "  [PASS] m=6 (dim=21, s=15): S_right^(6) killed (z=4, rk=2 > 1); S_left^(6) killed (z=5, rk=1 > 0).",
+        "  [PASS] m=7 (dim=31, s=18): S_right^(7) killed (z=5, rk=2 > 1); S_left^(7) killed (z=6, rk=1 > 0).",
+        "  [PASS] m=8 (dim=43, s=21): S_right^(8) killed (z=6, rk=2 > 1); S_left^(8) killed (z=7, rk=1 > 0).",
+        "",
+        "ALL PART 2 VERIFICATIONS PASSED (0 ERRORS)."
+      ]
+    },
+    "verify_cwall3_dual_certificate_s8.py": {
+      "sha256": "f093b827531fa46e0008013465ff463556a0bfeebca159f559b0cfccf57bd0d7",
+      "stdout": [
+        "[Check 1] H_2 (m=3, s=6, t=4) back-substitution: 0/512 errors -> PASS",
+        "[Check 2] F_16 witness (1, 1, 2, 4) triple-disjointness: 10/10 triples full rank 8 -> PASS",
+        "[Check 3] Dual certificate for (1, 1, 2, 4) at (m=4, s=8, t=5):",
+        "          Certificate size |S| = 404 equations",
+        "          Odd-parity LHS variables = 0 (LHS identically 0)",
+        "          Count of x=15 in S = 1 (odd -> RHS identically 1)",
+        "          Distinct x-fibers used = 16/16",
+        "          Zero-trust 0 = 1 verification: PASS",
+        "Elapsed: 0.099s"
+      ]
+    }
+  }
+}

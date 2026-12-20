@@ -9,6 +9,13 @@
 
 ---
 
+### Phase geometry and finite observations
+
+[Read the continuation of Raúl’s December 19 discussion](PHASE_BALANCE.md).
+It links the four complex maps to the actual EH-02 winding test, reconstructs
+the two finite Weil matrices and gives a pair invisible to both. These controls
+do not change the status of estimate (A) or the existing evidence chain.
+
 ## 1. Purpose & FormalGen Graph Role
 
 This track ingests Olga Holtz's 6-page human-readable compression of the Alpoge/Claude/Sernau Lean proof of the Riemann Hypothesis (`arXiv:2612.03144`) into the live FormalGen graph as a 4-stage executable, Lean 4.35.0-certified compositional chain (`rh01 -> rh02 -> rh03 -> rh04`) that **wires directly into `entropy_hardening/eh02_zero_puncture_functor.mechanism.json`**, pulling `EH-02` (`pi_1(C \ {0}) = Z`) out of isolation into a 5-stage cross-directory certified chain.
