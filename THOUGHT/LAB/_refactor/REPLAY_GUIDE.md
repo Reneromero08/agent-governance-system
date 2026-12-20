@@ -318,12 +318,27 @@ The checker reads five files, verifies their exact bytes against commit
 engine fingerprints and reconstructs the ordered input digest for 472 cases.
 It does not import the experiment or repeat the measurements.
 
-The original scope start `3ea54416d` and pre-adjudication commit `6e9112f78`
-were absent locally and from the inspected December 3 sparse backup and
-December 4 full ZIP Git indexes. The first matching raw blob in accessible
-history already accompanies the adjudicator. The original report records
-a successful chronology check. Independently verifying chronology and scope
-still requires the original history. The later snapshot cannot replace it.
+On December 20, 2026 we recovered the original scope start `3ea54416d`,
+seal [6e9112f78](https://github.com/Reneromero08/agent-governance-system/commit/6e9112f78ef5b18dfa4ed8c646b80202a68a2d4b)
+and [final commit ca9c90490](https://github.com/Reneromero08/agent-governance-system/commit/ca9c90490c169692690bb29c5713f84bcba08ed4)
+from GitHub. The seal contains the raw results. Its direct child introduces
+the adjudicator. All 24 final paths are inside the package and match the Lab.
+
+The private bundle is in `01_FULL_REPO_BACKUPS/2026-12-20_D02_audio_history`
+under the archive root. It includes complete ancestry for the original and
+consolidated versions. See the [checksum receipt](../_archive/2026-12-20_d02_audio_history.sha256).
+Use the batch manifest to unpack into an empty managed Scratch object
+directory without changing branches or the shared Git store. Then run
+
+```sh
+python -B -m _refactor.audio_custody --archive-root "$AGS_ARCHIVE" --history-objects "$OBJECTS"
+```
+
+The archive option verifies the ZIP and bundle checksums. Only supplying
+the recovered objects checks ancestry, order, changed paths and package
+bytes. The `cited_objects` field describes the regular checkout, where
+those commits can remain missing. An offline record check alone makes
+no independent chronology claim.
 
 ### Root search impact
 

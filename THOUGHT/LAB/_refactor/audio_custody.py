@@ -7,6 +7,7 @@ import subprocess
 from zipfile import ZipFile
 
 from .firmware_archive import BACKUP
+from . import audio_history
 
 LAB = Path(__file__).resolve().parents[1]
 PACKAGE = LAB / "CAT_CAS/dormant_gold/d02_audio_phase_lane/waveform_refs/audio_phase_native_computer_v1"
@@ -53,7 +54,7 @@ def check_records(files):
     return report["scope"]["start_commit"], report["order_proof"]["pre_adjudication_commit"]
 
 
-def verify(archive_root=None):
+def verify(archive_root=None, history_objects=None):
     files = {name: (PACKAGE / name).read_bytes() for name in PINS}
     ids = check_records(files)
     if archive_root:
@@ -67,11 +68,20 @@ def verify(archive_root=None):
             raise ValueError(f"Snapshot mismatch {name}")
     objects = subprocess.check_output([*git, "--batch-check"], cwd=LAB, text=True,
                                       input="".join(key + "\n" for key in ids)).splitlines()
-    return {"records": len(files), "ordered_inputs": 472, "backup_checked": bool(archive_root),
-            "cited_objects": objects, "original_order_and_scope": "not independently verified"}
+    result = {"records": len(files), "ordered_inputs": 472, "backup_checked": bool(archive_root),
+              "cited_objects": objects, "original_order_and_scope": "not independently verified"}
+    if archive_root:
+        audio_history.check_bundle(archive_root)
+        result["bundle_checksums_verified"] = True
+    if history_objects is not None:
+        result["history"] = audio_history.verify(history_objects, PACKAGE, OLD, ids)
+        result["original_order_and_scope"] = "verified from recovered Git objects"
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive-root", type=Path)
-    print(json.dumps(verify(parser.parse_args().archive_root), indent=2))
+    parser.add_argument("--history-objects", type=Path, help="Standalone unpacked audio Git object directory")
+    args = parser.parse_args()
+    print(json.dumps(verify(args.archive_root, args.history_objects), indent=2))
