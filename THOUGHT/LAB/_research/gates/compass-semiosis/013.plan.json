@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis","replaces":"compass-semiosis/012",
+ "change":"Replace centered trust edits with a data-built recurrent confidence state. Detect erased common evidence via paired feedback histories and synthesize transitions from separating future experiments. No hidden state labels or supplied state count.",
+ "objective":"Forecast whether consensus will fail before seeing the next answer in new long streams",
+ "metric":"Brier loss averaged over 24 fresh machines times 64 natural streams times 96 steps per family, each stream resets",
+ "direction":"min",
+ "mechanism":"All experts agree on public binary readings. Simulated do(error history) followed by 512 independent fresh terminal errors per binary word of length 0..9. Split prefix rows through length 4 greedily by most separated remaining same-class pair on future questions through 4 if gap >0.18. Midpoint splits. Match successor rows through length 5 by selected questions to class centroids. Pool rates. Learn per machine. Fit same rule unchanged on all installations.",
+ "baseline":"best panel of Reader89, source mean, adaptive beta count, source KT suffix orders 1..9, modulo error count or time 2..6, immediate question only, and graph built on shuffled interventional rates. All predictors may use the same 64 natural source streams and same intervention bank. No target tuning.",
+ "baseline_reason":"Test whether simple recalibration, counting, remembering recent failures, or one-step distinctions suffice. Give each family the best fixed rival in hindsight.",
+ "prediction":"Gain >=.002 over best rival, >=.01 over source mean, aided by a multi-state graph in each structured family. No more than .001 aggregate degradation vs source mean under iid. No iid splits.",
+ "falsifier":"Any margin or control miss, causal prefix violation or cost overrun. Stop after this single frozen trial.",
+ "intervention":"positive part of Brier gain over blocking new state and using calibrated natural source mean",
+ "negative_control":"maximum change in current forecasts when future errors including current label are complemented starting at step 48 (zero indexed), through that step",
+ "uncertainty_method":"Exact paired finite panels. Seeds 900000..23 for four-state cycles (0 holds, 1 advances), 901000..23 for five-state random transitive pairs (0 random cycle, 1 random permutation), 902000..23 iid stress. Initial state 0. Structured states randomly assigned two high states, rates .07 and .43; iid constant .25. Public bit labels independent of counters. Training interventions, natural training and test have disjoint random streams. Source graphs and scoring driver locked before target generation. Report wins, losses, state counts, costs and exact simulator check offline.",
+ "min_effect":0.002,"min_signal":0.01,"max_noise":0,
+ "caps":{"calibration labels":523776,"forced feedback steps":4195328,"natural source labels":6144,"test labels":6144,"states in learned graph":31},
+ "trial_limit":1,"holdouts":["cycles90","permutations90"]
+}
