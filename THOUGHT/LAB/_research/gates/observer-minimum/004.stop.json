@@ -1,0 +1,4 @@
+{
+ "reason":"Invalid direct central-strip control. The first backward step must add the last bin and remove the last bin of the first half. The implementation reversed this sign. All timings excluded.",
+ "evidence":"CAT_CAS/active/riemann_holtz_2612/observer_minimum/bandwidth_boots.json SHA256 3e340b94539f823757a92653a915a1baeb4c195b34ba4e549cdc32780c21a64e. At the stop commit run python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/bandwidth.py --verify to reproduce nonzero errors and failed half-turn checks. The first seed has 18912 mismatches on the small random panels."
+}
