@@ -1,0 +1,6 @@
+{
+ "evidence":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/pairs81.json",
+ "sha256":"f6a6c8dac9e1a566a4c906fe45ddc15db9e4c6ad206831a7d8d5c722c06c0798",
+ "replay":"python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/run81.py check && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/audit81.py && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/certify81.py",
+ "limits":"Finite simulated local tests. Mixed gains fell below margin and parity lost to direct control. No promotion."
+}
