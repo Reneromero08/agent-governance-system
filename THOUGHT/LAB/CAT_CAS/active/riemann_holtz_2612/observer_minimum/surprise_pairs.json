@@ -1,0 +1,185 @@
+{
+  "plan_sha256": "6da435e9b44212907e9633e775ae4c4effe26012dcf7fdc4a925228bd48ecc8b",
+  "trials": [
+    "local",
+    "gap"
+  ],
+  "rows": {
+    "20951-20956-32-sparse": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "candidate": {
+        "value": 0.9674332503636951,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "uncertainty": 0.11996314291637944,
+      "valid": true,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "20951-20956-32-dense": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "candidate": {
+        "value": 1.042996502578696,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "uncertainty": 0.0333185753817995,
+      "valid": true,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "20951-20956-32-burst": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "candidate": {
+        "value": 0.9891708592782682,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "uncertainty": 0.02453200445520487,
+      "valid": true,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "20951-20956-32-boundary": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "candidate": {
+        "value": 0.9944591484898052,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "uncertainty": 0.038015690110564715,
+      "valid": true,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "20951-20956-64-sparse": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "candidate": {
+        "value": 0.9804481560285192,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "uncertainty": 0.05838806311112976,
+      "valid": true,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "20951-20956-64-dense": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "candidate": {
+        "value": 1.0336939000549297,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "uncertainty": 0.0194966279892963,
+      "valid": true,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "20951-20956-64-burst": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "candidate": {
+        "value": 0.9785600306367992,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "uncertainty": 0.02210973846575981,
+      "valid": true,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "20951-20956-64-boundary": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "candidate": {
+        "value": 0.986684835006006,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 53248
+        }
+      },
+      "uncertainty": 0.026195752547208517,
+      "valid": true,
+      "signal": 1.0,
+      "noise": 0
+    }
+  }
+}

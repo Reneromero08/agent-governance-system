@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/surprise_pairs.json",
+  "sha256": "73bf0d5aa1d1feca60b9d4b66e034c6464ecb2f08c619db098c5adab72d33864",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/surprise.py --verify",
+  "limits": "Hidden clocks and late questions. Exact terminal state required. Raw SHA256 12b3d922551a54a11fe5f88c583b804f358cd98c63c6b885fb0a3c1fcb9fccd4"
+}

@@ -269,3 +269,14 @@ With whole-stage queries it carried phase planes and a shared sum.
 The updated signed-byte cache lost all 48 comparisons. Stop local
 tuning. Which distinctions must remain addressable depends on when
 the observer can ask.
+
+## Trial 020 · unknown observation times and questions
+
+[Surprise observations](SURPRISE.md) · [Full costs](SURPRISE_TABLES.md)
+
+The solver can keep a phase checkpoint through silence and expand
+on demand. Holding detailed scores until a quiet stage saved 2.9%
+against the best single direct policy on the equal mix. Two-way
+switching lost all 12 dense comparisons and missed the registered 5%
+margin. Stop local tuning. The information needed for an exact future
+answer and the work needed to deliver it by a deadline are distinct.
