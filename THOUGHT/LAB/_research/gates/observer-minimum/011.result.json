@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/reverse_pairs.json",
+  "sha256": "07c2ba9bf7d4af3e3b92bcd0bee921eb4ee1716206e8abce373773344934aafc",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/reverse.py --verify",
+  "limits": "Reverse delta playback with smoothing. Eight borrowed bits, six QEMU boots. Raw SHA256 34d5853643651490e438fcca6f495d105989955ba9af77199ab81ad2d65a3023"
+}

@@ -173,3 +173,13 @@ snapshot also allows XADD to compute a result and return the original
 register value simultaneously, followed by a tape store. Both mechanisms
 passed the exhaustive byte checks. The best shared arm lost all 48
 matched comparisons to direct computation. Stop local tuning.
+
+## Trial 011 · reverse playback
+
+[Restoration as reconstruction](REVERSE.md) · [Paired costs](REVERSE_TABLES.md)
+
+Interior return steps recover earlier samples. Only the last step is
+pure cleanup. All 24 QEMU pairs favored restoration over checkpoint
+replay and direct register reversal over restoration. Stop local tuning.
+Before another test, eliminate the dirty offset algebraically and check
+whether the resulting clean recurrence already fits.

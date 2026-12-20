@@ -1,0 +1,634 @@
+{
+  "sources": {
+    "reverse.c": "cecf689c651158f16bd5c3d43b70359289566e26f2664bae9016224af33d1ef3",
+    "REVERSE_PLAN.md": "1937eda69da5f284e62c308a84dc03dd906411ab3efd122457c62c0ed9597f3e",
+    "../../c_wall_2_multitape/catalytic_2026/geometry_causal/run.py": "d27faabbd88166b685d98f3fe3a692546528dbe9a2f8567c9750490ad09fe631",
+    "equal_stack.S": "4fac86cb5048498674dd3bbd35e29453f0c107da571ad9f8341e731225191156",
+    "serial.h": "a8af27df2d23d88ffeacfb1258fa8ab00343de1a56477b36bc9d3a3f34351014",
+    "reverse.py": "985a3b965b2f6ab3cc435f6dd1571ac0339bbb0e9c1d8ae9b9ba45f16acfe346",
+    "../observer_qemu/entry.S": "2f68e8bf6593d7a9a971e97e777fecf403c7f95b7a3168333894b203f8ffffd3",
+    "../observer_qemu/guest.ld": "ec21832e4d321d1343489dd35edc460c91a34adf04b263a6d55736e5d0d0e259"
+  },
+  "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
+  "boots": [
+    {
+      "seed": 11231,
+      "elf": "b88ae0f9f424fa38291f873fc605de1f8d739b38e3c27f6c49ba722277edbcf0",
+      "ro": 20480,
+      "loads": [
+        [
+          "LOAD",
+          "0x001000",
+          "0x00100000",
+          "0x00100000",
+          "0x04e9c",
+          "0x04e9c",
+          "R",
+          "E",
+          "0x1000"
+        ],
+        [
+          "LOAD",
+          "0x006000",
+          "0x00105000",
+          "0x00105000",
+          "0x00004",
+          "0x0b180",
+          "RW",
+          "0x1000"
+        ]
+      ],
+      "stack": {
+        "checkpoints": 152,
+        "scalar": 20,
+        "eight": 24,
+        "packed": 28,
+        "fast": 28,
+        "each": 28,
+        "blocks": 36,
+        "omit": 28,
+        "audit": 24,
+        "execute": 36,
+        "guest": 280
+      },
+      "machine": {
+        "scalar": {
+          "tape_sites": [],
+          "assembly": "be75d5d306c7fa3484e005dc94cb4c0655c8df43e3c3c8f8f9a86a1159fd5f06"
+        },
+        "eight": {
+          "tape_sites": [],
+          "assembly": "530da468868846c35a6a69e7bf4b802a5895393d69107fceec795610bee91b8f"
+        },
+        "packed": {
+          "tape_sites": [],
+          "assembly": "abe82fdb206f97b4370735edec0c740ac14dc33fdb853f1ea1c6ae24f121efd1"
+        },
+        "fast": {
+          "tape_sites": [],
+          "assembly": "f28d5054997998d01e9175f3bb01ca2549d057de817939084c897bf774880eb4"
+        },
+        "checkpoints": {
+          "tape_sites": [],
+          "assembly": "dc85e18ef5ecf22c9f429914ece703310a28addc80770b2ce92d1394175a4f6e"
+        },
+        "each": {
+          "tape_sites": [
+            "b17:\tmovzbl 0x200000,%eax",
+            "bde:\tmov    %dl,0x200000",
+            "be4:\tmovzbl 0x200000,%edx",
+            "c00:\tmovzbl 0x200000,%ecx",
+            "c32:\tmov    %cl,0x200000",
+            "c45:\tmov    %al,0x200000",
+            "c4a:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "cf8ba72746378f43a9c2bd9f93ebe08a851b0a66289c61ce28d90f7b4d866be0"
+        },
+        "blocks": {
+          "tape_sites": [
+            "c67:\tmovzbl 0x200000,%eax",
+            "d2e:\tmov    %dl,0x200000",
+            "d34:\tmovzbl 0x200000,%edx",
+            "d70:\tmovzbl 0x200000,%esi",
+            "f17:\tmov    %al,0x200000",
+            "f40:\tmov    %al,0x200000",
+            "1082:\tmov    %al,0x200000",
+            "1087:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "7becbf2ac1053c3e39da9c43433fb7084d8e5d7ede60c78692932e099caa174c"
+        },
+        "omit": {
+          "tape_sites": [
+            "10a7:\tmovzbl 0x200000,%eax",
+            "1173:\tmov    %dl,0x200000",
+            "1179:\tmovzbl 0x200000,%edx",
+            "1196:\tmov    %bl,0x200000",
+            "11a4:\tmovzbl 0x200000,%ebx",
+            "11d0:\tmov    %bl,0x200000",
+            "11e9:\tmov    %al,0x200000",
+            "11ee:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "a89eacce5e125e4db5e434592a1d044a3ad4f24259c8e415a7929c15629b2b95"
+        }
+      },
+      "seconds": 0.210303,
+      "serial": "OK\n1024 0 64 0 1429680 0 1721425 0 802937 0 1717207 0 951418 0 1777813 0 706626 0 1790948 0 1525029 0 1787470 0 1205275 0 1728492 0 1601619 0 1720500 1226829765 0 0 64 64 64 \n1024 1 64 0 1400043 0 1717762 0 796462 0 1690974 0 903540 0 1685609 0 649461 0 1680984 0 1489435 0 1680910 0 1210899 0 1706033 0 1569873 0 1694156 746978219 0 0 64 56 64 \n4096 0 64 0 5412767 0 4364298 0 2966216 0 4409919 0 3435524 0 4445846 0 2402262 0 4364927 0 5525432 0 4463606 0 4420797 0 4392862 0 6018568 0 4392085 3505812279 0 0 64 64 63 \n4096 1 64 0 5440739 0 4435597 0 2944793 0 4470118 0 3442554 0 4422425 0 2449770 0 4401409 0 5565836 0 4427790 0 4532167 0 4469341 0 6041249 0 4456243 720095592 0 0 64 55 64 \nPASS\n"
+    },
+    {
+      "seed": 11232,
+      "elf": "a4ec5cbd2f5b1b370175bd9b551987c29f9efb93bdba498c9da23b99df466711",
+      "ro": 20480,
+      "loads": [
+        [
+          "LOAD",
+          "0x001000",
+          "0x00100000",
+          "0x00100000",
+          "0x04e9c",
+          "0x04e9c",
+          "R",
+          "E",
+          "0x1000"
+        ],
+        [
+          "LOAD",
+          "0x006000",
+          "0x00105000",
+          "0x00105000",
+          "0x00004",
+          "0x0b180",
+          "RW",
+          "0x1000"
+        ]
+      ],
+      "stack": {
+        "checkpoints": 152,
+        "scalar": 20,
+        "eight": 24,
+        "packed": 28,
+        "fast": 28,
+        "each": 28,
+        "blocks": 36,
+        "omit": 28,
+        "audit": 24,
+        "execute": 36,
+        "guest": 280
+      },
+      "machine": {
+        "scalar": {
+          "tape_sites": [],
+          "assembly": "be75d5d306c7fa3484e005dc94cb4c0655c8df43e3c3c8f8f9a86a1159fd5f06"
+        },
+        "eight": {
+          "tape_sites": [],
+          "assembly": "530da468868846c35a6a69e7bf4b802a5895393d69107fceec795610bee91b8f"
+        },
+        "packed": {
+          "tape_sites": [],
+          "assembly": "abe82fdb206f97b4370735edec0c740ac14dc33fdb853f1ea1c6ae24f121efd1"
+        },
+        "fast": {
+          "tape_sites": [],
+          "assembly": "f28d5054997998d01e9175f3bb01ca2549d057de817939084c897bf774880eb4"
+        },
+        "checkpoints": {
+          "tape_sites": [],
+          "assembly": "dc85e18ef5ecf22c9f429914ece703310a28addc80770b2ce92d1394175a4f6e"
+        },
+        "each": {
+          "tape_sites": [
+            "b17:\tmovzbl 0x200000,%eax",
+            "bde:\tmov    %dl,0x200000",
+            "be4:\tmovzbl 0x200000,%edx",
+            "c00:\tmovzbl 0x200000,%ecx",
+            "c32:\tmov    %cl,0x200000",
+            "c45:\tmov    %al,0x200000",
+            "c4a:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "cf8ba72746378f43a9c2bd9f93ebe08a851b0a66289c61ce28d90f7b4d866be0"
+        },
+        "blocks": {
+          "tape_sites": [
+            "c67:\tmovzbl 0x200000,%eax",
+            "d2e:\tmov    %dl,0x200000",
+            "d34:\tmovzbl 0x200000,%edx",
+            "d70:\tmovzbl 0x200000,%esi",
+            "f17:\tmov    %al,0x200000",
+            "f40:\tmov    %al,0x200000",
+            "1082:\tmov    %al,0x200000",
+            "1087:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "7becbf2ac1053c3e39da9c43433fb7084d8e5d7ede60c78692932e099caa174c"
+        },
+        "omit": {
+          "tape_sites": [
+            "10a7:\tmovzbl 0x200000,%eax",
+            "1173:\tmov    %dl,0x200000",
+            "1179:\tmovzbl 0x200000,%edx",
+            "1196:\tmov    %bl,0x200000",
+            "11a4:\tmovzbl 0x200000,%ebx",
+            "11d0:\tmov    %bl,0x200000",
+            "11e9:\tmov    %al,0x200000",
+            "11ee:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "a89eacce5e125e4db5e434592a1d044a3ad4f24259c8e415a7929c15629b2b95"
+        }
+      },
+      "seconds": 0.209283,
+      "serial": "OK\n1024 0 64 0 1543640 0 1605726 0 1395122 0 1606577 0 1295851 0 1606873 0 1510710 0 1625669 0 2287044 0 1890626 0 1523586 0 1605837 0 2307764 0 1637879 1193704140 0 0 64 64 64 \n1024 1 64 0 1344950 0 1626335 0 753024 0 1628703 0 857216 0 1626298 0 625781 0 1623671 0 1375253 0 1655454 0 1098456 0 1611313 0 1504309 0 1610721 3673846242 0 0 64 55 64 \n4096 0 64 0 5439037 0 4524138 0 2957521 0 4516109 0 3483217 0 4519402 0 2405703 0 4541935 0 5736517 0 4522621 0 4647274 0 4483364 0 6073365 0 4500051 1401382379 0 0 64 64 64 \n4096 1 64 0 5337102 0 4330517 0 2885223 0 4364002 0 3351460 0 4363743 0 2371367 0 4331405 0 5460090 0 4341728 0 4321415 0 4328371 0 5932654 0 4331516 3413482330 0 0 64 53 64 \nPASS\n"
+    },
+    {
+      "seed": 11233,
+      "elf": "612117dfea1cabb2cfc5de99e1af917cbf2668fd8517d33fe9c7a7496f8cf28e",
+      "ro": 20480,
+      "loads": [
+        [
+          "LOAD",
+          "0x001000",
+          "0x00100000",
+          "0x00100000",
+          "0x04e9c",
+          "0x04e9c",
+          "R",
+          "E",
+          "0x1000"
+        ],
+        [
+          "LOAD",
+          "0x006000",
+          "0x00105000",
+          "0x00105000",
+          "0x00004",
+          "0x0b180",
+          "RW",
+          "0x1000"
+        ]
+      ],
+      "stack": {
+        "checkpoints": 152,
+        "scalar": 20,
+        "eight": 24,
+        "packed": 28,
+        "fast": 28,
+        "each": 28,
+        "blocks": 36,
+        "omit": 28,
+        "audit": 24,
+        "execute": 36,
+        "guest": 280
+      },
+      "machine": {
+        "scalar": {
+          "tape_sites": [],
+          "assembly": "be75d5d306c7fa3484e005dc94cb4c0655c8df43e3c3c8f8f9a86a1159fd5f06"
+        },
+        "eight": {
+          "tape_sites": [],
+          "assembly": "530da468868846c35a6a69e7bf4b802a5895393d69107fceec795610bee91b8f"
+        },
+        "packed": {
+          "tape_sites": [],
+          "assembly": "abe82fdb206f97b4370735edec0c740ac14dc33fdb853f1ea1c6ae24f121efd1"
+        },
+        "fast": {
+          "tape_sites": [],
+          "assembly": "f28d5054997998d01e9175f3bb01ca2549d057de817939084c897bf774880eb4"
+        },
+        "checkpoints": {
+          "tape_sites": [],
+          "assembly": "dc85e18ef5ecf22c9f429914ece703310a28addc80770b2ce92d1394175a4f6e"
+        },
+        "each": {
+          "tape_sites": [
+            "b17:\tmovzbl 0x200000,%eax",
+            "bde:\tmov    %dl,0x200000",
+            "be4:\tmovzbl 0x200000,%edx",
+            "c00:\tmovzbl 0x200000,%ecx",
+            "c32:\tmov    %cl,0x200000",
+            "c45:\tmov    %al,0x200000",
+            "c4a:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "cf8ba72746378f43a9c2bd9f93ebe08a851b0a66289c61ce28d90f7b4d866be0"
+        },
+        "blocks": {
+          "tape_sites": [
+            "c67:\tmovzbl 0x200000,%eax",
+            "d2e:\tmov    %dl,0x200000",
+            "d34:\tmovzbl 0x200000,%edx",
+            "d70:\tmovzbl 0x200000,%esi",
+            "f17:\tmov    %al,0x200000",
+            "f40:\tmov    %al,0x200000",
+            "1082:\tmov    %al,0x200000",
+            "1087:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "7becbf2ac1053c3e39da9c43433fb7084d8e5d7ede60c78692932e099caa174c"
+        },
+        "omit": {
+          "tape_sites": [
+            "10a7:\tmovzbl 0x200000,%eax",
+            "1173:\tmov    %dl,0x200000",
+            "1179:\tmovzbl 0x200000,%edx",
+            "1196:\tmov    %bl,0x200000",
+            "11a4:\tmovzbl 0x200000,%ebx",
+            "11d0:\tmov    %bl,0x200000",
+            "11e9:\tmov    %al,0x200000",
+            "11ee:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "a89eacce5e125e4db5e434592a1d044a3ad4f24259c8e415a7929c15629b2b95"
+        }
+      },
+      "seconds": 0.205027,
+      "serial": "OK\n1024 0 64 0 1338105 0 1605356 0 749657 0 1606466 0 851407 0 1606725 0 622229 0 1638619 0 1393272 0 1620859 0 1119176 0 1640284 0 1514373 0 1606799 2010636397 0 0 64 64 63 \n1024 1 64 0 1359935 0 1657859 0 760979 0 1632403 0 891182 0 1662373 0 631664 0 1623264 0 1399414 0 1648757 0 1112146 0 1632033 0 1512005 0 1625336 2780831607 0 0 64 56 63 \n4096 0 64 0 5298659 0 4344540 0 2883410 0 4319010 0 3334403 0 4336178 0 2368037 0 4352939 0 5399188 0 4320046 0 4381392 0 4335031 0 5931359 0 4322303 887683953 0 0 64 64 64 \n4096 1 64 0 5350348 0 4337029 0 2887961 0 4364520 0 3341063 0 4335179 0 2369073 0 4351533 0 5392454 0 4352421 0 4309427 0 4337510 0 5946418 0 4354641 2949998097 0 0 64 50 63 \nPASS\n"
+    },
+    {
+      "seed": 11234,
+      "elf": "7e5e9e73184755a8525539741eaaaaa3a58e5b35e12a6f069a1d64cef6b26252",
+      "ro": 20480,
+      "loads": [
+        [
+          "LOAD",
+          "0x001000",
+          "0x00100000",
+          "0x00100000",
+          "0x04e9c",
+          "0x04e9c",
+          "R",
+          "E",
+          "0x1000"
+        ],
+        [
+          "LOAD",
+          "0x006000",
+          "0x00105000",
+          "0x00105000",
+          "0x00004",
+          "0x0b180",
+          "RW",
+          "0x1000"
+        ]
+      ],
+      "stack": {
+        "checkpoints": 152,
+        "scalar": 20,
+        "eight": 24,
+        "packed": 28,
+        "fast": 28,
+        "each": 28,
+        "blocks": 36,
+        "omit": 28,
+        "audit": 24,
+        "execute": 36,
+        "guest": 280
+      },
+      "machine": {
+        "scalar": {
+          "tape_sites": [],
+          "assembly": "be75d5d306c7fa3484e005dc94cb4c0655c8df43e3c3c8f8f9a86a1159fd5f06"
+        },
+        "eight": {
+          "tape_sites": [],
+          "assembly": "530da468868846c35a6a69e7bf4b802a5895393d69107fceec795610bee91b8f"
+        },
+        "packed": {
+          "tape_sites": [],
+          "assembly": "abe82fdb206f97b4370735edec0c740ac14dc33fdb853f1ea1c6ae24f121efd1"
+        },
+        "fast": {
+          "tape_sites": [],
+          "assembly": "f28d5054997998d01e9175f3bb01ca2549d057de817939084c897bf774880eb4"
+        },
+        "checkpoints": {
+          "tape_sites": [],
+          "assembly": "dc85e18ef5ecf22c9f429914ece703310a28addc80770b2ce92d1394175a4f6e"
+        },
+        "each": {
+          "tape_sites": [
+            "b17:\tmovzbl 0x200000,%eax",
+            "bde:\tmov    %dl,0x200000",
+            "be4:\tmovzbl 0x200000,%edx",
+            "c00:\tmovzbl 0x200000,%ecx",
+            "c32:\tmov    %cl,0x200000",
+            "c45:\tmov    %al,0x200000",
+            "c4a:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "cf8ba72746378f43a9c2bd9f93ebe08a851b0a66289c61ce28d90f7b4d866be0"
+        },
+        "blocks": {
+          "tape_sites": [
+            "c67:\tmovzbl 0x200000,%eax",
+            "d2e:\tmov    %dl,0x200000",
+            "d34:\tmovzbl 0x200000,%edx",
+            "d70:\tmovzbl 0x200000,%esi",
+            "f17:\tmov    %al,0x200000",
+            "f40:\tmov    %al,0x200000",
+            "1082:\tmov    %al,0x200000",
+            "1087:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "7becbf2ac1053c3e39da9c43433fb7084d8e5d7ede60c78692932e099caa174c"
+        },
+        "omit": {
+          "tape_sites": [
+            "10a7:\tmovzbl 0x200000,%eax",
+            "1173:\tmov    %dl,0x200000",
+            "1179:\tmovzbl 0x200000,%edx",
+            "1196:\tmov    %bl,0x200000",
+            "11a4:\tmovzbl 0x200000,%ebx",
+            "11d0:\tmov    %bl,0x200000",
+            "11e9:\tmov    %al,0x200000",
+            "11ee:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "a89eacce5e125e4db5e434592a1d044a3ad4f24259c8e415a7929c15629b2b95"
+        }
+      },
+      "seconds": 0.20895,
+      "serial": "OK\n1024 0 64 0 1554666 0 1618898 0 1413844 0 1654011 0 1304805 0 1672696 0 1468308 0 1638027 0 2148627 0 1618047 0 1531578 0 1619305 0 2490026 0 1900801 1434876466 0 0 64 63 64 \n1024 1 64 0 1356309 0 1606540 0 773522 0 1606281 0 870388 0 1606466 0 621748 0 1606244 0 1380729 0 1621895 0 1093424 0 1621414 0 1492654 0 1650237 975158237 0 0 64 57 62 \n4096 0 64 0 5417355 0 4469970 0 2934507 0 4456243 0 3438077 0 4474706 0 2433009 0 4475002 0 5643684 0 4499237 0 4492022 0 4486472 0 6010317 0 4446549 3837244004 0 0 64 64 64 \n4096 1 64 0 5421499 0 4589443 0 2944201 0 4443959 0 3481737 0 4513667 0 2404445 0 4529059 0 5563505 0 4445291 0 4465937 0 4454467 0 6008134 0 4450434 3683497221 0 0 64 55 64 \nPASS\n"
+    },
+    {
+      "seed": 11235,
+      "elf": "03198ec2ec904d26c88021821e16641f800689bb65a282289477e0ff3b59b452",
+      "ro": 20480,
+      "loads": [
+        [
+          "LOAD",
+          "0x001000",
+          "0x00100000",
+          "0x00100000",
+          "0x04e9c",
+          "0x04e9c",
+          "R",
+          "E",
+          "0x1000"
+        ],
+        [
+          "LOAD",
+          "0x006000",
+          "0x00105000",
+          "0x00105000",
+          "0x00004",
+          "0x0b180",
+          "RW",
+          "0x1000"
+        ]
+      ],
+      "stack": {
+        "checkpoints": 152,
+        "scalar": 20,
+        "eight": 24,
+        "packed": 28,
+        "fast": 28,
+        "each": 28,
+        "blocks": 36,
+        "omit": 28,
+        "audit": 24,
+        "execute": 36,
+        "guest": 280
+      },
+      "machine": {
+        "scalar": {
+          "tape_sites": [],
+          "assembly": "be75d5d306c7fa3484e005dc94cb4c0655c8df43e3c3c8f8f9a86a1159fd5f06"
+        },
+        "eight": {
+          "tape_sites": [],
+          "assembly": "530da468868846c35a6a69e7bf4b802a5895393d69107fceec795610bee91b8f"
+        },
+        "packed": {
+          "tape_sites": [],
+          "assembly": "abe82fdb206f97b4370735edec0c740ac14dc33fdb853f1ea1c6ae24f121efd1"
+        },
+        "fast": {
+          "tape_sites": [],
+          "assembly": "f28d5054997998d01e9175f3bb01ca2549d057de817939084c897bf774880eb4"
+        },
+        "checkpoints": {
+          "tape_sites": [],
+          "assembly": "dc85e18ef5ecf22c9f429914ece703310a28addc80770b2ce92d1394175a4f6e"
+        },
+        "each": {
+          "tape_sites": [
+            "b17:\tmovzbl 0x200000,%eax",
+            "bde:\tmov    %dl,0x200000",
+            "be4:\tmovzbl 0x200000,%edx",
+            "c00:\tmovzbl 0x200000,%ecx",
+            "c32:\tmov    %cl,0x200000",
+            "c45:\tmov    %al,0x200000",
+            "c4a:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "cf8ba72746378f43a9c2bd9f93ebe08a851b0a66289c61ce28d90f7b4d866be0"
+        },
+        "blocks": {
+          "tape_sites": [
+            "c67:\tmovzbl 0x200000,%eax",
+            "d2e:\tmov    %dl,0x200000",
+            "d34:\tmovzbl 0x200000,%edx",
+            "d70:\tmovzbl 0x200000,%esi",
+            "f17:\tmov    %al,0x200000",
+            "f40:\tmov    %al,0x200000",
+            "1082:\tmov    %al,0x200000",
+            "1087:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "7becbf2ac1053c3e39da9c43433fb7084d8e5d7ede60c78692932e099caa174c"
+        },
+        "omit": {
+          "tape_sites": [
+            "10a7:\tmovzbl 0x200000,%eax",
+            "1173:\tmov    %dl,0x200000",
+            "1179:\tmovzbl 0x200000,%edx",
+            "1196:\tmov    %bl,0x200000",
+            "11a4:\tmovzbl 0x200000,%ebx",
+            "11d0:\tmov    %bl,0x200000",
+            "11e9:\tmov    %al,0x200000",
+            "11ee:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "a89eacce5e125e4db5e434592a1d044a3ad4f24259c8e415a7929c15629b2b95"
+        }
+      },
+      "seconds": 0.20681,
+      "serial": "OK\n1024 0 64 0 1343803 0 1623005 0 781292 0 1622006 0 861286 0 1607280 0 629222 0 1607058 0 1430568 0 1606466 0 1107558 0 1607169 0 1530579 0 1636917 1074855933 0 0 64 64 64 \n1024 1 64 0 1351684 0 1615531 0 750841 0 1665518 0 858067 0 1616493 0 623487 0 1638101 0 1397416 0 1634142 0 1097383 0 1646759 0 1508009 0 1617011 1397973945 0 0 64 56 64 \n4096 0 64 0 5314421 0 4356417 0 2938022 0 4341247 0 3346243 0 4340396 0 2389460 0 4339878 0 5509374 0 4373807 0 4347389 0 4354530 0 5915079 0 4367443 1399362738 0 0 64 64 63 \n4096 1 64 0 5330923 0 4346871 0 2900615 0 4363484 0 3446735 0 4397857 0 2383318 0 4348869 0 5423201 0 4359303 0 4393824 0 4349609 0 5925365 0 4445661 1583474670 0 0 64 53 64 \nPASS\n"
+    },
+    {
+      "seed": 11236,
+      "elf": "5c99b6ca93211855563ae115c668251abdee7a85f718fdf17767ce7172f675be",
+      "ro": 20480,
+      "loads": [
+        [
+          "LOAD",
+          "0x001000",
+          "0x00100000",
+          "0x00100000",
+          "0x04e9c",
+          "0x04e9c",
+          "R",
+          "E",
+          "0x1000"
+        ],
+        [
+          "LOAD",
+          "0x006000",
+          "0x00105000",
+          "0x00105000",
+          "0x00004",
+          "0x0b180",
+          "RW",
+          "0x1000"
+        ]
+      ],
+      "stack": {
+        "checkpoints": 152,
+        "scalar": 20,
+        "eight": 24,
+        "packed": 28,
+        "fast": 28,
+        "each": 28,
+        "blocks": 36,
+        "omit": 28,
+        "audit": 24,
+        "execute": 36,
+        "guest": 280
+      },
+      "machine": {
+        "scalar": {
+          "tape_sites": [],
+          "assembly": "be75d5d306c7fa3484e005dc94cb4c0655c8df43e3c3c8f8f9a86a1159fd5f06"
+        },
+        "eight": {
+          "tape_sites": [],
+          "assembly": "530da468868846c35a6a69e7bf4b802a5895393d69107fceec795610bee91b8f"
+        },
+        "packed": {
+          "tape_sites": [],
+          "assembly": "abe82fdb206f97b4370735edec0c740ac14dc33fdb853f1ea1c6ae24f121efd1"
+        },
+        "fast": {
+          "tape_sites": [],
+          "assembly": "f28d5054997998d01e9175f3bb01ca2549d057de817939084c897bf774880eb4"
+        },
+        "checkpoints": {
+          "tape_sites": [],
+          "assembly": "dc85e18ef5ecf22c9f429914ece703310a28addc80770b2ce92d1394175a4f6e"
+        },
+        "each": {
+          "tape_sites": [
+            "b17:\tmovzbl 0x200000,%eax",
+            "bde:\tmov    %dl,0x200000",
+            "be4:\tmovzbl 0x200000,%edx",
+            "c00:\tmovzbl 0x200000,%ecx",
+            "c32:\tmov    %cl,0x200000",
+            "c45:\tmov    %al,0x200000",
+            "c4a:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "cf8ba72746378f43a9c2bd9f93ebe08a851b0a66289c61ce28d90f7b4d866be0"
+        },
+        "blocks": {
+          "tape_sites": [
+            "c67:\tmovzbl 0x200000,%eax",
+            "d2e:\tmov    %dl,0x200000",
+            "d34:\tmovzbl 0x200000,%edx",
+            "d70:\tmovzbl 0x200000,%esi",
+            "f17:\tmov    %al,0x200000",
+            "f40:\tmov    %al,0x200000",
+            "1082:\tmov    %al,0x200000",
+            "1087:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "7becbf2ac1053c3e39da9c43433fb7084d8e5d7ede60c78692932e099caa174c"
+        },
+        "omit": {
+          "tape_sites": [
+            "10a7:\tmovzbl 0x200000,%eax",
+            "1173:\tmov    %dl,0x200000",
+            "1179:\tmovzbl 0x200000,%edx",
+            "1196:\tmov    %bl,0x200000",
+            "11a4:\tmovzbl 0x200000,%ebx",
+            "11d0:\tmov    %bl,0x200000",
+            "11e9:\tmov    %al,0x200000",
+            "11ee:\tmovzbl 0x200000,%eax"
+          ],
+          "assembly": "a89eacce5e125e4db5e434592a1d044a3ad4f24259c8e415a7929c15629b2b95"
+        }
+      },
+      "seconds": 0.225355,
+      "serial": "OK\n1024 0 64 0 1676692 0 1707920 0 2150958 0 2174971 0 1360675 0 1761015 0 1564434 0 1727678 0 2311649 0 1766010 0 1629850 0 1726161 0 2481294 0 1743477 1574479236 0 0 64 64 64 \n1024 1 64 0 1487141 0 1732969 0 838790 0 1803380 0 1003292 0 1751691 0 654493 0 1716578 0 1455136 0 1721018 0 1160320 0 1671808 0 1574572 0 1696043 3910553311 0 0 64 52 64 \n4096 0 64 0 5686863 0 4679242 0 3021605 0 4597583 0 3556662 0 4579231 0 2512263 0 4588703 0 5756090 0 4630180 0 4698445 0 4667254 0 6202310 0 4722754 1624328327 0 0 64 64 64 \n4096 1 64 0 5510521 0 4546523 0 3034592 0 4517848 0 3483365 0 4474521 0 2456134 0 4561027 0 6010724 0 4453727 0 4474780 0 4555810 0 6357821 0 4600173 1434966105 0 0 64 58 64 \nPASS\n"
+    }
+  ]
+}
