@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis","replaces":"compass-semiosis/007",
+ "change":"Infer a hidden lamp correspondence and predict future role from historical examples before encoding one bit.",
+ "objective":"Improve unseen guarded repairs with roles and output labels no longer supplied",
+ "metric":"terminal successes after source failure among 6144 trials per bank",
+ "direction":"max",
+ "mechanism":"joint projected-cell likelihood matching across anonymous histories followed by empirical role prediction",
+ "baseline":"best panel of nearest-row matching, task co-occurrence, and same learned map with fixed target, guard, singleton 01 or failure alone",
+ "baseline_reason":"Separates matching from memory selection. Fixed codes include all nonconstant binary partitions of three failures.",
+ "prediction":"at least 31 extra repairs per panel over strongest rival and nearest-row alignment",
+ "falsifier":"any margin missed, any relabeling disagreement on unique assignments or no above-chance map recovery",
+ "intervention":"positive part of gain over nearest-row matching with same role learner",
+ "negative_control":"changed physical assignments after reversing all later labels when maximum likelihood solution unique",
+ "uncertainty_method":"finite panel totals, paired gains and harms only. Machines and trials share block histories.",
+ "min_effect":31,"min_signal":31,"max_noise":0,
+ "caps":{"history rows":2048,"history goals":256,"visible rows":7,"source flips":6144,"terminal flips":6144,"extra bits":1},
+ "trial_limit":1,"holdouts":["near85","far85"]
+}
