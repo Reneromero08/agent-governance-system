@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis","replaces":"compass-semiosis/006",
+ "change":"Carry failed source evidence into a disjoint unseen state with a former guard as the new target.",
+ "objective":"Rescue more new goals using one stored bit of a failed earlier intervention",
+ "metric":"successful guarded terminal changes on all source failures from 7680 source trials per bank",
+ "direction":"max",
+ "mechanism":"cross-state Bayesian update of shared projected cells from the old guard reading",
+ "baseline":"best whole bank of exact failure-only posterior, complete erasure, direct replay and change-conditioned reuse or exclusion",
+ "baseline_reason":"Being selected after failure itself gives information. A simple switch reuse rule also gets the shared reading.",
+ "prediction":"at least 39 extra repairs per panel against the strongest rival and exact agreement with full memory",
+ "falsifier":"any margin missed, compressed and full choices disagree or source memory changes a disjoint-lamp choice",
+ "intervention":"positive part of gain versus forgetting all source outcomes",
+ "negative_control":"disjoint-lamp decision changes plus disagreements between compressed and full memory",
+ "uncertainty_method":"exact paired finite totals on all failures with signed gains and harms, no population claim",
+ "min_effect":39,"min_signal":39,"max_noise":0,
+ "caps":{"visible rows":7,"source flips":7680,"terminal flips":7680,"feedback bits per failure":2},
+ "trial_limit":1,"holdouts":["near84","far84"]
+}
