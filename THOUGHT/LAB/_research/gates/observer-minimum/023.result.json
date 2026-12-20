@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/joint_pairs.json",
+  "sha256": "ee4d29f66611db45488a9158fb0377c86f33650d4e883d47c2edcd37cb74d908",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/joint.py --verify",
+  "limits": "Cumulative advance and reply maxima at 64 sites. Feasibility separate from speed. Raw SHA256 7d396ba73dea7dd9a86840fcd1d92e7a72ed2e83e62532e07d02a985d32845da"
+}

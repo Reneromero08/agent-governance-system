@@ -1,0 +1,138 @@
+{
+  "plan_sha256": "e12760188c2558264f75235582e0b23c7049a775e12ffde2671308bfd1a29698",
+  "trials": [
+    "rotate"
+  ],
+  "rows": {
+    "24541-24546-64-sparse": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "interval": 8609,
+          "reply": 4092,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 45056
+        }
+      },
+      "candidate": {
+        "value": 0.9687029105573226,
+        "costs": {
+          "interval": 8210,
+          "reply": 4230,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 45056
+        }
+      },
+      "valid": true,
+      "uncertainty": 0.2645463264038953,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "24541-24546-64-dense": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "interval": 8609,
+          "reply": 4092,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 45056
+        }
+      },
+      "candidate": {
+        "value": 1.0227582981991143,
+        "costs": {
+          "interval": 8210,
+          "reply": 4230,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 45056
+        }
+      },
+      "valid": true,
+      "uncertainty": 0.010723966198564527,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "24541-24546-64-burst": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "interval": 8609,
+          "reply": 4092,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 45056
+        }
+      },
+      "candidate": {
+        "value": 1.0114931692829907,
+        "costs": {
+          "interval": 8210,
+          "reply": 4230,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 45056
+        }
+      },
+      "valid": true,
+      "uncertainty": 0.025549829291742432,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "24541-24546-64-boundary": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "interval": 8609,
+          "reply": 4092,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 45056
+        }
+      },
+      "candidate": {
+        "value": 0.9919113136535304,
+        "costs": {
+          "interval": 8210,
+          "reply": 4230,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 45056
+        }
+      },
+      "valid": true,
+      "uncertainty": 0.01828433145614794,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "24541-24546-64-stress": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "interval": 8609,
+          "reply": 4092,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 45056
+        }
+      },
+      "candidate": {
+        "value": 0.9891014559456589,
+        "costs": {
+          "interval": 8210,
+          "reply": 4230,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 45056
+        }
+      },
+      "valid": true,
+      "uncertainty": 0.026947619150862745,
+      "signal": 1.0,
+      "noise": 0
+    }
+  }
+}

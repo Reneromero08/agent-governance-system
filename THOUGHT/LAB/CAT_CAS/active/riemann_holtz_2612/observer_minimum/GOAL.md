@@ -301,3 +301,14 @@ checkpoint saves advances through silence. Immediate words shift cost
 before reveal. A single-site origin saved six peak instructions versus
 a direct fused minimum. Stop local tuning. Count the initial interval,
 terminal catch-up and whether a deadline resets each tick or each reply.
+
+## Trial 023 · two ways through the 64-site gap
+
+[Report](JOINT.md) · [Explore the lanes](joint.html) · [Full costs](JOINT_TABLES.md)
+
+Two packed SSE2 layouts met the 10,000 interval and 5,000 response
+limits. Fixed order peaked at 8,609 and 4,092 guest instructions.
+Interleaving after every layer peaked at 8,210 and 4,230. The direct
+baseline shares the benefit. The compiled paths also fit both budgets
+on the full silent horizon. Zero dirty bits. No reliable total time
+advantage from rotation. Stop local speed tuning.
