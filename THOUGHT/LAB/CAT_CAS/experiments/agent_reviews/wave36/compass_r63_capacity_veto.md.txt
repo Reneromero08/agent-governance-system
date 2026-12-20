@@ -1,0 +1,693 @@
+# Wave 36 deliverable — Reader 63 capacity failure, selector, canonical planner, parity control
+
+All numeric observations below come from the supplied Reader 63 brief/context; I did not read files or execute code in this assignment. Proofs, designs, and expected outcomes are labeled as inferences or conditional claims.
+
+---
+
+## 0. Observations vs. inferences
+
+**Observations supplied in the brief**
+
+- Initial selector: `|F| <= 32 -> sign_5`, otherwise acquired `phase_4` with `(1,1,2)+1/16 pulse`. Fresh result: `73/96`, `58` upgrades.
+- Retraining on `230` thinned hard practice games produced `72/96`, `94` upgrades (`+36` upgrades, `-1` solve) and burned `1,034,424` feature entries.
+- Retrained tree selected `sign_5` for a `59`-world family containing `8` singleton columns.
+- Post-score audit: `77/96` solvable; `19` exceed capacity `64`; `4` are search misses. Tie-order shuffling rescued `2`.
+- The earlier “parity-silent” control used a weight-1 difference; pruning removed all questions touching that site, producing `48/48` access loss rather than parity silence.
+
+**Inferences/proofs**
+
+- `sign_5` has capacity at most `32 = 2^5`; a `59`-world family is information-theoretically impossible with `sign_5`, independent of planner quality, features, or singleton columns.
+- Retraining failed because capacity admissibility was not a hard constraint and thinned practice data made the learned selector extrapolate outside the capacity-valid region.
+- A capacity certificate plus exact output-difference coverage prevents both the `59`-world error and parity-blind false coverage.
+- An exhaustive canonical minimax planner should recover all `77` solvable families and cannot recover the `19` over-capacity families.
+
+---
+
+## 1. Mathematical diagnosis of Reader 63
+
+### 1.1 Capacity theorem and the 59-world failure
+
+For a game with candidate world family \(F\), \(|F|=N\), and channel \(c\), let
+
+\[
+\tau_{c,F}:F\to T_c
+\]
+
+map each world to its complete transcript under channel \(c\). Let
+
+\[
+C(c)=\max |T_c|
+\]
+
+be the channel’s transcript/leaf capacity. For `sign_5`, five binary signs give
+
+\[
+C(\text{sign\_5})=2^5=32.
+\]
+
+For exact identification, \(\tau_{c,F}\) must be injective, so necessarily
+
+\[
+N\leq C(c). \tag{1}
+\]
+
+For the reported family, \(N=59\) and \(C(\text{sign\_5})=32<59\). Let the transcript fibers be \(n_t=|\tau^{-1}(t)|\). Then
+
+\[
+\sum_{t\in T_C} n_t=59,\qquad |T_C|\leq 32.
+\]
+
+Therefore:
+
+- At most `32` worlds can be uniquely identified.
+- At least \(59-32=27\) worlds must share a transcript with another world.
+- If partial accuracy is counted, the maximum correct fraction is at most
+  \[
+  \frac{32}{59}=0.54237\ldots
+  \]
+- Minimum number of colliding unordered pairs is achieved by `27` doubleton cells and `5` singleton cells:
+  \[
+  \sum_t \binom{n_t}{2}\geq 27.
+  \]
+- If `8` singleton cells are already forced, the remaining `51` worlds must occupy at most `24` leaves. Then at least `27` excess worlds remain unresolved, and the minimum colliding-pair count is `30` (distribution `21` doubletons plus `3` tripletons: \(21\cdot2+3\cdot3=51\), pairs \(21+3\cdot3=30\)).
+
+The `8` singleton columns cannot repair this: a singleton feature can isolate at most an already-existing cell; it cannot increase the number of possible `sign_5` transcripts above `32`. Capacity `64` for `phase_4` leaves five spare leaves on a `59`-world family and is the correct feasibility class.
+
+**Key conclusion:** choosing `sign_5` on this family is not a search miss or a feature-selection miss. It is an unrepairable capacity violation.
+
+### 1.2 Why retraining produced the bad selector
+
+The original rule was a hard capacity constraint:
+
+\[
+|F|\leq32\Rightarrow \text{allowed sign\_5},\qquad |F|>32\Rightarrow \text{sign\_5 forbidden}.
+\]
+
+The retrained tree optimized fit on a thinned empirical sample rather than enforcing (1). Formally, if the selector objective is only empirical score plus cost on practice set \(P_{\text{thin}}\),
+
+\[
+\widehat s=\arg\min_s \left[\widehat{\mathrm{Err}}_{P_{\text{thin}}}(s)+\lambda\widehat{\mathrm{Cost}}_{P_{\text{thin}}}(s)\right],
+\]
+
+then no term prevents \(\widehat s(F)=\text{sign\_5}\) for a `59`-world family. If thinning underrepresents the \(33\ldots64\) capacity band, or overrepresents rare hard/easy correlations, a tree can fit spurious features—especially singleton columns—and still appear consistent on retained practice games. This is ordinary out-of-distribution/overfit failure combined with a missing hard admissibility constraint.
+
+The feature count corroborates that the retrained model had no compact capacity inductive bias:
+
+\[
+\frac{1,034,424}{230}\approx 4,497.5
+\]
+
+feature entries per practice game, while the score dropped from `73` to `72` and upgrades rose from `58` to `94`. The aggregate `+36` upgrades are observed; the brief does not provide the per-family attribution of all `36`, so I do not claim all were spent on the single `59`-world family. What is proven is that any selector choosing `sign_5` on that family incurs a forced capacity failure.
+
+The original capacity rule therefore beat the retrained tree because it encoded the right hard invariant, even though it was crude. The design below keeps that invariant and replaces the crude threshold with a learned capacity certificate.
+
+---
+
+## 2. Design 1 — Self-inventing zero-leakage Capacity-Veto + Difference-Coverage selector
+
+### 2.1 Zero-leakage boundary
+
+The selector construction uses only:
+
+1. Practice-game raw transcripts and practice-game definitions.
+2. The action/probe protocol descriptor for each candidate channel.
+3. Observable candidate-family information \(F,N=|F|\), and probe outcome functions on candidate worlds.
+4. Practice labels only for optional cost/model selection.
+
+It must never read:
+
+- the fresh/evaluation answer or hidden world label,
+- post-score statistics such as `77/96`, `19`, or `4`,
+- any evaluation oracle response,
+- feature tables derived from fresh outcomes.
+
+The selector source can be frozen/hash-committed before fresh evaluation. Capacity is learned from probe grammar and practice transcripts, not from final evaluation success.
+
+### 2.2 Self-invented capacity certificates
+
+Represent each channel protocol \(P_c\) as a finite deterministic DAG of stages/probes. Each node \(u\) has a probe \(q(u)\) and outcome alphabet \(A_q\). From practice raw transcripts, learn the observed primitive symbol set \(O_q\) for each probe type.
+
+For a complete alphabet assignment \(A_q\), compute the number of reachable terminal transcript classes by integer DP:
+
+\[
+L(u)=
+\begin{cases}
+1 & u\text{ is a leaf},\\[2mm]
+\left|\,\bigcup_{y\in A_{q(u)}} \{(q(u),y)\circ \sigma:\sigma\in L(\text{child}(u,y))\}\,\right|
+& \text{otherwise}.
+\end{cases}
+\]
+
+If the protocol is a fixed sequence of independent probes, this reduces to
+
+\[
+C(c)=\prod_{r=1}^{k} |A_{q_r}|. \tag{2}
+\]
+
+For Reader 63:
+
+- `sign_5`: five binary stages:
+  \[
+  \widehat C(\text{sign\_5})=2^5=32.
+  \]
+- `phase_4`: the acquired `(1,1,2)+1/16 pulse` protocol, evaluated by the same learned protocol DP/closure over primitive alphabets, yields
+  \[
+  \widehat C(\text{phase\_4})=64.
+  \]
+
+No hardcoded `if N <= 32` is needed. The selector learns the stage alphabets and computes the products/reachable transcript counts. `32` and `64` emerge as the capacity certificates.
+
+#### Why thinning does not destroy this
+
+Thinning removes whole practice games; it does not change the number of legal outcomes of a primitive probe, provided the primitive alphabets are still evidenced in practice transcripts or protocol semantics. Capacity is structural/compositional, not estimated as “largest number of solved worlds seen so far.” Thus even if no retained practice game contains `64` simultaneously distinguishable worlds, the protocol still yields \(\widehat C(\text{phase\_4})=64\).
+
+#### Honest identifiability caveat
+
+If thinning removes every occurrence of some primitive outcome symbol and there is no practice-only calibration or protocol semantics to recover it, exact `64` is not identifiable from those logs. The correct behavior is:
+
+- Let \(C_{\text{lo}}(c)\) be the count with observed alphabets.
+- Let \(C_{\text{hi}}(c)\) be the count with maximal legal alphabets from the protocol descriptor.
+- Use \(C_{\text{hi}}\) for veto: if \(N>C_{\text{hi}}(c)\), channel \(c\) is definitely impossible.
+- Do not claim exact capacity when \(C_{\text{lo}}<C_{\text{hi}}\); either run a small legal **practice-only calibration** exercising the missing primitive symbols, or require an on-family coverage certificate (below) before selecting the channel, or abstain honestly.
+
+This distinction prevents “learning `64`” from becoming an unsupported assertion.
+
+### 2.3 Hard Capacity-Veto
+
+For each candidate channel \(c\):
+
+\[
+\operatorname{VETO}(c,F)
+\iff N(F) > \widehat C(c). \tag{3}
+\]
+
+If \(\widehat C(c)\) is an exact structural capacity (as for `sign_5=32` and `phase_4=64`), the veto is sound by (1).
+
+For the `59`-world family:
+
+\[
+59>32 \Rightarrow \text{sign\_5 is vetoed before search or upgrade expenditure}.
+\]
+
+`phase_4` passes capacity because \(59\leq64\), but capacity alone is not sufficient; it must also pass difference coverage.
+
+### 2.4 Exact Difference-Coverage
+
+A primitive probe \(q\) separates worlds \(x,y\) iff
+
+\[
+\operatorname{Sep}(q;x,y):=\bigl[f_q(x)\neq f_q(y)\bigr]=\text{true}. \tag{4}
+\]
+
+For a probe set \(S\), define the all-probe signature
+
+\[
+\Phi_S(w)=\bigl(f_q(w)\bigr)_{q\in S}.
+\]
+
+Then difference coverage holds iff
+
+\[
+\bigl|\{\Phi_S(w):w\in F\}\bigr|=N. \tag{5}
+\]
+
+Equivalently, every pair \(x\neq y\) has at least one \(q\in S\) satisfying (4). This is important: coverage must use **output difference**, not support overlap.
+
+For parity probes with support \(S_q\) and unit weights,
+
+\[
+f_q(x)=\bigoplus_{i\in S_q} x_i=\langle \mathbf 1_{S_q},x\rangle\bmod 2,
+\]
+
+so, with \(d=x\oplus y\) and \(D=\operatorname{supp}(d)\),
+
+\[
+f_q(x)\oplus f_q(y)=|S_q\cap D|\bmod 2. \tag{6}
+\]
+
+Thus even intersection makes a parity probe blind even though its support overlaps \(D\). A coverage check using only \(S_q\cap D\neq\varnothing\) is unsound for parity; Section 4 gives a concrete counterexample.
+
+For an integer-weight probe with weight vector \(w_q\),
+
+\[
+f_q(x)=w_q^\top x,\qquad
+\operatorname{Sep}(q;x,y)
+\iff w_q^\top (x-y)\neq0. \tag{7}
+\]
+
+If only the parity of the weighted reading is available, separation requires
+
+\[
+w_q^\top(x-y)\not\equiv0\pmod2. \tag{8}
+\]
+
+The selector must apply the formula corresponding to the actual readout. Section 4 shows a difference that is integer-weight-visible but parity-invisible under both unweighted XOR and modulo-2 weighted parity.
+
+#### Canonical witness-refinement algorithm
+
+Instead of materializing all \(\binom N2\) pairs as features, use collision-class refinement:
+
+```text
+diff_cover(c, F):
+    S = empty
+    cells = {F}
+    witnesses = []
+
+    while some cell has size > 1:
+        choose canonical smallest non-singleton cell C
+        choose canonical pair (x,y) in C with smallest
+            canonical digest of (world_signature(x), world_signature(y))
+        candidates = { q in probes(c) \ S : f_q(x) != f_q(y) }
+        if candidates is empty:
+            return REJECT_NO_SEPARATOR
+        choose q from candidates by
+            (min cost(q), max split_count(q), canonical_q_key)
+        S.add(q)
+        witnesses.append((x,y,q))
+        refine every cell by f_q
+
+    return ACCEPT with witnesses
+```
+
+This uses at most one witness per added probe—for Reader 63, at most `5` sign or `4` phase probe witnesses—rather than dense pairwise features. Greedy choice affects cost only; injectivity of the full probe set is equivalent to existence of a separator for every collision. For exact minimum upgrade cost, replace the greedy choice with small branch-and-bound over the candidate set; the feasibility condition (5) is unchanged.
+
+A channel is admissible only if both conditions hold:
+
+\[
+\operatorname{Admissible}(c,F)
+\iff
+N\leq\widehat C(c)
+\land
+\operatorname{DiffCover}(c,F).
+\tag{9}
+\]
+
+On the `59`-world family:
+
+- `sign_5`: fails capacity; rejected without spending upgrades.
+- `phase_4`: capacity `64` passes, then must pass output-difference coverage on the actual family; if it does, select it.
+
+### 2.5 Self-invented selector program
+
+Rather than fitting a dense tree, enumerate a small deterministic selector grammar with `(9)` as a **hard constraint**, and use minimum-description-length/simplicity plus practice cost to choose among consistent programs. A minimal selector has the form:
+
+```text
+select_channel(F):
+    admissible = []
+
+    for c in candidate_channels:
+        if |F| > C_hat[c]:
+            veto(c, CAPACITY)
+            continue
+        cover, witnesses = diff_cover(c, F)
+        if not cover:
+            veto(c, NO_DIFFERENCE_COVERAGE)
+            continue
+        admissible.append(c)
+
+    if admissible is empty:
+        return ABSTAIN(NO_FEASIBLE_CHANNEL)   // no upgrades spent
+
+    return argmin over c in admissible of
+           (expected_integer_cost(c,F),
+            C_hat[c],
+            canonical_channel_key(c))
+```
+
+The self-invented parts are:
+
+- the capacity lookup `C_hat` and protocol grammar,
+- the coverage predicate,
+- the cost coefficients learned on practice games,
+- the canonical tie-break.
+
+`N <= 32` versus `N > 32` is not hardcoded; it follows from `C_hat(sign_5)=32` and `C_hat(phase_4)=64`.
+
+For the reported fresh distribution this gives:
+
+- For `N>64`: both channels fail capacity \(\Rightarrow\) abstain, avoiding wasted upgrades on the `19` unsolvable-by-capacity games.
+- For `33<=N<=64`, including the `59`-world family: `sign_5` vetoed; `phase_4` checked for coverage.
+- For `N<=32`: choose cheaper covering channel, normally `sign_5`, falling back to `phase_4` if `sign_5` does not separate some pair.
+
+**Expected result:** the `59`-world family can no longer receive `sign_5`. Exact fresh score then depends on the planner/coverage model; conditional on the post-score audit of `77` solvable families, the combined selector-plus-canonical-planner target is `77/96`, with `19` abstentions. Upgrade count is not derivable from the brief, but infeasible channels and over-capacity families are rejected before acquisition/search.
+
+### 2.6 Feature-cost bound
+
+The old cost was `1,034,424` entries. Under `1%`:
+
+\[
+1\%\times1,034,424=10,344.24
+\quad\Rightarrow\quad
+\text{at most }10,344\text{ integer feature entries}.
+\]
+
+Use a fixed-width `16`-slot scalar record per game (for example: \(N\), \(\lceil\log_2 N\rceil\), capacity estimates for both channels, capacity deficits, coverage flags, costs, veto reasons, selected action, feasibility class, plus padding) and charge conservatively up to `6` canonical coverage witnesses per game. Then:
+
+- Only the `230` practice games:
+  \[
+  E \leq 230(16+6)+128 = 5,188
+  \]
+  entries, which is
+  \[
+  \frac{5,188}{1,034,424}=0.5015\%.
+  \]
+- Even charging both `230` practice and `96` evaluation inference rows:
+  \[
+  E \leq 326(16+6)+128 = 7,300
+  \]
+  entries, which is
+  \[
+  \frac{7,300}{1,034,424}=0.7057\%.
+  \]
+
+Both are strictly below `1%`, with margin for small header/table variations. For more channels, the same bound scales linearly in channel count and number of games, never quadratically in worlds or raw columns. If the coordinating agent counts witness logs separately from selector features, the selector-only count is lower still (`3,680` practice slots plus model table).
+
+### 2.7 Selector failure modes
+
+1. **Overestimated capacity:** If protocol stages are correlated, the product in (2) can overestimate realizable transcripts. The exact on-family coverage check (5) still catches collisions before selection; capacity alone is only a veto/prior.
+2. **Underestimated capacity from thinning:** Missing primitive symbols can underestimate capacity and falsely veto a usable channel. Return interval \([C_{\text{lo}},C_{\text{hi}}]\), calibrate on practice-only probes, or abstain; never fabricate exactness.
+3. **Coverage approximation:** If coverage is approximated by support overlap instead of (4), parity-blind controls will pass falsely. Use exact signature/separator checks.
+4. **Cost mismatch:** Choosing among multiple covering channels requires actual integer acquisition costs; without those, selecting the cheapest capacity-sufficient channel is the honest minimal policy.
+5. **`N>64`:** No installed channel can guarantee exact identification. Abstention is the correct answer, not a planner failure.
+
+---
+
+## 3. Design 2 — Order-invariant canonical minimax planner
+
+### 3.1 Exact minimax recurrence
+
+Let \(B\subseteq F\) be the current candidate set and \(Q\) the available probe questions. For question \(q\), let its nonempty outcome cells on \(B\) be
+
+\[
+\operatorname{Cells}(q,B)=\{B\cap M_{q,y}: y\in Y_q,\ B\cap M_{q,y}\neq\varnothing\},
+\]
+
+where \(M_{q,y}\subseteq F\) is the outcome mask for answer \(y\).
+
+A question **splits** \(B\) iff every nonempty cell is a proper subset of \(B\), equivalently no nonempty cell equals \(B\).
+
+For unit-depth/cost-one questions, define
+
+\[
+D(B)=
+\begin{cases}
+0,& |B|\leq1,\\
+1+\displaystyle\min_{\substack{q\in Q\\q\text{ splits }B}}
+\max_{C\in\operatorname{Cells}(q,B)} D(C),
+& |B|>1.
+\end{cases}
+\tag{10}
+\]
+
+If a probe has integer cost \(w_q\) (upgrades/pulses), replace with
+
+\[
+V(B)=
+\begin{cases}
+0,& |B|\leq1,\\
+\displaystyle\min_{\substack{q\in Q\\q\text{ splits }B}}
+\left(w_q+\max_{C\in\operatorname{Cells}(q,B)}V(C)\right),
+& |B|>1.
+\end{cases}
+\tag{11}
+\]
+
+If acquisition is paid once per family, acquisition cost enters the root/top-level decision only; query reuse cost must not be double-counted. A probe queried twice cannot split a set it already partitioned, so `B` alone is sufficient state under per-query additive costs; if a probe can only be used once and reuse is forbidden rather than useless, include the used-probe mask in the key.
+
+### 3.2 Canonicalization to eliminate tie-order dependence
+
+Before search, canonicalize the input once:
+
+1. **Collapse equivalent probes:** two probes inducing the same equivalence relation/partition on \(F\) are behaviorally identical. Keep one representative per equivalence class with minimum cost and canonical descriptor.
+2. **Canonicalize worlds and probes:** build the bipartite incidence graph between worlds and probe outcomes, with probe vertices colored by cost/type. Apply partition refinement plus individualization-refinement to obtain a lexicographically minimal canonical labeling. This orders worlds canonically and orders probe equivalence classes independent of input order.
+3. **Relabel masks:** after canonical world ordering, each outcome cell is a canonical 64-bit mask; outcome labels may be sorted by canonical cell mask.
+4. **Tie-break:** among optimal first probes, return the lexicographically smallest canonical probe key or the whole optimal orbit. Symmetric probes are equivalent, so the minimax value and feasibility cannot depend on which representative is drawn.
+
+Why this is order-invariant: recurrence (10)/(11) takes a `min` over probes and a `max` over unordered outcome cells. The only source of order dependence is an implementation heuristic, pruning cutoff, or non-canonical memo key. Exhaustive search over canonical state keys is symmetric by construction.
+
+### 3.3 Integer-kernel iterative-deepening implementation
+
+Use `uint64_t` bitsets because capacity is at most `64`; reject `N>64` before planning.
+
+```c
+#define U64 uint64_t
+
+static inline U64 full_mask(int n) {
+    return (n == 64) ? ~U64(0) : ((U64(1) << n) - U64(1));
+}
+
+/* B is a canonical world mask; d is remaining integer budget.
+   Returns true iff B can be identified within budget d. */
+bool can(U64 B, int d) {
+    int k = popcount64(B);
+    if (k <= 1) return true;
+    if (d < 0) return false;
+
+    /* optional safe pruning only when all costs >= 1 and max arity r > 1:
+       if (pow_leq(r, d / min_cost, k) == false) return false; */
+
+    key_t key = { B, d };
+    if (memo_lookup(key, &ans)) return ans;
+
+    for (int qi = 0; qi < Qn; ++qi) {      /* canonical probe order */
+        if (cost[qi] > d) continue;
+
+        bool splits = false;
+        bool ok = true;
+
+        for (int y = 0; y < OutN[qi]; ++y) {
+            U64 C = B & mask[qi][y];
+            if (C == 0) continue;
+            if (C == B) {                  /* probe does not split B */
+                ok = false;
+                break;
+            }
+            splits = true;
+            if (!can(C, d - cost[qi])) {
+                ok = false;
+                break;
+            }
+        }
+
+        if (splits && ok) {
+            memo_store(key, true);
+            best_probe[B] = qi;
+            return true;
+        }
+    }
+
+    memo_store(key, false);
+    return false;
+}
+```
+
+Driver:
+
+```c
+solve(F, Q, max_budget):
+    if |F| <= 1: return TRIVIAL_SUCCESS
+    if |F| > C_max: return ABSTAIN_OVER_CAPACITY
+    Canonicalize(F, Q)                  /* collapse duplicates, canonical order */
+    B = full_mask(|F|)
+    for d = 0 .. max_budget:             /* first feasible d = minimum worst-case budget */
+        clear_memo()
+        if can(B, d):
+            return EXTRACT_POLICY(B, d)
+    return PROVEN_INFEASIBLE_WITHIN_BUDGET
+```
+
+Important implementation details:
+
+- When `n == 64`, `full_mask(64)` must be `~U64(0)`; never evaluate `1ULL << 64` (undefined behavior).
+- `popcount64` on singleton/empty states handles the base case before any shifts by `n`.
+- A probe that yields `C == B` for any outcome is skipped entirely; never recurse on the same state, which would cycle.
+- Outcome loops and probe loops follow canonical orders, but the truth value only depends on their sets; ties therefore do not change feasibility.
+- Memoization keyed by `(B, d)` is exact. If a bounded-memory cache evicts entries, that may affect runtime but not soundness as long as evicted states are recomputed; never cache an unproven `false` under a different budget.
+- If the search times out, report `UNKNOWN/TIMEOUT`, not `INFEASIBLE`. The exhaustive proof of infeasibility is only complete after the budget loop finishes.
+
+### 3.4 Correctness and rescue argument
+
+Induction on \(|B|\) or remaining budget:
+
+- If a strategy of worst-case cost at most \(d\) exists, its first probe \(q^*\) splits \(B\), and every child cell has a strategy within \(d-w_{q^*}\). The loop considers \(q^*\) (or an equivalent canonical representative) and checks every child; so `can(B,d)` returns true.
+- If `can(B,d)` returns true, the recorded probe plus true child policies form a valid decision tree of worst-case cost at most \(d\).
+
+Thus exhaustive canonical minimax is sound and complete for the modeled probes and budget.
+
+**Rescue count:**
+
+- Post-score solvable families: `77`.
+- Families needing capacity `>64`: `19`; these remain impossible and are abstained early.
+- Initial search solved `73`; difference `77-73=4` are search misses.
+- Tie-order shuffling rescued `2`, proving the original search had order-dependent incompleteness/pruning.
+- The canonical exhaustive planner rescues all `4` misses under the assumed probe model, giving
+
+\[
+73+4=77\text{ of }96.
+\]
+
+This is conditional on the post-score audit’s identification of those `4` as having valid strategies with installed capacity. It cannot and does not claim to rescue the `19` over-capacity families.
+
+### 3.5 Planner failure modes
+
+- Worst-case subset DP is exponential; `N<=64` alone does not guarantee polynomial time. The planner must report timeouts honestly.
+- Canonical individualization-refinement is extra preprocessing cost; it is needed for strict input-order invariance when probes have symmetries.
+- If the old misses came from missing probe actions rather than tie order, canonicalization cannot invent new actions; this would be a model-coverage failure, not a search failure.
+- If probe outcomes are noisy/non-deterministic, the deterministic recurrence no longer applies.
+- If acquisition cost is non-additive or batch-shared, the state must include acquired-channel state; using only `B` would misprice the strategy.
+
+---
+
+## 4. Design 3 — True parity-only adversarial control
+
+### 4.1 Construction
+
+Use three binary sites \(a,b,c\). Define two worlds
+
+\[
+x=(0,0,0),\qquad y=(1,1,0),
+\]
+
+with difference support
+
+\[
+D=\{a,b\},\qquad |D|=2.
+\]
+
+Hamming weight of the difference is at least `2` as required.
+
+Let the available parity-question supports be all subsets intersecting \(D\) evenly:
+
+\[
+\mathcal Q_D=\{S\subseteq\{a,b,c\}: |S\cap D|\equiv0\pmod2\}
+=\{\varnothing,\{c\},\{a,b\},\{a,b,c\}\}.
+\]
+
+Each parity question returns
+
+\[
+p_S(z)=\bigoplus_{i\in S} z_i.
+\]
+
+Also include the integer-weight readout with weights
+
+\[
+w=(1,1,2)
+\]
+
+on order \((a,b,c)\) for support \(\{a,b,c\}\):
+
+\[
+Z_w(z)=1\cdot z_a+1\cdot z_b+2\cdot z_c.
+\]
+
+### 4.2 Exact verification
+
+| Property | Verification |
+|---|---|
+| Difference weight | \(D=\{a,b\}\), Hamming weight `2 ≥ 2` |
+| Every question even-intersects \(D\) | \(|\varnothing\cap D|=0\), \(|\{c\}\cap D|=0\), \(|\{a,b\}\cap D|=2\), \(|\{a,b,c\}\cap D|=2\) |
+| Difference covered by question supports | \(\{a,b\}\subseteq S_{\{a,b\}}\) and \(\{a,b\}\subseteq S_{\{a,b,c\}}\); both differing sites are accessed |
+| Parity blindness, unweighted | \(p_S(x)=p_S(y)\) for every \(S\in\mathcal Q_D\), because changing two sites cancels mod 2 |
+| Parity blindness, weighted mod 2 | \(Z_w(y)-Z_w(x)=1+1=2\equiv0\pmod2\) |
+| Integer-weight visibility | \(Z_w(x)=0\), \(Z_w(y)=2\), so \(Z_w(x)\neq Z_w(y)\); the difference is visible to integer weight profile \((1,1,2)\) |
+
+Explicit parity check for the two nonempty accessing supports:
+
+\[
+p_{\{a,b\}}(x)=0,\qquad p_{\{a,b\}}(y)=1\oplus1=0,
+\]
+
+\[
+p_{\{a,b,c\}}(x)=0,\qquad p_{\{a,b,c\}}(y)=1\oplus1\oplus0=0.
+\]
+
+Thus all parity transcripts are identical. Nevertheless
+
+\[
+Z_w(y)-Z_w(x)=2\neq0,
+\]
+
+so an integer-weight oracle sees the difference, even though its modulo-2 value is zero.
+
+Plugging into the coverage formulas:
+
+- For parity probes, (6) gives
+  \[
+  f_q(x)\oplus f_q(y)=|S_q\cap D|\bmod2=0
+  \quad\text{for every }q.
+  \]
+- The integer probe satisfies (7):
+  \[
+  w^\top(y-x)=2\neq0.
+  \]
+- The weighted parity condition (8) does not hold for the integer probe either, because \(2\equiv0\pmod2\): it is also parity-blind if the oracle returns only weighted parity.
+
+This is therefore a **true parity-only** control under both unweighted XOR parity and modulo-2 weighted parity.
+
+### 4.3 Why the earlier weight-1 control was not a parity test
+
+For the old control with \(D=\{s\}\), any parity question containing \(s\) has
+
+\[
+|S\cap D|=1\equiv1\pmod2,
+\]
+
+so it separates the two worlds immediately. To make parity blind one must exclude every question containing \(s\). If all `48` accessing questions touch that site, one gets `48/48` access loss—exactly the reported starvation. That tests absence of questions, not an even-parity kernel.
+
+The new control retains two questions whose supports contain both differing sites, so access to the difference is not lost; the difference survives entirely inside the parity kernel while being visible to integer weights.
+
+### 4.4 What the selector should do on this control
+
+For the two-world family \(\{x,y\}\):
+
+- Capacity is not the problem: a small question set can have capacity far above `2`, so a capacity-only selector would accept it.
+- Exact output-difference coverage must reject a parity-only question bank:
+  \[
+  \operatorname{Sep}(q;x,y)=\text{false}\quad\forall q\in\mathcal Q_D,
+  \]
+  so the parity channel is genuinely unable to distinguish the pair.
+- An integer-weight channel containing the \((1,1,2)\) readout passes coverage because \(Z_w(x)\neq Z_w(y)\).
+- A naive selector that defines coverage by support overlap
+  \[
+  S_q\cap D\neq\varnothing
+  \]
+  would incorrectly call the parity bank covering. Our selector uses actual outcome difference (4)/(6), so it rejects it correctly.
+
+### 4.5 Optional stronger weight-sensitivity variant
+
+If the intended oracle is **unweighted XOR parity** and one wants a control where even an unweighted integer *count* is blind and only unequal site weights expose the difference, use
+
+\[
+x'=(0,0,1),\qquad y'=(1,0,0),
+\]
+
+so \(D=\{a,c\}\), \(w=(1,1,2)\), same even-intersection question bank. Then:
+
+- Unweighted parity is blind: every allowed support meets \(D\) evenly.
+- Unweighted Hamming counts are equal: both worlds have count `1`.
+- Weighted integer readout differs:
+  \[
+  Z_w(x')=2,\qquad Z_w(y')=1.
+  \]
+
+Caveat: weighted **modulo-2** parity differs too (\(2\bmod2=0\) versus \(1\bmod2=1\)), so this variant is appropriate only when “parity” means unweighted support XOR. Variant 1 above is the safer control that is blind to both parity conventions.
+
+---
+
+## 5. Delivery summary and unresolved items
+
+### Expected outcomes under stated assumptions
+
+1. **Capacity learner** returns structural \(\widehat C(\text{sign\_5})=32\) and \(\widehat C(\text{phase\_4})=64\) from practice protocol alphabets/DP, independent of thinning of practice family sizes, provided primitive outcome support is recoverable.
+2. **Capacity veto** rejects `sign_5` on the `59`-world family before search/upgrade; `phase_4` is checked by exact output-difference coverage.
+3. **Feature cost** is at most `5,188` entries for practice-only (`0.5015%`) or `7,300` entries charging both practice and fresh inference rows (`0.7057%`), both below `1%` of `1,034,424`.
+4. **Canonical minimax planner** is complete under the probe/cost model and rescues all `4` search misses, giving `77/96` conditional on the post-score audit; `19` over-capacity families are abstained, not “solved.”
+5. **True parity control** has difference weight `2`, every allowed question intersects the difference in `0` or `2` sites, all parity transcripts coincide, and the integer weight-\((1,1,2)\) readout differs by `2`; it cannot be dismissed as the old `48/48` access starvation.
+
+### Missing evidence / decisions left to the coordinator
+
+- The exact raw-outcome alphabet completeness in the thinned `230`-game practice logs is not in the brief. If phase primitive outcomes never appear, exact `64` must come from protocol semantics or a practice-only calibration; otherwise only an interval is honest.
+- The brief gives aggregate upgrades (`58 -> 94`) but not per-family upgrade attribution; I did not infer that all `36` were spent on the single `59`-world family.
+- Whether the installed parity oracle is unweighted support XOR or modulo-2 weighted sum matters for selecting primary parity-control variant 1 versus optional variant 2; variant 1 is safe for both parity conventions.
+- Exact planner runtime/memory on the four rescued families is not claimed; only soundness/completeness of the exhaustive canonical recurrence and expected `77/96` count are claimed.

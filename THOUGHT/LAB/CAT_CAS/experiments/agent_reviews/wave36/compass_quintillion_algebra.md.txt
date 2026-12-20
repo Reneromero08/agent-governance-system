@@ -1,0 +1,584 @@
+# Wave 36 Compass for \(B_d\)
+
+## 1. Model and oracle equation
+
+I use the prompt's explicit oracle equation, with labeled probes:
+
+\[
+p(a;w)=\sum_{j=1}^{3} w_j x_{a_j}\pmod 4 ,
+\qquad
+\{w_1,w_2,w_3\}\in\{(1,1,2),(2,1,2)\},
+\]
+
+where \(x_{a_j}\in\{0,1\}\) are atlas bits and the three positions are distinct. For contact \(k\),
+
+\[
+y_k=h\,(p_k-p_0)\pmod 4,\qquad h\in\{1,3\}\equiv\{\pm1\}\pmod4,\qquad y_0=0 .
+\]
+
+Here \(1^{-1}=1\) and \(3^{-1}=3\) in \(\mathbb Z_4\).
+
+The atlas is
+
+\[
+x_{0,i}=\sigma_i\in\mathbb F_2,\qquad i=0,\ldots,d-1,
+\]
+\[
+x_{r,i}=\sigma_i\oplus [\,i=\pi(r-1)\,],
+\qquad r=1,\ldots,d-1,
+\]
+
+with \(\pi\in S_d\). The missing column is \(\pi(d-1)\).
+
+World count including polarity:
+
+\[
+W_d=2\cdot |B_d|=2^{d+1}d!.
+\]
+
+---
+
+## 2. Gauge statement for Reader64's \(u,s,h\)
+
+Let \(r_k=h(p_k-p_0)\).
+
+* An additive phase rotation \(u\pmod4\) cancels identically in \(p_k-p_0\). No extra probe is needed.
+* If \(s\in\{\pm1\}\) is an independent global phase reflection multiplying every returned phase, then the transcript depends only on \(\rho=s h\). The two parameter sets \((h,s)\) and \((-h,-s)\) produce identical observations for every possible probe. No algorithm can separate them without an externally fixed frame convention. I decode \(\rho\); when the frame reflection is fixed as \(s=+1\), set \(h=\rho\).
+* If \(u,s\) instead permute atlas coordinates or contact labels, labeled recovery is not universally possible. Counterexample: for any nontrivial coordinate permutation/reflection \(\rho\), worlds \((\sigma,\pi)\) and \((\rho\sigma,\rho\circ\pi)\) give column-permuted atlases. An anonymous oracle applying the same \(\rho\) to every queried coordinate produces identical transcripts for every probe, while the labeled worlds differ. A labeled anchor/frame must therefore be supplied by Reader64 or fixed by convention.
+
+The construction below assumes Reader64 supplies labeled coordinates and the relative-phase equation above.
+
+A single observed odd difference \(y_k\in\{1,3\}\) does **not** by itself lock \(h\). Counterexample: complement all atlas bits, \(x\mapsto 1-x\), and flip \(h\mapsto -h\). For every \((2,1,2)\) probe, \(p(1-x)=5-p(x)\equiv1-p(x)\pmod4\), so all Type-B relative differences negate, and the \(h\)-flip negates them again. The transcripts are identical. Mixing the two weight types is essential.
+
+---
+
+## 3. Information lower bound
+
+Contact \(0\) always returns \(0\). Thus \(N-1\) contacts can produce at most
+
+\[
+4^{N-1}
+\]
+
+transcripts. Necessary condition:
+
+\[
+N-1\ge \log_4 W_d
+=\frac{d+1}{2}+\frac{\log_2(d!)}2,
+\]
+\[
+N_{\min}=1+\left\lceil \log_4 W_d\right\rceil
+\quad\text{total contacts including the anchor.}
+\]
+
+If the anchor is not counted as a probe, the informative-contact lower bound is \(\lceil\log_4 W_d\rceil\).
+
+For the target dimensions:
+
+| \(d\) | \(\log_4(2\cdot2^d d!)\) | info lower, nonanchor | total lower incl. anchor | zero-table logical contacts | triplicated physical contacts |
+|---:|---:|---:|---:|---:|---:|
+| 16 | 30.6250702349 | 31 | 32 | 139 | 417 |
+| 32 | 75.3315465684 | 76 | 77 | 531 | 1593 |
+
+The construction is deliberately \(O(d^2)\), not information-optimal. The large gap is because most logical probes are binary even comparisons.
+
+---
+
+## 4. Probe primitives
+
+### 4.1 Even comparator: cancels polarity
+
+Choose a fixed low-weight pivot bit, say
+
+\[
+\alpha=x_{1,0}.
+\]
+
+A Type-B probe with weight \(1\) on \(\alpha\) and weight \(2\) on two bits \(t,s\) gives
+
+\[
+p(t,s;\alpha)
+=x_\alpha+2(x_t+x_s)
+\equiv x_\alpha+2(x_t\oplus x_s)\pmod4 .
+\]
+
+Fix the anchor as a Type-B probe on three row-0 bits:
+
+\[
+A=(1\text{ on }\alpha;\;2\text{ on }x_{0,0},x_{0,1}),
+\]
+\[
+p_A=x_\alpha+2(\sigma_0\oplus\sigma_1).
+\]
+
+Define
+
+\[
+C=\sigma_0\oplus\sigma_1.
+\]
+
+For every valid even comparator relative to \(A\),
+
+\[
+p(t,s;\alpha)-p_A
+=2\bigl[(x_t\oplus x_s)\oplus C\bigr]\pmod4 .
+\]
+
+Therefore the returned value is always \(0\) or \(2\), independent of \(h\), and
+
+\[
+m(t,s):=\frac{y_{t,s}}2\pmod2
+=(x_t\oplus x_s)\oplus C.
+\]
+
+This is a pure \(\mathbb F_2\) parity comparator with one global unknown bit \(C\).
+
+All even probes must avoid putting \(\alpha\) in either weight-2 position. The choice \(\alpha=x_{1,0}\) leaves every row-0 bit available and excludes exactly one cell only in row \(1\), namely column \(0\).
+
+### 4.2 Solitary cell comparator
+
+For any cell other than \(\alpha\), an even comparator between \(x_{r,i}\) and \(\sigma_i\) gives
+
+\[
+m\bigl((r,i),(0,i)\bigr)=x_{r,i}\oplus\sigma_i\oplus C
+=y_{r,i}\oplus C,
+\]
+
+where the flip indicator is
+
+\[
+y_{r,i}=x_{r,i}\oplus\sigma_i.
+\]
+
+Once \(C\) is known, this is the single-cell query \(y_{r,i}\).
+
+### 4.3 Pair test in a row
+
+For two cells \(x_{r,i},x_{r,j}\) in the same row,
+
+\[
+m\bigl((r,i),(r,j)\bigr)
+=x_{r,i}\oplus x_{r,j}\oplus C.
+\]
+
+Combining with the known row-0 pair parity
+
+\[
+m_{ij}^{(0)}=\sigma_i\oplus\sigma_j\oplus C
+\]
+
+gives
+
+\[
+m\bigl((r,i),(r,j)\bigr)\oplus m_{ij}^{(0)}
+=y_{r,i}\oplus y_{r,j}.
+\]
+
+Because each row \(r\ge1\) has exactly one \(1\),
+
+\[
+y_{r,i}\oplus y_{r,j}=1
+\iff \text{the flipped column is in }\{i,j\}.
+\]
+
+This is a pair membership query.
+
+---
+
+## 5. Recovering \(\sigma\) and \(C\): exact graph method
+
+Measure \(m_{ij}=\sigma_i\oplus\sigma_j\oplus C\) on the following \(d\) edges for \(d\ge4\):
+
+1. Triangle on vertices \(\{0,2,3\}\):
+   \[
+   (0,2),\ (2,3),\ (0,3).
+   \]
+2. Connect vertex \(1\): edge \((1,2)\).
+3. For every \(j=4,\ldots,d-1\): edge \((0,j)\).
+
+The edge \((0,1)\) is deliberately avoided because it is the anchor pair and would return the tautology \(m_{01}=0\).
+
+Total row-0 graph probes: \(3+1+(d-4)=d\).
+
+The triangle gives
+
+\[
+C=m_{02}\oplus m_{23}\oplus m_{03}.
+\]
+
+Set the gauge \(s_0=0\), then propagate along the connected graph:
+
+\[
+s_v=m_{uv}\oplus s_u\oplus C
+\]
+
+on each tree edge. This yields
+
+\[
+\sigma_i=s_i\oplus c
+\]
+
+for one unresolved global complement \(c\in\{0,1\}\). Equivalently, all pairwise XORs \(\sigma_i\oplus\sigma_j\) are now known. The graph is connected and nonbipartite, so rank is full modulo the global-complement gauge.
+
+---
+
+## 6. Exact sparse matching recovery of \(\pi\)
+
+For each row \(r=1,\ldots,d-1\), locate the unique column with \(y_{r,i}=1\).
+
+Available queries:
+
+* **Pair test** \(\{i,j\}\): returns \(1\) iff the marked column is in \(\{i,j\}\).
+* **Singleton test** \(i\): returns \(y_{r,i}\), using the cell-versus-row-0 comparator. Not available only for the excluded cell \(\alpha=(1,0)\).
+
+### Unrestricted rows \(r\ne1\)
+
+There are \(d\) candidates.
+
+* For \(d=2p\): query \(p-1\) disjoint pairs.  
+  - If all are negative, the mark is in the remaining two; use one singleton query, or compare one remaining member with any known nonflip reference from a negative pair. Total \(p\).
+  - If a pair tests positive, it contains the mark; one extra singleton/pair-reference query resolves it. Total at most \(p\).
+* For \(d=2p+1\): query \(p\) disjoint pairs.  
+  - All negative: the unpaired candidate is the mark; total \(p\).
+  - Any positive: one extra query resolves the pair; total at most \(p+1\).
+
+Worst case:
+
+\[
+T(d)=\left\lceil\frac d2\right\rceil .
+\]
+
+### Restricted row \(r=1\)
+
+Cell \((1,0)=\alpha\) cannot appear in a weight-2 position. Search the \(d-1\) eligible columns \(1,\ldots,d-1\).
+
+* Pair eligible columns.
+* If all tested pairs are negative, the mark is either one remaining eligible column or column \(0\).
+* A singleton comparator on the remaining eligible column distinguishes those two cases.
+* For a positive pair, resolve one member with a singleton comparator.
+
+Again the worst case is
+
+\[
+\left\lceil\frac d2\right\rceil
+\]
+
+probes. The same bound holds for \(d\ge4\) under the pairing strategy.
+
+After all rows \(r=1,\ldots,d-1\) are solved, assign
+
+\[
+\pi(r-1)=\text{found column for row }r.
+\]
+
+The single unused column is \(\pi(d-1)\).
+
+This is an algebraic decision-tree matching recovery; it never enumerates a permutation or a world list.
+
+Total matching probes:
+
+\[
+(d-1)\left\lceil\frac d2\right\rceil .
+\]
+
+---
+
+## 7. Exact polarity and global-complement locking
+
+At this point all atlas bits are known in the base gauge \(c=0\):
+
+\[
+\tilde x_{r,i}
+=s_i\oplus [\,i=\pi(r-1)\,],
+\qquad r\ge1,
+\]
+where the actual bits are \(x_{r,i}=\tilde x_{r,i}\oplus c\).
+
+There is always a bit \(t\ne\alpha\) with
+
+\[
+\tilde x_t\oplus\tilde x_\alpha=1.
+\]
+
+Proof: row \(1\) differs from row \(0\) in one position, and if all row-0 bits equaled \(x_\alpha\), that flipped row-1 bit would be opposite to \(x_\alpha\). If row \(0\) already contains an opposite pair, choose it.
+
+### Probe \(R\): one odd Type-B probe
+
+Use weight \(1\) on \(t\) and weight \(2\) on any two distinct positions \(u,v\notin\{t\}\):
+
+\[
+p_R=x_t+2(x_u\oplus x_v).
+\]
+
+Because \(x_t\oplus x_\alpha=1\),
+
+\[
+\Delta_R(0):=\tilde p_R-\tilde p_A\pmod4
+\]
+
+is odd. Compute it directly from the recovered base bits. The oracle returns \(y_R\in\{1,3\}\). Define
+
+\[
+q:=y_R\cdot \Delta_R(0)\pmod4
+=\frac{y_R}{\Delta_R(0)}\in\{1,3\}.
+\]
+
+Since both \(R\) and the anchor are Type-B probes, global complement negates their difference, so
+
+\[
+q=h\cdot(-1)^c\pmod4 ,
+\]
+
+where \((-1)^c=1\) if \(c=0\), and \(3\) if \(c=1\). This is the exact content of the first odd difference: it locks the product of polarity and global complement, not \(h\) alone.
+
+### Probe \(T\): one Type-A probe separates \(c\)
+
+Choose any three distinct positions \(a,b,e\) and use weights \((1,1,2)\):
+
+\[
+p_T=x_a+x_b+2x_e.
+\]
+
+Compute
+
+\[
+D_T(0)=\tilde p_T-\tilde p_A\pmod4,
+\qquad
+y_{T,0}=qD_T(0)\pmod4.
+\]
+
+Under global complement, Type-A sum is \(4\equiv0\pmod4\), while the Type-B anchor sum is \(5\equiv1\pmod4\). Therefore
+
+\[
+p_T(1)=-p_T(0),\qquad p_A(1)=1-p_A(0),
+\]
+\[
+\Delta_T(1)=-\Delta_T(0)-1.
+\]
+
+The two remaining polarity candidates are \((c,h)=(0,q)\) and \((1,-q)\). Their predicted Type-A outputs are
+
+\[
+y_T(c=0)=y_{T,0},
+\]
+\[
+y_T(c=1)=q\bigl(\Delta_T(0)+1\bigr)
+       =y_{T,0}+q\pmod4 .
+\]
+
+Since \(q\in\{1,3\}\) is nonzero,
+
+\[
+c=
+\begin{cases}
+0,&y_T=y_{T,0},\\
+1,&y_T=y_{T,0}+q.
+\end{cases}
+\]
+
+Then
+
+\[
+h=
+\begin{cases}
+q,&c=0,\\
+-q\pmod4,&c=1.
+\end{cases}
+\]
+
+Thus:
+
+* Type-B odd probe locks the product \(q=h(-1)^c\).
+* Type-A probe breaks the residual complement/polarity symmetry.
+* Both weight patterns are necessary; using only Type-B or only Type-A leaves the global complement-plus-polarity-flip gauge.
+
+---
+
+## 8. Exact logical probe count
+
+For \(d\ge4\):
+
+\[
+N_{\log}(d)
+=
+1_{\text{anchor}}
++d_{\text{row-0 graph}}
++(d-1)\left\lceil\frac d2\right\rceil_{\text{matching}}
++2_{\text{odd probes}} .
+\]
+
+Therefore
+
+\[
+\boxed{
+N_{\log}(d)=d+3+(d-1)\left\lceil\frac d2\right\rceil
+}
+\]
+
+total logical contacts including anchor \(k=0\).
+
+Check:
+
+* \(d=16\):
+  \[
+  N_{\log}=16+3+15\cdot8=139.
+  \]
+* \(d=32\):
+  \[
+  N_{\log}=32+3+31\cdot16=531.
+  \]
+
+Informative nonanchor contacts: \(138\) for \(d=16\), \(530\) for \(d=32\).
+
+---
+
+## 9. Exact 1-fault self-correction, including anchor \(k=0\)
+
+Fault model: at most one physical contact returns an arbitrary corrupted symbol in \(\mathbb Z_4\). The fault may be at contact \(0\).
+
+### Construction
+
+Replace each logical contact \(l\) by three identical physical contacts \(l^{(1)},l^{(2)},l^{(3)}\). Designate one copy of the anchor logical contact as physical contact \(0\).
+
+Total physical contacts:
+
+\[
+
+\boxed{N_{\mathrm{phys}}(d)=3N_{\log}(d)}.
+\]
+
+For \(d=16\): \(417\). For \(d=32\): \(1593\).
+
+### Decoder
+
+Let the three returned relative readings for logical contact \(l\) be
+
+\[
+z_{l,1},z_{l,2},z_{l,3}\in\mathbb Z_4.
+\]
+
+Let \(\operatorname{Maj}_3(a,b,c)\) be the value occurring at least twice. Because at most one physical contact is faulty, every triplicate has a majority.
+
+1. Compute
+   \[
+   \bar m_l=\operatorname{Maj}_3(z_{l,1},z_{l,2},z_{l,3})\pmod4.
+   \]
+2. Compute the anchor majority
+   \[
+   a=\bar m_A.
+   \]
+3. Correct every logical reading by
+   \[
+   \hat y_l=\bar m_l-a\pmod4.
+   \]
+
+### Proof
+
+**Non-anchor fault.**  
+Exactly one physical contact in one triplicate is wrong; the other two agree on the true relative value. Majority recovers every logical reading exactly. The anchor triplicate is either completely healthy or has one bad copy, in which case its two healthy copies are \(0\), so \(a=0\). Hence \(\hat y_l=y_l\).
+
+**Fault at contact \(0\).**  
+Suppose the true anchor underlying value is \(p_A\), and contact \(0\) returns \(p_A+e\). Every contact \(k\ge1\) then returns
+
+\[
+y_k^{\mathrm{obs}}
+=h\bigl(p_k-(p_A+e)\bigr)
+=y_k^{\mathrm{true}}-\!h e
+=y_k^{\mathrm{true}}+\delta,
+\]
+where \(\delta=-he\pmod4\).
+
+For the anchor triplicate:
+
+* contact \(0\) returns \(0\);
+* the other two identical-anchor copies both return \(\delta\).
+
+Thus its majority is \(a=\delta\) (or \(0\) if \(\delta=0\)). Every other triplicate has all three copies equal to \(y_l^{\mathrm{true}}+\delta\), so its majority is that shifted value. Subtracting \(a\) gives
+
+\[
+\hat y_l=y_l^{\mathrm{true}}+\delta-\delta=y_l^{\mathrm{true}}.
+\]
+
+This works for every \(\delta\in\mathbb Z_4\), both signs of \(h\), and does not require knowing \(h\) or the fault magnitude first.
+
+Therefore the decoder corrects any single faulty contact, including the phase-reference anchor \(k=0\).
+
+---
+
+## 10. Integer-kernel outline
+
+Only integer arithmetic, \(\mathbb F_2\) XOR, and mod-4 subtraction are used.
+
+```text
+# Logical probe values modulo 4
+pB(lo, hi1, hi2) = bit(lo) + 2*(bit(hi1) XOR bit(hi2))       mod 4
+pA(a, b, c)      = bit(a) + bit(b) + 2*bit(c)                mod 4
+
+# Fault decoder for each logical triplicate
+majority3(a,b,c):
+    if a == b or a == c: return a
+    return b
+
+anchor_a = majority3(z_A1, z_A2, z_A3)
+for each logical probe l:
+    yhat[l] = (majority3(z_l1,z_l2,z_l3) - anchor_a) mod 4
+
+# Even-bit extraction
+m(t,s) = (yhat[probeB(alpha,t,s)] >> 1) & 1
+
+# Row-0 graph
+read m02, m23, m03, m12, m0j for j=4..d-1
+C = m02 XOR m23 XOR m03
+s[0] = 0
+propagate s[v] = m(u,v) XOR s[u] XOR C along a spanning tree
+# sigma[i] = s[i] XOR c
+
+# Pair and singleton queries for row r
+pair(r,i,j):
+    return ((yhat[probeB(alpha,(r,i),(r,j))] >> 1) & 1)
+           XOR s[i] XOR s[j] XOR C
+
+single(r,i):                      # (r,i) != alpha
+    return ((yhat[probeB(alpha,(r,i),(0,i))] >> 1) & 1) XOR C
+
+# Locate pi(r-1) by pair/singleton one-hot decision tree
+# worst ceil(d/2) logical probes per row r=1..d-1
+# pi(d-1) = unique unused column
+
+# Base bits under c=0
+for r>=1:
+    xtilde[r][i] = s[i] XOR (i == pi[r-1])
+
+# Odd Type-B probe R, odd Type-A probe T
+DeltaR = (pB_R(xtilde) - pB_A(xtilde)) mod 4       # odd
+q      = (yhat[R] * DeltaR) mod 4                  # 1 or 3
+yT0    = (q * ((pA_T(xtilde) - pB_A(xtilde)) mod 4)) mod 4
+c      = 0 if yhat[T] == yT0 else 1
+h      = q if c == 0 else (-q mod 4)
+```
+
+Memory: one \(d\times d\) bit matrix for atlas/row parity and \(O(d)\) arrays for \(\sigma,\pi\); hence \(O(d^2)\) RAM. Time is \(O(d^2)\). No world table and no enumeration of \(d!\) permutations.
+
+---
+
+## 11. Edge cases and honest failure modes
+
+1. **Small dimensions.**
+   * \(d=1\): only one atlas bit; three distinct positions do not exist. Reader64 triple probes are undefined. Fail closed.
+   * \(d=2\): four bits exist, but the row-0 graph construction and row-1 low-pivot exclusion need a separate small-dimensional phase code.
+   * \(d=3\): the row-0 triangle necessarily contains the anchor pair edge \((0,1)\), so the graph method needs one adjustment: probe only row-0 edges \((0,2),(1,2)\), perform matching using the known pair values \(m_{01}=0\), then use one nonflip cell-versus-row-0 comparator to obtain \(C\), and solve for \(\sigma\) relative to gauge. Logical worst-case count becomes \(10\) for \(d=3\). The stated formula is for \(d\ge4\), including \(d=16,32\).
+
+2. **Single odd difference is not polarity locking.**  
+   As shown by \(x\mapsto1-x,\ h\mapsto-h\), pure Type-B probing identifies only \(h(-1)^c\). Pure Type-A probing also has the same complement/polarity gauge. Mixing Type-B anchor with Type-A check is mandatory.
+
+3. **Unknown global phase reflection.**  
+   If Reader64's unknown \(s\) independently negates every phase, only \(s h\) is observable. No probe can separate \(s\) from \(h\). This is an information-theoretic gauge, not a probe-count issue.
+
+4. **Anonymous coordinate frame.**  
+   If \(u,s\) permute atlas coordinates, a column-swap/reflection gives distinct labeled worlds with identical anonymous transcripts. Labeled recovery then requires a Reader64 frame anchor. The construction above assumes labeled coordinates as specified by `cases64.atlas(d)`.
+
+5. **Fault model.**  
+   Correction is guaranteed for at most one arbitrary corrupted mod-4 contact symbol, including the anchor. It does not claim correction for two faults, a persistent corrupted atlas cell, or a fault in the oracle's coordinate frame. Triplication gives a factor-three probe overhead; it is not claimed probe-optimal.
+
+6. **Complexity walls.**  
+   The construction is \(O(d^2)\) probes, \(O(d^2)\) RAM, zero-table. It does not establish an \(O(d\log d)\) triple-probe algorithm and does not close the gap to the information lower bound. All complexity-wall claims remain open unless separately proven on the required immutable oracles.

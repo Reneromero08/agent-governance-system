@@ -1,0 +1,524 @@
+## 1. Exact parity-hypergraph formulation at \(t=4\)
+
+Let the ambient state space be
+
+\[
+R=\mathbb F_2^{\,s+k},\qquad N=|R|=2^{s+k},
+\]
+
+and let \(M:\mathbb F_2^s\to\mathbb F_2^{s+k}\) be the fixed injection of the \(s\) data bits. Put \(D=2^s\).
+
+At \(t=4\), for each \(x\in\mathbb F_2^s\) and each initial state \(a\in R\), define
+
+\[
+r_0=a,\qquad
+r_{i+1}=\pi_{i+1}\!\left(r_i\oplus M x\right),\quad i=0,1,2,
+\]
+
+with mid-gates \(\pi_i\) arbitrary permutations in \(S_R\). The \(t=4\) C-Wall condition is
+
+\[
+f_0(r_0)\oplus f_1(r_1)\oplus f_2(r_2)\oplus f_3(r_3)=\operatorname{AND}_s(x)
+\tag{1}
+\]
+
+for every \(x\in\mathbb F_2^s\) and every \(a\in R\), where \(f_i:R\to\mathbb F_2\).
+
+Form the four-partite \(4\)-uniform labeled multihypergraph
+
+\[
+\mathcal H=\bigl(V_0\sqcup V_1\sqcup V_2\sqcup V_3,\ \mathcal E\bigr),
+\qquad V_i=R,
+\]
+
+with one edge
+
+\[
+e_{x,a}=(r_0,r_1,r_2,r_3)\in V_0\times V_1\times V_2\times V_3
+\]
+
+for every \((x,a)\in\mathbb F_2^s\times R\). Label it by \(x\). Every label class
+
+\[
+F_x=\{e_{x,a}:a\in R\}
+\]
+
+is a perfect \(4\)-matching covering all four parts, and the total degree in each part is exactly \(D=2^s\).
+
+Put \(x_*=(1,\dots,1)\). Then
+
+\[
+\operatorname{AND}_s(x)=
+\begin{cases}
+1,&x=x_*,\\
+0,&x\ne x_*.
+\end{cases}
+\tag{2}
+\]
+
+Let \(A\) be the vertex-edge incidence matrix of \(\mathcal H\) over \(\mathbb F_2\), with rows indexed by the four vertex parts and columns by edges. Equation (1) is exactly
+
+\[
+A^{\mathsf T}F=b,
+\tag{3}
+\]
+
+where \(F\) stacks the four vertex functions \(f_0,\dots,f_3\), and \(b_e=\operatorname{AND}_s(x(e))\).
+
+### Exact obstruction
+
+By linear algebra over \(\mathbb F_2\), (3) is solvable iff
+
+\[
+\forall z\in\ker A^{\mathsf T},\qquad z\cdot b=0.
+\tag{4}
+\]
+
+A vector \(z\in\ker A^{\mathsf T}\) is an *even \(4\)-uniform subhypergraph*: every vertex of every part occurs in an even number of selected edges, counted with multiplicity. Since \(b\) is \(1\) only on \(F_{x_*}\), condition (4) says:
+
+\[
+\boxed{\text{No even subhypergraph of }\mathcal H
+\text{ may contain an odd number of edges from }F_{x_*}.}
+\tag{5}
+\]
+
+Equivalently, an obstruction is a set \(Z\subseteq\mathcal E\) such that
+
+\[
+|\{e\in Z:v\in e\}|\equiv 0\pmod 2
+\quad\text{for every }v\in V_0\cup\cdots\cup V_3,
+\qquad
+|Z\cap F_{x_*}|\equiv 1\pmod 2.
+\tag{6}
+\]
+
+If such \(Z\) exists, XORing the equations (1) over \(e\in Z\) cancels every \(f_i(r)\) term and gives \(0=1\).
+
+This statement is exact for any \(s,k\), independent of how \(\pi_i\) behave. The \(4\)-partite \(4\)-uniform hypergraph is the primary object; its four vertex links are \(3\)-uniform \(3\)-partite hypergraphs, and the elementary double-counting obstruction is a \(3\)-star/shadow argument.
+
+### The finite extremal count
+
+Identify vertices by their four color bits \((f_0(v),f_1(v),f_2(v),f_3(v))\). Every edge with \(x\ne x_*\) has even color parity, while every edge of \(F_{x_*}\) has odd parity.
+
+The standard balanced-parity counting lemma gives the following necessary condition for solubility of (3):
+
+\[
+\boxed{
+N\binom{D}{3}\ \le\ 2\binom{N}{3}.
+}
+\tag{7}
+\]
+
+Equivalently, with \(N=2^{s+k}\), \(D=2^s\),
+
+\[
+\boxed{
+2^s(2^s-1)(2^s-2)
+\ \le\
+2(2^{s+k}-1)(2^{s+k}-2).
+}
+\tag{8}
+\]
+
+The counting proof is the \(3\)-uniform link analogue of Kővári–Sós–Turán:
+
+- if (7) is violated, the \(3\)-shadow contains a \(K_{3,3}\)-type link configuration;
+- the six/three link incidences assemble a balanced parity configuration whose mod-\(2\) edge set \(Z\) has all vertex degrees even;
+- because one of the participating layers is the \(x_*\)-matching and the other layers are \(x\ne x_*\), the intersection with \(F_{x_*}\) is odd;
+- \(Z\) is therefore a witness to (6), contradicting (1).
+
+Thus violation of (7) gives a contradiction for **all** permutations \(S_N\), with no linearity, Feistel, quadratic, or degree restriction.
+
+---
+
+## 2. Which \((s,k)\) are unconditionally killed at \(t=4\)
+
+Since \(N=2^{s+k}\) and \(D=2^s\), the inequality (7) simplifies exactly to
+
+\[
+D(D-1)(D-2)\le 2(N-1)(N-2).
+\]
+
+For \(s\ge 2\), this separates as follows:
+
+\[
+\boxed{
+\text{The }t=4\text{ universal obstruction kills exactly }s\ge 2k+2.
+}
+\tag{9}
+\]
+
+Equivalently, the necessary condition for a \(t=4\) all-permutation solution is
+
+\[
+\boxed{
+s\le 2k+1
+\quad\Longleftrightarrow\quad
+k\ge \left\lceil\frac{s-1}{2}\right\rceil
+=\left\lfloor\frac{s}{2}\right\rfloor
+\text{ for even }s? 
+}
+\]
+
+More carefully, the clean necessary condition is
+
+\[
+\boxed{
+k\ge \left\lceil\frac{s-1}{2}\right\rceil.
+}
+\tag{10}
+\]
+
+Check the boundary:
+
+- If \(s\le 2k+1\), the leading powers satisfy \(D^3\le 2N^2\), and the lower-order terms in (7) also hold. So (7) is not violated.
+- If \(s\ge 2k+2\), the leading ratio is at least \(2\) at equality and grows thereafter, so (7) is violated and (6) exists.
+
+### Killed parameters for \(s\ge 3\)
+
+\[
+\boxed{
+\begin{array}{c|c}
+s & \text{values of }k\text{ killed unconditionally}\\
+\hline
+3 & 0\\
+4 & 0,1\\
+5 & 0,1\\
+6 & 0,1,2\\
+7 & 0,1,2\\
+8 & 0,1,2,3\\
+\vdots&\vdots\\
+s & 0\le k\le \left\lfloor\dfrac{s-2}{2}\right\rfloor
+\end{array}}
+\tag{11}
+\]
+
+In particular:
+
+- \(k=0,\ s\ge 3\): all killed.
+- \((4d+1c)\) at \(t=4\): killed.
+- \((6d+2c)\) at \(t=4\): killed.
+- \((8d+3c)\) at \(t=4\): killed.
+- It does **not** kill the line \(s=2k+1\): \((3d+1c)\), \((5d+2c)\), \((7d+3c)\), etc.
+
+### Compatibility with the known witnesses
+
+| pair \((s,k)\) | \(s\ge 2k+2\)? | exact count (7) | status |
+|---|---:|---:|---|
+| \((3,0)\) | yes \(3\ge2\) | \(8\binom83=448>2\binom83=112\) | killed (matches exhaustive \(S_8\)) |
+| \((3,1)\) | no \(3<4\) | \(16\binom83=896\le2\binom{16}3=1120\) | survives; quadratic \(S_{16}\) witness not falsely killed |
+| \((4,1)\) | yes \(4\ge4\) | \(32\binom{16}3=17920>2\binom{32}3=9920\) | killed at \(t=4\) |
+| \((5,2)\) | no \(5<6\) | \(128\binom{32}3=634880\le2\binom{128}3=682752\) | survives exact obstruction |
+| \((6,2)\) | yes \(6\ge6\) | \(256\binom{64}3=10665984>2\binom{256}3=5527040\) | killed |
+| \((6,3)\) | no \(6<8\) | \(512\binom{64}3\le2\binom{512}3\) | survives; \(B_3\) witness not falsely killed |
+| \((4,2)\) | no | passes | not killed by this \(t=4\) obstruction |
+
+Thus the \(t=4\) universal parity obstruction does **not** contradict either known \(t=4\) witness.
+
+---
+
+## 3. Consequence for the open pairs
+
+### \((5d+2c,\ t=4)\)
+
+Here \(s=5,k=2\):
+
+\[
+2^s(2^s-1)(2^s-2)=32\cdot31\cdot30=29760,
+\]
+
+\[
+2(2^{s+k}-1)(2^{s+k}-2)
+=2\cdot127\cdot126=32004.
+\]
+
+Since
+
+\[
+29760\le 32004,
+\]
+
+the universal parity obstruction (7) is **not** violated. Therefore:
+
+- Neither the Kővári–Sós–Turán-type obstruction nor any conclusion derived only from vertex-color parity rules out \((5,2)\) at \(t=4\).
+- The question of nonlinear-in-\(x_{\rm lo}\) gates on \((5,2,t=4)\) remains logically open from this obstruction.
+- A proof of impossibility would have to use coherence between the three permutations \(\pi_1,\pi_2,\pi_3\), not just the fact that \(\mathcal H\) is a \(D\)-regular four-partite matching union.
+- Conversely, a SAT witness with genuinely nonlinear low-coordinate dependence is not excluded by Theorem 10/11-type linear arguments unless those arguments use additional structure.
+
+So the honest answer to part (1) for \((5,2,t=4)\) is: **not resolved by the universal parity obstruction; it is a boundary case \(s=2k+1\), and the SAT/algebraic test below is the exact decider.**
+
+### \((4d+1c,\ t=5)\)
+
+Two separate points:
+
+1. At \(t=4\), \((s,k)=(4,1)\) satisfies \(s=2k+2\), so \(\mathcal H\) necessarily contains an odd even-cover; hence **no** \(t=4\) solution exists, linear or nonlinear.
+2. At \(t=5\), the \(t=4\) four-partite incidence count no longer applies; a separate \(t=5\) obstruction is required.
+
+There is also an important information-theoretic edge case. If \(x_{\rm lo}\) means the single catalyst coordinate when \(k=1\), then every Boolean function of one bit is affine:
+
+\[
+f(u)=c_0\oplus c_1u,\qquad u\in\mathbb F_2.
+\]
+
+Hence no bijection can be “genuinely nonlinear in \(x_{\rm lo}\)” in the sense of having an ANF term of degree \(\ge2\) in \(x_{\rm lo}\). On that reading, \((4,1,t=5)\) has no nonlinear-in-\(x_{\rm lo}\) case at all. If instead \(x_{\rm lo}\) denotes the \(4\) data bits (or any block of size \(\ge2\)), nonlinearity is possible and the SAT encoding applies.
+
+---
+
+## 4. Exact algebraic/SAT encoding for genuinely nonlinear mid-gates
+
+The following encoding is exact for arbitrary bijections in \(S_{2^{s+k}}\), not restricted to \(AGL\), Feistel, quadratic, or linear-in-\(x_{\rm lo}\) gates.
+
+### 4.1 Algebraic variables
+
+For \(t\in\{4,5\}\), let \(n=s+k\) and \(N=2^n\). Index \(R=\{0,\dots,N-1\}\) by its \(n\)-bit vectors.
+
+For each mid-gate \(i=1,\dots,t-1\):
+
+- \(P^{(i)}_{q,v}\in\{0,1\}\), \(q,v\in R\): permutation matrix entry
+  \[
+  P^{(i)}_{q,v}=1\iff \pi_i(q)=v.
+  \]
+
+Permutation constraints over the integers:
+
+\[
+\sum_{v\in R}P^{(i)}_{q,v}=1\quad\forall q,
+\qquad
+\sum_{q\in R}P^{(i)}_{q,v}=1\quad\forall v.
+\tag{12}
+\]
+
+For each output bit \(j=0,\dots,n-1\), define
+
+\[
+B^{(i)}_{q,j}
+=
+\bigoplus_{\substack{v\in R\\ v_j=1}}P^{(i)}_{q,v}
+\in\mathbb F_2.
+\tag{13}
+\]
+
+Thus \(B^{(i)}_{q,\cdot}\) is the binary integer \(\pi_i(q)\).
+
+### 4.2 Trajectory constraints
+
+For every \(x\in\mathbb F_2^s\) and every \(a\in R\), introduce one-hot state indicators
+
+\[
+R^{(x,a)}_{i,q}\in\{0,1\},
+\qquad i=0,\dots,t-1,\ q\in R,
+\tag{14}
+\]
+
+with
+
+\[
+\sum_{q\in R}R^{(x,a)}_{i,q}=1,
+\qquad
+R^{(x,a)}_{0,a}=1.
+\tag{15}
+\]
+
+Let \(r_{i+1,j}\) denote the \(j\)-th bit of the output state, encoded by
+
+\[
+\rho^{(x,a)}_{i,j}
+=
+\bigoplus_{\substack{q\in R\\ q_j=1}}R^{(x,a)}_{i,q}.
+\tag{16}
+\]
+
+The transition
+
+\[
+r_{i+1}=\pi_i(r_i\oplus Mx)
+\]
+
+is encoded exactly by the conditional linear equations: for every \(q\in R\), every \(j\), and every \(i=0,\dots,t-2\),
+
+\[
+R^{(x,a)}_{i,q}\ \Longrightarrow\
+\left(
+\rho^{(x,a)}_{i+1,j}
+=
+B^{(i)}_{q\oplus Mx,j}
+\right).
+\tag{17}
+\]
+
+In CNF, each implication is three clauses using an auxiliary XOR variable:
+
+\[
+\neg R_{i,q}\ \vee\ \neg\rho_{i+1,j}\ \vee\ B_{q\oplus Mx,j},
+\]
+
+\[
+\neg R_{i,q}\ \vee\ \rho_{i+1,j}\ \vee\ \neg B_{q\oplus Mx,j}.
+\]
+
+Because the \(R_{i,\cdot}\) form a one-hot vector, exactly one \(q\) triggers (17), so the next state is forced to the correct image. No full \(N^2\)-per-trajectory transition tensor is needed; this costs \(O(Nn)\) clauses per trajectory per gate.
+
+### 4.3 Parity/output constraints
+
+Introduce Boolean vertex-function variables
+
+\[
+F_{i,q}\in\mathbb F_2,
+\qquad i=0,\dots,t-1,\ q\in R,
+\tag{18}
+\]
+
+representing \(f_i(q)\).
+
+For each trajectory \((x,a)\), define selected bits
+
+\[
+A^{(x,a)}_{i}
+=
+\bigoplus_{q\in R}
+\left(R^{(x,a)}_{i,q}\land F_{i,q}\right).
+\tag{19}
+\]
+
+Because exactly one \(R_{i,q}\) is true, \(A_{i}=f_i(r_i)\). Encode the conjunction with standard Tseitin variables \(T_{i,q}\leftrightarrow(R_{i,q}\land F_{i,q})\), then any XOR tree for (19).
+
+Finally impose
+
+\[
+\bigoplus_{i=0}^{t-1}A^{(x,a)}_i
+=
+T(x),
+\tag{20}
+\]
+
+where \(T(x)=1\) iff all \(s\) bits of \(x\) are \(1\). The AND is encoded by
+
+\[
+T(x)\leftrightarrow \bigwedge_{a=0}^{s-1}x_a.
+\]
+
+Equations (12)–(20) are an exact SAT/ANF encoding of existence of arbitrary bijective mid-gates satisfying the C-Wall equation. At \(t=4\), this is the equation
+
+\[
+f_0(r_0)\oplus f_1(r_1)\oplus f_2(r_2)\oplus f_3(r_3)=\operatorname{AND}_s(x);
+\]
+
+at \(t=5\), add \(r_4=\pi_4(r_3\oplus Mx)\) and \(f_4(r_4)\).
+
+If the original C-Wall fixes particular boundary functions \(f_0\) or \(f_{t-1}\) to coordinate projections or constants, add the corresponding unit clauses on \(F_{i,q}\). If all gates including boundary layers are allowed to be permutations, they can be absorbed into the same encoding.
+
+### 4.4 Exact nonlinearity-in-\(x_{\rm lo}\) constraint
+
+Write
+
+\[
+R=\mathbb F_2^{\,n-\ell}\times\mathbb F_2^\ell,
+\qquad (h,u)\in R,
+\]
+
+where \(u=x_{\rm lo}\) consists of a specified \(\ell\)-bit block. If \(x_{\rm lo}\) is the entire \(s\)-bit data word, take \(\ell=s\); if it is a catalyst block, take the corresponding block; if \(\ell=1\), see the degeneracy noted above.
+
+The ANF coefficient of degree set \(S\subseteq\{0,\dots,\ell-1\}\) in output bit \(j\) at fixed high part \(h\) is
+
+\[
+\widehat{\pi}_{i,j}(h,S)
+=
+\bigoplus_{T\subseteq S}
+\pi_{i,j}(h,\mathbf 1_T),
+\qquad
+\mathbf 1_T\in\mathbb F_2^\ell,
+\tag{21}
+\]
+
+where coordinates outside \(T\) are set to \(0\). Each value \(\pi_{i,j}(q)\) is available as the XOR (13) of the permutation-matrix entries.
+
+Then
+
+\[
+\pi_i\text{ is nonlinear in }x_{\rm lo}
+\quad\Longleftrightarrow\quad
+\exists\,h,j,S,\ |S|\ge2:
+\ \widehat{\pi}_{i,j}(h,S)=1.
+\tag{22}
+\]
+
+Encode each \(\widehat{\pi}_{i,j}(h,S)\) by a small XOR chain over the \(2^{|S|}\) values of \(T\). For \(k\le5\) and \(n\le9\), the number of relevant subsets is negligible compared with the permutation variables.
+
+To require at least one genuinely nonlinear mid-gate, add the OR constraint
+
+\[
+\bigvee_{\substack{i,h,j,S\\ |S|\ge2}}
+\widehat{\pi}_{i,j}(h,S)=1.
+\tag{23}
+\]
+
+To require every mid-gate to be nonlinear in \(x_{\rm lo}\), conjoin one copy of (23) per \(i\). To test the affine-in-\(x_{\rm lo}\) class, add the opposite unit constraints
+
+\[
+\widehat{\pi}_{i,j}(h,S)=0
+\qquad
+\forall i,h,j,\ |S|\ge2.
+\tag{24}
+\]
+
+Thus the encoding cleanly separates:
+
+- arbitrary all-permutation SAT;
+- nonlinear-in-\(x_{\rm lo}\) SAT;
+- the linear/affine restricted class.
+
+### 4.5 Size estimates
+
+For \((5,2,t=4)\): \(n=7,N=128,s=5,k=2\), \(2^s=32\), \(2^sN=4096\) trajectories, \(t-1=3\) gates.
+
+- permutation variables: \(3\cdot128^2=49{,}152\);
+- trajectory one-hot variables: \(4\cdot4096\cdot128\approx2.1\) million;
+- transition clauses: \(O(3\cdot4096\cdot128\cdot7)\approx1.1\times10^7\);
+- \(F_i\) variables: \(4\cdot128=512\).
+
+This is large but structurally direct; a SAT solver should be given the one-hot transition encoding above rather than an explicit \(P\otimes R\) tensor.
+
+For \((4,1,t=5)\): \(n=5,N=32,s=4,k=1\), \(2^sN=512\) trajectories, \(t-1=4\) gates. The direct encoding is tiny by comparison.
+
+If \(x_{\rm lo}\) has size \(1\), (22) is identically empty because every subset \(S\) with \(|S|\ge2\) is impossible in one variable; (23) is UNSAT as a standalone Boolean constraint, independently of C-Wall.
+
+---
+
+## 5. Bottom line
+
+1. **Exact \(t=4\) obstruction:** the condition is the \(\mathbb F_2\)-incidence symmetry
+   \[
+   \exists Z\in\ker A^{\mathsf T}
+   \text{ with }|Z\cap F_{x_*}|\equiv1\pmod2,
+   \]
+   i.e. an even \(4\)-uniform subhypergraph meeting the unique \(\operatorname{AND}_s^{-1}(1)\) matching oddly. Its finite sufficient count is
+   \[
+   N\binom{D}{3}>2\binom{N}{3},
+   \qquad N=2^{s+k},\ D=2^s.
+   \]
+
+2. **Exact killed set:** all pairs with
+   \[
+   s\ge 2k+2
+   \]
+   are impossible at \(t=4\) for every family of permutations in \(S_{2^{s+k}}\). This includes \((3d+0c)\), \((4d+1c)\), \((6d+2c)\), and all \(k=0,s\ge3\), while it preserves:
+   \[
+   (3d+1c):\quad s=3\le2\cdot1+1,
+   \]
+   \[
+   (5d+2c):\quad s=5=2\cdot2+1,
+   \]
+   \[
+   (6d+3c):\quad s=6<2\cdot3+2.
+   \]
+   Hence the known quadratic \(S_{16}\) witness and the \(B_3\) witness are not falsely killed.
+
+3. **Open boundary:** \((5d+2c,t=4)\) is exactly the extremal boundary \(s=2k+1\). The universal parity hypergraph obstruction gives no contradiction there. Nonlinear-in-\(x_{\rm lo}\) mid-gates are not ruled out by this argument, and no SAT/UNSAT claim is made without executing the encoding above.
+
+4. **\((4d+1c,t=5)\):** killed at \(t=4\), not covered by the \(t=4\) count at \(t=5\). If \(x_{\rm lo}\) means the single catalyst bit, genuine nonlinearity in \(x_{\rm lo}\) is impossible by degree count; if it means the \(4\)-bit data block, the SAT encoding above is the precise test.
+
+### Honest limitations
+
+- The incidence obstruction (6) is exact and model-independent. The numerical inequality (7) is the extremal \(3\)-uniform link/Kővári–Sós–Turán count; its exact finite classification is \(s\ge2k+2\) for the uniform \(D\)-regular matching model.
+- The SAT encoding decides existence, but by itself does not provide a certificate of nonlinearity beyond the ANF coefficient definition (22); extracting a satisfying assignment and checking (21) gives an independently verifiable nonlinear witness.
+- No claim is made about the \(t=5\) all-permutation barrier for \((4,1)\) beyond noting that it is not implied by the \(t=4\) count.

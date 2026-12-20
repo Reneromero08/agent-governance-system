@@ -1,0 +1,246 @@
+## 1. Exact finite-difference criterion for a derivative kill
+
+Write \(A_0=0\) and \(V=\mathbb F_2^m,\;W=\mathbb F_2^s\). Starting from
+
+\[
+f_0(r)+\sum_{j=1}^m f_j(r+A_jx)=\operatorname{AND}_m(x),
+\]
+
+evaluating at \(x=0\) gives \(f_0(r)=\sum_{j=1}^m f_j(r)\), so the equation is equivalent to
+
+\[
+\sum_{j=1}^m \bigl(f_j(r+A_jx)+f_j(r)\bigr)=\operatorname{AND}_m(x). \tag{1}
+\]
+
+Apply the \(m\)-th finite difference over an \(x\)-basis \(b_1,\dots,b_m\) and arbitrary \(r\)-shifts \(a_1,\dots,a_m\in W\). The RHS is the constant \(1\), because the top Möbius coefficient of \(\operatorname{AND}_m\) is \(1\). For the \(j\)-th term (including \(j=0\) with \(A_0=0\)), the mixed difference is zero whenever the \(m\) vectors
+
+\[
+a_k+A_jb_k\qquad(k=1,\dots,m)
+\]
+
+are linearly dependent. Hence a contradiction arises iff there exist a basis \((b_k)\) of \(V\) and \(a_k\in W\) such that
+
+\[
+\operatorname{rank}(M+A_j)<m\qquad\text{for every }j=0,1,\dots,m, \tag{2}
+\]
+
+where \(M:V\to W\) is the linear map \(Mb_k=a_k\). Since the change of basis \(B\) only replaces \(M\) by \(MB^{-1}\), condition (2) is independent of the chosen \(x\)-basis.
+
+Thus:
+
+\[
+\boxed{\text{No derivative kill exists }\iff
+\nexists\,M\in\operatorname{Mat}_{s\times m}(\mathbb F_2)\text{ with }
+\operatorname{rank}(M+A_j)<m\ \forall j=0,\dots,m.} \tag{3}
+\]
+
+Any lower-dimensional cube derivative can be extended to an \(m\)-cube by adding basis directions, so checking order \(m\) suffices.
+
+---
+
+## 2. Exact tuple/relation obstruction
+
+Condition (2) is equivalent to the existence of nonzero \(v_0,v_1,\dots,v_m\in V\) satisfying
+
+\[
+Mv_0=0,\qquad Mv_j=A_jv_j\quad(j=1,\dots,m). \tag{4}
+\]
+
+Equivalently, the assignment \(v_j\mapsto A_jv_j\) (and \(v_0\mapsto0\)) must be extendable to a linear map \(M\) on \(V\); this happens iff every linear relation among the \(v_j\)'s is also a relation among the images \(A_jv_j\).
+
+Taking a minimal-support relation among \(v_0,\dots,v_m\) gives two kinds of obstruction:
+
+### Type B obstruction (relation involving \(v_0\))
+
+There exist a nonempty \(I\subseteq\{1,\dots,m\}\), \(\lvert I\rvert\le m\), and vectors \(v_j\in V\) indexed by \(I\) that are linearly independent and satisfy
+
+\[
+\sum_{j\in I} A_jv_j=0. \tag{B}
+\]
+
+Then set \(v_0=\sum_{j\in I}v_j\neq0\); the sole relation is \(v_0+\sum_{j\in I}v_j=0\), and compatibility holds.
+
+### Type A obstruction (minimal circuit among the \(v_j\)'s, \(j\ge1\))
+
+There exist \(I\subseteq\{1,\dots,m\}\), \(\lvert I\rvert\ge2\), and nonzero \(v_j\) forming a minimal binary circuit,
+
+\[
+\sum_{j\in I}v_j=0,\qquad
+\{v_j:j\in I\}\text{ is minimally dependent},
+\]
+
+such that
+
+\[
+\sum_{j\in I}A_jv_j=0. \tag{A}
+\]
+
+For \(m=4\), this gives concrete conditions:
+
+- **B1:** \(A_i\) injective (\(\operatorname{rank}A_i=4\)).
+- **B2:** for \(i\ne j\) and nonzero distinct \(v_i,v_j\), \(A_iv_i+A_jv_j\ne0\).
+- **B3:** for distinct \(i,j,k\) and \(v_i,v_j,v_k\) linearly independent,
+  \[
+  A_iv_i+A_jv_j+A_kv_k\ne0.
+  \]
+- **B4:** for \(v_1,\dots,v_4\) a basis of \(V\),
+  \[
+  \sum_{i=1}^4 A_iv_i\ne0.
+  \]
+- **A2:** for \(i\ne j,\;v\ne0\), \((A_i+A_j)v\ne0\), equivalently \(\operatorname{rank}(A_i+A_j)=4\).
+- **A3:** for distinct \(i,j,k\) and a \(2\)-dimensional line \(\{v_i,v_j,v_i+v_j\}\),
+  \[
+  A_iv_i+A_jv_j+A_k(v_i+v_j)\ne0.
+  \]
+  Equivalently,
+  \[
+  \operatorname{im}(A_i+A_k)\cap\operatorname{im}(A_j+A_k)=\{0\}
+  \]
+  for every distinct triple. In particular, the three difference subspaces incident to any vertex are pairwise disjoint.
+- **A4:** for \(v_1,v_2,v_3\) independent and \(v_4=v_1+v_2+v_3\),
+  \[
+  A_1v_1+A_2v_2+A_3v_3+A_4v_4\ne0.
+  \]
+
+**Important correction to the prompt’s wording:** requiring only linearly independent \(v_j\) with \(\sum A_jv_j=0\) catches Type B but misses Type A circuit relations. Those circuit relations still construct an \(M\): define \(M\) on the span of the circuit by \(Mv_j=A_jv_j\), and extend \(M\) arbitrarily to the remaining quotient; the minimal relation gives well-definedness, and \(M\) can be chosen singular by making one complementary basis vector lie in \(\ker M\).
+
+---
+
+## 3. Immediate lower bound for \(m=4\)
+
+For any distinct \(i,j,k\), define
+
+\[
+T_{ijk}:V\oplus V\to W,\qquad
+T_{ijk}(v_i,v_j)=(A_i+A_k)v_i+(A_j+A_k)v_j.
+\]
+
+If \(T_{ijk}(v_i,v_j)=0\) for a nonzero pair, then:
+
+- \(v_i=0\) or \(v_j=0\) contradicts pair rank;
+- \(v_i=v_j\ne0\) contradicts \(\operatorname{rank}(A_i+A_j)=4\);
+- \(v_i,v_j\) nonzero and distinct gives the Type A3 obstruction with \(v_k=v_i+v_j\).
+
+Therefore avoiding A3 forces every \(T_{ijk}\) to be injective, so
+
+\[
+\dim\operatorname{im}T_{ijk}=8\le s.
+\]
+
+Hence the derivative obstructions alone already prove
+
+\[
+\boxed{s\ge 2m=8\quad(m=4).} \tag{5}
+\]
+
+This is the strongest general lower bound one gets immediately from the derivative mechanism.
+
+---
+
+## 4. Why the obvious \(s=2m=8\) field construction fails
+
+Let \(K=\mathbb F_{16}\), identify \(V\cong K\) as \(\mathbb F_2\)-spaces, take four distinct \(a_1,\dots,a_4\in K\), and set
+
+\[
+A_i(v)=\bigl(v,a_iv\bigr)\in K^2,\qquad W=K^2\cong\mathbb F_2^8.
+\]
+
+This is injective, and \(\operatorname{rank}(A_i+A_j)=4\) for \(a_i\ne a_j\). It also avoids every **Type B** obstruction: if \(\sum_{i\in I}A_iv_i=0\), the first \(K\)-coordinate gives \(\sum v_i=0\), so the \(v_i\)'s cannot be linearly independent.
+
+However it fails the Type A circuit tests.
+
+### Explicit A3 failure
+
+For distinct \(i,j,k\), choose nonzero \(t\in K\) and set
+
+\[
+c_i=a_j+a_k,\qquad c_j=a_i+a_k,\qquad c_k=a_i+a_j,\qquad
+v_\ell=c_\ell t.
+\]
+
+Then
+
+\[
+v_i+v_j+v_k=0,\qquad
+A_iv_i+A_jv_j+A_kv_k=0,
+\]
+
+because the second coordinate is \(c_ia_i+c_ja_j+c_ka_k=0\) and the first coordinate is \(c_i+c_j+c_k=0\). For distinct \(a_\ell\), the three \(c_\ell\)'s are distinct nonzero elements, so \(v_i,v_j,v_k\) form a minimal binary circuit. This is exactly Type A3.
+
+### Explicit A4 failure
+
+For example with \(K=\mathbb F_{16}\) and slopes \(a_1=0,\ a_2=1,\ a_3=\omega,\ a_4=\omega+1\), in the basis \(\{1,\omega,\omega^2,\omega^3\}\),
+
+\[
+v_1=1,\quad v_2=\omega,\quad
+v_3=\omega^2+\omega+1,\quad v_4=\omega^2.
+\]
+
+Then \(v_1+v_2+v_3+v_4=0\), \(v_1,v_2,v_3\) are linearly independent, and direct substitution gives \(\sum_i a_iv_i=0\), hence \(\sum_iA_iv_i=0\). This is Type A4.
+
+So this \(s=8\) spread construction is **not** obstruction-free despite avoiding all independent-tuple Type B relations.
+
+The same issue rules out the naive “common first block” construction for general \(m\); that construction only protects against Type B, not Type A.
+
+---
+
+## 5. An obstruction-free \(s=12\) construction
+
+Let \(K=\mathbb F_{16}\), \(W=K^3\cong\mathbb F_2^{12}\), and set
+
+\[
+w_1=(1,0,0),\quad w_2=(0,1,0),\quad w_3=(0,0,1),\quad w_4=(1,1,1),
+\]
+
+\[
+A_i:V\cong K\longrightarrow W,\qquad A_i(v)=v\,w_i .
+\]
+
+### Type B checks
+
+- **B1:** every \(w_i\ne0\), so \(A_i\) is injective.
+- **B2:** any two \(w_i,w_j\) are \(K\)-linearly independent, so \(v_iw_i+v_jw_j=0\) forces \(v_i=v_j=0\).
+- **B3:** any three \(w_i,w_j,w_k\) are \(K\)-linearly independent, so \(v_iw_i+v_jw_j+v_kw_k=0\) forces all \(v\)'s zero.
+- **B4:** the only \(K\)-linear relation among the four \(w_i\)'s is
+  \[
+  w_1+w_2+w_3+w_4=0,
+  \]
+  so every solution of \(\sum v_iw_i=0\) is \((t,t,t,t)\), \(t\in K\), whose four coordinates are all equal and therefore \(\mathbb F_2\)-linearly dependent; no basis tuple occurs.
+
+### Type A checks
+
+- **A2:** \(w_i+w_j\ne0\), and multiplication by a nonzero \(K\)-element is injective.
+- **A3:** if \(v_i+v_j+v_k=0\) and \(\sum v_\ell w_\ell=0\), then since \(w_i,w_j,w_k\) are a \(K\)-basis of \(K^3\), the second equation forces \(v_i=v_j=v_k=0\). No nonzero circuit.
+- **A4:** any solution of \(\sum_{i=1}^4v_iw_i=0\) is again \((t,t,t,t)\). Although \(t+t+t+t=0\), the coordinates are not a minimal circuit because \(v_1=v_2\) etc.; a valid A4 requires \(v_1,v_2,v_3\) linearly independent. None exists.
+
+Therefore this \(s=12\) family is **completely free of all derivative/circuit obstructions listed above**.
+
+---
+
+## 6. What is and is not settled
+
+- The exact derivative-kill criterion is settled:
+  \[
+  \exists M\text{ with }\operatorname{rank}(M+A_j)<m\ \forall j
+  \iff
+  \text{a Type A or Type B circuit relation exists.}
+  \]
+- The naive \(s=2m=8\) construction fails already by explicit A3 and A4 circuits.
+- \(s=12\) admits an obstruction-free construction, consistent with \(B_4\)'s \(s=12\).
+- I did **not** obtain a proof that \(s=9,10,11\) are impossible. In particular, an arbitrary \(s=11\) matrix family could still exist; quotienting the \(s=12\) construction by one \(\mathbb F_2\)-direction creates new triple-coordinate/preimage problems, but that is only evidence, not a lower-bound proof.
+- Also, avoiding derivative kills for a matrix family is necessary but not sufficient for the existence of actual Boolean functions \(f_j\) satisfying the catalytic decomposition. The exact circuit lower bound \(s^*(4)\) therefore remains open unless a separate non-derivative argument or an actual \(s\le11\) function decomposition is supplied.
+
+### Honest status
+
+\[
+\boxed{
+\begin{array}{l}
+\text{Derivative-kill lower bound: }s\ge8.\\
+\text{Explicit obstruction-free matrices: exist at }s=12.\\
+\text{Explicit }s=8\text{ spread fails Type A3/A4.}\\
+s=9,10,11\text{ obstruction-free feasibility: unresolved here.}\\
+\text{True circuit }s^*(4)\text{: not settled here.}
+\end{array}}
+\]
+
+Also note the arithmetic inconsistency in the prompt: \(m(m-1)!\) at \(m=4\) is \(4\cdot3!=24\), whereas \(m(m-1)=4\cdot3=12\).

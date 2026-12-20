@@ -1,0 +1,397 @@
+## Status and model caveat
+
+Text-only worker response; no files, tools, or execution were used. Statements about benchmark outcomes are design inferences, not observed results.
+
+**Important observation.** In the standard RAM/oracle model with random-access adjacency queries, directed STCONN is already solvable in \(O(\log^2 n)\) space by Savitch: no expander compression is needed for space alone. At \(n=1024\), that is roughly a few hundred bits, below the requested \(O(\sqrt n\log^2 n)\) budget. Gen-5 is therefore justified as a **local-access / catalytic-dirty-RAM / practical-traversal** construction, not as a fundamental space lower bound. If the Lab model forbids global adjacency queries, that restriction must be stated explicitly; otherwise plain Savitch is a correctness baseline.
+
+---
+
+## 1. Exact canonical super-vertex fingerprint
+
+Let \(G=(V,E)\), \(V=\{0,\ldots,n-1\}\), directed adjacency \(A[u,v]\in\{0,1\}\), and out-neighbors \(N^+(u)\).
+
+### 1.1 Bounded reachability
+
+For \(L=2^d\), define \(R_L(a,b)\) by Savitch:
+
+\[
+P(a,b,0)=(a=b)\lor A[a,b],
+\]
+
+\[
+P(a,b,k)=\bigvee_{m=0}^{n-1}\left(P(a,m,k-1)\land P(m,b,k-1)\right),
+\]
+
+\[
+R_L(a,b)=P(a,b,\lceil\log_2 n\rceil).
+\]
+
+At \(n=1024\), \(d=10\), \(L=1024\ge n-1\), so \(R_L(a,b)\) is exact reachability: every reachable pair has a simple path of at most \(n-1\) edges.
+
+### 1.2 Mutual ball and canonical label
+
+Define
+
+\[
+I_L(u)=\{\,x\in V : R_L(u,x)=R_L(x,u)=1\,\},
+\]
+
+\[
+\boxed{\kappa(u)=\min I_L(u).}
+\]
+
+Since \(u\in I_L(u)\), this is well-defined. With \(L\ge n-1\), \(I_L(u)=\mathrm{SCC}(u)\), so \(\kappa(u)\) is the **minimum vertex ID in the SCC of \(u\)**.
+
+Key properties:
+
+1. \(u\) and \(\kappa(u)\) are mutually reachable, so \(\kappa(u)\in\mathrm{SCC}(u)\).
+2. \(\kappa(\kappa(u))=\kappa(u)\): canonical labels are fixed points.
+3. \(\kappa(u)=\kappa(v)\) iff \(u\) and \(v\) are in the same SCC.
+4. Distinct SCCs cannot share a canonical label, because the label is an actual minimum vertex ID.
+
+### 1.3 Why \(\kappa\) is consistent near bridges
+
+Let \(S\) be an expander island that is strongly connected, with any bridge endpoint \(u\in S\). For any \(x\notin S\):
+
+- if the bridge leaves \(S\), then \(x\) cannot reach back to \(u\), so \(x\notin I_L(u)\);
+- if the bridge enters \(S\), then \(u\) cannot reach back to \(x\), so \(x\notin I_L(u)\).
+
+Thus \(I_L(u)=S\) for every \(u\in S\), **including vertices adjacent to incoming or outgoing bridges**. Therefore
+
+\[
+\kappa(u)=\min S
+\]
+
+is identical at the island minimum, at a bridge endpoint, and at every interior vertex.
+
+This is the exact reason to use **mutual** reachability, not a forward ball.
+
+### 1.4 Counterexample: forward-ball canon fails near a bridge
+
+Let island \(A\) have vertices \(\{5,6,7\}\), with vertex \(6\) carrying a hidden directed bridge \(6\to1\) into island \(B\), and suppose \(1\in B\). With a forward-only radius ball:
+
+- \(\operatorname{canon}_{\text{fwd}}(5)=5\) if it does not see \(B\);
+- \(\operatorname{canon}_{\text{fwd}}(6)=1\) because it sees vertex \(1\).
+
+Then the internal edge \(5\to6\) is misclassified as an inter-island bridge \(5\to1\). This splits island \(A\) and can cause false labels or missed bridges.
+
+With mutual reachability, \(1\) cannot return to \(6\), so \(1\notin I_L(6)\), and both \(5\) and \(6\) get \(\kappa=5\).
+
+### 1.5 Quotient graph and exact reachability theorem
+
+Define the compressed graph \(H_L=(V_H,E_H)\):
+
+\[
+V_H=\{\,\kappa(u):u\in V\,\},
+\]
+
+\[
+E_H=\{\,(\kappa(u),\kappa(v)) : (u,v)\in E,\ \kappa(u)\ne\kappa(v)\,\}.
+\]
+
+For path search, self-edges can be ignored.
+
+**Theorem.** For all \(s,t\in V\),
+
+\[
+\boxed{s\leadsto t\text{ in }G \quad\Longleftrightarrow\quad
+\kappa(s)\leadsto\kappa(t)\text{ in }H_L.}
+\]
+
+**Proof, \(H\Rightarrow G\).** Suppose
+
+\[
+c_0=\kappa(s),c_1,\ldots,c_k=\kappa(t)
+\]
+
+is an \(H_L\) path. For each edge \(c_i\to c_{i+1}\), choose a witness original edge \(u_i\to v_i\) with \(\kappa(u_i)=c_i\), \(\kappa(v_i)=c_{i+1}\).
+
+Because \(c_i=\kappa(s)\) and \(c_i=\kappa(u_i)\), both \(s\) and \(u_i\) are mutually reachable with \(c_i\), so \(s\leadsto c_i\leadsto u_i\). Similarly, \(v_i\) and \(u_{i+1}\) both share label \(c_{i+1}\), so
+
+\[
+v_i\leadsto c_{i+1}\leadsto u_{i+1}.
+\]
+
+Chaining gives \(s\leadsto u_0\to v_0\leadsto\cdots\to v_{k-1}\leadsto t\). If \(k=0\), \(\kappa(s)=\kappa(t)=x\) implies \(s\leadsto x\leadsto t\).
+
+**Proof, \(G\Rightarrow H\).** Given \(s=p_0\to\cdots\to p_r=t\), map each \(p_i\) to \(q_i=\kappa(p_i)\). Whenever \(q_i\ne q_{i+1}\), the original edge \(p_i\to p_{i+1}\) witnesses the \(H_L\) edge \(q_i\to q_{i+1}\). Removing consecutive duplicate labels gives an \(H_L\) walk from \(\kappa(s)\) to \(\kappa(t)\). \(\square\)
+
+**Important.** This theorem is exact for any radius \(L\), not only when SCCs are fully contained. However, for the fast local-SCC enumeration below, taking \(L\ge n-1\) makes \(\kappa\) exactly SCC-min and removes subtle truncated-ball class issues.
+
+---
+
+## 2. Gen-5 algorithm
+
+### 2.1 Exact `CANON`
+
+Because \(u\in I_L(u)\), the minimum SCC vertex is at most \(u\). Scan upward and return the first mutual vertex:
+
+```text
+CANON(u):
+    for x = 0 .. u:
+        if x == u: return u
+        if Reach(u, x) and Reach(x, u):
+            return x
+    return u                 # unreachable: u always satisfies
+```
+
+No visited array. Space is the Savitch recursion stack plus a \(b\)-bit candidate counter.
+
+### 2.2 Exact `EDGE_H`
+
+The definition is
+
+\[
+\operatorname{EDGE}_H(c,d)
+=
+\bigvee_{u=0}^{n-1}
+\left(\kappa(u)=c\ \land\
+\bigvee_{v\in N^+(u)} \kappa(v)=d\right).
+\]
+
+Exact fallback:
+
+```text
+EDGE_H_SCAN(c, d):
+    for u = 0 .. n-1:
+        if CANON(u) == c:
+            for v in N+(u):
+                if CANON(v) == d:
+                    return true
+    return false
+```
+
+This is exact but expensive. It is the safe fallback.
+
+### 2.3 Fast local-SCC BFS
+
+For an island small enough to fit in local storage, start at the canonical label \(c\). Because \(\kappa(c)=c\) and \(c\in\mathrm{SCC}(c)\), follow only mutually reachable internal vertices:
+
+```text
+EDGE_H_FAST(c, d):
+    if c == d: return false
+    if CANON(c) != c: return false       # c is not a super-vertex ID
+
+    q[0] = c; head = 0; tail = 1
+    while head < tail:
+        u = q[head]; head = head + 1
+        for v in N+(u):
+            if v in q[0..tail-1]: continue
+
+            # c reaches v via the BFS tree. Test whether v returns to c.
+            if Reach(v, c):
+                if tail == M:
+                    return EDGE_H_SCAN(c, d)     # overflow: exact fallback
+                q[tail] = v; tail = tail + 1
+            else:
+                # v is outside SCC(c); this is a directed inter-SCC edge.
+                if CANON(v) == d:
+                    return true
+    return false
+```
+
+Why it is exact:
+
+- Every added \(v\) satisfies \(c\leadsto v\) by the BFS path and \(v\leadsto c\) by `Reach(v,c)`; hence \(v\in\mathrm{SCC}(c)\).
+- A neighbor \(v\) not added cannot return to \(c\), so \(v\notin\mathrm{SCC}(c)\).
+- If the SCC fits in \(M\) slots, every internal vertex is explored and every outgoing inter-SCC edge is checked.
+- On overflow, control falls back to `EDGE_H_SCAN`; no result is guessed.
+
+**Crucial correctness detail.** Do not start this BFS from a non-canonical midpoint \(c\). `PathH` tries every integer midpoint, including non-label vertex IDs. The `CANON(c) == c` check rejects non-supervertices. Without it, a BFS from an arbitrary vertex \(c\) could manufacture an edge out of a label that does not exist.
+
+### 2.4 Exact Savitch search on the compressed graph
+
+Let \(d_H=\lceil\log_2 n\rceil\), since \(|V_H|\le n\).
+
+```text
+PATH_H(a, b, k):
+    if k == 0:
+        return (a == b) or EDGE_H(a, b)
+    for m = 0 .. n-1:
+        if PATH_H(a, m, k-1) and PATH_H(m, b, k-1):
+            return true
+    return false
+
+GEN5(s, t):
+    cs = CANON(s)
+    ct = CANON(t)
+    if cs == ct:
+        return true                    # same SCC: s -> cs -> t
+    return PATH_H(cs, ct, d_H)
+```
+
+This is exact:
+
+- `PATH_H` allows paths of length at most \(2^{d_H}\ge n\), enough for any simple path in \(H_L\).
+- It uses no global visited array.
+- Its recursion depth is \(d_H=\lceil\log_2 n\rceil\), not the chain length and not the tree depth.
+- For \(n=1024\), the outer Savitch recursion depth is only \(10\), even for a 128-island chain or a 63-island tree.
+
+This nested oracle chain
+
+\[
+\texttt{PATH\_H}\;\to\;\texttt{EDGE\_H}\;\to\;\texttt{CANON}\;\to\;\texttt{Reach}_G
+\]
+
+is the recursive catalytic super-vertex fingerprinting kernel. Multi-level compression is unnecessary for the stated topologies; one SCC quotient already turns a 128-island chain into a linear \(H_L\)-path and a 63-island tree into a directed tree.
+
+### 2.5 Bridge-Chaining Hopper: practical fast path
+
+Savitch is exact but can be very slow. Add an optimistic hopper whose failures return `UNKNOWN` and fall back to `GEN5`, never `FALSE`.
+
+**Unary chain mode.** For the current label \(c\), run the local-SCC BFS and collect the set of distinct outgoing labels \(d=\kappa(v)\) for external neighbors \(v\). Deduplicate using the first saved label plus a few small registers.
+
+- If exactly one outgoing label \(d\ne c\) exists, hop to \(d\).
+- If the target label \(\kappa(t)\) is reached, return `TRUE`: every hop is a verified \(H_L\) edge, so the quotient theorem proves a real \(s\leadsto t\) path.
+- If there is a branch, dead end, repeat/step cap, or local overflow, return `UNKNOWN` and run `GEN5`.
+
+On a directed chain, each hop advances along the SCC condensation and never needs to go backward. The hopper stores only the current label, the chosen exit, and a tiny recent-label guard. It does **not** store the chain in a rolling ring; therefore a 20-, 40-, 64-, or 128-island chain cannot overflow the history.
+
+**Bounded-degree tree mode, optional.** For a tree-like supergraph, use an indexed DFS whose stack stores branch-choice indices rather than full vertex IDs. For a binary tree, one choice bit per depth is enough; the current label can be reconstructed by replaying from the root. For depth 63, this is much smaller than storing 63 ten-bit vertex IDs. If depth, degree, or cycle guards overflow, return `UNKNOWN` and fall back to `GEN5`.
+
+Exactness rule:
+
+\[
+\boxed{\text{Hopper may only return TRUE with verified }H_L\text{ edges; otherwise UNKNOWN.}}
+\]
+
+---
+
+## 3. Killer topologies and core harness
+
+### 3.1 Exact 4-regular expander chains
+
+For each expander island \(S_i\):
+
+- if \(S_i\) is strongly connected, every vertex has \(\kappa(u)=\min S_i\);
+- every internal edge stays inside the same canonical class;
+- every hidden directed bridge \(u_i\to v_{i+1}\) has
+
+\[
+\kappa(v_{i+1})=\min S_{i+1}\ne \min S_i=\kappa(u_i),
+\]
+
+so it appears as exactly one directed \(H_L\) edge from island label \(i\) to label \(i+1\).
+
+The compressed graph is a directed chain. The H chain contains no edge back to the previous island unless the original graph has a return path, in which case those islands are genuinely in one SCC and reachability is true in both directions. Therefore:
+
+- Gen-4's failure mode—evicting old island IDs from a finite rolling ring and bouncing—does not exist in the H search.
+- The hopper handles 20/40/64/128 chains with \(O(1)\) labels of chain state.
+- Exact Savitch fallback has recursion depth \(\lceil\log_2 n\rceil\le 10\) at \(n=1024\), independent of chain length.
+
+### 3.2 63-expander binary tree
+
+Each island collapses to one SCC label; parent-to-child bridges become directed \(H_L\) edges. The supergraph is a directed binary tree.
+
+`GEN5` uses Savitch over \(H_L\), whose recursion depth is \(\lceil\log_2(\text{path length})\rceil\le 10\), **not** 63. It needs no DFS path stack of depth 63 and no global visited array. The optional indexed DFS hopper can accelerate it, but correctness does not depend on the hopper fitting the tree depth.
+
+### 3.3 Preserving 40/40 `CANDIDATE_CROSSING`
+
+The safe wrapper is to keep the existing Gen-4 candidate generator unchanged:
+
+```text
+stage_A = existing_gen4_candidate_crossing(s, t)   # unchanged harness path
+stage_B = GEN5(s, t)                              # exact fallback / proof
+```
+
+Design requirements:
+
+1. Stage A's candidate output is not narrowed or replaced; Gen-4's candidate crossings remain available to `core_wall1_harness.py`.
+2. Stage B runs when the ring/hopper cannot continue, or as the exact acceptance check.
+3. Any Gen-4 candidate path maps to an \(H_L\) walk by replacing each vertex with \(\kappa(v)\), so compression cannot erase a valid candidate crossing.
+4. `double_broom`, `layered_dag`, `expander_coupled`, and `reconvergent_comb` are all covered by the quotient theorem:
+   - singleton SCCs in layered DAGs are unchanged labels;
+   - expander lobes collapse to labels while preserving bridges;
+   - branched/reconvergent paths become \(H_L\) paths or trees;
+   - one-way corridors remain one-way edges.
+
+This is a structural preservation argument. Actual 40/40 confirmation requires running `core_wall1_harness.py` on the Lab oracle; no execution was performed here.
+
+---
+
+## 4. Integer-kernel bit budget at \(n=1024\)
+
+Take \(b=10\) bits per vertex ID, \(D=10\), \(L=1024\). IDs are 0-based \(0\ldots1023\), so 10 bits suffice.
+
+### 4.1 Reusable components
+
+| Component | Bits at \(n=1024\) |
+|---|---:|
+| One vertex/label register | 10 |
+| `Path_G` Savitch stack: 10 caller frames \(\times\) \((a,b,m,\text{phase})=31\) bits + base frame \(20\) | 330 |
+| `Path_H` Savitch stack | 310 |
+| Local SCC list, capacity \(M\) | \(10M+10\) (head/tail) |
+| `CANON`/edge/control registers, counters, phase flags | ~50 |
+| Small recent-cycle guard, e.g. 2 labels | 20 |
+| FIPS SHA-256 digest register | 256 |
+
+### 4.2 Phase-separated layouts
+
+**Hopper/chain mode.** No outer `Path_H` stack is live. Use \(M=52\):
+
+\[
+330 + (10\cdot 52+10) + 50 + 20 + 256 = 1186\text{ bits}.
+\]
+
+This fits under 1200 bits, includes the SHA-256 digest, and holds any island up to 52 vertices—enough for a 20-expander chain at \(n=1024\) whose islands have at most \(\lceil1024/20\rceil=52\) vertices, and comfortably enough for 40/64/128 chains. Larger islands fall back to exact scan.
+
+**Exact Savitch fallback mode.** Reuse the local-list storage for the outer `Path_H` stack and use `EDGE_H_SCAN`, with no local array required:
+
+\[
+310+330+50+256=946\text{ bits}.
+\]
+
+Optionally retain a small local BFS list of \(M=20\):
+
+\[
+946+(200+10)=1156\text{ bits},
+\]
+
+still under 1200 bits. If an SCC exceeds the local capacity, `EDGE_H_SCAN` is used.
+
+**No stored chain history.** The 128-chain does not allocate \(128\times10\) bits. The hopper stores only the current label and exit state; exact Savitch stores recursion depth 10, not path length 128.
+
+### 4.3 Zero global state
+
+- No \(O(n)\) visited bit is ever allocated; the only list is the local SCC list of at most \(M=O(\sqrt n)\) vertex IDs.
+- No vertex in the input graph is tagged, marked, modified, or reordered.
+- No hidden island labels, answers, or precomputed bridge tables are embedded in the program; every \(\kappa\) and every \(H_L\) edge is derived from adjacency and vertex IDs.
+
+### 4.4 Catalytic restore protocol
+
+The graph kernel is read-only; only borrowed workspace is disturbed.
+
+1. Borrow a fixed workspace \(W\) of at most the chosen bit layout.
+2. Compute/retain the integrity digest before disturbing protected RAM, if required by the Lab protocol.
+3. Run the reversible lowering of `GEN5`: loops and conditionals are implemented with XOR/CNOT/controlled primitives; irreversible-looking operations require their reverse/ancilla schedule.
+4. Copy only the one-bit decision out.
+5. Uncompute all workspace garbage by inverse execution so borrowed dirty bits return to their original values.
+6. Recompute FIPS SHA-256 and compare with the initial digest; mismatch means fail closed.
+
+Honest caveat: SHA-256 does not restore memory and is collision-resistant rather than mathematically injective. Restoration must come from reversible uncomputation. If the implementation overwrites dirty workspace irreversibly without saving/reversing information, the SHA check will detect failure but cannot repair it. Also, reversible lowering may add ancilla bits beyond this logical kernel budget; those must be charged against the actual interpreter budget.
+
+---
+
+## 5. Counterexamples and failure modes
+
+1. **Forward-only canon near a bridge.** As above: island vertices \(\{5,6\}\), bridge \(6\to1\), \(1\) in another island. Forward canon gives \(\kappa(6)=1\), \(\kappa(5)=5\), creating a false boundary inside one island. Mutual reachability fixes this.
+
+2. **Checking only the minimum vertex's outgoing edges.** Suppose an island has minimum vertex \(0\) with no bridge, while vertex \(7\) carries the bridge to the next island. An edge oracle that inspects only outgoing edges of canonical representative \(0\) misses the bridge, producing false negatives on chains. The local SCC BFS or global scan must inspect every vertex's outgoing edges.
+
+3. **Starting local BFS from a non-label midpoint.** `Path_H` tries every midpoint \(m\in[0,n-1]\), including non-canonical IDs. Starting `EDGE_H_FAST` from such \(m\) can fabricate a super-vertex edge. Always test `CANON(c)==c` first.
+
+4. **Truncated-radius local BFS without checking labels.** If a radius-\(R\) mutual ball from \(c\) includes a vertex \(v\) whose own \(\kappa(v)<c\), blindly treating \(v\) as class \(c\) and attributing its outgoing edge to class \(c\) creates a false \(H_L\) edge and can create false positives. The safe fixes are: use full SCC reachability \(L\ge n-1\) as in the main kernel, or explicitly verify \(\kappa(v)=c\) before traversing \(v\).
+
+5. **Hashing island membership with a non-injective fingerprint.** Using only a short probabilistic hash for \(\kappa\) risks collisions between distinct SCCs, which can merge super-vertices and create false positives. The minimum vertex ID is exact and collision-free; optional hashes must never decide equality.
+
+6. **Directed sinks and one-way bridges.** A sink SCC has its own canonical label. An edge into a sink is a one-way \(H_L\) edge. Since the quotient theorem never assumes symmetry, a sink can only be reached if the directed path exists. Never symmetrize bridge edges.
+
+7. **Bidirectional bridges.** If two islands have paths in both directions, they are in the same SCC and receive the same canonical label. Treating them as separate islands would be wrong; the kernel correctly merges them, and reachability between any vertices in the merged SCC is true.
+
+8. **Local BFS capacity overflow.** If an SCC exceeds \(M\), continuing with a truncated local list would miss bridges or misclassify members. The required behavior is to switch to `EDGE_H_SCAN`, not return a partial answer.
+
+9. **Hopper returning FALSE on dead end or branch.** The hopper is not complete on branching graphs. It may return `TRUE` only with a verified \(H_L\) chain; otherwise it must return `UNKNOWN` and invoke exact `PATH_H`. Returning `FALSE` from hopper failure would create false negatives.
+
+10. **Time explosion.** Savitch exact fallback has time roughly \(n^{O(\log n)}\) with an expensive edge oracle; it is a correctness/space kernel, not a practical runtime guarantee. Chains should use the unary hopper; small islands should use local BFS; large islands use scan fallback. Empirical “crush” claims for 20/40/64/128 chains, 63-tree, and 40/40 core-harness crossings remain unverified without oracle execution.
+
+11. **Savitch baseline.** Under ordinary random-access adjacency queries, `GEN5` is not needed for \(O(\log^2 n)\) space; plain Savitch solves directed STCONN. Gen-5's contribution is the exact compressed representation with local SCC fingerprinting, bridge handling, hopper traversal, and preservation of the Lab's catalytic/harness behavior.

@@ -1,0 +1,532 @@
+**Scope and evidence.** No files, tools, or execution were used. This is derived solely from the supplied `stress64.py` formula, the assignment text, and reference `70ca6fe5928da3b683abb7debd557561ecf0b0bb54c0d945bc3e3c2df36f4f3b`. I distinguish derivations from source-dependent inferences. Several kill-controls depend on facts not present in the brief; those are listed under “Unresolved inputs.”
+
+---
+
+## 0. Exact digit model
+
+Work in \(R_{16}=\mathbb Z/16\), with high/low digits in \(R_4=\mathbb Z/4\). For any \(t\in R_{16}\), write uniquely
+
+\[
+t=4q+s,\qquad q,s\in\{0,1,2,3\}.
+\]
+
+For the supplied formula
+
+\[
+t_k \equiv 4(\Delta_k-a)-h \pmod {16},
+\qquad \Delta_k=\mathrm{val}_k-\mathrm{val}_0,
+\]
+
+we have
+
+\[
+s_k=(-h)\bmod 4,
+\qquad
+q_k\equiv \Delta_k-a-\kappa(h)\pmod 4,
+\]
+
+where
+
+\[
+\kappa(h)=\mathbf 1_{\,h\bmod 4\ne 0}.
+\]
+
+Check: \(h=0\Rightarrow q=\Delta-a\); \(h\in\{1,2,3\}\Rightarrow -h\equiv 4( -1)+(4-h)\), so \(q=\Delta-a-1\).
+
+Consequences:
+
+1. **Unknown/uncorrected \(h\) acts as a permanent virtual anchor glitch of \(-1\)** in the high digit whenever \(h\not\equiv0\pmod4\).
+2. If \(h\) is known, add \(h\) in \(\mathbb Z/16\) before splitting:
+   \[
+   (t_k+h)\bmod16\equiv 4(\Delta_k-a),
+   \]
+   not merely “adjust the high digit by a guessed carry.”
+3. If the anchor coordinate \(k=0\) is retained, then
+   \[
+   r_k-r_0\equiv \Delta_k\pmod4
+   \]
+   because the common \(-a-\kappa(h)\) cancels. This removes the anchor fault from **differences**, but also hides it unless \(r_0\) is separately checked against a certified anchor value.
+4. **True polarity negation is not digitwise negation.** If \(t=4q+s\), then
+   \[
+   -t\equiv 4\bigl(-q-\mathbf 1_{s\ne0}\bigr)+(-s)\pmod{16}.
+   \]
+   For \(s\ne0\), negating only \(q\mapsto -q\) is wrong by \(-1\); for \(s=2\), the low digit is self-negative, so only this borrow distinguishes true negation from naive high-digit negation. That borrow is itself indistinguishable from a constant anchor shift of \(1\) if the low digit is discarded.
+
+---
+
+## 1. Trap 1: anchor glitch, global shift, and sign-lock flip
+
+Let \(v\in R_4^m\) be the vector of high digits presented to sign-lock, including coordinate \(0\) if the implementation scans it. Define
+
+\[
+C(v)=
+\begin{cases}
+v,&\text{if the first odd coordinate }j\text{ has }v_j=1,\\
+-v,&\text{if }v_j=3,\\
+v,&\text{if every coordinate is even.}
+\end{cases}
+\]
+
+Every even coordinate is \(0\) or \(2\), and \(-0=0,\ -2=2\pmod4\), so the all-even case is already self-negative. Thus \(C(v)=C(-v)\) for every \(v\).
+
+### 1.1 Exact effect of anchor glitch
+
+Let \(d_0=0\) after calibrating \(h\), and let \(d_k=\Delta_k\bmod4\). An anchor glitch \(a\in\{1,2,3\}\) produces \(r=d-a\mathbf1\).
+
+**If coordinate \(0\) is included in sign-lock and expected to be \(0\):**
+
+- \(a=1\): \(r_0=3\), so sign-lock locks at the anchor and negates everything:
+  \[
+  C(r)=1\mathbf1-d.
+  \]
+- \(a=3\): \(r_0=1\), lock keeps sign:
+  \[
+  C(r)=d+1\mathbf1.
+  \]
+- \(a=2\): \(r_0=2\) is even. The first world odd coordinate remains the lock coordinate, but subtracting \(2\) swaps \(1\leftrightarrow3\), so sign-lock flips relative to the fault-free world. Exactly, for every \(d\in R_4^m\),
+  \[
+  \boxed{C(d-2\mathbf1)=2\mathbf1-C(d).}
+  \]
+
+This is the precise “\(a=2\) flips the lock and negates every difference” statement. The transformed vector is the reflection of the canonical vector about the all-\(1\) vector, not merely its negation. A fault-free world \(d'=2\mathbf1-d\) has the same canonical vector. For example, if the first odd entry of \(d\) is \(1\), then \(C(d)=d\) and \(C(d-2\mathbf1)=2\mathbf1-d=C(2\mathbf1-d)\). If it is \(3\), the same identity holds after sign-lock.
+
+**If coordinate \(0\) is retained as data**, every \(a\ne0\) changes the anchor coordinate from its expected value \(0\) to \(3,2,1\), respectively. The simplest kill is therefore:
+
+\[
+\boxed{r_0\ne 0\quad(\text{after calibrating }h)\ \Longrightarrow\ \text{anchor alarm}.}
+\]
+
+If \(h\) is nonzero and uncalibrated, fault-free \(r_0=-1=3\); in that case sign-lock may lock on the anchor even without a fault. Calibrate \(h\) or exclude coordinate \(0\) from sign-lock and handle it separately.
+
+**If coordinate \(0\) is discarded or projected out**, then the anchor glitch is a uniform translation of an otherwise unrestricted nonanchor vector. For every \(a\), \(d\mapsto d-a\mathbf1\) is a bijection of all possible worlds; \(C(d-a\mathbf1)\) is a valid fault-free canonical reading for the different world \(d'=d-a\mathbf1\) (or its negative). In particular \(a=2\) mimics the affine-reflected world \(d'=2\mathbf1-d\), with whichever polarity sign-lock chose. Therefore:
+
+> **Observation from the formula:** no sign-lock rule operating only on discarded-anchor high digits can distinguish an anchor glitch from a different unrestricted world. Distinguishability must come from a pinned anchor, an absolute probe, or gain redundancy.
+
+### 1.2 Exact gain/probe condition defeating anchor glitches
+
+Model the high-digit probes linearly over \(R_4=\mathbb Z/4\). Let:
+
+- \(c_0\in R_4^q\) be the **anchor gain/signature column** (the effect of adding \(1\) to the anchor);
+- \(U=\operatorname{im}_{R_4}(C_{\rm tgt})\) be the \(R_4\)-submodule spanned by all nonanchor site gain columns, after pinning the anchor and subtracting known offsets.
+
+A faulty reading is \(y+a c_0\), with \(y\in U\); a fault-free reading is \(\pm y'\in U\). Since \(U\) is a submodule, closed under negation, the two sets intersect iff
+
+\[
+a c_0\in U.
+\]
+
+Hence the exact condition for detecting every allowed high-digit anchor glitch \(a\in\{1,2,3\}\) is
+
+\[
+\boxed{a c_0\notin U\quad\forall a\in\{1,2,3\}
+\iff
+2c_0\notin U.}
+\]
+
+Why only \(a=2\) matters: \(1\) and \(3\) are units in \(\mathbb Z/4\), so \(c_0\in U\iff 3c_0\in U\); \(2\) is the only nonunit. Equivalently, the class \([c_0]\in R_4^q/U\) must have additive order \(4\), not \(1\) or \(2\).
+
+Over \(\mathbb Z/4\) this is equivalent to the existence of an integer parity functional \(\lambda\in R_4^q\) such that
+
+\[
+\boxed{\lambda^\top C_{\rm tgt}\equiv0\pmod4,
+\qquad
+\lambda^\top c_0\equiv 1\ \text{or}\ 3\pmod4.}
+\]
+
+That is: there must be a probe combination blind to every target-world change but reading the anchor with **odd** gain. Then anchor error \(2\) produces signature \(2\cdot\text{odd}=2\ne0\pmod4\), so it cannot hide in the target world.
+
+Concrete gain construction: take two probes on the same target \(x_k\) with different anchor gains \(g,g'\),
+
+\[
+y_1=x_k-gx_0,\qquad y_2=x_k-g'x_0.
+\]
+
+Their target column is \(c_k=(1,1)^\top\), and anchor column \(c_0=(-g,-g')^\top\). Then \(2c_0\in\operatorname{span}\{(1,1)\}\) iff
+
+\[
+-2g\equiv -2g'\pmod4
+\iff
+2(g-g')\equiv0\pmod4.
+\]
+
+Thus the pair detects every anchor glitch \(a=1,2,3\) exactly when
+
+\[
+\boxed{g-g'\ \text{is odd}.}
+\]
+
+If \(g-g'\equiv2\pmod4\), the gain-\(2\) anchor glitch is invisible; if \(g\equiv g'\), none are detected.
+
+For full \(\mathbb Z/16\) anchor fault values \(a\in\{1,\dots,15\}\), replace the order-\(4\) condition by order \(16\):
+
+\[
+[a c_0]\ne0\ \forall a\ne0
+\iff 8c_0\notin U_{16}
+\]
+
+(equivalently an integer functional \(\lambda\) with \(\lambda^\top C_{\rm tgt}\equiv0\pmod{16}\) and \(\lambda^\top c_0\) odd). The \(\mathbb Z/4\) condition above is the right one if only the high digit \(a\bmod4\) is modeled.
+
+### 1.3 Simple star probes fail
+
+For probes \(x_k-x_0\), \(k\ge1\), the anchor column is \(c_0=(-1,\ldots,-1)^\top\), while the target columns span all of \(R_4^m\) via the standard unit vectors. Hence \(c_0\in U\) and \(2c_0\in U\): anchor glitches are pure world translations. Adding an absolute anchor probe row or distinct odd anchor gains is mandatory; a tree consisting only of differences to a single uncertified root cannot defeat them.
+
+---
+
+## 2. Trap 2: reflection alias, fixed total gain \(4\), and \((1,1,2)\)
+
+The exact integer identity given is
+
+\[
+\boxed{-4c+b\equiv4(4-c)+b\pmod{16}.}
+\]
+
+It is exact for every \(c,b\) because \(4(4-c)=16-4c\equiv-4c\).
+
+Interpretation:
+
+- Negating the high contribution \(4c\) is the same integer operation as replacing gain \(c\) by \(4-c\equiv-c\pmod4\) while leaving the low/tag part \(b\) fixed.
+- Complement \(c\mapsto4-c\) fixes \(c=0\) and \(c=2\), and swaps \(c=1\leftrightarrow3\).
+- Even gains are sign-inert in the high part:
+  \[
+  c=0:\ 4c=0=-0,\qquad c=2:\ 4c=8\equiv-8\pmod{16}.
+  \]
+  Only odd gains \(1,3\) carry orientable sign.
+- Whole-group negation is different:
+  \[
+  -(4c+b)\equiv4(-c)-b\pmod{16}.
+  \]
+  It must negate \(b\) as well. If an implementation compares “reflected” readings while keeping \(b\) fixed, it is using the complement alias above, not true negation. If \(b\in\{0,8\}\), then \(b=-b\pmod{16}\), so the two coincide and the alias is unavoidable unless another channel breaks it.
+
+### 2.1 Fixed positive total gain \(4\)
+
+For a triple of positive integer gains \(g_1+g_2+g_3=4\), the only partition is
+
+\[
+\boxed{(1,1,2)}
+\]
+
+up to permutation. Consequences:
+
+1. The two gain-\(1\) roles are algebraically identical. Swapping them leaves every probe response unchanged. Any code whose site labels depend only on these roles has at least an \(S_2\) symmetry.
+2. The gain-\(2\) role is reflection-fixed and even. A fault of value \(a=2\) at a site carrying coefficient \(2\) contributes
+   \[
+   4? \quad\text{more directly:}\quad 2\cdot a=2\cdot2=4\equiv0\pmod4
+   \]
+   to the high digit: a value-\(2\) fault at that role is invisible in that row.
+3. If a reflection is coded by replacing coefficient \(c\) with \(4-c\), gain \(1\) becomes \(3=1+2\), i.e. the complement of a gain-\(1\) coordinate is the sum of the other two formal gains. With only \((1,1,2)\) available, the codebook has no independent way to distinguish “one site with gain \(1\)” from complement/role bookkeeping unless site identity, low tag, or additional probes are retained.
+4. A probe row with total positive gain \(4\) has coefficient sum \(4\equiv0\pmod4\), so constant world shifts are in its row kernel; and complementing every coefficient sends sum \(4\) to \(12-4=8\equiv0\pmod4\), preserving that zero-sum gauge. Total-gain-\(4\) rows cannot anchor an absolute offset by themselves.
+
+### 2.2 Exact kill-controls for the reflection alias
+
+- Never identify \(g\) and \(4-g\) while holding the low/tag \(b\) fixed. Use full \(\mathbb Z/16\) negation:
+  \[
+  (4g+b)\mapsto(-4g-b)\pmod{16}.
+  \]
+- If \(b\) is supposed to be a polarity-invariant marker, then \(g\) and \(4-g\) genuinely alias under that invariant; add a second channel or use a tag that changes nontrivially under negation, i.e. \(2b\not\equiv0\pmod{16}\) (\(b\notin\{0,8\}\)).
+- Do not restrict all site-gain labels to positive triples summing to \(4\). Require that every site intended to carry orientation have at least one **odd** gain in some probe, and that no two site gain columns are equal up to global sign, as in §3.
+- If total gain \(4\) is structurally mandatory, add an independent labeled probe/tag to break the two gain-\(1\) roles and do not use the gain-\(2\) role as the sole witness for a value-\(2\) fault or sign.
+- Test explicitly: for every allowed \(g\), compute both \((4g+b)\bmod16\) and \((-4g-b)\bmod16\), and confirm the decoder never treats \(4(4-g)+b\) as the reflected result unless \(b\equiv -b\pmod{16}\).
+
+---
+
+## 3. Trap 3: hidden site permutation destroys structured row/column indexing
+
+Let sites be indexed by \(V\), \(|V|=n\), and let the probe/gain roster be a matrix \(A\in R^{q\times n}\) over \(R=\mathbb Z/4\) or \(\mathbb Z/16\) (or a family of labeled triples with incidence vectors). A hidden site rename \(\pi\in S_V\) replaces the world \(x\) by \(P_\pi x\), where \((P_\pi x)_v=x_{\pi^{-1}v}\).
+
+### 3.1 Exact symmetry condition
+
+If probe output order is known, a nonidentity \(\pi\) produces identical observations whenever there exists \(\varepsilon\in\{1,-1\}\) such that
+
+\[
+\boxed{A P_\pi\equiv \varepsilon A\pmod R.}
+\]
+
+If the menu is unlabeled and probe rows may also be permuted, the condition becomes
+
+\[
+P_\rho A P_\pi\equiv \varepsilon A\pmod R
+\]
+
+for some row permutation \(\rho\). Absolute labeled recovery of sites is impossible unless the vertex action of this automorphism group is trivial (or the permutation is explicitly included as an allowed world equivalence).
+
+For fault localization there are weaker necessary conditions already:
+
+- Over \(\mathbb Z/4\) with arbitrary error values, a weight-\(2\) kernel vector \(\alpha c_v+\beta c_w=0\) creates one-fault collisions or two-fault invisibility. In particular distinct site columns must not be equal modulo \(2\), because then \(2c_v-2c_w=0\pmod4\).
+- Under the uniform-\(t\)-error criterion of §5, single-fault correction requires minimum binary kernel distance at least \(3\); two-fault correction at least \(5\). Zero columns and duplicate/mod-\(2\)-equal columns fail immediately.
+
+### 3.2 Structured grid failure
+
+For an unlabeled or row/column-anonymous \(d\times d\) grid, the rook-graph symmetry group has size
+
+\[
+2(d!)^2:
+\]
+
+arbitrary row permutations, arbitrary column permutations, and transpose. Any roster depending only on “same row,” “same column,” row sums, column sums, or row/column parity is invariant under these actions. A fault at \((i,j)\) is observationally identical to the fault at \((\pi(i),\pi(j))\) after renaming the world.
+
+Concrete counterexample: the probe family consisting of row tests and column tests on a \(2\times2\) or \(3\times3\) grid. Swapping rows \(1\) and \(2\) permutes the sites \((1,j)\leftrightarrow(2,j)\) but leaves the family setwise unchanged. With no asymmetric markers, a fault at \((1,1)\) cannot be distinguished from a fault at \((2,1)\) plus the renamed world. If both row and column test families are included symmetrically, transpose maps \((i,j)\leftrightarrow(j,i)\) and is also invisible.
+
+If the site permutation is completely arbitrary and hidden, a decoder that assumes the canonical grid geometry can also be fed a permuted layout whose tested triples no longer have row/column structure; it must fail closed rather than fabricate grid coordinates.
+
+### 3.3 Kill-controls
+
+- Compute the vertex automorphism group of the roster, including the possible global sign \(\varepsilon\). Require its vertex action to be trivial for claimed absolute site recovery.
+- Assign each site an explicit address/ID in the probe definition and output; do not infer coordinates solely from contiguous layout or hidden row/column order.
+- For a grid, either report results only modulo \(2(d!)^2\) rook symmetries, or add asymmetric anchors/transversals/site-specific probes to kill row permutations, column permutations, and transpose.
+- Check pairwise column distinctness and, for two-fault capability, the distance-\(5\) criterion. This catches both accidental duplicate roles such as the two gain-\(1\) slots of \((1,1,2)\) and deliberate symmetries.
+- If probe labels themselves cannot be authenticated, include row-order symmetries in the audit; an unlabeled random triple menu has every hypergraph automorphism as an invisible site rename.
+
+---
+
+## 4. Trap 4: sparse random menu of \(4d^2\) triples misses required parity/group-test triples
+
+Let \(n\) be the number of sites and \(N=\binom n3\) the number of unordered triples. Sample \(m=4d^2\) triples uniformly. For a fixed required triple \(\tau\),
+
+\[
+\Pr(\tau\in\text{menu})
+=1-\left(1-\frac1N\right)^m
+\le \frac{m}{N}.
+\]
+
+If a required family \(\mathcal T_{\rm req}\) has \(q\) distinct triples, then, provided \(qm/N<1\),
+
+\[
+\Pr(\mathcal T_{\rm req}\subseteq\text{menu})
+\le \Pr(\text{at least one required triple appears})
+\le \mathbb E[\#\text{required triples present}]
+\le \frac{qm}{N}.
+\]
+
+### 4.1 Standard grid size \(n=d^2\)
+
+Here
+
+\[
+N=\binom{d^2}{3}=\frac{d^2(d^2-1)(d^2-2)}6,
+\]
+
+so for \(m=4d^2\),
+
+\[
+\frac{m}{N}=\frac{24}{(d^2-1)(d^2-2)}=O(d^{-4}).
+\]
+
+Therefore:
+
+- Any **single pre-specified** parity/group-test triple is missed with probability \(1-O(d^{-4})\).
+- For \(q=\Theta(d^2)\) required triples, e.g. one structured check per row/column/site,
+  \[
+  \Pr(\text{all required present})\le O(d^{-2})\to0.
+  \]
+  In fact the expected number of required triples present tends to \(0\).
+
+Pair coverage is even worse. The probability one random triple contains a fixed pair is
+
+\[
+\frac{n-2}{\binom n3}=\frac6{n(n-1)}=\frac6{d^2(d^2-1)},
+\]
+
+so after \(m=4d^2\) draws the coverage probability is at most \(O(d^{-2})\). Each triple contains only \(3\) pairs, so at most \(3m=12d^2\) distinct pairs can be covered, versus \(\binom n2=\Theta(d^4)\) total pairs. Thus a \(4d^2\)-sized menu cannot provide pair-complete tests or arbitrary two-site group tests.
+
+### 4.2 If \(n=4d^2\)
+
+If instead there are \(n=4d^2\) sites and \(m=4d^2=n\) triples, \(m/N=\Theta(n^{-2})\), far worse. The expected site degree is \(3m/n=3\), so the expected number of untouched sites is approximately
+
+\[
+n e^{-3}\approx 0.0498\,n,
+\]
+
+a constant fraction of sites with no test at all. No rank or faultproof claim is possible without extra assumptions.
+
+### 4.3 Honest nuance
+
+These bounds do **not** by themselves say a random triple hypergraph can never be a useful generic parity-check ensemble. With \(m=\Theta(n)\) and average degree bounded away from \(1\), a random binary incidence matrix may have full or near-full rank and expansion with positive probability. The failure is stronger and specific:
+
+- predetermined parity triples and group-test triples are almost surely absent;
+- structural columns/roles cannot be assumed present;
+- rank alone does not give fault distance or two-fault separation;
+- any random construction must verify the actual required properties on the realized menu.
+
+### 4.4 Kill-controls
+
+- If specific triples are needed for parity/group testing, include them deterministically and verify containment by exact set/hash check. Random sampling is the wrong construction.
+- If random sampling is retained, to hit \(q\) prescribed triples with failure probability at most \(\delta\), the union bound requires roughly
+  \[
+  m\ge N\ln(q/\delta)
+  \]
+  draws (with replacement), which for \(n=d^2\) is \(\Theta(d^6\log q)\), not \(4d^2\).
+- For pair tests or exact two-fault group testing, either use a deterministic covering/separating design with the required number of tests or prove the actual test matrix has the needed separation distance. A sparse \(O(d^2)\)-triple menu cannot cover all \(\Theta(d^4)\) pairs.
+- Verify on the sampled hypergraph itself: no isolated vertices; required triple containment; parity-check rank; minimum binary code distance at least \(3\) for one fault and at least \(5\) for two faults; and no pair of low-weight error patterns sharing a syndrome.
+- Do not accept “full rank” as a substitute for distance. A full-rank matrix can still have a weight-\(2\) or weight-\(4\) kernel vector, which is exactly a two-fault overload.
+
+---
+
+## 5. Trap 5: two-fault overload
+
+Let \(C\subseteq R^n\) be the actual fault-free constraint code synthesized by the compass/probes, with parity-check matrix \(H\) such that
+
+\[
+C=\ker_R H.
+\]
+
+Faults add an error vector \(e\) of Hamming weight at most \(t\). The syndrome is \(s=He\). Two error patterns \(e,e'\) are indistinguishable iff
+
+\[
+H(e-e')=0\iff e-e'\in C.
+\]
+
+### 5.1 Exact distance criterion
+
+For unrestricted nonzero additive error values in \(R=\mathbb Z/4\), unique correction of every pattern of weight at most \(t\) requires
+
+\[
+\boxed{d_{\rm H}(C)\ge 2t+1.}
+\]
+
+Proof sketch: if a nonzero codeword \(c\in C\) has support weight \(w\le2t\), split its support into two parts of size at most \(t\); define \(e\) to equal \(c\) on one part and \(e'=-c\) on the other. Then \(e,e'\) are both \(t\)-sparse, \(e\ne e'\), and \(H(e-e')=0\). Conversely any collision gives a nonzero kernel vector supported in the union of the two supports, of weight at most \(2t\).
+
+Thus:
+
+- unique one-fault correction requires \(d(C)\ge3\);
+- unique two-fault correction requires \(d(C)\ge5\);
+- if a design only has \(d(C)=3\), two faults do **not** merely “exceed a promise”; they alias a wrong one-fault correction.
+
+Explicit failure modes by distance:
+
+| Minimum codeword weight | Two-fault failure |
+|---|---|
+| \(2\) | Two faults can be completely undetected: a weight-\(2\) codeword is the error. |
+| \(3\) | Two unit faults at two support positions have the syndrome of a single fault at the third; decoder miscorrects to the wrong site. |
+| \(4\) | Two faults on one partition have the same syndrome as two faults on the complementary partition; ambiguous two-fault localization. |
+| \(\ge5\) | No two patterns of weight at most \(2\) can collide. |
+
+This directly attacks any triples used as the only fault-locating relation: a three-term column dependency \(h_i+h_j-h_k=0\) means two faults at \(i,j\) mimic one fault at \(k\). Parity triples useful for detection are not automatically two-fault locators.
+
+### 5.2 Integer-kernel lemma over \(\mathbb Z/4\) and \(\mathbb Z/16\)
+
+For \(R=\mathbb Z/2^m\) with \(m=2\) or \(4\), if \(C=\ker_{\mathbb Z/2^m}(H)\), then
+
+\[
+\boxed{d_{\mathbb Z/2^m}(C)=d_{\mathbb F_2}\bigl(\ker_{\mathbb F_2}(H\bmod2)\bigr).}
+\]
+
+Proof:
+
+- Let \(\beta\in\ker(H)\) over \(\mathbb Z/2^m\) be nonzero. Reduce \(\beta\) modulo \(2\).
+  - If its reduction is nonzero, it is a nonzero binary kernel vector of support at most \(\operatorname{supp}(\beta)\).
+  - If all entries of \(\beta\) are even, write \(\beta=2\gamma\pmod{2^m}\) with \(\gamma\not\equiv0\pmod2\). Then \(H(2\gamma)=2H\gamma\equiv0\pmod{2^m}\), so \(H\gamma\equiv0\pmod2\); again a nonzero binary kernel vector of support at most \(\operatorname{supp}(\beta)\). Iterating even factors covers arbitrary \(2\)-adic content.
+- Conversely, if \(\gamma\in\ker(H\bmod2)\) is binary nonzero with support size \(w\), then \(H\gamma\) is even, so
+  \[
+  H(2^{m-1}\gamma)=2^{m-1}H\gamma\equiv0\pmod{2^m}.
+  \]
+  Thus \(2^{m-1}\gamma\) is a nonzero kernel vector over \(\mathbb Z/2^m\) of the same support weight \(w\).
+
+Therefore, for arbitrary additive error values including the critical value \(2\), binary minimum distance of \(\ker(H\bmod2)\) is the exact two-fault distance test. Do **not** test only rank, and do **not** overlook coefficients \(2\): a binary weight-\(3\) or weight-\(4\) dependency lifts to an undetectable or ambiguous pattern of value-\(2\) faults.
+
+Caveat: if the allowed fault alphabet is restricted to, say, only value \(1\) in a high digit, the lift \(2^{m-1}\gamma\) may not be realizable; then one must check exact kernel vectors in the alphabet-difference set. In the supplied high-digit model \(a\in\{1,2,3\}\), value \(2\) is allowed, so the binary distance criterion is exact.
+
+### 5.3 Anchor plus a second fault
+
+The condition \(2c_0\notin U\) in §1 defeats a **single** anchor fault. Against one anchor fault plus one additional local fault, the same redundancy fails unless the anchor error coordinate participates in a distance-\(5\) code. A single parity functional \(\lambda\) with odd anchor gain is one scalar equation; an adversary with two faults can alter another probe contributing to that check and produce a false anchor/local diagnosis. Exact kill-controls:
+
+- Treat the anchor as an ordinary error coordinate in the augmented code and require minimum module/binary distance at least \(5\) for correction of any two site faults including anchor.
+- If only “detect anchor fault in the presence of one arbitrary other fault” is claimed, still verify no union of the two fault supports yields a kernel/codeword relation; do not silently upgrade it to “diagnose which fault is the anchor” from a single check.
+- Keep at least two independent anchor-sensitive checks if physical constraints prevent a full distance-\(5\) code; otherwise one extra fault can cancel the sole check.
+
+### 5.4 Sign-lock makes two faults worse
+
+A fault before the first odd coordinate can alter which coordinate sign-lock selects, flipping the global sign of every downstream high digit. Two faults can therefore both corrupt data and change the polarity convention used by the decoder. Error correction performed **after** canonical sign-lock is not a linear code in the original faults. Kill-control:
+
+- Decode on raw pre-sign-lock \(\mathbb Z/16\) readings, trying both global signs explicitly, or carry a separately error-protected polarity/anchor bit.
+- Never discard the anchor/low digit first and then assume sign-lock commutes with sparse error correction.
+- Negate in full \(\mathbb Z/16\) including the borrow, as in §0.
+
+Concrete two-fault counterexample tied to the symmetric gain roles: if one probe row has equal unit coefficients on sites \(A,B\), faults \(+1\) at \(A\) and \(-1\) at \(B\) cancel that row exactly. If the roster contains no other separating observation, the pair is invisible despite each single fault being visible. More generally, any weight-\(2\) kernel vector in the site-to-probe map gives such a cancellation.
+
+---
+
+## 6. Combined kill-control suite
+
+These are the exact checks I recommend both `compass_faultproof_trees` and `compass_quintillion_algebra` be forced to pass.
+
+### 6.1 Tick and sign-lock checks
+
+1. Calibrate \(h\) in \(\mathbb Z/16\) before splitting, or retain full \(4q+s\). Do not approximate the borrow by high-digit arithmetic.
+2. Assert
+   \[
+   \operatorname{split}(-t)=(-q-\mathbf1_{s\ne0},\,-s)\pmod{(4,4)}.
+   \]
+3. Decide explicitly whether \(r_0\) is scanned by sign-lock. If the anchor is trusted, retain and check \(r_0\) against its expected calibrated value; do not project it out and then claim anchor-fault detection.
+4. Assert canonical sign-lock invariance \(C(v)=C(-v)\) for all test vectors, including all-even vectors.
+5. Never decode only after sign-lock without trying both signs or otherwise proving sign-lock commutes with the fault code.
+
+### 6.2 Anchor/gain checks
+
+1. Pin/certify anchor value. If the anchor is allowed to vary freely in the world class, anchor corruption is a pure gauge translation and cannot be detected by sign-lock alone.
+2. Build anchor column \(c_0\) and target-span submodule \(U\). Check:
+   \[
+   2c_0\notin U\quad(\mathbb Z/4\text{ high digit}),
+   \]
+   or \(8c_0\notin U_{16}\) if full \(\mathbb Z/16\) anchor values are allowed.
+3. Prefer a certificate \(\lambda\) with \(\lambda^\top C_{\rm tgt}\equiv0\pmod4\) and \(\lambda^\top c_0\) odd. For repeated-target gain pairs, require \(g-g'\) odd.
+4. Reject any design where all probes are simple differences \(x_k-x_0\) with no independent absolute anchor certificate.
+
+### 6.3 Reflection/gain checks
+
+1. Enforce full negation \((4g+b)\mapsto(-4g-b)\), not complement \(g\mapsto4-g\) with \(b\) held fixed.
+2. Reject a codebook where informative site columns are all even or only gain-\(0/2\): even contributions are sign-inert modulo \(16\).
+3. Do not restrict site labels to positive gain triples summing to \(4\); if unavoidable, explicitly account for the \((1,1,2)\) symmetry, the two equal gain-\(1\) roles, and the gain-\(2\) blindness to value-\(2\) faults.
+4. Require site gain columns to be distinct modulo global sign and modulo \(2\), and satisfy the distance criterion for the claimed number of faults.
+
+### 6.4 Permutation/indexing checks
+
+1. Compute or bound the vertex automorphism group of the labeled probe roster and gain columns, up to global sign. Require trivial vertex action for claimed labeled recovery.
+2. Treat grid row/column indexing as non-intrinsic: rook symmetries of size \(2(d!)^2\) must be broken explicitly or acknowledged in the output equivalence class.
+3. If probe ordering or addresses are not authenticated, include row/menu permutations in the automorphism audit.
+
+### 6.5 Sparse-menu checks
+
+For \(n=d^2,m=4d^2\), do not claim predetermined parity/group-test coverage: the bound is \(O(d^{-4})\) per fixed triple and \(O(d^{-2})\) for \(\Theta(d^2)\) required triples. Build required triples deterministically; if random, verify containment and all structural properties on the realized menu. Check pair coverage separately if any two-site test is required.
+
+### 6.6 Two-fault/integer-kernel checks
+
+1. For high-digit \(\mathbb Z/4\) faults, form the binary incidence/parity-check matrix and compute the minimum distance of its binary kernel. Require \(d\ge3\) for one-fault correction and \(d\ge5\) for two-fault correction.
+2. Specifically reject any nonzero kernel vector of support \(2\) (two-fault undetected), \(3\) (two faults mimic one), or \(4\) (two faults mimic two).
+3. Include the anchor as an error coordinate when claiming robustness against an anchor fault plus another fault.
+4. Re-run all distance and sanitization checks on the realized gain/probe roster, not just on an ideal grid or random-menu distribution.
+
+---
+
+## 7. Application to the two named designs
+
+### `compass_faultproof_trees` — high-risk points
+
+- **Root/anchor corruption is global gauge if every node is compared to the root and the root is not certified.** Distinct edge/path gains or an authenticated root reference are required; otherwise \(2c_0\in U\) and value-\(2\) anchor glitches are invisible.
+- **Tree structure alone is not an error-correcting code.** A star or rooted tree of difference probes does not automatically have distance \(3\) or \(5\); compute the actual kernel distance over \(\mathbb Z/4\) (binary kernel distance). A parity/tree path relation of weight \(3\) gives two-fault-to-one-fault miscorrection.
+- **Hidden sibling ordering and tree automorphisms** can rename fault locations. Gain assignments \((1,1,2)\) at a branching node leave the two gain-\(1\) children interchangeable and the gain-\(2\) child insensitive to value-\(2\) faults in that row.
+- **Sign-lock at or near the root** can be flipped by one fault, causing all downstream signs to be interpreted upside-down; decode raw with both polarity hypotheses.
+
+### `compass_quintillion_algebra` — high-risk points
+
+- **Total-gain-\(4\) normalization collapses to \((1,1,2)\)** and should be rejected as a labeling scheme unless extra probes break the two equal roles and the gain-\(2\) reflection-fixed role.
+- **The identity \(-4c+b=4(4-c)+b\) must not be used with \(b\) fixed** as if it were true reflection; use full \(\mathbb Z/16\) negation and test the borrow from the low digit.
+- **Sparse random triple menus at \(4d^2\)** cannot be assumed to contain specific parity/group-test triples; at \(n=d^2\) the probability of covering \(\Theta(d^2)\) prescribed triples is \(O(d^{-2})\). Deterministic inclusion or property verification on the actual sample is required.
+- **Site permutations and hidden row/column indexing** must be audited on the realized incidence matrix; grid row/column structure is not intrinsic under a hidden rename.
+- **Two-fault overload** is the decisive boundary: a one-fault proof based on weight-\(3\) relations does not survive two faults. Over \(\mathbb Z/4\), binary kernel distance must be at least \(5\), including value-\(2\) lifts.
+
+---
+
+## 8. Observations, inferences, and unresolved inputs
+
+**Direct observations from the supplied text/formula:** the digit-carry identity, the \(a=2\) canonical identity \(C(d-2\mathbf1)=2\mathbf1-C(d)\), the value-\(2\) blindness of even coefficients, the exact identity \(-4c+b=4(4-c)+b\pmod{16}\), the fixed-total-\(4\) partition uniqueness \((1,1,2)\), and the random-menu inclusion bound \(m/N\) are all algebraic or elementary counting consequences stated above.
+
+**Inferences requiring implementation confirmation:**
+
+1. Whether \(r_0\) is included in sign-lock or discarded/projected out. This completely changes whether an anchor glitch is instantly visible or pure world translation.
+2. The exact meaning of \(h\): known offset, hidden global phase, or the polarity parameter itself. If unknown, its nonzero residue class behaves as a permanent anchor bias of \(1\) in the high digit.
+3. Whether faults alter only the high digit mod \(4\) or the full \(\mathbb Z/16\) tick. This changes the anchor condition from \(2c_0\notin U\) to \(8c_0\notin U_{16}\), and affects whether a value-\(8\) lift is physically allowed.
+4. Whether faults hit underlying site values before probes propagate gains, or can hit computed probe outputs directly. In the latter case each output is an independent coordinate error and probe-level redundancy is required.
+5. The exact site count relative to \(d\) (I gave both \(n=d^2\) and \(n=4d^2\) bounds), sampling with or without replacement, and whether the menu is labeled/ordered.
+6. The formal definition of “gain” and whether any probes use signed \( \pm4gx\) conventions in which the \(c\leftrightarrow4-c\) complement map is actually applied by the decoder.
+
+These inputs should be resolved before treating any of the conditional kill-controls as a pass/fail verdict on the concrete implementations.

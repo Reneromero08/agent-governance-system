@@ -1,0 +1,888 @@
+# Wave 36D — Freestanding x86 QEMU Kernel Design
+
+**Status of this document:** design/specification only. No file access, compilation, or QEMU execution was performed here. The reference commit and the canonical Wave 36A–C engine equations were not supplied in the prompt.
+
+Two consequences are stated up front:
+
+1. The **packet ABI, memory layout, XOR borrow/uncompute protocol, SHA-256 restoration check, and NK3 kill logic** below are fully specified and independent of engine internals.
+2. The **OP1–OP4 cores** are exact, self-contained integer instantiations consistent with the engine names. If Compass Reader 63/64/65, Primon Studies 263/264, or C-Wall defines different canonical formulas, replace only those core functions; the ABI and isolation machinery remain unchanged.
+
+The `1.37e18` B_16 count is rounded in the brief. I use
+
+```c
+#define B16_WORLDS 1370000000000000000ULL
+```
+
+as a provisional validation bound. If the exact Compass cardinality differs, only this constant changes.
+
+---
+
+## 1. Boot image and physical memory map
+
+### 1.1 Link and load addresses
+
+- Link address: `0x00100000`.
+- ELF32 i386, `ET_EXEC`, no interpreter, no dynamic section, no libc, no libgcc.
+- Entry symbol `_start`.
+- Multiboot 1 header must be in the first 8192 bytes of the ELF file and 4-byte aligned.
+- No paging; flat 32-bit protected mode. The kernel relies on QEMU multiboot entering with paging disabled. This is the standard QEMU multiboot behavior; if `CR0.PG` were set, the “physical address” guarantee would not hold and the kernel should fail closed rather than pretend the slab was physical.
+
+Multiboot header:
+
+```asm
+.section .multiboot, "a"
+.align 4
+.long 0x1BADB002                    /* magic */
+.long 0x00000003                    /* page-align modules + memory info */
+.long -(0x1BADB002 + 0x00000003)
+```
+
+QEMU passes the multiboot information pointer in `EBX` and `0x2BADB002` in `EAX`. The boot stub should:
+
+1. `cli`
+2. Set `ESP = stack_top`.
+3. Save `EBX` in `ESI`.
+4. Zero `[__bss_start, __bss_end)`.
+5. Build and load a private flat GDT:
+   - null selector
+   - code `0x08`: base 0, limit 4 GiB, 32-bit, access `0x9A`
+   - data `0x10`: base 0, limit 4 GiB, 32-bit, access `0x92`
+6. Far-jump to `0x08`, reload `DS/ES/FS/GS/SS = 0x10`.
+7. Align stack downward to 16 bytes, place `ESI` as the argument, call `kmain`.
+8. On return, halt forever.
+
+No IDT is required because interrupts remain disabled. Serial output is polled COM1 at `0x3F8`.
+
+### 1.2 Processor/build flags
+
+Required compilation flags, exactly as specified, plus conservative freestanding additions:
+
+```text
+-m32 -ffreestanding -O2 -fno-builtin -nostdlib
+-mno-sse -mno-sse2 -mno-mmx -mno-80387
+-Wall -Wextra -Werror
+-fno-pic -fno-pie -fno-stack-protector
+-fno-asynchronous-unwind-tables -fno-unwind-tables
+-fno-tree-loop-distribute-patterns -fno-common
+```
+
+Do not include host headers. Define `uint8_t`, `uint16_t`, `uint32_t`, `uint64_t`, `int32_t`, `int64_t` locally.
+
+Provide private implementations of `memset`, `memcpy`, `memmove`, and `memcmp` because GCC may still emit calls to them even in freestanding code. No name collision occurs because there is no libc.
+
+Link:
+
+```text
+ld -m elf_i386 -nostdlib --build-id=none -T w36d.ld -o w36d.elf start.o w36d.o
+```
+
+Linker sketch:
+
+```ld
+ENTRY(_start)
+SECTIONS {
+  . = 0x00100000;
+  .text : {
+    KEEP(*(.multiboot))
+    *(.text.boot)
+    *(.text*)
+  }
+  .rodata : { *(.rodata*) }
+  .data   : { *(.data*) }
+  .bss    : {
+    __bss_start = .;
+    *(.bss*)
+    *(COMMON)
+    . = ALIGN(16);
+    stack_bottom = .;
+    . = . + 8192;
+    stack_top = .;
+    __bss_end = .;
+  }
+  /DISCARD/ : { *(.comment) *(.note*) *(.eh_frame*) }
+}
+```
+
+Verify `.multiboot` file offset is below 8192 bytes. A typical ELF text segment offset of `0x1000` is acceptable; a larger offset is not.
+
+### 1.3 Physical RAM regions
+
+| Region | Physical range | Size | Purpose |
+|---|---:|---:|---|
+| Kernel | around `0x00100000` | small | code/data/BSS/stack |
+| Initrd | multiboot module | 80 bytes packet | input ABI |
+| Dirty slab | `0x04000000..0x0400FFFF` | 65,536 bytes | SHA-256 restored dirty RAM |
+| Stack | inside kernel BSS | 8,192 bytes | no recursion |
+
+The QEMU invocation must provide enough RAM:
+
+```text
+qemu-system-i386 -m 128M \
+  -kernel w36d.elf -initrd w36d.pkt \
+  -display none -serial stdio -monitor none -no-reboot \
+  -device isa-debug-exit,iobase=0x501,iosize=0x04
+```
+
+Before touching the slab, `kmain` must validate:
+
+- multiboot flags include memory info and modules;
+- `mods_count == 1`;
+- module length is at least 80 bytes;
+- initrd range does not overlap `[0x04000000, 0x04010000)`;
+- `mem_upper >= 64576` KiB, because:
+  `(0x04010000 - 0x00100000) / 1024 = 64576`;
+- the packet passes all validation and CRC checks.
+
+Any failure here exits before any slab write.
+
+---
+
+## 2. Binary packet ABI
+
+All multi-byte fields are **little-endian**. All offsets are from `mod_start`. Do not cast the initrd pointer directly to a C struct; decode bytes explicitly to avoid alignment assumptions.
+
+Fixed packet size: **80 bytes**. No body, no entries array.
+
+| Offset | Size | Field | Required value / meaning |
+|---:|---:|---|---|
+| 0 | 4 | `magic` | `0x44363357`, bytes `"W36D"` |
+| 4 | 2 | `version` | `1` |
+| 6 | 2 | `hdr_bytes` | `80` |
+| 8 | 4 | `total_bytes` | `80` |
+| 12 | 4 | `op_mask` | bit0 OP1, bit1 OP2, bit2 OP3, bit3 OP4 |
+| 16 | 4 | `controls` | bit flags below |
+| 20 | 4 | `dirt_seed` | any `uint32_t`; zero normalized internally |
+| 24 | 4 | `dirt_bytes` | `65536` (`0x00010000`) |
+| 28 | 4 | `op1_fault_bit` | 0..6 when OP1 fault injection is enabled, otherwise must be 0 |
+| 32 | 8 | `op1_input` | B_16 world rank `w` |
+| 40 | 8 | `op2_input` | non-negative Primon seed `S2` |
+| 48 | 8 | `op3_input` | C-Wall hopper input `x` |
+| 56 | 8 | `op4_input` | witness pair `(a,b)` |
+| 64 | 8 | `nonce` | public nonce; OP4 target derivation |
+| 72 | 4 | `crc32` | CRC-32/ISO-HDLC over bytes `[0,72)` |
+| 76 | 4 | `reserved0` | must be `0` |
+
+### 2.1 Validation
+
+Reject the packet before touching the slab unless all hold:
+
+```c
+get32(p, 0)  == 0x44363357u
+get16(p, 4)  == 1
+get16(p, 6)  == 80
+get32(p, 8)  == 80
+(get32(p, 12) & 0x7u) == 0x7u
+(get32(p, 12) & ~0xFu) == 0
+(get32(p, 16) & ~0x7u) == 0
+get32(p, 24) == 65536u
+get32(p, 76) == 0
+crc32_bytes(p, 72) == get32(p, 72)
+```
+
+Additional checks:
+
+- `op1_input < B16_WORLDS`.
+- `op2_input < 0x8000000000000000ULL` so the signed `int64_t` seed is non-negative.
+- If `controls & 1`: NK3 skip-uncompute requested.
+- If `controls & 2`: OP1 single-codeword-bit fault injection requested; then `op1_fault_bit <= 6`.
+- If not `controls & 2`: `op1_fault_bit == 0`.
+- If `controls & 4`: OP4 acceptance is required; then `op_mask & 8` must be set.
+- Bit 3 of `op_mask` is optional. If absent, OP4 is skipped.
+- Bits 3..31 of `controls` are reserved and must be zero.
+
+### 2.2 CRC
+
+No lookup table. Exact reflected CRC-32:
+
+```c
+static uint32_t crc32_bytes(const volatile uint8_t *p, unsigned n)
+{
+    uint32_t c = 0xFFFFFFFFu;
+    unsigned i, k;
+    for (i = 0; i < n; i++) {
+        c ^= p[i];
+        for (k = 0; k < 8; k++)
+            c = (c >> 1) ^ (0xEDB88320u & (0u - (c & 1u)));
+    }
+    return c ^ 0xFFFFFFFFu;
+}
+```
+
+CRC excludes bytes 72–79. `reserved0` is separately required to be zero.
+
+### 2.3 Public inputs, no hidden answers
+
+The packet contains only seeds, a public nonce, the OP4 witness pair, and control flags. It contains:
+
+- no expected SHA-256 digest;
+- no expected engine outputs;
+- no expected Compass heading or Primon center;
+- no precomputed Hamming codeword.
+
+The SHA-256 baseline is computed at runtime after the deterministic dirtying step. Standard FIPS SHA-256 constants and the small prime list are algorithmic constants, not answers.
+
+---
+
+## 3. Dirty slab: prefill, borrow, uncompute, restore
+
+The restored region is exactly:
+
+```text
+[0x04000000, 0x04010000)   65,536 bytes
+```
+
+Access it through volatile pointers. Use a compiler memory barrier before and after the engine phase.
+
+### 3.1 Dirtying before the baseline hash
+
+The slab must not be assumed to be zero or initialized by the loader. Before `H0` is taken, XOR a deterministic nonzero xorshift pattern into all 16,384 32-bit words:
+
+```c
+uint32_t s = dirt_seed ? dirt_seed : 0x9E3779B9u;
+for (i = 0; i < 16384; i++) {
+    s ^= s << 13;
+    s ^= s >> 17;
+    s ^= s << 5;
+    slab_u32[i] ^= s;
+}
+```
+
+This guarantees nonzero dirty content even if QEMU left the region zero, while still preserving any pre-existing bits through XOR. This dirtying step occurs **before** `H0`; it is not part of the restoration obligation. The restoration invariant is:
+
+```text
+H0 = SHA-256(physical bytes at 0x04000000 after prefill, before engines)
+H1 = SHA-256(physical bytes at 0x04000000 after all normal releases)
+```
+
+Normal success requires `H1 == H0`.
+
+### 3.2 Engine scratch regions and XOR tags
+
+| Engine | Base | Borrow tag at base | Additional disturbed words |
+|---|---:|---:|---|
+| OP1 | `0x04000000` | `0x51A7C0DE` at `+0x000` | packed result at `+0x004` |
+| OP2 | `0x04001000` | `0x2B7E1516` at `+0x000` | `cxq, cyq, rq, rint` at `+0x004..+0x013` |
+| OP3 | `0x04002000` | `0x9E3779B9` at `+0x000` | output `a,b,c,d` as four little-endian 64-bit words at `+0x008..+0x027` |
+| OP4 | `0x04003000` | `0xC3A5F00D` at `+0x000` | `lhs` and `target` at `+0x004`, `+0x008` |
+
+Unused slab bytes remain dirty but untouched.
+
+The tag XOR is the reservation/borrow mark. The result words are XOR-disturbed into the slab after computation. Release is exact cancellation:
+
+```text
+(x XOR tag) XOR tag = x
+(x XOR state) XOR state = x
+```
+
+All access to the slab must be volatile XOR writes so the compiler cannot cancel the borrow/release pair into a no-op. A read-back to extract outputs comes from engine registers/local copies, never from reading a dirty word and pretending it is a clean temporary.
+
+For an engine that runs normally:
+
+1. XOR its tag into its first slab word.
+2. Run the engine, producing outputs in registers/stack.
+3. XOR the listed output words into the slab.
+4. Copy outputs out for reporting.
+5. XOR the same output words back out.
+6. XOR the tag back out.
+
+OP3’s tag is nonzero, so skipping its release guarantees at least one 32-bit slab word differs from its pre-engine value.
+
+### 3.3 NK3 skip-uncompute kill control
+
+`controls bit 0` is:
+
+```text
+NK3_SKIP_OP3_UNCOMPUTE
+```
+
+When set:
+
+- OP1, OP2, and OP4 still execute their normal release;
+- OP3 still executes its computation, output extraction, and round-trip self-check;
+- the entire OP3 release at `0x04002000` is skipped: neither its output words nor its tag are XORed back.
+
+Expected result:
+
+```text
+RESTORE = 0
+STATUS  = NK3_KILL_DETECTED
+```
+
+If NK3 is set and `H1 == H0`, the kernel must report `STATUS=FAIL`, not success. If NK3 is clear and `H1 != H0`, the kernel must report `STATUS=FAIL`.
+
+This is the negative control proving that “skip uncompute” is physically observable and cannot silently pass.
+
+---
+
+## 4. Fixed-point and integer-division policy
+
+### 4.1 Q16.16
+
+The only fractional format used in W36D is signed two’s-complement **Q16.16**:
+
+```text
+stored int32_t V represents real value V / 65536
+range: -32768.0 .. +32767.9999847412109375
+```
+
+OP2’s coordinates lie in `[-32768, 32767]`, so its centers and radii fit exactly in this format.
+
+Exact conversions used:
+
+```text
+real center x = (xmin + xmax) / 2
+cxq = (xmin + xmax) * 32768          // exact Q16.16
+real L-infinity radius = max(dx,dy) / 2
+rq = max(dx,dy) * 32768              // exact Q16.16
+```
+
+In C, avoid left-shifting a negative signed value. Use multiplication by `32768` where it fits, or unsigned 32-bit bit manipulation. No division is required.
+
+If a future engine needs Q16.16 multiplication, the intended helper is:
+
+```c
+(int32_t)(((int64_t)a * (int64_t)b) >> 16)
+```
+
+with an explicit 32×32→64 multiply guard if needed. W36D itself does not require Q16.16 multiplication.
+
+### 4.2 No 64-bit division
+
+W36D must never use 64-bit `/` or `%`. In particular:
+
+- SHA-256 uses only 32-bit add, rotate, xor, shifts.
+- CRC uses only shifts and xor.
+- OP1 uses 32-bit multiply/xor/rotate and 64-bit compare only.
+- OP2 computes residues without division (bitwise modular reduction below).
+- OP2 centers/radii use shifts and small multiplications.
+- OP3 is pure 64-bit add/sub/xor and fixed rotations.
+- OP4 uses 32-bit modular multiplication only.
+- Serial output is hexadecimal only, avoiding decimal conversion divisions entirely.
+
+No libgcc is linked. Therefore any accidental helper reference such as `__divdi3`, `__udivdi3`, `__moddi3`, `__umoddi3`, `__muldi3`, or variable 64-bit shift helpers becomes a link failure rather than a silent dependency.
+
+All 64-bit shifts in the design are by compile-time constants. Rotations are fixed literal amounts. If a compiler emits an out-of-line helper for any 64-bit operation, replace that operation with explicit two-32-bit-limb code rather than linking libgcc.
+
+---
+
+## 5. Engine OP1 — B_16 Zero-Table 1-Fault Self-Correcting Compass
+
+### 5.1 Heading function
+
+Input is a B_16 world rank `w`, validated as `w < B16_WORLDS`.
+
+The 16-value bearing is computed arithmetically with no lookup table:
+
+```c
+uint32_t lo = (uint32_t)w;
+uint32_t hi = (uint32_t)(w >> 32);
+
+uint32_t a = lo ^ rotl32(hi, 13) ^ 0x9E3779B9u;
+uint32_t b = hi ^ rotl32(lo, 7)  ^ 0x85EBCA6Bu;
+
+a ^= a >> 16; a *= 0x7FEB352Du; a ^= a >> 15;
+a *= 0x846CA68Bu; a ^= a >> 16;
+
+b ^= b >> 16; b *= 0x85EBCA6Bu; b ^= b >> 13;
+b *= 0xC2B2AE35u; b ^= b >> 16;
+
+uint32_t bearing = (a ^ rotl32(b, 11)) >> 28;   // 0..15
+```
+
+All arithmetic is modulo `2^32`. No table is indexed by world rank, head, or bearing.
+
+### 5.2 Hamming [7,4,3] encode
+
+Encode the four bearing bits as a 7-bit single-error-correcting code. Bit positions are numbered 1..7; bit index 0 corresponds to position 1.
+
+Let:
+
+```text
+data bits:
+  d0 = bearing bit 0  -> position 3
+  d1 = bearing bit 1  -> position 5
+  d2 = bearing bit 2  -> position 6
+  d3 = bearing bit 3  -> position 7
+
+parity:
+  p1 at position 1 covers 1,3,5,7: p1 = d0 ^ d1 ^ d3
+  p2 at position 2 covers 2,3,6,7: p2 = d0 ^ d2 ^ d3
+  p4 at position 4 covers 4,5,6,7: p4 = d1 ^ d2 ^ d3
+```
+
+Packed codeword:
+
+```c
+uint32_t c = (p1 << 0) | (p2 << 1) | (d0 << 2) |
+             (p4 << 3) | (d1 << 4) | (d2 << 5) | (d3 << 6);
+```
+
+If `controls & 2`, inject the single codeword fault:
+
+```c
+c ^= 1u << op1_fault_bit;       // bit 0..6
+```
+
+This is a fault in the encoded codeword only, not an arbitrary CPU instruction fault. That limitation is stated explicitly.
+
+### 5.3 Zero-table syndrome decoder
+
+```c
+uint32_t s0 = ((c >> 0) & 1u) ^ ((c >> 2) & 1u) ^
+              ((c >> 4) & 1u) ^ ((c >> 6) & 1u);
+uint32_t s1 = ((c >> 1) & 1u) ^ ((c >> 2) & 1u) ^
+              ((c >> 5) & 1u) ^ ((c >> 6) & 1u);
+uint32_t s2 = ((c >> 3) & 1u) ^ ((c >> 4) & 1u) ^
+              ((c >> 5) & 1u) ^ ((c >> 6) & 1u);
+
+uint32_t idx = s0 | (s1 << 1) | (s2 << 2);
+uint32_t corr = 0;
+if (idx != 0) {
+    c ^= 1u << (idx - 1);
+    corr = 1;
+}
+
+uint32_t decoded = ((c >> 2) & 1u) |
+                   (((c >> 4) & 1u) << 1) |
+                   (((c >> 5) & 1u) << 2) |
+                   (((c >> 6) & 1u) << 3);
+```
+
+Exactness:
+
+- No fault: `idx == 0`, `corr == 0`, `decoded == bearing`.
+- One flipped codeword bit at position `j`: syndrome equals the 3-bit binary value `j`; the decoder flips bit `j-1`; `decoded == bearing`, `corr == 1`.
+- Two flipped bits are **not** guaranteed corrected. The guarantee is strictly single-codeword-bit correction.
+
+Self-check required for OP1 success:
+
+```text
+if no injection: corr == 0 and decoded == bearing
+if injection:    corr == 1 and decoded == bearing
+```
+
+Packed slab word:
+
+```text
+bearing | (decoded << 4) | (corr << 8) | (code_after_correction << 16)
+```
+
+The Hamming decoder uses no syndrome lookup table.
+
+---
+
+## 6. Engine OP2 — Primon Sub-103 Chebyshev-Center Pure-Int64 Reader
+
+### 6.1 Sub-103 prime set
+
+Use all 26 primes strictly below 103:
+
+```text
+2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37,
+41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89,
+97, 101
+```
+
+### 6.2 Division-free residue reduction
+
+`S2` is a validated non-negative `int64_t`. Compute `S2 mod p` using binary long reduction over all 64 bits, with invariant `0 <= r < p`:
+
+```c
+static uint32_t mod_sub103(uint64_t s, uint32_t p)
+{
+    uint32_t r = 0;
+    uint32_t words[2];
+    unsigned wi, byte_no, bit;
+
+    words[0] = (uint32_t)s;
+    words[1] = (uint32_t)(s >> 32);
+
+    for (wi = 2; wi-- > 0; ) {
+        uint32_t w = words[wi];
+        for (byte_no = 0; byte_no < 4; byte_no++) {
+            uint32_t byte = (w >> 24) & 0xFFu;
+            w <<= 8;
+            for (bit = 0; bit < 8; bit++) {
+                r = (r << 1) | ((byte >> 7) & 1u);
+                byte <<= 1;
+                if (r >= p) r -= p;
+            }
+        }
+    }
+    return r;
+}
+```
+
+Because `p < 103`, before each bit step `r < p < 103`; after shifting and adding one bit, `r < 2p`; one conditional subtraction restores the invariant. No division instruction is used.
+
+### 6.3 Primon point generator
+
+For prime index `i = 0..25`, let `ri = S2 mod p_i`. Generate 26 integer points in the box `[-32768, 32767]^2`:
+
+```c
+uint32_t xh = ri * 1103515245u + 12345u;       // mod 2^32
+uint32_t yh = ri * 1664525u   + 1013904223u;   // mod 2^32
+
+int64_t xi = (int64_t)((xh >> 8) & 0xFFFFu) - 32768;
+int64_t yi = (int64_t)((yh >> 8) & 0xFFFFu) - 32768;
+```
+
+All point coordinates, bounding box, center, radius, and verification are held in `int64_t`. The residue-generation intermediates are 32-bit unsigned; no floats and no 64-bit division are used.
+
+Track:
+
+```text
+xmin, xmax, ymin, ymax over all 26 points
+dx = xmax - xmin      in [0, 65535]
+dy = ymax - ymin      in [0, 65535]
+```
+
+### 6.4 Exact L-infinity Chebyshev center
+
+For integer points `P_i = (x_i, y_i)`, the minimal integer-radius L-infinity ball containing all points has:
+
+```text
+R_int = max( ceil(dx/2), ceil(dy/2) )
+      = max( (dx + 1) >> 1, (dy + 1) >> 1 )
+```
+
+Choose the floor-midpoint integer center:
+
+```text
+cx_int = xmin + (dx >> 1)       // floor((xmin + xmax)/2)
+cy_int = ymin + (dy >> 1)
+```
+
+The real-valued L-infinity Chebyshev center and real radius in Q16.16 are:
+
+```text
+cxq = (xmin + xmax) * 32768
+cyq = (ymin + ymax) * 32768
+rq  = max(dx, dy) * 32768
+```
+
+Derivation: an integer center `c` and integer radius `R` contain every point in the L-infinity ball iff
+
+```text
+c_x in [xmax - R, xmin + R]
+c_y in [ymax - R, ymin + R].
+```
+
+These integral intervals are nonempty iff `2R >= dx` and `2R >= dy`, giving the stated minimum `R_int`. The chosen midpoint achieves equality at the extremal coordinates.
+
+Self-check:
+
+```c
+maxdist = 0;
+for each point:
+    ex = abs64(xi - cx_int);
+    ey = abs64(yi - cy_int);
+    d  = max(ex, ey);
+    maxdist = max(maxdist, d);
+require(maxdist == R_int);
+```
+
+This is exact, not a heuristic.
+
+---
+
+## 7. Engine OP3 — C-Wall 1 Gen-5 Exact 4-Reg 20-Expander Chain Hopper
+
+### 7.1 Working state
+
+The hopper working state is exactly four 64-bit registers:
+
+```text
+(a, b, c, d) in (uint64_t)^4
+```
+
+The kernel may spill copies to the stack for reporting and self-check; the engine transformation itself is defined on four 64-bit words.
+
+Rotations use fixed literal counts. No lookup table and no 64-bit division are used.
+
+### 7.2 Initialization
+
+For input `x = op3_input`:
+
+```c
+uint64_t a = x ^ 0x243F6A8885A308D3ULL;
+uint64_t b = x + 0x13198A2E03707344ULL;
+uint64_t c = rotl64(x, 23) ^ 0xA4093822299F31D0ULL;
+uint64_t d = x + 0x082EFA98EC4E6C89ULL;
+```
+
+### 7.3 One expander round
+
+Round constants are generated by repeated 64-bit addition, not a table:
+
+```c
+K0 = 0x9E3779B97F4A7C15ULL
+K1 = 0xD1B54A32D192ED03ULL
+k_0 = K0
+k_{i+1} = k_i + K1    (mod 2^64)
+```
+
+Each of the 20 rounds is:
+
+```c
+static void expander_forward(uint64_t *a, uint64_t *b,
+                             uint64_t *c, uint64_t *d,
+                             uint64_t k)
+{
+    *a += *b;
+    *c ^= rotl64(*d, 13);
+    *b += *c;
+    *d ^= rotl64(*a, 29);
+    *a  = rotl64(*a, 7);
+    *c  = rotl64(*c, 19);
+    *b ^= k;
+    *d += k;
+}
+```
+
+Execute forward for `i = 0..19`, starting with `k = K0` and adding `K1` after each round. The 20 rounds can be viewed as five generations of four expander steps; the generation boundary is bookkeeping only.
+
+Save the four forward output words.
+
+### 7.4 Exact inverse
+
+Every elementary operation above is a bijection. The exact reverse round is:
+
+```c
+static void expander_inverse(uint64_t *a, uint64_t *b,
+                             uint64_t *c, uint64_t *d,
+                             uint64_t k)
+{
+    *d -= k;
+    *b ^= k;
+    *c  = rotl64(*c, 45);      // rotr64(c, 19)
+    *a  = rotl64(*a, 57);      // rotr64(a, 7)
+    *d ^= rotl64(*a, 29);
+    *b -= *c;
+    *c ^= rotl64(*d, 13);
+    *a -= *b;
+}
+```
+
+Inverse loop:
+
+```text
+after forward, k_end = K0 + 20*K1 (mod 2^64)
+set k = k_end
+for i = 19 down to 0:
+    k -= K1
+    expander_inverse(a,b,c,d,k)
+```
+
+After all 20 inverse rounds, regenerate the four initialization values from `x` and require exact equality with the recovered state. This is the exactness self-check:
+
+```text
+a_recovered == a_init
+b_recovered == b_init
+c_recovered == c_init
+d_recovered == d_init
+```
+
+If the inverse check fails, `OP3 ok=0` and the overall kernel status is failure, after still performing the release path.
+
+**Honesty note:** “expander” here names the invertible ARX mixing step. This specification proves bijectivity and exact round-trip recovery. It does not prove a graph-theoretic spectral expansion theorem. If C-Wall 1 Gen-5 requires genuine expander graph adjacency/expansion bounds, those equations must be supplied and substituted into the four-register step.
+
+---
+
+## 8. Optional OP4 — C-Wall 3 Nonlinear Witness Verifier
+
+OP4 runs only when `op_mask & 8`.
+
+Split the 64-bit witness and public nonce:
+
+```c
+uint32_t a = (uint32_t)op4_input;
+uint32_t b = (uint32_t)(op4_input >> 32);
+
+uint32_t target =
+    (uint32_t)nonce ^ rotl32((uint32_t)(nonce >> 32), 1);
+
+uint32_t lhs = a * a + a * b + b;    // all modulo 2^32
+uint32_t ok  = (lhs == target);
+```
+
+This verifies the public nonlinear relation
+
+```text
+a^2 + a*b + b == target   (mod 2^32).
+```
+
+- Multiplication is unsigned 32-bit modular multiply, no 64-bit division and no helper library.
+- The packet carries the witness `(a,b)` and the public nonce; the target is derived publicly. No hidden expected answer is stored.
+- If OP4 rejects and `controls & 4` is not set, the rejection is reported informationally and does not fail overall restoration.
+- If OP4 rejects and `controls & 4` is set, mandatory verification fails and overall status is `FAIL`.
+- OP4 still always releases its slab tag/words before the final SHA check, even when the witness is rejected.
+
+---
+
+## 9. SHA-256 FIPS 180-4 restoration
+
+### 9.1 Function
+
+Implement SHA-256 exactly per FIPS 180-4 for the fixed 65,536-byte physical region at `0x04000000`.
+
+- Initial hash values:
+  `0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19`.
+- 64 round constants `K[0..63]` exactly as FIPS 180-4 §4.2.2.
+- Standard 64-word schedule, compression, and final addition modulo `2^32`.
+- Fixed region length: 65,536 bytes = 1,024 data blocks of 64 bytes, followed by one padding block:
+  - byte 0 = `0x80`
+  - bytes 1..55 = `0x00`
+  - bytes 56..63 = big-endian 64-bit bit length `524288 = 0x0000000000080000`
+- Digest output is `H0..H7` serialized big-endian as 32 bytes / 64 lowercase hex characters.
+
+Read bytes through:
+
+```c
+const volatile uint8_t *p = (const volatile uint8_t *)0x04000000u;
+```
+
+Because paging is off and the address is a physical address in flat mode, these reads hit the physical slab.
+
+### 9.2 Hash sequence
+
+1. Validate packet and memory.
+2. Dirty the full 64 KiB slab with the xorshift XOR pattern.
+3. Compute `H0 = SHA256_phys(0x04000000, 0x10000)`.
+4. Run OP1, OP2, OP3, optional OP4.
+5. Extract and save all outputs.
+6. Release OP4 if run; release OP3 unless NK3; release OP2; release OP1.
+7. Memory barrier.
+8. Compute `H1 = SHA256_phys(0x04000000, 0x10000)`.
+9. `RESTORE = (H0 == H1)` and report both digests.
+
+The uncompute identity is algebraic and exact word-by-word. SHA-256 equality is the end-to-end physical verification. Strictly, SHA-256 equality is computational collision-resistant evidence, not a formal injectivity theorem; combined with the exact XOR cancellation it is the appropriate practical dirty-RAM check.
+
+---
+
+## 10. Status, serial output, and QEMU exit
+
+### 10.1 Status rules
+
+Mandatory engine checks:
+
+- OP1 correction/decoding check;
+- OP2 Chebyshev-center check;
+- OP3 20-round inverse check;
+- OP4 only if `controls & 4`.
+
+Then:
+
+```text
+if controls & 1:                    // NK3
+    STATUS = (mandatory_ok && !RESTORE) ? NK3_KILL_DETECTED : FAIL
+else:
+    STATUS = (mandatory_ok && RESTORE)  ? PASS : FAIL
+```
+
+Always continue through release and hashing after engines have borrowed the slab. Do not early-return between borrow and release.
+
+### 10.2 Serial report
+
+ASCII, lowercase hexadecimal, deterministic. One possible exact format:
+
+```text
+W36D/1
+PKT=OK crc=<8hex>
+OP1 world=<16hex> bearing=<1hex> code=<2hex> decoded=<1hex> corr=<1hex> ok=<0|1>
+OP2 seed=<16hex> cx=<8hex> cy=<8hex> rint=<8hex> cxq=<8hex> cyq=<8hex> rq=<8hex> ok=<0|1>
+OP3 in=<16hex> a=<16hex> b=<16hex> c=<16hex> d=<16hex> rt=<0|1> ok=<0|1>
+OP4 run=<0|1> a=<8hex> b=<8hex> lhs=<8hex> target=<8hex> ok=<0|1> req=<0|1>
+SHA0=<64hex>
+SHA1=<64hex>
+RESTORE=<0|1>
+STATUS=<PASS|NK3_KILL_DETECTED|FAIL>
+```
+
+Early failures before slab work print:
+
+```text
+PKT=BAD code=<PKT|CRC|MEM|MOD>
+STATUS=FAIL
+```
+
+`cx`, `cy`, `cxq`, `cyq`, and `rq` are printed as two’s-complement hex bit patterns.
+
+### 10.3 QEMU exit code
+
+Use `isa-debug-exit` port `0x501`, 32-bit write `d`:
+
+```c
+static void qemu_exit(uint32_t d)
+{
+    __asm__ __volatile__("outl %0, %1" :: "a"(d), "d"((uint16_t)0x501));
+    for (;;) __asm__ __volatile__("hlt");
+}
+```
+
+QEMU maps written value `d` to process exit code `(d << 1) | 1`:
+
+| Kernel condition | Written d | QEMU process code |
+|---|---:|---:|
+| Normal PASS | 0 | 1 |
+| NK3 kill correctly detected | 1 | 3 |
+| Any FAIL | 2 | 5 |
+
+Serial `STATUS=` is authoritative. If `isa-debug-exit` is absent, the kernel prints the report and halts.
+
+---
+
+## 11. Build and binary guards
+
+The following checks are required; these are commands for the implementing worker/harness, not claims of already-observed results.
+
+```text
+stat -c '%s' w36d.elf
+size -A w36d.elf
+readelf -h w36d.elf
+readelf -l w36d.elf
+objdump -h w36d.elf
+nm -u w36d.elf
+```
+
+Acceptance conditions:
+
+1. `w36d.elf` file size strictly below 32,768 bytes; preferably loaded text+data+BSS also below 32,768 bytes.
+2. ELF32 Intel 80386, `ET_EXEC`, entry `_start`.
+3. No `PT_INTERP`, no dynamic section.
+4. `.multiboot` is within the first 8,192 file bytes.
+5. `nm -u w36d.elf` prints nothing.
+6. Disassembly contains no symbol/call references to:
+   - `__divdi3`, `__udivdi3`, `__moddi3`, `__umoddi3`
+   - `__muldi3`, `__ashldi3`, `__ashrdi3`, `__lshrdi3`
+   - `__udivsi3`, `__divsi3`
+7. Disassembly contains no x87/SSE/MMX instructions or registers.
+8. No unresolved `memset`, `memcpy`, `memmove`, or `memcmp`.
+9. Serial run with a valid packet gives `STATUS=PASS`, `RESTORE=1`, `H0 == H1`.
+10. Same packet with `controls bit0=1` gives `STATUS=NK3_KILL_DETECTED`, `RESTORE=0`, `H0 != H1`.
+11. Same packet with OP1 fault injection gives `corr=1`, `decoded=bearing`, `OP1 ok=1`, and normal `RESTORE=1`.
+12. OP4 with an intentionally wrong witness gives `OP4 ok=0`; it fails overall only when `controls bit2=1`.
+
+Budget estimate: boot/GDT/serial under about 0.5 KiB, SHA-256 around 1–2 KiB with constants, four engine cores well under 4 KiB, parser/output under 1 KiB, plus 8 KiB BSS stack. This is comfortably below the 32 KiB target, but the actual size has not been measured here.
+
+---
+
+## 12. Failure modes, limits, and missing evidence
+
+### Honest limits
+
+- OP1 corrects **one bit in the 7-bit Hamming codeword**. It does not claim correction of arbitrary CPU faults, two-bit codeword errors, or faults in the bearing computation itself. Two-bit errors can be miscorrected by a perfect Hamming code; no extended detection is claimed.
+- OP2 is an exact L-infinity Chebyshev center reader for the 26 generated points. It is not a Euclidean minimum-enclosing-circle solver and uses no square roots or floats. If “Chebyshev center” in Studies 263/264 means a different norm or LP, the center routine must be replaced.
+- OP3 proves exact 4-register ARX bijectivity and 20-round round-trip inversion. It does not prove spectral expansion of a graph unless a separate graph definition is supplied.
+- SHA-256 equality is computational evidence of physical restoration; exact XOR cancellation is the algebraic guarantee, and SHA-256 provides the end-to-end physical check.
+- NK3 relies on the fixed nonzero OP3 tag `0x9E3779B9`; skipping OP3 release therefore necessarily changes at least one slab word. Whether the SHA-256 digest differs is overwhelmingly likely but not a formal injectivity theorem.
+- No complexity wall is claimed or resolved. This is an integration and dirty-state verification kernel, not a complexity result.
+- QEMU must provide at least 128 MiB RAM and must not load the initrd over `0x04000000..0x0400FFFF`; otherwise the kernel fails closed before borrowing.
+- Multiboot is assumed to enter with paging off and flat protected mode. If that assumption is violated, physical SHA restoration is not established.
+
+### Missing evidence from this worker’s scope
+
+- The canonical Wave 36A–C equations for Compass B_16 heading, Primon Sub-103, C-Wall 1 Gen-5, and C-Wall 3 witness relation were not supplied; the engine cores above are explicit W36D instantiations consistent with the names, not verified copies of those files.
+- The exact integer cardinality of B_16 was not supplied; `1.37e18` is provisional.
+- No compilation, size, disassembly, or QEMU run was performed here, so the ELF size and boot results remain implementation checks for the executing worker.
+- The referenced commit `4b41fcb...` was not inspectable in this text-only assignment.

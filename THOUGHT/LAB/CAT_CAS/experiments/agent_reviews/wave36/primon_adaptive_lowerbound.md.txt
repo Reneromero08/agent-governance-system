@@ -1,0 +1,380 @@
+## 1. Scope and formal objects
+
+From the shared brief, take:
+
+- \(N=10{,}240\) sites, \(d=139\) directions, \(A\in\mathbb R^{N\times d}\), row \(a_j\in\mathbb R^{139}\).
+- \(v\in[-0.03,0.03]^{139}\), intercept \(h\), residual
+  \[
+  r_j(v,h)=a_j^\top v+h.
+  \]
+- Threshold \(\tau=1-\text{margin}\), and, as stated in the brief,
+  \[
+  R(v,h)=\{\,j\in\{0,\dots,N-1\}: |r_j(v,h)|\ge \tau\,\}.
+  \]
+- \(D=62.025793\times 10^{-6}\).
+
+A candidate \((v,h)\) is **certified** only if an independent interval/order-10 log-residue checker proves:
+
+1. the midpoint gap is strictly \(>D\), and
+2. for every \(j\notin R(v,h)\), both the \(+v\) and \(-v\) branches produce the exact baseline integer reading.
+
+Nothing below assumes that any proposed run already found any new sets. The reported existing sizes \([17,25,2034]\) and `minimum=3`, `met_five=false` are inputs. The cause of the 2034 set is an inference about the optimization geometry, not a trace observation.
+
+One guard: if the actual branch residuals are \(h\pm a_j^\top v\), then \(|a_j^\top v+h|<\tau\) alone is not generally sufficient for both branches. Unless WALL264 proves that equivalence under its log-residue model, the certifier must check both branch predicates. For search, the conservative safe condition can be
+\[
+\max\{|h+a_j^\top v|,\ |h-a_j^\top v|\}<\tau,
+\]
+which for real scalars is \(|a_j^\top v|+|h|<\tau\). This does not change the lower-bound theorem; it only prevents an unsound shrinking of \(R\).
+
+For rigorous numerical work, define a certified exception superset
+\[
+R^{+}=\{j:\text{the interval evaluator cannot prove site }j\text{ safe on both branches}\}.
+\]
+Outside \(R^{+}\) both branches are proven baseline-equal. Every lower-bound argument below can use \(R^{+}\); when intervals decide the boundary, \(R^{+}=R\). Equality \(|r_j|=\tau\) belongs to \(R\).
+
+---
+
+## 2. Exact lower-bound theorem
+
+### 2.1 Query-path lemma
+
+Fix a certified pair \((v,h)\) and its exception set \(R\).
+
+Let \(Q_0\) be the set of sites queried by a deterministic adaptive reader along the common baseline zero path. Suppose \(Q_0\cap R=\varnothing\). Then every answer received by the reader is baseline on both the \(+v\) and \(-v\) executions. It therefore follows the same decision sequence and produces the same output on both. Since the two certified states have different midpoint values, it cannot be correct on both. Hence
+\[
+Q_0\cap R\ne\varnothing.
+\tag{1}
+\]
+
+This is deterministic-path reasoning only; no distributional assumption is used.
+
+### 2.2 Fractional packing dual
+
+Suppose we have certified exception sets \(R_1,\dots,R_M\subseteq[N]\), with incidence matrix
+\[
+B_{j,k}=\mathbf 1[j\in R_k].
+\]
+
+The fractional hitting-set LP is
+\[
+\begin{aligned}
+\text{(H)}\qquad
+\min_{x\ge0}\quad & \sum_{j=1}^N x_j\\
+\text{s.t.}\quad & \sum_{j\in R_k} x_j\ge 1 && k=1,\dots,M .
+\end{aligned}
+\]
+Its dual is the fractional packing LP
+\[
+\begin{aligned}
+\text{(P)}\qquad
+\max_{w\ge0}\quad & \sum_{k=1}^M w_k\\
+\text{s.t.}\quad & \sum_{k:\,j\in R_k} w_k\le 1 && j=1,\dots,N .
+\end{aligned}
+\tag{2}
+\]
+
+For any feasible \(w\) of (2), let \(q_j=\mathbf 1[j\in Q_0]\). By (1),
+\[
+\sum_{k=1}^M w_k
+\le \sum_{k=1}^M w_k\sum_{j\in R_k}q_j
+= \sum_{j=1}^N q_j\sum_{k:j\in R_k}w_k
+\le \sum_{j=1}^N q_j
+=|Q_0|.
+\tag{3}
+\]
+Because \(|Q_0|\) is an integer,
+\[
+|Q_0|\ \ge\ \left\lceil \sum_{k=1}^M w_k\right\rceil .
+\tag{4}
+\]
+Strong LP duality says the right side is also \(\lceil \mathrm{opt}(\mathrm H)\rceil\), but only a **feasible exact rational \(w\)** is needed for the proof.
+
+If \(R_1,\dots,R_K\) are pairwise disjoint, choosing \(w_k=1\) gives \(\sum w_k=K\), hence query lower bound at least \(K\). Fractional weights matter when sets overlap: they can prove a ceiling larger than the maximum disjoint count, and in any case they allow using many partly overlapping candidates rather than discarding all of them.
+
+To certify `met_five`, it is enough to produce a feasible rational \(w\) with
+\[
+\sum_k w_k>4.
+\]
+
+---
+
+## 3. Why unregularized greedy/L1 proposals become dense
+
+The desired penalty is a count:
+\[
+\sum_{j=1}^N \mathbf 1\{|r_j|\ge\tau\}.
+\tag{5}
+\]
+Its natural convex/LP relaxation uses excess above the threshold:
+\[
+e_j\ge |r_j|-\tau,\qquad e_j\ge0,
+\qquad \sum_j e_j.
+\tag{6}
+\]
+The problem is that (6) is a **linear** penalty, not a count. If a wave-separation requirement can be achieved by distributing total excess \(E\) over many rows, then
+\[
+\sum_j e_j=E
+\]
+costs exactly the same for:
+
+- one site absorbing \(E\), giving one exception, or
+- \(m\) sites each absorbing \(E/m>0\), giving \(m\) exceptions.
+
+An unregularized LP, a greedy local step, or a poorly chosen vertex can therefore spread excess across hundreds or thousands of near-threshold sites. Greedy selection makes this worse when rows are correlated: a direction chosen because it has high midpoint leverage may push a large correlated family across the threshold; without deweighting or penalizing already-crossed sites, successive proposals keep selecting the same global direction.
+
+The mathematical remedy is to replace the linear penalty by a concave, increasing, saturating-like penalty, for example approximately (5). Concavity prefers concentrating excess into a few already-large residuals and makes small marginal crossings expensive. Reweighted L1 realizes concave minimization as a sequence of LPs.
+
+This explains the observed pattern \([17,25,2034]\) plausibly: 17 and 25 are localized perturbations, while 2034 looks like a linear-spreading or global-direction solution. It is an inference unless the old solver logs show which objective/weights produced the 2034 set.
+
+A small explicit counterexample to unweighted (6): suppose a surrogate constraint is simply
+\[
+\sum_{j=1}^m e_j\ge E,\qquad 0\le e_j\le M,
+\]
+with \(m\) symmetric sites and \(E/m>0\). The unweighted optimum has objective \(E\) for every feasible distribution, including the vertex \(e_1=E,e_{2..m}=0\) and the spread point \(e_j=E/m\) for all \(j\). There is no objective pressure distinguishing one exception from \(m\) exceptions. A concave penalty \(\sum_j\min(e_j/\kappa,1)\) strictly prefers the concentrated solution when \(E/\kappa>1\).
+
+---
+
+## 4. Exact reweighted-L1 LP formulation
+
+### 4.1 Search polytope
+
+Let \(\mathcal W\subseteq[-0.03,0.03]^{139}\times\mathbb R\) be the affine/polyhedral sufficient region used by the current WALL264 search to enforce the midpoint separation. If the gap is not globally affine, use whichever interval-valid affine cuts or local trust-region polytope WALL264 already uses. In all cases the final candidate must independently pass the exact order-10 certifier; satisfaction of \(\mathcal W\) is only a search condition.
+
+A useful finite intercept bound is
+\[
+|h|\le H_h:=\tau+0.03\max_j\|a_j\|_1.
+\]
+Beyond that range, no row can be safely below \(\tau\) for any allowed \(v\), so such a point cannot have a small exception set.
+
+Choose a guard \(\delta_g>0\), and set
+\[
+\sigma=\tau-\delta_g.
+\tag{7}
+\]
+The guard should exceed the interval-enclosure width of the verifier. Optimizing below the true threshold forces a robust margin.
+
+For a site set \(U\) that is currently forbidden from being exceptional, define the LP
+\[
+\begin{aligned}
+\text{(L)}\qquad
+\min_{v,h,e}\quad & \sum_{j=1}^N \rho_j e_j\\
+\text{s.t.}\quad
+& (v,h)\in\mathcal W,\quad -0.03\le v_i\le0.03,\quad |h|\le H_h,\\
+& e_j\ \ge\ a_j^\top v+h-\sigma && j=1,\dots,N,\\
+& e_j\ \ge\ -a_j^\top v-h-\sigma && j=1,\dots,N,\\
+& 0\le e_j\le M_j && j=1,\dots,N,\\
+& e_j=0 && j\in U,
+\end{aligned}
+\tag{8}
+\]
+where
+\[
+M_j=\max\bigl(0,\ H_h+0.03\|a_j\|_1-\sigma\bigr).
+\]
+At an optimum, minimal \(e_j\) equals
+\[
+e_j=\max\bigl(|a_j^\top v+h|-\sigma,\,0\bigr).
+\tag{9}
+\]
+For \(j\in U\), setting \(e_j=0\) enforces
+\[
+|a_j^\top v+h|\le\sigma<\tau,
+\tag{10}
+\]
+so no previously used site can re-enter the exception set.
+
+The LP has \(139+1+10{,}240=10{,}380\) variables and about \(20{,}480\) residual inequalities plus simple bounds and wave cuts. This is a moderate sparse LP; it can be solved in double/MPFR precision for search, with only the final certificates required to be rigorous.
+
+### 4.2 Reweighted iterations
+
+Choose a concave, increasing, differentiable penalty on \(e\ge0\), such as
+\[
+\phi_\kappa(e)=\kappa\log\!\left(1+\frac e\kappa\right),
+\qquad
+\phi_\kappa'(e)=\frac{\kappa}{\kappa+e}>0,
+\qquad
+\phi_\kappa''(e)<0.
+\tag{11}
+\]
+For optional site importance coefficients \(c_j\ge0\) (ordinary search uses \(c_j=1\); column-generation pricing uses \(c_j=y_j\), defined below), define
+\[
+\rho_j^{(\ell)}=c_j\,\phi_\kappa'\!\left(e_j^{(\ell)}\right)
+= c_j\,\frac{\kappa}{\kappa+e_j^{(\ell)}}.
+\tag{12}
+\]
+Start with \(e^{(0)}=0\), so \(\rho_j^{(0)}=c_j\). At iteration \(\ell\):
+
+1. Solve (8) with weights \(\rho^{(\ell)}\).
+2. Let \(e^{(\ell+1)}\) be the optimal excess vector.
+3. Update \(\rho^{(\ell+1)}\) by (12).
+4. Repeat for a fixed iteration budget or until the weighted decisions stabilize.
+
+This is a majorization-minimization algorithm because for concave \(\phi\),
+\[
+\phi(e)\le \phi(e^{(\ell)})+\phi'(e^{(\ell)})\,(e-e^{(\ell)}).
+\]
+Consequently,
+\[
+\sum_j c_j\phi(e_j^{(\ell+1)})
+\le \sum_j c_j\phi(e_j^{(\ell)})
++\sum_j \rho_j^{(\ell)}\bigl(e_j^{(\ell+1)}-e_j^{(\ell)}\bigr)
+\le \sum_j c_j\phi(e_j^{(\ell)}),
+\tag{13}
+\]
+because the second term is the change in the LP objective. The surrogate is bounded on the compact box, so the values decrease monotonically. This proves descent and boundedness, not global optimality.
+
+A piecewise-linear capped alternative is
+\[
+\phi_{\kappa,\varepsilon}(e)=
+\begin{cases}
+e/\kappa,&0\le e\le\kappa,\\[2mm]
+1+\varepsilon(e-\kappa)/\kappa,&e\ge\kappa,
+\end{cases}
+\quad 0<\varepsilon\ll1.
+\tag{14}
+\]
+It is concave if \(\varepsilon<1\); its supergradient weights are \(1/\kappa\) below the kink and \(\varepsilon/\kappa\) above it. This more closely approximates the hard count \(\min(e/\kappa,1)\). Either penalty can be used; the LP structure is identical.
+
+Practical stochasticity is desirable: randomize initial weights slightly, vary \(\kappa\) in a continuation schedule (large \(\kappa\) first, then smaller), and restart from prior certified residuals. Each LP run produces a candidate; none is trusted until certified.
+
+---
+
+## 5. Forcing tiny exception sets and strict disjointness
+
+Reweighted L1 is a search heuristic. To obtain an exact bound on exception-set size, use a support-restricted **feasibility LP**.
+
+Choose a support \(S\subseteq\{0,\dots,N-1\}\) with \(|S|\le B\) and \(S\cap U=\varnothing\), where \(B\) is tried over a ladder such as \(10,15,20,25,30,40\). Solve
+\[
+\begin{aligned}
+\text{(FP)}\qquad
+\text{find }&(v,h)\in\mathcal W\\
+\text{s.t. }&|a_j^\top v+h|\le\sigma && j\notin S .
+\end{aligned}
+\tag{15}
+\]
+If (15) is feasible, run the independent certifier on \((v,h)\). Analytically,
+\[
+j\notin S\implies |r_j|\le\sigma<\tau
+\implies j\notin R(v,h).
+\tag{16}
+\]
+Therefore
+\[
+R(v,h)\subseteq S.
+\tag{17}
+\]
+If \(S\) is disjoint from every previously chosen set \(U\), then \(R(v,h)\) is strictly disjoint from \(U\). The final certifier confirms both the wave gap and the exact baseline readings outside the actual \(R\); it also catches any failure of the guard-band enclosure.
+
+Candidate supports can be seeded by taking the \(B\) sites with largest \(e_j\) or largest \(|r_j|\) from the reweighted solve, then optionally swapping boundary sites and resolving (15). This is the key step that converts a heuristic sparse solution into a **proved** small support.
+
+If a support search fails and one wants an exact minimum-size certificate, use the mixed-integer fallback
+\[
+\begin{aligned}
+\min_{v,h,z}\quad & \sum_{j=1}^N z_j\\
+\text{s.t.}\quad & (v,h)\in\mathcal W,\quad z\in\{0,1\}^N,\\
+& |a_j^\top v+h|\le \sigma+M_j z_j && j=1,\dots,N,\\
+& z_j=0 && j\in U.
+\end{aligned}
+\tag{18}
+\]
+A feasible solution with \(\sum z_j\in[10,40]\), followed by certification of the actual residual set, proves a tiny opposite-wave set. Solving the MILP is optional and expensive; (8)+(15) is the LP workhorse.
+
+### Disjoint discovery loop
+
+1. Initialize the certified family with whatever small existing sets are independently certified and disjoint (the reported sizes 17 and 25 are candidates; do not assume their contents without checking). Let \(U\) be their union. Keep the 2034 set separate if it would block small-set discovery; a 2034-site ban covers about 19.9% of the tape.
+2. For \(k=1,\dots,K_{\max}\):
+   - Run (8) with \(e_j=0\) for \(j\in U\), with several restarts and \(\kappa\) schedules.
+   - Construct candidate supports \(S\) disjoint from \(U\), of sizes tried through the ladder up to 40.
+   - Solve (15). If feasible, certify; if certification returns \(R\) with \(R\cap U=\varnothing\), add \(R\) to the family and update \(U\leftarrow U\cup R\).
+   - If no restart produces a candidate, stop the disjoint phase. Do not pad the family with overlapping or uncertified sets.
+3. Since every accepted \(R_k\) is disjoint and certified, taking \(w_k=1\) in (2) is immediately feasible and gives the exact lower bound
+   \[
+   |Q_0|\ge K_{\text{disjoint}}.
+   \]
+
+This loop is designed to produce dozens of 10–40-site sets if the geometry permits; it cannot guarantee dozens exist. If it stalls, the honest result is the exact number actually certified.
+
+---
+
+## 6. Fractional packing and column generation
+
+Disjointness is sufficient, not necessary. Maintain a pool
+\[
+\mathcal R=\{R_1,\dots,R_M\}
+\]
+of all certified sets, including overlapping candidates. Solve (2) with exact rational arithmetic, or find any rational feasible \(w\). Let
+\[
+L_{\text{pack}}=\left\lceil\sum_{k=1}^M w_k\right\rceil,\qquad
+L=\max\{K_{\text{disjoint}},\,L_{\text{pack}}\}.
+\tag{19}
+\]
+
+To make the pool useful for overlapping sets, use column generation. Let \(y_j\ge0\) be an optimal dual vector for the site-capacity constraints of the restricted packing LP (equivalently, dual shadow prices of site \(j\)). For a candidate exception set \(R\), its reduced-cost quantity in the packing problem is
+\[
+1-\sum_{j\in R}y_j.
+\tag{20}
+\]
+If \(y(R)<1\), adding the column can improve the packing objective. Search for such a set by running the reweighted LP (8) with
+\[
+c_j=y_j
+\]
+in (12), optionally plus a tiny tie-breaking \(\varepsilon\) only for search; the exact reduced-cost check uses the actual \(y\). Certify the new \(R\), add it if \(y(R)<1-\text{tolerance}\), and resolve the restricted master.
+
+This pricing step naturally targets sets in regions of low site price, which can produce new tiny exceptions that are not disjoint from the first family but contribute fractional weight. A pool restricted to generated columns gives a valid lower bound even without global optimality; proving no further improving column requires a global pricing MILP analogous to (18), minimizing \(\sum_j y_j z_j\), which is optional.
+
+If the disjoint loop already produced, say, dozens of certified sets, the trivial \(w_k=1\) bound already beats 5; fractional weights are then extra strengthening, and can recover a strong bound when disjointness stalls.
+
+---
+
+## 7. Exact verification and integer kernel
+
+The lower-bound certificate does not need to trust the LP solver. The immutable verifier should accept only:
+
+1. **Per-set wave certificate:** rational/dyadic \(v,h\), independent interval proof of the order-10 log-residue midpoint gap strictly \(>D\), and exact baseline readings for both branches outside the certified set.
+2. **Set data:** the certified exception set as a 10,240-bit vector, or equivalently 160 64-bit words.
+3. **Packing data:** either pairwise disjoint bitwise AND checks, or nonnegative integer weights \(W_k\) with a common integer scale \(L\) satisfying
+   \[
+   \sum_{k:\,j\in R_k} W_k\le L
+   \qquad\forall j\in\{0,\dots,10{,}239\},
+   \tag{21}
+   \]
+   where rational weights \(w_k=p_k/q_k\) are converted by \(L=\operatorname{lcm}_k(q_k)\), \(W_k=p_kL/q_k\).
+4. **Integer load check:** maintain an integer array `load[10240]`; add \(W_k\) for every site in \(R_k\); reject if any entry exceeds \(L\). No floating-point comparison is needed.
+5. **Exact lower bound:**
+   \[
+   L_{\text{cert}}
+   =\left\lceil\frac{\sum_k W_k}{L}\right\rceil
+   =\left\lfloor\frac{\sum_k W_k+L-1}{L}\right\rfloor.
+   \tag{22}
+   \]
+   Equivalently, to prove query count at least \(q\), check the exact integer inequality
+   \[
+   \sum_k W_k>(q-1)L.
+   \tag{23}
+   \]
+   In particular `met_five` is true only when \(\sum_k W_k>4L\).
+
+For pairwise disjoint certified sets, take \(L=1\), \(W_k=1\); then \(\sum_j\) load is at most \(1\) everywhere and \(L_{\text{cert}}=K\). That is the cleanest integer-kernel witness.
+
+Suggested artifact fields, if written by another worker, are: `sets` (bitmaps and sizes), `wave_certificates`, `weights` (exact rationals or numerator/common scale), `load_ok`, `dual_sum`, `lower_bound`, `met_five`, plus `certifier_versions`. Do not overwrite `minimum` or set `met_five=true` until the independent oracle accepts all certificates and the exact integer load check passes.
+
+---
+
+## 8. Edge cases, counterexamples, and honest failure modes
+
+- **Linear penalty spread:** as in §3, unweighted \(\sum_j e_j\) does not count exceptions and can favor a dense just-over-threshold solution.
+- **Local minima of concave reweighting:** (8) decreases the concave surrogate but can converge to a poor local minimum, e.g. one huge residual plus many borderline sites. Restarts, \(\kappa\) continuation, and support LP (15) are required; they do not guarantee finding a global minimum.
+- **LP feasible but oracle fails:** the affine wave polytope \(\mathcal W\) may be a sufficient approximation that is too optimistic. Reject the candidate; increase separation guard and refine cuts. Never use the LP objective as proof of the midpoint inequality.
+- **Boundary sites:** if an interval cannot prove \(|r_j|<\tau\), put \(j\) into the certified exception superset. Dropping an unresolved borderline site as “safe” can invalidate the query-path lemma. If too many border sites appear, the support bound may fail; tighten the guard \(\delta_g\) or perturb.
+- **Strict inequality and guard band:** (15) uses \(\sigma<\tau\), so it proves safe sites are strictly below the threshold. If \(\delta_g\) is smaller than the verifier interval width, that proof is numerical, not rigorous; choose \(\delta_g\) larger than the enclosure and still certify.
+- **Branch symmetry:** if the branch residuals are \(h\pm a_j^\top v\), checking only \(|h+a_j^\top v|<\tau\) is unsound. Counterexample: \(\tau=0.75\), \(h=0.8\), \(a_j^\top v=-0.1\); then \(|h+a_j^\top v|=0.7<0.75\), but \(|h-a_j^\top v|=0.9\ge0.75\). Use the both-branch predicate.
+- **Overlapping sets:** counting overlapping candidates as a lower bound is wrong. For example two identical sets each of size 17 have fractional packing optimum 1, not 2. Use load constraints (2) or impose disjointness.
+- **Duplicate columns:** they add no dual value under the site-capacity constraints; canonicalize bitmaps before pricing.
+- **Rounding weights upward:** can violate (21). Either solve exactly or round down/scale, then recheck integer loads. A feasible but slightly smaller sum is valid; an infeasible weight vector is useless.
+- **Threshold equality:** \(|r_j|=\tau\) is an exception. Asymmetric tie handling between search and verifier can create a false safe site.
+- **Disjoint search exhaustion:** forcing all previous sets safe can make the LP infeasible. That means the disjoint phase stops; it does not mean fractional packing is impossible. Switch to overlapping pricing and fractional weights.
+- **Empty certified exception set:** if an independent certified wave gap \(>D\) exists with \(R=\varnothing\), then the stated “outside \(R\) both branches baseline” premise would make the two executions indistinguishable everywhere. Treat this as a model/certifier contradiction to investigate, not as a useful disjoint set.
+- **Large 2034 set:** it is not automatically useless—if disjoint it can contribute \(w=1\)—but it consumes a large site budget and may block fractional improvement. Exclude it from the forbidden union \(U\) while hunting tiny sets, and consider it only in the final packing LP if beneficial.
+- **No execution claim:** without `WALL264.md`, the actual matrix \(A\), the margin, the exact gap-affine constraints, and the contents of `wall264.json`, this design cannot assert a specific new lower bound. Its deliverable is the exact algorithmic path and verifier: if the loop certifies \(K\) disjoint sets, the proven query lower bound is at least \(K\); if it certifies rational weights with integer-scaled sum \(>4L\), the proven bound is at least 5; if neither occurs, the wall remains where the supplied evidence left it.
+
+A reproducible check is purely arithmetic once certificates exist: verify each wave with the immutable interval oracle, intersect bitmaps for disjointness, or sum integer \(W_k\) into a length-10,240 load array and test (23). That check is independent of the LP solver, the greedy path, and the reweighting heuristic.

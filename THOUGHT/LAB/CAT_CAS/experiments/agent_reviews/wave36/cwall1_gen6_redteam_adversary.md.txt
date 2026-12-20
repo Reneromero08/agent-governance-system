@@ -1,0 +1,305 @@
+## 1. Convention audit first: two ambiguities can invalidate the attack
+
+**Observation 1 — Balance lemma for strict in/out-regular digraphs.**  
+If every vertex has \(\deg^+(v)=\deg^-(v)=4\), then for every \(S\subseteq V\),
+\[
+|\delta^+(S)|-|\delta^-(S)|
+=\sum_{v\in S}(\deg^+(v)-\deg^-(v))=0.
+\]
+Hence every cut is balanced. The condensation DAG of any weak component has a source SCC \(C\) with \(\delta^-(C)=0\); balance gives \(\delta^+(C)=0\). So \(C\) has no incident arcs to other SCCs, contradicting weak connectivity unless the whole weak component is one SCC.
+
+**Consequence.** Under strict 4-in/4-out regularity, a directed chain of *distinct SCCs* \(I_0\to I_1\to\cdots\) with one-way bridges is impossible. Every weak component is already strongly connected. The bridge-leak scenario requires either:
+
+- “4-regular directed” means **out-degree 4 only** (in-degree unrestricted), or
+- the underlying undirected graph is 4-regular and arcs have an arbitrary orientation with total incident degree 4, or
+- “island” means an algorithmic module inside a single SCC, not an SCC.
+
+The coordinating agent must fix this before claiming the bridge chain is in-class.
+
+**Observation 2 — radius vs vertex cap.**  
+“BFS of size \(B\)” and “radius \(B\)” are completely different. In a 4-regular tree, radius \(r\) already contains
+\[
+1+4(1+3+\cdots+3^{r-1})=2\cdot 3^r-1
+\]
+vertices. A vertex-capped BFS of \(K\) vertices explores only depth \(r\approx\log_3 K\) in a high-girth graph. A radius-\(B\) search can visit exponentially many vertices. The attacks below distinguish these cases explicitly.
+
+---
+
+## 2. Every failure mode of naive forward min-ID fingerprinting
+
+Let
+\[
+F_r(u)=\{v:\operatorname{dist}(u,v)\le r\},\qquad
+\operatorname{canon}_r(u)=\min\{\operatorname{id}(v):v\in F_r(u)\}.
+\]
+
+### 2.1 Directed bridge leak: split inside one SCC and merge across SCCs
+
+Schematic with radius \(B=1\):
+
+- \(I_0=\{a,x\}\), IDs \(\operatorname{id}(a)=2,\operatorname{id}(x)=1\), arcs \(a\to x\), \(x\to a\).
+- Bridge \(x\to z\), where \(z\in I_1\) and \(\operatorname{id}(z)=0\).
+
+Then
+\[
+F_1(x)=\{x,a,z\},\quad \operatorname{canon}_1(x)=0,
+\]
+\[
+F_1(a)=\{a,x\},\quad \operatorname{canon}_1(a)=1,
+\]
+while \(F_1(z)=\{z\}\), \(\operatorname{canon}_1(z)=0\).
+
+Thus:
+
+1. \(a\) and \(x\) are in the **same SCC** \(I_0\), but receive different canon values. The island is split.
+2. \(x\in I_0\) and \(z\in I_1\) are in **different SCCs**, but receive the same canon value \(0\). The one-way bridge is contracted as if it were bidirectional.
+3. This can create a **false reachability path** in the quotient. If some \(A\in I_1\) reaches \(z\), and \(a\) reaches some \(B\in I_0\), then in the quotient
+   \[
+   A\to \{x,z\}\to B
+   \]
+   exists, using \(x\to a\) inside the merged class, even though \(A\) cannot reach \(I_0\) in the original graph.
+
+If the downstream minimum is not smaller than the upstream IDs, the minimum alone may not change; a canonicalization keyed only by min-ID would mask the bug for that labeling. Correctness must hold for all ID assignments, so adversarial decreasing IDs expose it.
+
+### 2.2 Other independent defects
+
+1. **Non-idempotence / ghost representative.** Even with bidirectional cores, min-ID need not satisfy
+   \[
+   \operatorname{canon}_r(\operatorname{canon}_r(u))=\operatorname{canon}_r(u).
+   \]
+   Take a cycle with \(r=2\), IDs: \(z=0\) at position \(0\), \(w=1\) at position \(2\), \(u=5\) at position \(4\). Then
+   \[
+   \operatorname{canon}_2(u)=\operatorname{id}(w)=1,\qquad
+   \operatorname{canon}_2(w)=\operatorname{id}(z)=0.
+   \]
+   The class labelled \(1\) contains \(u\) but not the vertex \(w\) whose ID is \(1\). A pointer/representative algorithm that follows \(u\mapsto w\mapsto z\) is not a partition contraction.
+
+2. **Global min outside local core.** If the SCC has directed diameter \(D>r\), the global min-ID vertex \(m\) may be outside \(C_r(u)\). Then
+   \[
+   \operatorname{canon}_r(m)=\operatorname{id}(m),\qquad
+   \operatorname{canon}_r(u)>\operatorname{id}(m),
+   \]
+   so one SCC is split. This survives the bidirectional fix.
+
+3. **Min-ID is not relabeling-invariant.** Numerical IDs are arbitrary data. A “canonical fingerprint” using \(\min\operatorname{id}\) changes under relabeling and is not a graph-intrinsic invariant. If IDs are fixed input names, it is still not robust across ID assignments.
+
+4. **Vertex-capped BFS is exploration-order dependent.** Truncating when \(B\) vertices have been visited depends on adjacency ordering, ID ordering, and queue policy. Two equivalent centers can get different truncated balls. If \(B\) is a memory cap, radius \(B\) is unaffordable; if \(B\) is a radius, the ball size is exponential.
+
+5. **Shape-only vs ID-hardened fingerprints collide or split.** In a high-girth expander, radius-\(r\) rooted balls are tree-like and can be structurally identical for many vertices, causing false collisions if IDs are omitted. If IDs are included to break symmetry, arbitrary local minima cause the split/non-idempotence defects above.
+
+6. **“Exact SCC inside ball \(B\)” is imprecise.**  
+   Let \(F_B(u)\) and \(R_B(u)\) be forward/backward reachability within depth \(B\) in the **whole graph**. Then
+   \[
+   C_B(u)=F_B(u)\cap R_B(u)
+   =\{v:\operatorname{dist}(u,v)\le B,\ \operatorname{dist}(v,u)\le B\}.
+   \]
+   Every \(v\in C_B(u)\) is genuinely in the same SCC as \(u\), because \(u\to v\to u\). But \(C_B(u)\) is not necessarily the SCC of \(u\) in the induced subgraph on \(F_B(u)\): the return path from \(v\) to \(u\) may leave \(F_B(u)\). If reverse BFS is restricted to \(F_B(u)\) and capped at depth \(B\), it may also miss valid vertices. To get the exact SCC of the induced ball, reverse search must run to exhaustion **inside** that ball; to get the exact SCC of \(G\), depth \(n-1\) is required.
+
+7. **Backward branching under out-degree-only 4-regularity.** If only out-degree is 4, in-degree can be as large as \(n\). A backward BFS of radius \(B\) may visit \(\Theta(n)\) vertices even for \(B=1\). Any “bidirectional BFS costs the same as forward BFS” claim is false without an in-degree bound.
+
+8. **Edge cases.**
+   - \(B=0\): \(C_0(u)=\{u\}\); every vertex is its own class, no contraction.
+   - \(B=1\) in a simple directed graph with no reciprocal arcs and no self-loops: \(C_1(u)=\{u\}\).
+   - Multiple bridges to different downstream islands with different minima split an island according to which bridge is within radius.
+   - Duplicate IDs break the “same minimum implies common vertex in the SCC” argument; tie-breaking must be explicitly canonical.
+   - Self-loops/parallel arcs inflate BFS counting but not reachability; visited-set semantics must be fixed.
+
+---
+
+## 3. The bidirectional repair: exact statement and its limit
+
+Define, for a vertex \(u\) in SCC \(S\),
+\[
+C_r(u)=F_r(u)\cap R_r(u).
+\]
+
+**Theorem 3.1 (safety).**  
+For every \(r\ge 0\),
+\[
+C_r(u)\subseteq S.
+\]
+Proof: \(v\in C_r(u)\) gives directed walks \(u\to v\) and \(v\to u\), hence mutual reachability.
+
+**Theorem 3.2 (exact consistency condition).**  
+Let \(D(S)=\max_{x,y\in S}\operatorname{dist}_S(x,y)\) be the directed diameter of \(S\), and let \(m\) be the global minimum-ID vertex in \(S\).
+
+- If \(r\ge D(S)\), then \(C_r(u)=S\) for every \(u\in S\), so all vertices in \(S\) get \(\operatorname{canon}_r(u)=\operatorname{id}(m)\).
+- More weakly, the min-ID rule is consistent on \(S\) iff every \(u\in S\) has
+  \[
+  m\in C_r(u)
+  \iff
+  \max_{u\in S}\operatorname{dist}(u,m)\le r
+  \ \text{ and }\ 
+  \max_{u\in S}\operatorname{dist}(m,u)\le r.
+  \]
+  Thus \(m\) must be a two-sided radius-\(r\) hub. Consistency does not strictly require \(r\ge D(S)\) if the low-ID vertex happens to be central; adversarial/vertex-transitive instances avoid that accident.
+
+**What the fix repairs.** It eliminates cross-SCC leakage and false quotient reachability: every equal-canon class lies inside one SCC. Even if an SCC is split into multiple blocks, contracting blocks that are subsets of a single SCC preserves reachability between external terminals, because any entry/exit vertices in one SCC are mutually reachable in the original graph. So the bidirectional fix mainly saves **correctness of SCC labels/quotients**; its remaining failure is **failure to compress** and possible wrong canonical representative labels.
+
+**What it does not repair.** It does not make \(C_r(u)\) independent of \(u\) when \(r\) is below the radius of the global minimum. On a vertex-transitive corridor, whichever vertex gets the minimum ID has eccentricity \(D>r\), so the SCC splits for **every** ID assignment.
+
+---
+
+## 4. Exact Gen-6 4-regular red-team families
+
+All graphs below are simple and loopless for the stated \(n,L\). Use distinct IDs \(0,\ldots,n-1\) arbitrarily; the corridor failures do not rely on a lucky ID ordering.
+
+### Family G1 — Directed 4-out ring \(D_n\)  
+**Convention:** out-degree 4 and in-degree 4; not underlying-degree 4 for large \(n\).
+
+\[
+V=\mathbb Z_n,\qquad
+E=\{\,i\to i+s\pmod n: s\in\{1,2,3,4\}\,\},\qquad n\ge 9.
+\]
+
+- Simple, \(\deg^+=\deg^-=4\), strongly connected.
+- Directed diameter:
+  \[
+  \operatorname{dist}(i,i+d)=\left\lceil\frac d4\right\rceil,
+  \qquad d\in\{0,\ldots,n-1\},
+  \]
+  so
+  \[
+  D=\left\lceil\frac{n-1}{4}\right\rceil.
+  \]
+- For a radius cap \(B\) with \(n>8B\):
+  \[
+  F_B(u)=\{u+t:0\le t\le 4B\},
+  \]
+  \[
+  R_B(u)=\{u-t:0\le t\le 4B\}.
+  \]
+  Since \(4B<n-4B\),
+  \[
+  C_B(u)=F_B(u)\cap R_B(u)=\{u\}.
+  \]
+  Therefore
+  \[
+  \operatorname{canon}_B(u)=\operatorname{id}(u)
+  \]
+  for every vertex: a single SCC of size \(n\) becomes \(n\) separate “islands.” No super-vertex reduction occurs.
+- Sharp transition: if \(B\ge\lceil(n-1)/4\rceil\), then \(4B\ge n-1\), so \(F_B=R_B=V\) and \(C_B(u)=V\) for all \(u\).
+- Mixing is extremely slow: the directed random walk with steps \(+1,\ldots,+4\) needs \(\Theta(n^2)\) steps to wrap/mix.
+
+**Reproducible example.** \(n=17,\ B=1\): \(8B=8<17\), \(D=4>1\), and \(C_1(u)=\{u\}\) for every \(u\).
+
+### Family G2 — Bidirected 4-regular ring \(S_n\)  
+**Convention:** in-degree = out-degree = 4 and underlying undirected degree 4. This is the cleanest convention-safe 4-regular family.
+
+\[
+V=\mathbb Z_n,\qquad
+E=\{\,i\to i\pm1,\ i\to i\pm2 \pmod n\,\},\qquad n\ge 5.
+\]
+
+- Simple; neighbors \(i\pm1,i\pm2\) are four distinct vertices. Out-degree 4, in-degree 4, underlying undirected degree 4. Strongly connected and vertex-transitive.
+- Let \(\delta_n(k)=\min(k,n-k)\). Then
+  \[
+  \operatorname{dist}(i,j)=\left\lceil\frac{\delta_n(i-j)}2\right\rceil,
+  \qquad
+  D=\left\lceil\frac{\lfloor n/2\rfloor}{2}\right\rceil
+  \approx \frac n4.
+  \]
+- Symmetric arcs imply \(F_B(u)=R_B(u)\), so \(C_B(u)=F_B(u)\), the undirected radius-\(B\) ball.
+- For \(B<D\), let \(m\) be the global minimum-ID vertex. Since the graph is vertex-transitive, \(m\) has eccentricity \(D\); choose \(u\) with \(\operatorname{dist}(u,m)=D>B\). Then
+  \[
+  m\notin C_B(u),
+  \]
+  while \(m\in C_B(m)\). Hence \(\operatorname{canon}_B(u)\ne\operatorname{id}(m)=\operatorname{canon}_B(m)\), and the one SCC splits. This holds for every ID assignment.
+- If \(B\ge D\), then every radius-\(B\) ball is all of \(V\), so \(C_B(u)=V\) and the min is consistent.
+- Mixing time is \(\Theta(n^2)\); this is a slow-mixing corridor, not an expander.
+
+**Reproducible example.** \(n=17,\ B=1\): \(D=\lceil 8/2\rceil=4>B\); a ball of radius 1 has only 5 vertices, so the global minimum is outside for vertices at distance 4.
+
+### Family G3 — 4-regular directed torus \(T_L\)  
+**Convention:** in=out=4 and underlying undirected 4-regular; 2D slow-mixing torus.
+
+\[
+V=\mathbb Z_L^2,\qquad
+E=\{\,(i,j)\to(i\pm1,j),\ (i,j)\to(i,j\pm1)\pmod L\,\},\qquad L\ge3.
+\]
+
+- \(n=L^2\), simple, in=out=4, underlying degree 4, vertex-transitive, strongly connected.
+- Toroidal Manhattan distance:
+  \[
+  \operatorname{dist}\big((i,j),(i',j')\big)
+  =\delta_L(i-i')+\delta_L(j-j'),
+  \]
+  \[
+  D=2\left\lfloor\frac L2\right\rfloor=\Theta(\sqrt n).
+  \]
+- For \(B<D\), choose \(u\) at distance \(D\) from the minimum-ID vertex \(m\). Symmetry gives \(C_B(u)=F_B(u)\not\ni m\), so the SCC splits.
+- If \(B\ge D\), all cores equal \(V\).
+- Simple random walk mixes in \(\Theta(L^2)=\Theta(n)\) steps; spectral gap \(\Theta(1/L^2)\). This breaks any local-radius method with \(B=o(\sqrt n)\).
+
+### Family G4 — Total-incident-degree-4 oriented ring \(F_n\)  
+Use this only if “4-regular directed” means \(\deg^++\deg^-=4\) per vertex (underlying undirected 4-regular with one orientation per edge). It is not out-degree 4.
+
+\[
+V=\mathbb Z_n,\qquad
+E=\{\,i\to i+1,\ i\to i+2 \pmod n\,\},\qquad n\ge5.
+\]
+
+- Simple; out-degree 2, in-degree 2, total incident degree 4; underlying undirected neighbors are \(i\pm1,i\pm2\), so underlying graph is 4-regular. Strongly connected.
+- Diameter:
+  \[
+  D=\left\lceil\frac{n-1}{2}\right\rceil.
+  \]
+- For \(4B<n\):
+  \[
+  F_B(u)=\{u+t:0\le t\le2B\},\qquad
+  R_B(u)=\{u-t:0\le t\le2B\}.
+  \]
+  These ranges are disjoint except for offset \(0\), so \(C_B(u)=\{u\}\) for every vertex.
+- Again the single SCC is split into \(n\) singleton classes until \(B\) reaches diameter scale.
+
+### Family G5 — Giant high-girth 4-regular expander (breaks only vertex-capped BFS)
+
+Take a bidirected explicit 4-regular high-girth Ramanujan/expander family \(X_m\): undirected degree 4, \(m\) vertices, spectral gap bounded below, \(\operatorname{diam}(X_m)=O(\log m)\), and girth \(g=\Omega(\log m)\). Bidirecting gives in=out=4 and a single SCC.
+
+Let the total graph size be \(N\), with a giant component \(m\gg\sqrt N\), and let the fingerprint cap be \(K=\Theta(\sqrt N)\) vertices. In a 4-regular tree,
+\[
+|B_r|=2\cdot3^r-1.
+\]
+Thus a \(K\)-vertex BFS reaches depth at most
+\[
+r_K=\left\lceil\log_3\frac{K+1}{2}\right\rceil+O(1).
+\]
+For a high-girth 4-regular family with \(g>2r_K\), the radius-\(r_K\) ball is a tree, so the number of centers \(u\) with \(\operatorname{dist}(u,m^*)\le r_K\) is at most
+\[
+2\cdot3^{r_K}-1=O(K).
+\]
+Since \(m\gg K\), only \(O(K/m)=o(1)\) of the vertices can even possibly include the global minimum \(m^*\) in their truncated forward/backward search. Deterministic truncation can only reduce that set. Hence at least \(m-O(K)\) vertices get a canon different from the global minimum; the SCC is split.
+
+**Honest limitation.** This does **not** break a depth-radius method with a radius \(B\ge\operatorname{diam}(X_m)=O(\log m)\). For a giant expander, radius \(B\) reaches the entire SCC, all vertices see the global minimum, and the bidirectional fix succeeds. The giant-expander attack is specifically against the literal “BFS of size \(K=\sqrt N\)” / vertex-capped interpretation. Against radius-capped methods, use G1/G2/G3/G4.
+
+### Family G6 — Exact out-degree-4 bridge chain (only under non-Eulerian convention)
+
+Under the out-degree-4-only convention, take strongly connected bidirected 4-regular expanders \(H_0,H_1,\ldots\). In each \(H_i\), pick an arc \(x_i\to y_i\) whose deletion leaves \(H_i\) strongly connected, delete it, and replace it by
+\[
+x_i\to z_{i+1}\in H_{i+1}.
+\]
+Every vertex still has out-degree 4, and the SCCs are exactly the \(H_i\) in a one-way chain. Choose IDs decreasing downstream. Then a radius-\(B\) forward search from a vertex in \(H_i\) can grab the minimum of \(H_{i+1}\), while a vertex farther from the bridge grabs the local minimum of \(H_i\); if \(B\) is large enough to cross all bridges, entire upstream modules collapse onto the same downstream minimum.
+
+This construction is **forbidden** under strict in=out=4 by the balance lemma of Section 1.
+
+---
+
+## 5. What this actually proves about the “[BBRS98] wall”
+
+**Proved combinatorial obstructions (not general complexity lower bounds):**
+
+1. **No local min-ID rule can be consistent on a slow corridor below diameter scale.** In G1–G4, for every ID assignment, some two vertices in the same SCC receive different canonical minima whenever the radius is below the diameter threshold. The thresholds are:
+   \[
+   \Theta(n)\quad\text{for G1/G2/G4},\qquad
+   \Theta(\sqrt n)\quad\text{for G3}.
+   \]
+2. **Bidirectional intersection is safe but not complete.** It prevents cross-SCC false merges, but exact full-SCC recovery needs radius at least the directed diameter (or at least the two-sided eccentricity of the low-ID vertex).
+3. **Vertex-capped \(\sqrt n\) fingerprints cannot see a global minimum in a giant high-girth expander** for almost all centers.
+4. **Under strict 4-in/4-out regularity, the bridge-chain premise is impossible**, and SCC decomposition collapses to weak connectivity. That is itself a major limitation: the directed hard-looking problem is not hard in that exact class unless the convention allows unbalanced in/out degrees.
+
+**Inference about the irreducible residue.**  
+Once the local-ID bugs are removed, the obstacle that remains is global directed reachability/SCC identification at diameter scale. On a 4-regular slow corridor or torus, no constant-, logarithmic-, or \(\sqrt n\)-scale local ball can certify a consistent SCC representative; one must either explore to diameter/global scope or solve the reachability problem by a global procedure. Savitch-over-expanders cannot repair a wrong/empty contraction: if the quotient remains \(n\) singleton blocks, the size benefit is gone; if a forward-only quotient merges across a bridge, it can create false reachability paths.
+
+This is the structural wall that the shared brief labels the [BBRS98] wall: local fingerprinting cannot replace exact global directed reachability on non-expanding 4-regular instances, and expansion only helps if the algorithm is allowed a radius reaching the expander’s global diameter, which is not enough to dispose of the slow instances. I have **not** proved a new space/time lower bound against arbitrary algorithms, and I do not assert the formal statement of [BBRS98] because the supplied evidence contains only its reference hash. All complexity-wall claims remain open as required by the shared brief.
+
+**Unresolved decision for the coordinating agent:** fix the exact definitions of (a) directed 4-regularity (in=out=4 vs out-degree-4 vs total-incident-degree-4), and (b) \(B\) as radius vs vertex cap. Those choices determine whether G1/G4 are in-class and whether G5 applies; G2 and G3 are the safest exact 4-regular constructions under the in=out=4 and underlying-degree-4 conventions.

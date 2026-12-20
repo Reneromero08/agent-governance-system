@@ -1,0 +1,589 @@
+## 1. Objects and assumptions
+
+Let \(B=[-a,a]^m\) with \(m=139\), \(a=0.03\). Let \(S\) be the fixed schedule, \(n=|S|\) (\(n=308\), or \(n=103\) for the smaller case), and let \(A_S\in\mathbb R^{n\times m}\) be the linear schedule matrix.
+
+The assignment says “2D compatible midpoint.” I therefore model the compatible midpoints as a compact planar polygon \(K(y,S)\subset\mathbb R^2\), or as the image under a public rank-2 readout
+\[
+K(y,S)=\{\,Qx+b_0:\ x\in P(y,S)\,\},\qquad Q\in\mathbb R^{2\times m}.
+\]
+The geometry below is independent of how \(P(y,S)\) is parameterized. I explicitly flag the high-dimensional and nonlinear-readout caveats in §7.
+
+Let \(e=\langle e_i\rangle_{i\in S}\) be raw sitewise noise, \(\rho(x)\) the nonlinear residual, and \(q=e+\rho(x)\). I use “constant gain” in the usual log-domain sense: a raw shift \(y\mapsto y+g\mathbf 1_S\).
+
+**Notation used throughout.** \(D=\operatorname{diam}K\),
+\[
+R_{\rm poly}(K):=\min_{c\in\mathbb R^2}\max_{z\in K}\|z-c\|_2,\qquad
+c_*(K)\in\arg\min_{c\in\mathbb R^2}\max_{z\in K}\|z-c\|_2 .
+\]
+Thus \(R_{\rm poly}\) is the radius of the minimum enclosing circle of \(K\); I call it the **minimax circumradius**. The Chebyshev/minimax decoder returns \(c_*(K)\). If “polygon circumradius” means a circumcircle through every vertex, that circle may not be the minimum enclosing circle; §2 states the exact distinction.
+
+---
+
+## 2. Exact geometry relating \(D\) and minimax radius
+
+Let \(V=\{v_1,\dots,v_k\}\) be the extreme vertices of \(K=\operatorname{conv}V\). Then
+\[
+D=\max_{p,q\in K}\|p-q\|_2=\max_{i,j}\|v_i-v_j\|_2,
+\]
+because diameter is attained at extreme points, and
+\[
+R_{\rm poly}(K)=\min_{c\in\mathbb R^2}\max_{i\in\{1,\dots,k\}}\|v_i-c\|_2 .
+\]
+
+### 2.1 Universal exact inequality
+
+For every nonempty planar compact set,
+\[
+\boxed{\ \frac D2\le R_{\rm poly}\le \frac D{\sqrt3}\ }
+\]
+equivalently,
+\[
+\boxed{\ \sqrt3\,R_{\rm poly}\le D\le 2R_{\rm poly}.\ }
+\]
+
+**Lower bound \(R_{\rm poly}\ge D/2\).** Choose a pair \(p_0,q_0\in K\) with \(\|p_0-q_0\|=D\). For any center \(c\),
+\[
+\max(\|p_0-c\|,\|q_0-c\|)\ge \frac{\|p_0-q_0\|}{2}=\frac D2.
+\]
+Equality \(R_{\rm poly}=D/2\) occurs, for example, for a line segment of length \(D\), or for any set whose minimum enclosing circle is determined by two antipodal points and contains all of \(K\).
+
+**Upper bound \(R_{\rm poly}\le D/\sqrt3\) — Jung’s theorem in \(\mathbb R^2\), with proof.** Let \(B(c,R)\) be the minimum enclosing circle of \(V\). Its center is determined by either:
+
+1. two contact points \(p,q\) with \(q-c=-(p-c)\); then \(D\ge\|p-q\|=2R\), so \(R\le D/2\le D/\sqrt3\); or
+2. three contact points \(p_1,p_2,p_3\) lying on the circle \(\partial B(c,R)\), whose convex hull is non-obtuse and contains \(c\). The three central angular gaps around \(c\) are each at most \(\pi\) and sum to \(2\pi\). Hence the largest gap is \(\theta\in[2\pi/3,\pi]\). The chord joining the two contacts bounding that gap has length
+   \[
+   2R\sin(\theta/2)\ge 2R\sin(\pi/3)=\sqrt3\,R.
+   \]
+   Therefore \(D\ge \sqrt3\,R\), i.e. \(R\le D/\sqrt3\).
+
+Because \(R_{\min}\le D/\sqrt3\) is equivalent to \(D\ge\sqrt3 R_{\min}\), the upper bound and the lower bound together give \(D\in[\sqrt3 R_{\min},2R_{\min}]\).
+
+**Sharpness.** Both bounds are sharp:
+- \(D=2R\): two antipodal points, or any disk-supported set with an antipodal pair.
+- \(D=\sqrt3 R\): the three vertices of an equilateral triangle of side \(D\).
+
+Thus for a **general** planar \(K\), \(D\) does **not** determine \(R_{\rm poly}\) uniquely. The exact value depends on the shape of \(V\), not only on \(D\).
+
+### 2.2 Exact circumradius formulas
+
+Let \(V\) have at least two distinct points. For each pair \(i<j\), define
+\[
+c_{ij}=\frac{v_i+v_j}{2},\qquad \rho_{ij}=\frac{\|v_i-v_j\|_2}{2}.
+\]
+For each noncollinear triple \(i,j,k\), define the circumcenter \(c_{ijk}\) by the two linear equations
+\[
+2(v_j-v_i)\cdot c_{ijk}=\|v_j\|_2^2-\|v_i\|_2^2,
+\qquad
+2(v_k-v_i)\cdot c_{ijk}=\|v_k\|_2^2-\|v_i\|_2^2,
+\]
+and \(\rho_{ijk}=\|v_i-c_{ijk}\|_2\). Then exactly
+\[
+\boxed{
+R_{\rm poly}(K)=
+\min\left(
+\left\{\rho_{ij}:\ \max_{\ell}\|v_\ell-c_{ij}\|_2\le\rho_{ij}\right\}
+\cup
+\left\{\rho_{ijk}:\ \max_{\ell}\|v_\ell-c_{ijk}\|_2\le\rho_{ijk}\right\}
+\right).
+}
+\]
+The corresponding minimizing center is \(c_*\). This is the exact planar smallest-enclosing-circle/LP-type characterization. If \(K\) is a single point, \(R_{\rm poly}=0\), \(c_*\) is that point. If all vertices are collinear, only the pair candidates are needed.
+
+Terminology caveat: as written,
+\[
+\min_{c\in\mathbb R^2,r\ge0} r\quad\text{s.t.}\quad \|v_i-c\|_2\le r\ \ \forall i
+\]
+is a convex second-order cone program (or, in the plane, an LP-type problem with combinatorial dimension 3), **not** a literal finite linear program. The exact finite algorithm is the pair/triple enumeration above, or an equivalent deterministic Welzl/active-set computation with exact arithmetic. If one minimizes an \(L_\infty\) radius instead, that is an LP, but it gives a box radius, not the Euclidean minimax radius used in Jung’s theorem.
+
+### 2.3 Cyclic-polygon corollary
+
+If all vertices lie on a common circle of radius \(R_c\) whose center lies in \(\operatorname{conv}V\), then \(R_{\rm poly}=R_c\), and
+\[
+D=2R_c\sin\!\left(\frac{\Delta_{\max}}2\right),
+\]
+where \(\Delta_{\max}\in[2\pi/3,\pi]\) is the largest minor central angle between two vertices. Hence
+\[
+R_{\rm poly}=\frac{D}{2\sin(\Delta_{\max}/2)}\in\left[\frac D2,\frac D{\sqrt3}\right].
+\]
+For \(\Delta_{\max}=\pi\), this is \(D/2\); for \(\Delta_{\max}=2\pi/3\) (equilateral triangle), this is \(D/\sqrt3\). If a cyclic polygon fits inside an open semicircle, the circumcircle is not its minimum enclosing circle; its MEC radius is instead \(D/2\).
+
+---
+
+## 3. Decoder comparison and the exact reduction
+
+### 3.1 Arbitrary feasible surrogate `pick263.py`
+
+Let \(p=p(y)\in K(y,S)\) be the midpoint returned from one arbitrary feasible surrogate. Any point in \(K\) satisfies
+\[
+\max_{z\in K}\|p-z\|_2\le D.
+\]
+The uniform worst-case certificate over arbitrary \(p\in K\) is exactly \(D\), and it is attained when \(p\) and some other vertex are a diametral pair.
+
+For a **particular** output \(p\), the exact conditional radius is
+\[
+R_{\rm at}(p):=\max_{z\in K}\|p-z\|_2=\max_{v\in V}\|v-p\|_2,
+\]
+which can be strictly less than \(D\) if that arbitrary feasible pick happened to lie close to the center. Thus:
+
+- **Observation from the prompt:** `pick263.py` is reported with certified point radius \(61.192097\) millionths, equal to the full diameter scale.
+- **Precise statement:** \(D\) is a guaranteed upper bound for every pick \(p\in K\), but not necessarily the realized error of every pick. Without knowing where \(p\) sits inside \(K\), one cannot certify less than \(D\).
+
+### 3.2 Axis-aligned bounding-box center
+
+Let
+\[
+x_-=\min_{z\in K}z_x,\quad x_+=\max_{z\in K}z_x,\quad
+y_-=\min_{z\in K}z_y,\quad y_+=\max_{z\in K}z_y,
+\]
+with widths \(w_x=x_+-x_-\le D\), \(w_y=y_+-y_-\le D\). The bounding-box center is
+\[
+c_{\rm box}=\left(\frac{x_-+x_+}{2},\frac{y_-+y_+}{2}\right).
+\]
+Its true worst-case radius is
+\[
+R_{\rm box}:=\max_{v\in V}\|v-c_{\rm box}\|_2,
+\]
+with the easy certificate
+\[
+R_{\rm box}\le \frac12\sqrt{w_x^2+w_y^2}
+\le \frac D{\sqrt2}.
+\]
+The last inequality follows from \(w_x,w_y\le D\). The box bound \(D/\sqrt2\approx0.7071D\) is weaker than the universal Chebyshev bound \(D/\sqrt3\approx0.5774D\), and the box center is not generally minimax.
+
+**Counterexample.** Take an equilateral triangle of side \(D=1\) with base horizontal:
+\[
+v_1=(-1/2,0),\quad v_2=(1/2,0),\quad v_3=(0,\sqrt3/2).
+\]
+Then \(c_{\rm box}=(0,\sqrt3/4)\), and
+\[
+R_{\rm box}=\max_v\|v-c_{\rm box}\|_2=\frac{\sqrt7}{4}\approx0.66144
+> \frac1{\sqrt3}\approx0.57735=R_{\rm poly}=R_{\rm at}(c_*).
+\]
+So the box center can exceed the Jung bound radius even though it remains below \(D\); the exact MEC center is strictly better.
+
+### 3.3 Chebyshev-center decoder
+
+The exact minimax decoder is
+\[
+\boxed{\ \hat z(y)=c_*(K(y,S))\ }
+\]
+with certified worst-case radius
+\[
+\max_{z\in K(y,S)}\|\hat z(y)-z\|_2=R_{\rm poly}(K(y,S))\le\frac{D(y,S)}{\sqrt3}.
+\]
+Therefore, for every admissible observation,
+\[
+\frac{D}{2}\le R_{\rm centered}\le \frac{D}{\sqrt3},
+\]
+whereas an arbitrary feasible pick has only the universal certificate \(D\).
+
+**Universal worst-case reduction in the planar model:**
+- Arbitrary-pick certificate: \(D\).
+- Chebyshev-center certificate: at most \(D/\sqrt3\).
+- Guaranteed factor: \(\sqrt3\approx1.73205\).
+- Guaranteed fractional radius reduction:
+  \[
+  1-\frac1{\sqrt3}=0.42264973\ldots=42.264973\%.
+  \]
+- Best possible reduction for a particular \(K\): if \(R_{\rm poly}=D/2\), the factor is \(2\), i.e. \(50\%\). This occurs for a diametral disk configuration.
+- The worst case for the Chebyshev decoder is the equilateral configuration with \(R_{\rm poly}=D/\sqrt3\), giving exactly the guaranteed factor \(\sqrt3\).
+
+There is no exact scalar formula \(R_{\rm poly}=f(D)\) beyond the interval above. To obtain the actual \(R_{\rm poly}\) and \(c_*\), one must compute them from the vertex set/polygon derived from \(y_S\).
+
+### 3.4 Numerical values from Study 263
+
+Using the prompt’s pick radius as the diameter scale,
+\[
+D=61.192097\ \text{millionths}.
+\]
+Then
+\[
+\frac D2=30.5960485\ \text{millionths},
+\]
+\[
+\frac D{\sqrt3}=35.3292737\ldots\approx35.329274\ \text{millionths},
+\]
+\[
+\frac D{\sqrt2}=43.2693467\ldots\ \text{millionths}.
+\]
+The prompt’s lower-diameter endpoint \(60.359893\) gives
+\[
+\frac{D_{\rm low}}2=30.1799465\approx30.18\ \text{millionths},
+\]
+matching the stated \(D/2\) lower bound.
+
+Thus, from the reported diameter bracket
+\[
+D\in[60.359893,\ 61.192095]\ \text{millionths}
+\]
+(and the separately reported pick certificate \(61.192097\)), one obtains the rigorous bracket
+\[
+\boxed{
+R_{\rm actual}\in[30.17995,\ 35.32927]\ \text{millionths}
+}
+\]
+up to the \(2\times10^{-6}\)-millionth rounding difference between \(61.192095\) and \(61.192097\).
+
+The rigorous improvement from the arbitrary surrogate radius \(61.192097\) is therefore:
+\[
+61.192097-35.329274=25.862823\ \text{millionths},
+\]
+a reduction of \(42.26497\%\), or a factor \(1.73205\). The best possible realized reduction for the actual polygon is \(50\%\), down to \(30.59605\) millionths if \(R_{\rm actual}=D_{\rm actual}/2\).
+
+For the 103-site upper bound \(D\le62.025141\):
+\[
+\frac D2=31.0125705,\qquad \frac D{\sqrt3}=35.810232\ \text{millionths}.
+\]
+The same \(1/\sqrt3\) cap applies; the exact value still depends on the actual 103-site polygon.
+
+**Important honesty note:** \(35.32927\) is a rigorous **upper bound** obtained from the diameter upper bound and Jung’s theorem. It is not a claimed exact value of \(R_{\rm actual}\). The exact Chebyshev radius could be anywhere in the interval above until the actual compatible polygon is enumerated or solved by the exact MEC/LP procedure.
+
+---
+
+## 4. Constructing the compatible polytope from only \(y_S\) and fixed \(S\)
+
+The construction below uses only the observed \(y_S\), the fixed schedule \(S\), the public box \([-0.03,0.03]^{139}\), and public tolerance/nonlinearity bounds. It does not use the true midpoint, the arbitrary surrogate \(\hat x\), or any hidden answer.
+
+### 4.1 Gain removal
+
+Choose fixed centering weights \(w\in\mathbb R^n\) with \(w^{\sf T}\mathbf 1=1\) and define the projection
+\[
+C_w:=I-\mathbf 1 w^{\sf T}.
+\]
+Then \(C_w\mathbf 1=0\), \(C_w^2=C_w\), and
+\[
+\bar y:=C_w y.
+\]
+For unweighted centering, \(w_i=1/n\) and \(\bar y_i=y_i-\frac1n\sum_j y_j\). Any fixed \(w\) with \(\sum_iw_i=1\) removes constant gain exactly; the choice of \(w\) affects efficiency under heteroscedastic noise but not gain invariance.
+
+### 4.2 Linear-plus-residue constraints
+
+Write the raw readings as
+\[
+y=g\mathbf 1+A_Sx+q,\qquad q=e+\rho(x),
+\]
+where \(g\) is the unknown constant gain, \(A_Sx\) is the linear schedule part, and \(q\) contains noise plus the nonlinear/log-residue charge. Suppose public per-site bounds give
+\[
+|q_i|\le \delta_i\qquad(i\in S).
+\]
+Here \(\delta_i\) is either the noise-only bound or the combined noise-plus-residue bound of §5.
+
+After centering,
+\[
+\bar y=C_wA_Sx+C_wq.
+\]
+Define the centered linear residual
+\[
+r(x):=\bar y-C_wA_Sx,
+\]
+which lies in the range \(w^{\sf T}r=0\) automatically. Then exact feasibility with some \(q\in\prod_i[-\delta_i,\delta_i]\) is equivalent to the finite linear inequalities
+\[
+\boxed{
+|r_i(x)-r_j(x)|\le \delta_i+\delta_j
+\qquad\text{for all }i<j\in S,
+\qquad x\in[-a,a]^m.
+}
+\]
+Proof: write \(q=r+c\mathbf 1\), because \(C_w(r+c\mathbf 1)=r\) whenever \(w^{\sf T}r=0\) and \(w^{\sf T}\mathbf 1=1\). Such a scalar \(c\) satisfying \(|r_i+c|\le \delta_i\) for all \(i\) exists iff the intervals \([-\delta_i-r_i,\delta_i-r_i]\) intersect, iff \(|r_i-r_j|\le\delta_i+\delta_j\) for all pairs. Pairwise intersection of intervals on \(\mathbb R\) implies global intersection via \(\max_i(-\delta_i-r_i)\le\min_i(\delta_i-r_i)\). Necessity follows from \(|r_i-r_j|=|q_i-q_j|\le\delta_i+\delta_j\). Thus this representation is exact, not merely an outer relaxation.
+
+Equivalently, if desired in an LP solver, keep auxiliary \(q_i\):
+\[
+P(y,S)=\left\{(x,q):\ 
+\begin{array}{l}
+-a\le x_j\le a,\quad |q_i|\le\delta_i,\\
+\bar y=C_wA_Sx+C_wq
+\end{array}
+\right\}
+\]
+and eliminate \(q\) for theory. The pair-inequality form has \(\binom n2\) inequalities in \(x\), about \(47{,}278\) for \(n=308\), plus the box constraints.
+
+If instead the study defines \(E\) directly as a bound on already-centered residuals,
+\[
+|(C_w(y-A_Sx))_i|\le E_i,
+\]
+then the obvious linear constraints
+\[
+-E_i\le \bar y_i-(C_wA_Sx)_i\le E_i
+\]
+are the corresponding polytope; this is a different noise model from raw per-site box noise and should not be mixed with the pair construction without specifying which tolerance is meant.
+
+Then
+\[
+K(y,S)=\{Qx+b_0:\ x\in P(y,S)\}.
+\]
+Every true compatible midpoint is in \(K\) whenever \(\delta_i\) is a valid bound for the true noise plus nonlinearity.
+
+### 4.3 Exact center algorithm using only \(y_S\)
+
+1. Compute \(\bar y=C_wy\).
+2. Form \(P(y,S)\) from the linear inequalities above using only \(\bar y,S,A_S,w,a,\delta\).
+3. Form the support oracle for \(K\):
+   \[
+   h_K(u)=b_0^{\sf T}u+\max_{x\in P(y,S)}\big(u^{\sf T}Qx\big),
+   \qquad u\in\mathbb R^2.
+   \]
+   Each oracle call is a finite LP.
+4. Enumerate the polygon \(K\) exactly by a support-oracle gift-wrapping/cutting-plane procedure: start with support points in several directions; for each edge \(v_iv_{i+1}\) of the current hull, call the support oracle in its outward normal direction; if the oracle returns a point strictly outside the current edge, add it and update the convex hull; repeat until every edge is supported. Since \(K\) is a 2D polytope, this terminates with its exact vertex set \(V\) (exactly in rational/interval arithmetic; see §7).
+5. Compute
+   \[
+   D=\max_{i<j}\|v_i-v_j\|_2
+   \]
+   (brute force for small \(k\), rotating calipers for large ordered convex \(V\)).
+6. Compute \(R_{\rm poly}\) and \(c_*\) by the exact pair/triple formula in §2.2 or a deterministic Welzl/active-set algorithm.
+7. Output \(\hat z=c_*\).
+
+This is a vertex-of-data construction: changing \(y_S\) changes only the right-hand sides of the LP; no component of the solution is imported from a hidden true surrogate.
+
+### 4.4 If one only wants the diameter-based Gaussian/Jung certificate
+
+If full vertex enumeration is undesirable, it suffices to compute any valid upper bound \(\widehat D\ge D\) via
+\[
+D=\max_{\|u\|_2=1}\big(h_K(u)+h_K(-u)\big),
+\]
+using a finite set of directions plus a bound on the remaining directional error, or exact diameter enumeration from \(V\). Then the decoder can either:
+
+- use the exact MEC center \(c_*\) from \(V\), giving exact \(R_{\rm poly}\); or
+- if a simpler certificate is required, output the center of any circle computed by Jung-type bounds with certified radius \(\widehat D/\sqrt3\). This is weaker than the exact MEC but still improves the arbitrary-pick certificate \(\widehat D\).
+
+---
+
+## 5. Exact nonlinear order-10 log-residue tail charge
+
+I interpret “order-10 log-residue” as the degree-10 Taylor/log truncation. If the study uses a different log argument or expansion point, use the endpoint-general formula below; the key exact object is the per-site remainder bound \(\tau_i\), not a hand-waved “tail is negligible.”
+
+### 5.1 Exact Taylor remainder
+
+For \(|u|<1\),
+\[
+\ln(1+u)=\sum_{k=1}^{10}(-1)^{k+1}\frac{u^k}{k}+R_{10}(u),
+\]
+with the exact integral remainder
+\[
+R_{10}(u)=(-1)^{10}\int_0^u\frac{t^{10}}{1+t}\,dt
+=\int_0^u\frac{t^{10}}{1+t}\,dt.
+\]
+Define, for \(U\ge0\),
+\[
+\Phi_{10}^+(U):=\int_0^U\frac{t^{10}}{1+t}\,dt
+=\ln(1+U)-\sum_{k=1}^{10}(-1)^{k+1}\frac{U^k}{k}
+=\sum_{k=11}^{\infty}(-1)^{k+1}\frac{U^k}{k},
+\]
+\[
+\Phi_{10}^-(U):=\int_0^U\frac{t^{10}}{1-t}\,dt
+=-\ln(1-U)-\sum_{k=1}^{10}\frac{U^k}{k}
+=\sum_{k=11}^{\infty}\frac{U^k}{k}.
+\]
+Both are positive for \(U>0\), and \(\Phi_{10}^-(U)>\Phi_{10}^+(U)\).
+
+For any interval \(u\in[u_-,u_+]\subset(-1,1)\), let \(U_+=\max(0,u_+)\) and \(U_-=\max(0,-u_-)\). Then exactly
+\[
+\boxed{
+\max_{u\in[u_-,u_+]}|R_{10}(u)|
+=\max\!\left(\Phi_{10}^+(U_+),\ \Phi_{10}^-(U_-)\right).
+}
+\]
+If the interval is symmetric, \([-U,U]\), then \(\Phi_{10}^-(U)>\Phi_{10}^+(U)\), so
+\[
+\boxed{\ \tau_{10}(U)=\Phi_{10}^-(U)
+=-\ln(1-U)-\sum_{k=1}^{10}\frac{U^k}{k}.\ }
+\]
+A rational strict upper bound useful for exact LP certification is
+\[
+0\le\tau_{10}(U)\le \frac{U^{11}}{11(1-U)}\qquad(0\le U<1).
+\]
+
+For base-\(b\) logarithms or a coefficient \(c\), multiply by \(|c|/\ln b\). If expanding \(\ln(1+u)\) about \(u_0\neq0\), set
+\[
+v=\frac{u-u_0}{1+u_0},
+\]
+then
+\[
+\ln(1+u)=\ln(1+u_0)+
+\sum_{k=1}^{10}(-1)^{k+1}\frac{v^k}{k}+R_{10}(v),
+\]
+and apply the endpoint formula to the range of \(v\). This handles asymmetric intervals exactly.
+
+### 5.2 Per-site charge and its entry into the polytope
+
+At site \(i\in S\), let \(u_i(x)\) be the log argument and let
+\[
+\tau_i:=\sup_{x\in B}|R_{10}(u_i(x))|.
+\]
+If the log argument is affine, \(u_i(x)=c_i+d_i^{\sf T}x\), then its exact range over \(B=[-a,a]^m\) has endpoints
+\[
+u_i^-=c_i-a\|d_i\|_1,\qquad u_i^+=c_i+a\|d_i\|_1,
+\]
+so
+\[
+\tau_i=\max\!\left(\Phi_{10}^+(\max(0,u_i^+)),\ \Phi_{10}^-(\max(0,-u_i^-))\right).
+\]
+If \(u_i^+\ge1\) or \(u_i^-\le-1\), the Taylor series about \(u=0\) is not valid on all of \(B\); this is an edge case that must be checked from the schedule.
+
+If raw measurement noise is bounded by \(|e_i|\le\varepsilon_i\), the total interval bound is
+\[
+\boxed{\ \delta_i=\varepsilon_i+\tau_i.\ }
+\]
+If the expansion also leaves non-tail nonlinear terms \(k=2,\dots,10\) in the model, they must be charged separately (or evaluated exactly); \(\tau_i\) above charges only the exact degree-10 remainder beyond the truncated series. If the decoder uses only the linear term plus an interval residue, \(\delta_i\) must include all omitted nonlinear terms, not only the tail beyond order 10.
+
+The tail enters:
+
+- the lifted constraints through \(|q_i|\le\delta_i\);
+- the exact pair constraints as
+  \[
+  |r_i(x)-r_j(x)|\le \varepsilon_i+\varepsilon_j+\tau_i+\tau_j;
+  \]
+- the row-centered coordinate bound through
+  \[
+  \max_{|\rho_j|\le\tau_j}|(C_w\rho)_i|
+  =(1-w_i)\tau_i+\sum_{j\ne i}w_j\tau_j
+  \quad(w_j\ge0,\ 0\le w_i\le1).
+  \]
+  For uniform \(\tau\) and unweighted centering \(w_i=1/n\), this is
+  \[
+  2\left(1-\frac1n\right)\tau,
+  \]
+  which for \(n=308\) is \(1.993506\tau\). The exact pair tolerance increases by \(2\tau\) between raw sites, not \(2(1-1/n)\tau\).
+
+More generally, for any linear functional \(v^{\sf T}C_w q\) on the centered readings,
+\[
+\boxed{
+\max_{\substack{|q_j|\le\delta_j\\ j\in S}}
+v^{\sf T}C_wq
+=\sum_{j\in S}\delta_j
+\left|v_j-\Big(\sum_{k\in S}v_k\Big)w_j\right|.
+}
+\]
+This is the exact directional support charge for the entire centered noise-plus-tail box and is what enters LP dual certificates or support-function diameter computations.
+
+**Effect on \(D\) and \(R_{\rm poly}\).** Once \(\delta_i\) is set, the polytope \(P_\delta(y,S)\) and its planar image \(K_\delta\) are defined exactly as in §4. The exact diameter and radius are
+\[
+D_\delta=\max_{x,x'\in P_\delta}\|Q(x-x')\|_2,
+\qquad
+R_\delta=\min_{c\in\mathbb R^2}\max_{x\in P_\delta}\|Qx+b_0-c\|_2.
+\]
+These are monotone in \(\delta\). There is no schedule-independent scalar formula for \(\partial R_\delta/\partial\tau\); the exact tail contribution is computed by inserting the exact \(\delta_i\) into the LP/MEC. Any claimed radius must use the outer set \(K_\delta\), which contains every true compatible midpoint, so its Chebyshev radius is a certified worst-case bound for the true one.
+
+### 5.3 Numerical check at \(U=0.03\)
+
+If the log argument is exactly \(u\in[-0.03,0.03]\) and the log is natural,
+\[
+\tau_{10}(0.03)
+=\Phi_{10}^-(0.03)
+=-\ln(0.97)-\sum_{k=1}^{10}\frac{0.03^k}{k}
+\approx1.65594\times10^{-18}
+\]
+(natural-log units), with rational upper bound
+\[
+\frac{0.03^{11}}{11(1-0.03)}
+\approx1.66024\times10^{-18}.
+\]
+After unweighted centering on \(308\) sites, the row charge is about \(1.993506\tau\approx3.301\times10^{-18}\) natural-log units, i.e. about \(3.301\times10^{-12}\) millionths. This is negligible compared with the \(60\)-millionth diameter scale.
+
+**Caveat:** this \(10^{-18}\) value applies only if the actual log argument is bounded by \(0.03\) in magnitude. If site \(i\)'s log argument is \(u_i=c_i+d_i^{\sf T}x\) with a schedule row whose \(\ell_1\) norm is much larger than one, then \(U_i≈0.03\|d_i\|_1\) can be large; if \(U_i\ge1\), the Taylor remainder formula does not converge at all. Thus the schedule row bounds and expansion point are required to produce a numerical tail charge. The prompt alone does not state those row coefficients, so \(\tau_i\) above is the exact symbolic charge, and \(1.66\times10^{-18}\) is the exact charge only in the stated \(u\in[-.03,.03]\) model.
+
+---
+
+## 6. Exact proof of gain-shift invariance
+
+Let the raw observation vector be \(y\in\mathbb R^n\), and let \(G_g(y):=y+g\mathbf 1_S\) for any constant \(g\in\mathbb R\).
+
+For any fixed \(w\) with \(w^{\sf T}\mathbf 1=1\),
+\[
+C_wG_g(y)
+=C_w(y+g\mathbf 1)
+=C_wy+g\,C_w\mathbf 1
+=C_wy,
+\]
+because \(C_w\mathbf 1=\mathbf 1-\mathbf 1(w^{\sf T}\mathbf 1)=\mathbf 1-\mathbf 1=0\).
+
+Therefore
+\[
+\bar y(g):=C_wG_g(y)=\bar y(0)
+\]
+is independent of \(g\). Consequently:
+\[
+r_i(x;g):=\bar y_i(g)-(C_wA_Sx)_i=r_i(x;0)
+\]
+for every \(x\), so every linear inequality defining \(P(y,S)\) is unchanged:
+\[
+P(G_gy,S)=P(y,S).
+\]
+Thus every support value \(h_K(u)\), every vertex \(v\in V(K)\), the diameter \(D\), the circumradius \(R_{\rm poly}\), and the unique smallest-enclosing-circle center \(c_*\) are unchanged:
+\[
+\boxed{
+\hat z(G_gy,S)
+=c_*(K(C_wG_gy,S))
+=c_*(K(C_wy,S))
+=\hat z(y,S).
+}
+\]
+This holds for every real \(g\), with no bounded-gain assumption.
+
+Equivalently, in pairwise form, the gain appears nowhere in differences:
+\[
+(y_i+g)-(y_j+g)=y_i-y_j,
+\]
+so the pair constraints are manifestly shift invariant even before writing \(C_w\).
+
+**What invariance does not cover.** If the disturbance is a site-specific gain vector \(g\,\gamma\) with \(\gamma\notin\operatorname{span}\{\mathbf 1\}\), then only the component along \(\mathbf 1\) is removed by \(C_w\); site-specific drifts require projecting out \(\gamma\) as well. Also, if the estimand is an absolute log level rather than a gain-free midpoint, no estimator can be invariant under adding a common level. Invariance here is exact for constant common gain and gain-free midpoint coordinates \(z=Qx+b_0\).
+
+**Parameter gauge caveat.** If the schedule has an unobservable direction \(v\) satisfying \(C_wA_Sv=0\) (for example \(A_Sv=\alpha\mathbf 1\), mimicking a gain shift), then \(x\) and \(x+tv\) have identical gain-free readings. If \(Qv\neq0\), the midpoint coordinate is not identifiable and the compatible set's diameter includes the full allowed gauge box in direction \(v\). To make the midpoint estimand well-defined, either require \(Qv=0\), or quotient/fix the gauge, e.g. impose a public slice \(v^{\sf T}x=0\) on \(P\). This is separate from observation gain invariance but is essential when interpreting the diameter \(D\).
+
+---
+
+## 7. Failure modes, counterexamples, and missing evidence
+
+1. **Actual radius is not determined by \(D\) alone.**  
+   For fixed \(D\), both a segment-like set with \(R_{\rm poly}=D/2\) and an equilateral triangle with \(R_{\rm poly}=D/\sqrt3\) are possible. Therefore the exact reduction \(D\to R_{\rm actual}\) requires the actual polygon/shape, not only Study 263’s diameter bracket. The number \(35.329274\) millionths is a rigorous upper certificate, not the exact realized radius.
+
+2. **Arbitrary-pick radius is a worst-case certificate, not necessarily that pick’s realized error.**  
+   For a particular feasible pick \(p\), the true worst-case error is \(\max_{v\in V}\|v-p\|_2\); it can be below \(D\) if \(p\) happens to be central. The comparison “\(D\) versus \(R_{\rm poly}\)” is comparing uniform worst-case certificates over arbitrary feasible selections. If the study claims that a particular `pick263.py` output actually has error \(D\), that stronger claim needs a separate witness/construction.
+
+3. **Dimension warning: \(D/\sqrt3\) is strictly a 2D theorem.**  
+   In dimension \(d\),
+   \[
+   R_{\rm poly}\le D\sqrt{\frac{d}{2(d+1)}},
+   \]
+   which approaches \(D/\sqrt2\) as \(d\to\infty\). A regular high-dimensional simplex is a counterexample to applying \(D/\sqrt3\) in \(d>2\). If the midpoint set is genuinely a 2D programming/readout plane, the planar formula applies to that plane. If the actual compatible midpoint vector lives in \(\mathbb R^{139}\), do not use \(D/\sqrt3\) unless the error metric is genuinely the 2D projection. Also, a small projected diameter does not bound error orthogonal to the projection.
+
+4. **Nonlinear midpoint map.**  
+   The exact polytope construction requires the midpoint readout to be affine on \(x\), \(z=Qx+b_0\), or that the compatible midpoint set itself is directly defined by linear+box-residue inequalities. If the midpoint is a nonlinear function of \(x\), its image is not a polygon; one must use an inner/outer linear relaxation or solve a nonconvex feasibility problem. The Chebyshev center of an outer relaxation still certifies the true radius because worst-case error is monotone under set inclusion, but it may be conservative.
+
+5. **Nonconvex \(K\) and feasibility of the output.**  
+   The minimax center \(c_*\) of a nonconvex set lies in the convex hull of the MEC contact points; it gives the same worst-case Euclidean radius over \(K\), but it may not itself be a feasible compatible midpoint in \(K\). If the output is required to be feasible, a separate projection step is needed and can increase the certified radius. For a convex polygon generated by the linear polytope above, \(c_*\in K\) when the MEC is supported by the polygon contacts.
+
+6. **Empty or infeasible \(P(y,S)\).**  
+   If observed \(y_S\) is outside the tolerance model, or the tail \(\tau_i\) is underestimated, \(P\) or \(K\) can be empty, and no Chebyshev center exists. This must fail closed or widen tolerance according to a public rule; returning a hidden surrogate would violate zero-hidden-answer construction. Underestimating \(\tau_i\) or using an invalid Taylor expansion (\(U_i\ge1\)) invalidates certification.
+
+7. **Numerical exactness versus transcendental tail bounds.**  
+   The exact \(\tau_i=\Phi_{10}^\pm(U)\) involves \(\ln(1\pm U)\), generally transcendental for rational \(U\). For a certified rational LP/interval computation, use the rational outer bound \(U^{11}/[11(1-U)]\), or certified rational enclosures of the logarithm. Pair/triple MEC computations involve square roots; exact comparisons can be done by squaring with sign care or by certified interval arithmetic. Degeneracies (collinear vertices, cocircular points, duplicate vertices, zero-diameter set) require explicit exact tie handling.
+
+8. **Asymmetric noise/tail intervals.**  
+   If \(e_i+\rho_i(x)\in[\alpha_i,\beta_i]\) rather than \([-\delta_i,\delta_i]\), then pairwise feasibility becomes
+   \[
+   \alpha_i-\beta_j\le r_i-r_j\le \beta_i-\alpha_j.
+   \]
+   Replacing this by symmetric \(\delta_i=\max(|\alpha_i|,|\beta_i|)\) is safe but can enlarge the polygon and the certified radius.
+
+9. **Missing evidence in the supplied context.**  
+   To produce the numerical exact center and exact realized radius, the coordinator must supply or compute:
+   - the fixed schedule matrix \(A_S\) (or a support oracle/LP formulation) and the centered readout \(Q\);
+   - the precise definition of the 2D midpoint coordinate (and whether the residual constraint is raw-site or already-centered \(E\));
+   - the log argument/expansion point and per-row scale \(u_i(x)\) needed to evaluate \(\tau_i\);
+   - either the vertex set of \(K(y,S)\) or permission to run the LP/MEC procedure on the actual schedule/readings.
+   
+   Without those, the exact symbolic algorithm, inequalities, tail formulas, and rigorous diameter-to-radius bracket above are complete, but the exact realized \(R_{\rm poly}\) cannot be numerically pinned beyond \([30.18,35.33]\) millionths.
+
+---
+
+### Bottom line
+
+Replacing the arbitrary feasible surrogate pick by the Chebyshev center of the compatible midpoint polygon gives the exact minimax improvement
+\[
+\boxed{D\ \longrightarrow\ R_{\rm poly}\in[D/2,D/\sqrt3],}
+\]
+with the planar universal cap
+\[
+\boxed{R_{\rm poly}\le D/\sqrt3=35.329274\ \text{millionths}}
+\]
+for the \(308\)-site upper diameter \(61.192097\), versus the arbitrary-pick certificate \(61.192097\). That is a guaranteed factor \(\sqrt3\) and a \(42.26497\%\) worst-case radius reduction, with a possible factor \(2\) (\(50\%\)) when the actual polygon has \(R_{\rm poly}=D/2\). The exact center and exact radius are obtained by solving the linear feasibility polytope from \(\bar y_S\), projecting to the 2D midpoint space, and computing the smallest enclosing circle; the order-10 log tail contributes the exact per-site charge \(\tau_i=\Phi_{10}^\pm(U_i)\) (approximately \(1.66\times10^{-18}\) natural-log units for \(U_i=0.03\)), and the entire decoder is exactly invariant under constant common gain shifts by construction of \(C_w\).

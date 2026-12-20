@@ -1,0 +1,394 @@
+## 1. Channel normal form
+
+All equations below are in \(\mathbb Z_4\), except the anchor equation which is modulo \(16\).
+
+Let the true polarity be \(s=h\in\{+1,-1\}\), let \(v_0\) be the anchor menu value, and let
+\[
+q_k=v_k-v_0\pmod 4,\qquad k=1,\ldots,m,
+\]
+where \(m\) is the number of non-anchor contacts. The baseline has \(m=5\); adding \(+1,+2,+3\) contacts gives \(m=6,7,8\).
+
+With no fault,
+\[
+A=4v_0+s,
+\]
+and direct substitution into the supplied channel gives:
+
+- \(s=+1\): ticks \(=4q_k-1\), so \(r_k=q_k\).
+- \(s=-1\): ticks \(=4q_k+1\), so \(r_k=-q_k\).
+
+Thus, using the **raw signed** residue \(r_k\in\mathbb Z_4\) before first-odd normalization,
+\[
+\boxed{\,r_k=s\,q_k\pmod4\, } \tag{1}
+\]
+and the joint task is the signed word
+\[
+y=sq(w)\in\mathbb Z_4^m,\qquad (w,s)\in[384]\times\{\pm1\},
+\]
+so there are \(768\) legal clean words
+\[
+C=\{\,s\,q(w):w\in[384],\ s=\pm1\,\}\subset\mathbb Z_4^m. \tag{2}
+\]
+
+A non-anchor fault at contact \(k\) with known menu gain \(g_k\in\{1,2\}\) changes
+\[
+\boxed{\Delta y=s\,g_k e_k.} \tag{3}
+\]
+For \(g_k=1\), \(\Delta y=\pm1\); for \(g_k=2\), \(\Delta y=2\) independently of \(s\).
+
+An additive anchor fault \(A\mapsto A+4e\) changes every tick by \(-4e\), hence
+\[
+\boxed{\Delta y=(-s e)\mathbf 1=\delta\mathbf 1,\qquad \delta=-se\pmod4.} \tag{4}
+\]
+So an anchor gain-1 fault produces the two syndromes \(\delta=\pm1\), while an anchor gain-2 fault produces \(\delta=2\).
+
+**Important gauge observation.** Equation (1) uses the raw signed residues. The first-odd “sign lock”
+\[
+\ell=\begin{cases}+1,&r_{\text{first odd}}=1,\\ -1,&r_{\text{first odd}}=3,\end{cases}
+\qquad n_k=\ell r_k
+\]
+is a gauge choice. If the decoder discards \(\ell\) and keeps only \(n_k\), then \(r\) and \(-r\) become identical, so the two polarities of the same world cannot be jointly recovered. A joint decoder must retain the lock bit or work directly on raw \(r\); otherwise the polarity problem is information-theoretically impossible, independently of coding.
+
+---
+
+## 2. Why the baseline fails, and the exact size bounds
+
+At \(m=5\), \(768\) codewords cannot have Hamming distance \(\ge 2\) in \(\mathbb Z_4^5\). Indeed, a \(4\)-ary code of distance \(\ge2\) has all codewords injectively represented after deleting any one coordinate, so
+\[
+|C|\le 4^{5-1}=256<768. \tag{5}
+\]
+Therefore some pair of legal clean leaves differs in exactly one coordinate, and the corresponding single-contact fault can turn one into the other. This is the structural reason behind the \(77.4\%\) silent-forgery rate.
+
+Useful exact bounds:
+
+| non-anchor symbols \(m\) | total contacts \(m+1\) | bound / consequence |
+|---:|---:|---|
+| 5 | 6 | \(d_H\ge2\) max \(256<768\): impossible |
+| 6 | 7 | \(d_H\ge2\) max \(4^5=1024\ge768\): possible |
+| 7 | 8 | arbitrary-symbol \(d_H\ge3\): Hamming bound \(4^7/(1+3\cdot7)=16384/22<745<768\): impossible |
+| 8 | 9 | \(d_H\ge3\) is possible; channel-aware Z\(_4\)-syndrome construction below fits |
+
+Thus \(+1\) contact is the exact threshold for certifying detection, and \(+2\) contacts can only correct under the *restricted channel error set* \((3)\), not under arbitrary symbol substitution. Full arbitrary single-symbol distance \(3\) needs \(+3\) contacts.
+
+---
+
+## 3. General integer-kernel certificate scheme
+
+Choose a public additive check map
+\[
+H:\mathbb Z_4^m\to G,\qquad H(y)=\sum_{k=1}^m y_k h_k, \tag{6}
+\]
+where \(G\) is an abelian group of exponent \(4\) of size \(4^r\), with columns \(h_k\in G\). Define the public legal code
+\[
+C\subset \ker H,\qquad |C|=768. \tag{7}
+\]
+
+Let
+\[
+H_\Sigma=\sum_{k=1}^m h_k. \tag{8}
+\]
+
+The allowed fault syndromes are:
+
+- non-anchor gain \(1\) at \(k\): \(\{\,\pm h_k\,\}\);
+- non-anchor gain \(2\) at \(k\): \(\{\,2h_k\,\}\);
+- anchor gain \(1\): \(\{\,\pm H_\Sigma\,\}\);
+- anchor gain \(2\): \(\{\,2H_\Sigma\,\}\).
+
+### Certificate theorem
+
+If zero is not in the syndrome set and all syndrome values in this list are pairwise distinct, then:
+
+1. Every single legal fault gives a nonzero syndrome, so it is certified.
+2. The syndrome uniquely identifies the fault type, location and, for gain \(1\), its sign.
+3. Subtracting the identified error from the received word yields a unique \(y'\in C\), hence a unique joint task \((w,s)\).
+4. No corrupted word can be silently accepted as a different clean task.
+
+Therefore **0 silent forgeries and 100% certification** hold for all legal one-fault outcomes, provided the encoding exists on the legal menus and the syndrome conditions hold.
+
+If the received syndrome is not in the dictionary, or the corrected word is not in the public \(C\) table, the decoder fails closed and outputs “uncorrectable/invalid”.
+
+---
+
+# Distance 2: \(+1\) contact, \(7\) total, \(m=6\)
+
+Use \(G=\mathbb Z_4\) and one parity check
+\[
+H(y)=\sum_{k=1}^6 a_k y_k\pmod4,\qquad a_k\in\mathbb Z_4. \tag{9}
+\]
+
+### Conditions
+
+For every coordinate:
+\[
+a_k g_k\not\equiv0\pmod4,
+\]
+and for the anchor:
+\[
+H_\Sigma=\sum_{k=1}^6 a_k\ \text{ must be odd if an anchor fault of magnitude }e=2\text{ is possible}. \tag{10}
+\]
+
+A concrete assignment whenever at least one contact has gain \(1\) is:
+
+- choose one contact \(j_0\) with \(g_{j_0}=1\);
+- set \(a_{j_0}=2\) and \(a_k=1\) for \(k\ne j_0\).
+
+Then
+\[
+H_\Sigma=2+5=7\equiv3\pmod4\quad\text{(a unit),}
+\]
+and every coordinate product is nonzero:
+- at \(j_0\): \(2\cdot1=2\);
+- elsewhere: \(1\cdot g_k\in\{1,2\}\).
+
+Thus every non-anchor fault has nonzero syndrome and every anchor shift \(\delta=1,2,3\) has syndrome \(3\delta\not\equiv0\).
+
+### Encoding
+
+The kernel has size \(4^{6-1}=4^5=1024\). The five baseline clean symbols \(x\in\mathbb Z_4^5\) are fixed by the legal map. The appended sixth contact must realize
+\[
+p=-a_6^{-1}\sum_{k=1}^5 a_k x_k\pmod4. \tag{11}
+\]
+With polarity \(s\), choose the menu residue
+\[
+v_6=v_0+s\,p\pmod4, \tag{12}
+\]
+so that \(r_6=s(v_6-v_0)=p\).
+
+### Decoder
+
+Compute \(S=H(y)\).
+
+- \(S=0\): accept the unique codeword in \(C\); in the one-fault model this certifies clean.
+- \(S\ne0\): output “fault certified, uncorrectable” unless optional partial decoding is available.
+
+This gives detection, not correction. It guarantees no silent forgery.
+
+**Edge failure.** If all six contacts have gain \(2\), then any even \(a_k\) makes that coordinate fault syndrome zero, while using all odd \(a_k\) makes \(\sum a_k\) even, so an anchor \(\delta=2\) is invisible. Hence this single \(\mathbb Z_4\)-check construction requires at least one gain-1 contact. The supplied gain menus contain gain-1 positions, so choose the appended menu and coordinate placement accordingly.
+
+---
+
+# Distance 3: \(+3\) contacts, \(9\) total, \(m=8\)
+
+Use \(G=\mathbb Z_4^3\), with a \(3\times8\) integer parity-check matrix \(H\) having columns \(h_1,\ldots,h_8\).
+
+The clean-code kernel has size
+\[
+4^{8-3}=4^5=1024\ge768.
+\]
+
+## Explicit syndrome matrices
+
+Two public matrices suffice for the common gain regimes.
+
+### Matrix \(H^{A}\): anchor gain \(1\), up to seven gain-2 coordinates
+
+\[
+\begin{array}{c|cccccccc}
+k&1&2&3&4&5&6&7&8\\ \hline
+h_k&
+(1,2,0)&(0,1,0)&(0,0,1)&(1,1,0)&
+(1,0,1)&(0,1,1)&(1,1,1)&(1,0,2)
+\end{array}
+\tag{13}
+\]
+Then
+\[
+H_\Sigma=\sum_{k=1}^8h_k=(1,2,2)\pmod4. \tag{14}
+\]
+
+The doubles of columns \(1,\ldots,7\) are exactly the seven nonzero order-2 vectors:
+\[
+(2,0,0),(0,2,0),(0,0,2),(2,2,0),(2,0,2),(0,2,2),(2,2,2). \tag{15}
+\]
+Column \(8\) has double \((2,0,0)\), colliding with column \(1\), so column \(8\) **must be a gain-1 contact**.
+
+Assign all gain-2 contacts to a subset of columns \(\{1,\ldots,7\}\), and all remaining contacts, including column \(8\), to gain \(1\). This works for \(n_2\le7\) gain-2 contacts.
+
+The anchor syndromes are
+\[
+\pm H_\Sigma=\{(1,2,2),(3,2,2)\}, \tag{16}
+\]
+which are distinct from every \(\pm h_k\) and from all order-2 doubles.
+
+This matrix requires the anchor fault to be gain \(1\), i.e. \(\delta=\pm1\). If anchor \(\delta=2\) is also possible, \(2H_\Sigma=(2,2,0)\) collides with \(2h_4\), so use \(H^B\).
+
+### Matrix \(H^{B}\): anchor gain \(1\) and/or gain \(2\), up to six gain-2 coordinates
+
+Use
+\[
+\begin{array}{c|cccccccc}
+k&1&2&3&4&5&6&7&8\\ \hline
+h_k&
+(1,2,0)&(0,1,0)&(0,0,1)&(1,1,0)&
+(1,0,1)&(0,1,1)&(1,1,1)&(1,1,3).
+\end{array}
+\tag{17}
+\]
+Then
+\[
+H_\Sigma=(1,3,3),\qquad 2H_\Sigma=(2,2,2). \tag{18}
+\]
+The doubles of columns \(1,\ldots,6\) are
+\[
+(2,0,0),(0,2,0),(0,0,2),(2,2,0),(2,0,2),(0,2,2), \tag{19}
+\]
+distinct and all different from \((2,2,2)\).
+
+Assign all gain-2 contacts to a subset of columns \(\{1,\ldots,6\}\). This works for \(n_2\le6\). All other contacts are gain \(1\).
+
+Anchor syndromes:
+\[
+\pm H_\Sigma=\{(1,3,3),(3,1,1)\},\qquad 2H_\Sigma=(2,2,2). \tag{20}
+\]
+These are distinct from every coordinate syndrome allowed by the assigned gains.
+
+## Decoder for \(H^A/H^B\)
+
+Given received \(y\in\mathbb Z_4^8\), compute
+\[
+S=Hy=\sum_{k=1}^8 y_k h_k\in\mathbb Z_4^3. \tag{21}
+\]
+
+1. **\(S=0\):** accept the unique clean codeword \(y\in C\).
+2. **Gain-1 coordinate \(k\):**
+   \[
+   S=+h_k\quad\Rightarrow\quad \Delta y=+1,\qquad
+   S=-h_k\quad\Rightarrow\quad \Delta y=-1.
+   \]
+   Correct \(y_k\leftarrow y_k-\Delta y\).
+3. **Gain-2 coordinate \(k\):**
+   \[
+   S=2h_k\quad\Rightarrow\quad \Delta y=2.
+   \]
+   Correct \(y_k\leftarrow y_k-2\) (same as \(y_k+2\) mod \(4\)).
+4. **Anchor gain \(1\):**
+   \[
+   S=\delta H_\Sigma,\qquad \delta\in\{1,3\}.
+   \]
+   Correct every coordinate:
+   \[
+   y_k\leftarrow y_k-\delta\qquad(k=1,\ldots,8).
+   \]
+5. **Anchor gain \(2\):**
+   \[
+   S=2H_\Sigma\quad\Rightarrow\quad \delta=2,
+   \]
+   again subtract \(2\) from every coordinate.
+6. After correction, look up \(y'\in C\). If found, return the unique joint task \((w,s)\) and label the fault type. If not found, fail closed.
+
+Because all coordinate and anchor syndromes are disjoint and nonzero, every legal single fault has exactly one correction and there is no silent forgery.
+
+## Encoding the three parity contacts
+
+Choose any three physical contacts to be the parity coordinates, and reorder the columns of \(H\) so that the corresponding \(3\times3\) submatrix \(P\) satisfies
+\[
+\det P\equiv1\ \text{or}\ 3\pmod4
+\]
+(equivalently \(\det P\equiv1\pmod2\)). Write \(H=[H_D\mid P]\), where \(H_D\) corresponds to the five baseline clean symbols \(x\in\mathbb Z_4^5\).
+
+Set
+\[
+p=-P^{-1}H_Dx\pmod4. \tag{22}
+\]
+Then
+\[
+H\binom{x}{p}=0.
+\]
+For each parity contact \(j\), realize the required observed residue \(p_j\) by choosing the legal menu value
+\[
+v_j=v_0+s\,p_j\pmod4. \tag{23}
+\]
+
+For the opposite polarity \(-s\), the baseline vector is \(-x\), and linearity gives parity vector \(-p\). Therefore the resulting codewords are paired as \(\pm(x,p)\); polarity is preserved whenever the baseline word has at least one odd coordinate. If a world has \(x=-x\) (all coordinates even), the two polarities coincide on the baseline and the parity map must deliberately write opposite odd symbols for the two polarities; otherwise joint polarity decoding is impossible.
+
+## Gain-count limit
+
+The construction covers:
+
+- anchor gain \(1\) only: \(n_2\le7\) using \(H^A\);
+- anchor gain \(2\) possible: \(n_2\le6\) using \(H^B\).
+
+For \(n_2=8\), or \(n_2=7\) with an anchor gain-2 fault, no additive \(\mathbb Z_4^3\)-syndrome can assign eight distinct order-2 syndromes: \(\mathbb Z_4^3\) has only \(2^3-1=7\) nonzero order-2 elements. One must then add a fourth check contact, change the parity-check group to a larger order-4 exponent group, or exploit a non-linear code. Do not claim full correction in those cases without checking.
+
+---
+
+# Distance 3 with only \(+2\) contacts (\(8\) total, \(m=7\)): conditional channel-aware design
+
+At \(m=7\), arbitrary single-symbol Hamming distance \(3\) is impossible by the Hamming bound, so only the restricted channel error set \((3)\) can be corrected.
+
+Use \(G=\mathbb Z_4^2\), with syndrome space of \(16\) elements:
+
+- \(12\) primitive order-4 elements, forming \(6\) opposite pairs;
+- \(3\) nonzero order-2 elements:
+  \[
+  (2,0),\ (0,2),\ (2,2).
+  \]
+
+Allocation rules:
+
+- each gain-1 coordinate consumes one primitive pair \(\{\pm h_k\}\);
+- each gain-2 coordinate consumes one order-2 element \(2h_k\);
+- an anchor gain-1 fault consumes one primitive pair \(\{\pm H_\Sigma\}\);
+- an anchor gain-2 fault consumes one order-2 element \(2H_\Sigma\).
+
+Let \(n_1,n_2\) be the numbers of gain-1 and gain-2 non-anchor contacts, so \(n_1+n_2=7\). The exact necessary syndrome-capacity conditions in \(\mathbb Z_4^2\) are:
+
+\[
+n_1+\mathbf 1[\text{anchor gain }1]\le 6, \tag{24}
+\]
+\[
+n_2+\mathbf 1[\text{anchor gain }2]\le 3. \tag{25}
+\]
+
+Additionally, all assigned syndrome elements must be distinct, and the two parity columns \(P\) must satisfy \(\det P\equiv1\pmod2\).
+
+Examples of admissible patterns:
+
+- \(n_1=5,n_2=2\), anchor gain \(1\): \(5+1=6\) primitive pairs, \(2\le3\) order-2 elements: fits exactly at the primitive-pair boundary.
+- \(n_1=5,n_2=2\), anchor gain \(2\): \(5\le6\), \(2+1=3\) order-2 elements: fits.
+- \(n_1=4,n_2=3\), anchor gain \(1\): \(4+1=5\le6\), \(3\le3\): fits.
+- \(n_1=6,n_2=1\), anchor gain \(1\): \(6+1=7>6\): impossible in this group.
+- \(n_1=4,n_2=3\), anchor gain \(2\): \(3+1=4>3\): impossible.
+
+If the anchor fault can have both magnitudes \(1\) and \(2\), it consumes both one primitive pair and one order-2 element, so conditions (24)–(25) are imposed simultaneously.
+
+When the conditions hold, allocate columns in \(\mathbb Z_4^2\), verify pairwise syndrome distinctness, choose two parity columns with odd determinant, and proceed exactly as in (21)–(23). This is a genuine channel-aware single-fault-correcting code, but it is not a Hamming-distance-3 code over arbitrary symbol substitutions.
+
+If the gain pattern violates (24)–(25), \(+2\) contacts cannot guarantee all-fault correction with this additive syndrome. Either use the \(+3\)-contact matrix or exploit an adaptive third probe. I have not proved an adaptive construction that closes the missing cases within the \(8\)-contact budget.
+
+---
+
+# Legal-menu realization and no-hidden-answers rule
+
+The construction uses only public data:
+
+1. The \(64\) B\(_4\) legal triples and the two gain patterns \((1,1,2)\), \((2,1,2)\).
+2. The fixed public syndrome matrices above.
+3. The public deterministic lookup table of the \(768\) legal clean words \(C\).
+
+For every task \((w,s)\), generate the five baseline residues \(x_k=s(v_k-v_0)\). Compute the required parity residues from (11), (22), or the \(+2\) analogue. Then choose a legal B\(_4\) triple whose residues realize those parity values. If the \(64\) triples are exactly the \(4^3=64\) residue triples, this directly realizes any desired triple of parity values; for \(+1/+2\), fix the unused entries arbitrarily. The decoder’s table is regenerated from these public rules rather than embedded with hidden answers.
+
+The one implementation check that cannot be discharged from the prompt text alone is the exact coordinate/residue table of the \(64\) triples and how the three gains are attached to physical contacts. The build must verify:
+
+- every required parity residue is realizable by a legal triple;
+- contacts assigned gain-2 syndromes satisfy the count limits above;
+- the chosen three parity columns have \(\det P\) odd.
+
+If any check fails, the encoder must fail closed rather than silently alter the code. In particular, for \(n_2=6\) with an anchor gain-2 fault and a parity triple having two gain-1 positions, a mod-2 parity obstruction can force the two gain-1 columns to have identical parity vectors; then a three-column parity matrix using both cannot be invertible. Use a parity triple of gain pattern \((2,1,2)\), adjust which coordinates are data versus parity, or add a fourth check contact.
+
+---
+
+# Remaining honest failure modes
+
+1. **Anchor sign flip \(h\mapsto-h\).** A fault flipping the anchor parity term changes every raw reading from \(sq\) to \(-sq\), exactly the clean codeword of the opposite-polarity task \((w,-s)\). It has syndrome zero and is information-theoretically indistinguishable from the other task. No code using only the existing contacts can fix this; it requires an independent duplicate/reference anchor measurement. The construction only handles additive anchor faults \(A\mapsto A+4e\).
+
+2. **All-even baseline word.** If \(q(w)\in 2\mathbb Z_4^5\), then \(q(w)=-q(w)\) and the two polarities produce the same baseline observations. Joint polarity must then be written explicitly into the appended parity contacts; a purely linear parity function of the baseline cannot separate them.
+
+3. **Discarding the sign-lock bit.** If the reader pipeline returns only the projectively normalized key and discards the first-odd lock sign, \(\pm q\) are identified and polarity decoding is impossible. Retain raw signed residues or the lock bit.
+
+4. **Eight gain-2 contacts at \(m=8\).** The additive \(\mathbb Z_4^3\) syndrome cannot distinguish eight order-2 coordinate syndromes because only seven nonzero order-2 vectors exist. The supplied gain menus normally prevent this by including gain-1 positions; if not, a larger check redundancy is mandatory.
+
+5. **\(m=7\) arbitrary-symbol correction.** Hamming distance \(3\) for all \(4\)-ary substitutions is impossible at \(768\) words; the \(+2\)-contact scheme is valid only for the specified gain-restricted faults and only under the syndrome-capacity conditions.
+
+6. **Untested legal-menu coverage.** The algebra guarantees uniqueness and zero silent forgeries once the \(768\) codewords lie in the kernel and the syndrome constraints hold. Whether each required parity symbol is actually realizable by one of the \(64\) triples must be confirmed by the public menu enumeration; that table is missing from the supplied evidence.

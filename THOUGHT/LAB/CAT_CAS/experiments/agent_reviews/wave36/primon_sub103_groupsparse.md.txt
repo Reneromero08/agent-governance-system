@@ -1,0 +1,462 @@
+## Evidence boundary and one scaling warning
+
+I could not inspect `angle264.json`, `line(m,ids,w,k)`, or any repository file; this is a text-only design from the supplied brief. I therefore cannot report an actually achieved support count below 103. The derivations below distinguish:
+
+- **Observed from the brief:** \(P=139\) real coordinates in \([-0.03,0.03]\), one free constant gain, \(\sum_j w_j=0\) on every dual row, \(n=10{,}240\) candidate times, \(E=9.5\times10^{-6}\,2^{-27}\), current support 103 shared by four polygon rows and amplitude rows 8, 9.
+- **Inferred/mathematical:** the certificate bound, codimension argument, LP/MILP formulations, and verification procedure.
+- **Missing for numerical optimization:** the exact definition of \(c_k(\theta)\), the exact row aggregation from the six bounds to the final integer upper, the allowed angle domain, whether prices are native integers or rationals with an implicit denominator, and the actual value of the certificate budget.
+
+### Certificate scaling
+
+Let \(B=0.03\), \(E=9.5\times10^{-6}2^{-27}=19/268{,}435{,}456{,}000{,}000\approx7.07805\times10^{-14}\), so
+
+\[
+\operatorname{CAP}=\frac{B}{E}\approx4.2384\times10^{11}.
+\]
+
+Write a measurement at selected site \(j\) as
+
+\[
+y_j=g+a_j^{T}x+e_j,\qquad |e_j|\le E,
+\]
+
+where \(g\) is the free constant log gain and \(a_j\in\mathbb R^{139}\). For a dual row \(w\) supported on selected sites \(S\),
+
+\[
+w^Ty=g\sum_{j\in S}w_j+\Bigl(\sum_{j\in S}w_j a_j\Bigr)^Tx+\sum_{j\in S}w_je_j .
+\]
+
+With \(\sum_j w_j=0\),
+
+\[
+c^Tx
+=\Bigl(c-A^Tw\Bigr)^Tx-\sum_{j\in S}w_je_j+w^Ty.
+\]
+
+Since \(x\in[-B,B]^{139}\),
+
+\[
+\boxed{\ \phi(c,w)=B\|c-A^Tw\|_1+E\|w\|_1\ }
+\]
+
+is a valid certified upper-bound contribution for \(c^Tx\) after incorporating \(w^Ty\). Equivalently,
+
+\[
+\phi(c,w)
+=E\left(\operatorname{CAP}\,\|c-A^Tw\|_1+\|w\|_1\right).
+\]
+
+Thus the dimensionally correct expression is
+
+\[
+E\left(\operatorname{CAP}\,\|c-A^Tw\|_1+\|w\|_1\right)C,
+\]
+
+not \(E(\operatorname{CAP}\|w\|_1+\|c-A^Tw\|_1)C\) if `CAP` is really \(B/E\). The latter would put the box width on the price norm and the per-site error on the coordinate residual, which is reversed. The prose in the brief may have swapped the two norms, or `line(m,ids,w,k)` already puts `CAP` on the residual. **Verify this before using any optimizer.**
+
+A reproducible check that does not depend on knowing the code: choose a fixed \(w\) with \(\sum w_j=0\), a fixed \(c\), and compare the function output with the direct evaluation \(B\|c-A^Tw\|_1+E\|w\|_1\). Also check scaling: doubling \(E\) while keeping \(B\) fixed must double only the error term, while doubling \(B\) must double only the residual term.
+
+I write all later formulas using the corrected \(\phi\).
+
+---
+
+## Why \(103<140\) degrees of freedom can still work
+
+For a fixed support set \(S\) of \(K\) sites, define
+
+\[
+L_S:\{w\in\mathbb R^K:\mathbf 1^Tw=0\}\longrightarrow\mathbb R^{139},
+\qquad L_Sw=A_S^Tw.
+\]
+
+The domain has dimension \(K-1\), so
+
+\[
+\dim\operatorname{im}L_S\le \min(139,K-1).
+\]
+
+Equivalently,
+
+\[
+\operatorname{im}L_S
+=\operatorname{span}\{a_j-a_{j_0}:j\in S\}
+\]
+
+for any \(j_0\in S\).
+
+If one demanded **exact annihilation** \(c-A^Tw=0\) for a generic functional \(c\in\mathbb R^{139}\), then \(c\) would have to lie in this subspace. For generic measurement columns, a generic \(c\) lies in a proper subspace only with probability zero, so exact annihilation requires
+
+\[
+K-1\ge139,\qquad\text{i.e.}\qquad K\ge140.
+\]
+
+At \(K=103\), the image dimension is at most \(102\), leaving codimension at least \(37\). Thus for generic data one cannot make the residual zero.
+
+That is not required. The exact bound is
+
+\[
+\phi(c,w)
+=B\underbrace{\|c-A^Tw\|_1}_{\text{box residual}}
++E\underbrace{\|w\|_1}_{\text{site-error amplification}} .
+\]
+
+The residual vector is multiplied by the known box half-width \(B=0.03\). Even with \(w=0\), \(B\|c\|_1\) is a valid—though crude—bound. Measurements are used only to reduce the residual in the \(L_1\) norm while keeping the error amplification \(E\|w\|_1\) small. Therefore 103 sites work precisely because the certificate is an **approximate functional bound with a bounded box prior**, not a reconstruction of all 140 coordinates. Exact reconstruction or exact annihilation is the \(K\ge140\) regime; below 140 the certificate trades a nonzero residual against the fixed box width.
+
+For fixed \(S\) and \(c\), the best row certificate is the convex L1-regression value
+
+\[
+F(S,c)
+=
+\min_{\substack{w\in\mathbb R^S\\ \sum_jw_j=0}}
+\left[
+B\|c-A_S^Tw\|_1+E\|w\|_1
+\right].
+\tag{1}
+\]
+
+The exact question is whether \(F(S,c_k)\) for all rows fits the record's aggregation budget. The codimension argument says only that \(F(S,c_k)=0\) is generically impossible below 140; it does not give a lower bound on \(K\) when a small nonzero \(F\) is allowed. That lower bound has to come from solving the resulting optimization problem.
+
+---
+
+## Exact joint problem over all 10,240 times
+
+Let \(n=10{,}240\), \(P=139\), and let \(r=m+2\) rows, where \(m\in\{4,5,6\}\) is the number of polygon strips. For \(k=1,\ldots,m\), let the functional be \(c_k(\theta_k)\); the two amplitude rows have fixed functionals \(c_{m+1},c_{m+2}\).
+
+Let the final record upper be assembled from row certificate contributions as
+
+\[
+U=U_0+C\sum_{k=1}^{r}\lambda_k\phi_k,
+\]
+
+or, if the record uses individual row limits, let \(\phi_k\le T_k\). The exact aggregation and the nonnegative multipliers \(\lambda_k\) must be read from the existing record code. If a row enters with a negative coefficient, apply the certificate to \(-c_k\) and change its sign accordingly; do not use a negative \(\lambda_k\).
+
+Define the target allowance
+
+\[
+T=\frac{U_{\mathrm{target}}-U_0}{C}
+\quad\text{in the weighted-sum case.}
+\]
+
+The exact cardinality problem is
+
+\[
+\boxed{
+\begin{aligned}
+K^*=\min_{S,\theta}\;&|S|\\
+\text{s.t.}\quad&
+\sum_{k=1}^{r}\lambda_k F(S,c_k(\theta_k))\le T,
+\end{aligned}}
+\tag{2}
+\]
+
+with \(F\) defined in (1). This is equivalent to
+
+\[
+\min_{S,\theta,w_k}\;|S|
+\quad\text{s.t.}\quad
+\operatorname{supp}(w_k)\subseteq S,\quad
+\sum_jw_{kj}=0,\quad
+\sum_k\lambda_k\phi(c_k(\theta_k),w_k)\le T.
+\tag{3}
+\]
+
+The row weights are independent once \(S\) and the angles are fixed; the support union is the only coupling. This separability is useful for active-set and angle refinement, but not for a global cardinality proof because choosing \(S\) is a combinatorial column-subset problem.
+
+### Exact mixed-integer LP with all columns
+
+For real weights first, introduce
+
+\[
+\begin{array}{ll}
+w_{kj}, & \text{dual row weights on all } n \text{ columns},\\
+r^+_{k\ell},r^-_{k\ell}\ge0, & \text{split residual on the }P\text{ coordinates},\\
+s_{kj}\ge0, & \text{absolute-value epigraph of }w_{kj},\\
+z_j\in\{0,1\}, & \text{whether candidate site }j\text{ is in the shared support}.
+\end{array}
+\]
+
+Use the constraints
+
+\[
+\sum_{j=1}^n a_j w_{kj}+r_k^+-r_k^-=c_k(\theta_k),
+\qquad \sum_{j=1}^n w_{kj}=0,
+\tag{4}
+\]
+
+\[
+s_{kj}\ge w_{kj},\qquad s_{kj}\ge-w_{kj},\qquad s_{kj}\le M_k z_j,
+\tag{5}
+\]
+
+\[
+\sum_{k=1}^r\lambda_k
+\left[
+E\sum_{j=1}^n s_{kj}
++B\sum_{\ell=1}^P(r^+_{k\ell}+r^-_{k\ell})
+\right]\le T,
+\tag{6}
+\]
+
+\[
+\min_{w,r,s,z}\ \sum_{j=1}^n z_j .
+\tag{7}
+\]
+
+A valid row-dependent big-M is obtained from (6):
+
+\[
+M_k=\frac{T}{\lambda_k E}
+\quad\text{if }\lambda_k>0,
+\qquad
+M_k=\frac{T_k}{E}
+\quad\text{in the per-row case}.
+\tag{8}
+\]
+
+The reason is simply \(E\lambda_k\|w_k\|_1\le T\), hence every \(|w_{kj}|\le T/(\lambda_kE)\). With native integer prices, replace the bound by its integer floor and add integrality, as discussed below.
+
+At optimality \(s_{kj}=|w_{kj}|\) because increasing \(s\) only consumes budget or increases \(z\). If \(z_j=0\), then (5) forces every \(w_{kj}=0\), so column \(j\) is absent from all rows.
+
+### Continuous relaxation is exactly weighted \(L_{1,\infty}\)
+
+Relax \(z_j\in[0,1]\) and keep the same constraints. At optimum,
+
+\[
+z_j=\max_{1\le k\le r}\frac{|w_{kj}|}{M_k},
+\]
+
+so the objective becomes
+
+\[
+\sum_{j=1}^n z_j
+=
+\sum_{j=1}^n
+\max_{1\le k\le r}\frac{|w_{kj}|}{M_k}.
+\tag{9}
+\]
+
+This is the weighted \(L_{1,\infty}\) group norm with row-dependent scaling. The \(L_{1,\infty}\) maximum is useful here: putting a nonzero weight in several rows at the same site costs the maximum, not the sum, so it rewards **shared** support across the polygon and amplitude rows. A Euclidean \(L_{1,2}\) group penalty would penalize multiple active rows more heavily and is less aligned with union support; \(L_{1,\infty}\) is also exactly LP-representable.
+
+For iteratively reweighted row support, replace the continuous objective by
+
+\[
+\sum_{j=1}^n\alpha_j z_j
+\tag{10}
+\]
+
+and update after each LP solve by
+
+\[
+\alpha_j\leftarrow
+\frac{1}{\max(z_j,\varepsilon)}
+\quad\text{or}\quad
+\frac{1}{\|w_{:,j}\|_{\infty}/M+\varepsilon},
+\tag{11}
+\]
+
+with a floor/ceiling on \(\alpha_j\) to avoid solver overflow. Since \(z_j\) already equals the normalized group magnitude in the relaxation, the two forms are equivalent up to scaling. Reweighting is a nonconvex local surrogate for \(\ell_0\); it does not certify a global minimum.
+
+### Integer-price formulation
+
+If the native record stores integer prices \(p_{kj}\in\mathbb Z\), not real \(w\), then substitute
+
+\[
+w_{kj}\longrightarrow p_{kj},\qquad p_{kj}\in\mathbb Z,
+\]
+
+and represent \(p_{kj}=q^+_{kj}-q^-_{kj}\) with \(q^\pm_{kj}\in\mathbb Z_{\ge0}\). At optimum the error budget ensures \(q^+_{kj}q^-_{kj}=0\), so
+
+\[
+|p_{kj}|=q^+_{kj}+q^-_{kj},\qquad
+\|p_k\|_1=\sum_j(q^+_{kj}+q^-_{kj}).
+\]
+
+Replace \(s_{kj}\) in the error budget by this exact integer norm, keep the support links
+
+\[
+q^+_{kj}+q^-_{kj}\le M_k z_j,
+\qquad
+\sum_j(p^+_{kj}-p^-_{kj})=0,
+\tag{12}
+\]
+
+and add \(p_{kj}\in\mathbb Z\) to the MILP. The continuous LP relaxation is then only a guide for support and angle selection; it is not a valid final record until integer prices are produced and the exact interval verifier accepts them.
+
+If the format permits a fixed common denominator \(D\), store \(p_{kj}\in\mathbb Z\) and use \(w=p/D\); the certificate formulas change as shown in the verification section.
+
+---
+
+## Joint angle selection
+
+For a finite allowed angle table \(\Theta\)—for example integer degrees or whatever lookup table the record format permits—make the angle choice part of the same MILP. Label the \(m\) polygon slots, introduce binaries \(h_{\ell a}\in\{0,1\}\) with
+
+\[
+\sum_{a\in\Theta}h_{\ell a}=1,
+\qquad
+\widetilde c_\ell=\sum_{a\in\Theta}h_{\ell a}c(a),
+\tag{13}
+\]
+
+and replace \(c_\ell(\theta_\ell)\) in row \(\ell=1,\ldots,m\) by the linear vector \(\widetilde c_\ell\). Each coordinate is
+
+\[
+\widetilde c_{\ell,\ell'}
+=
+\sum_{a\in\Theta}h_{\ell a}c_{\ell'}(a),
+\]
+
+so there is no product of a binary with \(w\); the MILP remains linear. The two amplitude rows keep fixed functionals. If angles must be ordered, add
+
+\[
+u_\ell=\sum_{a\in\Theta}a\,h_{\ell a},\qquad
+u_1\le u_2\le\cdots\le u_m
+\]
+
+(or strict inequalities for distinct angles) to break slot symmetry. If each polygon strip is restricted to an angular sector, restrict the corresponding \(a\)-set instead of using a global ordering.
+
+For fixed \(m\), solve the joint MILP with (13), or solve the continuous \(L_{1,\infty}\) relaxation with the same binaries. Compare \(m=4,5,6\) by their certified upper versus support count Pareto frontier; do not compare only support, because adding polygon rows changes the bound aggregation.
+
+If real angles are allowed, the finite-table MILP is not literally global over \(\theta\in\mathbb R\). Options are:
+
+1. use a dense rational grid and verify the chosen angle with interval trig,
+2. refine locally around the best grid solution using a smooth one-dimensional search, or
+3. perform spatial branch-and-bound with interval enclosures of \(\cos\theta,\sin\theta\), treating the unit-circle constraint as nonconvex.
+
+A simple rigorous localization for a single row follows from the fact that \(F(S,c(\theta))\) is \(B\)-Lipschitz in the \(L_1\) norm of \(c\). If \(L\) is a Lipschitz bound for \(c(\theta)\) in \(L_1\), then on an interval centered at \(\theta_0\),
+
+\[
+F(S,c(\theta))\ge F(S,c(\theta_0))-BL|\theta-\theta_0|.
+\tag{14}
+\]
+
+This gives interval lower bounds for one-dimensional angle branch-and-bound. It is not by itself a proof for a jointly optimized support and several angles; that still needs a global branch-and-bound over all angle boxes, or a discrete allowed table.
+
+A practical joint angle/support iteration is:
+
+1. choose initial angle seeds (current \([3,32,128,224]\), evenly spaced seeds, and top standalone angle scores);
+2. solve the full convex \(L_{1,\infty}\) LP over all 10,240 columns;
+3. holding support \(S\) fixed, evaluate the small row LP \(F(S,c(a))\) for all candidate angles for each polygon slot and select the best per slot;
+4. re-solve the full LP with updated angles;
+5. repeat, then feed the best angle/support combination into the full MILP.
+
+This is a heuristic for global angle selection unless the discrete-table MILP is solved or continuous branch-and-bound closes it.
+
+---
+
+## Recommended optimization pipeline
+
+1. **Reconcile the certificate scaling first.** Confirm whether the implementation uses \(B\|c-A^Tw\|_1+E\|w\|_1\) or the swapped expression. Extract the actual \(\lambda_k\), base term, and target allowance \(T\) from the record code. Confirm whether prices are native integers.
+
+2. **Use all 10,240 columns at every convex stage.** Do not prefilter to the old 103/308 pool. The full group LP has roughly \(r n\) weight variables and is manageable at \(n=10{,}240\) with an LP solver; column generation can also solve it by pricing all 10,240 blocks against the current duals.
+
+3. **Solve the continuous weighted \(L_{1,\infty}\) relaxation with \(\alpha_j=1\).** This gives a valid lower bound on cardinality,
+   \[
+   K_{\mathrm{LP}}=\left\lceil \min\sum_jz_j\right\rceil,
+   \]
+   because every integer support of size \(K\) gives a feasible fractional point with objective \(K\). The bound is often weak because \(z_j\) can be fractional, so do not mistake it for the integer optimum.
+
+4. **Run IRL1 reweighted solves.** Update \(\alpha\) by (11), warm-start, and retain only solutions that satisfy the actual budget after hard support restriction. Tiny nonzero groups must not be counted as zero until the column is explicitly removed and the restricted problem is re-solved and re-verified.
+
+5. **Hard active-set pruning and exchange.** Starting from a support \(S\subseteq\{1,\ldots,n\}\):
+   - solve the restricted LP exactly on \(S\);
+   - try deleting each site, smallest contribution first, and re-solve; accept a deletion only if the certificate target remains satisfied;
+   - for removed or rejected columns, use the dual/reduced-cost scan over all 10,240 columns to identify improving additions; perform one-for-one or two-for-one exchanges;
+   - repeat until no improving exchange is found.
+   
+   This is a strong local search but not a proof of global minimality. Re-run the full convex LP periodically so the active set can escape greedy-deletion path dependence, which is exactly the weakness of deleting sequentially from the old 308 pool.
+
+6. **Integerize and verify.** Round the rational LP prices to native integers, preserving \(\sum_jp_{kj}=0\) exactly. If direct rounding fails the target, solve a restricted integer feasibility problem on the incumbent support, or increase a permitted denominator. Re-verify with outward intervals.
+
+7. **Prove optimality only with the MILP/branch-and-bound.** For a candidate incumbent of size \(K_{\mathrm{best}}\), test feasibility of
+
+   \[
+   \min\sum_jz_j\quad\text{subject to (4)--(6) and integrality},
+   \qquad
+   \sum_jz_j\le K_{\mathrm{best}}-1.
+   \tag{15}
+   \]
+
+   A feasible solution gives a smaller verified support; infeasibility gives a proof that no smaller support exists in the modeled angle/price domain. Standard MIP solvers’ floating-point “infeasible” status is not automatically an exact mathematical proof: reconcile with exact rational basis checks and conservative rounding of valid dual bounds, or state the result only as a solver-reported bound. If the full MILP with 10,240 binary groups cannot be closed, report the best verified upper count and the lower bound separately; do not claim “as low as mathematically possible.”
+
+---
+
+## Exact integer-price and interval verification
+
+Suppose row \(k\) uses integer prices \(p_{kj}\) with \(p_{kj}=0\) for \(j\notin S\), and the format either uses them directly or stores \(p_{kj}/D\) for a declared integer \(D\ge1\). Define the residual numerator
+
+\[
+\rho_{k\ell}
+=
+D\,c_{k\ell}
+-\sum_{j\in S}a_{j\ell}p_{kj},
+\qquad
+\ell=1,\ldots,139.
+\tag{16}
+\]
+
+Because \(w_k=p_k/D\),
+
+\[
+c_k-A^Tw_k=\frac{\rho_k}{D}.
+\]
+
+If \(p\) is native integer, set \(D=1\). Then
+
+\[
+\phi_k
+=
+\frac{
+B\|\rho_k\|_1+E\|p_k\|_1
+}{D}.
+\tag{17}
+\]
+
+The exact record check is
+
+\[
+\boxed{\
+\sum_{k=1}^{r}\lambda_k\phi_k^{(\mathrm{upper})}\le T
+\quad\text{and}\quad
+\sum_{j=1}^{n}p_{kj}=0\ \ \forall k
+\ }
+\tag{18}
+\]
+
+with \(T\) mapped back through the record’s \(C\) and base term, and where
+
+\[
+K_{\mathrm{cert}}
+=
+\left|\{j:\exists k,\ p_{kj}\ne0\}\right|.
+\tag{19}
+\]
+
+For interval arithmetic:
+
+- if \(A\) and \(c_k\) are rational, compute each \(\rho_{k\ell}\) exactly and use exact absolute values;
+- if \(c_k\) comes from trigonometric angle evaluations, evaluate each \(\rho_{k\ell}\) as an outward-rounded interval
+  \([\rho^-_{k\ell},\rho^+_{k\ell}]\) and replace
+  \(|\rho_{k\ell}|\) by
+  \[
+  \max(|\rho^-_{k\ell}|,|\rho^+_{k\ell}|);
+  \]
+- sum those upper absolute values with outward rounding;
+- the integer sum \(\|p_k\|_1=\sum_j|p_{kj}|\) is exact;
+- enforce \(\sum_jp_{kj}=0\) as an exact integer identity, not by tolerance. When rounding, round all but one selected coordinate and set the last to the negative of the others, then verify the resulting bound. Do not leave a nonzero row sum, because that reintroduces the free gain.
+
+If the implementation literally uses the swapped expression from the brief, then the verified scalar would instead place \(B\) on the price norm and \(E\) on the numerator residual; that is not the correct statistical bound from the stated model. Fix the implementation before chasing support counts.
+
+---
+
+## What can and cannot be expected
+
+- **Observed:** the current 103-site solution was produced by greedy deletion from an older 308-site pool with fixed angles \([3,32,128,224]\). That is a feasible upper construction, not a global cardinality optimum.
+- **Reason it can be beaten:** greedy deletion retunes sites only by sequential removal; it cannot exchange sites, jointly reallocate weights across all six rows, or optimize the polygon angles. The \(L_{1,\infty}\)-IRL1 active-set plus full 10,240-column pricing directly targets shared support, and the discrete-angle MILP allows angle and support choices to interact.
+- **Reason it may not go arbitrarily low:** for \(K<140\), generic functionals cannot be annihilated. Every removed site increases the minimum achievable residual distance from all \(c_k\) to the shared column-difference subspace, and once
+  \[
+  B\sum_k\lambda_k\,\mathrm{dist}_1(c_k,V_S)
+  \]
+  approaches the allowance \(T\), no weights can compensate except by trading against \(E\|w\|_1\). The recorded gap between upper values must be converted to the actual row-certificate budget before estimating available room.
+- **Honest failure modes:** the continuous group norm can have many tiny fractional groups and a weak cardinality relaxation; IRL1 can converge to a poor local support; the big-M constants are huge because \(1/E\approx1.4\times10^{13}\), so naive floating MILP relaxations may be numerically unreliable; double-precision LP may not resolve the \(E/B\approx2.36\times10^{-12}\) trade-off or certify cancellation in \(A^Tw\), so final certification must use exact rational or outward high-precision arithmetic; and unless the discrete-angle MILP or a rigorous continuous branch-and-bound closes, angle optimality remains unproved.
+
+The crisp deliverable is therefore: first fix and extract the exact \(\phi\) and aggregation, then optimize the integer MILP (4)–(7) with angle selection (13) over all 10,240 columns, using continuous \(L_{1,\infty}\)/IRL1 active-set LP to find incumbents and exact integer interval verification (16)–(19) to accept any new support record. A count below 103 should be reported only when the exact verifier accepts it; “globally minimal” should be reported only when the corresponding smaller-\(K\) integer feasibility problem is closed by a valid branch-and-bound proof.
