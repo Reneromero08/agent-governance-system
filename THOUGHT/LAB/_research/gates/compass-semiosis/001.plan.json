@@ -1,0 +1,17 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis",
+ "objective":"Identify the correct starting state with no false releases on new machines",
+ "metric":"number of correct stable decisions over all 768 episodes in each bank",
+ "direction":"max",
+ "mechanism":"reuse surviving button assignments as the generator of the next command",
+ "baseline":"direct raw transcript recomputation and shortest separating command",
+ "baseline_reason":"Wave 39 full joint retention tied adaptive. Raw filtering has access to the same sufficient information.",
+ "prediction":"reuse should beat erasing A by 24 decisions per bank, but a raw transcript tie would block any advantage claim",
+ "falsifier":"same decisions without the intermediate observation or no tasks requiring a different command",
+ "intervention":"correct decisions lost after dropping A feedback before B",
+ "negative_control":"changed decisions on reversing the order of the surviving assignments",
+ "uncertainty_method":"exact paired census of registered finite panels only, zero sampling margin within panel",
+ "min_effect":1,"min_signal":24,"max_noise":0,
+ "caps":{"terminal reads per episode":2,"maximum command length":4,"words per stage":120,"calibration events":1},
+ "trial_limit":1,"holdouts":["paths78","tables78"]
+}
