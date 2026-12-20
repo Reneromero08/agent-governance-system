@@ -30,6 +30,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Two rotations build a local operation](joint_control.md) tests whether independent global motors can construct a reusable selective swap.
 
+[The same constraint predicts an action and guides a repair](wall.md) uses the old fourth-position law to infer unseen outputs and a restored feedback program to exchange them.
+
 ## Which experiment would change the answer?
 
 The previous account brought together three failures that call for different repairs.
