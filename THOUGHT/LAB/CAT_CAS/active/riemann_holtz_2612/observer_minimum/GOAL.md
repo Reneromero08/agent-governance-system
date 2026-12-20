@@ -62,14 +62,17 @@ in this directory and on the Lab board.
 
 ## Decision ledger
 
+[Completed assessment and recovery proof](CONCLUSION.md) · [Executable construction](recovery.py)
+
+The objective remains a standing Lab reference. This investigation is
+closed with a mixed result. A new mechanism needs a concrete separation
+against direct sufficient statistics and fresh cases before measurement.
+
 - [Anonymous clocks](README.md) · exact state count, all 24 timed comparisons
   lost. The registered trial is closed.
 - [Nonlinear reversible phases](SHEAR.md) · one-bit readout, exact minimum
   and constructive witnesses. Direct moment updates can implement the same
   transitions. Close by equivalence before spending a timing budget.
-- The research goal remains open. For each new mechanism derive the best
-  direct sufficient statistics first. Require a concrete operation or memory
-  separation that survives their use before registering measurements.
 - [Existence under arbitrary jumps](OCCUPANCY.md) · solved the exact
   state count and measured canonicalization against three direct controls.
   Four of nine regimes cleared the threshold. Five failed, so this trial

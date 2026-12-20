@@ -20,7 +20,7 @@ do not change the status of estimate (A) or the existing evidence chain.
 
 [Observer geometry](OBSERVER_GEOMETRY.md) · [Interactive probe](observer.html) · [Costs and replay](observer_geometry.json)
 
-[Persistent research goal](observer_minimum/GOAL.md) · [Minimum observer state and QEMU decision](observer_minimum/README.md)
+[Persistent research goal](observer_minimum/GOAL.md) · [Minimum observer state, recovery cost and results](observer_minimum/CONCLUSION.md)
 
 ## 1. Purpose & FormalGen Graph Role
 
