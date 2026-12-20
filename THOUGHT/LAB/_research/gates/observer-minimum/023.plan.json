@@ -1,0 +1,34 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/022",
+  "change": "Address the empty 64-site region by doing eight ternary cost pairs together in the existing instruction and clean space model.",
+  "objective": "Meet 10000 cumulative advance and 5000 reply instructions simultaneously at 64 sites and minimize full cost.",
+  "metric": "Paired full guest tick ratio to the fastest qualifying direct method with both hard caps enforced over every stream and control.",
+  "direction": "min",
+  "mechanism": "Rotate site axes by interleaving packed vector results so every next butterfly pairs whole vectors. Decode the current permutation on demand.",
+  "baseline": "Same packed arithmetic with fixed mask order and explicit within-vector grouping, plus all eleven prior alternatives",
+  "baseline_reason": "Fixed direct words get identical vector width, reader opportunities, origin trick and memory budget. The previous field methods test the effect of batching.",
+  "prediction": "Rotating vector coordinates meet both hard caps and may reduce total time five percent compared with the fastest eligible fixed alternative.",
+  "falsifier": "Any miss, arithmetic or future dependence error, weak intervention or failure to clear the total time margin.",
+  "intervention": "Fraction of post-zero requests whose answers differ when applied to the immediately preceding layer",
+  "negative_control": "Faults under changed guards and changed future events including any difference in the state at the shared cut",
+  "uncertainty_method": "Maximum absolute deviation of six paired full time ratios about their median.",
+  "min_effect": 0.05,
+  "min_signal": 0.1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "clean_bytes": 256,
+    "readonly_bytes": 61568,
+    "interval": 10000,
+    "reply": 5000
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "24541-24546-64-sparse",
+    "24541-24546-64-dense",
+    "24541-24546-64-burst",
+    "24541-24546-64-boundary",
+    "24541-24546-64-stress"
+  ]
+}
