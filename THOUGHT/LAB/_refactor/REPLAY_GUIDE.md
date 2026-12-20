@@ -298,3 +298,13 @@ self-test exactly. The original report records a Windows location. On Linux
 two residuals for replicate 1's Z_d vector differed by up to four floating-point
 steps. Only those two fields have that allowance. The comparison leaves
 the historical JSON files untouched.
+
+### D14 firmware archive
+
+Run `python -B -m _refactor.firmware_archive "$AGS_ARCHIVE"` with
+`AGS_ARCHIVE` pointing to the private 01_AGS_ARCHIVE directory. This reads
+two members of the December 4 full ZIP and prints the five citation locations.
+The BIOS matches the original inventory SHA-256. The probe log moved under
+`local_logs/`. Its board model and P0 through P2 values agree with the inventory.
+The log digest pins the copy found during this review. No original log digest
+was available to establish byte identity. Keep both artifacts private.
