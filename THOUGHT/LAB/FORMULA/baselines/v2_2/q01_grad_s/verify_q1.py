@@ -10,7 +10,7 @@ import json, math, sys
 from pathlib import Path
 import numpy as np
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").is_file() or (p / ".git" / "HEAD").is_file())
 SWEEP_PATH = (
     REPO
     / "THOUGHT/LAB/FORMULA/data/v4/qec_precision_sweep/v8/results/v8_depol/sweep.json"

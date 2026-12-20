@@ -6,7 +6,7 @@ import numpy as np
 from scipy.optimize import curve_fit
 from scipy import stats
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").is_file() or (p / ".git" / "HEAD").is_file())
 EIGEN_BUDDY = REPO / "THOUGHT/LAB/EIGEN_HOLO/eigen_buddy"
 sys.path.insert(0, str(EIGEN_BUDDY))
 import importlib.util

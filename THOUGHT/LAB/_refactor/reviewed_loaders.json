@@ -250,23 +250,38 @@
   {
     "file": "FORMULA/baselines/v2_2/q28_attractors/verify_q28.py",
     "line": 14,
-    "sha256": "e9582139ec587bb3e961053724c95d5cdbcd202d9efc97f6589d777cc1163bef",
-    "targets": [],
-    "note": "Nested .git can double THOUGHT/LAB before native_eigen.py"
+    "sha256": "962caa2d3b5efdb82950adc9f14c5db9d1843a418a20e9fc68b5f492ee051a8c",
+    "targets": [
+      "EIGEN_HOLO/eigen_buddy/native_eigen.py"
+    ],
+    "note": "Q28 loads the Eigen Buddy native entry point from the checkout root.",
+    "pins": {
+      "EIGEN_HOLO/eigen_buddy/native_eigen.py": "245e8658b7c908b69017ee0f8695f252f7363cf7a69bb489bffcab0a622ba648"
+    }
   },
   {
     "file": "FORMULA/baselines/v2_2/q28_attractors/verify_q28_dropout.py",
     "line": 9,
-    "sha256": "829fd8c912d6e779aa8f1b8801a958bf57341bc7b8ab9d8315f065919030d7d9",
-    "targets": [],
-    "note": "Nested .git can double THOUGHT/LAB before native_eigen.py"
+    "sha256": "8f5aadcb630811922f2c70290cf6ee339108b95f71a2c96ab7c54efd212cb6ab",
+    "targets": [
+      "EIGEN_HOLO/eigen_buddy/native_eigen.py"
+    ],
+    "note": "Q28 loads the Eigen Buddy native entry point from the checkout root.",
+    "pins": {
+      "EIGEN_HOLO/eigen_buddy/native_eigen.py": "245e8658b7c908b69017ee0f8695f252f7363cf7a69bb489bffcab0a622ba648"
+    }
   },
   {
     "file": "FORMULA/baselines/v2_2/q28_attractors/verify_q28_push.py",
     "line": 13,
-    "sha256": "fc0c2cd9614756935808c1a433e57322c574f979de831d6fd7146ad2c38031f4",
-    "targets": [],
-    "note": "Nested .git can double THOUGHT/LAB before native_eigen.py"
+    "sha256": "26c4f8369fd018ab3219499259efa546e2905da53ce1a16034d228f8d4cda227",
+    "targets": [
+      "EIGEN_HOLO/eigen_buddy/native_eigen.py"
+    ],
+    "note": "Q28 loads the Eigen Buddy native entry point from the checkout root.",
+    "pins": {
+      "EIGEN_HOLO/eigen_buddy/native_eigen.py": "245e8658b7c908b69017ee0f8695f252f7363cf7a69bb489bffcab0a622ba648"
+    }
   },
   {
     "file": "_lib/tests/test_path_repairs.py",

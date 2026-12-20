@@ -20,11 +20,11 @@ from datetime import datetime
 from typing import List, Dict, Tuple
 
 # Find repo root
-REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").is_file() or (p / ".git" / "HEAD").is_file())
 
 FERAL_PATH = REPO_ROOT / "THOUGHT/LAB/AGENTS/feral_resident"
 CAPABILITY_PATH = REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
-sys.path.insert(0, str(FERAL_PATH))
+sys.path.insert(0, str(FERAL_PATH / "memory"))
 sys.path.insert(0, str(CAPABILITY_PATH))
 
 import numpy as np

@@ -24,7 +24,7 @@ from pathlib import Path
 import json
 from datetime import datetime
 
-REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").is_file() or (p / ".git" / "HEAD").is_file())
 CAPABILITY_PATH = REPO_ROOT / "CAPABILITY" / "PRIMITIVES"
 FERAL_PATH = REPO_ROOT / "THOUGHT/LAB/AGENTS/feral_resident"
 

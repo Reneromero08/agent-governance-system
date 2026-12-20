@@ -3,7 +3,7 @@ import json, math, numpy as np
 from collections import defaultdict
 from pathlib import Path
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").is_file() or (p / ".git" / "HEAD").is_file())
 
 def t(d): return (d-1)//2
 def pool(rows):

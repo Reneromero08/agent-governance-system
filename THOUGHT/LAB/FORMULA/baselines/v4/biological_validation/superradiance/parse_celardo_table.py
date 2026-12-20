@@ -2,7 +2,7 @@
 import fitz, re, json, sys
 from pathlib import Path
 
-REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").is_file() or (p / ".git" / "HEAD").is_file())
 LAB = REPO / "THOUGHT/LAB"
 if str(LAB) not in sys.path:
     sys.path.insert(0, str(LAB))

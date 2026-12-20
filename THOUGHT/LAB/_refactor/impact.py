@@ -691,7 +691,7 @@ def external_bases(tree, local_names):
 
 BUILTIN_CALLS = frozenset({"open", "next", "hash", "print"})
 CALL_REVIEW = LAB / "_refactor/reviewed_calls.tsv"
-CALL_REVIEW_SHA = "b08ba13bd4253cdbeb97a5286fdac0d8fcb3b4c6c91d222398da4f47916880e6"
+CALL_REVIEW_SHA = "46e685a31339999a9c4bf8f826dbc1c931394d98281fd5d51c9119429b5ed28e"
 
 
 def reviewed_calls():

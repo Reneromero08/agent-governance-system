@@ -149,9 +149,10 @@ for refresh delays. Audit results are read-only and never authorize removal.
   lines to specific targets. A `loads/reviewed` edge indicates a possible
   load. No test or experiment is executed. Recheck callers after edits,
   including any explicit target pins and directory selections. The three
-  Q28 scripts stop at the first `.git`. A nested Lab marker can produce a
-  doubled `THOUGHT/LAB` path. Their intended Eigen Buddy file is not a
-  verified dependency in this checkout.
+  Q28 scripts skip an empty Lab Git mount. Their loader entries pin
+  [Eigen Buddy's native entry point](../EIGEN_HOLO/eigen_buddy/native_eigen.py).
+  This verifies the import path only. Replaying Q27 still requires its
+  original paper corpus and the Celardo parsers require their input PDFs.
 
 ```sh
 ags-graph trace FORMALGEN/tests/test_formalgen_boundaries.py --out --kind loads
