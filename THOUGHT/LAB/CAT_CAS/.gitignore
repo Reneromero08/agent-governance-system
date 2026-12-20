@@ -41,3 +41,34 @@ Thumbs.db
 active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/e101_walksat
 active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/openssl_*
 active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/rsa_*
+
+# Historical experiment Scratch contains research too. Keep input tables,
+# transcripts and binary evidence visible despite broader repository rules.
+!/experiments/_scratch/**/*.log
+!/experiments/_scratch/**/*.bin
+!/experiments/_scratch/**/*.csv
+!/experiments/_scratch/**/*.npz
+!/experiments/_scratch/**/*.dat
+!/experiments/_scratch/**/*.raw
+
+# Only the verified historical executables, never the experiment folders.
+/experiments/_scratch/i6_strike/i6_exact_solver
+/experiments/_scratch/i7_dimension_strike/i7_d5_solver
+/experiments/_scratch/i7_strike/d5_gen_proto
+/experiments/_scratch/i7_strike/d5_sparse_proto
+/experiments/_scratch/i7_strike/i7_d5_solver
+/experiments/_scratch/i7_strike/kbqa_orbits
+/experiments/_scratch/i7_strike/test_solver
+/experiments/_scratch/i7_strike/test_solver2
+/experiments/_scratch/m5_plane_law/agent_proofs/i7_d5_solver
+/experiments/_scratch/m5_plane_law/agent_proofs/i7_d5_solver_proofs
+/experiments/_scratch/neon_w34c_tpi9butf/slm2_bench
+/experiments/_scratch/tmp0zikmme5/unb
+/experiments/_scratch/tmp_yw9z1kw/m12
+/experiments/_scratch/tmpy78y5o4f/solve_m6_s18
+/experiments/_scratch/wave31c_a5/a5_w8_bench
+/experiments/_scratch/wave37_primon267_qemu/wave37_primon267_mode[012].elf
+
+# The port writes this exact copy from GUEST_C. tools/test_run_storage.py
+# compares the generated file, if present, with the versioned guest.
+/experiments/_scratch/wave37_primon267_qemu/qemu_wave37_primon267_vm.c

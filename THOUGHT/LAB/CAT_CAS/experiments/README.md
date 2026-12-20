@@ -17,6 +17,17 @@ The B5 report describes the files as local at the time of writing. Commit
 with `python3 -B run.py --verify --cohort 0` and the same command with
 `--cohort 1` in the report directory. The original stop decision stands.
 
+## Where did the runs go?
+
+Open [the AGS runs directory](../../../../LAW/CONTRACTS/_runs/README.md)
+for local execution records. The original `delegate_wave36/` and
+`wave37_delegate/` folders moved intact from `experiments/_scratch/` to
+`LAW/CONTRACTS/_runs/delegate/legacy/`. The inventory paths describe the
+original locations. The dispatcher also has copies of the 15 private
+session receipts and 12 batch records in `_runs/delegate/` for lookup
+from CAT_CAS. Use [agent reviews](agent_reviews/README.md) for the
+versioned notes, transcripts and checksums.
+
 ## Recovery
 
 Of the 401 untracked files at `d79f51c6c`, 223 became Lab records. The

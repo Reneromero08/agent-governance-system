@@ -7,6 +7,7 @@ alone cannot tell you whether a file is disposable.
 
 | If the file is… | Keep it here |
 | --- | --- |
+| Private delegation sessions, raw responses and worker logs | [AGS runs](../../../../LAW/CONTRACTS/_runs/README.md) under `delegate/`. Use `--save-report` for a local copy. Put reviewed findings and reproducibility receipts with the study. |
 | A protocol, verifier, seed, ordered input list or compact result | In the owning experiment, with revision, parameters and replay command. |
 | A frozen prediction or input consumed later by a scorer | Preserve the exact bytes and their pre-scoring commitment. Keep existing tracked evidence in place. Verify the digest before scoring. |
 | A reproducible build, cache or intermediate | Use managed disk Scratch for temporary work. Record the generator, dependencies, inputs and expected checks before retiring any unique output. |
@@ -20,6 +21,12 @@ reconstruct it. Check the [replay guide](../../_refactor/REPLAY_GUIDE.md)
 before moving a dependency. Never substitute a fresh run for a historical one.
 
 [December 19 research inventory](../experiments/README.md) · study records, earlier trials, agent notes and private recovery instructions.
+
+Keep `experiments/_scratch/` visible for evidence review. The ignore rules name
+the historical executables and one generated guest copy individually. Run
+`python3 -B tools/test_run_storage.py` from CAT_CAS to check visibility and
+compare that copy with the [tracked guest](../active/birth_of_a_compass/neon_compass_aids/knowability_bridge/qemu_wave37_primon267_vm.c).
+Investigate any difference before rerunning the port, which overwrites its copy.
 
 ## Historical artifact locations
 
