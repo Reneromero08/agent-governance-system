@@ -117,3 +117,12 @@ The direct winners used the opposite-pair geometry. Given the current
 count, a 256-byte field can predict all counts for the next 220 unit
 moves on 1,024 slots without further input. The worst case at 221 moves
 needs 2,050 bits. This is an information bound. Trial 006 stays closed.
+
+## Trial 007 · cost of a guaranteed horizon
+
+[Paid encoding and decoding in QEMU](RANK.md) · [Timing tables](RANK_TABLES.md)
+
+Both the 624-byte streaming implementation and the literal rank with
+separately charged scratch lost every paced pair to ordinary packed changes
+at their respective matched caps. Zero online reads did not pay for
+acquisition and access. Keep the information guarantee. Stop local tuning.

@@ -1,0 +1,361 @@
+{
+  "plan_sha256": "1ee9c52ed83ffec03c7b6b767f2eb496c62fd56b287a179c450e8606110e9439",
+  "trials": [
+    "stream",
+    "rank"
+  ],
+  "rows": {
+    "stream-pool-random": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 3.651819208831469,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 0.09348751819312895,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "stream-pool-sweep": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 2.6590298588797445,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 0.025922302588325508,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "stream-pool-batch": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 7.45057869302266,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 1.3234120440037067,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "stream-pool-heavy": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 34.547362310259246,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 3.342824218462141,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "stream-line-random": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 27.563540260003407,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 0.6502790452738125,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "stream-line-sweep": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 20.593664998963366,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 0.09413668187362134,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "stream-line-batch": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 27.963782697068602,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 0.6164086800430368,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "stream-line-heavy": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 53.22174035788097,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 1.791712267808542,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "rank-pool-random": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 47.430725367218855,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 2.1635175480286577,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "rank-pool-sweep": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 35.359568533258546,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 2.75630136334194,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "rank-pool-batch": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 43.763948836983545,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 2.5089354729901743,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "rank-pool-heavy": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 47.2938008679761,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 3.6531233136129515,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "rank-line-random": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 47.05169570069335,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 3.595718687541755,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "rank-line-sweep": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 35.46871804344025,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 1.9195960236638143,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "rank-line-batch": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 42.19898150654569,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 4.05892536881467,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "rank-line-heavy": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "candidate": {
+        "value": 44.401876795607286,
+        "costs": {
+          "clean_bytes": 4240,
+          "dirty_bits": 0,
+          "readonly_bytes": 24576
+        }
+      },
+      "uncertainty": 3.4557813106742827,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    }
+  }
+}

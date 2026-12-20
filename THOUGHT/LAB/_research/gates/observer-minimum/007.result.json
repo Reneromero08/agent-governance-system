@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/rank_pairs.json",
+  "sha256": "b227d86fe2d3d4e404203850fcfb569a54331ffd77adb70b3e7417f1d827e04d",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/rank_guest.py --verify",
+  "limits": "Two fixed workspace caps. Six headless QEMU boots. Raw SHA256 4c3d570121a9656e2695ece09006af153b7be4a850e9d3bc8fda4c5f0ac9d1ff"
+}
