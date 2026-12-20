@@ -1,0 +1,33 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/014",
+  "change": "Restore the received word under a nonlinear ternary involution and reversible minimum-cost shears. Compare a compiled inverse on the same objective.",
+  "objective": "Preserve all distinctions through nonlinear decoding and test total forward and inverse cost against the best direct method",
+  "metric": "paired ratio of quickest reversible round trip to best direct decoding time",
+  "direction": "min",
+  "mechanism": "Joint sign pairs invert each other and a triangular shear preserves cost coordinates without a history stack",
+  "baseline": "Fastest tiled, looped or fixed upper ternary reduction from trial 014",
+  "baseline_reason": "The prior winners bypassed upper interactions and the input and objective are unchanged.",
+  "prediction": "All received words recover from the final ternary field. Test whether a reversible construction also saves five percent overall.",
+  "falsifier": "Any collision, wrong score or return, undetected single-trit perturbation, or missing timing margin for the speed claim",
+  "intervention": "Fraction of jobs where a nontrivial cyclic change at one terminal phase site prevents exact input return",
+  "negative_control": "Faults on negated input with complementary guards, including restoration and tied signs",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 8,
+    "readonly_bytes": 61568,
+    "clean_bytes": 256
+  },
+  "trial_limit": 2,
+  "holdouts": [
+    "15361-15366-32-uniform",
+    "15361-15366-32-single",
+    "15361-15366-32-burst",
+    "15361-15366-64-uniform",
+    "15361-15366-64-single",
+    "15361-15366-64-burst"
+  ]
+}
