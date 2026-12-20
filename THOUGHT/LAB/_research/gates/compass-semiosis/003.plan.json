@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis","replaces":"compass-semiosis/002",
+ "change":"Challenge invariance under omitted inputs and localize violated predictions instead of maximizing consensus coverage.",
+ "objective":"Make reliable one-read decisions on new pairs after challenging a learned omission",
+ "metric":"sum of +1 both starts correct, -1 any wrong release, 0 abstain over 1024 pairs",
+ "direction":"max",
+ "mechanism":"counterfactual variation within the intersection of fitted equivalence classes with adaptive path localization",
+ "baseline":"best bank score of single flips, raw uncertainty, coverage, unlocalized challenges and random rows",
+ "baseline_reason":"Same Reader 79 fit and row budget isolate acquisition. The unlocalized control tests whether paying for a witness helps.",
+ "prediction":"directed refutation will add at least 20 net correct decisions in each bank over the best whole policy",
+ "falsifier":"no omitted variable certified, matched null refuted or any bank misses margin",
+ "intervention":"positive net gain versus erasing four rows, floored at zero with signed totals retained",
+ "negative_control":"number of contradictions on exact single-bit identity lamps trained on zero and all units",
+ "uncertainty_method":"exact finite totals on the two registered panels only",
+ "min_effect":20,"min_signal":10,"max_noise":0,
+ "caps":{"initial rows":16,"extra rows":4,"terminal reads per start":1,"pool":176},
+ "trial_limit":1,"holdouts":["arbitrary80","interaction80"]
+}
