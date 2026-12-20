@@ -61,12 +61,30 @@ def classify(path, source, routes):
         yield line, kind
 
 
+def recorded_markers(head, markers):
+    """Report evidence matches without suppressing any root-search finding."""
+    if not markers:
+        return []
+    args = ["git", "grep", "-IohFw"]
+    for digest in sorted(set(markers.values())):
+        args.extend(["-e", digest])
+    args.extend([head, "--", "*.sha256", "*MANIFEST*.json", "*FREEZE*.json",
+                 "*BINDING*.json", ":(exclude)_refactor/handoffs/**"])
+    found = subprocess.run(args, cwd=impact.LAB, stdout=subprocess.PIPE)
+    if found.returncode == 1:
+        return []
+    found.check_returncode()
+    hits = set(found.stdout.decode("ascii").splitlines())
+    return [path for path, digest in markers.items() if digest in hits]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--detail", action="store_true")
     args = parser.parse_args()
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=impact.LAB).decode().strip()
     counts = Counter()
+    markers = {}
     routes = holo_replay.sources()
     print("Lab .git shadows upward searches:", (impact.LAB / ".git").exists())
     for path, source in sources(head):
@@ -79,6 +97,10 @@ def main():
         if args.detail:
             for line, kind in rows:
                 print(f"{path}:{line} {kind}")
+                if kind == "git-marker":
+                    markers[path] = hashlib.sha256(source).hexdigest()
+    for path in recorded_markers(head, markers):
+        print(f"Recorded source SHA-256 {markers[path]}  {path}")
     print(head, dict(counts))
 
 

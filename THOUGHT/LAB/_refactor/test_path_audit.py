@@ -57,3 +57,32 @@ def test_compatibility_route_requires_exact_reviewed_bytes():
     assert list(path_audit.classify(path, source, routes)) == [(1, "git-marker-holo")]
     assert list(path_audit.classify(path, source + b"\n", routes)) == [(1, "git-marker")]
     assert list(path_audit.classify(Path("other.py"), source, routes)) == [(1, "git-marker")]
+
+
+def test_recorded_sources_are_advisory_and_exact(monkeypatch):
+    import subprocess
+
+    digest = "a" * 64
+    markers = {Path("before.py"): digest, Path("changed.py"): "b" * 64}
+
+    def grep(args, **kwargs):
+        assert "revision" in args and kwargs["cwd"] == impact.LAB
+        assert set(markers.values()) <= set(args)
+        return subprocess.CompletedProcess(args, 0, (digest + "\n" + digest + "\n").encode())
+
+    monkeypatch.setattr(subprocess, "run", grep)
+    assert path_audit.recorded_markers("revision", {}) == []
+    assert path_audit.recorded_markers("revision", markers) == [Path("before.py")]
+
+
+def test_recorded_source_search_errors_are_visible(monkeypatch):
+    import subprocess
+
+    markers = {Path("source.py"): "a" * 64}
+    for code in (1, 128):
+        monkeypatch.setattr(subprocess, "run", lambda *a, **kw: subprocess.CompletedProcess(a, code, b""))
+        if code == 1:
+            assert path_audit.recorded_markers("revision", markers) == []
+        else:
+            with pytest.raises(subprocess.CalledProcessError):
+                path_audit.recorded_markers("revision", markers)

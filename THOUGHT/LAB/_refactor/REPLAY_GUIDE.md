@@ -256,6 +256,10 @@ check and reviewed HOLO route list describe the current checkout.
 - `git-marker` flags upward searches that can mistake an empty Lab
   `.git` mount for the checkout. `git-marker-holo` has an exact path and
   digest in the HOLO list. Confirm with `python -B _refactor/holo_replay.py --check`.
+  In detail mode, `Recorded source SHA-256` lists flagged files whose
+  exact bytes appear in a tracked checksum list or a manifest, freeze or
+  binding JSON at the same revision. These files still count as warnings.
+  A match calls for source review. An absent match never authorizes edits.
 - `lab-depth` and `repo-depth` flag top-level assignments with a different
   root than their names suggest. Some projects deliberately use local
   roots. Trace the consumers before changing anything.
