@@ -1,0 +1,6 @@
+{
+ "evidence":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/pairs82.json",
+ "sha256":"9d9d5ce430761632597ad05ce93fdf91d88e0b1087e8940ebad816dc9d8f5459",
+ "replay":"python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/restore82.py && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/run82.py check && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/audit82.py && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/certify82.py",
+ "limits":"Exact finite panels with a supplied generator prior and forced terminal action. Twelve-row margin failed. No promotion."
+}
