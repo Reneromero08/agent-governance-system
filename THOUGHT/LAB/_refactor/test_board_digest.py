@@ -34,12 +34,40 @@ class Digest(unittest.TestCase):
             self.assertIn(card.version, history)
             self.assertNotIn(card.version, rows[tag])
 
+    def test_direct_followups_reachable_from_original_headline(self):
+        audit = note("AUDIT-20261215120900", "Di",
+                     f"**Reply to** {self.a.tag}\n**Cost correction.** Count both passes.")
+        cards = {**self.cards, audit.tag: audit}
+        bodies = [m.body for m in cards.values()]
+        shared = set(bodies) - {self.c.body}
+        view = feed.render(digest.board.merge("", bodies), shared, "sha",
+                           history={self.a.tag}, sources=set(cards))
+        line = next(l for l in view.splitlines() if l.startswith("## " + self.a.title))
+        self.assertIn(f"[3 follow-ups](RELATIONS.md#replies-to-{self.a.tag.lower()})", line)
+        self.assertIn(f"[Done](../handoffs/{self.b.tag}.md)", line)
+        self.assertIn(f"[Cost correction](../handoffs/{audit.tag}.md)", line)
+        views, versions, _ = digest.views(cards, shared, None, {}, set(cards))
+        group = "\n".join(views["RELATIONS.md"]).split("### Replies to " + self.a.tag)[1]
+        for tag in set(cards) - {self.a.tag}:
+            self.assertEqual(group.count(f"../handoffs/{tag}.md"), 1)
+        self.assertIn("LOCAL", group)
+        self.assertEqual(versions[self.a.tag][0], self.a.version)
+
+    def test_paused_workflow_warning_spares_validation(self):
+        for command in ("impact ID", "identity Ada", "--lane sample", "--check", "--check-staged", "preflight"):
+            body = note("BOARD-20261215120500", "Ben").body.replace(
+                "Repeat the measurement.", f"Run `python3 -B _refactor/board.py {command}`")
+            with patch.object(digest.board, "markdown_mode", return_value=True):
+                line = next(l for l in feed.render(body, {body}, "sha").splitlines() if l.startswith("## "))
+            self.assertEqual("Historical CLI advice" in line, command not in ("--check", "--check-staged", "preflight"))
+
     def test_changed_local_link_stays_separate(self):
         msg = note("BEN-20261215120700", "Ben", f"**Local reply to** {self.a.tag}@" + "0"*64)
         msgs = {self.a.tag: self.a, msg.tag: msg}
         with patch.object(digest.board_verify, "_local_rows", return_value={}):
             flags = digest.review(msgs)
         views, versions, _ = digest.views(msgs, {self.a.body}, None, flags, set())
+        self.assertNotIn("follow-up", "\n".join(views["HISTORY.md"]))
         self.assertEqual(versions[self.a.tag][1], "SHARED")
         self.assertIn("local link unavailable", versions[msg.tag][2])
         self.assertEqual(sum(l.startswith("- ") for l in views["THREADS.md"]), 2)

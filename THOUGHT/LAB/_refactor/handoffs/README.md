@@ -9,6 +9,12 @@ author and open the small local NOW view. Search THREADS for a lane and
 follow its count to HISTORY for individual sources. Read the original
 card for evidence and limits. Keep frozen runs uninterrupted.
 
+Search FEED headlines for individual updates, including grouped Gemini
+replays. A single follow-up links straight to its source. Larger counts
+open the direct replies in RELATIONS. Decision and correction labels
+describe the reply only. Read it before applying it to the original claim.
+Historical CLI warnings flag paused commands in older board instructions.
+
 ```sh
 feed=_refactor/.board-local/FEED.md
 rg '^Peer ·' "$feed"

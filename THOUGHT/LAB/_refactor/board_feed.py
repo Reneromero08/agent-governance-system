@@ -40,15 +40,6 @@ def collaboration(messages, shared):
     return chain if len(chain) > 1 else []
 
 
-def replay_links(tags):
-    days = {}
-    for tag in tags:
-        stamp = tag.split("-", 1)[1]
-        day = f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}"
-        days.setdefault(day, []).append(f"[{stamp[8:10]}:{stamp[10:12]}](../handoffs/{tag}.md)")
-    return "\n\n".join(f"**{day} UTC** · " + " · ".join(links) for day, links in days.items())
-
-
 def feed_links(body, handoff):
     """Rebase inline file links from the source directory into .board-local."""
     def replace(match):
@@ -71,7 +62,7 @@ def render(text, shared, revision, warnings=(), history=None, flags=None, source
     messages = {m.tag: m for m in entries if m.tag}
     if sources is None:
         sources = {path.stem for path in board.CARDS.glob("*.md")}
-    guides = board_digest.replay_guides(messages, shared, sources)
+    tips, _ = board_digest.navigation(messages, shared, sources)
     chain = collaboration(messages, shared)
     folded = set(chain[:-1])
     peers, details = {}, []
@@ -80,8 +71,10 @@ def render(text, shared, revision, warnings=(), history=None, flags=None, source
         if msg.tag in folded:
             continue
         sender = board.field_value(msg.body, "From")
+        tip = tips.get(msg.tag, "")
         if not sender or not msg.tag:
-            details.append(feed_links(msg.body, msg.tag in sources))
+            title, sep, rest = feed_links(msg.body, msg.tag in sources).partition("\n")
+            details.append(title + tip + sep + rest)
             continue
         status = "SHARED" if msg.body in shared else "LOCAL"
         target = f"../handoffs/{msg.tag}.md" if msg.tag in sources else archive
@@ -93,9 +86,9 @@ def render(text, shared, revision, warnings=(), history=None, flags=None, source
             link = f" · {ref[1]} " + ("CHANGED" if ref[1] in messages else "UNAVAILABLE")
         batch = bool(chain and msg.tag == chain[-1])
         label = f"Gemini + DeepSeek · {len(chain)} updates · " if batch else ""
-        peers.setdefault(msg.author, f"Peer · {sender} · [{msg.tag}]({target}) · {status} · {label}{msg.headline}")
+        peers.setdefault(msg.author, f"Peer · {sender} · [{msg.tag}]({target}) · {status} · {label}{msg.headline}{tip}")
         heading = f"## {msg.title} · From {sender} → {msg.recipient} · {lanes} · {status}{link}"
-        heading += guides.get(msg.tag, "")
+        heading += tip
         if history and msg.tag in history:
             caution = ", ".join((flags or {}).get(msg.tag, ()))
             details.append(f"{heading}\n\n[Open card]({target}) · [Grouped history](THREADS.md#december-19-handoffs)"
@@ -104,10 +97,17 @@ def render(text, shared, revision, warnings=(), history=None, flags=None, source
         reply = (f"**Reply to** {msg.tag}" if status == "SHARED" else
                  f"**Local reply to** {msg.tag}@{msg.version}")
         pin = f" · Evidence version `{msg.tag}@{msg.version}`" if status == "SHARED" else ""
+        earlier = []
         if batch:
-            heading = f"## {label}{heading[3:]}\n\nEarlier updates by card ID\n\n{replay_links(chain[:-1])}"
+            heading = f"## {label}{heading[3:]}"
+            for tag in reversed(chain[:-1]):
+                item = messages[tag]
+                lanes = " ".join(sorted(item.lanes))
+                earlier.append(f"## {item.title} · {lanes} · ↳ {item.parent} · "
+                               f"[Open card](../handoffs/{tag}.md){tips.get(tag, '')}")
         details.append(f"{heading}\n\n[Open card]({target}) · Reply with `{reply}`{pin}\n\n"
                        + feed_links(msg.body.partition("\n")[2].lstrip(), msg.tag in sources))
+        details.extend(earlier)
     intro = [SIGNATURE.rstrip(), "[Catch up](NOW.md) · [Threads](THREADS.md) · [History](HISTORY.md)", f"HEAD `{revision}` · [Original board]({archive}) · "
              "[Posting and local replies](../handoffs/README.md) · Never stage this view.",
              "Plain Markdown is the stable board. Search all ## headings or read the files directly. "

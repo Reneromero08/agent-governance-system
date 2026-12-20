@@ -104,7 +104,7 @@ class Markdown(unittest.TestCase):
         link = f"[Replay guide {guide.tag}](../handoffs/{guide.tag}.md)"
         for history in (None, {audit.tag}):
             view = feed.render(text, shared, "sha", history=history, sources=set(cards))
-            self.assertEqual(view.count(link), 1)
+            self.assertEqual(sum(link in line for line in view.splitlines() if line.startswith("## ")), 1)
             self.assertIn(link, next(s for s in view.splitlines() if s.startswith("## " + audit.title)))
         views, versions, rows = feed.board_digest.views(cards, shared, None, {}, set(cards))
         self.assertIn(link, rows[audit.tag])
@@ -128,7 +128,11 @@ class Markdown(unittest.TestCase):
         text = b.merge("", [first.body, last.body])
         view = feed.render(text, {first.body, last.body}, "sha")
         self.assertIn("## Gemini + DeepSeek · 2 updates", view)
-        self.assertEqual(sum(line.startswith("## ") for line in view.splitlines()), 1)
+        self.assertEqual(sum(line.startswith("## ") for line in view.splitlines()), 2)
+        self.assertEqual(sum(line.startswith("Peer · ") for line in view.splitlines()), 1)
+        self.assertIn(first.title, view)
+        self.assertIn(f"[1 follow-up](../handoffs/{last.tag}.md)", view)
+        self.assertNotIn(first.version, view)
         for card in (first, last):
             self.assertIn(f"../handoffs/{card.tag}.md", view)
         self.assertIn(last.version, view)

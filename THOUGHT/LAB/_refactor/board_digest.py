@@ -101,10 +101,62 @@ def replay_guides(messages, shared, sources):
     return {key: "".join(items) for key, items in links.items()}
 
 
+def reply_label(msg):
+    """Describe the reply, never change the parent's state or verdict."""
+    if msg.state in board.DISPOSITIONS:
+        return msg.state
+    if msg.verification == "Contradicted":
+        return "Contradicted"
+    # Require an explicit heading. Mathematical correction terms are common.
+    match = re.search(r"^(?:#{2,4} |\*\*)([\w -]{0,32}correction)\.?\*{0,2}(?: |$)",
+                      msg.body.partition("\n")[2], re.I | re.M)
+    if match:
+        return match[1].capitalize()
+    match = re.search(r"\b(correction|fix|retraction|withdrawal|erratum)\b(?: and |[,.:]|$)",
+                      msg.headline, re.I)
+    if match:
+        return "Reply mentions " + match[1].lower()
+    return ""
+
+
+def navigation(messages, shared, sources, archived=()):
+    """Use resolved replies only. Mentions and dependencies are not follow-ups."""
+    tips = replay_guides(messages, shared, sources)
+    markdown = board.markdown_mode()
+    children = defaultdict(list)
+    for tag, msg in messages.items():
+        if tag in archived:
+            continue
+        parent = msg.conversation_parent(messages)
+        if parent in messages and parent not in archived and tag != parent:
+            children[parent].append(tag)
+        if markdown and tag.startswith("BOARD-") and re.search(
+                r"\bboard\.py\s+(?!(?:--check(?:-staged)?|preflight)(?:\s|`|$))",
+                board.field_value(msg.body, "Next:")):
+            tips[tag] = tips.get(tag, "") + " · **Historical CLI advice · paused**"
+    for parent, tags in children.items():
+        suffix = tips.get(parent, "")
+        if len(tags) > 1:
+            suffix += f" · [{len(tags)} follow-ups](RELATIONS.md#replies-to-{parent.lower()})"
+        for tag in tags:
+            child = messages[tag]
+            label = reply_label(child)
+            if not label and len(tags) > 1:
+                continue
+            if len(tags) == 1:
+                label = "1 follow-up" + (f" · {label}" if label else "")
+            if child.body not in shared:
+                label += " (local)"
+            path = f"../handoffs/{tag}.md" if tag in sources else "../../HORMIGUA_MESSAGE_BOARD.md"
+            suffix += f" · [{label}]({path})"
+        tips[parent] = suffix
+    return tips, children
+
+
 def views(messages, shared, remote, flags, sources, notes=None, archived=()):
     """Group by resolved ancestry. Keep forks, decisions and negative results searchable."""
     notes = notes or {}
-    guides = replay_guides(messages, shared, sources)
+    tips, children = navigation(messages, shared, sources, archived)
     threads = defaultdict(list)
     rows, labels, versions = {}, {}, {}
     decisions, signals = [], []
@@ -124,7 +176,7 @@ def views(messages, shared, remote, flags, sources, notes=None, archived=()):
         rows[tag] = f"{labels[tag]} · {board.compact(msg.headline, 110)}"
         if caution:
             rows[tag] += f" · {caution}"
-        rows[tag] += guides.get(tag, "")
+        rows[tag] += tips.get(tag, "")
         versions[tag] = [msg.version, status, caution]
         if tag in archived:
             continue
@@ -143,6 +195,10 @@ def views(messages, shared, remote, flags, sources, notes=None, archived=()):
 
     for source, kind, target in relations(messages):
         links.append(f"- {reference(source)} → {kind} → {reference(target)}")
+    for parent, replies in children.items():
+        if len(replies) > 1:
+            links.append(f"\n### Replies to {parent}\n")
+            links.extend(f"- {rows[key]}" for key in replies)
 
     history = ["# History", "Source links retain original findings, limits and receipts. "
                "Review flags describe the last refresh. A stated outcome is not independent verification."]
@@ -158,7 +214,7 @@ def views(messages, shared, remote, flags, sources, notes=None, archived=()):
             note = f" · {notes[tag]}" if tag in notes else ""
             flag = ", ".join(flags.get(tag, ()))
             detail = labels[tag] + " · " + msg.headline + (" · " + flag if flag else "")
-            detail += guides.get(tag, "")
+            detail += tips.get(tag, "")
             history.append(f"- {detail} · {msg.author} → {msg.recipient}{link}{note} · "
                            + " ".join(sorted(msg.lanes)) + f" · `{msg.version}`")
 
@@ -167,12 +223,10 @@ def views(messages, shared, remote, flags, sources, notes=None, archived=()):
            + " · ".join(f"{n} {key}" for key, n in sorted(counts.items())),
            "[Threads](THREADS.md) · [History](HISTORY.md) · [Relations](RELATIONS.md) · [Original board](../../HORMIGUA_MESSAGE_BOARD.md)",
            "## Requests, decisions and corrections"]
-    # Surface requests and blocks with any explicit direct dispositions.
+    # Navigation already includes direct dispositions.
     urgent = [t for t in decisions if messages[t].state in {"Request", "Blocked"}]
     for tag in urgent + [t for t in decisions if t not in urgent][:3] + signals[:2]:
-        replies = [labels[k] for k in decisions if messages[k].parent == tag and
-                   messages[k].state in board.DISPOSITIONS]
-        now.append(f"- {rows[tag]}" + "".join(f" → {reply}" for reply in replies))
+        now.append(f"- {rows[tag]}")
     now.append("## Recent threads")
     authors = set()
     for tags in threads.values():
