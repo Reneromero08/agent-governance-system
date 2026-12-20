@@ -134,3 +134,13 @@ For any single walk through 220 steps, 512 plus its span is the exact
 worst-case source word count. Two adjacent stacks and time-limited
 sign reuse achieve it with 256 bytes of retained state. The bound
 does not price local work. No new guest timing or reopening of trial 007.
+
+## Trial 008 · local movement with two stacks
+
+[QEMU result](STACK.md) · [Full comparisons](STACK_TABLES.md)
+
+Two stacks attained the word bound on every job. Only the deliberately
+displaced overflow band met the timing margin under all three paced
+policies. Without pacing the stacks lost all comparisons. Retain packed
+controls and stop local tuning. The observed benefit depended on bandwidth
+and recurring exceptions outside the controls' coverage.

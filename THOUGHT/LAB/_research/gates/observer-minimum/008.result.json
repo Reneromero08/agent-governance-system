@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/stack_pairs.json",
+  "sha256": "35eae610cb4ce8c03513f70f6ecf4ccc62881199eb7a27044f300f36dba1cf1d",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/stack_guest.py --verify",
+  "limits": "Single 220-step walks, paired 624-byte caps. Six QEMU boots. Raw SHA256 ebfd63721dda1dbeccfd0926a6e64b0875a900202f86d93ed3c58ef8c6e2ce15"
+}

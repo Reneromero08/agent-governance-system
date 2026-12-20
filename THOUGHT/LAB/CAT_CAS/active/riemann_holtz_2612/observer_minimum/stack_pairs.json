@@ -1,0 +1,338 @@
+{
+  "plan_sha256": "2b3e44adf7b5ac71e134d42152255167c582194b4f2d8c7ab8c336949df43bce",
+  "trials": [
+    "rice-stacks"
+  ],
+  "rows": {
+    "pool-random": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 1.0091339341815009,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.0022376332568148083,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "pool-sweep": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 1.0007539226108304,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.0019393021766400675,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "pool-bounce": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 2.7405138041313837,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.09723305403737736,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "pool-center": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 1.016639498219528,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.004634003182156121,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "pool-band": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 0.7539055132703723,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.017633738005650268,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "lru-random": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 1.010799540542813,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.0010008360129245553,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "lru-sweep": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 1.0012249111749196,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.0011918400020811681,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "lru-bounce": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 2.707292619593985,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.06621268984854067,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "lru-center": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 1.0202209264564481,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.007228897185191263,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "lru-band": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 0.6990149492678035,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.01514593565160105,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "side-random": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 1.010490246381146,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.0022751288710889384,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "side-sweep": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 1.0011471695809493,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.0019040990850949235,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "side-bounce": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 2.728313410563409,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.04227965696150937,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "side-center": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 1.0212579003823552,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.008670573682322713,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "side-band": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "candidate": {
+        "value": 0.14258403004898487,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 20480
+        }
+      },
+      "uncertainty": 0.008502917447027442,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    }
+  }
+}
