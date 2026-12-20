@@ -230,6 +230,16 @@ def sites(db, registry=LOADERS):
     sql = """SELECT DISTINCT src,line,sha FROM gaps JOIN files ON path=src
              WHERE tracked AND reason='computed loader' AND src GLOB 'THOUGHT/LAB/*' ORDER BY src,line"""
     checked = {}
+
+    def source_pin(name):
+        if not graph.evidence_links.member(name, 0) or not name.endswith(".py"):
+            raise ValueError("Invalid loader path")
+        dst = LAB + name
+        if dst not in checked:
+            file = db.execute("SELECT sha FROM files WHERE path=? AND tracked=1", (dst,)).fetchone()
+            checked[dst] = file[0] if file and current(dst, file[0]) is not None else None
+        return checked[dst]
+
     for src, line, sha in db.execute(sql):
         row = dict(src=src, line=line, targets=[])
         entry = reviewed.get((src, line))
@@ -244,15 +254,14 @@ def sites(db, registry=LOADERS):
             continue
         if "note" in entry:
             row["note"] = entry["note"]
+        if any(not pin or source_pin(name) != pin for name, pin in entry.get("bindings", {}).items()):
+            yield dict(row, status="changed path binding")
+            continue
         for name in entry["targets"]:
-            if not graph.evidence_links.member(name, 0) or not name.endswith(".py"):
-                raise ValueError("Invalid loader path")
             dst = LAB + name
-            if dst not in checked:
-                file = db.execute("SELECT sha FROM files WHERE path=? AND tracked=1", (dst,)).fetchone()
-                checked[dst] = file[0] if file and current(dst, file[0]) is not None else None
+            observed = source_pin(name)
             pin = entry.get("pins", {}).get(name)
-            if checked[dst] and dst != src and (pin is None or checked[dst] == pin):
+            if observed and dst != src and (pin is None or observed == pin):
                 row["targets"].append(dst)
         if len(row["targets"]) != len(entry["targets"]):
             yield dict(row, status="target unavailable or changed")

@@ -361,5 +361,106 @@
       "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/family.py",
       "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/carrying_the_cut/wiring.py"
     ]
+  },
+  {
+    "file": "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/gen4_242.py",
+    "line": 32,
+    "sha256": "5aa7dc9d9249cd5a3c304349b8f2bf522f691bb578b913403fd4f5c28427f597",
+    "targets": [
+      "CAT_CAS/active/c_wall_1_stconn/moonshot_core/core_wall1_harness.py",
+      "CAT_CAS/active/c_wall_1_stconn/moonshot_core/candidates/cand_stconn_eigen_buddy_gen4_distilled.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/c_wall_1_stconn/moonshot_core/core_wall1_harness.py": "9d57f54eafaf86a45f58d0652b8dc0b03868886d2651830bf5e743ecde005de0",
+      "CAT_CAS/active/c_wall_1_stconn/moonshot_core/candidates/cand_stconn_eigen_buddy_gen4_distilled.py": "cf0b27f7bd2fd5c25adad88b4cb1e0611f242bd7079e4995c5bb3247ba3b3c21"
+    },
+    "bindings": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/peel227.py": "424eb91417dbf997dd79e353c29f7462307c73186824bc41e922361e0b3be2ca"
+    }
+  },
+  {
+    "file": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_from_contradictions/wall_loop.py",
+    "line": 28,
+    "sha256": "6801de048fc4a16fc411f3f50ec73ca1d3f2179bb0379035dbc800647c0feef1",
+    "targets": [
+      "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_autonomous_wall3_loop.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_autonomous_wall3_loop.py": "34481219e4841d1c7a1f00b91a4130c220ef8bef3407522c3ee89587b76ba731"
+    },
+    "bindings": {
+      "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_from_contradictions/witness.py": "6bc1f4a197772450c00683a742f72af9bee14f7c5eee9795c7f9ca771bf1be38"
+    }
+  },
+  {
+    "file": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_the_instrument/cases64.py",
+    "line": 49,
+    "sha256": "fa68ffd6110c7fd0f2c40d68e263c3df724264179708d31ee73958e8d0e081af",
+    "targets": [
+      "CAT_CAS/active/birth_of_a_compass/discovery_law/independent.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/birth_of_a_compass/discovery_law/independent.py": "dde10f950c8f38158d827dfa49e8003eabfd09f617bd74be08ab1c1205d68419"
+    },
+    "bindings": {
+      "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_the_instrument/source64.py": "2afd0089fb54f68a95aa7fcc57140b8287eed7f8fca1f6c67f39571c9c15f7d9",
+      "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_choose_instruments/families63.py": "0319fdebab0ccb9693807aea68b64cf655bbb3632c6595d7b1ab8560484fc673",
+      "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_choose_instruments/source63.py": "6f4c3e7ebe7294d192a699b3fe9af1be86b4b468b1b74ee8d65293c0e96492e4"
+    }
+  },
+  {
+    "file": "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_causal/challenge_ds.py",
+    "line": 34,
+    "sha256": "371c23c18471356bb039fad31e7536dce6071a684a4e5c0ac38b3f97f026e3d9",
+    "targets": [
+      "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/m5_plane_law/freeze_heldout_manifest.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/m5_plane_law/freeze_heldout_manifest.py": "592a389e035260dab28cd80657edd6628faaad31e0507c238907f03ed86f9002"
+    },
+    "bindings": {
+      "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_causal/check_ds.py": "7ae8945dccdf44048fbed3d71520dbac3a96c4ccb60e90243d630216077fc569"
+    }
+  },
+  {
+    "file": "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_causal/challenge_ds.py",
+    "line": 62,
+    "sha256": "371c23c18471356bb039fad31e7536dce6071a684a4e5c0ac38b3f97f026e3d9",
+    "targets": [
+      "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/m5_plane_law/m5_plane_law_probe.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/m5_plane_law/m5_plane_law_probe.py": "0eb65bb79f92c87f1ec9b3f30eab14719f4b878723150f3535bfd38233af8e96"
+    },
+    "bindings": {
+      "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_causal/check_ds.py": "7ae8945dccdf44048fbed3d71520dbac3a96c4ccb60e90243d630216077fc569"
+    }
+  },
+  {
+    "file": "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_causal/test_gate.py",
+    "line": 19,
+    "sha256": "d4ab74192c4edd5fa17367d2c3de4f9e5dee6cdb993b52b890408af14dd13b21",
+    "targets": [
+      "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_climb/root_sensitivity.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_climb/root_sensitivity.py": "f2727a6c89d0becb032104ea4fb99aaa09dff67651e077712e5e7021bd763092"
+    },
+    "bindings": {
+      "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_causal/run.py": "d27faabbd88166b685d98f3fe3a692546528dbe9a2f8567c9750490ad09fe631"
+    }
+  },
+  {
+    "file": "_refactor/test_d07_paths.py",
+    "line": 27,
+    "sha256": "4b63fc19488f76b4928def68edc4d4687fcddb31bab30b07de348b347d193bf2",
+    "targets": [
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_holonomy_integration_v1/i2b_pair_design.py",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/orbitstate_gain_covariant_audit/gain_covariant_adjudication.py"
+    ],
+    "pins": {
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_holonomy_integration_v1/i2b_pair_design.py": "8d1a628d66da87ef7fd57c1ce2849084b7a143a7698b26930d2ecd17f6bef30c",
+      "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/orbitstate_gain_covariant_audit/gain_covariant_adjudication.py": "cccab40c1ebcae03b6577a878c289d59cc94626f66d2c052a1ea856d9839bb1a"
+    }
   }
 ]

@@ -85,6 +85,14 @@ class ReviewTests(unittest.TestCase):
             return list(audit.sites(self.db, registry))[0]["targets"]
 
         self.assertEqual(targets(pins={"B.py": target}), [dst])
+        binding = self.file(audit.LAB + "provider.py", b"source path")
+        self.assertEqual(targets(bindings={"provider.py": binding}), [dst])
+        self.assertFalse(targets(bindings={"provider.py": caller}))
+        self.assertFalse(targets(bindings={"missing.py": binding}))
+        self.data[audit.LAB + "provider.py"] = b"changed"
+        self.assertFalse(targets(bindings={"provider.py": binding}))
+        with self.assertRaises(ValueError):
+            targets(bindings={"../escape.py": binding})
         self.assertFalse(targets(pins={"B.py": caller}))
         self.assertFalse(targets(sha256="0"*64))
         self.assertFalse(targets(line=2))
