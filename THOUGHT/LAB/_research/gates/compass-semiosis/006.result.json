@@ -1,0 +1,6 @@
+{
+ "evidence":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/pairs83.json",
+ "sha256":"58c491d2717aaaeada97863e110823848d55b7d3ac237b5b17e6b95f61feabca",
+ "replay":"python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/restore82.py && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/run83.py check && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/audit83.py && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/certify83.py",
+ "limits":"Supplied finite law family, one experiment and one fallback. Both panels missed the strongest endpoint margin."
+}
