@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_qemu/pairs.json",
+  "sha256": "e8b332d0fdb52a47bc42a0b6a5ec1d7cdc020bd98834022b33f88fbb43be5a33",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_qemu/run.py --verify",
+  "limits": "Synthetic fixed-point sensor, stable grid drift, six QEMU boots. Raw SHA256 10fc183a3310e7ce53ee2a9d7d4b8f26fad34c50bd602bb738016e8e5072581e"
+}

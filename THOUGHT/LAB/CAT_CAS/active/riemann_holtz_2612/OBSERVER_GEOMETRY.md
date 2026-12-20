@@ -174,3 +174,7 @@ Run `python3 -B observer_geometry.py --verify` here with NumPy. The
 [receipt](observer_geometry.json) records both families, interval
 collisions, measurement counts, quantization and drift. The script uses
 generated inputs and does not require the private chat.
+
+[QEMU follow-up with a noisy calibration reference](observer_qemu/README.md)
+tests whether the four-reading schedule reduces full reconstruction time.
+The registered timing requirement failed in all four regimes.

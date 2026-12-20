@@ -1,0 +1,88 @@
+{
+  "plan_sha256": "4a6326f960583d1a2f3256bea1b5f0b336fcd21d8b2b1c6de69f24e53eae058c",
+  "trials": [
+    "calibrated-pair"
+  ],
+  "rows": {
+    "10-1": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "readonly_bytes": 12288
+        }
+      },
+      "candidate": {
+        "value": 1.0501273122404555,
+        "costs": {
+          "dirty_bits": 0,
+          "readonly_bytes": 12288
+        }
+      },
+      "uncertainty": 0.15482739840895698,
+      "valid": true,
+      "signal": 451,
+      "noise": 0
+    },
+    "10-64": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "readonly_bytes": 12288
+        }
+      },
+      "candidate": {
+        "value": 0.8811620228609615,
+        "costs": {
+          "dirty_bits": 0,
+          "readonly_bytes": 12288
+        }
+      },
+      "uncertainty": 0.15655982659056955,
+      "valid": true,
+      "signal": 451,
+      "noise": 0
+    },
+    "11-1": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "readonly_bytes": 12288
+        }
+      },
+      "candidate": {
+        "value": 1.0816241227123844,
+        "costs": {
+          "dirty_bits": 0,
+          "readonly_bytes": 12288
+        }
+      },
+      "uncertainty": 0.11862332397655251,
+      "valid": true,
+      "signal": 362,
+      "noise": 0
+    },
+    "11-64": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "readonly_bytes": 12288
+        }
+      },
+      "candidate": {
+        "value": 0.9073746227008754,
+        "costs": {
+          "dirty_bits": 0,
+          "readonly_bytes": 12288
+        }
+      },
+      "uncertainty": 0.10346759895266588,
+      "valid": true,
+      "signal": 362,
+      "noise": 0
+    }
+  }
+}
