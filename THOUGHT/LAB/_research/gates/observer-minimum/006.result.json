@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/equal_pairs.json",
+  "sha256": "a0d7d5a0868b3647b25a66eb1bf14851cfdd59fb57f77eed5e3f65584515b10b",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/equal.py --verify",
+  "limits": "Six QEMU boots, matched stack and clean budgets under pooled and aligned bandwidth grants. Raw SHA256 5cb17573797c8abc399391ecd44afa7c079a7dd03d22e92a528c0d5a9c7041d1"
+}

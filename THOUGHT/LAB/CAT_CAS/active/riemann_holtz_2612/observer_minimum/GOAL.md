@@ -100,3 +100,12 @@ Trial 004 failed a backward-step check. Trial 005 used fresh panels and
 added aligned transfers. With the input bottleneck verified, on-demand
 direct indexing won all primary random walks and one-pass preparation
 won all sweeps. Stop interval tuning. Carry both direct controls forward.
+
+## Equal clean memory follow-up requested by Raúl
+
+[Matched workspace QEMU result](EQUAL.md) · [Full tables](EQUAL_TABLES.md)
+
+Under the same partitioned workspace and scarce source bandwidth, packed
+or tagged boundary changes won every matched comparison. The direct
+algorithm itself exploits opposite boundaries. Close trial 006 and keep
+the packed baseline for any future comparison.
