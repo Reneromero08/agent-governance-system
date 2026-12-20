@@ -18,6 +18,10 @@ Read [The Geometry of Knowability](THE_GEOMETRY_OF_KNOWABILITY.md) for the illus
 
 In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that each fit belonged to exactly one wave reduced 32 local choices to one assignment. Duplicating one compulsory choice left none. A separate test found that neither of two synthetic finite waves could satisfy the proposed infinite reflection law within the stated bounds.
 
+## What must survive until the next instrument arrives?
+
+[The delayed reference](delayed_reference.md) returns to the four switches. A one-bit observer can change what it measures first to avoid losing a distinction it cannot yet use.
+
 ## Which experiment would change the answer?
 
 The previous account brought together three failures that call for different repairs.
