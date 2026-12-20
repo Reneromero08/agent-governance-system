@@ -505,9 +505,23 @@ Neither case silently inherits a graph link.
 
 Use `ags-graph trace <receipt.json> --out --kind commit` on demand.
 `commit/local` resolves in this checkout. `commit/d02` records reachability
-in the verified [D02 archive](REPLAY_GUIDE.md#d02-audio-evidence). Neither
-establishes the scientific claim or implies an experiment belongs to D02.
-The graph checks the indexed source pin and skips unresolved IDs.
+in the verified [D02 archive](REPLAY_GUIDE.md#d02-audio-evidence). A commit match
+establishes object identity only. It cannot validate an experiment.
+
+Of 107 previously unresolved IDs, 96 are now in the private Seagate bundle
+`01_FULL_REPO_BACKUPS/2026-12-20_Lab_history/lab.bundle`. The 360
+`commit/history` links point to those AGS commits. For recovery, compare
+the [receipt](../_archive/2026-12-20_lab_history.sha256) with the batch
+`SHA256SUMS` and follow its `ARCHIVE_MANIFEST.md` in empty disk Scratch.
+The [inventory](history_inventory.tsv) is the archived tip list plus two
+upstream IDs and source-specific self-test classifications.
+
+`commit/lean4` and `commit/dtc` identify upstream commits by GitHub metadata.
+Three temporary D07 test commits and two placeholder IDs are marked
+`fixture` only for the reviewed source hashes. They and four unresolved IDs
+produce no links. History and upstream links require indexed copies of the
+receipt, inventory and matching JSON source. No archive mount is needed to
+trace them.
 
 `python -B -m _refactor.commit_registry` summarizes the reviewed CAT_CAS
 JSON snapshot. The [registry](commit_registry.tsv) records relative path,

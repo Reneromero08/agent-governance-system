@@ -9,6 +9,9 @@ import subprocess
 LAB = Path(__file__).resolve().parents[1]
 INDEX = Path(__file__).with_name("commit_registry.tsv")
 RECEIPT = LAB / "_archive/2026-12-20_d02_audio_history.sha256"
+HISTORY = LAB / "_archive/2026-12-20_lab_history.sha256"
+INVENTORY = INDEX.with_name("history_inventory.tsv")
+UPSTREAM = {"lean4": "leanprover/lean4", "dtc": "dgibson/dtc"}
 FIELD = r'"[a-zA-Z0-9_]*(git_head|commit|commit_sha)"[[:space:]]*:[[:space:]]*"[0-9a-fA-F]{40}"'
 
 
@@ -43,7 +46,27 @@ def inventory(revision):
         yield name, hashlib.sha256(raw).hexdigest(), refs
 
 
+def history():
+    receipt = hashlib.sha256(HISTORY.read_bytes()).hexdigest()
+    if receipt != "850564c55b2a491943c1fac58a9145bb11308a4e63a374149d502ff229a4ddd9":
+        raise ValueError("Recheck the Lab history bundle against the new receipt")
+    inventory = INVENTORY.read_bytes()
+    pin = hashlib.sha256(inventory).hexdigest()
+    if pin + "  inventory.tsv" not in HISTORY.read_text().splitlines():
+        raise ValueError("History inventory differs from the archive")
+    labels = {}
+    for row in inventory.decode().splitlines():
+        key, basis, source = row.split("\t")
+        labels[key, source] = basis
+    return labels, {HISTORY: receipt, INVENTORY: pin}
+
+
+def classify(labels, key, sha):
+    return labels.get((key, sha), labels.get((key, "-"), "unresolved"))
+
+
 def build(revision, objects):
+    reviewed, _ = history()
     sources = list(inventory(revision))
     ids = {key for _, _, refs in sources for key in refs}
     local = available(ids)
@@ -54,7 +77,9 @@ def build(revision, objects):
     for name, sha, refs in sources:
         labels = []
         for key, line in sorted(refs.items()):
-            basis = "local" if key in local else "d02" if key in recovered else "unresolved"
+            basis = classify(reviewed, key, sha)
+            if basis == "unresolved":
+                basis = "local" if key in local else "d02" if key in recovered else "unresolved"
             labels.append(f"{key}:{line}:{basis}")
         yield "\t".join([name, sha, *labels])
 
@@ -66,26 +91,32 @@ def entries():
             raise ValueError(name)
         for ref in refs:
             key, line, basis = ref.split(":")
-            if not re.fullmatch("[a-f0-9]{40}", key) or basis not in ("local", "d02", "unresolved"):
+            if not re.fullmatch("[a-f0-9]{40}", key) or basis not in ("local", "d02", "unresolved", "history", "fixture", *UPSTREAM):
                 raise ValueError(ref)
             yield "THOUGHT/LAB/" + name, sha, key, int(line), basis
 
 
 def edges(db):
     tracked = dict(db.execute("SELECT path,sha FROM files WHERE tracked=1"))
+    reviewed, pins = history()
+    ready = all(tracked.get(str(p.relative_to(LAB.parents[1]))) == pin for p, pin in pins.items())
     rows = list(entries())
     local = available({key for _, _, key, _, basis in rows if basis == "local"})
     receipt = hashlib.sha256(RECEIPT.read_bytes()).hexdigest()
     if receipt != "0cb2d196dd616343433e3efa246baf708ed163315f0d6d3d9e4334b4f29bf651":
         raise ValueError("Recheck the D02 bundle against the new receipt")
     for src, sha, key, line, basis in rows:
-        if tracked.get(src) != sha or basis == "unresolved":
+        if tracked.get(src) != sha or basis in ("unresolved", "fixture"):
             continue
         if basis == "local" and key not in local:
             continue
         if basis == "d02" and tracked.get(str(RECEIPT.relative_to(LAB.parents[1]))) != receipt:
             continue
-        yield src, "git/" + key, "commit", basis, line, ""
+        if basis == "history" or basis in UPSTREAM:
+            if not ready or classify(reviewed, key, sha) != basis:
+                continue
+        dest = f"github/{UPSTREAM[basis]}/commit/{key}" if basis in UPSTREAM else "git/" + key
+        yield src, dest, "commit", basis, line, ""
 
 
 if __name__ == "__main__":
