@@ -126,3 +126,11 @@ Both the 624-byte streaming implementation and the literal rank with
 separately charged scratch lost every paced pair to ordinary packed changes
 at their respective matched caps. Zero online reads did not pay for
 acquisition and access. Keep the information guarantee. Stop local tuning.
+
+## Cost of the observer's transitions
+
+[Source-access theorem and cursor construction](CURSOR_COST.md).
+For any single walk through 220 steps, 512 plus its span is the exact
+worst-case source word count. Two adjacent stacks and time-limited
+sign reuse achieve it with 256 bytes of retained state. The bound
+does not price local work. No new guest timing or reopening of trial 007.
