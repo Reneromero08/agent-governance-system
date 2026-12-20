@@ -1,0 +1,6 @@
+{
+ "evidence":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/pairs.json",
+ "sha256":"ae19046c5b9f1882d63a60f63753c4b401003e159a67af6b30cf39ea3ee38dc5",
+ "replay":"python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/run78.py check",
+ "limits":"Fixed finite synthetic pairs with shared button assignments. Raw replay ties. No adaptive representation advantage."
+}
