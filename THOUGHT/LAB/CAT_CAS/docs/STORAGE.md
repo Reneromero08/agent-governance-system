@@ -28,6 +28,17 @@ the historical executables and one generated guest copy individually. Run
 compare that copy with the [tracked guest](../active/birth_of_a_compass/neon_compass_aids/knowability_bridge/qemu_wave37_primon267_vm.c).
 Investigate any difference before rerunning the port, which overwrites its copy.
 
+## Check model availability
+
+From the Lab, run `python3 -B _refactor/check_pinned_contracts.py` for a
+read-only check of anchor directories, the move ledger and the reference
+index. Missing external inputs at their original paths are reported as
+`OFFLINE`. A partial student directory or empty cassette fails validation.
+Use `--require-local` to require both pinned inputs on this machine.
+`PRESENT` checks file presence and size only. This check does not consult
+model overrides or verify archive contents. Use `--refresh` only after
+reviewing a reference change to regenerate the tracked index.
+
 ## Historical artifact locations
 
 These paths are relative to the experiment names used when the records were
@@ -39,7 +50,7 @@ selected large inputs and explicit exceptions.
 | 06_catalytic_neural_network | `data/user_video.mp4` | 2 MB | Deterministic "dirty" data file used as the borrowable tape | `python generate_model_and_data.py` (seeded, reproducible) | regenerable |
 | 07_quantum_simulator | `data/quantum_tape_25q.bin` | 1 GB | 1 GB catalytic tape for the 25-qubit reversible state sim | `python experiment.py` writes it | regenerable, 1 GB |
 | 07_quantum_simulator | `data/quantum_tape_20q.bin`, `data/quantum_tape.bin` | 32 MB / 1 MB | Smaller-scale tapes (20-qubit / baseline) | written by the corresponding sim run | regenerable |
-| 16_catalytic_27b_inference | `gemini_update/qwen_0.5b/model.safetensors` | 942 MB | Qwen-0.5B weights. **External contract** - EIGEN_BUDDY and HOLO hardcode this path. **Do not move.** | Hugging Face download (`qwen_0.5b`) | 942 MB, external |
+| 16_catalytic_27b_inference | `gemini_update/qwen_0.5b/model.safetensors` | 942 MB | Qwen-0.5B weights. **External contract** - Pinned default. Eigen Buddy also accepts THOUGHT_QWEN_05B_DIR. | Hugging Face download (`qwen_0.5b`) | 942 MB, external |
 | 33_mera_compression | `_analytic_merged.holo` | 199 MB | MERA cross-layer SVD-compressed weights; consumed by HOLO + Eigen Buddy | produced by the exp-33 MERA pipeline | 199 MB, derived |
 | 47_phase_bio | `47_6_morphogenesis_oracle/cell_data/23_09_CODEX_HuBMAP_alldata_Dryad_merged.csv` | 2.8 GB | HuBMAP CODEX single-cell dataset for the morphogenesis oracle | external download (Dryad); see exp 47_6 REPORT | 2.8 GB, external dataset |
 | 42_computational_event_horizon | `04_cosmos/28_holographic_entropy_screen/telemetry/boundary_cloud_raw.csv` | 133 MB | Raw boundary-cloud telemetry from exp 28 | re-run exp_28 | regenerable telemetry |

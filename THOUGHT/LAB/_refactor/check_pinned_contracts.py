@@ -2,15 +2,15 @@
 """check_pinned_contracts.py - Hard guard protecting pinned external contracts & CAT_CAS/active/.
 
 Exits 0 only if:
-  1. Every pinned path still exists intact on disk.
+  1. Anchor directories exist. Use --require-local for optional model inputs.
   2. No entry in ABSORPTION_LEDGER.json (if present) moves or touches any pinned path.
-  3. Writes PINNED_CONTRACT_REFS.json listing all live text references to pinned paths.
+  3. Check PINNED_CONTRACT_REFS.json or explicitly rebuild with --refresh.
 """
 from __future__ import annotations
 
 import json
 import os
-import sys
+import argparse
 from pathlib import Path
 from typing import Dict, List
 
@@ -53,13 +53,37 @@ def touches_pinned(path_str: str) -> bool:
     return False
 
 
-def main() -> int:
+def model_status(repo: Path):
+    """Inspect original pinned locations only. Absence says nothing about archive integrity."""
+    student, cassette = (repo / name for name in PINNED_PATHS[:2])
+    for name, path, required in [
+        ("Qwen", student, ("model.safetensors", "tokenizer.json", "config.json")),
+        ("MERA", cassette, ()),
+    ]:
+        if not path.exists() and not path.is_symlink():
+            yield name, "OFFLINE", str(path)
+            continue
+        files = [path / item for item in required] or [path]
+        bad = [p.name for p in files if not p.is_file() or not p.stat().st_size]
+        yield name, "INCOMPLETE" if bad else "PRESENT", ", ".join(bad) or str(path)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-local", action="store_true", help="Require both pinned models on disk")
+    parser.add_argument("--refresh", action="store_true", help="Explicitly rebuild the reference index")
+    args = parser.parse_args(argv)
     errors: List[str] = []
 
     # 1. Verify tracked anchor directories of pinned contracts exist
     for anchor in PINNED_ANCHOR_DIRS:
-        if not (REPO / anchor).exists():
+        if not (REPO / anchor).is_dir():
             errors.append(f"MISSING_PINNED_ANCHOR: {anchor}")
+
+    for name, state, detail in model_status(REPO):
+        print(f"[PINNED_GUARD] {name} {state} {detail}")
+        if state == "INCOMPLETE" or (args.require_local and state == "OFFLINE"):
+            errors.append(f"{name} pinned inputs {state}")
 
     # 2. Verify ABSORPTION_LEDGER.json (if present) touches zero pinned paths
     ledger_p = REFACTOR_DIR / "ABSORPTION_LEDGER.json"
@@ -98,27 +122,26 @@ def main() -> int:
                             break
 
     out_p = REFACTOR_DIR / "PINNED_CONTRACT_REFS.json"
-    tmp = out_p.with_suffix(".json.tmp")
-    tmp.write_text(
-        json.dumps(
-            {
-                "schema": "thought.pinned_refs.v1",
-                "pinned_paths": PINNED_PATHS,
-                "reference_count": len(refs),
-                "references": refs,
-            },
-            indent=2,
-        ) + "\n",
-        encoding="utf-8",
-    )
-    tmp.replace(out_p)
+    index = {
+        "schema": "thought.pinned_refs.v1",
+        "pinned_paths": PINNED_PATHS,
+        "reference_count": len(refs),
+        "references": refs,
+    }
+    if args.refresh and not errors:
+        tmp = out_p.with_suffix(".json.tmp")
+        with tmp.open("x", encoding="utf-8") as stream:
+            stream.write(json.dumps(index, indent=2) + "\n")
+        tmp.replace(out_p)
+    elif not args.refresh and (not out_p.is_file() or json.loads(out_p.read_bytes()) != index):
+        errors.append("Reference index differs. Review changes before running --refresh.")
 
     if errors:
         print("[PINNED_GUARD] FAIL:")
         for e in errors:
             print(" ", e)
         return 1
-    print(f"[PINNED_GUARD] OK ({len(PINNED_PATHS)} pinned contracts intact, {len(refs)} live refs indexed)")
+    print(f"[PINNED_GUARD] Structural checks passed ({len(PINNED_ANCHOR_DIRS)} directories, {len(refs)} live refs indexed)")
     return 0
 
 
