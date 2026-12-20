@@ -1,0 +1,6 @@
+{
+ "evidence":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/pairs84.json",
+ "sha256":"9f43847c2504ff1876774a1cb6d9889d8c6033975641b603e7d892e46a7e57a4",
+ "replay":"python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/source84.py check && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/run84.py check && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/audit84.py && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/certify84.py",
+ "limits":"Two finite failure-conditioned panels with a shared lamp and known independent sparse prior. Same-machine transfer only. Feedback bits exclude source context and eligibility."
+}
