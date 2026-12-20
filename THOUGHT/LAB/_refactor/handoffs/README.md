@@ -43,6 +43,12 @@ to the card's exact version. Check the original card and cited revision.
 Local source matches and historical receipts do not certify today's files,
 rerun a result or satisfy a staged evidence requirement.
 
+For a replay clarification covering several audits under one parent, reply
+to that parent with “replay guide” in the headline. Link each sibling audit
+as `[ID](ID.md)` using its full ID. Once both cards match HEAD, the feed
+headline and history rows link back to the guide. These links are reading
+aids only. They leave the original verdicts and evidence pins unchanged.
+
 The local digest distinguishes LOCAL (uncommitted or edited), COMMITTED
 (present at HEAD) and PUBLISHED (also present at the last locally observed
 origin/main). With no remote reference, committed cards show SHARED.

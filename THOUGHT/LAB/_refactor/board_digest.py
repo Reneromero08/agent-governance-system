@@ -86,9 +86,25 @@ def review(messages):
     return flags
 
 
+def replay_guides(messages, shared, sources):
+    """Committed replay guides link sibling audits. Never infer a verdict or dependency."""
+    links = defaultdict(list)
+    for tag, guide in messages.items():
+        if (tag not in sources or not guide.parent or guide.body not in shared
+                or not re.search(r"\breplay guide\b", guide.headline, re.I)):
+            continue
+        for key in board.mentions(guide) & sources:
+            target = messages.get(key)
+            if (target and target.parent == guide.parent and target.body in shared
+                    and f"[{key}]({key}.md)" in guide.body):
+                links[key].append(f" · [Replay guide {tag}](../handoffs/{tag}.md)")
+    return {key: "".join(items) for key, items in links.items()}
+
+
 def views(messages, shared, remote, flags, sources, notes=None, archived=()):
     """Group by resolved ancestry. Keep forks, decisions and negative results searchable."""
     notes = notes or {}
+    guides = replay_guides(messages, shared, sources)
     threads = defaultdict(list)
     rows, labels, versions = {}, {}, {}
     decisions, signals = [], []
@@ -108,6 +124,7 @@ def views(messages, shared, remote, flags, sources, notes=None, archived=()):
         rows[tag] = f"{labels[tag]} · {board.compact(msg.headline, 110)}"
         if caution:
             rows[tag] += f" · {caution}"
+        rows[tag] += guides.get(tag, "")
         versions[tag] = [msg.version, status, caution]
         if tag in archived:
             continue
@@ -141,6 +158,7 @@ def views(messages, shared, remote, flags, sources, notes=None, archived=()):
             note = f" · {notes[tag]}" if tag in notes else ""
             flag = ", ".join(flags.get(tag, ()))
             detail = labels[tag] + " · " + msg.headline + (" · " + flag if flag else "")
+            detail += guides.get(tag, "")
             history.append(f"- {detail} · {msg.author} → {msg.recipient}{link}{note} · "
                            + " ".join(sorted(msg.lanes)) + f" · `{msg.version}`")
 

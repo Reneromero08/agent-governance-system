@@ -49,10 +49,29 @@ def replay_links(tags):
     return "\n\n".join(f"**{day} UTC** · " + " · ".join(links) for day, links in days.items())
 
 
-def render(text, shared, revision, warnings=(), history=None, flags=None):
+def feed_links(body, handoff):
+    """Rebase inline file links from the source directory into .board-local."""
+    def replace(match):
+        path = match["path"]
+        if not path or path.startswith(("/", "#", "?")) or re.match(r"[a-zA-Z][\w+.-]*:", path):
+            return match[0]
+        # Both directories share the same parent, so ../ already resolves correctly.
+        if handoff and path.startswith("../"):
+            return match[0]
+        base = "../handoffs/" if handoff else "../../"
+        return match["label"] + base + path + ")"
+
+    return re.sub(r"```[\s\S]*?```|`[^`\n]*`|(?P<label>\[[^\[\]\n]*\]\()(?P<path>[^\s()<>]+)\)",
+                  replace, body)
+
+
+def render(text, shared, revision, warnings=(), history=None, flags=None, sources=None):
     """Do not put generated rows in a source card or a tracked file."""
     entries = [board.Message(*row) for row in board.posts(text)]
     messages = {m.tag: m for m in entries if m.tag}
+    if sources is None:
+        sources = {path.stem for path in board.CARDS.glob("*.md")}
+    guides = board_digest.replay_guides(messages, shared, sources)
     chain = collaboration(messages, shared)
     folded = set(chain[:-1])
     peers, details = {}, []
@@ -62,10 +81,10 @@ def render(text, shared, revision, warnings=(), history=None, flags=None):
             continue
         sender = board.field_value(msg.body, "From")
         if not sender or not msg.tag:
-            details.append(msg.body)
+            details.append(feed_links(msg.body, msg.tag in sources))
             continue
         status = "SHARED" if msg.body in shared else "LOCAL"
-        target = f"../handoffs/{msg.tag}.md"
+        target = f"../handoffs/{msg.tag}.md" if msg.tag in sources else archive
         lanes = " ".join(sorted(msg.lanes))
         parent = msg.conversation_parent(messages)
         link = f" · ↳ {parent}" if parent else ""
@@ -76,6 +95,7 @@ def render(text, shared, revision, warnings=(), history=None, flags=None):
         label = f"Gemini + DeepSeek · {len(chain)} updates · " if batch else ""
         peers.setdefault(msg.author, f"Peer · {sender} · [{msg.tag}]({target}) · {status} · {label}{msg.headline}")
         heading = f"## {msg.title} · From {sender} → {msg.recipient} · {lanes} · {status}{link}"
+        heading += guides.get(msg.tag, "")
         if history and msg.tag in history:
             caution = ", ".join((flags or {}).get(msg.tag, ()))
             details.append(f"{heading}\n\n[Open card]({target}) · [Grouped history](THREADS.md#december-19-handoffs)"
@@ -87,7 +107,7 @@ def render(text, shared, revision, warnings=(), history=None, flags=None):
         if batch:
             heading = f"## {label}{heading[3:]}\n\nEarlier updates by card ID\n\n{replay_links(chain[:-1])}"
         details.append(f"{heading}\n\n[Open card]({target}) · Reply with `{reply}`{pin}\n\n"
-                       + msg.body.partition("\n")[2].lstrip())
+                       + feed_links(msg.body.partition("\n")[2].lstrip(), msg.tag in sources))
     intro = [SIGNATURE.rstrip(), "[Catch up](NOW.md) · [Threads](THREADS.md) · [History](HISTORY.md)", f"HEAD `{revision}` · [Original board]({archive}) · "
              "[Posting and local replies](../handoffs/README.md) · Never stage this view.",
              "Plain Markdown is the stable board. Search all ## headings or read the files directly. "
@@ -154,9 +174,10 @@ def digest(*, include_references=True):
             notes[tag] = record["role"] + " · see RELATIONS for source revisions"
         if record.get("scope"):
             flags[tag].append(record["scope"])
+    sources = {path.stem for path in board.CARDS.glob("*.md")}
     views, versions, rows = board_digest.views(
         messages, shared, board.previous(remote) if remote else None, flags,
-        {path.stem for path in board.CARDS.glob("*.md")}, notes, archived)
+        sources, notes, archived)
     if include_references:
         try:
             references = REFERENCES.read(head, messages)
@@ -165,7 +186,7 @@ def digest(*, include_references=True):
             warnings.append("Committed Lab mentions unavailable. Check tracked files directly.")
         board_connections.append_views(views, messages, rows, history, references, missing)
     stamp = f"HEAD `{head}` · origin/main `{remote or 'unknown'}` (last local observation)"
-    files = {"FEED.md": render(text, shared, head, warnings, history, flags)}
+    files = {"FEED.md": render(text, shared, head, warnings, history, flags, sources)}
     for name, lines in views.items():
         files[name] = signature_for(name) + "\n".join([stamp, *warnings, *lines[1:]]) + "\n"
     return files, versions, rows, warnings

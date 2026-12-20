@@ -91,6 +91,36 @@ class Markdown(unittest.TestCase):
         self.assertIn("Unpublished evidence", view)
         self.assertNotIn("Activity ·", view)
 
+    def test_guide_reaches_collapsed_headline_and_history_without_repinning(self):
+        parent = "**Reply to** ROOT-20261215160000"
+        audit = note("AUDIT-20261215160100", "Ada", parent)
+        later = note("FIX-20261215160200", "Ben", "**Reply to** " + audit.tag)
+        links = " ".join(f"[{m.tag}]({m.tag}.md)" for m in (audit, later))
+        body = note("GUIDE-20261215160300", "Cal", parent + "\n" + links).body
+        guide = b.Message(*next(b.posts(body.replace("Does the signal persist?", "Replay guide"))))
+        cards = {m.tag: m for m in (guide, later, audit)}
+        shared = {m.body for m in cards.values()}
+        text = b.merge("", [m.body for m in cards.values()])
+        link = f"[Replay guide {guide.tag}](../handoffs/{guide.tag}.md)"
+        for history in (None, {audit.tag}):
+            view = feed.render(text, shared, "sha", history=history, sources=set(cards))
+            self.assertEqual(view.count(link), 1)
+            self.assertIn(link, next(s for s in view.splitlines() if s.startswith("## " + audit.title)))
+        views, versions, rows = feed.board_digest.views(cards, shared, None, {}, set(cards))
+        self.assertIn(link, rows[audit.tag])
+        self.assertIn(link, "\n".join(views["HISTORY.md"]))
+        self.assertEqual(versions[audit.tag][0], audit.version)
+        for draft in (guide, audit):
+            self.assertNotIn(link, feed.render(text, shared - {draft.body}, "sha", sources=set(cards)))
+
+    def test_inline_links_keep_source_directory_and_code(self):
+        untouched = ("[web](https://example.org) [here](#section) [root](/a) "
+                     "`[example](card.md)`\n```\n[test](card.md)\n```")
+        for handoff, prefix in ((True, "../handoffs/"), (False, "../../")):
+            self.assertEqual(feed.feed_links("[card](x.md#y) " + untouched, handoff),
+                             f"[card]({prefix}x.md#y) " + untouched)
+        self.assertEqual(feed.feed_links("[doc](../../doc.md)", True), "[doc](../../doc.md)")
+
     def test_collaboration_keeps_sources_and_exposes_local_updates(self):
         first = note("GEMINI-20261216190500", "Gemini (Lead) + DeepSeek (Local Sync)",
                      "**Reply to** DEEPSEEK-20261216222233", "Replayed")
