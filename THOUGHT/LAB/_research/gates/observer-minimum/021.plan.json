@@ -1,0 +1,38 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/020",
+  "change": "Impose zero missed replies. Move polarity decoding before reveal and test a direct bounded lag alternative.",
+  "objective": "Minimize total cost subject to a hard response budget across unknown arrival times and questions.",
+  "metric": "Maximum response instruction count relative to the lowest direct maximum, subject to a full cost cap. Report separate elapsed tick frontiers.",
+  "direction": "min",
+  "mechanism": "Maintain both signed residual bytes with local floors before reveal so a hard reply needs no digit decoding or pending layers.",
+  "baseline": "Best response bound across all seven previous methods and direct words with at most two unpaid layers",
+  "baseline_reason": "Includes immediate layouts, one and two way switching, recomputation, lazy words and bounded advance with identical information.",
+  "prediction": "Predecoded polarities lower peak service work by at least five percent with at most five percent total cost premium against the tightest direct method.",
+  "falsifier": "Missed work margin or total cap, wrong answers, stale control failure or dependence on unseen events.",
+  "intervention": "Fraction of post-zero requests whose answers differ when applied to the immediately preceding layer",
+  "negative_control": "Faults under changed guards and changed future events including any difference in the state at the shared cut",
+  "uncertainty_method": "Largest absolute deviation about six paired median maximum ratios. Total premium uses median paired ratio.",
+  "min_effect": 0.05,
+  "min_signal": 0.1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "readonly_bytes": 61568,
+    "clean_bytes": 256,
+    "relative_total": 1.05
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "22131-22136-32-sparse",
+    "22131-22136-32-dense",
+    "22131-22136-32-burst",
+    "22131-22136-32-boundary",
+    "22131-22136-32-stress",
+    "22131-22136-64-sparse",
+    "22131-22136-64-dense",
+    "22131-22136-64-burst",
+    "22131-22136-64-boundary",
+    "22131-22136-64-stress"
+  ]
+}
