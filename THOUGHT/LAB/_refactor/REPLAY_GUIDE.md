@@ -230,3 +230,18 @@ records. Add a mapping and a test for a new symbolic file field. Aggregate
 digests such as forecast commitments require a replay. Records without
 recognized file links are skipped. Possible unpinned Python imports with
 local changes produce warnings. Dynamic imports can escape this check.
+
+### Which FormalGen version matches a Compass record?
+
+From the Lab run `python -B -m _refactor.compass_auditors --detail`.
+It reads committed Compass JSON from one HEAD and lists the file, pin count
+and matching FormalGen change commits from local history. Each candidate
+matches all recognized Python pins together, including nested snapshots.
+An auditor-only match leaves the surrounding package uncertain. A missing
+match can also mean local Git history is incomplete. No study runs here.
+
+For Asking for Help, Anonymous Memory and Steering Inquiry, run
+`bash _refactor/replay_compass_proofs.sh` with managed AGS_LAB_SCRATCH,
+Bubblewrap and Lean 4.35.0. The runner checks the three proof records against
+the reviewed revision before mounting its verified module blobs read-only.
+Other matches do not authorize execution or establish reproducibility.
