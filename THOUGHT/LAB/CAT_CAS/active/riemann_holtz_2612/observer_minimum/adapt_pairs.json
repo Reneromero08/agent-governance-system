@@ -1,0 +1,470 @@
+{
+  "plan_sha256": "366c077df9341645092a3c1371c9180c858438511d1cea6e99994404a3dbcb81",
+  "trials": [
+    "adaptive-stacks"
+  ],
+  "rows": {
+    "10091-10096-pool-random": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 1.0316788270223518,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.028269721256733993,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-pool-sweep": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 1.0020861158444825,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.0015296441689327533,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-pool-bounce": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 1.0034512667993218,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.01046313390679221,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-pool-center": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 1.006329534355398,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.006435508506114296,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-pool-band": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 1.0291707456402943,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.0032347490921988964,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-pool-shift": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 1.0106286501023014,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.006457023182128152,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-pool-large": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 0.999064585319426,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.007089012688011653,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-lru-random": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 1.0375639318738632,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.015503444099514985,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-lru-sweep": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 1.0026421308801372,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.004916641544853606,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-lru-bounce": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 0.9963298605090994,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.0025022311754014925,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-lru-center": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 1.0084360518719544,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.003463417505884525,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-lru-band": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 1.028245539687384,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.0016038676651486394,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-lru-shift": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 0.9732498791108541,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.0021599683338551223,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-lru-large": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 0.9721316009522518,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.0061818569737913664,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-side-random": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 1.0325441570802334,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.04025823108069693,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-side-sweep": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 1.0026997226124148,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.0037255353658589563,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-side-bounce": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 0.9939989526381756,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.005608116077579939,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-side-center": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 1.007915579159597,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.004100196032493786,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-side-band": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 1.0288171660380376,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.002776003408239802,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-side-shift": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 0.7256707399485907,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.0014175494990099624,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    },
+    "10091-10096-side-large": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "candidate": {
+        "value": 0.9083462714183932,
+        "costs": {
+          "clean_bytes": 624,
+          "dirty_bits": 0,
+          "readonly_bytes": 28672
+        }
+      },
+      "uncertainty": 0.004431760385774863,
+      "valid": true,
+      "signal": 1,
+      "noise": 0
+    }
+  }
+}

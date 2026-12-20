@@ -144,3 +144,12 @@ displaced overflow band met the timing margin under all three paced
 policies. Without pacing the stacks lost all comparisons. Retain packed
 controls and stop local tuning. The observed benefit depended on bandwidth
 and recurring exceptions outside the controls' coverage.
+
+## Trial 009 · both sides adapt
+
+[Costed comparison](ADAPT.md) · [Results and placement checks](ADAPT_TABLES.md)
+
+Moving the wider packed fields erased the prior displaced-band result.
+Two of 21 timing margins passed under the side-reserved port only. On
+one of those the original stacks were already quicker. Reusing expired
+fields provides an exact finite-horizon packed control. Stop local tuning.
