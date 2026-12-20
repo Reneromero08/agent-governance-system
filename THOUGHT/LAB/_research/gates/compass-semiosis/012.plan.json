@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis","replaces":"compass-semiosis/011",
+ "change":"Turn interventions on the learner itself. Differentiate delayed prediction errors through its trust update, propose and vet edits by paired experimental replay, transfer only the learned update to another domain.",
+ "objective":"Predict the next noisy binary observation before feedback under changes of the best explanation",
+ "metric":"mean squared probability error (Brier) over 128 streams of 96 predictions per panel",
+ "direction":"min",
+ "mechanism":"24 source rounds of 16 fresh Reader88 lamp streams for proposals and 16 disjoint for acceptance. Centered scores start zero, softmax votes. Match m=+/-1, t=tanh(score/3), u=weighted mean match. Add dot(theta,[m,t,m*t,u*m,u*t,u*m*t,t*t]), recenter. Initial theta=(1,0,...). Step 0.2/sqrt(round) against normalized exact recurrent Brier gradient. Install only if paired acceptance Brier decreases. No target edits.",
+ "baseline":"strongest per panel of original blocked writes, first accepted edit, rotated-gradient sham with identical vetting, source-selected discounted evidence and fixed-share Bayesian filters, uniform prior mixture of nine Bayes filters updated by likelihood",
+ "baseline_reason":"Tests successive learning versus one lucky edit and simple tracking of changing sources, with exactly matched public inputs and answers. Discount grid .5,.8,.95 times evidence .5,1,2. Bayes grid noise .03,.1,.2 times switch .0,.04,.15. Select both simple winners on all 768 source streams.",
+ "prediction":"Brier gain >=0.002 on both changing panels vs strongest alternative, >=0.01 vs blocked writes and at least two accepted edits. Stable panel degradation vs blocked no more than 0.005.",
+ "falsifier":"Any missed margin, gradient check error above 1e-6, reversed expert ordering changes prediction above 1e-9, or target leakage. Report all panels once and stop.",
+ "intervention":"positive part of Brier improvement vs identical learner with writes blocked",
+ "negative_control":"maximum absolute difference in predicted probability after reversing expert order",
+ "uncertainty_method":"Paired exact finite panels only, no population inference. Source seeds 890000..890767 random 20 dock mixed Reader88 machines, four lit, independent two switch probes of length 8 per observation from possible starts. Fresh 891000..891127 lamps and 892000..892127 planar 32 oriented halfspaces on random angles. Random explanation resampled with probability .06 per step, independent .10 label flips. Stress 893000..893127 stable planar, no resampling. Commit learned parameters and driver before grading.",
+ "min_effect":0.002,"min_signal":0.01,"max_noise":1e-9,
+ "caps":{"source observations":73728,"source stream passes":6912,"target observations":12288,"experts":32},
+ "trial_limit":1,"holdouts":["lamps89","planes89"]
+}
