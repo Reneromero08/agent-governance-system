@@ -14,10 +14,11 @@ import sys
 import time
 
 if __package__:
-    from . import live_graph as live, graph_search as engines, research, graph_audit
+    from . import install_graph, live_graph as live, graph_search as engines, research, graph_audit
     from .lab_routes import indexed as _indexed
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import install_graph
     import live_graph as live
     import graph_search as engines
     import research
@@ -36,6 +37,36 @@ def area(name):
     return parts[0] if len(parts) > 1 else "root"
 
 
+def worker_health():
+    """Inspect the installed guard without running or renewing it."""
+    try:
+        guard = install_graph.BASE / "tools/check.py"
+        if guard.is_symlink() or guard.read_text() != install_graph.runner_check():
+            return "Worker pins differ. Review worker changes before install_graph.py --renew."
+    except (OSError, ValueError):
+        return "Worker pins unavailable. Check the graph installation."
+    services = ["ags-graph.service", *(t.replace(".timer", ".service") for t in install_graph.TIMERS)]
+    units = services + install_graph.TIMERS
+    try:
+        raw = subprocess.check_output(
+            ["systemctl", "--user", "show", "-p", "Id,ActiveState", *units],
+            timeout=3, text=True, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError):
+        return "Worker state unavailable. Index freshness alone cannot confirm scheduling."
+    states = {}
+    for block in raw.strip().split("\n\n"):
+        row = dict(line.split("=", 1) for line in block.splitlines() if "=" in line)
+        states[row.get("Id")] = row.get("ActiveState")
+    issues = []
+    for unit in units:
+        allowed = {"active", "activating"}
+        if unit.startswith("ags-graph-index@") and unit.endswith(".service"):
+            allowed.add("inactive")  # successful oneshot waiting for the timer
+        if states.get(unit) not in allowed:
+            issues.append(f"{unit} {states.get(unit, 'unknown')}")
+    return ", ".join(issues)
+
+
 def status(db):
     info = dict(db.execute("SELECT * FROM meta"))
     rows = db.execute("SELECT path,tracked,cbm FROM files").fetchall()
@@ -44,6 +75,9 @@ def status(db):
     links, ambiguous = db.execute("SELECT count(*),sum(basis='ambiguous') FROM edges").fetchone()
     yield f"AGS {info['head'][:8]} (checkout {current}) | {len(rows)} files, {sum(not t for _,t,_ in rows)} drafts | {links} links, {ambiguous} ambiguous"
     yield " · ".join(f"{name} {n}" for name, n in areas.most_common(10))
+    warning = worker_health()
+    if warning:
+        yield "Graph refresh warning · " + warning
     indexed = engines.read_state()
     files = dict(db.execute("SELECT path,sha FROM files"))
     for name, title in (("calls", "Codebase Memory"), ("semantic", "Semble"), ("docs", "XERJ")):
@@ -57,7 +91,7 @@ def status(db):
                 generation = engines.semantic_generation(files, state, generation)
             count = state.get("files_indexed", 0)
         condition = "synced" if engines.index_current(name, state, generation) else "refresh pending"
-        if state.get("deferred") and condition != "synced":
+        if not warning and state.get("deferred") and condition != "synced":
             condition = state.get("pressure", "previous index retained") + ", retry scheduled"
             if state.get("retries"):
                 condition += f" ({state['retries']} deferrals)"

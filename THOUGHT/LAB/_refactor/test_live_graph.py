@@ -717,3 +717,26 @@ class LiveTests(unittest.TestCase):
             result.stderr = b"engine error"
             with self.assertRaises(RuntimeError):
                 engines.call_index({}, b"")
+
+
+class WorkerHealth(unittest.TestCase):
+    def test_pin_drift_before_timer(self):
+        with patch.object(Path, "read_text", return_value="old"), \
+             patch.object(cli.install_graph, "runner_check", return_value="new"), \
+             patch.object(cli.subprocess, "check_output") as run:
+            self.assertIn("pins differ", cli.worker_health())
+            run.assert_not_called()
+
+    def test_oneshots_idle_failures_and_stopped_timers(self):
+        def show(cmd, **kwargs):
+            return "\n\n".join(f"Id={u}\nActiveState={states.get(u, 'active')}" for u in cmd[5:])
+        service = "ags-graph-index@docs.service"
+        timer = "ags-graph-index@calls.timer"
+        states = {service: "inactive"}
+        with patch.object(Path, "read_text", return_value="ok"), \
+             patch.object(cli.install_graph, "runner_check", return_value="ok"), \
+             patch.object(cli.subprocess, "check_output", side_effect=show):
+            self.assertFalse(cli.worker_health())
+            states.update({service: "failed", timer: "inactive"})
+            self.assertIn(service + " failed", cli.worker_health())
+            self.assertIn(timer + " inactive", cli.worker_health())

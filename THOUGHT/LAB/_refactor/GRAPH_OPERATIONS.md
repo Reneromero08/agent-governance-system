@@ -90,8 +90,11 @@ The installer configures existing engines and performs no downloads.
 
 Worker files are hash-pinned at service start. The background reader loads
 the HOLO evidence parser. Interactive queries load the message board separately.
-After reviewing changes to
-the workers, run `/usr/bin/python3 -IB _refactor/install_graph.py --renew`
+After any worker edit, check `ags-graph status` before handoff. It compares
+installed worker pins with the current source and reports failed services
+and inactive timers separately from index freshness. An idle one-shot
+service is normal. A matching index can still have a stopped scheduler.
+Never automatically approve changed worker code. After reviewing the diff, run `/usr/bin/python3 -IB _refactor/install_graph.py --renew`
 from the Lab to refresh the pins. After renewal, let the calls timer run or
 start it with `systemctl --user start ags-graph-index@calls.service`. The first
 filtered run can take as long as a full index and uses Codebase Memory's
