@@ -1,0 +1,35 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/015",
+  "change": "Compose the entire reversible phase field through multiple nested decoding stages before a single terminal decision.",
+  "objective": "Compute an exact nested pattern and score with one terminal observation and compare end-to-end time with direct composition",
+  "metric": "paired aggregate time ratio for fastest complete field chain to fastest direct chain",
+  "direction": "min",
+  "mechanism": "Carry all signed phase preferences and an exact common base while avoiding intermediate winner scans",
+  "baseline": "Best explicit cost propagation or packed evolution with looped or fixed terminal shortcut",
+  "baseline_reason": "A direct method can use the same lossless intermediate representation and project only at the last step.",
+  "prediction": "Early projection discards needed distinctions. Test whether delaying the decision also saves five percent against the strongest direct implementation.",
+  "falsifier": "Wrong output or recovery, no consequence of erasure, change after passive readout, or a missed timing margin for speed",
+  "intervention": "Minimum over uniform cells of fraction of complete answers changed by erasing nonwinning phase preferences at the first cut",
+  "negative_control": "Faults on complemented inputs and guards or final decision after passive observation",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 0.1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 8,
+    "readonly_bytes": 61568,
+    "clean_bytes": 256
+  },
+  "trial_limit": 2,
+  "holdouts": [
+    "16511-16516-32-2-uniform",
+    "16511-16516-32-2-planted",
+    "16511-16516-32-8-uniform",
+    "16511-16516-32-8-planted",
+    "16511-16516-64-2-uniform",
+    "16511-16516-64-2-planted",
+    "16511-16516-64-8-uniform",
+    "16511-16516-64-8-planted"
+  ]
+}
