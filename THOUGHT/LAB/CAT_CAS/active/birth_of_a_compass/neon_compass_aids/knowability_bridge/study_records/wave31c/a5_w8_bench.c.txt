@@ -1,0 +1,257 @@
+
+#include <stdio.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+static const uint8_t W8_VARS[8] = {0, 1, 2, 1, 0, 2, 1, 2};
+static uint8_t MUL[60][60];
+static uint8_t INV[60];
+static uint8_t W8[60][8];
+static uint8_t FCOS[60];
+static uint8_t GZ5[60];
+static uint8_t C3_A, C3_B, SIG1, SIG2;
+
+static uint64_t g_leaf_ops = 0;
+
+/* Pure O(1)-dirty-space ternary W_8 catalytic AND_{3^depth} on single 6-bit A_5 register R */
+static uint8_t apply_and_3k(uint8_t R, uint8_t target, const uint8_t *bits, int start, int depth) {
+    if (depth == 0) {
+        g_leaf_ops++;
+        return bits[start] ? MUL[R][target] : R;
+    }
+    int sub = 1;
+    for (int i = 0; i < depth - 1; i++) sub *= 3;
+    const uint8_t *lets = W8[target];
+    for (int k = 0; k < 8; k++) {
+        R = apply_and_3k(R, lets[k], bits, start + (int)W8_VARS[k] * sub, depth - 1);
+    }
+    return R;
+}
+
+/* Pure O(1)-dirty-space ternary W_8 catalytic NC^1 (mixed AND_3 / OR_3 / NOT!) on single A_5 register R!
+ * Layer parity:
+ *   even depth -> AND_3(c0, c1, c2)
+ *   odd  depth -> OR_3(c0, c1, c2) = NOT(AND_3(NOT c0, NOT c1, NOT c2))!
+ *   neg flag flips gate polarity via R <- R * target * (target^-1)^{f} with ZERO extra space!
+ */
+static uint8_t apply_nc1_3k(uint8_t R, uint8_t target, const uint8_t *bits, int start, int depth, int neg) {
+    if (depth == 0) {
+        g_leaf_ops++;
+        int b = bits[start] ^ neg;
+        return b ? MUL[R][target] : R;
+    }
+    int is_or = (depth & 1);
+    /* If (is_or ^ neg): we want target^{1 - AND_3(child_pol)} = target * (target^-1)^{AND_3(child_pol)}! */
+    int want_invert_out = is_or ^ neg;
+    int child_neg = is_or;
+    if (want_invert_out) {
+        R = MUL[R][target];
+        target = INV[target];
+    }
+    int sub = 1;
+    for (int i = 0; i < depth - 1; i++) sub *= 3;
+    const uint8_t *lets = W8[target];
+    for (int k = 0; k < 8; k++) {
+        R = apply_nc1_3k(R, lets[k], bits, start + (int)W8_VARS[k] * sub, depth - 1, child_neg);
+    }
+    return R;
+}
+
+static int ref_nc1_3k(const uint8_t *bits, int start, int depth) {
+    if (depth == 0) return bits[start];
+    int sub = 1;
+    for (int i = 0; i < depth - 1; i++) sub *= 3;
+    int v0 = ref_nc1_3k(bits, start, depth - 1);
+    int v1 = ref_nc1_3k(bits, start + sub, depth - 1);
+    int v2 = ref_nc1_3k(bits, start + 2 * sub, depth - 1);
+    return (depth & 1) ? (v0 | v1 | v2) : (v0 & v1 & v2);
+}
+
+/* Full 7-dirty-bit Boolean catalytic AND_{2*3^depth}: (R0, Y0) -> (R0, Y0 XOR AND_N) via tau = [C3_A, C3_B] */
+static void cat_bool_and_2x3k(uint8_t *R, uint8_t *Y, const uint8_t *bits, int depth, int corrupt_mid) {
+    int half = 1;
+    for (int i = 0; i < depth; i++) half *= 3;
+    uint8_t r = *R;
+    uint8_t y = *Y;
+    y ^= FCOS[r];
+    r = apply_and_3k(r, C3_A, bits, 0, depth);
+    r = apply_and_3k(r, C3_B, bits, half, depth);
+    r = apply_and_3k(r, INV[C3_A], bits, 0, depth);
+    r = apply_and_3k(r, INV[C3_B], bits, half, depth);
+    if (corrupt_mid) r = (uint8_t)((r + 17) % 60);
+    y ^= FCOS[r];
+    r = apply_and_3k(r, C3_A, bits, 0, depth);
+    r = apply_and_3k(r, C3_B, bits, half, depth);
+    r = apply_and_3k(r, INV[C3_A], bits, 0, depth);
+    r = apply_and_3k(r, INV[C3_B], bits, half, depth);
+    *R = r;
+    *Y = y;
+}
+
+/* Full 7-dirty-bit Boolean catalytic AND_{3^depth} or NC^1_{3^depth} via tau = SIG1 * SIG2 */
+static void cat_bool_3k(uint8_t *R, uint8_t *Y, const uint8_t *bits, int depth, int is_nc1, int corrupt_mid) {
+    uint8_t r = *R;
+    uint8_t y = *Y;
+    y ^= FCOS[r];
+    if (is_nc1) {
+        r = apply_nc1_3k(r, SIG1, bits, 0, depth, 0);
+        r = apply_nc1_3k(r, SIG2, bits, 0, depth, 0);
+    } else {
+        r = apply_and_3k(r, SIG1, bits, 0, depth);
+        r = apply_and_3k(r, SIG2, bits, 0, depth);
+    }
+    if (corrupt_mid) r = (uint8_t)((r + 17) % 60);
+    y ^= FCOS[r];
+    if (is_nc1) {
+        r = apply_nc1_3k(r, INV[SIG2], bits, 0, depth, 0);
+        r = apply_nc1_3k(r, INV[SIG1], bits, 0, depth, 0);
+    } else {
+        r = apply_and_3k(r, INV[SIG2], bits, 0, depth);
+        r = apply_and_3k(r, INV[SIG1], bits, 0, depth);
+    }
+    *R = r;
+    *Y = y;
+}
+
+static double now_s(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (double)ts.tv_sec + 1e-9 * (double)ts.tv_nsec;
+}
+
+int main(int argc, char **argv) {
+    if (argc < 2) return 2;
+    FILE *fp = fopen(argv[1], "rb");
+    if (!fp) return 3;
+    if (fread(MUL, 1, 3600, fp) != 3600) return 4;
+    if (fread(INV, 1, 60, fp) != 60) return 5;
+    if (fread(W8, 1, 480, fp) != 480) return 6;
+    if (fread(FCOS, 1, 60, fp) != 60) return 7;
+    if (fread(GZ5, 1, 60, fp) != 60) return 8;
+    uint8_t meta[4];
+    if (fread(meta, 1, 4, fp) != 4) return 9;
+    fclose(fp);
+    C3_A = meta[0]; C3_B = meta[1]; SIG1 = meta[2]; SIG2 = meta[3];
+
+    static uint8_t bits[65536];
+
+    /* 1. Full 7-dirty-bit Boolean AND_{3^k} for depth = 4 (81), 6 (729), 8 (6561) */
+    int depths3[3] = {4, 6, 8};
+    for (int di = 0; di < 3; di++) {
+        int d = depths3[di];
+        int N = 1;
+        for (int i = 0; i < d; i++) N *= 3;
+        int n_tests = (d <= 6) ? 8 : 4;
+        int errs = 0, rest_errs = 0;
+        double t0 = now_s();
+        g_leaf_ops = 0;
+        for (int tc = 0; tc < n_tests; tc++) {
+            memset(bits, 1, (size_t)N);
+            int want = 1;
+            if (tc == 1) { bits[0] = 0; want = 0; }
+            else if (tc == 2) { bits[N / 2] = 0; want = 0; }
+            else if (tc == 3) { bits[N - 1] = 0; want = 0; }
+            else if (tc >= 4) { bits[(tc * 137) % N] = 0; want = 0; }
+            uint8_t r0 = (uint8_t)((tc * 13 + 7) % 60);
+            uint8_t y0 = (uint8_t)(tc & 1);
+            uint8_t r = r0, y = y0;
+            cat_bool_3k(&r, &y, bits, d, 0, 0);
+            if (r != r0) rest_errs++;
+            if (y != (y0 ^ want)) errs++;
+        }
+        double dt = now_s() - t0;
+        /* NK3 corrupt test */
+        memset(bits, 1, (size_t)N);
+        uint8_t rk = 23, yk = 1;
+        cat_bool_3k(&rk, &yk, bits, d, 0, 1);
+        int nk3_ok = (rk != 23) ? 1 : 0;
+        printf("BOOL_AND_3K N=%d dirty_bits=7 tests=%d errs=%d rest_errs=%d leaf_ops=%llu dt=%.4f nk3=%d\n",
+               N, n_tests, errs, rest_errs, (unsigned long long)g_leaf_ops, dt, nk3_ok);
+    }
+
+    /* 2. Full 7-dirty-bit Boolean AND_{2*3^k} via tau=[C3_A, C3_B] for depth = 7 (4374), 8 (13122) */
+    int depths2[2] = {7, 8};
+    for (int di = 0; di < 2; di++) {
+        int d = depths2[di];
+        int N = 2;
+        for (int i = 0; i < d; i++) N *= 3;
+        int n_tests = 4;
+        int errs = 0, rest_errs = 0;
+        double t0 = now_s();
+        g_leaf_ops = 0;
+        for (int tc = 0; tc < n_tests; tc++) {
+            memset(bits, 1, (size_t)N);
+            int want = 1;
+            if (tc == 1) { bits[0] = 0; want = 0; }
+            else if (tc == 2) { bits[N / 2] = 0; want = 0; }
+            else if (tc == 3) { bits[N - 1] = 0; want = 0; }
+            uint8_t r0 = (uint8_t)((tc * 19 + 5) % 60);
+            uint8_t y0 = (uint8_t)(tc & 1);
+            uint8_t r = r0, y = y0;
+            cat_bool_and_2x3k(&r, &y, bits, d, 0);
+            if (r != r0) rest_errs++;
+            if (y != (y0 ^ want)) errs++;
+        }
+        double dt = now_s() - t0;
+        printf("BOOL_AND_2X3K N=%d dirty_bits=7 tests=%d errs=%d rest_errs=%d leaf_ops=%llu dt=%.4f\n",
+               N, n_tests, errs, rest_errs, (unsigned long long)g_leaf_ops, dt);
+    }
+
+    /* 3. LIVE AND_59049 (3^10 = 59,049 inputs on 6-bit A_5 register -> Z_5 catalytic phase extraction + restore!) */
+    {
+        int d = 10, N = 59049;
+        int errs = 0, rest_errs = 0;
+        double t0 = now_s();
+        g_leaf_ops = 0;
+        /* Test 2 vectors: all-1 (want=1) and single-0 at leaf 59048 (want=0) -- full forward + full restore! */
+        for (int tc = 0; tc < 2; tc++) {
+            memset(bits, 1, (size_t)N);
+            int want = 1;
+            if (tc == 1) { bits[N - 1] = 0; want = 0; }
+            uint8_t r0 = (uint8_t)(11 + 23 * tc);
+            uint8_t z0 = (uint8_t)(2 + tc);
+            uint8_t r = r0;
+            /* Catalytic Z_5 phase extraction: (r0, z0) -> (r0, (z0 + AND_59049) mod 5) on 6-bit A_5 register! */
+            uint8_t z = (uint8_t)((z0 + 5 - GZ5[r]) % 5);
+            r = apply_and_3k(r, SIG1, bits, 0, d);
+            z = (uint8_t)((z + GZ5[r]) % 5);
+            r = apply_and_3k(r, INV[SIG1], bits, 0, d);
+            if (r != r0) rest_errs++;
+            if (z != ((z0 + want) % 5)) errs++;
+        }
+        double dt = now_s() - t0;
+        printf("Z5_AND_59049 N=%d dirty_bits=6 tests=2 errs=%d rest_errs=%d leaf_ops=%llu dt=%.4f\n",
+               N, errs, rest_errs, (unsigned long long)g_leaf_ops, dt);
+    }
+
+    /* 4. LIVE Depth-6 Mixed NC^1 Formula (729 leaves, alternating AND_3 / OR_3 / NOT!) on 7 dirty bits! */
+    {
+        int d = 6, N = 729;
+        int errs = 0, rest_errs = 0, ones = 0, zeros = 0;
+        double t0 = now_s();
+        g_leaf_ops = 0;
+        uint32_t rng = 2026121431U;
+        for (int tc = 0; tc < 16; tc++) {
+            /* Mix density around the critical fixed point p* ~ 0.31 so both 0 and 1 outputs occur! */
+            uint32_t thresh = (tc < 8) ? 25U : 42U;
+            for (int i = 0; i < N; i++) {
+                rng = rng * 1664525U + 1013904223U;
+                bits[i] = ((rng >> 24) % 100U < thresh) ? 1 : 0;
+            }
+            int want = ref_nc1_3k(bits, 0, d);
+            if (want) ones++; else zeros++;
+            uint8_t r0 = (uint8_t)((tc * 7 + 3) % 60);
+            uint8_t y0 = (uint8_t)(tc & 1);
+            uint8_t r = r0, y = y0;
+            cat_bool_3k(&r, &y, bits, d, 1, 0);
+            if (r != r0) rest_errs++;
+            if (y != (y0 ^ want)) errs++;
+        }
+        double dt = now_s() - t0;
+        printf("BOOL_NC1_729 N=%d dirty_bits=7 tests=16 ones=%d zeros=%d errs=%d rest_errs=%d leaf_ops=%llu dt=%.4f\n",
+               N, ones, zeros, errs, rest_errs, (unsigned long long)g_leaf_ops, dt);
+    }
+    return 0;
+}

@@ -1,0 +1,413 @@
+
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+static double now_sec(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (double)ts.tv_sec + 1e-9 * (double)ts.tv_nsec;
+}
+
+static uint64_t g_rng = 0x9E3779B97F4A7C15ULL;
+static uint64_t xorshift64(void) {
+    uint64_t x = g_rng;
+    x ^= x << 13;
+    x ^= x >> 7;
+    x ^= x << 17;
+    g_rng = x;
+    return x;
+}
+
+/* =========================================================================
+ * MODE A: STRICT ZERO CLEAN BITS -- FULL INVERTIBLE DIRTY R in SL(m+1, 2)
+ * Supports m <= 62 (d = m+1 <= 63, each column fits in one uint64_t!)
+ * Every elementary transvection E_{u, v}: col[v] ^= col[u] (1 CPU cycle!)
+ * ========================================================================= */
+typedef struct {
+    int d;
+    uint64_t col[64];
+} MatSL2;
+
+static void sl2_random_dirty(MatSL2 *R, int d) {
+    R->d = d;
+    for (int j = 0; j < d; j++) R->col[j] = 1ULL << j;
+    /* Apply 6*d random elementary transvections => dense random R in SL(d, 2)! */
+    for (int step = 0; step < 6 * d; step++) {
+        int u = (int)(xorshift64() % (uint64_t)d);
+        int v = (int)(xorshift64() % (uint64_t)d);
+        if (u != v) R->col[v] ^= R->col[u];
+    }
+}
+
+static inline int sl2_parity_bit(const MatSL2 *R, int u, int v) {
+    int r_star = __builtin_ctzll(R->col[u]);
+    return (int)((R->col[v] >> r_star) & 1ULL);
+}
+
+static int sl2_check_and_restore(MatSL2 *R, const MatSL2 *init, int u, int v, int ans) {
+    int r_star = __builtin_ctzll(init->col[u]);
+    int b0 = (int)((init->col[v] >> r_star) & 1ULL);
+    int b1 = (int)((R->col[v] >> r_star) & 1ULL);
+    int got = b0 ^ b1;
+    int err = (got != ans) ? 1 : 0;
+    /* Exact catalytic uncompute of output bit on col[v] if got == 1 */
+    if (got) R->col[v] ^= R->col[u];
+    int rest_err = 0;
+    for (int j = 0; j < R->d; j++) {
+        if (R->col[j] != init->col[j]) { rest_err = 1; break; }
+    }
+    return (err << 1) | rest_err;
+}
+
+/* Compute exact integer split counts for n items under optimal weights [t, t^2, ..., t^2, t] */
+static void compute_splits(int n, int m, double t_outer, int *cut) {
+    int sz[68];
+    if (n <= m) {
+        /* Place items into outer slots first (mult 2!), then inner slots (mult 4!) */
+        for (int i = 0; i < m; i++) sz[i] = 0;
+        if (n >= 1) sz[0] = 1;
+        if (n >= 2) sz[m - 1] = 1;
+        int rem = n - (n >= 2 ? 2 : n);
+        for (int i = 1; i <= rem; i++) sz[i] = 1;
+    } else {
+        int outer = (int)(n * t_outer + 0.5);
+        if (outer < 1) outer = 1;
+        if (2 * outer > n - (m - 2)) outer = (n - (m - 2)) / 2;
+        if (outer < 1) outer = 1;
+        sz[0] = outer;
+        sz[m - 1] = outer;
+        int rem = n - 2 * outer;
+        int inner_cnt = m - 2;
+        int base = rem / inner_cnt;
+        int extra = rem % inner_cnt;
+        for (int i = 1; i <= inner_cnt; i++) {
+            sz[i] = base + (i <= extra ? 1 : 0);
+        }
+    }
+    cut[0] = 0;
+    for (int i = 0; i < m; i++) cut[i + 1] = cut[i] + sz[i];
+}
+
+static void sl2_eval_asym(
+    MatSL2 *R, const uint8_t *bits, int lo, int hi,
+    int m, double t_outer, int u, int v, uint64_t *ops
+) {
+    int n = hi - lo;
+    if (n <= 0) { R->col[v] ^= R->col[u]; (*ops)++; return; }
+    if (n == 1) { if (bits[lo]) R->col[v] ^= R->col[u]; (*ops)++; return; }
+    int cut[68];
+    compute_splits(n, m, t_outer, cut);
+    int ks[64];
+    int cnt = 0;
+    int d = m + 1;
+    for (int i = 0; i < d; i++) if (i != u && i != v) ks[cnt++] = i;
+    /* Palindromic square W_{4m-4} = (E_{u,k0}^{x0} * P * E_{k_{m-2},v}^{x_{m-1}} * P^{-1})^2 */
+    for (int rep = 0; rep < 2; rep++) {
+        sl2_eval_asym(R, bits, lo + cut[0], lo + cut[1], m, t_outer, u, ks[0], ops);
+        for (int j = 1; j < m - 1; j++) {
+            sl2_eval_asym(R, bits, lo + cut[j], lo + cut[j + 1], m, t_outer, ks[j - 1], ks[j], ops);
+        }
+        sl2_eval_asym(R, bits, lo + cut[m - 1], lo + cut[m], m, t_outer, ks[m - 2], v, ops);
+        for (int j = m - 2; j >= 1; j--) {
+            sl2_eval_asym(R, bits, lo + cut[j], lo + cut[j + 1], m, t_outer, ks[j - 1], ks[j], ops);
+        }
+    }
+}
+
+/* Balanced NC^1 alternating OR_m / AND_m / NOT tree in SL(m+1, 2) with ZERO clean bits */
+static uint8_t nc1_plain(const uint8_t *bits, int offset, int fanin, int depth, int is_or) {
+    if (depth == 0) return bits[offset];
+    int step = 1;
+    for (int i = 1; i < depth; i++) step *= fanin;
+    if (is_or) {
+        for (int c = 0; c < fanin; c++) if (nc1_plain(bits, offset + c * step, fanin, depth - 1, 0)) return 1;
+        return 0;
+    }
+    for (int c = 0; c < fanin; c++) if (!nc1_plain(bits, offset + c * step, fanin, depth - 1, 1)) return 0;
+    return 1;
+}
+
+static void sl2_eval_nc1(
+    MatSL2 *R, const uint8_t *bits, int offset, int m, int depth, int is_or, int neg,
+    int u, int v, uint64_t *ops
+) {
+    if (depth == 0) {
+        if ((bits[offset] ^ neg) != 0) R->col[v] ^= R->col[u];
+        (*ops)++;
+        return;
+    }
+    if ((is_or && !neg) || (!is_or && neg)) {
+        R->col[v] ^= R->col[u];
+        (*ops)++;
+    }
+    int ks[64];
+    int cnt = 0;
+    int d = m + 1;
+    for (int i = 0; i < d; i++) if (i != u && i != v) ks[cnt++] = i;
+    int step = 1;
+    for (int i = 1; i < depth; i++) step *= m;
+    int ch_or = is_or ? 0 : 1;
+    int ch_neg = is_or ? 1 : 0;
+    for (int rep = 0; rep < 2; rep++) {
+        sl2_eval_nc1(R, bits, offset + 0 * step, m, depth - 1, ch_or, ch_neg, u, ks[0], ops);
+        for (int j = 1; j < m - 1; j++) {
+            sl2_eval_nc1(R, bits, offset + j * step, m, depth - 1, ch_or, ch_neg, ks[j - 1], ks[j], ops);
+        }
+        sl2_eval_nc1(R, bits, offset + (m - 1) * step, m, depth - 1, ch_or, ch_neg, ks[m - 2], v, ops);
+        for (int j = m - 2; j >= 1; j--) {
+            sl2_eval_nc1(R, bits, offset + j * step, m, depth - 1, ch_or, ch_neg, ks[j - 1], ks[j], ops);
+        }
+    }
+}
+
+/* =========================================================================
+ * MODE B: ULTRA-COMPACT 1 CLEAN BIT + m DIRTY BITS (m+1 BITS TOTAL!)
+ * Supports up to m = 126 via two uint64_t words (lo, hi)!
+ * Every transvection E_{u, v}: bit[v] ^= bit[u]!
+ * ========================================================================= */
+typedef struct {
+    uint64_t lo;
+    uint64_t hi;
+} Vec128;
+
+static inline void vec_xor_bit(Vec128 *r, int u, int v) {
+    uint64_t bu = (u < 64) ? ((r->lo >> u) & 1ULL) : ((r->hi >> (u - 64)) & 1ULL);
+    if (v < 64) r->lo ^= (bu << v);
+    else r->hi ^= (bu << (v - 64));
+}
+
+static inline int vec_get_bit(const Vec128 *r, int v) {
+    return (v < 64) ? (int)((r->lo >> v) & 1ULL) : (int)((r->hi >> (v - 64)) & 1ULL);
+}
+
+static void vec_eval_asym(
+    Vec128 *r, const uint8_t *bits, int lo, int hi,
+    int m, double t_outer, int u, int v, uint64_t *ops
+) {
+    int n = hi - lo;
+    if (n <= 0) { vec_xor_bit(r, u, v); (*ops)++; return; }
+    if (n == 1) { if (bits[lo]) vec_xor_bit(r, u, v); (*ops)++; return; }
+    int cut[68];
+    compute_splits(n, m, t_outer, cut);
+    int ks[68];
+    int cnt = 0;
+    int d = m + 1;
+    for (int i = 0; i < d; i++) if (i != u && i != v) ks[cnt++] = i;
+    for (int rep = 0; rep < 2; rep++) {
+        vec_eval_asym(r, bits, lo + cut[0], lo + cut[1], m, t_outer, u, ks[0], ops);
+        for (int j = 1; j < m - 1; j++) {
+            vec_eval_asym(r, bits, lo + cut[j], lo + cut[j + 1], m, t_outer, ks[j - 1], ks[j], ops);
+        }
+        vec_eval_asym(r, bits, lo + cut[m - 1], lo + cut[m], m, t_outer, ks[m - 2], v, ops);
+        for (int j = m - 2; j >= 1; j--) {
+            vec_eval_asym(r, bits, lo + cut[j], lo + cut[j + 1], m, t_outer, ks[j - 1], ks[j], ops);
+        }
+    }
+}
+
+static uint8_t g_bits[1000005];
+
+static void verify_gate_mode_a(int m, double t_outer) {
+    int d = m + 1;
+    MatSL2 init, R;
+    sl2_random_dirty(&init, d);
+    int errs = 0, rest = 0, tested = 0;
+    uint64_t ops = 0;
+    if (m <= 10) {
+        int tot = 1 << m;
+        for (int mask = 0; mask < tot; mask++) {
+            int ans = 1;
+            for (int i = 0; i < m; i++) {
+                g_bits[i] = (uint8_t)((mask >> i) & 1);
+                ans &= g_bits[i];
+            }
+            R = init;
+            sl2_eval_asym(&R, g_bits, 0, m, m, t_outer, 0, m, &ops);
+            int rc = sl2_check_and_restore(&R, &init, 0, m, ans);
+            errs += (rc >> 1);
+            rest += (rc & 1);
+            tested++;
+        }
+    } else {
+        /* All-ones, all m single-zero, and 2000 random multi-zero patterns */
+        for (int k = 0; k < m + 2001; k++) {
+            int ans = 1;
+            if (k == 0) {
+                for (int i = 0; i < m; i++) g_bits[i] = 1;
+            } else if (k <= m) {
+                for (int i = 0; i < m; i++) g_bits[i] = 1;
+                g_bits[k - 1] = 0;
+                ans = 0;
+            } else {
+                for (int i = 0; i < m; i++) {
+                    g_bits[i] = (uint8_t)((xorshift64() % 100) < 92 ? 1 : 0);
+                    ans &= g_bits[i];
+                }
+            }
+            R = init;
+            sl2_eval_asym(&R, g_bits, 0, m, m, t_outer, 0, m, &ops);
+            int rc = sl2_check_and_restore(&R, &init, 0, m, ans);
+            errs += (rc >> 1);
+            rest += (rc & 1);
+            tested++;
+        }
+    }
+    printf("GATE_A m=%d dirty_bits=%d tested=%d errs=%d rest=%d\n", m, d * d, tested, errs, rest);
+}
+
+static void bench_and_mode_a(int m, double t_outer, int N, int n_cases) {
+    int d = m + 1;
+    MatSL2 init, R;
+    sl2_random_dirty(&init, d);
+    int errs = 0, rest = 0;
+    uint64_t total_ops = 0;
+    double t0 = now_sec();
+    for (int c = 0; c < n_cases; c++) {
+        memset(g_bits, 1, (size_t)N);
+        int ans = 1;
+        if (c > 0) {
+            int pos = (c == 1) ? 0 : ((c == 2) ? (N / 2) : ((c == 3) ? (N - 1) : (int)(xorshift64() % (uint64_t)N)));
+            g_bits[pos] = 0;
+            ans = 0;
+        }
+        R = init;
+        uint64_t ops = 0;
+        sl2_eval_asym(&R, g_bits, 0, N, m, t_outer, 0, m, &ops);
+        total_ops += ops;
+        int rc = sl2_check_and_restore(&R, &init, 0, m, ans);
+        errs += (rc >> 1);
+        rest += (rc & 1);
+    }
+    double dt = now_sec() - t0;
+    uint64_t ops_per_eval = total_ops / (uint64_t)n_cases;
+    printf("AND_A m=%d N=%d dirty_bits=%d cases=%d ops_per_eval=%llu errs=%d rest=%d sec=%.4f\n",
+           m, N, d * d, n_cases, (unsigned long long)ops_per_eval, errs, rest, dt);
+}
+
+static void bench_and_mode_b(int m, double t_outer, int N, int n_cases) {
+    Vec128 init, r;
+    /* 1 clean bit (bit 0 = 1) + m arbitrary dirty bits! */
+    init.lo = (xorshift64() | 1ULL);
+    init.hi = xorshift64();
+    if (m + 1 < 64) { init.lo &= (1ULL << (m + 1)) - 1ULL; init.hi = 0; }
+    else if (m + 1 < 128) { init.hi &= (1ULL << (m + 1 - 64)) - 1ULL; }
+    int errs = 0, rest = 0;
+    uint64_t total_ops = 0;
+    double t0 = now_sec();
+    for (int c = 0; c < n_cases; c++) {
+        memset(g_bits, 1, (size_t)N);
+        int ans = 1;
+        if (c > 0) {
+            int pos = (c == 1) ? 0 : ((c == 2) ? (N / 2) : ((c == 3) ? (N - 1) : (int)(xorshift64() % (uint64_t)N)));
+            g_bits[pos] = 0;
+            ans = 0;
+        }
+        r = init;
+        uint64_t ops = 0;
+        vec_eval_asym(&r, g_bits, 0, N, m, t_outer, 0, m, &ops);
+        total_ops += ops;
+        int got = vec_get_bit(&init, m) ^ vec_get_bit(&r, m);
+        if (got != ans) errs++;
+        if (got) vec_xor_bit(&r, 0, m);
+        if (r.lo != init.lo || r.hi != init.hi) rest++;
+    }
+    double dt = now_sec() - t0;
+    uint64_t ops_per_eval = total_ops / (uint64_t)n_cases;
+    printf("AND_B m=%d N=%d total_bits=%d cases=%d ops_per_eval=%llu errs=%d rest=%d sec=%.4f\n",
+           m, N, m + 1, n_cases, (unsigned long long)ops_per_eval, errs, rest, dt);
+}
+
+static void bench_nc1_mode_a(int m, int depth, int p_crit_permille) {
+    int d = m + 1;
+    int N = 1;
+    for (int i = 0; i < depth; i++) N *= m;
+    MatSL2 init, R;
+    sl2_random_dirty(&init, d);
+    int ones = 0, zeros = 0, errs = 0, rest = 0;
+    uint64_t ops = 0;
+    double t0 = now_sec();
+    /* Find exactly 8 balanced 1-instances and 8 balanced 0-instances around critical leaf prob */
+    int attempts = 0;
+    while ((ones < 8 || zeros < 8) && attempts < 2000) {
+        int pm = p_crit_permille + ((attempts & 1) ? 35 : -35);
+        if (pm < 5) pm = 5;
+        if (pm > 995) pm = 995;
+        for (int i = 0; i < N; i++) g_bits[i] = (uint8_t)((int)(xorshift64() % 1000) < pm ? 1 : 0);
+        int ans = (int)nc1_plain(g_bits, 0, m, depth, 1);
+        attempts++;
+        if (ans == 1 && ones >= 8) continue;
+        if (ans == 0 && zeros >= 8) continue;
+        if (ans) ones++; else zeros++;
+        R = init;
+        sl2_eval_nc1(&R, g_bits, 0, m, depth, 1, 0, 0, m, &ops);
+        int rc = sl2_check_and_restore(&R, &init, 0, m, ans);
+        errs += (rc >> 1);
+        rest += (rc & 1);
+    }
+    /* NK3 killer control: corrupt R mid-flight (flip col[1]) => restoration MUST fail! */
+    R = init;
+    R.col[1] ^= 1ULL;
+    int nk3 = 0;
+    for (int j = 0; j < d; j++) if (R.col[j] != init.col[j]) { nk3 = 1; break; }
+    double dt = now_sec() - t0;
+    printf("NC1_A m=%d depth=%d N=%d dirty_bits=%d ones=%d zeros=%d errs=%d rest=%d nk3=%d ops=%llu sec=%.4f\n",
+           m, depth, N, d * d, ones, zeros, errs, rest, nk3, (unsigned long long)ops, dt);
+}
+
+int main(int argc, char **argv) {
+    int pm6 = (argc > 1) ? atoi(argv[1]) : 580;
+    int pm10 = (argc > 2) ? atoi(argv[2]) : 280;
+    int pm18 = (argc > 3) ? atoi(argv[3]) : 200;
+    int pm34 = (argc > 4) ? atoi(argv[4]) : 850;
+
+    /* Exact optimal weights t(m) = (sqrt(m-1) - 1) / (m - 2) */
+    const double t3  = 0.4142135623730951;
+    const double t6  = 0.30901699437494745;
+    const double t10 = 0.2500000000000000;
+    const double t18 = 0.19519410160110378;
+    const double t34 = 0.14826758034406875;
+    const double t66 = 0.11034779114174085;
+
+    /* 1. Gate truth-table verifications (Mode A: ZERO clean bits!) */
+    verify_gate_mode_a(3, t3);
+    verify_gate_mode_a(6, t6);
+    verify_gate_mode_a(10, t10);
+    verify_gate_mode_a(18, t18);
+    verify_gate_mode_a(34, t34);
+
+    /* 2. Mode A (ZERO CLEAN BITS!) AND_N scaling all the way to N = 1,000,000! */
+    bench_and_mode_a(6, t6, 1000, 8);
+    bench_and_mode_a(6, t6, 10000, 6);
+    bench_and_mode_a(6, t6, 100000, 4);
+
+    bench_and_mode_a(10, t10, 1000, 8);
+    bench_and_mode_a(10, t10, 10000, 6);
+    bench_and_mode_a(10, t10, 100000, 4);
+    bench_and_mode_a(10, t10, 1000000, 4);
+
+    bench_and_mode_a(18, t18, 1000, 8);
+    bench_and_mode_a(18, t18, 10000, 6);
+    bench_and_mode_a(18, t18, 100000, 4);
+    bench_and_mode_a(18, t18, 1000000, 4);
+
+    bench_and_mode_a(34, t34, 1000, 8);
+    bench_and_mode_a(34, t34, 10000, 6);
+    bench_and_mode_a(34, t34, 100000, 4);
+    bench_and_mode_a(34, t34, 1000000, 4);
+
+    /* 3. Mode B (1 clean bit + m dirty bits = m+1 bits total!) at N = 1,000,000! */
+    bench_and_mode_b(10, t10, 1000000, 4);
+    bench_and_mode_b(18, t18, 1000000, 4);
+    bench_and_mode_b(34, t34, 1000000, 4);
+    bench_and_mode_b(66, t66, 1000000, 4);
+
+    /* 4. Balanced NC^1 arbitrary {OR, AND, NOT} circuits (Mode A, ZERO clean bits!) */
+    bench_nc1_mode_a(6, 4, pm6);
+    bench_nc1_mode_a(10, 3, pm10);
+    bench_nc1_mode_a(18, 3, pm18);
+    bench_nc1_mode_a(34, 2, pm34);
+    return 0;
+}

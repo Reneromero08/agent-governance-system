@@ -1,0 +1,252 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <time.h>
+
+static const int S_BITS = 18;
+static const int M_BITS = 6;
+static const int N_STATES = 1 << 18;
+static const uint32_t A_MAT[6][6] = { {1, 2, 4, 8, 16, 32}, {64, 128, 256, 512, 1024, 2048}, {65, 130, 264, 524, 1044, 4096}, {8192, 16384, 516, 776, 32768, 65536}, {8197, 16398, 520, 780, 32792, 65580}, {9032, 17028, 131072, 6952, 40232, 68100} };
+static const uint32_t DEAD_INC[7][18] = { {1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072}, {1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072}, {235532, 203018, 227092, 208497, 212548, 110087, 121933, 111247, 261434, 234373, 158019, 228234, 211653, 143710, 98940, 165548, 216036, 212076}, {167867, 202314, 7384, 141309, 89520, 110619, 180032, 182340, 30881, 32168, 128642, 168919, 91914, 152129, 220589, 257553, 243238, 128640}, {153005, 192491, 210200, 21980, 12974, 94335, 13405, 130978, 10413, 91001, 159631, 157161, 119745, 105831, 217852, 143206, 191618, 65276}, {221522, 172591, 155348, 83832, 183410, 25703, 157082, 169072, 188991, 238410, 165945, 110179, 89925, 128513, 235003, 242591, 223347, 83950}, {9032, 17028, 131072, 6952, 40232, 68100, 78538, 4377, 85769, 77342, 227447, 140247, 184651, 2169, 137430, 62532, 96563, 226302} };
+static const uint32_t LIVE_INC[7][18] = { {1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072}, {65, 130, 260, 520, 1040, 2080, 103119, 46389, 207023, 118357, 47345, 234664, 36672, 95030, 135011, 134347, 153082, 124664}, {1, 2, 8, 12, 20, 6144, 199860, 160779, 114831, 258788, 178560, 245468, 209620, 85592, 190200, 35696, 198352, 131184}, {8257, 16514, 780, 260, 33812, 69632, 149895, 62237, 175974, 140207, 72865, 78162, 142654, 162556, 190146, 121265, 145930, 179990}, {5, 14, 12, 4, 24, 44, 189554, 200253, 204633, 99242, 136351, 166113, 68896, 164040, 257117, 135278, 124351, 146657}, {845, 650, 131592, 6180, 7472, 2600, 196868, 77191, 136726, 45226, 161080, 112656, 154817, 61219, 244690, 80416, 193964, 136833}, {9032, 17028, 131072, 6952, 40232, 68100, 78538, 4377, 85769, 77342, 227447, 140247, 184651, 2169, 137430, 62532, 96563, 226302} };
+static const uint32_t OFFSETS[6] = { 262080, 89669, 132201, 258660, 110627, 140809 };
+
+static uint32_t *mons = NULL, *Ts = NULL;
+static int n_mon = 0, n_T = 0, *mon_idx = NULL;
+
+static void init_tables(void) {
+    mon_idx = (int *)malloc((size_t)N_STATES * sizeof(int));
+    memset(mon_idx, -1, (size_t)N_STATES * sizeof(int));
+    mons = (uint32_t *)malloc((size_t)N_STATES * sizeof(uint32_t));
+    Ts = (uint32_t *)malloc((size_t)N_STATES * sizeof(uint32_t));
+    for (int d = M_BITS - 1; d >= 0; d--)
+        for (int bm = 0; bm < N_STATES; bm++)
+            if (__builtin_popcount((uint32_t)bm) == d) Ts[n_T++] = (uint32_t)bm;
+    for (int d = 1; d <= M_BITS; d++)
+        for (int bm = 0; bm < N_STATES; bm++)
+            if (__builtin_popcount((uint32_t)bm) == d) {
+                mon_idx[bm] = n_mon;
+                mons[n_mon++] = (uint32_t)bm;
+            }
+}
+
+static inline uint32_t mat_mul6(int j, int x) {
+    uint32_t out = 0;
+    for (int c = 0; c < M_BITS; c++) if ((x >> c) & 1) out ^= A_MAT[j][c];
+    return out;
+}
+
+static void build_lin_bijection(const uint32_t mat[18], uint32_t *fwd, uint32_t *inv) {
+    fwd[0] = 0;
+    for (int r = 1; r < N_STATES; r++) {
+        int lsb = r & -r;
+        fwd[r] = fwd[r ^ lsb] ^ mat[__builtin_ctz((uint32_t)lsb)];
+    }
+    memset(inv, 0xFF, (size_t)N_STATES * sizeof(uint32_t));
+    for (int r = 0; r < N_STATES; r++) {
+        if (inv[fwd[r]] != 0xFFFFFFFFU) { fprintf(stderr, "NONBIJECTIVE\n"); exit(4); }
+        inv[fwd[r]] = (uint32_t)r;
+    }
+}
+
+static void add_subsets(uint64_t *row, int j, const int *bits, int nb,
+                        int start, int depth, int max_r, uint32_t cur_S) {
+    for (int i = start; i < nb; i++) {
+        uint32_t ns = cur_S | (1U << bits[i]);
+        int col = mon_idx[ns] * M_BITS + j;
+        row[col >> 6] ^= (1ULL << (col & 63));
+        if (depth + 1 < max_r) add_subsets(row, j, bits, nb, i + 1, depth + 1, max_r, ns);
+    }
+}
+
+int main(void) {
+    struct timespec ts0, ts1;
+    clock_gettime(CLOCK_MONOTONIC, &ts0);
+    init_tables();
+    int n_vars = M_BITS * n_mon;
+    int n_words = (n_vars + 63) / 64;
+
+    uint64_t **piv = (uint64_t **)calloc((size_t)n_vars, sizeof(uint64_t *));
+    int *piv_lo = (int *)calloc((size_t)n_vars, sizeof(int));
+    int *piv_hi = (int *)calloc((size_t)n_vars, sizeof(int));
+    uint8_t *piv_rhs = (uint8_t *)calloc((size_t)n_vars, 1);
+    uint64_t *row = (uint64_t *)calloc((size_t)n_words, sizeof(uint64_t));
+
+    uint32_t sh_tbl[6][64];
+    for (int j = 0; j < M_BITS; j++)
+        for (int x = 0; x < 64; x++)
+            sh_tbl[j][x] = mat_mul6(j, x);
+
+    int rank = 0, unsat = 0, eqs = 0;
+    size_t total_piv_bytes = 0;
+    int full_x = (1 << M_BITS) - 1;
+
+    for (int ti = 0; ti < n_T && !unsat; ti++) {
+        uint32_t T = Ts[ti];
+        int max_r = M_BITS - __builtin_popcount(T);
+        for (int x = 1; x <= full_x && !unsat; x++) {
+            eqs++;
+            memset(row, 0, (size_t)n_words * sizeof(uint64_t));
+            for (int j = 0; j < M_BITS; j++) {
+                uint32_t avail = sh_tbl[j][x] & (~T);
+                int bits[24], nb = 0;
+                while (avail) { bits[nb++] = __builtin_ctz(avail); avail &= avail - 1; }
+                if (nb > 0) add_subsets(row, j, bits, nb, 0, 0, max_r, T);
+            }
+            uint8_t rhs = (T == 0 && x == full_x) ? 1 : 0;
+            int w = n_words - 1;
+            while (w >= 0 && row[w] == 0) w--;
+            while (w >= 0) {
+                int bit = (w << 6) + (63 - __builtin_clzll(row[w]));
+                if (piv[bit]) {
+                    const uint64_t *pr = piv[bit];
+                    int lo = piv_lo[bit];
+                    uint64_t *rp = row + lo;
+                    int len = w - lo + 1;
+                    for (int k = 0; k < len; k++) rp[k] ^= pr[k];
+                    rhs ^= piv_rhs[bit];
+                    while (w >= 0 && row[w] == 0) w--;
+                } else {
+                    int lo = 0;
+                    while (lo <= w && row[lo] == 0) lo++;
+                    int len = w - lo + 1;
+                    uint64_t *dst = (uint64_t *)malloc((size_t)len * sizeof(uint64_t));
+                    if (!dst) { fprintf(stderr, "OOM\n"); return 2; }
+                    memcpy(dst, row + lo, (size_t)len * sizeof(uint64_t));
+                    piv[bit] = dst; piv_lo[bit] = lo; piv_hi[bit] = w; piv_rhs[bit] = rhs;
+                    total_piv_bytes += (size_t)len * sizeof(uint64_t);
+                    rank++;
+                    goto next_eq;
+                }
+            }
+            if (rhs) unsat = 1;
+        next_eq:;
+        }
+    }
+    clock_gettime(CLOCK_MONOTONIC, &ts1);
+    double elim_s = (ts1.tv_sec - ts0.tv_sec) + 1e-9 * (ts1.tv_nsec - ts0.tv_nsec);
+    if (unsat) { fprintf(stderr, "UNSAT\n"); return 1; }
+
+    uint8_t *sol = (uint8_t *)calloc((size_t)n_vars, 1);
+    for (int b = 0; b < n_vars; b++) {
+        if (!piv[b]) continue;
+        const uint64_t *pr = piv[b];
+        int lo = piv_lo[b], hi = piv_hi[b];
+        uint8_t val = piv_rhs[b];
+        for (int w = lo; w <= hi; w++) {
+            uint64_t xw = pr[w - lo];
+            if (w == (b >> 6)) xw &= ~(1ULL << (b & 63));
+            while (xw) { val ^= sol[(w << 6) + __builtin_ctzll(xw)]; xw &= xw - 1; }
+        }
+        sol[b] = val;
+    }
+
+    uint8_t *tabs[7];
+    int term_cnts[7] = {0};
+    for (int j = 0; j <= M_BITS; j++) tabs[j] = (uint8_t *)calloc((size_t)N_STATES, 1);
+    for (int i = 0; i < n_mon; i++) {
+        uint8_t s0 = 0;
+        for (int j = 0; j < M_BITS; j++) {
+            if (sol[i * M_BITS + j]) {
+                tabs[j + 1][mons[i]] = 1; term_cnts[j + 1]++; s0 ^= 1;
+            }
+        }
+        if (s0) { tabs[0][mons[i]] = 1; term_cnts[0]++; }
+    }
+    for (int j = 0; j <= M_BITS; j++) {
+        for (int bit = 0; bit < S_BITS; bit++) {
+            int step = 1 << bit;
+            for (int base = 0; base < N_STATES; base += (step << 1)) {
+                uint8_t *p1 = tabs[j] + base, *p2 = p1 + step;
+                for (int k = 0; k < step; k++) p2[k] ^= p1[k];
+            }
+        }
+    }
+
+    // 1. EXHAUSTIVE 2^24 = 16,777,216 AND_6 readout verification + NK2 negative control!
+    long long errs = 0, nk2_errs = 0;
+    for (int x = 0; x < 64; x++) {
+        uint8_t want = (x == 63) ? 1 : 0;
+        uint32_t s1 = sh_tbl[0][x], s2 = sh_tbl[1][x], s3 = sh_tbl[2][x];
+        uint32_t s4 = sh_tbl[3][x], s5 = sh_tbl[4][x], s6 = sh_tbl[5][x];
+        for (int r = 0; r < N_STATES; r++) {
+            uint8_t v = tabs[0][r] ^ tabs[1][r ^ s1] ^ tabs[2][r ^ s2] ^ tabs[3][r ^ s3]
+                      ^ tabs[4][r ^ s4] ^ tabs[5][r ^ s5] ^ tabs[6][r ^ s6];
+            if (v != want) errs++;
+            if ((v ^ tabs[0][r]) != want) nk2_errs++;
+        }
+    }
+
+    // 2. Compile & verify COMPLETE 8-gate 7-query bijective AND_18 reversible circuit (18d + 12c + 1o)!
+    uint32_t *step_f[2][7], *undo_i[2][7];
+    for (int a = 0; a < 2; a++) {
+        for (int j = 0; j < 7; j++) {
+            step_f[a][j] = (uint32_t *)malloc((size_t)N_STATES * sizeof(uint32_t));
+            undo_i[a][j] = (uint32_t *)malloc((size_t)N_STATES * sizeof(uint32_t));
+            build_lin_bijection(a ? LIVE_INC[j] : DEAD_INC[j], step_f[a][j], undo_i[a][j]);
+        }
+    }
+    uint32_t *cb[6][2]; uint8_t *ct[6][2];
+    for (int j = 0; j < 6; j++) {
+        for (int a = 0; a < 2; a++) {
+            cb[j][a] = (uint32_t *)malloc((size_t)N_STATES * sizeof(uint32_t));
+            ct[j][a] = (uint8_t *)calloc((size_t)N_STATES, 1);
+            for (int b = 0; b < N_STATES; b++) {
+                uint32_t z = step_f[a][j][b];
+                cb[j][a][b] = undo_i[a][j + 1][z];
+                if (a) ct[j][a][b] = tabs[j + 1][z ^ OFFSETS[j]];
+                else if (j == 1) ct[j][a][b] = tabs[0][z];
+            }
+        }
+    }
+
+    // Execute 524,288 live AND_18 runs (262,144 active across all 64 x_lo + 262,144 inactive across all 4,095 x_hi!)
+    long long circ_execs = 0, circ_errs = 0, nk3_unrest = 0, nk2_circ_errs = 0;
+    uint32_t hi_active = 4095U << 6;
+    uint32_t full_x18 = (1U << 18) - 1U;
+    for (int o = 0; o < 2; o++) {
+        for (int r = 0; r < N_STATES; r += 4) {
+            uint32_t c_g0 = (uint32_t)r >> 6;
+            uint8_t o_g0 = (uint8_t)o ^ tabs[0][r];
+            // 4 active x + 4 inactive x per (o, r) -> 2 * 65536 * 8 = 1,048,576 live AND_18 executions!
+            for (int rep = 0; rep < 8; rep++) {
+                uint32_t x;
+                if (rep < 4) {
+                    x = hi_active | (uint32_t)(((r >> 2) * 4 + rep) & 63);
+                } else {
+                    uint32_t hi = (uint32_t)(((r * 4 + rep) % 4095) << 6);
+                    x = hi | (uint32_t)((r + rep) & 63);
+                }
+                circ_execs++;
+                uint8_t want = (x == full_x18) ? 1 : 0;
+                uint32_t b = (uint32_t)r ^ x;
+                uint32_t p = c_g0 ^ (b >> 6);
+                uint8_t tog = o_g0;
+                int a = (p == 4095U) ? 1 : 0;
+                for (int j = 0; j < 6; j++) {
+                    tog ^= ct[j][a][b];
+                    b = cb[j][a][b];
+                    if (j < 5) b ^= x;
+                    else p ^= (b >> 6);
+                }
+                uint32_t brk_b = step_f[0][6][b];
+                uint32_t brk_c = p ^ (b >> 6);
+                if (brk_b != (uint32_t)r || brk_c != 0) nk3_unrest++;
+                b ^= x;
+                uint32_t fin_c = p ^ (b >> 6);
+                uint32_t fin_b = step_f[0][6][b];
+                if (fin_b != (uint32_t)r || fin_c != 0 || tog != ((uint8_t)o ^ want)) circ_errs++;
+                if ((tog ^ tabs[0][r]) != ((uint8_t)o ^ want)) nk2_circ_errs++;
+            }
+        }
+    }
+    clock_gettime(CLOCK_MONOTONIC, &ts1);
+    double tot_s = (ts1.tv_sec - ts0.tv_sec) + 1e-9 * (ts1.tv_nsec - ts0.tv_nsec);
+    printf("META %d %d %d %.2f %.2f %.2f\n", n_vars, eqs, rank, total_piv_bytes / 1048576.0, elim_s, tot_s);
+    printf("TERMS %d %d %d %d %d %d %d\n",
+           term_cnts[0], term_cnts[1], term_cnts[2], term_cnts[3], term_cnts[4], term_cnts[5], term_cnts[6]);
+    printf("EXHAUSTIVE %lld %lld %lld\n", (long long)N_STATES * 64, errs, nk2_errs);
+    printf("CIRCUIT %lld %lld %lld %lld\n", circ_execs, circ_errs, nk2_circ_errs, nk3_unrest);
+    return (errs == 0 && circ_errs == 0) ? 0 : 3;
+}

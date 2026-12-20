@@ -1,0 +1,194 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+
+#define B 6
+#define NM 10
+#define NS 21
+#define T_SH 15
+#define ALL_X_SI 9
+#define NO_X_MASK 349301U
+
+static const uint16_t CMASK[T_SH][NS] = {
+    {1, 1, 2, 2, 4, 8, 16, 16, 16, 16, 32, 32, 64, 64, 128, 128, 256, 256, 512, 0, 0}, {1, 4, 2, 8, 4, 8, 16, 64, 128, 512, 32, 0, 64, 512, 128, 512, 256, 0, 512, 32, 256}, {1, 73, 2, 910, 4, 8, 16, 112, 272, 880, 32, 544, 64, 64, 128, 640, 256, 768, 512, 64, 384}, {1, 134, 2, 347, 4, 8, 16, 80, 128, 944, 32, 128, 64, 768, 128, 672, 256, 320, 512, 48, 272}, {1, 266, 2, 1023, 4, 8, 16, 112, 256, 720, 32, 640, 64, 256, 128, 672, 256, 832, 512, 80, 400}, {1, 8, 2, 524, 4, 8, 16, 96, 256, 512, 32, 512, 64, 0, 128, 512, 256, 512, 512, 64, 384}, {1, 524, 2, 4, 4, 8, 16, 32, 384, 512, 32, 512, 64, 512, 128, 0, 256, 512, 512, 96, 128}, {1, 37, 2, 266, 4, 8, 16, 80, 144, 720, 32, 32, 64, 576, 128, 640, 256, 256, 512, 32, 256}, {1, 621, 2, 134, 4, 8, 16, 48, 400, 944, 32, 544, 64, 576, 128, 128, 256, 768, 512, 96, 128}, {1, 2, 2, 19, 4, 8, 16, 16, 0, 16, 32, 128, 64, 256, 128, 160, 256, 320, 512, 16, 16}, {1, 910, 2, 183, 4, 8, 16, 48, 384, 880, 32, 640, 64, 768, 128, 160, 256, 832, 512, 112, 144}, {1, 19, 2, 1, 4, 8, 16, 0, 16, 16, 32, 160, 64, 320, 128, 32, 256, 64, 512, 16, 16}, {1, 183, 2, 73, 4, 8, 16, 64, 144, 880, 32, 160, 64, 832, 128, 544, 256, 64, 512, 48, 272}, {1, 347, 2, 621, 4, 8, 16, 96, 272, 944, 32, 672, 64, 320, 128, 544, 256, 576, 512, 80, 400}, {1, 1023, 2, 37, 4, 8, 16, 32, 400, 720, 32, 672, 64, 832, 128, 32, 256, 576, 512, 112, 144}
+};
+
+/* Map sorted 6-tuple of monomials (0..9) -> vpi in 0..5004 via combinatorial number system */
+static int comb_tbl[20][8];
+static int vp_index(const int m[6]) {
+    /* sorted m[0] <= m[1] <= ... <= m[5] -> strict u[k] = m[k] + k in 0..14 */
+    /* Lexicographic index among C(15, 6) = 5005 */
+    int idx = 0, prev = -1;
+    for (int k = 0; k < 6; k++) {
+        int u = m[k] + k;
+        for (int v = prev + 1; v < u; v++) {
+            idx += comb_tbl[14 - v][5 - k];
+        }
+        prev = u;
+    }
+    return idx;
+}
+
+/* Lucas multisets for multiplicity c (1..6) and 10-bit monomial mask g */
+typedef struct { int n; uint8_t arr[1024][6]; } LList;
+static LList lcache[T_SH][NS][7];
+static uint8_t ldone[T_SH][NS][7];
+
+static void get_lucas(int j, int si, int c, const LList **out) {
+    if (ldone[j][si][c]) { *out = &lcache[j][si][c]; return; }
+    ldone[j][si][c] = 1;
+    LList *L = &lcache[j][si][c];
+    L->n = 0;
+    uint16_t g = CMASK[j][si];
+    if (!g) { *out = L; return; }
+    int gms[10], ng = 0;
+    for (int mi = 0; mi < 10; mi++) if ((g >> mi) & 1) gms[ng++] = mi;
+    int sbits[4], nsbits = 0;
+    for (int b = 0; b < 4; b++) if ((c >> b) & 1) sbits[nsbits++] = 1 << b;
+    /* Enumerate product of gms^nsbits, sort tuple, XOR duplicates */
+    int tot = 1;
+    for (int i = 0; i < nsbits; i++) tot *= ng;
+    /* Encode each sorted c-tuple into a uint32 key (4 bits per entry) */
+    uint32_t keys[1024];
+    int nk = 0;
+    for (int idx = 0; idx < tot; idx++) {
+        int tmp = idx, pos = 0;
+        uint8_t tup[6];
+        for (int i = 0; i < nsbits; i++) {
+            int mi = gms[tmp % ng];
+            tmp /= ng;
+            for (int r = 0; r < sbits[i]; r++) tup[pos++] = (uint8_t)mi;
+        }
+        /* Insertion sort tup[0..c-1] */
+        for (int a = 1; a < c; a++) {
+            uint8_t v = tup[a]; int k = a - 1;
+            while (k >= 0 && tup[k] > v) { tup[k+1] = tup[k]; k--; }
+            tup[k+1] = v;
+        }
+        uint32_t key = 0;
+        for (int a = 0; a < c; a++) key |= ((uint32_t)tup[a] << (4 * a));
+        int found = -1;
+        for (int a = 0; a < nk; a++) if (keys[a] == key) { found = a; break; }
+        if (found >= 0) {
+            keys[found] = keys[--nk];
+        } else {
+            keys[nk++] = key;
+        }
+    }
+    L->n = nk;
+    for (int a = 0; a < nk; a++) {
+        uint32_t key = keys[a];
+        for (int k = 0; k < c; k++) L->arr[a][k] = (uint8_t)((key >> (4 * k)) & 15U);
+    }
+    *out = L;
+}
+
+static int n_vars = 5005 * T_SH;
+static int nw;
+static uint64_t **piv;
+static int *plo, *phi;
+static uint8_t *prhs;
+static uint64_t *row_buf;
+static int g_rank = 0, g_unsat = 0, g_eqs = 0;
+
+static void add_eq_and_reduce(int rhs) {
+    g_eqs++;
+    int w = nw - 1;
+    while (w >= 0 && row_buf[w] == 0) w--;
+    while (w >= 0) {
+        int bit = (w << 6) + (63 - __builtin_clzll(row_buf[w]));
+        if (piv[bit]) {
+            const uint64_t *pr = piv[bit];
+            int lo = plo[bit];
+            uint64_t *rp = row_buf + lo;
+            int len = w - lo + 1;
+            for (int k = 0; k < len; k++) rp[k] ^= pr[k];
+            rhs ^= prhs[bit];
+            while (w >= 0 && row_buf[w] == 0) w--;
+        } else {
+            int lo = 0;
+            while (lo <= w && row_buf[lo] == 0) lo++;
+            int len = w - lo + 1;
+            uint64_t *dst = (uint64_t *)malloc((size_t)len * sizeof(uint64_t));
+            memcpy(dst, row_buf + lo, (size_t)len * sizeof(uint64_t));
+            piv[bit] = dst; plo[bit] = lo; phi[bit] = w; prhs[bit] = (uint8_t)rhs;
+            g_rank++;
+            return;
+        }
+    }
+    if (rhs) g_unsat = 1;
+}
+
+static void dfs_combo(int r_idx, int n_runs, const LList *const parts[6], const int r_lens[6], int j, int cur[6], int pos) {
+    if (r_idx == n_runs) {
+        int s[6];
+        memcpy(s, cur, 6 * sizeof(int));
+        for (int a = 1; a < 6; a++) {
+            int v = s[a], k = a - 1;
+            while (k >= 0 && s[k] > v) { s[k+1] = s[k]; k--; }
+            s[k+1] = v;
+        }
+        int vpi = vp_index(s);
+        int col = vpi * T_SH + j;
+        row_buf[col >> 6] ^= (1ULL << (col & 63));
+        return;
+    }
+    const LList *L = parts[r_idx];
+    int c = r_lens[r_idx];
+    for (int i = 0; i < L->n; i++) {
+        for (int k = 0; k < c; k++) cur[pos + k] = L->arr[i][k];
+        dfs_combo(r_idx + 1, n_runs, parts, r_lens, j, cur, pos + c);
+    }
+}
+
+int main(void) {
+    for (int n = 0; n < 20; n++) {
+        comb_tbl[n][0] = 1;
+        for (int k = 1; k < 8 && k <= n; k++) comb_tbl[n][k] = comb_tbl[n-1][k-1] + comb_tbl[n-1][k];
+    }
+    nw = (n_vars + 63) / 64;
+    piv = (uint64_t **)calloc((size_t)n_vars, sizeof(uint64_t *));
+    plo = (int *)calloc((size_t)n_vars, sizeof(int));
+    phi = (int *)calloc((size_t)n_vars, sizeof(int));
+    prhs = (uint8_t *)calloc((size_t)n_vars, 1);
+    row_buf = (uint64_t *)calloc((size_t)nw, sizeof(uint64_t));
+
+    /* Enumerate all sorted 6-tuples E[0..5] in 0..NS-1 */
+    int E[6];
+    for (E[0]=0; E[0]<NS && !g_unsat; E[0]++)
+    for (E[1]=E[0]; E[1]<NS && !g_unsat; E[1]++)
+    for (E[2]=E[1]; E[2]<NS && !g_unsat; E[2]++)
+    for (E[3]=E[2]; E[3]<NS && !g_unsat; E[3]++)
+    for (E[4]=E[3]; E[4]<NS && !g_unsat; E[4]++)
+    for (E[5]=E[4]; E[5]<NS && !g_unsat; E[5]++) {
+        int all_no_x = 1, all_x = 1;
+        for (int k = 0; k < 6; k++) {
+            if (!((NO_X_MASK >> E[k]) & 1U)) all_no_x = 0;
+            if (E[k] != ALL_X_SI) all_x = 0;
+        }
+        if (all_no_x) continue;
+        int runs_si[6], runs_c[6], nr = 0;
+        for (int i = 0; i < 6; ) {
+            int j_e = i + 1;
+            while (j_e < 6 && E[j_e] == E[i]) j_e++;
+            runs_si[nr] = E[i]; runs_c[nr] = j_e - i; nr++;
+            i = j_e;
+        }
+        memset(row_buf, 0, (size_t)nw * sizeof(uint64_t));
+        for (int j = 0; j < T_SH; j++) {
+            const LList *parts[6];
+            int ok = 1;
+            for (int r = 0; r < nr; r++) {
+                get_lucas(j, runs_si[r], runs_c[r], &parts[r]);
+                if (parts[r]->n == 0) { ok = 0; break; }
+            }
+            if (!ok) continue;
+            int cur[6];
+            dfs_combo(0, nr, parts, runs_c, j, cur, 0);
+        }
+        add_eq_and_reduce(all_x ? 1 : 0);
+    }
+    printf("m=12 s=24 t=%d vars=%d eqs=%d rank=%d SAT=%s\n", T_SH+1, n_vars, g_eqs, g_rank, g_unsat ? "False" : "True");
+    return 0;
+}
