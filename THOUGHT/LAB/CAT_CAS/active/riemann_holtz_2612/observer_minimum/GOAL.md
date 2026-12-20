@@ -77,3 +77,10 @@ against direct sufficient statistics and fresh cases before measurement.
   state count and measured canonicalization against three direct controls.
   Four of nine regimes cleared the threshold. Five failed, so this trial
   is closed. Density alone cannot justify retuning it.
+
+## Reopened by Raúl · read-only source
+
+[Registered successor](READONLY_PLAN.md). Keep the original data available,
+restore only borrowed bits, and compare computation, reads and clean state
+against direct QEMU algorithms. The earlier reconstruction lower bound is
+conditional on removal of the source and a requirement to recover it.

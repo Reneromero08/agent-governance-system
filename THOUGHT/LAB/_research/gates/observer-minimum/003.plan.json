@@ -1,0 +1,42 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/002",
+  "change": "Exact count trajectories with read-only input and on-demand reconstruction of evicted answers",
+  "objective": "Reduce total QEMU time for read-only online phase counts and expose the reread versus clean storage frontier",
+  "metric": "guest ticks per full stream relative to best same-input direct aggregate",
+  "direction": "min",
+  "mechanism": "bounded moving interval of answers with read-only refill from source",
+  "baseline": "fastest of direct scan, rolling, full and half tables, input-specific control and diagnostic eight-slot cache",
+  "baseline_reason": "includes list conversion where needed and two-bin rolling on indexed inputs plus prepared lookups",
+  "prediction": "reused interval counts save five percent after accounting for all misses, setup and control",
+  "falsifier": "a sustained sweep or any other stratum fails the margin",
+  "intervention": "incorrect counts after omitting all miss corrections",
+  "negative_control": "incorrect counts with complemented guard",
+  "uncertainty_method": "maximum absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "readonly_bytes": 61568
+  },
+  "trial_limit": 2,
+  "holdouts": [
+    "hist-32-16-random",
+    "list-32-16-random",
+    "hist-32-16-sweep",
+    "list-32-16-sweep",
+    "hist-32-512-random",
+    "list-32-512-random",
+    "hist-32-512-sweep",
+    "list-32-512-sweep",
+    "hist-512-256-random",
+    "list-512-256-random",
+    "hist-512-256-sweep",
+    "list-512-256-sweep",
+    "hist-512-8192-random",
+    "list-512-8192-random",
+    "hist-512-8192-sweep",
+    "list-512-8192-sweep"
+  ]
+}
