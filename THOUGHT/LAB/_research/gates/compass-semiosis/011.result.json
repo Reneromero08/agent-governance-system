@@ -1,0 +1,6 @@
+{
+ "evidence":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/pairs88.json",
+ "sha256":"2d21fc6b78446150d4c339c9c58462dbe4006597a7c1c869f65114f7fc8d506f",
+ "replay":"python3 -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/run88.py check && python3 -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/audit88.py",
+ "limits":"Complete restart coverage and deterministic lamps. Mixed missed the registered 103-repair margin."
+}

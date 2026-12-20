@@ -1,0 +1,52 @@
+{
+  "plan_sha256": "5bbf33277ed7f9ab73e3ff5523205ced3a82fef0d1913846a4f4aea61aa8ecb9",
+  "trials": [
+    "recursive-split88"
+  ],
+  "rows": {
+    "ring88": {
+      "candidate": {
+        "value": 2048,
+        "costs": {
+          "reset readings per machine": 700,
+          "switches per machine": 6120,
+          "terminal switches per task": 15
+        }
+      },
+      "baseline": {
+        "value": 1657,
+        "costs": {
+          "reset readings per machine": 660,
+          "switches per machine": 5440,
+          "terminal switches per task": 15
+        }
+      },
+      "signal": 1071,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    },
+    "mixed88": {
+      "candidate": {
+        "value": 2048,
+        "costs": {
+          "reset readings per machine": 580,
+          "switches per machine": 2000,
+          "terminal switches per task": 4
+        }
+      },
+      "baseline": {
+        "value": 1990,
+        "costs": {
+          "reset readings per machine": 820,
+          "switches per machine": 2960,
+          "terminal switches per task": 4
+        }
+      },
+      "signal": 981,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    }
+  }
+}
