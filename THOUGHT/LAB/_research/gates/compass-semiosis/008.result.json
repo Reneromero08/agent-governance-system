@@ -1,0 +1,6 @@
+{
+ "evidence":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/pairs85.json",
+ "sha256":"78d7e80f69a214984af3518dabe7cbe5cf7aa540cbbc75eea715d2a04a3bdb41",
+ "replay":"python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/source85.py check && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/run85.py check && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/audit85.py && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/certify85.py",
+ "limits":"Two synthetic panels with independent sparse rules, hidden relabeling and role bias. Neither cleared the strongest fixed-code margin."
+}
