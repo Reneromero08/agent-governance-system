@@ -34,6 +34,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [When a capability changes a prediction](revision.md) tests whether a failed repair can trigger revision while preserving the old rule for later reuse.
 
+[Which successful beliefs deserve a challenge?](challenge.md) derives the minimum audit and identifies when a precise alarm is impossible.
+
 ## Which experiment would change the answer?
 
 The previous account brought together three failures that call for different repairs.

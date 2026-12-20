@@ -1,0 +1,80 @@
+{
+  "census": {
+    "collateral profiles": 81,
+    "essential deletions including relabel": 3548,
+    "no check necessary": 180,
+    "original bound misses": 5,
+    "precise impossible": 44,
+    "precise premium": 0,
+    "profiles": 1155,
+    "worlds including relabel": 1234626
+  },
+  "plans": {
+    "3": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "5": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        6
+      ]
+    ]
+  },
+  "replay": {
+    "anchor alarms": 591360,
+    "anchor first alarm": 430080,
+    "anchor replies": 1128960,
+    "anchor symbols": 119387520,
+    "cases": 645120,
+    "demonstrations": 53760,
+    "five alarms": 591360,
+    "five first alarm": 430080,
+    "five replies": 860160,
+    "five symbols": 90961920,
+    "repeat alarms": 0,
+    "repeat replies": 1290240,
+    "repeat symbols": 136442880,
+    "setup commands verified": 4480,
+    "setup symbols": 473760,
+    "systems": 160,
+    "three alarms": 537600,
+    "three first alarm": 430080,
+    "three replies": 860160,
+    "three symbols": 90961920,
+    "wrong five": 591360,
+    "wrong three": 537600
+  },
+  "scale": [
+    [
+      1,
+      4096,
+      2730
+    ],
+    [
+      2048,
+      4096,
+      1024
+    ],
+    [
+      2,
+      3500,
+      2166
+    ],
+    [
+      1,
+      1,
+      2
+    ]
+  ]
+}
