@@ -1,0 +1,6 @@
+{
+ "evidence":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/pairs79.json",
+ "sha256":"5e76e65ec8e80a6f71cc2c05b34e15e9b3030bd9bc5cc138fabc0ce01dcb3c23",
+ "replay":"python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/run79.py check",
+ "limits":"Finite frozen synthetic banks. The interaction bank missed the required margin. Dense stress separately disclosed."
+}
