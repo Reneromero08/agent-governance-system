@@ -1,0 +1,390 @@
+[
+  {
+    "lengths": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "representation": {
+      "heights": 1,
+      "radii": 256,
+      "any_radius": 2
+    },
+    "sign_classes": 1,
+    "costs_error_grid_detection_identity": [
+      [
+        "0",
+        4,
+        4,
+        4
+      ],
+      [
+        "0",
+        8,
+        4,
+        4
+      ],
+      [
+        "0",
+        16,
+        4,
+        4
+      ],
+      [
+        "1/4",
+        4,
+        4,
+        8
+      ],
+      [
+        "1/4",
+        8,
+        4,
+        6
+      ],
+      [
+        "1/4",
+        16,
+        4,
+        4
+      ],
+      [
+        "3/4",
+        4,
+        8,
+        8
+      ],
+      [
+        "3/4",
+        8,
+        8,
+        8
+      ],
+      [
+        "3/4",
+        16,
+        8,
+        8
+      ]
+    ],
+    "instrument": {
+      "states_without_guarantee": {
+        "0": 0,
+        "-1/64": 202,
+        "1/64": 202
+      },
+      "direct_without_guarantee": {
+        "0": 0,
+        "-1/64": 0,
+        "1/64": 0
+      },
+      "uniform_bits_per_sample": {
+        "direct": 1,
+        "fine": 7
+      }
+    },
+    "zero_terms_per_factor": 16386,
+    "zero_check_tolerance": "1e-6",
+    "probes": {
+      "miss": {
+        "0": {
+          "exact_transcripts": 1,
+          "ambiguous_pairs": 32640,
+          "ambiguous_with_null": 255,
+          "min_local_gap": "0"
+        },
+        "1/4": {
+          "exact_transcripts": 1,
+          "ambiguous_pairs": 32640,
+          "ambiguous_with_null": 255,
+          "min_local_gap": "0"
+        },
+        "3/4": {
+          "exact_transcripts": 1,
+          "ambiguous_pairs": 32640,
+          "ambiguous_with_null": 255,
+          "min_local_gap": "0"
+        }
+      },
+      "direct": {
+        "0": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 0,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "10/3"
+        },
+        "1/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 0,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "10/3"
+        },
+        "3/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 0,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "10/3"
+        }
+      },
+      "quarter": {
+        "0": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 0,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "11/96"
+        },
+        "1/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 1920,
+          "ambiguous_with_null": 15,
+          "min_local_gap": "11/96"
+        },
+        "3/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 1920,
+          "ambiguous_with_null": 15,
+          "min_local_gap": "11/96"
+        }
+      },
+      "midpoint": {
+        "0": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 0,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "1/12"
+        },
+        "1/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 520,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "1/12"
+        },
+        "3/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 19080,
+          "ambiguous_with_null": 80,
+          "min_local_gap": "1/12"
+        }
+      },
+      "fine": {
+        "0": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 0,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "1159/2048"
+        },
+        "1/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 0,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "1159/2048"
+        },
+        "3/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 9672,
+          "ambiguous_with_null": 35,
+          "min_local_gap": "1159/2048"
+        }
+      }
+    }
+  },
+  {
+    "lengths": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "representation": {
+      "heights": 1,
+      "radii": 256,
+      "any_radius": 2
+    },
+    "sign_classes": 1,
+    "costs_error_grid_detection_identity": [
+      [
+        "0",
+        4,
+        4,
+        4
+      ],
+      [
+        "0",
+        8,
+        4,
+        4
+      ],
+      [
+        "0",
+        16,
+        4,
+        4
+      ],
+      [
+        "1/4",
+        4,
+        4,
+        8
+      ],
+      [
+        "1/4",
+        8,
+        4,
+        6
+      ],
+      [
+        "1/4",
+        16,
+        4,
+        4
+      ],
+      [
+        "3/4",
+        4,
+        8,
+        8
+      ],
+      [
+        "3/4",
+        8,
+        8,
+        8
+      ],
+      [
+        "3/4",
+        16,
+        8,
+        8
+      ]
+    ],
+    "instrument": {
+      "states_without_guarantee": {
+        "0": 0,
+        "-1/64": 175,
+        "1/64": 148
+      },
+      "direct_without_guarantee": {
+        "0": 0,
+        "-1/64": 0,
+        "1/64": 0
+      },
+      "uniform_bits_per_sample": {
+        "direct": 1,
+        "fine": 6
+      }
+    },
+    "zero_terms_per_factor": 16386,
+    "zero_check_tolerance": "1e-6",
+    "probes": {
+      "miss": {
+        "0": {
+          "exact_transcripts": 1,
+          "ambiguous_pairs": 32640,
+          "ambiguous_with_null": 255,
+          "min_local_gap": "0"
+        },
+        "1/4": {
+          "exact_transcripts": 1,
+          "ambiguous_pairs": 32640,
+          "ambiguous_with_null": 255,
+          "min_local_gap": "0"
+        },
+        "3/4": {
+          "exact_transcripts": 1,
+          "ambiguous_pairs": 32640,
+          "ambiguous_with_null": 255,
+          "min_local_gap": "0"
+        }
+      },
+      "direct": {
+        "0": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 0,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "11/3"
+        },
+        "1/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 0,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "11/3"
+        },
+        "3/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 0,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "11/3"
+        }
+      },
+      "quarter": {
+        "0": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 0,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "1/8"
+        },
+        "1/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 1920,
+          "ambiguous_with_null": 15,
+          "min_local_gap": "1/8"
+        },
+        "3/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 1920,
+          "ambiguous_with_null": 15,
+          "min_local_gap": "1/8"
+        }
+      },
+      "midpoint": {
+        "0": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 0,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "1/12"
+        },
+        "1/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 520,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "1/12"
+        },
+        "3/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 19080,
+          "ambiguous_with_null": 80,
+          "min_local_gap": "1/12"
+        }
+      },
+      "fine": {
+        "0": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 0,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "3859/6144"
+        },
+        "1/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 0,
+          "ambiguous_with_null": 0,
+          "min_local_gap": "3859/6144"
+        },
+        "3/4": {
+          "exact_transcripts": 256,
+          "ambiguous_pairs": 6872,
+          "ambiguous_with_null": 23,
+          "min_local_gap": "3859/6144"
+        }
+      }
+    }
+  }
+]

@@ -114,6 +114,8 @@ The [receipt](phase_replay.json) records source hashes, one-based prompt and res
 
 No private transcript, active widget or unreviewed executable bundle is required to run these checks. The original export remains with its owner.
 
+[The eight-mode continuation](OBSERVER_GEOMETRY.md) measures how many readings are necessary and what happens when the sensor drifts.
+
 ## How close does the observation have to get?
 
 [Source decisions and full recovery](PHASE_HISTORY.md) · [experiment](phase_visibility.py)

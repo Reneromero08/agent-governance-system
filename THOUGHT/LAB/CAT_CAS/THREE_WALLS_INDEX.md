@@ -21,6 +21,8 @@ Both are representation tests. The complexity questions below remain open.
 
 [Phase experiment history](active/riemann_holtz_2612/PHASE_HISTORY.md) records which claims survived, why others were set aside and how to recover the conversation.
 
+[Observer geometry](active/riemann_holtz_2612/OBSERVER_GEOMETRY.md) separates representation, measurement and decision losses. [Move the probe](active/riemann_holtz_2612/observer.html) to see when four readings replace eight and what calibration costs.
+
 ## 2. The 5 Active Open Complexity Walls (`C-Wall 0..4`)
 
 | ID | Open Wall | Exact Barrier to Break | Structural Role |
