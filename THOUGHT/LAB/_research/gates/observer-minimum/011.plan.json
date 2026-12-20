@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/010",
+  "change": "Reverse delta playback. Recover a sequence of old samples while undoing a cumulative sum instead of evaluating local ANDs.",
+  "objective": "Reduce total time for reverse decoding and causal smoothing under identical clean space",
+  "metric": "best shared arm time divided by fastest direct aggregate within each QEMU boot",
+  "direction": "min",
+  "mechanism": "Every inverse update of a displaced endpoint recovers an earlier sample while returning borrowed storage",
+  "baseline": "Fastest scalar, unrolled, packed-word direct inverse or 64-byte block checkpoint decoder",
+  "baseline_reason": "A direct register can reverse without replay, displacement decoding or tape writeback. Also allow a checkpointed forward-only alternative.",
+  "prediction": "Undo avoids rebuilding long prefixes. Test whether this also saves at least five percent over register reversal.",
+  "falsifier": "A skipped nonzero interior step preserves the next sample, invalid guard or output, or any timing margin below five percent",
+  "intervention": "Fraction of jobs where skipping a nonzero interior undo damages both the next sample and the returned tape",
+  "negative_control": "Output errors on matched complemented tape runs or after omitting only the final return",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 8,
+    "readonly_bytes": 61568,
+    "clean_bytes": 256
+  },
+  "trial_limit": 2,
+  "holdouts": [
+    "11231-11236-1024-uniform",
+    "11231-11236-1024-local",
+    "11231-11236-4096-uniform",
+    "11231-11236-4096-local"
+  ]
+}
