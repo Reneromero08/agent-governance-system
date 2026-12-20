@@ -257,3 +257,15 @@ and cleared the spread rule from 28 through 64. The earlier packed
 field briefly led at three questions and had no lasting break-even
 against the strongest direct alternative. Stop local tuning. Retaining
 information and choosing how the observer accesses it are distinct costs.
+
+## Trial 019 · motion between questions
+
+[Live updates](EVOLVE.md) · [Full costs](EVOLVE_TABLES.md)
+
+The field continued from stage two through nine. The strongest direct
+method carried state forward without replaying the input. With layer
+queries it kept a minimum and a ternary preference per frequency.
+With whole-stage queries it carried phase planes and a shared sum.
+The updated signed-byte cache lost all 48 comparisons. Stop local
+tuning. Which distinctions must remain addressable depends on when
+the observer can ask.

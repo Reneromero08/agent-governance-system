@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/evolve_pairs.json",
+  "sha256": "7dcef85c8a2ad428d837948edd29dc2b802eac38123d7edaff5f142e17d11d4f",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/evolve.py --verify",
+  "limits": "Same evolving input at two fixed observation schedules, stages 2 through 9. Raw SHA256 018c8c738ef41a2369a67020772c7222da832fdb0c761e990dc3233d0af33dc3"
+}
