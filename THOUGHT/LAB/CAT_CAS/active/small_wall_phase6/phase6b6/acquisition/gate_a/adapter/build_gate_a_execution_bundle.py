@@ -87,7 +87,7 @@ def require(value: bool, message: str) -> None:
 
 def repo_root() -> Path:
     for parent in (HERE, *HERE.parents):
-        if (parent / ".git").exists():
+        if (parent / ".git").is_file() or (parent / ".git" / "HEAD").is_file():
             return parent
     raise BundleError("repository root not found")
 

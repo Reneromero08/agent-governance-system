@@ -268,3 +268,16 @@ For new code, use `_lib.env_paths.lab_root()` for Lab paths and
 `local_paths.local_path(root, relative)` with an absolute, resolved root.
 Use `require_file=False` only to describe a path that may be absent.
 Keep pinned sources intact and put compatibility handling in the reader.
+
+### Phase 6 Gate A source custody
+
+Run `python -B -m _refactor.phase6_paths` from the Lab. It resolves both
+original bundle manifests through the CAT_CAS directory aliases, reads each
+recorded Git blob and checks length and SHA-256 before comparing local bytes.
+`historical-only` means the recorded bytes survive in Git and differ from the
+current source. Use this route for the pinned hardware adapter. Its historical
+root lookup can stop at the Lab's empty Git mount.
+
+This check cannot establish historical ancestry, reproduce a deployment,
+or grant authority. The original commit IDs and source paths remain in the
+receipts. Keep execution checks separate and fail closed on unavailable history.

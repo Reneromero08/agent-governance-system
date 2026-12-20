@@ -30,7 +30,7 @@ PHASE6B6 = HERE.parent
 FIXED_POINT_ROOT = PHASE6B6.parents[1]
 REPO_ROOT = Path(__file__).resolve()
 for parent in REPO_ROOT.parents:
-    if (parent / ".git").exists():
+    if (parent / ".git").is_file() or (parent / ".git" / "HEAD").is_file():
         REPO_ROOT = parent
         break
 else:

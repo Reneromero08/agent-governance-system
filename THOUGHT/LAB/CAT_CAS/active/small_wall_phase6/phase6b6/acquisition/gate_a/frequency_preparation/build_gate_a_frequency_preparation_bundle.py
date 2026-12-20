@@ -37,7 +37,7 @@ def require(value: bool, message: str) -> None:
 
 def repo_root() -> Path:
     for candidate in (HERE, *HERE.parents):
-        if (candidate / ".git").exists():
+        if (candidate / ".git").is_file() or (candidate / ".git" / "HEAD").is_file():
             return candidate
     raise BuildError("repository root not found")
 

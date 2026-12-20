@@ -17,7 +17,8 @@ SCHEDULE_SHA = "418ff6e9801ba5def3f17fb25c7d56f044599e6e5bc8cc3260e0368d4877d116
 TARGET_IDENTITY_SHA = "10618a70ceb3413d7507c22254d595d63632bb7ad9243dbe3dc6ebbaf13e19a4"
 HERE = Path(__file__).resolve().parent
 PHASE6B6 = HERE.parents[1]
-REPO = next((p for p in Path(__file__).resolve().parents if (p / ".git").exists()), None)
+REPO = next((p for p in Path(__file__).resolve().parents
+             if (p / ".git").is_file() or (p / ".git" / "HEAD").is_file()), None)
 if REPO is None:
     raise SystemExit("repository root not found")
 

@@ -12,7 +12,8 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-REPO = next((p for p in Path(__file__).resolve().parents if (p / ".git").exists()), None)
+REPO = next((p for p in Path(__file__).resolve().parents
+             if (p / ".git").is_file() or (p / ".git" / "HEAD").is_file()), None)
 if REPO is None:
     raise SystemExit("repository root not found")
 
