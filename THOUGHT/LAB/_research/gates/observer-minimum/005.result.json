@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/bandwidth_pairs.json",
+  "sha256": "b920444052ea8c3bbdf088beb02f7956e3ec54191fe0bb6b89f926664c51e62b",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/bandwidth.py --verify",
+  "limits": "Six QEMU boots, pooled and aligned bandwidth grants. Raw SHA256 5ac08211a1cd006a398a84ea047e9944941ce002535d75d56d69f959bea1dc22"
+}

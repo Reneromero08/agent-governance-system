@@ -17,11 +17,11 @@ HERE = Path(__file__).resolve().parent
 LAB = HERE.parents[3]
 GATE = LAB / "_research/gates/observer-minimum"
 LAUNCH = HERE.parents[1] / "c_wall_2_multitape/catalytic_2026/geometry_causal/run.py"
-PLAN = GATE / "004.plan.json"
-RAW = HERE / "bandwidth_boots.json"
+PLAN = GATE / "005.plan.json"
+RAW = HERE / "burst_boots.json"
 PAIRS = HERE / "bandwidth_pairs.json"
-RESULT = GATE / "004.result.json"
-SEEDS = range(6721,6727)
+RESULT = GATE / "005.result.json"
+SEEDS = range(7811,7817)
 FLAGS = ["gcc","-m32","-O3","-ffreestanding","-fno-stack-protector","-fno-pic",
          "-fno-pie","-fno-asynchronous-unwind-tables","-Wall","-Wextra","-Werror"]
 
@@ -49,6 +49,7 @@ def oracle(seed):
             sig=2166136261
             reads=[0]*6
             grants=[0]*6
+            fills=[0]*6
             for b in range(8):
                 bins=[draw()%(2*m) for _ in range(4*m)]
                 if b%2:
@@ -56,10 +57,16 @@ def oracle(seed):
                 h=[0]*(2*m)
                 for v in bins:
                     h[v]+=1
+                addresses=[list(range(m)) for _ in NAMES]
+                for j in range(m-1):
+                    addresses[1].extend((j,m+j))
+                    addresses[2].append(m+j)
                 p=0
                 value=sum(h[:m])
                 sig=((sig^value)*16777619)%(2**32)
                 k=m//2
+                addresses[3].extend(range(m,m+k//2-1))
+                addresses[3].extend(range(2*m-1,2*m-k//2-1,-1))
                 cache=OrderedDict.fromkeys([0])
                 visited={0}
                 misses=outside=0
@@ -69,21 +76,40 @@ def oracle(seed):
                     value+=h[(edge+m)%(2*m)]*d-h[edge]*d
                     p+=d
                     sig=((sig^value)*16777619)%(2**32)
+                    pair=(edge,(edge+m)%(2*m))
+                    addresses[0].extend(pair)
+                    if p%m not in visited:
+                        addresses[4].append(m+edge%m)
                     visited.add(p%m)
                     if p not in cache:
+                        addresses[5].extend(pair)
                         misses+=1
                         if len(cache)==k:
                             cache.popitem(last=False)
                         cache[p]=None
                     else:
                         cache.move_to_end(p)
-                    outside+=not (-k//2 <= (p+m)%(2*m)-m < k//2)
+                    if not (-k//2 <= (p+m)%(2*m)-m < k//2):
+                        addresses[3].extend(pair)
+                        outside+=1
                 panel=[33*m,3*m-2,2*m-1,m+k-1+2*outside,m+len(visited)-1,m+2*misses]
                 for i,n in enumerate(panel):
+                    assert len(addresses[i])==n
+                    lru=OrderedDict()
+                    for address in addresses[i]:
+                        tag=address//16
+                        if tag in lru:
+                            lru.move_to_end(tag)
+                        else:
+                            fills[i]+=1
+                            lru[tag]=None
+                            if len(lru)>2:
+                                lru.popitem(last=False)
                     reads[i]+=n
                     grants[i]+=(n+15)//16
-            for rate in RATES:
-                yield m,sweep,rate,sig,reads,grants
+            for line in (0,1):
+                for rate in RATES:
+                    yield m,sweep,line,rate,sig,reads,fills if line else grants
 
 
 def command(*args):
@@ -134,22 +160,22 @@ def score():
     samples={key:{rate:[] for rate in RATES} for key in keys}
     for boot in data["boots"]:
         lines=boot["serial"].splitlines()
-        assert lines.pop()=="PASS" and len(lines)==16
+        assert lines.pop()=="PASS" and lines.pop(0)=="OK" and len(lines)==32
         assert boot["ro"]<=61568 and sum(boot["stack"].values())<16384
-        for line,(m,w,rate,sig,reads,grants) in zip(lines,oracle(boot["seed"]),strict=True):
+        for line,(m,w,transport,rate,sig,reads,grants) in zip(lines,oracle(boot["seed"]),strict=True):
             fields=list(map(int,line.split()))
-            assert len(fields)==44 and fields[:3]==[m,w,rate]
+            assert len(fields)==45 and fields[:4]==[m,w,transport,rate]
             assert fields[-5:]==[sig,0,0,0,0]
             block=[]
             for i,name in enumerate(NAMES):
-                high,low,wh,wl,n,g=fields[3+6*i:9+6*i]
+                high,low,wh,wl,n,g=fields[4+6*i:10+6*i]
                 elapsed=(high<<32)+low
                 wait=(wh<<32)+wl
                 assert (n,g)==(reads[i],grants[i])
                 assert elapsed>0 and elapsed>=g*16*rate and 0<=wait<=elapsed
                 assert rate or not wait
                 block.append((elapsed,wait,n,g))
-            samples[f"paced-{m}-{('random','sweep')[w]}"][rate].append(block)
+            samples[f"{('pool','line')[transport]}-{m}-{('random','sweep')[w]}"][rate].append(block)
     rows,metrics={},{}
     costs=dict(dirty_bits=0,readonly_bytes=max(b["ro"] for b in data["boots"]))
     for key,cases in samples.items():
@@ -176,7 +202,7 @@ def score():
             if rate==4096:
                 rows[key]=dict(baseline=dict(value=1,costs=costs),candidate=dict(value=med,costs=costs),
                                uncertainty=margin,valid=True,signal=signal,noise=0)
-    return dict(plan_sha256=sha(PLAN),trials=["paced-interval"],rows=rows),metrics
+    return dict(plan_sha256=sha(PLAN),trials=["two-transport-interval"],rows=rows),metrics
 
 
 if __name__=="__main__":
@@ -196,4 +222,4 @@ if __name__=="__main__":
     record(SUMMARY,summary)
     record(RESULT,dict(evidence=str(PAIRS.relative_to(LAB)),sha256=sha(PAIRS),
                        replay="python3 -B "+str((HERE/"bandwidth.py").relative_to(LAB))+" --verify",
-                       limits="Six QEMU boots, guest-side histogram bandwidth grants. Raw SHA256 "+sha(RAW)))
+                       limits="Six QEMU boots, pooled and aligned bandwidth grants. Raw SHA256 "+sha(RAW)))

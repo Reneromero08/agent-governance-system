@@ -1,0 +1,2130 @@
+{
+  "pool-128-random": {
+    "0": {
+      "arms": {
+        "rolling": {
+          "ticks": 433182.12,
+          "wait_pct": 0.0,
+          "reads": 4224.0,
+          "granted_words": 4224.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.2301
+        },
+        "prepared": {
+          "ticks": 61690.56,
+          "wait_pct": 0.0,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 1.6167
+        },
+        "stream": {
+          "ticks": 48960.25,
+          "wait_pct": 0.0,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 2.0441
+        },
+        "central": {
+          "ticks": 201599.12,
+          "wait_pct": 0.0,
+          "reads": 1406.0,
+          "granted_words": 1413.667,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.5081
+        },
+        "lazy": {
+          "ticks": 69085.94,
+          "wait_pct": 0.0,
+          "reads": 200.146,
+          "granted_words": 206.667,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.4153
+        },
+        "interval": {
+          "ticks": 98716.0,
+          "wait_pct": 0.0,
+          "reads": 273.833,
+          "granted_words": 280.333,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 2.0440951094607627,
+      "margin": 0.35039999040372605
+    },
+    "256": {
+      "arms": {
+        "rolling": {
+          "ticks": 1093356.94,
+          "wait_pct": 54.45,
+          "reads": 4224.0,
+          "granted_words": 4224.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.1249
+        },
+        "prepared": {
+          "ticks": 125578.0,
+          "wait_pct": 46.82,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 1.0411
+        },
+        "stream": {
+          "ticks": 91743.81,
+          "wait_pct": 41.93,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 1.4898
+        },
+        "central": {
+          "ticks": 422107.56,
+          "wait_pct": 44.25,
+          "reads": 1406.0,
+          "granted_words": 1413.667,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.3087
+        },
+        "lazy": {
+          "ticks": 97973.69,
+          "wait_pct": 22.46,
+          "reads": 200.146,
+          "granted_words": 206.667,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.375
+        },
+        "interval": {
+          "ticks": 136749.69,
+          "wait_pct": 19.96,
+          "reads": 273.833,
+          "granted_words": 280.333,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.4898019901619612,
+      "margin": 0.20382581930612909
+    },
+    "1024": {
+      "arms": {
+        "rolling": {
+          "ticks": 4342595.19,
+          "wait_pct": 88.58,
+          "reads": 4224.0,
+          "granted_words": 4224.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.0731
+        },
+        "prepared": {
+          "ticks": 420259.88,
+          "wait_pct": 83.9,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 0.7561
+        },
+        "stream": {
+          "ticks": 290493.94,
+          "wait_pct": 80.23,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.08
+        },
+        "central": {
+          "ticks": 1539674.06,
+          "wait_pct": 85.0,
+          "reads": 1406.0,
+          "granted_words": 1413.667,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.2088
+        },
+        "lazy": {
+          "ticks": 233532.44,
+          "wait_pct": 68.91,
+          "reads": 200.146,
+          "granted_words": 206.667,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 6,
+          "interval_ratio": 1.355
+        },
+        "interval": {
+          "ticks": 316930.44,
+          "wait_pct": 68.2,
+          "reads": 273.833,
+          "granted_words": 280.333,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.354959497538803,
+      "margin": 0.028944501925817434
+    },
+    "4096": {
+      "arms": {
+        "rolling": {
+          "ticks": 17329814.88,
+          "wait_pct": 97.06,
+          "reads": 4224.0,
+          "granted_words": 4224.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.0676
+        },
+        "prepared": {
+          "ticks": 1601232.81,
+          "wait_pct": 95.68,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 0.7306
+        },
+        "stream": {
+          "ticks": 1076339.25,
+          "wait_pct": 95.0,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.088
+        },
+        "central": {
+          "ticks": 6044262.19,
+          "wait_pct": 96.18,
+          "reads": 1406.0,
+          "granted_words": 1413.667,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.196
+        },
+        "lazy": {
+          "ticks": 861591.25,
+          "wait_pct": 91.72,
+          "reads": 200.146,
+          "granted_words": 206.667,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 6,
+          "interval_ratio": 1.3572
+        },
+        "interval": {
+          "ticks": 1170915.88,
+          "wait_pct": 91.27,
+          "reads": 273.833,
+          "granted_words": 280.333,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.3571934473070328,
+      "margin": 0.044581386501865605
+    }
+  },
+  "line-128-random": {
+    "0": {
+      "arms": {
+        "rolling": {
+          "ticks": 541844.19,
+          "wait_pct": 0.0,
+          "reads": 4224.0,
+          "granted_words": 2105.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.1951
+        },
+        "prepared": {
+          "ticks": 74659.06,
+          "wait_pct": 0.0,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 1.4374
+        },
+        "stream": {
+          "ticks": 54521.81,
+          "wait_pct": 0.0,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 1.943
+        },
+        "central": {
+          "ticks": 245381.69,
+          "wait_pct": 0.0,
+          "reads": 1406.0,
+          "granted_words": 866.667,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.4243
+        },
+        "lazy": {
+          "ticks": 75954.06,
+          "wait_pct": 0.0,
+          "reads": 200.146,
+          "granted_words": 222.667,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.4132
+        },
+        "interval": {
+          "ticks": 106324.12,
+          "wait_pct": 0.0,
+          "reads": 273.833,
+          "granted_words": 367.667,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.9429979700737823,
+      "margin": 0.11082765270201822
+    },
+    "256": {
+      "arms": {
+        "rolling": {
+          "ticks": 919850.06,
+          "wait_pct": 36.85,
+          "reads": 4224.0,
+          "granted_words": 2105.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.1788
+        },
+        "prepared": {
+          "ticks": 131350.0,
+          "wait_pct": 36.84,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 1.2502
+        },
+        "stream": {
+          "ticks": 93061.94,
+          "wait_pct": 36.35,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 1.7991
+        },
+        "central": {
+          "ticks": 408921.69,
+          "wait_pct": 32.42,
+          "reads": 1406.0,
+          "granted_words": 866.667,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.4053
+        },
+        "lazy": {
+          "ticks": 102527.0,
+          "wait_pct": 22.13,
+          "reads": 200.146,
+          "granted_words": 222.667,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.6401
+        },
+        "interval": {
+          "ticks": 167943.0,
+          "wait_pct": 31.59,
+          "reads": 273.833,
+          "granted_words": 367.667,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.7991339664341832,
+      "margin": 0.13135129703708803
+    },
+    "1024": {
+      "arms": {
+        "rolling": {
+          "ticks": 2328708.31,
+          "wait_pct": 74.81,
+          "reads": 4224.0,
+          "granted_words": 2105.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.1774
+        },
+        "prepared": {
+          "ticks": 422112.19,
+          "wait_pct": 80.51,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 0.9867
+        },
+        "stream": {
+          "ticks": 288717.94,
+          "wait_pct": 79.47,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.4421
+        },
+        "central": {
+          "ticks": 999120.25,
+          "wait_pct": 73.48,
+          "reads": 1406.0,
+          "granted_words": 866.667,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.4141
+        },
+        "lazy": {
+          "ticks": 251408.06,
+          "wait_pct": 68.68,
+          "reads": 200.146,
+          "granted_words": 222.667,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 6,
+          "interval_ratio": 1.6773
+        },
+        "interval": {
+          "ticks": 415632.56,
+          "wait_pct": 72.7,
+          "reads": 273.833,
+          "granted_words": 367.667,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.677327560249725,
+      "margin": 0.0868934393491887
+    },
+    "4096": {
+      "arms": {
+        "rolling": {
+          "ticks": 8555530.81,
+          "wait_pct": 93.09,
+          "reads": 4224.0,
+          "granted_words": 2105.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.1797
+        },
+        "prepared": {
+          "ticks": 1602534.75,
+          "wait_pct": 94.79,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 0.9434
+        },
+        "stream": {
+          "ticks": 1077289.69,
+          "wait_pct": 94.3,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.4028
+        },
+        "central": {
+          "ticks": 3563696.62,
+          "wait_pct": 91.89,
+          "reads": 1406.0,
+          "granted_words": 866.667,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.4295
+        },
+        "lazy": {
+          "ticks": 934788.81,
+          "wait_pct": 91.59,
+          "reads": 200.146,
+          "granted_words": 222.667,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 6,
+          "interval_ratio": 1.6515
+        },
+        "interval": {
+          "ticks": 1513940.56,
+          "wait_pct": 92.59,
+          "reads": 273.833,
+          "granted_words": 367.667,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.6515125250125846,
+      "margin": 0.05433171585395402
+    }
+  },
+  "pool-128-sweep": {
+    "0": {
+      "arms": {
+        "rolling": {
+          "ticks": 429119.06,
+          "wait_pct": 0.0,
+          "reads": 4224.0,
+          "granted_words": 4224.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.1532
+        },
+        "prepared": {
+          "ticks": 62923.12,
+          "wait_pct": 0.0,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 8.179
+        },
+        "stream": {
+          "ticks": 51101.62,
+          "wait_pct": 0.0,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 9.9089
+        },
+        "central": {
+          "ticks": 369068.06,
+          "wait_pct": 0.0,
+          "reads": 3263.0,
+          "granted_words": 3264.0,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.3539
+        },
+        "lazy": {
+          "ticks": 75681.19,
+          "wait_pct": 0.0,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 6.7017
+        },
+        "interval": {
+          "ticks": 500024.94,
+          "wait_pct": 0.0,
+          "reads": 4224.0,
+          "granted_words": 4224.0,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 9.90891397595558,
+      "margin": 0.7313834603033342
+    },
+    "256": {
+      "arms": {
+        "rolling": {
+          "ticks": 1093171.94,
+          "wait_pct": 55.25,
+          "reads": 4224.0,
+          "granted_words": 4224.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.9985
+        },
+        "prepared": {
+          "ticks": 125471.62,
+          "wait_pct": 46.9,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 8.7062
+        },
+        "stream": {
+          "ticks": 91901.06,
+          "wait_pct": 41.78,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 11.8612
+        },
+        "central": {
+          "ticks": 844763.19,
+          "wait_pct": 51.55,
+          "reads": 3263.0,
+          "granted_words": 3264.0,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.2939
+        },
+        "lazy": {
+          "ticks": 111989.75,
+          "wait_pct": 31.3,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 9.7416
+        },
+        "interval": {
+          "ticks": 1092917.56,
+          "wait_pct": 48.6,
+          "reads": 4224.0,
+          "granted_words": 4224.0,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 11.861181609031899,
+      "margin": 0.25703121840689924
+    },
+    "1024": {
+      "arms": {
+        "rolling": {
+          "ticks": 4339642.12,
+          "wait_pct": 88.69,
+          "reads": 4224.0,
+          "granted_words": 4224.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.0017
+        },
+        "prepared": {
+          "ticks": 420743.19,
+          "wait_pct": 84.06,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 10.3282
+        },
+        "stream": {
+          "ticks": 289640.62,
+          "wait_pct": 80.76,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 14.9904
+        },
+        "central": {
+          "ticks": 3356970.69,
+          "wait_pct": 87.54,
+          "reads": 3263.0,
+          "granted_words": 3264.0,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.2943
+        },
+        "lazy": {
+          "ticks": 308707.19,
+          "wait_pct": 75.32,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 14.0822
+        },
+        "interval": {
+          "ticks": 4344984.0,
+          "wait_pct": 87.14,
+          "reads": 4224.0,
+          "granted_words": 4224.0,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 14.990355279722117,
+      "margin": 0.1351750622681127
+    },
+    "4096": {
+      "arms": {
+        "rolling": {
+          "ticks": 17340866.31,
+          "wait_pct": 97.0,
+          "reads": 4224.0,
+          "granted_words": 4224.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.9997
+        },
+        "prepared": {
+          "ticks": 1604951.31,
+          "wait_pct": 95.58,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 10.81
+        },
+        "stream": {
+          "ticks": 1076138.06,
+          "wait_pct": 94.74,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 16.0978
+        },
+        "central": {
+          "ticks": 13393371.0,
+          "wait_pct": 96.67,
+          "reads": 3263.0,
+          "granted_words": 3264.0,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.2943
+        },
+        "lazy": {
+          "ticks": 1096647.62,
+          "wait_pct": 92.45,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 15.7967
+        },
+        "interval": {
+          "ticks": 17327402.94,
+          "wait_pct": 96.56,
+          "reads": 4224.0,
+          "granted_words": 4224.0,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 16.09780385177706,
+      "margin": 0.04665566207093619
+    }
+  },
+  "line-128-sweep": {
+    "0": {
+      "arms": {
+        "rolling": {
+          "ticks": 549487.0,
+          "wait_pct": 0.0,
+          "reads": 4224.0,
+          "granted_words": 4216.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.2085
+        },
+        "prepared": {
+          "ticks": 73375.62,
+          "wait_pct": 0.0,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 9.213
+        },
+        "stream": {
+          "ticks": 53508.94,
+          "wait_pct": 0.0,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 12.3643
+        },
+        "central": {
+          "ticks": 477519.69,
+          "wait_pct": 0.0,
+          "reads": 3263.0,
+          "granted_words": 3392.0,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.3827
+        },
+        "lazy": {
+          "ticks": 79651.75,
+          "wait_pct": 0.0,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 8.3985
+        },
+        "interval": {
+          "ticks": 662935.94,
+          "wait_pct": 0.0,
+          "reads": 4224.0,
+          "granted_words": 4216.0,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 12.364280968553548,
+      "margin": 1.0761368965175286
+    },
+    "256": {
+      "arms": {
+        "rolling": {
+          "ticks": 1111262.62,
+          "wait_pct": 45.26,
+          "reads": 4224.0,
+          "granted_words": 4216.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.0992
+        },
+        "prepared": {
+          "ticks": 131338.44,
+          "wait_pct": 37.7,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 9.338
+        },
+        "stream": {
+          "ticks": 93684.0,
+          "wait_pct": 36.69,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 13.1197
+        },
+        "central": {
+          "ticks": 947990.88,
+          "wait_pct": 43.81,
+          "reads": 3263.0,
+          "granted_words": 3392.0,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.2953
+        },
+        "lazy": {
+          "ticks": 111321.44,
+          "wait_pct": 26.8,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 10.9815
+        },
+        "interval": {
+          "ticks": 1225370.62,
+          "wait_pct": 40.79,
+          "reads": 4224.0,
+          "granted_words": 4216.0,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 13.119683866120782,
+      "margin": 0.8918649471897151
+    },
+    "1024": {
+      "arms": {
+        "rolling": {
+          "ticks": 4342949.0,
+          "wait_pct": 85.31,
+          "reads": 4224.0,
+          "granted_words": 4216.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.9982
+        },
+        "prepared": {
+          "ticks": 424510.25,
+          "wait_pct": 79.82,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 10.2156
+        },
+        "stream": {
+          "ticks": 289952.81,
+          "wait_pct": 79.1,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 14.9564
+        },
+        "central": {
+          "ticks": 3490876.0,
+          "wait_pct": 84.11,
+          "reads": 3263.0,
+          "granted_words": 3392.0,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.2419
+        },
+        "lazy": {
+          "ticks": 308790.44,
+          "wait_pct": 73.53,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 14.0373
+        },
+        "interval": {
+          "ticks": 4336781.56,
+          "wait_pct": 82.7,
+          "reads": 4224.0,
+          "granted_words": 4216.0,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 14.956375245802167,
+      "margin": 0.12251448630849637
+    },
+    "4096": {
+      "arms": {
+        "rolling": {
+          "ticks": 17294859.12,
+          "wait_pct": 96.25,
+          "reads": 4224.0,
+          "granted_words": 4216.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.0
+        },
+        "prepared": {
+          "ticks": 1604292.25,
+          "wait_pct": 94.71,
+          "reads": 382.0,
+          "granted_words": 384.0,
+          "array_bytes": 512,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 10.7846
+        },
+        "stream": {
+          "ticks": 1076621.38,
+          "wait_pct": 94.36,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 16.0739
+        },
+        "central": {
+          "ticks": 13922068.62,
+          "wait_pct": 95.95,
+          "reads": 3263.0,
+          "granted_words": 3392.0,
+          "array_bytes": 128,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.2426
+        },
+        "lazy": {
+          "ticks": 1097251.19,
+          "wait_pct": 92.27,
+          "reads": 255.0,
+          "granted_words": 256.0,
+          "array_bytes": 768,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 15.7673
+        },
+        "interval": {
+          "ticks": 17296614.31,
+          "wait_pct": 95.42,
+          "reads": 4224.0,
+          "granted_words": 4216.0,
+          "array_bytes": 128,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 16.073861700453385,
+      "margin": 0.036396549263162825
+    }
+  },
+  "pool-512-random": {
+    "0": {
+      "arms": {
+        "rolling": {
+          "ticks": 1672929.56,
+          "wait_pct": 0.0,
+          "reads": 16896.0,
+          "granted_words": 16896.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.2069
+        },
+        "prepared": {
+          "ticks": 232188.88,
+          "wait_pct": 0.0,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 1.4948
+        },
+        "stream": {
+          "ticks": 192071.62,
+          "wait_pct": 0.0,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 1.8068
+        },
+        "central": {
+          "ticks": 407416.25,
+          "wait_pct": 0.0,
+          "reads": 1551.417,
+          "granted_words": 1555.667,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.8487
+        },
+        "lazy": {
+          "ticks": 253623.44,
+          "wait_pct": 0.0,
+          "reads": 657.958,
+          "granted_words": 665.667,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.3817
+        },
+        "interval": {
+          "ticks": 349740.19,
+          "wait_pct": 0.0,
+          "reads": 803.917,
+          "granted_words": 811.0,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.8067949679138258,
+      "margin": 0.0671112359992605
+    },
+    "256": {
+      "arms": {
+        "rolling": {
+          "ticks": 4363370.69,
+          "wait_pct": 56.15,
+          "reads": 16896.0,
+          "granted_words": 16896.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.1018
+        },
+        "prepared": {
+          "ticks": 492809.94,
+          "wait_pct": 48.48,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 0.8969
+        },
+        "stream": {
+          "ticks": 360144.12,
+          "wait_pct": 42.85,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.2305
+        },
+        "central": {
+          "ticks": 649909.62,
+          "wait_pct": 33.66,
+          "reads": 1551.417,
+          "granted_words": 1555.667,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.6862
+        },
+        "lazy": {
+          "ticks": 339317.75,
+          "wait_pct": 24.04,
+          "reads": 657.958,
+          "granted_words": 665.667,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 6,
+          "interval_ratio": 1.2973
+        },
+        "interval": {
+          "ticks": 443475.06,
+          "wait_pct": 20.47,
+          "reads": 803.917,
+          "granted_words": 811.0,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.2972959058778604,
+      "margin": 0.04110557908146695
+    },
+    "1024": {
+      "arms": {
+        "rolling": {
+          "ticks": 17363598.19,
+          "wait_pct": 88.5,
+          "reads": 16896.0,
+          "granted_words": 16896.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.0579
+        },
+        "prepared": {
+          "ticks": 1674869.75,
+          "wait_pct": 84.58,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 0.6013
+        },
+        "stream": {
+          "ticks": 1150290.69,
+          "wait_pct": 81.76,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.8749
+        },
+        "central": {
+          "ticks": 1827217.25,
+          "wait_pct": 76.13,
+          "reads": 1551.417,
+          "granted_words": 1555.667,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.5429
+        },
+        "lazy": {
+          "ticks": 805915.5,
+          "wait_pct": 66.49,
+          "reads": 657.958,
+          "granted_words": 665.667,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 6,
+          "interval_ratio": 1.2509
+        },
+        "interval": {
+          "ticks": 1004427.44,
+          "wait_pct": 63.31,
+          "reads": 803.917,
+          "granted_words": 811.0,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.2508763247022026,
+      "margin": 0.02516986489105677
+    },
+    "4096": {
+      "arms": {
+        "rolling": {
+          "ticks": 69312569.44,
+          "wait_pct": 97.07,
+          "reads": 16896.0,
+          "granted_words": 16896.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.0493
+        },
+        "prepared": {
+          "ticks": 6396014.25,
+          "wait_pct": 95.93,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 0.5337
+        },
+        "stream": {
+          "ticks": 4296631.94,
+          "wait_pct": 95.12,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.795
+        },
+        "central": {
+          "ticks": 6516520.94,
+          "wait_pct": 93.22,
+          "reads": 1551.417,
+          "granted_words": 1555.667,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.5177
+        },
+        "lazy": {
+          "ticks": 2786918.62,
+          "wait_pct": 90.53,
+          "reads": 657.958,
+          "granted_words": 665.667,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 6,
+          "interval_ratio": 1.225
+        },
+        "interval": {
+          "ticks": 3416216.94,
+          "wait_pct": 89.4,
+          "reads": 803.917,
+          "granted_words": 811.0,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.2250374417057177,
+      "margin": 0.009899470299853608
+    }
+  },
+  "line-512-random": {
+    "0": {
+      "arms": {
+        "rolling": {
+          "ticks": 2174360.5,
+          "wait_pct": 0.0,
+          "reads": 16896.0,
+          "granted_words": 8598.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.1698
+        },
+        "prepared": {
+          "ticks": 284592.44,
+          "wait_pct": 0.0,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 1.2968
+        },
+        "stream": {
+          "ticks": 216628.06,
+          "wait_pct": 0.0,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 1.7165
+        },
+        "central": {
+          "ticks": 467284.56,
+          "wait_pct": 0.0,
+          "reads": 1551.417,
+          "granted_words": 1121.333,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.8031
+        },
+        "lazy": {
+          "ticks": 271924.56,
+          "wait_pct": 0.0,
+          "reads": 657.958,
+          "granted_words": 691.0,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.3766
+        },
+        "interval": {
+          "ticks": 372090.5,
+          "wait_pct": 0.0,
+          "reads": 803.917,
+          "granted_words": 912.667,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.7165473380239944,
+      "margin": 0.06465601585512215
+    },
+    "256": {
+      "arms": {
+        "rolling": {
+          "ticks": 3722227.75,
+          "wait_pct": 37.79,
+          "reads": 16896.0,
+          "granted_words": 8598.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.1381
+        },
+        "prepared": {
+          "ticks": 506719.62,
+          "wait_pct": 37.72,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 0.9961
+        },
+        "stream": {
+          "ticks": 369257.69,
+          "wait_pct": 36.71,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.3816
+        },
+        "central": {
+          "ticks": 663444.69,
+          "wait_pct": 25.12,
+          "reads": 1551.417,
+          "granted_words": 1121.333,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.8006
+        },
+        "lazy": {
+          "ticks": 349490.44,
+          "wait_pct": 21.52,
+          "reads": 657.958,
+          "granted_words": 691.0,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 6,
+          "interval_ratio": 1.459
+        },
+        "interval": {
+          "ticks": 508495.62,
+          "wait_pct": 24.14,
+          "reads": 803.917,
+          "granted_words": 912.667,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.459045775377075,
+      "margin": 0.05773059528127744
+    },
+    "1024": {
+      "arms": {
+        "rolling": {
+          "ticks": 9612250.81,
+          "wait_pct": 75.6,
+          "reads": 16896.0,
+          "granted_words": 8598.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.1181
+        },
+        "prepared": {
+          "ticks": 1677963.88,
+          "wait_pct": 80.81,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 0.6669
+        },
+        "stream": {
+          "ticks": 1153412.56,
+          "wait_pct": 80.12,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.9788
+        },
+        "central": {
+          "ticks": 1447245.75,
+          "wait_pct": 67.48,
+          "reads": 1551.417,
+          "granted_words": 1121.333,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.7924
+        },
+        "lazy": {
+          "ticks": 815623.38,
+          "wait_pct": 66.19,
+          "reads": 657.958,
+          "granted_words": 691.0,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 6,
+          "interval_ratio": 1.3762
+        },
+        "interval": {
+          "ticks": 1120771.62,
+          "wait_pct": 65.42,
+          "reads": 803.917,
+          "granted_words": 912.667,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.3762359530641919,
+      "margin": 0.02757243501722728
+    },
+    "4096": {
+      "arms": {
+        "rolling": {
+          "ticks": 34996121.62,
+          "wait_pct": 93.27,
+          "reads": 16896.0,
+          "granted_words": 8598.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.1079
+        },
+        "prepared": {
+          "ticks": 6402817.62,
+          "wait_pct": 94.88,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 0.5983
+        },
+        "stream": {
+          "ticks": 4301583.0,
+          "wait_pct": 94.54,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.8888
+        },
+        "central": {
+          "ticks": 4810968.94,
+          "wait_pct": 90.27,
+          "reads": 1551.417,
+          "granted_words": 1121.333,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 0.803
+        },
+        "lazy": {
+          "ticks": 2891966.25,
+          "wait_pct": 90.29,
+          "reads": 657.958,
+          "granted_words": 691.0,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 6,
+          "interval_ratio": 1.3261
+        },
+        "interval": {
+          "ticks": 3828017.69,
+          "wait_pct": 89.66,
+          "reads": 803.917,
+          "granted_words": 912.667,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 1.3261383509944373,
+      "margin": 0.04481973520251881
+    }
+  },
+  "pool-512-sweep": {
+    "0": {
+      "arms": {
+        "rolling": {
+          "ticks": 1735128.88,
+          "wait_pct": 0.0,
+          "reads": 16896.0,
+          "granted_words": 16896.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.1649
+        },
+        "prepared": {
+          "ticks": 243887.81,
+          "wait_pct": 0.0,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 8.2535
+        },
+        "stream": {
+          "ticks": 202350.69,
+          "wait_pct": 0.0,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 9.913
+        },
+        "central": {
+          "ticks": 1452927.56,
+          "wait_pct": 0.0,
+          "reads": 13055.0,
+          "granted_words": 13056.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.3671
+        },
+        "lazy": {
+          "ticks": 288024.19,
+          "wait_pct": 0.0,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 6.9068
+        },
+        "interval": {
+          "ticks": 2025282.88,
+          "wait_pct": 0.0,
+          "reads": 16896.0,
+          "granted_words": 16896.0,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 9.912966121423409,
+      "margin": 0.7756291004830693
+    },
+    "256": {
+      "arms": {
+        "rolling": {
+          "ticks": 4363359.12,
+          "wait_pct": 54.41,
+          "reads": 16896.0,
+          "granted_words": 16896.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.0002
+        },
+        "prepared": {
+          "ticks": 491806.31,
+          "wait_pct": 47.0,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 8.8688
+        },
+        "stream": {
+          "ticks": 364725.19,
+          "wait_pct": 41.38,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 12.0055
+        },
+        "central": {
+          "ticks": 3419012.75,
+          "wait_pct": 51.07,
+          "reads": 13055.0,
+          "granted_words": 13056.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.2766
+        },
+        "lazy": {
+          "ticks": 436778.06,
+          "wait_pct": 30.74,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 9.9871
+        },
+        "interval": {
+          "ticks": 4364686.5,
+          "wait_pct": 49.22,
+          "reads": 16896.0,
+          "granted_words": 16896.0,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 12.005491363925074,
+      "margin": 0.293886548236852
+    },
+    "1024": {
+      "arms": {
+        "rolling": {
+          "ticks": 17364761.38,
+          "wait_pct": 88.51,
+          "reads": 16896.0,
+          "granted_words": 16896.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.0002
+        },
+        "prepared": {
+          "ticks": 1681199.06,
+          "wait_pct": 84.17,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 10.327
+        },
+        "stream": {
+          "ticks": 1153942.12,
+          "wait_pct": 81.13,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 15.0455
+        },
+        "central": {
+          "ticks": 13433798.12,
+          "wait_pct": 87.36,
+          "reads": 13055.0,
+          "granted_words": 13056.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.293
+        },
+        "lazy": {
+          "ticks": 1222054.5,
+          "wait_pct": 75.06,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 14.2046
+        },
+        "interval": {
+          "ticks": 17371557.81,
+          "wait_pct": 86.64,
+          "reads": 16896.0,
+          "granted_words": 16896.0,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 15.045453098805242,
+      "margin": 0.13342507964873995
+    },
+    "4096": {
+      "arms": {
+        "rolling": {
+          "ticks": 69336214.75,
+          "wait_pct": 96.97,
+          "reads": 16896.0,
+          "granted_words": 16896.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 0.9998
+        },
+        "prepared": {
+          "ticks": 6398837.81,
+          "wait_pct": 95.84,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 10.8324
+        },
+        "stream": {
+          "ticks": 4299490.19,
+          "wait_pct": 94.98,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 16.1216
+        },
+        "central": {
+          "ticks": 53584408.25,
+          "wait_pct": 96.57,
+          "reads": 13055.0,
+          "granted_words": 13056.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.2941
+        },
+        "lazy": {
+          "ticks": 4377638.81,
+          "wait_pct": 92.78,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 15.8411
+        },
+        "interval": {
+          "ticks": 69319146.19,
+          "wait_pct": 96.58,
+          "reads": 16896.0,
+          "granted_words": 16896.0,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 16.12159815254013,
+      "margin": 0.036583785047668016
+    }
+  },
+  "line-512-sweep": {
+    "0": {
+      "arms": {
+        "rolling": {
+          "ticks": 2236742.5,
+          "wait_pct": 0.0,
+          "reads": 16896.0,
+          "granted_words": 16888.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.221
+        },
+        "prepared": {
+          "ticks": 293137.12,
+          "wait_pct": 0.0,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 9.3567
+        },
+        "stream": {
+          "ticks": 215506.5,
+          "wait_pct": 0.0,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 12.6967
+        },
+        "central": {
+          "ticks": 1953699.44,
+          "wait_pct": 0.0,
+          "reads": 13055.0,
+          "granted_words": 13184.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.4142
+        },
+        "lazy": {
+          "ticks": 311197.75,
+          "wait_pct": 0.0,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 8.741
+        },
+        "interval": {
+          "ticks": 2760565.38,
+          "wait_pct": 0.0,
+          "reads": 16896.0,
+          "granted_words": 16888.0,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 12.696701262920921,
+      "margin": 0.4112105675550666
+    },
+    "256": {
+      "arms": {
+        "rolling": {
+          "ticks": 4470164.25,
+          "wait_pct": 44.71,
+          "reads": 16896.0,
+          "granted_words": 16888.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.101
+        },
+        "prepared": {
+          "ticks": 516099.12,
+          "wait_pct": 36.05,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 9.6231
+        },
+        "stream": {
+          "ticks": 364172.5,
+          "wait_pct": 36.66,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 13.5293
+        },
+        "central": {
+          "ticks": 3686795.62,
+          "wait_pct": 42.42,
+          "reads": 13055.0,
+          "granted_words": 13184.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.3392
+        },
+        "lazy": {
+          "ticks": 444120.25,
+          "wait_pct": 25.21,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 11.1333
+        },
+        "interval": {
+          "ticks": 4942621.88,
+          "wait_pct": 40.18,
+          "reads": 16896.0,
+          "granted_words": 16888.0,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 13.529291506827278,
+      "margin": 0.5421258611670599
+    },
+    "1024": {
+      "arms": {
+        "rolling": {
+          "ticks": 17359426.44,
+          "wait_pct": 85.28,
+          "reads": 16896.0,
+          "granted_words": 16888.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.0002
+        },
+        "prepared": {
+          "ticks": 1679994.25,
+          "wait_pct": 80.5,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 10.3307
+        },
+        "stream": {
+          "ticks": 1150140.38,
+          "wait_pct": 79.99,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 15.0855
+        },
+        "central": {
+          "ticks": 13559679.06,
+          "wait_pct": 83.59,
+          "reads": 13055.0,
+          "granted_words": 13184.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.2804
+        },
+        "lazy": {
+          "ticks": 1226760.44,
+          "wait_pct": 73.6,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 14.16
+        },
+        "interval": {
+          "ticks": 17359613.75,
+          "wait_pct": 82.39,
+          "reads": 16896.0,
+          "granted_words": 16888.0,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 15.085453898057516,
+      "margin": 0.07787226600709651
+    },
+    "4096": {
+      "arms": {
+        "rolling": {
+          "ticks": 69300278.5,
+          "wait_pct": 96.12,
+          "reads": 16896.0,
+          "granted_words": 16888.0,
+          "array_bytes": 0,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 1.0005
+        },
+        "prepared": {
+          "ticks": 6403111.31,
+          "wait_pct": 94.73,
+          "reads": 1534.0,
+          "granted_words": 1536.0,
+          "array_bytes": 2048,
+          "frame_bytes": 40,
+          "wins": 0,
+          "interval_ratio": 10.8259
+        },
+        "stream": {
+          "ticks": 4299492.5,
+          "wait_pct": 94.43,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 2048,
+          "frame_bytes": 56,
+          "wins": 6,
+          "interval_ratio": 16.1234
+        },
+        "central": {
+          "ticks": 54122994.12,
+          "wait_pct": 95.75,
+          "reads": 13055.0,
+          "granted_words": 13184.0,
+          "array_bytes": 512,
+          "frame_bytes": 56,
+          "wins": 0,
+          "interval_ratio": 1.281
+        },
+        "lazy": {
+          "ticks": 4383200.38,
+          "wait_pct": 92.35,
+          "reads": 1023.0,
+          "granted_words": 1024.0,
+          "array_bytes": 3072,
+          "frame_bytes": 48,
+          "wins": 0,
+          "interval_ratio": 15.8164
+        },
+        "interval": {
+          "ticks": 69304695.38,
+          "wait_pct": 95.32,
+          "reads": 16896.0,
+          "granted_words": 16888.0,
+          "array_bytes": 512,
+          "frame_bytes": 64,
+          "wins": 0,
+          "interval_ratio": 1.0
+        }
+      },
+      "ratio": 16.12342661797944,
+      "margin": 0.02031042261110727
+    }
+  }
+}

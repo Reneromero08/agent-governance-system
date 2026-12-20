@@ -91,3 +91,12 @@ Reopened objective completed. The readable source removes the recovery
 field. Two indexed probes per move suffice with a current count. The
 moving interval cut rereads on local walks but missed all timing margins.
 Close trial 003 and retain its direct baselines for future experiments.
+
+## Bandwidth follow-up requested by Raúl
+
+[QEMU bandwidth decision](BANDWIDTH.md) · [All measured costs](BANDWIDTH_TABLES.md)
+
+Trial 004 failed a backward-step check. Trial 005 used fresh panels and
+added aligned transfers. With the input bottleneck verified, on-demand
+direct indexing won all primary random walks and one-pass preparation
+won all sweeps. Stop interval tuning. Carry both direct controls forward.

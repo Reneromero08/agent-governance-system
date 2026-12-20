@@ -12,7 +12,7 @@ enum {DIRECT=0, PREPARED, STREAM, CENTRAL, DEMAND, INTERVAL, NA};
 static bin source[2*M], original[2*M], table[2*M], first[M], dst[T+1],truth[T+1];
 static step moves[T],backup[T];
 static const u32 rates[NR]={0,256,1024,4096};
-typedef struct {u64 last,wait; u32 period,reads;} Port;
+typedef struct {u64 last,wait; u32 period,reads,grants; int line,recent,tag[2]; bin data[2][16];} Port;
 typedef struct {u64 elapsed,wait; u32 reads,grants;} Record;
 #define ROUTINE __attribute__((noinline,noclone))
 #define INLINE static inline __attribute__((always_inline))
@@ -25,9 +25,28 @@ static ROUTINE void renew(Port *q){
     }
     q->last=now;
 }
-INLINE int get(Port *q,int i){
-    if(((q->reads++ & 15u)==0) && q->period) renew(q);
-    return ((const volatile bin*)source)[i];
+static ROUTINE int get(Port *q,int i){
+    const volatile bin *input=source;
+    int count=q->reads++;
+    if(!q->line){
+        if((count&15)==0){
+            if(q->period) renew(q);
+            q->grants++;
+        }
+        return input[i];
+    }
+    int base=i&~15,slot=q->recent;
+    if(q->tag[slot]!=base){
+        slot^=1;
+        if(q->tag[slot]!=base){
+            if(q->period) renew(q);
+            q->grants++;
+            for(int j=0;j<16;j++) q->data[slot][j]=input[base+j];
+            q->tag[slot]=base;
+        }
+        q->recent=slot;
+    }
+    return q->data[slot][i&15];
 }
 INLINE int initial(Port *q,int m){
     int s=0;
@@ -87,7 +106,7 @@ static ROUTINE void central(Port *q,int m){
     for(int i=1;i<r;i++) table[i]=table[i-1]+get(q,m+i-1)-table[i];
     int back=s;
     for(int i=1;i<=r;i++){
-        back+=table[k-i]-get(q,2*m-i);
+        back+=get(q,2*m-i)-table[k-i];
         table[k-i]=back;
     }
     for(int j=0;j<16*m;j++){
@@ -159,15 +178,37 @@ static void setup(int m,int sweep,int b){
     }
 }
 static void wide(u64 v){number(v>>32);number(v);}
+static int preflight(void){
+    int errors=0;
+    for(int m=16;m<=32;m*=2) for(int x=0;x<2*m;x++)
+    for(int sign=-1;sign<=1;sign+=2) for(int line=0;line<2;line++){
+        for(int i=0;i<2*m;i++) source[i]=i==x?4*m:0;
+        for(int j=0;j<16*m;j++) moves[j]=j<7*m?sign:-sign;
+        for(int a=0;a<NA;a++){
+            Port q={.line=line,.tag={-1,-1}};
+            run[a](&q,m);
+            int p=0;
+            for(int j=0;j<=16*m;j++){
+                errors+=dst[j]!=(4*m*(((x-p)&(2*m-1))<m));
+                if(j<16*m) p+=moves[j];
+            }
+        }
+    }
+    return errors;
+}
 void guest(void){
     out(0x3fb,3);
+    int failures=preflight();
+    if(failures){number(failures);put(10);out(0xf4,1);}
+    put('O');put('K');put(10);
     for(int m=128;m<=M;m*=4) for(int sweep=0;sweep<2;sweep++){
-        Record rec[NR][NA]={0};
+        Record rec[2][NR][NA]={0};
         u32 errors=0,noise=0,altered=0,violations=0,hash=2166136261u;
         for(int b=0;b<PANELS;b++){
             setup(m,sweep,b);
             for(int i=0;i<=16*m;i++) hash=(hash^truth[i])*16777619u;
-            for(int z=0;z<=NR;z++){
+            for(int l=0;l<2;l++) for(int z=0;z<=NR;z++){
+                int line=l^((SEED+b)&1);
                 int ctrl=z==NR,ri=ctrl?0:(z+b+SEED)%NR;
                 int flip=ctrl?m:0;
                 for(int i=0;i<2*m;i++) source[i]=original[i^flip];
@@ -176,13 +217,13 @@ void guest(void){
                     int a=(k*(SEED%2?1:NA-1)+b+z+SEED)%NA;
                     for(int j=0;j<=16*m;j++) dst[j]=65535;
                     u64 start=ticks();
-                    Port q={start,0,16*rates[ri],0};
+                    Port q={.last=start,.period=16*rates[ri],.line=line,.tag={-1,-1}};
                     run[a](&q,m);
                     u64 elapsed=ticks()-start;
-                    u32 grants=(q.reads+15)/16;
+                    u32 grants=q.grants;
                     violations+=elapsed<(u64)q.period*grants || q.wait>elapsed;
                     if(!ctrl){
-                        Record *r=&rec[ri][a];
+                        Record *r=&rec[line][ri][a];
                         r->elapsed+=elapsed;
                         r->wait+=q.wait;
                         r->reads+=q.reads;
@@ -198,10 +239,10 @@ void guest(void){
                 }
             }
         }
-        for(int ri=0;ri<NR;ri++){
-            number(m);number(sweep);number(rates[ri]);
+        for(int line=0;line<2;line++) for(int ri=0;ri<NR;ri++){
+            number(m);number(sweep);number(line);number(rates[ri]);
             for(int a=0;a<NA;a++){
-                Record *r=&rec[ri][a];
+                Record *r=&rec[line][ri][a];
                 wide(r->elapsed);wide(r->wait);number(r->reads);number(r->grants);
             }
             number(hash);number(errors);number(noise);number(altered);number(violations);put(10);
