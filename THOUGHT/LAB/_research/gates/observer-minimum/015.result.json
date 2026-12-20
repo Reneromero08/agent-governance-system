@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/return_pairs.json",
+  "sha256": "7e1495d1c049ea58a3eab966215c803fcdd86eed79240ae3d43ac4c0fd5da288",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/return_map.py --verify",
+  "limits": "Reversible block decoder and compiled return on valid octets. Six QEMU boots. Raw SHA256 04b7083f91321e363d5023433be1d5fd1a1827198cb2265fe11bde04adc750fd"
+}

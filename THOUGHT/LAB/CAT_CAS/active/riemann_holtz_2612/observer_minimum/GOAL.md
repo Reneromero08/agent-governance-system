@@ -213,3 +213,13 @@ three-valued phase difference let direct bypass the upper trajectory.
 Direct won all 36 QEMU pairs. Four senders per unperturbed burst word
 made recovery ambiguous by construction. Stop local tuning. Check
 sender identifiability before any future claim about recovering input.
+
+## Trial 015 · joint reversibility
+
+[Phase inversion and cost return](RETURN.md) · [All timings](RETURN_TABLES.md)
+
+Correction to 014. Individual height clipping merges values but the
+paired ternary fields already distinguish every received binary word.
+A triangular update also makes the cost state reversible. The shortcut
+still works with exact input return. Direct won all 36 timing pairs.
+Keep the full state separate from the terminal observation. Stop tuning.
