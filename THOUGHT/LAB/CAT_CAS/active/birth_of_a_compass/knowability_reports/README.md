@@ -22,6 +22,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [The delayed reference](delayed_reference.md) returns to the four switches. A one-bit observer can change what it measures first to avoid losing a distinction it cannot yet use.
 
+[Can the observer build the instrument?](invention.md) checks synthesis from anonymous readings and identifies exactly which menus make it possible.
+
 ## Which experiment would change the answer?
 
 The previous account brought together three failures that call for different repairs.
