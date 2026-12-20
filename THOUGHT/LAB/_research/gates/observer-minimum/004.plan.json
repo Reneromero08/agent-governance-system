@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/003",
+  "change": "Ra\u00fal requested a limited-bandwidth input. Enforce paced payload grants in QEMU and give direct controls first-half retention and lazy input reuse.",
+  "objective": "Reduce complete guest time with bandwidth-limited read-only phase histograms",
+  "metric": "guest ticks relative to fastest direct method with a 4096-tick per bin source cap",
+  "direction": "min",
+  "mechanism": "shared paced burst channel with refill overlapping bounded interval reuse",
+  "baseline": "fastest matched rolling, prepared, one-pass, equal strip or lazy direct index",
+  "baseline_reason": "covers direct lookups, first-use loading, streaming ingestion and equal array budget",
+  "prediction": "skipped payload will save five percent even after charging bursts and control",
+  "falsifier": "direct reuse or sustained movement eliminates the elapsed margin in any primary regime",
+  "intervention": "minimum fraction of interval time spent waiting under cap with zero unpaced waiting",
+  "negative_control": "errors after half-turn source permutation and complemented guard",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 0.5,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "readonly_bytes": 61568
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "paced-128-random",
+    "paced-128-sweep",
+    "paced-512-random",
+    "paced-512-sweep"
+  ]
+}
