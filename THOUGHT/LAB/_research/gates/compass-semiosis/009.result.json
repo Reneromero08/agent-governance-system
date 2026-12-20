@@ -1,0 +1,6 @@
+{
+ "evidence":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/pairs86.json",
+ "sha256":"55eeaddaf1424bdb6296b770980b9c54485246e9ca84648bbe7dbf2b9aa65afc",
+ "replay":"python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/source86.py check && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/run86.py check && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/audit86.py && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/packed86.py && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/certify86.py",
+ "limits":"Both panels missed the 31-repair margin. Costs average four hypothetical states under a supplied prior. No promotion."
+}
