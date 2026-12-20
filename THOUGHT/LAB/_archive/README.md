@@ -35,6 +35,13 @@ python3 -B _archive/check_archive.py "$archive" --verify
 | Dec 13 | `02_LAB_RESEARCH/2026-12-13_Lab_Scratch/` | [Batch checksums](2026-12-13_lab_scratch.sha256) and the [mounted recovery guide](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/01_AGS_ARCHIVE/02_LAB_RESEARCH/2026-12-13_Lab_Scratch/ARCHIVE_MANIFEST.md). |
 | Dec 13 | `02_LAB_RESEARCH/2026-12-13_QEMU_V13/` | [V13 checksums](2026-12-13_qemu_v13.sha256) and the [recovery guide](file:///run/media/reneshizzle/Seagate/Reneshizzle%20SG/CCC/01_AGS_ARCHIVE/02_LAB_RESEARCH/2026-12-13_QEMU_V13/ARCHIVE_MANIFEST.md). |
 
+## December 19 Gemini phase conversation
+
+The [recovery and experiment decisions](../CAT_CAS/active/riemann_holtz_2612/PHASE_HISTORY.md)
+cover the private package dated December 20, including the original session ZIP,
+transcript and separate report. Check the [package receipt](2026-12-20_Gemini_Riemann_phase.sha256)
+from the archive root. The read-only verifier checks all nested files.
+
 ## December 13 research evidence
 
 ### Phase QEMU V13

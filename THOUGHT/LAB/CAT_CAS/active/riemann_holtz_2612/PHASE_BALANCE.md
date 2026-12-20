@@ -113,3 +113,32 @@ The [receipt](phase_replay.json) records source hashes, one-based prompt and res
 | 59–62 | Packaging. The final ZIP has 35 entries including the manifest. All 34 listed hashes match. The loose report duplicates the archived report. The nested report has four different PNG byte versions and the same plotting source. |
 
 No private transcript, active widget or unreviewed executable bundle is required to run these checks. The original export remains with its owner.
+
+## How close does the observation have to get?
+
+[Source decisions and full recovery](PHASE_HISTORY.md) · [experiment](phase_visibility.py)
+
+Turns 25 and 26 raise two different questions. When do the measurements
+distinguish two states? When does a negative eigenvalue expose the split?
+Here these thresholds can be computed separately.
+
+Use two unmodulated hats spaced by L−δ, where L=log q and 0≤δ≤1.1.
+At q=2053 or 8191 the translates are disjoint and the next log length 2L
+is outside their support. The diagonal is 2L/3 and the off-diagonal is
+−c L g(δ). Consequently the smaller eigenvalue is L(2/3−c g(δ)).
+
+| Distance δ from the first log length | What the observer can tell |
+|---|---|
+| δ ≥ 1 in this experiment | Both minimum eigenvalues agree. The probe misses the coefficient. |
+| .2772485… < δ < 1 | The values differ. Both are positive, so a pass/fail label hides the distinction. |
+| 0 ≤ δ < .2772485… | The split example gives a negative value. The double-root example remains nonnegative. |
+
+At the interior threshold the split example gives zero. Solve g(δ)=2/9
+with g(δ)=1/3−2δ²+2δ³ on [0,1/2]. At δ=.5 and q=2053 the two values
+are 3.813529 and 3.177941. At δ=.25 they are 1.430073 and −.397243.
+Run `python3 -B phase_visibility.py` for both lengths and the contact controls.
+
+This is a second projection in the [binary readout experiment](../c_wall_2_multitape/catalytic_2026/TORUS_READOUT.md).
+Even after we have measured enough to separate the states, keeping only
+the sign can erase the information again. Retain the signed value and the
+probe's support when comparing future examples.

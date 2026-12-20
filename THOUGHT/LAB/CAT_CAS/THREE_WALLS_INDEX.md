@@ -19,6 +19,8 @@ One different log length separates them. [Wall 3](active/c_wall_2_multitape/cata
 tests the related question of when locally compatible shifts fail a global parity check.
 Both are representation tests. The complexity questions below remain open.
 
+[Phase experiment history](active/riemann_holtz_2612/PHASE_HISTORY.md) records which claims survived, why others were set aside and how to recover the conversation.
+
 ## 2. The 5 Active Open Complexity Walls (`C-Wall 0..4`)
 
 | ID | Open Wall | Exact Barrier to Break | Structural Role |

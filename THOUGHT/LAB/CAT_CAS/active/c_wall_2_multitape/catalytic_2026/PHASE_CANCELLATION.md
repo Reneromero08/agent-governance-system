@@ -43,3 +43,24 @@ The Lucas construction of turn 21 has a direct explanation. Put c=ceil(log₂(m+
 For the proposed improvement a Cartesian product of caps is a cap. A line through distinct points projects onto a genuine line in some differing block. But avoiding triples does not construct the required Boolean functions. Turn 27 explicitly leaves this step open. Turn 58 and the paper silently promote it.
 
 There is a separate rounding error. For k=ceil(log₁₆(m+1)), the listed width is (m−2)c+6k. Savings are 2c−6k. At m=16 that is 82 bits instead of the stated 78 and the Lucas baseline of 80. This refutes the given derivation. A different construction might attain 78. A conditional additive saving still grows like half a logarithm up to a bounded rounding term. Proving uniform solvability for these cap labels is the missing step. No recursive speedup, clean-space improvement or change to a complexity Wall is claimed.
+
+## A count behind the triple experiment
+
+[Source decisions](../../riemann_holtz_2612/PHASE_HISTORY.md) · [independent census](phase_triples.py)
+
+Exchange 51 counted ordered extensions of the triangle (0,0), (1,0), (0,1)
+in the affine plane over a field of order q in characteristic two. All ten
+triples must be noncollinear. The following count explains why the earlier
+unsuccessful search could not support a local impossibility argument.
+
+1. The three sides cover 3q−3 points. There are N=q²−3q+3 choices of fourth point (a,b).
+2. For those four points the six lines cover 6q−8 points before accounting for intersections of opposite sides. Each vertex was counted three times. Each nonparallel opposite pair subtracts one more duplicate. Those intersections are distinct since any two pairs involve adjacent sides.
+3. If p opposite pairs are parallel, there are q²−6q+11−p choices for the fifth point. The parallel conditions are a=1, b=1 and a=b. Each occurs for q−1 permitted fourth points. Count them separately even where all three hold.
+
+The exact ordered total is (q²−3q+3)(q²−6q+11)−3(q−1).
+The independent test constructs the forbidden lines as sets and counts
+their complements. Running `python3 -B phase_triples.py` gives 12, 1,140,
+36,036 and 784,740 at q=4,8,16,32. The final case extends the archived
+table. These are five-slot local tests. Only q=16 here also has m=4 and
+t=m+1. The 404-row contradiction above shows why passing those ten tests
+still leaves a global question.

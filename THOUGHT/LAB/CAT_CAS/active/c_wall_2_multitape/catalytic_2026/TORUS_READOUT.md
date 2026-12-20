@@ -14,6 +14,8 @@ The [critical-line experiment](../../riemann_holtz_2612/PHASE_BALANCE.md)
 asks what happens when two states agree at **every** observed height.
 A wider measurement can recover the distinction even then.
 
+[Two measurement thresholds](../../riemann_holtz_2612/PHASE_BALANCE.md#how-close-does-the-observation-have-to-get) give a continuous example. Two distinct positive values become identical when a sensor retains only their signs.
+
 On the three-torus, angles wrap modulo 360°. For each coordinate, report
 1 on [0°,180°) and 0 on [180°,360°). Read the three bits in A,B,C order.
 Each pair of adjacent labels shares two possible crossings along the
