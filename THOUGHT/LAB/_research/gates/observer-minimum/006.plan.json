@@ -1,0 +1,43 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/005",
+  "change": "Ra\u00fal requests equal clean workspace. Replace large direct tables by in-place conversion of packed source bins, with explicit overflow reads and a guarded common stack.",
+  "objective": "Reduce full QEMU time when clean memory and input bandwidth are both limited",
+  "metric": "best interval ticks divided by fastest feasible direct aggregate per boot at 4096 ticks per word",
+  "direction": "min",
+  "mechanism": "fixed clean arena with on-demand conversion of cached boundaries versus exact and byte-offset answer intervals",
+  "baseline": "fastest rolling, fixed central, tagged on-demand or packed edge computation at identical workspace cap",
+  "baseline_reason": "reuses the initial scan without an oversized lazy table, including exact fallback for large bins",
+  "prediction": "bounded interval answers save five percent even against equally space-bounded compressed direct updates",
+  "falsifier": "direct reuse or sustained movement eliminates the elapsed margin in any primary regime",
+  "intervention": "minimum enforced wait fraction of selected interval at cap, zero unpaced wait",
+  "negative_control": "errors after half-turn source permutation and complemented guard",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 0.5,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "readonly_bytes": 61568,
+    "clean_bytes": 880
+  },
+  "trial_limit": 2,
+  "holdouts": [
+    "pool-128-64-random",
+    "line-128-64-random",
+    "pool-128-64-sweep",
+    "line-128-64-sweep",
+    "pool-128-128-random",
+    "line-128-128-random",
+    "pool-128-128-sweep",
+    "line-128-128-sweep",
+    "pool-512-256-random",
+    "line-512-256-random",
+    "pool-512-256-sweep",
+    "line-512-256-sweep",
+    "pool-512-512-random",
+    "line-512-512-random",
+    "pool-512-512-sweep",
+    "line-512-512-sweep"
+  ]
+}
