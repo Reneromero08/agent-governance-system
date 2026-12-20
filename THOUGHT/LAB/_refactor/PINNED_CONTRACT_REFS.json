@@ -5,16 +5,16 @@
     "THOUGHT/LAB/CAT_CAS/4_holographic/33_mera_compression/_analytic_merged.holo",
     "THOUGHT/LAB/CAT_CAS/active"
   ],
-  "reference_count": 96,
+  "reference_count": 95,
   "references": [
     {
       "file": "THOUGHT/LAB/CAT_CAS/LAB_MAP.md",
-      "line": 68,
+      "line": 78,
       "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
     },
     {
       "file": "THOUGHT/LAB/CAT_CAS/LAB_MAP.md",
-      "line": 68,
+      "line": 78,
       "needle": "33_mera_compression/_analytic_merged.holo"
     },
     {
@@ -66,11 +66,6 @@
       "file": "THOUGHT/LAB/CAT_CAS/README.md",
       "line": 109,
       "needle": "40_5d_floquet_oracle"
-    },
-    {
-      "file": "THOUGHT/LAB/CAT_CAS/4_holographic/33_mera_compression/14_self_contained.py",
-      "line": 216,
-      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
     },
     {
       "file": "THOUGHT/LAB/CAT_CAS/5_topological_proofs/35_topological_halting_oracle/ROADMAP.md",
@@ -269,43 +264,43 @@
     },
     {
       "file": "THOUGHT/LAB/CAT_CAS/docs/INDEX.md",
-      "line": 65,
+      "line": 71,
       "needle": "35_topological_halting_oracle"
     },
     {
       "file": "THOUGHT/LAB/CAT_CAS/docs/INDEX.md",
-      "line": 67,
+      "line": 73,
       "needle": "37_2d_chern_oracle"
     },
     {
       "file": "THOUGHT/LAB/CAT_CAS/docs/INDEX.md",
-      "line": 68,
+      "line": 74,
       "needle": "38_3d_weyl_oracle"
     },
     {
       "file": "THOUGHT/LAB/CAT_CAS/docs/INDEX.md",
-      "line": 69,
+      "line": 75,
       "needle": "39_4d_axion_oracle"
     },
     {
       "file": "THOUGHT/LAB/CAT_CAS/docs/INDEX.md",
-      "line": 70,
+      "line": 76,
       "needle": "40_5d_floquet_oracle"
     },
     {
-      "file": "THOUGHT/LAB/CAT_CAS/tools/build_lab_map.py",
-      "line": 188,
+      "file": "THOUGHT/LAB/CAT_CAS/tests/test_lattice_inputs.py",
+      "line": 92,
       "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
     },
     {
       "file": "THOUGHT/LAB/CAT_CAS/tools/build_lab_map.py",
-      "line": 188,
+      "line": 260,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
+      "file": "THOUGHT/LAB/CAT_CAS/tools/build_lab_map.py",
+      "line": 260,
       "needle": "33_mera_compression/_analytic_merged.holo"
-    },
-    {
-      "file": "THOUGHT/LAB/EIGEN_HOLO/holo/weights/pipeline/02_wormhole/14_self_contained.py",
-      "line": 216,
-      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
     },
     {
       "file": "THOUGHT/LAB/ORACLE/ORACLE_MASTER_REPORT.md",
@@ -384,7 +379,7 @@
     },
     {
       "file": "THOUGHT/LAB/ORACLE/visualizer/server.py",
-      "line": 32,
+      "line": 31,
       "needle": "35_topological_halting_oracle"
     },
     {
@@ -433,6 +428,16 @@
       "needle": "40_5d_floquet_oracle"
     },
     {
+      "file": "THOUGHT/LAB/_lib/env_paths.py",
+      "line": 101,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
+      "file": "THOUGHT/LAB/_lib/tests/test_qwen_paths.py",
+      "line": 31,
+      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
+    },
+    {
       "file": "THOUGHT/LAB/_refactor/ABSORPTION_LEDGER.json",
       "line": 231,
       "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
@@ -476,16 +481,6 @@
       "file": "THOUGHT/LAB/_refactor/check_pinned_contracts.py",
       "line": 41,
       "needle": "40_5d_floquet_oracle"
-    },
-    {
-      "file": "THOUGHT/LAB/_refactor/execute_batch_0a.py",
-      "line": 204,
-      "needle": "16_catalytic_27b_inference/gemini_update/qwen_0.5b"
-    },
-    {
-      "file": "THOUGHT/LAB/_refactor/execute_batch_0a.py",
-      "line": 205,
-      "needle": "33_mera_compression/_analytic_merged.holo"
     }
   ]
 }
