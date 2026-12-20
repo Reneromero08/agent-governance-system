@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis","replaces":"compass-semiosis/003",
+ "change":"Learn net intervention utility on separate machines and choose whether to pay before a guarded repair.",
+ "objective":"Change a requested lamp safely under varying diagnostic costs",
+ "metric":"total reward over 5760 reset tasks per bank, +10 guarded change, -10 failed execution, zero abstention, less price paid",
+ "direction":"max",
+ "mechanism":"calibrate joint intervention success from affine fits and minimum projection votes then choose direct, verify or skip",
+ "baseline":"best whole bank of affine alone, projection alone, pooled, no test, always verify, always act, skip and masked price",
+ "baseline_reason":"Affine differences can solve parity directly. Matched reduced tables and fixed policies expose unnecessary complexity.",
+ "prediction":"at least 576 extra credits per bank over the strongest rival",
+ "falsifier":"any bank below margin, no diagnostic benefit or any inconsistent replay",
+ "intervention":"positive part of gain over disabling diagnostics with identical ranking and training",
+ "negative_control":"purchases at price seven where testing is dominated",
+ "uncertainty_method":"exact paired finite panels, no independence assumption or population claim",
+ "min_effect":576,"min_signal":576,"max_noise":0,
+ "caps":{"training flips":2048,"visible rows":17,"tests":5760,"execution":5760,"price paid":21120},
+ "trial_limit":1,"holdouts":["arbitrary81","interaction81"]
+}
