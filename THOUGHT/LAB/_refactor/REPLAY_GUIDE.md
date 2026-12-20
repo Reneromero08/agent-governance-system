@@ -308,3 +308,19 @@ The BIOS matches the original inventory SHA-256. The probe log moved under
 `local_logs/`. Its board model and P0 through P2 values agree with the inventory.
 The log digest pins the copy found during this review. No original log digest
 was available to establish byte identity. Keep both artifacts private.
+
+### D02 audio evidence
+
+Run `python -B -m _refactor.audio_custody` from the Lab with full Git history.
+Add `--archive-root "$AGS_ARCHIVE"` to compare against the December 4 ZIP.
+The checker reads five files, verifies their exact bytes against commit
+`290f89a0d`, checks the seal, contract and report digests, compares recorded
+engine fingerprints and reconstructs the ordered input digest for 472 cases.
+It does not import the experiment or repeat the measurements.
+
+The original scope start `3ea54416d` and pre-adjudication commit `6e9112f78`
+were absent locally and from the inspected December 3 sparse backup and
+December 4 full ZIP Git indexes. The first matching raw blob in accessible
+history already accompanies the adjudicator. The original report records
+a successful chronology check. Independently verifying chronology and scope
+still requires the original history. The later snapshot cannot replace it.
