@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/011",
+  "change": "Promise-dependent side information recovers the original selector. No fixed offset or playback.",
+  "objective": "Resolve a disjoint pair across a 256-byte cut without rereading and compare full time with direct rereads",
+  "metric": "paired guest time ratio to fastest direct implementation",
+  "direction": "min",
+  "mechanism": "Two overlapping sets of labels can share one retained member. Late disjoint alternatives identify the member and its original rank.",
+  "baseline": "Fastest direct demand, ends first, one probe, full or selective cache",
+  "baseline_reason": "Stable order reduces comparison to a single label and one adaptive source probe suffices even with no retained state.",
+  "prediction": "No late source probes. Test for five percent elapsed advantage even when direct may reread.",
+  "falsifier": "Zero-probe direct protocol on all valid pairs within budget or any missed timing margin for the speed claim",
+  "intervention": "Fraction of rank-zero extra-bit twins misclassified after flipping the transmitted bit",
+  "negative_control": "Faults with complemented dirty tape and guard",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 8,
+    "readonly_bytes": 61568,
+    "clean_bytes": 256
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "12121-12126-uniform",
+    "12121-12126-prefix",
+    "12121-12126-twins"
+  ]
+}
