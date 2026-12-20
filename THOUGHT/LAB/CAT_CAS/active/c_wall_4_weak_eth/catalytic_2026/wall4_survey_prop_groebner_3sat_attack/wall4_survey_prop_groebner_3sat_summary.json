@@ -1,0 +1,209 @@
+{
+  "moonshot_branch": "c_wall_4_weak_eth",
+  "branch_status": "OPEN",
+  "research_gate": "diagnostic research audit only",
+  "crossing_target": "b_eff < 1.307 with 100% exact DPLL parity on unplanted critical random 3-SAT (m/n = 4.26) across n = 28..32",
+  "crossing_achieved": false,
+  "ppsz_target_b_eff": 1.307,
+  "instance_suite": {
+    "type": "unplanted general random critical 3-SAT",
+    "clause_density": 4.26,
+    "n_values": [
+      16,
+      20,
+      24,
+      28,
+      32
+    ],
+    "instances_per_n": 8,
+    "total_instances": 40
+  },
+  "compiler": {
+    "cc": "gcc",
+    "flags": [
+      "-std=c99",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-lm"
+    ]
+  },
+  "pillar1_sp_dpll": {
+    "totals": {
+      "parity": "40/40",
+      "sat": "19",
+      "unsat": "21",
+      "sp_conv": "22/40",
+      "sp_paramag": "9/40",
+      "sp_direct_sat": "19/19"
+    },
+    "rows": [
+      {
+        "n": 16,
+        "m": 68,
+        "sat": 4,
+        "unsat": 4,
+        "parity": 8,
+        "sp_conv_rate": 0.625,
+        "sp_paramag_rate": 0.375,
+        "avg_decim_frac": 0.0625,
+        "dpll_avg_ops": 1700.75,
+        "dpll_b_eff": 1.591897,
+        "sp_avg_ops": 599044.12,
+        "sp_dpll_avg_ops": 601374.62,
+        "sp_dpll_b_eff": 2.297188
+      },
+      {
+        "n": 20,
+        "m": 85,
+        "sat": 3,
+        "unsat": 5,
+        "parity": 8,
+        "sp_conv_rate": 0.625,
+        "sp_paramag_rate": 0.25,
+        "avg_decim_frac": 0.0938,
+        "dpll_avg_ops": 2710.25,
+        "dpll_b_eff": 1.48474,
+        "sp_avg_ops": 1157551.0,
+        "sp_dpll_avg_ops": 1161475.75,
+        "sp_dpll_b_eff": 2.010252
+      },
+      {
+        "n": 24,
+        "m": 102,
+        "sat": 6,
+        "unsat": 2,
+        "parity": 8,
+        "sp_conv_rate": 0.625,
+        "sp_paramag_rate": 0.25,
+        "avg_decim_frac": 0.0365,
+        "dpll_avg_ops": 3223.75,
+        "dpll_b_eff": 1.400173,
+        "sp_avg_ops": 1205974.88,
+        "sp_dpll_avg_ops": 1209516.25,
+        "sp_dpll_b_eff": 1.79243
+      },
+      {
+        "n": 28,
+        "m": 119,
+        "sat": 3,
+        "unsat": 5,
+        "parity": 8,
+        "sp_conv_rate": 0.5,
+        "sp_paramag_rate": 0.0,
+        "avg_decim_frac": 0.0937,
+        "dpll_avg_ops": 7090.38,
+        "dpll_b_eff": 1.372536,
+        "sp_avg_ops": 2134668.0,
+        "sp_dpll_avg_ops": 2144629.5,
+        "sp_dpll_b_eff": 1.683138
+      },
+      {
+        "n": 32,
+        "m": 136,
+        "sat": 3,
+        "unsat": 5,
+        "parity": 8,
+        "sp_conv_rate": 0.375,
+        "sp_paramag_rate": 0.25,
+        "avg_decim_frac": 0.0156,
+        "dpll_avg_ops": 8860.12,
+        "dpll_b_eff": 1.328488,
+        "sp_avg_ops": 1475961.25,
+        "sp_dpll_avg_ops": 1490931.88,
+        "sp_dpll_b_eff": 1.559267
+      }
+    ],
+    "crossing_n28_32": false
+  },
+  "pillar2_sp_f2_groebner_hybrid": {
+    "totals": {
+      "parity": "40/40",
+      "mac_cert_unsat": "0"
+    },
+    "rows": [
+      {
+        "n": 16,
+        "m": 68,
+        "parity": 8,
+        "avg_f2_rank": 0.0,
+        "avg_mac_rows": 1.125,
+        "avg_mac_rank": 1.125,
+        "avg_mac_lin": 0.0,
+        "avg_res_density": 3.5729,
+        "f2_avg_ops": 34.0,
+        "hybrid_avg_ops": 601408.62,
+        "hybrid_b_eff": 2.297196
+      },
+      {
+        "n": 20,
+        "m": 85,
+        "parity": 8,
+        "avg_f2_rank": 0.0,
+        "avg_mac_rows": 4.625,
+        "avg_mac_rank": 4.5,
+        "avg_mac_lin": 0.25,
+        "avg_res_density": 3.7127,
+        "f2_avg_ops": 86.88,
+        "hybrid_avg_ops": 1161493.38,
+        "hybrid_b_eff": 2.010254
+      },
+      {
+        "n": 24,
+        "m": 102,
+        "parity": 8,
+        "avg_f2_rank": 0.0,
+        "avg_mac_rows": 2.5,
+        "avg_mac_rank": 2.5,
+        "avg_mac_lin": 0.25,
+        "avg_res_density": 4.077,
+        "f2_avg_ops": 39.0,
+        "hybrid_avg_ops": 1209482.25,
+        "hybrid_b_eff": 1.792428
+      },
+      {
+        "n": 28,
+        "m": 119,
+        "parity": 8,
+        "avg_f2_rank": 0.0,
+        "avg_mac_rows": 4.75,
+        "avg_mac_rank": 4.75,
+        "avg_mac_lin": 0.125,
+        "avg_res_density": 3.7971,
+        "f2_avg_ops": 104.62,
+        "hybrid_avg_ops": 2144555.12,
+        "hybrid_b_eff": 1.683136
+      },
+      {
+        "n": 32,
+        "m": 136,
+        "parity": 8,
+        "avg_f2_rank": 0.0,
+        "avg_mac_rows": 1.375,
+        "avg_mac_rank": 1.375,
+        "avg_mac_lin": 0.0,
+        "avg_res_density": 4.1786,
+        "f2_avg_ops": 85.0,
+        "hybrid_avg_ops": 1491016.88,
+        "hybrid_b_eff": 1.55927
+      }
+    ],
+    "crossing_n28_32": false
+  },
+  "pillar3_sha256_verifier": {
+    "verified": {
+      "parity": "40/40",
+      "sat_witnesses": "19/19",
+      "tape_bytes": "4096",
+      "sha256": "77aad9d0d8da4fee443331100f7635f0d4999e1d829c47a1e7b1f4f23d173a54"
+    },
+    "sha256_digest": "77aad9d0d8da4fee443331100f7635f0d4999e1d829c47a1e7b1f4f23d173a54",
+    "python_hashlib_match": true,
+    "kill_controls": {
+      "kill_sat_rc": 2,
+      "kill_tape_rc": 3
+    }
+  },
+  "obstruction_summary": "At n = 28..32 on unplanted critical random 3-SAT (m/n = 4.26), Survey-Propagation (1-RSB) message passing either converges to a paramagnetic fixed point or fails to resolve short-cycle UNSAT/critical cores without backtracking; extracted F_2-linear parity rank and degree-2 Macaulay/Groebner reduction leave a dense residual nonlinear 3-clause core, forcing exact DPLL fallback whose combined op count exceeds b_eff = 1.307."
+}
