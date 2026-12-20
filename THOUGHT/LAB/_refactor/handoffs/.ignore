@@ -1,0 +1,2 @@
+# Keep the local Markdown companion searchable with ripgrep despite Git ignore.
+!/FOLLOW_UPS.md

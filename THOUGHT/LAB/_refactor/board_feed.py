@@ -7,6 +7,7 @@ import re
 import os
 import struct
 import subprocess
+import sys
 
 if __package__:
     from . import board, board_digest, board_connections
@@ -198,19 +199,22 @@ def signature_for(name):
     return f"# {name[:-3]} · generated local Lab view\n"
 
 
+def check_ignored(path):
+    if subprocess.run(["git", "check-ignore", "-q", "--", str(path.relative_to(LAB))], cwd=LAB).returncode:
+        raise ValueError(f"Refusing to expose a private board file at {path}")
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise ValueError(f"Unexpected feed path {path}")
+
+
 def check_path(extra=()):
     if TARGET.parent.is_symlink() or TARGET.parent.resolve() != TARGET.parent:
         raise ValueError("Expected the private Lab board folder")
     for name in (TARGET.name, ".feed-next", "feed.lock", *extra):
-        path = TARGET.with_name(name)
-        if subprocess.run(["git", "check-ignore", "-q", "--", str(path.relative_to(LAB))], cwd=LAB).returncode:
-            raise ValueError(f"Refusing to expose a private board file at {path}")
-        if path.is_symlink() or (path.exists() and not path.is_file()):
-            raise ValueError(f"Unexpected feed path {path}")
+        check_ignored(TARGET.with_name(name))
     TARGET.parent.mkdir(mode=0o700, exist_ok=True)
 
 
-def publish(path, text, signature=SIGNATURE):
+def publish(path, text, signature=SIGNATURE, *, pending=None):
     """Replace only our own generated snapshot. Never follow or truncate a user file."""
     if path.is_symlink():
         raise ValueError("Symlink at the feed destination")
@@ -220,12 +224,27 @@ def publish(path, text, signature=SIGNATURE):
             raise ValueError("Unexpected content in the feed destination")
         if before == text:
             return
-    pending = path.with_name(f".{path.name}.next" if path.suffix == ".json" else ".feed-next")
+    if pending is None:
+        pending = path.with_name(f".{path.name}.next" if path.suffix == ".json" else ".feed-next")
     with pending.open("x", encoding="utf-8") as out:
         out.write(text)
         out.flush()
         os.fsync(out.fileno())
     os.replace(pending, path)
+
+
+def publish_companion(text):
+    """A blocked companion must not stop updates to the main feed."""
+    path = board.CARDS / board.COMPANION
+    try:
+        if board.CARDS.resolve() != board.CARDS:
+            raise ValueError("Unexpected handoff directory")
+        check_ignored(path)
+        pending = TARGET.with_name(".companion-next")
+        check_ignored(pending)
+        publish(path, text, signature_for(board.COMPANION), pending=pending)
+    except (ValueError, OSError) as exc:
+        print(f"Cannot refresh {path}: {exc}", file=sys.stderr)
 
 
 def changes(directories):
@@ -253,6 +272,8 @@ def changes(directories):
                 if flags & LOST:
                     raise RuntimeError("Watch directory moved. Restart the feed.")
                 names = watched.get(wd)
+                if name == board.COMPANION and names is None:
+                    continue
                 if flags & 0x4000 or (name.endswith(".md") if names is None else name in names):
                     relevant = True
             if relevant:
@@ -334,9 +355,11 @@ def main():
             if args.watch and not board.markdown_mode():
                 return
             files, versions, _, warnings = digest()
+            companion = files.pop(board.COMPANION)
             check_path(files)
             for name, text in files.items():
                 publish(TARGET.with_name(name), text, signature_for(name))
+            publish_companion(companion)
 
 
 if __name__ == "__main__":

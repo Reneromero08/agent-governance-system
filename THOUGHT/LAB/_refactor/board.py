@@ -17,6 +17,7 @@ import sys
 
 BOARD = Path(__file__).resolve().parents[1] / "HORMIGUA_MESSAGE_BOARD.md"
 CARDS = BOARD.parent / "_refactor" / "handoffs"
+COMPANION = "FOLLOW_UPS.md"
 RECEIPTS = CARDS.parent / ".board-local" / "seen.sqlite3"
 MODE = Path(__file__).with_name("BOARD_MODE")
 FEED = "_refactor/.board-local/FEED.md"
@@ -197,7 +198,7 @@ def read(strict=False, *, warn=warning):
     reserved = {tag for tag, *_ in posts(base) if tag}
     extras = []
     for path in sorted(CARDS.glob("*.md"), reverse=True):
-        if path.name == "README.md":
+        if path.name in {"README.md", COMPANION}:
             continue
         try:
             if path.is_symlink() or not path.is_file():

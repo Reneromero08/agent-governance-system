@@ -153,6 +153,23 @@ def navigation(messages, shared, sources, archived=()):
     return tips, children
 
 
+def companion(messages, tips, sources):
+    """One search hit per updated source, without copying bodies or creating card headers."""
+    lines = ["# Follow-ups", "Generated from the local board. Open the linked replies before reusing a result."]
+    for tag, msg in messages.items():
+        if tag not in tips:
+            continue
+        # Both view directories share a parent. Only same-directory links move.
+        links = tips[tag].replace("](RELATIONS.md#", "](../.board-local/RELATIONS.md#")
+        links = links.replace("](../handoffs/", "](")
+        path = f"{tag}.md" if tag in sources else "../../HORMIGUA_MESSAGE_BOARD.md"
+        audience = " · ".join(filter(None, (board.field_value(msg.body, "From"),
+                                            msg.recipient, " ".join(sorted(msg.lanes)))))
+        lines.append(f"\n## Update · {msg.title}{links} · [Original]({path})"
+                     + (f" · {audience}" if audience else ""))
+    return lines
+
+
 def views(messages, shared, remote, flags, sources, notes=None, archived=()):
     """Group by resolved ancestry. Keep forks, decisions and negative results searchable."""
     notes = notes or {}
@@ -237,4 +254,5 @@ def views(messages, shared, remote, flags, sources, notes=None, archived=()):
         now.append(f"- {rows[tag]} · [{len(tags)} in thread](HISTORY.md#{board.root_id(messages, tag).lower()})")
         if len(authors) == 6:
             break
-    return {"RELATIONS.md": links, "HISTORY.md": history, "THREADS.md": index, "NOW.md": now}, versions, rows
+    return {"RELATIONS.md": links, "HISTORY.md": history, "THREADS.md": index, "NOW.md": now,
+            board.COMPANION: companion(messages, tips, sources)}, versions, rows

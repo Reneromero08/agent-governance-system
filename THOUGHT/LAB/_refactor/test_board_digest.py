@@ -52,6 +52,26 @@ class Digest(unittest.TestCase):
             self.assertEqual(group.count(f"../handoffs/{tag}.md"), 1)
         self.assertIn("LOCAL", group)
         self.assertEqual(versions[self.a.tag][0], self.a.version)
+        companion = "\n".join(views[digest.board.COMPANION])
+        line = next(l for l in companion.splitlines() if l.startswith("## Update · " + self.a.title))
+        self.assertIn(f"[Cost correction]({audit.tag}.md)", line)
+        self.assertIn(f"[3 follow-ups](../.board-local/RELATIONS.md#replies-to-{self.a.tag.lower()})", line)
+        self.assertIn(f"[Original]({self.a.tag}.md)", line)
+        self.assertNotIn("Count both passes", companion)
+        self.assertEqual(list(digest.board.posts(companion)), [])
+
+    def test_companion_collision_does_not_stop_feed_or_touch_existing_file(self):
+        with patch.object(feed, "check_ignored", side_effect=ValueError("tracked")), \
+                patch.object(feed, "publish") as publish, patch.object(feed.sys, "stderr"):
+            feed.publish_companion("generated")
+            publish.assert_not_called()
+
+    def test_companion_is_not_a_card_or_a_source_for_navigation(self):
+        with patch.object(digest.board.CARDS.__class__, "glob",
+                          return_value=[digest.board.CARDS / digest.board.COMPANION]), \
+                patch.object(digest.board.BOARD.__class__, "read_text", return_value="") as read:
+            self.assertFalse(digest.board.read(strict=True).strip())
+            read.assert_called_once()
 
     def test_paused_workflow_warning_spares_validation(self):
         for command in ("impact ID", "identity Ada", "--lane sample", "--check", "--check-staged", "preflight"):
@@ -68,6 +88,7 @@ class Digest(unittest.TestCase):
             flags = digest.review(msgs)
         views, versions, _ = digest.views(msgs, {self.a.body}, None, flags, set())
         self.assertNotIn("follow-up", "\n".join(views["HISTORY.md"]))
+        self.assertNotIn(self.a.tag, "\n".join(views[digest.board.COMPANION]))
         self.assertEqual(versions[self.a.tag][1], "SHARED")
         self.assertIn("local link unavailable", versions[msg.tag][2])
         self.assertEqual(sum(l.startswith("- ") for l in views["THREADS.md"]), 2)

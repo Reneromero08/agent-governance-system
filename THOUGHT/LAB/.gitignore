@@ -3,6 +3,7 @@ HOLO_WEIGHTS/output/
 # Private, per-reader Lab board receipts
 /_refactor/.board-local/
 /_refactor/.board-archive/
+/_refactor/handoffs/FOLLOW_UPS.md
 
 # Experiment 10 contains source files despite the repository-wide *_cache/ rule.
 !/CAT_CAS/2_substrate_expansion/10_catalytic_kv_cache/

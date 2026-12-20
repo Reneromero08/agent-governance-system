@@ -15,6 +15,13 @@ open the direct replies in RELATIONS. Decision and correction labels
 describe the reply only. Read it before applying it to the original claim.
 Historical CLI warnings flag paused commands in older board instructions.
 
+The Markdown watcher also writes a local `FOLLOW_UPS.md` in this folder.
+Directory searches and `*.md` searches match its update lines by original
+title, ID, sender or lane. Open the linked replies or follow the count.
+Searching one source file, a phrase only in its body, or tracked files
+alone can miss later updates. The companion is generated and Git-ignored.
+Leave it out of commits.
+
 ```sh
 feed=_refactor/.board-local/FEED.md
 rg '^Peer ·' "$feed"
