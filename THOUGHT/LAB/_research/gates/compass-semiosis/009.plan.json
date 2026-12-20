@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis","replaces":"compass-semiosis/008",
+ "change":"Choose the binary partition before acting by integrating lost future repairs over hypothetical destinations.",
+ "objective":"Protect consequential distinctions under the one-bit feedback limit",
+ "metric":"successful unseen terminal repairs after source failure per 6144 trials in each panel",
+ "direction":"max",
+ "mechanism":"minimize projected posterior decision loss of merging each pair of possible failures",
+ "baseline":"best panel of every fixed code, forecast role, entropy, minority bound and failure alone",
+ "baseline_reason":"The cheaper upper bound also uses learned role bias and failure masses. Fixed guard was strongest previously.",
+ "prediction":"at least 31 additional repairs per panel over the best alternative",
+ "falsifier":"miss either margin, violate the minority bound or use current outcome to choose the code",
+ "intervention":"positive part of gain versus Reader 85 forecast with same fitted correspondence",
+ "negative_control":"count of estimated loss bound violations or code disagreement on packed replay",
+ "uncertainty_method":"exact paired outcomes on finite panels only. Model expectations approximate state average by four synthetic locations.",
+ "min_effect":31,"min_signal":31,"max_noise":0,
+ "caps":{"history rows":2048,"history goals":256,"visible rows":7,"source flips":6144,"terminal flips":6144,"extra bits":1,"hypothetical states":4},
+ "trial_limit":1,"holdouts":["near86","far86"]
+}
