@@ -1,0 +1,38 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/021",
+  "change": "Limit advance work and response work simultaneously, including silent intervals. Use a provable local lower bound instead of a global reduction.",
+  "objective": "Find the cheapest exact representation meeting both deadlines with zero misses, including late surprises.",
+  "metric": "Peak guest advance instructions relative to the tightest direct advance at fixed reply ceilings, with a full cost cap. Also report both elapsed and cumulative frontiers.",
+  "direction": "min",
+  "mechanism": "Use one site and a stage spread bound as the next shared origin, absorbing the shift into the first layer of each stage.",
+  "baseline": "All nine methods of 021 plus direct words that track the exact next floor while computing the final layer and subtract it during the next first layer",
+  "baseline_reason": "Direct avoids two separate normalization passes and can also defer work, keep immediate scores or switch representations.",
+  "prediction": "An origin derived from one site lowers peak advance work by five percent with no more than five percent total premium and no missed replies.",
+  "falsifier": "Missed joint budget, peak margin or total cap, wrong replies or restoration, failed prefix or stale controls.",
+  "intervention": "Fraction of post-zero requests whose answers differ when applied to the immediately preceding layer",
+  "negative_control": "Faults under changed guards and changed future events including any difference in the state at the shared cut",
+  "uncertainty_method": "Largest absolute deviation about six paired median maximum ratios. Total premium uses median paired ratio.",
+  "min_effect": 0.05,
+  "min_signal": 0.1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "readonly_bytes": 61568,
+    "clean_bytes": 256,
+    "relative_total": 1.05
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "23311-23316-32-sparse",
+    "23311-23316-32-dense",
+    "23311-23316-32-burst",
+    "23311-23316-32-boundary",
+    "23311-23316-32-stress",
+    "23311-23316-64-sparse",
+    "23311-23316-64-dense",
+    "23311-23316-64-burst",
+    "23311-23316-64-boundary",
+    "23311-23316-64-stress"
+  ]
+}
