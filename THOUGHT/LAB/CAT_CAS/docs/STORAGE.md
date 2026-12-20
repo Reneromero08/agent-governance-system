@@ -19,6 +19,8 @@ would change the evidence. A digest verifies a recovered file but cannot
 reconstruct it. Check the [replay guide](../../_refactor/REPLAY_GUIDE.md)
 before moving a dependency. Never substitute a fresh run for a historical one.
 
+[December 19 research inventory](../experiments/README.md) · study records, earlier trials, agent notes and private recovery instructions.
+
 ## Historical artifact locations
 
 These paths are relative to the experiment names used when the records were
