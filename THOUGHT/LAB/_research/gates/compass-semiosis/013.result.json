@@ -1,0 +1,6 @@
+{
+ "evidence":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/pairs90.json",
+ "sha256":"840b16999048cd9798a7af7fd8f6a32b0649a029f1ccf7a627182202bad37fcc",
+ "replay":"python3 -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/states90.py check && python3 -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/score90.py check && python3 -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/audit90.py",
+ "limits":"Cycle margin missed. Synthetic intervention bank, graph rebuilt per machine. No information efficiency or open-ended autonomy claim."
+}
