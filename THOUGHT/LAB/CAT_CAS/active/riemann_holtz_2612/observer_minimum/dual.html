@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two deadlines for one field</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:clamp(12px,4vw,38px);max-width:1080px;background:#101d2b;color:#e4f1fa;font:16px/1.5 system-ui}
+small,footer,p{color:#bcd0dd}h1{font-size:clamp(24px,5vw,42px);line-height:1.1;margin:.4em 0}
+label{display:grid;gap:4px;font-size:.88rem}section{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+select,input{color:inherit;background:#1d3448;border:1px solid #69859b;font:inherit;border-radius:5px;padding:7px}
+input{width:9em}strong{color:#8df3d1;font-size:1.15em}table{width:100%;border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:6px 4px;border-bottom:1px solid #354959}th{font-size:13px}td:first-child,th:first-child{text-align:left}
+.ok{color:#8df3d1}.no{color:#ffb99a}.win{background:#18413f}footer{font-size:.89em}article{overflow:auto}
+#map td{padding:2px;border:0}#map th{text-align:center;white-space:nowrap}#map td:first-child{text-align:right;padding-right:12px;font-size:.86em}
+button{width:100%;min-width:65px;padding:10px 3px;border-radius:4px;border:0;font:bold 14px system-ui;color:#0c1a28;cursor:pointer}
+button:hover,button:focus-visible{outline:2px solid white}button.selected{box-shadow:inset 0 0 0 3px white,inset 0 0 0 5px #122736}
+button.none{color:#99b0c3;background:#243544}#legend{font-size:14px;margin:0 0 16px}
+@media(max-width:600px){td,th{font-size:12px}#map td:first-child{font-size:.72em}button{min-width:55px;font-size:12px}}
+</style>
+<small>OBSERVER MINIMUM &nbsp; / &nbsp; 022 &nbsp; / &nbsp; QEMU</small>
+<h1>Two deadlines for one field</h1>
+<p>How much work can happen before the question, and how much can wait until it arrives? Each square shows the cheapest method that met both limits on every tested stream.</p>
+<section>
+<label>Sites<select id="size"><option>64</option><option>32</option></select></label>
+<label>Unit<select id="metric"><option value="counted">Guest instructions</option><option value="ordinary">Elapsed guest ticks</option></select></label>
+<label>Advance limit applies to<select id="axis"><option value="span">Whole interval</option><option value="step">Single advance</option></select></label>
+<label>Advance budget<input type="number" min="0" step="1" value="10000" id="adv"></label>
+<label>Reply budget<input type="number" min="0" step="1" value="5000" id="rep"></label>
+</section>
+<strong id="choice" aria-live="polite"></strong>
+<article><table id="map"></table></article>
+<p id="legend">Select a square to set both limits. Rows increase the advance budget. Columns increase the reply budget. The labels mark changes in the winning method, with uneven numerical spacing. A dash means no method qualified.</p>
+<article><table><thead><tr><th>Method</th><th>Advance peak</th><th>Reply peak</th><th>Total ticks</th><th>With inverse</th></tr></thead><tbody id="details"></tbody></table></article>
+<footer>Lower total cost wins. Totals are median ticks per stream across six boots for the four mixed schedules. Eligibility includes the full-mask stress and changed futures. Intervals count advances through silence, including final catch-up. Setup, delivery and checks are charged in the total. Elapsed peaks include cold starts and scheduling. These are observed maxima, with no guarantee for future runs.</footer>
+<p>Gap keeps scores until a quiet stage. Local returns to compact phase every stage. Sticky expands permanently. Checkpoint expands independently. Eager and mask keep words current. Lazy waits for demand. Lag2 permits two unpaid layers. Bytes stores both polarities. Fused tracks the exact minimum during updates. Anchor uses one site to bound it.</p>
+<script>
+const data={"32": {"eager": {"total": 86951.38616071429, "returned": 98752.28013392857, "ordinary": {"step": 115070, "span": 130573, "reply": 291449}, "counted": {"step": 747, "span": 19516, "reply": 2243}}, "mask": {"total": 84821.41294642858, "returned": 96041.49776785714, "ordinary": {"step": 128871, "span": 136641, "reply": 63085}, "counted": {"step": 798, "span": 19649, "reply": 2212}}, "lazy": {"total": 87626.98660714287, "returned": 99260.47209821429, "ordinary": {"step": 189033, "span": 189033, "reply": 821955}, "counted": {"step": 18089, "span": 19667, "reply": 19538}}, "checkpoint": {"total": 102833.0625, "returned": 111903.67857142858, "ordinary": {"step": 82658, "span": 103933, "reply": 1004106}, "counted": {"step": 692, "span": 6414, "reply": 5480}}, "sticky": {"total": 79883.27120535713, "returned": 90765.85491071429, "ordinary": {"step": 190291, "span": 321826, "reply": 1859657}, "counted": {"step": 17644, "span": 19359, "reply": 16465}}, "local": {"total": 84213.51116071429, "returned": 92697.49553571429, "ordinary": {"step": 321863, "span": 347430, "reply": 490176}, "counted": {"step": 729, "span": 6414, "reply": 5446}}, "gap": {"total": 82119.8671875, "returned": 92181.34821428571, "ordinary": {"step": 432715, "span": 506900, "reply": 1964848}, "counted": {"step": 3728, "span": 8731, "reply": 5446}}, "lag2": {"total": 88921.05915178571, "returned": 100253.50669642858, "ordinary": {"step": 61346, "span": 80882, "reply": 97902}, "counted": {"step": 1309, "span": 19832, "reply": 3182}}, "bytes": {"total": 129438.35379464286, "returned": 142066.70982142858, "ordinary": {"step": 429126, "span": 1129166, "reply": 867650}, "counted": {"step": 1438, "span": 36351, "reply": 1674}}, "fused": {"total": 83661.77232142858, "returned": 95470.96651785714, "ordinary": {"step": 468272, "span": 847855, "reply": 29045}, "counted": {"step": 556, "span": 17287, "reply": 2212}}, "anchor": {"total": 83440.94754464287, "returned": 94847.76674107142, "ordinary": {"step": 50616, "span": 93573, "reply": 62086}, "counted": {"step": 550, "span": 17045, "reply": 2212}}}, "64": {"eager": {"total": 133068.984375, "returned": 152129.31138392858, "ordinary": {"step": 85322, "span": 250416, "reply": 295260}, "counted": {"step": 1371, "span": 40964, "reply": 4291}}, "mask": {"total": 131591.1138392857, "returned": 150895.32700892858, "ordinary": {"step": 666999, "span": 691863, "reply": 41995}, "counted": {"step": 1422, "span": 41111, "reply": 4260}}, "lazy": {"total": 133094.76785714284, "returned": 152515.96875, "ordinary": {"step": 207459, "span": 214896, "reply": 1183889}, "counted": {"step": 39243, "span": 41129, "reply": 42116}}, "checkpoint": {"total": 164389.14732142858, "returned": 178598.71651785716, "ordinary": {"step": 196137, "span": 345358, "reply": 1068042}, "counted": {"step": 1112, "span": 9741, "reply": 10954}}, "sticky": {"total": 121225.21651785713, "returned": 139947.58370535716, "ordinary": {"step": 169793, "span": 177822, "reply": 276871}, "counted": {"step": 38446, "span": 40504, "reply": 37179}}, "local": {"total": 122959.5, "returned": 136718.875, "ordinary": {"step": 379546, "span": 392607, "reply": 2042141}, "counted": {"step": 1149, "span": 9741, "reply": 10920}}, "gap": {"total": 119800.88839285714, "returned": 136753.0345982143, "ordinary": {"step": 331520, "span": 395826, "reply": 193399}, "counted": {"step": 7838, "span": 15328, "reply": 11517}}, "lag2": {"total": 139742.34598214287, "returned": 158657.02678571426, "ordinary": {"step": 512857, "span": 897250, "reply": 596181}, "counted": {"step": 2285, "span": 41336, "reply": 6148}}, "bytes": {"total": 187881.62053571426, "returned": 208292.36495535716, "ordinary": {"step": 410589, "span": 1172419, "reply": 341584}, "counted": {"step": 2488, "span": 64358, "reply": 3210}}, "fused": {"total": 128845.81584821429, "returned": 148171.95647321426, "ordinary": {"step": 266659, "span": 408295, "reply": 109002}, "counted": {"step": 1036, "span": 37531, "reply": 4260}}, "anchor": {"total": 128962.37946428571, "returned": 147654.8125, "ordinary": {"step": 495430, "span": 650682, "reply": 100122}, "counted": {"step": 1030, "span": 37135, "reply": 4260}}}};
+const by=id=>document.getElementById(id),fmt=x=>Math.round(x).toLocaleString('en-US');
+const colors={gap:'#7edaad',local:'#a1cff5',sticky:'#f5c471',anchor:'#edabbd',fused:'#afa5f1',mask:'#81dad9',eager:'#dfe9a6',bytes:'#ff9c73',lag2:'#c0b8a2'};
+const size=by('size'),metric=by('metric'),axis=by('axis'),adv=by('adv'),rep=by('rep');
+function model(n,m,a){
+ const rows=Object.entries(data[n]).map(([name,v])=>({name,x:v[m][a],y:v[m].reply,t:v.total,r:v.returned})).sort((u,v)=>u.t-v.t);
+ const active=rows.filter((v,i)=>!rows.slice(0,i).some(u=>u.x<=v.x&&u.y<=v.y));
+ const thresholds=k=>[...new Set([0,...active.map(v=>v[k])])].sort((u,v)=>u-v);
+ return {rows,X:thresholds('x'),Y:thresholds('y'),best:(x,y)=>active.find(v=>v.x<=x&&v.y<=y)?.name};
+}
+function paint(){
+ const {rows,X,Y,best}=model(size.value,metric.value,axis.value);
+ const x=Math.max(0,Math.floor(Number(adv.value))),y=Math.max(0,Math.floor(Number(rep.value)));
+ const winner=best(x,y);
+ by('choice').textContent=winner?winner+' wins at '+fmt(rows.find(v=>v.name===winner).t)+' ticks per stream':'No tested method met both limits';
+ by('map').innerHTML='<thead><tr><th>Advance ↓<br>Reply →</th>'+Y.map(q=>'<th>'+fmt(q)+'</th>').join('')+'</tr></thead><tbody>'+X.map((p,i)=>'<tr><td>'+fmt(p)+'</td>'+Y.map((q,j)=>{
+  const k=best(p,q),selected=p<=x&&q<=y&&(i+1===X.length||X[i+1]>x)&&(j+1===Y.length||Y[j+1]>y);
+  return '<td><button data-a="'+p+'" data-b="'+q+'" aria-label="Advance '+p+', reply '+q+', '+(k||'none')+'" class="'+(selected?'selected ':'')+(k?'':'none')+'" style="background-color:'+(colors[k]||'#243544')+'">'+(k||'—')+'</button></td>';
+ }).join('')+'</tr>').join('')+'</tbody>';
+ const cell=(v,d)=>'<td class="'+(v<=d?'ok':'no')+'">'+fmt(v)+(v>d?' ×':'')+'</td>';
+ by('details').innerHTML=rows.map(r=>'<tr class="'+(r.name===winner?'win':'')+'"><td>'+r.name+'</td>'+cell(r.x,x)+cell(r.y,y)+'<td>'+fmt(r.t)+'</td><td>'+fmt(r.r)+'</td></tr>').join('');
+}
+by('map').onclick=e=>{if(e.target.tagName==='BUTTON'){adv.value=e.target.dataset.a;rep.value=e.target.dataset.b;paint()}};
+for(const el of [size,metric,axis])el.onchange=()=>{
+ const factor=size.value==='32'?.5:1;
+ adv.value=metric.value==='ordinary'?400000:(axis.value==='span'?10000:1500)*factor;
+ rep.value=metric.value==='ordinary'?250000:5000*factor;
+ paint();
+};
+adv.oninput=rep.oninput=paint;paint();
+</script></html>

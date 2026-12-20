@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two deadlines for one field</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:clamp(12px,4vw,38px);max-width:1080px;background:#101d2b;color:#e4f1fa;font:16px/1.5 system-ui}
+small,footer,p{color:#bcd0dd}h1{font-size:clamp(24px,5vw,42px);line-height:1.1;margin:.4em 0}
+label{display:grid;gap:4px;font-size:.88rem}section{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+select,input{color:inherit;background:#1d3448;border:1px solid #69859b;font:inherit;border-radius:5px;padding:7px}
+input{width:9em}strong{color:#8df3d1;font-size:1.15em}table{width:100%;border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:6px 4px;border-bottom:1px solid #354959}th{font-size:13px}td:first-child,th:first-child{text-align:left}
+.ok{color:#8df3d1}.no{color:#ffb99a}.win{background:#18413f}footer{font-size:.89em}article{overflow:auto}
+#map td{padding:2px;border:0}#map th{text-align:center;white-space:nowrap}#map td:first-child{text-align:right;padding-right:12px;font-size:.86em}
+button{width:100%;min-width:65px;padding:10px 3px;border-radius:4px;border:0;font:bold 14px system-ui;color:#0c1a28;cursor:pointer}
+button:hover,button:focus-visible{outline:2px solid white}button.selected{box-shadow:inset 0 0 0 3px white,inset 0 0 0 5px #122736}
+button.none{color:#99b0c3;background:#243544}#legend{font-size:14px;margin:0 0 16px}
+@media(max-width:600px){td,th{font-size:12px}#map td:first-child{font-size:.72em}button{min-width:55px;font-size:12px}}
+</style>
+<small>OBSERVER MINIMUM &nbsp; / &nbsp; 022 &nbsp; / &nbsp; QEMU</small>
+<h1>Two deadlines for one field</h1>
+<p>How much work can happen before the question, and how much can wait until it arrives? Each square shows the cheapest method that met both limits on every tested stream.</p>
+<section>
+<label>Sites<select id="size"><option>64</option><option>32</option></select></label>
+<label>Unit<select id="metric"><option value="counted">Guest instructions</option><option value="ordinary">Elapsed guest ticks</option></select></label>
+<label>Advance limit applies to<select id="axis"><option value="span">Whole interval</option><option value="step">Single advance</option></select></label>
+<label>Advance budget<input type="number" min="0" step="1" value="10000" id="adv"></label>
+<label>Reply budget<input type="number" min="0" step="1" value="5000" id="rep"></label>
+</section>
+<strong id="choice" aria-live="polite"></strong>
+<article><table id="map"></table></article>
+<p id="legend">Select a square to set both limits. Rows increase the advance budget. Columns increase the reply budget. The labels mark changes in the winning method, with uneven numerical spacing. A dash means no method qualified.</p>
+<article><table><thead><tr><th>Method</th><th>Advance peak</th><th>Reply peak</th><th>Total ticks</th><th>With inverse</th></tr></thead><tbody id="details"></tbody></table></article>
+<footer>Lower total cost wins. Totals are median ticks per stream across six boots for the four mixed schedules. Eligibility includes the full-mask stress and changed futures. Intervals count advances through silence, including final catch-up. Setup, delivery and checks are charged in the total. Elapsed peaks include cold starts and scheduling. These are observed maxima, with no guarantee for future runs.</footer>
+<p>Gap keeps scores until a quiet stage. Local returns to compact phase every stage. Sticky expands permanently. Checkpoint expands independently. Eager and mask keep words current. Lazy waits for demand. Lag2 permits two unpaid layers. Bytes stores both polarities. Fused tracks the exact minimum during updates. Anchor uses one site to bound it.</p>
+<script>
+const data=/*MEASUREMENTS*/;
+const by=id=>document.getElementById(id),fmt=x=>Math.round(x).toLocaleString('en-US');
+const colors={gap:'#7edaad',local:'#a1cff5',sticky:'#f5c471',anchor:'#edabbd',fused:'#afa5f1',mask:'#81dad9',eager:'#dfe9a6',bytes:'#ff9c73',lag2:'#c0b8a2'};
+const size=by('size'),metric=by('metric'),axis=by('axis'),adv=by('adv'),rep=by('rep');
+function model(n,m,a){
+ const rows=Object.entries(data[n]).map(([name,v])=>({name,x:v[m][a],y:v[m].reply,t:v.total,r:v.returned})).sort((u,v)=>u.t-v.t);
+ const active=rows.filter((v,i)=>!rows.slice(0,i).some(u=>u.x<=v.x&&u.y<=v.y));
+ const thresholds=k=>[...new Set([0,...active.map(v=>v[k])])].sort((u,v)=>u-v);
+ return {rows,X:thresholds('x'),Y:thresholds('y'),best:(x,y)=>active.find(v=>v.x<=x&&v.y<=y)?.name};
+}
+function paint(){
+ const {rows,X,Y,best}=model(size.value,metric.value,axis.value);
+ const x=Math.max(0,Math.floor(Number(adv.value))),y=Math.max(0,Math.floor(Number(rep.value)));
+ const winner=best(x,y);
+ by('choice').textContent=winner?winner+' wins at '+fmt(rows.find(v=>v.name===winner).t)+' ticks per stream':'No tested method met both limits';
+ by('map').innerHTML='<thead><tr><th>Advance ↓<br>Reply →</th>'+Y.map(q=>'<th>'+fmt(q)+'</th>').join('')+'</tr></thead><tbody>'+X.map((p,i)=>'<tr><td>'+fmt(p)+'</td>'+Y.map((q,j)=>{
+  const k=best(p,q),selected=p<=x&&q<=y&&(i+1===X.length||X[i+1]>x)&&(j+1===Y.length||Y[j+1]>y);
+  return '<td><button data-a="'+p+'" data-b="'+q+'" aria-label="Advance '+p+', reply '+q+', '+(k||'none')+'" class="'+(selected?'selected ':'')+(k?'':'none')+'" style="background-color:'+(colors[k]||'#243544')+'">'+(k||'—')+'</button></td>';
+ }).join('')+'</tr>').join('')+'</tbody>';
+ const cell=(v,d)=>'<td class="'+(v<=d?'ok':'no')+'">'+fmt(v)+(v>d?' ×':'')+'</td>';
+ by('details').innerHTML=rows.map(r=>'<tr class="'+(r.name===winner?'win':'')+'"><td>'+r.name+'</td>'+cell(r.x,x)+cell(r.y,y)+'<td>'+fmt(r.t)+'</td><td>'+fmt(r.r)+'</td></tr>').join('');
+}
+by('map').onclick=e=>{if(e.target.tagName==='BUTTON'){adv.value=e.target.dataset.a;rep.value=e.target.dataset.b;paint()}};
+for(const el of [size,metric,axis])el.onchange=()=>{
+ const factor=size.value==='32'?.5:1;
+ adv.value=metric.value==='ordinary'?400000:(axis.value==='span'?10000:1500)*factor;
+ rep.value=metric.value==='ordinary'?250000:5000*factor;
+ paint();
+};
+adv.oninput=rep.oninput=paint;paint();
+</script></html>

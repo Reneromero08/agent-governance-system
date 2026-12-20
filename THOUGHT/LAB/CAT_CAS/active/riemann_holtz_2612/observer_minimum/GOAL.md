@@ -290,3 +290,14 @@ then immediate mask words, then both signed residuals. The last layout
 cut peak reply instructions by 24.6% and cost 3.24 times mask overall.
 Elapsed deadlines selected gap then mask. Keep the two budgets distinct.
 No observed maximum guarantees future timing. Stop local tuning.
+
+## Trial 022 · two simultaneous deadlines
+
+[Joint budget map](dual.html) · [Report](DUAL.md) · [Ledger](DUAL_TABLES.md)
+
+At 64 sites the tested methods could meet 10,000 instructions between
+observations or 5,000 per response separately. None met both. A compact
+checkpoint saves advances through silence. Immediate words shift cost
+before reveal. A single-site origin saved six peak instructions versus
+a direct fused minimum. Stop local tuning. Count the initial interval,
+terminal catch-up and whether a deadline resets each tick or each reply.

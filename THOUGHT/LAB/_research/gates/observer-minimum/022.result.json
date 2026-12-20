@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/dual_pairs.json",
+  "sha256": "4454d5babf5839a827c2bc6ee26e3dba49fd533465e4dc4d88e09eed65189e90",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/dual.py --verify",
+  "limits": "Observed paired maxima. Single advances and cumulative intervals separate. Raw SHA256 5d040aa0c35209e981e62e4b19e4b82218b445c9b1d6a4a7b774ce814fdb8f31"
+}
