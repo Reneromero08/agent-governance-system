@@ -70,3 +70,7 @@ in this directory and on the Lab board.
 - The research goal remains open. For each new mechanism derive the best
   direct sufficient statistics first. Require a concrete operation or memory
   separation that survives their use before registering measurements.
+- [Existence under arbitrary jumps](OCCUPANCY.md) · solved the exact
+  state count and measured canonicalization against three direct controls.
+  Four of nine regimes cleared the threshold. Five failed, so this trial
+  is closed. Density alone cannot justify retuning it.

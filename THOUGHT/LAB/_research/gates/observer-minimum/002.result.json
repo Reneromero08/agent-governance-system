@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/occupancy_pairs.json",
+  "sha256": "af869df7455f07df611804d0a1371b2bfedd7faf702aeaf44fe86033b44b09ae",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/occupancy.py --verify",
+  "limits": "Host CPython occupancy only. Raw SHA256 2028bf7c1a3a7f2bf5520426a48507282f66a04ab814388ae36639eb90b5dcf1"
+}

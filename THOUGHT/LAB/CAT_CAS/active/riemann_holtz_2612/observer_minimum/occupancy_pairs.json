@@ -1,0 +1,188 @@
+{
+  "plan_sha256": "2536b855b6c9d9f8218d4467dc55ac05f8305e2239f4d0811c86225f36f9f55c",
+  "trials": [
+    "canonical-gaps"
+  ],
+  "rows": {
+    "256-light": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "candidate": {
+        "value": 0.962173668893453,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "uncertainty": 0.0068161161651575375,
+      "valid": true,
+      "signal": 138256,
+      "noise": 0
+    },
+    "256-dense": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "candidate": {
+        "value": 0.8345640806489364,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "uncertainty": 0.010626300887972673,
+      "valid": true,
+      "signal": 2093,
+      "noise": 0
+    },
+    "256-cluster": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "candidate": {
+        "value": 1.0179343042822506,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "uncertainty": 0.01705650028177752,
+      "valid": true,
+      "signal": 326580,
+      "noise": 0
+    },
+    "4096-light": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "candidate": {
+        "value": 0.9143074691225359,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "uncertainty": 0.05970208237795971,
+      "valid": true,
+      "signal": 138019,
+      "noise": 0
+    },
+    "4096-dense": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "candidate": {
+        "value": 0.7846817490905911,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "uncertainty": 0.13060127173525649,
+      "valid": true,
+      "signal": 2391,
+      "noise": 0
+    },
+    "4096-cluster": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "candidate": {
+        "value": 0.9650021328054531,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "uncertainty": 0.035149410600912034,
+      "valid": true,
+      "signal": 326553,
+      "noise": 0
+    },
+    "16384-light": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "candidate": {
+        "value": 0.8710951546506456,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "uncertainty": 0.018390645104425007,
+      "valid": true,
+      "signal": 138516,
+      "noise": 0
+    },
+    "16384-dense": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "candidate": {
+        "value": 0.7216397833462013,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "uncertainty": 0.02800922899347813,
+      "valid": true,
+      "signal": 2113,
+      "noise": 0
+    },
+    "16384-cluster": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "candidate": {
+        "value": 0.9485169815548647,
+        "costs": {
+          "dirty_bits": 0,
+          "phase_bits": 32
+        }
+      },
+      "uncertainty": 0.023222325512647912,
+      "valid": true,
+      "signal": 327766,
+      "noise": 0
+    }
+  }
+}
