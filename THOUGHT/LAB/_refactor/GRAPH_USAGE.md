@@ -479,3 +479,15 @@ They include 43 references in the vendored QGT documentation, five local
 firmware or probe references and 15 historical references to older project
 documents or code. Keep these out of the graph until the actual destination
 is known. Absence from the checkout says nothing about an external archive.
+
+### Git-only citations
+
+The 15 AGS references from the follow-up review now have 10 historical
+destinations in [git_citations.tsv](git_citations.tsv). Each row records
+the source, line, old link, commit, repository path and object ID.
+A `links/historical` endpoint named `git/<commit>/<path>` identifies a
+preserved version. The citation alone cannot establish which edit its
+author saw. From the repository root use `git show <commit>:<path>` for a
+file or `git ls-tree <commit>:<path>` for a directory. The overlay requires
+the matching object locally and keeps every source line. A shortest-path
+trace shows one route per destination.

@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 
 if __package__:
     from . import repo_graph as graph, d07_headers as d07
@@ -295,9 +296,50 @@ def historical_links(db):
             yield src, dst, "links", "reviewed", line, old
 
 
+GIT_CITATIONS = Path(__file__).with_name("git_citations.tsv")
+
+
+def git_citations(db):
+    """Expose a historical endpoint only for an unchanged citation and exact Git object."""
+    pending = {}
+    sources = {}
+    for row in GIT_CITATIONS.read_text(encoding="utf-8").splitlines():
+        name, number, old, commit, path, oid = row.split("\t")
+        line = int(number)
+        if (line < 1 or not name.endswith(".md") or not old or
+                any(not re.fullmatch("[0-9a-f]{40}", key) for key in (commit, oid)) or
+                any(not re.fullmatch(r"[A-Za-z0-9_./-]+", part) or Path(part).is_absolute()
+                    or ".." in Path(part).parts for part in (name, path)) or
+                Path(old).is_absolute() or Path(old).name != Path(path).name):
+            raise ValueError("Invalid Git citation")
+        src = LAB + name
+        if src not in sources:
+            pin = db.execute("SELECT sha FROM files WHERE path=? AND tracked=1", (src,)).fetchone()
+            data = current(src, pin[0]) if pin else None
+            sources[src] = data.decode("utf-8").splitlines() if data else []
+        lines = sources[src]
+        if (line <= len(lines) and f"]({old})" in lines[line - 1]
+                and not (graph.ROOT / src).parent.joinpath(old).exists()):
+            pending.setdefault(f"{commit}:{path}", []).append(
+                (src, f"git/{commit}/{path}", "links", "historical", line, old, oid))
+    if not pending:
+        return
+    objects = subprocess.check_output(
+        ["git", "--no-replace-objects", "cat-file", "--batch-check=%(objectname) %(objecttype)"],
+        cwd=graph.ROOT, input="".join(key + "\n" for key in pending), text=True)
+    for rows, obj in zip(pending.values(), objects.splitlines(), strict=True):
+        for edge in rows:
+            kind = "tree" if edge[5].endswith("/") else "blob"
+            if obj == f"{edge[6]} {kind}":
+                yield edge[:6]
+
+
 def decorate(db, kind=None, ambiguous=False):
     """Overlay a read-only file or a private vault snapshot for one trace."""
-    extra = list(historical_links(db)) if kind in (None, "links") else []
+    extra = []
+    if kind in (None, "links"):
+        extra.extend(historical_links(db))
+        extra.extend(git_citations(db))
     if kind in (None, "hash_ref", "derived_from", "generated_by"):
         for row in hashes(db, details=False):
             if "dst" in row and kind in (None, "hash_ref"):
