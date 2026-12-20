@@ -24,6 +24,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Can the observer build the instrument?](invention.md) checks synthesis from anonymous readings and identifies exactly which menus make it possible.
 
+[How much shared experience does a rule need?](shared_reference.md) shows when the receiver can use a decision without identifying the whole frame.
+
 ## Which experiment would change the answer?
 
 The previous account brought together three failures that call for different repairs.
