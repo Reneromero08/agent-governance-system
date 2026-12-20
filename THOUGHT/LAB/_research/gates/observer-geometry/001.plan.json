@@ -1,0 +1,18 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_qemu",
+  "objective": "Reduce complete eight-mode identity reconstruction time in QEMU",
+  "metric": "guest ticks per answer relative to matched direct centers",
+  "direction": "min",
+  "mechanism": "displaced paired samples with a measured placement correction",
+  "baseline": "eight dedicated direct center decisions",
+  "baseline_reason": "one comparison per bit, no pilot and no uniform ADC needed",
+  "prediction": "four fewer samples save at least five percent after precision and pilot",
+  "falsifier": "missing the margin in either family or calibration regime",
+  "intervention": "wrong answers with calibration removed per endpoint and interior sweep",
+  "negative_control": "changed answers after complementing unused tape",
+  "uncertainty_method": "maximum absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05, "min_signal": 1, "max_noise": 0,
+  "caps": {"dirty_bits": 0, "readonly_bytes": 61568},
+  "trial_limit": 1,
+  "holdouts": ["10-1","10-64","11-1","11-64"]
+}
