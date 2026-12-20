@@ -337,6 +337,12 @@ def git_citations(db):
 def decorate(db, kind=None, ambiguous=False):
     """Overlay a read-only file or a private vault snapshot for one trace."""
     extra = []
+    if kind == "commit":
+        if __package__:
+            from . import commit_registry
+        else:
+            import commit_registry
+        extra.extend(commit_registry.edges(db))
     if kind in (None, "links"):
         extra.extend(historical_links(db))
         extra.extend(git_citations(db))

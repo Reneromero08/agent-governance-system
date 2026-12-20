@@ -500,3 +500,17 @@ from the [upstream tree](https://github.com/tsotchke/quantum_geometric_tensor/tr
 The review used the complete recursive Git tree and compared Git blob IDs.
 An edited source needs review. A restored destination is reported as present.
 Neither case silently inherits a graph link.
+
+### Historical Git references
+
+Use `ags-graph trace <receipt.json> --out --kind commit` on demand.
+`commit/local` resolves in this checkout. `commit/d02` records reachability
+in the verified [D02 archive](REPLAY_GUIDE.md#d02-audio-evidence). Neither
+establishes the scientific claim or implies an experiment belongs to D02.
+The graph checks the indexed source pin and skips unresolved IDs.
+
+`python -B -m _refactor.commit_registry` summarizes the reviewed CAT_CAS
+JSON snapshot. The [registry](commit_registry.tsv) records relative path,
+SHA-256 and one ID:line:status per distinct ID in each file. To review
+updates, pass `--build-from "$OBJECTS"` with the verified D02 objects
+and compare stdout to the registry. A missing ID may refer to another repo.
