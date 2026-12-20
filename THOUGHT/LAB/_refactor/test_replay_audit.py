@@ -47,6 +47,26 @@ class ReplayTests(unittest.TestCase):
                 errors = list(replay.changes(self.g, self.case, self.saved))
                 self.assertIn(f"changed: {path}", errors)
 
+    def test_receipt_diagnostics_require_exact_fields_and_preserved_bytes(self):
+        old = b'{"receipt":{"receipt_hash":"' + b'a'*64 + b'"},"measurement":0.10000000000000001}'
+        new = old.replace(b'a'*64, b'b'*64)
+        self.assertEqual(replay.receipt_fields(old, new), ["receipt.receipt_hash"])
+        for other in (new.replace(b'0001}', b'0002}'), new.replace(b'measurement', b'value'),
+                      new.replace(b'b'*64, b'bad'), new + b'\n'):
+            self.assertFalse(replay.receipt_fields(old, other))
+        self.assertFalse(replay.receipt_fields(old.replace(b'"receipt"', b'"data"'),
+                                               new.replace(b'"receipt"', b'"data"')))
+        with self.assertRaises(ValueError):
+            replay.receipt_fields(old, b'{"x":1,"x":2}')
+
+    def test_explained_receipt_change_still_fails(self):
+        self.g.sha[self.record] = "f"*64
+        with patch.object(replay, "evidence_difference", return_value="receipt hashes only"), \
+                patch.object(replay, "read_manifest", return_value=self.saved), \
+                redirect_stdout(io.StringIO()) as output:
+            self.assertFalse(replay.audit(self.g, ["spectral_150_160"], mode="current"))
+        self.assertIn(f"changed: {self.record} · receipt hashes only", output.getvalue())
+
     def test_missing_dependency_cannot_disappear_from_audit_or_reruns(self):
         del self.g.sha[self.helper]
         self.g.code.clear()

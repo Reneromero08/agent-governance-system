@@ -448,13 +448,89 @@ def read_manifest(name):
     return json.loads(path.read_bytes())
 
 
-def changes(info, case, baseline):
+_RECEIPT_FIELDS = {
+    ("formalgen_certification", "lean_lock_sha256"),
+    ("formalgen_certification", "mechanism_receipt_hash"),
+    ("formalgen_certification", "upstream_receipt_hash"),
+    ("receipt", "receipt_hash"),
+    ("receipt", "parent_receipt_hash"),
+    ("receipt", "metadata", "lean_lock_sha256"),
+    ("receipt", "metadata", "mechanism_receipt_hash"),
+}
+
+
+def receipt_fields(before, after):
+    """Report only substitutions of existing digests at reviewed JSON paths."""
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError("duplicate evidence key")
+        return result
+
+    def invalid(value):
+        raise ValueError(f"invalid JSON constant {value}")
+
+    def parse(raw):
+        return json.loads(raw, object_pairs_hook=unique, parse_constant=invalid)
+
+    old, new = parse(before), parse(after)
+    changed = []
+    substitutions = []
+    for path in sorted(_RECEIPT_FIELDS):
+        left, right = old, new
+        for key in path[:-1]:
+            left = left.get(key) if isinstance(left, dict) else None
+            right = right.get(key) if isinstance(right, dict) else None
+        if not isinstance(left, dict) or not isinstance(right, dict):
+            continue
+        key = path[-1]
+        values = left.get(key), right.get(key)
+        if values[0] != values[1] and all(isinstance(v, str) and graph.SHA256.fullmatch(v)
+                                         for v in values):
+            changed.append(".".join(path))
+            substitutions.append((key, *values))
+            left[key] = right[key]
+    # Keep bools distinct from integers and preserve list order.
+    if json.dumps(old, sort_keys=True, allow_nan=False) != json.dumps(new, sort_keys=True, allow_nan=False):
+        return []
+    # Also require exact bytes outside these substitutions. JSON parsing
+    # alone can round distinct decimal measurements to the same float.
+    for key, previous, replacement in substitutions:
+        pattern = rb'("' + key.encode() + rb'"\s*:\s*")' + previous.encode() + rb'"'
+        before = re.sub(pattern, lambda m: m[1] + replacement.encode() + b'"', before)
+    return changed if before == after else []
+
+
+def evidence_difference(path, revision, expected, observed):
+    """Diagnostic only. Never turn a mismatch into a successful replay."""
+    try:
+        if not graph.regular(LAB / path):
+            return "unclassified"
+        oid = revision_blobs(revision, [path])[path]
+        original = graph.git("cat-file", "blob", oid)
+        current = (graph.ROOT / LAB / path).read_bytes()
+        if (hashlib.sha256(original).hexdigest() != expected or
+                hashlib.sha256(current).hexdigest() != observed):
+            return "unverified comparison"
+        fields = receipt_fields(original, current)
+    except (KeyError, OSError, ValueError, RecursionError, subprocess.CalledProcessError):
+        return "unclassified"
+    if fields:
+        return "receipt hashes only (" + ", ".join(fields) + ")"
+    return "inspect evidence"
+
+
+def changes(info, case, baseline, *, explain=False):
     """Compare saved paths first so lost imports cannot hide deleted files."""
     for path, sha in frozen_files(baseline).items():
         if path not in info.sha:
             yield f"missing: {path}"
         elif info.sha[path] != sha:
-            yield f"changed: {path}"
+            if explain and path.suffix == ".json" and str(path) in baseline["records"]:
+                reason = evidence_difference(path, case.revision, sha, info.sha[path])
+                yield f"changed: {path} · {reason}"
+            else:
+                yield f"changed: {path}"
     current = snapshot(info, case)
     for group in graph.REPLAY_GROUPS:
         for p in sorted(set(current[group]) - set(baseline[group])):
@@ -490,7 +566,7 @@ def audit(info, names, mode="both", details=False):
         if mode != "history":
             problems = []
             try:
-                problems.extend(changes(info, case, saved))
+                problems.extend(changes(info, case, saved, explain=True))
             except errors as exc:
                 problems.append(str(exc))
             if problems:

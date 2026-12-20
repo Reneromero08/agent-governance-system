@@ -103,6 +103,27 @@ exits 1. The auditor never changes a baseline or executes a replay.
 | `--mode history` | Do the registered case and saved SHA-256 values agree with the original Git blobs? | Inspect the pinned revision and record. Preserve the original manifest. |
 | `--mode current` | Do the live bytes and reachable files still match the saved manifest? | Inspect the changed paths, additions, missing inputs or unresolved loaders. Run the relevant experiment checks before making a behavioral claim. |
 
+### Reading evidence changes
+
+For a changed JSON record, `receipt hashes only` lists the exact fields
+that changed. The auditor checks the original Git blob against the saved
+digest and the local file against the live scan. It then substitutes only
+recognized certification and receipt digests and compares every remaining
+byte. A difference still exits 1. The label does not validate a new seal.
+
+For `inspect evidence`, review the full diff against the registered revision.
+For `unclassified` or `unverified comparison`, check that both inputs are
+available and stable. Keep original manifests intact.
+
+### Audit on 2026-12-20
+
+All 1,719 historical pins across 19 cases verified. Four cases matched the
+live checkout. The other 15 had source or coverage differences. Fourteen
+JSON records across seven cases differed only in receipt hashes. These
+were commitment distance, challenge memory, timing inquiry, rule recall,
+adaptive memory, online map and strategy audit. The recorded measurements
+were unchanged. No experiments were rerun.
+
 ### Audit on 2026-12-13
 
 All 1,719 saved hashes across 19 manifests matched their original Git
