@@ -1,0 +1,33 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/012",
+  "change": "Autonomous amplitude evolution on a hypercube for nearest-pattern decoding. No handoff or input promise.",
+  "objective": "Decode a noisy message by fixed dynamics with only a terminal observation, and measure the cost relative to direct decoding",
+  "metric": "paired time ratio of quickest fixed motion to quickest direct decoder",
+  "direction": "min",
+  "mechanism": "Repeated local rotations and fixed axis cycling concentrate signed correlations at output vertices",
+  "baseline": "Best packed Hamming scan, in-place Walsh transform or table-assisted fast transform",
+  "baseline_reason": "Direct can use the same factorization and avoid the physical permutation while measuring the same peak.",
+  "prediction": "Terminal observation gives every exact nearest pattern. Test if the fixed motion also saves five percent in each family.",
+  "falsifier": "Any wrong decision, failed energy check, weak mixing intervention, failed negation control or any missing timing margin for speed",
+  "intervention": "Fraction of decisions wrong when coupling is removed and fixed routing retained",
+  "negative_control": "Errors under complemented input, tape and guard after accounting for inverted output sign",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 0.75,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 8,
+    "readonly_bytes": 61568,
+    "clean_bytes": 256
+  },
+  "trial_limit": 2,
+  "holdouts": [
+    "13141-13146-32-uniform",
+    "13141-13146-32-light",
+    "13141-13146-32-boundary",
+    "13141-13146-64-uniform",
+    "13141-13146-64-light",
+    "13141-13146-64-boundary"
+  ]
+}
