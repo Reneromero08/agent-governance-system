@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis","replaces":"compass-semiosis/010",
+ "change":"Replace storage optimization with active construction of predictive predicates on resettable lamp machines. No supplied law list.",
+ "objective":"Set the lamp to a requested value after an unseen sequence without intervening readings",
+ "metric":"successful terminal repairs out of 2048 per panel, exact paired counts",
+ "direction":"max",
+ "mechanism":"Query empty word then FIFO prepend 0 and 1 only to tests splitting a previously equal signature pair. Decode successors by lexicographically first compatible full signature using all measured suffix pairs and first representative. Shortest predicted repair length at most 19, lex ties, empty fallback.",
+ "baseline":"strongest panel of breadth first, random frontier, and prepend only on reaching a new dock of desired color (separate fixed 0 and 1 arms), identical decoder",
+ "baseline_reason":"flat exploration, stochastic deep exploration and simple recursive reward propagation with identical caps",
+ "prediction":"at least 103 extra repairs over strongest and over one-step vocabulary in each panel",
+ "falsifier":"missed margin, false closure, invalid split, cost overrun or reversed dock order changes candidate repairs",
+ "intervention":"positive part of extra successes over empty plus both single switches only",
+ "negative_control":"changed candidate commands under reversed dock order",
+ "uncertainty_method":"finite panels only. 32 machines each, Random seeds 880000..31 ring and 881000..31 mixed. 20 shuffled docks, first action cycle, second identity or random permutation respectively, 4 random lit. 64 random starts and goals each with random 48-switch prefixes drawn separately after training. No interim readings. Log paired outcomes and query cost. No population inference.",
+ "min_effect":103,"min_signal":103,"max_noise":0,
+ "caps":{"reset readings per machine":820,"switches per machine":8400,"terminal switches per task":19},
+ "trial_limit":1,"holdouts":["ring88","mixed88"]
+}
