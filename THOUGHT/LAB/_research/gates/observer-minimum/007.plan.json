@@ -1,0 +1,43 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/006",
+  "change": "New finite horizon, constructive rank and streaming subset encoding with zero post-setup reads. Charge all conversion costs against packed controls.",
+  "objective": "Reduce full elapsed QEMU time for exact online 220-step walks at equal clean workspace per pair",
+  "metric": "codec ticks over fastest matched control per boot with 4096 ticks per word",
+  "direction": "min",
+  "mechanism": "conditional negative-set, loss and gain subset encoding of all 440 reachable boundaries",
+  "baseline": "trial 006 packed, plus horizon-aware mixed width at 624 bytes or full width on demand at 4240 bytes",
+  "baseline_reason": "Can avoid encoding by caching first visits and spend all available table space on exact changes",
+  "prediction": "Eliminating rereads on repeated crossings repays construction and decoding by five percent even after comparison with the stronger matched update",
+  "falsifier": "Any primary time margin misses five percent or a codec reads the histogram after construction",
+  "intervention": "fraction of online source probes removed versus packed after construction, required to be one",
+  "negative_control": "errors under half-turn complementation with complemented dirty guard",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "readonly_bytes": 61568,
+    "clean_bytes": 4240
+  },
+  "trial_limit": 2,
+  "holdouts": [
+    "stream-pool-random",
+    "stream-pool-sweep",
+    "stream-pool-batch",
+    "stream-pool-heavy",
+    "stream-line-random",
+    "stream-line-sweep",
+    "stream-line-batch",
+    "stream-line-heavy",
+    "rank-pool-random",
+    "rank-pool-sweep",
+    "rank-pool-batch",
+    "rank-pool-heavy",
+    "rank-line-random",
+    "rank-line-sweep",
+    "rank-line-batch",
+    "rank-line-heavy"
+  ]
+}
