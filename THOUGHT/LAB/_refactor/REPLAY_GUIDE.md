@@ -4,6 +4,29 @@
 
 ## Start here
 
+For the reviewed Compass environment, run this from the Lab.
+
+```sh
+python3 -B -m _refactor.compass_compatibility
+```
+
+This checks all 19 original manifests against Git. Four must still match
+exactly. For the other 15, the [December 20 review](compass_compatibility_v1.json)
+pins two SHA-256 values per case. Each hashes a complete manifest serialized
+as sorted, compact JSON. The first covers the historical manifest. The second
+covers the live graph snapshot with the reviewed Git revision as its source.
+The checker verifies the snapshot's files against that revision as well.
+
+Recorded Python inputs must match exactly. A changed evidence record must
+pass the byte comparison below. Changes in shared tooling, receipt hashes
+and reachable dependencies must match the reviewed snapshot. A new
+difference requires investigation. Keep the original manifests and this
+review intact when evaluating another revision.
+
+The [case verifier results](COMPASS_REPLAYS.md) document the checks run for
+this review. The command above checks inputs only. The strict historical
+comparison below continues to report differences from the original checkout.
+
 ```sh
 ags-graph replay
 ags-graph replay partial_trust --json

@@ -4,6 +4,52 @@
 
 ## Experiments and checks
 
+### Compatibility review · 2026-12-20
+
+At `075904e45`, all 15 affected study verifiers and all seven registered
+strict FormalGen audits passed with the checkout read-only and networking
+disabled. Adaptive Memory still failed its recovery criterion. The verifier
+confirmed that negative result. This was a replay of the recorded checks,
+not a new acquisition or a claim that the tooling is identical.
+
+| Cases | Checks run in each study |
+| --- | --- |
+| Blind Refinement, Calibration Drift, Moving Reference, Radical Readout, Selective Resolution, Intervention Calibration, Shared World, New Measurements | `python3 -B verify.py --check` |
+| Challenge Memory, Timing Inquiry, Commitment Distance, Rule Recall, Adaptive Memory, Online Map, Strategy Audit | `python3 -B verify.py` and `python3 -B ../../../../FORMALGEN/cli.py audit . --strict` |
+
+The [compatibility check](REPLAY_GUIDE.md#start-here) verified all 1,719
+historical pins. Four cases still match the original inputs. The other 15
+match the separately reviewed environment. The 14 changed evidence records
+differ only in receipt hashes. No recorded Python input changed.
+
+#### Seven measurement consumers
+
+The shared reader matches the SHA-256 in all seven tapes again. The Git
+verifier handles 16 V15.1/V16 aliases separately. Run this from the Lab
+to check the tape libraries, raw record hashes and nested source links
+against the committed tree.
+
+```sh
+python3 -B -m _refactor.compass_freeze --revision HEAD CAT_CAS/active/birth_of_a_compass/{anonymous_memory,asking_for_help,challenge_memory,commitment_distance,future_questions,steering_inquiry,timing_inquiry}/tape.json
+```
+
+Three of these seven are in the second row above. Future Questions passed
+`python3 -B run_future.py check` with Lean 4.35.0 on PATH. The remaining
+three also pin the auditor in `proofs.json`. Their ordinary checks correctly
+reject today's auditor. Replacing the auditor alone fails because the current
+package imports a newer API. Use the [historical proof replay](replay_compass_proofs.sh)
+from the Lab with an allocated disk Scratch payload in `AGS_LAB_SCRATCH`,
+the project Python environment and Lean 4.35.0 on PATH.
+
+```sh
+bash _refactor/replay_compass_proofs.sh
+```
+
+Asking for Help, Anonymous Memory and Steering Inquiry passed their original
+`check` commands with ten FormalGen modules from `c73aa346a` visible only
+inside the replay process. The Lab remains read-only. No historical
+receipt is regenerated in place.
+
 ### FormalGen compatibility check · 2026-12-14
 
 `ags-graph replay --full --json` verified 1,719 historical entries across 19

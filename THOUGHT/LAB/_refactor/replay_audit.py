@@ -501,18 +501,25 @@ def receipt_fields(before, after):
     return changed if before == after else []
 
 
+def verified_receipt_fields(path, revision, expected, observed):
+    """Return changed digest paths only for a byte-verified comparison."""
+    if not graph.regular(LAB / path):
+        raise ValueError("not a regular evidence file")
+    oid = revision_blobs(revision, [path])[path]
+    original = graph.git("cat-file", "blob", oid)
+    current = (graph.ROOT / LAB / path).read_bytes()
+    if (hashlib.sha256(original).hexdigest() != expected or
+            hashlib.sha256(current).hexdigest() != observed):
+        return None
+    return receipt_fields(original, current)
+
+
 def evidence_difference(path, revision, expected, observed):
     """Diagnostic only. Never turn a mismatch into a successful replay."""
     try:
-        if not graph.regular(LAB / path):
-            return "unclassified"
-        oid = revision_blobs(revision, [path])[path]
-        original = graph.git("cat-file", "blob", oid)
-        current = (graph.ROOT / LAB / path).read_bytes()
-        if (hashlib.sha256(original).hexdigest() != expected or
-                hashlib.sha256(current).hexdigest() != observed):
+        fields = verified_receipt_fields(path, revision, expected, observed)
+        if fields is None:
             return "unverified comparison"
-        fields = receipt_fields(original, current)
     except (KeyError, OSError, ValueError, RecursionError, subprocess.CalledProcessError):
         return "unclassified"
     if fields:

@@ -1,0 +1,66 @@
+{
+  "schema": "lab.compass.compatibility.v1",
+  "revision": "075904e4508887c47cb43fa5b8e0783a0a8238ee",
+  "cases": {
+    "blind_refinement": {
+      "original": "f432ad2f39c60fb22211730b60b434692c95c708ec8c700efd134eab739ca7c1",
+      "current": "5eab936db972f514c1dbde1a5f4ce719ce0d5b6d1ff8e5b288759d4119b001ae"
+    },
+    "calibration_drift": {
+      "original": "368a611188b9c9e71e3ab207d34d3791e25278a51e88360579fc49be12a85422",
+      "current": "eee5b508d7f206c722217b0387957eb01533d1fa3617c7abf5d5640748a7ea31"
+    },
+    "moving_reference": {
+      "original": "474e79b54ea9ad6334ba13c0b432d41d7830087d3eb6de378c889a6a7fe85a8c",
+      "current": "9264b16024f1dbdaf96c8d8f9861e448983ac065a8f166ba8b12b0c7fd28e2a4"
+    },
+    "commitment_distance": {
+      "original": "693ab94a6ac992a4d28084d0a2502c2b9de3fcbf86775fc81671897ec8c35012",
+      "current": "fb9bde7651ec5cb16bff7236bfe53ecc54c5be8d64406bd4ed24cbdc97991308"
+    },
+    "radical_readout": {
+      "original": "496485fd3df0741aded1cbc6de86d9bbec35cd0c1648f2546a8fe875354095b7",
+      "current": "698c13a4d02ff5795b9fe6d575da3514c26af78ea9f93ba50d85a22792a94b70"
+    },
+    "selective_resolution": {
+      "original": "5c33f954ca1c2cc2a0ede742636eeec38a431f52ac5d4b524645cc67ce3c0e98",
+      "current": "b6cd4a0205180cca84ff6beacce1fb55a8bd0ba979859aa473f9223a16249fdc"
+    },
+    "intervention_calibration": {
+      "original": "09140bb1322be4daecf3c172b184ddb93d0f7c3a46c42b3d716176124474453d",
+      "current": "cc32a6e6b9e216b51ef5e680a78c4e9438b48f610f8ee82f6ffb0479a481ff37"
+    },
+    "shared_world": {
+      "original": "ec5b2983e1422f6826fabf525574611b65f9faeadd2c131ddd32580eefcbad1c",
+      "current": "d7fdfaeefc72de202c1866261e7cb0c5840c57d6321e2514e5c9b6a5987cec3f"
+    },
+    "new_measurements": {
+      "original": "b2793641cea4ecc8d0826cf7607dac337641a67c7faa008de16b201fab02589d",
+      "current": "a0bfd811b7cf5127b37c40c3905241e8f236d69950b7561d170b3572e18135f3"
+    },
+    "challenge_memory": {
+      "original": "29146f8e636975b4e43ac36bfd7b3ce0e26200401b87a1abeff6297d1415522a",
+      "current": "1e7876552bc80db77440d94b736a5c2217aa75e7829eea6b16cf20642502bc01"
+    },
+    "timing_inquiry": {
+      "original": "90b6e8abc4f04a068881f5e9202e60aa94aa07ac47f73926c1d462eaf57f0525",
+      "current": "1ca6a8bd10dd45c3d74a1b1ec3aa8945220e07cf7a746b58042cdcde0dacaac0"
+    },
+    "rule_recall": {
+      "original": "9235e9589b309867ac080b14f81fb369d607d5439a4ba96c396445d0cd5fcf36",
+      "current": "4e62ed002926d6bc9faa69d0860660a7c8a90ccac975df13d66f651313172de0"
+    },
+    "adaptive_memory": {
+      "original": "c2c830e8fa00cb0d6509dfc320815f30e0dba8bb81a8c727f3ff57ee4a88e585",
+      "current": "6640ad19e48612865be6380279da3be258fe5a3d29687c2a5b77ff9c14dce42f"
+    },
+    "online_map": {
+      "original": "5aa69322ebd1fe7e79427ba8d86c3cf5c9409b2547af127c743732335874301e",
+      "current": "f0fdd27076173003b2974d324b494add82eaa4a105c43950bea06cf2a06aa3f7"
+    },
+    "strategy_audit": {
+      "original": "859a49dcf23ec0b99ae2ec64635b98289717f79fa5b9938d455c1e337febd1c6",
+      "current": "6e38a41a5fbe015d52ca7d1f8421f2f39fb23e6a548c1e4b66bae133446a0c92"
+    }
+  }
+}
