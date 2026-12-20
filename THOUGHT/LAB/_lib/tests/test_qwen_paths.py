@@ -99,3 +99,21 @@ def test_external_readers_and_exclusive_writer(paths, monkeypatch, tmp_path):
     factors = inference["load_holo_weights"](fresh)
     torch.testing.assert_close(factors["linear.weight.U"] @ factors["linear.weight.SVh"], torch.eye(3))
     assert previous.read_bytes() == b"historical" and source.read_bytes() == original
+
+
+def test_student_preflight(paths, monkeypatch, tmp_path):
+    from _lib.qwen_inputs import require_student
+
+    monkeypatch.setenv("THOUGHT_QWEN_05B_DIR", str(tmp_path))
+    with pytest.raises(FileNotFoundError, match="model.safetensors"):
+        require_student()
+    (tmp_path / "model.safetensors").write_bytes(b"placeholder")
+    (tmp_path / "tokenizer.json").touch()
+    with pytest.raises(FileNotFoundError, match="tokenizer.json"):
+        require_student()
+    (tmp_path / "tokenizer.json").write_bytes(b"{}")
+    assert require_student() == tmp_path
+    with pytest.raises(FileNotFoundError, match="config.json"):
+        require_student(config=True)
+    (tmp_path / "config.json").write_bytes(b"{}")
+    assert require_student(config=True) == tmp_path

@@ -29,6 +29,11 @@ from pathlib import Path
 from typing import Optional, Tuple, List
 from collections import defaultdict
 
+_LAB = Path(__file__).resolve().parents[2]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.qwen_inputs import require_student
+
 if __package__:
     from .core.attention import _CausalComplexAttention
 else:
@@ -613,7 +618,10 @@ def load_catalytic_data(data_path: str, device: str = 'cpu',
 def main():
     import argparse
     parser = argparse.ArgumentParser(description='EigenBuddy Tokenizer training')
-    parser.add_argument('--data', type=str, default=None,
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument('--synthetic-embeddings', action='store_true',
+                        help='Use random embeddings for a separate smoke-test checkpoint')
+    inputs.add_argument('--data', type=str, default=None,
                         help='Path to catalytic_hidden_states.pt for real data training')
     parser.add_argument('--epochs', type=int, default=50,
                         help='Training epochs (default: 50 for real data, 10 for synthetic)')
@@ -635,20 +643,20 @@ def main():
     print(f"\n  Device: {device}")
     
     # Load Qwen embedding table (needed for STABLE_32 anchors)
-    print("\n--- Loading Qwen Embeddings ---")
-    model_dir = Path(__file__).parent.parent / "CAT_CAS" / "3_physics_complexity" / "16_catalytic_27b_inference" / "gemini_update" / "qwen_0.5b"
-
-    embed_path = model_dir / "model.safetensors"
-    tokenizer_path = model_dir / "tokenizer.json"
-
-    if not embed_path.exists():
-        print(f"  [SKIP] Model not found at {embed_path}")
-        print("  Running with synthetic embeddings")
+    if args.synthetic_embeddings:
+        print("  Synthetic embeddings explicitly selected")
         VOCAB_SIZE = 1024
         DIM = 128
         embed_table = torch.randn(VOCAB_SIZE, DIM) * 0.1
         token_ids = {w: i for i, w in enumerate(STABLE_32)}
     else:
+        try:
+            model_dir = require_student()
+        except FileNotFoundError as exc:
+            parser.error(str(exc))
+        embed_path = model_dir / "model.safetensors"
+        tokenizer_path = model_dir / "tokenizer.json"
+        print(f"  Loading Qwen embeddings from {model_dir}")
         import json, struct, mmap
         with open(embed_path, 'rb') as f:
             fd = f.fileno()
@@ -671,9 +679,9 @@ def main():
             embeddings = np.frombuffer(ebytes, dtype=np.uint16)
             embeddings = embeddings.astype(np.uint32) << 16
             embed_table = torch.from_numpy(embeddings.view(np.float32).reshape(vocab_size, dim).copy())
+            del embeddings
         else:
             embed_table = torch.from_numpy(np.frombuffer(ebytes, dtype=np.float32).reshape(vocab_size, dim).copy())
-        del embeddings
 
         DIM = dim
         FULL_VOCAB_SIZE = vocab_size
@@ -690,17 +698,14 @@ def main():
         print(f"  Loaded: {vocab_size} tokens x {dim} dim (using top {VOCAB_SIZE} for anchor bank)")
 
         token_ids = {}
-        if tokenizer_path.exists():
-            with open(tokenizer_path, 'rb') as f:
-                tok_data = json.loads(f.read().decode('utf-8', errors='replace'))
-            voc = tok_data.get('model', {}).get('vocab', {})
-            for word_str, tid in voc.items():
-                if tid < VOCAB_SIZE:
-                    clean = word_str.lstrip('Ġ').lstrip('▁').lower()
-                    token_ids[clean] = tid
-                    token_ids[word_str] = tid
-        else:
-            token_ids = {w: i for i, w in enumerate(STABLE_32)}
+        with open(tokenizer_path, 'rb') as f:
+            tok_data = json.loads(f.read().decode('utf-8', errors='replace'))
+        voc = tok_data.get('model', {}).get('vocab', {})
+        for word_str, tid in voc.items():
+            if tid < VOCAB_SIZE:
+                clean = word_str.lstrip('Ġ').lstrip('▁').lower()
+                token_ids[clean] = tid
+                token_ids[word_str] = tid
         print(f"  STABLE_32 anchors in truncated vocab: {sum(1 for w in STABLE_32 if w in token_ids)}/32")
 
     # Build or load training data
@@ -885,7 +890,8 @@ def main():
                 print(f"  Platonic geometry not yet learned — keep training")
     
     print(f"\n--- Saving model ---")
-    save_path = Path(__file__).parent / "weights" / "eigen_buddy_tokenizer.pt"
+    filename = "eigen_buddy_synthetic.pt" if args.synthetic_embeddings else "eigen_buddy_tokenizer.pt"
+    save_path = Path(__file__).parent / "weights" / filename
     save_path.parent.mkdir(exist_ok=True)
     save_results = {}
     for k, v in results.items():

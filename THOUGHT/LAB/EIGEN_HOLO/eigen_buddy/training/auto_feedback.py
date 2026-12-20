@@ -14,8 +14,11 @@ from pathlib import Path
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from transformers.models.qwen2.modeling_qwen2 import Qwen2Attention
 
-REPO = Path(__file__).parent.parent.parent.parent.parent
-MODEL_DIR = str(REPO / "THOUGHT" / "LAB" / "CAT_CAS" / "3_physics_complexity" / "16_catalytic_27b_inference" / "gemini_update" / "qwen_0.5b")
+import sys
+_LAB = Path(__file__).resolve().parents[3]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+from _lib.qwen_inputs import require_student
 
 class LowRankPhaseAdapter(nn.Module):
     def __init__(self, in_features, out_features, k=64):
@@ -168,6 +171,7 @@ def compress_and_adapt(model, k_compress=128, bottleneck=64):
             setattr(parent, child_name, adapted)
 
 def auto_feedback_loop():
+    model_dir = str(require_student(config=True))
     print("=" * 78)
     print("HOLO 4.5: AUTO-FEEDBACK TRAINING LOOP")
     print("  Teacher: Qwen 0.5B (Standard Dot-Product)")
@@ -178,13 +182,13 @@ def auto_feedback_loop():
     print(f"[*] Using device: {device}")
     
     print("[1] Loading Teacher...")
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR, local_files_only=True)
-    teacher = AutoModelForCausalLM.from_pretrained(MODEL_DIR, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
+    teacher = AutoModelForCausalLM.from_pretrained(model_dir, local_files_only=True)
     teacher.eval()
     teacher.to(device)
     
     print("[2] Loading Student...")
-    student = AutoModelForCausalLM.from_pretrained(MODEL_DIR, local_files_only=True)
+    student = AutoModelForCausalLM.from_pretrained(model_dir, local_files_only=True)
     student.to(device)
     
     print("[3] Distilling Student and Injecting Phase Adapters...")

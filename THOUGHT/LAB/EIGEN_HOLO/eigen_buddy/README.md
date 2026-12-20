@@ -49,3 +49,14 @@ single-pair result separate from the earlier three-pair benchmark.
 Use the [handoff](HANDOFF.md#7-quick-verification) for local checks.
 Earlier roadmaps in `_archive/` record former decisions. For an unfamiliar
 file, use the [file catalog](FILES.md). [Family overview](../README.md)
+
+### Local Qwen inputs
+
+The tokenizer and auto-feedback trainer use the [Lab model resolver](../../_lib/env_paths.py).
+Set `THOUGHT_QWEN_05B_DIR` to an available local Qwen2.5-0.5B directory with
+`model.safetensors` and `tokenizer.json`. Auto-feedback also needs `config.json`.
+Neither entry point fetches weights. Leave archived models offline until needed.
+
+For a random embedding smoke test, explicitly pass `--synthetic-embeddings` to
+`eigen_buddy_tokenizer.py`. It excludes `--data` and writes `eigen_buddy_synthetic.pt`.
+The default perturbed training examples still require real Qwen embeddings.
