@@ -37,7 +37,7 @@ def area(name):
     return parts[0] if len(parts) > 1 else "root"
 
 
-def worker_health():
+def worker_health(running=None):
     """Inspect the installed guard without running or renewing it."""
     try:
         guard = install_graph.BASE / "tools/check.py"
@@ -57,6 +57,8 @@ def worker_health():
     for block in raw.strip().split("\n\n"):
         row = dict(line.split("=", 1) for line in block.splitlines() if "=" in line)
         states[row.get("Id")] = row.get("ActiveState")
+    if running is not None:
+        running.update(unit for unit in services if states.get(unit) in {"active", "activating"})
     issues = []
     for unit in units:
         allowed = {"active", "activating"}
@@ -67,6 +69,28 @@ def worker_health():
     return ", ".join(issues)
 
 
+def index_status(name, state, generation, running, warning, now):
+    """Separate the current timer run from the last attempt and publication."""
+    if engines.index_current(name, state, generation):
+        return "synced"
+    active = f"ags-graph-index@{name}.service" in running
+    parts = ["refresh running" if active else "refresh pending"]
+    if state.get("updated"):
+        age = max(0, int(now - state["updated"]))
+        parts.append(f"published {age // 60}m ago" if age >= 60 else f"published {age}s ago")
+    if state.get("deferred"):
+        if state.get("pressure"):
+            reason = state["pressure"]
+            if reason == "active memory stalls":
+                reason = "memory stalls"
+            parts.append(f"last delay: {reason}")
+        if name == "calls" and state.get("retries"):
+            parts.append(f"prior index retained {state['retries']} times")
+        if not active and not warning:
+            parts.append("retry scheduled")
+    return " · ".join(parts)
+
+
 def status(db):
     info = dict(db.execute("SELECT * FROM meta"))
     rows = db.execute("SELECT path,tracked,cbm FROM files").fetchall()
@@ -75,7 +99,8 @@ def status(db):
     links, ambiguous = db.execute("SELECT count(*),sum(basis='ambiguous') FROM edges").fetchone()
     yield f"AGS {info['head'][:8]} (checkout {current}) | {len(rows)} files, {sum(not t for _,t,_ in rows)} drafts | {links} links, {ambiguous} ambiguous"
     yield " · ".join(f"{name} {n}" for name, n in areas.most_common(10))
-    warning = worker_health()
+    running = set()
+    warning = worker_health(running)
     if warning:
         yield "Graph refresh warning · " + warning
     indexed = engines.read_state()
@@ -90,11 +115,7 @@ def status(db):
             if name == "semantic":
                 generation = engines.semantic_generation(files, state, generation)
             count = state.get("files_indexed", 0)
-        condition = "synced" if engines.index_current(name, state, generation) else "refresh pending"
-        if not warning and state.get("deferred") and condition != "synced":
-            condition = state.get("pressure", "previous index retained") + ", retry scheduled"
-            if state.get("retries"):
-                condition += f" ({state['retries']} deferrals)"
+        condition = index_status(name, state, generation, running, warning, time.time())
         yield f"{title} · {count} files · {condition}"
     heartbeat = live.STATE / "heartbeat"
     age = int(time.time() - heartbeat.stat().st_mtime) if heartbeat.is_file() else None

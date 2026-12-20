@@ -521,3 +521,13 @@ and compare stdout to the registry. A missing ID may refer to another repo.
 size and SHA-256. It preserves the JSON pointer. The historical generated
 path stays in the audit. The copy alone cannot establish which directory
 the experiment used. Tracked original paths take precedence.
+
+### Reading refresh status
+
+`ags-graph status` compares each engine with its own inputs. An active
+one-shot service appears as running. Pending means newer inputs exist.
+Publication age measures time since the last successful update, independent
+of the watcher's heartbeat. A past memory delay does not measure current
+pressure. Codebase Memory's retained-index count records attempts that
+discarded a replacement and kept the last usable index. Check the native
+worker log for the cause before adjusting the timers.

@@ -740,3 +740,26 @@ class WorkerHealth(unittest.TestCase):
             states.update({service: "failed", timer: "inactive"})
             self.assertIn(service + " failed", cli.worker_health())
             self.assertIn(timer + " inactive", cli.worker_health())
+
+
+class RefreshReporting(unittest.TestCase):
+    def test_preserved_publications_are_not_memory_deferrals(self):
+        state = dict(updated=60, deferred=90, pressure="active memory stalls", retries=4)
+        text = cli.index_status("calls", state, "new", set(), "", 300)
+        self.assertIn("published 4m ago", text)
+        self.assertIn("last delay: memory stalls", text)
+        self.assertIn("prior index retained 4 times", text)
+        self.assertIn("retry scheduled", text)
+        self.assertNotIn("active memory stalls", text)
+
+    def test_running_and_failed_timers_do_not_promise_retries(self):
+        state = dict(deferred=30)
+        running = {"ags-graph-index@semantic.service"}
+        text = cli.index_status("semantic", state, "new", running, "", 100)
+        self.assertIn("refresh running", text)
+        self.assertNotIn("retry scheduled", text)
+        self.assertNotIn("retry scheduled", cli.index_status("calls", state, "new", running, "failed", 100))
+
+    def test_synced_worker_does_not_display_old_delays(self):
+        state = dict(generation="same", format=engines.index_format("docs"), deferred=20)
+        self.assertEqual(cli.index_status("docs", state, "same", set(), "", 100), "synced")
