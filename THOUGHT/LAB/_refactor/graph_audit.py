@@ -256,6 +256,16 @@ def display(report):
 HISTORICAL_LINKS = Path(__file__).with_name("historical_links.tsv")
 
 
+def link_target(target):
+    """Lab-relative by default. Repository destinations require explicit scope."""
+    external = target.startswith("@repo/")
+    path = Path(target.removeprefix("@repo/"))
+    if (not path.parts or path.is_absolute() or ".." in path.parts or "\\" in target
+            or (external and path.parts[0] not in {"LAW", "CAPABILITY", "NAVIGATION", "LICENSE"})):
+        raise ValueError("Invalid historical link target")
+    return str(path) if external else LAB + str(path)
+
+
 def historical_links(db):
     """Recover reviewed Markdown citations only while the old link is broken."""
     sources = {}
@@ -269,7 +279,7 @@ def historical_links(db):
         key = LAB + source, line, old
         if key in routes:
             raise ValueError("Duplicate historical link")
-        routes[key] = LAB + target
+        routes[key] = link_target(target)
 
     for (src, line, old), dst in routes.items():
         if src not in sources:

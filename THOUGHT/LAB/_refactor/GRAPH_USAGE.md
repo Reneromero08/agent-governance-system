@@ -466,3 +466,16 @@ The [reviewed list](historical_links.tsv) records the source, original line,
 literal link and current destination. Repeated citations keep separate rows.
 Trace shows one shortest route per destination. The overlay skips stale sources,
 missing destinations and restored links. It never edits the original document.
+
+The destination prefix `@repo/` starts at the AGS checkout. Unprefixed
+destinations start in the Lab. For example, the CCL reference in the
+synthesis report points to the AGS license, separate from QGT's license.
+Archived canon and superseded decisions remain historical references.
+
+The follow-up review of 117 candidates recovered 38 citations. Of the
+others, 15 were code or equations in fenced blocks and one was inline
+index notation. The remaining 63 lack a confirmed tracked destination.
+They include 43 references in the vendored QGT documentation, five local
+firmware or probe references and 15 historical references to older project
+documents or code. Keep these out of the graph until the actual destination
+is known. Absence from the checkout says nothing about an external archive.

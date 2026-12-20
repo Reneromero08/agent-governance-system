@@ -147,12 +147,20 @@ class ReviewTests(unittest.TestCase):
 class HistoricalLinks(unittest.TestCase):
     def test_reviewed_locations_and_destinations(self):
         rows = audit.HISTORICAL_LINKS.read_text().splitlines()
-        self.assertGreaterEqual(len(rows), 62)
+        self.assertGreaterEqual(len(rows), 100)
         for row in rows:
             source, number, old, target = row.split("\t")
             text = (audit.graph.ROOT / audit.LAB / source).read_text()
             self.assertIn(f"]({old})", text.splitlines()[int(number) - 1])
-            self.assertTrue(audit.graph.regular(Path(audit.LAB) / target), target)
+            self.assertTrue(audit.graph.regular(Path(audit.link_target(target))), target)
+
+    def test_repo_scope_is_explicit(self):
+        self.assertEqual(audit.link_target("LICENSE"), audit.LAB + "LICENSE")
+        self.assertEqual(audit.link_target("@repo/LICENSE"), "LICENSE")
+        for invalid in ("@repo/../LICENSE", "@repo//etc/passwd", "@repo/.git/config",
+                        "@repo/", "@repo/AGENTS.md", "../LICENSE"):
+            with self.assertRaises(ValueError):
+                audit.link_target(invalid)
 
     def test_overlay_keeps_each_line_and_expires(self):
         db = sqlite3.connect(":memory:")
