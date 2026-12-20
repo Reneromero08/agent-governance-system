@@ -1,0 +1,6 @@
+{
+ "evidence":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/pairs87.json",
+ "sha256":"8bd3441d52585ceee122954f6c7d7f759e98b6d80b04a7b5c9ca22b7d88b0e9a",
+ "replay":"python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/source87.py check && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/run87.py check && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/audit87.py && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/bound87.py && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/certify87.py",
+ "limits":"Two finite panels, artificial stakes and shared failure eligibility. Both missed 32 weighted credits against the simpler shared upper bound."
+}
