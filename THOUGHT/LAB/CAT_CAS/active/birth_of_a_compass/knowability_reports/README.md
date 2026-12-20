@@ -26,6 +26,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [How much shared experience does a rule need?](shared_reference.md) shows when the receiver can use a decision without identifying the whole frame.
 
+[Agreement on actions without agreement on names](consequences.md) tests copying a policy with no paired events, even when both orientations remain uncertain.
+
 ## Which experiment would change the answer?
 
 The previous account brought together three failures that call for different repairs.
