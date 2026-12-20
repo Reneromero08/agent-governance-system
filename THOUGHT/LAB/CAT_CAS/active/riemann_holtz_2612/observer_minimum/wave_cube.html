@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the message goes · Hypercube lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1521;color:#e9f2fa;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:4vw 24px}h1{font-size:clamp(28px,5vw,49px);letter-spacing:-.045em;line-height:1.06;margin:10px 0}
+h2{margin:0;font-size:20px}p{color:#bfd1e1;max-width:78ch}small,code,output{font:14px/1.6 ui-monospace,monospace;color:#86dfd3}
+button,select{font:inherit;color:inherit;background:#1c293d;border:1px solid #405671;border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#8ae3d7}button[aria-pressed=true]{color:#161f2e;background:#ffaf8b}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}input{flex:1;min-width:100px;accent-color:#76e1cf}
+#bits button{font:17px monospace;width:39px}section{background:#141f30;border:1px solid #2e4056;padding:18px;border-radius:15px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}svg{width:100%;display:block}svg text{font:13px ui-monospace,monospace;fill:#dcecf8}
+#note{min-height:3em}strong{color:#e6f0f7}#stage{width:100px;text-align:right}
+@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding:18px 14px}#bits button{width:31px;padding:7px}}
+</style>
+</head>
+<body>
+<main>
+<small>OBSERVER GEOMETRY &nbsp; / &nbsp; 013 &nbsp; / &nbsp; EIGHT SITES</small>
+<h1>Where the message goes</h1>
+<p>Each vertex carries a signed amplitude. A fixed rotation mixes neighbors. At the end, the strongest vertex and its sign tell us which pattern best matches the input.</p>
+<div class="row"><button id="example">Noisy pattern</button><button id="zero">All zeros</button><button id="alternate">Alternating</button></div>
+<div class="row" id="bits" aria-label="Input bits from site zero to site seven"></div>
+<div class="row"><label for="mode">Path</label><select id="mode"><option value="ticks">Three fixed ticks</option><option value="flow">Continuous rotation</option></select>
+<button id="play">Play</button><input type="range" min="0" max="3" value="3" id="time" aria-label="Evolution time"><output id="stage"></output></div>
+<div class="grid">
+<section><h2 id="leftTitle">Keep the amplitudes</h2><svg viewBox="0 0 390 313" id="left" role="img" aria-label="Full amplitude cube"></svg><output id="decode"></output></section>
+<section><h2 id="rightTitle">Keep only signs between ticks</h2><svg viewBox="0 0 390 313" id="right" role="img" aria-label="Comparison cube"></svg><output id="compare"></output></section>
+</div>
+<p><span style="color:#7ce2cf">● Positive</span> &nbsp; <span style="color:#ffaf8b">● Negative</span> &nbsp; ○ Zero. Larger circles mean stronger amplitudes. Labels give vertex and value. The ring marks the final detector's choice.</p>
+<p id="note"></p>
+<p><strong>Try this.</strong> Choose three ticks, move to tick one, then switch between All zeros and Alternating. Every sign on the right is positive both times. The left cube keeps the locations of the zeros. Move to tick three to see the two different messages.</p>
+<p>In continuous mode, all axes rotate simultaneously. The fixed ticks rotate one axis and cycle the coordinates. Their endpoints agree. This eight-site illustration uses the same rule as the 32- and 64-site QEMU runs. A tie selects the lowest index. The detector corrects the sign for the vertex orientation.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id), sites=Array.from({length:8},(_,i)=>i);
+const parity=i=>(i^(i>>1)^(i>>2))&1;
+const sample=(k,b)=>sites.map(j=>parity(j&k)^b);
+const noisy=()=>sample(5,0).map((x,i)=>x^(i===2));
+let bits=noisy(), timer;
+function ticks(input,num,clip){
+  let a=input.map(b=>1-2*b);
+  for(let t=1;t<=num;t++){
+    let out=[];
+    for(let j=0;j<4;j++){
+      let u=a[2*j],v=a[2*j+1];
+      out[j]=(u+v)/Math.SQRT2;
+      out[j+4]=(v-u)/Math.SQRT2;
+    }
+    a=clip&&t<3?out.map(v=>v<0?-1:1):out;
+  }
+  return a;
+}
+function flow(input,f){
+  let a=input.map(b=>1-2*b),c=Math.cos(f*Math.PI/4),s=Math.sin(f*Math.PI/4);
+  for(let stride of [1,2,4]){
+    a=a.map((v,i)=>c*v+((i&stride)?-s:s)*a[i^stride]);
+  }
+  return a;
+}
+function read(a){
+  let k=0;
+  for(let j=1;j<8;j++) if(Math.abs(a[j])>Math.abs(a[k])+1e-10)k=j;
+  return [k,parity(k)^Number(a[k]<0)];
+}
+function nearest(input){
+  let best=9,answer;
+  for(let k of sites)for(let b of [0,1]){
+    const distance=sample(k,b).filter((v,j)=>input[j]!==v).length;
+    if(distance<best){best=distance;answer=[k,b]}
+  }
+  return answer;
+}
+const pts=sites.map(i=>[62+(i&1)*172+((i>>2)&1)*94,122+((i>>1)&1)*128-((i>>2)&1)*73]);
+function draw(id,a,done){
+  let html='',choice=done?read(a)[0]:-1;
+  for(let i of sites)for(let step of [1,2,4])if(!(i&step)){
+    const [x,y]=pts[i],[X,Y]=pts[i+step];
+    html+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="#42607c" stroke-width="2"/>';
+  }
+  for(let i of sites){
+    let [x,y]=pts[i],v=Math.abs(a[i])<1e-9?0:a[i],r=5+Math.abs(v)*8;
+    if(choice===i)html+='<circle cx="'+x+'" cy="'+y+'" r="'+(r+5)+'" stroke="white" fill="none"/>';
+    html+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="#c4d4df" fill="'+(v>0?'#7ce2cf':v<0?'#ffaf8b':'#141f30')+'"/>';
+    html+='<text x="'+x+'" y="'+(y+45)+'" text-anchor="middle">'+i+' · '+v.toFixed(2)+'</text>';
+  }
+  el(id).innerHTML=html;
+}
+function show(){
+  const smooth=el('mode').value==='flow',f=Number(el('time').value)/Number(el('time').max),done=f===1;
+  let a=smooth?flow(bits,f):ticks(bits,Math.round(3*f),false);
+  let b=smooth?ticks(bits,3,false):ticks(bits,Math.round(3*f),true);
+  el('leftTitle').textContent=smooth?'Continuous motion':'Keep the amplitudes';
+  el('rightTitle').textContent=smooth?'Fixed tick endpoint':'Keep only signs between ticks';
+  el('stage').textContent=smooth?Math.round(f*100)+'% of π/4':'Tick '+Math.round(3*f)+'/3';
+  draw('left',a,done);draw('right',b,smooth||done);
+  const fmt=a=>'Vertex '+read(a)[0]+' · sign bit '+read(a)[1];
+  el('decode').textContent=done?fmt(a):'Detector waiting';
+  el('compare').textContent=smooth||done?fmt(b):'Detector waiting';
+  el('note').textContent=done?'Direct nearest pattern → '+sample(...nearest(bits)).join('')+'. '+(smooth?'The two endpoints agree.':read(a).join()===read(b).join()?'The signs alone happened to give the same decision.':'The early sign readings changed the decision.'):'The detector waits until the motion is complete.';
+  for(let i of sites){
+    const btn=el('bits').children[i];
+    btn.textContent=bits[i];btn.setAttribute('aria-pressed',String(!!bits[i]));
+  }
+}
+function stop(){clearInterval(timer);el('play').textContent='Play'}
+for(let i of sites){
+  const btn=document.createElement('button');
+  btn.setAttribute('aria-label','Toggle input at site '+i);
+  btn.onclick=()=>{stop();bits[i]^=1;show()};el('bits').appendChild(btn);
+}
+for(let [name,fn] of [['example',noisy],['zero',()=>sample(0,0)],['alternate',()=>sample(1,1)]])
+  el(name).onclick=()=>{stop();bits=fn();show()};
+el('mode').onchange=()=>{stop();el('time').max=el('mode').value==='flow'?120:3;el('time').value=el('time').max;show()};
+el('time').oninput=()=>{stop();show()};
+el('play').onclick=()=>{
+  if(el('play').textContent==='Pause'){stop();return}
+  const bar=el('time');if(+bar.value===+bar.max)bar.value=0;
+  el('play').textContent='Pause';show();
+  timer=setInterval(()=>{bar.value=Number(bar.value)+1;show();if(+bar.value>=+bar.max)stop()},+bar.max===3?1000:25);
+};
+show();
+</script>
+</body>
+</html>

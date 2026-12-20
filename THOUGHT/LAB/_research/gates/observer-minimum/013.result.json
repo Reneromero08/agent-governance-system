@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/wave_pairs.json",
+  "sha256": "5903790b2fce6ff6725167b4bcb9b99ce614e180c20d9d9d2c8a25497ecc2717",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/wave.py --verify",
+  "limits": "Fixed digital rotation model, nearest signed parity decoding. Six QEMU boots. Raw SHA256 f6b2de7d2c60135fd49c701c4e6f9339fc4eee30cf480d69fd82f4d9fc678ea8"
+}

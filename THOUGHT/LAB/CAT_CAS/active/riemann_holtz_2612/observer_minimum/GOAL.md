@@ -193,3 +193,13 @@ candidate pairs, a selected member identifies both the pair and the
 borrowed selector. Direct needs one more clean bit or a late source
 probe in the worst case. Free choice of when to read gave direct all
 18 QEMU timing pairs. Preserve the space result and stop local tuning.
+
+## Trial 013 · observation after autonomous motion
+
+[Wave decoder](WAVE.md) · [Interactive cube](wave_cube.html) · [Timings](WAVE_TABLES.md)
+
+Fixed rotations and wiring produced the exact correlation peak. Replacing
+the state by intermediate signs changed 18,145 of 18,432 decisions. The
+same endpoint admits a direct transform. Direct won all 36 QEMU timing
+pairs. Preserve the distinction between carrying amplitudes and reading
+signs. Stop local tuning. No borrowed memory was needed.
