@@ -223,3 +223,15 @@ paired ternary fields already distinguish every received binary word.
 A triangular update also makes the cost state reversible. The shortcut
 still works with exact input return. Direct won all 36 timing pairs.
 Keep the full state separate from the terminal observation. Stop tuning.
+
+## Trial 016 · compose before observing
+
+[Deferred readout and exact recovery bounds](DEFER.md) · [All timings](DEFER_TABLES.md)
+
+The fastest direct chain retained every phase preference until the
+last operation. Intermediate readouts alone changed no answers.
+Erasing nonwinning preferences changed 5,930 of 6,144 messages.
+Even an optimal predictor with only the first answer can recover
+just 10,660 of 65,536 exact eighth answers at 16 sites. Materializing
+the last field lost all 48 paired QEMU comparisons. Stop local tuning.
+Count what future operations still require at each decision boundary.

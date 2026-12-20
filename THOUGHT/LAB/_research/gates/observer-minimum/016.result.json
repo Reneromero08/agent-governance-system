@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/defer_pairs.json",
+  "sha256": "adf4a9efacc2956c2a091baa5dedf11ed566695bea035313257927e00321e578",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/defer.py --verify",
+  "limits": "Nested exact phase scoring with a single terminal decision, including separate full return. Six QEMU boots. Raw SHA256 d7bcb55a48e13900077d7148d5bd813d1b913a97db382d60f2c2974e924a4b64"
+}
