@@ -1,12 +1,12 @@
 BUILD/**
 !BUILD/.gitkeep
 
+# Local run state. Only the guide, marker and curated demos are public.
 LAW/CONTRACTS/_runs/**
 !LAW/CONTRACTS/_runs/.gitkeep
+!LAW/CONTRACTS/_runs/README.md
 !LAW/CONTRACTS/_runs/_demos/
 !LAW/CONTRACTS/_runs/_demos/**
-LAW/CONTRACTS/_runs/
-LAW/CONTRACTS/_runs/_tmp/
 
 # CAS runtime storage (never commit)
 CAPABILITY/CAS/storage/

@@ -1,5 +1,7 @@
 """Offline tests. No network, provider, checkout changes or actual Git writes."""
+import contextlib
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -340,14 +342,45 @@ class ScratchResolutionTests(unittest.TestCase):
             self.assertEqual(api.resolve_scratch(disk_dir), disk_dir.resolve())
 
     def test_non_codex_defaults_to_gitignored_disk_scratch(self):
+        api.check_ignored(api.ROOT / api.DEFAULT_SCRATCH_SUBPATH)
         self.enterContext(patch.object(api, "ROOT", self._disk_tmpdir()))
         env = {k: v for k, v in os.environ.items() if k != "CODEX_THREAD_ID"}
         with patch.dict(os.environ, env, clear=True), \
-                patch.object(api.lab, "resolve_scratch", side_effect=RuntimeError("no codex turn")):
+                patch.object(api, "check_ignored") as check:
             resolved = api.resolve_scratch(None)
+            check.assert_called_once_with(resolved)
             self.assertEqual(resolved, (api.ROOT / api.DEFAULT_SCRATCH_SUBPATH).resolve())
             self.assertTrue(resolved.is_dir())
             self.assertFalse(api._is_ram_backed(resolved))
+
+    def test_non_codex_rejects_lab_and_private_receipt_directories(self):
+        env = {k: v for k, v in os.environ.items() if k != "CODEX_THREAD_ID"}
+        root = self._disk_tmpdir()
+        with patch.dict(os.environ, env, clear=True), patch.object(api, "ROOT", root):
+            for rel in ("THOUGHT/LAB/CAT_CAS/experiments/_scratch/review",
+                        "LAW/CONTRACTS/_runs/delegate", "LAW/CONTRACTS/_runs/_tmp/other"):
+                path = root / rel
+                path.mkdir(parents=True)
+                with self.subTest(rel=rel), self.assertRaisesRegex(ValueError, "approved scratch root"):
+                    api.resolve_scratch(path)
+            (root / "LAW/CONTRACTS/_runs/_tmp/delegate").symlink_to(root)
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                api.resolve_scratch(None)
+
+    def test_capture_is_optional_and_matches_public_stdout(self):
+        store = self._disk_tmpdir() / "delegate"
+        result = dict(reports=[dict(session="ses_private", children=[], answer="note")])
+        with patch.object(api, "STORE", store), patch.object(api, "check_ignored"), \
+                contextlib.redirect_stdout(io.StringIO()) as out, \
+                contextlib.redirect_stderr(io.StringIO()):
+            api.emit_result(result, False)
+            self.assertFalse(store.exists())
+            out.seek(0)
+            api.emit_result(result, True)
+            report, = store.glob("report-*.json")
+            self.assertEqual(report.read_text(), out.getvalue())
+            self.assertNotIn("ses_private", out.getvalue())
+            self.assertEqual(json.loads(out.getvalue())["reports"][0]["answer"], "note")
 
     def test_non_codex_rejects_ram_backed_scratch(self):
         env = {k: v for k, v in os.environ.items() if k != "CODEX_THREAD_ID"}

@@ -213,10 +213,11 @@ def session_store():
     return STORE, writer
 
 
-def check_ignored():
-    probe = STORE / "delegate-probe.json"
+def check_ignored(directory=None):
+    directory = STORE if directory is None else directory
+    probe = directory / "delegate-probe.json"
     ignored = subprocess.run(["git", "check-ignore", "-q", "--", str(probe)], cwd=ROOT)
-    tracked = subprocess.check_output(["git", "ls-files", "--", str(STORE)], cwd=ROOT)
+    tracked = subprocess.check_output(["git", "ls-files", "--", str(directory)], cwd=ROOT)
     require(ignored.returncode == 0 and not tracked, "Delegate store must be ignored and untracked")
 
 
@@ -264,6 +265,18 @@ def public_result(result):
     if "children" in result:
         result["helper_count"] = len(result.pop("children"))
     return result
+
+
+def emit_result(result, save_report):
+    """Keep stdout machine-readable. Optional captures stay in the private run store."""
+    text = json.dumps(public_result(result), ensure_ascii=False, indent=2)
+    if save_report:
+        store, writer = session_store()
+        target = store / f"report-{secrets.token_hex(16)}.json"
+        with writer.open_auto(target, "x") as out:
+            out.write(text + "\n")
+        print(f"Saved delegate report in {target}", file=sys.stderr)
+    print(text)
 
 
 def verify_exploration(db, receipt):
@@ -335,20 +348,16 @@ def _is_ram_backed(path):
 
 
 def _validate_non_codex_scratch(candidate):
-    require(not candidate.is_symlink(), f"Scratch path must not be a symlink: {candidate}")
     resolved = candidate.resolve(strict=True)
+    require(Path(os.path.abspath(candidate)) == resolved and not candidate.is_symlink(),
+            f"Scratch path must not traverse a symlink: {candidate}")
     require(resolved.is_dir(), f"Scratch path must be an existing directory: {resolved}")
     require(not _is_ram_backed(resolved), f"RAM-backed Scratch is forbidden: {resolved}")
     repo = ROOT.resolve()
     if resolved == repo or resolved.is_relative_to(repo):
-        approved_roots = (
-            (repo / "LAW/CONTRACTS/_runs/_tmp").resolve(),
-            (lab.LAB_ROOT / "CAT_CAS/experiments/_scratch").resolve(),
-        )
-        require(
-            any(resolved == root or resolved.is_relative_to(root) for root in approved_roots),
-            f"Repository Scratch path must live under an approved scratch root: {resolved}",
-        )
+        require(resolved.is_relative_to(repo / DEFAULT_SCRATCH_SUBPATH),
+                f"Use the approved scratch root {DEFAULT_SCRATCH_SUBPATH} or omit --scratch")
+        check_ignored(resolved)
     return resolved
 
 
@@ -356,23 +365,23 @@ def resolve_scratch(explicit):
     """Resolve disk-backed Scratch for Codex and non-Codex coordinators (Antigravity, Gemini CLI, etc.)."""
     if os.environ.get("CODEX_THREAD_ID"):
         return lab.resolve_scratch(explicit)
-    try:
-        return lab.resolve_scratch(explicit)
-    except (OSError, RuntimeError, ValueError):
-        pass
     if explicit is not None:
         return _validate_non_codex_scratch(explicit)
     default_dir = ROOT / DEFAULT_SCRATCH_SUBPATH
+    require(default_dir.resolve() == default_dir, "Delegate Scratch must not traverse a symlink")
     require(not _is_ram_backed(default_dir), "RAM-backed Scratch is forbidden")
+    check_ignored(default_dir)
     writer = GuardedWriter.for_directory(default_dir)
     writer.mkdir_tmp(default_dir)
-    return _validate_non_codex_scratch(default_dir)
+    return default_dir
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("explore", "work", "complementary", "managed", "commit"))
     parser.add_argument("--scratch", type=Path, default=os.environ.get("AGS_LAB_SCRATCH"))
+    parser.add_argument("--save-report", action="store_true",
+                        help="Also save the final JSON under LAW/CONTRACTS/_runs/delegate/")
     args = parser.parse_args()
     work = args.phase == "work"
     scratch = resolve_scratch(args.scratch)
@@ -381,12 +390,12 @@ def main():
     if args.phase == "complementary":
         import complementary
         result = complementary.execute(sys.modules[__name__], scratch, request)
-        print(json.dumps(public_result(result), ensure_ascii=False, indent=2))
+        emit_result(result, args.save_report)
         return
     if args.phase in ("managed", "commit"):
         import managed
         result = managed.execute(sys.modules[__name__], scratch, request, args.phase)
-        print(json.dumps(public_result(result), ensure_ascii=False, indent=2))
+        emit_result(result, args.save_report)
         return
     jobs, brief = prepare(request, work, scratch)
     env, contract = environment(scratch, work, regular_phase=args.phase)
@@ -405,7 +414,7 @@ def main():
         save_receipt(key, mode="work", previous=request["receipt"],
                      workers=[dict(session=r["session"], children=r["children"]) for r in reports])
     result["receipt"] = key
-    print(json.dumps(public_result(result), ensure_ascii=False, indent=2))
+    emit_result(result, args.save_report)
 
 
 if __name__ == "__main__":

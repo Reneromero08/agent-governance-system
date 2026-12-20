@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 2026-12-19 — Delegation runs
+
+- Route in-repo delegation runtime files through `LAW/CONTRACTS/_runs/_tmp/delegate/`. Keep Codex on managed Scratch. Add optional private JSON reports alongside session records and document how to find results and receipts.
+
 ## 2026-12-17 — Delegate commit authority
 
 - Clarify in `CAPABILITY/SKILLS/agents/delegate/SKILL.md` and `references/managed.md` that the parent/main agent is the commit authority for work it is executing, rather than stalling on the user for each commit.
