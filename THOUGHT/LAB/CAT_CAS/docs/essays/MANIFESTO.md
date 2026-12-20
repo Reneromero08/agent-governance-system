@@ -1,6 +1,6 @@
 # CAT_CAS LABORATORY MANIFESTO: THE OPERATING CONTRACT
 
-> **Authority notice:** [`MISSION.md`](MISSION.md) defines why CAT_CAS exists. This
+> **Authority notice:** [`MISSION.md`](../../MISSION.md) defines why CAT_CAS exists. This
 > manifesto defines mechanism standards and failure modes. A non-Hermitian Hamiltonian,
 > winding number, Chern/Bott index, IPR, or spectral radius is one sensor chart when the
 > mapping is structurally valid. None is the universal mandatory representation.

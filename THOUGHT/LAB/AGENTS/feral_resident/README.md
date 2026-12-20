@@ -333,7 +333,7 @@ Edit `config.json` while running - daemon picks up changes on next cycle:
 
 ## Roadmaps
 
-- **Canonical:** [FERAL_RESIDENT_QUANTUM_ROADMAP.md](FERAL_RESIDENT_QUANTUM_ROADMAP.md) (v2.1)
+- **Canonical:** [FERAL_RESIDENT_QUANTUM_ROADMAP.md](archive/FERAL_RESIDENT_QUANTUM_ROADMAP.md) (v2.1)
 - **Dashboard Integration:** [DASHBOARD_INTEGRATION_ROADMAP.md](DASHBOARD_INTEGRATION_ROADMAP.md) (v1.0)
 - **Historical:** [perception/research/FERAL_RESIDENT_ROADMAP.md](perception/research/FERAL_RESIDENT_ROADMAP.md) (v1.0)
 

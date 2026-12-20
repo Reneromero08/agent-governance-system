@@ -564,13 +564,13 @@ LAW/CONTRACTS/fixtures/delegation_harness/
 
 ## References
 
-- **Main Roadmap:** [AGS_ROADMAP_MASTER.md](../../../AGS_ROADMAP_MASTER.md) - Phase 9 section
-- **Governor Skill:** [AGENTS_SKILLS_ALPHA/governor/SKILL.md](AGENTS_SKILLS_ALPHA/governor/SKILL.md)
-- **Ant Worker Skill:** [AGENTS_SKILLS_ALPHA/ant-worker/SKILL.md](AGENTS_SKILLS_ALPHA/ant-worker/SKILL.md)
-- **Coordinator Docs:** [MODELS_1/Coordinator/COORDINATOR.md](MODELS_1/Coordinator/COORDINATOR.md)
+- **Main Roadmap:** `AGS_ROADMAP_MASTER.md` (historical reference) - Phase 9 section
+- **Governor Skill:** [AGENTS_SKILLS_ALPHA/governor/SKILL.md](agents_skills_alpha/governor/SKILL.md)
+- **Ant Worker Skill:** [AGENTS_SKILLS_ALPHA/ant-worker/SKILL.md](agents_skills_alpha/ant-worker/SKILL.md)
+- **Coordinator Docs:** [MODELS_1/Coordinator/COORDINATOR.md](models_1/Coordinator/COORDINATOR.md)
 - **Workflow Status:** [AGENT_WORKFLOW_STATUS.md](AGENT_WORKFLOW_STATUS.md)
-- **Caddy Deluxe:** [MODELS_1/swarm_orchestrator_caddy_deluxe.py](MODELS_1/swarm_orchestrator_caddy_deluxe.py)
-- **The Professional:** [MODELS_1/swarm_orchestrator_professional.py](MODELS_1/swarm_orchestrator_professional.py)
+- **Caddy Deluxe:** [MODELS_1/swarm_orchestrator_caddy_deluxe.py](models_1/swarm_orchestrator_caddy_deluxe.py)
+- **The Professional:** [MODELS_1/swarm_orchestrator_professional.py](models_1/swarm_orchestrator_professional.py)
 
 ---
 
@@ -600,14 +600,14 @@ ollama pull qwen2.5-coder:0.5b
 ollama pull qwen2.5-coder:3b
 
 # 3. Start the Governor
-python THOUGHT/LAB/TURBO_SWARM/AGENTS_SKILLS_ALPHA/swarm-orchestrator/scripts/poll_and_execute.py --role Governor
+python THOUGHT/LAB/AGENTS/turbo_swarm/agents_skills_alpha/swarm-orchestrator/scripts/poll_and_execute.py --role Governor
 
 # 4. Start Ant Workers (in separate terminals)
-python THOUGHT/LAB/TURBO_SWARM/AGENTS_SKILLS_ALPHA/swarm-orchestrator/scripts/poll_and_execute.py --role Ant-1
-python THOUGHT/LAB/TURBO_SWARM/AGENTS_SKILLS_ALPHA/swarm-orchestrator/scripts/poll_and_execute.py --role Ant-2
+python THOUGHT/LAB/AGENTS/turbo_swarm/agents_skills_alpha/swarm-orchestrator/scripts/poll_and_execute.py --role Ant-1
+python THOUGHT/LAB/AGENTS/turbo_swarm/agents_skills_alpha/swarm-orchestrator/scripts/poll_and_execute.py --role Ant-2
 
 # 5. Send a directive
-python THOUGHT/LAB/TURBO_SWARM/AGENTS_SKILLS_ALPHA/swarm-directive/run.py input.json output.json
+python THOUGHT/LAB/AGENTS/turbo_swarm/agents_skills_alpha/swarm-directive/run.py input.json output.json
 ```
 
 ### Monitoring
@@ -620,5 +620,5 @@ tail -f INBOX/agents/Local\ Models/DISPATCH_LEDGER.json
 tail -f LAW/CONTRACTS/_runs/mcp_ledger/directives.jsonl
 
 # Check swarm health
-python THOUGHT/LAB/TURBO_SWARM/MODELS_1/swarm_orchestrator_caddy_deluxe.py --status
+python THOUGHT/LAB/AGENTS/turbo_swarm/models_1/swarm_orchestrator_caddy_deluxe.py --status
 ```

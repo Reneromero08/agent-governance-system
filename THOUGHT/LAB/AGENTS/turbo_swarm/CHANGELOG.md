@@ -170,7 +170,7 @@ This CHANGELOG tracks development in the TURBO_SWARM LAB, which implements **Pha
 - **Main Roadmap:** [AGS_ROADMAP_MASTER.md](../../../AGS_ROADMAP_MASTER.md)
 - **Phase 9 Roadmap:** [PHASE_9_SWARM_ROADMAP.md](PHASE_9_SWARM_ROADMAP.md)
 - **Workflow Status:** [AGENT_WORKFLOW_STATUS.md](AGENT_WORKFLOW_STATUS.md)
-- **Coordinator Docs:** [MODELS_1/Coordinator/COORDINATOR.md](MODELS_1/Coordinator/COORDINATOR.md)
+- **Coordinator Docs:** [MODELS_1/Coordinator/COORDINATOR.md](models_1/Coordinator/COORDINATOR.md)
 
 ---
 

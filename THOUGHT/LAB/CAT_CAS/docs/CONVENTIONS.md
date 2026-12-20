@@ -62,10 +62,10 @@ range** so it is never ambiguous:
 | `4_holographic` | 25–33 | lattice/crypto, graphs, wormholes, MERA |
 | `5_topological_proofs` | 34–41 | zeta/RH, halting oracles, ToE |
 | `6_frontier_phases` | 42–48 | limits (event-horizon) -> proof-power (math) -> emergence built atom-up (atom, energy, chem, bio) -> final boss (consciousness) |
-| `7_decoder` | 49–50 | the decoder theory (49) + physical substrate crossing (50 bm_cpu) |
-| `8_external_frontiers` | 51+ | externally adjudicated cryptanalysis, theorem frontiers, reconstruction, reasoning, compression, and cross-domain transfer |
+| `baselines/b07_decoder_49` and `baselines/b08_phase_bm_reference` | 49–50 | the decoder theory (49) + physical substrate crossing (50 bm_cpu) |
+| `active/external_frontiers` | 51+ | externally adjudicated cryptanalysis, theorem frontiers, reconstruction, reasoning, compression, and cross-domain transfer |
 
-New experiments append contiguously inside `8_external_frontiers` while that track
+New experiments append contiguously inside `active/external_frontiers` while that track
 remains the active frontier. Open `9_*` only when a genuinely new thematic track is
 needed — never renumber 01–50 or reuse 51+ identities.
 
@@ -147,10 +147,10 @@ empty report merely to satisfy layout symmetry.
 
 ## 8. Status vocabulary
 
-Use the six canonical states defined in [CAT_CAS_OS.md](../CAT_CAS_OS.md) §11 —
+Use the six canonical states defined in [CAT_CAS_OS.md](essays/CAT_CAS_OS.md) §11 —
 `DONE`, `DONE-UNVERIFIED`, `COSMETIC`, `OPEN`, `DEFERRED`, `UNKNOWN`. The canonical
 per-experiment audit truth is
-[REPORTS/VIOLATIONS/ROADMAP_3_VERIFIED.md](REPORTS/VIOLATIONS/ROADMAP_3_VERIFIED.md).
+[REPORTS/VIOLATIONS/ROADMAP_3_VERIFIED.md](../control/claim_ledger/ROADMAP_3_VERIFIED.md).
 
 Workflow states inside a track may refine execution progress, but they do not
 replace the canonical experiment status.
@@ -164,7 +164,7 @@ out of the lab.
 
 ## 10. Placement note (formerly the frozen exception)
 
-`50_phase_bm_cpu` has been placed at `7_decoder/50_phase_bm_cpu` (the physical
+`50_phase_bm_cpu` has its baseline at `baselines/b08_phase_bm_reference/exp50_root` (the physical
 test of crossing the decoder wall on bare-metal CPU substrate). It is no longer
 frozen at the CAT_CAS root. Experiment number 44 belongs solely to
 `6_frontier_phases/44_phase_atom`; the transient number collision is resolved.

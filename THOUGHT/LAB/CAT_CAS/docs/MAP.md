@@ -2,9 +2,9 @@
 
 The whole lab on one page. Experiments are grouped into eight thematic **tracks**
 (see [CONVENTIONS.md](CONVENTIONS.md) §2). Each keeps its permanent number; the
-track is its folder. Authoritative status lives in
+index lists its current folder. Authoritative status lives in
 [MASTER_REPORT.md](../MASTER_REPORT.md) and
-[REPORTS/VIOLATIONS/ROADMAP_3_VERIFIED.md](REPORTS/VIOLATIONS/ROADMAP_3_VERIFIED.md);
+[REPORTS/VIOLATIONS/ROADMAP_3_VERIFIED.md](../control/claim_ledger/ROADMAP_3_VERIFIED.md);
 this page is for navigation. For the full experiment-to-path index see
 [INDEX.md](INDEX.md).
 
@@ -110,7 +110,7 @@ cross-domain transfer (51+).
 | # | Experiment | What |
 |---|------------|------|
 | 49 | the_decoder | Extractive proof + decodability boundary (14 sub-experiments): locates the irreducible wall at lattice hardness. |
-| 50 | phase_bm_cpu | Physical test of crossing the decoder wall (bare-metal CPU substrate). Lives at `7_decoder/50_phase_bm_cpu` (includes `50_7_wall_and_dynamics_audit` E1-E235 wall & dynamics audit). |
+| 50 | phase_bm_cpu | Physical test of crossing the decoder wall (bare-metal CPU substrate). See the [baseline](../baselines/b08_phase_bm_reference/exp50_root/REPORT.md) and [wall and dynamics audit](../active/c_wall_0_dihedral/wall_and_dynamics_audit/). |
 
 ## 8_external_frontiers (51+) — independent adjudication & transfer
 

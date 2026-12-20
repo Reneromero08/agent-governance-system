@@ -22,7 +22,7 @@ Interactive one-stage-at-a-time checklist for post-refactor **wiring, bug fixes,
 
 ## Stage 2 — Savant's 5 Cross-Lab 1-Day Bridge Tests (Active)
 
-Source: [`SAVANT_THOUGHT_BRAIN_SYNTHESIS.md`](CAT_CAS/SAVANT_PACK/_generated/SAVANT_THOUGHT_BRAIN_SYNTHESIS.md) §5. One-day falsifiable harnesses; tick as each verdict lands.
+Source: `CAT_CAS/SAVANT_PACK/_generated/SAVANT_THOUGHT_BRAIN_SYNTHESIS.md` §5 (local generated source, outside Git). One-day falsifiable harnesses; tick as each verdict lands.
 
 - [x] **Bridge 3 — one catalytic receipt primitive** — wired across CAT_CAS / HOLO / CAT_CHAT (see 1.1).
 - [x] **Bridge 1 — `C(k)` vs `8e` pure-CPU harness** — [`_lib/bridges/bridge1_spectrum_vs_8e.py`](_lib/bridges/bridge1_spectrum_vs_8e.py) passes `--self-test`: spectral profile, pairwise `C(k)` Spearman, `Df*alpha` spread, and `k_95`/`k_8e` Procrustes retrieval.
