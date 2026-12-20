@@ -174,7 +174,7 @@ class SymbolPolicyTests(unittest.TestCase):
         names = [known, proof, "other/file.py", root + "report.md"]
         before = engines.source_rules(names)
         self.assertEqual(before, engines.source_rules(reversed(names)))
-        self.assertIn(("/" + root + "**/*.py").encode(), before.splitlines())
+        self.assertIn(b"/THOUGHT/LAB/CAT_CAS/active/**/*.py", before.splitlines())
         self.assertIn(("!/" + proof).encode(), before.splitlines())
         self.assertIn(("!/" + known).encode(), before.splitlines())
         self.assertNotIn(new.encode(), before)
@@ -183,6 +183,25 @@ class SymbolPolicyTests(unittest.TestCase):
         self.assertIn(("!/" + new).encode(), engines.source_rules(names + [new]).splitlines())
         for unsafe in ("a*.py", "a?.py", "a[b].py", "a\n!read.py", "../other.py"):
             self.assertEqual(engines.source_rules(names + [root + unsafe]), b"")
+
+    def test_new_sources_wait_one_pass_and_invalidate_the_published_key(self):
+        root = "THOUGHT/LAB/CAT_CAS/active/"
+        files = {root + "lane/main.c": "v1"}
+        first = engines.source_rules(files)
+        key = engines.call_generation(files, {})
+        # A change to an existing input remains visible to native verification.
+        files[root + "lane/main.c"] = "v2"
+        self.assertEqual(engines.source_rules(files), first)
+        self.assertNotEqual(engines.call_generation(files, {}), key)
+        new = [root + "parallel/helper" + ext for ext in (".py", ".c", ".h", ".S", ".lean", ".inc", ".ld")]
+        new.append("THOUGHT/LAB/_refactor/test_extra.py")
+        key = engines.call_generation(files, {})
+        files.update(dict.fromkeys(new, "v1"))
+        second = engines.source_rules(files)
+        for name in new:
+            self.assertNotIn(("!/" + name).encode(), first.splitlines())
+            self.assertIn(("!/" + name).encode(), second.splitlines())
+        self.assertNotEqual(engines.call_generation(files, {}), key)
 
     def test_private_ignore_preserves_rules_and_protected_mounts(self):
         with patch.object(Path, "resolve", lambda p, **kw: p), patch.object(Path, "is_file", return_value=True), \

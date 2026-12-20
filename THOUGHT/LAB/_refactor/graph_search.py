@@ -103,9 +103,9 @@ def call_ignore_file():
 
 
 def source_rules(files):
-    """Defer new Compass and FormalGen program names until the next scan."""
-    roots = ("THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/", "THOUGHT/LAB/FORMALGEN/")
-    suffixes = (".py", ".lean")
+    """Freeze frontier source names for one pass, never freeze file contents."""
+    roots = ("THOUGHT/LAB/CAT_CAS/active/", "THOUGHT/LAB/FORMALGEN/", "THOUGHT/LAB/_refactor/")
+    suffixes = (".py", ".lean", ".c", ".h", ".S", ".cpp", ".rs", ".sh", ".inc", ".ld", ".hpp", ".cc", ".s", ".asm")
     # Only Git-visible regular paths can be named here. Refuse to form
     # patterns from metacharacters. Put original checkout rules last so an
     # exception here cannot unignore a path excluded by the repository.

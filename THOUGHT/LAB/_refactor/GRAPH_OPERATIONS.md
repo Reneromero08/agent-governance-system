@@ -67,13 +67,23 @@ native document references can decrease. Use the AGS file graph for report
 links, evidence, configuration files, mechanisms and replay hashes. The
 checkout and its Git rules stay unchanged.
 
-In Compass and FormalGen the worker fixes the list of Python and Lean
-filenames at the start of a scan. Agents can add new programs during the
-scan. The file graph sees them on its usual poll and the next calls pass
-picks them up. Edits to existing inputs still invalidate an in-flight scan.
-This uses private ignore rules, with the original checkout rules taking
-precedence. No source files are copied. Pattern-sensitive names disable
-this optimization for that pass.
+For active CAT_CAS, FormalGen and Lab maintenance, the worker fixes the
+list of Python, Lean, C, headers, generated includes, linker scripts, assembly, C++, Rust and shell source
+names at the start of a scan. This also covers additions in new experiment
+directories. New programs enter the next calls pass because their paths
+change the generation key. They remain visible to the file graph throughout.
+Edits to existing inputs still invalidate an in-flight scan. The private
+rules precede the checkout rules and never copy source files. Pattern-sensitive
+names disable this optimization for that pass.
+
+On December 20, a native 0.13.0 check added C, include, assembly and Python
+files after discovery in an isolated 241-file fixture. Without the new lane
+rules the first publication aborted. With the rules it published the 241
+starting files, then all 245 on the next pass. The final source hashes,
+8,918 nodes and 11,794 edges matched a clean build including properties
+and qualified endpoints. The two passes took 3.23 seconds combined versus
+4.77 seconds for the aborted pass plus retry. This measures one concurrent
+addition scenario. It does not establish a general throughput improvement.
 
 When Codebase Memory preserves a previous publication, the worker checks for
 two matching source snapshots 25 seconds apart, for up to 100 seconds. It
