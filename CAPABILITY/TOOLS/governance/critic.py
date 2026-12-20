@@ -906,8 +906,30 @@ def _has_hardening_gate(content: str) -> bool:
     except (SyntaxError, ValueError, RecursionError):
         return True
     lines = content.encode("utf-8").split(b"\n")  # AST columns count UTF-8 bytes.
+    # A prospective protocol heading can describe when to abort. Only
+    # mask the instruction in the opening line of a module docstring.
+    doc = ast.get_docstring(tree, clean=False)
+    if doc and re.fullmatch(r"Prospective gates for [\w -]+\. Fail before timing\.",
+                            doc.splitlines()[0]):
+        i = tree.body[0].lineno - 1
+        instruction = b"Fail before timing."
+        lines[i] = lines[i].replace(instruction, b" " * len(instruction), 1)
     for node in ast.walk(tree):
         match node:
+            case ast.Call(func=ast.Name(id="require"), args=[
+                ast.BoolOp(op=ast.And(), values=[
+                    ast.Compare(left=ast.Attribute(value=ast.Name(id=proc), attr="returncode"),
+                                ops=[ast.Eq()], comparators=[ast.Constant(value=int())]),
+                    ast.UnaryOp(op=ast.Not(), operand=ast.Attribute(
+                        value=ast.Name(id=err), attr="stderr")),
+                    ast.Compare(left=ast.Attribute(value=ast.Name(id=out), attr="stdout"),
+                                ops=[ast.Eq()], comparators=[ast.Name(id=expected)])
+                ]), ast.Constant(value="gate sweep failed") as msg
+            ]) if proc == err == out and expected.isupper() and msg.lineno == msg.end_lineno:
+                # An exact process transcript check, not a score threshold.
+                i = msg.lineno - 1
+                blank = b" " * (msg.end_col_offset - msg.col_offset)
+                lines[i] = lines[i][:msg.col_offset] + blank + lines[i][msg.end_col_offset:]
             case ast.Call(func=ast.Name(id="dict"), keywords=fields):
                 for field in fields:
                     if (field.arg == "live_gates_passed" and isinstance(field.value, ast.List)
@@ -966,6 +988,9 @@ def _ambiguous_decision(content: str) -> bool:
     for line in content.splitlines():
         # Distinguish a counted status from a decision. 'Compass' is not 'pass'.
         for match in status.finditer(line):
+            if re.fullmatch(r"\s*# (?:altering|mutating) an? \w+ gate must fail even with "
+                            r"\d+% visible flips\.", line):
+                continue
             if re.match(r"(?i)\bgate_pass=\{[^}]+\}/\d+", line[match.start():]):
                 continue
             if re.match(r"\s*(?:raise AssertionError|print\([\"']\[)", line):
@@ -1070,6 +1095,33 @@ def _missing_null_model_check(content: str, relpath: str) -> List[str]:
     return violations
 
 
+def _without_formula_decimals(content: str) -> str:
+    """Mask a single constant in a printed bound heading or analytic limit."""
+    if "*sqrt(" not in content and "total mass" not in content:
+        return content
+    try:
+        tree = ast.parse(content)
+    except (SyntaxError, ValueError, RecursionError):
+        return content
+    lines = content.encode().split(b"\n")
+    formula = re.compile(
+        r"\s*(?:--- \d+\. \w+ \(\w+\+ \w+\([A-Z]\) >= \d+\.\d+\*sqrt\([A-Z]\)\) ---"
+        r"|Then (?P<measure>\w+)\([A-Z]\) >= 0, total mass \|\|(?P=measure)\|\|_1"
+        r" = 1/[a-zA-Z_]+ -> \d+\.\d+\.\.\., AND)"
+    )
+    for node in ast.walk(tree):
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id == "print" and len(node.args) == 1):
+            arg = node.args[0]
+            if (isinstance(arg, ast.Constant) and isinstance(arg.value, str)
+                    and arg.lineno == arg.end_lineno and formula.fullmatch(arg.value)):
+                i = arg.lineno - 1
+                raw = lines[i][arg.col_offset:arg.end_col_offset]
+                lines[i] = (lines[i][:arg.col_offset] + re.sub(rb"(?<=\d)\.(?=\d)", b"_", raw)
+                            + lines[i][arg.end_col_offset:])
+    return b"\n".join(lines).decode()
+
+
 def _missing_statistics_check(content: str, relpath: str) -> List[str]:
     """
     M-6: Flag experiments that report numeric results without statistical
@@ -1085,7 +1137,7 @@ def _missing_statistics_check(content: str, relpath: str) -> List[str]:
         content, re.IGNORECASE))
     # A dotted version (4.35.0) is not a measurement. Keep every other
     # decimal in the same message eligible for the statistics check.
-    output = re.sub(r'(?<!\d)\d+(?:\.\d+){2,}', '<version>', content)
+    output = re.sub(r'(?<!\d)\d+(?:\.\d+){2,}', '<version>', _without_formula_decimals(content))
     has_numeric_output = bool(re.search(r'(?:log_and_)?print\(.*\d+\.\d+.*\)', output))
 
     if has_numeric_output and not has_results:

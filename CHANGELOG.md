@@ -2,6 +2,11 @@
 
 # Changelog
 
+## 2026-12-19 — Critic diagnostics
+
+- Distinguish prospective instructions, negative-control commentary and exact process checks from empirical gate decisions. Recognize two printed mathematical forms while retaining checks for adjacent measurements. Add regression coverage for five Lab findings.
+- Create the delegation routing test directories through GuardedWriter.
+
 ## 2026-12-19 — Delegation runs
 
 - Route in-repo delegation runtime files through `LAW/CONTRACTS/_runs/_tmp/delegate/`. Keep Codex on managed Scratch. Add optional private JSON reports alongside session records and document how to find results and receipts.

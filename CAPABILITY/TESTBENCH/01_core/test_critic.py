@@ -371,6 +371,11 @@ def test_unresolvable_range_cannot_pass_as_empty(monkeypatch):
 # Active sources from the 33-advisory review of 3d3d4794f. Exercise the
 # detectors without importing experiments, requiring Git history or running VMs.
 REVIEW_CASES = [
+    ("active/c_wall_2_multitape/catalytic_2026/geometry_causal/contract.py", "M-5", ""),
+    ("active/c_wall_2_multitape/catalytic_2026/geometry_causal/admission.py", "M-5", ""),
+    ("active/c_wall_2_multitape/catalytic_2026/geometry_climb/run.py", "M-5", ""),
+    ("active/c_wall_2_multitape/catalytic_2026/wall2_williams/attack_3_catalytic_dag_eval.py", "M-6", ""),
+    ("active/c_wall_2_multitape/catalytic_2026/wall3_f2_poly/f2_fourier_delsarte_lp.py", "M-6", ""),
     ("2_substrate_expansion/10_catalytic_kv_cache/run_gemma_experiment.py", "M-6", "throughput"),
     ("2_substrate_expansion/12_structured_tape_acceleration/eigenmode_caching.py", "M-6", "speedup"),
     ("active/birth_of_a_compass/adaptive_memory/audit_memory.py", "M-5", ""),
@@ -445,3 +450,29 @@ def test_formatting_and_circuit_counts_are_not_measurements(capsys):
     source = 'step = 1\nprint(f"{fraction:9.2%}  v4.35.0")'
     assert not critic._missing_statistics_check(source, "unseen.py")
     assert not capsys.readouterr().err
+
+
+@pytest.mark.parametrize("label", [
+    "--- 3. example (MMD+ tw(G) >= 0.45*sqrt(T)) ---",
+    "Then mu(A) >= 0, total mass ||mu||_1 = 1/rho_m -> 2.71..., AND",
+])
+def test_printed_formula_never_excuses_other_measurements(label):
+    check = critic._missing_statistics_check
+    assert not check(f'print("{label}")', "unseen.py")
+    for source in [f'print("{label} score 0.71")', f'print("{label}"); print("score 0.71")',
+                   f'print("{label}", 0.71)', f'print("{label}")\nprint("loss 0.85")']:
+        assert check(source, "unseen.py")
+
+
+def test_gate_exceptions_are_local(capsys):
+    check = critic._missing_null_model_check
+    heading = '"""Prospective gates for calibration. Fail before timing.'
+    assert check(heading + '\nGate failed."""', "unseen.py")
+    assert check('print("Prospective gates for calibration. Fail before timing.")', "unseen.py")
+    exact = 'require(p.returncode==1 and not p.stderr and p.stdout==SWEEP,"gate sweep failed")'
+    assert not check(exact, "unseen.py")
+    assert check(exact.replace("p.stdout==SWEEP", "score>threshold"), "unseen.py")
+    assert check(exact + '; print("gate failed")', "unseen.py")
+    check('# baseline\n# altering an ancestor gate must fail even with 100% visible flips.\n'
+          'print("gate failed")', "unseen.py")
+    assert "[REVIEW]" in capsys.readouterr().err

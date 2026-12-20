@@ -360,7 +360,7 @@ class ScratchResolutionTests(unittest.TestCase):
             for rel in ("THOUGHT/LAB/CAT_CAS/experiments/_scratch/review",
                         "LAW/CONTRACTS/_runs/delegate", "LAW/CONTRACTS/_runs/_tmp/other"):
                 path = root / rel
-                path.mkdir(parents=True)
+                api.GuardedWriter.for_directory(root).mkdir_tmp(path)
                 with self.subTest(rel=rel), self.assertRaisesRegex(ValueError, "approved scratch root"):
                     api.resolve_scratch(path)
             (root / "LAW/CONTRACTS/_runs/_tmp/delegate").symlink_to(root)
