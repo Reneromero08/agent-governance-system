@@ -34,24 +34,6 @@ for filename in ("faults.json", "run.py", "policy.py"):
 for filename in ("observer.py", "benchmark.py"):
     ALIASES[COMPASS / "selective_resolution", filename] = COMPASS / "diagnosing_ambiguity" / filename
 
-# The V15.1 and V16 kernel records stored basenames for these imports.
-# Keep each lookup local to the declaring directory and the exact producer.
-BRIDGE = COMPASS / "neon_compass_aids/knowability_bridge"
-for experiment, producer, filenames in (
-    ("audit_v15_1", "v11_modular_core", ("plugin_factored_neural_patch.c",)),
-    ("audit_v15_1", "", ("unite_4pillars_grand_v15_1.py",)),
-    ("v16", "", ("compass_wall3_linear_s2m_50pct_clean_results.json",
-                 "compass_wall3_sub2m_and_10ary_tree_results.json",
-                 "unite_4pillars_closed_loop_v2.py", "unite_4pillars_grand_v3.py",
-                 "holo_qemu_unified_4pillar_vm_v10.c")),
-    ("v16", "v11_modular_core", ("plugin_factored_neural_patch.c", "plugin_wall4_gf2_probsat.c",
-                                 "v11_legacy_ops.c", "v11_core_registry.c")),
-    ("v16", "audit_v15_1", ("regression.py", "guarded_regression_receipt.json",
-                            "hardening_receipt.json", "guarded_feedback_receipt.json", "guarded_feedback.py")),
-):
-    for filename in filenames:
-        ALIASES[BRIDGE / experiment, filename] = BRIDGE / producer / filename
-
 # Aliases in published records whose field names are not the file names.
 LINKS = {
     ADAPTIVE / "policy.json": dict(paid="train_paid.jsonl", search="search.json", code="fit.py",

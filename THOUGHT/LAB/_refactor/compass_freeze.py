@@ -17,6 +17,54 @@ from CAT_CAS._lib.compass_measurements import COMPASS, EXTERNAL, LIB, Measuremen
 from . import repo_graph as graph
 
 
+# The V15.1 and V16 kernel records stored basenames for these imports.
+# Keep each lookup local to the declaring directory and the exact producer.
+BRIDGE = COMPASS / "neon_compass_aids/knowability_bridge"
+BRIDGE_ALIASES = {}
+for experiment, producer, filenames in (
+    ("audit_v15_1", "v11_modular_core", ("plugin_factored_neural_patch.c",)),
+    ("audit_v15_1", "", ("unite_4pillars_grand_v15_1.py",)),
+    ("v16", "", ("compass_wall3_linear_s2m_50pct_clean_results.json",
+                 "compass_wall3_sub2m_and_10ary_tree_results.json",
+                 "unite_4pillars_closed_loop_v2.py", "unite_4pillars_grand_v3.py",
+                 "holo_qemu_unified_4pillar_vm_v10.c")),
+    ("v16", "v11_modular_core", ("plugin_factored_neural_patch.c", "plugin_wall4_gf2_probsat.c",
+                                 "v11_legacy_ops.c", "v11_core_registry.c")),
+    ("v16", "audit_v15_1", ("regression.py", "guarded_regression_receipt.json",
+                            "hardening_receipt.json", "guarded_feedback_receipt.json", "guarded_feedback.py")),
+):
+    for filename in filenames:
+        BRIDGE_ALIASES[BRIDGE / experiment, filename] = BRIDGE / producer / filename
+
+
+TAPE_LIBRARIES = ("beliefs", "generation", "measurements", "panels", "replay")
+TAPES = {COMPASS / name / "tape.json" for name in (
+    "anonymous_memory", "asking_for_help", "challenge_memory", "commitment_distance",
+    "future_questions", "steering_inquiry", "timing_inquiry",
+)}
+
+
+class FrozenMeasurements(Measurements):
+    """Extend the Git verifier without changing the reader pinned by the tapes."""
+
+    def _pin(self, path, digest, parent=None):
+        if parent is not None and path.parent == parent.parent:
+            path = BRIDGE_ALIASES.get((parent.parent, path.name), path)
+        super()._pin(path, digest, parent)
+
+    def record(self, path, digest=None):
+        data = super().record(path, digest)
+        if path in TAPES:
+            libraries = data.get("libraries")
+            if not isinstance(libraries, dict) or not set(TAPE_LIBRARIES) <= libraries.keys():
+                raise ValueError(f"Incomplete library pins in {path}")
+            for key, sha in libraries.items():
+                if not key.isidentifier():
+                    raise ValueError(f"Invalid library name in {path}")
+                self._pin(LIB / f"compass_{key}.py", sha, path)
+        return data
+
+
 def staged():
     raw = graph.git("diff", "--cached", "--no-renames", "--diff-filter=AMT", "--name-only",
                     "-z", "--", str(graph.LAB / COMPASS))
@@ -143,7 +191,7 @@ def check(roots, revision=None):
             if not is_record(root) or ".." in root.parts:
                 raise ValueError(f"Expected a Lab-relative Compass record: {root}")
             restored = set()
-            inputs = Measurements(historical_reader(root, read, restored))
+            inputs = FrozenMeasurements(historical_reader(root, read, restored))
             inputs.record(root, sha256(read(root)).hexdigest())
             inputs.verify()
             if restored:

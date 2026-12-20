@@ -133,3 +133,37 @@ def test_exact_historical_receipts_survive_reseal(name, rule, capsys):
     inputs.record(root, rule["root_sha256"])
     with pytest.raises(ValueError, match="Evidence drift"):
         inputs.verify()
+
+
+@pytest.mark.parametrize("tape", sorted(freeze.TAPES), ids=lambda p: p.parent.name)
+def test_frozen_tape_and_nested_inputs(tape):
+    from CAT_CAS._lib.compass_measurements import disk
+
+    inputs = freeze.FrozenMeasurements()
+    inputs.record(tape, digest(disk(tape)))
+    inputs.verify()
+    reader = LIB / "compass_measurements.py"
+    assert inputs.pins[reader] == "f61a1e49bcbd1de3728df859de8bdd2f3983494d1d321b7592d09e0425783db1"
+    assert all(LIB / f"compass_{key}.py" in inputs.pins for key in freeze.TAPE_LIBRARIES)
+    broken = freeze.FrozenMeasurements(lambda path: b"changed" if path == reader else disk(path))
+    broken.record(tape, digest(disk(tape)))
+    with pytest.raises(ValueError, match="Evidence drift"):
+        broken.read(reader)
+
+
+def test_bridge_lookups_are_scoped_and_keep_digest_checks():
+    from CAT_CAS._lib.compass_measurements import disk
+
+    assert len(freeze.BRIDGE_ALIASES) == 16
+    for (home, name), producer in freeze.BRIDGE_ALIASES.items():
+        raw = json.dumps({"hashes": {name: digest(disk(producer))}}).encode()
+        receipt = home / "fixture.json"
+        inputs = freeze.FrozenMeasurements(lambda path: raw if path == receipt else disk(path))
+        inputs.record(receipt, digest(raw))
+        assert inputs.read(producer) == disk(producer)
+        assert home / name not in inputs.pins
+        sibling = COMPASS / "other" / "fixture.json"
+        other = freeze.FrozenMeasurements(lambda path: raw if path == sibling else b"wrong")
+        other.record(sibling, digest(raw))
+        with pytest.raises(ValueError, match="Evidence drift"):
+            other.read(sibling.parent / name)
