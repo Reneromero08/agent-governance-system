@@ -1,0 +1,6 @@
+{
+ "evidence":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/pairs80.json",
+ "sha256":"456329c700adb0cf49dd2766fab49945af3e70ac269a8a4c1698548dd9e13eac",
+ "replay":"python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/run80.py check && python -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/grade80.py check",
+ "limits":"Fresh synthetic panels only. Localized contradictions did not beat coverage sampling. No promotion."
+}

@@ -1,0 +1,207 @@
+{
+  "arbitrary80": {
+    "ambiguity": {
+      "correct": 891,
+      "failed": 15,
+      "midpoints": 0,
+      "net": 876,
+      "skip": 118
+    },
+    "coverage": {
+      "correct": 905,
+      "failed": 22,
+      "midpoints": 0,
+      "net": 883,
+      "skip": 97
+    },
+    "erase": {
+      "correct": 783,
+      "failed": 70,
+      "net": 713,
+      "skip": 171
+    },
+    "flip": {
+      "contradictions": 9,
+      "correct": 790,
+      "events": 9,
+      "failed": 48,
+      "midpoints": 0,
+      "net": 742,
+      "predictions": 730,
+      "skip": 186,
+      "unique": 9
+    },
+    "local": {
+      "certified": 14,
+      "contradictions": 15,
+      "correct": 815,
+      "errors_introduced": 3,
+      "errors_repaired": 16,
+      "events": 14,
+      "failed": 40,
+      "gain_other": 10,
+      "gain_when_found": 52,
+      "midpoints": 23,
+      "multi": 14,
+      "net": 775,
+      "paid_search": 14,
+      "predictions": 552,
+      "scenes_with_witness": 14,
+      "skip": 169,
+      "unique": 15
+    },
+    "plain": {
+      "contradictions": 16,
+      "correct": 818,
+      "events": 15,
+      "failed": 42,
+      "midpoints": 0,
+      "net": 776,
+      "predictions": 658,
+      "skip": 164,
+      "unique": 15
+    },
+    "random": {
+      "correct": 851,
+      "failed": 25,
+      "midpoints": 0,
+      "net": 826,
+      "skip": 148
+    }
+  },
+  "dense80": {
+    "ambiguity": {
+      "correct": 183,
+      "failed": 537,
+      "midpoints": 0,
+      "net": -354,
+      "skip": 304
+    },
+    "coverage": {
+      "correct": 142,
+      "failed": 436,
+      "midpoints": 0,
+      "net": -294,
+      "skip": 446
+    },
+    "erase": {
+      "correct": 112,
+      "failed": 370,
+      "net": -258,
+      "skip": 542
+    },
+    "flip": {
+      "contradictions": 224,
+      "correct": 35,
+      "events": 114,
+      "failed": 105,
+      "midpoints": 0,
+      "net": -70,
+      "predictions": 457,
+      "skip": 884,
+      "unique": 114
+    },
+    "local": {
+      "certified": 65,
+      "contradictions": 116,
+      "correct": 58,
+      "errors_introduced": 5,
+      "errors_repaired": 11,
+      "events": 65,
+      "failed": 180,
+      "gain_when_found": 136,
+      "midpoints": 53,
+      "multi": 35,
+      "net": -122,
+      "paid_search": 35,
+      "predictions": 245,
+      "scenes_with_witness": 32,
+      "skip": 786,
+      "unique": 72
+    },
+    "plain": {
+      "contradictions": 174,
+      "correct": 45,
+      "events": 104,
+      "failed": 120,
+      "midpoints": 0,
+      "net": -75,
+      "predictions": 349,
+      "skip": 859,
+      "unique": 89
+    },
+    "random": {
+      "correct": 76,
+      "failed": 269,
+      "midpoints": 0,
+      "net": -193,
+      "skip": 679
+    }
+  },
+  "interaction80": {
+    "ambiguity": {
+      "correct": 985,
+      "midpoints": 0,
+      "net": 985,
+      "skip": 39
+    },
+    "coverage": {
+      "correct": 987,
+      "midpoints": 0,
+      "net": 987,
+      "skip": 37
+    },
+    "erase": {
+      "correct": 923,
+      "failed": 2,
+      "net": 921,
+      "skip": 99
+    },
+    "flip": {
+      "correct": 927,
+      "failed": 3,
+      "midpoints": 0,
+      "net": 924,
+      "predictions": 748,
+      "skip": 94
+    },
+    "local": {
+      "certified": 1,
+      "contradictions": 1,
+      "correct": 942,
+      "errors_introduced": 0,
+      "errors_repaired": 2,
+      "events": 1,
+      "gain_other": 19,
+      "gain_when_found": 2,
+      "midpoints": 2,
+      "multi": 1,
+      "net": 942,
+      "paid_search": 1,
+      "predictions": 673,
+      "scenes_with_witness": 1,
+      "skip": 82,
+      "unique": 1
+    },
+    "plain": {
+      "contradictions": 1,
+      "correct": 942,
+      "events": 1,
+      "midpoints": 0,
+      "net": 942,
+      "predictions": 684,
+      "skip": 82,
+      "unique": 1
+    },
+    "random": {
+      "correct": 954,
+      "midpoints": 0,
+      "net": 954,
+      "skip": 70
+    }
+  },
+  "null": {
+    "midpoints": 0,
+    "predictions": 24
+  }
+}

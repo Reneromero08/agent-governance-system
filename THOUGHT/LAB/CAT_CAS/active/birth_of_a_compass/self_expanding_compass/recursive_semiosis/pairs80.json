@@ -1,0 +1,56 @@
+{
+  "plan_sha256": "84e44dc088fe36f9057fdcc04b9a5c2aa93d26a48a760511dd2e997bea12c774",
+  "rows": {
+    "arbitrary80": {
+      "baseline": {
+        "costs": {
+          "extra rows": 4,
+          "initial rows": 16,
+          "pool": 176,
+          "terminal reads per start": 1
+        },
+        "value": 883
+      },
+      "candidate": {
+        "costs": {
+          "extra rows": 4,
+          "initial rows": 16,
+          "pool": 176,
+          "terminal reads per start": 1
+        },
+        "value": 775
+      },
+      "noise": 0,
+      "signal": 62,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "interaction80": {
+      "baseline": {
+        "costs": {
+          "extra rows": 4,
+          "initial rows": 16,
+          "pool": 176,
+          "terminal reads per start": 1
+        },
+        "value": 987
+      },
+      "candidate": {
+        "costs": {
+          "extra rows": 4,
+          "initial rows": 16,
+          "pool": 176,
+          "terminal reads per start": 1
+        },
+        "value": 942
+      },
+      "noise": 0,
+      "signal": 21,
+      "uncertainty": 0,
+      "valid": true
+    }
+  },
+  "trials": [
+    "reader80"
+  ]
+}
