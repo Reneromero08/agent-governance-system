@@ -28,6 +28,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Agreement on actions without agreement on names](consequences.md) tests copying a policy with no paired events, even when both orientations remain uncertain.
 
+[Two rotations build a local operation](joint_control.md) tests whether independent global motors can construct a reusable selective swap.
+
 ## Which experiment would change the answer?
 
 The previous account brought together three failures that call for different repairs.
