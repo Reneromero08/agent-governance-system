@@ -109,3 +109,11 @@ Under the same partitioned workspace and scarce source bandwidth, packed
 or tagged boundary changes won every matched comparison. The direct
 algorithm itself exploits opposite boundaries. Close trial 006 and keep
 the packed baseline for any future comparison.
+
+## Boundary information after trial 006
+
+[Exact conditional and finite-horizon minimum](BOUNDARY_MINIMUM.md).
+The direct winners used the opposite-pair geometry. Given the current
+count, a 256-byte field can predict all counts for the next 220 unit
+moves on 1,024 slots without further input. The worst case at 221 moves
+needs 2,050 bits. This is an information bound. Trial 006 stays closed.
