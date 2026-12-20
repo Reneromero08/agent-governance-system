@@ -203,3 +203,13 @@ the state by intermediate signs changed 18,145 of 18,432 decisions. The
 same endpoint admits a direct transform. Direct won all 36 QEMU timing
 pairs. Preserve the distinction between carrying amplitudes and reading
 signs. Stop local tuning. No borrowed memory was needed.
+
+## Trial 014 · nonlinear propagation
+
+[Block errors and phase costs](BEND.md) · [All timings](BEND_TABLES.md)
+
+The nonlinear cap broke axis-order independence. A base cost and a
+three-valued phase difference let direct bypass the upper trajectory.
+Direct won all 36 QEMU pairs. Four senders per unperturbed burst word
+made recovery ambiguous by construction. Stop local tuning. Check
+sender identifiability before any future claim about recovering input.

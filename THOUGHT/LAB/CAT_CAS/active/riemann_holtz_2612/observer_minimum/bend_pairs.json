@@ -1,0 +1,141 @@
+{
+  "plan_sha256": "eccce1d766f6aa663708a5b68059543ba54c03db3beb413bb1211e1f29714278",
+  "trials": [
+    "cycling",
+    "moving"
+  ],
+  "rows": {
+    "14251-14256-32-uniform": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 36864
+        }
+      },
+      "candidate": {
+        "value": 4.337762726497468,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 36864
+        }
+      },
+      "uncertainty": 1.3609047997409371,
+      "valid": true,
+      "signal": 0.044921875,
+      "noise": 0
+    },
+    "14251-14256-32-single": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 36864
+        }
+      },
+      "candidate": {
+        "value": 4.7083901907684975,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 36864
+        }
+      },
+      "uncertainty": 0.26926610317725697,
+      "valid": true,
+      "signal": 0.044921875,
+      "noise": 0
+    },
+    "14251-14256-32-burst": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 36864
+        }
+      },
+      "candidate": {
+        "value": 4.698742584216124,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 36864
+        }
+      },
+      "uncertainty": 0.111325266116304,
+      "valid": true,
+      "signal": 0.044921875,
+      "noise": 0
+    },
+    "14251-14256-64-uniform": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 36864
+        }
+      },
+      "candidate": {
+        "value": 7.3066512340805865,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 36864
+        }
+      },
+      "uncertainty": 1.111686362886207,
+      "valid": true,
+      "signal": 0.044921875,
+      "noise": 0
+    },
+    "14251-14256-64-single": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 36864
+        }
+      },
+      "candidate": {
+        "value": 8.307594717389872,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 36864
+        }
+      },
+      "uncertainty": 0.4080507830633291,
+      "valid": true,
+      "signal": 0.044921875,
+      "noise": 0
+    },
+    "14251-14256-64-burst": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 36864
+        }
+      },
+      "candidate": {
+        "value": 8.219332500857021,
+        "costs": {
+          "clean_bytes": 256,
+          "dirty_bits": 0,
+          "readonly_bytes": 36864
+        }
+      },
+      "uncertainty": 0.23316038135181216,
+      "valid": true,
+      "signal": 0.044921875,
+      "noise": 0
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/bend_pairs.json",
+  "sha256": "9b9173281ba94c51bb1e485c735f31e0680ef59a5fa5935b76f46277376c2b73",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/bend.py --verify",
+  "limits": "Single and aligned block decoding with cost two per block. Six QEMU boots. Raw SHA256 9be5a7daf136b8b325ffef337868a39118382534fcebdd0755a86b3ce0c09611"
+}
