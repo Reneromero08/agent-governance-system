@@ -1,0 +1,33 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/013",
+  "change": "Aligned block inversions in the decoding objective and nonlinear propagation between rotations. Test a ternary direct reduction.",
+  "objective": "Decode signed parity patterns under single and nested block errors and compare full cost with direct shortcuts",
+  "metric": "paired time ratio of fastest nonlinear motion to fastest direct aggregate",
+  "direction": "min",
+  "mechanism": "Cap relative phase costs after every local mix, creating an input-dependent change before the next interaction",
+  "baseline": "Best precomputed local transform with continued cost propagation or ternary upper reduction, looped and fixed size",
+  "baseline_reason": "Only three cost differences remain after cancellation. A terminal lookup can bypass all upper rounds.",
+  "prediction": "An ordinary Hamming winner can be strictly suboptimal. Test whether motion saves five percent even against the reduced direct method.",
+  "falsifier": "No strict change under uniform words, any failed control, or missing time margin for the speed claim",
+  "intervention": "Minimum across both lengths of fraction of uniform jobs where removing saturation gives a strictly worse message for block cost",
+  "negative_control": "Errors after negating input and exchanging costs, with ties resolved and dirty guard complemented",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 0.01,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 8,
+    "readonly_bytes": 61568,
+    "clean_bytes": 256
+  },
+  "trial_limit": 2,
+  "holdouts": [
+    "14251-14256-32-uniform",
+    "14251-14256-32-single",
+    "14251-14256-32-burst",
+    "14251-14256-64-uniform",
+    "14251-14256-64-single",
+    "14251-14256-64-burst"
+  ]
+}
