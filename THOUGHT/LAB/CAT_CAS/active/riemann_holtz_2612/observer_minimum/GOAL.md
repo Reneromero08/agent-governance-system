@@ -246,3 +246,14 @@ those bits. A packed terminal field answered faster after reveal in
 34 of 48 mixed comparisons and lost all 48 on total cost. The best
 prepared direct alternative also retained every necessary distinction.
 Stop local tuning. Keep response latency separate from total cost.
+
+## Trial 018 · many observations on one unchanged field
+
+[Break-even report](REUSE.md) · [Interactive curve](reuse.html) · [Ledger](REUSE_TABLES.md)
+
+The strongest direct method kept both signed residuals per frequency
+in mask order. Its pooled median beat partial caches from four questions
+and cleared the spread rule from 28 through 64. The earlier packed
+field briefly led at three questions and had no lasting break-even
+against the strongest direct alternative. Stop local tuning. Retaining
+information and choosing how the observer accesses it are distinct costs.

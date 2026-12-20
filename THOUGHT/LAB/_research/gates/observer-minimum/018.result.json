@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/reuse_pairs.json",
+  "sha256": "aa1982c7ca818d3002cf81e5b694beb0c7994676c635101d2dfa1bc4fadefb55",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/reuse.py --verify",
+  "limits": "One stationary input and up to 64 successive late questions per preparation. Raw SHA256 028dfccc56cd49e910abce88b0bcf105354a2238ef808da25b7185ecbab10bc0"
+}
