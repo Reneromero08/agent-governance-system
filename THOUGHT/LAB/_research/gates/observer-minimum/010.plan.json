@@ -1,0 +1,35 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/009",
+  "change": "New nonlinear reduction task and shared operations on the original eight dirty bits. No further clock tuning.",
+  "objective": "Test whether useful work and tape restoration share a step and reduce full elapsed guest time for the AND tree",
+  "metric": "best shared arm time divided by fastest direct aggregate within each QEMU boot",
+  "direction": "min",
+  "mechanism": "restored byte supplies a required masked operand or paired register addition and exchange restores a charged copy",
+  "baseline": "fastest direct word arithmetic, single AND with read-only lookup, or unrolled lookup",
+  "baseline_reason": "One byte AND computes all eight first-level results and a 512-byte public table can complete the rest.",
+  "prediction": "Shared correction gives a useful operand and saves five percent or more in every job family",
+  "falsifier": "Shared result independent of the correction, wrong answer or tape, or any time margin below five percent",
+  "intervention": "fraction of nonzero byte products lost after omitting the second XOR on all byte triples",
+  "negative_control": "errors under half-turn complementation with complemented dirty guard",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 8,
+    "readonly_bytes": 61568,
+    "clean_bytes": 624
+  },
+  "trial_limit": 4,
+  "holdouts": [
+    "10541-10546-64-independent-uniform",
+    "10541-10546-64-independent-dense",
+    "10541-10546-64-chain-uniform",
+    "10541-10546-64-chain-dense",
+    "10541-10546-4096-independent-uniform",
+    "10541-10546-4096-independent-dense",
+    "10541-10546-4096-chain-uniform",
+    "10541-10546-4096-chain-dense"
+  ]
+}
