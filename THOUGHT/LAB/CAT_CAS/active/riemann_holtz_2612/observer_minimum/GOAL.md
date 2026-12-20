@@ -280,3 +280,13 @@ against the best single direct policy on the equal mix. Two-way
 switching lost all 12 dense comparisons and missed the registered 5%
 margin. Stop local tuning. The information needed for an exact future
 answer and the work needed to deliver it by a deadline are distinct.
+
+## Trial 021 · the observer sets a hard deadline
+
+[Report](DEADLINE.md) · [Interactive comparison](deadline.html) · [Timing ledger](DEADLINE_TABLES.md)
+
+At 64 sites, tightening the guest work limit selected gap, then local,
+then immediate mask words, then both signed residuals. The last layout
+cut peak reply instructions by 24.6% and cost 3.24 times mask overall.
+Elapsed deadlines selected gap then mask. Keep the two budgets distinct.
+No observed maximum guarantees future timing. Stop local tuning.

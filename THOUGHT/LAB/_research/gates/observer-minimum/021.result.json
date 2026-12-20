@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/deadline_pairs.json",
+  "sha256": "f54f6c0b2f44894b1f0508b9d15e41b992df4e88a56cab36bb717d179d9162ec",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/deadline.py --verify",
+  "limits": "Observed zero misses only. Elapsed time and instruction budgets separate. Raw SHA256 fe980a47a50ec6dd18f6b3392661842ab5a2c2ec5a0bc42220ab556e576e9209"
+}

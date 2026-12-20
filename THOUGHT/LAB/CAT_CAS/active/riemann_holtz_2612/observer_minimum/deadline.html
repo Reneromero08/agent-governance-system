@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When must the field answer?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:clamp(14px,4vw,45px);max-width:1000px;background:#101d2b;color:#e4f1fa;font:16px/1.5 system-ui}
+small,footer,p{color:#b2c8d6}h1{font-size:clamp(24px,5vw,42px);line-height:1.12;margin:.4em 0}
+label{display:grid;gap:4px;font-size:.9rem}section{display:flex;gap:12px;flex-wrap:wrap}
+select,input,button{color:inherit;background:#1d3448;border:1px solid #69859b;font:inherit;border-radius:6px;padding:7px}
+button{cursor:pointer;font-variant-numeric:tabular-nums}button:hover{border-color:#70e5ba}input{max-width:10em}
+#slider{max-width:100%;width:100%;accent-color:#70e5ba;margin:14px 0}#steps{gap:6px;margin-bottom:22px}
+strong{color:#70e5ba;font-size:1.25em}table{border-collapse:collapse;width:100%;margin:14px 0;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:8px 3px;border-bottom:1px solid #354959}th{font-size:13px}td:first-child,th:first-child{text-align:left}
+td:nth-child(3){width:30%}i{display:block;height:6px;background:#84a9ce;margin:4px 0 0 auto}
+.ok{color:#70e5ba}.no{color:#f9b494}.win{background:#18413f}footer{font-size:.86em}
+@media(max-width:550px){td,th{font-size:12px}td:nth-child(3){width:22%}}
+</style>
+<small>OBSERVER MINIMUM &nbsp; / &nbsp; 021 &nbsp; / &nbsp; QEMU</small>
+<h1>When must the field answer?</h1>
+<p>Tighten the deadline to see which representations can still answer every question. The cheapest eligible method is highlighted.</p>
+<section><label>Field size<select id="sites"><option>64</option><option>32</option></select></label>
+<label>Budget unit<select id="metric"><option value="ordinary">Elapsed guest ticks</option><option value="counted">Guest instructions</option></select></label>
+<label>Maximum per reply<input id="limit" type="number" min="0" step="1" value="65536"></label></section>
+<input id="slider" type="range" min="0" max="1000" aria-label="Response budget on a logarithmic scale">
+<small>Jump to a change in the cheapest method</small><section id="steps"></section>
+<strong id="choice" aria-live="polite"></strong>
+<table><thead><tr><th>Method</th><th>Peak reply</th><th>Total ticks</th><th>+ inverse</th><th>Misses</th></tr></thead><tbody id="rows"></tbody></table>
+<footer id="notes"></footer>
+<p>Gap keeps detailed scores until a quiet stage. Local discards them at each boundary. Sticky keeps them after first use. Checkpoint reconstructs for each interior query. Mask and eager keep words ready in different orders. Lag2 allows two pending layers. Lazy has no lag cap. Bytes maintains both signed scores.</p>
+<footer>Totals include setup, advance through silence, delivery, reply, checks and finish. The objective averages the four original laws equally within a boot, then takes the median across six boots. Eligibility also includes the stress and changed-suffix tests. The tick clock includes translation and scheduling. Instructions measure work separately. Observed maxima cannot certify future timing.</footer>
+<script>
+const data={"32": {"eager": {"cost": 84183.27455357142, "returned": 95028.52790178571, "ordinary": {"peak": 774595, "miss": [68305, 62254, 14801, 9160, 181, 52, 19, 12, 6, 5, 1, 0, 0, 0, 0]}, "counted": {"peak": 2243, "miss": [62159, 41118, 672, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "mask": {"cost": 80904.28794642858, "returned": 91648.08035714287, "ordinary": {"peak": 311207, "miss": [86396, 62339, 15218, 9984, 277, 49, 5, 3, 1, 1, 0, 0, 0, 0, 0]}, "counted": {"peak": 2212, "miss": [62159, 35355, 672, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "lazy": {"cost": 81127.453125, "returned": 92350.24441964287, "ordinary": {"peak": 1265326, "miss": [92471, 91801, 72032, 25270, 11616, 3338, 744, 245, 7, 3, 1, 1, 0, 0, 0]}, "counted": {"peak": 19538, "miss": [91794, 68639, 20566, 5737, 2113, 814, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "checkpoint": {"cost": 101039.84375, "returned": 110030.59598214287, "ordinary": {"peak": 1878675, "miss": [92600, 88250, 85932, 64252, 13050, 7614, 84, 17, 15, 10, 5, 1, 0, 0, 0]}, "counted": {"peak": 5480, "miss": [84902, 84902, 65287, 11808, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "sticky": {"cost": 75811.91183035714, "returned": 86509.37165178571, "ordinary": {"peak": 1976910, "miss": [92600, 90973, 72442, 23025, 8874, 1574, 233, 41, 3, 2, 1, 1, 0, 0, 0]}, "counted": {"peak": 18308, "miss": [90211, 68610, 18334, 3447, 426, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "local": {"cost": 78918.80803571429, "returned": 87038.9453125, "ordinary": {"peak": 1768230, "miss": [92600, 87629, 73961, 28207, 7986, 1359, 28, 13, 8, 5, 2, 1, 0, 0, 0]}, "counted": {"peak": 5446, "miss": [84902, 70971, 22833, 1835, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "gap": {"cost": 73867.81919642858, "returned": 83249.92075892858, "ordinary": {"peak": 641210, "miss": [92600, 90958, 71987, 21736, 7598, 1204, 27, 5, 2, 1, 1, 0, 0, 0, 0]}, "counted": {"peak": 5446, "miss": [89744, 68255, 17097, 1684, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "lag2": {"cost": 81152.50669642858, "returned": 92059.82589285714, "ordinary": {"peak": 36149, "miss": [92552, 91807, 70834, 15490, 7403, 101, 10, 0, 0, 0, 0, 0, 0, 0, 0]}, "counted": {"peak": 3182, "miss": [91794, 67376, 13932, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "bytes": {"cost": 236356.31473214284, "returned": 248344.14397321426, "ordinary": {"peak": 340918, "miss": [73087, 62351, 14301, 7971, 162, 48, 18, 14, 9, 3, 0, 0, 0, 0, 0]}, "counted": {"peak": 1674, "miss": [61739, 5300, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}}, "64": {"eager": {"cost": 126753.13504464286, "returned": 144201.31919642858, "ordinary": {"peak": 63603, "miss": [81866, 73869, 73519, 14154, 3773, 88, 5, 0, 0, 0, 0, 0, 0, 0, 0]}, "counted": {"peak": 4291, "miss": [73755, 73755, 34760, 678, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "mask": {"cost": 126347.35267857142, "returned": 144269.76450892858, "ordinary": {"peak": 37185, "miss": [103644, 74104, 73520, 13950, 9741, 190, 4, 0, 0, 0, 0, 0, 0, 0, 0]}, "counted": {"peak": 4260, "miss": [73755, 73755, 31863, 678, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "lazy": {"cost": 125632.93973214286, "returned": 143622.56584821426, "ordinary": {"peak": 254597, "miss": [109863, 109252, 93803, 58417, 24758, 8561, 2880, 632, 202, 0, 0, 0, 0, 0, 0]}, "counted": {"peak": 42116, "miss": [109225, 91759, 79862, 18697, 5943, 2235, 857, 0, 0, 0, 0, 0, 0, 0, 0]}}, "checkpoint": {"cost": 156145.93526785716, "returned": 169137.828125, "ordinary": {"peak": 111222, "miss": [109977, 109861, 103777, 94872, 52955, 14280, 6095, 12, 0, 0, 0, 0, 0, 0, 0]}, "counted": {"peak": 10954, "miss": [102391, 102391, 101681, 80971, 12935, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "sticky": {"cost": 115032.74553571429, "returned": 132194.8939732143, "ordinary": {"peak": 161135, "miss": [109977, 109896, 92902, 56186, 20722, 5885, 1240, 187, 12, 0, 0, 0, 0, 0, 0]}, "counted": {"peak": 39802, "miss": [107786, 90948, 80143, 16356, 3654, 498, 16, 0, 0, 0, 0, 0, 0, 0, 0]}}, "local": {"cost": 112459.59821428571, "returned": 125277.41629464286, "ordinary": {"peak": 95978, "miss": [109977, 109800, 90807, 56782, 18594, 4884, 679, 7, 0, 0, 0, 0, 0, 0, 0]}, "counted": {"peak": 10920, "miss": [102391, 89016, 82090, 22327, 1684, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "gap": {"cost": 108804.88839285713, "returned": 124356.32700892858, "ordinary": {"peak": 70633, "miss": [109977, 109889, 92396, 55578, 18844, 4539, 790, 2, 0, 0, 0, 0, 0, 0, 0]}, "counted": {"peak": 11549, "miss": [107342, 90613, 79809, 15112, 1789, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "lag2": {"cost": 126467.51450892858, "returned": 144551.2232142857, "ordinary": {"peak": 388907, "miss": [109953, 109253, 93935, 54915, 14502, 4191, 41, 3, 1, 1, 0, 0, 0, 0, 0]}, "counted": {"peak": 6148, "miss": [109225, 91759, 77086, 7583, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "bytes": {"cost": 411349.39285714284, "returned": 429748.22098214284, "ordinary": {"peak": 66970, "miss": [87814, 74148, 73465, 14236, 5694, 143, 3, 1, 0, 0, 0, 0, 0, 0, 0]}, "counted": {"peak": 3210, "miss": [73755, 71391, 1451, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}}};
+const by=id=>document.getElementById(id), fmt=x=>Math.round(x).toLocaleString('en-US');
+const sites=by('sites'),metric=by('metric'),limit=by('limit'),slider=by('slider');
+function paint(){
+ const s=sites.value, mode=metric.value, d=Math.max(0,Math.floor(Number(limit.value)));
+ const rows=Object.entries(data[s]).sort((a,b)=>a[1].cost-b[1].cost);
+ const max=rows.at(-1)[1].cost;
+ const winner=rows.find(([k,r])=>r[mode].peak<=d);
+ by('choice').textContent=winner?winner[0]+' at '+fmt(winner[1].cost)+' ticks per stream':'Every method missed at least once';
+ const j=Math.log2(d)-9;
+ by('rows').innerHTML=rows.map(([k,r])=>{
+  const z=r[mode], ok=z.peak<=d;
+  const misses=ok?'0':Number.isInteger(j)&&j>=0&&j<15?fmt(z.miss[j]):'≥1';
+  return '<tr class="'+(winner?.[0]===k?'win':'')+'"><td>'+k+'</td><td>'+fmt(z.peak)+'</td><td>'+fmt(r.cost)+'<i style="width:'+100*r.cost/max+'%"></i></td><td>'+fmt(r.returned)+'</td><td class="'+(ok?'ok':'no')+'">'+misses+'</td></tr>';
+ }).join('');
+ by('notes').textContent='Measured over '+(s==='32'?'92,600':'109,977')+' replies per method. Exact nonzero miss counts are available at powers of two from 512 to 8,388,608. Bars show total cost.';
+}
+let lo,hi;
+function sync(){
+ slider.value=1000*(Math.log(Math.max(1,Number(limit.value)))-lo)/(hi-lo);
+ paint();
+}
+function setup(reset){
+ const mode=metric.value, a=Object.entries(data[sites.value]).sort((a,b)=>a[1][mode].peak-b[1][mode].peak||a[1].cost-b[1].cost);
+ lo=Math.log(512);hi=Math.log(2*a.at(-1)[1][mode].peak);
+ const box=by('steps');box.replaceChildren();
+ let best=Infinity;
+ for(const [k,r] of a){
+  if(r.cost>=best)continue;
+  best=r.cost;
+  const b=document.createElement('button'),v=r[mode].peak;
+  b.textContent=fmt(v)+' · '+k;
+  b.onclick=()=>{limit.value=v;sync()};box.append(b);
+ }
+ if(reset)limit.value=mode==='ordinary'?65536:8192;
+ sync();
+}
+slider.oninput=()=>{limit.value=Math.round(Math.exp(lo+(hi-lo)*slider.value/1000));paint()};
+limit.oninput=sync;sites.onchange=()=>setup(false);metric.onchange=()=>setup(true);setup(false);
+</script></html>
