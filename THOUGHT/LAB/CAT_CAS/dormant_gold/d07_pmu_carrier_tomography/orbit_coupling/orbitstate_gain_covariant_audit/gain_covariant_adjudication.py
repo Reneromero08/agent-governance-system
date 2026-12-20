@@ -63,8 +63,9 @@ class AuditError(RuntimeError):
 
 def repo_root_from_here() -> Path:
     here = Path(__file__).resolve()
-    for candidate in [here.parent, *here.parents]:
-        if (candidate / ".git").exists():
+    for candidate in here.parents:
+        marker = candidate / ".git"
+        if marker.is_file() or (marker / "HEAD").is_file():
             return candidate
     raise AuditError("repository root not found from audit package")
 
@@ -76,8 +77,7 @@ def audit_root() -> Path:
 def evidence_root(repo_root: Path) -> Path:
     return (
         repo_root
-        / "THOUGHT/LAB/CAT_CAS/7_decoder/50_phase_bm_cpu/50_6_fixed_point_substrate/"
-        "14_noncollapse_frontier/phase6b6/live_small_wall/orbit_coupling/runs/"
+        / "THOUGHT/LAB/CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/runs/"
         "orbitstate_independent_v2_1"
     )
 

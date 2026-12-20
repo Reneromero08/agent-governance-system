@@ -38,7 +38,8 @@ def find_repo_root() -> Path:
 
     for parent in Path(__file__).resolve().parents:
         has_repo_tree = (parent / "THOUGHT").is_dir()
-        has_repo_marker = (parent / ".git").exists() or (parent / ".github").is_dir()
+        marker = parent / ".git"
+        has_repo_marker = marker.is_file() or (marker / "HEAD").is_file() or (parent / ".github").is_dir()
         if has_repo_tree and has_repo_marker:
             return parent
     raise RuntimeError("repository root not found")

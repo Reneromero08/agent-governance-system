@@ -281,3 +281,16 @@ root lookup can stop at the Lab's empty Git mount.
 This check cannot establish historical ancestry, reproduce a deployment,
 or grant authority. The original commit IDs and source paths remain in the
 receipts. Keep execution checks separate and fail closed on unavailable history.
+
+## D07 offline replay
+
+From the Lab, run `python3 -B -m pytest -q _refactor/test_d07_paths.py`.
+The pair-design reader and gain audit skip the empty Lab Git marker.
+The gain audit now reads the retained OrbitState evidence under
+`CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/orbit_coupling/runs/`.
+
+The test checks both adjudication digests independently and compares the
+self-test exactly. The original report records a Windows location. On Linux
+two residuals for replicate 1's Z_d vector differed by up to four floating-point
+steps. Only those two fields have that allowance. The comparison leaves
+the historical JSON files untouched.
