@@ -1,0 +1,34 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/004",
+  "change": "Replace invalid control and test spatial locality with aligned line fills and two-line LRU across all arms versus the pooled credit channel on fresh panels.",
+  "objective": "Reduce complete guest time with bandwidth-limited read-only phase histograms",
+  "metric": "guest ticks relative to fastest direct method with a 4096-tick per bin source cap",
+  "direction": "min",
+  "mechanism": "aligned sixteen-bin transfers with shared two-line recency buffering versus pooled payload pacing",
+  "baseline": "fastest matched rolling, prepared, one-pass, equal strip or lazy direct index",
+  "baseline_reason": "covers direct lookups, first-use loading, streaming ingestion and equal array budget",
+  "prediction": "interval reuse saves five percent even after direct methods receive spatial reuse and streaming grants",
+  "falsifier": "direct reuse or sustained movement eliminates the elapsed margin in any primary regime",
+  "intervention": "minimum fraction of interval time spent waiting under cap with zero unpaced waiting",
+  "negative_control": "errors after half-turn source permutation and complemented guard",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 0.5,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "readonly_bytes": 61568
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "pool-128-random",
+    "line-128-random",
+    "pool-128-sweep",
+    "line-128-sweep",
+    "pool-512-random",
+    "line-512-random",
+    "pool-512-sweep",
+    "line-512-sweep"
+  ]
+}
