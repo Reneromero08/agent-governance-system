@@ -455,3 +455,13 @@ The optional code index contributes cross-file links only when both endpoint
 hashes match. The graph filters native-to-Python import collisions such as
 the header suffix `h` matching a Python function. Explicit file references
 remain separate. Symbols and the file graph overlap. Do not add their counts.
+
+### Following links in historical reports
+
+Run `ags-graph trace FORMULA/baselines/v1/reports/CLAUDE_SYNTHESIS_REPORT.md --out --kind links --limit 10`.
+A `links/reviewed` edge locates a moved document or source. It makes no claim
+about the result or whether the destination has changed since publication.
+The [reviewed list](historical_links.tsv) records the source, original line,
+literal link and current destination. Repeated citations keep separate rows.
+Trace shows one shortest route per destination. The overlay skips stale sources,
+missing destinations and restored links. It never edits the original document.

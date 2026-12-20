@@ -253,9 +253,41 @@ def display(report):
         yield f"{len(rows)} {key}{extra} · " + " · ".join(f"{n} {s}" for s, n in sorted(counts.items()))
 
 
+HISTORICAL_LINKS = Path(__file__).with_name("historical_links.tsv")
+
+
+def historical_links(db):
+    """Recover reviewed Markdown citations only while the old link is broken."""
+    sources = {}
+    routes = {}
+    for row in HISTORICAL_LINKS.read_text(encoding="utf-8").splitlines():
+        source, number, old, target = row.split("\t")
+        line = int(number)
+        if (line < 1 or not source.endswith(".md") or not old or
+                any(Path(p).is_absolute() or ".." in Path(p).parts for p in (source, target))):
+            raise ValueError("Invalid historical link")
+        key = LAB + source, line, old
+        if key in routes:
+            raise ValueError("Duplicate historical link")
+        routes[key] = LAB + target
+
+    for (src, line, old), dst in routes.items():
+        if src not in sources:
+            row = db.execute("SELECT sha FROM files WHERE path=? AND tracked=1", (src,)).fetchone()
+            data = current(src, row[0]) if row else None
+            sources[src] = data.decode("utf-8").splitlines() if data else []
+        lines = sources[src]
+        if line > len(lines) or f"]({old})" not in lines[line - 1]:
+            continue
+        if (graph.ROOT / src).parent.joinpath(old).exists():
+            continue
+        if db.execute("SELECT 1 FROM files WHERE path=? AND tracked=1", (dst,)).fetchone():
+            yield src, dst, "links", "reviewed", line, old
+
+
 def decorate(db, kind=None, ambiguous=False):
     """Overlay a read-only file or a private vault snapshot for one trace."""
-    extra = []
+    extra = list(historical_links(db)) if kind in (None, "links") else []
     if kind in (None, "hash_ref", "derived_from", "generated_by"):
         for row in hashes(db, details=False):
             if "dst" in row and kind in (None, "hash_ref"):

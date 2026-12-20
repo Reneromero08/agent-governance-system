@@ -142,3 +142,33 @@ class ReviewTests(unittest.TestCase):
             glob.assert_called_once_with("eh06_*.py")
         with patch.object(Path, "glob", return_value=[path, path.with_name("eh06_extra.py")]):
             self.assertFalse(audit.selection_matches(entry))
+
+
+class HistoricalLinks(unittest.TestCase):
+    def test_reviewed_locations_and_destinations(self):
+        rows = audit.HISTORICAL_LINKS.read_text().splitlines()
+        self.assertGreaterEqual(len(rows), 62)
+        for row in rows:
+            source, number, old, target = row.split("\t")
+            text = (audit.graph.ROOT / audit.LAB / source).read_text()
+            self.assertIn(f"]({old})", text.splitlines()[int(number) - 1])
+            self.assertTrue(audit.graph.regular(Path(audit.LAB) / target), target)
+
+    def test_overlay_keeps_each_line_and_expires(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.executescript(audit.graph.SCHEMA)
+        for path in ("paper.md", "new.md"):
+            db.execute("INSERT INTO files VALUES(?,?,?,1,0)", (audit.LAB + path, "abc", 1))
+        routes = "paper.md\t1\told.md\tnew.md\npaper.md\t2\told.md\tnew.md"
+        with patch.object(Path, "read_text", return_value=routes), \
+             patch.object(audit, "current", return_value=b"[a](old.md)\n[b](old.md)") as read, \
+             patch.object(Path, "exists", return_value=False) as exists:
+            self.assertEqual([r[4] for r in audit.historical_links(db)], [1, 2])
+            exists.return_value = True
+            self.assertFalse(list(audit.historical_links(db)))
+            exists.return_value = False
+            read.return_value = None
+            self.assertFalse(list(audit.historical_links(db)))
+            read.return_value = b"[moved](other.md)"
+            self.assertFalse(list(audit.historical_links(db)))
