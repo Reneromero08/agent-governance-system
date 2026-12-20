@@ -1,0 +1,56 @@
+{
+  "plan_sha256": "3549a614ac1dd8c56779b1ea622aee1ba434f796ddfa5edee35034d9cd393621",
+  "trials": [
+    "recurrent-edit89"
+  ],
+  "rows": {
+    "lamps89": {
+      "candidate": {
+        "value": 0.16491067687715766,
+        "costs": {
+          "source observations": 73728,
+          "source stream passes": 1152,
+          "target observations": 12288,
+          "experts": 20
+        }
+      },
+      "baseline": {
+        "value": 0.1587336723934787,
+        "costs": {
+          "source observations": 73728,
+          "source stream passes": 6912,
+          "target observations": 12288,
+          "experts": 20
+        }
+      },
+      "noise": 5.551115123125783e-16,
+      "uncertainty": 0,
+      "valid": true,
+      "signal": 0.08260087599413402
+    },
+    "planes89": {
+      "candidate": {
+        "value": 0.19738910844222696,
+        "costs": {
+          "source observations": 73728,
+          "source stream passes": 1152,
+          "target observations": 12288,
+          "experts": 32
+        }
+      },
+      "baseline": {
+        "value": 0.17183954623219944,
+        "costs": {
+          "source observations": 73728,
+          "source stream passes": 6912,
+          "target observations": 12288,
+          "experts": 32
+        }
+      },
+      "noise": 9.992007221626409e-16,
+      "uncertainty": 0,
+      "valid": true,
+      "signal": 0.12369825512964766
+    }
+  }
+}

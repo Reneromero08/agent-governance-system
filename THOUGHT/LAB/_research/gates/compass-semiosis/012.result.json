@@ -1,0 +1,6 @@
+{
+ "evidence":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/pairs89.json",
+ "sha256":"4e6fd9a72dbf902b937987ed3427d624861f1961291bcd19686f167d68457165",
+ "replay":"python3 -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/inward89.py check && python3 -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/score89.py check && python3 -B CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis/audit89.py",
+ "limits":"Both changing panels lost to fixed share. Finite synthetic experiments with common noise and switching law."
+}

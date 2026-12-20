@@ -16,7 +16,7 @@ from hashlib import sha256
 import numpy as np
 from inward89 import HERE,GATE,START,BAYES,DISCOUNT,batch,bayes,discount,predict,save
 
-POLICY = '$(sha256sum policy89.json|cut -d' ' -f1)'
+POLICY = '8dc2fe4db460565ad4ce20177ffde33bdde7e53e1c241511481955ccd4eabd5b'
 
 
 def panel(policy,base):
