@@ -7,6 +7,11 @@ from pathlib import Path
 import sys
 from types import ModuleType
 
+if __package__:
+    from .local_paths import local_path
+else:
+    from local_paths import local_path
+
 LAB = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(LAB))
@@ -19,10 +24,7 @@ LOOKUP = b'next(p for p in Path(__file__).resolve().parents if (p / ".git").exis
 
 
 def read(path):
-    disk = LAB / path
-    if path.is_absolute() or ".." in path.parts or disk.resolve() != disk or not disk.is_file():
-        raise ValueError(f"Missing or redirected Lab file: {path}")
-    return disk.read_bytes()
+    return local_path(LAB, path).read_bytes()
 
 
 def sources():

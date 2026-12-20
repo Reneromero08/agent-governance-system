@@ -17,9 +17,9 @@ import subprocess
 import sys
 
 if __package__:
-    from . import repo_graph as graph
+    from . import repo_graph as graph, local_paths
 else:
-    import repo_graph as graph
+    import repo_graph as graph, local_paths
 
 
 LAB = graph.LAB
@@ -212,13 +212,8 @@ CASES = {
 
 def local(path):
     """Reject paths outside the Lab, including traversal via a symlink."""
-    p = Path(path)
-    if p.is_absolute() or ".." in p.parts or p == Path("."):
-        raise ValueError(f"Expected a Lab-relative file: {path}")
-    disk = graph.ROOT / LAB / p
-    if disk.resolve() != disk:
-        raise ValueError(f"Refusing redirected path: {path}")
-    return p
+    local_paths.local_path(graph.ROOT / LAB, path, require_file=False)
+    return Path(path)
 
 
 def closure(seeds, links):
@@ -376,15 +371,14 @@ def revision_blobs(revision, paths):
     return blobs
 
 
-def blob_hashes(oids):
-    """Hash Git blob contents, never checkout files or textual Git output."""
+def blobs(oids):
+    """Read Git blobs in order and verify batch framing, including repeated IDs."""
     if not oids:
-        return {}
+        return
     raw = subprocess.check_output(
         ["git", "--no-optional-locks", "-C", str(graph.ROOT), "cat-file", "--batch"],
         input="".join(oid + "\n" for oid in oids).encode())
     stream = io.BytesIO(raw)
-    result = {}
     for oid in oids:
         header = stream.readline().split()
         if len(header) != 3 or header[:2] != [oid.encode(), b"blob"]:
@@ -393,8 +387,11 @@ def blob_hashes(oids):
         data = stream.read(size)
         if len(data) != size or stream.read(1) != b"\n":
             raise ValueError(f"Incomplete Git blob {oid}")
-        result[oid] = hashlib.sha256(data).hexdigest()
-    return result
+        yield oid, data
+
+
+def blob_hashes(oids):
+    return {oid: hashlib.sha256(data).hexdigest() for oid, data in blobs(oids)}
 
 
 def verify_history(case, manifest, cache):

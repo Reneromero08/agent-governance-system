@@ -245,3 +245,26 @@ For Asking for Help, Anonymous Memory and Steering Inquiry, run
 Bubblewrap and Lean 4.35.0. The runner checks the three proof records against
 the reviewed revision before mounting its verified module blobs read-only.
 Other matches do not authorize execution or establish reproducibility.
+
+### Lab-wide path review
+
+Run `python -B -m _refactor.path_audit --detail` from the Lab. It reads
+tracked regular Python files at one commit in batches without importing
+the studies. Counts are files per category and can overlap. The shadow
+check and reviewed HOLO route list describe the current checkout.
+
+- `git-marker` flags upward searches that can mistake an empty Lab
+  `.git` mount for the checkout. `git-marker-holo` has an exact path and
+  digest in the HOLO list. Confirm with `python -B _refactor/holo_replay.py --check`.
+- `lab-depth` and `repo-depth` flag top-level assignments with a different
+  root than their names suggest. Some projects deliberately use local
+  roots. Trace the consumers before changing anything.
+- `host-literal` includes examples and fixtures. `unparsed` indicates a
+  candidate the static reader could not inspect. Dynamic paths and other
+  languages are outside this scan.
+
+For new code, use `_lib.env_paths.lab_root()` for Lab paths and
+`_lib.env_paths.repo_root()` for the checkout. For replay inputs use
+`local_paths.local_path(root, relative)` with an absolute, resolved root.
+Use `require_file=False` only to describe a path that may be absent.
+Keep pinned sources intact and put compatibility handling in the reader.

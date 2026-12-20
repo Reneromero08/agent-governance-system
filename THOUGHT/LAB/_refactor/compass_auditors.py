@@ -1,11 +1,13 @@
 """Resolve Compass verification pins against local Git without checking out code."""
 import argparse
-import hashlib
 import json
 import re
 import subprocess
 from collections import Counter
 from pathlib import Path
+
+from .local_paths import local_path
+from .replay_audit import blob_hashes
 
 LAB = Path(__file__).resolve().parents[1]
 BASE = "CAT_CAS/active/birth_of_a_compass"
@@ -14,8 +16,8 @@ PROOF_REV = "c73aa346a05231fbbff236255417b0bbb25bca75"
 CASES = ("asking_for_help", "anonymous_memory", "steering_inquiry")
 
 
-def git(*args, data=None):
-    return subprocess.check_output(["git", *args], cwd=LAB, input=data)
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=LAB)
 
 
 def unique_keys(pairs):
@@ -63,25 +65,10 @@ def tree(rev):
     return files
 
 
-def hashes(ids):
-    raw = git("cat-file", "--batch", data="".join(oid + "\n" for oid in ids).encode())
-    result = {}
-    pos = 0
-    for expected in ids:
-        end = raw.index(b"\n", pos)
-        oid, kind, size = raw[pos:end].decode().split()
-        if oid != expected or kind != "blob":
-            raise ValueError("unexpected Git object")
-        pos = end + 1 + int(size)
-        result[oid] = hashlib.sha256(raw[end + 1:pos]).hexdigest()
-        pos += 1
-    return result
-
-
 def catalog(head):
     revisions = git("log", "--format=%H", head, "--", "FORMALGEN/formalgen", "FORMALGEN/cli.py")
     trees = {rev: tree(rev) for rev in revisions.decode().splitlines()}
-    digests = hashes(sorted({oid for files in trees.values() for oid in files.values()}))
+    digests = blob_hashes(sorted({oid for files in trees.values() for oid in files.values()}))
     return {rev: {p: digests[o] for p, o in files.items()} for rev, files in trees.items()}
 
 
@@ -93,10 +80,10 @@ def matches(required, versions):
 def proof_modules():
     # Only this reviewed package and these three cases are executable.
     files = tree(PROOF_REV)
-    digest = hashes([files[AUDITOR]])[files[AUDITOR]]
+    digest = blob_hashes([files[AUDITOR]])[files[AUDITOR]]
     for case in CASES:
         path = f"{BASE}/{case}/proofs.json"
-        raw = (LAB / path).read_bytes()
+        raw = local_path(LAB, path).read_bytes()
         if raw != git("show", f"{PROOF_REV}:THOUGHT/LAB/{path}") or pins(json.loads(raw, object_pairs_hook=unique_keys))[AUDITOR] != digest:
             raise ValueError(f"proof record mismatch: {path}")
     for path, oid in files.items():

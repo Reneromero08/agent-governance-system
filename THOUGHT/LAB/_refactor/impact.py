@@ -69,8 +69,11 @@ def path_value(expr, names, depth=0):
                     and leaf.value and Path(leaf.value).name == leaf.value and leaf.value != ".."):
                 return base.with_name(leaf.value)
         name = ast.unparse(func) if isinstance(func, (ast.Name, ast.Attribute)) else ""
-        if not expr.args and name == "env_paths.repo_root" and names.get("env_paths") == "lab-env":
-            return Path()
+        if not expr.args and names.get("env_paths") == "lab-env":
+            if name == "env_paths.repo_root":
+                return Path()
+            if name == "env_paths.lab_root":
+                return PREFIX
         if not expr.args and isinstance(func, ast.Name):
             return names.get(name + "()")
         if name in ("os.path.dirname", "os.path.abspath", "os.path.realpath") and len(expr.args) == 1:

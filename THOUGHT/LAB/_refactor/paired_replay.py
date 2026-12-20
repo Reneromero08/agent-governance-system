@@ -7,6 +7,11 @@ import json
 from pathlib import Path
 import sys
 
+if __package__:
+    from .local_paths import local_path
+else:
+    from local_paths import local_path
+
 LAB = Path(__file__).resolve().parents[1]
 COMPASS = LAB / "CAT_CAS/active/birth_of_a_compass"
 GROUPS = (
@@ -32,7 +37,7 @@ COMPASS_PAIRS = {
 
 
 def driver(path):
-    tree = ast.parse(path.read_bytes())
+    tree = ast.parse(local_path(LAB, path.relative_to(LAB)).read_bytes())
     main, = [f for f in tree.body if isinstance(f, ast.FunctionDef) and f.name == "main"]
     return ast.dump(main)
 
@@ -40,18 +45,20 @@ def driver(path):
 def audit(lane):
     from FORMALGEN.formalgen.loader import mechanism_from_json
     from FORMALGEN.formalgen.paired import audit_pair, check_pair
+    if lane not in COMPASS_PAIRS and not any(lane in group for group in GROUPS):
+        raise ValueError("Unknown Compass lane")
     folder = COMPASS / lane
-    verifier = folder / "verify.py"
-    paths = list(folder.glob("evidence_*.json"))
-    if len(paths) != 2 or any(p.resolve(strict=True) != p for p in [verifier, *paths]):
+    verifier = local_path(folder, "verify.py")
+    paths = [local_path(folder, p.name) for p in folder.glob("evidence_*.json")]
+    if len(paths) != 2:
         raise ValueError(f"Expected a local verifier and two local receipts in {lane}")
     receipts = sorted((json.loads(path.read_bytes()) for path in paths),
                       key=lambda obj: "verifier_sha256" in obj)
     if ("verifier_sha256" in receipts[0]
             or receipts[1].get("verifier_sha256") != hashlib.sha256(verifier.read_bytes()).hexdigest()):
         raise ValueError(f"Receipt or verifier hash differs in {lane}")
-    files = [folder / obj["formalgen_certification"]["mechanism_file"] for obj in receipts]
-    if files[0] == files[1] or any(f.resolve() != f or f.parent != folder for f in files):
+    files = [local_path(folder, obj["formalgen_certification"]["mechanism_file"]) for obj in receipts]
+    if files[0] == files[1] or any(f.parent != folder for f in files):
         raise ValueError("Expected local mechanisms")
     mechanisms = [mechanism_from_json(f) for f in files]
     check_pair(files, mechanisms, receipts)
