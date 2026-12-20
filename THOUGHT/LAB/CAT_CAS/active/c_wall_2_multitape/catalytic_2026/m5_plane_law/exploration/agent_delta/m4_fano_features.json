@@ -1,0 +1,4123 @@
+[
+ {
+  "base": "p_wedge_sum3pairs",
+  "conf": [
+   15,
+   6,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 4,
+  "nvalues": 67,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_uv",
+  "conf": [
+   15,
+   6,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 4,
+  "nvalues": 67,
+  "sep": false
+ },
+ {
+  "base": "p_klein_linear",
+  "conf": [
+   12,
+   9,
+   1,
+   135
+  ],
+  "feature": "val_sizes",
+  "nshared": 6,
+  "nvalues": 20,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_sum3pairs",
+  "conf": [
+   10,
+   11,
+   1,
+   135
+  ],
+  "feature": "val_count",
+  "nshared": 7,
+  "nvalues": 21,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_uv",
+  "conf": [
+   10,
+   11,
+   1,
+   135
+  ],
+  "feature": "val_count",
+  "nshared": 7,
+  "nvalues": 21,
+  "sep": false
+ },
+ {
+  "base": "w_dot_off",
+  "conf": [
+   8,
+   13,
+   0,
+   136
+  ],
+  "feature": "ms_sizes",
+  "nshared": 10,
+  "nvalues": 84,
+  "sep": false
+ },
+ {
+  "base": "w_dot_all",
+  "conf": [
+   8,
+   13,
+   1,
+   135
+  ],
+  "feature": "ms_count",
+  "nshared": 10,
+  "nvalues": 78,
+  "sep": false
+ },
+ {
+  "base": "w_dot_all",
+  "conf": [
+   8,
+   13,
+   1,
+   135
+  ],
+  "feature": "ms_sizes",
+  "nshared": 10,
+  "nvalues": 78,
+  "sep": false
+ },
+ {
+  "base": "p_klein_linear",
+  "conf": [
+   5,
+   16,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 5,
+  "nvalues": 12,
+  "sep": false
+ },
+ {
+  "base": "p_pair_dot_uv_off",
+  "conf": [
+   5,
+   16,
+   1,
+   135
+  ],
+  "feature": "val_count",
+  "nshared": 7,
+  "nvalues": 13,
+  "sep": false
+ },
+ {
+  "base": "p_pair_dot_uv_off",
+  "conf": [
+   5,
+   16,
+   1,
+   135
+  ],
+  "feature": "val_sizes",
+  "nshared": 11,
+  "nvalues": 26,
+  "sep": false
+ },
+ {
+  "base": "p_pair_dot_uv",
+  "conf": [
+   5,
+   16,
+   1,
+   135
+  ],
+  "feature": "val_sizes",
+  "nshared": 12,
+  "nvalues": 28,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_sum3pairs_off",
+  "conf": [
+   8,
+   13,
+   5,
+   131
+  ],
+  "feature": "val_count",
+  "nshared": 5,
+  "nvalues": 12,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_uv_off",
+  "conf": [
+   8,
+   13,
+   5,
+   131
+  ],
+  "feature": "val_count",
+  "nshared": 5,
+  "nvalues": 12,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_sum3pairs",
+  "conf": [
+   6,
+   15,
+   3,
+   133
+  ],
+  "feature": "val_fano_P",
+  "nshared": 10,
+  "nvalues": 20,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_sum3pairs_off",
+  "conf": [
+   8,
+   13,
+   5,
+   131
+  ],
+  "feature": "val_sizes",
+  "nshared": 7,
+  "nvalues": 20,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_uv",
+  "conf": [
+   6,
+   15,
+   3,
+   133
+  ],
+  "feature": "val_fano_P",
+  "nshared": 10,
+  "nvalues": 20,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_uv_off",
+  "conf": [
+   8,
+   13,
+   5,
+   131
+  ],
+  "feature": "val_sizes",
+  "nshared": 7,
+  "nvalues": 20,
+  "sep": false
+ },
+ {
+  "base": "p_pair_dot_uv",
+  "conf": [
+   5,
+   16,
+   3,
+   133
+  ],
+  "feature": "val_count",
+  "nshared": 11,
+  "nvalues": 21,
+  "sep": false
+ },
+ {
+  "base": "w_supp_disjoint_off",
+  "conf": [
+   5,
+   16,
+   3,
+   133
+  ],
+  "feature": "ms_count",
+  "nshared": 9,
+  "nvalues": 41,
+  "sep": false
+ },
+ {
+  "base": "w_supp_disjoint_off",
+  "conf": [
+   5,
+   16,
+   3,
+   133
+  ],
+  "feature": "ms_sizes",
+  "nshared": 9,
+  "nvalues": 41,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_all",
+  "conf": [
+   5,
+   16,
+   3,
+   133
+  ],
+  "feature": "ms_sizes",
+  "nshared": 9,
+  "nvalues": 41,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_off",
+  "conf": [
+   5,
+   16,
+   3,
+   133
+  ],
+  "feature": "ms_sizes",
+  "nshared": 9,
+  "nvalues": 41,
+  "sep": false
+ },
+ {
+  "base": "w_dot_off",
+  "conf": [
+   2,
+   19,
+   0,
+   136
+  ],
+  "feature": "ms_count",
+  "nshared": 13,
+  "nvalues": 59,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_off",
+  "conf": [
+   4,
+   17,
+   3,
+   133
+  ],
+  "feature": "ms_count",
+  "nshared": 6,
+  "nvalues": 25,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_all",
+  "conf": [
+   4,
+   17,
+   3,
+   133
+  ],
+  "feature": "ms_count",
+  "nshared": 9,
+  "nvalues": 35,
+  "sep": false
+ },
+ {
+  "base": "p_cross_uv_alt",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_cross_uv_alt",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_cross_uv_alt",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_cross_uv_alt",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_dot_sum3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_dot_sum3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_dot_sum3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_dot_sum3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_dot_sum3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_dot_sum3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_dot_sum3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_dot_sum3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_eq_any3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_eq_any3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_eq_any3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_eq_any3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_eq_sum3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_eq_sum3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_eq_sum3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_eq_sum3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_kernel_code",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_kernel_even",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_klein_linear",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_klein_linear",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_bases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_cobases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_indep",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_indep",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_indep_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_indep_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_span",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_span",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_span_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_span_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_pair_dot_uv",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_pair_dot_uv_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_pair_dot_uv_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_pair_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_pair_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_pair_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_pair_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_pair_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_pair_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_sum3pairs",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_sum3pairs",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_sum3pairs_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_sum3pairs_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_uv",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_uv",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_uv_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_uv_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_dot_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_dot_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_dot_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_dot_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_inter3",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_dot_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_dot_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_dot_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_dot_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_dot_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_inter3",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_circuits",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_circuits",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_circuits",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_circuits",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_code",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_even",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_even",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_even",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_even",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_bases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_bases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_bases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_cobases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_cobases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_cobases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_indep",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_indep",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_indep",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_indep",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_indep_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_indep_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_indep_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_indep_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_span",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_span",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_span",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_span",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_span_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_span_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_span_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_span_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_supp_disjoint_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_supp_disjoint_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_supp_disjoint_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_supp_disjoint_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_supp_disjoint_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_inter3",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_inter3",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_zero_indicator",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_zero_indicator",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "w_zero_indicator",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 1,
+  "nvalues": 1,
+  "sep": false
+ },
+ {
+  "base": "p_cross_uv_alt",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_dot_sum3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_dot_sum3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_eq_any3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_eq_any3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_eq_any3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_eq_any3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_eq_sum3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_eq_sum3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_eq_sum3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_eq_sum3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_kernel_circuits",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_kernel_circuits",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_kernel_code",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_kernel_even",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_valid_dm",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_klein_linear",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_klein_linear",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_bases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_cobases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_pair_dot_uv",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_parity",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_pair_dot_uv",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_pair_dot_uv",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_pair_dot_uv_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_pair_dot_uv_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_pair_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_pair_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_pair_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_pair_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_pair_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_pair_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_pair_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_sum3pairs_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_sum3pairs_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_uv_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_uv_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_dot_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_dot_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_X",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_dot_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_span3",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_dot_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_dot_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX_ints",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_dot_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_X",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_dot_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_span3",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_dot_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_dot_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX_ints",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_span3",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_inter3",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_span3",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_inter3",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_code",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "all_valid_dm",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_span3",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_inter3",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_supp_disjoint_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_X",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_supp_disjoint_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_span3",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_supp_disjoint_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_supp_disjoint_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX_ints",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX_ints",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_X",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_span3",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX_ints",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_zero_indicator",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_span3",
+  "nshared": 1,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "w_zero_indicator",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_inter3",
+  "nshared": 2,
+  "nvalues": 2,
+  "sep": false
+ },
+ {
+  "base": "p_eq_any3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 2,
+  "nvalues": 3,
+  "sep": false
+ },
+ {
+  "base": "p_eq_any3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 2,
+  "nvalues": 3,
+  "sep": false
+ },
+ {
+  "base": "p_eq_sum3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 2,
+  "nvalues": 3,
+  "sep": false
+ },
+ {
+  "base": "p_eq_sum3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 2,
+  "nvalues": 3,
+  "sep": false
+ },
+ {
+  "base": "p_pair_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 1,
+  "nvalues": 3,
+  "sep": false
+ },
+ {
+  "base": "p_pair_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 1,
+  "nvalues": 3,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_sum3pairs",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 2,
+  "nvalues": 3,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_uv",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_dimX",
+  "nshared": 2,
+  "nvalues": 3,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_inter3",
+  "nshared": 2,
+  "nvalues": 3,
+  "sep": false
+ },
+ {
+  "base": "p_kernel_code",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 1,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "p_kernel_even",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 1,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "p_klein_linear",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 3,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_bases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 1,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_cobases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 1,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "p_pair_dot_uv",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "p_pair_dot_uv_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "p_pair_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 1,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_sum3pairs_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 4,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_uv_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_P",
+  "nshared": 4,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_X",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_P",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX_ints",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_X",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_P",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX_ints",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_code",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_valid_dm",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_code",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "n_valid_dm",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_bases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_cobases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_X",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_P",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX_ints",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_zero_indicator",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_count",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_zero_indicator",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_sizes",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_zero_indicator",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_parity",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_zero_indicator",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_X",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_zero_indicator",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_P",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_zero_indicator",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "w_zero_indicator",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_dimX_ints",
+  "nshared": 2,
+  "nvalues": 4,
+  "sep": false
+ },
+ {
+  "base": "p_kernel_circuits",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 1,
+  "nvalues": 5,
+  "sep": false
+ },
+ {
+  "base": "p_pair_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 1,
+  "nvalues": 5,
+  "sep": false
+ },
+ {
+  "base": "p_pair_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 1,
+  "nvalues": 5,
+  "sep": false
+ },
+ {
+  "base": "p_pair_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 1,
+  "nvalues": 5,
+  "sep": false
+ },
+ {
+  "base": "p_pair_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 1,
+  "nvalues": 5,
+  "sep": false
+ },
+ {
+  "base": "p_pair_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 1,
+  "nvalues": 5,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_sum3pairs",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 3,
+  "nvalues": 5,
+  "sep": false
+ },
+ {
+  "base": "p_wedge_uv",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_fano_X",
+  "nshared": 3,
+  "nvalues": 5,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "fano_X_span3",
+  "nshared": 3,
+  "nvalues": 5,
+  "sep": false
+ },
+ {
+  "base": "p_kernel_circuits",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 1,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "p_kernel_code",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 1,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "p_kernel_even",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 1,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_bases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 1,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_cobases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 1,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_indep",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 1,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_indep",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 1,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_indep_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 1,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_indep_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 1,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_span",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 1,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_span",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 1,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_span_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 1,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "p_matroid_span_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 1,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_X",
+  "nshared": 3,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_P",
+  "nshared": 3,
+  "nvalues": 6,
+  "sep": false
+ },
+ {
+  "base": "p_cross_uv_alt",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 6,
+  "nvalues": 7,
+  "sep": false
+ },
+ {
+  "base": "p_cross_uv_alt",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 6,
+  "nvalues": 7,
+  "sep": false
+ },
+ {
+  "base": "p_dot_sum3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 6,
+  "nvalues": 7,
+  "sep": false
+ },
+ {
+  "base": "p_dot_sum3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 6,
+  "nvalues": 7,
+  "sep": false
+ },
+ {
+  "base": "p_dot_sum3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 6,
+  "nvalues": 7,
+  "sep": false
+ },
+ {
+  "base": "p_dot_sum3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 6,
+  "nvalues": 7,
+  "sep": false
+ },
+ {
+  "base": "p_eq_any3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 5,
+  "nvalues": 7,
+  "sep": false
+ },
+ {
+  "base": "p_eq_sum3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 5,
+  "nvalues": 7,
+  "sep": false
+ },
+ {
+  "base": "w_supp_disjoint_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_P",
+  "nshared": 5,
+  "nvalues": 7,
+  "sep": false
+ },
+ {
+  "base": "w_supp_inter_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_P",
+  "nshared": 3,
+  "nvalues": 7,
+  "sep": false
+ },
+ {
+  "base": "w_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_count",
+  "nshared": 2,
+  "nvalues": 9,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_code",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_count",
+  "nshared": 2,
+  "nvalues": 9,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_even",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_count",
+  "nshared": 2,
+  "nvalues": 9,
+  "sep": false
+ },
+ {
+  "base": "p_eq_any3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 7,
+  "nvalues": 10,
+  "sep": false
+ },
+ {
+  "base": "p_eq_sum3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_count",
+  "nshared": 7,
+  "nvalues": 10,
+  "sep": false
+ },
+ {
+  "base": "w_dot_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_P",
+  "nshared": 4,
+  "nvalues": 10,
+  "sep": false
+ },
+ {
+  "base": "w_dot_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_fano_P",
+  "nshared": 4,
+  "nvalues": 10,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_bases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_count",
+  "nshared": 3,
+  "nvalues": 10,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_cobases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_count",
+  "nshared": 3,
+  "nvalues": 10,
+  "sep": false
+ },
+ {
+  "base": "w_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_count",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_eq_all",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_sizes",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_eq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_sizes",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_circuits",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_count",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_circuits",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_sizes",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_code",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_sizes",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_kernel_even",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_sizes",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_bases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_sizes",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_cobases",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_sizes",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_indep",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_count",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_indep",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_sizes",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_indep_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_count",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_indep_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_sizes",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_span",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_count",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_span",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_sizes",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_span_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_count",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_matroid_span_dual",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_sizes",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_count",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "w_neq_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "ms_sizes",
+  "nshared": 3,
+  "nvalues": 18,
+  "sep": false
+ },
+ {
+  "base": "p_eq_any3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 8,
+  "nvalues": 25,
+  "sep": false
+ },
+ {
+  "base": "p_eq_sum3_off",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 8,
+  "nvalues": 25,
+  "sep": false
+ },
+ {
+  "base": "p_eq_any3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 8,
+  "nvalues": 27,
+  "sep": false
+ },
+ {
+  "base": "p_eq_sum3",
+  "conf": [
+   0,
+   21,
+   0,
+   136
+  ],
+  "feature": "val_sizes",
+  "nshared": 8,
+  "nvalues": 27,
+  "sep": false
+ }
+]

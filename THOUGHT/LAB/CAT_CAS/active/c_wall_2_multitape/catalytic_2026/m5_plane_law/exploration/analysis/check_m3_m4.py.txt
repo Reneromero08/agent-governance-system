@@ -1,0 +1,51 @@
+import sys,json,itertools
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis')
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+import pencil_det as pd, algebraic_plane_probe as ap
+
+# m3 enumerate admissible words/planes like agent_mech/m3_enum
+def slots_m(w,m):
+    mask=(1<<m)-1
+    chunks=[(w>>(m*j))&mask for j in range(m)]
+    v0=0
+    for c in chunks: v0^=c
+    return [v0]+chunks
+def forbidden3(w):
+    vals=[v for v in slots_m(w,3) if v]
+    return len(vals)>=2 and ap.rank_vecs(vals)==len(vals)-1
+def adw(w): return w!=0 and not forbidden3(w)
+adm=[w for w in range(1,1<<9) if adw(w)]
+planes=set()
+for i,u in enumerate(adm):
+    for v in adm[i+1:]:
+        z=u^v
+        if not adw(z): continue
+        planes.add(tuple(sorted((u,v,z))))
+planes=sorted(planes)
+print('m3 admissible words',len(adm),'planes',len(planes))
+detnz=0; dist=Counter()
+for u,v,z in planes:
+    p=pd.detpoly(u,v,3)
+    dist[p]+=1
+    if p!=(): detnz+=1
+print('m3 detpoly distinct',len(dist),'nonzero count',detnz)
+for p,c in sorted(dist.items(),key=lambda kv:-kv[1])[:10]: print(' ',p,c)
+# m4 controls
+anchors=[('Ten',ap.TEN_COLS,6),('B4',ap.B4_COLS,5),('W4',ap.W4_COLS,5)]
+tot=0; nz=0
+for name,cols,dim in anchors:
+    K=ap.kernel_basis_from_tuple(cols)
+    spaces=ap.spaces_of_kernel(K)
+    for u,v in spaces:
+        tot+=1
+        if pd.detpoly(u,v,4)!=(): nz+=1
+print('m4 control planes',tot,'det nonzero',nz)
+# m4 orbit 157 det vs label
+bad=0; mismatch=0
+for u,v,mass in ap.ORBIT_REPS:
+    lab=ap.is_catalog_excluded(u,v)
+    dn=pd.detpoly(u,v,4)!=()
+    if dn!=lab: mismatch+=1
+    if lab: bad+=1
+print('m4 orbit det mismatch',mismatch,'bad',bad)

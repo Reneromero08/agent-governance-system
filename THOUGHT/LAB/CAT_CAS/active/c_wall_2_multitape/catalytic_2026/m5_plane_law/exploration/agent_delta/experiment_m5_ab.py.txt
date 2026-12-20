@@ -1,0 +1,249 @@
+import sys, json, time
+from pathlib import Path
+from collections import Counter, defaultdict
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import dm_lib as L
+
+planes = L.load_m5_planes()
+labels = [p[2] for p in planes]
+names = [p[0] for p in planes]
+
+# Noble targets and union of all twists/permutations
+noble = L.noble_families()
+noble_orbits = {k: L.equivalence_orbit(v, 6) for k, v in noble.items()}
+target_union = {}
+for k, orb in noble_orbits.items():
+    for b in orb:
+        target_union[b] = k
+
+# baseline naive m5 equal-pair parity law
+def pair_equal_parity_slots(x, y, m=5):
+    A = L.slots(x, m); B = L.slots(y, m); C = A + B
+    # parity of number of equal pairs among 2m slots
+    cnt = Counter(C)
+    return sum(c * (c - 1) // 2 for c in cnt.values()) & 1
+
+def compact_triple_m5(u, v):
+    z = u ^ v
+    vals = sorted((pair_equal_parity_slots(u, v), pair_equal_parity_slots(u, z), pair_equal_parity_slots(v, z)))
+    return sum(vals), tuple(vals)
+
+base_pred = []
+base_rows = []
+for nm, fam, status, (u, v) in planes:
+    ones, tr = compact_triple_m5(u, v)
+    pred = (ones not in (0, 3))
+    base_pred.append(pred)
+    base_rows.append((nm, status, ones, tr, pred))
+print('=== baseline m5 6-slot equal-pair parity ===')
+for row in base_rows:
+    print(row)
+print('baseline confusion TP/FN/FP/TN', L.metrics(labels, base_pred))
+
+# candidate storage
+# per plane: families[fullname] = bits ; matrices[fullname] = rows ; per-word prefix map
+all_fams = []  # list of dict plane->bits for each fullname
+fam_names = None
+per_plane_records = []
+t0 = time.time()
+for pi, (nm, fam_tag, status, (u, v)) in enumerate(planes):
+    words = [u, v, u ^ v]
+    wordslots = [L.slots(w, 5) for w in words]
+    fams = {}
+    mats = {}
+    # word-level matrices and combinatorial
+    for wi, P in enumerate(wordslots):
+        M = L.word_matrices(P, 5)
+        for mn, rows in M.items():
+            full = f'w{wi}_{mn}'
+            mats[full] = rows
+            fams[full] = L.d_from_sym(rows, 6)
+        # matroid families from slot columns P (5-bit vectors)
+        for fn, bits in L.matroid_families(P).items():
+            full = f'w{wi}_{fn}'
+            fams[full] = bits
+        # extra code families from kernel code
+        kern = fams[f'w{wi}_kernel_code']
+        for fn, bits in L.code_families_from_bits(kern, 6).items():
+            if fn == 'kernel_code':
+                continue
+            full = f'w{wi}_{fn}'
+            fams[full] = bits
+    # plane-level matrices / combinatorial
+    U, V, Z = wordslots
+    PM = L.plane_matrices(U, V, Z)
+    for mn, rows in PM.items():
+        full = f'p_{mn}'
+        mats[full] = rows
+        fams[full] = L.d_from_sym(rows, 6)
+    # plane-level combined columns (U_i | V_i<<5) represent pair linear functional
+    pair_cols = [U[i] | (V[i] << 5) for i in range(6)]
+    for fn, bits in L.matroid_families(pair_cols).items():
+        full = f'p_{fn}'
+        fams[full] = bits
+    kern = fams['p_kernel_code']
+    for fn, bits in L.code_families_from_bits(kern, 6).items():
+        if fn == 'kernel_code':
+            continue
+        full = f'p_{fn}'
+        fams[full] = bits
+    # Also plane-level combination matroid from all 12 slot vectors? ground set 6 slots cannot represent 12 with one col; skip.
+    # evaluate families
+    rec = {'name': nm, 'label': status, 'families': {}, 'x': {}, 'fams': fams, 'mats': mats}
+    for full, bits in fams.items():
+        valid = L.is_delta_matroid(bits, 6)
+        fl = L.bits_list(bits)
+        parity = tuple(sorted(set(x.bit_count() & 1 for x in fl)))
+        hist = tuple(sum(1 for x in fl if x.bit_count() == k) for k in range(7))
+        match = target_union.get(bits)
+        rec['families'][full] = {
+            'valid_dm': valid,
+            'count': len(fl),
+            'sizes': hist,
+            'parity': parity,
+            'match_noble': match,
+        }
+    for full, rows in mats.items():
+        X, P = L.fano_X_from_sym(rows, 6)
+        rec['x'][full] = {'X': list(X), 'P': list(P), 'dimX': len(X).bit_length() - 1 if len(X) > 0 else -1}
+    per_plane_records.append(rec)
+    if pi == 0:
+        fam_names = sorted(fams.keys())
+    else:
+        assert fam_names == sorted(fams.keys())
+print('computed', len(planes), 'planes', len(fam_names), 'candidates in', round(time.time()-t0, 2), 's')
+
+# Summaries of family matches / validity
+match_rows = []
+valid_counts = Counter()
+for full in fam_names:
+    valid_cnt = sum(1 for r in per_plane_records if r['families'][full]['valid_dm'])
+    matches = [(r['name'], r['families'][full]['match_noble']) for r in per_plane_records if r['families'][full]['match_noble']]
+    if matches:
+        match_rows.append((full, matches))
+    valid_counts[full] = valid_cnt
+print('=== Noble D1/D2/D3 matches across all 13 planes x', len(fam_names), 'candidates ===')
+print('match count', len(match_rows))
+for row in match_rows:
+    print(row)
+# list invalid candidate names (all planes invalid) and valid if any
+invalid_all = [f for f in fam_names if valid_counts[f] == 0]
+valid_names = [f for f in fam_names if valid_counts[f] > 0]
+print('candidates valid in >=1 plane:', len(valid_names), 'invalid in all:', len(invalid_all))
+print('valid counts sample:', sorted((f, valid_counts[f]) for f in valid_names)[:20])
+print('invalid names:', invalid_all)
+
+# Invariant features to test separation.
+# Build features per base candidate name:
+# For word-level full names 'w0_x','w1_x','w2_x' combine into base 'w_x' across 3 words.
+def base_candidates():
+    bases = {}
+    for full in fam_names:
+        if full.startswith('w0_'):
+            b = 'w_' + full[3:]
+            bases[b] = ['w0_' + b[2:], 'w1_' + b[2:], 'w2_' + b[2:]]
+        elif full.startswith('p_'):
+            bases[full] = [full]
+    return bases
+
+bases = base_candidates()
+def freeze(x):
+    if isinstance(x, list):
+        return tuple(freeze(y) for y in x)
+    if isinstance(x, dict):
+        return tuple(sorted((k, freeze(v)) for k, v in x.items()))
+    if isinstance(x, tuple):
+        return tuple(freeze(y) for y in x)
+    return x
+# feature definitions returning a hashable value
+feature_defs = {}
+for b, members in bases.items():
+    prefix = b.split('_', 1)[1] if b.startswith('w_') else b[2:]
+    is_matrix = all(m in per_plane_records[0]['mats'] for m in members)
+    # family-derived features
+    for feat in ['valid_dm', 'count', 'sizes', 'parity', 'match_noble']:
+        feature_defs[(b, 'fam_' + feat)] = (members, lambda r, ms=members, ft=feat: tuple(r['families'][m][ft] for m in ms))
+    if is_matrix:
+        for feat in ['X', 'dimX', 'P']:
+            feature_defs[(b, 'fano_' + feat)] = (members, lambda r, ms=members, ft=feat: freeze(tuple(r['x'][m][ft] for m in ms)))
+    # word-level combined aggregates for simple features (sorted multiset)
+    if len(members) == 3:
+        # add sorted tuple as separate feature for scalar/small features
+        for feat in ['valid_dm', 'count', 'parity', 'match_noble']:
+            feature_defs[(b, 'multiset_' + feat)] = (members, lambda r, ms=members, ft=feat: tuple(sorted((tuple(r['families'][m][ft]) if isinstance(r['families'][m][ft], list) else r['families'][m][ft] for m in ms), key=repr)))
+        feature_defs[(b, 'hist_multiset')] = (members, lambda r, ms=members: tuple(sorted((r['families'][m]['sizes'] for m in ms), key=repr)))
+        if is_matrix:
+            feature_defs[(b, 'multiset_fano_X')] = (members, lambda r, ms=members: freeze(tuple(sorted((tuple(r['x'][m]['X']) for m in ms), key=repr))))
+            feature_defs[(b, 'multiset_fano_dimX')] = (members, lambda r, ms=members: tuple(sorted((r['x'][m]['dimX'] for m in ms), key=repr)))
+
+print('feature defs', len(feature_defs))
+# Evaluate each feature: partition overlap & best possible confusion; find perfect separators
+sep_rows = []
+for (b, fname), (members, fn) in feature_defs.items():
+    vals = [freeze(fn(r)) for r in per_plane_records]
+    # group labels by value
+    byval = defaultdict(list)
+    for val, lab in zip(vals, labels):
+        byval[val].append(lab)
+    shared = {v: Counter(ls) for v, ls in byval.items() if len(set(ls)) > 1}
+    # majority prediction per value (UNSAT positive; ties can go either way)
+    pred = []
+    pred2 = []
+    for val in vals:
+        c = Counter(byval[val])
+        pred.append(c['UNSAT'] >= c['SAT'])
+        pred2.append(c['UNSAT'] > c['SAT'])
+    tp, fn_, fp, tn = L.metrics(labels, pred)
+    tp2, fn2, fp2, tn2 = L.metrics(labels, pred2)
+    best_err = min(fn_ + fp, fn2 + fp2)
+    sep_rows.append({
+        'base': b, 'feature': fname,
+        'num_values': len(byval),
+        'num_shared_values': len(shared),
+        'separable': len(shared) == 0,
+        'majority_confusion_ge': [tp, fn_, fp, tn],
+        'majority_confusion_gt': [tp2, fn2, fp2, tn2],
+        'best_err': best_err,
+        'shared_detail': {repr(k): dict(v) for k, v in shared.items()},
+    })
+sep_rows.sort(key=lambda r: (r['best_err'], r['num_values'], r['num_shared_values']))
+print('=== feature separability summary ===')
+print('total features', len(sep_rows))
+print('features with shared==0:', sum(1 for r in sep_rows if r['separable']))
+print('features with shared==0 and num_values<=6:', sum(1 for r in sep_rows if r['separable'] and r['num_values']<=6))
+print('--- best_err/num_values<=6 top 40 ---')
+shown=0
+for r in sep_rows:
+    if r['num_values'] <= 6:
+        print('best_err', r['best_err'], 'sep', r['separable'], 'shared', r['num_shared_values'], '/', r['num_values'], r['base'], r['feature'], 'conf_ge', r['majority_confusion_ge'])
+        shown += 1
+        if shown >= 40: break
+print('--- top 30 overall sorted ---')
+for r in sep_rows[:30]:
+    print('best_err', r['best_err'], 'sep', r['separable'], 'shared', r['num_shared_values'], '/', r['num_values'], r['base'], r['feature'], 'conf_ge', r['majority_confusion_ge'])
+print('--- selected baseline/failure features ---')
+# print all features with base in some key names or sorted best
+# write JSON
+out = {
+    'baseline_m5_equal_pair_parity': {
+        'rows': base_rows,
+        'confusion_TP_FN_FP_TN': list(L.metrics(labels, base_pred)),
+    },
+    'planes': [{'name': p[0], 'family': p[1], 'status': p[2],
+                'words_hex': [hex(w) for w in p[3]]} for p in planes],
+    'candidate_names': fam_names,
+    'candidate_valid_counts': dict(valid_counts),
+    'noble_orbit_sizes': {k: len(v) for k, v in noble_orbits.items()},
+    'noble_matches': match_rows,
+    'feature_summary_top': sep_rows[:100],
+    'feature_summary_all_count': len(sep_rows),
+    'per_plane': [
+        {'name': r['name'], 'label': r['label'],
+         'families': r['families'], 'x': r['x']}
+        for r in per_plane_records
+    ],
+}
+outpath = HERE / 'm5_ab_results.json'
+outpath.write_text(json.dumps(out, indent=1, sort_keys=True))
+print('wrote', outpath, 'size', outpath.stat().st_size)

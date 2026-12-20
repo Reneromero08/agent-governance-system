@@ -1,0 +1,898 @@
+[
+ {
+  "id": "dev2_dense_00",
+  "family": "dense",
+  "u": 7829974,
+  "v": 21391013,
+  "key": "0x844443847441b0",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_01",
+  "family": "dense",
+  "u": 2568405,
+  "v": 22439285,
+  "key": "0x4222184854052",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_02",
+  "family": "dense",
+  "u": 11112339,
+  "v": 13414034,
+  "key": "0x8444438502df5a",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_03",
+  "family": "dense",
+  "u": 12767169,
+  "v": 5075736,
+  "key": "0x8443214c86321e",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_04",
+  "family": "dense",
+  "u": 28414407,
+  "v": 13386586,
+  "key": "0x8444438d03627b",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_05",
+  "family": "dense",
+  "u": 19853930,
+  "v": 30194617,
+  "key": "0x8444438441a4a9",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_06",
+  "family": "dense",
+  "u": 12057020,
+  "v": 17315843,
+  "key": "0x42221848820b7",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_07",
+  "family": "dense",
+  "u": 19902864,
+  "v": 5564787,
+  "key": "0x844443a12a5c43",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_08",
+  "family": "dense",
+  "u": 18011577,
+  "v": 2470199,
+  "key": "0x842221c48821fd",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_09",
+  "family": "dense",
+  "u": 5938782,
+  "v": 24534530,
+  "key": "0x844443846229a7",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_10",
+  "family": "dense",
+  "u": 8098871,
+  "v": 31386119,
+  "key": "0x8443214463221a",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_11",
+  "family": "dense",
+  "u": 21878753,
+  "v": 7141582,
+  "key": "0x844443850b4cb2",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_12",
+  "family": "dense",
+  "u": 4596328,
+  "v": 14053713,
+  "key": "0x4222190a860ed",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_13",
+  "family": "dense",
+  "u": 24045254,
+  "v": 18699182,
+  "key": "0x8444438509a65a",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_14",
+  "family": "dense",
+  "u": 24317222,
+  "v": 642307,
+  "key": "0x42221902842fd",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_15",
+  "family": "dense",
+  "u": 31043479,
+  "v": 8655171,
+  "key": "0x844443a1626db4",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_16",
+  "family": "dense",
+  "u": 19419107,
+  "v": 28013296,
+  "key": "0x84444385082bb5",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_17",
+  "family": "dense",
+  "u": 26348766,
+  "v": 9364152,
+  "key": "0x4222190854196",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_18",
+  "family": "dense",
+  "u": 21629155,
+  "v": 5821134,
+  "key": "0x84444384408e14",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_19",
+  "family": "dense",
+  "u": 13392028,
+  "v": 29657574,
+  "key": "0x8864430896c0b5",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_20",
+  "family": "dense",
+  "u": 24691985,
+  "v": 28083673,
+  "key": "0x842221c424161d",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_21",
+  "family": "dense",
+  "u": 20822725,
+  "v": 8543740,
+  "key": "0x842221d10d3144",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_22",
+  "family": "dense",
+  "u": 23620422,
+  "v": 32006656,
+  "key": "0x42221840408ef",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_23",
+  "family": "dense",
+  "u": 12086051,
+  "v": 25970304,
+  "key": "0x42221910ca69c",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_24",
+  "family": "dense",
+  "u": 22311741,
+  "v": 13304666,
+  "key": "0x42110c8864139",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_25",
+  "family": "dense",
+  "u": 10783781,
+  "v": 14855201,
+  "key": "0x42110c80220ad",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_26",
+  "family": "dense",
+  "u": 17617457,
+  "v": 5498039,
+  "key": "0x84444385036c4d",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_27",
+  "family": "dense",
+  "u": 28858589,
+  "v": 1095631,
+  "key": "0x84432151023d1b",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_28",
+  "family": "dense",
+  "u": 12881702,
+  "v": 3421127,
+  "key": "0x84422104642214",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_29",
+  "family": "dense",
+  "u": 31333235,
+  "v": 15556230,
+  "key": "0x88644304585548",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_30",
+  "family": "dense",
+  "u": 32083955,
+  "v": 19477737,
+  "key": "0x8444438d02e0cd",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_31",
+  "family": "dense",
+  "u": 1761653,
+  "v": 15629825,
+  "key": "0x84444385035653",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_32",
+  "family": "dense",
+  "u": 17920086,
+  "v": 14618134,
+  "key": "0x42221902820b7",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_33",
+  "family": "dense",
+  "u": 27171623,
+  "v": 22715245,
+  "key": "0x422218688710f",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_34",
+  "family": "dense",
+  "u": 9069588,
+  "v": 31798885,
+  "key": "0x422219026b42b",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_35",
+  "family": "dense",
+  "u": 27217305,
+  "v": 32181162,
+  "key": "0x84444384584616",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_36",
+  "family": "dense",
+  "u": 14895783,
+  "v": 26012488,
+  "key": "0x844443850819a9",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_37",
+  "family": "dense",
+  "u": 5674135,
+  "v": 13945019,
+  "key": "0x84444384553c23",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_38",
+  "family": "dense",
+  "u": 15816854,
+  "v": 16301813,
+  "key": "0x42221910d850a",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_39",
+  "family": "dense",
+  "u": 5022103,
+  "v": 27246406,
+  "key": "0x886443050bd4d6",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_40",
+  "family": "dense",
+  "u": 10104340,
+  "v": 15510334,
+  "key": "0x8444438ca34171",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_41",
+  "family": "dense",
+  "u": 2191674,
+  "v": 26413925,
+  "key": "0x8444438d00ca34",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_42",
+  "family": "dense",
+  "u": 22430796,
+  "v": 20391151,
+  "key": "0x844443850a649b",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_43",
+  "family": "dense",
+  "u": 2291411,
+  "v": 27941627,
+  "key": "0x844443a122d496",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_44",
+  "family": "dense",
+  "u": 33351895,
+  "v": 14868853,
+  "key": "0x422218485321c",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_45",
+  "family": "dense",
+  "u": 26229402,
+  "v": 9845605,
+  "key": "0x42221900842ff",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_46",
+  "family": "dense",
+  "u": 30022458,
+  "v": 1510871,
+  "key": "0x8444438472c1bd",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_47",
+  "family": "dense",
+  "u": 9335325,
+  "v": 25359147,
+  "key": "0x4222190a820dc",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_48",
+  "family": "dense",
+  "u": 23370269,
+  "v": 18716390,
+  "key": "0x8444438d044ada",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_49",
+  "family": "dense",
+  "u": 26924598,
+  "v": 8856794,
+  "key": "0x844443a16462a3",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_50",
+  "family": "dense",
+  "u": 31321491,
+  "v": 21532194,
+  "key": "0x8444438d022fe6",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_51",
+  "family": "dense",
+  "u": 24923081,
+  "v": 15464176,
+  "key": "0x8442210485419c",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_52",
+  "family": "dense",
+  "u": 11180670,
+  "v": 25028781,
+  "key": "0x886443046866db",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_53",
+  "family": "dense",
+  "u": 32188099,
+  "v": 12040047,
+  "key": "0x8444438d032c78",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_54",
+  "family": "dense",
+  "u": 2686766,
+  "v": 6298060,
+  "key": "0x4222190263da4",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_55",
+  "family": "dense",
+  "u": 8148990,
+  "v": 27402813,
+  "key": "0x8444438445c3e2",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_56",
+  "family": "dense",
+  "u": 22405497,
+  "v": 30510797,
+  "key": "0x8444438509aa1b",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_57",
+  "family": "dense",
+  "u": 10212350,
+  "v": 12560430,
+  "key": "0x8444438d01ca36",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_58",
+  "family": "dense",
+  "u": 16161488,
+  "v": 27247215,
+  "key": "0x844443a1388559",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_59",
+  "family": "dense",
+  "u": 14302299,
+  "v": 28415270,
+  "key": "0x844321510231bd",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_dense_60",
+  "family": "dense",
+  "u": 9954537,
+  "v": 7901217,
+  "key": "0x8444438473a21a",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_61",
+  "family": "dense",
+  "u": 17956371,
+  "v": 23449210,
+  "key": "0x844443850a44d1",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_62",
+  "family": "dense",
+  "u": 31432008,
+  "v": 9022364,
+  "key": "0x8444438445c176",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_dense_63",
+  "family": "dense",
+  "u": 14846475,
+  "v": 30269556,
+  "key": "0x844443850b27f2",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_sparse_00",
+  "family": "sparse",
+  "u": 8426561,
+  "v": 535440,
+  "key": "0x422219108331c",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_01",
+  "family": "sparse",
+  "u": 8474888,
+  "v": 10616902,
+  "key": "0x42221902404c5",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_02",
+  "family": "sparse",
+  "u": 21692932,
+  "v": 18957408,
+  "key": "0x4222190211566",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_03",
+  "family": "sparse",
+  "u": 330883,
+  "v": 4344338,
+  "key": "0x4222184844050",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_04",
+  "family": "sparse",
+  "u": 8524292,
+  "v": 1647368,
+  "key": "0x842221c42440de",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_05",
+  "family": "sparse",
+  "u": 16855170,
+  "v": 1671216,
+  "key": "0x4222190281745",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_sparse_06",
+  "family": "sparse",
+  "u": 3149060,
+  "v": 4232453,
+  "key": "0x42110c804314a",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_07",
+  "family": "sparse",
+  "u": 17563824,
+  "v": 4228872,
+  "key": "0x422219026a8cb",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_08",
+  "family": "sparse",
+  "u": 6360224,
+  "v": 1237505,
+  "key": "0x4222186444383",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_sparse_09",
+  "family": "sparse",
+  "u": 14156432,
+  "v": 1100868,
+  "key": "0x4222190286ab5",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_sparse_10",
+  "family": "sparse",
+  "u": 1704996,
+  "v": 7475457,
+  "key": "0x842221c4880459",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_sparse_11",
+  "family": "sparse",
+  "u": 4334613,
+  "v": 19931458,
+  "key": "0x42221900842bd",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_sparse_12",
+  "family": "sparse",
+  "u": 1180706,
+  "v": 17178881,
+  "key": "0x842221d088059d",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_13",
+  "family": "sparse",
+  "u": 1328304,
+  "v": 17960992,
+  "key": "0x4222184443cc7",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_14",
+  "family": "sparse",
+  "u": 172421,
+  "v": 9576772,
+  "key": "0x42221864221a6",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_15",
+  "family": "sparse",
+  "u": 6357262,
+  "v": 4262337,
+  "key": "0x422218201202a",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_16",
+  "family": "sparse",
+  "u": 17433761,
+  "v": 16884488,
+  "key": "0x42221910816b8",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_17",
+  "family": "sparse",
+  "u": 17041513,
+  "v": 16913700,
+  "key": "0x4222190884ed5",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_sparse_18",
+  "family": "sparse",
+  "u": 533190,
+  "v": 8454434,
+  "key": "0x4222182042610",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_19",
+  "family": "sparse",
+  "u": 10553354,
+  "v": 8735752,
+  "key": "0x211080410867",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_20",
+  "family": "sparse",
+  "u": 26263569,
+  "v": 16908580,
+  "key": "0x4222184851080",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_21",
+  "family": "sparse",
+  "u": 16818256,
+  "v": 878720,
+  "key": "0x2110884441b5",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_22",
+  "family": "sparse",
+  "u": 21663872,
+  "v": 827944,
+  "key": "0x42110c804390a",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_23",
+  "family": "sparse",
+  "u": 12585230,
+  "v": 10519585,
+  "key": "0x422219024a8ee",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_24",
+  "family": "sparse",
+  "u": 19163648,
+  "v": 2886272,
+  "key": "0x42221802420a7",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_sparse_25",
+  "family": "sparse",
+  "u": 1606817,
+  "v": 1204248,
+  "key": "0x422218442208e",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_26",
+  "family": "sparse",
+  "u": 19941456,
+  "v": 2664578,
+  "key": "0x422218624405b",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_sparse_27",
+  "family": "sparse",
+  "u": 25182992,
+  "v": 525200,
+  "key": "0x211082400404",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_28",
+  "family": "sparse",
+  "u": 16909460,
+  "v": 1446177,
+  "key": "0x842221c4850cc5",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_29",
+  "family": "sparse",
+  "u": 25239624,
+  "v": 8470854,
+  "key": "0x4222190221102",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_30",
+  "family": "sparse",
+  "u": 13961280,
+  "v": 442384,
+  "key": "0x211082442404",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_31",
+  "family": "sparse",
+  "u": 4270616,
+  "v": 8426052,
+  "key": "0x8444438d00a83c",
+  "status": "UNSAT"
+ },
+ {
+  "id": "dev2_sparse_32",
+  "family": "sparse",
+  "u": 4197062,
+  "v": 25301256,
+  "key": "0x422218486a1a2",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_33",
+  "family": "sparse",
+  "u": 4526880,
+  "v": 8396953,
+  "key": "0x4222184840403",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_34",
+  "family": "sparse",
+  "u": 4247824,
+  "v": 4604436,
+  "key": "0x422218284950d",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_35",
+  "family": "sparse",
+  "u": 288020,
+  "v": 1673282,
+  "key": "0x422219109c170",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_36",
+  "family": "sparse",
+  "u": 6427716,
+  "v": 5310209,
+  "key": "0x8443214440a0c9",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_37",
+  "family": "sparse",
+  "u": 6297921,
+  "v": 17312640,
+  "key": "0x422219001b064",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_38",
+  "family": "sparse",
+  "u": 1313666,
+  "v": 10568272,
+  "key": "0x8443214423221e",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_39",
+  "family": "sparse",
+  "u": 19023878,
+  "v": 16992272,
+  "key": "0x211080411c85",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_40",
+  "family": "sparse",
+  "u": 16949416,
+  "v": 9449760,
+  "key": "0x2110864120cb",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_41",
+  "family": "sparse",
+  "u": 43585,
+  "v": 16811290,
+  "key": "0x4222186868483",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_42",
+  "family": "sparse",
+  "u": 6429192,
+  "v": 19402945,
+  "key": "0x84432150a42e11",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_43",
+  "family": "sparse",
+  "u": 791425,
+  "v": 17835554,
+  "key": "0x4222186042e10",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_44",
+  "family": "sparse",
+  "u": 17438848,
+  "v": 283528,
+  "key": "0x42110c8012106",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_45",
+  "family": "sparse",
+  "u": 25166880,
+  "v": 16794012,
+  "key": "0x21108044210c",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_46",
+  "family": "sparse",
+  "u": 9191713,
+  "v": 18235404,
+  "key": "0x4222186042d8c",
+  "status": "SAT"
+ },
+ {
+  "id": "dev2_sparse_47",
+  "family": "sparse",
+  "u": 2663952,
+  "v": 16823376,
+  "key": "0x422218421a21b",
+  "status": "SAT"
+ }
+]

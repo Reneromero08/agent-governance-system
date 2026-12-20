@@ -1,0 +1,85 @@
+import sys
+from itertools import combinations, permutations
+from collections import Counter
+sys.dont_write_bytecode=True
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+import algebraic_plane_probe as app
+
+def slots_m(w,m=4):
+    mask=(1<<m)-1
+    chunks=[(w>>(m*j))&mask for j in range(m)]
+    s=0
+    for c in chunks: s^=c
+    return (s,)+tuple(chunks)
+def encode_slots(slots,m=4):
+    # slots length m+1 sum0; encode using slots[1:] as chunks
+    out=0
+    for j in range(m):
+        out |= slots[j+1] << (m*j)
+    return out
+def permute_plane(u,v,perm,m=4):
+    def tr(w):
+        S=slots_m(w,m)
+        T=[S[perm[i]] for i in range(m+1)]
+        return encode_slots(T,m)
+    return tr(u),tr(v)
+
+def build_system(u,v,m=4):
+    cols,s=app.build_columns_from_kernel([u,v],m*m,m)
+    As=[cols[m*j:m*j+m] for j in range(m)]
+    rows,rhs,nvars=app.build_homog_rows(As,m,s)
+    meta=[]
+    for dsz in range(1,m+1):
+        for l_cols in combinations(range(m),dsz):
+            for k_bits in combinations(range(s),m-dsz):
+                meta.append((dsz,l_cols,k_bits))
+    assert len(meta)==len(rows)
+    return rows,rhs,nvars,meta,s,As
+
+def left_deps(rows):
+    piv={}; deps=[]
+    for i,row in enumerate(rows):
+        x=row; comb=1<<i
+        while x:
+            b=x.bit_length()-1
+            p=piv.get(b)
+            if p is None:
+                piv[b]=(x,comb); break
+            px,pc=p; x^=px; comb^=pc
+        else: deps.append(comb)
+    return deps
+
+def min_proof(u,v,m=4):
+    rows,rhs,nvars,meta,s,As=build_system(u,v,m)
+    deps=left_deps(rows)
+    topid=len(rows)-1
+    assert meta[topid][0]==m
+    top_dep=[d for d in deps if (d>>topid)&1]
+    if not top_dep: return None
+    zero=[d for d in deps if not ((d>>topid)&1)]
+    base=top_dep[0]
+    best=None; bestx=None
+    for mask in range(1<<len(zero)):
+        x=base
+        for j,d in enumerate(zero):
+            if (mask>>j)&1: x^=d
+        w=x.bit_count()
+        if best is None or w<best:
+            best=w; bestx=x
+    ids=[i for i in range(len(rows)) if (bestx>>i)&1]
+    return best,ids,meta,len(deps),rows,rhs,nvars
+
+if __name__=='__main__':
+    planes=[(4388,2099),(9288,4388),(10259,4388)]
+    for u,v in planes:
+        print('=== plane',u,v,app.parity_invariant(u,v))
+        for omit in range(5):
+            # permutation with perm[0]=omit? T[0]=old slot omit? slot0 of encoded =T[0], chunks=T[1..4]
+            rest=[i for i in range(5) if i!=omit]
+            perm=(omit,)+tuple(rest)
+            u2,v2=permute_plane(u,v,perm)
+            r=min_proof(u2,v2)
+            if r is None: print(' omit',omit,'no proof?'); continue
+            best,ids,meta,ld,rows,rhs,nvars=r
+            hist=Counter(meta[i][0] for i in ids)
+            print(' omit',omit,'weight',best,'ld',ld,'dhist',dict(sorted(hist.items())),'L(<1)',sorted(meta[i][1] for i in ids if meta[i][0]==1)[:20])

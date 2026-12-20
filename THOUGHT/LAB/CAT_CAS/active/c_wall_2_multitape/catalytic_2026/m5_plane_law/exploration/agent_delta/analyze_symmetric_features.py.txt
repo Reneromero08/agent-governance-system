@@ -1,0 +1,129 @@
+import json, sys
+from pathlib import Path
+from collections import Counter, defaultdict
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+import dm_lib as L
+R=json.load(open(HERE/'m5_ab_results.json'))
+recs=R['per_plane']
+# Note: JSON lists became lists; convert
+names=[r['name'] for r in recs]
+labels=[r['label'] for r in recs]
+print('label counts', Counter(labels))
+# family names from candidate_names
+fams=R['candidate_names']
+# base map
+def bases():
+    out={}
+    for f in fams:
+        if f.startswith('w0_'):
+            b='w_'+f[3:]
+            out[b]=['w0_'+b[2:],'w1_'+b[2:],'w2_'+b[2:]]
+        elif f.startswith('p_'):
+            out[f]=[f]
+    return out
+B=bases()
+def freeze(x):
+    if isinstance(x,list): return tuple(freeze(y) for y in x)
+    if isinstance(x,dict): return tuple(sorted((k,freeze(v)) for k,v in x.items()))
+    if isinstance(x,tuple): return tuple(freeze(y) for y in x)
+    return x
+def signed(v):
+    if isinstance(v,list): return tuple(signed(x) for x in v)
+    if isinstance(v,dict): return tuple(sorted((k,signed(x)) for k,x in v.items()))
+    return v
+
+def eval_feature(vals):
+    # vals normalized hashable
+    byval=defaultdict(list)
+    for val,lab in zip(vals,labels): byval[val].append(lab)
+    shared={v:Counter(ls) for v,ls in byval.items() if len(set(ls))>1}
+    # majority with tie -> UNSAT and tie->SAT
+    for tie in (True,False):
+        pred=[]
+        for val in vals:
+            c=Counter(byval[val])
+            pred.append(c['UNSAT'] > c['SAT'] if not tie else c['UNSAT'] >= c['SAT'])
+        conf=L.metrics(labels,pred)
+        if tie: conf_ge=conf
+        else: conf_gt=conf
+    return {'nvalues':len(byval),'nshared':len(shared),'sep':len(shared)==0,
+            'conf_ge':list(conf_ge),'conf_gt':list(conf_gt),
+            'shared':{repr(k):dict(v) for k,v in shared.items()},'byval':{repr(k):dict(Counter(v)) for k,v in byval.items()}}
+
+features={}
+for b,ms in B.items():
+    is3=len(ms)==3
+    def fam(rec,m,ft): return signed(rec['families'][m][ft])
+    # scalar/invariant family features
+    for ft in ['valid_dm','count','sizes','parity','match_noble']:
+        if is3:
+            features[(b,'ms_'+ft)] = [tuple(sorted((fam(rec,m,ft) for m in ms), key=repr)) for rec in recs]
+            if ft=='valid_dm':
+                features[(b,'all_'+ft)] = [all(fam(rec,m,ft) for m in ms) for rec in recs]
+                features[(b,'any_'+ft)] = [any(fam(rec,m,ft) for m in ms) for rec in recs]
+                features[(b,'n_'+ft)] = [sum(bool(fam(rec,m,ft)) for m in ms) for rec in recs]
+            if ft=='parity':
+                # tuple per word of parity tuple; symmetric multiset
+                # also count of even-only words, mixed words
+                features[(b,'n_even_only')] = [sum(1 for m in ms if all(p==0 for p in fam(rec,m,'parity'))) for rec in recs]
+                features[(b,'n_mixed')] = [sum(1 for m in ms if len(set(fam(rec,m,'parity')))>1) for rec in recs]
+            if ft=='match_noble':
+                features[(b,'any_match')] = [any(fam(rec,m,ft) is not None for m in ms) for rec in recs]
+        else:
+            features[(b,'val_'+ft)] = [fam(rec,ms[0],ft) for rec in recs]
+    if all(m in recs[0]['x'] for m in ms):
+        for ft in ['X','dimX','P']:
+            def xf(rec,m,ft): return signed(rec['x'][m][ft])
+            if is3:
+                features[(b,'ms_fano_'+ft)] = [tuple(sorted((xf(rec,m,ft) for m in ms),key=repr)) for rec in recs]
+                if ft=='dimX':
+                    features[(b,'ms_fano_dimX_sorted_int')] = [tuple(sorted(xf(rec,m,ft) for m in ms)) for rec in recs]
+                if ft=='X':
+                    # union/intersection/span in F2^3 of three subspaces (sets containing 0)
+                    def span_sets(sets):
+                        # span of union vectors
+                        vecs=set()
+                        for st in sets: vecs.update(st)
+                        # closure under xor
+                        changed=True
+                        while changed:
+                            changed=False
+                            cur=list(vecs)
+                            for i in range(len(cur)):
+                                for j in range(i+1,len(cur)):
+                                    z=cur[i]^cur[j]
+                                    if z not in vecs: vecs.add(z); changed=True
+                        return tuple(sorted(vecs))
+                    def inter_sets(sets):
+                        out=set(sets[0])
+                        for st in sets[1:]: out &= set(st)
+                        return tuple(sorted(out))
+                    features[(b,'fano_X_span3')] = [span_sets([set(xf(rec,m,'X')) for m in ms]) for rec in recs]
+                    features[(b,'fano_X_inter3')] = [inter_sets([set(xf(rec,m,'X')) for m in ms]) for rec in recs]
+            else:
+                features[(b,'val_fano_'+ft)] = [xf(rec,ms[0],ft) for rec in recs]
+# Evaluate and summarize
+rows=[]
+for k,vals in features.items():
+    ev=eval_feature(vals)
+    rows.append((k,ev,vals))
+print('total symmetric feature defs', len(rows))
+print('perfect partition features (shared=0):', sum(1 for _,ev,_ in rows if ev['sep']))
+print('perfect partition with nvalues<=8:', sum(1 for _,ev,_ in rows if ev['sep'] and ev['nvalues']<=8))
+print('best err <=1:', sum(1 for _,ev,_ in rows if min(ev['conf_ge'][1]+ev['conf_ge'][2], ev['conf_gt'][1]+ev['conf_gt'][2])<=1))
+# print low-value sorted by error then nvalues
+rows2=sorted(rows, key=lambda x: (min(x[1]['conf_ge'][1]+x[1]['conf_ge'][2], x[1]['conf_gt'][1]+x[1]['conf_gt'][2]), x[1]['nvalues']))
+print('--- top 60 sym features by best error ---')
+for (b,fn),ev,vals in rows2[:60]:
+    err=min(ev['conf_ge'][1]+ev['conf_ge'][2], ev['conf_gt'][1]+ev['conf_gt'][2])
+    print('err',err,'sep',ev['sep'],'nval',ev['nvalues'],'shared',ev['nshared'],b,fn,'conf_ge',ev['conf_ge'],'conf_gt',ev['conf_gt'])
+print('--- all sep features with nvalues<=12 ---')
+for (b,fn),ev,vals in rows:
+    if ev['sep'] and ev['nvalues']<=12:
+        print(b,fn,'nval',ev['nvalues'],'conf',ev['conf_ge'],'byval',ev['byval'])
+# Write JSON sym summary
+out=[]
+for (b,fn),ev,vals in rows:
+    out.append({'base':b,'feature':fn,'eval':ev,'values':[repr(v) for v in vals]})
+(HERE/'m5_sym_features.json').write_text(json.dumps(out,indent=1,sort_keys=True))

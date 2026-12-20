@@ -1,0 +1,100 @@
+=== baseline m5 6-slot equal-pair parity ===
+('fresh_dense_d2_00', 'UNSAT', 0, (0, 0, 0), False)
+('fresh_dense_d2_01', 'UNSAT', 2, (0, 1, 1), True)
+('fresh_dense_d2_02', 'UNSAT', 0, (0, 0, 0), False)
+('fresh_dense_d2_03', 'UNSAT', 2, (0, 1, 1), True)
+('fresh_dense_d2_04', 'UNSAT', 3, (1, 1, 1), False)
+('fresh_dense_d2_05', 'UNSAT', 1, (0, 0, 1), True)
+('fresh_sparse_d2_00', 'SAT', 0, (0, 0, 0), False)
+('fresh_sparse_d2_01', 'UNSAT', 0, (0, 0, 0), False)
+('fresh_sparse_d2_02', 'UNSAT', 3, (1, 1, 1), False)
+('fresh_sparse_d2_03', 'UNSAT', 1, (0, 0, 1), True)
+('fresh_sparse_d2_04', 'SAT', 0, (0, 0, 0), False)
+('fresh_sparse_d2_05', 'SAT', 2, (0, 1, 1), True)
+('K_star', 'UNSAT', 1, (0, 0, 1), True)
+baseline confusion TP/FN/FP/TN (5, 5, 1, 2)
+computed 13 planes 95 candidates in 3.46 s
+=== Noble D1/D2/D3 matches across all 13 planes x 95 candidates ===
+match count 0
+candidates valid in >=1 plane: 83 invalid in all: 12
+valid counts sample: [('p_cross_uv_alt', 13), ('p_dot_sum3', 13), ('p_dot_sum3_off', 13), ('p_eq_any3', 13), ('p_eq_any3_off', 13), ('p_eq_sum3', 13), ('p_eq_sum3_off', 13), ('p_kernel_circuits', 11), ('p_kernel_dual_code', 13), ('p_kernel_dual_even', 13), ('p_kernel_nonzero', 11), ('p_matroid_bases', 13), ('p_matroid_cobases', 13), ('p_matroid_indep', 13), ('p_matroid_indep_dual', 13), ('p_matroid_span', 13), ('p_matroid_span_dual', 13), ('p_pair_dot_uv', 13), ('p_pair_dot_uv_off', 13), ('p_pair_eq_all', 13)]
+invalid names: ['p_kernel_code', 'p_kernel_even', 'p_kernel_nonzero_plus_empty', 'w0_kernel_circuits', 'w0_kernel_nonzero', 'w1_kernel_circuits', 'w1_kernel_nonzero', 'w2_kernel_circuits', 'w2_kernel_code', 'w2_kernel_even', 'w2_kernel_nonzero', 'w2_kernel_nonzero_plus_empty']
+feature defs 458
+=== feature separability summary ===
+total features 458
+features with shared==0: 74
+features with shared==0 and num_values<=6: 6
+--- best_err/num_values<=6 top 40 ---
+best_err 0 sep True shared 0 / 5 w_zero_indicator fam_parity conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 5 w_zero_indicator fano_dimX conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 6 w_zero_indicator fam_count conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 6 w_zero_indicator fam_sizes conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 6 w_zero_indicator fano_X conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 6 w_zero_indicator fano_P conf_ge [10, 0, 0, 3]
+best_err 1 sep False shared 1 / 4 w_zero_indicator multiset_parity conf_ge [9, 1, 0, 3]
+best_err 1 sep False shared 1 / 4 w_zero_indicator multiset_fano_dimX conf_ge [9, 1, 0, 3]
+best_err 1 sep False shared 1 / 5 w_zero_indicator multiset_count conf_ge [9, 1, 0, 3]
+best_err 1 sep False shared 1 / 5 w_zero_indicator hist_multiset conf_ge [9, 1, 0, 3]
+best_err 1 sep False shared 1 / 5 w_zero_indicator multiset_fano_X conf_ge [9, 1, 0, 3]
+best_err 1 sep False shared 1 / 6 w_kernel_circuits multiset_parity conf_ge [10, 0, 1, 2]
+best_err 2 sep False shared 1 / 3 w_kernel_code fam_valid_dm conf_ge [10, 0, 2, 1]
+best_err 2 sep False shared 1 / 3 w_kernel_even fam_valid_dm conf_ge [10, 0, 2, 1]
+best_err 2 sep False shared 1 / 3 w_kernel_nonzero_plus_empty fam_valid_dm conf_ge [10, 0, 2, 1]
+best_err 2 sep False shared 2 / 3 w_eq_all multiset_fano_dimX conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 3 w_eq_off multiset_fano_dimX conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 3 w_neq_off multiset_fano_dimX conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 1 / 4 p_wedge_sum3pairs fano_X conf_ge [10, 0, 2, 1]
+best_err 2 sep False shared 1 / 4 p_wedge_uv fano_X conf_ge [10, 0, 2, 1]
+best_err 2 sep False shared 2 / 4 w_eq_all multiset_fano_X conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 4 w_eq_off multiset_fano_X conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 4 w_neq_off multiset_fano_X conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 5 w_eq_all multiset_count conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 5 w_eq_all hist_multiset conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 5 w_eq_off multiset_count conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 5 w_eq_off hist_multiset conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 5 w_kernel_even multiset_count conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 5 w_kernel_even hist_multiset conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 5 w_neq_off multiset_count conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 5 w_neq_off hist_multiset conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 6 p_wedge_sum3pairs fano_P conf_ge [10, 0, 2, 1]
+best_err 2 sep False shared 2 / 6 p_wedge_uv fano_P conf_ge [10, 0, 2, 1]
+best_err 2 sep False shared 2 / 6 w_dot_all fano_P conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 6 w_dot_off fano_P conf_ge [9, 1, 1, 2]
+best_err 2 sep False shared 2 / 6 w_supp_disjoint_off fano_dimX conf_ge [10, 0, 2, 1]
+best_err 2 sep False shared 2 / 6 w_supp_inter_off fano_dimX conf_ge [10, 0, 2, 1]
+best_err 3 sep False shared 1 / 1 p_cross_uv_alt fam_valid_dm conf_ge [10, 0, 3, 0]
+best_err 3 sep False shared 1 / 1 p_cross_uv_alt fam_parity conf_ge [10, 0, 3, 0]
+best_err 3 sep False shared 1 / 1 p_cross_uv_alt fam_match_noble conf_ge [10, 0, 3, 0]
+--- top 30 overall sorted ---
+best_err 0 sep True shared 0 / 5 w_zero_indicator fam_parity conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 5 w_zero_indicator fano_dimX conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 6 w_zero_indicator fam_count conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 6 w_zero_indicator fam_sizes conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 6 w_zero_indicator fano_X conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 6 w_zero_indicator fano_P conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 9 w_kernel_circuits fam_parity conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 9 w_matroid_bases multiset_count conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 9 w_matroid_cobases multiset_count conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 p_wedge_sum3pairs fam_count conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 p_wedge_sum3pairs_off fam_count conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 p_wedge_uv fam_count conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 p_wedge_uv_off fam_count conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_kernel_circuits hist_multiset conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_kernel_code hist_multiset conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_kernel_dual_code hist_multiset conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_kernel_dual_even hist_multiset conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_kernel_nonzero hist_multiset conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_kernel_nonzero_plus_empty hist_multiset conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_matroid_bases fam_count conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_matroid_bases hist_multiset conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_matroid_cobases fam_count conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_matroid_cobases hist_multiset conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_matroid_indep multiset_count conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_matroid_indep hist_multiset conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_matroid_indep_dual multiset_count conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_matroid_indep_dual hist_multiset conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_matroid_span multiset_count conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_matroid_span hist_multiset conf_ge [10, 0, 0, 3]
+best_err 0 sep True shared 0 / 10 w_matroid_span_dual multiset_count conf_ge [10, 0, 0, 3]
+--- selected baseline/failure features ---
+wrote $AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/agent_delta/m5_ab_results.json size 390892

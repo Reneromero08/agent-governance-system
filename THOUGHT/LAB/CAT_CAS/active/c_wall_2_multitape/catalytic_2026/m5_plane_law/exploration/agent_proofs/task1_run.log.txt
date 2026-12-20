@@ -1,0 +1,29 @@
+processing dense_d2_00 label UNSAT
+  done dense_d2_00 sec 1.89
+processing dense_d2_01 label UNSAT
+  done dense_d2_01 sec 1.23
+processing dense_d2_02 label UNSAT
+  done dense_d2_02 sec 1.79
+processing dense_d2_03 label UNSAT
+  done dense_d2_03 sec 3.75
+processing dense_d2_04 label UNSAT
+  done dense_d2_04 sec 2.8
+processing dense_d2_05 label UNSAT
+  done dense_d2_05 sec 1.62
+processing sparse_d2_00 label SAT
+  done sparse_d2_00 sec 1.5
+processing sparse_d2_01 label UNSAT
+  done sparse_d2_01 sec 0.47
+processing sparse_d2_02 label UNSAT
+  done sparse_d2_02 sec 0.43
+processing sparse_d2_03 label UNSAT
+  done sparse_d2_03 sec 0.47
+processing sparse_d2_04 label SAT
+  done sparse_d2_04 sec 1.67
+processing sparse_d2_05 label SAT
+  done sparse_d2_05 sec 1.68
+processing Kstar label UNSAT
+  done Kstar sec 0.65
+processing i7_sat_control label SAT
+  done i7_sat_control sec 1.25
+WROTE $AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/agent_proofs/task1_results.json

@@ -1,0 +1,92 @@
+import sys,json,itertools
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+import algebraic_plane_probe as ap
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i7_dimension_strike')
+import i7_dimension_probe as ip
+
+def rank_rows(rows):
+    b={}
+    for x in rows:
+        while x:
+            k=x.bit_length()-1
+            if k in b: x^=b[k]
+            else: b[k]=x; break
+    return len(b)
+
+def fano_X(M,n):
+    # M list of n row bitmasks symmetric over F2; R rows n, columns 3n: groups T1 cols0..n-1 identity; T2 n..2n-1 = A; T3 2n..3n-1=A+I
+    R=[]
+    for i in range(n):
+        row = 1<<i
+        # T2 columns j: M[i][j] at column n+j
+        for j in range(n):
+            if (M[i]>>j)&1: row |= 1<<(n+j)
+        # T3 columns j: M[i][j]^(i==j)
+        for j in range(n):
+            val=((M[i]>>j)&1) ^ (1 if i==j else 0)
+            if val: row |= 1<<(2*n+j)
+        R.append(row)
+    # enumerate subtransversals: for each skew class e choose state 0(none),1(T1),2(T2),3(T3)
+    circuits=[]
+    for choice in itertools.product(range(4), repeat=n):
+        cols=[3*0]*n
+        selected=[]
+        for e,s in enumerate(choice):
+            if s==1: selected.append(e)
+            elif s==2: selected.append(n+e)
+            elif s==3: selected.append(2*n+e)
+        k=len(selected)
+        if k<1: continue
+        # check dependent
+        # build k vectors as columns of R: for each row i, bitmask over selected
+        vecs=[]
+        for ci,c in enumerate(selected):
+            v=0
+            for i,row in enumerate(R):
+                if (row>>c)&1: v|=1<<i
+            vecs.append(v)
+        if rank_rows(vecs)<k:
+            # check minimal: every proper subset independent
+            minimal=True
+            for drop in range(k):
+                vs=vecs[:drop]+vecs[drop+1:]
+                if rank_rows(vs)<k-1: minimal=False; break
+            if minimal:
+                # p vector: counts in T1,T2,T3
+                p1=sum(1 for c in selected if c<n)&1
+                p2=sum(1 for c in selected if n<=c<2*n)&1
+                p3=sum(1 for c in selected if 2*n<=c<3*n)&1
+                circuits.append((p1,p2,p3))
+    # X = orthogonal complement of span of circuit p vectors in F2^3
+    # find basis span rows
+    span={0}
+    for p in circuits:
+        v=p[0]|(p[1]<<1)|(p[2]<<2)
+        span |= {x^v for x in list(span)}
+    X=[b for b in range(8) if all(((b&1)*p[0]^(b>>1&1)*p[1]^(b>>2&1)*p[2])==0 for p in circuits)]
+    # encode span code -> Fano subspace bitmask over 8 beta
+    mask=sum(1<<b for b in X)
+    return mask, len(circuits)
+
+def eq_mat_slots(slots,n):
+    M=[]
+    for i in range(n):
+        r=0
+        for j in range(n):
+            if slots[i]==slots[j]: r|=1<<j
+        M.append(r)
+    return M
+# test on m4 157 for word equality matrices
+bad_data=[]
+for u,v,mass in ap.ORBIT_REPS:
+    bad=ap.is_catalog_excluded(u,v); bad_data.append((u,v,bad))
+print('m4 testing fano equality word matrices')
+from collections import defaultdict
+maps=defaultdict(Counter)
+for u,v,bad in bad_data[:20]:
+    z=u^v; vecs=[ap.slots4(u),ap.slots4(v),ap.slots4(z)]
+    outs=[]
+    for S in vecs:
+        M=eq_mat_slots(S,5); x,nc=fano_X(M,5); outs.append(x)
+    print(u,v,bad,outs)

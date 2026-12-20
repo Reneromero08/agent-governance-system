@@ -1,0 +1,77 @@
+import sys
+from itertools import combinations
+from collections import Counter
+sys.dont_write_bytecode=True
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+import algebraic_plane_probe as app
+
+def system_meta(u,v,m=4,total_cols=None,m_input=None):
+    # general m using build_columns_from_kernel with total_cols=m*m, and own build_homog_rows
+    if total_cols is None: total_cols=m*m
+    if m_input is None: m_input=m
+    ws=[u,v]
+    cols,s=app.build_columns_from_kernel(ws,total_cols,m)
+    As=[cols[m_input*j:m_input*j+m_input] for j in range(m_input)]
+    # build rows using m_input as m? check app.build_homog_rows(As,m,s) uses m both for blocks and slots; for m=4 same
+    rows,rhs,nvars=app.build_homog_rows(As,m_input,s)
+    meta=[]
+    for dsz in range(1,m_input+1):
+        ksz=m_input-dsz
+        for l_cols in combinations(range(m_input),dsz):
+            for k_bits in combinations(range(s),ksz):
+                meta.append((dsz,l_cols,k_bits))
+    assert len(meta)==len(rows)
+    return rows,rhs,nvars,meta,As,s
+
+def left_nullspace(rows, nrows):
+    # Solve M^T λ = 0: variables λ_i, equations for each column/variable bit.
+    # transpose rows -> columns are columns of M. Need compute column vectors parsed.
+    # Instead use rows as bitsets of length nvars; M^T maps λ∈F2^nrows to xor of rows_i for λ_i.
+    # Find all dependencies among rows via elimination, tracking combinations.
+    piv={} # pivot bit -> (rowvec, comb)
+    deps=[]
+    for i,row in enumerate(rows):
+        x=row; comb=1<<i
+        while x:
+            b=x.bit_length()-1
+            p=piv.get(b)
+            if p is None:
+                piv[b]=(x,comb)
+                break
+            px,pc=p
+            x^=px; comb^=pc
+        else:
+            deps.append(comb)
+    return deps
+
+for u,v,mass in app.ORBIT_REPS:
+    if not app.is_catalog_excluded(u,v): continue
+    rows,rhs,nvars,meta,As,s=system_meta(u,v)
+    deps=left_nullspace(rows,len(rows))
+    # find combos with top coefficient 1
+    topid=len(rows)-1 # dsz=4 row should be last? meta order: dsz loop 1..4, dsz4 last only one
+    assert meta[topid][0]==4 and meta[topid][1]==(0,1,2,3) and meta[topid][2]==()
+    top_dep=[d for d in deps if (d>>topid)&1]
+    print('plane',u,v,'parity',app.parity_invariant(u,v),'rank',len(rows)-len(deps),'leftdim',len(deps),'topdeps',len(top_dep))
+    # minimal weight affine top=1 by enumerate (dims small)
+    if top_dep and len(deps)<=10:
+        # basis for top=0
+        zero=[d for d in deps if not ((d>>topid)&1)]
+        base=top_dep[0]
+        best=None; bestmask=0
+        for mask in range(1<<len(zero)):
+            x=base
+            for j,d in enumerate(zero):
+                if (mask>>j)&1: x^=d
+            w=x.bit_count()
+            if best is None or w<best:
+                best=w; bestmask=mask; bestx=x
+        ids=[i for i in range(len(rows)) if (bestx>>i)&1]
+        hist=Counter((meta[i][0],meta[i][1]) for i in ids)
+        print('  min proof weight',best,'ids',ids[:5],'... dhist',dict(sorted(Counter(meta[i][0] for i in ids).items())))
+        print('  Lhist',dict(sorted(hist.items())))
+        # print each row metadata for small
+        if best<=20:
+            for i in ids:
+                dsz,L,K=meta[i]
+                print('   ',i,'dsz',dsz,'L',L,'K',K)

@@ -1,0 +1,128 @@
+import sys,json,itertools
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis')
+import explore
+
+def rank(vs): return explore.ip.rank_vecs(vs)
+
+def mat_rows_from_word(w):
+    # 5x5 matrix rows are chunks slots[1..5] (each 5-bit)
+    return list(explore.ip.parts_of_word(w,5)[1:])
+
+def features(ws):
+    u,v=ws; z=u^v; vecs=[u,v,z]
+    SL=[explore.ip.parts_of_word(w,5) for w in vecs]
+    F={}
+    # base slot equality
+    for nm,a,b in [('uv',0,1),('uz',0,2),('vz',1,2)]:
+        C=SL[a]+SL[b]; cc=Counter(C)
+        F[f'eq_{nm}']=sum(c*(c-1)//2 for c in cc.values())
+    F['eq_sorted']=tuple(sorted((F['eq_uv'],F['eq_uz'],F['eq_vz'])))
+    F['eq_par_sorted']=tuple(sorted((x&1 for x in F['eq_sorted'])))
+    F['eq_sum']=sum(F['eq_sorted']); F['eq_sum_par']=F['eq_sum']&1
+    F['eq_prod_par']=F['eq_uv']*F['eq_uz']*F['eq_vz']&1
+    # matrix invariants from chunks rows
+    Ms=[mat_rows_from_word(w) for w in vecs]
+    F['rank_word_sorted']=tuple(sorted(rank(M) for M in Ms))
+    # stack U;V rank (common kernel) and concat U V rank (common cokernel)
+    U,V=Ms[0],Ms[1]
+    F['stack_rank_uv']=rank(U+V)  # list of 10 vectors rows
+    F['concat_rank_uv']=rank([a| (b<<5) for a,b in zip(U,V)]) # 10-bit row? Actually horizontal [U V] rows? this is row-wise pair; careful
+    # horizontal concat [U V] is 5 x 10: each row 10 bits row_i(U) | row_i(V)<<5 -> rank of 5 vectors
+    F['hconcat_rank_uv']=rank([a|(b<<5) for a,b in zip(U,V)])
+    # vertical stack U;V as 10 rows in F2^5 rank
+    F['vstack_rank_uv']=rank(U+V)
+    # for all pairs sorted
+    F['vstack_rank_sorted']=tuple(sorted(rank(Ms[a]+Ms[b]) for a,b in [(0,1),(0,2),(1,2)]))
+    F['hconcat_rank_sorted']=tuple(sorted(rank([x|(y<<5) for x,y in zip(Ms[a],Ms[b])]) for a,b in [(0,1),(0,2),(1,2)]))
+    # common row spaces etc via rank of list of columns? columns of M are 5-bit? M rows chunks; transpose columns vectors in F2^5? rank same; but column spaces of U,V as subspaces F2^5? U rows live F2^5; columns live F2^5 indexed row positions. Same as row ranks but different action.
+    # products U V^T (dot between rows) 5x5
+    def gram(MA,MB):
+        # dot rows i of A with rows j of B
+        rows=[]
+        for a in MA:
+            r=0
+            for j,b in enumerate(MB):
+                if (a&b).bit_count()&1: r|=1<<j
+            rows.append(r)
+        return rows
+    def gram_cols(MA,MB):
+        # columns as 5-bit vectors from rows
+        colsA=[sum(((MA[r]>>c)&1)<<r for r in range(5)) for c in range(5)]
+        colsB=[sum(((MB[r]>>c)&1)<<r for r in range(5)) for c in range(5)]
+        return colsA,colsB
+    for nm,a,b in [('uv',0,1),('uz',0,2),('vz',1,2)]:
+        F[f'gramrank_{nm}']=rank(gram(Ms[a],Ms[b]))
+        ca,cb=gram_cols(Ms[a],Ms[b])
+        F[f'colgramrank_{nm}']=rank([sum(((ca[i]&cb[j]).bit_count()&1)<<j for j in range(5)) for i in range(5)])
+    # joint code dimensions of slot columns across words etc
+    # zero patterns columns: for each position i, types of (u_i,v_i,z_i)
+    types=[]
+    for i in range(6):
+        uu,vv,zz=SL[0][i],SL[1][i],SL[2][i]
+        nz=(uu!=0)+(vv!=0)+(zz!=0)
+        eq=(uu==vv)+(uu==zz)+(vv==zz) # careful u==v means z=0 counted? if u=v nonzero then z=0 and u==v
+        types.append((nz,eq))
+    F['col_type_sorted']=tuple(sorted(types))
+    F['n_zero_cols']=sum(1 for t in types if t[0]==0)
+    F['n_rank1_cols']=sum(1 for t in types if t[0]==1)
+    # per word code weight 2/3/4 counts sorted
+    def code_wts(S):
+        n=6; cnt=Counter()
+        for m in range(1,1<<n):
+            x=0
+            for i in range(n):
+                if (m>>i)&1: x^=S[i]
+            if x==0: cnt[m.bit_count()]+=1
+        return tuple(cnt[k] for k in range(1,7))
+    wts=[code_wts(S) for S in SL]
+    F['word_code_wts_sorted']=tuple(sorted(wts))
+    F['word_wt2_sorted']=tuple(sorted(w[1] for w in wts))
+    F['word_wt3_sorted']=tuple(sorted(w[2] for w in wts))
+    F['word_wt4_sorted']=tuple(sorted(w[3] for w in wts))
+    F['word_wt2_sum']=sum(w[1] for w in wts)
+    F['word_wt3_sum']=sum(w[2] for w in wts)
+    F['word_wt2_par']=F['word_wt2_sum']&1
+    F['word_wt3_par']=F['word_wt3_sum']&1
+    # pair combined code weight2/3 counts already eq etc. add combined 12 slot code stats weight2,3,4 counts sorted
+    def comb_wts(S,T):
+        n=12; C=S+T; cnt=Counter()
+        # enumerate 2^12 ok
+        for m in range(1,1<<n):
+            x=0
+            # quick loop
+            mm=m; i=0
+            while mm:
+                lb=mm&-mm; idx=lb.bit_length()-1; x^=C[idx]; mm^=lb
+            if x==0: cnt[m.bit_count()]+=1
+        return tuple(cnt[k] for k in range(1,13))
+    # expensive 4096*3*77=946k fine
+    cw=[comb_wts(SL[a],SL[b]) for a,b in [(0,1),(0,2),(1,2)]]
+    F['pair_wt2_sorted']=tuple(sorted(c[1] for c in cw))
+    F['pair_wt3_sorted']=tuple(sorted(c[2] for c in cw))
+    F['pair_wt4_sorted']=tuple(sorted(c[3] for c in cw))
+    F['pair_wt2_sum']=sum(c[1] for c in cw); F['pair_wt2_sum_par']=F['pair_wt2_sum']&1
+    F['pair_wt3_sum']=sum(c[2] for c in cw); F['pair_wt3_sum_par']=F['pair_wt3_sum']&1
+    F['pair_wt4_sum']=sum(c[3] for c in cw); F['pair_wt4_sum_par']=F['pair_wt4_sum']&1
+    F['pair_we_sorted']=tuple(sorted(cw))
+    return F
+
+if __name__=='__main__':
+    pub,dev=explore.load()
+    rows=[(nm,bad,features(ws),'pub') for nm,bad,ws in pub]+[(nm,bad,features(ws),'dev') for nm,bad,ws in dev]
+    keys=list(rows[0][2].keys())
+    res=[]
+    for k in keys:
+        # compute majority error over all and per sets
+        vals=[r[2][k] for r in rows]; labs=[r[1] for r in rows]
+        by=defaultdict(Counter)
+        for val,lab in zip(vals,labs): by[val][lab]+=1
+        err=sum(min(c[True],c[False]) for c in by.values())
+        # pub err and dev err
+        for idx,(sl,er) in enumerate([(slice(0,13),0),(slice(13,77),1)]):
+            pass
+        res.append((err,len(by),k,by))
+    res.sort()
+    print('=== feature majority errors on all77 (min-count) ===')
+    for err,nv,k,by in res[:80]:
+        print(f'err {err:2d} nv {nv:3d} {k}')

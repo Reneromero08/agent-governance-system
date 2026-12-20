@@ -1,0 +1,37 @@
+import sys
+from collections import Counter, defaultdict
+sys.dont_write_bytecode=True
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+import algebraic_plane_probe as app
+
+def odd_line(w):
+    S=app.slots4(w)
+    if 0 in S: return None
+    c=Counter(S)
+    T=frozenset(v for v,n in c.items() if n%2)
+    assert len(T)==3
+    # line span
+    return T
+
+def planes_info(u,v):
+    z=u^v; ws=[u,v,z]; lines=[odd_line(w) for w in ws]
+    types=[]
+    for a,b in ((0,1),(0,2),(1,2)):
+        if lines[a] is None or lines[b] is None: types.append('Z')
+        else:
+            inter=lines[a]&lines[b]
+            types.append(len(inter)) # 0,1,3
+    return tuple(sorted(types, key=str)), lines, [app.slots4(w) for w in ws]
+
+for label,filt in [('BAD',True),('SAT',False)]:
+    cnt=Counter(); ex={}
+    for u,v,mass in app.ORBIT_REPS:
+        if app.is_catalog_excluded(u,v)!=filt: continue
+        tp,lines,sl=planes_info(u,v)
+        cnt[tp]+=1
+        if tp not in ex: ex[tp]=(u,v,lines,sl,app.parity_invariant(u,v))
+    print(label,cnt)
+    for k in sorted(cnt, key=str):
+        print(' ',k,'count',cnt[k],'ex',ex[k][0],ex[k][1],'parity',ex[k][4])
+        print('    lines',ex[k][2])
+        print('    slots',ex[k][3])

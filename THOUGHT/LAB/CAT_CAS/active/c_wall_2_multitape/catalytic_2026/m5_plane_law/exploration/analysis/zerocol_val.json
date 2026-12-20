@@ -1,0 +1,834 @@
+[
+ {
+  "id": "zcol_rank5_00",
+  "mode": "rank5",
+  "u": 19472425,
+  "v": 20568768,
+  "key": "0x21108044212d",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_01",
+  "mode": "rank5",
+  "u": 19946102,
+  "v": 14361022,
+  "key": "0x211080121484",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_02",
+  "mode": "rank5",
+  "u": 8349497,
+  "v": 3857143,
+  "key": "0x42110c0422218",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_03",
+  "mode": "rank5",
+  "u": 28623209,
+  "v": 27551752,
+  "key": "0x21108044210c",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_04",
+  "mode": "rank5",
+  "u": 376299,
+  "v": 26732466,
+  "key": "0x211080411487",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_05",
+  "mode": "rank5",
+  "u": 5419020,
+  "v": 21627837,
+  "key": "0x2110804010e7",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_06",
+  "mode": "rank5",
+  "u": 13224972,
+  "v": 33541535,
+  "key": "0x211080110801",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_07",
+  "mode": "rank5",
+  "u": 5593706,
+  "v": 30300041,
+  "key": "0x42110c04430c6",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_08",
+  "mode": "rank5",
+  "u": 7556775,
+  "v": 5579877,
+  "key": "0x4222180841615",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_09",
+  "mode": "rank5",
+  "u": 32471318,
+  "v": 9587277,
+  "key": "0x42110c0432186",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_10",
+  "mode": "rank5",
+  "u": 14815774,
+  "v": 27524325,
+  "key": "0x42221808815b0",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_11",
+  "mode": "rank5",
+  "u": 19450102,
+  "v": 26432902,
+  "key": "0x4222180242212",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_12",
+  "mode": "rank5",
+  "u": 24914717,
+  "v": 6303948,
+  "key": "0x2110804120c8",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_13",
+  "mode": "rank5",
+  "u": 22289661,
+  "v": 18662952,
+  "key": "0x42110c0422029",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_14",
+  "mode": "rank5",
+  "u": 27656602,
+  "v": 13441004,
+  "key": "0x211080410825",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_15",
+  "mode": "rank5",
+  "u": 6186809,
+  "v": 31268071,
+  "key": "0x42110c042110c",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_16",
+  "mode": "rank5",
+  "u": 17837425,
+  "v": 19472739,
+  "key": "0x211080400c64",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_17",
+  "mode": "rank5",
+  "u": 23815110,
+  "v": 8437192,
+  "key": "0x42221802414e8",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_18",
+  "mode": "rank5",
+  "u": 2130946,
+  "v": 22324664,
+  "key": "0x211080442214",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_19",
+  "mode": "rank5",
+  "u": 2266906,
+  "v": 2096952,
+  "key": "0x422218021110c",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_20",
+  "mode": "rank5",
+  "u": 21628499,
+  "v": 15159316,
+  "key": "0x21108041090c",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_21",
+  "mode": "rank5",
+  "u": 27584835,
+  "v": 10079272,
+  "key": "0x4222180218508",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_22",
+  "mode": "rank5",
+  "u": 17369682,
+  "v": 1434411,
+  "key": "0x42110c042150d",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_23",
+  "mode": "rank5",
+  "u": 5801136,
+  "v": 31816218,
+  "key": "0x422218024350f",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_24",
+  "mode": "rank5",
+  "u": 28618249,
+  "v": 19464786,
+  "key": "0x2108402210a7",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_25",
+  "mode": "rank5",
+  "u": 8017587,
+  "v": 1942842,
+  "key": "0x422218021150d",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_26",
+  "mode": "rank5",
+  "u": 16475961,
+  "v": 28394288,
+  "key": "0x21108042110c",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_27",
+  "mode": "rank5",
+  "u": 27223847,
+  "v": 15045797,
+  "key": "0x42110c042208c",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_28",
+  "mode": "rank5",
+  "u": 22628637,
+  "v": 4690400,
+  "key": "0x2110804220ef",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_29",
+  "mode": "rank5",
+  "u": 16036015,
+  "v": 13993386,
+  "key": "0x4222180242d09",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_30",
+  "mode": "rank5",
+  "u": 19491503,
+  "v": 29203387,
+  "key": "0x42110c042190e",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_31",
+  "mode": "rank5",
+  "u": 469326,
+  "v": 32801769,
+  "key": "0x211080401108",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_32",
+  "mode": "rank5",
+  "u": 30290056,
+  "v": 7109466,
+  "key": "0x422218022110a",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_33",
+  "mode": "rank5",
+  "u": 2857173,
+  "v": 4570607,
+  "key": "0x42110c04220ad",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_34",
+  "mode": "rank5",
+  "u": 32453305,
+  "v": 16248176,
+  "key": "0x4222180212218",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_35",
+  "mode": "rank5",
+  "u": 24878941,
+  "v": 28277485,
+  "key": "0x4222180240468",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_36",
+  "mode": "rank5",
+  "u": 19877453,
+  "v": 10703070,
+  "key": "0x422218022a145",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_37",
+  "mode": "rank5",
+  "u": 22271200,
+  "v": 5379175,
+  "key": "0x211080121508",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_38",
+  "mode": "rank5",
+  "u": 309705,
+  "v": 11680867,
+  "key": "0x211080442d0f",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_39",
+  "mode": "rank5",
+  "u": 8716616,
+  "v": 33342751,
+  "key": "0x211080411908",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_40",
+  "mode": "rank5",
+  "u": 6500092,
+  "v": 19694169,
+  "key": "0x21108032208b",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_41",
+  "mode": "rank5",
+  "u": 16685563,
+  "v": 17395275,
+  "key": "0x4222180240449",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_42",
+  "mode": "rank5",
+  "u": 642411,
+  "v": 9741321,
+  "key": "0x210840200884",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_43",
+  "mode": "rank5",
+  "u": 27048355,
+  "v": 5059735,
+  "key": "0x42221802415a2",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_44",
+  "mode": "rank5",
+  "u": 13328782,
+  "v": 28491099,
+  "key": "0x42221808821bd",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_45",
+  "mode": "rank5",
+  "u": 11549038,
+  "v": 7810215,
+  "key": "0x211080111064",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_46",
+  "mode": "rank5",
+  "u": 33118183,
+  "v": 11516458,
+  "key": "0x42221802428a5",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_47",
+  "mode": "rank5",
+  "u": 31317207,
+  "v": 21647380,
+  "key": "0x21084022110a",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_48",
+  "mode": "rank5",
+  "u": 511475,
+  "v": 19170888,
+  "key": "0x2110804220ce",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_49",
+  "mode": "rank5",
+  "u": 18941538,
+  "v": 29968817,
+  "key": "0x422218022a1a2",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_50",
+  "mode": "rank5",
+  "u": 881500,
+  "v": 7112487,
+  "key": "0x21108032110b",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_51",
+  "mode": "rank5",
+  "u": 30277764,
+  "v": 13951533,
+  "key": "0x211080321885",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_52",
+  "mode": "rank5",
+  "u": 31184802,
+  "v": 32104388,
+  "key": "0x4222180841214",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_53",
+  "mode": "rank5",
+  "u": 31521825,
+  "v": 30366046,
+  "key": "0x42110c021110c",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_54",
+  "mode": "rank5",
+  "u": 24456106,
+  "v": 17776951,
+  "key": "0x42110c022208a",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_55",
+  "mode": "rank5",
+  "u": 24880119,
+  "v": 16531183,
+  "key": "0x42110c0211025",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_56",
+  "mode": "rank5",
+  "u": 19188315,
+  "v": 22344373,
+  "key": "0x211080321087",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_57",
+  "mode": "rank5",
+  "u": 15585941,
+  "v": 22449272,
+  "key": "0x42221808410e3",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_58",
+  "mode": "rank5",
+  "u": 30016156,
+  "v": 959400,
+  "key": "0x211080300c84",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_59",
+  "mode": "rank5",
+  "u": 19921311,
+  "v": 22732280,
+  "key": "0x422218085a21b",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_60",
+  "mode": "rank5",
+  "u": 20768190,
+  "v": 21965460,
+  "key": "0x42110c02218a5",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_61",
+  "mode": "rank5",
+  "u": 5039933,
+  "v": 31287546,
+  "key": "0x42110c02210c4",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_62",
+  "mode": "rank5",
+  "u": 16231776,
+  "v": 933775,
+  "key": "0x211080101024",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_63",
+  "mode": "rank5",
+  "u": 9067624,
+  "v": 783100,
+  "key": "0x2110804110a7",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_64",
+  "mode": "rank5",
+  "u": 25971264,
+  "v": 11895378,
+  "key": "0x211080100484",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_65",
+  "mode": "rank5",
+  "u": 31327760,
+  "v": 20024766,
+  "key": "0x42221802421ed",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_66",
+  "mode": "rank5",
+  "u": 15744858,
+  "v": 34485,
+  "key": "0x211080401063",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_67",
+  "mode": "rank5",
+  "u": 29851075,
+  "v": 15361687,
+  "key": "0x422218021206b",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_68",
+  "mode": "rank5",
+  "u": 3597070,
+  "v": 28792237,
+  "key": "0x4222180219024",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_69",
+  "mode": "rank5",
+  "u": 7937236,
+  "v": 1941555,
+  "key": "0x422218024042a",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_70",
+  "mode": "rank5",
+  "u": 19654935,
+  "v": 28141759,
+  "key": "0x2110804114a6",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_71",
+  "mode": "rank5",
+  "u": 20753011,
+  "v": 798072,
+  "key": "0x211080311024",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_72",
+  "mode": "rank5",
+  "u": 13259540,
+  "v": 18231313,
+  "key": "0x2110804118c6",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_73",
+  "mode": "rank5",
+  "u": 32445445,
+  "v": 27041753,
+  "key": "0x211080121085",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_74",
+  "mode": "rank5",
+  "u": 2616141,
+  "v": 7790314,
+  "key": "0x42221802120ce",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_75",
+  "mode": "rank5",
+  "u": 22837461,
+  "v": 32447448,
+  "key": "0x42110c0219024",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_76",
+  "mode": "rank5",
+  "u": 24553818,
+  "v": 13802573,
+  "key": "0x42221802420c4",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_77",
+  "mode": "rank5",
+  "u": 31373760,
+  "v": 10765858,
+  "key": "0x21108043190c",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_78",
+  "mode": "rank5",
+  "u": 24632707,
+  "v": 28886353,
+  "key": "0x42110c0443886",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_79",
+  "mode": "rank5",
+  "u": 32538128,
+  "v": 23364297,
+  "key": "0x211080301064",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_80",
+  "mode": "rank5",
+  "u": 8254694,
+  "v": 1607034,
+  "key": "0x4222180241545",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_81",
+  "mode": "rank5",
+  "u": 19282498,
+  "v": 21060244,
+  "key": "0x42110c022110a",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_82",
+  "mode": "rank5",
+  "u": 25839241,
+  "v": 6053893,
+  "key": "0x211080411c85",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_83",
+  "mode": "rank5",
+  "u": 169125,
+  "v": 13907398,
+  "key": "0x210840210c87",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_84",
+  "mode": "rank5",
+  "u": 18860000,
+  "v": 20008000,
+  "key": "0x211080010884",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_85",
+  "mode": "rank5",
+  "u": 13815993,
+  "v": 8727196,
+  "key": "0x42221802420a7",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_86",
+  "mode": "rank5",
+  "u": 26779198,
+  "v": 19473333,
+  "key": "0x42221808515aa",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_87",
+  "mode": "rank5",
+  "u": 19507242,
+  "v": 5160441,
+  "key": "0x42221802435aa",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_88",
+  "mode": "rank5",
+  "u": 19685985,
+  "v": 3965049,
+  "key": "0x21108042150d",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_89",
+  "mode": "rank5",
+  "u": 20433935,
+  "v": 12988428,
+  "key": "0x210840010884",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_90",
+  "mode": "rank5",
+  "u": 24772332,
+  "v": 29055592,
+  "key": "0x422218022950a",
+  "status": "UNSAT"
+ },
+ {
+  "id": "zcol_rank5_91",
+  "mode": "rank5",
+  "u": 23055021,
+  "v": 33121037,
+  "key": "0x211080121887",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_92",
+  "mode": "rank5",
+  "u": 14003403,
+  "v": 28040631,
+  "key": "0x42110c0210886",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_93",
+  "mode": "rank5",
+  "u": 1574069,
+  "v": 28979195,
+  "key": "0x422218085150f",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_94",
+  "mode": "rank5",
+  "u": 25678487,
+  "v": 29375996,
+  "key": "0x211080121109",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_95",
+  "mode": "rank5",
+  "u": 26418150,
+  "v": 26180352,
+  "key": "0x211080310887",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_96",
+  "mode": "rank5",
+  "u": 19943027,
+  "v": 4231301,
+  "key": "0x210840221086",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_97",
+  "mode": "rank5",
+  "u": 26063732,
+  "v": 24871671,
+  "key": "0x210840210886",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_98",
+  "mode": "rank5",
+  "u": 13225071,
+  "v": 29495572,
+  "key": "0x42221808415ea",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank5_99",
+  "mode": "rank5",
+  "u": 30417832,
+  "v": 10490180,
+  "key": "0x211080021108",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank4_00",
+  "mode": "rank4",
+  "u": 27396190,
+  "v": 1176450,
+  "key": "0x4222180210d0b",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank4_01",
+  "mode": "rank4",
+  "u": 11227458,
+  "v": 23276236,
+  "key": "0x4222180212029",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank4_02",
+  "mode": "rank4",
+  "u": 11513825,
+  "v": 1944427,
+  "key": "0x42221808410c2",
+  "status": "SAT"
+ },
+ {
+  "id": "zcol_rank4_03",
+  "mode": "rank4",
+  "u": 28117353,
+  "v": 27044721,
+  "key": "0x42221808415cb",
+  "status": "SAT"
+ }
+]

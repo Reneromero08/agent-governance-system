@@ -1,0 +1,20 @@
+M5_PLANE_LAW_PROBE
+manifest_sha256 e08f532469b68c8486ae50be98abdb0e8cd26a2bdb869e5d7a41134b04b1921e
+candidate_laws_sha256 792978cd920ba58e28d7fead22987743810e058c1ed398dbddb2dfd32375842f
+validation_manifest_sha256 6a10ef309b7f67147572b29e9792b0fe930b609a42a9d49e256b657a9597eee2
+heldout_count 64 SAT 34 UNSAT 30 certificates_verified 64
+candidate m5_naive_6slot_equal_pair_parity TP 23 FN 7 FP 23 TN 11 errors 30
+candidate m5_zero_slot_reduced_5slot_parity_or_det TP 30 FN 0 FP 0 TN 34 errors 0
+candidate m5_pencil_det_nonzero TP 30 FN 0 FP 0 TN 34 errors 0
+candidate m5_pencil_rank_saturation TP 30 FN 0 FP 0 TN 34 errors 0
+primary_branch_counts {"z0_nr3": 1, "z0_nr4": 32, "z0_nr5": 30, "z1_nr3": 1}
+supplemental_validation_count 6 SAT 3 UNSAT 3 certificates_verified 6 branches {"z1_nr3": 2, "z1_nr4": 3, "z2_nr2": 1}
+validation_candidate m5_naive_6slot_equal_pair_parity TP 1 FN 2 FP 0 TN 3 errors 2
+validation_candidate m5_zero_slot_reduced_5slot_parity_or_det TP 1 FN 2 FP 0 TN 3 errors 2
+validation_candidate m5_pencil_det_nonzero TP 0 FN 3 FP 0 TN 3 errors 3
+validation_candidate m5_pencil_rank_saturation TP 3 FN 0 FP 0 TN 3 errors 0
+m3_check 133 1036 rank_pred_bad 0 parity_nonconst 0 exact_D3_SAT 1036 exact_D3_UNSAT 0
+m4_orbits exact_solved 157 exact_mismatches 0 compact_errors 0 rank_errors 0
+m4_controls 961 exact_solved 961 exact_mismatches 0 compact_fp 0 rank_fp 0
+negative_controls proof_rejected 6 / 6 witness_rejected 6 / 6 symmetry_checked 64 basis_checks 384 inadmissible_rejected 32 / 32
+RESULT_JSON_SHA256 d3b5bf85fb9ae886369a54648a492ceed13e48a4a344d86df19553c97b7e5bdb

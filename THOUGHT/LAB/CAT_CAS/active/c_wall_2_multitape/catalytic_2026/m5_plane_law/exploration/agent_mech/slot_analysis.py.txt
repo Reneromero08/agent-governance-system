@@ -1,0 +1,26 @@
+import sys
+from collections import Counter
+sys.dont_write_bytecode=True
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+import algebraic_plane_probe as app
+
+def mult(w): return Counter(app.slots4(w))
+def internal(w):
+    c=mult(w); return sum(v*(v-1)//2 for v in c.values()), sum(v*(v-1)//2 for v in c.values())&1
+def cross(x,y):
+    cx,cy=mult(x),mult(y)
+    return sum(cx[v]*cy[v] for v in cx.keys()&cy.keys()), sum(cx[v]*cy[v] for v in cx.keys()&cy.keys())&1
+print('BAD planes')
+for u,v,mass in app.ORBIT_REPS:
+    if not app.is_catalog_excluded(u,v): continue
+    z=u^v
+    ws=[u,v,z]
+    mis=[mult(w) for w in ws]
+    e=app.parity_invariant(u,v)
+    print('---',u,v,'parity',e)
+    for name,w in zip('xyz',ws):
+        S=app.slots4(w); m=mult(w)
+        diff=[(val,c) for val,c in sorted(m.items())]
+        print(' ',name,'slots',S,'mult',diff,'I',internal(w))
+    for a,b in ((u,v),(u,z),(v,z)):
+        print('  cross',hex(a),hex(b),cross(a,b),'e',app.pair_equal_parity(a,b))

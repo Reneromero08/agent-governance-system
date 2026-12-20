@@ -1,0 +1,102 @@
+import sys,json
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis')
+import explore,features5,pencil_det as pd
+ip=explore.ip
+
+def slots_of(ws,m=5):
+    return [ip.parts_of_word(w,m) for w in ws] if m==5 else [ [((w>>(m*j))&((1<<m)-1)) for j in range(m)] for w in ws]
+
+def m4_word_from_slots(S):
+    # S length5 vectors in F2^4/5 coords sum0; chunks = S[1:]
+    w=0
+    for j in range(4):
+        w |= S[j+1] << (4*j)
+    return w
+
+def det_nonzero_slots(m, slots3, rank_fun=None):
+    # create m-bit words from slot lists (first as sum slot; chunks slots[1:])
+    ws=[]
+    for S in slots3:
+        w=0
+        for j in range(m):
+            w |= S[j+1] << (m*j)
+        ws.append(w)
+    return pd.detpoly(ws[0],ws[1],m) != ()
+
+def basis_span(vecs):
+    # rref basis list of ints
+    return ip.rref_basis(vecs) if hasattr(ip,'rref_basis') else explore.ip.rank_vecs and None
+from itertools import combinations
+
+def rref_basis(vecs):
+    basis={}
+    for x in vecs:
+        while x:
+            b=x.bit_length()-1
+            if b in basis: x^=basis[b]
+            else: basis[b]=x; break
+    for b in sorted(basis):
+        for b2 in sorted(basis):
+            if b!=b2 and ((basis[b]>>b2)&1): basis[b]^=basis[b2]
+    return [basis[b] for b in sorted(basis,reverse=True)]
+
+def coord_in_basis(basis,v):
+    d=len(basis)
+    for mask in range(1<<d):
+        x=0
+        for i,b in enumerate(basis):
+            if (mask>>i)&1: x^=b
+        if x==v: return mask
+    raise ValueError('not in span')
+
+def law_m5(ws):
+    # ws basis words u,v (any basis of plane)
+    u,v=ws; z=u^v
+    SL=[ip.parts_of_word(w,5) for w in (u,v,z)]
+    # 1. det5 nonzero
+    if det_nonzero_slots(5,SL): return True,'det5'
+    # 2. common zero slot positions
+    zpos=[i for i in range(6) if SL[0][i]==SL[1][i]==SL[2][i]==0]
+    if not zpos: return False,'det5_zero_no_zerocol'
+    rank_all=ip.rank_vecs([x for S in SL for x in S])
+    if rank_all>4: return False,'det5_zero_zerocol_rank5'
+    zi=zpos[0]
+    TS=[[S[i] for i in range(6) if i!=zi] for S in SL]
+    # map span to F2^d coords
+    basis=rref_basis([x for S in TS for x in S])
+    d=len(basis)
+    if d>4: raise AssertionError('span after zero slot >4')
+    TS4=[[coord_in_basis(basis,x) for x in S] for S in TS]
+    # verify sum0 and build m4 words
+    for S in TS4: assert __import__('functools').reduce(lambda a,b:a^b,S,0)==0
+    # det4 criterion; det_nonzero_slots with m=4 expects vectors in F2^4 bits; TS4 values are d-bit in low bits okay
+    det4=det_nonzero_slots(4,TS4)
+    # also parity triple check
+    def peq(A,B):
+        C=A+B; return sum(c*(c-1)//2 for c in Counter(C).values())&1
+    bits=tuple(sorted(peq(TS4[a],TS4[b]) for a,b in [(0,1),(0,2),(1,2)]))
+    nonconst=(len(set(bits))>1)
+    assert det4==nonconst
+    return det4,'zero_col_reduced_det4'
+
+if __name__=='__main__':
+    pub,dev,dev2=features5.load_all()
+    dev3=[(e['id'],e['status']=='UNSAT',[e['u'],e['v']]) for e in json.load(open('THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis/dev3.json'))]
+    allsets=[('pub',pub),('dev',dev),('dev2',dev2),('dev3',dev3)]
+    for tag,lst in allsets:
+        conf=Counter(); details=[]
+        for nm,bad,ws in lst:
+            pred,branch=law_m5(ws)
+            conf[(bad,pred)]+=1
+            if pred!=bad: details.append((nm,bad,pred,branch))
+        err=conf[(True,False)]+conf[(False,True)]
+        print(tag,'n',len(lst),'bad',sum(b for _,b,_ in lst),'conf TP/FN/FP/TN',conf[(True,True)],conf[(True,False)],conf[(False,True)],conf[(False,False)],'errors',err)
+        if details: print(' mismatch details',details[:10])
+    # breakdown branches across all
+    bc=Counter()
+    for tag,lst in allsets:
+        for nm,bad,ws in lst:
+            pred,branch=law_m5(ws); bc[(branch,bad,pred)]+=1
+    print('branch counts:')
+    for k,v in sorted(bc.items()): print(' ',k,v)

@@ -1,0 +1,21 @@
+import sys
+from collections import Counter,defaultdict
+sys.dont_write_bytecode=True
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+import algebraic_plane_probe as app
+words=[w for w in range(1,1<<16) if not app.forbidden_word4(w)]
+print('admissible m4 words',len(words))
+# classify by slot multiset multiplicities pattern and rank, zero count
+cnt=Counter()
+for w in words:
+    S=app.slots4(w)
+    c=Counter(S)
+    z=w.bit_count() # no
+    zer=1 if 0 in c else 0
+    mult=tuple(sorted(c.values(),reverse=True))
+    nz=[v for v in S if v]
+    r=app.rank_vecs(nz)
+    internal=sum(v*(v-1)//2 for v in c.values())&1
+    cnt[(zer,mult,r,internal)]+=1
+for k,v in sorted(cnt.items(), key=lambda kv:str(kv[0])):
+    print(k,v)

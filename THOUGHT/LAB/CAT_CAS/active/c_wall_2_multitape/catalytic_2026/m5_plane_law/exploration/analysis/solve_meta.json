@@ -1,0 +1,1388 @@
+[
+ {
+  "split": "pub",
+  "name": "pub_fresh_dense_d2_00",
+  "bad": true,
+  "words": [
+   25841346,
+   13672298
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 11175,
+  "XORS": 318980
+ },
+ {
+  "split": "pub",
+  "name": "pub_fresh_dense_d2_01",
+  "bad": true,
+  "words": [
+   11248068,
+   13512801
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8364,
+  "XORS": 288347
+ },
+ {
+  "split": "pub",
+  "name": "pub_fresh_dense_d2_02",
+  "bad": true,
+  "words": [
+   12996147,
+   16957862
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 6099,
+  "XORS": 377213
+ },
+ {
+  "split": "pub",
+  "name": "pub_fresh_dense_d2_03",
+  "bad": true,
+  "words": [
+   8339385,
+   32722627
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 9609,
+  "XORS": 500714
+ },
+ {
+  "split": "pub",
+  "name": "pub_fresh_dense_d2_04",
+  "bad": true,
+  "words": [
+   31016143,
+   2486684
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8768,
+  "XORS": 398565
+ },
+ {
+  "split": "pub",
+  "name": "pub_fresh_dense_d2_05",
+  "bad": true,
+  "words": [
+   13735526,
+   9697265
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 5240,
+  "XORS": 370034
+ },
+ {
+  "split": "pub",
+  "name": "pub_fresh_sparse_d2_00",
+  "bad": false,
+  "words": [
+   8593420,
+   2269445
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 1125,
+  "XORS": 205209
+ },
+ {
+  "split": "pub",
+  "name": "pub_fresh_sparse_d2_01",
+  "bad": true,
+  "words": [
+   2170996,
+   8520881
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 2990,
+  "XORS": 191458
+ },
+ {
+  "split": "pub",
+  "name": "pub_fresh_sparse_d2_02",
+  "bad": true,
+  "words": [
+   540935,
+   4195482
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 1652,
+  "XORS": 209821
+ },
+ {
+  "split": "pub",
+  "name": "pub_fresh_sparse_d2_03",
+  "bad": true,
+  "words": [
+   4849763,
+   1114754
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64606,
+  "DEPS": 25,
+  "MAXROW": 1780,
+  "XORS": 196269
+ },
+ {
+  "split": "pub",
+  "name": "pub_fresh_sparse_d2_04",
+  "bad": false,
+  "words": [
+   8458405,
+   12593345
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 1980,
+  "XORS": 196003
+ },
+ {
+  "split": "pub",
+  "name": "pub_fresh_sparse_d2_05",
+  "bad": false,
+  "words": [
+   10492994,
+   17962052
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 3001,
+  "XORS": 248008
+ },
+ {
+  "split": "pub",
+  "name": "pub_Kstar",
+  "bad": true,
+  "words": [
+   473090,
+   8951825
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64591,
+  "DEPS": 40,
+  "MAXROW": 2954,
+  "XORS": 236012
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_00",
+  "bad": true,
+  "words": [
+   10649598,
+   9852692
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 5828,
+  "XORS": 254999
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_01",
+  "bad": true,
+  "words": [
+   14941326,
+   29662041
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 7827,
+  "XORS": 445612
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_02",
+  "bad": false,
+  "words": [
+   29114728,
+   17795667
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8110,
+  "XORS": 282121
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_03",
+  "bad": false,
+  "words": [
+   696018,
+   10373511
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 5676,
+  "XORS": 286483
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_04",
+  "bad": false,
+  "words": [
+   18761220,
+   2173561
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 7626,
+  "XORS": 283716
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_05",
+  "bad": false,
+  "words": [
+   32302112,
+   6660089
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 13044,
+  "XORS": 1089395
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_06",
+  "bad": true,
+  "words": [
+   26534205,
+   24853602
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8870,
+  "XORS": 509816
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_07",
+  "bad": true,
+  "words": [
+   30262978,
+   8662203
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 7551,
+  "XORS": 401128
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_08",
+  "bad": true,
+  "words": [
+   10616704,
+   9200354
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 6403,
+  "XORS": 268570
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_09",
+  "bad": true,
+  "words": [
+   14558754,
+   32363896
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 14904,
+  "XORS": 457611
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_10",
+  "bad": true,
+  "words": [
+   14121095,
+   29755120
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 9318,
+  "XORS": 390825
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_11",
+  "bad": false,
+  "words": [
+   11603316,
+   25833254
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8071,
+  "XORS": 337190
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_12",
+  "bad": true,
+  "words": [
+   27633989,
+   21369738
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8894,
+  "XORS": 458596
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_13",
+  "bad": true,
+  "words": [
+   26022008,
+   31214423
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 6339,
+  "XORS": 321903
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_14",
+  "bad": true,
+  "words": [
+   28097839,
+   5805866
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8163,
+  "XORS": 445329
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_15",
+  "bad": true,
+  "words": [
+   29307062,
+   17156331
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 9220,
+  "XORS": 425771
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_16",
+  "bad": false,
+  "words": [
+   19111275,
+   3607565
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 6943,
+  "XORS": 332703
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_17",
+  "bad": true,
+  "words": [
+   21238940,
+   22885538
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 4397,
+  "XORS": 313203
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_18",
+  "bad": true,
+  "words": [
+   32771651,
+   10981427
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8069,
+  "XORS": 303431
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_19",
+  "bad": true,
+  "words": [
+   13401517,
+   5740879
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8568,
+  "XORS": 410134
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_20",
+  "bad": false,
+  "words": [
+   10895948,
+   14821824
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 3816,
+  "XORS": 291533
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_21",
+  "bad": true,
+  "words": [
+   31191516,
+   13841209
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 9329,
+  "XORS": 379438
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_22",
+  "bad": true,
+  "words": [
+   16301823,
+   26381935
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 14477,
+  "XORS": 351418
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_23",
+  "bad": false,
+  "words": [
+   32000722,
+   13744604
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 7172,
+  "XORS": 384537
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_24",
+  "bad": true,
+  "words": [
+   22710680,
+   6367383
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 9497,
+  "XORS": 323595
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_25",
+  "bad": true,
+  "words": [
+   30871277,
+   18592620
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 10264,
+  "XORS": 407313
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_26",
+  "bad": true,
+  "words": [
+   5350906,
+   20270853
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 7435,
+  "XORS": 364329
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_27",
+  "bad": false,
+  "words": [
+   17266704,
+   4209646
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 4311,
+  "XORS": 300415
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_28",
+  "bad": true,
+  "words": [
+   9986011,
+   21226887
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 7866,
+  "XORS": 403021
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_29",
+  "bad": true,
+  "words": [
+   4904364,
+   25380489
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 6862,
+  "XORS": 275992
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_30",
+  "bad": false,
+  "words": [
+   21648668,
+   1928850
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 6510,
+  "XORS": 298753
+ },
+ {
+  "split": "dev",
+  "name": "dev_dense_31",
+  "bad": false,
+  "words": [
+   27053875,
+   3457205
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 7777,
+  "XORS": 353380
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_00",
+  "bad": true,
+  "words": [
+   788876,
+   6562337
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 4321,
+  "XORS": 238706
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_01",
+  "bad": true,
+  "words": [
+   4311073,
+   17044098
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 5259,
+  "XORS": 249791
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_02",
+  "bad": false,
+  "words": [
+   2361344,
+   4358341
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64600,
+  "DEPS": 31,
+  "MAXROW": 1158,
+  "XORS": 171793
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_03",
+  "bad": false,
+  "words": [
+   5050388,
+   22024325
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64616,
+  "DEPS": 15,
+  "MAXROW": 2438,
+  "XORS": 229406
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_04",
+  "bad": true,
+  "words": [
+   5783577,
+   1151505
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 1649,
+  "XORS": 154642
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_05",
+  "bad": false,
+  "words": [
+   10881089,
+   3506434
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 2497,
+  "XORS": 223390
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_06",
+  "bad": false,
+  "words": [
+   143635,
+   12587152
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 1217,
+  "XORS": 228084
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_07",
+  "bad": false,
+  "words": [
+   10748978,
+   3146563
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64603,
+  "DEPS": 28,
+  "MAXROW": 1428,
+  "XORS": 209374
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_08",
+  "bad": true,
+  "words": [
+   25691668,
+   17861156
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 4095,
+  "XORS": 211781
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_09",
+  "bad": true,
+  "words": [
+   5408032,
+   3418192
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 5292,
+  "XORS": 219971
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_10",
+  "bad": true,
+  "words": [
+   5507265,
+   17832002
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 2301,
+  "XORS": 245995
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_11",
+  "bad": true,
+  "words": [
+   2262562,
+   26354192
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 2535,
+  "XORS": 237512
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_12",
+  "bad": false,
+  "words": [
+   13893894,
+   8938244
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 2859,
+  "XORS": 271180
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_13",
+  "bad": false,
+  "words": [
+   21010562,
+   2725892
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 1582,
+  "XORS": 235671
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_14",
+  "bad": true,
+  "words": [
+   13698088,
+   5784196
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 3179,
+  "XORS": 188272
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_15",
+  "bad": false,
+  "words": [
+   4201346,
+   8471616
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 5568,
+  "XORS": 333235
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_16",
+  "bad": true,
+  "words": [
+   8591432,
+   3252368
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 1528,
+  "XORS": 173680
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_17",
+  "bad": false,
+  "words": [
+   20989568,
+   3309664
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64576,
+  "DEPS": 55,
+  "MAXROW": 1010,
+  "XORS": 239704
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_18",
+  "bad": false,
+  "words": [
+   1312138,
+   100867
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 655,
+  "XORS": 169612
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_19",
+  "bad": false,
+  "words": [
+   4230147,
+   6562120
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 1125,
+  "XORS": 195465
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_20",
+  "bad": false,
+  "words": [
+   2375696,
+   9194048
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 1116,
+  "XORS": 182236
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_21",
+  "bad": false,
+  "words": [
+   3260992,
+   6325283
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 2224,
+  "XORS": 229350
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_22",
+  "bad": false,
+  "words": [
+   6439434,
+   16861208
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 1521,
+  "XORS": 221536
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_23",
+  "bad": false,
+  "words": [
+   12855364,
+   8684056
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 1319,
+  "XORS": 197807
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_24",
+  "bad": true,
+  "words": [
+   2363651,
+   22168066
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 3840,
+  "XORS": 268510
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_25",
+  "bad": false,
+  "words": [
+   7389328,
+   5770768
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 1515,
+  "XORS": 155197
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_26",
+  "bad": false,
+  "words": [
+   3147312,
+   1085652
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 439,
+  "XORS": 146191
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_27",
+  "bad": false,
+  "words": [
+   10756357,
+   3147853
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 1221,
+  "XORS": 207614
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_28",
+  "bad": false,
+  "words": [
+   2234689,
+   44196
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 1732,
+  "XORS": 193748
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_29",
+  "bad": false,
+  "words": [
+   7537668,
+   795224
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 1633,
+  "XORS": 188288
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_30",
+  "bad": false,
+  "words": [
+   20973336,
+   9964816
+  ],
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 2600,
+  "XORS": 216293
+ },
+ {
+  "split": "dev",
+  "name": "dev_sparse_31",
+  "bad": true,
+  "words": [
+   17074728,
+   6817296
+  ],
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 4470,
+  "XORS": 198692
+ }
+]

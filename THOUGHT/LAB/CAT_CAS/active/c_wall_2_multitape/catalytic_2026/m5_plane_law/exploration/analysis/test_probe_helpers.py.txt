@@ -1,0 +1,24 @@
+import sys,json,time,importlib.util
+sys.dont_write_bytecode=True
+pp_path='THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/m5_plane_law/m5_plane_law_probe.py'
+spec=importlib.util.spec_from_file_location('pp',pp_path); pp=importlib.util.module_from_spec(spec); spec.loader.exec_module(pp)
+ip=pp.load_module('i7_ro',pp.I7_PROBE_PATH); ap=pp.load_module('alg_ro',pp.ALG_PROBE_PATH); fhm=pp.load_module('fhm_ro',pp.FREEZE_PATH)
+print('verify frozen...')
+m,laws,md,ld=pp.verify_frozen_files(); print('ok manifest',md,'laws',ld)
+# test laws on dev data
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis')
+import explore,features5
+pub,dev,dev2=features5.load_all()
+dev3=[(e['id'],e['status']=='UNSAT',[e['u'],e['v']]) for e in json.load(open('THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis/dev3.json'))]
+zval=[(e['id'],e['status']=='UNSAT',[e['u'],e['v']]) for e in json.load(open('THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis/zerocol_val.json'))]
+z2=[(e['id'],e['status']=='UNSAT',[e['u'],e['v']]) for e in json.load(open('THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis/z2_val.json'))]
+sets=pub+dev+dev2+dev3+zval+z2
+from collections import Counter
+for lid,fn in pp.M5_LAW_FUNCS.items():
+ conf=Counter()
+ for nm,bad,ws in sets:
+  pred=bool(fn(ws[0],ws[1])); conf[(bad,pred)]+=1
+ print('law',lid,'n',len(sets),'errors',conf[(True,False)]+conf[(False,True)],'conf',dict(conf))
+# m3/m4 timing
+t=time.time(); print('m3',pp.m3_check(ip),'sec',round(time.time()-t,2))
+t=time.time(); m4=pp.m4_backcheck(ap); print('m4 sec',round(time.time()-t,2)); print('m4 compact',m4['orbits']['compact_law_confusion']['errors'],'rank',m4['orbits']['rank_saturation_law_confusion']['errors'],'controls',m4['controls']['total_planes'],m4['controls']['compact_law_false_positives'],m4['controls']['rank_saturation_law_false_positives'])

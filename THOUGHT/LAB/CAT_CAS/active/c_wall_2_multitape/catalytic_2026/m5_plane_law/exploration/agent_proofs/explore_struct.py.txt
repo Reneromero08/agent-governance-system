@@ -1,0 +1,59 @@
+"""Quick structural exploration on published m=5 planes and K*."""
+import json
+import sys
+from collections import Counter
+from itertools import combinations
+
+from common import (SCRATCH, published_planes, plane_structure, slots_m,
+                    word_features, merged_equal_pair_parity,
+                    cross_equal_pair_parity)
+
+
+def main():
+    planes = published_planes()
+    order = [
+        "dense_d2_00", "dense_d2_01", "dense_d2_02", "dense_d2_03",
+        "dense_d2_04", "dense_d2_05",
+        "sparse_d2_00", "sparse_d2_01", "sparse_d2_02", "sparse_d2_03",
+        "sparse_d2_04", "sparse_d2_05",
+        "Kstar", "i7_sat_control",
+    ]
+    rows = {}
+    for name in order:
+        info = planes[name]
+        u, v = info["words"]
+        st = plane_structure(u, v, 5)
+        st["label_unsat"] = info["label_unsat"]
+        st["name"] = name
+        rows[name] = st
+        pep = st["pair_equal_parity"]
+        print(f"{name:16s} label={'UNSAT' if info['label_unsat'] else 'SAT  '} "
+              f"triple={tuple(pep['sorted_triple'])} const={pep['constant']} "
+              f"cross={tuple(st['pair_cross_parity']['sorted_triple'])} "
+              f"ranks={st['word_rank_triple_sorted']} "
+              f"codedims={st['word_code_dim_triple_sorted']} "
+              f"nzn={st['word_nzn_triple_sorted']} "
+              f"zcounts={st['zero_slot_counts']} "
+              f"eqpar={st['word_equal_pair_parity_triple_sorted']} "
+              f"lines={[w['line_triple_count'] for w in st['word_features']]} "
+              f"fano={st['fano_missing_point_count']}")
+    print("\nWord-level slot detail:")
+    for name in order:
+        st = rows[name]
+        print("==", name, "label", "UNSAT" if st["label_unsat"] else "SAT")
+        for idx, wf in enumerate(st["word_features"]):
+            print("  w%d slots=%s rank=%d rnz=%d dim=%d nzn=%d zn=%s mult=%s eq=%d "
+                  "proper_nz=%d mincirc=%s lines=%d fano=%s" % (
+                      idx, wf["slots"], wf["rank_all"], wf["rank_nonzero"],
+                      wf["code_dim"], wf["nonzero_slot_count"],
+                      wf["zero_slot_positions"], wf["slot_multiplicity_pattern"],
+                      wf["equal_pairs"], wf["proper_nonzero_subsum_count"],
+                      wf["code_minimal_circuit_weights"], wf["line_triple_count"],
+                      wf["fano_missing_point"]))
+    (SCRATCH / "explore_struct_results.json").write_text(
+        json.dumps(rows, indent=2, sort_keys=True) + "\n"
+    )
+
+
+if __name__ == "__main__":
+    main()

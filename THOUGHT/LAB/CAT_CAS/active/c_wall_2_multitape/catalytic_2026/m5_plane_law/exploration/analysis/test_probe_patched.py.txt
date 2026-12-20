@@ -1,0 +1,17 @@
+import sys,json,time,importlib.util
+sys.dont_write_bytecode=True
+spec=importlib.util.spec_from_file_location('pp','THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/m5_plane_law/m5_plane_law_probe.py'); pp=importlib.util.module_from_spec(spec); spec.loader.exec_module(pp)
+print('verify frozen')
+m,l,v,md,ld,vd=pp.verify_frozen_files(); print('ok',md[:8],ld[:8],vd[:8],'validation entries',len(v['entries']))
+ip=pp.load_module('i7_ro',pp.I7_PROBE_PATH); ap=pp.load_module('alg_ro',pp.ALG_PROBE_PATH); fhm=pp.load_module('fhm_ro',pp.FREEZE_PATH)
+ip.compile_solver()
+# m3 test
+t=time.time(); print('m3',pp.m3_check(ip,ap),'time',round(time.time()-t,2))
+# test solve on 2 dev entries: a sat and unsat
+dev=json.load(open('THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/dev64.json'))
+sel=[next(e for e in dev if e['status']=='SAT'), next(e for e in dev if e['status']=='UNSAT')]
+fake={'entries':[{'id':e['id'],'family':e['family'],'u':e['u'],'v':e['v'],'gl5_s6_canonical_key_hex':e['key']} for e in sel]}
+t=time.time(); recs=pp.solve_and_verify_entries(ip,fake['entries']); print('solve2 time',round(time.time()-t,2),[(r['id'],r['status']) for r in recs])
+t=time.time(); neg=pp.negative_controls(ip,fhm,fake,recs); print('neg time',round(time.time()-t,2)); print('proof',neg['mutated_dual_proofs']); print('wit',neg['mutated_sat_witnesses']); print('inad',neg['inadmissible_word_gate'])
+# m4 test timing
+t=time.time(); m4=pp.m4_backcheck(ap); print('m4 time',round(time.time()-t,2),'orbits exact',m4['orbits']['exact_D4_solved'],m4['orbits']['exact_D4_mismatches'],'controls exact',m4['controls']['exact_D4_solved'],m4['controls']['exact_D4_mismatches'])

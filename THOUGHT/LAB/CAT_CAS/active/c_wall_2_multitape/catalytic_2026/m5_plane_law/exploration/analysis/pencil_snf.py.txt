@@ -1,0 +1,111 @@
+import sys,json,itertools
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis')
+import explore,features5,pencil_det as pd
+
+# poly over F2 represented int bitmask coefficients
+def pdeg(a): return a.bit_length()-1
+def pmul(a,b):
+    r=0
+    while b:
+        lb=b&-b; k=lb.bit_length()-1; b^=lb
+        r ^= a<<k
+    return r
+def padd(a,b): return a^b
+def pmod(a,b):
+    db=pdeg(b)
+    while a and pdeg(a)>=db:
+        a ^= b << (pdeg(a)-db)
+    return a
+def pgcd(a,b):
+    while b:
+        a,b=b,pmod(a,b)
+    return a
+
+def poly_from_set(s):
+    p=0
+    for (i,j) in s:
+        # homogeneous in s,t, set t=1 -> exponent i, but choose U+tV: replace s=1? Use U + t V: monomial s^i t^j -> t^j if set s=1. Need total degree.
+        pass
+    return p
+
+def word_matrix_poly(u,v,m):
+    # entries as linear poly in t for U + t V: low bit const u, bit1 v
+    M=[]
+    for i in range(m):
+        row=[]
+        for j in range(m):
+            bu=(u>>(m*i+j))&1; bv=(v>>(m*i+j))&1
+            row.append(bu | (bv<<1))
+        M.append(row)
+    return M
+
+def det_poly_mat(M,n): # matrix of polys
+    res=0
+    for perm in itertools.permutations(range(n)):
+        prod=1
+        for i in range(n):
+            prod=pmul(prod,M[i][perm[i]])
+            if not prod: break
+        res ^= prod
+    return res
+
+def minor_poly(M,rows,cols):
+    sub=[[M[i][j] for j in cols] for i in rows]
+    return det_poly_mat(sub,len(rows))
+
+def determinantal_divisors(u,v,m=5):
+    M=word_matrix_poly(u,v,m)
+    rows=list(range(m))
+    divs=[]
+    g=0
+    for k in range(1,m+1):
+        if k==m:
+            minors=[det_poly_mat(M,m)]
+        else:
+            minors=[minor_poly(M,rs,cs) for rs in itertools.combinations(rows,k) for cs in itertools.combinations(rows,k)]
+        nz=[x for x in minors if x]
+        if not nz:
+            divs.append(0); # all further zero
+            for _ in range(k+1,m+1): divs.append(0)
+            break
+        g=0
+        for x in nz:
+            g=pgcd(g,x)
+        divs.append(g)
+    # normal rank = largest k with divs[k-1]!=0
+    normal_rank=sum(1 for d in divs if d)
+    # invariant factors f_i=d_i/d_{i-1} (poly division exact)
+    inv=[]
+    prev=1
+    for d in divs:
+        if d==0: inv.append(0); continue
+        # divide d by prev
+        q=0; r=d
+        while r and pdeg(r)>=pdeg(prev):
+            sh=pdeg(r)-pdeg(prev); q|=1<<sh; r^=prev<<sh
+        assert r==0
+        inv.append(q); prev=d
+    return tuple(inv), divs, normal_rank
+
+if __name__=='__main__':
+    pub,dev,dev2=features5.load_all()
+    rows=[]
+    for tag,lst in [('pub',pub),('dev',dev),('dev2',dev2)]:
+        for nm,bad,ws in lst:
+            p=pd.detpoly(ws[0],ws[1],5)
+            if p==(): # det zero
+                inv,divs,nr=determinantal_divisors(ws[0],ws[1],5)
+                rows.append((tag,nm,bad,ws,inv,nr,divs))
+    print('det-zero count',len(rows),'labels',Counter(r[2] for r in rows))
+    by=defaultdict(Counter)
+    for tag,nm,bad,ws,inv,nr,divs in rows:
+        by[(inv,nr)][bad]+=1
+    print('normal rank dist',Counter((r[2],r[5]) for r in rows))
+    print('invariant factor patterns:')
+    for k,c in sorted(by.items(),key=lambda kv:-sum(kv[1].values()))[:50]:
+        print(k,dict(c))
+    print('\nExceptions details:')
+    for r in rows:
+        if r[2]:
+            print(r[0],r[1],'inv',r[4],'nr',r[5],'words',[hex(w) for w in r[3]])

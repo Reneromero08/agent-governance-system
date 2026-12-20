@@ -1,0 +1,91 @@
+import sys,json,itertools
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis')
+import explore,features5,pencil_det as pd,pencil_snf as ps
+
+def solve_null_min_degree(polymat, right=True):
+    # polymat 5x5 entries poly bits (const + t coeff) in U + tV
+    # find smallest d>=0 s.t. nonzero polynomial vector x(t) degree<=d with M x=0 (right) or M^T y=0
+    M=polymat if right else [[polymat[j][i] for j in range(5)] for i in range(5)]
+    m=5
+    for d in range(0,12):
+        # variables x[k][i] for k=0..d, i=0..m-1, index k*m+i
+        # equations: for each row r, polynomial coefficient t^q q=0..d+1 (max deg M=1 + d)
+        eqs=[]
+        for r in range(m):
+            for q in range(d+2):
+                rowmask=0
+                for i in range(m):
+                    e=M[r][i] # poly bits p0 + p1 t
+                    p0=e&1; p1=(e>>1)&1
+                    # contribution x[k] * (p0 + p1 t) to t^q: p0*x[q] if q<=d + p1*x[q-1] if q>=1 and q-1<=d
+                    if p0 and q<=d:
+                        rowmask |= 1 << (q*m+i)
+                    if p1 and q-1>=0 and q-1<=d:
+                        rowmask |= 1 << ((q-1)*m+i)
+                if rowmask: eqs.append(rowmask)
+        # solve homogeneous eqs for nonzero vector; Gaussian elimination
+        piv={}
+        for row in eqs:
+            x=row
+            while x:
+                b=x.bit_length()-1
+                if b in piv: x^=piv[b]
+                else: piv[b]=x; break
+        nvars=(d+1)*m
+        if len(piv)<nvars:
+            # find a solution: free variable -> construct maybe just return d and one solution
+            free=[j for j in range(nvars) if j not in piv]
+            # pick lowest free; backsolve assuming piv rows sorted? piv keyed by highest bit b, row has lower bits
+            sol=1<<free[0]
+            for b in sorted(piv):
+                row=piv[b]
+                low=row & ((1<<b)-1)
+                if (low & sol).bit_count()&1:
+                    sol |= 1<<b
+            # verify
+            for row in eqs:
+                assert (row & sol).bit_count()%2==0
+            # extract coefficients as tuple length m of polynomial ints
+            vec=[]
+            for i in range(m):
+                poly=0
+                for k in range(d+1):
+                    if (sol>>(k*m+i))&1: poly |= 1<<k
+                vec.append(poly)
+            return d,tuple(vec)
+    return None
+
+def polymat(u,v,m=5):
+    return [[((u>>(m*i+j))&1) | (((v>>(m*i+j))&1)<<1) for j in range(m)] for i in range(m)]
+
+if __name__=='__main__':
+    pub,dev,dev2=features5.load_all()
+    rows=[]
+    for tag,lst in [('pub',pub),('dev',dev),('dev2',dev2)]:
+        for nm,bad,ws in lst:
+            p=pd.detpoly(ws[0],ws[1],5)
+            if p==():
+                inv,divs,nr=ps.determinantal_divisors(ws[0],ws[1],5)
+                if nr==4:
+                    M=polymat(ws[0],ws[1],5)
+                    dr,vr=solve_null_min_degree(M,True)
+                    dl,vl=solve_null_min_degree(M,False)
+                    rows.append((tag,nm,bad,dr,dl,vr,vl,inv))
+    print('rank4 det0 count',len(rows),'labels',Counter(r[2] for r in rows))
+    by=defaultdict(Counter)
+    for r in rows: by[(r[2],r[3],r[4])][1]+=1
+    c=Counter((r[2],r[3],r[4]) for r in rows)
+    for k,v in sorted(c.items(),key=lambda kv:(str(kv[0]))): print(k,v)
+    print('\nExact minimal indices (sorted pair) vs label:')
+    c2=Counter((r[2],tuple(sorted((r[3],r[4])))) for r in rows)
+    for k,v in sorted(c2.items(),key=lambda kv:str(kv[0])): print(k,v)
+    print('\nExceptions:')
+    for r in rows:
+        if r[2]: print(r[0],r[1],'dr,d_l',r[3],r[4],'inv',r[7],'vr',r[5],'vl',r[6])
+    print('\nOther examples by minidx:')
+    seen=set()
+    for r in rows:
+        key=(r[2],tuple(sorted((r[3],r[4]))))
+        if key not in seen:
+            seen.add(key); print(r[0],r[1],'label',r[2],'dr,dl',r[3],r[4],'inv',r[7])

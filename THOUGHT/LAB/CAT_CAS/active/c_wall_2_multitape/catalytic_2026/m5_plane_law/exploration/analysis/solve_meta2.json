@@ -1,0 +1,2018 @@
+[
+ {
+  "name": "dev2_dense_00",
+  "family": "dense",
+  "words": [
+   7829974,
+   21391013
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 7592,
+  "XORS": 401332
+ },
+ {
+  "name": "dev2_dense_01",
+  "family": "dense",
+  "words": [
+   2568405,
+   22439285
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 9619,
+  "XORS": 635765
+ },
+ {
+  "name": "dev2_dense_02",
+  "family": "dense",
+  "words": [
+   11112339,
+   13414034
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 6931,
+  "XORS": 328693
+ },
+ {
+  "name": "dev2_dense_03",
+  "family": "dense",
+  "words": [
+   12767169,
+   5075736
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 10046,
+  "XORS": 277574
+ },
+ {
+  "name": "dev2_dense_04",
+  "family": "dense",
+  "words": [
+   28414407,
+   13386586
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8052,
+  "XORS": 427667
+ },
+ {
+  "name": "dev2_dense_05",
+  "family": "dense",
+  "words": [
+   19853930,
+   30194617
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8211,
+  "XORS": 462988
+ },
+ {
+  "name": "dev2_dense_06",
+  "family": "dense",
+  "words": [
+   12057020,
+   17315843
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 9734,
+  "XORS": 365633
+ },
+ {
+  "name": "dev2_dense_07",
+  "family": "dense",
+  "words": [
+   19902864,
+   5564787
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 11541,
+  "XORS": 299484
+ },
+ {
+  "name": "dev2_dense_08",
+  "family": "dense",
+  "words": [
+   18011577,
+   2470199
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 7458,
+  "XORS": 287002
+ },
+ {
+  "name": "dev2_dense_09",
+  "family": "dense",
+  "words": [
+   5938782,
+   24534530
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 10126,
+  "XORS": 305163
+ },
+ {
+  "name": "dev2_dense_10",
+  "family": "dense",
+  "words": [
+   8098871,
+   31386119
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 12410,
+  "XORS": 361076
+ },
+ {
+  "name": "dev2_dense_11",
+  "family": "dense",
+  "words": [
+   21878753,
+   7141582
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 6914,
+  "XORS": 394114
+ },
+ {
+  "name": "dev2_dense_12",
+  "family": "dense",
+  "words": [
+   4596328,
+   14053713
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 2767,
+  "XORS": 230291
+ },
+ {
+  "name": "dev2_dense_13",
+  "family": "dense",
+  "words": [
+   24045254,
+   18699182
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 13274,
+  "XORS": 308995
+ },
+ {
+  "name": "dev2_dense_14",
+  "family": "dense",
+  "words": [
+   24317222,
+   642307
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 4622,
+  "XORS": 363366
+ },
+ {
+  "name": "dev2_dense_15",
+  "family": "dense",
+  "words": [
+   31043479,
+   8655171
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8580,
+  "XORS": 345855
+ },
+ {
+  "name": "dev2_dense_16",
+  "family": "dense",
+  "words": [
+   19419107,
+   28013296
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8867,
+  "XORS": 285735
+ },
+ {
+  "name": "dev2_dense_17",
+  "family": "dense",
+  "words": [
+   26348766,
+   9364152
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 8230,
+  "XORS": 268659
+ },
+ {
+  "name": "dev2_dense_18",
+  "family": "dense",
+  "words": [
+   21629155,
+   5821134
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 5737,
+  "XORS": 328529
+ },
+ {
+  "name": "dev2_dense_19",
+  "family": "dense",
+  "words": [
+   13392028,
+   29657574
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 6333,
+  "XORS": 320167
+ },
+ {
+  "name": "dev2_dense_20",
+  "family": "dense",
+  "words": [
+   24691985,
+   28083673
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 5941,
+  "XORS": 273883
+ },
+ {
+  "name": "dev2_dense_21",
+  "family": "dense",
+  "words": [
+   20822725,
+   8543740
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 10631,
+  "XORS": 405417
+ },
+ {
+  "name": "dev2_dense_22",
+  "family": "dense",
+  "words": [
+   23620422,
+   32006656
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64616,
+  "DEPS": 15,
+  "MAXROW": 3368,
+  "XORS": 325740
+ },
+ {
+  "name": "dev2_dense_23",
+  "family": "dense",
+  "words": [
+   12086051,
+   25970304
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 10576,
+  "XORS": 523390
+ },
+ {
+  "name": "dev2_dense_24",
+  "family": "dense",
+  "words": [
+   22311741,
+   13304666
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 7773,
+  "XORS": 394403
+ },
+ {
+  "name": "dev2_dense_25",
+  "family": "dense",
+  "words": [
+   10783781,
+   14855201
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 2020,
+  "XORS": 205285
+ },
+ {
+  "name": "dev2_dense_26",
+  "family": "dense",
+  "words": [
+   17617457,
+   5498039
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 7059,
+  "XORS": 364819
+ },
+ {
+  "name": "dev2_dense_27",
+  "family": "dense",
+  "words": [
+   28858589,
+   1095631
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 4615,
+  "XORS": 352871
+ },
+ {
+  "name": "dev2_dense_28",
+  "family": "dense",
+  "words": [
+   12881702,
+   3421127
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 4091,
+  "XORS": 285578
+ },
+ {
+  "name": "dev2_dense_29",
+  "family": "dense",
+  "words": [
+   31333235,
+   15556230
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8483,
+  "XORS": 421496
+ },
+ {
+  "name": "dev2_dense_30",
+  "family": "dense",
+  "words": [
+   32083955,
+   19477737
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8166,
+  "XORS": 371484
+ },
+ {
+  "name": "dev2_dense_31",
+  "family": "dense",
+  "words": [
+   1761653,
+   15629825
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8820,
+  "XORS": 385064
+ },
+ {
+  "name": "dev2_dense_32",
+  "family": "dense",
+  "words": [
+   17920086,
+   14618134
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 14624,
+  "XORS": 906801
+ },
+ {
+  "name": "dev2_dense_33",
+  "family": "dense",
+  "words": [
+   27171623,
+   22715245
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 6900,
+  "XORS": 344561
+ },
+ {
+  "name": "dev2_dense_34",
+  "family": "dense",
+  "words": [
+   9069588,
+   31798885
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 9342,
+  "XORS": 376117
+ },
+ {
+  "name": "dev2_dense_35",
+  "family": "dense",
+  "words": [
+   27217305,
+   32181162
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 7732,
+  "XORS": 454607
+ },
+ {
+  "name": "dev2_dense_36",
+  "family": "dense",
+  "words": [
+   14895783,
+   26012488
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 11919,
+  "XORS": 371995
+ },
+ {
+  "name": "dev2_dense_37",
+  "family": "dense",
+  "words": [
+   5674135,
+   13945019
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 4136,
+  "XORS": 242371
+ },
+ {
+  "name": "dev2_dense_38",
+  "family": "dense",
+  "words": [
+   15816854,
+   16301813
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 6584,
+  "XORS": 392020
+ },
+ {
+  "name": "dev2_dense_39",
+  "family": "dense",
+  "words": [
+   5022103,
+   27246406
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 9114,
+  "XORS": 492353
+ },
+ {
+  "name": "dev2_dense_40",
+  "family": "dense",
+  "words": [
+   10104340,
+   15510334
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 7996,
+  "XORS": 349037
+ },
+ {
+  "name": "dev2_dense_41",
+  "family": "dense",
+  "words": [
+   2191674,
+   26413925
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 5475,
+  "XORS": 269947
+ },
+ {
+  "name": "dev2_dense_42",
+  "family": "dense",
+  "words": [
+   22430796,
+   20391151
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 6833,
+  "XORS": 299631
+ },
+ {
+  "name": "dev2_dense_43",
+  "family": "dense",
+  "words": [
+   2291411,
+   27941627
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 6812,
+  "XORS": 361036
+ },
+ {
+  "name": "dev2_dense_44",
+  "family": "dense",
+  "words": [
+   33351895,
+   14868853
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 8618,
+  "XORS": 402992
+ },
+ {
+  "name": "dev2_dense_45",
+  "family": "dense",
+  "words": [
+   26229402,
+   9845605
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 6862,
+  "XORS": 381166
+ },
+ {
+  "name": "dev2_dense_46",
+  "family": "dense",
+  "words": [
+   30022458,
+   1510871
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 7508,
+  "XORS": 381970
+ },
+ {
+  "name": "dev2_dense_47",
+  "family": "dense",
+  "words": [
+   9335325,
+   25359147
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 7425,
+  "XORS": 346157
+ },
+ {
+  "name": "dev2_dense_48",
+  "family": "dense",
+  "words": [
+   23370269,
+   18716390
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 7362,
+  "XORS": 396707
+ },
+ {
+  "name": "dev2_dense_49",
+  "family": "dense",
+  "words": [
+   26924598,
+   8856794
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 9883,
+  "XORS": 385784
+ },
+ {
+  "name": "dev2_dense_50",
+  "family": "dense",
+  "words": [
+   31321491,
+   21532194
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 7609,
+  "XORS": 354133
+ },
+ {
+  "name": "dev2_dense_51",
+  "family": "dense",
+  "words": [
+   24923081,
+   15464176
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 16876,
+  "XORS": 382399
+ },
+ {
+  "name": "dev2_dense_52",
+  "family": "dense",
+  "words": [
+   11180670,
+   25028781
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8760,
+  "XORS": 437108
+ },
+ {
+  "name": "dev2_dense_53",
+  "family": "dense",
+  "words": [
+   32188099,
+   12040047
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 10314,
+  "XORS": 437087
+ },
+ {
+  "name": "dev2_dense_54",
+  "family": "dense",
+  "words": [
+   2686766,
+   6298060
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 4272,
+  "XORS": 251302
+ },
+ {
+  "name": "dev2_dense_55",
+  "family": "dense",
+  "words": [
+   8148990,
+   27402813
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 9815,
+  "XORS": 456424
+ },
+ {
+  "name": "dev2_dense_56",
+  "family": "dense",
+  "words": [
+   22405497,
+   30510797
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8252,
+  "XORS": 373258
+ },
+ {
+  "name": "dev2_dense_57",
+  "family": "dense",
+  "words": [
+   10212350,
+   12560430
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8589,
+  "XORS": 276703
+ },
+ {
+  "name": "dev2_dense_58",
+  "family": "dense",
+  "words": [
+   16161488,
+   27247215
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 14584,
+  "XORS": 362660
+ },
+ {
+  "name": "dev2_dense_59",
+  "family": "dense",
+  "words": [
+   14302299,
+   28415270
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 8460,
+  "XORS": 470928
+ },
+ {
+  "name": "dev2_dense_60",
+  "family": "dense",
+  "words": [
+   9954537,
+   7901217
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 5895,
+  "XORS": 257289
+ },
+ {
+  "name": "dev2_dense_61",
+  "family": "dense",
+  "words": [
+   17956371,
+   23449210
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 6933,
+  "XORS": 343295
+ },
+ {
+  "name": "dev2_dense_62",
+  "family": "dense",
+  "words": [
+   31432008,
+   9022364
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 9466,
+  "XORS": 302859
+ },
+ {
+  "name": "dev2_dense_63",
+  "family": "dense",
+  "words": [
+   14846475,
+   30269556
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 9156,
+  "XORS": 397277
+ },
+ {
+  "name": "dev2_sparse_00",
+  "family": "sparse",
+  "words": [
+   8426561,
+   535440
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 1391,
+  "XORS": 181530
+ },
+ {
+  "name": "dev2_sparse_01",
+  "family": "sparse",
+  "words": [
+   8474888,
+   10616902
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 1266,
+  "XORS": 199663
+ },
+ {
+  "name": "dev2_sparse_02",
+  "family": "sparse",
+  "words": [
+   21692932,
+   18957408
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 2773,
+  "XORS": 290459
+ },
+ {
+  "name": "dev2_sparse_03",
+  "family": "sparse",
+  "words": [
+   330883,
+   4344338
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 2857,
+  "XORS": 233062
+ },
+ {
+  "name": "dev2_sparse_04",
+  "family": "sparse",
+  "words": [
+   8524292,
+   1647368
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 4307,
+  "XORS": 196644
+ },
+ {
+  "name": "dev2_sparse_05",
+  "family": "sparse",
+  "words": [
+   16855170,
+   1671216
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 3205,
+  "XORS": 196625
+ },
+ {
+  "name": "dev2_sparse_06",
+  "family": "sparse",
+  "words": [
+   3149060,
+   4232453
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 828,
+  "XORS": 189469
+ },
+ {
+  "name": "dev2_sparse_07",
+  "family": "sparse",
+  "words": [
+   17563824,
+   4228872
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 971,
+  "XORS": 182400
+ },
+ {
+  "name": "dev2_sparse_08",
+  "family": "sparse",
+  "words": [
+   6360224,
+   1237505
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 3798,
+  "XORS": 204287
+ },
+ {
+  "name": "dev2_sparse_09",
+  "family": "sparse",
+  "words": [
+   14156432,
+   1100868
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 2750,
+  "XORS": 168167
+ },
+ {
+  "name": "dev2_sparse_10",
+  "family": "sparse",
+  "words": [
+   1704996,
+   7475457
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 2761,
+  "XORS": 203503
+ },
+ {
+  "name": "dev2_sparse_11",
+  "family": "sparse",
+  "words": [
+   4334613,
+   19931458
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 3239,
+  "XORS": 259056
+ },
+ {
+  "name": "dev2_sparse_12",
+  "family": "sparse",
+  "words": [
+   1180706,
+   17178881
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 1998,
+  "XORS": 187302
+ },
+ {
+  "name": "dev2_sparse_13",
+  "family": "sparse",
+  "words": [
+   1328304,
+   17960992
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 2351,
+  "XORS": 289062
+ },
+ {
+  "name": "dev2_sparse_14",
+  "family": "sparse",
+  "words": [
+   172421,
+   9576772
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 1065,
+  "XORS": 208159
+ },
+ {
+  "name": "dev2_sparse_15",
+  "family": "sparse",
+  "words": [
+   6357262,
+   4262337
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 916,
+  "XORS": 209901
+ },
+ {
+  "name": "dev2_sparse_16",
+  "family": "sparse",
+  "words": [
+   17433761,
+   16884488
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 4904,
+  "XORS": 267413
+ },
+ {
+  "name": "dev2_sparse_17",
+  "family": "sparse",
+  "words": [
+   17041513,
+   16913700
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 2267,
+  "XORS": 229991
+ },
+ {
+  "name": "dev2_sparse_18",
+  "family": "sparse",
+  "words": [
+   533190,
+   8454434
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 2207,
+  "XORS": 221374
+ },
+ {
+  "name": "dev2_sparse_19",
+  "family": "sparse",
+  "words": [
+   10553354,
+   8735752
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64591,
+  "DEPS": 40,
+  "MAXROW": 497,
+  "XORS": 145866
+ },
+ {
+  "name": "dev2_sparse_20",
+  "family": "sparse",
+  "words": [
+   26263569,
+   16908580
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64616,
+  "DEPS": 15,
+  "MAXROW": 1835,
+  "XORS": 268049
+ },
+ {
+  "name": "dev2_sparse_21",
+  "family": "sparse",
+  "words": [
+   16818256,
+   878720
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64603,
+  "DEPS": 28,
+  "MAXROW": 2309,
+  "XORS": 263269
+ },
+ {
+  "name": "dev2_sparse_22",
+  "family": "sparse",
+  "words": [
+   21663872,
+   827944
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 1826,
+  "XORS": 285160
+ },
+ {
+  "name": "dev2_sparse_23",
+  "family": "sparse",
+  "words": [
+   12585230,
+   10519585
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 1764,
+  "XORS": 260344
+ },
+ {
+  "name": "dev2_sparse_24",
+  "family": "sparse",
+  "words": [
+   19163648,
+   2886272
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64606,
+  "DEPS": 25,
+  "MAXROW": 1325,
+  "XORS": 236747
+ },
+ {
+  "name": "dev2_sparse_25",
+  "family": "sparse",
+  "words": [
+   1606817,
+   1204248
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 1024,
+  "XORS": 186054
+ },
+ {
+  "name": "dev2_sparse_26",
+  "family": "sparse",
+  "words": [
+   19941456,
+   2664578
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 2425,
+  "XORS": 184221
+ },
+ {
+  "name": "dev2_sparse_27",
+  "family": "sparse",
+  "words": [
+   25182992,
+   525200
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64578,
+  "DEPS": 53,
+  "MAXROW": 1655,
+  "XORS": 370265
+ },
+ {
+  "name": "dev2_sparse_28",
+  "family": "sparse",
+  "words": [
+   16909460,
+   1446177
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 1076,
+  "XORS": 188572
+ },
+ {
+  "name": "dev2_sparse_29",
+  "family": "sparse",
+  "words": [
+   25239624,
+   8470854
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 1514,
+  "XORS": 224553
+ },
+ {
+  "name": "dev2_sparse_30",
+  "family": "sparse",
+  "words": [
+   13961280,
+   442384
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64600,
+  "DEPS": 31,
+  "MAXROW": 3310,
+  "XORS": 251948
+ },
+ {
+  "name": "dev2_sparse_31",
+  "family": "sparse",
+  "words": [
+   4270616,
+   8426052
+  ],
+  "status": "UNSAT",
+  "STATUS": "UNSAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 2423,
+  "XORS": 191759
+ },
+ {
+  "name": "dev2_sparse_32",
+  "family": "sparse",
+  "words": [
+   4197062,
+   25301256
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 2069,
+  "XORS": 248406
+ },
+ {
+  "name": "dev2_sparse_33",
+  "family": "sparse",
+  "words": [
+   4526880,
+   8396953
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 4205,
+  "XORS": 352030
+ },
+ {
+  "name": "dev2_sparse_34",
+  "family": "sparse",
+  "words": [
+   4247824,
+   4604436
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 876,
+  "XORS": 168443
+ },
+ {
+  "name": "dev2_sparse_35",
+  "family": "sparse",
+  "words": [
+   288020,
+   1673282
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 1168,
+  "XORS": 165074
+ },
+ {
+  "name": "dev2_sparse_36",
+  "family": "sparse",
+  "words": [
+   6427716,
+   5310209
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 2260,
+  "XORS": 210334
+ },
+ {
+  "name": "dev2_sparse_37",
+  "family": "sparse",
+  "words": [
+   6297921,
+   17312640
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 4148,
+  "XORS": 248382
+ },
+ {
+  "name": "dev2_sparse_38",
+  "family": "sparse",
+  "words": [
+   1313666,
+   10568272
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 1862,
+  "XORS": 172617
+ },
+ {
+  "name": "dev2_sparse_39",
+  "family": "sparse",
+  "words": [
+   19023878,
+   16992272
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64591,
+  "DEPS": 40,
+  "MAXROW": 730,
+  "XORS": 194173
+ },
+ {
+  "name": "dev2_sparse_40",
+  "family": "sparse",
+  "words": [
+   16949416,
+   9449760
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64603,
+  "DEPS": 28,
+  "MAXROW": 2999,
+  "XORS": 286716
+ },
+ {
+  "name": "dev2_sparse_41",
+  "family": "sparse",
+  "words": [
+   43585,
+   16811290
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 1429,
+  "XORS": 193440
+ },
+ {
+  "name": "dev2_sparse_42",
+  "family": "sparse",
+  "words": [
+   6429192,
+   19402945
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64625,
+  "DEPS": 6,
+  "MAXROW": 2207,
+  "XORS": 207935
+ },
+ {
+  "name": "dev2_sparse_43",
+  "family": "sparse",
+  "words": [
+   791425,
+   17835554
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 4493,
+  "XORS": 253801
+ },
+ {
+  "name": "dev2_sparse_44",
+  "family": "sparse",
+  "words": [
+   17438848,
+   283528
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 2518,
+  "XORS": 308772
+ },
+ {
+  "name": "dev2_sparse_45",
+  "family": "sparse",
+  "words": [
+   25166880,
+   16794012
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64591,
+  "DEPS": 40,
+  "MAXROW": 2528,
+  "XORS": 284672
+ },
+ {
+  "name": "dev2_sparse_46",
+  "family": "sparse",
+  "words": [
+   9191713,
+   18235404
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64619,
+  "DEPS": 12,
+  "MAXROW": 3060,
+  "XORS": 264349
+ },
+ {
+  "name": "dev2_sparse_47",
+  "family": "sparse",
+  "words": [
+   2663952,
+   16823376
+  ],
+  "status": "SAT",
+  "STATUS": "SAT",
+  "DIM": 2,
+  "S": 23,
+  "NVARS": 168245,
+  "ROWS": 64631,
+  "PIVOTS": 64622,
+  "DEPS": 9,
+  "MAXROW": 2161,
+  "XORS": 214740
+ }
+]

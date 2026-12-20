@@ -1,0 +1,145 @@
+import sys,json,itertools
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis')
+import explore,features5
+ip=explore.ip
+def rank(vs): return ip.rank_vecs(vs)
+
+def matrix_rows(w,m):
+    # m x m rows = chunks (slots[1:])
+    return list(ip.parts_of_word(w,m)[1:]) if m==5 else [ (w>>(m*j))&((1<<m)-1) for j in range(m) ]
+
+def subspaces(rows_rows):
+    # rows list of m-bit ints; return rowspace set? Basis and rank
+    r=rank(rows_rows)
+    return r
+
+def dot_subspace_sets(vs):
+    S={0}
+    for v in vs: S |= {x^v for x in list(S)}
+    return S
+
+def features_m(ws,m):
+    u,v=ws; z=u^v
+    Ms=[matrix_rows(w,m) for w in (u,v,z)]
+    # rows are m-bit vectors; represent row spaces
+    R=[dot_subspace_sets(M) for M in Ms]
+    # column spaces? transpose: columns as m-bit vectors
+    C=[]
+    for M in Ms:
+        cols=[]
+        for c in range(m):
+            x=0
+            for r in range(m):
+                if (M[r]>>c)&1: x|=1<<r
+            cols.append(x)
+        C.append(dot_subspace_sets(cols))
+    F={}
+    rk=tuple(sorted(len(S).bit_length()-1 for S in R))
+    F['ranks']=rk
+    # pair row sums dims
+    rs=[]
+    for a,b in [(0,1),(0,2),(1,2)]:
+        S=R[a]|R[b]
+        # closure sum maybe R[a]|R[b] not closed; need span of union
+        U=dot_subspace_sets(list(R[a])+list(R[b]))
+        rs.append(len(U).bit_length()-1)
+    F['rowsum_dims']=tuple(sorted(rs))
+    # pair row intersection dims
+    ri=[]
+    for a,b in [(0,1),(0,2),(1,2)]:
+        I=R[a]&R[b]
+        ri.append(len(I).bit_length()-1)
+    F['rowint_dims']=tuple(sorted(ri))
+    # same for col spaces
+    cs=[]; ci=[]
+    for a,b in [(0,1),(0,2),(1,2)]:
+        U=dot_subspace_sets(list(C[a])+list(C[b]))
+        cs.append(len(U).bit_length()-1)
+        ci.append(len((C[a]&C[b]).bit_length()-1))
+    F['colsum_dims']=tuple(sorted(cs))
+    F['colint_dims']=tuple(sorted(ci))
+    # triple row intersection dim, sum dim; triple col
+    tripleR=R[0]&R[1]&R[2]
+    F['row_triple_int_dim']=len(tripleR).bit_length()-1
+    allR=dot_subspace_sets(list(R[0])+list(R[1])+list(R[2]))
+    F['row_all_sum_dim']=len(allR).bit_length()-1
+    tripleC=C[0]&C[1]&C[2]
+    F['col_triple_int_dim']=len(tripleC).bit_length()-1
+    allC=dot_subspace_sets(list(C[0])+list(C[1])+list(C[2]))
+    F['col_all_sum_dim']=len(allC).bit_length()-1
+    # matrix products ranks: U V^T, U^T V etc
+    def gram_rows(M,N):
+        return [sum((a&b).bit_count()&1<<j for j,b in enumerate(N)) for a in M]  # careful operator precedence; fix below
+    return F
+
+def features(ws,m=5):
+    u,v=ws; z=u^v
+    Ms=[matrix_rows(w,m) for w in (u,v,z)]
+    R=[dot_subspace_sets(M) for M in Ms]
+    C=[]
+    for M in Ms:
+        cols=[]
+        for c in range(m):
+            x=0
+            for r in range(m):
+                if (M[r]>>c)&1: x|=1<<r
+            cols.append(x)
+        C.append(dot_subspace_sets(cols))
+    F={}
+    F['ranks']=tuple(sorted(len(S).bit_length()-1 for S in R))
+    rs=[];ri=[];cs=[];ci=[]
+    for a,b in [(0,1),(0,2),(1,2)]:
+        U=dot_subspace_sets(list(R[a])+list(R[b])); rs.append(len(U).bit_length()-1)
+        ri.append(len(R[a]&R[b]).bit_length()-1)
+        U=dot_subspace_sets(list(C[a])+list(C[b])); cs.append(len(U).bit_length()-1)
+        ci.append(len(C[a]&C[b]).bit_length()-1)
+    F['rowsum_dims']=tuple(sorted(rs)); F['rowint_dims']=tuple(sorted(ri))
+    F['colsum_dims']=tuple(sorted(cs)); F['colint_dims']=tuple(sorted(ci))
+    F['row_triple_int_dim']=len(R[0]&R[1]&R[2]).bit_length()-1
+    allR=dot_subspace_sets(list(R[0])+list(R[1])+list(R[2])); F['row_all_sum_dim']=len(allR).bit_length()-1
+    F['col_triple_int_dim']=len(C[0]&C[1]&C[2]).bit_length()-1
+    allC=dot_subspace_sets(list(C[0])+list(C[1])+list(C[2])); F['col_all_sum_dim']=len(allC).bit_length()-1
+    # matrices flattened ranks: U as list of rows; also row+col combined?
+    # ranks of U+lambda combos already word ranks
+    # rank of commutator UV-VU (m x m)
+    def matmul(A,B,m):
+        out=[]
+        for i in range(m):
+            r=0
+            for k in range(m):
+                if (A[i]>>k)&1:
+                    r ^= B[k]
+            out.append(r)
+        return out
+    def matadd(A,B): return [a^b for a,b in zip(A,B)]
+    for nm,(A,B) in [('uv',(Ms[0],Ms[1])),('uz',(Ms[0],Ms[2])),('vz',(Ms[1],Ms[2]))]:
+        comm=matadd(matmul(A,B,m),matmul(B,A,m))
+        F[f'commrank_{nm}']=rank(comm)
+    F['commranks_sorted']=tuple(sorted(F[f'commrank_{nm}'] for nm in ['uv','uz','vz']))
+    # rank of AB? 
+    F['prodranks_sorted']=tuple(sorted(rank(matmul(Ms[a],Ms[b],m)) for a,b in [(0,1),(0,2),(1,2)]))
+    return F
+
+if __name__=='__main__':
+    # m4 rows
+    sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+    import algebraic_plane_probe as ap
+    m4=[(u,v,ap.is_catalog_excluded(u,v)) for u,v,_ in ap.ORBIT_REPS]
+    rows4=[(u,v,bad,features([u,v],4)) for u,v,bad in m4]
+    print('M4 keys:')
+    for k in rows4[0][3]:
+        by=defaultdict(Counter)
+        for u,v,bad,f in rows4: by[f[k]][bad]+=1
+        err=sum(min(c[True],c[False]) for c in by.values())
+        print(f'{k:22s} err {err:3d}/157 nv {len(by)}')
+    pub,dev,dev2=features5.load_all()
+    rows=[]
+    for tag,lst in [('pub',pub),('dev',dev),('dev2',dev2)]:
+        for nm,bad,ws in lst: rows.append((tag,nm,bad,features(ws,5)))
+    print('\nM5 keys:')
+    for k in rows[0][3]:
+        by=defaultdict(Counter)
+        for tag,nm,bad,f in rows: by[f[k]][bad]+=1
+        err=sum(min(c[True],c[False]) for c in by.values())
+        print(f'{k:22s} err {err:3d}/{len(rows)} nv {len(by)}')

@@ -1,0 +1,113 @@
+import sys,json,itertools
+from collections import Counter
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i7_dimension_strike')
+import i7_dimension_probe as ip
+# load 13 published
+data=json.load(open('THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i7_dimension_strike/i7_dimension_results.json'))
+pub=[]
+for x in data['fresh_kernels']['samples']:
+ if x['dim']==2: pub.append((x['id'],x['status']=='UNSAT',[int(w,16) for w in x['basis_hex']]))
+pub.append(('K_star',True,[int(w,16) for w in data['minimal_K_star']['basis_hex']]))
+dev=[]
+for e in json.load(open('THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/dev64.json')):
+ dev.append((e['id'],e['status']=='UNSAT',[e['u'],e['v']]))
+def slots(w): return ip.parts_of_word(w,5)
+def rank(vs): return ip.rank_vecs(vs)
+def code_words(vecs):
+ n=len(vecs); piv={}; ker=[]
+ for i,val in enumerate(vecs):
+  comb=1<<i; x=val
+  while x:
+   b=x.bit_length()-1
+   if b in piv:
+    px,pc=piv[b]; x^=px; comb^=pc
+   else: piv[b]=(x,comb); break
+  else: ker.append(comb)
+ out=[0]
+ for b in ker: out += [w^b for w in out]
+ return out
+def features(ws):
+ u,v=ws; z=u^v; vecws=[u,v,z]; S=[slots(w) for w in vecws]
+ F={}
+ allslots=[x for s in S for x in s]
+ F['total_eq_parity']=sum(c*(c-1)//2 for c in Counter(allslots).values())&1
+ F['total_eq_count']=sum(c*(c-1)//2 for c in Counter(allslots).values())
+ F['num_distinct_all']=len(set(allslots))
+ F['num_zero_all']=sum(x==0 for x in allslots)
+ F['zero_per_word']=tuple(sorted(sum(x==0 for x in s) for s in S))
+ F['rank_all']=rank(allslots)
+ F['rank_word_sorted']=tuple(sorted(rank(s) for s in S))
+ F['rank_word_sum']=sum(rank(s) for s in S)
+ F['code_dim_word_sorted']=tuple(sorted(6-rank(s) for s in S))
+ F['code_dim_word_sum']=sum(6-rank(s) for s in S)
+ for i,(a,b,nm) in enumerate([(0,1,'uv'),(0,2,'uz'),(1,2,'vz')]):
+  comb=S[a]+S[b]
+  cnt=sum(1 for x,y in itertools.combinations(comb,2) if x==y)
+  F[f'eq_{nm}_par']=cnt&1
+  F[f'eq_{nm}_cnt_par2']=(cnt//2)&1
+  F[f'eq_{nm}_cnt']=cnt
+  F[f'rank_{nm}']=rank(comb)
+  F[f'code_dim_{nm}']=len(comb)-rank(comb)
+  ss=sum(1 for t in range(6) if S[a][t]==S[b][t])
+  F[f'same_{nm}']=ss
+  F[f'same_{nm}_par']=ss&1
+ for wi in range(3):
+  cnt=sum(1 for x,y in itertools.combinations(S[wi],2) if x==y)
+  F[f'eq_w{wi}']=cnt
+  F[f'eq_w{wi}_par']=cnt&1
+  zs=0
+  for mask in range(1,63):
+   acc=0; cc=0
+   for t in range(6):
+    if (mask>>t)&1: acc^=S[wi][t]; cc+=1
+   if acc==0 and cc<6: zs+=1
+  F[f'zsub_w{wi}']=zs; F[f'zsub_w{wi}_par']=zs&1
+  F[f'supp_w{wi}']=sum(x!=0 for x in S[wi])
+  F[f'rank_w{wi}']=rank(S[wi])
+  cw=code_words(S[wi])
+  F[f'code_w{wi}_dim']=len(cw).bit_length()-1
+  F[f'code_w{wi}_size']=len(cw)
+  for wt in range(1,7):
+   c=sum(1 for x in cw if x.bit_count()==wt)
+   F[f'code_w{wi}_wt{wt}']=c; F[f'code_w{wi}_wt{wt}_par']=c&1
+ # sorted word-level feature multisets to be symmetric under word permutations
+ for base,prefix in [('supp','supp_w'),('rank','rank_w'),('zsub','zsub_w'),('eq_w','eq_w'),('code_dim','code_w')]:
+  vals=[]
+  for wi in range(3):
+   key=f'{prefix}{wi}' + ('_dim' if base=='code_dim' else '')
+   vals.append(F[key])
+  F[f'{base}_sorted']=tuple(sorted(vals))
+  F[f'{base}_sum']=sum(vals)
+  F[f'{base}_parsum']=sum(vals)&1
+ for (a,b),nm in [((0,1),'01'),((0,2),'02'),((1,2),'12')]:
+  cw=code_words(S[a]+S[b])
+  F[f'paircode_{nm}_dim']=len(cw).bit_length()-1
+  for wt in (2,3,4,5,6,7,8,9,10,12):
+   c=sum(1 for x in cw if x.bit_count()==wt)
+   F[f'paircode_{nm}_wt{wt}_par']=c&1
+  # exact counts maybe
+  F[f'paircode_{nm}_ncodewords']=len(cw)
+ return F
+for dataset,rows in [('PUB',pub),('DEV',dev)]:
+ feats=[(name,label,features(ws)) for name,label,ws in rows]
+ keys=list(feats[0][2].keys())
+ print('\nDATASET',dataset,'n',len(feats),'labels bad',sum(l for _,l,_ in feats))
+ results=[]
+ for k in keys:
+  vals=[f[k] for _,_,f in feats]
+  if all(v in (0,1,True,False) for v in vals):
+   preds=[bool(v) for v in vals]; labs=[l for _,l,_ in feats]
+   acc=sum(p==l for p,l in zip(preds,labs))
+   if acc>=len(feats)*0.8 or acc<=len(feats)*0.2: results.append((acc,k,'binary',None))
+  else:
+   # treat tuple/int/categorical and see if any value pure labels? count accuracy majority per value
+   mp={}
+   for (_,lab,f) in feats:
+    v=f[k]; mp.setdefault(v,Counter())[lab]+=1
+   acc=sum(max(c.values()) for c in mp.values())
+   if acc>=len(feats)*0.8: results.append((acc,k,'cat',mp))
+ results.sort(reverse=True,key=lambda x:x[0])
+ print('top features:')
+ for acc,k,typ,mp in results[:20]:
+  print(round(acc/len(feats),3),k,typ)

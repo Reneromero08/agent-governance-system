@@ -1,0 +1,121 @@
+import sys,json,itertools
+from collections import Counter
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i7_dimension_strike')
+import i7_dimension_probe as ip
+data=json.load(open('THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i7_dimension_strike/i7_dimension_results.json'))
+planes=[]
+for x in data['fresh_kernels']['samples']:
+ if x['dim']==2: planes.append((x['id'],x['status']=='UNSAT',[int(w,16) for w in x['basis_hex']]))
+planes.append(('K_star',True,[int(w,16) for w in data['minimal_K_star']['basis_hex']]))
+def slots(w): return ip.parts_of_word(w,5)
+def rank(vs): return ip.rank_vecs(vs)
+def code_words(vecs):
+ n=len(vecs); piv={}; ker=[]
+ for i,val in enumerate(vecs):
+  comb=1<<i; x=val
+  while x:
+   b=x.bit_length()-1
+   if b in piv:
+    px,pc=piv[b]; x^=px; comb^=pc
+   else: piv[b]=(x,comb); break
+  else: ker.append(comb)
+ out=[0]
+ for b in ker: out += [w^b for w in out]
+ return out
+def features(ws):
+ u,v=ws; z=u^v; vecws=[u,v,z]; S=[slots(w) for w in vecws]
+ F={}
+ # basic slot vector equality counts
+ allslots=[x for s in S for x in s]
+ F['total_eq_parity']=sum(c*(c-1)//2 for c in Counter(allslots).values())&1
+ F['total_eq_count']=sum(c*(c-1)//2 for c in Counter(allslots).values())
+ F['num_distinct_all']=len(set(allslots))
+ F['num_zero_all']=sum(x==0 for x in allslots)
+ F['zero_per_word']=tuple(sorted(sum(x==0 for x in s) for s in S))
+ F['rank_all']=rank(allslots)
+ F['rank_word']=tuple(sorted(rank(s) for s in S))
+ for i,nm in enumerate(['uv','uz','vz']):
+  a,b=[(0,1),(0,2),(1,2)][i]
+  comb=S[a]+S[b]
+  cnt=sum(1 for x,y in itertools.combinations(comb,2) if x==y)
+  F[f'eq_{nm}_par']=cnt&1
+  F[f'eq_{nm}_cnt']=cnt
+  F[f'rank_{nm}']=rank(comb)
+  F[f'code_dim_{nm}']=len(comb)-rank(comb)
+  # same-slot equal
+  ss=sum(1 for t in range(6) if S[a][t]==S[b][t])
+  F[f'same_{nm}']=ss
+  F[f'same_{nm}_par']=ss&1
+ # word internal eq parity/counts
+ for wi in range(3):
+  cnt=sum(1 for x,y in itertools.combinations(S[wi],2) if x==y)
+  F[f'eq_w{wi}']=cnt
+  F[f'eq_w{wi}_par']=cnt&1
+  # zero subsums count, support/rank
+  zs=0
+  for mask in range(1,63):
+   acc=0; cc=0
+   for t in range(6):
+    if (mask>>t)&1: acc^=S[wi][t]; cc+=1
+   if acc==0 and cc<6: zs+=1
+  F[f'zsub_w{wi}']=zs
+  F[f'zsub_w{wi}_par']=zs&1
+  F[f'supp_w{wi}']=sum(x!=0 for x in S[wi])
+  F[f'rank_w{wi}']=rank(S[wi])
+  # code weight enum stats
+  cw=code_words(S[wi])
+  for wt in range(1,7):
+   c=sum(1 for x in cw if x.bit_count()==wt)
+   F[f'code_w{wi}_wt{wt}']=c
+   F[f'code_w{wi}_wt{wt}_par']=c&1
+  F[f'code_w{wi}_size']=len(cw)
+ # triple relations across words slots: counts of pairs/triples summing 0 etc
+ # count ordered triples (a from u slots, b from v, c from z) summing0? naturally pointwise always6
+ F['pointwise_triples']=sum(1 for t in range(6) if S[0][t]^S[1][t]^S[2][t]==0)
+ # all ordered pairs between words with sum in another word slots
+ for a,b,c,nm in [(0,1,2,'uv_z'),(0,2,1,'uz_v'),(1,2,0,'vz_u')]:
+  cnt=0
+  for x in S[a]:
+   for y in S[b]:
+    if (x^y) in S[c]: cnt+=1
+  F[f'triple_{nm}']=cnt
+  F[f'triple_{nm}_par']=cnt&1
+ # count equal pairs of slot values across all 3 with multiplicity distribution pattern
+ mult=tuple(sorted(Counter(allslots).values(),reverse=True))
+ F['mult_all']=mult
+ F['max_mult']=max(mult)
+ F['num_pairs_eq_all']=sum(c*(c-1)//2 for c in mult)
+ # code weight parity profiles sizes
+ for (a,b),nm in [((0,1),'01'),((0,2),'02'),((1,2),'12')]:
+  cw=code_words(S[a]+S[b])
+  F[f'paircode_{nm}_dim']=len(cw).bit_length()-1
+  for wt in (2,3,4,5,6,7,8,9,10,12):
+   F[f'paircode_{nm}_wt{wt}_par']=sum(1 for x in cw if x.bit_count()==wt)&1
+ # parity of number of codewords in pair code divisible? etc
+ return F
+rows=[]
+for name,label,ws in planes:
+ f=features(ws); rows.append((name,label,f))
+# find single binary features that separate perfectly
+keys=list(rows[0][2].keys())
+print('num features',len(keys))
+for k in keys:
+ vals=[f[k] for _,_,f in rows]
+ if all(v in (0,1,True,False) for v in vals):
+  preds=[bool(v) for v in vals]; labs=[l for _,l,_ in rows]
+  if preds==labs or preds==[not l for l in labs]:
+   print('PERFECT',k,'inv' if preds==[not l for l in labs] else '')
+# check feature parity pairs XOR perfect
+binary=[k for k in keys if all(f[k] in (0,1,True,False) for _,_,f in rows)]
+print('binary count',len(binary))
+for i in range(len(binary)):
+ for j in range(i+1,len(binary)):
+  vals=[]
+  for _,lab,f in rows: vals.append(bool(f[binary[i]]^f[binary[j]]))
+  labs=[l for _,l,_ in rows]
+  if vals==labs or vals==[not l for l in labs]:
+   print('XOR PERFECT',binary[i],binary[j],'inv' if vals==[not l for l in labs] else '')
+# print table for likely features eq triples, same triples, ranks, code dims, zsub parities
+sel=['eq_uv_par','eq_uz_par','eq_vz_par','same_uv_par','same_uz_par','same_vz_par','rank_uv','rank_uz','rank_vz','zsub_w0_par','zsub_w1_par','zsub_w2_par','total_eq_parity','rank_all','rank_word','code_w0_size','code_w1_size','code_w2_size']
+for name,label,f in rows:
+ print(name,'BAD' if label else 'SAT',[(k,f[k]) for k in sel])

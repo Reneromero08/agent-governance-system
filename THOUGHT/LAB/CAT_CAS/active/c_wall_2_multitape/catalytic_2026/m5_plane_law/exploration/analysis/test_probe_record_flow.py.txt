@@ -1,0 +1,25 @@
+import sys,json,time,importlib.util
+sys.dont_write_bytecode=True
+pp_path='THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/m5_plane_law/m5_plane_law_probe.py'
+spec=importlib.util.spec_from_file_location('pp',pp_path); pp=importlib.util.module_from_spec(spec); spec.loader.exec_module(pp)
+ip=pp.load_module('i7_ro',pp.I7_PROBE_PATH); fhm=pp.load_module('fhm_ro',pp.FREEZE_PATH)
+ip.compile_solver()
+dev=json.load(open('THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/dev64.json'))
+# fake manifest using only first 8 dev for speed? test 8 first
+entries=[]
+for i,e in enumerate(dev[:8]):
+ entries.append({'id':e['id'],'family':e['family'],'u':e['u'],'v':e['v'],'gl5_s6_canonical_key_hex':'0x0'})
+fake={'entries':entries}
+t=time.time(); recs=pp.build_heldout_records(ip,fake); print('solve+verify 8 planes sec',round(time.time()-t,2),'statuses',[(r['id'],r['status'],r.get('proof_count'),bool(r.get('witness_hex'))) for r in recs])
+# ensure at least one SAT and one UNSAT; add more dev until present
+extra=[e for e in dev[8:] if (any(r['status']=='SAT' for r in recs) and any(r['status']=='UNSAT' for r in recs))]
+# add one sat/unsat if missing
+for e in dev[8:]:
+ if not any(r['status']=='SAT' for r in recs) and e['status']=='SAT':
+  entries.append({'id':e['id'],'family':e['family'],'u':e['u'],'v':e['v'],'gl5_s6_canonical_key_hex':'0x0'}); break
+for e in dev[8:]:
+ if not any(r['status']=='UNSAT' for r in recs) and e['status']=='UNSAT':
+  entries.append({'id':e['id'],'family':e['family'],'u':e['u'],'v':e['v'],'gl5_s6_canonical_key_hex':'0x0'}); break
+fake['entries']=entries
+t=time.time(); recs=pp.build_heldout_records(ip,fake); print('solve+verify',len(recs),'sec',round(time.time()-t,2),[(r['id'],r['status']) for r in recs])
+t=time.time(); neg=pp.negative_controls(ip,fhm,fake,recs); print('negative controls sec',round(time.time()-t,2)); print(json.dumps(neg['mutated_dual_proofs']['variants'],indent=1)); print(json.dumps(neg['mutated_sat_witnesses']['variants'],indent=1)); print('sym',neg['symmetry_gl5_s6']['checked_planes'],neg['symmetry_gl5_s6']['violations'],neg['symmetry_gl5_s6']['basis_permutation_checks'],neg['symmetry_gl5_s6']['basis_violations']); print('inad',neg['inadmissible_word_gate'])

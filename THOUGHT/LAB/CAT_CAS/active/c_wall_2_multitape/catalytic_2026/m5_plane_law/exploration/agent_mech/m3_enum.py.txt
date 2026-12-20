@@ -1,0 +1,103 @@
+import sys, json
+from itertools import combinations, permutations
+from collections import Counter, defaultdict
+sys.dont_write_bytecode=True
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+import algebraic_plane_probe as app
+
+M=3
+TOTAL=9
+def rank(vs): return app.rank_vecs(vs)
+def slots_m(w,m=M):
+    mask=(1<<m)-1
+    chunks=[(w>>(m*j))&mask for j in range(m)]
+    x=0
+    for c in chunks: x^=c
+    return (x,)+tuple(chunks)
+def forbidden_m(w,m=M):
+    vals=[v for v in slots_m(w,m) if v]
+    return len(vals)>=2 and rank(vals)==len(vals)-1
+def admissible_word(w): return w!=0 and not forbidden_m(w)
+def plane_admissible(u,v,m=M):
+    return u and v and u!=v and rank([u,v])==2 and all(admissible_word(x) for x in (u,v,u^v))
+def pair_equal_parity_m(x,y,m=M):
+    cx=Counter(slots_m(x,m)); cy=Counter(slots_m(y,m))
+    internal=sum(c*(c-1)//2 for c in cx.values())+sum(c*(c-1)//2 for c in cy.values())
+    cross=sum(cx[v]*cy[v] for v in cx.keys()&cy.keys())
+    return (internal+cross)&1
+def parity_invariant_m(u,v,m=M):
+    z=u^v
+    vals=sorted((pair_equal_parity_m(u,v,m),pair_equal_parity_m(u,z,m),pair_equal_parity_m(v,z,m)))
+    return (sum(vals),tuple(vals))
+
+def build_system(u,v,m=M):
+    total=m*m
+    ws=[u,v]
+    cols,s=app.build_columns_from_kernel(ws,total,m)
+    As=[cols[m*j:m*j+m] for j in range(m)]
+    rows,rhs,nvars=app.build_homog_rows(As,m,s)
+    meta=[]
+    for dsz in range(1,m+1):
+        ksz=m-dsz
+        for l_cols in combinations(range(m),dsz):
+            for k_bits in combinations(range(s),ksz):
+                meta.append((dsz,l_cols,k_bits))
+    assert len(meta)==len(rows)
+    return rows,rhs,nvars,meta,s
+
+# all admissible words and planes
+adm_words=[w for w in range(1,1<<TOTAL) if admissible_word(w)]
+print('m=3 admissible words',len(adm_words),Counter(tuple(sorted(Counter(slots_m(w)).values())) for w in adm_words))
+# types
+typeA=[]; typeB=[]
+for w in adm_words:
+    vals=Counter(slots_m(w))
+    if len(vals)==1: typeA.append(w)
+    else: typeB.append(w)
+print('typeA',len(typeA),'typeB',len(typeB))
+# enumerate planes: all pairs admissible xor admissible
+planes=[]
+seen=set()
+for i,u in enumerate(adm_words):
+    for v in adm_words[i+1:]:
+        z=u^v
+        if not admissible_word(z): continue
+        key=tuple(sorted((u,v,z)))
+        if key in seen: continue
+        seen.add(key)
+        planes.append(key)
+print('admissible planes',len(planes))
+
+# exact D3 solve on all planes; summarize signatures and classifications
+sig_counts=Counter()
+parity_counts=Counter()
+parity_by_status=defaultdict(Counter)
+mismatch=[]
+examples={}
+for idx,(u,v,z) in enumerate(planes):
+    rows,rhs,nvars,meta,s=build_system(u,v)
+    res=app.solve_gf2(rows,rhs,nvars)
+    status='SAT' if res['sat'] else 'UNSAT'
+    pi=parity_invariant_m(u,v)
+    parity_counts[pi]+=1
+    parity_by_status[status][pi]+=1
+    pred_bad = pi[0] not in (0,3)
+    actual_bad = not res['sat']
+    if pred_bad!=actual_bad:
+        mismatch.append((u,v,z,status,pi,res['rank'],len(rows)))
+    sig=(status,pi)
+    sig_counts[sig]+=1
+    if sig not in examples: examples[sig]=(u,v,z,res['rank'],len(rows),min(v.bit_count() for v in (u,v,z)))
+print('parity_counts',parity_counts)
+print('status',Counter('SAT' if app.solve_gf2(*build_system(u,v)[:3])['sat'] else 'UNSAT' for u,v,z in []))
+for status in ('SAT','UNSAT'):
+    print(status, parity_by_status[status])
+print('mismatches',len(mismatch),mismatch[:10])
+print('examples',examples)
+# rank stats by status
+rk=defaultdict(Counter)
+for u,v,z in planes:
+    rows,rhs,nvars,meta,s=build_system(u,v)
+    res=app.solve_gf2(rows,rhs,nvars)
+    rk['SAT' if res['sat'] else 'UNSAT'][res['rank'],len(rows),nvars]+=1
+print('rank stats',dict(rk))

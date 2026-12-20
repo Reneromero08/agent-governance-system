@@ -1,0 +1,166 @@
+import sys, json, time
+from pathlib import Path
+from collections import Counter, defaultdict
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+import dm_lib as L
+
+# m4 slots4 and compact law from algebraic_plane_probe (imported -B, main guarded)
+planes4, mod = L.load_m4_planes()
+labels = [p[1] for p in planes4]
+print('m4 planes', len(planes4), Counter(labels))
+# verify compact law on all 157
+compact_ok=0; comp_rows=[]
+for nm,status,(u,v) in planes4:
+    ones,tr=mod.parity_invariant(u,v)
+    pred = ones not in (0,3)
+    if pred == (status=='UNSAT'): compact_ok+=1
+    comp_rows.append((u,v,status,ones,tr))
+print('compact law agreement', compact_ok, '/', len(planes4))
+# Use slots4 function from mod: returns [a^b^c^d,a,b,c,d] matching dm_lib.slots(w,4)? check
+for nm,status,(u,v) in planes4[:3]:
+    assert list(mod.slots4(u)) == L.slots(u,4), (u,mod.slots4(u),L.slots(u,4))
+print('slots4 matches dm_lib.slots(m=4)')
+
+# We'll compute subset of planes? full 157.
+N=len(planes4)
+t0=time.time()
+records=[]
+for pi,(nm,status,(u,v)) in enumerate(planes4):
+    words=[u,v,u^v]
+    wordslots=[L.slots(w,4) for w in words]
+    fams={}; mats={}
+    for wi,P in enumerate(wordslots):
+        M=L.word_matrices(P,4)
+        for mn,rows in M.items():
+            full=f'w{wi}_{mn}'
+            mats[full]=rows
+            fams[full]=L.d_from_sym(rows,5)
+        for fn,bits in L.matroid_families(P).items():
+            fams[f'w{wi}_{fn}']=bits
+    U,V,Z=wordslots
+    PM=L.plane_matrices(U,V,Z)
+    for mn,rows in PM.items():
+        full=f'p_{mn}'
+        mats[full]=rows
+        fams[full]=L.d_from_sym(rows,5)
+    pair_cols=[U[i] | (V[i]<<4) for i in range(5)]
+    for fn,bits in L.matroid_families(pair_cols).items():
+        fams[f'p_{fn}']=bits
+    # m4 linear delta-matroid from Plucker/Klein exactly as algebraic_plane_probe
+    ps=[mod._plucker_2form(U[i],V[i]) for i in range(5)]
+    rows=[]
+    for i in range(5):
+        r=0
+        for j in range(5):
+            if mod._klein_b(ps[i],ps[j]): r |= 1<<j
+        rows.append(r)
+    mats['p_klein_linear']=rows
+    fams['p_klein_linear']=L.d_from_sym(rows,5)
+    rec={'name':nm,'label':status,'families':{},'x':{}}
+    for full,bits in fams.items():
+        fl=L.bits_list(bits)
+        rec['families'][full]={
+            'valid_dm': L.is_delta_matroid(bits,5),
+            'count': len(fl),
+            'sizes': tuple(sum(1 for x in fl if x.bit_count()==k) for k in range(6)),
+            'parity': tuple(sorted(set(x.bit_count()&1 for x in fl))),
+        }
+    for full,rows in mats.items():
+        X,P=L.fano_X_from_sym(rows,5)
+        rec['x'][full]={'X':list(X),'P':list(P),'dimX':len(X).bit_length()-1}
+    rec['compact_ones']=mod.parity_invariant(u,v)[0]
+    rec['compact_triple']=list(mod.parity_invariant(u,v)[1])
+    records.append(rec)
+    if pi%20==0:
+        print('progress',pi,'elapsed',round(time.time()-t0,1), flush=True)
+print('computed m4 in',round(time.time()-t0,2),'s; candidate names',len(fams))
+# save raw records
+(HERE/'m4_fano_records.json').write_text(json.dumps(records,indent=1,sort_keys=True))
+
+# Build symmetric features like m5
+fam_names=sorted(records[0]['families'].keys())
+B={}
+for f in fam_names:
+    if f.startswith('w0_'):
+        b='w_'+f[3:]; B[b]=['w0_'+b[2:],'w1_'+b[2:],'w2_'+b[2:]]
+    elif f.startswith('p_'):
+        B[f]=[f]
+def freeze(x):
+    if isinstance(x,list): return tuple(freeze(y) for y in x)
+    if isinstance(x,dict): return tuple(sorted((k,freeze(v)) for k,v in x.items()))
+    if isinstance(x,tuple): return tuple(freeze(y) for y in x)
+    return x
+features={}
+for b,ms in B.items():
+    is3=len(ms)==3
+    def fam(rec,m,ft): return freeze(rec['families'][m][ft])
+    for ft in ['valid_dm','count','sizes','parity']:
+        if is3:
+            features[(b,'ms_'+ft)]=[tuple(sorted((fam(rec,m,ft) for m in ms),key=repr)) for rec in records]
+            if ft=='valid_dm':
+                features[(b,'all_'+ft)]=[all(fam(rec,m,ft) for m in ms) for rec in records]
+                features[(b,'n_'+ft)]=[sum(bool(fam(rec,m,ft)) for m in ms) for rec in records]
+        else:
+            features[(b,'val_'+ft)]=[fam(rec,ms[0],ft) for rec in records]
+    if all(m in records[0]['x'] for m in ms):
+        def xf(rec,m,ft): return freeze(rec['x'][m][ft])
+        for ft in ['X','P','dimX']:
+            if is3:
+                features[(b,'ms_fano_'+ft)]=[tuple(sorted((xf(rec,m,ft) for m in ms),key=repr)) for rec in records]
+                if ft=='dimX':
+                    features[(b,'ms_fano_dimX_ints')]=[tuple(sorted(xf(rec,m,ft) for m in ms)) for rec in records]
+                if ft=='X':
+                    def span_sets(sets):
+                        vecs=set()
+                        for st in sets: vecs.update(st)
+                        changed=True
+                        while changed:
+                            changed=False; cur=list(vecs)
+                            for i in range(len(cur)):
+                                for j in range(i+1,len(cur)):
+                                    z=cur[i]^cur[j]
+                                    if z not in vecs: vecs.add(z); changed=True
+                        return tuple(sorted(vecs))
+                    def inter_sets(sets):
+                        out=set(sets[0])
+                        for st in sets[1:]: out &= set(st)
+                        return tuple(sorted(out))
+                    features[(b,'fano_X_span3')]=[span_sets([set(xf(rec,m,'X')) for m in ms]) for rec in records]
+                    features[(b,'fano_X_inter3')]=[inter_sets([set(xf(rec,m,'X')) for m in ms]) for rec in records]
+            else:
+                features[(b,'val_fano_'+ft)]=[xf(rec,ms[0],ft) for rec in records]
+# Evaluate partition purity and majority error; also check exact match to compact law classification
+# labels: UNSAT positive (21), SAT 136
+def eval_feature(vals):
+    byval=defaultdict(list)
+    for val,lab in zip(vals,labels): byval[val].append(lab)
+    shared={v:Counter(ls) for v,ls in byval.items() if len(set(ls))>1}
+    # majority tie->SAT (since SAT majority); report best
+    pred_unsat=[]
+    for val in vals:
+        c=Counter(byval[val]); pred_unsat.append(c['UNSAT']>c['SAT'])
+    conf=L.metrics(labels,pred_unsat)
+    return len(byval),len(shared),len(shared)==0,conf
+rows=[]
+for k,vals in features.items():
+    nval,nshared,sep,conf=eval_feature(vals)
+    rows.append((k,nval,nshared,sep,conf,vals))
+rows.sort(key=lambda z:(z[4][1]+z[4][2], z[1]))
+print('total m4 symmetric features',len(rows),'perfect partition',sum(1 for r in rows if r[3]))
+print('--- m4 top 40 by error ---')
+for (b,fn),nval,nshared,sep,conf,vals in rows[:40]:
+    print('err',conf[1]+conf[2],'sep',sep,'nval',nval,'shared',nshared,b,fn,'conf',conf)
+# print low-cardinality perfect features if any
+print('--- m4 perfect features nval<=20 ---')
+cnt=0
+for (b,fn),nval,nshared,sep,conf,vals in rows:
+    if sep and nval<=20:
+        print(b,fn,'nval',nval,'conf',conf)
+        cnt+=1
+print('count',cnt)
+# save feature summary
+out=[]
+for (b,fn),nval,nshared,sep,conf,vals in rows:
+    out.append({'base':b,'feature':fn,'nvalues':nval,'nshared':nshared,'sep':sep,'conf':list(conf)})
+(HERE/'m4_fano_features.json').write_text(json.dumps(out,indent=1,sort_keys=True))

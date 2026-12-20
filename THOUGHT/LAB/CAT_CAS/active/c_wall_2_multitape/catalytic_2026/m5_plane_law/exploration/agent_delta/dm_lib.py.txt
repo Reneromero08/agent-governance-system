@@ -1,0 +1,411 @@
+"""Read-only scratch library for m=5 six-slot delta-matroid / Fano / Pfaffian tests."""
+import json, itertools, time
+from collections import Counter, defaultdict
+
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parents[7] / 'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+DATA = ROOT + '/i7_dimension_strike/i7_dimension_results.json'
+M4_PROBE = ROOT + '/algebraic_plane_probe.py'
+
+def load_m5_planes():
+    d = json.load(open(DATA))
+    planes = []
+    for x in d['fresh_kernels']['samples']:
+        if x['dim'] == 2:
+            planes.append((x['id'], x['family'], x['status'],
+                           [int(w, 16) for w in x['basis_hex']]))
+    planes.append(('K_star', 'K_star', 'UNSAT',
+                   [int(w, 16) for w in d['minimal_K_star']['basis_hex']]))
+    return planes
+
+def load_m4_planes():
+    # read embedded constants without executing main; import with -B is safe and no file writes
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('apl_probe', M4_PROBE)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    bad = {tuple(sorted((a, b, a ^ b))) for a, b in mod.PLANES_21}
+    planes = []
+    for u, v, mass in mod.ORBIT_REPS:
+        key = tuple(sorted((u, v, u ^ v)))
+        status = 'UNSAT' if key in bad else 'SAT'
+        planes.append((f'm4_{u}_{v}', status, [u, v]))
+    return planes, mod
+
+def slots(w, m):
+    tails = [(w >> (m * j)) & ((1 << m) - 1) for j in range(m)]
+    v0 = 0
+    for t in tails:
+        v0 ^= t
+    return [v0] + tails
+
+def rank_vecs(vs):
+    basis = {}
+    for x in vs:
+        while x:
+            b = x.bit_length() - 1
+            p = basis.get(b)
+            if p is None:
+                basis[b] = x
+                break
+            x ^= p
+    return len(basis)
+
+def dot(a, b):
+    return (a & b).bit_count() & 1
+
+def xor_all(vs):
+    r = 0
+    for v in vs:
+        r ^= v
+    return r
+
+# ---------- delta-matroid primitives on n<=6 elements ----------
+def feasible_bits(family):
+    bits = 0
+    for X in family:
+        bits |= 1 << X
+    return bits
+
+def bits_list(bits):
+    out = []
+    x = bits
+    while x:
+        lb = x & -x
+        out.append(lb.bit_length() - 1)
+        x ^= lb
+    return out
+
+def is_delta_matroid(bits, n=6):
+    F = bits_list(bits)
+    Fset = set(F)
+    if not F:
+        return False
+    for X in F:
+        for Y in F:
+            d = X ^ Y
+            for u in range(n):
+                if not (d >> u) & 1:
+                    continue
+                ok = False
+                # v in X^Y; v == u yields X^{u} ; v != u yields X^{u,v}
+                for v in range(n):
+                    if not (d >> v) & 1:
+                        continue
+                    if v == u:
+                        Z = X ^ (1 << u)
+                    else:
+                        Z = X ^ (1 << u) ^ (1 << v)
+                    if Z in Fset:
+                        ok = True
+                        break
+                if not ok:
+                    return False
+    return True
+
+def sym_rank_rows(rows, idx):
+    # rank of principal submatrix indexed by idx (list); rows is list bitmask length n
+    sub = []
+    pos = {e: k for k, e in enumerate(idx)}
+    for i in idx:
+        r = 0
+        row = rows[i]
+        for j in idx:
+            if (row >> j) & 1:
+                r |= 1 << pos[j]
+        sub.append(r)
+    return rank_vecs(sub)
+
+def d_from_sym(rows, n=6):
+    bits = 0
+    for mask in range(1 << n):
+        idx = [i for i in range(n) if (mask >> i) & 1]
+        if len(idx) == 0 or sym_rank_rows(rows, idx) == len(idx):
+            bits |= 1 << mask
+    return bits
+
+def sym_from_symfun(n, fn):
+    rows = []
+    for i in range(n):
+        r = 0
+        for j in range(n):
+            if fn(i, j) & 1:
+                r |= 1 << j
+        rows.append(r)
+    return rows
+
+# ---------- permutations / twists / Noble-Williams targets ----------
+def perm_list(n):
+    return list(itertools.permutations(range(n)))
+
+def apply_perm_mask(mask, p, n):
+    out = 0
+    for i in range(n):
+        if (mask >> i) & 1:
+            out |= 1 << p[i]
+    return out
+
+PERM_MAPS = {}
+def get_perm_maps(n):
+    if n in PERM_MAPS:
+        return PERM_MAPS[n]
+    perms = perm_list(n)
+    maps = []
+    for p in perms:
+        mp = [apply_perm_mask(x, p, n) for x in range(1 << n)]
+        maps.append(mp)
+    PERM_MAPS[n] = maps
+    return maps
+
+def perm_family(bits, mp):
+    out = 0
+    x = bits
+    while x:
+        lb = x & -x
+        X = lb.bit_length() - 1
+        x ^= lb
+        out |= 1 << mp[X]
+    return out
+
+def twist_family(bits, A, n=6):
+    out = 0
+    x = bits
+    while x:
+        lb = x & -x
+        X = lb.bit_length() - 1
+        x ^= lb
+        out |= 1 << (X ^ A)
+    return out
+
+def equivalence_orbit(bits, n=6):
+    """All families obtainable by twist by any subset and permutation of elements."""
+    out = set()
+    maps = get_perm_maps(n)
+    # twist then perm
+    for A in range(1 << n):
+        tw = twist_family(bits, A, n)
+        for mp in maps:
+            out.add(perm_family(tw, mp))
+    return out
+
+# Noble-Williams D1,D2,D3 families (even subsets of [6] minus listed sets)
+def noble_families():
+    Ev = [X for X in range(64) if X.bit_count() % 2 == 0]
+    def idxsets(lst):
+        return {sum(1 << (i - 1) for i in t) for t in lst}
+    m1 = idxsets([(1,2),(3,4),(5,6),(1,2,3,4),(3,4,5,6),(1,2,5,6),(1,2,3,4,5,6)])
+    m2 = idxsets([(1,4),(2,3),(2,4),(5,6),(3,4,5,6),(1,2,5,6),(1,2,3,4,5,6)])
+    m3 = idxsets([(1,4),(1,5),(2,6),(3,5),(4,6),(1,2,3,4),(3,4,5,6),(1,2,5,6),(1,2,3,4,5,6)])
+    out = {}
+    for name, missing in [('D1', m1), ('D2', m2), ('D3', m3)]:
+        F = [X for X in Ev if X not in missing]
+        out[name] = feasible_bits(F)
+    return out
+
+# ---------- Fano framework X(D) for symmetric F2 matrix A ----------
+def fano_X_from_sym(rows, n=6):
+    """Li-Jin-Yan: R=[I A A+I], circuits = minimal dependent subtransversals,
+    p(C) in F2^3; X(D) = orthogonal complement of span{p(C)}."""
+    # columns per skew class e: T1=e_e, T2=col_e(A), T3=col_e(A)+e_e
+    cols1 = [1 << e for e in range(n)]
+    cols2 = []
+    for e in range(n):
+        v = 0
+        for i in range(n):
+            if (rows[i] >> e) & 1:
+                v |= 1 << i
+        cols2.append(v)
+    cols3 = [cols1[e] ^ cols2[e] for e in range(n)]
+    cols_by_state = [None, cols1, cols2, cols3]
+    beta_list = []
+    # enumerate all subtransversals via product states 0..3
+    for states in itertools.product(range(4), repeat=n):
+        k = sum(1 for s in states if s)
+        if k == 0:
+            continue
+        selected = [(e, states[e]) for e in range(n) if states[e]]
+        vecs = [cols_by_state[st][e] for e, st in selected]
+        # dependency
+        if rank_vecs(vecs) != k - 1:
+            # only dependents have rank <= k-1; circuits need rank exactly k-1 and all deletions independent
+            continue
+        # all proper deletions independent => rank == k-1 for each
+        is_circuit = True
+        for j in range(k):
+            if rank_vecs(vecs[:j] + vecs[j+1:]) != k - 1:
+                is_circuit = False
+                break
+        if not is_circuit:
+            continue
+        p1 = sum(1 for e, st in selected if st == 1) & 1
+        p2 = sum(1 for e, st in selected if st == 2) & 1
+        p3 = sum(1 for e, st in selected if st == 3) & 1
+        beta_list.append((p1 << 2) | (p2 << 1) | p3)
+    # unique span of parity vectors (and note P bitset)
+    P = sorted(set(beta_list))
+    X = []
+    for beta in range(8):
+        if all((((beta >> 2) & 1) * ((p >> 2) & 1) +
+                ((beta >> 1) & 1) * ((p >> 1) & 1) +
+                (beta & 1) * (p & 1)) % 2 == 0 for p in P):
+            X.append(beta)
+    return tuple(X), tuple(P)
+
+# ---------- matrix family generators from slots ----------
+def word_matrices(P, dim):
+    n = len(P)
+    M = {}
+    def add(name, fn):
+        M[name] = sym_from_symfun(n, fn)
+    add('dot_all', lambda i, j: dot(P[i], P[j]))
+    add('dot_off', lambda i, j: 0 if i == j else dot(P[i], P[j]))
+    add('eq_all', lambda i, j: 1 if P[i] == P[j] else 0)
+    add('eq_off', lambda i, j: (1 if P[i] == P[j] else 0) if i != j else 0)
+    add('neq_off', lambda i, j: (1 if P[i] != P[j] else 0) if i != j else 0)
+    add('supp_inter_all', lambda i, j: 1 if (P[i] & P[j]) else 0)
+    add('supp_inter_off', lambda i, j: (1 if (P[i] & P[j]) else 0) if i != j else 0)
+    add('supp_disjoint_off', lambda i, j: (1 if (P[i] & P[j]) == 0 else 0) if i != j else 0)
+    add('zero_indicator', lambda i, j: 1 if (P[i] == 0 and P[j] == 0) else 0)
+    return M
+
+def plane_matrices(U, V, Z):
+    n = len(U)
+    M = {}
+    def add(name, fn):
+        M[name] = sym_from_symfun(n, fn)
+    # dot-based plane-level
+    add('pair_dot_uv', lambda i, j: dot(U[i], U[j]) ^ dot(V[i], V[j]))
+    add('pair_dot_uv_off', lambda i, j: (dot(U[i], U[j]) ^ dot(V[i], V[j])) if i != j else 0)
+    # sum over all 3 words of dot = cross U,V (GL2-invariant over nonzero words)
+    add('dot_sum3', lambda i, j: dot(U[i], U[j]) ^ dot(V[i], V[j]) ^ dot(Z[i], Z[j]))
+    add('dot_sum3_off', lambda i, j: (dot(U[i], U[j]) ^ dot(V[i], V[j]) ^ dot(Z[i], Z[j])) if i != j else 0)
+    # alternating cross U,V (= dot_sum3 actually) explicitly
+    add('cross_uv_alt', lambda i, j: dot(U[i], V[j]) ^ dot(V[i], U[j]))
+    # wedge/determinant Gram (Klein-like) for pair U,V
+    def wedge_uv(i, j):
+        return (dot(U[i], U[j]) & dot(V[i], V[j])) ^ (dot(U[i], V[j]) & dot(V[i], U[j]))
+    add('wedge_uv', wedge_uv)
+    add('wedge_uv_off', lambda i, j: wedge_uv(i, j) if i != j else 0)
+    # sum of wedge over the three word-pairs
+    def wedge_pair(A, B):
+        return lambda i, j: (dot(A[i], A[j]) & dot(B[i], B[j])) ^ (dot(A[i], B[j]) & dot(B[i], A[j]))
+    wuv, wuz, wvz = wedge_pair(U, V), wedge_pair(U, Z), wedge_pair(V, Z)
+    add('wedge_sum3pairs', lambda i, j: wuv(i, j) ^ wuz(i, j) ^ wvz(i, j))
+    add('wedge_sum3pairs_off', lambda i, j: (wuv(i, j) ^ wuz(i, j) ^ wvz(i, j)) if i != j else 0)
+    # equality-based plane matrices over the three nonzero words
+    def eq_count(i, j):
+        return (1 if U[i] == U[j] else 0) ^ (1 if V[i] == V[j] else 0) ^ (1 if Z[i] == Z[j] else 0)
+    add('eq_sum3', eq_count)
+    add('eq_sum3_off', lambda i, j: eq_count(i, j) if i != j else 0)
+    def eq_any(i, j):
+        return 1 if (U[i] == U[j] or V[i] == V[j] or Z[i] == Z[j]) else 0
+    add('eq_any3', eq_any)
+    add('eq_any3_off', lambda i, j: eq_any(i, j) if i != j else 0)
+    # slot-pair equality (linear functionals equal)
+    def pair_eq(i, j):
+        return 1 if (U[i] == U[j] and V[i] == V[j]) else 0
+    add('pair_eq_all', pair_eq)
+    add('pair_eq_off', lambda i, j: pair_eq(i, j) if i != j else 0)
+    def pair_neq(i, j):
+        return 1 if (U[i] != U[j] or V[i] != V[j]) else 0
+    add('pair_neq_off', lambda i, j: pair_neq(i, j) if i != j else 0)
+    # pair dot sum / wedge etc with offdiag zeroed for eq_any etc included above
+    return M
+
+# ---------- combinatorial matroid/code families from slot columns ----------
+def matroid_rank_fn(cols):
+    n = len(cols)
+    cache = {}
+    def r(S_mask):
+        if S_mask in cache:
+            return cache[S_mask]
+        vs = [cols[i] for i in range(n) if (S_mask >> i) & 1]
+        val = rank_vecs(vs)
+        cache[S_mask] = val
+        return val
+    return r
+
+def matroid_families(cols):
+    """Natural feasible families of a binary matroid represented by columns cols over F2.
+    Returns dict name -> 64-bit family."""
+    n = len(cols)
+    r = matroid_rank_fn(cols)
+    full = (1 << n) - 1
+    R = r(full)
+    # dual rank r*(X)=|X|-R + r(E\X)
+    def rstar(X):
+        return X.bit_count() - R + r(full ^ X)
+    out = {}
+    def fam(pred):
+        bits = 0
+        for X in range(1 << n):
+            if pred(X):
+                bits |= 1 << X
+        return bits
+    out['matroid_indep'] = fam(lambda X: r(X) == X.bit_count())
+    out['matroid_span'] = fam(lambda X: r(X) == R)
+    out['matroid_bases'] = fam(lambda X: X.bit_count() == R and r(X) == R)
+    out['matroid_cobases'] = fam(lambda X: (full ^ X).bit_count() == R and r(full ^ X) == R)
+    # independent/spanning of dual
+    out['matroid_indep_dual'] = fam(lambda X: rstar(X) == X.bit_count())
+    out['matroid_span_dual'] = fam(lambda X: rstar(X) == n - R)
+    # kernel code: subsets XOR zero
+    kern = fam(lambda X: xor_all([cols[i] for i in range(n) if (X >> i) & 1]) == 0)
+    out['kernel_code'] = kern
+    # kernel code without full set maybe derived
+    out['kernel_even'] = fam(lambda X: ((X >> i) & 1) for i in range(n)) if False else feas_with_pred_bits(kern, n, lambda X: X.bit_count() % 2 == 0)
+    # minimal nonzero codewords (circuits) as family
+    code_list = bits_list(kern)
+    circuits = []
+    for X in code_list:
+        if X == 0:
+            continue
+        proper = False
+        for Y in code_list:
+            if Y != 0 and Y != X and (Y & X) == Y:
+                proper = True
+                break
+        if not proper:
+            circuits.append(X)
+    out['kernel_circuits'] = feasible_bits(circuits)
+    return out
+
+def feas_with_pred_bits(bits, n, pred):
+    out = 0
+    for X in bits_list(bits):
+        if pred(X):
+            out |= 1 << X
+    return out
+
+def code_families_from_bits(kern_bits, n):
+    out = {}
+    out['kernel_code'] = kern_bits
+    out['kernel_even'] = feas_with_pred_bits(kern_bits, n, lambda X: X.bit_count() % 2 == 0)
+    out['kernel_nonzero_plus_empty'] = feas_with_pred_bits(kern_bits, n, lambda X: X == 0 or X != 0)
+    # nonzero codewords excluding empty (may fail delta-matroid)
+    out['kernel_nonzero'] = feas_with_pred_bits(kern_bits, n, lambda X: X != 0)
+    # alternating closure? dual code under standard F2^6 dot (GL-dependent)
+    dual = 0
+    for Y in range(1 << n):
+        # Y in K^perp iff |Y & Z| even for all Z in K; basis enough but enumerate all
+        if all(((Y & Z).bit_count() & 1) == 0 for Z in bits_list(kern_bits)):
+            dual |= 1 << Y
+    out['kernel_dual_code'] = dual
+    out['kernel_dual_even'] = feas_with_pred_bits(dual, n, lambda X: X.bit_count() % 2 == 0)
+    return out
+
+# ---------- confusion metrics ----------
+def metrics(labels, pred):
+    # label UNSAT = positive
+    tp = fn = fp = tn = 0
+    for lab, pr in zip(labels, pred):
+        pos = (lab == 'UNSAT')
+        if pr and pos: tp += 1
+        elif (not pr) and pos: fn += 1
+        elif pr and (not pos): fp += 1
+        else: tn += 1
+    return tp, fn, fp, tn
+
+def perfect(labels, pred):
+    tp, fn, fp, tn = metrics(labels, pred)
+    return fn == 0 and fp == 0 and (tp + tn == len(labels))

@@ -1,0 +1,35 @@
+import sys,json,subprocess
+from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis')
+import explore
+pub,dev=explore.load()
+allp=[('pub',nm,bad,ws) for nm,bad,ws in pub]+[('dev',nm,bad,ws) for nm,bad,ws in dev]
+exe='THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/agent_proofs/i7_d5_solver'
+def solve(item):
+    split,nm,bad,ws=item
+    p=subprocess.run([exe,'--quiet','--no-proof']+[str(w) for w in ws],capture_output=True,text=True)
+    if p.returncode!=0: raise RuntimeError(p.stderr)
+    d={'split':split,'name':nm,'bad':bad,'words':ws}
+    for line in p.stdout.splitlines():
+        if ' ' in line:
+            k,v=line.split(' ',1)
+            try: v=int(v)
+            except: pass
+            d[k]=v
+    return d
+with ThreadPoolExecutor(max_workers=12) as ex:
+    out=list(ex.map(solve,allp))
+json.dump(out,open('THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis/solve_meta.json','w'),indent=1)
+from collections import Counter,defaultdict
+print('status',Counter((r['split'],r['STATUS']) for r in out))
+print('meta keys',out[0].keys())
+for r in out:
+    if r['STATUS'] not in ('SAT','UNSAT'): print('weird',r)
+# summarize rank vs lab
+c=Counter()
+for r in out:
+    piv=r.get('PIVOTS') or r.get('PIVOTS')
+    deps=r.get('DEPS'); rows=r.get('ROWS'); rank=rows-deps if rows and deps is not None else None
+    c[(r['STATUS'],r.get('PIVOTS'),deps,r.get('ROWS'))]+=1
+print('distinct (status,pivots,deps,rows):')
+for k,v in sorted(c.items()): print(k,v)

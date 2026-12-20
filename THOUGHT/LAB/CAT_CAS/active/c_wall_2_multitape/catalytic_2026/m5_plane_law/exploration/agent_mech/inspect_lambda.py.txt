@@ -1,0 +1,36 @@
+import sys
+from itertools import combinations
+sys.dont_write_bytecode=True
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+import algebraic_plane_probe as app
+from perm_probe import permute_plane, build_system, left_deps
+
+def get_min(u0,v0,omit):
+    rest=[i for i in range(5) if i!=omit]
+    perm=(omit,)+tuple(rest)
+    u,v=permute_plane(u0,v0,perm)
+    rows,rhs,nvars,meta,s,As=build_system(u,v)
+    deps=left_deps(rows); nrows=len(rows); topid=nrows-1
+    top_dep=[d for d in deps if (d>>topid)&1]; zero=[d for d in deps if not ((d>>topid)&1)]
+    base=top_dep[0]; best=None;bestx=None
+    for mask in range(1<<len(zero)):
+        x=base
+        for j,d in enumerate(zero):
+            if (mask>>j)&1: x^=d
+        w=x.bit_count()
+        if best is None or w<best: best=w;bestx=x
+    ids=[i for i in range(nrows) if (bestx>>i)&1]
+    return u,v,rows,rhs,nvars,meta,s,As,ids
+
+for name,(u0,v0,omit) in [('p1',(4388,2099,4)),('p2',(10374,4388,0))]:
+    u,v,rows,rhs,nvars,meta,s,As,ids=get_min(u0,v0,omit)
+    print('===',name,'u,v',u,v,'omit',omit,'slots u',[ (u>>(4*j))&15 for j in range(4)], 'omitted?')
+    # reconstruct lambda_L as set of K tuples
+    byl=dict()
+    for i in ids:
+        dsz,L,K=meta[i]
+        byl.setdefault(L,[]).append(K)
+    for L in sorted(byl, key=lambda x:(len(x),x)):
+        print(' L',L,'components',len(byl[L]),byl[L])
+    print('As blocks')
+    for j,A in enumerate(As): print(' j',j,A)

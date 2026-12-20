@@ -1,0 +1,114 @@
+import sys,json,itertools
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i7_dimension_strike')
+import i7_dimension_probe as ip
+
+def load():
+    pub=[]
+    data=json.load(open('THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i7_dimension_strike/i7_dimension_results.json'))
+    for x in data['fresh_kernels']['samples']:
+        if x['dim']==2: pub.append(('pub_'+x['id'],x['status']=='UNSAT',[int(w,16) for w in x['basis_hex']]))
+    pub.append(('pub_Kstar',True,[int(w,16) for w in data['minimal_K_star']['basis_hex']]))
+    dev=[(e['id'],e['status']=='UNSAT',[e['u'],e['v']]) for e in json.load(open('THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/dev64.json'))]
+    return pub,dev
+
+def rank(vs): return ip.rank_vecs(vs)
+
+def slot_code_bits(S):
+    n=len(S); bits=0; words=[]
+    for m in range(1<<n):
+        x=0
+        for i in range(n):
+            if (m>>i)&1: x^=S[i]
+        if x==0: bits|=1<<m
+    return bits
+
+def code_stats(S):
+    n=len(S); b=slot_code_bits(S); ws=[m for m in range(1<<n) if (b>>m)&1]
+    dim=len(ws).bit_length()-1
+    wts=tuple(sorted(m.bit_count() for m in ws))
+    wh=tuple(wts.count(k) for k in range(n+1))
+    return b,dim,wh,[m for m in ws if m]
+
+def features(ws):
+    u,v=ws; z=u^v; vecs=[u,v,z]
+    SL=[ip.parts_of_word(w,5) for w in vecs]
+    F={}
+    # slot codes per word
+    cs=[code_stats(S) for S in SL]
+    F['word_dim_sorted']=tuple(sorted(c[1] for c in cs))
+    F['word_dims']=tuple(c[1] for c in cs)
+    F['word_rank_sorted']=tuple(sorted(6-c[1] for c in cs))
+    F['word_wt_hist_sorted']=tuple(sorted(c[2] for c in cs))
+    F['word_code_sizes_sorted']=tuple(sorted(len(c[3])+1 for c in cs))
+    # combined ranks
+    allslots=[x for S in SL for x in S]
+    F['rank_all']=rank(allslots)
+    F['rank_pair_uv']=rank(SL[0]+SL[1])
+    F['rank_pair_uv_sorted']=tuple(sorted(rank(SL[a]+SL[b]) for a,b in [(0,1),(0,2),(1,2)]))
+    F['rank_pairs']=tuple(rank(SL[a]+SL[b]) for a,b in [(0,1),(0,2),(1,2)])
+    # unique slots counts etc
+    F['n_distinct_all']=len(set(allslots))
+    F['n_distinct_per_word_sorted']=tuple(sorted(len(set(S)) for S in SL))
+    F['n_zero_per_word_sorted']=tuple(sorted(sum(x==0 for x in S) for S in SL))
+    F['mult_hist_all']=tuple(sorted(Counter(allslots).values(),reverse=True))
+    for idx,nm in enumerate(['uv','uz','vz']):
+        a,b=[(0,1),(0,2),(1,2)][idx]
+        C=SL[a]+SL[b]; cc=Counter(C)
+        eq=sum(c*(c-1)//2 for c in cc.values())
+        cross=sum(Counter(SL[a])[x]*Counter(SL[b])[x] for x in set(SL[a])&set(SL[b]))
+        inter=sum(1 for x in set(SL[a]) if x in set(SL[b]))
+        F[f'eq_cnt_{nm}']=eq
+        F[f'eq_par_{nm}']=eq&1
+        F[f'cross_cnt_{nm}']=cross
+        F[f'cross_par_{nm}']=cross&1
+        F[f'inter_{nm}']=inter
+        # equality graph components? number of matched slots pairs
+    F['eq_cnt_sorted']=tuple(sorted(F[f'eq_cnt_{nm}'] for nm in ['uv','uz','vz']))
+    F['eq_par_sorted']=tuple(sorted(F[f'eq_par_{nm}'] for nm in ['uv','uz','vz']))
+    F['cross_par_sorted']=tuple(sorted(F[f'cross_par_{nm}'] for nm in ['uv','uz','vz']))
+    # same-position equality counts across words: u_i==v_i etc.
+    F['same_pos_eq_sorted']=tuple(sorted(sum(SL[a][i]==SL[b][i] for i in range(6)) for a,b in [(0,1),(0,2),(1,2)]))
+    # more: collisions between word slots in shifted positions? 
+    # pairwise linear dependence rank: number of triples etc
+    # dot product matrix ranks (Gram over F2) for 6/12/18 slot vectors
+    for tag,vs in [('all',allslots),('uv',SL[0]+SL[1])]:
+        n=len(vs)
+        rows=[sum(((vs[i]&vs[j]).bit_count()&1)<<j for j in range(n)) for i in range(n)]
+        F[f'gram_rank_{tag}']=rank(rows)
+    # per word code weight parity etc
+    F['word_min_wt_sorted']=tuple(sorted(min(m.bit_count() for m in c[3] if m.bit_count()) for c in cs))
+    F['word_nunq_sorted']=tuple(sorted(len(set(x for x in S)) for S in SL))
+    # word code dual dimension etc trivial
+    return F
+
+def evaluate(rows,feat):
+    vals=[r[2][feat] for r in rows]; labs=[r[1] for r in rows]
+    by=defaultdict(Counter)
+    for val,lab in zip(vals,labs): by[val][lab]+=1
+    # error if majority (ties both ways)
+    err_ge=sum(min(c[True],c[False]) for c in by.values())
+    err_gt=sum(min(c[True],c[False]) for c in by.values() if c[True]!=c[False]) # tie choose SAT/UNSAT same error min
+    # best majority error = sum min always; ties can be chosen per value -> error min too! so same.
+    return len(by), err_ge, by
+
+if __name__=='__main__':
+    pub,dev=load()
+    rows=[(nm,bad,features(ws),'pub') for nm,bad,ws in pub]+[(nm,bad,features(ws),'dev') for nm,bad,ws in dev]
+    keys=list(rows[0][2].keys())
+    # print per-key accuracy both sets
+    res=[]
+    for k in keys:
+        p=rows[:13]; d=rows[13:]
+        np_,ep,bp=evaluate(p,k); nd,ed,bd=evaluate(d,k); na,ea,ba=evaluate(rows,k)
+        res.append((ea,ep,ed,np_,nd,k,ba))
+    res.sort()
+    print('Total n',len(rows),'bad',sum(r[1] for r in rows))
+    print('=== best features on all77 (and pub/dev err) ===')
+    for ea,ep,ed,np_,nd,k,ba in res[:40]:
+        print(f'allerr {ea:2d} puberr {ep:2d} deverr {ed:2d} nv {np_:2d}/{nd:2d} {k}')
+    print('\n=== detailed best 10 feature value->counts ===')
+    for ea,ep,ed,np_,nd,k,ba in res[:10]:
+        print('\n',k,'err',ea)
+        for val,c in sorted(ba.items(),key=lambda kv:str(kv[0])):
+            print('  ',val,dict(c))

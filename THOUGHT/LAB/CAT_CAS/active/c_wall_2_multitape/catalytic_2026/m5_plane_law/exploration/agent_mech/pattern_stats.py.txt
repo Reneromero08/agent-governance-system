@@ -1,0 +1,29 @@
+import sys
+from collections import Counter, defaultdict
+sys.dont_write_bytecode=True
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+import algebraic_plane_probe as app
+
+def info(u,v):
+    z=u^v; ws=[u,v,z]
+    zero_pos=[tuple(i for i,x in enumerate(app.slots4(w)) if x==0) for w in ws]
+    k=[5-len(zp) for zp in zero_pos]
+    I=[sum(c*(c-1)//2 for c in Counter(app.slots4(w)).values())&1 for w in ws]
+    C=[sum(Counter(app.slots4(ws[a]))[val]*Counter(app.slots4(ws[b]))[val] for val in set(app.slots4(ws[a]))&set(app.slots4(ws[b])))&1 for a,b in ((0,1),(0,2),(1,2))]
+    e=[I[a]+I[b]+Cidx for Cidx,(a,b) in zip(C,((0,1),(0,2),(1,2)))]
+    return tuple(sorted(k)),tuple(sorted(I)),tuple(sorted(C)),tuple(sorted(e)),tuple(len(zp) for zp in zero_pos), tuple(zp for zp in zero_pos)
+
+for label, filt in [('BAD',True),('SAT',False)]:
+    cnt=Counter(); zpos=Counter(); kpat=Counter()
+    for u,v,mass in app.ORBIT_REPS:
+        if app.is_catalog_excluded(u,v)!=filt: continue
+        tp=info(u,v)
+        cnt[(tp[0],tp[1],tp[2],tp[3])]+=1
+        zpos[tp[4]]+=1
+        kpat[tp[0]]+=1
+    print(label,'n',sum(cnt.values()))
+    print(' kpat',kpat)
+    print(' zero pattern counts (#zeros per word in order x,y,z)',zpos)
+    print(' detailed (k_sorted,I_sorted,C_sorted,e_sorted):')
+    for key,c in sorted(cnt.items(), key=lambda kv:-kv[1]):
+        print('  ',c,key)

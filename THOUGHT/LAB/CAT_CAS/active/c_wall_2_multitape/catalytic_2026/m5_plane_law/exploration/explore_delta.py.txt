@@ -1,0 +1,131 @@
+import sys,json
+from collections import Counter
+from itertools import combinations,permutations
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i7_dimension_strike')
+import i7_dimension_probe as ip
+data=json.load(open('THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i7_dimension_strike/i7_dimension_results.json'))
+planes=[]
+for x in data['fresh_kernels']['samples']:
+ if x['dim']==2: planes.append((x['id'],x['status'],[int(w,16) for w in x['basis_hex']]))
+planes.append(('K_star','UNSAT',[int(w,16) for w in data['minimal_K_star']['basis_hex']]))
+
+def mat_rank(rows):
+    b={}
+    for x in rows:
+        while x:
+            k=x.bit_length()-1
+            if k in b: x^=b[k]
+            else: b[k]=x; break
+    return len(b)
+
+def D_feasible(M):
+    # M 6x6 symmetric matrix represented list rows bitmask
+    feas=0
+    for mask in range(64):
+        idx=[i for i in range(6) if (mask>>i)&1]
+        rows=[]
+        for i in idx:
+            r=0
+            for jj,j in enumerate(idx):
+                if (M[i]>>j)&1: r|=1<<jj
+            rows.append(r)
+        if mat_rank(rows)==len(idx): feas |= 1<<mask
+    return feas
+
+def twist_mask(mask,A):
+    out=0
+    for X in range(64):
+        if (mask>>X)&1: out |= 1<<(X^A)
+    return out
+
+def perm_masks():
+    arr=[]
+    for p in permutations(range(6)):
+        mp=[]
+        for X in range(64):
+            Y=0
+            for i in range(6):
+                if (X>>i)&1: Y|=1<<p[i]
+            mp.append(Y)
+        arr.append(mp)
+    return arr
+PERMS=perm_masks()
+def equiv_key(feas):
+    # canonical min over permutations and twist; note twist after/before perm? twist subset and relabel; all twists and perms cover.
+    best=None
+    # generate all twists first unique
+    twists=set()
+    for A in range(64): twists.add(twist_mask(feas,A))
+    for tw in twists:
+        for mp in PERMS:
+            out=0; x=tw
+            while x:
+                lb=x&-x; X=lb.bit_length()-1; x^=lb
+                out |= 1<<mp[X]
+            if best is None or out<best: best=out
+    return best
+
+# D1,D2,D3 from Noble-Williams
+Ev=[X for X in range(64) if X.bit_count()%2==0]
+def feasible_from_list(F): return sum(1<<X for X in F)
+missing1=[sum(1<<(i-1) for i in inds) for inds in ([1,2],[3,4],[5,6],[1,2,3,4],[3,4,5,6],[1,2,5,6],[1,2,3,4,5,6])]
+F1=[X for X in Ev if X not in set(missing1)]
+missing2=[sum(1<<(i-1) for i in inds) for inds in ([1,4],[2,3],[2,4],[5,6],[3,4,5,6],[1,2,5,6],[1,2,3,4,5,6])]
+F2=[X for X in Ev if X not in set(missing2)]
+missing3=[sum(1<<(i-1) for i in inds) for inds in ([1,4],[1,5],[2,6],[3,5],[4,6],[1,2,3,4],[3,4,5,6],[1,2,5,6],[1,2,3,4,5,6])]
+F3=[X for X in Ev if X not in set(missing3)]
+keys={}
+for label,F in [('D1',F1),('D2',F2),('D3',F3)]:
+    k=equiv_key(feasible_from_list(F)); keys[label]=k; print(label,'feas count',len(F),'key',hex(k))
+
+def sym_gram(W):
+    S=ip.parts_of_word(W,5)
+    rows=[]
+    for i in range(6):
+        r=0
+        for j in range6 if False else range(6):
+            if (S[i]&S[j]).bit_count()%2: r|=1<<j
+        rows.append(r)
+    return rows
+def sym_eq(W):
+    S=ip.parts_of_word(W,5); rows=[]
+    for i in range(6):
+        r=0
+        for j in range(6):
+            if S[i]==S[j]: r|=1<<j
+        rows.append(r)
+    return rows
+def sym_bilinear(A,B):
+    SA=ip.parts_of_word(A,5); SB=ip.parts_of_word(B,5); rows=[]
+    for i in range(6):
+        r=0
+        for j in range(6):
+            v=((SA[i]&SB[j]).bit_count()^(SB[i]&SA[j]).bit_count())&1
+            if v: r|=1<<j
+        rows.append(r)
+    return rows
+for name,label,(u,v) in planes:
+    z=u^v; ws=[u,v,z]
+    cands={}
+    for wi,W in enumerate(ws):
+        cands[f'gram{wi}']=sym_gram(W)
+        cands[f'eq{wi}']=sym_eq(W)
+    # pair bilinear
+    cands['bil01']=sym_bilinear(u,v)
+    cands['bil02']=sym_bilinear(u,z)
+    cands['bil12']=sym_bilinear(v,z)
+    # maybe cross equality symmetric from words
+    out=[]
+    for cname,M in cands.items():
+        feas=D_feasible(M)
+        parity=set(X.bit_count()%2 for X in range(64) if (feas>>X)&1)
+        k=equiv_key(feas)
+        out.append((cname,feas.bit_count(),sorted(parity),k))
+    # print unique keys/match
+    hits=[c for c,nr,par,k in out if k in keys.values() and k not in [equiv_key(D_feasible(M)) for M in []]]
+    # simplify print vectors of (#feas, parity, key match)
+    summary=[]
+    for c,nr,par,k in out:
+        lab=[kk for kk,vv in keys.items() if vv==k]
+        summary.append(f'{c}:{nr}/{par}/{"match"+lab[0] if lab else hex(k)[:8]}')
+    print(name,label,' | '.join(summary))

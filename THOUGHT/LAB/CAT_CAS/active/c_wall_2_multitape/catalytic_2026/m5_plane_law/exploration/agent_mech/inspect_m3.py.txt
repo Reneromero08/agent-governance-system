@@ -1,0 +1,48 @@
+import sys
+from itertools import combinations
+from collections import Counter
+sys.dont_write_bytecode=True
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+import algebraic_plane_probe as app
+
+def slots_m(w,m):
+    mask=(1<<m)-1
+    chunks=[(w>>(m*j))&mask for j in range(m)]
+    s=0
+    for c in chunks: s^=c
+    return (s,)+tuple(chunks)
+def forbidden_m(w,m):
+    vals=[v for v in slots_m(w,m) if v]
+    return len(vals)>=2 and app.rank_vecs(vals)==len(vals)-1
+def build_system(u,v,m):
+    total=m*m
+    cols,s=app.build_columns_from_kernel([u,v],total,m)
+    As=[cols[m*j:m*j+m] for j in range(m)]
+    rows,rhs,nvars=app.build_homog_rows(As,m,s)
+    return rows,rhs,nvars,s,As
+
+def witness_words(u,v,m):
+    rows,rhs,nvars,s,As=build_system(u,v,m)
+    res=app.solve_gf2(rows,rhs,nvars)
+    print('m',m,'u,v',u,v,'sat',res['sat'],'rank',res['rank'],'nvars',nvars,'rows',len(rows),'s',s)
+    if res['sat']:
+        sol=res['witness']
+        mons=[sum(1<<b for b in comb) for comb in combinations(range(s),m)]
+        for j in range(m):
+            terms=[]
+            for i,S in enumerate(mons):
+                if (sol>>(i*m+j))&1:
+                    terms.append(tuple(b for b in range(s) if (S>>b)&1))
+            print(' P_%d (%d terms):'%(j,len(terms)),terms)
+    return res
+
+if __name__=='__main__':
+    # example m=3 plane 73,146,219
+    witness_words(73,146,3)
+    # m=4 first SAT rep
+    sat=None
+    for u,v,mass in app.ORBIT_REPS:
+        if not app.is_catalog_excluded(u,v):
+            sat=(u,v); break
+    print('m4 sat rep',sat)
+    witness_words(sat[0],sat[1],4)

@@ -1,0 +1,152 @@
+import json, sys
+from pathlib import Path
+from collections import Counter, defaultdict
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+import dm_lib as L
+R=json.load(open(HERE/'m5_ab_results.json'))
+recs=R['per_plane']
+labels=[r['label'] for r in recs]
+names=[r['name'] for r in recs]
+print('ACTUAL LABEL COUNTS',Counter(labels))
+# check all plane status from load
+planes=L.load_m5_planes()
+print('planes count',len(planes),'statuses',Counter(p[2] for p in planes))
+# per plane summary table
+print('\n=== per-plane basic slot features ===')
+def slot_stats(w,m=5):
+    S=L.slots(w,m)
+    nz=[x for x in S if x]
+    cnt=Counter(S)
+    part=tuple(sorted(Counter(S).values(),reverse=True))
+    zerosum=sum(1 for mask in range(1,1<<len(S)) if L.xor_all([S[i] for i in range(len(S)) if mask>>i&1])==0)
+    return len(S)-len(nz), len(nz), L.rank_vecs(nz), len(S)-L.rank_vecs(nz), part, zerosum
+for nm,fam,status,(u,v) in planes:
+    ws=[u,v,u^v]
+    stats=[slot_stats(w) for w in ws]
+    zeros=sorted([s[0] for s in stats])
+    ranks=sorted([s[2] for s in stats])
+    nulls=sorted([s[3] for s in stats])
+    parts=tuple(sorted([s[4] for s in stats],key=repr))
+    print(nm,status,'slots',[hex(w) for w in ws],'zero#',zeros,'rank',ranks,'null',nulls,'eqpart',parts)
+# helper feature evaluation for fixed boolean/categorical with majority tie SAT? use majority as before
+def eval_partition(vals):
+    byval=defaultdict(list)
+    for v,lab in zip(vals,labels): byval[v].append(lab)
+    shared={v:Counter(ls) for v,ls in byval.items() if len(set(ls))>1}
+    # majority tie->UNSAT? show both tie rules; choice > SAT vs >= UNSAT
+    preds={}
+    for tie in (False,True):
+        pred=[]
+        for v in vals:
+            c=Counter(byval[v])
+            pred.append(c['UNSAT']>=c['SAT'] if tie else c['UNSAT']>c['SAT'])
+        preds[tie]=L.metrics(labels,pred)
+    return len(byval),len(shared),len(shared)==0,{str(k):list(v) for k,v in preds.items()}, {repr(k):dict(Counter(v)) for k,v in shared.items()}
+# build basic plane features
+feats={}
+stats_by_plane=[]
+for nm,fam,status,(u,v) in planes:
+    st=[slot_stats(w) for w in [u,v,u^v]]
+    zeros=tuple(sorted(s[0] for s in st))
+    nz=tuple(sorted(s[1] for s in st))
+    ranks=tuple(sorted(s[2] for s in st))
+    nulls=tuple(sorted(s[3] for s in st))
+    eqmax=tuple(sorted(max(s[4]) for s in st))
+    eqpart=tuple(sorted((s[4] for s in st),key=repr))
+    zsum=tuple(sorted(s[5] for s in st))
+    stats_by_plane.append({'name':nm,'label':status,'zeros':zeros,'nz':nz,'ranks':ranks,'nulls':nulls,'eqmax':eqmax,'eqpart':eqpart,'zerosum':zsum})
+for key in ['zeros','nz','ranks','nulls','eqmax','eqpart','zerosum']:
+    feats['slot_'+key]=[tuple(x[key]) for x in stats_by_plane]
+# simple boolean/derived features from slot stats
+feats['slot_any_zero']=[1 if any(x['zeros']) else 0 for x in stats_by_plane]
+feats['slot_all_zero_slot_words']=[sum(1 for z in x['zeros'] if z>0) for x in stats_by_plane]
+feats['slot_rank_sum']=[sum(x['ranks']) for x in stats_by_plane]
+feats['slot_null_sum']=[sum(x['nulls']) for x in stats_by_plane]
+print('\n=== simple slot feature partition results ===')
+for k,v in feats.items():
+    nv,ns,sep,preds,shared=eval_partition(v)
+    print(k,'nval',nv,'shared',ns,'sep',sep,'conf_gt',preds['False'],'conf_ge',preds['True'])
+    if ns: print('  shared',shared)
+# extract matroid bases counts per word from saved records
+base_info={}
+for rec in recs:
+    vals={}
+    for ci in range(3):
+        f=f'w{ci}_matroid_bases'
+        vals[ci]=rec['families'][f]['count']
+    base_info[rec['name']]=tuple(sorted(vals.values()))
+print('\n=== matroid basis count triples (sorted) ===')
+for nm,lab in zip(names,labels): print(nm,lab,base_info[nm])
+print('feature eval', eval_partition([base_info[n] for n in names]))
+
+# Fano features summary
+F=json.load(open(HERE/'m5_sym_features.json'))
+fano=[r for r in F if 'fano' in r['feature']]
+print('\n=== Fano X features summary: total',len(fano),'===')
+# show distribution of X values and best by error
+def err_of(r):
+    ev=r['eval']; return ev['conf_ge'][1]+ev['conf_ge'][2]
+fano_sorted=sorted(fano,key=lambda r:(err_of(r),r['eval']['nvalues']))
+for r in fano_sorted[:35]:
+    ev=r['eval']
+    print('err',err_of(r),'sep',ev['sep'],'nval',ev['nvalues'],'shared',ev['nshared'],r['base'],r['feature'],'conf',ev['conf_ge'])
+# low cardinality fano features
+print('--- Fano nvalues<=8 ---')
+for r in fano_sorted:
+    ev=r['eval']
+    if ev['nvalues']<=8:
+        print('err',err_of(r),'sep',ev['sep'],'nval',ev['nvalues'],r['base'],r['feature'],'conf',ev['conf_ge'],'byval',ev['byval'])
+print('\nFano perfect partition features:',sum(1 for r in fano if r['eval']['sep']),'of',len(fano))
+print('Fano perfect & nval<=8:',sum(1 for r in fano if r['eval']['sep'] and r['eval']['nvalues']<=8))
+
+# Pfaffian matrix features from saved sizes
+# identify alternating matrix candidate bases (diag0 matrices)
+alt_names=['w_dot_off','w_eq_off','w_neq_off','w_supp_inter_off','w_supp_disjoint_off',
+ 'p_pair_dot_uv_off','p_cross_uv_alt','p_dot_sum3_off','p_wedge_uv_off','p_wedge_sum3pairs_off',
+ 'p_eq_sum3_off','p_eq_any3_off','p_pair_eq_off','p_pair_neq_off']
+print('\n=== Pfaffian profile feature eval for alternating 6-slot matrices ===')
+# We'll reconstruct per-plane metrics from records: for word-level base w_NAME, families w0_NAME etc sizes tuple length7
+def get_base_val(rec,bname):
+    if bname.startswith('w_'):
+        nm=bname[2:]
+        return tuple(sorted((rec['families'][f'w{i}_{nm}']['sizes'] for i in range(3)),key=repr))
+    else:
+        return rec['families'][bname]['sizes']
+pf_feats={}
+for b in alt_names:
+    # ensure exists
+    if b not in F[0]['base'] and b not in [r['base'] for r in F]: pass
+    vals_sizes=[get_base_val(rec,b) for rec in recs]
+    pf_feats[b+'_sizes']=vals_sizes
+    if b.startswith('p_'):
+        # derive bits per plane
+        pf_feats[b+'_pf6']=[int(v[6]>0) for v in vals_sizes]
+        pf_feats[b+'_pf4count']=[v[4] for v in vals_sizes]
+        pf_feats[b+'_pf4parity']=[v[4]&1 for v in vals_sizes]
+        pf_feats[b+'_feas_count']=[sum(v) for v in vals_sizes]
+        pf_feats[b+'_feas_parity']=[sum(v)&1 for v in vals_sizes]
+    else:
+        # word level: sorted triple of each scalar
+        for idx,label in [(4,'pf4count'),(6,'pf6')]:
+            arr=[tuple(sorted(v[i] for v in vs[0]) for vs in []) ] # placeholder
+        # vs is tuple of 3 sizes; compute per word scalar
+        pf_feats[b+'_pf4count_ms']=[tuple(sorted(v[4] for v in vs)) for vs in vals_sizes]
+        pf_feats[b+'_pf6_ms']=[tuple(sorted(v[6] for v in vs)) for vs in vals_sizes]
+        pf_feats[b+'_feas_count_ms']=[tuple(sorted(sum(v) for v in vs)) for vs in vals_sizes]
+        pf_feats[b+'_pf4parity_ms']=[tuple(sorted(v[4]&1 for v in vs)) for vs in vals_sizes]
+        pf_feats[b+'_feas_parity_ms']=[tuple(sorted(sum(v)&1 for v in vs)) for vs in vals_sizes]
+print('evaluating',len(pf_feats),'pfaffian features')
+pf_res=[]
+for k,v in pf_feats.items():
+    nv,ns,sep,preds,shared=eval_partition(v)
+    pf_res.append((k,nv,ns,sep,preds,shared,v))
+pf_res.sort(key=lambda x:min(x[4]['False'][1]+x[4]['False'][2],x[4]['True'][1]+x[4]['True'][2]))
+for k,nv,ns,sep,preds,shared,v in pf_res[:35]:
+    print(k,'nval',nv,'shared',ns,'sep',sep,'conf_gt',preds['False'],'conf_ge',preds['True'])
+# specifically show p_wedge_uv per-plane sizes and values
+print('\n=== p_wedge_uv per-plane Pfaffian profile (sizes 0..6) ===')
+for rec in recs:
+    v=rec['families']['p_wedge_uv']['sizes']
+    v2=rec['families']['p_wedge_uv_off']['sizes']
+    print(rec['name'],rec['label'],'wedge_uv',v,'off',v2)

@@ -1,0 +1,1205 @@
+{
+  "planes": [
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_00",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        5,
+        7,
+        12
+      ],
+      "words": [
+        3674116,
+        16835650
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_01",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        6,
+        7,
+        11
+      ],
+      "words": [
+        12849665,
+        1090316
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_02",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        6,
+        9
+      ],
+      "words": [
+        17829409,
+        16814658
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_03",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        7,
+        6,
+        11
+      ],
+      "words": [
+        8446025,
+        1574084
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_04",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        5,
+        7,
+        10
+      ],
+      "words": [
+        16844048,
+        18407426
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_05",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        8
+      ],
+      "words": [
+        2886177,
+        3450882
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_06",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        6,
+        7,
+        11
+      ],
+      "words": [
+        8684688,
+        2639924
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_07",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        12
+      ],
+      "words": [
+        2695302,
+        313090
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_08",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        4,
+        11
+      ],
+      "words": [
+        11305026,
+        16908321
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_09",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        6,
+        7,
+        11
+      ],
+      "words": [
+        135750,
+        8422794
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_10",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        12
+      ],
+      "words": [
+        1224738,
+        23138944
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_11",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        12
+      ],
+      "words": [
+        17437736,
+        1102097
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_12",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        7,
+        7,
+        10
+      ],
+      "words": [
+        2114444,
+        4851206
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_13",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        6,
+        11
+      ],
+      "words": [
+        8552711,
+        1319956
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_14",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        6,
+        7,
+        9
+      ],
+      "words": [
+        18366498,
+        21791360
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_15",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        6,
+        9
+      ],
+      "words": [
+        4200112,
+        17437248
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_16",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        7,
+        7,
+        12
+      ],
+      "words": [
+        8667937,
+        3678864
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_17",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        7,
+        7,
+        10
+      ],
+      "words": [
+        9971722,
+        8536454
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_18",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        6
+      ],
+      "words": [
+        83568,
+        2131057
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_19",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        12
+      ],
+      "words": [
+        67946,
+        6463494
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_20",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        6,
+        9
+      ],
+      "words": [
+        12720448,
+        8390025
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_21",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        12
+      ],
+      "words": [
+        1599568,
+        19144866
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_22",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        8
+      ],
+      "words": [
+        6361668,
+        18974785
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_23",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        10
+      ],
+      "words": [
+        17417218,
+        1576081
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_24",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        7,
+        7,
+        10
+      ],
+      "words": [
+        20972940,
+        16912970
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_25",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        6,
+        5,
+        7
+      ],
+      "words": [
+        272664,
+        8521864
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_26",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        6,
+        7
+      ],
+      "words": [
+        4458850,
+        12648834
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_27",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        10
+      ],
+      "words": [
+        285320,
+        4786948
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_28",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        5,
+        8
+      ],
+      "words": [
+        17977380,
+        17301780
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_29",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        10
+      ],
+      "words": [
+        1655316,
+        7868419
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_30",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        12
+      ],
+      "words": [
+        21119140,
+        25727240
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_31",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        6,
+        7,
+        11
+      ],
+      "words": [
+        4739078,
+        2239620
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_32",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        7,
+        6,
+        13
+      ],
+      "words": [
+        2639492,
+        25266177
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_33",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        8
+      ],
+      "words": [
+        3279010,
+        9471170
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_34",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        6,
+        7,
+        13
+      ],
+      "words": [
+        16859161,
+        1712900
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_35",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        6,
+        7,
+        11
+      ],
+      "words": [
+        1180481,
+        4279812
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_36",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        8
+      ],
+      "words": [
+        270906,
+        8718388
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_37",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        7,
+        7,
+        12
+      ],
+      "words": [
+        17990288,
+        5525570
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_38",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        5,
+        6,
+        11
+      ],
+      "words": [
+        12615728,
+        2638148
+      ]
+    },
+    {
+      "family": "sparse7",
+      "id": "val_sparse7_39",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        7,
+        7,
+        6
+      ],
+      "words": [
+        1189140,
+        1712645
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_00",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        12,
+        12,
+        14
+      ],
+      "words": [
+        12989142,
+        18766218
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_01",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        8,
+        12,
+        10
+      ],
+      "words": [
+        8512545,
+        11234946
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_02",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        8,
+        12,
+        10
+      ],
+      "words": [
+        4527297,
+        14162409
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_03",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        12,
+        11,
+        13
+      ],
+      "words": [
+        5488829,
+        21551218
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_04",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        11,
+        9,
+        12
+      ],
+      "words": [
+        18551011,
+        4870476
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_05",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        8,
+        8,
+        12
+      ],
+      "words": [
+        26616192,
+        4523212
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_06",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        11,
+        12,
+        13
+      ],
+      "words": [
+        2431452,
+        12710941
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_07",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        10,
+        8,
+        12
+      ],
+      "words": [
+        17962649,
+        4405440
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_08",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        12,
+        10,
+        10
+      ],
+      "words": [
+        22315516,
+        21144117
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_09",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        11,
+        11,
+        12
+      ],
+      "words": [
+        27822890,
+        15310937
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_10",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        8,
+        10,
+        14
+      ],
+      "words": [
+        25859584,
+        5506771
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_11",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        10,
+        12,
+        16
+      ],
+      "words": [
+        21333400,
+        19679463
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_12",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        11,
+        10,
+        15
+      ],
+      "words": [
+        6592633,
+        1996048
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_13",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        12,
+        10,
+        14
+      ],
+      "words": [
+        23795333,
+        3484872
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_14",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        12,
+        12,
+        12
+      ],
+      "words": [
+        17423507,
+        1384053
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_15",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        10,
+        11,
+        9
+      ],
+      "words": [
+        19345548,
+        18233776
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_16",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        12,
+        12,
+        10
+      ],
+      "words": [
+        3685021,
+        12135664
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_17",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        12,
+        10,
+        12
+      ],
+      "words": [
+        21634587,
+        6374972
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_18",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        8,
+        11,
+        13
+      ],
+      "words": [
+        18040448,
+        25861189
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_19",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        12,
+        12,
+        8
+      ],
+      "words": [
+        23160618,
+        31663653
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_20",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        10,
+        10,
+        14
+      ],
+      "words": [
+        12978595,
+        19438630
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_21",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        12,
+        12,
+        8
+      ],
+      "words": [
+        16527106,
+        32793392
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_22",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        11,
+        10,
+        15
+      ],
+      "words": [
+        7353778,
+        17570390
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_23",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        12,
+        12,
+        14
+      ],
+      "words": [
+        29577550,
+        26777788
+      ]
+    },
+    {
+      "family": "medium12",
+      "id": "val_medium12_24",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        10,
+        12,
+        14
+      ],
+      "words": [
+        23204395,
+        13741635
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_00",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        13,
+        16,
+        13
+      ],
+      "words": [
+        4928219,
+        23395243
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_01",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        15,
+        10,
+        13
+      ],
+      "words": [
+        24535917,
+        7609890
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_02",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        13,
+        16,
+        11
+      ],
+      "words": [
+        30207170,
+        32132075
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_03",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        18,
+        14,
+        12
+      ],
+      "words": [
+        31256223,
+        6993118
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_04",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        9,
+        12,
+        11
+      ],
+      "words": [
+        1140516,
+        10030457
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_05",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        12,
+        15,
+        9
+      ],
+      "words": [
+        24278340,
+        20179414
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_06",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        10,
+        14,
+        12
+      ],
+      "words": [
+        22172834,
+        20852152
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_07",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        14,
+        11,
+        9
+      ],
+      "words": [
+        5823350,
+        7380868
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_08",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        17,
+        13,
+        10
+      ],
+      "words": [
+        31453088,
+        23011637
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_09",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        8,
+        15,
+        13
+      ],
+      "words": [
+        5312563,
+        22854377
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_10",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        14,
+        15,
+        5
+      ],
+      "words": [
+        18667765,
+        27120085
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_11",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        11,
+        16,
+        11
+      ],
+      "words": [
+        8135333,
+        31370097
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_12",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        15,
+        12,
+        11
+      ],
+      "words": [
+        16531141,
+        5674828
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_13",
+      "label_unsat": false,
+      "status": "SAT",
+      "word_weights": [
+        17,
+        12,
+        17
+      ],
+      "words": [
+        30241757,
+        7007780
+      ]
+    },
+    {
+      "family": "dense",
+      "id": "val_dense_14",
+      "label_unsat": true,
+      "status": "UNSAT",
+      "word_weights": [
+        13,
+        12,
+        17
+      ],
+      "words": [
+        21765933,
+        31657170
+      ]
+    }
+  ],
+  "schema": "m5_plane_law.agent_proofs.validation.v1"
+}

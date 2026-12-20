@@ -1,0 +1,52 @@
+"""Exploratory features on the 157 m=4 orbit planes vs labels."""
+import json
+from collections import Counter, defaultdict
+
+from common import (SCRATCH, load_alg_probe, plane_structure, rank_vecs)
+
+
+def main():
+    ap = load_alg_probe()
+    reps = list(ap.ORBIT_REPS)
+    bad = []
+    sat = []
+    feats = {}
+    for u, v, mass in reps:
+        st = plane_structure(u, v, 4)
+        lab = ap.is_catalog_excluded(u, v)
+        st["label_unsat"] = lab
+        st["mass"] = mass
+        feats[(u, v)] = st
+        (bad if lab else sat).append((u, v, mass, st))
+    print("n bad", len(bad), "n sat", len(sat))
+    # quick stats
+    for label, arr in (("UNSAT", bad), ("SAT", sat)):
+        print("==", label)
+        print(" ranks", Counter(tuple(st["word_rank_triple_sorted"]) for _, _, _, st in arr).most_common(20))
+        print(" nzn", Counter(tuple(st["word_nzn_triple_sorted"]) for _, _, _, st in arr).most_common(20))
+        print(" zcounts", Counter(tuple(st["zero_slot_counts"]) for _, _, _, st in arr).most_common(20))
+        print(" parity triple", Counter(tuple(st["pair_equal_parity"]["sorted_triple"]) for _, _, _, st in arr))
+        print(" eqpar triple sorted", Counter(tuple(st["word_equal_pair_parity_triple_sorted"]) for _, _, _, st in arr).most_common(20))
+        print(" code dim triple", Counter(tuple(st["word_code_dim_triple_sorted"]) for _, _, _, st in arr).most_common(20))
+        print(" line counts sorted", Counter(tuple(sorted(w["line_triple_count"] for w in st["word_features"])) for _, _, _, st in arr).most_common(20))
+        print(" proper nz counts sorted", Counter(tuple(sorted(w["proper_nonzero_subsum_count"] for w in st["word_features"])) for _, _, _, st in arr).most_common(20))
+    # save compact feature dump
+    out = {}
+    for (u, v), st in feats.items():
+        out[f"{u},{v}"] = {
+            "label_unsat": st["label_unsat"],
+            "pair_equal_parity": st["pair_equal_parity"]["sorted_triple"],
+            "cross_triple": st["pair_cross_parity"]["sorted_triple"],
+            "word_rank_triple": st["word_rank_triple_sorted"],
+            "word_nzn_triple": st["word_nzn_triple_sorted"],
+            "zero_slot_counts": st["zero_slot_counts"],
+            "word_code_dim_triple": st["word_code_dim_triple_sorted"],
+            "word_eq_parity_triple": st["word_equal_pair_parity_triple_sorted"],
+            "line_counts": sorted(w["line_triple_count"] for w in st["word_features"]),
+            "proper_nz_counts": sorted(w["proper_nonzero_subsum_count"] for w in st["word_features"]),
+        }
+    (SCRATCH / "explore_m4_features.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
+
+
+if __name__ == "__main__":
+    main()

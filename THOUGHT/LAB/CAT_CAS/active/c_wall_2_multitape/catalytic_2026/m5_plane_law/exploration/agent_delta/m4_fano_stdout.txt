@@ -1,0 +1,56 @@
+m4 planes 157 Counter({'SAT': 136, 'UNSAT': 21})
+compact law agreement 157 / 157
+slots4 matches dm_lib.slots(m=4)
+progress 0 elapsed 0.1
+progress 20 elapsed 1.3
+progress 40 elapsed 2.6
+progress 60 elapsed 3.9
+progress 80 elapsed 5.2
+progress 100 elapsed 6.5
+progress 120 elapsed 7.8
+progress 140 elapsed 9.1
+computed m4 in 10.14 s; candidate names 80
+total m4 symmetric features 317 perfect partition 0
+--- m4 top 40 by error ---
+err 6 sep False nval 67 shared 4 p_wedge_sum3pairs val_sizes conf (15, 6, 0, 136)
+err 6 sep False nval 67 shared 4 p_wedge_uv val_sizes conf (15, 6, 0, 136)
+err 10 sep False nval 20 shared 6 p_klein_linear val_sizes conf (12, 9, 1, 135)
+err 12 sep False nval 21 shared 7 p_wedge_sum3pairs val_count conf (10, 11, 1, 135)
+err 12 sep False nval 21 shared 7 p_wedge_uv val_count conf (10, 11, 1, 135)
+err 13 sep False nval 84 shared 10 w_dot_off ms_sizes conf (8, 13, 0, 136)
+err 14 sep False nval 78 shared 10 w_dot_all ms_count conf (8, 13, 1, 135)
+err 14 sep False nval 78 shared 10 w_dot_all ms_sizes conf (8, 13, 1, 135)
+err 16 sep False nval 12 shared 5 p_klein_linear val_count conf (5, 16, 0, 136)
+err 17 sep False nval 13 shared 7 p_pair_dot_uv_off val_count conf (5, 16, 1, 135)
+err 17 sep False nval 26 shared 11 p_pair_dot_uv_off val_sizes conf (5, 16, 1, 135)
+err 17 sep False nval 28 shared 12 p_pair_dot_uv val_sizes conf (5, 16, 1, 135)
+err 18 sep False nval 12 shared 5 p_wedge_sum3pairs_off val_count conf (8, 13, 5, 131)
+err 18 sep False nval 12 shared 5 p_wedge_uv_off val_count conf (8, 13, 5, 131)
+err 18 sep False nval 20 shared 10 p_wedge_sum3pairs val_fano_P conf (6, 15, 3, 133)
+err 18 sep False nval 20 shared 7 p_wedge_sum3pairs_off val_sizes conf (8, 13, 5, 131)
+err 18 sep False nval 20 shared 10 p_wedge_uv val_fano_P conf (6, 15, 3, 133)
+err 18 sep False nval 20 shared 7 p_wedge_uv_off val_sizes conf (8, 13, 5, 131)
+err 19 sep False nval 21 shared 11 p_pair_dot_uv val_count conf (5, 16, 3, 133)
+err 19 sep False nval 41 shared 9 w_supp_disjoint_off ms_count conf (5, 16, 3, 133)
+err 19 sep False nval 41 shared 9 w_supp_disjoint_off ms_sizes conf (5, 16, 3, 133)
+err 19 sep False nval 41 shared 9 w_supp_inter_all ms_sizes conf (5, 16, 3, 133)
+err 19 sep False nval 41 shared 9 w_supp_inter_off ms_sizes conf (5, 16, 3, 133)
+err 19 sep False nval 59 shared 13 w_dot_off ms_count conf (2, 19, 0, 136)
+err 20 sep False nval 25 shared 6 w_supp_inter_off ms_count conf (4, 17, 3, 133)
+err 20 sep False nval 35 shared 9 w_supp_inter_all ms_count conf (4, 17, 3, 133)
+err 21 sep False nval 1 shared 1 p_cross_uv_alt val_valid_dm conf (0, 21, 0, 136)
+err 21 sep False nval 1 shared 1 p_cross_uv_alt val_parity conf (0, 21, 0, 136)
+err 21 sep False nval 1 shared 1 p_cross_uv_alt val_fano_X conf (0, 21, 0, 136)
+err 21 sep False nval 1 shared 1 p_cross_uv_alt val_fano_dimX conf (0, 21, 0, 136)
+err 21 sep False nval 1 shared 1 p_dot_sum3 val_valid_dm conf (0, 21, 0, 136)
+err 21 sep False nval 1 shared 1 p_dot_sum3 val_parity conf (0, 21, 0, 136)
+err 21 sep False nval 1 shared 1 p_dot_sum3 val_fano_X conf (0, 21, 0, 136)
+err 21 sep False nval 1 shared 1 p_dot_sum3 val_fano_dimX conf (0, 21, 0, 136)
+err 21 sep False nval 1 shared 1 p_dot_sum3_off val_valid_dm conf (0, 21, 0, 136)
+err 21 sep False nval 1 shared 1 p_dot_sum3_off val_parity conf (0, 21, 0, 136)
+err 21 sep False nval 1 shared 1 p_dot_sum3_off val_fano_X conf (0, 21, 0, 136)
+err 21 sep False nval 1 shared 1 p_dot_sum3_off val_fano_dimX conf (0, 21, 0, 136)
+err 21 sep False nval 1 shared 1 p_eq_any3 val_valid_dm conf (0, 21, 0, 136)
+err 21 sep False nval 1 shared 1 p_eq_any3 val_parity conf (0, 21, 0, 136)
+--- m4 perfect features nval<=20 ---
+count 0

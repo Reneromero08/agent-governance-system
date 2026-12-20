@@ -1,0 +1,48 @@
+import json
+from collections import Counter
+
+DATA='THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i7_dimension_strike/i7_dimension_results.json'
+d=json.load(open(DATA))
+planes=[]
+for x in d['fresh_kernels']['samples']:
+    if x['dim']==2:
+        planes.append((x['id'], x['status'], [int(w,16) for w in x['basis_hex']]))
+planes.append(('K_star','UNSAT',[int(w,16) for w in d['minimal_K_star']['basis_hex']]))
+
+def slots(w,m=5):
+    tails=[(w>>(m*j))&((1<<m)-1) for j in range(m)]
+    v0=0
+    for t in tails: v0^=t
+    return [v0]+tails
+
+def rank(vs):
+    b={}
+    for x in vs:
+        while x:
+            k=x.bit_length()-1
+            if k in b: x^=b[k]
+            else: b[k]=x; break
+    return len(b)
+
+def dot(a,b): return (a&b).bit_count()&1
+def xor(vs):
+    r=0
+    for v in vs: r^=v
+    return r
+
+for name,label,(u,v) in planes:
+    z=u^v
+    print('===',name,label,'u,v,z=',hex(u),hex(v),hex(z))
+    for tag,w in [('u',u),('v',v),('z',z)]:
+        S=slots(w)
+        nz=[x for x in S if x]
+        # equality partition
+        c=Counter(S)
+        part=sorted(c.values(),reverse=True)
+        # zero-sum subsets among slots
+        zs=[]
+        for mask in range(1,64):
+            if mask==63: continue
+            if xor([S[i] for i in range(6) if mask>>i&1])==0:
+                zs.append([i for i in range(6) if mask>>i&1])
+        print(tag,hex(w),'slots',[format(x,'05b') for x in S],'nz',len(nz),'rk',rank(nz),'eqpart',part,'zerosubs',zs)

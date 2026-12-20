@@ -1,0 +1,51 @@
+import sys, json, subprocess, hashlib
+from collections import Counter
+from itertools import combinations, permutations
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i7_dimension_strike')
+import i7_dimension_probe as ip
+
+data=json.load(open('THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i7_dimension_strike/i7_dimension_results.json'))
+planes=[]
+for x in data['fresh_kernels']['samples']:
+    if x['dim']==2:
+        words=[int(w,16) for w in x['basis_hex']]
+        planes.append((x['id'], x['status'], words))
+planes.append(('K_star', 'UNSAT', [int(w,16) for w in data['minimal_K_star']['basis_hex']]))
+
+def slots(w): return ip.parts_of_word(w,5)
+def rank(vs): return ip.rank_vecs(vs)
+def forbidden(w): return ip.forbidden_word(w,5)
+def pair_equal_parity(x,y):
+    A=slots(x); B=slots(y); C=A+B
+    return sum(1 for i in range(12) for j in range(i+1,12) if C[i]==C[j])&1
+def pair_equal_count(x,y):
+    A=slots(x); B=slots(y); C=A+B
+    return sum(1 for i in range(12) for j in range(i+1,12) if C[i]==C[j])
+def same_slot_equal_parity(x,y):
+    A=slots(x); B=slots(y)
+    return sum(1 for i in range(6) if A[i]==B[i])&1
+def internal_equal_parity(w):
+    C=Counter(slots(w)); return sum(v*(v-1)//2 for v in C.values())&1
+def proper_zero_subsums(w):
+    S=slots(w)
+    subs=[]
+    for mask in range(1,63):
+        v=0; cnt=0
+        for i in range(6):
+            if (mask>>i)&1: v^=S[i]; cnt+=1
+        if v==0 and cnt<6: subs.append(tuple(i for i in range(6) if (mask>>i)&1))
+    return subs
+print('=== basic table ===')
+for name,label,(u,v) in planes:
+    z=u^v
+    ws=[u,v,z]
+    prof=[]
+    for w in ws:
+        S=slots(w); act=[x for x in S if x]; zs=proper_zero_subsums(w)
+        prof.append((len(act),rank(act),len(zs),sorted(len(x) for x in zs)))
+    vals=[pair_equal_parity(u,v),pair_equal_parity(u,z),pair_equal_parity(v,z)]
+    ss=[same_slot_equal_parity(u,v),same_slot_equal_parity(u,z),same_slot_equal_parity(v,z)]
+    counts=[pair_equal_count(u,v),pair_equal_count(u,z),pair_equal_count(v,z)]
+    internals=[internal_equal_parity(w) for w in ws]
+    print(name,label,'triple',tuple(sorted(vals)),'ones',sum(vals),'same',tuple(sorted(ss)),'ones',sum(ss),'counts',counts,'int',internals,'prof',prof)

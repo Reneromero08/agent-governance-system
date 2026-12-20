@@ -1,0 +1,62 @@
+import sys,itertools,json
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis')
+import explore,features5
+# binary form represented tuple coeffs c[d][k]? represent poly as frozenset of exponents (i,j) s^i t^j
+def pmul(p,q):
+    r=set()
+    for (a,b) in p:
+        for (c,d) in q:
+            e=(a+c,b+d)
+            if e in r: r.remove(e)
+            else: r.add(e)
+    return frozenset(r)
+def padd(p,q): return p^q  # symmetric diff sets
+def det_pencil(Ms): # list of matrices entries pairs (a,b) bit coefficients for s,t
+    n=len(Ms)
+    # matrix entries as pair (a,b)
+    res=frozenset()
+    for perm in itertools.permutations(range(n)):
+        # sign irrelevant over F2
+        prod=frozenset({(0,0)})
+        for i in range(n):
+            j=perm[i]; a,b=Ms[i][j]
+            entry=frozenset({(1,0)} if a else set())|frozenset({(0,1)} if b else set())
+            prod=pmul(prod,entry)
+            if not prod: break
+        res=padd(res,prod)
+    return tuple(sorted(res))
+def word_matrix_pairs(w,m):
+    rows=[]
+    for j in range(m):
+        x=(w>>(m*j))&((1<<m)-1)
+        rows.append([((x>>c)&1) for c in range(m)])
+    return rows
+def mat_pairs_add(A,B): return [[(A[i][j],B[i][j]) for j in range(len(A))] for i in range(len(A))]
+def detpoly(u,v,m):
+    U=word_matrix_pairs(u,m); V=word_matrix_pairs(v,m)
+    M=mat_pairs_add(U,V)
+    return det_pencil(M)
+
+if __name__=='__main__':
+    # m5 189
+    pub,dev,dev2=features5.load_all()
+    rows=[]
+    for tag,lst in [('pub',pub),('dev',dev),('dev2',dev2)]:
+        for nm,bad,ws in lst:
+            p=detpoly(ws[0],ws[1],5)
+            rows.append((tag,nm,bad,p))
+    by=defaultdict(Counter)
+    for tag,nm,bad,p in rows: by[p][bad]+=1
+    print('distinct det polys',len(by))
+    for p,c in sorted(by.items(),key=lambda kv:-sum(kv[1].values()))[:50]:
+        print(p,dict(c))
+    # check polynomial divisibility/orbit
+    # m4
+    sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+    import algebraic_plane_probe as ap
+    rows4=[(u,v,ap.is_catalog_excluded(u,v),detpoly(u,v,4)) for u,v,_ in ap.ORBIT_REPS]
+    by4=defaultdict(Counter)
+    for u,v,bad,p in rows4: by4[p][bad]+=1
+    print('\nm4 distinct det polys',len(by4))
+    for p,c in sorted(by4.items(),key=lambda kv:-sum(kv[1].values()))[:30]: print(p,dict(c))

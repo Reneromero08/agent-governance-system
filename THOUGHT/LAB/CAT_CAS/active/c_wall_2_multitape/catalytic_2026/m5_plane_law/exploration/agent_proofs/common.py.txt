@@ -1,0 +1,497 @@
+"""Shared read-only analysis utilities for m=5 6-slot plane proofs/witnesses."""
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+from collections import Counter
+from itertools import combinations
+from pathlib import Path
+
+REPO = Path("$AGS_ROOT")
+CAT = REPO / "THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026"
+PROBE_PATH = CAT / "i7_dimension_strike" / "i7_dimension_probe.py"
+RESULTS_PATH = CAT / "i7_dimension_strike" / "i7_dimension_results.json"
+ALG_PROBE_PATH = CAT / "algebraic_plane_probe.py"
+SOLVER_SRC = CAT / "i7_dimension_strike" / "i7_d5_solver.c"
+SCRATCH = REPO / "THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/agent_proofs"
+SOLVER_BIN = SCRATCH / "i7_d5_solver_proofs"
+
+
+def load_module(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, str(path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def load_probe():
+    return load_module("i7_probe_ro", PROBE_PATH)
+
+
+def load_alg_probe():
+    return load_module("alg_probe_ro", ALG_PROBE_PATH)
+
+
+def rank_vecs(vecs) -> int:
+    basis = {}
+    for x in vecs:
+        while x:
+            b = x.bit_length() - 1
+            p = basis.get(b)
+            if p is None:
+                basis[b] = x
+                break
+            x ^= p
+    return len(basis)
+
+
+def slots_m(w: int, m: int = 5):
+    tails = [(w >> (m * j)) & ((1 << m) - 1) for j in range(m)]
+    v0 = 0
+    for v in tails:
+        v0 ^= v
+    return tuple([v0] + tails)
+
+
+def code_masks(slots):
+    L = len(slots)
+    out = []
+    for mask in range(1 << L):
+        x = 0
+        for i in range(L):
+            if (mask >> i) & 1:
+                x ^= slots[i]
+        if x == 0:
+            out.append(mask)
+    return out
+
+
+def canonical_support_pairs(counts):
+    return tuple(sorted(c for c in counts if c > 1))
+
+
+def word_features(w: int, m: int = 5):
+    S = slots_m(w, m)
+    L = m + 1
+    full = (1 << L) - 1
+    slot_xor = 0
+    for v in S:
+        slot_xor ^= v
+    assert slot_xor == 0
+    r = rank_vecs(S)
+    C = code_masks(S)
+    dim = len(C).bit_length() - 1
+    assert C[0] == 0 and full in C
+    cntS = Counter(S)
+    zero_mask = sum(1 << i for i, v in enumerate(S) if v == 0)
+    zero_positions = [i for i, v in enumerate(S) if v == 0]
+    nzmask = full ^ zero_mask
+    nz_vals = [v for v in S if v != 0]
+    nzn = len(nz_vals)
+    rn = rank_vecs(nz_vals)
+    forbidden = nzn >= 2 and rn == nzn - 1
+    eq_pairs = sum(c * (c - 1) // 2 for c in cntS.values())
+    weight_hist = Counter(mask.bit_count() for mask in C)
+    # minimal nonzero codeword supports (circuits of the 6-column binary matroid)
+    nz_masks = [mask for mask in C if mask]
+    minimal = []
+    for mask in nz_masks:
+        if not any(o != mask and (o & mask) == o for o in nz_masks):
+            minimal.append(mask)
+    circuit_weights = Counter(mask.bit_count() for mask in minimal)
+    # nonzero-slot proper subsums: codewords supported in nonzero slots excluding full nzmask
+    proper_nz_subsums = [
+        mask for mask in C
+        if mask != 0 and (mask & zero_mask) == 0 and mask != nzmask
+    ]
+    # all proper codewords of full 6-slot list
+    proper_all = [mask for mask in C if mask not in (0, full)]
+    # rank profile over all nonempty slot subsets
+    rank_profile = Counter()
+    for k in range(1, L + 1):
+        for A in combinations(range(L), k):
+            rank_profile[(k, rank_vecs([S[i] for i in A]))] += 1
+    # simple projective lines (dependent triples of distinct nonzero slot values)
+    line_triples = sum(
+        1 for mask in C
+        if mask.bit_count() == 3
+        and all(S[i] != 0 for i in range(L) if (mask >> i) & 1)
+        and len({S[i] for i in range(L) if (mask >> i) & 1}) == 3
+    )
+    # distinct nonzero slot count
+    distinct_nz = len(set(nz_vals))
+    # Fano-minus-point matroid check: 6 distinct nonzero slots of rank 3 in F2^3
+    fano_missing_point = (
+        L == 6 and r == 3 and nzn == 6 and distinct_nz == 6 and zero_mask == 0
+    )
+    # number of collinear 3-subsets among the 6 distinct points if simple
+    # Fano\point has 4 lines not through missing point.
+    return {
+        "word_hex": hex(w),
+        "slots": list(S),
+        "slot_sum_zero": True,
+        "rank_all": r,
+        "rank_nonzero": rn,
+        "code_dim": dim,
+        "code_size": len(C),
+        "code_weight_hist": {str(k): v for k, v in sorted(weight_hist.items())},
+        "code_nonzero_word_supports_hex": [hex(mask) for mask in C],
+        "code_minimal_circuit_weights": {str(k): v for k, v in sorted(circuit_weights.items())},
+        "code_minimal_circuit_count": len(minimal),
+        "zero_slot_count": len(zero_positions),
+        "zero_slot_positions": zero_positions,
+        "nonzero_slot_count": nzn,
+        "distinct_nonzero_slot_count": distinct_nz,
+        "slot_multiplicity_pattern": list(canonical_support_pairs(Counter(S).values())),
+        "slot_value_multiplicities": {
+            str(v): c for v, c in sorted(cntS.items())
+        },
+        "equal_pairs": eq_pairs,
+        "equal_pairs_parity": eq_pairs & 1,
+        "forbidden_word": forbidden,
+        "proper_subsum_count_all": len(proper_all),
+        "proper_subsum_weights_all": {
+            str(k): v for k, v in sorted(Counter(m.bit_count() for m in proper_all).items())
+        },
+        "proper_nonzero_subsum_count": len(proper_nz_subsums),
+        "proper_nonzero_subsum_weights": {
+            str(k): v for k, v in sorted(Counter(m.bit_count() for m in proper_nz_subsums).items())
+        },
+        "rank_profile": {
+            f"{k}_{rk}": v for (k, rk), v in sorted(rank_profile.items())
+        },
+        "line_triple_count": line_triples,
+        "line_triple_parity": line_triples & 1,
+        "fano_missing_point": fano_missing_point,
+        "all_ones_in_code": full in C,
+        "only_full_dependency_on_nonzero": (len(proper_nz_subsums) == 0),
+    }
+
+
+def merged_equal_pair_parity(x_slots, y_slots) -> int:
+    c = Counter(list(x_slots) + list(y_slots))
+    return sum(v * (v - 1) // 2 for v in c.values()) & 1
+
+
+def cross_equal_pair_parity(x_slots, y_slots) -> int:
+    cx = Counter(x_slots)
+    cy = Counter(y_slots)
+    return sum(cx[v] * cy[v] for v in cx.keys() & cy.keys()) & 1
+
+
+def plane_structure(u: int, v: int, m: int = 5):
+    z = u ^ v
+    words = [u, v, z]
+    slots = [slots_m(w, m) for w in words]
+    wf = [word_features(w, m) for w in words]
+    e_uv = merged_equal_pair_parity(slots[0], slots[1])
+    e_uz = merged_equal_pair_parity(slots[0], slots[2])
+    e_vz = merged_equal_pair_parity(slots[1], slots[2])
+    triple = sorted((e_uv, e_uz, e_vz))
+    # cross-only parities
+    c_uv = cross_equal_pair_parity(slots[0], slots[1])
+    c_uz = cross_equal_pair_parity(slots[0], slots[2])
+    c_vz = cross_equal_pair_parity(slots[1], slots[2])
+    cross_triple = sorted((c_uv, c_uz, c_vz))
+    internal = [wf[i]["equal_pairs_parity"] for i in range(3)]
+    # check e = internal_i + internal_j + cross
+    for (i, j, e, cr) in ((0, 1, e_uv, c_uv), (0, 2, e_uz, c_uz), (1, 2, e_vz, c_vz)):
+        assert e == (internal[i] ^ internal[j] ^ cr)
+    # merged multiset of all 18 labeled slots across plane
+    all_slots = list(slots[0]) + list(slots[1]) + list(slots[2])
+    all_cnt = Counter(all_slots)
+    return {
+        "u_hex": hex(u), "v_hex": hex(v), "z_hex": hex(z),
+        "slots": [list(s) for s in slots],
+        "word_features": wf,
+        "pair_equal_parity": {
+            "uv": e_uv, "uz": e_uz, "vz": e_vz,
+            "sorted_triple": triple,
+            "ones_count": sum(triple),
+            "constant": (triple[0] == triple[1] == triple[2]),
+        },
+        "pair_cross_parity": {
+            "uv": c_uv, "uz": c_uz, "vz": c_vz,
+            "sorted_triple": cross_triple,
+            "ones_count": sum(cross_triple),
+            "constant": (cross_triple[0] == cross_triple[1] == cross_triple[2]),
+        },
+        "word_equal_pair_parity_triple_sorted": sorted(internal),
+        "all_slot_equal_pairs": sum(c * (c - 1) // 2 for c in all_cnt.values()),
+        "all_slot_equal_pairs_parity": sum(c * (c - 1) // 2 for c in all_cnt.values()) & 1,
+        "all_slot_multiplicity_hist": {
+            str(k): sum(1 for c in all_cnt.values() if c == k)
+            for k in sorted(set(all_cnt.values()))
+        },
+        "distinct_slot_values_plane": len(all_cnt),
+        "zero_slot_counts": [wf[i]["zero_slot_count"] for i in range(3)],
+        "word_rank_triple_sorted": sorted([wf[i]["rank_all"] for i in range(3)]),
+        "word_code_dim_triple_sorted": sorted([wf[i]["code_dim"] for i in range(3)]),
+        "word_nzn_triple_sorted": sorted([wf[i]["nonzero_slot_count"] for i in range(3)]),
+        "word_eq_parity_sum": sum(internal) & 1,
+        "line_count_total": sum(wf[i]["line_triple_count"] for i in range(3)),
+        "line_count_total_parity": sum(wf[i]["line_triple_count"] for i in range(3)) & 1,
+        "fano_missing_point_count": sum(1 for x in wf if x["fano_missing_point"]),
+        "proper_nonzero_subsum_count_total": sum(
+            wf[i]["proper_nonzero_subsum_count"] for i in range(3)
+        ),
+        "proper_nonzero_subsum_parity_total": sum(
+            wf[i]["proper_nonzero_subsum_count"] for i in range(3)
+        ) & 1,
+    }
+
+
+def published_planes():
+    r = json.loads(RESULTS_PATH.read_text())
+    out = {}
+    for s in r["fresh_kernels"]["samples"]:
+        if s["dim"] != 2:
+            continue
+        name = s["id"].replace("fresh_", "")
+        words = [int(x, 16) for x in s["basis_hex"]]
+        out[name] = {"words": words, "label_unsat": s["status"] == "UNSAT",
+                     "source": "i7_dimension_results.json"}
+    k = r["minimal_K_star"]
+    out["Kstar"] = {
+        "words": [int(x, 16) for x in k["basis_hex"]],
+        "label_unsat": True,
+        "third_word_hex": k["third_word_hex"],
+        "source": "i7_dimension_results.json",
+    }
+    c = r["controls"]["i7_sat_plane"]
+    out["i7_sat_control"] = {
+        "words": [int(x, 16) for x in c["words_hex"]],
+        "label_unsat": False,
+        "source": "i7_dimension_results.json",
+    }
+    return out
+
+
+def build_columns(ws, total_cols: int, m: int):
+    d = len(ws)
+    s = total_cols - d
+    basis = {}
+    pivots = []
+    ispiv = [False] * total_cols
+    for c in range(total_cols):
+        x = 0
+        for a in range(d):
+            if (ws[a] >> c) & 1:
+                x |= 1 << a
+        while x:
+            hb = x.bit_length() - 1
+            if hb in basis:
+                x ^= basis[hb]
+            else:
+                basis[hb] = x
+                pivots.append(c)
+                ispiv[c] = True
+                break
+    if len(pivots) != d:
+        raise AssertionError("dependent kernel basis")
+    bcols = [c for c in range(total_cols) if not ispiv[c]]
+    if len(bcols) != s:
+        raise AssertionError("column count mismatch")
+    cols = [0] * total_cols
+    for k, c in enumerate(bcols):
+        cols[c] = 1 << k
+    if d:
+        M = []
+        R = []
+        for a in range(d):
+            mr = 0
+            for b, c in enumerate(pivots):
+                if (ws[a] >> c) & 1:
+                    mr |= 1 << b
+            M.append(mr)
+            rhs = 0
+            for k, c in enumerate(bcols):
+                if (ws[a] >> c) & 1:
+                    rhs ^= 1 << k
+            R.append(rhs)
+        for col in range(d):
+            p = next(r for r in range(col, d) if (M[r] >> col) & 1)
+            M[col], M[p] = M[p], M[col]
+            R[col], R[p] = R[p], R[col]
+            for r in range(d):
+                if r != col and ((M[r] >> col) & 1):
+                    M[r] ^= M[col]
+                    R[r] ^= R[col]
+        for b, c in enumerate(pivots):
+            cols[c] = R[b]
+    for w in ws:
+        acc = 0
+        for c in range(total_cols):
+            if (w >> c) & 1:
+                acc ^= cols[c]
+        if acc:
+            raise AssertionError("column relation failed")
+    return cols, s
+
+
+def det_sub(cols_m, rows, l_cols) -> bool:
+    dsz = len(l_cols)
+    mat = []
+    for rs in rows:
+        v = 0
+        for ci, c in enumerate(l_cols):
+            if (cols_m[c] >> rs) & 1:
+                v |= 1 << ci
+        mat.append(v)
+    for col in range(dsz):
+        p = -1
+        for r in range(col, dsz):
+            if (mat[r] >> col) & 1:
+                p = r
+                break
+        if p < 0:
+            return False
+        mat[col], mat[p] = mat[p], mat[col]
+        for r in range(col + 1, dsz):
+            if (mat[r] >> col) & 1:
+                mat[r] ^= mat[col]
+    return True
+
+
+def comb_table():
+    tbl = [[0] * 8 for _ in range(32)]
+    for n in range(32):
+        tbl[n][0] = 1
+        for k in range(1, min(n, 7) + 1):
+            tbl[n][k] = tbl[n - 1][k - 1] + tbl[n - 1][k] if n else 0
+    return tbl
+
+
+_COMB = comb_table()
+
+
+def mon_rank_mask(mask: int) -> int:
+    rank = 0
+    i = 1
+    while mask:
+        c = (mask & -mask).bit_length() - 1
+        mask &= mask - 1
+        rank += _COMB[c][i]
+        i += 1
+    return rank
+
+
+class EquationModel:
+    """Decode/emit homogeneous degree-m equations in exact C/Python row order."""
+
+    def __init__(self, ws, m: int = 5, total_cols: int = 25):
+        self.ws = list(ws)
+        self.m = m
+        self.d = len(ws)
+        self.total_cols = total_cols
+        self.cols, self.s = build_columns(ws, total_cols, m)
+        self.As = [self.cols[m * j:m * j + m] for j in range(m)]
+        self.dsz_blocks = {}
+        self.rows_total = 0
+        self.dsz_lists = {}
+        self.dsz_kcounts = {}
+        for dsz in range(1, m + 1):
+            llist = list(combinations(range(m), dsz))
+            kcnt = len(list(combinations(range(self.s), m - dsz)))
+            block = len(llist) * kcnt
+            self.dsz_blocks[dsz] = (self.rows_total, block, llist, kcnt)
+            self.rows_total += block
+        self._k_cache = {}
+        self._valid_cache = {}
+        self._mon_masks = None
+
+    def decode_eid(self, eid: int):
+        for dsz in range(1, self.m + 1):
+            start, block, llist, kcnt = self.dsz_blocks[dsz]
+            if start <= eid < start + block:
+                rel = eid - start
+                li, ki = divmod(rel, kcnt)
+                l_cols = llist[li]
+                ksz = self.m - dsz
+                if ksz == 0:
+                    k_bits = ()
+                else:
+                    if dsz not in self._k_cache:
+                        self._k_cache[dsz] = list(combinations(range(self.s), ksz))
+                    k_bits = self._k_cache[dsz][ki]
+                return dsz, l_cols, k_bits, li, ki
+        raise IndexError(eid)
+
+    def valid_sbits(self, dsz, l_cols, j):
+        key = (dsz, l_cols, j)
+        if key in self._valid_cache:
+            return self._valid_cache[key]
+        sup = 0
+        for c in l_cols:
+            sup |= self.As[j][c]
+        bits = [b for b in range(self.s) if (sup >> b) & 1]
+        out = []
+        for sb in combinations(bits, dsz):
+            if det_sub(self.As[j], sb, l_cols):
+                sm = 0
+                for b in sb:
+                    sm |= 1 << b
+                out.append((sm, sb))
+        self._valid_cache[key] = out
+        return out
+
+    def equation(self, eid: int):
+        dsz, l_cols, k_bits, li, ki = self.decode_eid(eid)
+        k_mask = 0
+        for b in k_bits:
+            k_mask |= 1 << b
+        terms = []  # (var, j, smask, sbits)
+        for j in range(self.m):
+            for sm, sb in self.valid_sbits(dsz, l_cols, j):
+                if sm & k_mask:
+                    continue
+                rank = mon_rank_mask(k_mask | sm)
+                var = rank * self.m + j
+                terms.append((var, j, sm | k_mask, sb))
+        rhs = 1 if dsz == self.m else 0
+        return {
+            "eid": eid, "dsz": dsz, "l_cols": l_cols, "k_bits": k_bits,
+            "k_mask": k_mask, "terms": terms, "rhs": rhs,
+            "row_weight": len(terms),
+        }
+
+    def monomial_masks(self):
+        if self._mon_masks is None:
+            mons = []
+            for comb in combinations(range(self.s), self.m):
+                mask = 0
+                for b in comb:
+                    mask |= 1 << b
+                mons.append(mask)
+            # index by colex rank
+            ranked = [None] * len(mons)
+            for mask in mons:
+                ranked[mon_rank_mask(mask)] = mask
+            self._mon_masks = ranked
+        return self._mon_masks
+
+    def iter_equations(self):
+        """Yield all equations as (eid, dsz, l_cols, k_bits, terms_var_list, rhs)."""
+        eid = 0
+        for dsz in range(1, self.m + 1):
+            ksz = self.m - dsz
+            for l_cols in combinations(range(self.m), dsz):
+                valids = []
+                for j in range(self.m):
+                    valids.append([sm for sm, _sb in self.valid_sbits(dsz, l_cols, j)])
+                for k_bits in combinations(range(self.s), ksz):
+                    k_mask = 0
+                    for b in k_bits:
+                        k_mask |= 1 << b
+                    terms = []
+                    for j in range(self.m):
+                        for sm in valids[j]:
+                            if sm & k_mask:
+                                continue
+                            rank = mon_rank_mask(k_mask | sm)
+                            terms.append(rank * self.m + j)
+                    yield eid, dsz, l_cols, k_bits, terms, (1 if dsz == self.m else 0)
+                    eid += 1
+        if eid != self.rows_total:
+            raise AssertionError("row count mismatch")

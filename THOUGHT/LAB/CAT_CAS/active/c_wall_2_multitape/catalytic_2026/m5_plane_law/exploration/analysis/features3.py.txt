@@ -1,0 +1,70 @@
+import sys,json,itertools
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis')
+import explore
+ip=explore.ip
+def rank(vs): return ip.rank_vecs(vs)
+
+def dual_weight_enum(slots):
+    # slots list of 5-bit vectors; dual code C^\perp = {linear functionals eval}? Wait code C in F2^n whose columns are slot vectors: C^\perp row space of 5 x n matrix; codewords are evaluations lambda_dot_slot for lambda in F2^5 (dimension = rank(slots)).
+    # For each lambda in F2^5, word bits (dot(lambda,slot_i)); weights histogram over lambda (including zero).
+    n=len(slots)
+    hist=Counter()
+    for lam in range(32):
+        wt=sum(((lam&v).bit_count()&1) for v in slots)
+        hist[wt]+=1
+    # normalize by kernel duplication: each distinct codeword repeated 2^(5-rank) times; use rank
+    r=rank(slots)
+    mult=1<<(5-r)
+    return tuple(hist[w]//mult for w in range(n+1)), r
+
+def primal_weight_enum(slots):
+    n=len(slots)
+    cnt=Counter()
+    # enumerate codewords: dependencies; use exhaustive if n<=18 -> 2^18 262k * maybe costly 77*? for full 18 okay 20m ops maybe manageable; for pair n=12 fine; word n=6 fine
+    # faster Gaussian? For n=18, 262k*18 ~5m per plane*77=385m too slow in Python maybe 60s. Let's optimize via code basis: compute kernel basis of matrix columns? Actually need code C={x in F2^n: sum x_i slot_i=0}. Construct basis from constraints? We can enumerate codewords by iterating all x? For n=18, 77*262k=20m, each check via xor loop could be ~10s-30s; maybe okay but skip full18 primal for now.
+    for x in range(1<<n):
+        acc=0; mm=x; i=0
+        while mm:
+            lb=mm&-mm; acc^=slots[lb.bit_length()-1]; mm^=lb
+        if acc==0:
+            cnt[x.bit_count()]+=1
+    return tuple(cnt[w] for w in range(n+1))
+
+def features(ws):
+    u,v=ws; z=u^v; SL=[ip.parts_of_word(w,5) for w in (u,v,z)]
+    F={}
+    # per-word dual weight hist sorted
+    dw=[dual_weight_enum(S) for S in SL]
+    F['word_dual_we_sorted']=tuple(sorted(d[0] for d in dw))
+    F['word_dual_we']=tuple(d[0] for d in dw)
+    # pair combined dual we sorted
+    pairs=[(0,1),(0,2),(1,2)]
+    pdw=[dual_weight_enum(SL[a]+SL[b]) for a,b in pairs]
+    F['pair_dual_we_sorted']=tuple(sorted(d[0] for d in pdw))
+    F['pair_dual_we_sum']=tuple(sum(d[0][w] for d in pdw) for w in range(13))
+    # full plane dual we
+    allslots=SL[0]+SL[1]+SL[2]
+    F['all_dual_we'],_=dual_weight_enum(allslots)
+    # all slots dot product count distribution maybe
+    # primal per word weight hist sorted
+    pww=[primal_weight_enum(S) for S in SL]
+    F['word_primal_we_sorted']=tuple(sorted(pww))
+    # pair primal we sorted (computed earlier pair_we_sorted) - maybe expensive 3*4096*77 ~ fine
+    pp=[primal_weight_enum(SL[a]+SL[b]) for a,b in pairs]
+    F['pair_primal_we_sorted']=tuple(sorted(pp))
+    # parity / mod2 reductions of pair primal weights
+    F['pair_primal_we_sum_mod2']=tuple(sum(p[w] for p in pp)%2 for w in range(13))
+    # same-position relation counts: columns where slot values in one word repeat across positions? already
+    return F
+
+if __name__=='__main__':
+    pub,dev=explore.load()
+    rows=[(nm,bad,features(ws)) for nm,bad,ws in pub]+[(nm,bad,features(ws)) for nm,bad,ws in dev]
+    keys=list(rows[0][2].keys())
+    for k in keys:
+        vals=[r[2][k] for r in rows]; labs=[r[1] for r in rows]
+        by=defaultdict(Counter)
+        for val,lab in zip(vals,labs): by[val][lab]+=1
+        err=sum(min(c[True],c[False]) for c in by.values())
+        print(f'{k:28s} err {err:2d} nv {len(by):3d}  pub_err {sum(min(c[True],c[False]) for val,c in ({v:Counter(l for vv,l in zip(vals[:13],labs[:13]) if vv==v) for v in set(vals)}).items()) if False else ""}')

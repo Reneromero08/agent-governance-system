@@ -1,0 +1,77 @@
+import sys,json,itertools
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis')
+import explore,features5
+ip=explore.ip
+def rank(vs): return ip.rank_vecs(vs)
+def aff_hull(points):
+    pts=list(points)
+    if not pts: return None
+    p0=pts[0]
+    diffs=[p^p0 for p in pts[1:]]
+    return p0,diffs,rank(diffs)
+def support(S):
+    cnt=Counter(S); return tuple(sorted(v for v,c in cnt.items() if c&1))
+def features(ws):
+    u,v=ws; z=u^v; SL=[ip.parts_of_word(w,5) for w in (u,v,z)]
+    F={}
+    supps=[support(S) for S in SL]
+    hulls=[aff_hull(s) for s in supps]
+    affdims=[h[2] if h else -1 for h in hulls]
+    F['affdims_sorted']=tuple(sorted(affdims))
+    F['linrank_sorted']=tuple(sorted(rank(s) for s in supps))
+    # per word whether all-distinct
+    F['alldistinct']=tuple(sorted(len(s)==6 for s in supps))
+    # intersection sizes, parity, union aff dims
+    def inter(i,j): return len(set(supps[i])&set(supps[j]))
+    F['inter_sorted']=tuple(sorted(inter(i,j) for i,j in [(0,1),(0,2),(1,2)]))
+    # xor sizes
+    F['xor_sizes_sorted']=tuple(sorted(len(set(supps[i])^set(supps[j])) for i,j in [(0,1),(0,2),(1,2)]))
+    # union affine hull dims for each pair
+    ud=[]
+    for i,j in [(0,1),(0,2),(1,2)]:
+        h=aff_hull(set(supps[i])|set(supps[j]))
+        ud.append(h[2] if h else -1)
+    F['union_affdim_sorted']=tuple(sorted(ud))
+    # affine hull of all three
+    h=aff_hull([x for s in supps for x in s]); F['all_affdim']=h[2] if h else -1
+    F['all_linrank']=rank([x for s in supps for x in s])
+    # support sum relations: whether sum of vectors in support=0 always yes (parity support) check
+    F['sums_zero']=all((__import__('functools').reduce(lambda a,b:a^b,s,0)==0) for s in supps)
+    # specific: number of empty support words, number size4, number size6
+    F['nsize4']=sum(len(s)==4 for s in supps)
+    F['nsize6']=sum(len(s)==6 for s in supps)
+    F['nzero']=sum(len(s)==0 for s in supps)
+    # whether support equals full affine 2-plane (size4 always affine closure dim2? check)
+    # affine hull size vs support size
+    F['support_is_affine']=tuple(sorted((len(s)== (0 if h is None else (1<<h[2]))) for s,h in zip(supps,hulls)))
+    # relation of supports to word slot values: repeated value (for E type) membership etc
+    repval=[]
+    for S in SL:
+        cnt=Counter(S)
+        reps=[val for val,c in cnt.items() if c>1]
+        repval.append(tuple(sorted(reps)))
+    F['repsize_sorted']=tuple(sorted(len(r) for r in repval))
+    # does repeated value lie in other word's support?
+    # For each pair, cross parity intersections already
+    # check all supports contained in some hyperplane etc
+    return F
+
+if __name__=='__main__':
+    pub,dev,dev2=features5.load_all()
+    sets=[('pub',pub),('dev',dev),('dev2',dev2)]
+    rows=[]
+    for tag,lst in sets:
+        for nm,bad,ws in lst:
+            rows.append((tag,nm,bad,features(ws)))
+    keys=list(rows[0][3].keys())
+    for k in keys:
+        by=defaultdict(Counter)
+        for tag,nm,bad,f in rows: by[f[k]][bad]+=1
+        err=sum(min(c[True],c[False]) for c in by.values())
+        print(f'{k:24s} err {err:3d}/{len(rows)} nv {len(by):3d}')
+    for k in ['affdims_sorted','linrank_sorted','inter_sorted','nzero']:
+        print('\n===',k,'===')
+        by=defaultdict(Counter)
+        for tag,nm,bad,f in rows: by[f[k]][bad]+=1
+        for val,c in sorted(by.items(),key=lambda kv:-sum(kv[1].values()))[:30]: print(val,dict(c))

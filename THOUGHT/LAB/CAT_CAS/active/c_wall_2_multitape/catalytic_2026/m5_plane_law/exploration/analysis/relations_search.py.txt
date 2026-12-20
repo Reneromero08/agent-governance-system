@@ -1,0 +1,182 @@
+import sys,json,itertools
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis')
+import explore,features5
+ip=explore.ip
+def rank(vs): return ip.rank_vecs(vs)
+
+def vec_space_info(points):
+    # return dict for a set of vectors (list)
+    pts=list(set(points)); 
+    if not pts:
+        return {'size':0,'linrank':0,'affdim':-1,'zero':False,'hull':None,'dir':None,'linspace':set([0]),'points':[]}
+    lin=set([0])
+    for p in pts:
+        lin |= {x^p for x in list(lin)}
+    r=len(lin).bit_length()-1
+    p0=pts[0]
+    diffs=[p^p0 for p in pts]
+    # affine hull = p0 + span(diffs)
+    dspan=set([0])
+    for d in diffs:
+        dspan |= {x^d for x in list(dspan)}
+    affdim=len(dspan).bit_length()-1
+    hull={p0^x for x in dspan}
+    return {'size':len(pts),'linrank':r,'affdim':affdim,'zero':0 in pts,'hull':hull,'dir':dspan,'linspace':lin,'points':pts}
+
+def support(S):
+    cnt=Counter(S); return sorted(v for v,c in cnt.items() if c&1)
+
+def rel(A,B,kind):
+    # A,B info dicts
+    if kind=='inter_nonempty':
+        return len(set(A['points'])&set(B['points']))>0
+    if kind=='inter_par':
+        return len(set(A['points'])&set(B['points']))&1
+    if kind=='inter_size':
+        return len(set(A['points'])&set(B['points']))
+    if kind=='disjoint':
+        return len(set(A['points'])&set(B['points']))==0
+    if kind=='aff_hull_meet':
+        if A['hull'] is None or B['hull'] is None: return False
+        return bool(A['hull']&B['hull'])
+    if kind=='aff_hull_meet_dim':
+        if A['hull'] is None or B['hull'] is None: return -1
+        H=A['hull']&B['hull']
+        if not H: return -1
+        # dimension of intersection hull
+        h=features6_affdim(H)
+        return h
+    if kind=='lin_span_meet_nontriv':
+        # intersection of linear spans has >{0}
+        I=A['linspace']&B['linspace']
+        return len(I)>1
+    if kind=='lin_intersect_dim':
+        I=A['linspace']&B['linspace']
+        return len(I).bit_length()-1
+    if kind=='union_affdim':
+        U=set(A['points'])|set(B['points'])
+        if not U: return -1
+        pts=list(U); p0=pts[0]
+        dspan=set([0])
+        for p in pts[1:]:
+            d=p^p0
+            dspan |= {x^d for x in list(dspan)}
+        return len(dspan).bit_length()-1
+    if kind=='union_linrank':
+        return len(A['linspace']|B['linspace']).bit_length()-1
+    if kind=='aff_dirs_equal':
+        return A['dir'] is not None and B['dir'] is not None and A['dir']==B['dir']
+    if kind=='aff_hulls_equal':
+        return A['hull'] is not None and A['hull']==B['hull']
+    if kind=='linspaces_equal':
+        return A['linspace']==B['linspace']
+    if kind=='dir_meet_nontriv':
+        if A['dir'] is None or B['dir'] is None: return False
+        I=A['dir']&B['dir']
+        return len(I)>1
+    if kind=='dir_inter_dim':
+        if A['dir'] is None or B['dir'] is None: return -1
+        return len(A['dir']&B['dir']).bit_length()-1
+    if kind=='aff_hull_subset':
+        return A['hull'] is not None and B['hull'] is not None and A['hull']<=B['hull']
+    if kind=='linspan_subset':
+        return A['linspace']<=B['linspace']
+    if kind=='cross_eq_par':
+        # computed from slots later
+        pass
+    raise KeyError(kind)
+
+def features6_affdim(H):
+    pts=list(H); p0=pts[0]
+    dspan=set([0])
+    for p in pts[1:]:
+        d=p^p0; dspan |= {x^d for x in list(dspan)}
+    return len(dspan).bit_length()-1
+
+def get_info(ws):
+    u,v=ws; z=u^v; SL=[ip.parts_of_word(w,5) for w in (u,v,z)]
+    supps=[support(S) for S in SL]
+    infos=[vec_space_info(s) for s in supps]
+    return SL,supps,infos
+
+RELKINDS=['inter_nonempty','inter_par','disjoint','aff_hull_meet','aff_hull_meet_dim','lin_span_meet_nontriv','lin_intersect_dim','union_affdim','union_linrank','aff_dirs_equal','aff_hulls_equal','linspaces_equal','dir_meet_nontriv','dir_inter_dim','linspan_subset']
+
+def all_features(ws):
+    SL,supps,infos=get_info(ws)
+    F={}
+    # word attrs sorted
+    F['sizes']=tuple(sorted(i['size'] for i in infos))
+    F['linranks']=tuple(sorted(i['linrank'] for i in infos))
+    F['affdims']=tuple(sorted(i['affdim'] for i in infos))
+    F['zeros_in_supp']=tuple(sorted(i['zero'] for i in infos))
+    F['parts']=tuple(sorted(tuple(sorted(Counter(S).values(),reverse=True)) for S in SL))
+    # triple order fixed words u,v,z; symmetric aggregates sorted
+    pairs=[(0,1),(0,2),(1,2)]
+    for kind in RELKINDS:
+        vals=[rel(infos[a],infos[b],kind) for a,b in pairs]
+        F['R_'+kind]=tuple(vals)
+        try:
+            F['Rs_'+kind]=tuple(sorted(vals))
+            F['Rconst_'+kind]=(len(set(vals))==1)
+            F['Rall1_'+kind]=all(bool(x) for x in vals)
+            F['Rany1_'+kind]=any(bool(x) for x in vals)
+        except TypeError:
+            pass
+    # e parities etc
+    F['e']=tuple(sorted(sum(c*(c-1)//2 for c in Counter(SL[a]+SL[b]).values())&1 for a,b in pairs))
+    # add cross overlap of *repeated values* etc
+    # union all support 0 in hull etc
+    return F
+
+def eval_rule(rows,predfn,name):
+    tp=fn=fp=tn=0
+    for nm,bad,f,_ in rows:
+        p=predfn(f)
+        if p and bad: tp+=1
+        elif p and not bad: fp+=1
+        elif not p and bad: fn+=1
+        else: tn+=1
+    return (tp,fn,fp,tn)
+
+if __name__=='__main__':
+    pub,dev,dev2=features5.load_all()
+    train=[(nm,bad,all_features(ws),'train') for nm,bad,ws in pub+dev]
+    val=[(nm,bad,all_features(ws),'val') for nm,bad,ws in dev2]
+    # evaluate all binary features as predicates directly and negated; choose orientation by train majority
+    keys=[k for k in train[0][2] if k[0] in 'R' or k in ('sizes','linranks','affdims','zeros_in_supp','parts','e')]
+    # also derived boolean functions: triple constant, all1, any1 etc for pair relation kinds
+    preds={}
+    for k in train[0][2]:
+        if k.startswith('Rconst_') or k.startswith('Rall1_') or k.startswith('Rany1_'):
+            preds[k]=lambda f,k=k: bool(f[k])
+        if k.startswith('Rs_') or k.startswith('R_'):
+            for condname,cf in [('eq000',lambda v: all(x==v[0] and (x==0 or x is False) for x in v)),]:
+                pass
+    # explicit triples conditions for each relation kind: all same, all true, any true, all false
+    for kind in RELKINDS:
+        for cond,fn in [
+            ('const', lambda v: all(x==v[0] for x in v)),
+            ('all1', lambda v: all(bool(x) for x in v)),
+            ('any1', lambda v: any(bool(x) for x in v)),
+            ('all0', lambda v: all(not bool(x) for x in v)),
+            ('notconst', lambda v: not all(x==v[0] for x in v)),
+            ('two_plus_one', lambda v: sorted(int(bool(x)) for x in v) in ([0,1,1],[0,0,1])),
+        ]:
+            key='T_'+kind+'_'+cond
+            preds[key]=(lambda f,kind=kind,fn=fn: bool(fn(f['R_'+kind])))
+    # evaluate using train majority orientation
+    results=[]
+    for key,fn in preds.items():
+        tr=eval_rule(train,lambda f,fn=fn: fn(f),key)
+        err_tr=tr[1]+tr[2]
+        # both orientations
+        for inv in [False,True]:
+            tr2=eval_rule(train,lambda f,fn=fn,inv=inv: (not fn(f)) if inv else fn(f),key)
+            e_tr=tr2[1]+tr2[2]; va=eval_rule(val,lambda f,fn=fn,inv=inv: (not fn(f)) if inv else fn(f),key)
+            e_va=va[1]+va[2]
+            results.append((e_tr+e_va,e_tr,e_va,key,inv,tr2,va))
+    results.sort()
+    print('train n',len(train),'val n',len(val))
+    for tot,etr,eva,key,inv,tr,va in results[:40]:
+        print(f'total_err {tot:3d} train {etr:3d} val {eva:3d} {key} inv={inv} trconf {tr} vaconf {va}')

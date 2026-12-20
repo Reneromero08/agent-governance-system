@@ -1,0 +1,103 @@
+import sys,json,itertools
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis')
+import explore
+ip=explore.ip
+def rank(vs): return ip.rank_vecs(vs)
+
+def word_type(S):
+    cnt=Counter(S)
+    part=tuple(sorted(cnt.values(),reverse=True))
+    supp=tuple(sorted(v for v,c in cnt.items() if c&1))
+    # 0 included?
+    return part,supp,cnt
+
+def features(ws):
+    u,v=ws; z=u^v; SL=[ip.parts_of_word(w,5) for w in (u,v,z)]
+    infos=[word_type(S) for S in SL]
+    F={}
+    parts=[i[0] for i in infos]
+    F['word_parts_sorted']=tuple(sorted(parts))
+    F['word_parts']=tuple(parts)
+    F['word_nrep_sorted']=tuple(sorted(0 if p==(1,1,1,1,1,1) else 1 for p in parts))
+    # per-word internal eq parity
+    F['I_sorted']=tuple(sorted(sum(c*(c-1)//2 for c in Counter(S).values())&1 for S in SL))
+    # support sizes/ranks sorted
+    F['supp_sizes_sorted']=tuple(sorted(len(i[1]) for i in infos))
+    F['supp_ranks_sorted']=tuple(sorted(rank(i[1]) for i in infos))
+    F['supp_zero_sorted']=tuple(sorted(0 in i[1] for i in infos))
+    # pair cross intersection parity and sizes
+    def corss(i,j):
+        a=set(infos[i][1]); b=set(infos[j][1])
+        return len(a&b)
+    F['supp_inter_sorted']=tuple(sorted((corss(0,1),corss(0,2),corss(1,2))))
+    F['supp_inter_par_sorted']=tuple(sorted((corss(0,1)&1,corss(0,2)&1,corss(1,2)&1)))
+    # e pair parities from actual slots
+    F['e_sorted']=tuple(sorted(sum(c*(c-1)//2 for c in Counter(SL[a]+SL[b]).values())&1 for a,b in [(0,1),(0,2),(1,2)]))
+    # support spans: union rank, sums of supports etc
+    allsupp=[x for i in infos for x in i[1]]
+    # duplicates across supports not counted twice? list
+    F['rank_all_supp']=rank(allsupp)
+    F['union_supp_size']=len(set(allsupp))
+    # for each word support, geometry type: size4 always affine plane; whether linear (contains0); rank of differences
+    geom=[]
+    for i in infos:
+        supp=i[1]; p=i[0]
+        if len(supp)==0: geom.append('zero')
+        elif len(supp)==4:
+            geom.append('lin4' if 0 in supp else 'aff4')
+        elif len(supp)==6:
+            geom.append('size6_z' if 0 in supp else 'size6_nz')
+        else:
+            geom.append(f'size{len(supp)}')
+    F['geom_sorted']=tuple(sorted(geom))
+    # actual distinct value count per word
+    F['distinct_sorted']=tuple(sorted(len(Counter(S)) for S in SL))
+    # zero counts sorted
+    F['zeros_sorted']=tuple(sorted(sum(x==0 for x in S) for S in SL))
+    # rank word sorted
+    F['rank_sorted']=tuple(sorted(rank(S) for S in SL))
+    # combine support geometry and rank
+    F['geom_rank']=tuple(sorted((geom[i],rank(SL[i])) for i in range(3)))
+    # per word support rank plus multiplicity
+    F['part_rank_sorted']=tuple(sorted((parts[i],rank(SL[i])) for i in range(3)))
+    return F
+
+def load_all():
+    pub,dev=explore.load()
+    dev2=[(e['id'],e['status']=='UNSAT',[e['u'],e['v']]) for e in json.load(open('THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis/dev2.json'))]
+    return pub,dev,dev2
+
+if __name__=='__main__':
+    pub,dev,dev2=load_all()
+    sets=[('pub',pub),('dev',dev),('dev2',dev2)]
+    rows=[]
+    for tag,lst in sets:
+        for nm,bad,ws in lst:
+            rows.append((tag,nm,bad,features(ws)))
+    print('counts',Counter((r[0],r[2]) for r in rows))
+    keys=list(rows[0][3].keys())
+    for k in keys:
+        by=defaultdict(Counter)
+        for tag,nm,bad,f in rows: by[f[k]][bad]+=1
+        err=sum(min(c[True],c[False]) for c in by.values())
+        print(f'{k:24s} err {err:3d}/{len(rows)} nv {len(by):3d}')
+    print('\n=== distribution of word_parts_sorted by label ===')
+    by=defaultdict(Counter)
+    for tag,nm,bad,f in rows: by[f['word_parts_sorted']][bad]+=1
+    for val,c in sorted(by.items(),key=lambda kv:-sum(kv[1].values())): print(val,dict(c))
+    print('\n=== geom_sorted ===')
+    by=defaultdict(Counter)
+    for tag,nm,bad,f in rows: by[f['geom_sorted']][bad]+=1
+    for val,c in sorted(by.items(),key=lambda kv:-sum(kv[1].values())): print(val,dict(c))
+    print('\n=== supp_ranks_sorted ===')
+    by=defaultdict(Counter)
+    for tag,nm,bad,f in rows: by[f['supp_ranks_sorted']][bad]+=1
+    for val,c in sorted(by.items(),key=lambda kv:-sum(kv[1].values())): print(val,dict(c))
+    print('\n=== word_parts_sorted by tag ===')
+    for tag in ['pub','dev','dev2']:
+        by=defaultdict(Counter)
+        for tg,nm,bad,f in rows:
+            if tg==tag: by[f['word_parts_sorted']][bad]+=1
+        print('--',tag)
+        for val,c in sorted(by.items(),key=lambda kv:-sum(kv[1].values())): print(' ',val,dict(c))

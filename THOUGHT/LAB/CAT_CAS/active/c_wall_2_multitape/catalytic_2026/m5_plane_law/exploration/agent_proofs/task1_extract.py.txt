@@ -1,0 +1,353 @@
+"""Task 1: run solver, verify proofs/witnesses, extract structural+proof metadata.
+
+Read-only on tracked files. Writes only under agent_proofs/.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import statistics
+import subprocess
+import sys
+import time
+from collections import Counter, defaultdict
+
+from common import (SCRATCH, SOLVER_BIN, SOLVER_SRC, EquationModel,
+                    load_probe, plane_structure, published_planes)
+
+
+def run_solver(words, want_full=True):
+    args = [str(SOLVER_BIN)]
+    if not want_full:
+        args.append("--quiet")
+    args.extend(str(w) for w in words)
+    t = time.time()
+    proc = subprocess.run(args, capture_output=True, text=True)
+    elapsed = time.time() - t
+    if proc.returncode != 0:
+        raise RuntimeError("solver failed: " + proc.stderr)
+    out = {"proof_ids": [], "witness_hex": None, "elapsed_sec": elapsed}
+    for line in proc.stdout.splitlines():
+        if line.startswith("PROOF_IDS"):
+            out["proof_ids"] = [int(x) for x in line.split()[1:]]
+        elif line.startswith("WITNESS"):
+            out["witness_hex"] = line.split()[1]
+        elif " " in line:
+            k, v = line.split(" ", 1)
+            if k == "STATUS":
+                out[k] = v
+            else:
+                try:
+                    out[k] = int(v)
+                except ValueError:
+                    out[k] = v
+    if "STATUS" not in out:
+        raise RuntimeError("unparsed solver output")
+    return out
+
+
+def summarize_numeric(vals):
+    vals = list(vals)
+    if not vals:
+        return {}
+    sv = sorted(vals)
+    return {
+        "n": len(vals),
+        "min": min(vals),
+        "max": max(vals),
+        "mean": round(sum(vals) / len(vals), 6),
+        "median": statistics.median(vals),
+        "p90": sv[min(len(sv) - 1, int(0.9 * (len(sv) - 1)))],
+        "sum": sum(vals),
+    }
+
+
+def extract_proof_metadata(words, ids, model: EquationModel):
+    maxt = model.monomial_masks()
+    per_row = []
+    var_mult = Counter()
+    j_count = Counter()
+    var_by_j = defaultdict(Counter)
+    mon_by_j = defaultdict(Counter)
+    l_hist = Counter()
+    l_by_dsz = defaultdict(Counter)
+    k_bit_usage = Counter()
+    k_masks = Counter()
+    total_terms = 0
+    row_weights = []
+    dsz_rows = Counter()
+    row_weight_by_dsz = defaultdict(list)
+    term_bits_usage = Counter()  # s-coordinate usage in monomial masks across term occurrences
+    for idx, eid in enumerate(ids):
+        eq = model.equation(eid)
+        dsz = eq["dsz"]
+        l_cols = eq["l_cols"]
+        k_bits = eq["k_bits"]
+        terms = eq["terms"]
+        vars_in_row = [t[0] for t in terms]
+        # assert no duplicate variable within a single equation row
+        if len(set(vars_in_row)) != len(vars_in_row):
+            raise AssertionError("duplicate variable in equation row")
+        dsz_rows[dsz] += 1
+        l_hist[l_cols] += 1
+        l_by_dsz[dsz][l_cols] += 1
+        for b in k_bits:
+            k_bit_usage[b] += 1
+        k_masks[k_bits] += 1
+        per_j = [0] * model.m
+        mon_set = set()
+        for var, j, mon_mask, _sb in terms:
+            var_mult[var] += 1
+            j_count[j] += 1
+            per_j[j] += 1
+            mon_set.add(mon_mask)
+            var_by_j[j][var] += 1
+            mon_by_j[j][mon_mask] += 1
+            bits = mon_mask
+            while bits:
+                lb = bits & -bits
+                term_bits_usage[lb.bit_length() - 1] += 1
+                bits ^= lb
+        rw = len(terms)
+        total_terms += rw
+        row_weights.append(rw)
+        row_weight_by_dsz[dsz].append(rw)
+        ex = []
+        for var, j, mon_mask, sb in terms[:3]:
+            ex.append({
+                "var": var,
+                "rank": var // model.m,
+                "j": j,
+                "monomial_mask": mon_mask,
+                "monomial_rank": var // model.m,
+                "s_bits": list(sb),
+            })
+        per_row.append({
+            "eid": eid,
+            "dsz": dsz,
+            "l_cols": list(l_cols),
+            "k_bits": list(k_bits),
+            "k_bits_ranges_check": len(k_bits) == model.m - dsz,
+            "row_weight": rw,
+            "terms_per_j": per_j,
+            "distinct_monomials": len(mon_set),
+            "rhs": eq["rhs"],
+            "term_examples": ex,
+        })
+    # verify XOR cancellation
+    odd_vars = [v for v, c in var_mult.items() if c & 1]
+    mult_hist = Counter(var_mult.values())
+    # monomial-level aggregate across j
+    mon_total = Counter()
+    mon_presence_pattern = Counter()
+    mon_odd_pattern = Counter()
+    for j in range(model.m):
+        for var, c in var_by_j[j].items():
+            rank = var // model.m
+            mon_total[rank] += c
+    for rank in set(mon_total):
+        pat = 0
+        odd_pat = 0
+        for j in range(model.m):
+            c = var_by_j[j].get(rank * model.m + j, 0)
+            if c:
+                pat |= 1 << j
+            if c & 1:
+                odd_pat |= 1 << j
+        mon_presence_pattern[pat] += 1
+        mon_odd_pattern[odd_pat] += 1
+    rank_list = sorted(mon_total)
+    rank_quantiles = {}
+    if rank_list:
+        for q in (0.0, 0.25, 0.5, 0.75, 0.9, 1.0):
+            rank_quantiles[str(q)] = rank_list[min(len(rank_list) - 1, int(q * (len(rank_list) - 1)))]
+    j_meta = {}
+    for j in range(model.m):
+        occ = sum(var_by_j[j].values())
+        j_meta[str(j)] = {
+            "term_occurrences": occ,
+            "distinct_vars": len(var_by_j[j]),
+            "distinct_monomials": len(mon_by_j[j]),
+            "max_var_multiplicity": max(var_by_j[j].values()) if var_by_j[j] else 0,
+            "multiplicity_hist": {str(k): v for k, v in sorted(Counter(var_by_j[j].values()).items())},
+        }
+    # full decoded terms saved separately if requested by caller using ids; here summary
+    summary = {
+        "proof_count": len(ids),
+        "proof_ids_min": min(ids) if ids else None,
+        "proof_ids_max": max(ids) if ids else None,
+        "proof_ids_contains_degree_m_eid": (model.rows_total - 1 in set(ids)),
+        "rhs_one_rows_selected": sum(1 for r in per_row if r["rhs"] == 1),
+        "lhs_zero_xor": (len(odd_vars) == 0),
+        "odd_variable_count": len(odd_vars),
+        "dsz_histogram": {str(k): v for k, v in sorted(dsz_rows.items())},
+        "l_subset_histogram": {
+            ",".join(map(str, k)): v for k, v in sorted(l_hist.items())
+        },
+        "l_subset_by_dsz": {
+            str(dsz): {",".join(map(str, k)): v for k, v in sorted(cnt.items())}
+            for dsz, cnt in sorted(l_by_dsz.items())
+        },
+        "k_bits_count_histogram": {
+            str(k): v for k, v in sorted(Counter(len(k) for k in k_masks.elements()).items())
+        },
+        "distinct_k_masks": len(k_masks),
+        "k_bit_usage": {str(b): k_bit_usage[b] for b in sorted(k_bit_usage)},
+        "distinct_k_bits_used": len(k_bit_usage),
+        "row_weight_stats": summarize_numeric(row_weights),
+        "row_weight_stats_by_dsz": {
+            str(dsz): summarize_numeric(v) for dsz, v in sorted(row_weight_by_dsz.items())
+        },
+        "total_term_occurrences": total_terms,
+        "distinct_variables": len(var_mult),
+        "variable_multiplicity_histogram": {
+            str(k): v for k, v in sorted(mult_hist.items())
+        },
+        "max_variable_multiplicity": max(var_mult.values()) if var_mult else 0,
+        "distinct_monomials": len(mon_total),
+        "monomial_rank_quantiles": rank_quantiles,
+        "monomial_presence_pattern_histogram": {
+            str(k): v for k, v in sorted(mon_presence_pattern.items())
+        },
+        "monomial_odd_pattern_histogram": {
+            str(k): v for k, v in sorted(mon_odd_pattern.items())
+        },
+        "term_j_totals": {str(j): j_count[j] for j in range(model.m)},
+        "term_s_coordinate_usage": {
+            str(b): term_bits_usage[b] for b in sorted(term_bits_usage)
+        },
+        "per_j": j_meta,
+        "per_row_metadata": per_row,
+    }
+    return summary
+
+
+def extract_witness_metadata(witness_hex, model: EquationModel):
+    nvars = model.rows_total and None
+    from math import comb
+    nvars = comb(model.s, model.m) * model.m
+    nbytes = (nvars + 7) // 8
+    raw = bytes.fromhex(witness_hex)
+    if len(raw) != nbytes:
+        raise AssertionError("witness length mismatch")
+    sol = int.from_bytes(raw, "little")
+    if sol >> nvars:
+        raise AssertionError("padding bits set")
+    maxt = model.monomial_masks()
+    nmon = len(maxt)
+    j_weights = [0] * model.m
+    patterns = Counter()
+    mon_weight_hist = Counter()
+    bits_used = Counter()
+    set_bits = []
+    for var in range(nvars):
+        if (sol >> var) & 1:
+            rank, j = divmod(var, model.m)
+            j_weights[j] += 1
+    for rank in range(nmon):
+        pat = 0
+        for j in range(model.m):
+            if (sol >> (rank * model.m + j)) & 1:
+                pat |= 1 << j
+        if pat:
+            patterns[pat] += 1
+            mon_weight_hist[pat.bit_count()] += 1
+            mask = maxt[rank]
+            while mask:
+                lb = mask & -mask
+                bits_used[lb.bit_length() - 1] += 1
+                mask ^= lb
+    return {
+        "nvars": nvars,
+        "witness_weight": sol.bit_count(),
+        "witness_weight_fraction": round(sol.bit_count() / nvars, 6),
+        "per_j_weights": {str(j): j_weights[j] for j in range(model.m)},
+        "monomials_with_nonzero_pattern": len(patterns),
+        "monomial_pattern_histogram": {str(k): v for k, v in sorted(patterns.items())},
+        "monomial_weight_histogram": {str(k): v for k, v in sorted(mon_weight_hist.items())},
+        "s_coordinate_usage": {str(b): bits_used[b] for b in sorted(bits_used)},
+        "distinct_s_bits_used": len(bits_used),
+    }
+
+
+def main():
+    probe = load_probe()
+    planes = published_planes()
+    order = [
+        "dense_d2_00", "dense_d2_01", "dense_d2_02", "dense_d2_03",
+        "dense_d2_04", "dense_d2_05",
+        "sparse_d2_00", "sparse_d2_01", "sparse_d2_02", "sparse_d2_03",
+        "sparse_d2_04", "sparse_d2_05",
+        "Kstar", "i7_sat_control",
+    ]
+    all_results = {}
+    for name in order:
+        info = planes[name]
+        u, v = info["words"]
+        words = [u, v]
+        print("processing", name, "label", "UNSAT" if info["label_unsat"] else "SAT",
+              flush=True)
+        t0 = time.time()
+        res = run_solver(words, want_full=True)
+        label_unsat = res["STATUS"] == "UNSAT"
+        if label_unsat != info["label_unsat"]:
+            raise AssertionError("label mismatch " + name)
+        model = EquationModel(words, m=5, total_cols=25)
+        if model.rows_total != res["ROWS"]:
+            raise AssertionError("rows mismatch")
+        entry = {
+            "name": name,
+            "words_hex": [hex(u), hex(v), hex(u ^ v)],
+            "label_unsat": label_unsat,
+            "status": res["STATUS"],
+            "dim": res["DIM"],
+            "s": res["S"],
+            "nvars": res["NVARS"],
+            "solver_rows": res["ROWS"],
+            "solver_pivots": res["PIVOTS"],
+            "solver_deps": res["DEPS"],
+            "solver_maxrow": res["MAXROW"],
+            "solver_xors": res["XORS"],
+            "elapsed_sec": round(res["elapsed_sec"], 4),
+        }
+        if label_unsat:
+            ids = res["proof_ids"]
+            ver = probe.verify_dual_proof(words, ids)
+            if not ver["valid"]:
+                raise AssertionError("proof verify failed " + name + repr(ver))
+            entry["proof_verified_independent"] = True
+            entry["proof_verification"] = ver
+            entry["proof_digest"] = hashlib.sha256(
+                ("\n".join(map(str, ids)) + "\n").encode("ascii")
+            ).hexdigest()
+            t1 = time.time()
+            meta = extract_proof_metadata(words, ids, model)
+            meta["extract_sec"] = round(time.time() - t1, 4)
+            meta["proof_ids"] = ids
+            entry["proof_metadata"] = meta
+        else:
+            wh = res["witness_hex"]
+            ver = probe.verify_witness(words, wh)
+            if not ver["valid"]:
+                raise AssertionError("witness verify failed " + name + repr(ver))
+            entry["witness_verified_independent"] = True
+            entry["witness_verification"] = ver
+            entry["witness_sha256"] = hashlib.sha256(wh.encode("ascii")).hexdigest()
+            entry["witness_metadata"] = extract_witness_metadata(wh, model)
+        st = plane_structure(u, v, 5)
+        # keep compact structure summary (full also saved separately)
+        entry["structure"] = st
+        all_results[name] = entry
+        print("  done", name, "sec", round(time.time() - t0, 2), flush=True)
+    out = {
+        "schema": "m5_plane_law.agent_proofs.task1.v1",
+        "planes": all_results,
+    }
+    (SCRATCH / "task1_results.json").write_text(
+        json.dumps(out, indent=2, sort_keys=True) + "\n"
+    )
+    print("WROTE", SCRATCH / "task1_results.json")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,77 @@
+import sys,itertools
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+import algebraic_plane_probe as ap
+
+def rank(vs): return ap.rank_vecs(vs)
+def code_wts(S):
+    n=len(S); cnt=Counter()
+    for m in range(1,1<<n):
+        x=0; mm=m
+        while mm:
+            lb=mm&-mm; x^=S[lb.bit_length()-1]; mm^=lb
+        if x==0: cnt[m.bit_count()]+=1
+    return tuple(cnt[k] for k in range(1,n+1))
+
+def features(u,v):
+    z=u^v; vecs=[u,v,z]
+    SL=[ap.slots4(w) for w in vecs]
+    F={}
+    F['ranks']=tuple(sorted(rank(S) for S in SL))
+    F['dims']=tuple(sorted(5-rank(S) for S in SL))
+    F['rank_all']=rank([x for S in SL for x in S])
+    F['code_wts']=tuple(sorted(code_wts(S) for S in SL))
+    F['eq']=tuple(sorted(ap.pair_equal_parity(a,b) for a,b in [(u,v),(u,z),(v,z)]))
+    F['eq_cnt_sorted']=tuple(sorted(sum(c*(c-1)//2 for c in Counter(SL[a]+SL[b]).values()) for a,b in [(0,1),(0,2),(1,2)]))
+    F['eq_cnt_par_sorted']=tuple(sorted(sum(c*(c-1)//2 for c in Counter(SL[a]+SL[b]).values())&1 for a,b in [(0,1),(0,2),(1,2)]))
+    # per word internal eq parity sorted
+    F['internal_eq_par']=tuple(sorted(sum(c*(c-1)//2 for c in Counter(S).values())&1 for S in SL))
+    F['internal_eq_cnt']=tuple(sorted(sum(c*(c-1)//2 for c in Counter(S).values()) for S in SL))
+    # cross pair counts/parity sorted
+    def cross(a,b):
+        ca=Counter(SL[a]); cb=Counter(SL[b])
+        return sum(ca[x]*cb[x] for x in ca.keys()&cb.keys())
+    F['cross_cnt_sorted']=tuple(sorted(cross(a,b) for a,b in [(0,1),(0,2),(1,2)]))
+    F['cross_par_sorted']=tuple(sorted(cross(a,b)&1 for a,b in [(0,1),(0,2),(1,2)]))
+    # pair code wts sorted
+    def pairwts(a,b):
+        C=SL[a]+SL[b]; return code_wts(C)
+    pw=[pairwts(a,b) for a,b in [(0,1),(0,2),(1,2)]]
+    F['pair_wt2_sorted']=tuple(sorted(p[1] for p in pw))
+    F['pair_wt3_sorted']=tuple(sorted(p[2] for p in pw))
+    F['pair_wt3_sum']=sum(p[2] for p in pw)
+    F['pair_wt3_par_sorted']=tuple(sorted(p[2]&1 for p in pw))
+    F['pair_wt2_par_sorted']=tuple(sorted(p[1]&1 for p in pw))
+    # zero count per word
+    F['zeros_sorted']=tuple(sorted(sum(x==0 for x in S) for S in SL))
+    # distinct counts
+    F['distinct_sorted']=tuple(sorted(len(set(S)) for S in SL))
+    F['n_distinct_all']=len(set(x for S in SL for x in S))
+    # col types
+    types=[]
+    for i in range(5):
+        uu,vv,zz=SL[0][i],SL[1][i],SL[2][i]
+        nz=(uu!=0)+(vv!=0)+(zz!=0)
+        eq=(uu==vv)+(uu==zz)+(vv==zz)
+        types.append((nz,eq))
+    F['col_types']=tuple(sorted(types))
+    return F
+
+rows=[]
+for u,v,mass in ap.ORBIT_REPS:
+    rows.append((u,v,ap.is_catalog_excluded(u,v),features(u,v)))
+keys=list(rows[0][3].keys())
+for k in keys:
+    vals=[r[3][k] for r in rows]; labs=[r[2] for r in rows]
+    by=defaultdict(Counter)
+    for val,lab in zip(vals,labs): by[val][lab]+=1
+    err=sum(min(c[True],c[False]) for c in by.values())
+    # also direct prediction if feature is bool or tuple
+    print(f'{k:28s} err {err:3d} nv {len(by):3d}')
+# print details for selected
+for k in ['ranks','code_wts','eq','eq_cnt_par_sorted','internal_eq_par','cross_par_sorted','pair_wt3_sorted','zeros_sorted','col_types']:
+    print('\n===',k,'===')
+    by=defaultdict(Counter)
+    for u,v,bad,f in rows: by[f[k]][bad]+=1
+    for val,c in sorted(by.items(),key=lambda kv:str(kv[0]))[:40]:
+        print(val,dict(c))

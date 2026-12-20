@@ -1,0 +1,92 @@
+"""Generate deterministic independent m=5 d=2 validation planes (not heldout)."""
+from __future__ import annotations
+
+import json
+import subprocess
+import time
+from collections import Counter
+
+from common import SCRATCH, SOLVER_BIN, load_probe, published_planes
+
+
+def solve_status(words):
+    args = [str(SOLVER_BIN), "--quiet", "--no-proof"] + [str(w) for w in words]
+    proc = subprocess.run(args, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise RuntimeError(proc.stderr)
+    for line in proc.stdout.splitlines():
+        if line.startswith("STATUS "):
+            return line.split()[1]
+    raise RuntimeError("no status")
+
+
+def main():
+    probe = load_probe()
+    pub = published_planes()
+    used_spans = set()
+    for name, info in pub.items():
+        u, v = info["words"]
+        used_spans.add(tuple(sorted((u, v, u ^ v))))
+    out = []
+    def add(words, family, seed_tag):
+        if len(words) != 2:
+            return False
+        u, v = words
+        if u == 0 or v == 0 or u == v:
+            return False
+        if probe.forbidden_word(u) or probe.forbidden_word(v) or probe.forbidden_word(u ^ v):
+            return False
+        span = tuple(sorted((u, v, u ^ v)))
+        if span in used_spans:
+            return False
+        used_spans.add(span)
+        st = solve_status(words)
+        out.append({
+            "id": f"val_{family}_{seed_tag}",
+            "family": family,
+            "words": [u, v],
+            "status": st,
+            "label_unsat": st == "UNSAT",
+            "word_weights": [w.bit_count() for w in (u, v, u ^ v)],
+        })
+        return True
+
+    # sparse weight <= 7 using probe deterministic generator with fresh seed labels
+    for idx in range(40):
+        rng = probe.DetRNG(f"agent_proofs_validation_sparse_w7_{idx}")
+        basis, attempts = probe.generate_sparse_admissible_pair(rng, 7)
+        add(basis, "sparse7", f"{idx:02d}")
+    # medium weight <= 12 sparse-like draws via rejection sampling with DetRNG
+    for idx in range(25):
+        rng = probe.DetRNG(f"agent_proofs_validation_medium_w12_{idx}")
+        # draw pairs with weight <= 12 and locally admissible
+        for _ in range(2000):
+            u = rng.randbelow((1 << 25) - 1) + 1
+            if u.bit_count() > 12 or probe.forbidden_word(u):
+                continue
+            v = rng.randbelow((1 << 25) - 1) + 1
+            if v == u or v.bit_count() > 12 or probe.forbidden_word(v):
+                continue
+            if probe.forbidden_word(u ^ v):
+                continue
+            if add([u, v], "medium12", f"{idx:02d}"):
+                break
+    # dense admissible random 2D subspaces
+    for idx in range(15):
+        rng = probe.DetRNG(f"agent_proofs_validation_dense_{idx}")
+        basis, attempts = probe.generate_admissible_subspace(2, rng)
+        add(basis, "dense", f"{idx:02d}")
+
+    print("n validation", len(out))
+    print("status", Counter(x["status"] for x in out))
+    for fam in ("sparse7", "medium12", "dense"):
+        arr = [x for x in out if x["family"] == fam]
+        print(fam, len(arr), Counter(x["status"] for x in arr))
+    (SCRATCH / "validation_results.json").write_text(
+        json.dumps({"schema": "m5_plane_law.agent_proofs.validation.v1",
+                    "planes": out}, indent=2, sort_keys=True) + "\n"
+    )
+
+
+if __name__ == "__main__":
+    main()

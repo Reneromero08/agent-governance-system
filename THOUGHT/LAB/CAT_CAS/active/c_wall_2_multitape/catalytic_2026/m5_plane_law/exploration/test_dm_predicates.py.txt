@@ -1,0 +1,114 @@
+import sys,json
+from itertools import permutations,combinations
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i7_dimension_strike')
+import i7_dimension_probe as ip
+data=json.load(open('THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026/i7_dimension_strike/i7_dimension_results.json'))
+planes=[]
+for x in data['fresh_kernels']['samples']:
+ if x['dim']==2: planes.append((x['id'],x['status']=='UNSAT',[int(w,16) for w in x['basis_hex']]))
+planes.append(('K_star',True,[int(w,16) for w in data['minimal_K_star']['basis_hex']]))
+def slots(w): return ip.parts_of_word(w,5)
+def rank(vs): return ip.rank_vecs(vs)
+def is_dm(F):
+    # F set of masks
+    if not F: return False
+    for X in F:
+        for Y in F:
+            diff=X^Y
+            u_bits=[i for i in range(6) if (diff>>i)&1]
+            for u in u_bits:
+                ok=False
+                for v in u_bits:
+                    # X Δ {u,v}; if u==v toggle single u
+                    if u==v: Z=X^(1<<u)
+                    else: Z=X^(1<<u)^(1<<v)
+                    if Z in F: ok=True; break
+                if not ok: return False
+    return True
+def equiv_key(F):
+    # F as bitmask of64
+    twsets=set()
+    for A in range(64):
+        tw=0
+        for X in F:
+            tw |= 1<<(X^A)
+        twsets.add(tw)
+    # precompute perm maps maybe cache
+    best=None
+    for tw in twsets:
+        # extract subsets list
+        subs=[]; x=tw
+        while x:
+            lb=x&-x; subs.append(lb.bit_length()-1); x^=lb
+        for p in PERMS:
+            out=0
+            for X in subs:
+                Y=0
+                for i in range(6):
+                    if (X>>i)&1: Y|=1<<p[i]
+                out|=1<<Y
+            if best is None or out<best: best=out
+    return best
+PERMS=list(permutations(range(6)))
+# D1,D2,D3 keys
+Ev=[X for X in range(64) if X.bit_count()%2==0]
+def mk(missing):
+    ms=set(sum(1<<(i-1) for i in inds) for inds in missing)
+    F=[X for X in Ev if X not in ms]; return set(F)
+D1=mk([[1,2],[3,4],[5,6],[1,2,3,4],[3,4,5,6],[1,2,5,6],[1,2,3,4,5,6]])
+D2=mk([[1,4],[2,3],[2,4],[5,6],[3,4,5,6],[1,2,5,6],[1,2,3,4,5,6]])
+D3=mk([[1,4],[1,5],[2,6],[3,5],[4,6],[1,2,3,4],[3,4,5,6],[1,2,5,6],[1,2,3,4,5,6]])
+KEYS={'D1':equiv_key(D1),'D2':equiv_key(D2),'D3':equiv_key(D3)}
+print('keys ready')
+# candidate predicate builders take slots lists S=[Su,Sv,Sz]
+def cands(S):
+    U,V,Z=S
+    out={}
+    def sumv(sw,mask):
+        a=0
+        for i in range(6):
+            if (mask>>i)&1: a^=sw[i]
+        return a
+    for src,name in [(U,'U'),(V,'V'),(Z,'Z')]:
+        out[f'zero_{name}']={m for m in range(64) if sumv(src,m)==0}
+        # rank conditions of subset slots
+        for rr in range(0,4):
+            out[f'rankle{rr}_{name}']={m for m in range(64) if rank([src[i] for i in range(6) if (m>>i)&1])<=rr}
+    # plane pair rank of sums
+    for condname,fn in [
+      ('rank_le1_pair',lambda a,b:rank([a,b])<=1),
+      ('rank_eq1_pair',lambda a,b:rank([a,b])==1),
+      ('rank_le0_pair',lambda a,b:rank([a,b])==0),
+      ('a0_or_b0',lambda a,b:a==0 or b==0),
+      ('a0_xor_b0',lambda a,b:(a==0)^(b==0)),
+      ('a_eq_b',lambda a,b:a==b),
+      ('rank_le1_even',lambda a,b:rank([a,b])<=1 and False),
+    ]:
+      F=set()
+      for m in range(64):
+        a=sumv(U,m); b=sumv(V,m)
+        if fn(a,b): F.add(m)
+      if condname=='rank_le1_even': F={m for m in F if m.bit_count()%2==0}
+      out[condname]=F
+    # combined even with zero/rank conditions
+    for srcname,src in [('U',U),('V',V),('Z',Z)]:
+      for rr in range(0,4):
+        out[f'even_rankle{rr}_{srcname}']={m for m in range(64) if m.bit_count()%2==0 and rank([src[i] for i in range(6) if (m>>i)&1])<=rr}
+      out[f'even_zero_{srcname}']={m for m in range(64) if m.bit_count()%2==0 and sumv(src,m)==0}
+    return out
+# evaluate candidates across planes
+summary={}
+for name,bad,ws in planes:
+    u,v=ws; z=u^v; S=[slots(u),slots(v),slots(z)]
+    cs=cands(S)
+    good={k:F for k,F in cs.items() if is_dm(F)}
+    matches=[]; sep=[]
+    for k,F in good.items():
+        # check if keys match any after equivalence only if size/parity close
+        if len(F) in (23,25):
+            key=equiv_key(F)
+            for dn,dk in KEYS.items():
+                if key==dk: matches.append((k,dn))
+        # record size/evenness
+    # print some stats
+    print(name,'BAD' if bad else 'SAT','dm candidates',len(good),'matches',matches[:5], 'sizes',sorted((k,len(F)) for k,F in good.items())[:8])

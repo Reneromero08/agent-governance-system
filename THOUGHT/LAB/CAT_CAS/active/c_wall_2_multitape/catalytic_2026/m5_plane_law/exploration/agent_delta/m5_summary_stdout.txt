@@ -1,0 +1,209 @@
+ACTUAL LABEL COUNTS Counter({'UNSAT': 10, 'SAT': 3})
+planes count 13 statuses Counter({'UNSAT': 10, 'SAT': 3})
+
+=== per-plane basic slot features ===
+fresh_dense_d2_00 UNSAT slots ['0x18a4ec2', '0xd09f6a', '0x15ad1a8'] zero# [0, 0, 0] rank [4, 4, 4] null [2, 2, 2] eqpart ((1, 1, 1, 1, 1, 1), (1, 1, 1, 1, 1, 1), (2, 1, 1, 1, 1))
+fresh_dense_d2_01 UNSAT slots ['0xaba1c4', '0xce3061', '0x6591a5'] zero# [0, 0, 0] rank [4, 4, 4] null [2, 2, 2] eqpart ((1, 1, 1, 1, 1, 1), (1, 1, 1, 1, 1, 1), (2, 1, 1, 1, 1))
+fresh_dense_d2_02 UNSAT slots ['0xc64e33', '0x102c1a6', '0x1c48f95'] zero# [0, 0, 0] rank [3, 3, 4] null [2, 3, 3] eqpart ((2, 1, 1, 1, 1), (2, 1, 1, 1, 1), (2, 2, 2))
+fresh_dense_d2_03 UNSAT slots ['0x7f3fb9', '0x1f34ec3', '0x18c717a'] zero# [0, 0, 0] rank [4, 4, 4] null [2, 2, 2] eqpart ((1, 1, 1, 1, 1, 1), (2, 1, 1, 1, 1), (2, 1, 1, 1, 1))
+fresh_dense_d2_04 UNSAT slots ['0x1d944cf', '0x25f19c', '0x1fcb553'] zero# [0, 0, 0] rank [4, 4, 4] null [2, 2, 2] eqpart ((1, 1, 1, 1, 1, 1), (1, 1, 1, 1, 1, 1), (2, 1, 1, 1, 1))
+fresh_dense_d2_05 UNSAT slots ['0xd19666', '0x93f7f1', '0x426197'] zero# [0, 0, 0] rank [4, 4, 4] null [2, 2, 2] eqpart ((1, 1, 1, 1, 1, 1), (2, 1, 1, 1, 1), (2, 1, 1, 1, 1))
+fresh_sparse_d2_00 SAT slots ['0x83200c', '0x22a105', '0xa18109'] zero# [0, 1, 1] rank [3, 3, 3] null [3, 3, 3] eqpart ((2, 1, 1, 1, 1), (2, 1, 1, 1, 1), (2, 2, 2))
+fresh_sparse_d2_01 UNSAT slots ['0x212074', '0x8204b1', '0xa324c5'] zero# [0, 0, 0] rank [3, 4, 4] null [2, 2, 3] eqpart ((1, 1, 1, 1, 1, 1), (2, 1, 1, 1, 1), (3, 1, 1, 1))
+fresh_sparse_d2_02 UNSAT slots ['0x84107', '0x40049a', '0x48459d'] zero# [0, 1, 1] rank [3, 3, 4] null [2, 3, 3] eqpart ((1, 1, 1, 1, 1, 1), (2, 1, 1, 1, 1), (2, 1, 1, 1, 1))
+fresh_sparse_d2_03 UNSAT slots ['0x4a0063', '0x110282', '0x5b02e1'] zero# [1, 1, 1] rank [3, 3, 3] null [3, 3, 3] eqpart ((2, 1, 1, 1, 1), (2, 1, 1, 1, 1), (2, 1, 1, 1, 1))
+fresh_sparse_d2_04 SAT slots ['0x8110a5', '0xc028c1', '0x413864'] zero# [0, 0, 1] rank [3, 4, 4] null [2, 2, 3] eqpart ((2, 1, 1, 1, 1), (2, 1, 1, 1, 1), (2, 1, 1, 1, 1))
+fresh_sparse_d2_05 SAT slots ['0xa01c42', '0x1121444', '0x1b20806'] zero# [0, 1, 1] rank [3, 3, 4] null [2, 3, 3] eqpart ((2, 1, 1, 1, 1), (2, 1, 1, 1, 1), (2, 1, 1, 1, 1))
+K_star UNSAT slots ['0x73802', '0x889811', '0x8fa013'] zero# [1, 1, 2] rank [2, 3, 3] null [3, 3, 4] eqpart ((2, 1, 1, 1, 1), (2, 1, 1, 1, 1), (2, 2, 2))
+
+=== simple slot feature partition results ===
+slot_zeros nval 5 shared 1 sep False conf_gt [9, 1, 0, 3] conf_ge [9, 1, 0, 3]
+  shared {'(0, 1, 1)': {'SAT': 2, 'UNSAT': 1}}
+slot_nz nval 5 shared 1 sep False conf_gt [9, 1, 0, 3] conf_ge [9, 1, 0, 3]
+  shared {'(5, 5, 6)': {'SAT': 2, 'UNSAT': 1}}
+slot_ranks nval 5 shared 3 sep False conf_gt [8, 2, 1, 2] conf_ge [10, 0, 3, 0]
+  shared {'(3, 3, 4)': {'UNSAT': 2, 'SAT': 1}, '(3, 3, 3)': {'SAT': 1, 'UNSAT': 1}, '(3, 4, 4)': {'UNSAT': 1, 'SAT': 1}}
+slot_nulls nval 5 shared 3 sep False conf_gt [8, 2, 1, 2] conf_ge [10, 0, 3, 0]
+  shared {'(2, 3, 3)': {'UNSAT': 2, 'SAT': 1}, '(3, 3, 3)': {'SAT': 1, 'UNSAT': 1}, '(2, 2, 3)': {'UNSAT': 1, 'SAT': 1}}
+slot_eqmax nval 4 shared 1 sep False conf_gt [7, 3, 0, 3] conf_ge [10, 0, 3, 0]
+  shared {'(2, 2, 2)': {'UNSAT': 3, 'SAT': 3}}
+slot_eqpart nval 5 shared 2 sep False conf_gt [9, 1, 1, 2] conf_ge [9, 1, 1, 2]
+  shared {'((2, 1, 1, 1, 1), (2, 1, 1, 1, 1), (2, 2, 2))': {'UNSAT': 2, 'SAT': 1}, '((2, 1, 1, 1, 1), (2, 1, 1, 1, 1), (2, 1, 1, 1, 1))': {'UNSAT': 1, 'SAT': 2}}
+slot_zerosum nval 5 shared 3 sep False conf_gt [8, 2, 1, 2] conf_ge [10, 0, 3, 0]
+  shared {'(3, 7, 7)': {'UNSAT': 2, 'SAT': 1}, '(7, 7, 7)': {'SAT': 1, 'UNSAT': 1}, '(3, 3, 7)': {'UNSAT': 1, 'SAT': 1}}
+slot_any_zero nval 2 shared 1 sep False conf_gt [7, 3, 0, 3] conf_ge [10, 0, 3, 0]
+  shared {'1': {'SAT': 3, 'UNSAT': 3}}
+slot_all_zero_slot_words nval 4 shared 1 sep False conf_gt [9, 1, 0, 3] conf_ge [9, 1, 0, 3]
+  shared {'2': {'SAT': 2, 'UNSAT': 1}}
+slot_rank_sum nval 5 shared 3 sep False conf_gt [8, 2, 1, 2] conf_ge [10, 0, 3, 0]
+  shared {'10': {'UNSAT': 2, 'SAT': 1}, '9': {'SAT': 1, 'UNSAT': 1}, '11': {'UNSAT': 1, 'SAT': 1}}
+slot_null_sum nval 5 shared 3 sep False conf_gt [8, 2, 1, 2] conf_ge [10, 0, 3, 0]
+  shared {'8': {'UNSAT': 2, 'SAT': 1}, '9': {'SAT': 1, 'UNSAT': 1}, '7': {'UNSAT': 1, 'SAT': 1}}
+
+=== matroid basis count triples (sorted) ===
+fresh_dense_d2_00 UNSAT (8, 9, 9)
+fresh_dense_d2_01 UNSAT (8, 9, 9)
+fresh_dense_d2_02 UNSAT (8, 8, 12)
+fresh_dense_d2_03 UNSAT (8, 8, 9)
+fresh_dense_d2_04 UNSAT (8, 9, 9)
+fresh_dense_d2_05 UNSAT (8, 8, 9)
+fresh_sparse_d2_00 SAT (6, 6, 8)
+fresh_sparse_d2_01 UNSAT (8, 9, 10)
+fresh_sparse_d2_02 UNSAT (6, 6, 9)
+fresh_sparse_d2_03 UNSAT (6, 6, 6)
+fresh_sparse_d2_04 SAT (6, 8, 8)
+fresh_sparse_d2_05 SAT (6, 6, 8)
+K_star UNSAT (4, 6, 6)
+feature eval (9, 0, True, {'False': [10, 0, 0, 3], 'True': [10, 0, 0, 3]}, {})
+
+=== Fano X features summary: total 102 ===
+err 1 sep False nval 4 shared 1 w_zero_indicator ms_fano_dimX conf [9, 1, 0, 3]
+err 1 sep False nval 4 shared 1 w_zero_indicator ms_fano_dimX_sorted_int conf [9, 1, 0, 3]
+err 1 sep False nval 5 shared 1 w_zero_indicator ms_fano_X conf [9, 1, 0, 3]
+err 1 sep False nval 5 shared 1 w_zero_indicator ms_fano_P conf [9, 1, 0, 3]
+err 1 sep False nval 9 shared 1 w_supp_inter_all ms_fano_X conf [10, 0, 1, 2]
+err 1 sep False nval 9 shared 1 w_supp_inter_all ms_fano_P conf [10, 0, 1, 2]
+err 2 sep False nval 3 shared 2 w_eq_all fano_X_span3 conf [9, 1, 1, 2]
+err 2 sep False nval 3 shared 2 w_eq_all ms_fano_dimX conf [9, 1, 1, 2]
+err 2 sep False nval 3 shared 2 w_eq_all ms_fano_dimX_sorted_int conf [9, 1, 1, 2]
+err 2 sep False nval 3 shared 2 w_eq_off fano_X_span3 conf [9, 1, 1, 2]
+err 2 sep False nval 3 shared 2 w_eq_off ms_fano_dimX conf [9, 1, 1, 2]
+err 2 sep False nval 3 shared 2 w_eq_off ms_fano_dimX_sorted_int conf [9, 1, 1, 2]
+err 2 sep False nval 3 shared 2 w_neq_off fano_X_span3 conf [9, 1, 1, 2]
+err 2 sep False nval 3 shared 2 w_neq_off ms_fano_dimX conf [9, 1, 1, 2]
+err 2 sep False nval 3 shared 2 w_neq_off ms_fano_dimX_sorted_int conf [9, 1, 1, 2]
+err 2 sep False nval 3 shared 1 w_zero_indicator fano_X_inter3 conf [8, 2, 0, 3]
+err 2 sep False nval 4 shared 1 p_wedge_sum3pairs val_fano_X conf [10, 0, 2, 1]
+err 2 sep False nval 4 shared 1 p_wedge_uv val_fano_X conf [10, 0, 2, 1]
+err 2 sep False nval 4 shared 2 w_eq_all ms_fano_X conf [9, 1, 1, 2]
+err 2 sep False nval 4 shared 2 w_eq_off ms_fano_X conf [9, 1, 1, 2]
+err 2 sep False nval 4 shared 2 w_neq_off ms_fano_X conf [9, 1, 1, 2]
+err 2 sep False nval 4 shared 2 w_neq_off ms_fano_P conf [9, 1, 1, 2]
+err 2 sep False nval 5 shared 2 w_eq_all ms_fano_P conf [9, 1, 1, 2]
+err 2 sep False nval 5 shared 2 w_eq_off ms_fano_P conf [9, 1, 1, 2]
+err 2 sep False nval 6 shared 2 p_wedge_sum3pairs val_fano_P conf [10, 0, 2, 1]
+err 2 sep False nval 6 shared 2 p_wedge_uv val_fano_P conf [10, 0, 2, 1]
+err 2 sep False nval 7 shared 2 w_supp_inter_all ms_fano_dimX conf [10, 0, 2, 1]
+err 2 sep False nval 7 shared 2 w_supp_inter_all ms_fano_dimX_sorted_int conf [10, 0, 2, 1]
+err 2 sep False nval 7 shared 2 w_supp_inter_off ms_fano_P conf [10, 0, 2, 1]
+err 3 sep False nval 1 shared 1 p_cross_uv_alt val_fano_X conf [10, 0, 3, 0]
+err 3 sep False nval 1 shared 1 p_cross_uv_alt val_fano_dimX conf [10, 0, 3, 0]
+err 3 sep False nval 1 shared 1 p_cross_uv_alt val_fano_P conf [10, 0, 3, 0]
+err 3 sep False nval 1 shared 1 p_dot_sum3 val_fano_X conf [10, 0, 3, 0]
+err 3 sep False nval 1 shared 1 p_dot_sum3 val_fano_dimX conf [10, 0, 3, 0]
+err 3 sep False nval 1 shared 1 p_dot_sum3 val_fano_P conf [10, 0, 3, 0]
+--- Fano nvalues<=8 ---
+err 1 sep False nval 4 w_zero_indicator ms_fano_dimX conf [9, 1, 0, 3] byval {'(1, 1, 1)': {'UNSAT': 2}, '(1, 1, 2)': {'SAT': 2, 'UNSAT': 1}, '(1, 2, 2)': {'SAT': 1}, '(2, 2, 2)': {'UNSAT': 7}}
+err 1 sep False nval 4 w_zero_indicator ms_fano_dimX_sorted_int conf [9, 1, 0, 3] byval {'(1, 1, 1)': {'UNSAT': 2}, '(1, 1, 2)': {'SAT': 2, 'UNSAT': 1}, '(1, 2, 2)': {'SAT': 1}, '(2, 2, 2)': {'UNSAT': 7}}
+err 1 sep False nval 5 w_zero_indicator ms_fano_X conf [9, 1, 0, 3] byval {'((0, 1, 4, 5), (0, 1, 4, 5), (0, 1, 4, 5))': {'UNSAT': 7}, '((0, 1, 4, 5), (0, 1, 4, 5), (0, 4))': {'SAT': 1}, '((0, 1, 4, 5), (0, 4), (0, 4))': {'SAT': 2, 'UNSAT': 1}, '((0, 4), (0, 4), (0, 4))': {'UNSAT': 1}, '((0, 4), (0, 4), (0, 5))': {'UNSAT': 1}}
+err 1 sep False nval 5 w_zero_indicator ms_fano_P conf [9, 1, 0, 3] byval {'((0, 2, 5), (1, 2), (1, 2))': {'UNSAT': 1}, '((1, 2), (1, 2), (1, 2))': {'UNSAT': 1}, '((1, 2), (1, 2), (2,))': {'SAT': 2, 'UNSAT': 1}, '((1, 2), (2,), (2,))': {'SAT': 1}, '((2,), (2,), (2,))': {'UNSAT': 7}}
+err 2 sep False nval 3 w_eq_all fano_X_span3 conf [9, 1, 1, 2] byval {'(0, 2)': {'SAT': 2, 'UNSAT': 1}, '(0, 2, 4, 6)': {'UNSAT': 7}, '(0, 2, 5, 7)': {'SAT': 1, 'UNSAT': 2}}
+err 2 sep False nval 3 w_eq_all ms_fano_dimX conf [9, 1, 1, 2] byval {'(1, 1, 1)': {'SAT': 2, 'UNSAT': 1}, '(1, 1, 2)': {'SAT': 1, 'UNSAT': 5}, '(1, 2, 2)': {'UNSAT': 4}}
+err 2 sep False nval 3 w_eq_all ms_fano_dimX_sorted_int conf [9, 1, 1, 2] byval {'(1, 1, 1)': {'SAT': 2, 'UNSAT': 1}, '(1, 1, 2)': {'SAT': 1, 'UNSAT': 5}, '(1, 2, 2)': {'UNSAT': 4}}
+err 2 sep False nval 3 w_eq_off fano_X_span3 conf [9, 1, 1, 2] byval {'(0, 1)': {'SAT': 2, 'UNSAT': 1}, '(0, 1, 4, 5)': {'UNSAT': 7}, '(0, 1, 6, 7)': {'SAT': 1, 'UNSAT': 2}}
+err 2 sep False nval 3 w_eq_off ms_fano_dimX conf [9, 1, 1, 2] byval {'(1, 1, 1)': {'SAT': 2, 'UNSAT': 1}, '(1, 1, 2)': {'SAT': 1, 'UNSAT': 5}, '(1, 2, 2)': {'UNSAT': 4}}
+err 2 sep False nval 3 w_eq_off ms_fano_dimX_sorted_int conf [9, 1, 1, 2] byval {'(1, 1, 1)': {'SAT': 2, 'UNSAT': 1}, '(1, 1, 2)': {'SAT': 1, 'UNSAT': 5}, '(1, 2, 2)': {'UNSAT': 4}}
+err 2 sep False nval 3 w_neq_off fano_X_span3 conf [9, 1, 1, 2] byval {'(0, 1)': {'SAT': 2, 'UNSAT': 1}, '(0, 1, 4, 5)': {'SAT': 1, 'UNSAT': 2}, '(0, 1, 6, 7)': {'UNSAT': 7}}
+err 2 sep False nval 3 w_neq_off ms_fano_dimX conf [9, 1, 1, 2] byval {'(1, 1, 1)': {'SAT': 2, 'UNSAT': 1}, '(1, 1, 2)': {'SAT': 1, 'UNSAT': 5}, '(1, 2, 2)': {'UNSAT': 4}}
+err 2 sep False nval 3 w_neq_off ms_fano_dimX_sorted_int conf [9, 1, 1, 2] byval {'(1, 1, 1)': {'SAT': 2, 'UNSAT': 1}, '(1, 1, 2)': {'SAT': 1, 'UNSAT': 5}, '(1, 2, 2)': {'UNSAT': 4}}
+err 2 sep False nval 3 w_zero_indicator fano_X_inter3 conf [8, 2, 0, 3] byval {'(0, 1, 4, 5)': {'UNSAT': 7}, '(0, 4)': {'SAT': 3, 'UNSAT': 2}, '(0,)': {'UNSAT': 1}}
+err 2 sep False nval 4 p_wedge_sum3pairs val_fano_X conf [10, 0, 2, 1] byval {'(0, 1)': {'UNSAT': 1}, '(0, 5)': {'SAT': 1}, '(0, 7)': {'UNSAT': 1}, '(0,)': {'SAT': 2, 'UNSAT': 8}}
+err 2 sep False nval 4 p_wedge_uv val_fano_X conf [10, 0, 2, 1] byval {'(0, 1)': {'UNSAT': 1}, '(0, 5)': {'SAT': 1}, '(0, 7)': {'UNSAT': 1}, '(0,)': {'SAT': 2, 'UNSAT': 8}}
+err 2 sep False nval 4 w_eq_all ms_fano_X conf [9, 1, 1, 2] byval {'((0, 2), (0, 2), (0, 2))': {'SAT': 2, 'UNSAT': 1}, '((0, 2), (0, 2), (0, 2, 4, 6))': {'UNSAT': 3}, '((0, 2), (0, 2), (0, 2, 5, 7))': {'SAT': 1, 'UNSAT': 2}, '((0, 2), (0, 2, 4, 6), (0, 2, 4, 6))': {'UNSAT': 4}}
+err 2 sep False nval 4 w_eq_off ms_fano_X conf [9, 1, 1, 2] byval {'((0, 1), (0, 1), (0, 1))': {'SAT': 2, 'UNSAT': 1}, '((0, 1), (0, 1), (0, 1, 4, 5))': {'UNSAT': 3}, '((0, 1), (0, 1), (0, 1, 6, 7))': {'SAT': 1, 'UNSAT': 2}, '((0, 1), (0, 1, 4, 5), (0, 1, 4, 5))': {'UNSAT': 4}}
+err 2 sep False nval 4 w_neq_off ms_fano_X conf [9, 1, 1, 2] byval {'((0, 1), (0, 1), (0, 1))': {'SAT': 2, 'UNSAT': 1}, '((0, 1), (0, 1), (0, 1, 4, 5))': {'SAT': 1, 'UNSAT': 2}, '((0, 1), (0, 1), (0, 1, 6, 7))': {'UNSAT': 3}, '((0, 1), (0, 1, 6, 7), (0, 1, 6, 7))': {'UNSAT': 4}}
+err 2 sep False nval 4 w_neq_off ms_fano_P conf [9, 1, 1, 2] byval {'((0, 2), (0, 2, 4, 6), (0, 2, 4, 6))': {'SAT': 1, 'UNSAT': 2}, '((0, 2, 4, 6), (0, 2, 4, 6), (0, 2, 4, 6))': {'SAT': 2, 'UNSAT': 1}, '((0, 2, 4, 6), (0, 2, 4, 6), (0, 6))': {'UNSAT': 3}, '((0, 2, 4, 6), (0, 6), (0, 6))': {'UNSAT': 4}}
+err 2 sep False nval 5 w_eq_all ms_fano_P conf [9, 1, 1, 2] byval {'((0, 1), (0, 1, 5), (1,))': {'UNSAT': 1}, '((0, 1, 5), (0, 1, 5), (0, 1, 5))': {'SAT': 2, 'UNSAT': 1}, '((0, 1, 5), (0, 1, 5), (0, 5))': {'SAT': 1, 'UNSAT': 2}, '((0, 1, 5), (0, 1, 5), (1,))': {'UNSAT': 3}, '((0, 1, 5), (1,), (1,))': {'UNSAT': 3}}
+err 2 sep False nval 5 w_eq_off ms_fano_P conf [9, 1, 1, 2] byval {'((0, 2), (0, 2, 6), (2,))': {'UNSAT': 1}, '((0, 2, 6), (0, 2, 6), (0, 2, 6))': {'SAT': 2, 'UNSAT': 1}, '((0, 2, 6), (0, 2, 6), (0, 6))': {'SAT': 1, 'UNSAT': 2}, '((0, 2, 6), (0, 2, 6), (2,))': {'UNSAT': 3}, '((0, 2, 6), (2,), (2,))': {'UNSAT': 3}}
+err 2 sep False nval 6 p_wedge_sum3pairs val_fano_P conf [10, 0, 2, 1] byval {'(0, 1, 2, 3, 4, 5, 6, 7)': {'SAT': 1, 'UNSAT': 6}, '(0, 1, 3, 4, 5, 6)': {'UNSAT': 1}, '(0, 2, 5)': {'SAT': 1}, '(0, 2, 6)': {'UNSAT': 1}, '(0, 3, 5, 6)': {'UNSAT': 1}, '(1, 2, 3, 4, 5, 6, 7)': {'SAT': 1, 'UNSAT': 1}}
+err 2 sep False nval 6 p_wedge_uv val_fano_P conf [10, 0, 2, 1] byval {'(0, 1, 2, 3, 4, 5, 6, 7)': {'SAT': 1, 'UNSAT': 6}, '(0, 1, 3, 4, 5, 6)': {'UNSAT': 1}, '(0, 2, 5)': {'SAT': 1}, '(0, 2, 6)': {'UNSAT': 1}, '(0, 3, 5, 6)': {'UNSAT': 1}, '(1, 2, 3, 4, 5, 6, 7)': {'SAT': 1, 'UNSAT': 1}}
+err 2 sep False nval 7 w_supp_inter_all ms_fano_dimX conf [10, 0, 2, 1] byval {'(0, 0, 0)': {'UNSAT': 1}, '(0, 0, 1)': {'SAT': 1, 'UNSAT': 1}, '(0, 0, 2)': {'SAT': 1, 'UNSAT': 1}, '(0, 2, 2)': {'SAT': 1}, '(1, 1, 1)': {'UNSAT': 3}, '(1, 2, 2)': {'UNSAT': 3}, '(2, 2, 2)': {'UNSAT': 1}}
+err 2 sep False nval 7 w_supp_inter_all ms_fano_dimX_sorted_int conf [10, 0, 2, 1] byval {'(0, 0, 0)': {'UNSAT': 1}, '(0, 0, 1)': {'SAT': 1, 'UNSAT': 1}, '(0, 0, 2)': {'SAT': 1, 'UNSAT': 1}, '(0, 2, 2)': {'SAT': 1}, '(1, 1, 1)': {'UNSAT': 3}, '(1, 2, 2)': {'UNSAT': 3}, '(2, 2, 2)': {'UNSAT': 1}}
+err 2 sep False nval 7 w_supp_inter_off ms_fano_P conf [10, 0, 2, 1] byval {'((0, 2), (0, 2, 4, 6), (0, 6))': {'UNSAT': 1}, '((0, 2, 4, 6), (0, 2, 4, 6), (0, 2, 4, 6))': {'SAT': 1, 'UNSAT': 4}, '((0, 2, 4, 6), (0, 2, 4, 6), (0, 2, 6))': {'UNSAT': 1}, '((0, 2, 4, 6), (0, 2, 4, 6), (0, 6))': {'SAT': 1, 'UNSAT': 1}, '((0, 2, 4, 6), (0, 6), (0, 6))': {'UNSAT': 2}, '((0, 2, 6), (0, 6), (0, 6))': {'SAT': 1}, '((0, 6), (0, 6), (0, 6))': {'UNSAT': 1}}
+err 3 sep False nval 1 p_cross_uv_alt val_fano_X conf [10, 0, 3, 0] byval {'(0, 1, 4, 5)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_cross_uv_alt val_fano_dimX conf [10, 0, 3, 0] byval {'2': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_cross_uv_alt val_fano_P conf [10, 0, 3, 0] byval {'(0, 2)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_dot_sum3 val_fano_X conf [10, 0, 3, 0] byval {'(0, 1, 4, 5)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_dot_sum3 val_fano_dimX conf [10, 0, 3, 0] byval {'2': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_dot_sum3 val_fano_P conf [10, 0, 3, 0] byval {'(0, 2)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_dot_sum3_off val_fano_X conf [10, 0, 3, 0] byval {'(0, 1, 4, 5)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_dot_sum3_off val_fano_dimX conf [10, 0, 3, 0] byval {'2': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_dot_sum3_off val_fano_P conf [10, 0, 3, 0] byval {'(0, 2)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_eq_any3 val_fano_X conf [10, 0, 3, 0] byval {'(0, 2)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_eq_any3 val_fano_dimX conf [10, 0, 3, 0] byval {'1': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_eq_any3_off val_fano_X conf [10, 0, 3, 0] byval {'(0, 1)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_eq_any3_off val_fano_dimX conf [10, 0, 3, 0] byval {'1': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_eq_sum3 val_fano_X conf [10, 0, 3, 0] byval {'(0, 2)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_eq_sum3 val_fano_dimX conf [10, 0, 3, 0] byval {'1': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_eq_sum3_off val_fano_X conf [10, 0, 3, 0] byval {'(0, 1)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_eq_sum3_off val_fano_dimX conf [10, 0, 3, 0] byval {'1': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_pair_eq_all val_fano_X conf [10, 0, 3, 0] byval {'(0, 2, 4, 6)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_pair_eq_all val_fano_dimX conf [10, 0, 3, 0] byval {'2': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_pair_eq_all val_fano_P conf [10, 0, 3, 0] byval {'(1,)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_pair_eq_off val_fano_X conf [10, 0, 3, 0] byval {'(0, 1, 4, 5)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_pair_eq_off val_fano_dimX conf [10, 0, 3, 0] byval {'2': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_pair_eq_off val_fano_P conf [10, 0, 3, 0] byval {'(2,)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_pair_neq_off val_fano_X conf [10, 0, 3, 0] byval {'(0, 1, 6, 7)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_pair_neq_off val_fano_dimX conf [10, 0, 3, 0] byval {'2': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 p_pair_neq_off val_fano_P conf [10, 0, 3, 0] byval {'(0, 6)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 w_dot_all fano_X_inter3 conf [10, 0, 3, 0] byval {'(0, 5)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 w_dot_off fano_X_inter3 conf [10, 0, 3, 0] byval {'(0, 1)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 w_eq_all fano_X_inter3 conf [10, 0, 3, 0] byval {'(0, 2)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 w_eq_off fano_X_inter3 conf [10, 0, 3, 0] byval {'(0, 1)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 1 w_neq_off fano_X_inter3 conf [10, 0, 3, 0] byval {'(0, 1)': {'SAT': 3, 'UNSAT': 10}}
+err 3 sep False nval 2 p_eq_any3 val_fano_P conf [10, 0, 3, 0] byval {'(0, 1, 4, 5)': {'SAT': 1, 'UNSAT': 5}, '(0, 1, 5)': {'SAT': 2, 'UNSAT': 5}}
+err 3 sep False nval 2 p_eq_any3_off val_fano_P conf [10, 0, 3, 0] byval {'(0, 2, 4, 6)': {'SAT': 1, 'UNSAT': 5}, '(0, 2, 6)': {'SAT': 2, 'UNSAT': 5}}
+err 3 sep False nval 2 p_eq_sum3 val_fano_P conf [10, 0, 3, 0] byval {'(0, 1, 4, 5)': {'SAT': 1, 'UNSAT': 5}, '(0, 1, 5)': {'SAT': 2, 'UNSAT': 5}}
+err 3 sep False nval 2 p_eq_sum3_off val_fano_P conf [10, 0, 3, 0] byval {'(0, 2, 4, 6)': {'SAT': 1, 'UNSAT': 5}, '(0, 2, 6)': {'SAT': 2, 'UNSAT': 5}}
+err 3 sep False nval 2 p_pair_dot_uv val_fano_X conf [10, 0, 3, 0] byval {'(0, 1, 4, 5)': {'UNSAT': 1}, '(0, 5)': {'SAT': 3, 'UNSAT': 9}}
+err 3 sep False nval 2 p_pair_dot_uv val_fano_dimX conf [10, 0, 3, 0] byval {'1': {'SAT': 3, 'UNSAT': 9}, '2': {'UNSAT': 1}}
+err 3 sep False nval 2 p_pair_dot_uv val_fano_P conf [10, 0, 3, 0] byval {'(0, 2)': {'UNSAT': 1}, '(0, 2, 5, 7)': {'SAT': 3, 'UNSAT': 9}}
+err 3 sep False nval 2 p_pair_dot_uv_off val_fano_X conf [10, 0, 3, 0] byval {'(0, 1)': {'SAT': 3, 'UNSAT': 9}, '(0, 1, 4, 5)': {'UNSAT': 1}}
+err 3 sep False nval 2 p_pair_dot_uv_off val_fano_dimX conf [10, 0, 3, 0] byval {'1': {'SAT': 3, 'UNSAT': 9}, '2': {'UNSAT': 1}}
+err 3 sep False nval 2 p_pair_dot_uv_off val_fano_P conf [10, 0, 3, 0] byval {'(0, 2)': {'UNSAT': 1}, '(0, 2, 4, 6)': {'SAT': 3, 'UNSAT': 9}}
+err 3 sep False nval 2 p_wedge_sum3pairs val_fano_dimX conf [10, 0, 3, 0] byval {'0': {'SAT': 2, 'UNSAT': 8}, '1': {'SAT': 1, 'UNSAT': 2}}
+err 3 sep False nval 2 p_wedge_sum3pairs_off val_fano_X conf [10, 0, 3, 0] byval {'(0, 1)': {'SAT': 3, 'UNSAT': 9}, '(0, 1, 6, 7)': {'UNSAT': 1}}
+err 3 sep False nval 2 p_wedge_sum3pairs_off val_fano_dimX conf [10, 0, 3, 0] byval {'1': {'SAT': 3, 'UNSAT': 9}, '2': {'UNSAT': 1}}
+err 3 sep False nval 2 p_wedge_uv val_fano_dimX conf [10, 0, 3, 0] byval {'0': {'SAT': 2, 'UNSAT': 8}, '1': {'SAT': 1, 'UNSAT': 2}}
+err 3 sep False nval 2 p_wedge_uv_off val_fano_X conf [10, 0, 3, 0] byval {'(0, 1)': {'SAT': 3, 'UNSAT': 9}, '(0, 1, 6, 7)': {'UNSAT': 1}}
+err 3 sep False nval 2 p_wedge_uv_off val_fano_dimX conf [10, 0, 3, 0] byval {'1': {'SAT': 3, 'UNSAT': 9}, '2': {'UNSAT': 1}}
+err 3 sep False nval 2 w_dot_all ms_fano_X conf [10, 0, 3, 0] byval {'((0, 1, 4, 5), (0, 5), (0, 5))': {'UNSAT': 2}, '((0, 5), (0, 5), (0, 5))': {'SAT': 3, 'UNSAT': 8}}
+err 3 sep False nval 2 w_dot_all fano_X_span3 conf [10, 0, 3, 0] byval {'(0, 1, 4, 5)': {'UNSAT': 2}, '(0, 5)': {'SAT': 3, 'UNSAT': 8}}
+err 3 sep False nval 2 w_dot_all ms_fano_dimX conf [10, 0, 3, 0] byval {'(1, 1, 1)': {'SAT': 3, 'UNSAT': 8}, '(1, 1, 2)': {'UNSAT': 2}}
+err 3 sep False nval 2 w_dot_all ms_fano_dimX_sorted_int conf [10, 0, 3, 0] byval {'(1, 1, 1)': {'SAT': 3, 'UNSAT': 8}, '(1, 1, 2)': {'UNSAT': 2}}
+err 3 sep False nval 2 w_dot_off ms_fano_X conf [10, 0, 3, 0] byval {'((0, 1), (0, 1), (0, 1))': {'SAT': 3, 'UNSAT': 8}, '((0, 1), (0, 1), (0, 1, 4, 5))': {'UNSAT': 2}}
+err 3 sep False nval 2 w_dot_off fano_X_span3 conf [10, 0, 3, 0] byval {'(0, 1)': {'SAT': 3, 'UNSAT': 8}, '(0, 1, 4, 5)': {'UNSAT': 2}}
+err 3 sep False nval 2 w_dot_off ms_fano_dimX conf [10, 0, 3, 0] byval {'(1, 1, 1)': {'SAT': 3, 'UNSAT': 8}, '(1, 1, 2)': {'UNSAT': 2}}
+err 3 sep False nval 2 w_dot_off ms_fano_dimX_sorted_int conf [10, 0, 3, 0] byval {'(1, 1, 1)': {'SAT': 3, 'UNSAT': 8}, '(1, 1, 2)': {'UNSAT': 2}}
+err 3 sep False nval 2 w_supp_disjoint_off fano_X_inter3 conf [10, 0, 3, 0] byval {'(0, 1)': {'SAT': 3, 'UNSAT': 9}, '(0, 1, 4, 5)': {'UNSAT': 1}}
+err 3 sep False nval 2 w_supp_inter_off fano_X_inter3 conf [10, 0, 3, 0] byval {'(0, 1)': {'SAT': 3, 'UNSAT': 9}, '(0, 1, 6, 7)': {'UNSAT': 1}}
+err 3 sep False nval 2 w_zero_indicator fano_X_span3 conf [10, 0, 3, 0] byval {'(0, 1, 4, 5)': {'SAT': 3, 'UNSAT': 9}, '(0, 4)': {'UNSAT': 1}}
+err 3 sep False nval 3 p_wedge_sum3pairs_off val_fano_P conf [10, 0, 3, 0] byval {'(0, 2, 4, 6)': {'SAT': 2, 'UNSAT': 8}, '(0, 2, 6)': {'SAT': 1, 'UNSAT': 1}, '(0, 6)': {'UNSAT': 1}}
+err 3 sep False nval 3 p_wedge_uv_off val_fano_P conf [10, 0, 3, 0] byval {'(0, 2, 4, 6)': {'SAT': 2, 'UNSAT': 8}, '(0, 2, 6)': {'SAT': 1, 'UNSAT': 1}, '(0, 6)': {'UNSAT': 1}}
+err 3 sep False nval 3 w_supp_disjoint_off fano_X_span3 conf [10, 0, 3, 0] byval {'(0, 1)': {'SAT': 1, 'UNSAT': 5}, '(0, 1, 2, 3, 4, 5, 6, 7)': {'UNSAT': 1}, '(0, 1, 4, 5)': {'SAT': 2, 'UNSAT': 4}}
+err 3 sep False nval 3 w_supp_inter_all fano_X_inter3 conf [10, 0, 3, 0] byval {'(0, 2)': {'UNSAT': 6}, '(0, 2, 5, 7)': {'UNSAT': 1}, '(0,)': {'SAT': 3, 'UNSAT': 3}}
+err 3 sep False nval 3 w_supp_inter_off fano_X_span3 conf [10, 0, 3, 0] byval {'(0, 1)': {'SAT': 1, 'UNSAT': 5}, '(0, 1, 2, 3, 4, 5, 6, 7)': {'UNSAT': 1}, '(0, 1, 6, 7)': {'SAT': 2, 'UNSAT': 4}}
+err 3 sep False nval 4 w_dot_all ms_fano_P conf [10, 0, 3, 0] byval {'((0, 2), (0, 2, 5, 7), (0, 2, 5, 7))': {'UNSAT': 2}, '((0, 2, 5), (0, 2, 5), (0, 2, 5, 7))': {'UNSAT': 1}, '((0, 2, 5), (0, 2, 5, 7), (0, 2, 5, 7))': {'SAT': 2, 'UNSAT': 2}, '((0, 2, 5, 7), (0, 2, 5, 7), (0, 2, 5, 7))': {'SAT': 1, 'UNSAT': 5}}
+err 3 sep False nval 4 w_dot_off ms_fano_P conf [10, 0, 3, 0] byval {'((0, 2), (0, 2, 4, 6), (0, 2, 4, 6))': {'UNSAT': 2}, '((0, 2, 4, 6), (0, 2, 4, 6), (0, 2, 4, 6))': {'SAT': 1, 'UNSAT': 5}, '((0, 2, 4, 6), (0, 2, 4, 6), (0, 2, 6))': {'SAT': 2, 'UNSAT': 2}, '((0, 2, 4, 6), (0, 2, 6), (0, 2, 6))': {'UNSAT': 1}}
+err 3 sep False nval 4 w_supp_disjoint_off ms_fano_dimX conf [10, 0, 3, 0] byval {'(1, 1, 1)': {'SAT': 1, 'UNSAT': 5}, '(1, 1, 2)': {'SAT': 1, 'UNSAT': 1}, '(1, 2, 2)': {'SAT': 1, 'UNSAT': 3}, '(2, 2, 2)': {'UNSAT': 1}}
+err 3 sep False nval 4 w_supp_disjoint_off ms_fano_dimX_sorted_int conf [10, 0, 3, 0] byval {'(1, 1, 1)': {'SAT': 1, 'UNSAT': 5}, '(1, 1, 2)': {'SAT': 1, 'UNSAT': 1}, '(1, 2, 2)': {'SAT': 1, 'UNSAT': 3}, '(2, 2, 2)': {'UNSAT': 1}}
+err 3 sep False nval 4 w_supp_inter_off ms_fano_dimX conf [10, 0, 3, 0] byval {'(1, 1, 1)': {'SAT': 1, 'UNSAT': 5}, '(1, 1, 2)': {'SAT': 1, 'UNSAT': 1}, '(1, 2, 2)': {'SAT': 1, 'UNSAT': 3}, '(2, 2, 2)': {'UNSAT': 1}}
+err 3 sep False nval 4 w_supp_inter_off ms_fano_dimX_sorted_int conf [10, 0, 3, 0] byval {'(1, 1, 1)': {'SAT': 1, 'UNSAT': 5}, '(1, 1, 2)': {'SAT': 1, 'UNSAT': 1}, '(1, 2, 2)': {'SAT': 1, 'UNSAT': 3}, '(2, 2, 2)': {'UNSAT': 1}}
+err 3 sep False nval 5 w_supp_disjoint_off ms_fano_X conf [10, 0, 3, 0] byval {'((0, 1), (0, 1), (0, 1))': {'SAT': 1, 'UNSAT': 5}, '((0, 1), (0, 1), (0, 1, 4, 5))': {'SAT': 1, 'UNSAT': 1}, '((0, 1), (0, 1, 4, 5), (0, 1, 4, 5))': {'SAT': 1, 'UNSAT': 2}, '((0, 1), (0, 1, 4, 5), (0, 1, 6, 7))': {'UNSAT': 1}, '((0, 1, 4, 5), (0, 1, 4, 5), (0, 1, 4, 5))': {'UNSAT': 1}}
+err 3 sep False nval 5 w_supp_inter_all fano_X_span3 conf [10, 0, 3, 0] byval {'(0, 1, 2, 3, 4, 5, 6, 7)': {'UNSAT': 1}, '(0, 2)': {'SAT': 1, 'UNSAT': 3}, '(0, 2, 5, 7)': {'SAT': 2, 'UNSAT': 4}, '(0, 5)': {'UNSAT': 1}, '(0,)': {'UNSAT': 1}}
+err 3 sep False nval 5 w_supp_inter_off ms_fano_X conf [10, 0, 3, 0] byval {'((0, 1), (0, 1), (0, 1))': {'SAT': 1, 'UNSAT': 5}, '((0, 1), (0, 1), (0, 1, 6, 7))': {'SAT': 1, 'UNSAT': 1}, '((0, 1), (0, 1, 4, 5), (0, 1, 6, 7))': {'UNSAT': 1}, '((0, 1), (0, 1, 6, 7), (0, 1, 6, 7))': {'SAT': 1, 'UNSAT': 2}, '((0, 1, 6, 7), (0, 1, 6, 7), (0, 1, 6, 7))': {'UNSAT': 1}}
+err 3 sep False nval 7 w_supp_disjoint_off ms_fano_P conf [10, 0, 3, 0] byval {'((0, 2), (0, 2), (0, 2, 4, 6))': {'SAT': 1, 'UNSAT': 1}, '((0, 2), (0, 2, 4, 6), (0, 2, 4, 6))': {'SAT': 1, 'UNSAT': 1}, '((0, 2), (0, 2, 4, 6), (0, 6))': {'UNSAT': 1}, '((0, 2, 4, 6), (0, 2, 4, 6), (0, 2, 4, 6))': {'SAT': 1, 'UNSAT': 4}, '((0, 2, 4, 6), (0, 2, 6), (0, 2, 6))': {'UNSAT': 1}, '((0, 2, 4, 6), (2,), (2,))': {'UNSAT': 1}, '((2,), (2,), (2,))': {'UNSAT': 1}}
+
+Fano perfect partition features: 0 of 102
+Fano perfect & nval<=8: 0
+
+=== Pfaffian profile feature eval for alternating 6-slot matrices ===
+evaluating 84 pfaffian features
+Traceback (most recent call last):
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/agent_delta/summarize_m5.py", line 142, in <module>
+    nv,ns,sep,preds,shared=eval_partition(v)
+                           ~~~~~~~~~~~~~~^^^
+  File "$AGS_ROOT/THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/agent_delta/summarize_m5.py", line 35, in eval_partition
+    for v,lab in zip(vals,labels): byval[v].append(lab)
+                                   ~~~~~^^^
+TypeError: cannot use 'tuple' as a dict key (unhashable type: 'list')

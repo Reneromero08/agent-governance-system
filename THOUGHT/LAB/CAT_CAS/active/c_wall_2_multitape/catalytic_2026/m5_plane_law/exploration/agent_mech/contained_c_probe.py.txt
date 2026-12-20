@@ -1,0 +1,94 @@
+import sys
+from itertools import combinations
+sys.dont_write_bytecode=True
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/active/c_wall_2_multitape/catalytic_2026')
+import algebraic_plane_probe as app
+from perm_probe import slots_m, encode_slots, permute_plane, build_system, left_deps
+
+def solve_subset_space(deps, allowed_mask, nrows):
+    # solve in lampda space x=sum a_i deps_i with x bits outside allowed_mask =0
+    # variables a_i len(deps). equations for each row outside allowed mask: parity of x_bit=0.
+    # plus x top? we'll check later
+    k=len(deps)
+    # build rows over variables a: bitmask of deps having that row bit
+    eqs=[]
+    for r in range(nrows):
+        if (allowed_mask>>r)&1: continue
+        row=0
+        for i,d in enumerate(deps):
+            if (d>>r)&1: row|=1<<i
+        eqs.append(row)
+    piv={}; basis_deps=[]
+    # We want nullspace of linear map a -> bitmask? solve eqs a=0 (homogeneous)
+    # Return basis vectors a of nullspace
+    # build matrix equations rows over k vars; find nullspace basis via RREF
+    # Gaussian eliminate eqs to row echelon
+    rowlist=[]
+    for row in eqs:
+        x=row
+        for p in piv:
+            pass
+    # simpler: eliminate rows using pivot bits as columns -> compute nullspace
+    piv={}
+    for row in eqs:
+        x=row
+        while x:
+            b=x.bit_length()-1
+            p=piv.get(b)
+            if p is None:
+                piv[b]=x; break
+            x^=p
+    # free vars are bits not pivots; for each free assign, back solve
+    pivcols=set(piv)
+    free=[j for j in range(k) if j not in pivcols]
+    # reduce pivot rows? piv rows have leading highest bit b; lower bits may include other pivots; solve ascending?
+    sols=[]
+    for j in free:
+        a=1<<j
+        # solve pivot vars from lowest? Since each piv row highest bit b, variable b = parity(row lower & a)
+        # process pivots ascending b? row b has bits <b; if those include pivot cols lower, need known; process ascending b
+        for b in sorted(piv):
+            row=piv[b]
+            low=row & ~(1<<b)
+            if (low & a).bit_count()&1:
+                a |= 1<<b
+        sols.append(a)
+    return sols
+
+def check_plane(u0,v0):
+    res={}
+    for omit in range(5):
+        rest=[i for i in range(5) if i!=omit]
+        perm=(omit,)+tuple(rest)
+        u,v=permute_plane(u0,v0,perm)
+        rows,rhs,nvars,meta,s,As=build_system(u,v)
+        deps=left_deps(rows)
+        nrows=len(rows)
+        topid=nrows-1
+        # lambdas are combos of deps; top bit condition later
+        # build mapping lambda->x? deps are basis; represent combos as bitmask over dep indices
+        # Find vectors a in F2^len(deps) satisfying allowed rows restriction.
+        for c in range(4):
+            allowed=0
+            for i,(dsz,L,K) in enumerate(meta):
+                if c in L: allowed|=1<<i
+            sols=solve_subset_space(deps,allowed,nrows)
+            # need exists combo x with top bit=1 and nonzero? top always allowed since L all
+            # evaluate top bit of each sol: linear functional on sols; if any sol top=1 -> exists
+            ok=False; bestsol=None
+            for a in sols:
+                x=0
+                for i,d in enumerate(deps):
+                    if (a>>i)&1: x^=d
+                if (x>>topid)&1:
+                    ok=True; bestsol=x; break
+            if ok:
+                # min weight within subspace with top bit1? perhaps check all 2^dim? small
+                pw=sum(1 for i in range(nrows) if (bestsol>>i)&1)
+                res.setdefault(c,[]).append((omit,pw))
+    return res
+
+for u,v,mass in app.ORBIT_REPS:
+    if not app.is_catalog_excluded(u,v): continue
+    r=check_plane(u,v)
+    print(u,v,'parity',app.parity_invariant(u,v),'support contains c->(omit,weight):', {c:v for c,v in r.items()})

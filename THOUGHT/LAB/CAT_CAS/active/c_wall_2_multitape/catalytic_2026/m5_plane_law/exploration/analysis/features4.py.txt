@@ -1,0 +1,92 @@
+import sys,json,itertools
+from collections import Counter,defaultdict
+sys.path.insert(0,'THOUGHT/LAB/CAT_CAS/experiments/_scratch/m5_plane_law/analysis')
+import explore
+ip=explore.ip
+def rank(vs): return ip.rank_vecs(vs)
+
+def features(ws):
+    u,v=ws; z=u^v; SL=[ip.parts_of_word(w,5) for w in (u,v,z)]
+    F={}
+    pairs=[(0,1,'uv'),(0,2,'uz'),(1,2,'vz')]
+    for a,b,nm in pairs:
+        A,B=SL[a],SL[b]
+        cross_same=sum(1 for i in range(6) if A[i]==B[i])
+        cross_all=sum(1 for i in range(6) for j in range(6) if A[i]==B[j])
+        cross_diff=cross_all-cross_same
+        F[f'crossall_{nm}']=cross_all
+        F[f'crosssame_{nm}']=cross_same
+        F[f'crossdiff_{nm}']=cross_diff
+        F[f'crossall_par_{nm}']=cross_all&1
+        F[f'crosssame_par_{nm}']=cross_same&1
+        F[f'crossdiff_par_{nm}']=cross_diff&1
+        F[f'eqall_{nm}']=sum(c*(c-1)//2 for c in Counter(A+B).values())
+        F[f'crossall_mod4_{nm}']=cross_all%4
+        F[f'crossdiff_mod4_{nm}']=cross_diff%4
+    F['crossall_sorted']=tuple(sorted(F[f'crossall_{nm}'] for _,_,nm in pairs))
+    F['crosssame_sorted']=tuple(sorted(F[f'crosssame_{nm}'] for _,_,nm in pairs))
+    F['crossdiff_sorted']=tuple(sorted(F[f'crossdiff_{nm}'] for _,_,nm in pairs))
+    F['eqall_sorted']=tuple(sorted(F[f'eqall_{nm}'] for _,_,nm in pairs))
+    F['crossall_par_sorted']=tuple(sorted(F[f'crossall_par_{nm}'] for _,_,nm in pairs))
+    F['crosssame_par_sorted']=tuple(sorted(F[f'crosssame_par_{nm}'] for _,_,nm in pairs))
+    F['crossdiff_par_sorted']=tuple(sorted(F[f'crossdiff_par_{nm}'] for _,_,nm in pairs))
+    # for each word: multiplicity pattern sorted, internal eq count, n distinct, zero count, rank, code dims
+    for nm,key in [('ieq','internal_eq'),('nunq','distinct'),('nzero','zeros'),('rank','ranks')]:
+        vals=[]
+        for S in SL:
+            if nm=='ieq': vals.append(sum(c*(c-1)//2 for c in Counter(S).values()))
+            elif nm=='nunq': vals.append(len(set(S)))
+            elif nm=='nzero': vals.append(sum(x==0 for x in S))
+            else: vals.append(rank(S))
+        F[key+'_sorted']=tuple(sorted(vals))
+    # per-position indicators: columns where u=v (then z=0), where exactly one zero, etc.
+    colpat=[]
+    for i in range(6):
+        U,V,Z=SL[0][i],SL[1][i],SL[2][i]
+        # classify equality pattern among triple
+        if U==V==Z==0: t='000'
+        elif U==V: t='u=v(z0)'
+        elif U==Z: t='u=z(v0)'
+        elif V==Z: t='v=z(u0)'
+        elif U==0: t='u0'
+        elif V==0: t='v0'
+        elif Z==0: t='z0'
+        else: t='distinct'
+        colpat.append(t)
+    F['colpat_counts']=tuple(sorted(Counter(colpat).items()))
+    # position relation: count of positions where two slot vectors equal across different words, per type
+    F['n_samepos_equal_total']=sum(1 for i in range(6) if len({SL[0][i],SL[1][i],SL[2][i]})<3)
+    F['diag_eq_triple']=tuple(sorted((F['crosssame_uv'],F['crosssame_uz'],F['crosssame_vz'])))
+    # equality graph on 18 labeled slots ignoring words? already eq counts; add count of value classes sizes distribution across all
+    allC=Counter(x for S in SL for x in S)
+    F['all_mult_hist']=tuple(sorted(Counter(allC.values()).items()))
+    F['all_n_classes']=len(allC)
+    # count values appearing in exactly k words / positions
+    # per value presence across words and multiplicity
+    pres=Counter()
+    for val in allC:
+        wmask=sum((1<<w) for w in range(3) if val in SL[w])
+        pres[(wmask, allC[val])]+=1
+    F['pres_pattern']=tuple(sorted(pres.items()))
+    # rank of pair slot matrices? done elsewhere
+    return F
+
+if __name__=='__main__':
+    pub,dev=explore.load()
+    rows=[(nm,bad,features(ws)) for nm,bad,ws in pub]+[(nm,bad,features(ws)) for nm,bad,ws in dev]
+    keys=list(rows[0][2].keys())
+    res=[]
+    for k in keys:
+        vals=[r[2][k] for r in rows]; labs=[r[1] for r in rows]
+        by=defaultdict(Counter)
+        for val,lab in zip(vals,labs): by[val][lab]+=1
+        err=sum(min(c[True],c[False]) for c in by.values())
+        res.append((err,len(by),k,by))
+    res.sort()
+    for err,nv,k,by in res[:70]:
+        print(f'err {err:2d} nv {nv:3d} {k}')
+    print('\n=== detailed low-nv best ===')
+    for err,nv,k,by in res:
+        if nv<=10 and err<=18:
+            print('\n',k,'err',err,'nv',nv)
+            for val,c in sorted(by.items(),key=lambda kv:str(kv[0])): print('  ',val,dict(c))
