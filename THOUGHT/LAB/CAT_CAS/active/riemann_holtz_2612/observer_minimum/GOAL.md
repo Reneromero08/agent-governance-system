@@ -235,3 +235,14 @@ Even an optimal predictor with only the first answer can recover
 just 10,660 of 65,536 exact eighth answers at 16 sites. Materializing
 the last field lost all 48 paired QEMU comparisons. Stop local tuning.
 Count what future operations still require at each decision boundary.
+
+## Trial 017 · question revealed after preparation
+
+[Unknown terminal question](LATE.md) · [Full costs](LATE_TABLES.md)
+
+Point queries separate all 2^N inputs. Without rereads, any exact
+representation needs N bits. The read-only input can itself supply
+those bits. A packed terminal field answered faster after reveal in
+34 of 48 mixed comparisons and lost all 48 on total cost. The best
+prepared direct alternative also retained every necessary distinction.
+Stop local tuning. Keep response latency separate from total cost.
