@@ -1,0 +1,35 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/016",
+  "change": "The question and eligible set are drawn after preparation. Compare full terminal caching with partial evaluation and direct indexing.",
+  "objective": "Answer one unknown late question exactly at the lowest total cost including preparation, delivery and common checks",
+  "metric": "paired total time ratio of packed complete columns to the fastest direct alternative on the same mixture",
+  "direction": "min",
+  "mechanism": "Materialize all terminal scores before an unknown point, masked minimum or masked sum query",
+  "baseline": "Best of waiting with read-only input, on-demand columns, cached table keys or flat full cache",
+  "baseline_reason": "Direct has the same table algebra, may defer work and may also retain every answer.",
+  "prediction": "Precomputing every packed column reduces post-reveal work. Test whether it also saves at least five percent overall.",
+  "falsifier": "Any faulty answer, guard, representation, return or missed margin",
+  "intervention": "Fraction of changed answers after independently resampling the requested message or mask at fixed type",
+  "negative_control": "Faults or changes to prepared bytes under a redraw and complemented tape guards",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 0.1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "readonly_bytes": 61568,
+    "clean_bytes": 256
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "17621-17626-32-2-uniform",
+    "17621-17626-32-2-planted",
+    "17621-17626-32-8-uniform",
+    "17621-17626-32-8-planted",
+    "17621-17626-64-2-uniform",
+    "17621-17626-64-2-planted",
+    "17621-17626-64-8-uniform",
+    "17621-17626-64-8-planted"
+  ]
+}
