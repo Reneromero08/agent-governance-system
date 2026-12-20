@@ -153,3 +153,13 @@ Moving the wider packed fields erased the prior displaced-band result.
 Two of 21 timing margins passed under the side-reserved port only. On
 one of those the original stacks were already quicker. Reusing expired
 fields provides an exact finite-horizon packed control. Stop local tuning.
+
+## Safe forgetting beyond the clock
+
+[Future answers and dirty restoration](FORGET.md) gives a cut-by-cut
+test and a nonlinear tree example. Track which histories can still be
+distinguished by either a legal future output or the required return of
+the tape. Update the tape transformation before discarding its last
+witness. The direct and aligned observers have the same information
+minimum in this example. A catalytic benefit would require lower total
+transition cost against a direct observer with identical reuse rights.
