@@ -32,6 +32,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [The same constraint predicts an action and guides a repair](wall.md) uses the old fourth-position law to infer unseen outputs and a restored feedback program to exchange them.
 
+[When a capability changes a prediction](revision.md) tests whether a failed repair can trigger revision while preserving the old rule for later reuse.
+
 ## Which experiment would change the answer?
 
 The previous account brought together three failures that call for different repairs.
