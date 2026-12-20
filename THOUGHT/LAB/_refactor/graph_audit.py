@@ -72,6 +72,45 @@ def packet(data, ptr, sha):
     return found
 
 
+# A readable copy, never an assertion that the run used this particular directory.
+D07_COPIES = {
+    "864e270bf693cc633c0c56fe4c7d84604dbcd98d498a4857e22ecc11c95f77c4":
+        d07.BASE / "relation_spatial_adjudication.py",
+    "f40b7b9ca7afc62f84467a0a79db7ebf0a917571933c06bec2075f76b5565948":
+        d07.BASE / "relation_spatial_pmu_preflight.c",
+    "cdad3d5f92ec0f1ac19ae1cab9e5aeab5fd5ad4c257174255a64a27ae226f01b":
+        d07.BASE / "relation_spatial_live_controller.py",
+    "62a433135c1683d75732b33174347a49d52db42d85564f534bd9716a3272c80b":
+        d07.directory("offset_signed_source_off_sweep_discovery") / "generated_source" / d07.HEADER,
+}
+
+
+def d07_copy(src, ptr, sha, expected, caller, read):
+    dst = D07_COPIES.get(sha)
+    if not dst or not expected or not src.is_relative_to(d07.LANE):
+        return None
+    path = Path(expected)
+    if (path.parent.name != "generated_source" or path.name != dst.name
+            or not path.is_relative_to(d07.LANE / "screens") or ".." in path.parts):
+        return None
+    keys = {d07.MANIFEST: ("files", dst.name),
+            d07.RECEIPT: ("files", "source/" + dst.name),
+            "DISCOVERY_CONTROLLER_RESULT.json": ("package", "files", "source/" + dst.name)}
+    fields = keys.get(src.name)
+    if not fields or ptr != "/" + "/".join(k.replace("/", "~1") for k in fields) + "/sha256":
+        return None
+    try:
+        item = json.loads(read(src, caller), object_pairs_hook=graph.evidence_links.unique)
+        for key in fields:
+            item = item[key]
+    except (KeyError, ValueError, TypeError, RecursionError):
+        return None
+    data = read(dst, sha)
+    if data is not None and item == d07.stamp(data) and item["sha256"] == sha:
+        return str(dst)
+    return None
+
+
 def hashes(db, *, details=True):
     sql = """SELECT g.src,g.detail,p.sha,r.dst,r.size,f.sha
              FROM gaps g JOIN files f ON f.path=g.src AND f.tracked=1
@@ -99,6 +138,15 @@ def hashes(db, *, details=True):
         row = dict(src=src, pointer=ptr, sha256=sha)
         if details:
             row["candidates"] = sorted(copies.get(sha, ()))
+        if sha in D07_COPIES and not recorded:
+            inferred = graph.named_input(Path(src), ptr)
+            recorded = str(inferred) if inferred else None
+        if sha in D07_COPIES and recorded and not db.execute(
+                "SELECT 1 FROM files WHERE path=? AND tracked=1", (recorded,)).fetchone():
+            copy = d07_copy(Path(src), ptr, sha, recorded, caller, read)
+            if copy:
+                yield dict(row, status="verified D07 content copy", dst=copy, expected=recorded)
+                continue
         if ptr == d07.POINTER and src.startswith(str(d07.LANE / "screens") + "/"):
             if reviewed is None:
                 reviewed = d07.registry()
@@ -349,7 +397,8 @@ def decorate(db, kind=None, ambiguous=False):
     if kind in (None, "hash_ref", "derived_from", "generated_by"):
         for row in hashes(db, details=False):
             if "dst" in row and kind in (None, "hash_ref"):
-                extra.append((row["src"], row["dst"], "hash_ref", "sha256", 0, row["pointer"]))
+                basis = "content_copy" if row["status"] == "verified D07 content copy" else "sha256"
+                extra.append((row["src"], row["dst"], "hash_ref", basis, 0, row["pointer"]))
             if "variant" in row:
                 if kind in (None, "derived_from"):
                     extra.append((row["variant"], row["dst"], "derived_from", "reconstructed", 0, ""))

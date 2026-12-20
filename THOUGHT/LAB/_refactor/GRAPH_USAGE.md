@@ -514,3 +514,10 @@ JSON snapshot. The [registry](commit_registry.tsv) records relative path,
 SHA-256 and one ID:line:status per distinct ID in each file. To review
 updates, pass `--build-from "$OBJECTS"` with the verified D02 objects
 and compare stdout to the registry. A missing ID may refer to another repo.
+
+### D07 generated sources
+
+`hash_ref/content_copy` points to one readable copy with the recorded name,
+size and SHA-256. It preserves the JSON pointer. The historical generated
+path stays in the audit. The copy alone cannot establish which directory
+the experiment used. Tracked original paths take precedence.
