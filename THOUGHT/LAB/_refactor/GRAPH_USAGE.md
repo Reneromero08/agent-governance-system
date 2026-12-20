@@ -491,3 +491,12 @@ author saw. From the repository root use `git show <commit>:<path>` for a
 file or `git ls-tree <commit>:<path>` for a directory. The overlay requires
 the matching object locally and keeps every source line. A shortest-path
 trace shows one route per destination.
+
+### Vendored QGT references
+
+Run `python -B -m _refactor.qgt_links` offline. Beyond the 22 existing local
+routes, 43 citations in 17 identical Markdown files point to 25 paths absent
+from the [upstream tree](https://github.com/tsotchke/quantum_geometric_tensor/tree/770994aa8ddd858e6bb16eebb25250a7b9f67c96).
+The review used the complete recursive Git tree and compared Git blob IDs.
+An edited source needs review. A restored destination is reported as present.
+Neither case silently inherits a graph link.

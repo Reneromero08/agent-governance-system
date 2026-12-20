@@ -1,0 +1,19 @@
+{"upstream": "770994aa8ddd858e6bb16eebb25250a7b9f67c96", "sources": {
+  "README.md": {"blob": "cec71aa31c3beac204e436ee3d68bba2d4323ace", "links": [[281, "docs/API_REFERENCE.md"], [301, "CONTRIBUTING.md"]]},
+  "docs/BEGINNERS_GUIDE.md": {"blob": "dcd9dc348cd0370a2b84925eb5a31d82f0e9197c", "links": [[282, "API_REFERENCE.md"], [302, "../CONTRIBUTING.md"], [304, "../CODE_OF_CONDUCT.md"], [311, "API_REFERENCE.md"]]},
+  "docs/BENCHMARKING.md": {"blob": "922d3310d565555b999e25900b855014d3897b2e", "links": [[245, "PERFORMANCE_COMPARISON.md"]]},
+  "docs/EXAMPLES.md": {"blob": "f5ddd89cd7f0ab421784c689ea3cdd9435ba1cf2", "links": [[390, "API.md"]]},
+  "docs/FAQ.md": {"blob": "85633b0c363fdbd03cdddcb55cf6f29dcafd6770", "links": [[210, "API.md"]]},
+  "docs/IMPLEMENTING_LEARNING_TASKS.md": {"blob": "96eff29117e906d53acb741f9cd77031d4a1120e", "links": [[408, "../CONTRIBUTING.md"]]},
+  "docs/INSTALLATION.md": {"blob": "60a51f0f5d8391d132d12c012fdb80233ceefea9", "links": [[377, "API_REFERENCE.md"]]},
+  "docs/PERFORMANCE.md": {"blob": "3609fe9b9336d1fcab363a426a5e31fbbf86c056", "links": [[354, "API.md"], [357, "docs/advanced/HARDWARE.md"]]},
+  "docs/QUANTUM_GEOMETRIC.md": {"blob": "b4d990604845a7735243efb8f1f48e73e740cf33", "links": [[433, "../include/quantum_geometric/hardware/quantum_hardware.h"]]},
+  "docs/QUANTUM_LEARNING_TASKS.md": {"blob": "441db5748d734b3f1ab9bcb83dfb6b9f09da26fa", "links": [[484, "../CONTRIBUTING.md"]]},
+  "docs/QUANTUM_ML.md": {"blob": "0e479da593022b767d5781b2972e9f099c5d4000", "links": [[44, "../examples/beginner/quantum_classification_example.c"], [50, "../examples/beginner/quantum_regression_example.c"], [58, "../examples/beginner/quantum_autoencoder_example.c"], [64, "../examples/beginner/quantum_clustering_example.c"]]},
+  "docs/QUICKSTART.md": {"blob": "8e590dd558063af55b64c723a05d914b5f10bd8b", "links": [[268, "API_REFERENCE.md"], [287, "../CONTRIBUTING.md"]]},
+  "docs/README.md": {"blob": "0e4c5c48874ba114ab6d7200aacb1c75abe8d9e3", "links": [[13, "core/GETTING_STARTED.md"], [26, "implementation/ARCHITECTURE.md"], [27, "implementation/API.md"], [31, "development/CONTRIBUTING.md"], [32, "development/CHANGELOG.md"], [36, "core/GETTING_STARTED.md"], [39, "implementation/API.md"], [44, "core/GETTING_STARTED.md"], [50, "implementation/ARCHITECTURE.md"], [51, "implementation/API.md"], [52, "development/CONTRIBUTING.md"], [76, "development/CONTRIBUTING.md"]]},
+  "docs/ROADMAP.md": {"blob": "486218b8019329e6f617915573fc466fa981d204", "links": [[190, "CONTRIBUTING.md"]]},
+  "docs/TUTORIALS.md": {"blob": "d3bfd04921f3e669d5c855f72426f86e11d03394", "links": [[402, "../examples/"], [403, "../examples/advanced/"], [404, "../examples/hardware/"], [407, "../CONTRIBUTING.md"], [408, "../docs/DEVELOPMENT.md"]]},
+  "docs/advanced/DIFFERENTIAL_TRANSFORMER.md": {"blob": "61803fbbb49ee71cc7d56a5dda8fdfb9b7299869", "links": [[385, "../examples/differential_transformer_example.c"]]},
+  "docs/advanced/THEORY.md": {"blob": "eca69b336914f5047b323fee6cba633fcb60f774", "links": [[133, "../implementation/proofs/geometric_compression.pdf"], [134, "../implementation/proofs/topological_stability.pdf"], [135, "../implementation/proofs/thermodynamic_bounds.pdf"]]}
+}}
