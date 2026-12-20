@@ -324,3 +324,22 @@ December 4 full ZIP Git indexes. The first matching raw blob in accessible
 history already accompanies the adjudicator. The original report records
 a successful chronology check. Independently verifying chronology and scope
 still requires the original history. The later snapshot cannot replace it.
+
+### Root search impact
+
+`python -B -m _refactor.path_audit --detail` retains every marker warning.
+The [review table](root_reviews.tsv) adds a consequence only when both
+path and SHA-256 match. A changed or unknown file returns to `unreviewed`.
+
+| Label | Consequence |
+|---|---|
+| unused-value | No internal read of REPO. The search can still fail in an export without any Git marker. |
+| archive-default | Archived orchestrator constructs obsolete report paths. |
+| offline-inventory | Gate A has a read-only source check. It does not validate hardware execution. |
+| git-context | D02 Git status or revision queries depend on checkout discovery. |
+| child-cwd | D02 package checks pass the selected directory to subprocesses. |
+| evidence-path | D02 verifier or D11 finalizer builds Git object paths or writes a relative evidence location. |
+| unreviewed | No exact impact review. The original warning remains actionable. |
+
+For D02 use the read-only custody check above. Preserve the original
+verification reports and avoid regenerating them to test path changes.

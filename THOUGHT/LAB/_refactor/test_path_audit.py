@@ -86,3 +86,25 @@ def test_recorded_source_search_errors_are_visible(monkeypatch):
         else:
             with pytest.raises(subprocess.CalledProcessError):
                 path_audit.recorded_markers("revision", markers)
+
+
+def test_root_review_requires_exact_path_and_digest():
+    path = Path("example.py")
+    reviews = {path: ("a" * 64, "unused-value")}
+    assert path_audit.root_impact(path, "a" * 64, reviews) == "unused-value"
+    assert path_audit.root_impact(path, "b" * 64, reviews) == "unreviewed"
+    assert path_audit.root_impact(Path("renamed.py"), "a" * 64, reviews) == "unreviewed"
+
+
+def test_unused_labels_never_hide_markers():
+    import hashlib
+
+    reviews = path_audit.root_reviews()
+    unused = [path for path, (_, label) in reviews.items() if label == "unused-value"]
+    assert len(unused) == 3
+    for path in unused:
+        data = (impact.LAB / path).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == reviews[path][0]
+        assert any(kind == "git-marker" for _, kind in path_audit.classify(path, data, {}))
+        assert not any(isinstance(node, ast.Name) and node.id == "REPO"
+                       and isinstance(node.ctx, ast.Load) for node in ast.walk(ast.parse(data)))

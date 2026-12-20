@@ -78,6 +78,26 @@ def recorded_markers(head, markers):
     return [path for path, digest in markers.items() if digest in hits]
 
 
+def root_reviews():
+    """Reviewed consequences only. A pin never exempts a root search."""
+    reviews = {}
+    for row in Path(__file__).with_name("root_reviews.tsv").read_text().splitlines():
+        name, digest, impact_kind = row.split("\t")
+        path = Path(name)
+        if (path in reviews or path.is_absolute() or ".." in path.parts
+                or not re.fullmatch("[0-9a-f]{64}", digest)
+                or impact_kind not in {"unused-value", "archive-default", "offline-inventory",
+                                       "git-context", "child-cwd", "evidence-path"}):
+            raise ValueError(f"Invalid root review for {name}")
+        reviews[path] = (digest, impact_kind)
+    return reviews
+
+
+def root_impact(path, digest, reviews):
+    pin, label = reviews.get(path, (None, None))
+    return label if pin == digest else "unreviewed"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--detail", action="store_true")
@@ -99,6 +119,14 @@ def main():
                 print(f"{path}:{line} {kind}")
                 if kind == "git-marker":
                     markers[path] = hashlib.sha256(source).hexdigest()
+    if markers:
+        reviews = root_reviews()
+        impacts = Counter()
+        for path, digest in markers.items():
+            label = root_impact(path, digest, reviews)
+            impacts[label] += 1
+            print(f"Root impact {label}  {path}")
+        print("Root impact totals", dict(impacts))
     for path in recorded_markers(head, markers):
         print(f"Recorded source SHA-256 {markers[path]}  {path}")
     print(head, dict(counts))
