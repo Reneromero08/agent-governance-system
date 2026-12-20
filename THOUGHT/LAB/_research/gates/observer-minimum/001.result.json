@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/pairs.json",
+  "sha256": "d884be3c05bd482314d760e9ad6c2e604995f801bdf98308d197aee7f6bfd707",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/run.py --verify",
+  "limits": "Exact anonymous clocks, common movement only, six QEMU boots. Raw SHA256 b3deda1c6b54fd673ff886401f77d80f4154a454a4ea3c09cacce4bd81203a82"
+}

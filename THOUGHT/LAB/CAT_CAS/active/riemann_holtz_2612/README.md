@@ -20,6 +20,8 @@ do not change the status of estimate (A) or the existing evidence chain.
 
 [Observer geometry](OBSERVER_GEOMETRY.md) · [Interactive probe](observer.html) · [Costs and replay](observer_geometry.json)
 
+[Persistent research goal](observer_minimum/GOAL.md) · [Minimum observer state and QEMU decision](observer_minimum/README.md)
+
 ## 1. Purpose & FormalGen Graph Role
 
 This track ingests Olga Holtz's 6-page human-readable compression of the Alpoge/Claude/Sernau Lean proof of the Riemann Hypothesis (`arXiv:2612.03144`) into the live FormalGen graph as a 4-stage executable, Lean 4.35.0-certified compositional chain (`rh01 -> rh02 -> rh03 -> rh04`) that **wires directly into `entropy_hardening/eh02_zero_puncture_functor.mechanism.json`**, pulling `EH-02` (`pi_1(C \ {0}) = Z`) out of isolation into a 5-stage cross-directory certified chain.
