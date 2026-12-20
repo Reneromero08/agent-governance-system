@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/self_expanding_compass/recursive_semiosis","replaces":"compass-semiosis/009",
+ "change":"Allocate a shared budget across independent failures with unequal stakes and mixed binary and ternary storage.",
+ "objective":"Protect high-penalty future repairs while paying for all lost ordinary repairs",
+ "metric":"sum of repair weights on all failure transfers per 6144 sources, 32 high and 1 ordinary",
+ "direction":"max",
+ "mechanism":"prospective losses for zero, one or all distinctions allocated by dynamic programming over product capacity",
+ "baseline":"best panel of uniform planned, guard or bound bit, priority alone, unweighted planning and weighted source-only bound allocation",
+ "baseline_reason":"Uniform controls isolate pooling. Give the cheaper upper bound identical packing and stakes.",
+ "prediction":"at least 32 additional weighted credits per panel over strongest rival and uniform planning",
+ "falsifier":"either margin missed, prefix inequality broken, any budget, optimality or replay error",
+ "intervention":"positive part of gain over a uniform planned bit for every eligible failure",
+ "negative_control":"allocation or payload discrepancies on recomputation without the failure readings",
+ "uncertainty_method":"paired finite panels, actual wins and harms by stakes, no population inference",
+ "min_effect":32,"min_signal":32,"max_noise":0,
+ "caps":{"history rows":2048,"history goals":256,"visible rows":7,"source flips":6144,"terminal flips":6144,"budget bits":6144,"hypothetical states":4},
+ "trial_limit":1,"holdouts":["near87","far87"]
+}
