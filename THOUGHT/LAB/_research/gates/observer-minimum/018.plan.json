@@ -1,0 +1,35 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/017",
+  "change": "Reuse one preparation across a stream of unforeseen observations and measure every prefix.",
+  "objective": "Find the end-to-end break-even count for one packed field serving a sequence of unknown questions.",
+  "metric": "Ratio of total 64-observation cost to best direct total including output checks and one terminal integrity scan",
+  "direction": "min",
+  "mechanism": "Amortize terminal field materialization over many late queries on a stationary input",
+  "baseline": "Best of waiting and retaining tiles, prepared tiles, retained upper addresses, flat bytes or expanded signed score pairs",
+  "baseline_reason": "All direct methods can share their own setup, including two complete caches and an expanded mask-friendly layout.",
+  "prediction": "Multiple observations may amortize the packed field enough to lower full sequence cost by five percent even against a reusable direct index.",
+  "falsifier": "Any fault, weak reuse effect against rebuilding, or missed timing margin",
+  "intervention": "Fraction of 64-question task time saved by keeping the packed field instead of regenerating it every time",
+  "negative_control": "Faults on identical streams with inverted tape guards, including final state or inverse faults",
+  "uncertainty_method": "largest absolute deviation from median of six paired boot ratios",
+  "min_effect": 0.05,
+  "min_signal": 0.1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "readonly_bytes": 61568,
+    "clean_bytes": 256
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "18731-18736-32-2-uniform",
+    "18731-18736-32-2-planted",
+    "18731-18736-32-8-uniform",
+    "18731-18736-32-8-planted",
+    "18731-18736-64-2-uniform",
+    "18731-18736-64-2-planted",
+    "18731-18736-64-8-uniform",
+    "18731-18736-64-8-planted"
+  ]
+}
