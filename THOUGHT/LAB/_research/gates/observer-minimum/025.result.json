@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/flags_pairs.json",
+  "sha256": "672f2d89f8a2f88c42bcd33d506b806cfa36fa7d47883498ca87d33aa8da8b2a",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/flags.py --verify",
+  "limits": "7800 cumulative and 5000 reply guest instructions. Separate speed gate. Raw SHA256 6a2d7b68cde2cecfb02c22325506de1a5304d5832603c49824b188ca03baff20"
+}

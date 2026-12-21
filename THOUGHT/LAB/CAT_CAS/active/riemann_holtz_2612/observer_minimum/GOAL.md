@@ -323,3 +323,14 @@ deadlines at 7,944 and 4,092 instructions. Compiled rotation used
 mix, with most of the difference in the first workload. The gate
 flagged the numeric trial allowance and insufficient speed margin.
 Stop local tuning. Fixed order is viable within the original memory caps.
+
+## Trial 025 · shared arithmetic at 7,800 / 5,000
+
+[Report](FLAGS.md) · [Full costs](FLAGS_TABLES.md)
+
+Sharing the sum of minima and mapping the two preference flags exactly
+saved 1,176 instructions on a full interval for both layouts. Fixed
+order reached 6,768 / 4,092 and rotation 6,432 / 4,230. The fixed loop
+met both limits with the lowest median total including inverse. Rotation
+alone qualifies from 6,432 to 6,767 among the tested methods. No dirty
+bits and no robust elapsed advantage for rotation. Stop local tuning.
