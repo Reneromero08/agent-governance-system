@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/folio_pairs.json",
+  "sha256": "a7c261911158877fc1820134a44e193f17c664e8100cf567acfb12fd911dddcb",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B -W error audit_folio.py check && python3 -B -W error folio_check.py && python3 -B -W error folio_twins.py && python3 -B -W error folio_basis.py && python3 -B -W error folio_proof.py",
+  "limits": "One ordered census of synthetic pure conditional cells, complete inspection logs and stable operator names. Fewer paid sheet executions across rewiring within family, no general speed or new-law claim. Deepest direct return intervention spans two links. Replanning reduces the delayed chain to one. Single-operator synthesis is a separate analyst-supplied construction allowing repeated wires."
+}
