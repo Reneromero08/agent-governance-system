@@ -1,0 +1,933 @@
+{
+  "times": [
+    0.0,
+    1.4,
+    1.5707963267948966,
+    1.7,
+    3.141592653589793,
+    6.283185307179586
+  ],
+  "shots": 2952,
+  "rows": [
+    {
+      "blocks": 1,
+      "prep": {
+        "one": 1,
+        "two": 5,
+        "depth": 4,
+        "spread": 4
+      },
+      "transfer": {
+        "one": 0,
+        "two": 6,
+        "depth": 3,
+        "spread": 4
+      },
+      "equal_through": 1,
+      "plus_minus_u_v_fresh": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.8974329102,
+          0.2404664236,
+          0.0,
+          -0.6569664867,
+          0.0
+        ],
+        [
+          -0.9106836025,
+          0.2440169359,
+          0.0,
+          -0.6666666667,
+          0.0
+        ],
+        [
+          -0.9030928821,
+          0.2419830084,
+          0.0,
+          -0.6611098736,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "truncations": [
+        {
+          "kept": 0,
+          "max_error": 0.0,
+          "field_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "costs": [
+        {
+          "links": 6,
+          "action": 0.0,
+          "sweeps": 0,
+          "digital_gates_per_shot": 7,
+          "precision_bits": 10,
+          "layers_per_shot": 5,
+          "total_digital_gates": 20664,
+          "total_resets": 11808
+        },
+        {
+          "links": 6,
+          "action": 6.3,
+          "sweeps": 1588,
+          "digital_gates_per_shot": 9535,
+          "precision_bits": 20,
+          "layers_per_shot": 4769,
+          "total_digital_gates": 28147320,
+          "total_resets": 11808
+        },
+        {
+          "links": 6,
+          "action": 7.06858347,
+          "sweeps": 1999,
+          "digital_gates_per_shot": 12001,
+          "precision_bits": 20,
+          "layers_per_shot": 6002,
+          "total_digital_gates": 35426952,
+          "total_resets": 11808
+        },
+        {
+          "links": 6,
+          "action": 7.65,
+          "sweeps": 2341,
+          "digital_gates_per_shot": 14053,
+          "precision_bits": 21,
+          "layers_per_shot": 7028,
+          "total_digital_gates": 41484456,
+          "total_resets": 11808
+        },
+        {
+          "links": 6,
+          "action": 14.13716694,
+          "sweeps": 7995,
+          "digital_gates_per_shot": 47977,
+          "precision_bits": 22,
+          "layers_per_shot": 23990,
+          "total_digital_gates": 141628104,
+          "total_resets": 11808
+        },
+        {
+          "links": 6,
+          "action": 28.27433388,
+          "sweeps": 31978,
+          "digital_gates_per_shot": 191875,
+          "precision_bits": 24,
+          "layers_per_shot": 95939,
+          "total_digital_gates": 566415000,
+          "total_resets": 11808
+        }
+      ],
+      "transfer_costs": [
+        {
+          "links": 6,
+          "action": 0.0,
+          "sweeps": 0,
+          "digital_gates_per_shot": 7,
+          "precision_bits": 10,
+          "layers_per_shot": 4,
+          "total_digital_gates": 20664,
+          "total_resets": 11808
+        },
+        {
+          "links": 6,
+          "action": 6.3,
+          "sweeps": 1588,
+          "digital_gates_per_shot": 9535,
+          "precision_bits": 20,
+          "layers_per_shot": 4768,
+          "total_digital_gates": 28147320,
+          "total_resets": 11808
+        },
+        {
+          "links": 6,
+          "action": 7.06858347,
+          "sweeps": 1999,
+          "digital_gates_per_shot": 12001,
+          "precision_bits": 20,
+          "layers_per_shot": 6001,
+          "total_digital_gates": 35426952,
+          "total_resets": 11808
+        },
+        {
+          "links": 6,
+          "action": 7.65,
+          "sweeps": 2341,
+          "digital_gates_per_shot": 14053,
+          "precision_bits": 21,
+          "layers_per_shot": 7027,
+          "total_digital_gates": 41484456,
+          "total_resets": 11808
+        },
+        {
+          "links": 6,
+          "action": 14.13716694,
+          "sweeps": 7995,
+          "digital_gates_per_shot": 47977,
+          "precision_bits": 22,
+          "layers_per_shot": 23989,
+          "total_digital_gates": 141628104,
+          "total_resets": 11808
+        },
+        {
+          "links": 6,
+          "action": 28.27433388,
+          "sweeps": 31978,
+          "digital_gates_per_shot": 191875,
+          "precision_bits": 24,
+          "layers_per_shot": 95938,
+          "total_digital_gates": 566415000,
+          "total_resets": 11808
+        }
+      ]
+    },
+    {
+      "blocks": 2,
+      "prep": {
+        "one": 1,
+        "two": 11,
+        "depth": 5,
+        "spread": 8
+      },
+      "transfer": {
+        "one": 0,
+        "two": 12,
+        "depth": 3,
+        "spread": 6
+      },
+      "equal_through": 3,
+      "plus_minus_u_v_fresh": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.3803257122,
+          -0.1102278108,
+          0.0,
+          -0.490553523,
+          -0.1766339531
+        ],
+        [
+          -0.3951655492,
+          -0.0758884281,
+          0.0,
+          -0.4710539774,
+          -0.1658725704
+        ],
+        [
+          -0.3987439338,
+          -0.0513394364,
+          0.0,
+          -0.4500833702,
+          -0.153637476
+        ],
+        [
+          -0.0903612433,
+          -0.1420414436,
+          0.0,
+          -0.2324026869,
+          -0.0149884395
+        ],
+        [
+          0.4329875451,
+          -0.1125033337,
+          0.0,
+          0.3204842114,
+          -0.056827168
+        ]
+      ],
+      "truncations": [
+        {
+          "kept": 0,
+          "max_error": 0.4329875451,
+          "field_variance": [
+            0.6875,
+            0.6875,
+            0.9375,
+            0.4375,
+            0.8556146131
+          ]
+        },
+        {
+          "kept": 1,
+          "max_error": 0.4329875451,
+          "field_variance": [
+            0.1875,
+            0.1875,
+            0.1875,
+            0.1875,
+            0.1875
+          ]
+        },
+        {
+          "kept": 2,
+          "max_error": 0.0,
+          "field_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "costs": [
+        {
+          "links": 28,
+          "action": 0.0,
+          "sweeps": 0,
+          "digital_gates_per_shot": 13,
+          "precision_bits": 11,
+          "layers_per_shot": 6,
+          "total_digital_gates": 38376,
+          "total_resets": 23616
+        },
+        {
+          "links": 28,
+          "action": 40.425,
+          "sweeps": 65368,
+          "digital_gates_per_shot": 1830317,
+          "precision_bits": 28,
+          "layers_per_shot": 457582,
+          "total_digital_gates": 5403095784,
+          "total_resets": 23616
+        },
+        {
+          "links": 28,
+          "action": 45.35674394,
+          "sweeps": 82290,
+          "digital_gates_per_shot": 2304133,
+          "precision_bits": 28,
+          "layers_per_shot": 576036,
+          "total_digital_gates": 6801800616,
+          "total_resets": 23616
+        },
+        {
+          "links": 28,
+          "action": 49.0875,
+          "sweeps": 96384,
+          "digital_gates_per_shot": 2698765,
+          "precision_bits": 28,
+          "layers_per_shot": 674694,
+          "total_digital_gates": 7966754280,
+          "total_resets": 23616
+        },
+        {
+          "links": 28,
+          "action": 90.71348787,
+          "sweeps": 329158,
+          "digital_gates_per_shot": 9216437,
+          "precision_bits": 30,
+          "layers_per_shot": 2304112,
+          "total_digital_gates": 27206922024,
+          "total_resets": 23616
+        },
+        {
+          "links": 28,
+          "action": 181.42697574,
+          "sweeps": 1316630,
+          "digital_gates_per_shot": 36865653,
+          "precision_bits": 32,
+          "layers_per_shot": 9216416,
+          "total_digital_gates": 108827407656,
+          "total_resets": 23616
+        }
+      ],
+      "transfer_costs": [
+        {
+          "links": 28,
+          "action": 0.0,
+          "sweeps": 0,
+          "digital_gates_per_shot": 13,
+          "precision_bits": 11,
+          "layers_per_shot": 4,
+          "total_digital_gates": 38376,
+          "total_resets": 23616
+        },
+        {
+          "links": 28,
+          "action": 40.425,
+          "sweeps": 65368,
+          "digital_gates_per_shot": 1830317,
+          "precision_bits": 28,
+          "layers_per_shot": 457580,
+          "total_digital_gates": 5403095784,
+          "total_resets": 23616
+        },
+        {
+          "links": 28,
+          "action": 45.35674394,
+          "sweeps": 82290,
+          "digital_gates_per_shot": 2304133,
+          "precision_bits": 28,
+          "layers_per_shot": 576034,
+          "total_digital_gates": 6801800616,
+          "total_resets": 23616
+        },
+        {
+          "links": 28,
+          "action": 49.0875,
+          "sweeps": 96384,
+          "digital_gates_per_shot": 2698765,
+          "precision_bits": 28,
+          "layers_per_shot": 674692,
+          "total_digital_gates": 7966754280,
+          "total_resets": 23616
+        },
+        {
+          "links": 28,
+          "action": 90.71348787,
+          "sweeps": 329158,
+          "digital_gates_per_shot": 9216437,
+          "precision_bits": 30,
+          "layers_per_shot": 2304110,
+          "total_digital_gates": 27206922024,
+          "total_resets": 23616
+        },
+        {
+          "links": 28,
+          "action": 181.42697574,
+          "sweeps": 1316630,
+          "digital_gates_per_shot": 36865653,
+          "precision_bits": 32,
+          "layers_per_shot": 9216414,
+          "total_digital_gates": 108827407656,
+          "total_resets": 23616
+        }
+      ]
+    },
+    {
+      "blocks": 3,
+      "prep": {
+        "one": 1,
+        "two": 17,
+        "depth": 6,
+        "spread": 12
+      },
+      "transfer": {
+        "one": 0,
+        "two": 18,
+        "depth": 3,
+        "spread": 8
+      },
+      "equal_through": 5,
+      "plus_minus_u_v_fresh": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.2427268738,
+          -0.232155975,
+          0.0,
+          -0.4748828488,
+          -0.036160822
+        ],
+        [
+          -0.2339042282,
+          -0.2183787633,
+          0.0,
+          -0.4522829915,
+          -0.0317809395
+        ],
+        [
+          -0.2244111245,
+          -0.2048845954,
+          0.0,
+          -0.4292957199,
+          -0.0278017744
+        ],
+        [
+          -0.090568652,
+          -0.1237033625,
+          0.0,
+          -0.2142720145,
+          -0.0100968781
+        ],
+        [
+          0.2645936372,
+          -0.0024583723,
+          0.0,
+          0.2621352649,
+          0.0085373827
+        ]
+      ],
+      "truncations": [
+        {
+          "kept": 0,
+          "max_error": 0.2645936372,
+          "field_variance": [
+            0.7760416667,
+            0.7760416667,
+            1.0677083333,
+            0.484375,
+            1.0462112917
+          ]
+        },
+        {
+          "kept": 1,
+          "max_error": 0.2645936372,
+          "field_variance": [
+            0.2760416667,
+            0.2760416667,
+            0.3177083333,
+            0.234375,
+            0.2962112917
+          ]
+        },
+        {
+          "kept": 2,
+          "max_error": 0.162700478,
+          "field_variance": [
+            0.0885416667,
+            0.0885416667,
+            0.1302083333,
+            0.046875,
+            0.1302083333
+          ]
+        },
+        {
+          "kept": 3,
+          "max_error": 0.1618754683,
+          "field_variance": [
+            0.046875,
+            0.046875,
+            0.046875,
+            0.046875,
+            0.046875
+          ]
+        },
+        {
+          "kept": 4,
+          "max_error": 0.0,
+          "field_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "costs": [
+        {
+          "links": 66,
+          "action": 0.0,
+          "sweeps": 0,
+          "digital_gates_per_shot": 19,
+          "precision_bits": 11,
+          "layers_per_shot": 7,
+          "total_digital_gates": 56088,
+          "total_resets": 35424
+        },
+        {
+          "links": 66,
+          "action": 93.3625,
+          "sweeps": 348663,
+          "digital_gates_per_shot": 23011777,
+          "precision_bits": 31,
+          "layers_per_shot": 3835300,
+          "total_digital_gates": 67930765704,
+          "total_resets": 35424
+        },
+        {
+          "links": 66,
+          "action": 104.75248004,
+          "sweeps": 438924,
+          "digital_gates_per_shot": 28969003,
+          "precision_bits": 32,
+          "layers_per_shot": 4828171,
+          "total_digital_gates": 85516496856,
+          "total_resets": 35424
+        },
+        {
+          "links": 66,
+          "action": 113.36875,
+          "sweeps": 514099,
+          "digital_gates_per_shot": 33930553,
+          "precision_bits": 32,
+          "layers_per_shot": 5655096,
+          "total_digital_gates": 100162992456,
+          "total_resets": 35424
+        },
+        {
+          "links": 66,
+          "action": 209.50496009,
+          "sweeps": 1755694,
+          "digital_gates_per_shot": 115875823,
+          "precision_bits": 34,
+          "layers_per_shot": 19312641,
+          "total_digital_gates": 342065429496,
+          "total_resets": 35424
+        },
+        {
+          "links": 66,
+          "action": 419.00992017,
+          "sweeps": 7022773,
+          "digital_gates_per_shot": 463503037,
+          "precision_bits": 36,
+          "layers_per_shot": 77250510,
+          "total_digital_gates": 1368260965224,
+          "total_resets": 35424
+        }
+      ],
+      "transfer_costs": [
+        {
+          "links": 66,
+          "action": 0.0,
+          "sweeps": 0,
+          "digital_gates_per_shot": 19,
+          "precision_bits": 11,
+          "layers_per_shot": 4,
+          "total_digital_gates": 56088,
+          "total_resets": 35424
+        },
+        {
+          "links": 66,
+          "action": 93.3625,
+          "sweeps": 348663,
+          "digital_gates_per_shot": 23011777,
+          "precision_bits": 31,
+          "layers_per_shot": 3835297,
+          "total_digital_gates": 67930765704,
+          "total_resets": 35424
+        },
+        {
+          "links": 66,
+          "action": 104.75248004,
+          "sweeps": 438924,
+          "digital_gates_per_shot": 28969003,
+          "precision_bits": 32,
+          "layers_per_shot": 4828168,
+          "total_digital_gates": 85516496856,
+          "total_resets": 35424
+        },
+        {
+          "links": 66,
+          "action": 113.36875,
+          "sweeps": 514099,
+          "digital_gates_per_shot": 33930553,
+          "precision_bits": 32,
+          "layers_per_shot": 5655093,
+          "total_digital_gates": 100162992456,
+          "total_resets": 35424
+        },
+        {
+          "links": 66,
+          "action": 209.50496009,
+          "sweeps": 1755694,
+          "digital_gates_per_shot": 115875823,
+          "precision_bits": 34,
+          "layers_per_shot": 19312638,
+          "total_digital_gates": 342065429496,
+          "total_resets": 35424
+        },
+        {
+          "links": 66,
+          "action": 419.00992017,
+          "sweeps": 7022773,
+          "digital_gates_per_shot": 463503037,
+          "precision_bits": 36,
+          "layers_per_shot": 77250507,
+          "total_digital_gates": 1368260965224,
+          "total_resets": 35424
+        }
+      ]
+    },
+    {
+      "blocks": 4,
+      "prep": {
+        "one": 1,
+        "two": 23,
+        "depth": 6,
+        "spread": 16
+      },
+      "transfer": {
+        "one": 0,
+        "two": 24,
+        "depth": 3,
+        "spread": 8
+      },
+      "equal_through": 7,
+      "plus_minus_u_v_fresh": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.2346370887,
+          -0.2344959982,
+          0.0,
+          -0.4691330869,
+          -0.026943875
+        ],
+        [
+          -0.2228221111,
+          -0.2225598791,
+          0.0,
+          -0.4453819903,
+          -0.0249540011
+        ],
+        [
+          -0.2110125084,
+          -0.2106245264,
+          0.0,
+          -0.4216370348,
+          -0.0211354958
+        ],
+        [
+          -0.1018591658,
+          -0.1043489703,
+          0.0,
+          -0.2062081361,
+          0.0290655386
+        ],
+        [
+          0.1444631335,
+          0.0900456418,
+          0.0,
+          0.2345087753,
+          0.0235468683
+        ]
+      ],
+      "truncations": [
+        {
+          "kept": 0,
+          "max_error": 0.2394728388,
+          "field_variance": [
+            0.8102083333,
+            0.8102083333,
+            1.1185416667,
+            0.501875,
+            0.8886151025
+          ]
+        },
+        {
+          "kept": 1,
+          "max_error": 0.2382363084,
+          "field_variance": [
+            0.3102083333,
+            0.3102083333,
+            0.3685416667,
+            0.251875,
+            0.3345845823
+          ]
+        },
+        {
+          "kept": 2,
+          "max_error": 0.0859754361,
+          "field_variance": [
+            0.1227083333,
+            0.1227083333,
+            0.1810416667,
+            0.064375,
+            0.1764809208
+          ]
+        },
+        {
+          "kept": 3,
+          "max_error": 0.0417449646,
+          "field_variance": [
+            0.0810416667,
+            0.0810416667,
+            0.0977083333,
+            0.064375,
+            0.0976825382
+          ]
+        },
+        {
+          "kept": 4,
+          "max_error": 0.0410219907,
+          "field_variance": [
+            0.0341666667,
+            0.0341666667,
+            0.0508333333,
+            0.0175,
+            0.0508075382
+          ]
+        },
+        {
+          "kept": 5,
+          "max_error": 0.0386497488,
+          "field_variance": [
+            0.0208333333,
+            0.0208333333,
+            0.0208333333,
+            0.0208333333,
+            0.0208333333
+          ]
+        },
+        {
+          "kept": 6,
+          "max_error": 0.0,
+          "field_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "costs": [
+        {
+          "links": 120,
+          "action": 0.0,
+          "sweeps": 0,
+          "digital_gates_per_shot": 25,
+          "precision_bits": 11,
+          "layers_per_shot": 7,
+          "total_digital_gates": 73800,
+          "total_resets": 47232
+        },
+        {
+          "links": 120,
+          "action": 164.5875,
+          "sweeps": 1083562,
+          "digital_gates_per_shot": 130027465,
+          "precision_bits": 34,
+          "layers_per_shot": 16253437,
+          "total_digital_gates": 383841076680,
+          "total_resets": 47232
+        },
+        {
+          "links": 120,
+          "action": 184.66674317,
+          "sweeps": 1364073,
+          "digital_gates_per_shot": 163688785,
+          "precision_bits": 34,
+          "layers_per_shot": 20461102,
+          "total_digital_gates": 483209293320,
+          "total_resets": 47232
+        },
+        {
+          "links": 120,
+          "action": 199.85625,
+          "sweeps": 1597701,
+          "digital_gates_per_shot": 191724145,
+          "precision_bits": 34,
+          "layers_per_shot": 23965522,
+          "total_digital_gates": 565969676040,
+          "total_resets": 47232
+        },
+        {
+          "links": 120,
+          "action": 369.33348634,
+          "sweeps": 5456289,
+          "digital_gates_per_shot": 654754705,
+          "precision_bits": 36,
+          "layers_per_shot": 81844342,
+          "total_digital_gates": 1932835889160,
+          "total_resets": 47232
+        },
+        {
+          "links": 120,
+          "action": 738.66697268,
+          "sweeps": 21825156,
+          "digital_gates_per_shot": 2619018745,
+          "precision_bits": 38,
+          "layers_per_shot": 327377347,
+          "total_digital_gates": 7731343335240,
+          "total_resets": 47232
+        }
+      ],
+      "transfer_costs": [
+        {
+          "links": 120,
+          "action": 0.0,
+          "sweeps": 0,
+          "digital_gates_per_shot": 25,
+          "precision_bits": 11,
+          "layers_per_shot": 4,
+          "total_digital_gates": 73800,
+          "total_resets": 47232
+        },
+        {
+          "links": 120,
+          "action": 164.5875,
+          "sweeps": 1083562,
+          "digital_gates_per_shot": 130027465,
+          "precision_bits": 34,
+          "layers_per_shot": 16253434,
+          "total_digital_gates": 383841076680,
+          "total_resets": 47232
+        },
+        {
+          "links": 120,
+          "action": 184.66674317,
+          "sweeps": 1364073,
+          "digital_gates_per_shot": 163688785,
+          "precision_bits": 34,
+          "layers_per_shot": 20461099,
+          "total_digital_gates": 483209293320,
+          "total_resets": 47232
+        },
+        {
+          "links": 120,
+          "action": 199.85625,
+          "sweeps": 1597701,
+          "digital_gates_per_shot": 191724145,
+          "precision_bits": 34,
+          "layers_per_shot": 23965519,
+          "total_digital_gates": 565969676040,
+          "total_resets": 47232
+        },
+        {
+          "links": 120,
+          "action": 369.33348634,
+          "sweeps": 5456289,
+          "digital_gates_per_shot": 654754705,
+          "precision_bits": 36,
+          "layers_per_shot": 81844339,
+          "total_digital_gates": 1932835889160,
+          "total_resets": 47232
+        },
+        {
+          "links": 120,
+          "action": 738.66697268,
+          "sweeps": 21825156,
+          "digital_gates_per_shot": 2619018745,
+          "precision_bits": 38,
+          "layers_per_shot": 327377344,
+          "total_digital_gates": 7731343335240,
+          "total_resets": 47232
+        }
+      ]
+    }
+  ]
+}

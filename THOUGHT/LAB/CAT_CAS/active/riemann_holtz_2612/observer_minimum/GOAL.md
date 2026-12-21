@@ -494,3 +494,16 @@ With the original harmonic strengths, arbitrarily high orders can
 survive the same finite read window and tolerance. The proof requires
 enormous coordinated preparations. Keep the goal open for bounds that
 also charge preparation, coordination and repeated observations.
+
+### Quantum geometry 006 · the cost of coordination
+
+[Proof and costs](PREPARATION.md) · [Change size or read time](preparation.html) · [Ledger](preparation.json)
+
+From independent spins, the maximum number of outputs reachable from
+one input caps exact initial-state correlation order for pure unitary
+preparations. At fixed time and accuracy, the harmonic signal requires
+exponentially growing coordination to keep hiding the next order.
+The 12-spin circuit hid a 0.267 gap at 2π from every five-spin marginal.
+The previous large counterexample pays for a macroscopic reference.
+Keep the goal open for a spatially local preparation and a bound on
+the cost of moving correlations, independently of the all-pairs law.
