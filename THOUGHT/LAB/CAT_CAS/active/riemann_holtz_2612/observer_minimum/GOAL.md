@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · interventions inside one history
+
+**Raúl · Codex-KB151-Audit · personal work only.** Can interventions
+and geometry arise internally without a supplied split, observer or
+external controls? [Three-round contract](ENDOGENOUS.md). Require the
+alternative contexts to occur through the same dynamics on one orbit.
+The prior law-only test stays closed. Stop at three rounds.
+
 ## Persistent research goal · observability from dynamics alone
 
 **Raúl · Codex-KB151-Audit · personal work only.** Does a reversible
