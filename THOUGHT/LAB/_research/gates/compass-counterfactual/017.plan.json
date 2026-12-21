@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/016",
+  "change": "Replace ranking updates over known laws with one-bit experiments to synthesize necessary groups, compile them into minimum-price launch plans and invent prefix decision trees from the learner's own boundary observations.",
+  "objective": "Give a certified cheapest launch for every price list or prove impossibility with lower total paid test cost.",
+  "metric": "Sum of test tariff per stratum, 64 plus enabled handles per metered configuration including setup and verification. Launch cost must be exactly optimal in all arms. Report planning, persistent bytes and interventions separately.",
+  "direction": "min",
+  "mechanism": "A rejection induces a group every solution must hit. Locate successive pivotal omissions with an ordered decision tree optimized on previous threshold positions. Recompile the surviving cheapest proposal after each discovered cut.",
+  "baseline": "Cheapest stratum total of direct linear addition, balanced binary threshold search, analytic uniform prior with the same tariff optimizer and direct one-step challenger before refinement. All retain deductions across new prices.",
+  "baseline_reason": "All receive identical access and the same exact proposal solver. Linear grows a maximal rejection directly, binary bounds price of long runs, uniform isolates empirical learning, and a second cheap direct trial can bypass unnecessary group discovery.",
+  "prediction": "At least 512 tariff units saved over the best rival in every stratum and at least 512 saved versus the same compiler with the learned prior erased.",
+  "falsifier": "Any missed exact answer, control drift, budget overrun or missed margin stops local tuning.",
+  "intervention": "Positive extra spend with persistent histogram erased before every prediction and the identical tariff compiler, retaining each site's own receipts.",
+  "negative_control": "Count of orders with changed tested masks or prices after complementing only wire polarity and decoding the one-bit answer before use.",
+  "uncertainty_method": "One preregistered census in stream order, no warm start or filtering and no inference to a population.",
+  "min_effect": 512,
+  "min_signal": 512,
+  "max_noise": 0,
+  "caps": {
+    "calls": 4096,
+    "visits": 262144
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "supply999101",
+    "network999201",
+    "balance999301"
+  ]
+}
