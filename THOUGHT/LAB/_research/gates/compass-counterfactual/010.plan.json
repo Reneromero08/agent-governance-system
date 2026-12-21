@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/009",
+  "change": "Replace translation tests on commuting switches with automatic construction of contingent experiments on irreversible dynamical systems. A failed state equivalence produces a new suffix. The distinctions made by one script are the input to another.",
+  "objective": "Identify the initial state with certainty while using fewer independently prepared copies of the same unknown state.",
+  "metric": "Sum across 24 machines of the maximum over original states of the number of fresh unknown-state copies consumed. Report common calibration, commands, readings, bytes, planning and verification separately.",
+  "direction": "min",
+  "mechanism": "Close the nondominated partitions of whole observation traces under prepending actions, then synthesize a branching policy on the remaining possible originals.",
+  "baseline": "The cheaper per device of exact best precommitted batch of arbitrary scripts and exact adaptive use of the first shortest separating word for each state pair.",
+  "baseline_reason": "One allows unbounded program synthesis with no feedback between copies. The other permits optimal feedback with a simple learned stock of separators. Both share all calibration and the same observation interface.",
+  "prediction": "At least two fewer worst-case preparations per group of 24 without a single wrong or missing diagnosis. The full adaptive menu must also remove at least two preparations over the same menu precommitted.",
+  "falsifier": "Any failed certificate, wrong state, missed case, dependence of optimal cost on lamp polarity, cap violation or failed group margin stops this proposal.",
+  "intervention": "Increase in summed worst-case copies under precommitment with the same full experiment menu and exact replanning.",
+  "negative_control": "Number of changed optimum copy counts after complementing every lamp reading.",
+  "uncertainty_method": "Exact enumeration of every start in the deterministic registered finite panels. No population inference.",
+  "min_effect": 2,
+  "min_signal": 2,
+  "max_noise": 0,
+  "caps": {
+    "calibration_calls": 12000,
+    "partitions": 30000,
+    "copies": 10,
+    "actions": 20000,
+    "reads": 20000
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "faint992101",
+    "split992201",
+    "triple992301"
+  ]
+}
