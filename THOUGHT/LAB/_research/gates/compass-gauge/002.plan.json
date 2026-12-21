@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge",
+  "replaces": "compass-gauge/001",
+  "change": "Remove the stationary-polarity assumption by replacing fixed n=256 A/B lock with anytime Discounted-UCB (gamma=0.997, c=0.50) evaluated under unannounced mid-stream polarity reversal",
+  "objective": "Recover positive net guarded repairs under unannounced mid-stream guard-bit polarity reversal across three virgin synthetic machine holdouts (distances 3, 5, and 7) using zero lamp coordinates and single-action scalar pass/fail feedback",
+  "metric": "worst-starting-polarity (min of start=0 and start=1) mean net guarded repairs under single_flip_mid reversal across 64 fixed-seed seed-block permutations, charging every online exploration and adaptation step",
+  "direction": "max",
+  "mechanism": "Reader 84 cross-state Bayesian guard-bit update wrapped in anytime coordinate-free Discounted-UCB (gamma=0.997, c=0.50) over the 2 polarity arms",
+  "baseline": "strongest of erase_no_source, binary_no_source, lock_forever_n256 (compass-gauge/001), and compass_rule wrapped in the identical Discounted-UCB (gamma=0.997, c=0.50) drift gauge",
+  "baseline_reason": "erase and binary are drift-immune; lock_forever_n256 is our own stationary compass-gauge/001 mechanism; compass_rule+D-UCB gives the strongest simple rival the exact same non-stationary coordinate-free drift gauge",
+  "prediction": "worst-starting-polarity net mean minus full empirical worst-order downward spread (mean - global_min) beats the strongest baseline by at least 39 repairs on all three virgin holdouts with zero disjoint-lamp changes and scrambled-feedback control failure",
+  "falsifier": "any virgin holdout fails margin > 39 after full worst-order downward spread deduction, any disjoint-lamp decision change occurs, or scrambled-feedback control clears erase_no_source + 39",
+  "intervention": "positive part of worst-starting-polarity net mean gain versus erasing all source memory (erase_no_source)",
+  "negative_control": "disjoint-lamp decision changes under source memory plus scrambled-feedback D-UCB control exceeding erase_no_source + 39",
+  "uncertainty_method": "exact worst-case downward spread (worst_start_mean - global_min) across all 64 fixed-seed seed-block permutations and both starting polarities",
+  "min_effect": 39,
+  "min_signal": 39,
+  "max_noise": 0,
+  "caps": {
+    "extra_lamp_coordinates": 0,
+    "stored_bits_per_failure": 1,
+    "counterfactual_leakage": 0,
+    "hardcoded_flip_schedule": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "fresh89_d3",
+    "fresh90_d5",
+    "fresh91_d7"
+  ]
+}
