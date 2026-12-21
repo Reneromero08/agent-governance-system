@@ -1,0 +1,27 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/020",
+  "change": "Remove all exposed wiring and inspection paths. Induce an executable recognizer online from one-bit traffic and selectively purchased experiments on an anonymous Python decoder service.",
+  "objective": "Reduce total mandatory transactions, extra queries and incorrect forecasts over one fixed live stream and its offline deployment.",
+  "metric": "One unit per mandatory truth transaction, per extra black-box call and per incorrect forecast. Include all live acquisition and all deployment errors. Record bytes, model size, CPU and verification separately.",
+  "direction": "min",
+  "mechanism": "On a failed forecast inspect the trajectory for a broken substitution. Prefix the responsible letter to a learned discriminator and install the resulting test, delaying unneeded transition measurements.",
+  "baseline": "Lowest total of eager closure with identical synthesis, direct suffix localization by bisection, passive cached synthesis with no extra probes, and literal memory.",
+  "baseline_reason": "These separate demand scheduling, recursive composition, the value of purchased access and raw repetition. All see the same mandatory answers after prediction and freeze before deployment.",
+  "prediction": "At least 10 fewer transaction units than every alternative including the direct separator.",
+  "falsifier": "A missed margin, invalid experiment witness, broken restoration, cost overflow or polarity discrepancy stops this mechanism after the stream.",
+  "intervention": "Excess cost with direct suffix localization replacing recursive predecessor experiments, floored at zero.",
+  "negative_control": "Number of changed forecast or experiment records after inverting then decoding wire polarity on an independent copy.",
+  "uncertainty_method": "Complete deterministic census of this fixed stream only. No sampling interval or generalization claim.",
+  "min_effect": 10,
+  "min_signal": 10,
+  "max_noise": 0,
+  "caps": {
+    "calls": 100000,
+    "bytes": 2000000
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "mixed291221"
+  ]
+}
