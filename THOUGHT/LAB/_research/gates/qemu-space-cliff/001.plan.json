@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v17_frontier",
+  "objective": "Reduce total replayed transition actions required to discover all reachable opaque states in exact-diameter-7 4-action automata past the 64-byte clean-RAM overflow cliff inside bare-metal x86 QEMU/KVM while restoring borrowed scratchpad and dirty RAM with 0 net dirty bits",
+  "metric": "mean total replayed transition actions per automaton across 12 virgin instances executed live inside bare-metal x86 QEMU/KVM",
+  "direction": "min",
+  "mechanism": "Bare-metal x86 QEMU OP 65 reversible uncomputing BFS using at most 48 bytes of clean RAM plus a 1024-byte zero-initialized reversible scratchpad restored byte-for-byte via FIPS 180-4 SHA-256",
+  "baseline": "Equal-representation bare-metal x86 QEMU OP 65 clean-RAM BFS (identical 2-byte parent-action records up to 24 states inside 64 bytes of clean RAM) with bounded-memory depth-7 path-latch fallback upon overflow",
+  "baseline_reason": "Uses the identical 2-byte spanning-tree record layout and identical opaque hashed-token oracle inside the same QEMU guest; wins cleanly when R <= 24 (verified on sub-cliff control) and preserves exact completeness past the 64-byte clean-RAM cliff",
+  "prediction": "Across all three virgin exact-diameter-7 holdout strata past the 64-byte clean-RAM cliff (R=36 layered_random, R=42 funnel_alias, R=48 braid_corridor), bare-metal reversible uncomputing BFS saves at least 50000 replayed transition actions per automaton after subtracting the 95% Student-t paired half-width, with zero restoration failures, zero state-set mismatches, and zero undetected omitted-uncompute kills",
+  "falsifier": "Any virgin holdout stratum saves fewer than 50000 actions after uncertainty deduction, fails exact host BFS state-set verification, fails FIPS 180-4 SHA-256 scratchpad or dirty-RAM restoration, drops below 50000 actions of causal signal under suppressed scratchpad writes, or lets an omitted-uncompute kill escape detection",
+  "intervention": "mean extra replayed transition actions forced inside bare-metal QEMU when reversible scratchpad writes are suppressed (OP 65 kill mode 2, forcing depth-7 fallback)",
+  "negative_control": "total count of SHA-256 restoration mismatches, host BFS state-set hash discrepancies, or undetected omitted-uncompute kill boots (OP 65 kill mode 3) across all 12 holdout instances",
+  "uncertainty_method": "95% Student-t paired half-width (2.201 * sample_std(baseline - candidate) / sqrt(12)) over the 12 virgin paired automata per stratum",
+  "min_effect": 50000,
+  "min_signal": 50000,
+  "max_noise": 0,
+  "caps": {
+    "clean_ram_bytes": 64,
+    "net_dirty_bits": 0,
+    "extra_oracle_info": 0,
+    "qemu_stratum_seconds": 30
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "virgin_r36_layered_s91000",
+    "virgin_r42_funnel_s92000",
+    "virgin_r48_braid_s93000"
+  ]
+}
