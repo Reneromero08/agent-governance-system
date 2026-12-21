@@ -469,3 +469,15 @@ pair-product expectation suffices at six modes and two suffice from
 eight onward for the whole curve. This changes the order of observable
 relations. No extra spatial coordinate is implied. Keep the goal open
 for measurement cost and independently testable locality.
+
+### Quantum geometry 004 · recursive relationships and closure
+
+[Proof and tests](HIERARCHY.md) · [Vary the order](hierarchy.html) · [Ledger](hierarchy.json)
+
+With m extra positive couplings, m + 2 sites suffice for the signed
+response and are necessary in the worst case with N ≥ 2(m + 2).
+One route admits at least m + 1 independent local variations in its
+time curve. At fixed N, singlet symmetry caps correlation order at
+⌊3N/4⌋. The 16-mode pair agreed through seven modes and differed by
+7.62 percentage points in decoding success at 2π. Keep the goal open.
+Does a fixed error and time budget impose a uniform practical ceiling?

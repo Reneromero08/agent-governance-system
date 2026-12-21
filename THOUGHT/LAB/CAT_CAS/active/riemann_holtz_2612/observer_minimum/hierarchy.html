@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can seven modes miss?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1621;color:#e8f3f8;font:16px/1.5 system-ui}
+main{max-width:920px;margin:auto;padding:clamp(16px,4vw,40px)}h1{font:normal clamp(30px,5vw,48px) Georgia;margin:12px 0}
+small{font:600 12px monospace;letter-spacing:.12em;color:#85e9d9}
+p{color:#c0d0de;margin:.65em 0}article{padding:clamp(12px,3vw,24px);background:#13293b;border-radius:14px;margin:15px 0}
+label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}input{flex:auto;accent-color:#84e4da;min-width:110px}
+strong,a{color:#89e7db}b{color:#ffd28c}h2{font-weight:500;font-size:21px;margin:0}
+svg{width:100%;height:auto;display:block;margin:auto}output{font:600 15px monospace}
+#tree{max-width:630px}#chart{max-width:720px}.scores{display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px}
+</style>
+<main>
+<small>QUANTUM GEOMETRY &nbsp; / &nbsp; 04</small>
+<h1>What can seven modes miss?</h1>
+<p>Two quantum states agree on every smaller group. Change the number of marked couplings to see which joint measurement first distinguishes the pair.</p>
+<label>Marked modes <input id="m" type="range" min="0" max="6" value="6"><output id="size" for="m"></output></label>
+<article>
+<h2 id="headline"></h2>
+<svg id="tree" viewBox="0 0 640 186" role="img" aria-label="Local Pauli measurements combined into a joint product"></svg>
+<p id="explain"></p>
+<p>Read each axis on the same preparation. Multiply the outcomes up the tree and average the final product across preparations. Averaging each branch first loses the distinction.</p>
+</article>
+<article>
+<h2>One sender, one receiver</h2>
+<p>Signed response to the two possible messages. Dots are measured in the simulation. Lines guide the eye.</p>
+<svg id="chart" viewBox="0 0 650 235" role="img" aria-label="Two signed responses at nine sampled times"></svg>
+<label>Read time <input id="t" type="range" min="0" max="8" value="8"><output id="time" for="t"></output></label>
+<p>Best chance of decoding a single Z reading with the sign known</p>
+<div class="scores" aria-live="polite"><strong id="plus"></strong><b id="minus"></b></div>
+<p id="control"></p>
+</article>
+<p>The tree shows a correlation order. The physical location of each mode is unspecified. Each leaf also has a partner used in preparation, omitted here.</p>
+<a href="HIERARCHY.md">Proof and fixed-size limits</a> · <a href="hierarchy.json">Ledger</a> · <a href="orientation.html">Previous test</a>
+</main>
+<script>
+const panel=[{"m":0,"n":4,"order":2,"checked_marginals":4,"derivative_gap":1.15470053838,"peak_signed_gap":1.15470053838,"peak_magnitude_gap":0.66666666667,"dropped_gap_below_1e_minus_9":null,"plus_minus_fresh":[[0.0,0.0,0.0],[0.1725460301,-0.6439505509,-0.4308050884],[0.2440169359,-0.9106836025,-0.6092503987],[0.1725460301,-0.6439505509,-0.4308050884],[0.0,0.0,0.0],[-0.1725460301,0.6439505509,0.4308050884],[-0.2440169359,0.9106836025,0.6092503987],[-0.1725460301,0.6439505509,0.4308050884],[0.0,0.0,0.0]]},{"m":1,"n":6,"order":3,"checked_marginals":21,"derivative_gap":-2.04124145232,"peak_signed_gap":1.0886621079,"peak_magnitude_gap":0.22222222222,"dropped_gap_below_1e_minus_9":true,"plus_minus_fresh":[[0.0,0.0,0.0],[-0.3495240968,0.1533722229,-0.0772994102],[-0.5431830368,0.3860481966,0.2207475575],[-0.1512509639,0.0570555122,-0.0549458026],[0.1610544159,-0.3832766381,-0.6858524058],[-0.0540555989,-0.262362075,-0.6722106842],[-0.1582828574,0.0011480171,-0.1926527361],[0.264483334,-0.2384129856,-0.2238986686],[0.544331054,-0.544331054,-0.5846363018]]},{"m":2,"n":8,"order":4,"checked_marginals":92,"derivative_gap":-1.7116329922,"peak_signed_gap":0.8844561714,"peak_magnitude_gap":0.40109757846,"dropped_gap_below_1e_minus_9":true,"plus_minus_fresh":[[0.0,0.0,0.0],[-0.2187253762,-0.1102976215,-0.1100604288],[-0.387541559,-0.0010322364,-0.0921242862],[-0.2226168244,-0.0393269085,-0.05206913],[0.0328851118,-0.1871048801,-0.0986717653],[0.097812628,-0.131933883,-0.0757705553],[0.3290518925,-0.1248837423,-0.1340860299],[0.6427768749,-0.2416792965,-0.2788465223],[0.4738685669,-0.1743329741,-0.1580919402]]},{"m":3,"n":10,"order":5,"checked_marginals":385,"derivative_gap":1.29565543021,"peak_signed_gap":0.63752486819,"peak_magnitude_gap":0.16811424423,"dropped_gap_below_1e_minus_9":true,"plus_minus_fresh":[[0.0,0.0,0.0],[-0.0966891089,-0.113041302,-0.0421833927],[-0.0409293858,-0.1630804119,0.0255216309],[0.0003114669,-0.0921682747,-0.0252848028],[-0.1532861287,0.0498560703,-0.109126332],[-0.2404380411,0.0723237968,-0.0796444744],[-0.2032212865,0.1307754699,-0.0759863438],[-0.2782306633,0.3592942049,-0.085080923],[-0.2735253515,0.3393151994,-0.0526380782]]},{"m":4,"n":12,"order":6,"checked_marginals":0,"derivative_gap":0.85984251219,"peak_signed_gap":0.43791035373,"peak_magnitude_gap":0.24765223747,"dropped_gap_below_1e_minus_9":true,"plus_minus_fresh":[[0.0,0.0,0.0],[-0.1414962785,-0.1432122682,0.0176612911],[-0.1401321085,-0.1664842005,0.0610895215],[-0.0765460374,-0.1111791171,0.0006210437],[-0.1215519022,-0.0409249719,-0.0599410894],[-0.1696304812,0.0155508381,-0.0339744503],[-0.1031336081,0.1290394421,-0.0443251744],[-0.0831300534,0.3307822909,-0.0587008649],[-0.0993698084,0.3385405453,-0.0178984259]]},{"m":5,"n":14,"order":7,"checked_marginals":0,"derivative_gap":-0.55670145494,"peak_signed_gap":0.29541128495,"peak_magnitude_gap":0.09218828891,"dropped_gap_below_1e_minus_9":true,"plus_minus_fresh":[[0.0,0.0,0.0],[-0.1045805557,-0.1044339125,-0.0591806226],[-0.1040003638,-0.0993627708,-0.0661454511],[-0.0519476623,-0.0418856471,-0.0592224148],[-0.0342236895,-0.0628552049,-0.0838256378],[-0.0298332266,-0.1220215155,-0.072872109],[0.0311587091,-0.0949628177,0.0050489368],[0.1573993538,-0.0669163517,0.0475716853],[0.1894365,-0.1059747849,0.0050825351]]},{"m":6,"n":16,"order":8,"checked_marginals":0,"derivative_gap":-0.34002038334,"peak_signed_gap":0.15235740446,"peak_magnitude_gap":0.15235740446,"dropped_gap_below_1e_minus_9":true,"plus_minus_fresh":[[0.0,0.0,0.0],[-0.1309986676,-0.1309885648,-0.0260487444],[-0.1331135587,-0.1324614973,-0.0111603851],[-0.0772380714,-0.0749347874,-0.0230781576],[-0.0729801227,-0.0805233026,-0.0358231645],[-0.0727676859,-0.1066820356,-0.0135944],[0.0089213864,-0.0470015112,0.0026745728],[0.1317875494,0.0299117252,0.0095055933],[0.1594097577,0.0070523532,0.006779073]]}], get=id=>document.getElementById(id);
+const times=['0','π/4','π/2','3π/4','π','5π/4','3π/2','7π/4','2π'];
+const colors=['#89e7db','#ffd28c'];
+const line=(x,y,u,v,c)=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="2"/>';
+const label=(x,y,s,c='#c0d0de')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" font-size="18">'+s+'</text>';
+function draw(){
+ const m=+get('m').value,t=+get('t').value,d=panel[m],r=d.order;
+ get('size').textContent=m+' of '+d.n+' modes';
+ get('headline').textContent='Identical through order '+(r-1)+' · distinct at order '+r;
+ let tree='';
+ function branch(lo,hi,y){
+  const x=320*(lo+hi)/r;
+  if(hi-lo===1){
+   const axis=lo<m?'X':lo===m&&m%2?'Y':'Z';
+   tree+=line(x,y,x,136,'#61859d')+label(x,155,axis,colors[0])+label(x,179,lo<m?'M'+(lo+1):lo===m?'Send':'Read');
+  }else{
+   const mid=Math.floor((lo+hi)/2);
+   for(const [l,h] of [[lo,mid],[mid,hi]]){const child=branch(l,h,y+36);tree+=line(x,y,child,y+36,'#61859d');}
+   tree+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="#254962"/>'+label(x,y+6,'×',y===20?colors[1]:colors[0]);
+  }
+  return x;
+ }
+ branch(0,r,20);get('tree').innerHTML=tree;
+ const eta=Math.sqrt(m%2?1/(2*r):(1/(r-1)+1/(r+1))/4);
+ get('explain').textContent='The joint product differs by '+(2*eta).toFixed(4)+' in expectation. This is one angle that separates these states.';
+ const X=k=>52+70*k,Y=a=>109-95*a;
+ let chart=line(X(t),10,X(t),205,'#7399b3');
+ for(const y of [-1,0,1])chart+=line(44,Y(y),628,Y(y),'#355066')+label(20,Y(y)+6,y);
+ times.forEach((s,k)=>chart+=label(X(k),230,s));
+ const rows=d.plus_minus_fresh;
+ for(const i of [0,1]){
+  rows.forEach((row,k)=>{
+   const x=X(k),y=Y(row[i]);
+   if(k)chart+=line(X(k-1),Y(rows[k-1][i]),x,y,colors[i]);
+   chart+='<circle cx="'+x+'" cy="'+y+'" r="'+(k===t?7:4)+'" fill="'+colors[i]+'"/>';
+  });
+  get(i?'minus':'plus').textContent=(i?'State −   ':'State +   ')+(50+50*Math.abs(rows[t][i])).toFixed(2)+'%';
+ }
+ get('time').textContent=times[t];get('chart').innerHTML=chart;
+ get('control').textContent=m?'Removing the last extra coupling makes the signals agree at all times.':'No extra coupling. Pair data suffice.';
+}
+get('m').oninput=get('t').oninput=draw;draw();
+</script></html>
