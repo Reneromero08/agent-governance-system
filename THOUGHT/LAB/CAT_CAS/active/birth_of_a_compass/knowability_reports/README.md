@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[What the Compass can prove about its own blind spots](keel.md) shows when a surprise makes later checks cheaper, and which decisions depend on an assumed limit on hidden change.
+
 [A safe next experiment can cost every chance to finish](quay.md) shows when the same successful launch destroys access to a missing measurement.
 
 [Exactly when to touch an unknown system](wake.md) recovers a controller from one uninterrupted trajectory and derives the unique timing of a single calibration pulse.
