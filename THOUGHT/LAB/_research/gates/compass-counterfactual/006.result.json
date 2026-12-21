@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/outlook_pairs.json",
+  "sha256": "2d1d51bf886ae98d2c25f597f654b7920f807e91757d8acfe97625134aca6d92",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B audit_outlook.py check && python3 -B outlook_limits.py",
+  "limits": "Exact held-out file transformation tasks only. The baseline exhausted the useful headroom on every stratum. No positive training witness had to begin with a loss. Stop this scoring mechanism."
+}
