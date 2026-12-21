@@ -64,7 +64,7 @@ def combine(d,split,slot,prefix):
         yield from combine(d,split,slot,prefix+(t,))
 
 
-def enter(port,device,d,memory,mode='live',trusted=None,deny=lambda probes:False):
+def enter(port,device,d,memory,mode='live',trusted=None,deny=lambda probes:False,rule=None):
     before = memory.get(device,tuple(range(d)))
     slots = set(before if trusted is None else (trusted,))
     port.buy('b')
@@ -110,14 +110,25 @@ def enter(port,device,d,memory,mode='live',trusted=None,deny=lambda probes:False
     def invent(q):
         chosen,missing,seen = [],set(slots),set()
 
+        paths = []
+        def support(path,i):
+            if rule is not None:
+                return rule.vote(path,i)
+            return all(j==i for j in path)
+
         def consume(c,t):
             for p,path in abstract(t,q):
                 stats['abstracted'] += 1
-                support = {i for i in missing if all(j==i for j in path)}
-                if not support or (mode=='flat' and len(path)>1):
+                votes = {i for i in missing if support(path,i)}
+                if not votes or (mode=='flat' and len(path)>1):
                     continue
                 chosen.append((c,p))
-                missing.difference_update(support)
+                missing.difference_update(votes)
+                paths.append(path)
+                if rule is not None:
+                    if rule.decide(paths,slots):
+                        return True
+                    continue
                 if not missing or mode=='first':
                     return True
             return False
@@ -133,7 +144,7 @@ def enter(port,device,d,memory,mode='live',trusted=None,deny=lambda probes:False
                 continue
             seen.add((c,p))
             path = next(abstract(p,'?'))[1]
-            if not any(all(j==i for j in path) for i in missing):
+            if not any(support(path,i) for i in missing):
                 continue
             t = plug(p,q)
             if ask(c,t) and consume(c,t):

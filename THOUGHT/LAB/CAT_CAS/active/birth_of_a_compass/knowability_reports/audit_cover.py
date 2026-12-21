@@ -151,7 +151,7 @@ def outer(p):
     return tuple(outer(x) if isinstance(x,tuple) and '?' in text(x) else x for x in p)
 
 
-def causal(w,r,name):
+def causal(w,r,name,rule=None):
     from gap_checks import depths
     # Normalize only in the grader. Both argument positions are permitted.
     cols = [[w.table[(x,y) if w.slot==0 else (y,x)] for x in w.states]
@@ -180,7 +180,7 @@ def causal(w,r,name):
             def deny(tests):
                 return w.mask(tests) in (mask,set(w.states)-mask)
             lab = Meter(w)
-            alt = enter(lab,name,w.d,{},deny=deny)
+            alt = enter(lab,name,w.d,{},deny=deny,rule=rule)
             checked = grade(w,lab,alt)
             assert not checked['broken']
             blocked[j] = [alt['status'],alt['reads'],alt['ops']]
