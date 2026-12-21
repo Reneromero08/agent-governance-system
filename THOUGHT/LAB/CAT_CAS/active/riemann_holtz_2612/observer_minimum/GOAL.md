@@ -456,3 +456,16 @@ conjugation reversed the winning receiver in 5,470 of 6,016 fresh cases
 while preserving complete pair data. A three-mode correlation restored
 the prediction. The model has no travel front. The open test is whether
 three-mode data suffice when two modes have different couplings.
+
+### Quantum geometry 003 · handedness and angles between pairs
+
+[Proof and tests](ORIENTATION.md) · [Switch the coupling](orientation.html) · [Ledger](orientation.json)
+
+Handedness completed the four-mode case. Six-mode pure singlets with
+identical complete triple data switched the winning receiver in 48 of
+180 placements and sends at π/2 in the primary test. Four-mode moments
+suffice under two unequal couplings. For a fixed route, one extra
+pair-product expectation suffices at six modes and two suffice from
+eight onward for the whole curve. This changes the order of observable
+relations. No extra spatial coordinate is implied. Keep the goal open
+for measurement cost and independently testable locality.
