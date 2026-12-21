@@ -1,0 +1,176 @@
+{
+  "schema_version": "v20_catalytic_server_v1",
+  "research_gate": "diagnostic concurrent crash-safe catalytic transformer server and 12-core avx2 512m cgroup oom verification",
+  "branch_status": "OPEN",
+  "training": {
+    "steps": 140,
+    "final_loss": 0.00645,
+    "train_token_acc": 0.99583,
+    "float_gen_text": "borrows live weights and",
+    "weight_bytes": 6291456,
+    "model_file_bytes": 6414360,
+    "train_seconds": 10.53
+  },
+  "leap1_leap3_shm_server": {
+    "transformer": {
+      "layers": 4,
+      "d_model": 256,
+      "d_ff": 1024,
+      "live_weight_bytes": 6291456,
+      "scrambled_bytes": 4915200,
+      "scrambled_frac": 0.7812,
+      "weights_sha256": "1f02c21ff31232af9619483fabf0dd064597b45dff84fdb7ce74c39881af444a",
+      "prompt": "Catalytic memory ",
+      "ref_text": "borrows live weights and",
+      "raw_scrambled_text": "aaacsaaaaaaasaaaaaaascra",
+      "ref_gen_ms": 44.24
+    },
+    "concurrent_serving": {
+      "requests": 12,
+      "tokens_total": 288,
+      "exact_requests": 12,
+      "raw_control_corrupted": true,
+      "max_reads": 4,
+      "seqlock_retries": 2299,
+      "concurrent_mutations": 194890558,
+      "total_ms": 8133.66,
+      "worker_jobs_completed": 24,
+      "worker_stconn_ans": 1,
+      "clean_stop_restored": true
+    },
+    "sigkill_crash_tests": {
+      "total_kills": 5,
+      "raw_corrupted_on_kill": 5,
+      "served_exact_while_crashed": 5,
+      "healed_sha256_exact": 5,
+      "final_post_heal_raw_exact": true,
+      "phases": [
+        1,
+        2,
+        2,
+        3,
+        4
+      ],
+      "intent_armed_on_kill": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "healed_ops": [
+        69538,
+        1717639,
+        1650348,
+        1933099,
+        508266
+      ]
+    }
+  },
+  "leap2_gigabyte_avx2": {
+    "avx2_bench": {
+      "n": 16777216,
+      "D": 10,
+      "borrowed_bytes": 268435456,
+      "threads": 12,
+      "scalar_1t": {
+        "ans": 1,
+        "ms": 3767.04,
+        "gbps": 4.28,
+        "restored": true
+      },
+      "avx2_mt": {
+        "ans": 1,
+        "ms": 891.64,
+        "gbps": 18.06,
+        "restored": true
+      },
+      "avx2_mt_speedup": 4.22
+    },
+    "cgroup_512m_proof": {
+      "bfs_512m": {
+        "memory_max": "512M",
+        "mode_flag": "--cgroup-bfs",
+        "truth": 1,
+        "returncode": -9,
+        "oom_killed": true,
+        "wall_ms": 269.18,
+        "result": null
+      },
+      "bfs_768m_control": {
+        "memory_max": "768M",
+        "mode_flag": "--cgroup-bfs",
+        "truth": 1,
+        "returncode": 0,
+        "oom_killed": false,
+        "wall_ms": 451.08,
+        "result": {
+          "mode": "standard_bfs",
+          "n": 16777216,
+          "D": 10,
+          "truth": 1,
+          "ans": 1,
+          "ms": 27.22,
+          "gbps": 0.0,
+          "live_bank_bytes": 482344960,
+          "borrowed_bytes": 0,
+          "rss_before_kb": 473456,
+          "rss_after_kb": 539068,
+          "bank_restored_exact": true,
+          "bank_merkle_sha256": "ad76222be13dc2dcba2c043af1588b47c1c410a2e41ae9c346acfd7de36c0432"
+        }
+      },
+      "cat_512m_reach1": {
+        "memory_max": "512M",
+        "mode_flag": "--cgroup-cat",
+        "truth": 1,
+        "returncode": 0,
+        "oom_killed": false,
+        "wall_ms": 1267.23,
+        "result": {
+          "mode": "avx2_12core_catalytic",
+          "n": 16777216,
+          "D": 10,
+          "truth": 1,
+          "ans": 1,
+          "ms": 871.56,
+          "gbps": 18.48,
+          "live_bank_bytes": 482344960,
+          "borrowed_bytes": 268435456,
+          "rss_before_kb": 473500,
+          "rss_after_kb": 473636,
+          "bank_restored_exact": true,
+          "bank_merkle_sha256": "ad76222be13dc2dcba2c043af1588b47c1c410a2e41ae9c346acfd7de36c0432"
+        }
+      },
+      "cat_512m_reach0": {
+        "memory_max": "512M",
+        "mode_flag": "--cgroup-cat",
+        "truth": 0,
+        "returncode": 0,
+        "oom_killed": false,
+        "wall_ms": 1252.27,
+        "result": {
+          "mode": "avx2_12core_catalytic",
+          "n": 16777216,
+          "D": 10,
+          "truth": 0,
+          "ans": 0,
+          "ms": 872.77,
+          "gbps": 18.45,
+          "live_bank_bytes": 482344960,
+          "borrowed_bytes": 268435456,
+          "rss_before_kb": 473448,
+          "rss_after_kb": 473584,
+          "bank_restored_exact": true,
+          "bank_merkle_sha256": "ad76222be13dc2dcba2c043af1588b47c1c410a2e41ae9c346acfd7de36c0432"
+        }
+      }
+    }
+  },
+  "regressions": {
+    "v16_verified": true,
+    "v10_sha256_prefix16": "b6717206614077cb"
+  },
+  "all_invariants_passed": true
+}
