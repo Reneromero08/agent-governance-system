@@ -606,3 +606,17 @@ grew cubically but rejected the translation model. Directly asking
 the scored questions was cheaper. Keep the goal open for inferring
 internal state from overlapping neighborhoods before predicting
 new route meetings and volume growth.
+
+### Quantum geometry 014 · learn composition and hidden states
+
+[Findings and costs](COMPOSE.md) · [Try the switch](compose.html) · [Predictions](compose.json) · [Audit](compose_audit.json) · [Plan](COMPOSE_PLAN.md)
+
+Without a vector law, comparing short routes recovered a two-state
+switch and its transitions on 98,260 directed moves. The first larger
+switch map still overcounted by five. Only two controls got every
+route connection right through ten hops. None of 18 anonymous networks
+sustained cubic growth. Two controls gave exactly the same training
+examples but different seven-hop counts. Keep the goal open for an
+observer that maintains incompatible continuations and selects a
+paid route comparison to distinguish them. Require a new prediction
+beyond the repair. Do not tune the fixed-radius extrapolation.
