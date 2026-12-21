@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/025",
+  "change": "The 025 battery closed every device even with shuffled training associations. Freeze those measurements. Learn an adaptive policy to diagnose the full equality geometry of the inherited joint operation on a new unlabeled device, without seeing its wiring. All target devices fresh.",
+  "objective": "Minimize deployment service calls for 120 exact diagnoses per family from a sunk public source archive. Separate causal question choice endpoint in questions_capability.plan.json.",
+  "metric": "Local stock pilots plus physical histogram comparisons through first confident diagnosis. Charge new source calls. Same restored archive and interfaces. Log planning, validation, letters, member work, tape, storage and CPU separately. No runtime or all-in economic claim.",
+  "direction": "min",
+  "mechanism": "Learn possible yes/no cuts of the model set from measured partitions, then compile an adaptive tree minimizing worst depth and then total questions. Target the entire inherited L2 partition, not a supplied label.",
+  "baseline": "Cheapest complete of greedy balanced splits over the same menu, optimal singleton-only tree, and direct six station comparisons with early elimination. Allow those comparators to finish beyond five questions for pricing.",
+  "baseline_reason": "Greedy entropy uses every available question and the same archive without lookahead. Exact singleton planning isolates mixture value. Direct pair tests identify station copies without planning over mixtures.",
+  "prediction": "A conditional policy can outperform every fixed five-question questionnaire. Greedy could match the price. To claim price require 8 fewer calls per family, one per complete cycle.",
+  "falsifier": "Any failed complete transfer, negative discrepancy, cap violation or saving below eight calls in any family stops competition.",
+  "intervention": "Correct diagnoses above the hindsight ceiling on correct diagnoses for any fixed five physical questions per cycle, allowing optimal guesses from each transcript.",
+  "negative_control": "Number of normalized program or deployment discrepancies after renaming tokens and reversing references.",
+  "uncertainty_method": "Deterministic paired census of all fifteen station copy patterns eight times per family. Exact combinatorial upper bound per cycle. No independent sample assumption.",
+  "min_effect": 8,
+  "min_signal": 8,
+  "max_noise": 0,
+  "caps": {
+    "calls": 6000,
+    "raw_letters": 145000,
+    "members": 65000,
+    "depth": 14,
+    "tape_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "questions_ring5_504511",
+    "questions_grid7_504712",
+    "questions_layer5_504513"
+  ]
+}

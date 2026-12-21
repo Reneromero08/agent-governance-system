@@ -1,0 +1,21 @@
+{
+  "id": "question-choice-026",
+  "competition": "compass-counterfactual/026",
+  "holdouts": [
+    "questions_ring5_504511",
+    "questions_grid7_504712",
+    "questions_layer5_504513"
+  ],
+  "archive": "c351f1c9a66b19013c61b8a0255079316e2c3db55554bded75d29ee7b1b03a23",
+  "packet": "50e57fc8301fed0fa673b425799db069b2ffa0a61184e4d6bdf09911f36f1cea",
+  "source_types": 15,
+  "cycles": 8,
+  "depth": 5,
+  "per_family": {
+    "live": 120,
+    "distinct_targets_per_cycle": 15,
+    "oracle_fixed_max_per_cycle": 14,
+    "negative_discrepancies": 0
+  },
+  "rule": "One census. Require complete 120/120 within five binary replies and distinct target partitions, strict separation from the strongest fixed five-question hindsight decoder on each cycle, restored packet and normalized agreement and cost caps. No price or mixture necessity requirement. No tuning on failure."
+}
