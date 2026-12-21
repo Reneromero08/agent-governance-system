@@ -1,0 +1,118 @@
+{
+  "plan_sha256": "b5f4d54c0ca0c2f74f49419e297a9fe4dfdcf03510a1605f27dfe897ef67d432",
+  "trials": [
+    "field"
+  ],
+  "rows": {
+    "33701-33706-short": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "clean_bytes": 236,
+          "readonly_bytes": 45056
+        }
+      },
+      "candidate": {
+        "value": 4.478094872918493,
+        "costs": {
+          "dirty_bits": 0,
+          "clean_bytes": 236,
+          "readonly_bytes": 45056
+        }
+      },
+      "valid": true,
+      "uncertainty": 8.064035492741287,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "33701-33706-wide": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "clean_bytes": 236,
+          "readonly_bytes": 45056
+        }
+      },
+      "candidate": {
+        "value": 6.184697393693933,
+        "costs": {
+          "dirty_bits": 0,
+          "clean_bytes": 236,
+          "readonly_bytes": 45056
+        }
+      },
+      "valid": true,
+      "uncertainty": 3.881072427763162,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "33701-33706-unrelated": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "clean_bytes": 236,
+          "readonly_bytes": 45056
+        }
+      },
+      "candidate": {
+        "value": 1.2659301388276125,
+        "costs": {
+          "dirty_bits": 0,
+          "clean_bytes": 236,
+          "readonly_bytes": 45056
+        }
+      },
+      "valid": true,
+      "uncertainty": 0.11046725308949745,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "33701-33706-near": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "clean_bytes": 236,
+          "readonly_bytes": 45056
+        }
+      },
+      "candidate": {
+        "value": 2.3510156419814585,
+        "costs": {
+          "dirty_bits": 0,
+          "clean_bytes": 236,
+          "readonly_bytes": 45056
+        }
+      },
+      "valid": true,
+      "uncertainty": 0.44214864690756683,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "33701-33706-repeat": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "clean_bytes": 236,
+          "readonly_bytes": 45056
+        }
+      },
+      "candidate": {
+        "value": 1.0057941006164968,
+        "costs": {
+          "dirty_bits": 0,
+          "clean_bytes": 236,
+          "readonly_bytes": 45056
+        }
+      },
+      "valid": true,
+      "uncertainty": 0.05160700279939712,
+      "signal": 1.0,
+      "noise": 0
+    }
+  }
+}

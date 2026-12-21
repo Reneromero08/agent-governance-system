@@ -411,3 +411,16 @@ rich copies they won by 4.02×, shrinking to 1.24× where the comparison
 table fit. An eighth behavior breaks the cutoff. Zero dirty bits. Stop
 local tuning. Seek proofs already maintained by the evolving computation
 and charge their upkeep before claiming a computational advantage.
+
+### Trial 030 · final-only scoring on real source lines
+
+[Proof and QEMU accounting](EDIT.md) · [Watch the staircase](edit.html) · [Ledger](edit_costs.json)
+
+A moving boundary computed exact insertion and deletion costs on 480
+line pairs plus 60 edge cases, with one final score readout. Carry
+propagation mattered on all 96 repetitive pairs. The scalar row spent
+4.20 times the field’s ticks. The field spent 24.1% more than the best
+fixed direct algorithm. That method trimmed unchanged ends and computed an
+algebraically equivalent boundary. It too scored only at completion.
+Zero dirty bits. Stop local tuning. A new mechanism must explain which
+work a direct implementation cannot absorb.

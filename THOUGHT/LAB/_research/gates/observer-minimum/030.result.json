@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/edit_pairs.json",
+  "sha256": "ee99cbbad2692fd0c13c0b8e71d2bfea15bbb27d1f021dba7ab5cadf0a8c0824",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/edit.py --verify",
+  "limits": "Byte lines up to 64. Guest elapsed ticks. Raw SHA256 4d4190641d9e1dd5344a51a7423b7b9dd8bed9596bcf3a30af2d879168e163b2 ledger SHA256 4a8186f4d04ca8017285b6c965b0bfd0585522a7440a46d1810ae923a33fdbf1"
+}
