@@ -334,3 +334,27 @@ order reached 6,768 / 4,092 and rotation 6,432 / 4,230. The fixed loop
 met both limits with the lowest median total including inverse. Rotation
 alone qualifies from 6,432 to 6,767 among the tested methods. No dirty
 bits and no robust elapsed advantage for rotation. Stop local tuning.
+
+## Persistent research goal · discover the geometry from collisions
+
+**Open · Raúl · Codex-KB151-Audit · personal work only.** Given actions
+and an observer, build a computation that discovers which distinctions it
+needs, constructs tests for them, and can justify every merger and every
+decision to stop. Use that geometry for new computations after measurement
+ends. Spend no additional dirty bits. Count the source, observations,
+calibration, clean memory, construction, responses and any restoration.
+Test whether this can ever beat a direct solver given identical access.
+
+[Compass](../../birth_of_a_compass/knowability_reports/echo.md) generated
+a new measurement from a failed prediction. [Our first test](DISCOVER_PLAN.md)
+asks if that idea works with one-bit observations and no known reverse
+actions. It resolves individual outputs and is OFF-FRAME for a crossing.
+
+Success requires independently checked predictions for every allowed
+future, an explicit reason to stop, deletion tests for learned distinctions,
+safe forgetting after construction and a counterexample outside the
+assumptions. Keep learning, efficiency and catalysis as separate claims.
+After a bounded trial, stop local tuning. The longer question is what
+evidence can replace an expensive assumption about access. Reopen with
+a different mechanism, a falsifier and fresh cases. Record both successes
+and failures here and on the board.

@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/025",
+  "change": "Replace fixed known geometry with a learned predictive quotient built from binary continuation experiments.",
+  "objective": "Discover a minimum exact finite observer from collisions and use it offline without borrowing memory.",
+  "metric": "Total QEMU ticks for learning, erasure and checked offline inference relative to direct global refinement.",
+  "direction": "min",
+  "mechanism": "Generate a successor separator from an inconsistent prediction and restrict its measurement to the conflicting leaf of a discrimination tree.",
+  "baseline": "Direct whole-column partition refinement using the same separator and splitting every affected class in parallel.",
+  "baseline_reason": "Uses the same black box, reset coverage, adaptive test generation, retained classifications and offline task. A single column can repair many collisions.",
+  "prediction": "Local splits recover the exact predictive states with fewer probes on paths. A separate time claim requires a five percent total saving in every family.",
+  "falsifier": "Any wrong output, wrong equivalence, missing witness, control failure or capacity overrun rejects the learner. Stop after one batch.",
+  "intervention": "Fraction of devices where retaining only the current bit merges distinguishable futures.",
+  "negative_control": "Changed predictions after permuting reset handles and complementing unused guard words.",
+  "uncertainty_method": "Maximum absolute deviation from the six paired median total ratios in each family.",
+  "min_effect": 0.05,
+  "min_signal": 0.5,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "clean_bytes": 256,
+    "readonly_bytes": 61568
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "28111-28116-paths",
+    "28111-28116-rings",
+    "28111-28116-mixed",
+    "28111-28116-twins"
+  ]
+}
