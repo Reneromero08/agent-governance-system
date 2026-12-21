@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/source_pairs.json",
+  "sha256": "e6213a1f2513c49f2bbc0e45c67fb293de1d525980aa94a155e4802ffc5f4161",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/source.py --verify",
+  "limits": "At most seven reachable behaviors. Raw SHA256 12d6b52f04e2d8f8ee770cc29eb64562d4fa1a4191a9a21b0fbad766ab79d4f1 ledger SHA256 6d52838b17343a133cc0a8e6d11c8b472e07c24b9cdab29150a3b25d05f5243f"
+}

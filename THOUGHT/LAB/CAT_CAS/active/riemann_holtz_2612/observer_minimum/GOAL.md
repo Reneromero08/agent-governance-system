@@ -371,3 +371,17 @@ incomplete seven-cycle produced a false stop. Only rings met the
 timing margin. Stop this tuning lane. The standing question remains
 open. Can the learner acquire a checkable substitute for coverage
 without shifting the cost of discovery to the supplier?
+
+### Trial 027 · only one starting point
+
+[Proof and results](SOURCE.md) · [Explore the cost](source.html) · [Ledger](source_costs.json)
+
+The learner found its own access paths on all 144 primary cases under
+a seven-behavior ceiling. It exposed the seven-cycle, then mistook an
+out-of-contract eight-cycle for erasure. With four actions and terminal
+bits alone, certifying an always-dark device at this ceiling requires
+exactly 5,461 readings and 30,948 replayed actions. All four algorithms
+attained this bound. Adaptive ordering lost 1.52% on aggregate against
+the strongest tested direct orders. No dirty bits. Stop local tuning.
+The next question is whether a different observable can reduce that
+cost after charging both sides for its acquisition.

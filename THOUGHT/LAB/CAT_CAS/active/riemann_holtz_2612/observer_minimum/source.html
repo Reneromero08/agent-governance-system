@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much does silence tell you?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101923;color:#e8f2f8;font:17px/1.5 system-ui,sans-serif}main{margin:auto;max-width:840px;padding:clamp(16px,4vw,42px)}
+small{font:600 13px monospace;text-transform:uppercase;color:#86ddc9;letter-spacing:.08em}h1,h2{font:500 clamp(30px,5vw,48px)/1.14 Georgia,serif;margin:14px 0}h2{font-size:31px}p{color:#b6cadc}b,a,output{color:#91e0cd}
+section{border-top:1px solid #415365;margin-top:26px;padding-top:18px}input{width:100%;accent-color:#8ce9cd;margin:20px 0 12px}label,.pair{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lights{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;text-align:center;max-width:580px;font:15px monospace}
+.lights span{padding:9px 0;background:#1d2c3d;border-radius:8px;color:#8dabbf}.lights .lit{background:#ffd483;color:#213345}.lights .future{opacity:.15}
+strong{display:block;font-size:clamp(23px,4vw,34px);font-variant-numeric:tabular-nums;color:#ffd483}.pair div{margin:12px 0}#note{min-height:60px}
+</style>
+<main><small>Observer minimum &nbsp; / &nbsp; QEMU 027</small>
+<h1>How much does silence tell you?</h1>
+<p>Start at the only available position. Every action advances the ring. The sensor lights at home. The eraser starts lit and goes dark forever on its first action.</p>
+<label for="depth">Steps from the source <output id="n"></output></label>
+<input type="range" id="depth" min="0" max="8" value="7">
+<div id="bits"></div>
+<p id="note" aria-live="polite"></p>
+<small>Observed in QEMU</small>
+<p>With a ceiling of seven behaviors, the learner found the seven-cycle in 3,272 probes. The eraser and the eight-cycle gave exactly the same answers across all 9,558 probes used on each. The eight-cycle violates the ceiling. Each square above represents a separate query from the source.</p>
+<section><h2>The cost of certifying darkness</h2>
+<p>Now imagine that even the first reading is dark. A hidden signal could be triggered by a single sequence of actions. Every probe returns just one final bit. There are four actions at each step.</p>
+<label for="cap">Maximum distinct future behaviors <output id="m"></output></label>
+<input type="range" id="cap" min="1" max="17" value="7">
+<div class="pair"><div>Minimum probes<strong id="reads"></strong></div><div>Minimum actions<strong id="actions"></strong></div></div>
+<p id="scope"></p><p>The optimal test of an always-dark device reads every word from length zero up to one less than the ceiling. The proof assumes exact answers for arbitrary future commands.</p>
+</section>
+<a href="SOURCE.md">Proof and costs</a> · <a href="source_costs.json">Trial ledger</a>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function render(){
+ const n=Number(el('depth').value),m=Number(el('cap').value);
+ el('n').textContent=n; el('m').textContent=m;
+ el('bits').innerHTML=[7,8,0].map(period=>{
+  let row='<p>'+(period?period+'-cycle':'Eraser')+'</p><div class="lights">';
+  for(let t=0;t<=8;t++){
+   const b=Number(t===0||period>0&&t%period===0);
+   row+='<span class="'+(t>n?'future':b?'lit':'')+'">'+(t>n?'·':b)+'</span>';
+  }
+  return row+'</div>';
+ }).join('');
+ el('note').textContent=n<7?'All three devices agree so far.':n===7?'The seven-cycle has returned. The other two still agree.':'The eight-cycle has returned too. Only the eraser stays dark.';
+ let reads=0,actions=0;
+ for(let j=0;j<m;j++){reads+=4**j;actions+=j*4**j}
+ el('reads').textContent=reads.toLocaleString('en-US');
+ el('actions').textContent=actions.toLocaleString('en-US');
+ el('scope').textContent=m===7?'Measured in the guest and proved minimal.':'Calculated from the proof. Only the seven-behavior ceiling was measured in QEMU.';
+}
+el('depth').oninput=el('cap').oninput=render;render();
+</script></html>
