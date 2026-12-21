@@ -1,0 +1,3164 @@
+{
+ "deleted": null,
+ "learned": {
+  "accept": [
+   true,
+   false
+  ],
+  "inner": "any",
+  "outer": "all",
+  "transitions": [
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ "rows": [
+  {
+   "abstracted": 4,
+   "arity": 2,
+   "bill": 869,
+   "broken": [],
+   "correct": true,
+   "digest": "06b94bff2037c69f33fa7627dd0e902e010c77017c73367eba63e2f910a46fa3",
+   "eliminated": [],
+   "name": "J",
+   "ops": 308,
+   "panel": "fresh",
+   "proposals": 27,
+   "query_bytes": 406,
+   "reads": 49,
+   "reused": 21,
+   "rules": [
+    [
+     "+bb",
+     [
+      [
+       "a",
+       "+?+bb"
+      ],
+      [
+       "a",
+       "++bb?"
+      ]
+     ]
+    ],
+    [
+     "+b+bb",
+     [
+      [
+       "a",
+       "+?b"
+      ],
+      [
+       "a",
+       "+b?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0,
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 4,
+   "arity": 2,
+   "bill": 869,
+   "broken": [],
+   "correct": true,
+   "digest": "06b94bff2037c69f33fa7627dd0e902e010c77017c73367eba63e2f910a46fa3",
+   "eliminated": [],
+   "name": "W",
+   "ops": 308,
+   "panel": "fresh",
+   "proposals": 27,
+   "query_bytes": 406,
+   "reads": 49,
+   "reused": 21,
+   "rules": [
+    [
+     "+bb",
+     [
+      [
+       "a",
+       "+?+bb"
+      ],
+      [
+       "a",
+       "++bb?"
+      ]
+     ]
+    ],
+    [
+     "+b+bb",
+     [
+      [
+       "a",
+       "+?b"
+      ],
+      [
+       "a",
+       "+b?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    0,
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 6,
+   "arity": 3,
+   "bill": 2045,
+   "broken": [],
+   "correct": true,
+   "digest": "5f94a81e3a483a87d5c23549f1ee5eb0433ae1a20e4bb37b05718b5e13443430",
+   "eliminated": [],
+   "name": "F",
+   "ops": 1316,
+   "panel": "fresh",
+   "proposals": 18,
+   "query_bytes": 2408,
+   "reads": 217,
+   "reused": 34,
+   "rules": [
+    [
+     "+abb",
+     [
+      [
+       "a",
+       "+?bb"
+      ],
+      [
+       "a",
+       "+b?b"
+      ],
+      [
+       "a",
+       "+bb?"
+      ]
+     ]
+    ],
+    [
+     "+bbb",
+     [
+      [
+       "a",
+       "+?ab"
+      ],
+      [
+       "a",
+       "+a?b"
+      ],
+      [
+       "a",
+       "+ab?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0,
+    1,
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 6,
+   "arity": 3,
+   "bill": 2045,
+   "broken": [],
+   "correct": true,
+   "digest": "5f94a81e3a483a87d5c23549f1ee5eb0433ae1a20e4bb37b05718b5e13443430",
+   "eliminated": [],
+   "name": "L",
+   "ops": 1316,
+   "panel": "fresh",
+   "proposals": 18,
+   "query_bytes": 2408,
+   "reads": 217,
+   "reused": 34,
+   "rules": [
+    [
+     "+abb",
+     [
+      [
+       "a",
+       "+?bb"
+      ],
+      [
+       "a",
+       "+b?b"
+      ],
+      [
+       "a",
+       "+bb?"
+      ]
+     ]
+    ],
+    [
+     "+bbb",
+     [
+      [
+       "a",
+       "+?ab"
+      ],
+      [
+       "a",
+       "+a?b"
+      ],
+      [
+       "a",
+       "+ab?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    0,
+    1,
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 6,
+   "arity": 3,
+   "bill": 2045,
+   "broken": [],
+   "correct": true,
+   "digest": "5f94a81e3a483a87d5c23549f1ee5eb0433ae1a20e4bb37b05718b5e13443430",
+   "eliminated": [],
+   "name": "N",
+   "ops": 1316,
+   "panel": "fresh",
+   "proposals": 18,
+   "query_bytes": 2408,
+   "reads": 217,
+   "reused": 34,
+   "rules": [
+    [
+     "+abb",
+     [
+      [
+       "a",
+       "+?bb"
+      ],
+      [
+       "a",
+       "+b?b"
+      ],
+      [
+       "a",
+       "+bb?"
+      ]
+     ]
+    ],
+    [
+     "+bbb",
+     [
+      [
+       "a",
+       "+?ab"
+      ],
+      [
+       "a",
+       "+a?b"
+      ],
+      [
+       "a",
+       "+ab?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 2,
+   "slots": [
+    0,
+    1,
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 8,
+   "arity": 4,
+   "bill": 8787,
+   "broken": [],
+   "correct": true,
+   "digest": "b6c9535bbef7c4ea59a88fe28b2ba4ff5e41bc0d17bc3f69efdb070631681f34",
+   "eliminated": [],
+   "name": "B",
+   "ops": 7260,
+   "panel": "fresh",
+   "proposals": 24,
+   "query_bytes": 16550,
+   "reads": 1015,
+   "reused": 55,
+   "rules": [
+    [
+     "+aabb",
+     [
+      [
+       "a",
+       "+?abb"
+      ],
+      [
+       "a",
+       "+a?bb"
+      ],
+      [
+       "a",
+       "+ab?b"
+      ],
+      [
+       "a",
+       "+abb?"
+      ]
+     ]
+    ],
+    [
+     "+abbb",
+     [
+      [
+       "a",
+       "+?aab"
+      ],
+      [
+       "a",
+       "+a?ab"
+      ],
+      [
+       "a",
+       "+aa?b"
+      ],
+      [
+       "a",
+       "+aab?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 8,
+   "arity": 4,
+   "bill": 8787,
+   "broken": [],
+   "correct": true,
+   "digest": "b6c9535bbef7c4ea59a88fe28b2ba4ff5e41bc0d17bc3f69efdb070631681f34",
+   "eliminated": [],
+   "name": "T",
+   "ops": 7260,
+   "panel": "fresh",
+   "proposals": 24,
+   "query_bytes": 16550,
+   "reads": 1015,
+   "reused": 55,
+   "rules": [
+    [
+     "+aabb",
+     [
+      [
+       "a",
+       "+?abb"
+      ],
+      [
+       "a",
+       "+a?bb"
+      ],
+      [
+       "a",
+       "+ab?b"
+      ],
+      [
+       "a",
+       "+abb?"
+      ]
+     ]
+    ],
+    [
+     "+abbb",
+     [
+      [
+       "a",
+       "+?aab"
+      ],
+      [
+       "a",
+       "+a?ab"
+      ],
+      [
+       "a",
+       "+aa?b"
+      ],
+      [
+       "a",
+       "+aab?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 8,
+   "arity": 4,
+   "bill": 8787,
+   "broken": [],
+   "correct": true,
+   "digest": "b6c9535bbef7c4ea59a88fe28b2ba4ff5e41bc0d17bc3f69efdb070631681f34",
+   "eliminated": [],
+   "name": "Q",
+   "ops": 7260,
+   "panel": "fresh",
+   "proposals": 24,
+   "query_bytes": 16550,
+   "reads": 1015,
+   "reused": 55,
+   "rules": [
+    [
+     "+aabb",
+     [
+      [
+       "a",
+       "+?abb"
+      ],
+      [
+       "a",
+       "+a?bb"
+      ],
+      [
+       "a",
+       "+ab?b"
+      ],
+      [
+       "a",
+       "+abb?"
+      ]
+     ]
+    ],
+    [
+     "+abbb",
+     [
+      [
+       "a",
+       "+?aab"
+      ],
+      [
+       "a",
+       "+a?ab"
+      ],
+      [
+       "a",
+       "+aa?b"
+      ],
+      [
+       "a",
+       "+aab?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 2,
+   "slots": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 8,
+   "arity": 4,
+   "bill": 8787,
+   "broken": [],
+   "correct": true,
+   "digest": "b6c9535bbef7c4ea59a88fe28b2ba4ff5e41bc0d17bc3f69efdb070631681f34",
+   "eliminated": [],
+   "name": "S",
+   "ops": 7260,
+   "panel": "fresh",
+   "proposals": 24,
+   "query_bytes": 16550,
+   "reads": 1015,
+   "reused": 55,
+   "rules": [
+    [
+     "+aabb",
+     [
+      [
+       "a",
+       "+?abb"
+      ],
+      [
+       "a",
+       "+a?bb"
+      ],
+      [
+       "a",
+       "+ab?b"
+      ],
+      [
+       "a",
+       "+abb?"
+      ]
+     ]
+    ],
+    [
+     "+abbb",
+     [
+      [
+       "a",
+       "+?aab"
+      ],
+      [
+       "a",
+       "+a?ab"
+      ],
+      [
+       "a",
+       "+aa?b"
+      ],
+      [
+       "a",
+       "+aab?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 3,
+   "slots": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 4,
+   "arity": 2,
+   "bill": 815,
+   "broken": [],
+   "correct": true,
+   "digest": "9535e6a04c0d2d6331519cbd73e873c0952e9c5a175414e41b251fa65e22fec5",
+   "eliminated": [],
+   "name": "J",
+   "ops": 260,
+   "panel": "fresh",
+   "proposals": 10,
+   "query_bytes": 346,
+   "reads": 43,
+   "reused": 17,
+   "rules": [
+    [
+     "+aa",
+     [
+      [
+       "a",
+       "+?a"
+      ],
+      [
+       "a",
+       "+b?"
+      ]
+     ]
+    ],
+    [
+     "++aab",
+     [
+      [
+       "a",
+       "+?b"
+      ],
+      [
+       "a",
+       "++aa?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0,
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 4,
+   "arity": 2,
+   "bill": 864,
+   "broken": [],
+   "correct": true,
+   "digest": "d60e2a457f872714150954edde04aab7f4dba2b47b96a27e0094c0e5f1a99354",
+   "eliminated": [],
+   "name": "W",
+   "ops": 304,
+   "panel": "fresh",
+   "proposals": 28,
+   "query_bytes": 400,
+   "reads": 48,
+   "reused": 23,
+   "rules": [
+    [
+     "+ba",
+     [
+      [
+       "b",
+       "+?+ba"
+      ],
+      [
+       "b",
+       "++ba?"
+      ]
+     ]
+    ],
+    [
+     "+a+ba",
+     [
+      [
+       "b",
+       "+?+ba"
+      ],
+      [
+       "a",
+       "++ba?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    0,
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 4,
+   "arity": 3,
+   "bill": 2101,
+   "broken": [],
+   "correct": true,
+   "digest": "c7b825f21d100147e542399fec960a48e19a3a9cce4726c731f0e9553e067c20",
+   "eliminated": [
+    [
+     1,
+     "+aaa",
+     "+aba",
+     "a"
+    ]
+   ],
+   "name": "F",
+   "ops": 1402,
+   "panel": "fresh",
+   "proposals": 27,
+   "query_bytes": 2477,
+   "reads": 187,
+   "reused": 34,
+   "rules": [
+    [
+     "+aab",
+     [
+      [
+       "a",
+       "+aa?"
+      ],
+      [
+       "b",
+       "+?ab"
+      ]
+     ]
+    ],
+    [
+     "+ab+aab",
+     [
+      [
+       "a",
+       "+?bb"
+      ],
+      [
+       "a",
+       "++aabb?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0,
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 6,
+   "arity": 3,
+   "bill": 2039,
+   "broken": [],
+   "correct": true,
+   "digest": "1b1979f8c4661a7d50f7ad843f19def6f2b2f98f56926cde31eb70a682687045",
+   "eliminated": [],
+   "name": "L",
+   "ops": 1310,
+   "panel": "fresh",
+   "proposals": 11,
+   "query_bytes": 2399,
+   "reads": 217,
+   "reused": 41,
+   "rules": [
+    [
+     "+aaa",
+     [
+      [
+       "a",
+       "+?ab"
+      ],
+      [
+       "a",
+       "+ab?"
+      ],
+      [
+       "a",
+       "+b?a"
+      ]
+     ]
+    ],
+    [
+     "+baa",
+     [
+      [
+       "a",
+       "+?ab"
+      ],
+      [
+       "a",
+       "+a?a"
+      ],
+      [
+       "a",
+       "+aa?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    0,
+    1,
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 4,
+   "arity": 3,
+   "bill": 1875,
+   "broken": [],
+   "correct": true,
+   "digest": "be000b97bf196a87396f5377d88676ccfe5a4c14605d5695af376d46bd859ad5",
+   "eliminated": [
+    [
+     0,
+     "+aab",
+     "+bab",
+     "a"
+    ]
+   ],
+   "name": "N",
+   "ops": 1176,
+   "panel": "fresh",
+   "proposals": 34,
+   "query_bytes": 2138,
+   "reads": 187,
+   "reused": 37,
+   "rules": [
+    [
+     "+aaa",
+     [
+      [
+       "a",
+       "+a?a"
+      ],
+      [
+       "b",
+       "+aa?"
+      ]
+     ]
+    ],
+    [
+     "+abb",
+     [
+      [
+       "a",
+       "+b?+aaa"
+      ],
+      [
+       "b",
+       "+a+aaa?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 2,
+   "slots": [
+    1,
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 4,
+   "arity": 4,
+   "bill": 6617,
+   "broken": [],
+   "correct": true,
+   "digest": "56dfd655b1b64d3f3852d71c8f9518cf45810fbdcbaef5a593a4b4b4da51c433",
+   "eliminated": [
+    [
+     1,
+     "+aaba",
+     "+abba",
+     "a"
+    ],
+    [
+     2,
+     "+abaa",
+     "+abba",
+     "a"
+    ]
+   ],
+   "name": "B",
+   "ops": 5342,
+   "panel": "fresh",
+   "proposals": 19,
+   "query_bytes": 12210,
+   "reads": 763,
+   "reused": 42,
+   "rules": [
+    [
+     "+aaaa",
+     [
+      [
+       "a",
+       "+?aaa"
+      ],
+      [
+       "a",
+       "+baa?"
+      ]
+     ]
+    ],
+    [
+     "+baab",
+     [
+      [
+       "a",
+       "+aa+aaaa?"
+      ],
+      [
+       "a",
+       "+?abb"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0,
+    3
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 6,
+   "arity": 4,
+   "bill": 7905,
+   "broken": [],
+   "correct": true,
+   "digest": "adcd45c1ce584a2bec8717faaca2d35f4b755ddb0273954a67a6766f5275a42e",
+   "eliminated": [
+    [
+     2,
+     "+abaa",
+     "+abba",
+     "a"
+    ]
+   ],
+   "name": "T",
+   "ops": 6504,
+   "panel": "fresh",
+   "proposals": 25,
+   "query_bytes": 14786,
+   "reads": 889,
+   "reused": 46,
+   "rules": [
+    [
+     "+aaab",
+     [
+      [
+       "a",
+       "+?aaa"
+      ],
+      [
+       "a",
+       "+aaa?"
+      ],
+      [
+       "a",
+       "+a?ab"
+      ]
+     ]
+    ],
+    [
+     "+bbbb",
+     [
+      [
+       "a",
+       "+?aab"
+      ],
+      [
+       "a",
+       "+ab+aaab?"
+      ],
+      [
+       "a",
+       "+a?+aaaba"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    0,
+    1,
+    3
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 4,
+   "bill": 5609,
+   "broken": [],
+   "correct": true,
+   "digest": "3ec699eee2a1edd7cfdc28f5039736ba147721f9c25a3e7cbd5eb7add09cded5",
+   "eliminated": [
+    [
+     1,
+     "+aabb",
+     "+abbb",
+     "b"
+    ],
+    [
+     3,
+     "+abba",
+     "+abbb",
+     "b"
+    ],
+    [
+     0,
+     "+aaaa",
+     "+baaa",
+     "b"
+    ]
+   ],
+   "name": "Q",
+   "ops": 4460,
+   "panel": "fresh",
+   "proposals": 10,
+   "query_bytes": 10194,
+   "reads": 637,
+   "reused": 40,
+   "rules": [
+    [
+     "+aaba",
+     [
+      [
+       "a",
+       "+aa?a"
+      ]
+     ]
+    ],
+    [
+     "+abaa",
+     [
+      [
+       "a",
+       "+a+aaba?+aaba"
+      ]
+     ]
+    ]
+   ],
+   "slot": 2,
+   "slots": [
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 4,
+   "arity": 4,
+   "bill": 6491,
+   "broken": [],
+   "correct": true,
+   "digest": "def398cd08069f31b8049046e3eaaa08deb8d7c6570c2f8fcb06e401a9692a03",
+   "eliminated": [
+    [
+     2,
+     "+aaab",
+     "+aabb",
+     "a"
+    ],
+    [
+     0,
+     "+abab",
+     "+bbab",
+     "b"
+    ]
+   ],
+   "name": "S",
+   "ops": 5216,
+   "panel": "fresh",
+   "proposals": 28,
+   "query_bytes": 11958,
+   "reads": 763,
+   "reused": 48,
+   "rules": [
+    [
+     "+aaba",
+     [
+      [
+       "a",
+       "+a?bb"
+      ],
+      [
+       "b",
+       "+aab?"
+      ]
+     ]
+    ],
+    [
+     "+abaa",
+     [
+      [
+       "a",
+       "+a?aa"
+      ],
+      [
+       "a",
+       "+aba?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 3,
+   "slots": [
+    1,
+    3
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 4,
+   "arity": 2,
+   "bill": 863,
+   "broken": [],
+   "correct": true,
+   "digest": "f2eb203da5a72b429c10510c691e393423dc816e74f30b9c57d22d568b0f2bf9",
+   "eliminated": [],
+   "name": "J",
+   "ops": 308,
+   "panel": "fresh",
+   "proposals": 15,
+   "query_bytes": 394,
+   "reads": 43,
+   "reused": 23,
+   "rules": [
+    [
+     "+ba",
+     [
+      [
+       "a",
+       "+?b"
+      ],
+      [
+       "a",
+       "+b?"
+      ]
+     ]
+    ],
+    [
+     "++ba+ba",
+     [
+      [
+       "b",
+       "+b?"
+      ],
+      [
+       "b",
+       "+?+ba"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0,
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 2,
+   "bill": 786,
+   "broken": [],
+   "correct": true,
+   "digest": "e8cb8d24c925504d052fd403788ccf00817f07d0365fbe05ffd911730f17e8cd",
+   "eliminated": [
+    [
+     0,
+     "+ab",
+     "+bb",
+     "a"
+    ]
+   ],
+   "name": "W",
+   "ops": 236,
+   "panel": "fresh",
+   "proposals": 26,
+   "query_bytes": 312,
+   "reads": 38,
+   "reused": 12,
+   "rules": [
+    [
+     "+aa",
+     [
+      [
+       "b",
+       "+a+a?"
+      ]
+     ]
+    ],
+    [
+     "+a+aa",
+     [
+      [
+       "b",
+       "+a?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 4,
+   "arity": 3,
+   "bill": 1829,
+   "broken": [],
+   "correct": true,
+   "digest": "e0d04ef5b88540a298c260dbaaba2e9dde63debb5bc4d6eebbbb0f3325463839",
+   "eliminated": [],
+   "name": "F",
+   "ops": 1130,
+   "panel": "fresh",
+   "proposals": 13,
+   "query_bytes": 2069,
+   "reads": 187,
+   "reused": 27,
+   "rules": [
+    [
+     "+aba",
+     [
+      [
+       "a",
+       "+?ab"
+      ],
+      [
+       "a",
+       "+bb?"
+      ]
+     ]
+    ],
+    [
+     "+abb",
+     [
+      [
+       "a",
+       "+ab?"
+      ],
+      [
+       "a",
+       "+?a+aba"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0,
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 4,
+   "arity": 3,
+   "bill": 1815,
+   "broken": [],
+   "correct": true,
+   "digest": "40ca25f029c087eb5d63d43086e9926abdcdd5fedfd0f3a612ddd102c6a564bf",
+   "eliminated": [
+    [
+     2,
+     "+baa",
+     "+bab",
+     "b"
+    ]
+   ],
+   "name": "L",
+   "ops": 1116,
+   "panel": "fresh",
+   "proposals": 24,
+   "query_bytes": 2048,
+   "reads": 187,
+   "reused": 34,
+   "rules": [
+    [
+     "+aaa",
+     [
+      [
+       "a",
+       "+a?a"
+      ],
+      [
+       "b",
+       "+?ab"
+      ]
+     ]
+    ],
+    [
+     "+aba",
+     [
+      [
+       "a",
+       "+b?a"
+      ],
+      [
+       "a",
+       "+?+aaaa"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    0,
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 3,
+   "bill": 1557,
+   "broken": [],
+   "correct": true,
+   "digest": "d16d7053c90dff623dcb5a1461098727d7cca43be02fb96b6c8df23f2422fd37",
+   "eliminated": [
+    [
+     1,
+     "+baa",
+     "+bba",
+     "b"
+    ]
+   ],
+   "name": "N",
+   "ops": 888,
+   "panel": "fresh",
+   "proposals": 6,
+   "query_bytes": 1646,
+   "reads": 157,
+   "reused": 22,
+   "rules": [
+    [
+     "+aab",
+     [
+      [
+       "a",
+       "+aa?"
+      ]
+     ]
+    ],
+    [
+     "+abb",
+     [
+      [
+       "a",
+       "+bb?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 2,
+   "slots": [
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 4,
+   "arity": 4,
+   "bill": 6505,
+   "broken": [],
+   "correct": true,
+   "digest": "466978c3051f244c04033f4e669e1171081b2b13ca7207738721da85db4b746b",
+   "eliminated": [],
+   "name": "B",
+   "ops": 5230,
+   "panel": "fresh",
+   "proposals": 15,
+   "query_bytes": 11986,
+   "reads": 763,
+   "reused": 41,
+   "rules": [
+    [
+     "+aaab",
+     [
+      [
+       "a",
+       "+aaa?"
+      ],
+      [
+       "a",
+       "+?bab"
+      ]
+     ]
+    ],
+    [
+     "+aaba",
+     [
+      [
+       "a",
+       "+?aaa"
+      ],
+      [
+       "a",
+       "+aab?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0,
+    3
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 4,
+   "bill": 5384,
+   "broken": [],
+   "correct": true,
+   "digest": "d7acbf75b92020455d5ad31304bbe7d14d71cddf0c3607e412eff9886ec2a3e0",
+   "eliminated": [
+    [
+     3,
+     "+aaba",
+     "+aabb",
+     "a"
+    ],
+    [
+     0,
+     "+abaa",
+     "+bbaa",
+     "b"
+    ]
+   ],
+   "name": "T",
+   "ops": 4234,
+   "panel": "fresh",
+   "proposals": 12,
+   "query_bytes": 9744,
+   "reads": 638,
+   "reused": 39,
+   "rules": [
+    [
+     "+aaab",
+     [
+      [
+       "b",
+       "+a?ab"
+      ]
+     ]
+    ],
+    [
+     "+abab",
+     [
+      [
+       "a",
+       "+a?ab"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 4,
+   "bill": 5411,
+   "broken": [],
+   "correct": true,
+   "digest": "fe98e7dba1f4c65eda72555bf3b8aee59584a12dd53d279532321457769b0a7e",
+   "eliminated": [],
+   "name": "Q",
+   "ops": 4262,
+   "panel": "fresh",
+   "proposals": 5,
+   "query_bytes": 9798,
+   "reads": 637,
+   "reused": 35,
+   "rules": [
+    [
+     "+aaab",
+     [
+      [
+       "a",
+       "+aa?a"
+      ]
+     ]
+    ],
+    [
+     "+aaba",
+     [
+      [
+       "a",
+       "+ab?a"
+      ]
+     ]
+    ]
+   ],
+   "slot": 2,
+   "slots": [
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 4,
+   "arity": 4,
+   "bill": 6515,
+   "broken": [],
+   "correct": true,
+   "digest": "5bc5998bc128c96dad30322dd65293233d113762df78ac906ef0c18238786018",
+   "eliminated": [],
+   "name": "S",
+   "ops": 5240,
+   "panel": "fresh",
+   "proposals": 46,
+   "query_bytes": 12006,
+   "reads": 763,
+   "reused": 116,
+   "rules": [
+    [
+     "+aaba",
+     [
+      [
+       "a",
+       "+a?ab"
+      ],
+      [
+       "b",
+       "+aab?"
+      ]
+     ]
+    ],
+    [
+     "+baab",
+     [
+      [
+       "a",
+       "+a?ab"
+      ],
+      [
+       "a",
+       "+bba?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 3,
+   "slots": [
+    1,
+    3
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 2,
+   "bill": 735,
+   "broken": [],
+   "correct": true,
+   "digest": "09c9ffea44bb058ca1e79be9a6f7d4d6fb2e42d3ba5cce0142d17130d8e1f959",
+   "eliminated": [
+    [
+     1,
+     "+ba",
+     "+bb",
+     "a"
+    ]
+   ],
+   "name": "J",
+   "ops": 186,
+   "panel": "fresh",
+   "proposals": 18,
+   "query_bytes": 260,
+   "reads": 37,
+   "reused": 17,
+   "rules": [
+    [
+     "+aa",
+     [
+      [
+       "b",
+       "+?+aa"
+      ]
+     ]
+    ],
+    [
+     "+ab",
+     [
+      [
+       "b",
+       "+?a"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 2,
+   "bill": 727,
+   "broken": [],
+   "correct": true,
+   "digest": "443ca7c31c156e28a591f3773a0e8ab752cbdaa53cb0e05d623e28389519298f",
+   "eliminated": [],
+   "name": "W",
+   "ops": 178,
+   "panel": "fresh",
+   "proposals": 10,
+   "query_bytes": 252,
+   "reads": 37,
+   "reused": 18,
+   "rules": [
+    [
+     "+ab",
+     [
+      [
+       "a",
+       "+b?"
+      ]
+     ]
+    ],
+    [
+     "+ba",
+     [
+      [
+       "a",
+       "+b+b?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 4,
+   "arity": 3,
+   "bill": 1793,
+   "broken": [],
+   "correct": true,
+   "digest": "ebd00b27014d5527b4c8a35d7255e6e94183107bdd5a1e4cf89f75edbfda307b",
+   "eliminated": [],
+   "name": "F",
+   "ops": 1094,
+   "panel": "fresh",
+   "proposals": 13,
+   "query_bytes": 2015,
+   "reads": 187,
+   "reused": 28,
+   "rules": [
+    [
+     "+aaa",
+     [
+      [
+       "a",
+       "+?aa"
+      ],
+      [
+       "a",
+       "+ab?"
+      ]
+     ]
+    ],
+    [
+     "+aba",
+     [
+      [
+       "a",
+       "+ba?"
+      ],
+      [
+       "a",
+       "+?bb"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0,
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 3,
+   "bill": 1549,
+   "broken": [],
+   "correct": true,
+   "digest": "692c2ee739f4704ca9417e548b486b54c4434d7735969e399824c232d1d014dc",
+   "eliminated": [
+    [
+     0,
+     "+abb",
+     "+bbb",
+     "a"
+    ]
+   ],
+   "name": "L",
+   "ops": 880,
+   "panel": "fresh",
+   "proposals": 4,
+   "query_bytes": 1634,
+   "reads": 157,
+   "reused": 19,
+   "rules": [
+    [
+     "+aaa",
+     [
+      [
+       "a",
+       "+b?a"
+      ]
+     ]
+    ],
+    [
+     "+aba",
+     [
+      [
+       "a",
+       "+a?a"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 3,
+   "bill": 1589,
+   "broken": [],
+   "correct": true,
+   "digest": "557801d270a95b467779a86fbcdbd0bb68e478aafcc6d78ac500b5f525808488",
+   "eliminated": [],
+   "name": "N",
+   "ops": 920,
+   "panel": "fresh",
+   "proposals": 18,
+   "query_bytes": 1694,
+   "reads": 157,
+   "reused": 31,
+   "rules": [
+    [
+     "+aba",
+     [
+      [
+       "b",
+       "+ab?"
+      ]
+     ]
+    ],
+    [
+     "+bab",
+     [
+      [
+       "b",
+       "+a+aba?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 2,
+   "slots": [
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 4,
+   "arity": 4,
+   "bill": 6619,
+   "broken": [],
+   "correct": true,
+   "digest": "f9e9ceca8be98fbf29f0ac67906668dc4c9d43775afefebd9c17f4bfdd8cba43",
+   "eliminated": [],
+   "name": "B",
+   "ops": 5344,
+   "panel": "fresh",
+   "proposals": 26,
+   "query_bytes": 12214,
+   "reads": 763,
+   "reused": 53,
+   "rules": [
+    [
+     "+aaab",
+     [
+      [
+       "b",
+       "+?aaa"
+      ],
+      [
+       "b",
+       "+aab?"
+      ]
+     ]
+    ],
+    [
+     "+aaba",
+     [
+      [
+       "a",
+       "+?aab"
+      ],
+      [
+       "a",
+       "+aa+aaab?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0,
+    3
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 4,
+   "bill": 5361,
+   "broken": [],
+   "correct": true,
+   "digest": "9b3cce120565333877dffbeacba542a95368b81e2c84b8289a9e30171da03010",
+   "eliminated": [],
+   "name": "T",
+   "ops": 4212,
+   "panel": "fresh",
+   "proposals": 11,
+   "query_bytes": 9698,
+   "reads": 637,
+   "reused": 38,
+   "rules": [
+    [
+     "+abaa",
+     [
+      [
+       "b",
+       "+a?ab"
+      ]
+     ]
+    ],
+    [
+     "+abab",
+     [
+      [
+       "a",
+       "+a?aa"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 4,
+   "bill": 5339,
+   "broken": [],
+   "correct": true,
+   "digest": "cdacaca50409bc9abae98dcc5c0e5ce5266448a26ed2ee512a8dbe8fecfdfdf9",
+   "eliminated": [],
+   "name": "Q",
+   "ops": 4190,
+   "panel": "fresh",
+   "proposals": 3,
+   "query_bytes": 9654,
+   "reads": 637,
+   "reused": 31,
+   "rules": [
+    [
+     "+aaab",
+     [
+      [
+       "a",
+       "+aa?b"
+      ]
+     ]
+    ],
+    [
+     "+aaba",
+     [
+      [
+       "a",
+       "+aa?a"
+      ]
+     ]
+    ]
+   ],
+   "slot": 2,
+   "slots": [
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 4,
+   "bill": 5499,
+   "broken": [],
+   "correct": true,
+   "digest": "1fd5303169dabdcca99ac7487ac4c7f3b57ea24ccb1e49bd7e2ca3ddb2bffe6b",
+   "eliminated": [
+    [
+     1,
+     "+aabb",
+     "+abbb",
+     "a"
+    ]
+   ],
+   "name": "S",
+   "ops": 4350,
+   "panel": "fresh",
+   "proposals": 16,
+   "query_bytes": 9974,
+   "reads": 637,
+   "reused": 43,
+   "rules": [
+    [
+     "+aaab",
+     [
+      [
+       "a",
+       "+bbb?"
+      ]
+     ]
+    ],
+    [
+     "+aaba",
+     [
+      [
+       "a",
+       "+a+aaabb?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 3,
+   "slots": [
+    3
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 2,
+   "bill": 719,
+   "broken": [],
+   "correct": true,
+   "digest": "0e2092b3f34123103149d7c623eab2238db39db9769690542946d1657d3e91f3",
+   "eliminated": [],
+   "name": "J",
+   "ops": 170,
+   "panel": "fresh",
+   "proposals": 5,
+   "query_bytes": 244,
+   "reads": 37,
+   "reused": 13,
+   "rules": [
+    [
+     "+ba",
+     [
+      [
+       "b",
+       "+?a"
+      ]
+     ]
+    ],
+    [
+     "+bb",
+     [
+      [
+       "a",
+       "+?b"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 2,
+   "bill": 742,
+   "broken": [],
+   "correct": true,
+   "digest": "12a875fe1629b59494cf299ea00b314e43060b617a796a1f33ae1d1a69d5ff08",
+   "eliminated": [],
+   "name": "W",
+   "ops": 192,
+   "panel": "fresh",
+   "proposals": 26,
+   "query_bytes": 268,
+   "reads": 38,
+   "reused": 13,
+   "rules": [
+    [
+     "+aa",
+     [
+      [
+       "a",
+       "+a+a?"
+      ]
+     ]
+    ],
+    [
+     "+bb",
+     [
+      [
+       "a",
+       "+a?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 3,
+   "bill": 1561,
+   "broken": [],
+   "correct": true,
+   "digest": "62d38736274860cc9c1ec76a006882753b71e7c2e874798997a07e5713229914",
+   "eliminated": [
+    [
+     2,
+     "+bba",
+     "+bbb",
+     "b"
+    ]
+   ],
+   "name": "F",
+   "ops": 892,
+   "panel": "fresh",
+   "proposals": 8,
+   "query_bytes": 1652,
+   "reads": 157,
+   "reused": 23,
+   "rules": [
+    [
+     "+aba",
+     [
+      [
+       "a",
+       "+?bb"
+      ]
+     ]
+    ],
+    [
+     "+abb",
+     [
+      [
+       "a",
+       "+?ba"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 3,
+   "bill": 1595,
+   "broken": [],
+   "correct": true,
+   "digest": "aabf215e00ca5653f888a620267d4775ea643d0d74afe98ddf2695052c83e4b5",
+   "eliminated": [],
+   "name": "L",
+   "ops": 926,
+   "panel": "fresh",
+   "proposals": 4,
+   "query_bytes": 1703,
+   "reads": 157,
+   "reused": 18,
+   "rules": [
+    [
+     "+aba",
+     [
+      [
+       "a",
+       "+a?a"
+      ]
+     ]
+    ],
+    [
+     "+bbb",
+     [
+      [
+       "a",
+       "+a?+aba"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 3,
+   "bill": 1558,
+   "broken": [],
+   "correct": true,
+   "digest": "e54a56983e0f7c4c3043542610932bf5f961aea78217a37a393ee8a106902153",
+   "eliminated": [],
+   "name": "N",
+   "ops": 888,
+   "panel": "fresh",
+   "proposals": 8,
+   "query_bytes": 1648,
+   "reads": 158,
+   "reused": 21,
+   "rules": [
+    [
+     "+aba",
+     [
+      [
+       "b",
+       "+ab?"
+      ]
+     ]
+    ],
+    [
+     "+abb",
+     [
+      [
+       "a",
+       "+ab?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 2,
+   "slots": [
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 4,
+   "bill": 5370,
+   "broken": [],
+   "correct": true,
+   "digest": "84b673391a63e82975e1dde7ca656f9d23d9a20a5125b49bfeb3549c126666de",
+   "eliminated": [
+    [
+     3,
+     "+bbba",
+     "+bbbb",
+     "b"
+    ]
+   ],
+   "name": "B",
+   "ops": 4220,
+   "panel": "fresh",
+   "proposals": 13,
+   "query_bytes": 9716,
+   "reads": 638,
+   "reused": 41,
+   "rules": [
+    [
+     "+aaaa",
+     [
+      [
+       "b",
+       "+?abb"
+      ]
+     ]
+    ],
+    [
+     "+babb",
+     [
+      [
+       "a",
+       "+?aaa"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 4,
+   "bill": 5443,
+   "broken": [],
+   "correct": true,
+   "digest": "1b104f60b75394c1ebdcd6a57f69d0da072dbd4982a598b714984400e5509dd0",
+   "eliminated": [],
+   "name": "T",
+   "ops": 4294,
+   "panel": "fresh",
+   "proposals": 4,
+   "query_bytes": 9862,
+   "reads": 637,
+   "reused": 32,
+   "rules": [
+    [
+     "+aaaa",
+     [
+      [
+       "a",
+       "+a?aa"
+      ]
+     ]
+    ],
+    [
+     "+abaa",
+     [
+      [
+       "a",
+       "+a?a+aaaa"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 4,
+   "bill": 5421,
+   "broken": [],
+   "correct": true,
+   "digest": "f1c9b5d6e5ca3a8587fe0361314341c1a1004ce7d7d10c2245b95a253d4ab572",
+   "eliminated": [],
+   "name": "Q",
+   "ops": 4272,
+   "panel": "fresh",
+   "proposals": 9,
+   "query_bytes": 9818,
+   "reads": 637,
+   "reused": 37,
+   "rules": [
+    [
+     "+aaaa",
+     [
+      [
+       "a",
+       "+bb?a"
+      ]
+     ]
+    ],
+    [
+     "+aabb",
+     [
+      [
+       "a",
+       "+aa?b"
+      ]
+     ]
+    ]
+   ],
+   "slot": 2,
+   "slots": [
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 4,
+   "bill": 5351,
+   "broken": [],
+   "correct": true,
+   "digest": "ba01cb6e33afbd8d3ccf9072dcc355306c61435a097187253958eee5c08d66d1",
+   "eliminated": [],
+   "name": "S",
+   "ops": 4202,
+   "panel": "fresh",
+   "proposals": 3,
+   "query_bytes": 9678,
+   "reads": 637,
+   "reused": 33,
+   "rules": [
+    [
+     "+aaaa",
+     [
+      [
+       "a",
+       "+aab?"
+      ]
+     ]
+    ],
+    [
+     "+aaab",
+     [
+      [
+       "a",
+       "+aaa?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 3,
+   "slots": [
+    3
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 2,
+   "bill": 729,
+   "broken": [],
+   "correct": true,
+   "digest": "14acbcee7ca33007e06e50c37ba4f1b84788366b2dd07fafcd574e0cbe314633",
+   "eliminated": [],
+   "name": "J",
+   "ops": 180,
+   "panel": "fresh",
+   "proposals": 17,
+   "query_bytes": 254,
+   "reads": 37,
+   "reused": 16,
+   "rules": [
+    [
+     "+aa",
+     [
+      [
+       "a",
+       "+?+aa"
+      ]
+     ]
+    ],
+    [
+     "+bb",
+     [
+      [
+       "b",
+       "+?a"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 2,
+   "bill": 744,
+   "broken": [],
+   "correct": true,
+   "digest": "e746161f079e681f256a7f2eff5b85c5e3f96bf359eba5f8c21151ea0e4b9a6c",
+   "eliminated": [],
+   "name": "W",
+   "ops": 194,
+   "panel": "fresh",
+   "proposals": 26,
+   "query_bytes": 270,
+   "reads": 38,
+   "reused": 13,
+   "rules": [
+    [
+     "+ab",
+     [
+      [
+       "a",
+       "+a+a?"
+      ]
+     ]
+    ],
+    [
+     "+ba",
+     [
+      [
+       "a",
+       "+a?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 3,
+   "bill": 1543,
+   "broken": [],
+   "correct": true,
+   "digest": "090d6e746f25150132cb1456d948ebd6ad2682e50bc0baa98cb348d56baae52c",
+   "eliminated": [],
+   "name": "F",
+   "ops": 874,
+   "panel": "fresh",
+   "proposals": 6,
+   "query_bytes": 1625,
+   "reads": 157,
+   "reused": 23,
+   "rules": [
+    [
+     "+aaa",
+     [
+      [
+       "a",
+       "+?aa"
+      ]
+     ]
+    ],
+    [
+     "+baa",
+     [
+      [
+       "a",
+       "+?bb"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 3,
+   "bill": 1569,
+   "broken": [],
+   "correct": true,
+   "digest": "550b60a7eae0785be31001fc6384ee34e81e8624128c1ceeecd9909b789e9af4",
+   "eliminated": [],
+   "name": "L",
+   "ops": 900,
+   "panel": "fresh",
+   "proposals": 8,
+   "query_bytes": 1664,
+   "reads": 157,
+   "reused": 23,
+   "rules": [
+    [
+     "+aaa",
+     [
+      [
+       "b",
+       "+b?a"
+      ]
+     ]
+    ],
+    [
+     "+aab",
+     [
+      [
+       "a",
+       "+a?a"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 3,
+   "bill": 1587,
+   "broken": [],
+   "correct": true,
+   "digest": "efce9a05fb35f85c38940a5f033ad3e21724708c51e158fc0dda306cb42362e1",
+   "eliminated": [],
+   "name": "N",
+   "ops": 918,
+   "panel": "fresh",
+   "proposals": 11,
+   "query_bytes": 1691,
+   "reads": 157,
+   "reused": 26,
+   "rules": [
+    [
+     "+aab",
+     [
+      [
+       "a",
+       "+ba?"
+      ]
+     ]
+    ],
+    [
+     "+bab",
+     [
+      [
+       "a",
+       "++aabb?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 2,
+   "slots": [
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 4,
+   "bill": 5375,
+   "broken": [],
+   "correct": true,
+   "digest": "6d7c9ca90711e33bc5de602884bf4a5cdb96c935d68e5f205f5223f93c72c966",
+   "eliminated": [],
+   "name": "B",
+   "ops": 4226,
+   "panel": "fresh",
+   "proposals": 6,
+   "query_bytes": 9726,
+   "reads": 637,
+   "reused": 35,
+   "rules": [
+    [
+     "+aaab",
+     [
+      [
+       "a",
+       "+?abb"
+      ]
+     ]
+    ],
+    [
+     "+aaba",
+     [
+      [
+       "a",
+       "+?aab"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 4,
+   "bill": 5601,
+   "broken": [],
+   "correct": true,
+   "digest": "a0ce014bb0abdedcd00774f2f6eb60618ef9e5a44e517f0624b7f50d66ba0b5a",
+   "eliminated": [],
+   "name": "T",
+   "ops": 4452,
+   "panel": "fresh",
+   "proposals": 19,
+   "query_bytes": 10178,
+   "reads": 637,
+   "reused": 46,
+   "rules": [
+    [
+     "+aaaa",
+     [
+      [
+       "b",
+       "+a?ab"
+      ]
+     ]
+    ],
+    [
+     "+abab",
+     [
+      [
+       "a",
+       "+a?+aaaa+aaaa"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    1
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 4,
+   "bill": 5441,
+   "broken": [],
+   "correct": true,
+   "digest": "4a821a70ebc8ea6236b7560c0d86b9b9592c5b31a1ce6cbeff6aaf203492b43d",
+   "eliminated": [],
+   "name": "Q",
+   "ops": 4292,
+   "panel": "fresh",
+   "proposals": 8,
+   "query_bytes": 9858,
+   "reads": 637,
+   "reused": 35,
+   "rules": [
+    [
+     "+aaba",
+     [
+      [
+       "a",
+       "+ba?a"
+      ]
+     ]
+    ],
+    [
+     "+abba",
+     [
+      [
+       "a",
+       "+aa?+aaba"
+      ]
+     ]
+    ]
+   ],
+   "slot": 2,
+   "slots": [
+    2
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 2,
+   "arity": 4,
+   "bill": 5375,
+   "broken": [],
+   "correct": true,
+   "digest": "9371f333fc71a493d007423f5303b56727b0f2a3adaa60c1af96025c43ec4790",
+   "eliminated": [],
+   "name": "S",
+   "ops": 4226,
+   "panel": "fresh",
+   "proposals": 3,
+   "query_bytes": 9726,
+   "reads": 637,
+   "reused": 34,
+   "rules": [
+    [
+     "+aaab",
+     [
+      [
+       "a",
+       "+aab?"
+      ]
+     ]
+    ],
+    [
+     "+baaa",
+     [
+      [
+       "a",
+       "+aaa?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 3,
+   "slots": [
+    3
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 8,
+   "arity": 2,
+   "bill": 13340,
+   "blocked": {
+    "2": [
+     "open",
+     8,
+     18
+    ],
+    "3": [
+     "open",
+     24,
+     114
+    ],
+    "4": [
+     "open",
+     48,
+     352
+    ],
+    "5": [
+     "open",
+     88,
+     908
+    ],
+    "6": [
+     "open",
+     143,
+     1894
+    ],
+    "7": [
+     "open",
+     220,
+     3586
+    ]
+   },
+   "broken": [],
+   "ceiling": 7,
+   "chain": [
+    [
+     2,
+     0,
+     2,
+     3,
+     1
+    ],
+    [
+     3,
+     2,
+     3,
+     4,
+     2
+    ],
+    [
+     4,
+     3,
+     4,
+     5,
+     3
+    ],
+    [
+     5,
+     4,
+     5,
+     6,
+     4
+    ],
+    [
+     6,
+     5,
+     6,
+     7,
+     5
+    ],
+    [
+     7,
+     6,
+     7,
+     8,
+     6
+    ],
+    [
+     8,
+     7,
+     8,
+     9,
+     7
+    ]
+   ],
+   "correct": true,
+   "depth": 7,
+   "digest": "d5cd92378f0013f2644cbcfb2deb013f12ad3294352884a1c11a4dde4a5743d9",
+   "eliminated": [
+    [
+     1,
+     "+ba",
+     "+bb",
+     "b"
+    ]
+   ],
+   "name": "K",
+   "ops": 12314,
+   "panel": "path",
+   "proposals": 250,
+   "query_bytes": 13342,
+   "reads": 514,
+   "reused": 285,
+   "rules": [
+    [
+     "+aa",
+     [
+      [
+       "a",
+       "+?a"
+      ]
+     ]
+    ],
+    [
+     "++aab",
+     [
+      [
+       "a",
+       "++?ba"
+      ]
+     ]
+    ],
+    [
+     "+++aaba",
+     [
+      [
+       "a",
+       "+++?aba"
+      ]
+     ]
+    ],
+    [
+     "++++aabab",
+     [
+      [
+       "a",
+       "++++?baba"
+      ]
+     ]
+    ],
+    [
+     "+++++aababa",
+     [
+      [
+       "a",
+       "+++++?ababa"
+      ]
+     ]
+    ],
+    [
+     "++++++aababab",
+     [
+      [
+       "a",
+       "++++++?bababa"
+      ]
+     ]
+    ],
+    [
+     "+++++++aabababa",
+     [
+      [
+       "a",
+       "+++++++?abababa"
+      ]
+     ]
+    ],
+    [
+     "++++++++aabababab",
+     [
+      [
+       "a",
+       "++++++++?babababa"
+      ]
+     ]
+    ]
+   ],
+   "slot": 0,
+   "slots": [
+    0
+   ],
+   "status": "certified"
+  },
+  {
+   "abstracted": 8,
+   "arity": 2,
+   "bill": 13340,
+   "blocked": {
+    "2": [
+     "open",
+     8,
+     18
+    ],
+    "3": [
+     "open",
+     24,
+     114
+    ],
+    "4": [
+     "open",
+     48,
+     352
+    ],
+    "5": [
+     "open",
+     88,
+     908
+    ],
+    "6": [
+     "open",
+     143,
+     1894
+    ],
+    "7": [
+     "open",
+     220,
+     3586
+    ]
+   },
+   "broken": [],
+   "ceiling": 7,
+   "chain": [
+    [
+     2,
+     0,
+     2,
+     3,
+     1
+    ],
+    [
+     3,
+     2,
+     3,
+     4,
+     2
+    ],
+    [
+     4,
+     3,
+     4,
+     5,
+     3
+    ],
+    [
+     5,
+     4,
+     5,
+     6,
+     4
+    ],
+    [
+     6,
+     5,
+     6,
+     7,
+     5
+    ],
+    [
+     7,
+     6,
+     7,
+     8,
+     6
+    ],
+    [
+     8,
+     7,
+     8,
+     9,
+     7
+    ]
+   ],
+   "correct": true,
+   "depth": 7,
+   "digest": "ab05af20f1d874df06dede58610d3cae32528d46c6994ce36644cda0471f6b4b",
+   "eliminated": [
+    [
+     0,
+     "+ab",
+     "+bb",
+     "b"
+    ]
+   ],
+   "name": "R",
+   "ops": 12314,
+   "panel": "path",
+   "proposals": 250,
+   "query_bytes": 13342,
+   "reads": 514,
+   "reused": 285,
+   "rules": [
+    [
+     "+aa",
+     [
+      [
+       "a",
+       "+a?"
+      ]
+     ]
+    ],
+    [
+     "+b+aa",
+     [
+      [
+       "a",
+       "+a+b?"
+      ]
+     ]
+    ],
+    [
+     "+a+b+aa",
+     [
+      [
+       "a",
+       "+a+b+a?"
+      ]
+     ]
+    ],
+    [
+     "+b+a+b+aa",
+     [
+      [
+       "a",
+       "+a+b+a+b?"
+      ]
+     ]
+    ],
+    [
+     "+a+b+a+b+aa",
+     [
+      [
+       "a",
+       "+a+b+a+b+a?"
+      ]
+     ]
+    ],
+    [
+     "+b+a+b+a+b+aa",
+     [
+      [
+       "a",
+       "+a+b+a+b+a+b?"
+      ]
+     ]
+    ],
+    [
+     "+a+b+a+b+a+b+aa",
+     [
+      [
+       "a",
+       "+a+b+a+b+a+b+a?"
+      ]
+     ]
+    ],
+    [
+     "+b+a+b+a+b+a+b+aa",
+     [
+      [
+       "a",
+       "+a+b+a+b+a+b+a+b?"
+      ]
+     ]
+    ]
+   ],
+   "slot": 1,
+   "slots": [
+    1
+   ],
+   "status": "certified"
+  }
+ ],
+ "teaching": [
+  {
+   "bill": 562,
+   "collapse": [
+    2,
+    4,
+    5,
+    6
+   ],
+   "digest": "626ca3b44ce5c3aac5cad27960f6e55f4af20bf572f295a54703c2cf8ea0d49e",
+   "ops": 36,
+   "reads": 14
+  },
+  {
+   "bill": 562,
+   "collapse": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "digest": "51ceafd2d1c7df36e74897064b46f24fe84c4c5631774f08d3a6465b2f870f45",
+   "ops": 36,
+   "reads": 14
+  },
+  {
+   "bill": 580,
+   "collapse": [],
+   "digest": "7a2c83847ead955e273edb98ab414ee9b1431d9540d7436686b0f9d0694e7ae1",
+   "ops": 50,
+   "reads": 18
+  },
+  {
+   "bill": 577,
+   "collapse": [],
+   "digest": "e07e0d35eca91fabe8c51203593d09d3ad955568508a38a91466afaefba4f58a",
+   "ops": 48,
+   "reads": 17
+  },
+  {
+   "bill": 580,
+   "collapse": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "digest": "fae2d58d528414cc4ba663280eee1bd5e6afaede69d440a373952c0757ef2228",
+   "ops": 50,
+   "reads": 18
+  },
+  {
+   "bill": 580,
+   "collapse": [
+    2,
+    4,
+    5,
+    6
+   ],
+   "digest": "95ae4aa01a35d94220b5d51add989790c0a0994cb458431e11e59390e70d512d",
+   "ops": 50,
+   "reads": 18
+  }
+ ],
+ "words": [
+  [],
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   1,
+   1
+  ]
+ ]
+}
