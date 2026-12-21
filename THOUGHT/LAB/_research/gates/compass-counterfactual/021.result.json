@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/glyph_pairs.json",
+  "sha256": "97737dad91bb6f6d8b35a4216a7f6e92664835948a9c6d87cd472783bfb8df90",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B -W error audit_glyph.py check && python3 -B -W error glyph_exit.py check && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B glyph_proof.py",
+  "limits": "Stop. The direct method cost 66604 against 66668, and every arm missed a reachable state. Single fixed CPython byte stream and price, no tuning. The additional hidden-state certificate is an offline diagnostic only."
+}

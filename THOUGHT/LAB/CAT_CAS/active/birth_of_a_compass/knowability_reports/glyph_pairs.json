@@ -1,0 +1,1 @@
+{"plan_sha256":"eb0f298a555e531bac6cbde48bb97996e1c61f42239ce8a1db32489cba622bf0","rows":{"mixed291221":{"baseline":{"costs":{"bytes":331810,"calls":66445},"value":66604},"candidate":{"costs":{"bytes":332097,"calls":66504},"value":66668},"noise":0,"signal":0,"uncertainty":0,"valid":true}},"trials":["once"]}
