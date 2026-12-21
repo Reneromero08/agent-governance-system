@@ -1,0 +1,159 @@
+{
+  "audit": "Wave 48A independent audit of V18 (live-catalyst/001) and V20 (v20_catalytic_server)",
+  "peer_findings": [
+    "V18 live-catalyst/001 passes exact plan_sha256, evidence_sha256, and all 3 holdout thresholds (margin headroom 2.34x, 12.60x, 17.50x). Its 256B clean-RAM cap is half the 512B 1-bit-per-vertex visited-bitset size for n=4096 (blocking simple visited-table bit-packing), and recorded .data size (171,072B) is smaller than total weights plus a second W2 copy (300,032B).",
+    "V18 nuance: binary-search shift validation executes 14 * 8,192 = 114,688 register scans per prime outside st->ops (graph edge-ops metric); source confirms p68_rdtsc() brackets p68_run_crt_cook_pyne, and recorded hardware rdtsc speedups remain 13.14x-16.15x.",
+    "V20 recorded invariants verify 12/12 concurrent exact Transformer requests (max_reads=4), 5/5 SIGKILL heals covering all 4 phases including 1 armed-intent hit, and 512M cgroup survival (+136KB RSS vs BFS SIGKILL).",
+    "Two V20 -> NEO engineering findings: (1) v20_shm_server_worker.c calls shm_open (/dev/shm) at lines 338 and 485 (unlinked at 484..673), which conflicts with THOUGHT/LAB/AGENTS.md's disk-backed scratch rule; (2) all-layers-scrambled MCIV serving has a 15.32x amortized wall-time ratio per request vs raw unscrambled serving."
+  ],
+  "research_gate": "diagnostic independent peer audit of V18 live-catalyst/001 and V20 catalytic server",
+  "v18_live_catalyst_001": {
+    "all_gate_criteria_pass": true,
+    "clean_ram_bitset_audit": {
+      "clean_ram_cap_bytes": 256,
+      "min_rdtsc_cycle_speedup": 13.141,
+      "n_vertices": 4096,
+      "shift_validation_unbilled_scans_per_prime": 114688,
+      "source_rdtsc_brackets_crt_cook_pyne": true,
+      "visited_bitset_1bit_per_vertex_bytes": 512,
+      "visited_bitset_exceeds_clean_cap": true
+    },
+    "elf_and_source_metadata_audit": {
+      "data_section_smaller_than_weights_plus_w2_copy": true,
+      "recorded_banned_insns": 0,
+      "recorded_banned_libgcc": 0,
+      "recorded_elf_data_bytes": 171072,
+      "source_has_base_size_chk_eq_256b": true,
+      "source_has_cat_size_chk_le_160b": true,
+      "total_mlp_weight_bytes": 168960,
+      "w2_borrowed_bytes_n4096": 65536,
+      "w2_total_bytes": 131072
+    },
+    "evidence_sha256": "460ceea5f3da424973ef701eb7da893d65205463510948fef4dbb31009fdb2ae",
+    "evidence_sha256_match": true,
+    "gate": "live-catalyst/001",
+    "op68_c_sha256": "c719b392718d2858a52282e7ff1191fc48cb7bae6c8572857e1c55815044bdb8",
+    "plan_sha256": "1461f2935c7ff02799c2ed372bbc29dfc11e4f015c09fd01cc6d099d4623737b",
+    "plan_sha256_match": true,
+    "rows": [
+      {
+        "baseline_ops": 10414914.75,
+        "candidate_ops": 1179072.0,
+        "caps_ok": true,
+        "cycle_speedup_rdtsc": 13.141,
+        "holdout": "virgin_braid_d24_s980001",
+        "kill3_acc_after": 13.0,
+        "kill3_acc_before": 63,
+        "margin": 4689722.693,
+        "margin_headroom_ratio": 2.3449,
+        "noise": 0.0,
+        "ops_speedup": 8.833,
+        "row_pass": true,
+        "signal": 9235842.75,
+        "signal_headroom_ratio": 4.6179,
+        "uncertainty": 4546120.057,
+        "valid": true
+      },
+      {
+        "baseline_ops": 37911992.667,
+        "candidate_ops": 2555488.0,
+        "caps_ok": true,
+        "cycle_speedup_rdtsc": 14.198,
+        "holdout": "virgin_expander_d26_s980002",
+        "kill3_acc_after": 13.58,
+        "kill3_acc_before": 63,
+        "margin": 25197869.316,
+        "margin_headroom_ratio": 12.5989,
+        "noise": 0.0,
+        "ops_speedup": 14.836,
+        "row_pass": true,
+        "signal": 35356504.667,
+        "signal_headroom_ratio": 17.6783,
+        "uncertainty": 10158635.351,
+        "valid": true
+      },
+      {
+        "baseline_ops": 56945372.833,
+        "candidate_ops": 2752064.0,
+        "caps_ok": true,
+        "cycle_speedup_rdtsc": 16.151,
+        "holdout": "virgin_broom_d28_s980003",
+        "kill3_acc_after": 9.92,
+        "kill3_acc_before": 63,
+        "margin": 34996000.265,
+        "margin_headroom_ratio": 17.498,
+        "noise": 0.0,
+        "ops_speedup": 20.692,
+        "row_pass": true,
+        "signal": 54193308.833,
+        "signal_headroom_ratio": 27.0967,
+        "uncertainty": 19197308.568,
+        "valid": true
+      }
+    ],
+    "v18_results_sha256": "ae04b7dac11d0b187b4a04e22033e72c9971e3c967414feb7a1294e2dafbf93b"
+  },
+  "v20_catalytic_server": {
+    "avx2_and_cgroup_512m": {
+      "avx2_mt_gbps": 18.06,
+      "avx2_mt_speedup": 4.22,
+      "bfs_512m_rc": -9,
+      "cat_512m_r0_rc": 0,
+      "cat_512m_r1_rc": 0,
+      "cat_512m_rss_delta_kb": 136
+    },
+    "cat_crashsafe_h_sha256": "aec50e7b56c5d720cb4275bddf882514dd14484791989a1fd0c1c301c4293a04",
+    "code_and_hygiene_audit": {
+      "header_has_mciv_acq_rel": true,
+      "header_has_wal_fields": true,
+      "lab_contract_note": "v20_shm_server_worker.c calls shm_open (/dev/shm) at lines [338, 485] and shm_unlink at lines [484, 487, 490, 495, 504, 673]. Using a disk-backed MAP_SHARED file avoids /dev/shm under THOUGHT/LAB/AGENTS.md.",
+      "shm_open_call_lines": [
+        338,
+        485
+      ],
+      "shm_unlink_call_lines": [
+        484,
+        487,
+        490,
+        495,
+        504,
+        673
+      ]
+    },
+    "concurrent_transformer": {
+      "amortized_wall_ms_per_req": 677.8,
+      "amortized_wall_ratio_x": 15.32,
+      "concurrent_mutations": 194890558,
+      "exact_requests": "12/12",
+      "live_weight_bytes": 6291456,
+      "max_reads": 4,
+      "ref_gen_ms": 44.24,
+      "scrambled_frac": 0.7812
+    },
+    "recorded_invariants_verified": true,
+    "results_sha256": "26cc4d2296401b738827a24a2c3323571432aa79787cd88615a999c8f736c337",
+    "sigkill_crash_safety": {
+      "all_4_phases_covered": true,
+      "armed_intent_window_hit": true,
+      "healed_sha256_exact": 5,
+      "intent_armed_on_kill": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "kills_tested": 5,
+      "phases_covered": [
+        1,
+        2,
+        2,
+        3,
+        4
+      ],
+      "served_exact_while_crashed": 5
+    },
+    "strict_lab_scratch_contract_clean": false,
+    "worker_c_sha256": "a241cf4d96ca7f8b7f71bec25878909089b9f7d349b2fe716ac6682570d9c408"
+  }
+}

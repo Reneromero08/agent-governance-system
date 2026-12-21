@@ -1,0 +1,82 @@
+{
+  "all_invariants_passed": true,
+  "c_source_sha256": "8387468a811e1f22a6afeef9cfa146d90c23cea99bdcbf7a4195327bb181aa9c",
+  "deterministic_checks": {
+    "arm_b_logits_sha256": "2e722cc92bc3a52045ae4cd63ebe054e37e329484c5d9c711189a0cbe367e44e",
+    "arm_b_max_reads_le_4": true,
+    "arm_b_restored": true,
+    "arm_b_zero_logit_drift": true,
+    "arm_c_logits_sha256": "2e722cc92bc3a52045ae4cd63ebe054e37e329484c5d9c711189a0cbe367e44e",
+    "arm_c_max_reads_le_4": true,
+    "arm_c_restored": true,
+    "arm_c_zero_logit_drift": true,
+    "crash_bank1_sha256_after": "af594eeda3caa1ed63c9abe2ebdf7dc84980c4ea27d22a5fe883e259dbbb6f4f",
+    "crash_mciv_max_reads": 4,
+    "crash_mciv_zero_drift": true,
+    "crash_raw_corrupted": true,
+    "crash_restored": true,
+    "exp2": {
+      "clean_tile_relu": {
+        "corrupted_neurons": 0,
+        "layer2_sha256_after": "c6c0a576688628905a974d292c1f6a8d47374a4145aeb76f8cb33ed00901bf22",
+        "layer2_sha256_before": "c6c0a576688628905a974d292c1f6a8d47374a4145aeb76f8cb33ed00901bf22",
+        "layer2_weight_sha256_restored": true,
+        "max_abs_err": 0,
+        "rollback_journal_bytes": 0,
+        "tile_bytes": 1024
+      },
+      "naive_dirty_register_relu": {
+        "corrupted_neurons": 131,
+        "corrupted_weight_words": 130,
+        "max_abs_err": 100,
+        "weight_sha256_restored": false
+      }
+    },
+    "exp3": {
+      "T": 64,
+      "d": 256,
+      "non_reversible_overwrite": {
+        "overwrite_journal_bytes": 65536
+      },
+      "reversible_residual": {
+        "final_sha256": "4b0c8f6d36ab21ea92fe46d8245ced61b413be1bacab1d97d19914b1d91d8bf4",
+        "initial_sha256": "4b0c8f6d36ab21ea92fe46d8245ced61b413be1bacab1d97d19914b1d91d8bf4",
+        "max_abs_err": 0,
+        "rollback_journal_bytes": 0,
+        "sha256_match": true
+      }
+    },
+    "forward_passes": 256,
+    "graph": {
+      "D": 14,
+      "catalytic_stconn_ans_0": 0,
+      "catalytic_stconn_ans_1": 1,
+      "catalytic_stconn_restored": true,
+      "edges": 8186,
+      "n": 4096,
+      "n_reg": 61440,
+      "stconn_truth_0": false,
+      "stconn_truth_1": true
+    },
+    "ref_logits_sha256": "2e722cc92bc3a52045ae4cd63ebe054e37e329484c5d9c711189a0cbe367e44e",
+    "scratch_mode": "disk_mmap_MAP_SHARED",
+    "weights_sha256_bank0_initial": "36914ebad135fcd831bece4b9bc0419d11a5ca91d40861eca2c62df18aba6619",
+    "weights_sha256_bank1_initial": "af594eeda3caa1ed63c9abe2ebdf7dc84980c4ea27d22a5fe883e259dbbb6f4f"
+  },
+  "live_run_summary": {
+    "arm_a_raw_ms": 34.337,
+    "arm_b_all_mciv_ms": 65.007,
+    "arm_b_vs_raw_x": 1.893,
+    "arm_c_jobs_completed": 9,
+    "arm_c_mciv_read_pct": 53.12,
+    "arm_c_mutations_bank0": 3242696,
+    "arm_c_mutations_bank1": 4053370,
+    "arm_c_pingpong_ms": 85.703,
+    "arm_c_raw_read_pct": 46.88,
+    "arm_c_vs_raw_x": 2.496,
+    "crash_mutations_before_kill": 95003,
+    "crash_recovered_ops": 95742,
+    "mciv_overhead_reduction_pct": -67.48
+  },
+  "research_gate": "diagnostic layer-striped cat_crashsafe, clean-tile nonlinearity, and fixed-point RevNet bridge for NEO"
+}
