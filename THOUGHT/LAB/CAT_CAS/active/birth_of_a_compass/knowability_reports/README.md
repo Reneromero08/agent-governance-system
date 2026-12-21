@@ -40,6 +40,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Feedback and silent failure](bough.md) separates necessary rounds from new discoveries and derives the price of checking a route when the learned rules may be wrong.
 
+[Learning an endpoint check](afterword.md) follows the 6,144 repairs and shows why three readings can certify an answer that takes linearly many questions to find.
+
 [From a learned equation to a challenge](transport.md) tests a three-link chain and shows when a final probe can certify a predictor without adding a class.
 
 [Learning from a paid reference](access.md) shows why an unnecessary purchase can teach a reusable experiment and why no online rule always buys the minimum.
