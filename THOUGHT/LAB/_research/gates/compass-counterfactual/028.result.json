@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/reflex_pairs.json",
+  "sha256": "5945137354632c2b692a92b8b59e840e83d4476e8e8e1952352a7d819a68fd77",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_reflex.py check && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_reflex.py",
+  "limits": "Price STOP. Separate capability verdicts: warm vs cold transfer passes, recurrence and online contribution miss. No update-essential strict links. A constant lamp makes all prefixes uninformative on 15/36 machines. Fixed grammar, scalar readout, no hardware claim."
+}

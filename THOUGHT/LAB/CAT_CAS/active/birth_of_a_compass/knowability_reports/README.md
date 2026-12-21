@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[Invariants as experiments](reflex.md) joins native Eigen updates, restored .holo programs, FormalGen and learned diagnostic choice. See the [persistent goal](REFLEX_TEST.md).
+
 [Question selection from terminal rewards](strategy_stop.md) records the two completed families and the odd-cycle counterexample that stopped gate 027.
 
 [Five adaptive questions or six fixed](protocol_questions.md) recovers the L2 equality partition from binary replies and checks every fixed five-question set.
