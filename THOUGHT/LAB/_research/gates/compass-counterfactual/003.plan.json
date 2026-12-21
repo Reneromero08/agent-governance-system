@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/knowability_reports","replaces":"compass-counterfactual/002",
+ "change":"Abandon archived model selection. Generate competing completions at each unproved cell. Discover a path to a named endpoint and compile all its intermediate detectors from a single positive. Learn which structural distinctions predict a return.",
+ "objective":"Certify every reachable product on fresh worlds with lower complete experimental cost including paid references",
+ "metric":"Mean physical reads plus primitive operations including rollback plus 512 per extra reference and one per simulated product. Pure index arithmetic and grader costs reported separately.",
+ "direction":"min",
+ "mechanism":"Constructive proof from open edges and hidden twins, with online competition over partitions of endpoint roles. No known model, size or stage count.",
+ "baseline":"Best in hindsight per stratum of access deferred, prepay, stock pairs, same proof learner with shortest first and with self then predecessor then shortest",
+ "baseline_reason":"Protect cheaper access as well as proof construction with strong simple priors. All can use the same ports and caps.",
+ "prediction":"At least 10 units saved per world in every stratum, at least 15 versus removing learned ordering. Every completed discovery must attain the positive lower bound.",
+ "falsifier":"A cap or incorrect proof, failed control, or one missed margin stops local tuning. One trial.",
+ "intervention":"Positive part of mean saving over the proof procedure without memory, shortest first.",
+ "negative_control":"Episodes changing billed work or normalized sensor transcript when stock letters are renamed consistently at the interface",
+ "uncertainty_method":"Exact finite paired audit, 48 rounds of fresh six-state uniform, eight-state two swaps and nine-state random matching columns, no filters. GAP_TEST.md fixes seeds, stress theorem and accounting. No population claim.",
+ "min_effect":10,"min_signal":15,"max_noise":0,
+ "caps":{"max reads":25000,"max operations":2000000,"memory counters":512},
+ "trial_limit":1,"holdouts":["uniform6gap","swap8gap","matching9gap"]
+}
