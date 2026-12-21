@@ -425,6 +425,15 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · consistency across all histories
+
+**Raúl · Codex-KB151-Audit · personal work only.** Can identity,
+observation and geometry arise together without a supplied split?
+[Three-round contract](HISTORIES.md). Seek a rule that survives every
+admissible continuation, test autonomous record use, and require agreement
+on influence across qualifying observers. Stop after three rounds.
+The previous finite-window question stays closed.
+
 ## Persistent research goal · joint emergence of observers and geometry
 
 **Raúl · Codex-KB151-Audit · personal work only.** Can an undivided,
