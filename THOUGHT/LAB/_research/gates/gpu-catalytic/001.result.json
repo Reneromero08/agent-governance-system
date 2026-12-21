@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v22_gpu_concurrent_transformer/gpu_catalytic_pairs.json",
+  "sha256": "ce208a11d635818a857425a8c3b021b76a695418d16668101c36c0f0680c6d83",
+  "replay": ".venv-linux/bin/python -B THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v22_gpu_concurrent_transformer/v22_gpu_catalytic_suite.py",
+  "limits": "Measured on one local NVIDIA GeForce RTX 3060 (sm_86, PCIe Gen4 x16 ~22 GB/s pinned); equal-representation 1.00 GB double-buffer baseline compares pinned PCIe eviction against in-VRAM catalytic borrowing at D=2, D=3, and H_3 bilinear commutators (at D >= 5 on 67M vertices, multi-sweep catalytic traffic exceeds pinned PCIe Gen4 x16 2 GB round-trip). All five formal C-Walls remain OPEN."
+}

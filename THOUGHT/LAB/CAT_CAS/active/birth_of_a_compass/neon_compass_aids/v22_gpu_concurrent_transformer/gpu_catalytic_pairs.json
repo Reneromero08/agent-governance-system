@@ -1,0 +1,80 @@
+{
+  "plan_sha256": "f21455d200358d4faddd454b2f4c497f1e2dfe238d12d662229bde6042bdc9fa",
+  "trials": [
+    "v22-rtx3060-dual-stream-in-vram-catalytic-trial-1"
+  ],
+  "rows": {
+    "virgin_gpu_h3_1gb_s990001": {
+      "candidate": {
+        "value": 27.61,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "gpu_transformer_logit_drift": 0,
+          "stratum_seconds": 7.14
+        }
+      },
+      "baseline": {
+        "value": 212.616,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "gpu_transformer_logit_drift": 0,
+          "stratum_seconds": 7.14
+        }
+      },
+      "signal": 198.058,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 8.513
+    },
+    "virgin_gpu_krylov_d2_67m_s990002": {
+      "candidate": {
+        "value": 118.296,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "gpu_transformer_logit_drift": 0,
+          "stratum_seconds": 8.6
+        }
+      },
+      "baseline": {
+        "value": 235.932,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "gpu_transformer_logit_drift": 0,
+          "stratum_seconds": 8.6
+        }
+      },
+      "signal": 111.086,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 18.572
+    },
+    "virgin_gpu_krylov_d3_67m_s990003": {
+      "candidate": {
+        "value": 169.724,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "gpu_transformer_logit_drift": 0,
+          "stratum_seconds": 9.18
+        }
+      },
+      "baseline": {
+        "value": 229.52,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "gpu_transformer_logit_drift": 0,
+          "stratum_seconds": 9.18
+        }
+      },
+      "signal": 61.305,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 4.001
+    }
+  }
+}
