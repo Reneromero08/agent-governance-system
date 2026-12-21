@@ -433,6 +433,12 @@ invariant geometry or a semiotic triangle? [Three-round contract](SURVIVAL.md).
 Supply no observer or split. Preserve the closed reversible baseline.
 The prior feedback census stays closed. Stop after three rounds.
 
+**Complete · 3/3 · stopped.** [Proof and counterexample](SURVIVAL_RESULT.md)
+· [Repair replay](survival.html). A smallest binary repair triangle follows
+from an unknown single-position fault. The undivided law identifies
+recoverable subspaces but leaves the positions and semiotic roles open.
+Exact reversible restoration must retain the fault history somewhere.
+
 ## Persistent research goal · recursive distinctions and causal necessity
 
 **Raúl · Codex-KB151-Audit · personal work only.** Test whether

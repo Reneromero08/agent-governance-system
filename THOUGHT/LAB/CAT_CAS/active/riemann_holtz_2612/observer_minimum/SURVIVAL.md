@@ -74,3 +74,11 @@ interpretation or a supplied network from a conditional threshold.
 A genuine result must distinguish storage from repair, and combinatorial
 minimality from physical identifiability. Report empty cases, verification,
 cost and limits. No fourth round or automatic continuation.
+
+## Closeout · 3/3 complete
+
+[Results and proofs](SURVIVAL_RESULT.md) · [Interactive replay](survival.html).
+Exact recovery requires disjoint, orthogonal damage alternatives across
+symbols. A triangle is forced for minimal binary single-position repair.
+The fixed 16-dimensional channel admits both three and four positions.
+Stopped at the frozen limit. The protocol above is unchanged.

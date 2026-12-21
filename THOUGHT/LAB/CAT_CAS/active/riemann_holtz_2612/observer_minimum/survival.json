@@ -1,0 +1,6300 @@
+{
+ "cases": [
+  {
+   "D": 2,
+   "q": 2,
+   "field": "real",
+   "seed": 73031,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      2
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 2
+    }
+   ]
+  },
+  {
+   "D": 2,
+   "q": 2,
+   "field": "real",
+   "seed": 73032,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      2
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 2
+    }
+   ]
+  },
+  {
+   "D": 4,
+   "q": 2,
+   "field": "real",
+   "seed": 73031,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      4
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 4
+    },
+    {
+     "shape": [
+      2,
+      2
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 3
+    }
+   ]
+  },
+  {
+   "D": 4,
+   "q": 2,
+   "field": "real",
+   "seed": 73032,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      4
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 4
+    },
+    {
+     "shape": [
+      2,
+      2
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 3
+    }
+   ]
+  },
+  {
+   "D": 8,
+   "q": 2,
+   "field": "real",
+   "seed": 73031,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      8
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 8
+    },
+    {
+     "shape": [
+      2,
+      4
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 5
+    },
+    {
+     "shape": [
+      2,
+      2,
+      2
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 4,
+     "ordered_pairs": 32,
+     "closed_memory": [
+      4,
+      16,
+      64,
+      256
+     ],
+     "coherent_return": 0.5,
+     "subspace_rank": 4
+    }
+   ]
+  },
+  {
+   "D": 8,
+   "q": 2,
+   "field": "real",
+   "seed": 73032,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      8
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 8
+    },
+    {
+     "shape": [
+      2,
+      4
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 5
+    },
+    {
+     "shape": [
+      2,
+      2,
+      2
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 4,
+     "ordered_pairs": 32,
+     "closed_memory": [
+      4,
+      16,
+      64,
+      256
+     ],
+     "coherent_return": 0.5,
+     "subspace_rank": 4
+    }
+   ]
+  },
+  {
+   "D": 16,
+   "q": 2,
+   "field": "real",
+   "seed": 73031,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      16
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 16
+    },
+    {
+     "shape": [
+      2,
+      8
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 9
+    },
+    {
+     "shape": [
+      2,
+      2,
+      4
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 6,
+     "ordered_pairs": 72,
+     "closed_memory": [
+      6,
+      36,
+      216,
+      1296
+     ],
+     "coherent_return": 0.5,
+     "subspace_rank": 6
+    },
+    {
+     "shape": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 5,
+     "ordered_pairs": 50,
+     "closed_memory": [
+      5,
+      25,
+      125,
+      625
+     ],
+     "coherent_return": 0.5,
+     "subspace_rank": 5
+    },
+    {
+     "shape": [
+      4,
+      4
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 7
+    }
+   ]
+  },
+  {
+   "D": 16,
+   "q": 2,
+   "field": "real",
+   "seed": 73032,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      16
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 16
+    },
+    {
+     "shape": [
+      2,
+      8
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 9
+    },
+    {
+     "shape": [
+      2,
+      2,
+      4
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 6,
+     "ordered_pairs": 72,
+     "closed_memory": [
+      6,
+      36,
+      216,
+      1296
+     ],
+     "coherent_return": 0.5,
+     "subspace_rank": 6
+    },
+    {
+     "shape": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 5,
+     "ordered_pairs": 50,
+     "closed_memory": [
+      5,
+      25,
+      125,
+      625
+     ],
+     "coherent_return": 0.5,
+     "subspace_rank": 5
+    },
+    {
+     "shape": [
+      4,
+      4
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 7
+    }
+   ]
+  },
+  {
+   "D": 2,
+   "q": 2,
+   "field": "complex",
+   "seed": 73031,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      2
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 2
+    }
+   ]
+  },
+  {
+   "D": 2,
+   "q": 2,
+   "field": "complex",
+   "seed": 73032,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      2
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 2
+    }
+   ]
+  },
+  {
+   "D": 4,
+   "q": 2,
+   "field": "complex",
+   "seed": 73031,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      4
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 4
+    },
+    {
+     "shape": [
+      2,
+      2
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 3
+    }
+   ]
+  },
+  {
+   "D": 4,
+   "q": 2,
+   "field": "complex",
+   "seed": 73032,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      4
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 4
+    },
+    {
+     "shape": [
+      2,
+      2
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 3
+    }
+   ]
+  },
+  {
+   "D": 8,
+   "q": 2,
+   "field": "complex",
+   "seed": 73031,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      8
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 8
+    },
+    {
+     "shape": [
+      2,
+      4
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 5
+    },
+    {
+     "shape": [
+      2,
+      2,
+      2
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 4,
+     "ordered_pairs": 32,
+     "closed_memory": [
+      4,
+      16,
+      64,
+      256
+     ],
+     "coherent_return": 0.5,
+     "subspace_rank": 4
+    }
+   ]
+  },
+  {
+   "D": 8,
+   "q": 2,
+   "field": "complex",
+   "seed": 73032,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      8
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 8
+    },
+    {
+     "shape": [
+      2,
+      4
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 5
+    },
+    {
+     "shape": [
+      2,
+      2,
+      2
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 4,
+     "ordered_pairs": 32,
+     "closed_memory": [
+      4,
+      16,
+      64,
+      256
+     ],
+     "coherent_return": 0.5,
+     "subspace_rank": 4
+    }
+   ]
+  },
+  {
+   "D": 16,
+   "q": 2,
+   "field": "complex",
+   "seed": 73031,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      16
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 16
+    },
+    {
+     "shape": [
+      2,
+      8
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 9
+    },
+    {
+     "shape": [
+      2,
+      2,
+      4
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 6,
+     "ordered_pairs": 72,
+     "closed_memory": [
+      6,
+      36,
+      216,
+      1296
+     ],
+     "coherent_return": 0.5,
+     "subspace_rank": 6
+    },
+    {
+     "shape": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 5,
+     "ordered_pairs": 50,
+     "closed_memory": [
+      5,
+      25,
+      125,
+      625
+     ],
+     "coherent_return": 0.5,
+     "subspace_rank": 5
+    },
+    {
+     "shape": [
+      4,
+      4
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 7
+    }
+   ]
+  },
+  {
+   "D": 16,
+   "q": 2,
+   "field": "complex",
+   "seed": 73032,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      16
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 16
+    },
+    {
+     "shape": [
+      2,
+      8
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 9
+    },
+    {
+     "shape": [
+      2,
+      2,
+      4
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 6,
+     "ordered_pairs": 72,
+     "closed_memory": [
+      6,
+      36,
+      216,
+      1296
+     ],
+     "coherent_return": 0.5,
+     "subspace_rank": 6
+    },
+    {
+     "shape": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 5,
+     "ordered_pairs": 50,
+     "closed_memory": [
+      5,
+      25,
+      125,
+      625
+     ],
+     "coherent_return": 0.5,
+     "subspace_rank": 5
+    },
+    {
+     "shape": [
+      4,
+      4
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 7
+    }
+   ]
+  },
+  {
+   "D": 3,
+   "q": 3,
+   "field": "complex",
+   "seed": 73031,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      3
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 3
+    }
+   ]
+  },
+  {
+   "D": 3,
+   "q": 3,
+   "field": "complex",
+   "seed": 73032,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      3
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 3
+    }
+   ]
+  },
+  {
+   "D": 9,
+   "q": 3,
+   "field": "complex",
+   "seed": 73031,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      9
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 9
+    },
+    {
+     "shape": [
+      3,
+      3
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 5
+    }
+   ]
+  },
+  {
+   "D": 9,
+   "q": 3,
+   "field": "complex",
+   "seed": 73032,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      9
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 9
+    },
+    {
+     "shape": [
+      3,
+      3
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 5
+    }
+   ]
+  },
+  {
+   "D": 27,
+   "q": 3,
+   "field": "complex",
+   "seed": 73031,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      27
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 27
+    },
+    {
+     "shape": [
+      3,
+      9
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 11
+    },
+    {
+     "shape": [
+      3,
+      3,
+      3
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 7,
+     "ordered_pairs": 147,
+     "closed_memory": [
+      7,
+      49,
+      343,
+      2401
+     ],
+     "coherent_return": 0.3333333333,
+     "subspace_rank": 7
+    }
+   ]
+  },
+  {
+   "D": 27,
+   "q": 3,
+   "field": "complex",
+   "seed": 73032,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      27
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 27
+    },
+    {
+     "shape": [
+      3,
+      9
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 11
+    },
+    {
+     "shape": [
+      3,
+      3,
+      3
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 7,
+     "ordered_pairs": 147,
+     "closed_memory": [
+      7,
+      49,
+      343,
+      2401
+     ],
+     "coherent_return": 0.3333333333,
+     "subspace_rank": 7
+    }
+   ]
+  },
+  {
+   "D": 81,
+   "q": 3,
+   "field": "complex",
+   "seed": 73031,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      81
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 81
+    },
+    {
+     "shape": [
+      3,
+      27
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 29
+    },
+    {
+     "shape": [
+      3,
+      3,
+      9
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 13,
+     "ordered_pairs": 507,
+     "closed_memory": [
+      13,
+      169,
+      2197,
+      28561
+     ],
+     "coherent_return": 0.3333333333,
+     "subspace_rank": 13
+    },
+    {
+     "shape": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 9,
+     "ordered_pairs": 243,
+     "closed_memory": [
+      9,
+      81,
+      729,
+      6561
+     ],
+     "coherent_return": 0.3333333333,
+     "subspace_rank": 9
+    },
+    {
+     "shape": [
+      9,
+      9
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 17
+    }
+   ]
+  },
+  {
+   "D": 81,
+   "q": 3,
+   "field": "complex",
+   "seed": 73032,
+   "global_loss": 0.0099667111,
+   "shapes": [
+    {
+     "shape": [
+      81
+     ],
+     "erasure": false,
+     "unmarked": false,
+     "volume": 81
+    },
+    {
+     "shape": [
+      3,
+      27
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 29
+    },
+    {
+     "shape": [
+      3,
+      3,
+      9
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 13,
+     "ordered_pairs": 507,
+     "closed_memory": [
+      13,
+      169,
+      2197,
+      28561
+     ],
+     "coherent_return": 0.3333333333,
+     "subspace_rank": 13
+    },
+    {
+     "shape": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "erasure": true,
+     "unmarked": true,
+     "volume": 9,
+     "ordered_pairs": 243,
+     "closed_memory": [
+      9,
+      81,
+      729,
+      6561
+     ],
+     "coherent_return": 0.3333333333,
+     "subspace_rank": 9
+    },
+    {
+     "shape": [
+      9,
+      9
+     ],
+     "erasure": true,
+     "unmarked": false,
+     "volume": 17
+    }
+   ]
+  }
+ ],
+ "geometry": {
+  "2x2x2": {
+   "tables": [
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "axis_symmetries": 6
+    }
+   ],
+   "axis_classes": 1,
+   "by_essential": {
+    "3": 1
+   },
+   "by_symmetry": {
+    "6": 1
+   }
+  },
+  "2x2x4": {
+   "tables": [
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       6,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       6,
+       24
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       8,
+       24
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       8,
+       24
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       8,
+       24
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       8,
+       24
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       2,
+       8
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       6,
+       24
+      ]
+     ],
+     "axis_symmetries": 1
+    }
+   ],
+   "axis_classes": 4,
+   "by_essential": {
+    "3": 6
+   },
+   "by_symmetry": {
+    "1": 4,
+    "2": 2
+   }
+  },
+  "2x2x2x2": {
+   "tables": [
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       6,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "axis_symmetries": 6
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       0,
+       8
+      ]
+     ],
+     "axis_symmetries": 6
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       4,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       0,
+       8
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "axis_symmetries": 6
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       4,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       2,
+       8
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "axis_symmetries": 6
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       2,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       2,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       4,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       4,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       4,
+       8
+      ],
+      [
+       0,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "axis_symmetries": 6
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       2,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       2,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "axis_symmetries": 6
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       2,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       2,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       2,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "essential": 4,
+     "influence": [
+      [
+       2,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       6,
+       8
+      ]
+     ],
+     "axis_symmetries": 6
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       0,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "axis_symmetries": 6
+    }
+   ],
+   "axis_classes": 3,
+   "by_essential": {
+    "4": 16,
+    "3": 4
+   },
+   "by_symmetry": {
+    "6": 8,
+    "2": 12
+   }
+  },
+  "3x3x3": {
+   "tables": [
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       18,
+       27
+      ],
+      [
+       12,
+       27
+      ],
+      [
+       12,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       16,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       16,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       12,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       16,
+       27
+      ],
+      [
+       12,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       16,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       16,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       12,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       16,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       16,
+       27
+      ],
+      [
+       12,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       12,
+       27
+      ],
+      [
+       16,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       16,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       12,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       16,
+       27
+      ],
+      [
+       12,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       12,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       16,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       16,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       16,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       12,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       16,
+       27
+      ],
+      [
+       12,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       16,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       12,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       16,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       12,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       16,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       16,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       15,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       16,
+       27
+      ],
+      [
+       12,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       12,
+       27
+      ],
+      [
+       16,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       16,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       16,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       12,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       16,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       16,
+       27
+      ],
+      [
+       12,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       12,
+       27
+      ],
+      [
+       18,
+       27
+      ],
+      [
+       12,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       12,
+       27
+      ],
+      [
+       16,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       16,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       12,
+       27
+      ],
+      [
+       16,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       12,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       16,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       12,
+       27
+      ],
+      [
+       16,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       12,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       16,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       16,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       12,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       16,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       12,
+       27
+      ],
+      [
+       16,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       12,
+       27
+      ],
+      [
+       12,
+       27
+      ],
+      [
+       18,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       16,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       12,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       16,
+       27
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       15,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       15,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       13,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       16,
+       27
+      ]
+     ],
+     "axis_symmetries": 1
+    },
+    {
+     "rule": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "essential": 3,
+     "influence": [
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       14,
+       27
+      ]
+     ],
+     "axis_symmetries": 2
+    }
+   ],
+   "axis_classes": 18,
+   "by_essential": {
+    "3": 90
+   },
+   "by_symmetry": {
+    "2": 18,
+    "1": 72
+   }
+  }
+ }
+}
