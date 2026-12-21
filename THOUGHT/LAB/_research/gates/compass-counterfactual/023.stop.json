@@ -1,0 +1,4 @@
+{
+  "reason": "Training exhausted the 640 joint-call cap after 32 singleton checks and 608 mixed programs on each of eight devices. I undercounted distinct ordered expansions (832). Candidate 609 could not start. No child installed, no holdout opened, both endpoints unscored.",
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/recursive_stop.md and recursive_stop.json. From that directory run python3 -B -W error recursive_stop.py check for the independently reconstructed spent prefix only. The interrupted command was python3 -B -W error audit_recursive_protocol.py record at 5955d8fde."
+}
