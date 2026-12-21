@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v18_live_catalyst",
+  "objective": "Reduce exact directed graph reachability STCONN(s, t, <= D) edge-operations on 4096-vertex directed graphs under a strict 256-byte clean-RAM ceiling (half of a 512-byte visited bitset) inside bare-metal x86 QEMU/KVM by borrowing 64 KB of 100% arbitrary unzeroed live trained UCI-digits neural network weights in-place with zero backup copy, zero zeroed scratchpad, bit-exact FIPS 180-4 SHA-256 weight restoration, and bit-identical live neural inference before and after",
+  "metric": "mean exact directed edge-operations per STCONN(s, t, <= D) query across 12 virgin paired instances (6 reachable + 6 unreachable, uniformly randomized vertex IDs and outgoing edge order) executed live inside bare-metal x86 QEMU/KVM",
+  "direction": "min",
+  "mechanism": "Bare-metal x86 QEMU OP 68 deterministic CRT-Cook-Pyne (B2) with pseudo-Mersenne 44-bit prime arithmetic and Lean-proved binary-search strided-shift register validation using at most 160 bytes of clean RAM while borrowing 64 KB (8192 uint64_t words) directly inside live trained quantized UCI-digits MLP W2 weights in guest RAM, restoring all 168960 neural weight bytes bit-for-bit via FIPS 180-4 SHA-256 and verifying identical bare-metal MLP inference logits",
+  "baseline": "Hyper-optimized non-catalytic equal-clean-RAM k-Block Savitch (OP 68 mode 0) using the full 256-byte clean-RAM ceiling with zero-slot d<=2 base scans, single-vertex s/t endpoints, empty-midpoint-block pruning, and early target exit",
+  "baseline_reason": "On the bounded diagnostic pilot (seed 1000, n=4096, D=24, S_clean=256B), hyper-optimized k-Block Savitch beat both forward-order and reverse-order exact 256B cached DFS (10.51M mean ops vs 27.06M forward DFS and 18.34M reverse DFS) and textbook Savitch, while remaining 100% deterministic, exact on both reachable and unreachable graphs, and immune to edge ordering",
+  "prediction": "Across all three virgin 4096-vertex directed-graph holdout strata past the 256-byte clean-RAM cliff (virgin_braid_d24_s980001, virgin_expander_d26_s980002, virgin_broom_d28_s980003), bare-metal CRT-Cook-Pyne borrowing live unzeroed neural network weights saves at least 2000000 exact directed edge-operations per query after subtracting the 95% Student-t paired half-width, with 0 bit mismatches on FIPS 180-4 SHA-256 restoration of all 168960 live neural weight bytes, 0 logit drift on live bare-metal UCI-digits inference, 0 ground-truth reachability errors, and 0 escaped omit-uncompute kills",
+  "falsifier": "Any virgin holdout stratum saves fewer than 2000000 exact edge-operations after uncertainty deduction, produces any ground-truth reachability mismatch against unconstrained host BFS, fails FIPS 180-4 SHA-256 restoration of the live neural weights or 16 KB dirty tape, exhibits any live MLP logit drift after borrowing, drops below 2000000 edge-operations of causal signal when live-weight borrowing is suppressed (mode 2), or lets an omit-uncompute kill (mode 3) escape SHA-256 and live MLP accuracy collapse detection",
+  "intervention": "mean extra exact directed edge-operations forced inside bare-metal QEMU when live-neural-weight catalytic borrowing is suppressed (OP 68 kill mode 2, forcing fallback to equal-clean-RAM hyper-optimized k-Block Savitch)",
+  "negative_control": "total count of FIPS 180-4 SHA-256 live-weight or tape restoration mismatches, bare-metal MLP logit-hash mismatches, host BFS reachability mismatches, or undetected omit-uncompute kill boots (OP 68 kill mode 3, which must fail SHA-256 and collapse live MLP accuracy) across all 12 holdout instances",
+  "uncertainty_method": "95% Student-t paired half-width (2.201 * sample_std(baseline - candidate) / sqrt(12)) over the 12 virgin paired directed graphs (6 reachable + 6 unreachable) per stratum",
+  "min_effect": 2000000,
+  "min_signal": 2000000,
+  "max_noise": 0,
+  "caps": {
+    "clean_ram_bytes": 256,
+    "zeroed_scratchpad_bytes": 0,
+    "net_dirty_bits": 0,
+    "mlp_logit_drift": 0,
+    "extra_oracle_info": 0,
+    "qemu_stratum_seconds": 60
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "virgin_braid_d24_s980001",
+    "virgin_expander_d26_s980002",
+    "virgin_broom_d28_s980003"
+  ]
+}
