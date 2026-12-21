@@ -1,0 +1,121 @@
+{
+  "BRANCH_STATUS": "OPEN",
+  "CARRIER": "qemu_phase",
+  "CORE_TARGET": "DIRECTION_LOCK bare-metal QEMU dirty phase/pi tape vertical slice (Wave 45C 4B phase folder + compass-gauge/001 10B gauge)",
+  "FRAME": "calibration",
+  "MOONSHOT_BRANCH": "birth_of_a_compass",
+  "OFF_MOONSHOT": "freestanding bare-metal QEMU tape-native slice, no asymptotic complexity crossing claim.",
+  "REPRO": "python3 -B run_qemu_phase_tape.py",
+  "exp1": {
+    "4": {
+      "control": {
+        "k": "4",
+        "neg_bp": "5000",
+        "neg_correct": "32768",
+        "neg_mismatch_trials": "64/64",
+        "neg_sha": "f18c845a7627371eff075bf0b8cb30f4bc00c6f4de77fa4b94f3c061f97d1d4c",
+        "neg_shots": "65536"
+      },
+      "restore": {
+        "k": "4",
+        "restored_shots": "65536/65536",
+        "sha_after": "41a90164e978865a84fa952791b5b689422cc83de66bb59b17ad04b877b0686e",
+        "sha_before": "41a90164e978865a84fa952791b5b689422cc83de66bb59b17ad04b877b0686e",
+        "sha_trials": "64/64"
+      },
+      "witness": {
+        "k": "4",
+        "marginal_bp": "5000",
+        "marginal_correct": "32768",
+        "marginal_gate": "PASS",
+        "marginal_threshold_bp": "5035",
+        "phase_bp": "7000",
+        "phase_correct": "45880",
+        "phase_gate": "PASS",
+        "phase_threshold_bp": "5797"
+      }
+    },
+    "6": {
+      "control": {
+        "k": "6",
+        "neg_bp": "5000",
+        "neg_correct": "32768",
+        "neg_mismatch_trials": "64/64",
+        "neg_sha": "f18c845a7627371eff075bf0b8cb30f4bc00c6f4de77fa4b94f3c061f97d1d4c",
+        "neg_shots": "65536"
+      },
+      "restore": {
+        "k": "6",
+        "restored_shots": "65536/65536",
+        "sha_after": "41a90164e978865a84fa952791b5b689422cc83de66bb59b17ad04b877b0686e",
+        "sha_before": "41a90164e978865a84fa952791b5b689422cc83de66bb59b17ad04b877b0686e",
+        "sha_trials": "64/64"
+      },
+      "witness": {
+        "k": "6",
+        "marginal_bp": "5000",
+        "marginal_correct": "32768",
+        "marginal_gate": "PASS",
+        "marginal_threshold_bp": "5035",
+        "phase_bp": "6401",
+        "phase_correct": "41952",
+        "phase_gate": "PASS",
+        "phase_threshold_bp": "5797"
+      }
+    },
+    "8": {
+      "control": {
+        "k": "8",
+        "neg_bp": "5000",
+        "neg_correct": "32768",
+        "neg_mismatch_trials": "64/64",
+        "neg_sha": "f18c845a7627371eff075bf0b8cb30f4bc00c6f4de77fa4b94f3c061f97d1d4c",
+        "neg_shots": "65536"
+      },
+      "restore": {
+        "k": "8",
+        "restored_shots": "65536/65536",
+        "sha_after": "41a90164e978865a84fa952791b5b689422cc83de66bb59b17ad04b877b0686e",
+        "sha_before": "41a90164e978865a84fa952791b5b689422cc83de66bb59b17ad04b877b0686e",
+        "sha_trials": "64/64"
+      },
+      "witness": {
+        "k": "8",
+        "marginal_bp": "5003",
+        "marginal_correct": "32790",
+        "marginal_gate": "PASS",
+        "marginal_threshold_bp": "5035",
+        "phase_bp": "5797",
+        "phase_correct": "37994",
+        "phase_gate": "PASS",
+        "phase_threshold_bp": "5797"
+      }
+    }
+  },
+  "exp2": {
+    "EXP2_ALIGNED": {
+      "net_dirty_bits": "0",
+      "recovered": "64/64",
+      "sha_after": "41a90164e978865a84fa952791b5b689422cc83de66bb59b17ad04b877b0686e",
+      "sha_before": "41a90164e978865a84fa952791b5b689422cc83de66bb59b17ad04b877b0686e",
+      "sha_restored": "64/64",
+      "state_clean_bytes": "10",
+      "state_clean_total": "640/640"
+    },
+    "EXP2_INVERTED": {
+      "net_dirty_bits": "0",
+      "recovered": "64/64",
+      "sha_after": "41a90164e978865a84fa952791b5b689422cc83de66bb59b17ad04b877b0686e",
+      "sha_before": "41a90164e978865a84fa952791b5b689422cc83de66bb59b17ad04b877b0686e",
+      "sha_restored": "64/64",
+      "state_clean_bytes": "10",
+      "state_clean_total": "640/640"
+    }
+  },
+  "initial_dirty_tape_sha256": "41a90164e978865a84fa952791b5b689422cc83de66bb59b17ad04b877b0686e",
+  "max_frame_stack_bytes": 336,
+  "pass": true,
+  "qemu_returncode": 1,
+  "sha256_selftest": "OK",
+  "sum_all_frames_stack_bytes": 952
+}

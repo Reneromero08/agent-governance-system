@@ -1,0 +1,545 @@
+{
+  "branch": "birth_of_a_compass",
+  "definitions": {
+    "doubling": "visited(t1) / visited(t0), using cumulative visited_sites",
+    "effective_participation": "1 / sum(p_i^2) over final site probabilities",
+    "occupied_sites": "support at final t",
+    "visited_sites": "cumulative union of support through final t"
+  },
+  "frame": "calibration",
+  "global_checks": {
+    "all_norm_checks_exact": true,
+    "all_reversals_t6_exact": true,
+    "path_enumeration_t4": {
+      "p4_nilpotent_heisenberg": true,
+      "p4_noncommuting_4cycles": true
+    }
+  },
+  "results": [
+    {
+      "base_law": "p4_noncommuting_4cycles",
+      "coin_norm_factor": 3,
+      "doubling_4_8": {
+        "denominator": 74,
+        "from_t": 4,
+        "log2_ratio": 4.798975256441631,
+        "numerator": 2060,
+        "ratio": 27.83783783783784,
+        "to_t": 8
+      },
+      "doubling_5_10": {
+        "denominator": 173,
+        "from_t": 5,
+        "log2_ratio": 5.714324937172399,
+        "numerator": 9083,
+        "ratio": 52.50289017341041,
+        "to_t": 10
+      },
+      "effective_participation": 1708.6024908819081,
+      "max_t": 10,
+      "name": "p4_noncommuting_4cycles",
+      "norm_checks_exact": true,
+      "norm_sq_by_t": [
+        1,
+        3,
+        9,
+        27,
+        81,
+        243,
+        729,
+        2187,
+        6561,
+        19683,
+        59049
+      ],
+      "occupied_by_t": [
+        1,
+        3,
+        8,
+        21,
+        50,
+        118,
+        273,
+        633,
+        1434,
+        3166,
+        6676
+      ],
+      "occupied_sites": 6676,
+      "path_enumeration_t4": {
+        "ok": true,
+        "port_sequences": 256,
+        "sites": 50
+      },
+      "phase_disordered": false,
+      "ports": 4,
+      "reversal_t6": {
+        "expected_norm_sq": 531441,
+        "expected_origin_amplitude": 729,
+        "norm_sq": 531441,
+        "ok": true,
+        "origin_amplitude": 729,
+        "t": 6
+      },
+      "seed": 46041,
+      "visited_by_t": [
+        1,
+        4,
+        12,
+        31,
+        74,
+        173,
+        398,
+        912,
+        2060,
+        4469,
+        9083
+      ],
+      "visited_sites": 9083
+    },
+    {
+      "base_law": "p4_abelian_flat_2d",
+      "coin_norm_factor": 3,
+      "doubling_4_8": {
+        "denominator": 23,
+        "from_t": 4,
+        "log2_ratio": 1.7432245846378887,
+        "numerator": 77,
+        "ratio": 3.347826086956522,
+        "to_t": 8
+      },
+      "doubling_5_10": {
+        "denominator": 34,
+        "from_t": 5,
+        "log2_ratio": 1.7705181538772325,
+        "numerator": 116,
+        "ratio": 3.411764705882353,
+        "to_t": 10
+      },
+      "effective_participation": 17.133143250312052,
+      "max_t": 10,
+      "name": "p4_abelian_flat_2d",
+      "norm_checks_exact": true,
+      "norm_sq_by_t": [
+        1,
+        3,
+        9,
+        27,
+        81,
+        243,
+        729,
+        2187,
+        6561,
+        19683,
+        59049
+      ],
+      "occupied_by_t": [
+        1,
+        3,
+        5,
+        10,
+        13,
+        21,
+        25,
+        36,
+        41,
+        55,
+        61
+      ],
+      "occupied_sites": 61,
+      "phase_disordered": false,
+      "ports": 4,
+      "reversal_t6": {
+        "expected_norm_sq": 531441,
+        "expected_origin_amplitude": 729,
+        "norm_sq": 531441,
+        "ok": true,
+        "origin_amplitude": 729,
+        "t": 6
+      },
+      "visited_by_t": [
+        1,
+        4,
+        8,
+        15,
+        23,
+        34,
+        46,
+        61,
+        77,
+        96,
+        116
+      ],
+      "visited_sites": 116
+    },
+    {
+      "base_law": "p4_nilpotent_heisenberg",
+      "coin_norm_factor": 3,
+      "doubling_4_8": {
+        "denominator": 38,
+        "from_t": 4,
+        "log2_ratio": 3.1140162602916557,
+        "numerator": 329,
+        "ratio": 8.657894736842104,
+        "to_t": 8
+      },
+      "doubling_5_10": {
+        "denominator": 66,
+        "from_t": 5,
+        "log2_ratio": 3.521659918812638,
+        "numerator": 758,
+        "ratio": 11.484848484848484,
+        "to_t": 10
+      },
+      "effective_participation": 37.77742542790293,
+      "max_t": 10,
+      "name": "p4_nilpotent_heisenberg",
+      "norm_checks_exact": true,
+      "norm_sq_by_t": [
+        1,
+        3,
+        9,
+        27,
+        81,
+        243,
+        729,
+        2187,
+        6561,
+        19683,
+        59049
+      ],
+      "occupied_by_t": [
+        1,
+        3,
+        7,
+        15,
+        23,
+        43,
+        81,
+        144,
+        185,
+        287,
+        463
+      ],
+      "occupied_sites": 463,
+      "path_enumeration_t4": {
+        "ok": true,
+        "port_sequences": 256,
+        "sites": 23
+      },
+      "phase_disordered": false,
+      "ports": 4,
+      "reversal_t6": {
+        "expected_norm_sq": 531441,
+        "expected_origin_amplitude": 729,
+        "norm_sq": 531441,
+        "ok": true,
+        "origin_amplitude": 729,
+        "t": 6
+      },
+      "visited_by_t": [
+        1,
+        4,
+        10,
+        22,
+        38,
+        66,
+        124,
+        225,
+        329,
+        476,
+        758
+      ],
+      "visited_sites": 758
+    },
+    {
+      "base_law": "p6_abelian_flat_3d",
+      "coin_norm_factor": 9,
+      "doubling_4_8": {
+        "denominator": 129,
+        "from_t": 4,
+        "log2_ratio": 2.6909454299422935,
+        "numerator": 833,
+        "ratio": 6.457364341085271,
+        "to_t": 8
+      },
+      "effective_participation": 33.53187504621496,
+      "max_t": 8,
+      "name": "p6_abelian_flat_3d",
+      "norm_checks_exact": true,
+      "norm_sq_by_t": [
+        1,
+        9,
+        81,
+        729,
+        6561,
+        59049,
+        531441,
+        4782969,
+        43046721
+      ],
+      "occupied_by_t": [
+        1,
+        6,
+        19,
+        44,
+        85,
+        146,
+        231,
+        344,
+        489
+      ],
+      "occupied_sites": 489,
+      "phase_disordered": false,
+      "ports": 6,
+      "reversal_t6": {
+        "expected_norm_sq": 282429536481,
+        "expected_origin_amplitude": 531441,
+        "norm_sq": 282429536481,
+        "ok": true,
+        "origin_amplitude": 531441,
+        "t": 6
+      },
+      "visited_by_t": [
+        1,
+        7,
+        25,
+        63,
+        129,
+        231,
+        377,
+        575,
+        833
+      ],
+      "visited_sites": 833
+    },
+    {
+      "base_law": "p6_noncommuting_random",
+      "coin_norm_factor": 9,
+      "doubling_4_8": {
+        "denominator": 927,
+        "from_t": 4,
+        "log2_ratio": 4.728536972095625,
+        "numerator": 24576,
+        "ratio": 26.511326860841425,
+        "to_t": 8
+      },
+      "effective_participation": 3.538781802459462,
+      "max_t": 8,
+      "name": "p6_noncommuting_random",
+      "norm_checks_exact": true,
+      "norm_sq_by_t": [
+        1,
+        9,
+        81,
+        729,
+        6561,
+        59049,
+        531441,
+        4782969,
+        43046721
+      ],
+      "occupied_by_t": [
+        1,
+        6,
+        31,
+        156,
+        775,
+        3620,
+        13513,
+        24106,
+        24576
+      ],
+      "occupied_sites": 24576,
+      "phase_disordered": false,
+      "ports": 6,
+      "reversal_t6": {
+        "expected_norm_sq": 282429536481,
+        "expected_origin_amplitude": 531441,
+        "norm_sq": 282429536481,
+        "ok": true,
+        "origin_amplitude": 531441,
+        "t": 6
+      },
+      "seed": 46063,
+      "visited_by_t": [
+        1,
+        7,
+        37,
+        187,
+        927,
+        4275,
+        15125,
+        24352,
+        24576
+      ],
+      "visited_sites": 24576
+    },
+    {
+      "base_law": "p4_abelian_flat_2d",
+      "coin_norm_factor": 3,
+      "dephased_effective_participation": 16.917487038023793,
+      "dephased_occupied_sites": 61,
+      "dephased_visited_sites": 116,
+      "doubling_4_8": {
+        "denominator": 23,
+        "from_t": 4,
+        "log2_ratio": 1.7432245846378887,
+        "numerator": 77,
+        "ratio": 3.347826086956522,
+        "to_t": 8
+      },
+      "doubling_5_10": {
+        "denominator": 34,
+        "from_t": 5,
+        "log2_ratio": 1.7705181538772325,
+        "numerator": 116,
+        "ratio": 3.411764705882353,
+        "to_t": 10
+      },
+      "effective_participation": 11.45863446821108,
+      "max_t": 10,
+      "name": "p4_abelian_flat_2d_phase_disordered",
+      "norm_checks_exact": true,
+      "norm_sq_by_t": [
+        1,
+        3,
+        9,
+        27,
+        81,
+        243,
+        729,
+        2187,
+        6561,
+        19683,
+        59049
+      ],
+      "occupied_by_t": [
+        1,
+        3,
+        5,
+        10,
+        13,
+        21,
+        25,
+        36,
+        41,
+        54,
+        61
+      ],
+      "occupied_sites": 61,
+      "phase_disordered": true,
+      "ports": 4,
+      "reversal_t6": {
+        "expected_norm_sq": 531441,
+        "expected_origin_amplitude": 729,
+        "norm_sq": 531441,
+        "ok": true,
+        "origin_amplitude": 729,
+        "t": 6
+      },
+      "tv_denominator": 118098,
+      "tv_distance": 0.6535927788785585,
+      "tv_numerator": 77188,
+      "tv_t": 10,
+      "visited_by_t": [
+        1,
+        4,
+        8,
+        15,
+        23,
+        34,
+        46,
+        61,
+        77,
+        96,
+        116
+      ],
+      "visited_sites": 116
+    },
+    {
+      "base_law": "p4_noncommuting_4cycles",
+      "coin_norm_factor": 3,
+      "dephased_effective_participation": 2967.3068863307367,
+      "dephased_occupied_sites": 9352,
+      "dephased_visited_sites": 12154,
+      "doubling_4_8": {
+        "denominator": 74,
+        "from_t": 4,
+        "log2_ratio": 4.7996754239103065,
+        "numerator": 2061,
+        "ratio": 27.85135135135135,
+        "to_t": 8
+      },
+      "doubling_5_10": {
+        "denominator": 173,
+        "from_t": 5,
+        "log2_ratio": 5.730749885709383,
+        "numerator": 9187,
+        "ratio": 53.104046242774565,
+        "to_t": 10
+      },
+      "effective_participation": 1610.5991092425097,
+      "max_t": 10,
+      "name": "p4_noncommuting_4cycles_phase_disordered",
+      "norm_checks_exact": true,
+      "norm_sq_by_t": [
+        1,
+        3,
+        9,
+        27,
+        81,
+        243,
+        729,
+        2187,
+        6561,
+        19683,
+        59049
+      ],
+      "occupied_by_t": [
+        1,
+        3,
+        8,
+        21,
+        50,
+        118,
+        273,
+        633,
+        1436,
+        3194,
+        6731
+      ],
+      "occupied_sites": 6731,
+      "phase_disordered": true,
+      "ports": 4,
+      "reversal_t6": {
+        "expected_norm_sq": 531441,
+        "expected_origin_amplitude": 729,
+        "norm_sq": 531441,
+        "ok": true,
+        "origin_amplitude": 729,
+        "t": 6
+      },
+      "seed": 46041,
+      "tv_denominator": 118098,
+      "tv_distance": 0.387711900286203,
+      "tv_numerator": 45788,
+      "tv_t": 10,
+      "visited_by_t": [
+        1,
+        4,
+        12,
+        31,
+        74,
+        173,
+        398,
+        911,
+        2061,
+        4510,
+        9187
+      ],
+      "visited_sites": 9187
+    }
+  ],
+  "script": "compass_wave46a_kbqa_gromov_holonomy_growth.py"
+}

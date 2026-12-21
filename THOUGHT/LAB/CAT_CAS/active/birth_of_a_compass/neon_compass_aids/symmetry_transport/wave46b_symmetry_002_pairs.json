@@ -1,0 +1,80 @@
+{
+  "plan_sha256": "e9e2d5e901ae578e300b5147717f1492ff2fabc7ea763181c9f3fc22b33520f0",
+  "rows": {
+    "fresh_esc_record_971003": {
+      "baseline": {
+        "costs": {
+          "bytes": 6,
+          "columns": 96,
+          "diagnostic_calls_per_rack": 21,
+          "tape_restore_failures": 0
+        },
+        "value": 459463
+      },
+      "candidate": {
+        "costs": {
+          "bytes": 6,
+          "columns": 33,
+          "diagnostic_calls_per_rack": 27,
+          "tape_restore_failures": 0
+        },
+        "value": 56722
+      },
+      "noise": 0,
+      "signal": 402741,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "fresh_nested_tag_971002": {
+      "baseline": {
+        "costs": {
+          "bytes": 6,
+          "columns": 83,
+          "diagnostic_calls_per_rack": 32,
+          "tape_restore_failures": 0
+        },
+        "value": 81079
+      },
+      "candidate": {
+        "costs": {
+          "bytes": 6,
+          "columns": 29,
+          "diagnostic_calls_per_rack": 34,
+          "tape_restore_failures": 0
+        },
+        "value": 63149
+      },
+      "noise": 0,
+      "signal": 17930,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "fresh_quoted_csv_971001": {
+      "baseline": {
+        "costs": {
+          "bytes": 6,
+          "columns": 26,
+          "diagnostic_calls_per_rack": 37,
+          "tape_restore_failures": 0
+        },
+        "value": 68124
+      },
+      "candidate": {
+        "costs": {
+          "bytes": 6,
+          "columns": 21,
+          "diagnostic_calls_per_rack": 37,
+          "tape_restore_failures": 0
+        },
+        "value": 66557
+      },
+      "noise": 0,
+      "signal": 1567,
+      "uncertainty": 0,
+      "valid": true
+    }
+  },
+  "trials": [
+    "active-motif-stagnation-symmetry-v2"
+  ]
+}
