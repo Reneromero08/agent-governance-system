@@ -1,0 +1,128 @@
+{
+  "schema_version": "v21_unified_hypercore_v1",
+  "research_gate": "diagnostic rtx3060 4gb gpu vram catalytic engine non-abelian s5 h3 compass gates and layer-pipelined 8-layer closed-loop hypercore",
+  "branch_status": "OPEN",
+  "pillar1_gpu_vram_rtx3060": {
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "sm": "sm_86",
+    "sm_count": 28,
+    "total_vram_mb": 11909,
+    "live_vram_bytes": 4294967296,
+    "borrowed_vram_bytes": 2147483648,
+    "extra_cuMemAlloc_calls": 0,
+    "free_vram_before_mb": 6573,
+    "free_vram_during_mb": 6574,
+    "pcie_2gb_roundtrip_ms": 697.13,
+    "pcie_gbps": 5.74,
+    "stconn_134m": {
+      "n": 134217728,
+      "D": 10,
+      "reach1": {
+        "ans": 1,
+        "ms": 471.63,
+        "gbps": 273.2,
+        "restored_4gb_exact": true,
+        "spot_16mb_sha_exact": true
+      },
+      "reach0": {
+        "ans": 0,
+        "ms": 471.04,
+        "gbps": 273.54,
+        "restored_4gb_exact": true,
+        "spot_16mb_sha_exact": true
+      }
+    },
+    "heisenberg_h3_gpu": {
+      "commutators": 33554432,
+      "borrowed_bytes": 805306368,
+      "errors": 0,
+      "ms": 7.74,
+      "gbps": 415.93,
+      "restored_4gb_exact": true
+    },
+    "vram_4gb_digest_sha256": "822e0d4811e0350762d0058170fb9e9bdb6a070f91adb5aa1807d14292858551",
+    "spot_16mb_sha256": "ec693f1808100bfda2525afb900657ff1e16ea92f61d261a47af1899f4e36b77"
+  },
+  "zram_incompressibility_control": {
+    "raw_bytes": 1048576,
+    "zlib_compressed_bytes": 1048902,
+    "compression_ratio": 1.00031,
+    "incompressible": true
+  },
+  "training_8layer_12mb": {
+    "steps": 120,
+    "final_loss": 0.02357,
+    "train_token_acc": 0.98047,
+    "float_gen_text": "borrows live weights and",
+    "weight_bytes": 12582912,
+    "train_seconds": 17.38
+  },
+  "pillar2_3_4_unified_hypercore": {
+    "transformer_8layer": {
+      "layers": 8,
+      "d_model": 256,
+      "d_ff": 1024,
+      "live_weight_bytes": 12582912,
+      "weights_sha256": "d7f8c4dc8dde94040d3753c92868d66e517c38ab0f157a4ca72ebf4f441cd482",
+      "ref_text": "borrows live weights and",
+      "raw_scrambled_text": "ccgggmeeeeegocgggggi sgg",
+      "raw_control_corrupted": true
+    },
+    "nonabelian_breakthrough": {
+      "abelian_relu_mismatches_of_256": 134,
+      "s5_relu_exact_of_256": 256,
+      "s5_cmp37_exact_of_256": 256,
+      "s5_depth4_exact_of_256": 256,
+      "s5_total_group_gates": 396288,
+      "h3_bilinear_dot_terms": 256,
+      "h3_bilinear_dot_exact": true,
+      "compass_racks_total": 64,
+      "compass_commutative_resolved": 0,
+      "compass_nonabelian_resolved": 64,
+      "weights_12mb_restored_exact": true
+    },
+    "layer_pipelined_serving": {
+      "requests": 12,
+      "tokens": 288,
+      "raw_baseline_ms": 1425.14,
+      "v20_always_scrambled_ms": 16556.8,
+      "v21_pipelined_ms": 3707.89,
+      "v20_overhead_x": 11.62,
+      "v21_overhead_x": 2.6,
+      "v21_speedup_over_v20": 4.47,
+      "v20_exact": 12,
+      "v21_exact": 12,
+      "v21_max_reads": 4,
+      "v21_fast_path_hits": 739649573,
+      "v21_mciv_fallback_hits": 15325147,
+      "v21_concurrent_mutations": 282789394,
+      "v21_jobs_completed": 973,
+      "v21_bank_swaps": 446,
+      "restored_exact": true
+    },
+    "sigkill_12mb_tests": {
+      "total_kills": 5,
+      "raw_corrupted": 5,
+      "served_exact_dead": 5,
+      "healed_12mb_sha256": 5,
+      "phases": [
+        1,
+        2,
+        2,
+        3,
+        4
+      ]
+    },
+    "closed_loop_self_correction": {
+      "virgin_queries": 16,
+      "transformer_alone_correct": 8,
+      "unified_v21_correct": 16,
+      "weights_12mb_restored_exact": true
+    }
+  },
+  "regressions": {
+    "v16_verified": true,
+    "v10_sha256_prefix16": "b6717206614077cb"
+  },
+  "all_invariants_passed": true
+}
