@@ -507,3 +507,17 @@ The 12-spin circuit hid a 0.267 gap at 2π from every five-spin marginal.
 The previous large counterexample pays for a macroscopic reference.
 Keep the goal open for a spatially local preparation and a bound on
 the cost of moving correlations, independently of the all-pairs law.
+
+### Quantum geometry 007 · light-speed coordination without a layout
+
+[Proof and costs](CAUSAL.md) · [Change the time window](causal.html) · [Ledger](causal.json)
+
+Equal flight times per contact, finite partners and a coherent singlet
+task did not select three dimensions. Two partners gave linear growth.
+Three gave a Fibonacci optimum. At 196,608 stations the anonymous
+three-partner median looked cubic from rounds 4 to 8, then gave an
+exponent of 5.56 from 8 to 16. A cubic layout was supplied only to
+calibrate the diagnostic. Even symmetry among all possible observers
+allows exponential growth over any fixed window. Keep the goal open
+for a physical constraint on how often expanding paths must meet,
+independent of an assumed embedding.
