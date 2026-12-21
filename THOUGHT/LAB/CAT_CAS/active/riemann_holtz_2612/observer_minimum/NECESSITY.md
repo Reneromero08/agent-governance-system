@@ -87,3 +87,10 @@ chosen representation. Test those explanations before promotion.
 Report empty filters, symmetry ambiguity, finite search costs and
 non-generalization. Foundational physics only. OFF-FRAME for a complexity
 crossing. No fourth round or supplied-graph study.
+
+## Closeout · stopped at 3/3
+
+[Proof and census](NECESSITY_RESULT.md) · [Replay](necessity.html) ·
+[Ledger](necessity.json). A conditional shape survived, with unequal
+weights and no two-tick full copy under structural necessity.
+Protocol frozen at 133a6591f. No fourth round.

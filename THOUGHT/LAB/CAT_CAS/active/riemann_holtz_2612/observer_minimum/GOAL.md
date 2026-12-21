@@ -430,8 +430,15 @@ work a direct implementation cannot absorb.
 **Raúl · Codex-KB151-Audit · personal work only.** Test whether
 recursive closure, indispensable links and independently readable
 records identify a geometry without a supplied split or observer.
-[Three-round contract](NECESSITY.md). Stop and synthesize after three
-rounds. The previous internal-intervention study stays closed.
+[Three-round contract](NECESSITY.md). The previous internal-intervention
+study stays closed.
+
+**Three rounds complete · stopped.** [Proof and Lab sources](NECESSITY_RESULT.md)
+· [Replay](necessity.html) · [Ledger](necessity.json). Every cross-link
+was structurally necessary in 72 binary labelings. A bidirectional
+line was forced by the three-bit model, with two inequivalent weight
+patterns. No such labeling maintained both copies and the source for
+two ticks. The restricted ternary family had no strict survivor.
 
 ## Persistent research goal · interventions inside one history
 
