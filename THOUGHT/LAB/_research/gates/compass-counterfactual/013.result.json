@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/kiln_pairs.json",
+  "sha256": "3d6c26e0b3c92baadbc21c03e7865976e1a10c9cacb173b521730078a82624c2",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B -W error audit_kiln.py check && python3 -B -W error kiln_check.py && python3 -B -W error kiln_limits.py && python3 -B -W error kiln_proof.py",
+  "limits": "24 finite networks, hard two-position bound per output, reusable stocks and noiseless outcomes. Cost excludes CPU and memory. Three successive links are policy-specific under a ground-only intervention. An alternative seven-reading continuation exists. No arbitrary law discovery or sustained growth claim."
+}

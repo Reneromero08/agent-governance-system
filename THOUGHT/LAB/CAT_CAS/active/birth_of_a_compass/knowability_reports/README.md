@@ -48,6 +48,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Can the learner tell which discoveries it needed?](graft.md) tests material and informational dependence separately and derives the cost of ruling out another route.
 
+[When a prediction becomes an ingredient](kiln.md) follows three successive experiments made possible by generalizing from familiar outcomes.
+
 [From a learned equation to a challenge](transport.md) tests a three-link chain and shows when a final probe can certify a predictor without adding a class.
 
 [Learning from a paid reference](access.md) shows why an unnecessary purchase can teach a reusable experiment and why no online rule always buys the minimum.
