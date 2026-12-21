@@ -432,6 +432,12 @@ independently vulnerable parts without an observer or split? Does the
 triangle carry information holographically? [Frozen protocol](DISTURBANCE.md).
 Three rounds only, then synthesize and stop. Survival remains closed.
 
+**Complete · 3/3 · stopped.** [Proof and controls](DISTURBANCE_RESULT.md)
+· [Compare the triangles](disturbance.html). Short-period disturbances
+on a single clock select a 2 × 3 × 5 split. Its smallest part excludes
+the qutrit recovery guarantee that works on three equal qutrits.
+Independence, spatial locality and a protected code are distinct claims.
+
 ## Persistent research goal · survival and recursive self-repair
 
 **Raúl · Codex-KB151-Audit · personal work only.** Does survival

@@ -73,3 +73,12 @@ unknown error. No inference of physical dimension from three labels.
 Prior leads: [Q57 and Compass](../../birth_of_a_compass/self_expanding_compass/carrying_the_cut/REPORT.md),
 [the cut ambiguity](../../../../_refactor/handoffs/GRAPH-20261214074727.md)
 and [the Lab's holography distinction](../../../2_substrate_expansion/07_quantum_simulator/REPORT_HOLOGRAPHY_CLAIM_RECONCILIATION.md).
+
+## Closeout · 3/3 complete
+
+[Results and proof](DISTURBANCE_RESULT.md) · [Interactive boundary comparison](disturbance.html).
+The short-period clock identifies independent parts in two cases.
+The prior repair step fails the full local noise criterion. The
+three-qutrit code is a separate existence control. The smallest
+recovered clock part rules out that code on its three-part split.
+Stopped at the original limit. The frozen protocol above is unchanged.

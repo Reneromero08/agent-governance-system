@@ -1,0 +1,576 @@
+{
+  "cases": [
+    {
+      "seed": 74131,
+      "data": {
+        "repair": [
+          {
+            "real": true,
+            "d": 8,
+            "closed": {
+              "rank": 0,
+              "status": "no noise"
+            },
+            "repair": {
+              "rank": 8,
+              "status": "not adjoint closed"
+            }
+          },
+          {
+            "real": false,
+            "d": 8,
+            "closed": {
+              "rank": 0,
+              "status": "no noise"
+            },
+            "repair": {
+              "rank": 8,
+              "status": "not adjoint closed"
+            }
+          },
+          {
+            "real": false,
+            "d": 16,
+            "closed": {
+              "rank": 0,
+              "status": "no noise"
+            },
+            "repair": {
+              "rank": 16,
+              "status": "not adjoint closed"
+            }
+          },
+          {
+            "real": false,
+            "d": 27,
+            "closed": {
+              "rank": 0,
+              "status": "no noise"
+            },
+            "repair": {
+              "rank": 27,
+              "status": "not adjoint closed"
+            }
+          }
+        ],
+        "clocks": [
+          {
+            "rank": 3,
+            "center": 0,
+            "sectors": [
+              2
+            ],
+            "multiplicity": 3,
+            "off_block_norm": 0.0,
+            "status": "incomplete",
+            "d": 6,
+            "cutoff": 2,
+            "through_two": 3
+          },
+          {
+            "rank": 11,
+            "center": 0,
+            "sectors": [
+              2,
+              3
+            ],
+            "multiplicity": 1,
+            "off_block_norm": 0.0,
+            "status": "independent",
+            "d": 6,
+            "cutoff": 3,
+            "through_two": 35,
+            "coupled": {
+              "rank": 11,
+              "center": 0,
+              "sectors": [
+                2,
+                3
+              ],
+              "multiplicity": 1,
+              "off_block_norm": 0.707106781,
+              "status": "correlated"
+            },
+            "matched": {
+              "rank": 11,
+              "center": 0,
+              "sectors": [
+                2,
+                3
+              ],
+              "multiplicity": 1,
+              "off_block_norm": 0.0,
+              "status": "independent"
+            }
+          },
+          {
+            "rank": 35,
+            "center": 0,
+            "sectors": [
+              6
+            ],
+            "multiplicity": 1,
+            "off_block_norm": 0.0,
+            "status": "global",
+            "d": 6,
+            "cutoff": 6,
+            "through_two": 35
+          },
+          {
+            "rank": 15,
+            "center": 3,
+            "status": "nonzero center",
+            "d": 8,
+            "cutoff": 5,
+            "through_two": 15
+          },
+          {
+            "rank": 8,
+            "center": 8,
+            "status": "nonzero center",
+            "d": 27,
+            "cutoff": 5,
+            "through_two": 8
+          },
+          {
+            "rank": 35,
+            "center": 0,
+            "sectors": [
+              2,
+              3,
+              5
+            ],
+            "multiplicity": 1,
+            "off_block_norm": 0.0,
+            "status": "independent",
+            "d": 30,
+            "cutoff": 5,
+            "through_two": 323
+          }
+        ],
+        "planted": [
+          {
+            "q": 2,
+            "real": true,
+            "result": {
+              "rank": 9,
+              "center": 0,
+              "sectors": [
+                2,
+                2,
+                2
+              ],
+              "multiplicity": 1,
+              "off_block_norm": 0.0,
+              "status": "independent"
+            }
+          },
+          {
+            "q": 2,
+            "real": false,
+            "result": {
+              "rank": 9,
+              "center": 0,
+              "sectors": [
+                2,
+                2,
+                2
+              ],
+              "multiplicity": 1,
+              "off_block_norm": 0.0,
+              "status": "independent"
+            }
+          },
+          {
+            "q": 3,
+            "real": false,
+            "result": {
+              "rank": 24,
+              "center": 0,
+              "sectors": [
+                3,
+                3,
+                3
+              ],
+              "multiplicity": 1,
+              "off_block_norm": 0.0,
+              "status": "independent"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "seed": 74132,
+      "data": {
+        "repair": [
+          {
+            "real": true,
+            "d": 8,
+            "closed": {
+              "rank": 0,
+              "status": "no noise"
+            },
+            "repair": {
+              "rank": 8,
+              "status": "not adjoint closed"
+            }
+          },
+          {
+            "real": false,
+            "d": 8,
+            "closed": {
+              "rank": 0,
+              "status": "no noise"
+            },
+            "repair": {
+              "rank": 8,
+              "status": "not adjoint closed"
+            }
+          },
+          {
+            "real": false,
+            "d": 16,
+            "closed": {
+              "rank": 0,
+              "status": "no noise"
+            },
+            "repair": {
+              "rank": 16,
+              "status": "not adjoint closed"
+            }
+          },
+          {
+            "real": false,
+            "d": 27,
+            "closed": {
+              "rank": 0,
+              "status": "no noise"
+            },
+            "repair": {
+              "rank": 27,
+              "status": "not adjoint closed"
+            }
+          }
+        ],
+        "clocks": [
+          {
+            "rank": 3,
+            "center": 0,
+            "sectors": [
+              2
+            ],
+            "multiplicity": 3,
+            "off_block_norm": 0.0,
+            "status": "incomplete",
+            "d": 6,
+            "cutoff": 2,
+            "through_two": 3
+          },
+          {
+            "rank": 11,
+            "center": 0,
+            "sectors": [
+              2,
+              3
+            ],
+            "multiplicity": 1,
+            "off_block_norm": 0.0,
+            "status": "independent",
+            "d": 6,
+            "cutoff": 3,
+            "through_two": 35,
+            "coupled": {
+              "rank": 11,
+              "center": 0,
+              "sectors": [
+                2,
+                3
+              ],
+              "multiplicity": 1,
+              "off_block_norm": 0.707106781,
+              "status": "correlated"
+            },
+            "matched": {
+              "rank": 11,
+              "center": 0,
+              "sectors": [
+                2,
+                3
+              ],
+              "multiplicity": 1,
+              "off_block_norm": 0.0,
+              "status": "independent"
+            }
+          },
+          {
+            "rank": 35,
+            "center": 0,
+            "sectors": [
+              6
+            ],
+            "multiplicity": 1,
+            "off_block_norm": 0.0,
+            "status": "global",
+            "d": 6,
+            "cutoff": 6,
+            "through_two": 35
+          },
+          {
+            "rank": 15,
+            "center": 3,
+            "status": "nonzero center",
+            "d": 8,
+            "cutoff": 5,
+            "through_two": 15
+          },
+          {
+            "rank": 8,
+            "center": 8,
+            "status": "nonzero center",
+            "d": 27,
+            "cutoff": 5,
+            "through_two": 8
+          },
+          {
+            "rank": 35,
+            "center": 0,
+            "sectors": [
+              2,
+              3,
+              5
+            ],
+            "multiplicity": 1,
+            "off_block_norm": 0.0,
+            "status": "independent",
+            "d": 30,
+            "cutoff": 5,
+            "through_two": 323
+          }
+        ],
+        "planted": [
+          {
+            "q": 2,
+            "real": true,
+            "result": {
+              "rank": 9,
+              "center": 0,
+              "sectors": [
+                2,
+                2,
+                2
+              ],
+              "multiplicity": 1,
+              "off_block_norm": 0.0,
+              "status": "independent"
+            }
+          },
+          {
+            "q": 2,
+            "real": false,
+            "result": {
+              "rank": 9,
+              "center": 0,
+              "sectors": [
+                2,
+                2,
+                2
+              ],
+              "multiplicity": 1,
+              "off_block_norm": 0.0,
+              "status": "independent"
+            }
+          },
+          {
+            "q": 3,
+            "real": false,
+            "result": {
+              "rank": 24,
+              "center": 0,
+              "sectors": [
+                3,
+                3,
+                3
+              ],
+              "multiplicity": 1,
+              "off_block_norm": 0.0,
+              "status": "independent"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "triangle": [
+    {
+      "q": 2,
+      "latin": 2,
+      "trials": 4,
+      "successes": 0,
+      "repetition": {
+        "empty": [
+          0,
+          0
+        ],
+        "A": [
+          1,
+          1
+        ],
+        "B": [
+          1,
+          1
+        ],
+        "AB": [
+          1,
+          1
+        ],
+        "C": [
+          1,
+          1
+        ],
+        "AC": [
+          1,
+          1
+        ],
+        "BC": [
+          1,
+          1
+        ],
+        "ABC": [
+          2,
+          1
+        ]
+      },
+      "witness": null
+    },
+    {
+      "q": 3,
+      "latin": 12,
+      "trials": 144,
+      "successes": 72,
+      "repetition": {
+        "empty": [
+          0,
+          0
+        ],
+        "A": [
+          1,
+          1
+        ],
+        "B": [
+          1,
+          1
+        ],
+        "AB": [
+          1,
+          1
+        ],
+        "C": [
+          1,
+          1
+        ],
+        "AC": [
+          1,
+          1
+        ],
+        "BC": [
+          1,
+          1
+        ],
+        "ABC": [
+          2,
+          1
+        ]
+      },
+      "witness": {
+        "words": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              0
+            ]
+          ]
+        ],
+        "information": {
+          "empty": [
+            0,
+            0
+          ],
+          "A": [
+            0,
+            0
+          ],
+          "B": [
+            0,
+            0
+          ],
+          "AB": [
+            2,
+            1
+          ],
+          "C": [
+            0,
+            0
+          ],
+          "AC": [
+            2,
+            1
+          ],
+          "BC": [
+            2,
+            1
+          ],
+          "ABC": [
+            2,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}
