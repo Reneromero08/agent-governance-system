@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[Programmable return measurements](return_lens.md) recovered all 12 observed blind machines. Two chains reached depth two. The learned objective still missed identities.
+
 [Invariants as experiments](reflex.md) joins native Eigen updates, restored .holo programs, FormalGen and learned diagnostic choice. See the [persistent goal](REFLEX_TEST.md).
 
 [Question selection from terminal rewards](strategy_stop.md) records the two completed families and the odd-cycle counterexample that stopped gate 027.

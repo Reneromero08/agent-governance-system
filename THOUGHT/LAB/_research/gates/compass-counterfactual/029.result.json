@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/lens_pairs.json",
+  "sha256": "852265aaf5cb0274799011a131d00a236b0c420376784c577f093d7e35f584a7",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_return_lens.py check && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_return_lens.py",
+  "limits": "Competitive loss in all three families. Recovered 12/12 observed constant devices, none available in grid7. Two depth-two machines. No strict edge needed its parent update. Carry beats device reset on two families and ties on ring5. No all-family capability passes. Supplied sensor grammar, simulation only."
+}
