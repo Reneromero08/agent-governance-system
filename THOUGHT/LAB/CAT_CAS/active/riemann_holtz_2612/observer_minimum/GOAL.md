@@ -444,3 +444,15 @@ associated half-space construction gave a simplex in each basis.
 Global entanglement alone did not identify neighbors. Keep the program
 open. Next require a prediction of propagation from correlations and
 test competing dynamics with the same starting state.
+
+### Quantum geometry 002 · predict the journey of a bit
+
+[Proof and full controls](PROPAGATION.md) · [Switch the dynamics](propagation.html) · [Ledger](propagation.json)
+
+Equal exchange made the signed response exactly predictable from a
+static correlation distance. It identified the strongest receiver for
+all 896 fresh senders. With one mode coupled more strongly, complex
+conjugation reversed the winning receiver in 5,470 of 6,016 fresh cases
+while preserving complete pair data. A three-mode correlation restored
+the prediction. The model has no travel front. The open test is whether
+three-mode data suffice when two modes have different couplings.
