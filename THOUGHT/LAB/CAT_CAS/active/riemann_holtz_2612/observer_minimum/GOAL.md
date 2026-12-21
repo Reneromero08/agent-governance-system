@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · survival and recursive self-repair
+
+**Raúl · Codex-KB151-Audit · personal work only.** Does survival
+under damage, with the ability to repair the next loss, generate an
+invariant geometry or a semiotic triangle? [Three-round contract](SURVIVAL.md).
+Supply no observer or split. Preserve the closed reversible baseline.
+The prior feedback census stays closed. Stop after three rounds.
+
 ## Persistent research goal · recursive distinctions and causal necessity
 
 **Raúl · Codex-KB151-Audit · personal work only.** Test whether
