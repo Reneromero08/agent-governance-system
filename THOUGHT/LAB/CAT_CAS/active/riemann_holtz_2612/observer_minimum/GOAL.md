@@ -548,3 +548,17 @@ has a linear ceiling, including on a supplied cubic network. Direct
 reliable arrival times can violate the triangle inequality. Keep the
 goal open for charged local relays and the consistency of distances
 inferred by separate observers.
+
+### Quantum geometry 010 · what one echo can identify
+
+[Proof and results](ECHO.md) · [Compare return curves](echo.html) · [Ledger](echo_dimension.json) · [Frozen test](ECHO_PLAN.md)
+
+None of nine anonymous networks sustained a return exponent near three.
+The supplied 3D calibration also missed the frozen cutoff. The decisive
+ambiguity is exact. Four weighted trees with volume powers one through
+four give the same first-return law forever and a spectral dimension
+of three. With uniform links, any finite deadline can hide a compact
+direction. Even all port amplitudes forever can miss the size of the
+second shell on two 12-station networks. Keep the goal open for a
+marked probe away from the observer, charging for placement and
+readout without a supplied map.
