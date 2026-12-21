@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/canopy_pairs.json",
+  "sha256": "7b35d94619476aa0e7f5a07161dc0e7186921c936080e61b9d50d860390d27f3",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B -W error audit_canopy.py check && python3 -B -W error canopy_check.py && python3 -B -W error canopy_shadow.py && python3 -B -W error canopy_proof.py",
+  "limits": "Stop local tuning. Exact service on 96 incidents. Keeping the previous program saved 39 then cost 80 and 87 compared with rebuilding. One strict link, no second link. Signal clips losses to zero. The separate count-pricing bound concerns histories of fixed length, not forecasts."
+}
