@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[When a local mystery already has a global answer](shoal.md) shows how the Compass separated identical echoes and spent almost half its launches on questions the rest of the evidence had settled.
+
 [The rule that writes the next sensor](thatch.md) follows three program revisions to a minimum-bit encoder and a two-way conflict the learned rule cannot escape.
 
 [Which trials can settle the comparison?](hedge.md) shows how the Compass learned an optimal batching rule and why five sites can require a conditional explanation of failure.
