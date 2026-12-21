@@ -434,6 +434,13 @@ between finite quantum observers under information conservation.
 the exploratory next steps below. This lane is separate from the
 computational Walls and the catalytic hardware objective.
 
+**Three rounds complete · stopped.** [Synthesis](FOUNDATIONS_RESULT.md)
+· [Replay](foundations.html) · [Ledger](foundations.json). Conservation
+and finite record consistency did not identify concrete observers.
+Conditional on a candidate split, the equal-distance rank followed
+observer count minus one and survived a fully separable knockout.
+Do not infer physical space from that rank. No further rounds scheduled.
+
 **Closed by user direction.** Quantum geometry 010–013 and its 014
 continuation are retired. No more observer studies on supplied networks,
 including adaptive repairs of reconstructed maps. Retain 001–014 as

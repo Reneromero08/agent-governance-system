@@ -20,6 +20,14 @@ predict an independent response and survive tests against changes of
 representation. Only an effect absent in suitable separable controls
 can be attributed to entanglement. One knockout cannot prove necessity.
 
+## Closeout · 3 of 3 rounds complete
+
+[Read the synthesis and proofs](FOUNDATIONS_RESULT.md) · [Replay the controls](foundations.html)
+· [Ledger](foundations.json). The original protocol below is preserved.
+No unique physical split was identified. The apparent dimension followed
+the number of records and survived removal of entanglement. No further
+round is active. The persistent research question remains on record.
+
 ## Inputs and what counts as consistency
 
 The inference procedure receives an unlabeled finite self-adjoint
