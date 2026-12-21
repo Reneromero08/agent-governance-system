@@ -2,7 +2,7 @@
 
 FRAME: calibration
 CARRIER: software_orbit
-REPRO: python3 -B joint.py --verify && python3 -B joint_check.py
+REPRO: python3 -B emergence.py --verify && python3 -B emergence_check.py
 Research-Gate: diagnostic theory, autonomous record formation and causal ambiguity
 
 **Persistent Lab goal · Raúl · Codex-KB151-Audit · personal work only.**
@@ -79,3 +79,10 @@ statistics. Require basis invariance and agreement across compatible
 descriptions even on the first arrival before inferring a physical
 distance. Do not promote arbitrary algebra completions as discoveries.
 Stop after this test, including if the relation is ambiguous.
+
+## Closeout · 3/3 complete
+
+[Result and proof](JOINT_RESULT.md) · [Replay](emergence.html) ·
+[Ledger](emergence.json). The fitted histories leave receiver identity
+ambiguous under intervention. Stop. The original protocol is in
+6868facd5. Only the replay filenames above were corrected at closeout.

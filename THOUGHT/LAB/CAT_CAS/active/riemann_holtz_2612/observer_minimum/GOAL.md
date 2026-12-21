@@ -431,9 +431,14 @@ work a direct implementation cannot absorb.
 information-preserving quantum system generate persistent records
 that affect subsequent evolution, with both the observers and their
 mutual geometry identified by the dynamics? [Three-round protocol](JOINT_GOAL.md).
-No supplied split or network. This replaces the static question as the
-active physics question. Its own three-round limit is binding. The
-earlier program remains closed.
+No supplied split or network. The earlier program remains closed.
+
+**Three rounds complete · stopped.** [Synthesis](JOINT_RESULT.md) ·
+[Replay](emergence.html) · [Ledger](emergence.json). Timed clock controls
+supported exact records. The same sender operation could have zero or
+maximal next-tick influence depending on which receiver fit the observed
+history. Removing entanglement preserved the conditional symbol predictions.
+No unique observer pair or geometry identified. No fourth round.
 
 ## Foundational physics · prior consistency question
 

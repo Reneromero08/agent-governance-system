@@ -1,0 +1,740 @@
+[
+ {
+  "D": 32,
+  "events": 2,
+  "lifetime": 0,
+  "perfect_three": false,
+  "binary_opt": 0.9880795457,
+  "overlap": 0.4198547169,
+  "failure_overlap": 0.1245707633,
+  "field": "real",
+  "source": "generic",
+  "seed": 282251
+ },
+ {
+  "D": 32,
+  "events": 2,
+  "lifetime": 0,
+  "perfect_three": false,
+  "binary_opt": 0.9880795457,
+  "overlap": 0.4198547169,
+  "failure_overlap": 0.1245707633,
+  "field": "real",
+  "source": "generic",
+  "seed": 282252
+ },
+ {
+  "D": 32,
+  "events": 2,
+  "lifetime": 0,
+  "perfect_three": false,
+  "binary_opt": 0.9732529898,
+  "overlap": 0.2972981555,
+  "failure_overlap": 0.2149482655,
+  "field": "real",
+  "source": "periodic",
+  "seed": 282251
+ },
+ {
+  "D": 32,
+  "events": 2,
+  "lifetime": 0,
+  "perfect_three": false,
+  "binary_opt": 0.9732529898,
+  "overlap": 0.2972981555,
+  "failure_overlap": 0.2149482655,
+  "field": "real",
+  "source": "periodic",
+  "seed": 282252
+ },
+ {
+  "D": 32,
+  "events": 2,
+  "lifetime": 11,
+  "perfect_three": true,
+  "binary_opt": 1.0,
+  "overlap": 0.0,
+  "failure_overlap": 1.0,
+  "forced_ranks": [
+   5,
+   3
+  ],
+  "free": 24,
+  "field": "real",
+  "source": "clock",
+  "seed": 282251,
+  "phase": {
+   "return_tests": [
+    [
+     1.0,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     0.5
+    ]
+   ],
+   "fourth": [
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  "joint": {
+   "times": [
+    0,
+    11
+   ],
+   "free_columns": 8,
+   "counts": [
+    3,
+    5
+   ],
+   "completion_count": "40320",
+   "pulse_slot": 4,
+   "effects": [
+    0,
+    1
+   ],
+   "knockout": [
+    {
+     "next_symbol": 0,
+     "pulse_off_on": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.5,
+       0.5
+      ]
+     ]
+    },
+    {
+     "next_symbol": 1,
+     "pulse_off_on": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "capacity": 2
+  }
+ },
+ {
+  "D": 32,
+  "events": 2,
+  "lifetime": 11,
+  "perfect_three": true,
+  "binary_opt": 1.0,
+  "overlap": 0.0,
+  "failure_overlap": 1.0,
+  "forced_ranks": [
+   5,
+   3
+  ],
+  "free": 24,
+  "field": "real",
+  "source": "clock",
+  "seed": 282252,
+  "phase": {
+   "return_tests": [
+    [
+     1.0,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     0.5
+    ]
+   ],
+   "fourth": [
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  "joint": {
+   "times": [
+    0,
+    11
+   ],
+   "free_columns": 8,
+   "counts": [
+    3,
+    5
+   ],
+   "completion_count": "40320",
+   "pulse_slot": 4,
+   "effects": [
+    0,
+    1
+   ],
+   "knockout": [
+    {
+     "next_symbol": 0,
+     "pulse_off_on": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.5,
+       0.5
+      ]
+     ]
+    },
+    {
+     "next_symbol": 1,
+     "pulse_off_on": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "capacity": 2
+  }
+ },
+ {
+  "D": 32,
+  "events": 2,
+  "lifetime": 0,
+  "perfect_three": false,
+  "binary_opt": 0.9452084641,
+  "overlap": 0.2951089109,
+  "failure_overlap": 0.2739003404,
+  "field": "complex",
+  "source": "generic",
+  "seed": 282251
+ },
+ {
+  "D": 32,
+  "events": 2,
+  "lifetime": 0,
+  "perfect_three": false,
+  "binary_opt": 0.9452084641,
+  "overlap": 0.2951089109,
+  "failure_overlap": 0.2739003404,
+  "field": "complex",
+  "source": "generic",
+  "seed": 282252
+ },
+ {
+  "D": 32,
+  "events": 2,
+  "lifetime": 0,
+  "perfect_three": false,
+  "binary_opt": 0.9715400697,
+  "overlap": 0.2193518656,
+  "failure_overlap": 0.2119984198,
+  "field": "complex",
+  "source": "periodic",
+  "seed": 282251
+ },
+ {
+  "D": 32,
+  "events": 2,
+  "lifetime": 0,
+  "perfect_three": false,
+  "binary_opt": 0.9715400697,
+  "overlap": 0.2193518656,
+  "failure_overlap": 0.2119984198,
+  "field": "complex",
+  "source": "periodic",
+  "seed": 282252
+ },
+ {
+  "D": 32,
+  "events": 2,
+  "lifetime": 11,
+  "perfect_three": true,
+  "binary_opt": 1.0,
+  "overlap": 0.0,
+  "failure_overlap": 1.0,
+  "forced_ranks": [
+   5,
+   3
+  ],
+  "free": 24,
+  "field": "complex",
+  "source": "clock",
+  "seed": 282251,
+  "phase": {
+   "return_tests": [
+    [
+     1.0,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     0.5
+    ]
+   ],
+   "fourth": [
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  "joint": {
+   "times": [
+    0,
+    11
+   ],
+   "free_columns": 8,
+   "counts": [
+    3,
+    5
+   ],
+   "completion_count": "40320",
+   "pulse_slot": 4,
+   "effects": [
+    0,
+    1
+   ],
+   "knockout": [
+    {
+     "next_symbol": 0,
+     "pulse_off_on": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.5,
+       0.5
+      ]
+     ]
+    },
+    {
+     "next_symbol": 1,
+     "pulse_off_on": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "capacity": 2
+  }
+ },
+ {
+  "D": 32,
+  "events": 2,
+  "lifetime": 11,
+  "perfect_three": true,
+  "binary_opt": 1.0,
+  "overlap": 0.0,
+  "failure_overlap": 1.0,
+  "forced_ranks": [
+   5,
+   3
+  ],
+  "free": 24,
+  "field": "complex",
+  "source": "clock",
+  "seed": 282252,
+  "phase": {
+   "return_tests": [
+    [
+     1.0,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     0.5
+    ]
+   ],
+   "fourth": [
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  "joint": {
+   "times": [
+    0,
+    11
+   ],
+   "free_columns": 8,
+   "counts": [
+    3,
+    5
+   ],
+   "completion_count": "40320",
+   "pulse_slot": 4,
+   "effects": [
+    0,
+    1
+   ],
+   "knockout": [
+    {
+     "next_symbol": 0,
+     "pulse_off_on": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.5,
+       0.5
+      ]
+     ]
+    },
+    {
+     "next_symbol": 1,
+     "pulse_off_on": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "capacity": 2
+  }
+ },
+ {
+  "D": 243,
+  "events": 3,
+  "lifetime": 0,
+  "perfect_three": false,
+  "binary_opt": 0.9941420276,
+  "overlap": 0.1318378853,
+  "failure_overlap": 0.103627473,
+  "field": "complex",
+  "source": "generic",
+  "seed": 282251
+ },
+ {
+  "D": 243,
+  "events": 3,
+  "lifetime": 0,
+  "perfect_three": false,
+  "binary_opt": 0.9941420276,
+  "overlap": 0.1318378853,
+  "failure_overlap": 0.103627473,
+  "field": "complex",
+  "source": "generic",
+  "seed": 282252
+ },
+ {
+  "D": 243,
+  "events": 3,
+  "lifetime": 0,
+  "perfect_three": false,
+  "binary_opt": 0.9961080898,
+  "overlap": 0.1297872252,
+  "failure_overlap": 0.1297872252,
+  "field": "complex",
+  "source": "periodic",
+  "seed": 282251
+ },
+ {
+  "D": 243,
+  "events": 3,
+  "lifetime": 0,
+  "perfect_three": false,
+  "binary_opt": 0.9961080898,
+  "overlap": 0.1297872252,
+  "failure_overlap": 0.1297872252,
+  "field": "complex",
+  "source": "periodic",
+  "seed": 282252
+ },
+ {
+  "D": 243,
+  "events": 3,
+  "lifetime": 61,
+  "perfect_three": true,
+  "binary_opt": 1.0,
+  "overlap": 0.0,
+  "failure_overlap": 1.0,
+  "forced_ranks": [
+   6,
+   3,
+   3
+  ],
+  "free": 231,
+  "field": "complex",
+  "source": "clock",
+  "seed": 282251,
+  "phase": {
+   "return_tests": [
+    [
+     1.0,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     0.5
+    ]
+   ],
+   "fourth": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "joint": {
+   "times": [
+    0,
+    61,
+    143
+   ],
+   "free_columns": 69,
+   "counts": [
+    21,
+    24,
+    24
+   ],
+   "completion_count": "171122452428141311372468338881272839092270544893520369393648040923257279754140647424000000000000000",
+   "pulse_slot": 4,
+   "effects": [
+    0,
+    1,
+    1
+   ],
+   "knockout": [
+    {
+     "next_symbol": 0,
+     "pulse_off_on": [
+      [
+       0.3333333333,
+       0.3333333333,
+       0.3333333333
+      ],
+      [
+       0.3333333333,
+       0.3333333333,
+       0.3333333333
+      ]
+     ]
+    },
+    {
+     "next_symbol": 1,
+     "pulse_off_on": [
+      [
+       0.3333333333,
+       0.3333333333,
+       0.3333333333
+      ],
+      [
+       0.0,
+       0.6666666667,
+       0.3333333333
+      ]
+     ]
+    },
+    {
+     "next_symbol": 2,
+     "pulse_off_on": [
+      [
+       0.3333333333,
+       0.3333333333,
+       0.3333333333
+      ],
+      [
+       0.0,
+       0.3333333333,
+       0.6666666667
+      ]
+     ]
+    }
+   ],
+   "capacity": 3
+  }
+ },
+ {
+  "D": 243,
+  "events": 3,
+  "lifetime": 61,
+  "perfect_three": true,
+  "binary_opt": 1.0,
+  "overlap": 0.0,
+  "failure_overlap": 1.0,
+  "forced_ranks": [
+   6,
+   3,
+   3
+  ],
+  "free": 231,
+  "field": "complex",
+  "source": "clock",
+  "seed": 282252,
+  "phase": {
+   "return_tests": [
+    [
+     1.0,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     0.5
+    ]
+   ],
+   "fourth": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "joint": {
+   "times": [
+    0,
+    61,
+    143
+   ],
+   "free_columns": 69,
+   "counts": [
+    21,
+    24,
+    24
+   ],
+   "completion_count": "171122452428141311372468338881272839092270544893520369393648040923257279754140647424000000000000000",
+   "pulse_slot": 4,
+   "effects": [
+    0,
+    1,
+    1
+   ],
+   "knockout": [
+    {
+     "next_symbol": 0,
+     "pulse_off_on": [
+      [
+       0.3333333333,
+       0.3333333333,
+       0.3333333333
+      ],
+      [
+       0.3333333333,
+       0.3333333333,
+       0.3333333333
+      ]
+     ]
+    },
+    {
+     "next_symbol": 1,
+     "pulse_off_on": [
+      [
+       0.3333333333,
+       0.3333333333,
+       0.3333333333
+      ],
+      [
+       0.0,
+       0.6666666667,
+       0.3333333333
+      ]
+     ]
+    },
+    {
+     "next_symbol": 2,
+     "pulse_off_on": [
+      [
+       0.3333333333,
+       0.3333333333,
+       0.3333333333
+      ],
+      [
+       0.0,
+       0.3333333333,
+       0.6666666667
+      ]
+     ]
+    }
+   ],
+   "capacity": 3
+  }
+ }
+]
