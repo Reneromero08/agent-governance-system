@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/021",
+  "change": "Replace online prediction and supplied predecessor extension with synthesis of one portable two-argument measurement opcode from unresolved full reference partitions. Prove a reset language obstruction and require causal cross-family transfer on three new anonymous noncommuting dispatcher families.",
+  "objective": "Certify the complete anonymous reference mapping on every 16-service rack. No guessing or fitting across holdouts. See PROTOCOL_LANGUAGE_TEST.md in the same freeze.",
+  "metric": "Number of whole racks with a unique, correct bijection out of 96 per family. No partial credit. Equal total allowance per arm including discovery. Count service calls and input bytes, report CPU, memory, receipt and tape costs separately.",
+  "direction": "max",
+  "mechanism": "Detect exhausted reset observations, induce one parameterized operation by generic algebraic program synthesis on training partitions, restore only the operation and bind it to new local instruments at deployment.",
+  "baseline": "Highest completed count by exhaustive L0, commutator, shortlex direct mixed probes, random single-slot grammar, or fresh random mixed probes at every binding.",
+  "baseline_reason": "The full legacy language is indistinguishable on orientation twins. The other alternatives get the same expanded column budget and even allow direct mixed words without discovering an operation.",
+  "prediction": "All 96 exact bijections in every family with at least 12 more complete racks than the strongest registered rival and exactly 96 lost after single-slot deletion.",
+  "falsifier": "Any unresolved live rack, incorrect match, incomplete legacy census, failed training trigger, invalid composition, surviving knockout, insufficient margin, reversed-reference or response relabel drift, restoration failure or cap breach stops this single gate.",
+  "intervention": "Complete live mappings lost after deleting just the installed operation from a restored learner and replanning with all legacy probes. Require equality of knockout and exhaustive L0 failures.",
+  "negative_control": "Count of differing queries, canonical response partitions, installed operation or mapped decisions after reversing reference order and bijectively renaming response labels, undoing the order at comparison.",
+  "uncertainty_method": "Exact finite paired census of all preassigned cases. Zero arithmetic uncertainty, no population, probability or unseen-family extrapolation.",
+  "min_effect": 12,
+  "min_signal": 96,
+  "max_noise": 0,
+  "caps": {
+    "calls": 1250000,
+    "input_bytes": 48000000,
+    "expanded_columns_per_channel": 8,
+    "max_word_bytes": 42,
+    "tape_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "ring5_460501",
+    "grid7_460702",
+    "layer5_460503"
+  ]
+}
