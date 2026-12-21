@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[The exact price of curiosity](briar_unique.md) shows why every universally optimal forecast starts with the same reading and prices a deliberate detour.
+
 [When the best experiment leaves the natural trajectory](briar.md) learns a minimum-cost way to challenge a forecast, with a random case where following the process alone needs an extra reading.
 
 [When feedback is unavoidable](cedar.md) infers two reusable experiments, bounds feedback for every exact policy and counts the cost of checking the assumption that each switch occurs once.
