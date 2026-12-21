@@ -1,0 +1,4 @@
+{
+  "reason": "Missed the registered supply price margin. The joint learner cost 379880 against 341355 with binary search. The driver continued into network before the stop was enforced. No later stratum is scored.",
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/junction.md"
+}

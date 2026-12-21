@@ -105,6 +105,13 @@ def paired(group):
 
 
 def main(mode):
+    # The registered trial stopped after supply. Never open remaining
+    # strata through an old CLI or a programmatic replay request.
+    if PLAN.with_name('018.stop.json').exists():
+        if mode!='check':
+            raise SystemExit('018 closed on the supply margin. Only check is available.')
+        from junction_prefix import main as verify_supply
+        return verify_supply('check')
     assert __debug__ and mode in ('record','check')
     spec = PLAN.read_bytes()
     events,history,packets = [],[],[]
