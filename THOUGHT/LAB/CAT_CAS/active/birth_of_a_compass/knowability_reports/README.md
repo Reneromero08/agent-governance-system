@@ -62,6 +62,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [What the Compass cannot learn from individual answers](junction_freedom.md) proves which implications can survive between unresolved cases and gives a sharp threshold counterexample.
 
+[What did the Compass earn, and what did we give it?](cofactor.md) prices a supplied law, reconstructs an unseen device and records the failed learned search.
+
 [From a learned equation to a challenge](transport.md) tests a three-link chain and shows when a final probe can certify a predictor without adding a class.
 
 [Learning from a paid reference](access.md) shows why an unnecessary purchase can teach a reusable experiment and why no online rule always buys the minimum.

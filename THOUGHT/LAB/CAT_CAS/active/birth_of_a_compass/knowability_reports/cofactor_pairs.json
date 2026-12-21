@@ -1,0 +1,1 @@
+{"plan_sha256":"dd72b5cf1b4fc4bfc410c58d23d18b54c9a9725b9675c8b0e34f3f6af26cc276","rows":{"mixed1001101":{"baseline":{"costs":{"calls":3147,"visits":26190},"value":227598},"candidate":{"costs":{"calls":3183,"visits":30405},"value":234117},"noise":0,"signal":0,"uncertainty":0,"valid":true}},"trials":["ordered"]}

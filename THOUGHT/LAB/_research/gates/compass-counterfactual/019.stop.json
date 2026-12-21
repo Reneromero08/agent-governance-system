@@ -1,0 +1,4 @@
+{
+  "reason": "First mixed device missed the 128-unit margin. Learned search cost 234117 against 227598 with midpoint and size ordering. The stream stopped before opening any later device. All five models verified.",
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/cofactor.md"
+}
