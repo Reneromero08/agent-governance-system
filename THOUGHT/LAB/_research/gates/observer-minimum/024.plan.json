@@ -1,0 +1,34 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/023",
+  "change": "Tighten the interval to 8500. Compile known pair topology into equal-budget vector code and counterbalance cold order within seed.",
+  "objective": "Can one fixed site order meet 8500 advance and 5000 reply instructions on 64 sites alongside rotating order?",
+  "metric": "Paired full guest time ratio of best eligible rotation to best eligible fixed layout with both maxima capped, reporting feasibility separately.",
+  "direction": "min",
+  "mechanism": "Trade read-only code for advance work by embedding the six predetermined layer schedules into both direct and rotating vector routines.",
+  "baseline": "The faster qualifying fixed mask order implementation, looped or specialized, with equal SSE2, packing, read-only and clean memory limits",
+  "baseline_reason": "Direct keeps its cheap reader and gets the same static pair addresses, no loop overhead in the four pair updates, and the same paired timing protocol.",
+  "prediction": "Fixed order can close the 109-instruction deficit. A separate speed claim requires rotation to save five percent against the strongest eligible direct method.",
+  "falsifier": "Any joint miss disqualifies that method. Any score, prefix, inverse or control error stops the batch. A small time difference cannot justify further tuning.",
+  "intervention": "Fraction of post-zero requests whose answers differ when applied to the immediately preceding layer",
+  "negative_control": "Faults under changed guards and changed future events including any difference in the state at the shared cut",
+  "uncertainty_method": "Largest deviation about six paired median total ratios after averaging complementary executions of each frozen stream.",
+  "min_effect": 0.05,
+  "min_signal": 0.1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "clean_bytes": 256,
+    "readonly_bytes": 61568,
+    "interval": 8500,
+    "reply": 5000
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "25751-25756-64-sparse",
+    "25751-25756-64-dense",
+    "25751-25756-64-burst",
+    "25751-25756-64-boundary",
+    "25751-25756-64-stress"
+  ]
+}
