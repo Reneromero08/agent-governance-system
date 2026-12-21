@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/017",
+  "change": "Pair launches with outages. Allow a synthesized query that is no customer's proposal, testing a simultaneous dispute on both frontiers. Resolve two sealed price batches per service.",
+  "objective": "Certify all minimum-price launches and minimum-price outage sets at lower metered experimental cost, including setup and withheld later requests.",
+  "metric": "Sum 64 plus enabled handle count per physical test in both batches, per stratum. All orders require the exact optimum. Report computation, storage and diagnostic replays separately.",
+  "direction": "min",
+  "mechanism": "Derive competing lower bounds from all signed evidence. Compile a new bidirectional question by maximizing guaranteed progress across still-possible outcomes, then develop its answer into a reusable minimal fact.",
+  "baseline": "Best stratum total among the same planner restricted to individual proposals, sequential Keystone with shared evidence, and a static binary-search tree with joint queries.",
+  "baseline_reason": "The direct rival reasons about all pending goals at every step and shares the same adaptive refinement. The sequential solver shares every answer. Binary discriminates the effect of persistent threshold learning.",
+  "prediction": "Save at least 512 tariff units per stratum over the best rival, including at least 512 versus suppressing invented joint probes.",
+  "falsifier": "Any certification or control error, breached budget or missed margin stops local tuning. Guaranteed immediate progress need not predict total bill.",
+  "intervention": "Positive extra spend from restricting primary experiments to individual open proposals while keeping joint ranking, learned refinement and full memory.",
+  "negative_control": "Count sites with changed traces, answers or costs after reversing and decoding only the wire bit in an independently trained twin.",
+  "uncertainty_method": "Exact totals on one unfiltered ordered census, no population inference. No outcome-driven retry.",
+  "min_effect": 512,
+  "min_signal": 512,
+  "max_noise": 0,
+  "caps": {
+    "calls": 4096,
+    "visits": 262144
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "supply1000101",
+    "network1000201",
+    "matching1000301"
+  ]
+}
