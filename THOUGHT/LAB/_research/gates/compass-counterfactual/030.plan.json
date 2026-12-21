@@ -1,0 +1,33 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/029",
+  "change": "Pair reduction can reverse the ranking of exact diagnoses. Introduce delayed diagnostic credit, witness-based objective correction and intervention on a specific correction before it drives later Eigen gradients. New source and target devices.",
+  "objective": "Maximize exact identities within eleven columns and eight replies on new machines, measuring whether the learner can revise what it trains itself to value.",
+  "metric": "Total exact diagnoses per family. Charge all new source training again per family including return and inverse steps, queries and updates. Report offline interventions, CPU and peak process memory separately.",
+  "direction": "max",
+  "mechanism": "Counterexamples from actual completed paths change a linear utility over partition changes. It trains NativeEigenCore online through restored tapes. Only reward coefficients and Eigen weights transfer.",
+  "baseline": "Strongest whole-family score among fixed proxy, cyclic false credit, rotation, random, shortest, motion, locked source utility and restored proxy with same source weights. Use 027 and balanced decoding for each.",
+  "baseline_reason": "Rotation and motion won 029. Misassignment tests accidental optimization from drifting targets. Fixed and restored objectives distinguish adaptation from carrying weights.",
+  "prediction": "Revising a measurable proxy from consequential errors will sometimes change the next device and yield additional exact diagnoses. Demand twelve extra identities per family over the strongest competitor for competitive advantage.",
+  "falsifier": "Stop on failed controls, excess cost, absent benefit over intact fixed and false attribution arms, or insufficient competitor margin in any family.",
+  "intervention": "Live identities minus max(fixed,cyclic) on each family under the same 027 decoder.",
+  "negative_control": "Count mismatched live vs complemented channel trajectories after decoding including updates, diagnoses, revision and checkpoint digests on source and targets.",
+  "uncertainty_method": "One deterministic paired census of all workers in each stratum. Ordered adaptation within streams. No iid inference, exclusions or selective rescoring.",
+  "min_effect": 12,
+  "min_signal": 6,
+  "max_noise": 0,
+  "caps": {
+    "columns": 220,
+    "scalar": 21500,
+    "permutation_steps": 22000000,
+    "updates": 200,
+    "revisions": 20,
+    "tape_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "appeal_ring5_548511",
+    "appeal_grid7_548712",
+    "appeal_layer5_548513"
+  ]
+}

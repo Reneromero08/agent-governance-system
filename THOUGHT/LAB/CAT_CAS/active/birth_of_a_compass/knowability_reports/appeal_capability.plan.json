@@ -1,0 +1,22 @@
+{
+  "id": "appeal-030",
+  "competition": "compass-counterfactual/030",
+  "source": 548310,
+  "training": 8,
+  "holdouts": [
+    "appeal_ring5_548511",
+    "appeal_grid7_548712",
+    "appeal_layer5_548513"
+  ],
+  "devices": 12,
+  "edits": 10,
+  "diagnosis": 8,
+  "criteria": {
+    "changed_and_better": 2,
+    "transfer": 6,
+    "feedback": 6,
+    "depth_two": 2,
+    "weight_link": 1
+  },
+  "rule": "Require integrity in every family. Grade each criterion separately, requiring its threshold in every family. Two on-stream last-revision cuts must each change action and reduce correct identities. Transfer is the total gain from the learned source objective vs the original objective on untouched devices from identical source weights, independently restarted each time. Feedback is live minus the stronger of unchanged objective and cyclic misassignment with independent training. Strict depth and weight links as 029. No pooling or promotion from capability."
+}
