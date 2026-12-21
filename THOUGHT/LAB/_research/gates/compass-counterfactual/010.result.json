@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/reprise_pairs.json",
+  "sha256": "d6bb8eeb8ffd68563f882d4db20a8499d9e2edd7a1d56b6001cff02193c5bb83",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B -W error audit_reprise.py check && python3 -B -W error reprise_limits.py && python3 -B -W error reprise_proof.py",
+  "limits": "All 624 initial states identified, no reduction in worst preparations versus the optimal fixed menu on any of 72 machines. Prior words increased total calibration calls. Stop local tuning. The separate analytic ring construction is not a scored result."
+}
