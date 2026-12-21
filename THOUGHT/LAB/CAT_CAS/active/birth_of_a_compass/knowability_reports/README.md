@@ -66,6 +66,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [When can a local observation become a new experiment?](folio.md) measures transfer across rewired sheets and tests a single learned operator as a basis for the whole library.
 
+[When does feedback change what can be built?](clasp.md) derives the exact price of a repair from a recovered cell and separates fixed measurements from adaptive decisions.
+
 [From a learned equation to a challenge](transport.md) tests a three-link chain and shows when a final probe can certify a predictor without adding a class.
 
 [Learning from a paid reference](access.md) shows why an unnecessary purchase can teach a reusable experiment and why no online rule always buys the minimum.
