@@ -1,0 +1,92 @@
+{
+  "plan_sha256": "1461f2935c7ff02799c2ed372bbc29dfc11e4f015c09fd01cc6d099d4623737b",
+  "trials": [
+    "v18-live-catalyst-op68-trial-1"
+  ],
+  "rows": {
+    "virgin_braid_d24_s980001": {
+      "candidate": {
+        "value": 1179072.0,
+        "costs": {
+          "clean_ram_bytes": 128,
+          "zeroed_scratchpad_bytes": 0,
+          "net_dirty_bits": 0,
+          "mlp_logit_drift": 0,
+          "extra_oracle_info": 0,
+          "qemu_stratum_seconds": 3.814
+        }
+      },
+      "baseline": {
+        "value": 10414914.75,
+        "costs": {
+          "clean_ram_bytes": 256,
+          "zeroed_scratchpad_bytes": 0,
+          "net_dirty_bits": 0,
+          "mlp_logit_drift": 0,
+          "extra_oracle_info": 0,
+          "qemu_stratum_seconds": 5.267
+        }
+      },
+      "signal": 9235842.75,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 4546120.057
+    },
+    "virgin_expander_d26_s980002": {
+      "candidate": {
+        "value": 2555488.0,
+        "costs": {
+          "clean_ram_bytes": 128,
+          "zeroed_scratchpad_bytes": 0,
+          "net_dirty_bits": 0,
+          "mlp_logit_drift": 0,
+          "extra_oracle_info": 0,
+          "qemu_stratum_seconds": 3.62
+        }
+      },
+      "baseline": {
+        "value": 37911992.667,
+        "costs": {
+          "clean_ram_bytes": 256,
+          "zeroed_scratchpad_bytes": 0,
+          "net_dirty_bits": 0,
+          "mlp_logit_drift": 0,
+          "extra_oracle_info": 0,
+          "qemu_stratum_seconds": 6.96
+        }
+      },
+      "signal": 35356504.667,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 10158635.351
+    },
+    "virgin_broom_d28_s980003": {
+      "candidate": {
+        "value": 2752064.0,
+        "costs": {
+          "clean_ram_bytes": 128,
+          "zeroed_scratchpad_bytes": 0,
+          "net_dirty_bits": 0,
+          "mlp_logit_drift": 0,
+          "extra_oracle_info": 0,
+          "qemu_stratum_seconds": 3.691
+        }
+      },
+      "baseline": {
+        "value": 56945372.833,
+        "costs": {
+          "clean_ram_bytes": 256,
+          "zeroed_scratchpad_bytes": 0,
+          "net_dirty_bits": 0,
+          "mlp_logit_drift": 0,
+          "extra_oracle_info": 0,
+          "qemu_stratum_seconds": 7.929
+        }
+      },
+      "signal": 54193308.833,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 19197308.568
+    }
+  }
+}

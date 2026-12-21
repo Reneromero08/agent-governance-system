@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v18_live_catalyst/live_catalyst_pairs.json",
+  "sha256": "460ceea5f3da424973ef701eb7da893d65205463510948fef4dbb31009fdb2ae",
+  "replay": ".venv-linux/bin/python -B -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v18_live_catalyst/v18_live_catalyst_suite.py",
+  "limits": "Finite bare-metal x86 QEMU/KVM benchmark at n=4096, D in {24,26,28}, S_clean=256B (plus native 64-bit C scale check up to n=131072, S_clean=8KB, borrowing 2.00 MB of live UCI-digits MLP W2 weights). Unconstrained BFS (exceeding S_clean) remains ~300x faster when free RAM >= n bits is available, and baseline wins below the clean-RAM cliff (|R(s)|=20). All five formal C-Walls remain OPEN."
+}

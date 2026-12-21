@@ -1,0 +1,431 @@
+{
+  "gate": "live-catalyst/001",
+  "plan_sha256": "1461f2935c7ff02799c2ed372bbc29dfc11e4f015c09fd01cc6d099d4623737b",
+  "total_kvm_boots": 157,
+  "total_wall_seconds": 69.38,
+  "kvm_build": {
+    "elf_sha256": "382355c8c4dc32b90a30ef1460db3ab1e948993a0fde8e2f2c122be6b94c926e",
+    "size_line": " 544649\t 171072\t19510432\t20226153\t134a069\t/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/v18_live_catalyst_run/build_kvm/v18_live_catalyst.elf",
+    "banned_insns": 0,
+    "banned_libgcc": 0,
+    "mlp_weight_symbols": [
+      "00186040 D g_live_mlp_w3",
+      "00187840 D g_live_mlp_w2",
+      "001a7c40 D g_live_mlp_w1"
+    ]
+  },
+  "kvm_mlp": {
+    "arch": "64->256->256->10 Q10 int16",
+    "total_weight_bytes": 168960,
+    "w2_bytes": 131072,
+    "w2_nonzero_frac": 0.7734,
+    "acc_360": 335,
+    "acc_64": 63,
+    "weights_sha": "3bb64e6bbb6f86cd21a6cc2d270b361bfc88a4fb2093161bd73c01971e424cca",
+    "logits64_sha": "c73524387f6bdf108b3db4056c2e6e7bb4f313fa992bbd9883864c60dfaa2157"
+  },
+  "holdout_strata": {
+    "virgin_braid_d24_s980001": {
+      "n": 4096,
+      "D": 24,
+      "num_primes": 1,
+      "mean_cand_ops": 1179072.0,
+      "mean_base_ops": 10414914.8,
+      "ops_speedup": 8.833,
+      "net_ops_saved": 9235842.8,
+      "ci95_halfwidth": 4546120.1,
+      "lower_95_ops_saved": 4689722.7,
+      "mean_cand_cycles": 36362924.8,
+      "mean_base_cycles": 477851210.6,
+      "cycle_speedup": 13.141,
+      "cand_stratum_seconds": 3.814,
+      "base_stratum_seconds": 5.267,
+      "noise": 0,
+      "valid": true,
+      "kill3_mean_acc_after": 13.0,
+      "kill3_mean_acc_before": 63,
+      "kill3_min_logit_drift": 62931
+    },
+    "virgin_expander_d26_s980002": {
+      "n": 4096,
+      "D": 26,
+      "num_primes": 2,
+      "mean_cand_ops": 2555488.0,
+      "mean_base_ops": 37911992.7,
+      "ops_speedup": 14.836,
+      "net_ops_saved": 35356504.7,
+      "ci95_halfwidth": 10158635.4,
+      "lower_95_ops_saved": 25197869.3,
+      "mean_cand_cycles": 77577443.7,
+      "mean_base_cycles": 1101420103.9,
+      "cycle_speedup": 14.198,
+      "cand_stratum_seconds": 3.62,
+      "base_stratum_seconds": 6.96,
+      "noise": 0,
+      "valid": true,
+      "kill3_mean_acc_after": 13.58,
+      "kill3_mean_acc_before": 63,
+      "kill3_min_logit_drift": 55076
+    },
+    "virgin_broom_d28_s980003": {
+      "n": 4096,
+      "D": 28,
+      "num_primes": 2,
+      "mean_cand_ops": 2752064.0,
+      "mean_base_ops": 56945372.8,
+      "ops_speedup": 20.692,
+      "net_ops_saved": 54193308.8,
+      "ci95_halfwidth": 19197308.6,
+      "lower_95_ops_saved": 34996000.3,
+      "mean_cand_cycles": 85261162.8,
+      "mean_base_cycles": 1377017992.5,
+      "cycle_speedup": 16.151,
+      "cand_stratum_seconds": 3.691,
+      "base_stratum_seconds": 7.929,
+      "noise": 0,
+      "valid": true,
+      "kill3_mean_acc_after": 9.92,
+      "kill3_mean_acc_before": 63,
+      "kill3_min_logit_drift": 50455
+    }
+  },
+  "aux_controls": {
+    "stage_n14_prime_killer": {
+      "L": 44,
+      "n": 133,
+      "D": 45,
+      "M": "17592186044399",
+      "one_prime_ans": 0,
+      "auto_multi_prime_count": 3,
+      "auto_multi_prime_ans": 1,
+      "weights_restored_exact": true
+    },
+    "sub_cliff_honesty": {
+      "n": 4096,
+      "reachable_component": 20,
+      "base_wins": "4/4",
+      "mean_base_ops": 180190.5,
+      "mean_cand_ops": 1179264.0
+    },
+    "adversarial_high_tail_stress": {
+      "forced_invalid_words": 256,
+      "s_star_found": 4096,
+      "reachable": 1,
+      "weights_restored_exact": true,
+      "mlp_logits_exact": true
+    },
+    "v151_op18_pipeline": {
+      "clean_stages_ok": 1,
+      "dirty_kill_stages_ok": 0,
+      "dirty_kill_rolled_back": true
+    }
+  },
+  "native_2mb_scale": {
+    "mlp": {
+      "h1": 1024,
+      "h2": 1024,
+      "ntest": 360,
+      "w2_bytes": 2097152,
+      "total_weight_bytes": 2248704,
+      "correct_before": 334,
+      "weights_sha_before": "895e0d83c31570b2b0d8e1cbc06aacf00f5a2508491f7e0229f40e466e9ab855"
+    },
+    "tiers": [
+      {
+        "n": 16384,
+        "D": 24,
+        "S_clean": 1024,
+        "visited_bitset_bytes": 2048,
+        "borrowed_w2_bytes": 262144,
+        "num_primes": 1,
+        "truth": 1,
+        "oracle_bfs": {
+          "ans": 1,
+          "ops": 16868,
+          "ms": 0.076,
+          "exceeds_clean_cap": true
+        },
+        "crt_cook_pyne": {
+          "ans": 1,
+          "ops": 4715712,
+          "ms": 23.5,
+          "weights_restored": true,
+          "mlp_correct_after": 334,
+          "mlp_logits_exact": true
+        },
+        "opt_block_savitch": {
+          "ans": 1,
+          "ops": 25926036,
+          "ms": 247.972,
+          "capped": false,
+          "K": 9
+        },
+        "cached_dfs_fwd": {
+          "ans": 1,
+          "ops": 11715971,
+          "ms": 46.41,
+          "capped": false
+        },
+        "cached_dfs_rev": {
+          "ans": 1,
+          "ops": 13865104,
+          "ms": 65.399,
+          "capped": false
+        },
+        "random_walk": {
+          "ans": 0,
+          "ops": 5000000,
+          "ms": 23.957
+        }
+      },
+      {
+        "n": 16384,
+        "D": 24,
+        "S_clean": 1024,
+        "visited_bitset_bytes": 2048,
+        "borrowed_w2_bytes": 262144,
+        "num_primes": 1,
+        "truth": 0,
+        "oracle_bfs": {
+          "ans": 0,
+          "ops": 18192,
+          "ms": 0.081,
+          "exceeds_clean_cap": true
+        },
+        "crt_cook_pyne": {
+          "ans": 0,
+          "ops": 4715712,
+          "ms": 23.717,
+          "weights_restored": true,
+          "mlp_correct_after": 334,
+          "mlp_logits_exact": true
+        },
+        "opt_block_savitch": {
+          "ans": 0,
+          "ops": 41159466,
+          "ms": 377.712,
+          "capped": false,
+          "K": 9
+        },
+        "cached_dfs_fwd": {
+          "ans": 0,
+          "ops": 25685022,
+          "ms": 101.771,
+          "capped": false
+        },
+        "cached_dfs_rev": {
+          "ans": 0,
+          "ops": 25669434,
+          "ms": 119.918,
+          "capped": false
+        },
+        "random_walk": {
+          "ans": 0,
+          "ops": 5000000,
+          "ms": 23.859
+        }
+      },
+      {
+        "n": 65536,
+        "D": 24,
+        "S_clean": 4096,
+        "visited_bitset_bytes": 8192,
+        "borrowed_w2_bytes": 1048576,
+        "num_primes": 1,
+        "truth": 1,
+        "oracle_bfs": {
+          "ans": 1,
+          "ops": 57056,
+          "ms": 0.67,
+          "exceeds_clean_cap": true
+        },
+        "crt_cook_pyne": {
+          "ans": 1,
+          "ops": 18870720,
+          "ms": 107.58,
+          "weights_restored": true,
+          "mlp_correct_after": 334,
+          "mlp_logits_exact": true
+        },
+        "opt_block_savitch": {
+          "ans": 1,
+          "ops": 66156974,
+          "ms": 808.659,
+          "capped": false,
+          "K": 9
+        },
+        "cached_dfs_fwd": {
+          "ans": 1,
+          "ops": 11788366,
+          "ms": 76.205,
+          "capped": false
+        },
+        "cached_dfs_rev": {
+          "ans": 1,
+          "ops": 12711541,
+          "ms": 90.01,
+          "capped": false
+        },
+        "random_walk": {
+          "ans": 0,
+          "ops": 5000000,
+          "ms": 44.335
+        }
+      },
+      {
+        "n": 65536,
+        "D": 24,
+        "S_clean": 4096,
+        "visited_bitset_bytes": 8192,
+        "borrowed_w2_bytes": 1048576,
+        "num_primes": 1,
+        "truth": 0,
+        "oracle_bfs": {
+          "ans": 0,
+          "ops": 62570,
+          "ms": 0.533,
+          "exceeds_clean_cap": true
+        },
+        "crt_cook_pyne": {
+          "ans": 0,
+          "ops": 18870720,
+          "ms": 106.767,
+          "weights_restored": true,
+          "mlp_correct_after": 334,
+          "mlp_logits_exact": true
+        },
+        "opt_block_savitch": {
+          "ans": 0,
+          "ops": 109510758,
+          "ms": 1336.908,
+          "capped": false,
+          "K": 9
+        },
+        "cached_dfs_fwd": {
+          "ans": 0,
+          "ops": 24378092,
+          "ms": 150.122,
+          "capped": false
+        },
+        "cached_dfs_rev": {
+          "ans": 0,
+          "ops": 24372404,
+          "ms": 165.196,
+          "capped": false
+        },
+        "random_walk": {
+          "ans": 0,
+          "ops": 5000000,
+          "ms": 42.547
+        }
+      },
+      {
+        "n": 131072,
+        "D": 28,
+        "S_clean": 8192,
+        "visited_bitset_bytes": 16384,
+        "borrowed_w2_bytes": 2097152,
+        "num_primes": 2,
+        "truth": 1,
+        "oracle_bfs": {
+          "ans": 1,
+          "ops": 132674,
+          "ms": 1.64,
+          "exceeds_clean_cap": true
+        },
+        "crt_cook_pyne": {
+          "ans": 1,
+          "ops": 88078144,
+          "ms": 529.104,
+          "weights_restored": true,
+          "mlp_correct_after": 334,
+          "mlp_logits_exact": true
+        },
+        "opt_block_savitch": {
+          "ans": 1,
+          "ops": 277200764,
+          "ms": 2621.023,
+          "capped": false,
+          "K": 9
+        },
+        "cached_dfs_fwd": {
+          "ans": 1,
+          "ops": 257152168,
+          "ms": 2308.321,
+          "capped": false
+        },
+        "cached_dfs_rev": {
+          "ans": 1,
+          "ops": 107940793,
+          "ms": 1028.08,
+          "capped": false
+        },
+        "random_walk": {
+          "ans": 0,
+          "ops": 5000000,
+          "ms": 66.703
+        }
+      },
+      {
+        "n": 131072,
+        "D": 28,
+        "S_clean": 8192,
+        "visited_bitset_bytes": 16384,
+        "borrowed_w2_bytes": 2097152,
+        "num_primes": 2,
+        "truth": 0,
+        "oracle_bfs": {
+          "ans": 0,
+          "ops": 131788,
+          "ms": 1.1,
+          "exceeds_clean_cap": true
+        },
+        "crt_cook_pyne": {
+          "ans": 0,
+          "ops": 88078144,
+          "ms": 551.631,
+          "weights_restored": true,
+          "mlp_correct_after": 334,
+          "mlp_logits_exact": true
+        },
+        "opt_block_savitch": {
+          "ans": 0,
+          "ops": 300000000,
+          "ms": 2692.323,
+          "capped": true,
+          "K": 9
+        },
+        "cached_dfs_fwd": {
+          "ans": 0,
+          "ops": 300000000,
+          "ms": 2684.789,
+          "capped": true
+        },
+        "cached_dfs_rev": {
+          "ans": 0,
+          "ops": 300000000,
+          "ms": 2831.463,
+          "capped": true
+        },
+        "random_walk": {
+          "ans": 0,
+          "ops": 5000000,
+          "ms": 65.203
+        }
+      }
+    ],
+    "omit_uncompute_kill": {
+      "n": 131072,
+      "borrowed_w2_bytes": 2097152,
+      "weights_restored": false,
+      "weights_sha_after": "5e72b9dd617b220b2fef8fbe341629d8bc79cf89649e3a3a0fc40d13b22c1f5b",
+      "mlp_correct_before": 334,
+      "mlp_correct_after_kill": 157,
+      "max_logit_drift": 159667
+    }
+  },
+  "regression_guards": {
+    "v16_verify_ok": true,
+    "v10_sha256_prefix16": "b6717206614077cb"
+  }
+}
