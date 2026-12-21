@@ -36,6 +36,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Which successful beliefs deserve a challenge?](challenge.md) derives the minimum audit and identifies when a precise alarm is impossible.
 
+[Persistent Compass moonshot](GROWTH_TEST.md) · [How many walls can one learner cross?](growth.md) tests whether one discovered instrument enables another on an unfamiliar bench.
+
 ## Which experiment would change the answer?
 
 The previous account brought together three failures that call for different repairs.
