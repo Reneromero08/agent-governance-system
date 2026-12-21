@@ -312,3 +312,14 @@ Interleaving after every layer peaked at 8,210 and 4,230. The direct
 baseline shares the benefit. The compiled paths also fit both budgets
 on the full silent horizon. Zero dirty bits. No reliable total time
 advantage from rotation. Stop local speed tuning.
+
+## Trial 024 · fixed order at 8,500 / 5,000
+
+[Report](TIGHT.md) · [Full costs](TIGHT_TABLES.md)
+
+Compiling pair addresses into the guest let fixed order meet both
+deadlines at 7,944 and 4,092 instructions. Compiled rotation used
+7,608 and 4,230. The original rotating loop was quickest on this
+mix, with most of the difference in the first workload. The gate
+flagged the numeric trial allowance and insufficient speed margin.
+Stop local tuning. Fixed order is viable within the original memory caps.

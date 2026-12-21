@@ -1,0 +1,139 @@
+{
+  "plan_sha256": "9673bd6ab3cdea15fdd0f52740bb2f0b2ef39b4153203993d0c542ad50f18b34",
+  "trials": [
+    "compiled-rotate",
+    "loop-rotate"
+  ],
+  "rows": {
+    "25751-25756-64-sparse": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "interval": 7944,
+          "reply": 4092,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 53248
+        }
+      },
+      "candidate": {
+        "value": 0.7489626927051608,
+        "costs": {
+          "interval": 8210,
+          "reply": 4230,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 45056
+        }
+      },
+      "valid": true,
+      "uncertainty": 0.028963369935016248,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "25751-25756-64-dense": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "interval": 7944,
+          "reply": 4092,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 53248
+        }
+      },
+      "candidate": {
+        "value": 1.0046888625178854,
+        "costs": {
+          "interval": 8210,
+          "reply": 4230,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 53248
+        }
+      },
+      "valid": true,
+      "uncertainty": 0.03688614153652359,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "25751-25756-64-burst": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "interval": 7944,
+          "reply": 4092,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 53248
+        }
+      },
+      "candidate": {
+        "value": 0.9814696668099321,
+        "costs": {
+          "interval": 8210,
+          "reply": 4230,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 45056
+        }
+      },
+      "valid": true,
+      "uncertainty": 0.02323579155701705,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "25751-25756-64-boundary": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "interval": 7944,
+          "reply": 4092,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 53248
+        }
+      },
+      "candidate": {
+        "value": 0.9667531491810073,
+        "costs": {
+          "interval": 8210,
+          "reply": 4230,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 45056
+        }
+      },
+      "valid": true,
+      "uncertainty": 0.041782424521940476,
+      "signal": 1.0,
+      "noise": 0
+    },
+    "25751-25756-64-stress": {
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "interval": 7944,
+          "reply": 4092,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 53248
+        }
+      },
+      "candidate": {
+        "value": 0.9774786359031218,
+        "costs": {
+          "interval": 8210,
+          "reply": 4230,
+          "dirty_bits": 0,
+          "clean_bytes": 256,
+          "readonly_bytes": 53248
+        }
+      },
+      "valid": true,
+      "uncertainty": 0.03822545262722965,
+      "signal": 1.0,
+      "noise": 0
+    }
+  }
+}

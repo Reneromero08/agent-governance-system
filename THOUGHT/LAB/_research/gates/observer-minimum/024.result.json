@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/tight_pairs.json",
+  "sha256": "8b163b134e992c2df315e919049bcc8f83f5b45abb975f9e0181aea4a626982b",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/tight.py --verify",
+  "limits": "8500 cumulative and 5000 reply guest instructions. Separate speed gate. Raw SHA256 c35f989f86364b1dcb2ed785dc5d66e91efeff519cb24c5daf9b31fffd1ec636"
+}
