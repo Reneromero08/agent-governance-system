@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/climb_pairs.json",
+  "sha256": "388f1d54b872dba6f7ef7b964207fae0abb085b0b94efbc5ca06df5bb86ede8f",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B audit_climb.py check && python3 -B climb_limits.py",
+  "limits": "Proof dependencies inside a supplied calculus. The pair table won coverage and cost on the notched board. First chain cuts left coverage unchanged. Stop local tuning."
+}
