@@ -10,6 +10,7 @@ BRANCH_STATUS: OPEN
 OFF_MOONSHOT: finite software services, no hardware claim
 """
 from collections import Counter
+import json
 from itertools import product
 from random import Random
 from time import process_time
@@ -198,7 +199,13 @@ def verify():
             i&mask for i in range(16) if not i.bit_count()%2)
     ok = train['live']['search']['best']==8 and train['erase']['search']['best']==0
     ok &= bool(tree) and {i for s,i,h in forms(tree)}==set(range(4))
-    for index,key in enumerate(plan['holdouts']):
+    assert plan['holdouts']==rules['holdouts']
+    assert set(cap['strata'])==set(costs['rows'])
+    assert {'joint_'+key for key in costs['rows']}==set(plan['holdouts'])
+    assert load('protocol_induction_registered.json')==dict(
+        costs,rows={'joint_'+key:v for key,v in costs['rows'].items()})
+    for index,name in enumerate(plan['holdouts']):
+        key = name.removeprefix('joint_')
         kind,seed = key.split('_')
         seed = int(seed)
         counts = Counter()

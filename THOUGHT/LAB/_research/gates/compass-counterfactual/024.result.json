@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/protocol_induction_registered.json",
+  "sha256": "4b514c6a07247af41bca79fc93153bd991a573679813407a1327aea2e40465f3",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B -W error audit_protocol_induction.py check && python3 -B -W error verify_protocol_induction.py",
+  "limits": "Competition STOP. Direct synthesis used the same parent and matched every rack with 586 fewer transactions per family. Separate capability result in induction_capability.result.json. Fixed parity-generating interface, four slots, one profile per slot per reset. Raw keys lack the joint_ prefix. The separate registry projection restores only that prefix, checked against all original rows. Verifier repaired after sealing. No training or score changes."
+}
