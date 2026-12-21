@@ -1,0 +1,33 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/026",
+  "change": "Replace the supplied decision tree compiler by a neural policy trained from terminal success on unrelated random binary tables. Frozen zero-shot transfer with new devices, fees and anonymous menus. No tree targets or Lab training.",
+  "objective": "Maximize complete diagnoses per family under six query credits with variable fees. Separate acquisition and transfer capability requirements on both unit and metered schedules in strategy_capability.plan.json.",
+  "metric": "Number of correct full L2 partitions out of 600 paired encounters in each metered stratum across five locked fits. Abstain on ambiguity. Include local stock pilots, calls, members, letters, question charges, synthetic training episodes and tape checks in resource accounting. No CPU or economic speedup claim.",
+  "direction": "max",
+  "mechanism": "Sample questions using neural scores, reinforce the complete action sequence only on terminal identification. Transfer one forward pass per decision with frozen weights and a common exact matching decoder.",
+  "baseline": "Best stratum total among adaptive most balanced, information per credit, and cheapest informative first with balance ties. Same menu, answers and access budget.",
+  "baseline_reason": "Balance matched the optimal tree in 026. Ratio and cheapest prefer economical questions in the newly metered regime. No benchmark policy is a training input.",
+  "prediction": "Outcome feedback can teach an adaptive selection policy without a supplied decision-tree search. A simple cost-aware chooser may still tie or win. Competition needs at least 12 additional diagnoses per family.",
+  "falsifier": "Any missed price margin, failed causal floor, broken negative or budget violation ends competition. No selecting seeds or rescoring.",
+  "intervention": "Minimum loss of correct diagnoses on replacing learned weights with paired initial weights, yoked reward-shuffle weights, or withholding the updated response table from the chooser while retaining the decoder.",
+  "negative_control": "Number of normalized prediction or question-trace changes after permuting rows and columns while transporting tie keys and reversing anonymous references.",
+  "uncertainty_method": "Finite deterministic paired totals for all seeds, cycles and structures. Report seed dispersion. No independent sample or population inference.",
+  "min_effect": 12,
+  "min_signal": 60,
+  "max_noise": 0,
+  "caps": {
+    "calls": 23000,
+    "raw_letters": 210000,
+    "members": 190000,
+    "credits": 3600,
+    "training_episodes": 245760,
+    "tape_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "strategy_ring5_515511",
+    "strategy_grid7_515712",
+    "strategy_layer5_515513"
+  ]
+}

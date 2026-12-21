@@ -1,0 +1,28 @@
+{
+  "id": "terminal-policy-027",
+  "holdouts": [
+    "strategy_ring5_515511",
+    "strategy_grid7_515712",
+    "strategy_layer5_515513"
+  ],
+  "competition": "compass-counterfactual/027",
+  "seeds": [
+    515301,
+    515302,
+    515303,
+    515304,
+    515305
+  ],
+  "updates": 512,
+  "batch": 96,
+  "cycles": 8,
+  "per_family": {
+    "unit_min": 521,
+    "metered_min": 420,
+    "min_gap_each_control": 60,
+    "min_seeds_positive_each": 4,
+    "negative_discrepancies": 0,
+    "wrong": 0
+  },
+  "rule": "One census. Each family and each schedule must pass absolute floor, paired control gaps and seed consistency, negative and integrity checks and caps. Controls are initial, yoked, feedback blocked and random. No price criterion. Never substitute individual fits."
+}
