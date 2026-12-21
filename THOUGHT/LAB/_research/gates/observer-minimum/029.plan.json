@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/028",
+  "change": "Compare complete observable futures of two paths instead of testing for one reachable light. Certify early agreement by counting distinct one-step profiles.",
+  "objective": "Decide whether any common continuation separates two paths with less full cost than direct equivalence checks. Price physical identity separately.",
+  "metric": "Total QEMU elapsed ticks including observation and retirement against the fastest direct policy with equal access per paired seed and stratum.",
+  "direction": "min",
+  "mechanism": "Use the observed number of one-step profiles as a lower bound on refinement blocks and reduce the remaining distinguishing horizon.",
+  "baseline": "Fastest of both suffix orders, identity then short search, physical coalescence DFS and bounded transitive closure with exact fallback.",
+  "baseline_reason": "Direct methods may use the same lamp and physical comparison ports, promise and memory. They can stop on mismatches or avoid revisiting entire subtrees.",
+  "prediction": "Profile diversity should reduce work on rich copies but may cost more on physically equal paths or sparse copies.",
+  "falsifier": "Any in-contract error or change under relabeling invalidates the trial. Reject general gain if direct closure or short search matches it anywhere.",
+  "intervention": "Fraction of delayed pairs wrongly merged using only current lamp agreement, minimum across seeds shared by all families.",
+  "negative_control": "Wrong verdicts under consistent state renumbering and complemented unused guards.",
+  "uncertainty_method": "Maximum absolute deviation from the six paired median total ratios in each family.",
+  "min_effect": 0.05,
+  "min_signal": 0.5,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "clean_bytes": 256,
+    "readonly_bytes": 61568
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "31991-31996-identity",
+    "31991-31996-rich",
+    "31991-31996-sparse",
+    "31991-31996-delayed",
+    "31991-31996-mixed"
+  ]
+}
