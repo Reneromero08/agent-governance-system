@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/010",
+  "change": "Replace enumeration of destructive programs and transfer of raw words with an induced change of coordinates that can predict an unseen incidence matrix. Verify only the decisions the policy uses. Reopen on a new access model with scrambled reference and experiment names.",
+  "objective": "Identify a fresh copy of every anonymous reference without error at lower total calibration and deployment cost.",
+  "metric": "Total individual binary responses per stratum, including a full induction charge on each plate using the rule, calibration, decision verification and one new order per row. Record discovery CPU, packet, bytes and depth separately.",
+  "direction": "min",
+  "mechanism": "Learn a reversible bit transformation and transfer a relation among columns. Split incompatible groups, interpolate sparsely, then promote newly discovered distinctions to localize further experiments.",
+  "baseline": "Cheapest per plate of complete calibration with balanced diagnosis, lazy first nonconstant splitting with cached readings, and identical inferred coordinates with landmark updates frozen.",
+  "baseline_reason": "Direct alternatives can skip induction and avoid measuring cells they do not need. The fixed landmark alternative receives the learned law, factorization and same initial sample.",
+  "prediction": "At least 256 fewer purchases per stratum than the cheapest alternative, with at least 128 more under removal of landmark growth.",
+  "falsifier": "Wrong or unverified diagnoses, changed costs under column polarity reversal, excessive costs or insufficient saving in any stratum stop this proposal.",
+  "intervention": "Positive part of extra purchases after freezing the coordinate representation at the first landmarks.",
+  "negative_control": "Count of plates on which complementing every other column changes total live purchases.",
+  "uncertainty_method": "Deterministic finite sums over all rows on six frozen plates. No inference to a population.",
+  "min_effect": 256,
+  "min_signal": 128,
+  "max_noise": 0,
+  "caps": {
+    "calibration": 200000,
+    "deployment": 200000,
+    "depth": 64
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "solo993101",
+    "mixed993201",
+    "triple993301"
+  ]
+}
