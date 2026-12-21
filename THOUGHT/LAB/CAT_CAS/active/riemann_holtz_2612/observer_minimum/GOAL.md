@@ -385,3 +385,16 @@ attained this bound. Adaptive ordering lost 1.52% on aggregate against
 the strongest tested direct orders. No dirty bits. Stop local tuning.
 The next question is whether a different observable can reduce that
 cost after charging both sides for its acquisition.
+
+### Trial 028 · what a different observer can buy
+
+[Proof and QEMU results](SILENCE.md) · [Explore costs](silence.html) · [Ledger](silence_costs.json)
+
+Keeping one bit for any light along a six-action path saved 26.0% of
+aggregate dark-case ticks versus terminal-only observation. Exact
+physical endpoint equality gave much larger savings when the queue
+fit. After the 16-path table filled, the latch alone won. The direct
+solver captured both benefits. Adaptive ordering lost on every silent
+stratum. Zero dirty bits. Stop local tuning. The question left open
+is how cheaply an observer can establish that two different physical
+states have the same relevant future. Current lamp agreement is unsafe.

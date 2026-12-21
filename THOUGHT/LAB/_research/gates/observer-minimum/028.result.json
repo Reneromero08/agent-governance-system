@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/silence_pairs.json",
+  "sha256": "ef0bf7ccb1d69f8545f1f2cbf45c3c0d6fca576379b00e78de037f5134926d7f",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/silence.py --verify",
+  "limits": "Seven future behaviors. Raw SHA256 095caaede24fbe5089caf6aa491985cb5fc00d9d7a6aad0d0e72438725ef2b59 ledger SHA256 d25d3823a8048582e5cdcfbe4685a611cc7d5dd3f5e903fa713ca4279564a69a"
+}
