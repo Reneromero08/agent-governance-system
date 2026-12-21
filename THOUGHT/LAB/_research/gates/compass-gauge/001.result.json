@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave42c_fresh_holdout_pairs.json",
+  "sha256": "f7c4a70d8b5f67a6aca82eb3f56f3fcd7291062ec086ad52820936d9bf9b4545",
+  "replay": "../../../.venv-linux/bin/python -B -W error active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave42c_fresh_holdout_gauge_gate.py",
+  "limits": "Stationary polarity per run (no mid-stream drift; see Wave 42A for drift); synthetic sparse-rule family (grade80.scene seeds 788000..790255 < 792000, disjoint from recursive_semiosis); supplied fit81 prior and Reader 84 posterior; 64 fixed-seed seed-block permutations measure ordering spread on 256 seeds per holdout; 1-bit gauge state applies after n=256 calibration (calibration counters transient)."
+}
