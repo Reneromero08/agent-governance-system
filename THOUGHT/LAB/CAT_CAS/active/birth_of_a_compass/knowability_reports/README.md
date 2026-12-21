@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[When is feedback worth paying for?](panel.md) proves two changes of reading order suffice where one loses, and prices learning before the next assignment.
+
 [Can a failed prediction teach a later controller?](fork.md) identifies a four-reading transfer and shows how a benchmark can manufacture an arbitrary chain of necessary discoveries.
 
 [When does learning hide a mistake?](slope.md) shows how the Compass earns a wider experiment and why questions about uncertain answers alone can never falsify its theory here.

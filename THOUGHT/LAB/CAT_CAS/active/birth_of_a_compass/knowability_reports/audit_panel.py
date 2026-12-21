@@ -154,7 +154,21 @@ def run(record):
         stress.append(dict(n=n,family=family,table=t,adaptive=row,numeric=trace,
                            face_checks=[a.tests,b.tests,c.tests]))
     mark('stress')
-    anchors = sparse(16)
+    # The frozen run stopped here before archive. On verification only,
+    # insist on the recorded failure and retain the concrete counterexample.
+    try:
+        sparse(16)
+    except AssertionError as exc:
+        frame = exc.__traceback__.tb_next.tb_frame
+        assert frame.f_code is sparse.__code__
+        state = frame.f_locals
+        assert state['keep']=={3} and 6 not in state['bad']
+        assert state['z'].intersection((56,58,60,62))=={56,60,62}
+        anchors = dict(status='failed',pairs=state['record'],keep=[3],
+                       extra=sorted(set(state['ps'])-state['bad']-{3}))
+        print('failed packing retained',anchors['extra'])
+    else:
+        raise AssertionError('frozen packing counterexample missing')
     mark('packing')
     report = dict(schedule=info,states=states,joint=extra,small=rows,jobs=services,
                   learner_checks=small.tests,stress=stress,anchors=anchors)
