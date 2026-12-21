@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/008",
+  "change": "Replace fitted frequencies of string splices with a proof-carrying library of witnessed switch differences. Use each witness to generate the next resolving test. A supplied capacity ceiling permits exact stopping or abstention.",
+  "objective": "Return a certified predictive model and shortest controls on every fresh finite switch panel with less total interface work.",
+  "metric": "Count restored button pulses plus one per reading plus one execution and undo of a shortest plan per reachable output. Failed certification billed at worst allowed work of 3880000 per panel. Sum two cases per family. Report CPU and proof cost separately.",
+  "direction": "min",
+  "mechanism": "Disprove shifts with measured translated pairs. Carry their physical witnesses as instruments for discriminating candidate roles at larger ranks and stop on a saturated state bound.",
+  "baseline": "Cheapest total per family of direct row sweeps in basis order or shuffled order over the same accumulated viewpoints, both stopping at unique shift and sharing all challenge and proof machinery.",
+  "baseline_reason": "These controls have the new rank certificate, selective readings, experience, access to failed settings and early stopping. Test the marginal value of recursively selecting the discriminating questions.",
+  "prediction": "Every live case certified. At least 2000 fewer work units per two-panel family than the better simple method and 1000 against direct ordered questions.",
+  "falsifier": "Any uncovered live case, false certificate, spectral label dependence, restoration error or inadequate gain stops the proposal.",
+  "intervention": "Positive part of the additional work when the full evidence is retained but discrimination is ordered by the original chart instead of earlier difference witnesses.",
+  "negative_control": "Number of changed live measurement traces under a bijection on scalar readings.",
+  "uncertainty_method": "Exact finite deterministic totals under the frozen seeds and budgets of RELAY_CERT_TEST.md. No inference about a population.",
+  "min_effect": 2000,
+  "min_signal": 1000,
+  "max_noise": 0,
+  "caps": {
+    "readings": 40000,
+    "dimensions": 12,
+    "buttons": 48
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "coupled984101",
+    "dense984103",
+    "rare984105"
+  ]
+}
