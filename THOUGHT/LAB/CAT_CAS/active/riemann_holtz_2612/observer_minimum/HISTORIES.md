@@ -92,3 +92,10 @@ descriptions defeats selection under these criteria. A single qualifying
 description does not establish uniqueness. If the physical probing rule
 or the receiver is undetermined, report it. No graph reconstruction,
 tuning, fourth round or automatic continuation.
+
+## Closeout · stopped at 3/3
+
+[Result and proof](HISTORIES_RESULT.md) · [Replay](histories.html) ·
+[Ledger](histories.json). Predictive identity depends on admissible
+tests. Two complete cyclic readings disagree on the first visible
+average return. Protocol frozen at 0b910290a. No fourth round.

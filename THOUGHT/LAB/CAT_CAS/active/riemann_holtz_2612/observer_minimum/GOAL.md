@@ -431,8 +431,16 @@ work a direct implementation cannot absorb.
 observation and geometry arise together without a supplied split?
 [Three-round contract](HISTORIES.md). Seek a rule that survives every
 admissible continuation, test autonomous record use, and require agreement
-on influence across qualifying observers. Stop after three rounds.
-The previous finite-window question stays closed.
+on influence across qualifying observers. The previous finite-window
+question stays closed.
+
+**Three rounds complete · stopped.** [Proof and results](HISTORIES_RESULT.md)
+· [Interactive replay](histories.html) · [Ledger](histories.json).
+Both readings identify all positions. Their average reverse responses
+appear at different times even though individual changes occur immediately.
+In the balanced q³ clocks, perfect three-symbol identification is equivalent
+to a zero first-tick average reverse response. No unique observer or spatial
+geometry selected. No further round scheduled.
 
 ## Persistent research goal · joint emergence of observers and geometry
 
