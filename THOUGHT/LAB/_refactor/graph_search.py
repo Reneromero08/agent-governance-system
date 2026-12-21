@@ -506,6 +506,35 @@ def refresh_calls(live, old):
     print("Codebase Memory kept the previous index. Retrying on the next timer.", flush=True)
 
 
+def document_batch(live, generation, files, indexed, cached):
+    """Retry one stale Markdown snapshot before any manifest or XERJ writes."""
+    for attempt in range(2):
+        keep = {p: sha for p, sha in files.items() if p.endswith(".md") and p != "AGENTS.md"}
+        pending = (Path(p) for p, h in keep.items() if not indexed.get(p) == cached.get(p) == h)
+        rows = []
+        try:
+            for relative in document_paths(pending):
+                path = str(relative)
+                data = (ROOT / relative).read_bytes()
+                if hashlib.sha256(data).hexdigest() != keep[path]:
+                    conflict = path
+                    break
+                text = data[:3000].decode(errors="replace").strip()
+                rows.append((path, keep[path], relative.stem + "\n" + text))
+            else:
+                return generation, keep, rows
+        except FileNotFoundError:
+            # A rename can race either a leaf read or the parent recheck.
+            conflict = None
+        if not attempt:
+            generation, files, _ = snapshot(live)
+            if (files.get(conflict) == keep[conflict] if conflict else keep.keys() <= files.keys()):
+                # The watcher polls every 20s. No transaction or worker is open.
+                time.sleep(25)
+                generation, files, _ = snapshot(live)
+    return None
+
+
 def sync_documents(db, keep, indexed, cached, rows, old, start):
     changed = [row for row in rows if indexed.get(row[0]) != row[1]]
     removed = sorted(indexed.keys() - keep.keys())
@@ -557,23 +586,17 @@ def refresh(name):
             summary = sem_run(dict(files=files, slot=old.get("slot")))
             generation = semantic_generation(files, summary, generation)
         elif name == "docs":
-            keep = {p: sha for p, sha in files.items() if p.endswith(".md") and p != "AGENTS.md"}
-            rows = []
             with closing(sqlite3.connect(BASE / "docs/manifest.db")) as db, db:
                 db.execute("CREATE TABLE IF NOT EXISTS documents(path TEXT PRIMARY KEY,sha)")
                 db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS excerpts USING fts5(path,sha UNINDEXED,text)")
                 indexed = dict(db.execute("SELECT * FROM documents"))
                 cached = dict(db.execute("SELECT path,sha FROM excerpts"))
-                pending = (Path(p) for p, h in keep.items() if not indexed.get(p) == cached.get(p) == h)
-                for relative in document_paths(pending):
-                    path = str(relative)
-                    sha = keep[path]
-                    data = (ROOT / path).read_bytes()
-                    if hashlib.sha256(data).hexdigest() != sha:
-                        raise ValueError("Document changed during scan")
-                    text = data[:3000].decode(errors="replace").strip()
-                    row = (path, sha, Path(path).stem + "\n" + text)
-                    rows.append(row)
+                batch = document_batch(live_graph, generation, files, indexed, cached)
+                if batch is None:
+                    record("docs", dict(old, deferred=int(time.time()), pressure="Markdown changed during scan"))
+                    print("docs: Markdown still differs from the graph. Retrying on the next timer.", flush=True)
+                    return
+                generation, keep, rows = batch
                 worker_ran = sync_documents(db, keep, indexed, cached, rows, old, start)
                 if worker_ran is None:
                     return

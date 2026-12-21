@@ -27,6 +27,13 @@ ignore rules and mounted Gitlink paths. A commit alone, a Markdown edit or a
 new JSON result does not trigger a calls rebuild. The full graph, Semble and
 XERJ keep their own inputs.
 
+Before writing to XERJ, the worker checks each pending Markdown hash.
+If a file changes or disappears, it discards the entire prepared batch
+and rereads the graph. It retries immediately if the snapshot caught up,
+otherwise it allows 25 seconds for the 20-second watcher. A second
+conflict leaves both indexes intact and reports a delay until the next
+timer. Permission errors and unsafe paths still fail the scan.
+
 XERJ sync removes obsolete path IDs, including the old side of a rename.
 It verifies bulk acknowledgments, the native document count and the local
 manifest before publishing a generation. Interrupted writes leave pending

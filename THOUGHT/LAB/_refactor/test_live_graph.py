@@ -820,3 +820,43 @@ class CallTimeoutTests(unittest.TestCase):
                     engines.run_calls(["worker"], engines.time.monotonic() + 1900)
                 self.assertEqual(proc.communicate.call_count, calls)
                 proc.kill.assert_called_once()
+
+
+class DocumentRaceTests(unittest.TestCase):
+    def test_immediate_retry_discards_partial_batch_and_matches_clean_scan(self):
+        data = b"revised" + b"x" * 4000
+        pin = hashlib.sha256(data).hexdigest()
+        fresh = {"note.md": pin, "AGENTS.md": "skip", "code.py": "skip"}
+        with patch.object(engines, "document_paths", side_effect=lambda paths: paths), \
+             patch.object(Path, "read_bytes", side_effect=[b"", data, data, data]), \
+             patch.object(engines, "snapshot", return_value=("new", fresh, {})) as snapshot, \
+             patch.object(engines.time, "sleep") as sleep:
+            stale = {"gone.md": hashlib.sha256(b"").hexdigest(), "note.md": "old"}
+            result = engines.document_batch(None, "before", stale, {}, {})
+            self.assertEqual(result, engines.document_batch(None, "new", fresh, {}, {}))
+            self.assertEqual(result, ("new", {"note.md": pin},
+                                      [("note.md", pin, "note\n" + data[:3000].decode())]))
+            sleep.assert_not_called()
+            snapshot.assert_called_once()
+
+    def test_watcher_lag_and_disappearance(self):
+        files = {"doc.md": "old"}
+        with patch.object(engines, "document_paths", side_effect=lambda paths: paths), \
+             patch.object(Path, "read_bytes", side_effect=FileNotFoundError), \
+             patch.object(engines, "snapshot", side_effect=[("old", files, {}), ("new", {}, {})]), \
+             patch.object(engines.time, "sleep") as sleep:
+            self.assertEqual(engines.document_batch(None, "old", files, {}, {}), ("new", {}, []))
+            sleep.assert_called_once_with(25)
+
+    def test_unrelated_update_does_not_mask_conflict_or_bypass_checks(self):
+        with patch.object(engines, "document_paths", side_effect=lambda paths: paths), \
+             patch.object(Path, "read_bytes", return_value=b"different") as read, \
+             patch.object(engines, "snapshot", return_value=("new", {"a.md": "old", "b.md": "new"}, {})), \
+             patch.object(engines.time, "sleep") as sleep:
+            self.assertIsNone(engines.document_batch(None, "old", {"a.md": "old"}, {}, {}))
+            sleep.assert_called_once_with(25)
+            self.assertEqual(read.call_count, 2)
+        for error in (ValueError("Linked input directory"), PermissionError()):
+            with patch.object(engines, "document_paths", side_effect=error), \
+                 self.assertRaises(type(error)):
+                engines.document_batch(None, "old", {"a.md": "old"}, {}, {})
