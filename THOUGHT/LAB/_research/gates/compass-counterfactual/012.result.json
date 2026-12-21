@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/graft_pairs.json",
+  "sha256": "9dce2ae2819e27208717cdc703d0e70d025770375d2da4446b00befda5aeb23e",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B -W error audit_graft.py check && python3 -B -W error graft_limits.py && python3 -B -W error graft_twins.py && python3 -B -W error graft_proof.py",
+  "limits": "Stop local tuning. No strict links and fewer products than the informed direct control on all strata. Memory helped only on the last group. A first execution stopped before scores on an invalid partial packet history. Identical deterministic prefix replayed with complete history and no policy change. Post-score constructed twin and conditional proof are separate."
+}
