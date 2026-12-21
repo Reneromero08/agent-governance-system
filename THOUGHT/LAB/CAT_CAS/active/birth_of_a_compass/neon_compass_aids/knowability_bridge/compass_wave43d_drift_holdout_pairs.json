@@ -1,0 +1,80 @@
+{
+  "plan_sha256": "a918930f76006330427923cad79d4908500c66a68ad48801ba1e1f1589eb1ab8",
+  "rows": {
+    "fresh89_d3": {
+      "baseline": {
+        "costs": {
+          "counterfactual_leakage": 0,
+          "extra_lamp_coordinates": 0,
+          "hardcoded_flip_schedule": 0,
+          "stored_bits_per_failure": 1
+        },
+        "value": 2271.09375
+      },
+      "candidate": {
+        "costs": {
+          "counterfactual_leakage": 0,
+          "extra_lamp_coordinates": 0,
+          "hardcoded_flip_schedule": 0,
+          "stored_bits_per_failure": 1
+        },
+        "value": 2375.171875
+      },
+      "noise": 0,
+      "signal": 186.171875,
+      "uncertainty": 28.171875,
+      "valid": true
+    },
+    "fresh90_d5": {
+      "baseline": {
+        "costs": {
+          "counterfactual_leakage": 0,
+          "extra_lamp_coordinates": 0,
+          "hardcoded_flip_schedule": 0,
+          "stored_bits_per_failure": 1
+        },
+        "value": 2117.25
+      },
+      "candidate": {
+        "costs": {
+          "counterfactual_leakage": 0,
+          "extra_lamp_coordinates": 0,
+          "hardcoded_flip_schedule": 0,
+          "stored_bits_per_failure": 1
+        },
+        "value": 2231.0625
+      },
+      "noise": 0,
+      "signal": 163.0625,
+      "uncertainty": 71.0625,
+      "valid": true
+    },
+    "fresh91_d7": {
+      "baseline": {
+        "costs": {
+          "counterfactual_leakage": 0,
+          "extra_lamp_coordinates": 0,
+          "hardcoded_flip_schedule": 0,
+          "stored_bits_per_failure": 0
+        },
+        "value": 2139.0
+      },
+      "candidate": {
+        "costs": {
+          "counterfactual_leakage": 0,
+          "extra_lamp_coordinates": 0,
+          "hardcoded_flip_schedule": 0,
+          "stored_bits_per_failure": 1
+        },
+        "value": 2162.953125
+      },
+      "noise": 0,
+      "signal": 31.953125,
+      "uncertainty": 54.953125,
+      "valid": true
+    }
+  },
+  "trials": [
+    "wave43d-ducb-g0997-c050-single-flip-mid"
+  ]
+}

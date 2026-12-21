@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave43d_drift_holdout_pairs.json",
+  "limits": "Unannounced single_flip_mid polarity reversal on virgin grade80.scene sparse-rule holdouts (788500..790755 < 792000, disjoint from recursive_semiosis and Wave 42C); supplied fit81 prior and Reader 84 posterior; passes d=3 (+75.91 net) and d=5 (+42.75 net) after full worst-order downward spread, but honestly stops at d=7 (fresh91_d7: +23.95 raw vs binary_no_source, -31.00 after spread, signal=31.95 < 39) where mid-stream adaptation lag absorbs the narrower distance-7 margin.",
+  "replay": "../../../.venv-linux/bin/python -B -W error active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_wave43d_drift_holdout_gauge_gate.py",
+  "sha256": "81ebd7cf02f86099034c111fe36adb23ea7b829921dcb79730c3d67db3fdb365"
+}

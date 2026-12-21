@@ -1,0 +1,531 @@
+{
+  "action_before_identification_under_gauge": {
+    "F_mix": {
+      "shared_convention": {
+        "depth_fused_histogram": {
+          "3": 5376
+        },
+        "depth_identify_histogram": {
+          "3": 2944,
+          "4": 2432
+        },
+        "depth_single_histogram": {
+          "3": 5376
+        },
+        "early_decision_cases_fused": 2432,
+        "early_decision_cases_single": 2432,
+        "fused_beats_single_supports": 0,
+        "infeasible_supports_at_k_le_6": 0
+      },
+      "sign_and_conjugation": {
+        "depth_fused_histogram": {
+          "2": 2432,
+          "3": 2944
+        },
+        "depth_identify_histogram": {
+          "3": 2944,
+          "4": 2432
+        },
+        "depth_single_histogram": {
+          "3": 2944,
+          "4": 2432
+        },
+        "early_decision_cases_fused": 4864,
+        "early_decision_cases_single": 0,
+        "fused_beats_single_supports": 38,
+        "infeasible_supports_at_k_le_6": 0
+      },
+      "unknown_conjugation": {
+        "depth_fused_histogram": {
+          "3": 2944,
+          "4": 2432
+        },
+        "depth_identify_histogram": {
+          "3": 2944,
+          "4": 2432
+        },
+        "depth_single_histogram": {
+          "3": 2944,
+          "4": 2432
+        },
+        "early_decision_cases_fused": 0,
+        "early_decision_cases_single": 0,
+        "fused_beats_single_supports": 0,
+        "infeasible_supports_at_k_le_6": 0
+      },
+      "unknown_sign_flip": {
+        "depth_fused_histogram": {
+          "2": 4864,
+          "3": 512
+        },
+        "depth_identify_histogram": {
+          "3": 2944,
+          "4": 2432
+        },
+        "depth_single_histogram": {
+          "2": 512,
+          "3": 4864
+        },
+        "early_decision_cases_fused": 4864,
+        "early_decision_cases_single": 2944,
+        "fused_beats_single_supports": 34,
+        "infeasible_supports_at_k_le_6": 0
+      }
+    },
+    "F_neg": {
+      "shared_convention": {
+        "depth_fused_histogram": {
+          "2": 256,
+          "3": 2432
+        },
+        "depth_identify_histogram": {
+          "2": 256,
+          "3": 2432
+        },
+        "depth_single_histogram": {
+          "2": 256,
+          "3": 2432
+        },
+        "early_decision_cases_fused": 0,
+        "early_decision_cases_single": 0,
+        "fused_beats_single_supports": 0,
+        "infeasible_supports_at_k_le_6": 0
+      },
+      "sign_and_conjugation": {
+        "depth_fused_histogram": {
+          "2": 256,
+          "3": 2432
+        },
+        "depth_identify_histogram": {
+          "2": 256,
+          "3": 2432
+        },
+        "depth_single_histogram": {
+          "2": 256,
+          "3": 2432
+        },
+        "early_decision_cases_fused": 0,
+        "early_decision_cases_single": 0,
+        "fused_beats_single_supports": 0,
+        "infeasible_supports_at_k_le_6": 0
+      },
+      "unknown_conjugation": {
+        "depth_fused_histogram": {
+          "2": 256,
+          "3": 2432
+        },
+        "depth_identify_histogram": {
+          "2": 256,
+          "3": 2432
+        },
+        "depth_single_histogram": {
+          "2": 256,
+          "3": 2432
+        },
+        "early_decision_cases_fused": 0,
+        "early_decision_cases_single": 0,
+        "fused_beats_single_supports": 0,
+        "infeasible_supports_at_k_le_6": 0
+      },
+      "unknown_sign_flip": {
+        "depth_fused_histogram": {
+          "2": 2688
+        },
+        "depth_identify_histogram": {
+          "2": 256,
+          "3": 2432
+        },
+        "depth_single_histogram": {
+          "2": 256,
+          "3": 2432
+        },
+        "early_decision_cases_fused": 2432,
+        "early_decision_cases_single": 0,
+        "fused_beats_single_supports": 38,
+        "infeasible_supports_at_k_le_6": 0
+      }
+    }
+  },
+  "branch_status": "OPEN",
+  "carrier": "catalytic_tape",
+  "census_summary": {
+    "F_mix": {
+      "shared_convention": {
+        "cases_requiring_k_gt_6": 0,
+        "exact_max_k_within_6": 4,
+        "expected_receiver_attempts": 1.130952,
+        "greedy_max_k_if_gt_6": null,
+        "total_source_receiver_pairs": 5376,
+        "total_support_world_cases": 5376,
+        "world_list_length_histogram": {
+          "1": 4352,
+          "2": 768,
+          "4": 256
+        },
+        "worst_case_receiver_attempts": 4
+      },
+      "sign_and_conjugation": {
+        "cases_requiring_k_gt_6": 0,
+        "exact_max_k_within_6": 6,
+        "expected_receiver_attempts": 1.984127,
+        "greedy_max_k_if_gt_6": null,
+        "total_source_receiver_pairs": 20160,
+        "total_support_world_cases": 5376,
+        "world_list_length_histogram": {
+          "2": 2176,
+          "3": 1344,
+          "4": 1344,
+          "6": 512
+        },
+        "worst_case_receiver_attempts": 6
+      },
+      "unknown_conjugation": {
+        "cases_requiring_k_gt_6": 0,
+        "exact_max_k_within_6": 4,
+        "expected_receiver_attempts": 1.319048,
+        "greedy_max_k_if_gt_6": null,
+        "total_source_receiver_pairs": 10080,
+        "total_support_world_cases": 5376,
+        "world_list_length_histogram": {
+          "1": 2544,
+          "2": 2512,
+          "3": 64,
+          "4": 256
+        },
+        "worst_case_receiver_attempts": 4
+      },
+      "unknown_sign_flip": {
+        "cases_requiring_k_gt_6": 0,
+        "exact_max_k_within_6": 6,
+        "expected_receiver_attempts": 1.654762,
+        "greedy_max_k_if_gt_6": null,
+        "total_source_receiver_pairs": 10752,
+        "total_support_world_cases": 5376,
+        "world_list_length_histogram": {
+          "2": 4352,
+          "3": 512,
+          "6": 512
+        },
+        "worst_case_receiver_attempts": 6
+      },
+      "unknown_single_edge_anomaly": {
+        "cases_requiring_k_gt_6": 0,
+        "exact_max_k_within_6": 6,
+        "expected_receiver_attempts": 1.435241,
+        "greedy_max_k_if_gt_6": null,
+        "total_source_receiver_pairs": 37632,
+        "total_support_world_cases": 5376,
+        "world_list_length_histogram": {
+          "2": 4352,
+          "4": 768,
+          "6": 256
+        },
+        "worst_case_receiver_attempts": 6
+      }
+    },
+    "F_neg": {
+      "shared_convention": {
+        "cases_requiring_k_gt_6": 0,
+        "exact_max_k_within_6": 4,
+        "expected_receiver_attempts": 1.142857,
+        "greedy_max_k_if_gt_6": null,
+        "total_source_receiver_pairs": 2688,
+        "total_support_world_cases": 2688,
+        "world_list_length_histogram": {
+          "1": 2432,
+          "4": 256
+        },
+        "worst_case_receiver_attempts": 4
+      },
+      "sign_and_conjugation": {
+        "cases_requiring_k_gt_6": 0,
+        "exact_max_k_within_6": 6,
+        "expected_receiver_attempts": 1.773016,
+        "greedy_max_k_if_gt_6": null,
+        "total_source_receiver_pairs": 10080,
+        "total_support_world_cases": 2688,
+        "world_list_length_histogram": {
+          "2": 1216,
+          "3": 1216,
+          "6": 256
+        },
+        "worst_case_receiver_attempts": 6
+      },
+      "unknown_conjugation": {
+        "cases_requiring_k_gt_6": 0,
+        "exact_max_k_within_6": 4,
+        "expected_receiver_attempts": 1.377778,
+        "greedy_max_k_if_gt_6": null,
+        "total_source_receiver_pairs": 5040,
+        "total_support_world_cases": 2688,
+        "world_list_length_histogram": {
+          "1": 1216,
+          "2": 1216,
+          "4": 256
+        },
+        "worst_case_receiver_attempts": 4
+      },
+      "unknown_sign_flip": {
+        "cases_requiring_k_gt_6": 0,
+        "exact_max_k_within_6": 6,
+        "expected_receiver_attempts": 1.630952,
+        "greedy_max_k_if_gt_6": null,
+        "total_source_receiver_pairs": 5376,
+        "total_support_world_cases": 2688,
+        "world_list_length_histogram": {
+          "2": 2432,
+          "6": 256
+        },
+        "worst_case_receiver_attempts": 6
+      },
+      "unknown_single_edge_anomaly": {
+        "cases_requiring_k_gt_6": 0,
+        "exact_max_k_within_6": 6,
+        "expected_receiver_attempts": 1.414966,
+        "greedy_max_k_if_gt_6": null,
+        "total_source_receiver_pairs": 18816,
+        "total_support_world_cases": 2688,
+        "world_list_length_histogram": {
+          "2": 2432,
+          "6": 256
+        },
+        "worst_case_receiver_attempts": 6
+      }
+    }
+  },
+  "compass_baseline_reproduction": {
+    "matches_compass_exact": true,
+    "negative_control_defeat_rate": 0.823982,
+    "negative_control_defeats": 702112,
+    "negative_control_total": 852096,
+    "shared_early_decisions": 2432,
+    "shared_list_length_census": {
+      "1": 6784,
+      "2": 768,
+      "4": 512
+    }
+  },
+  "frame": "bridge",
+  "gauge_closure": {
+    "F_mix": {
+      "shared_convention": {
+        "closed_in_F_mix": true,
+        "closed_in_own_family": true,
+        "receiver_universe_size": 128
+      },
+      "sign_and_conjugation": {
+        "closed_in_F_mix": true,
+        "closed_in_own_family": true,
+        "receiver_universe_size": 128
+      },
+      "unknown_conjugation": {
+        "closed_in_F_mix": true,
+        "closed_in_own_family": true,
+        "receiver_universe_size": 128
+      },
+      "unknown_sign_flip": {
+        "closed_in_F_mix": true,
+        "closed_in_own_family": true,
+        "receiver_universe_size": 128
+      },
+      "unknown_single_edge_anomaly": {
+        "closed_in_F_mix": false,
+        "closed_in_own_family": false,
+        "receiver_universe_size": 512
+      }
+    },
+    "F_neg": {
+      "shared_convention": {
+        "closed_in_F_mix": true,
+        "closed_in_own_family": true,
+        "receiver_universe_size": 64
+      },
+      "sign_and_conjugation": {
+        "closed_in_F_mix": true,
+        "closed_in_own_family": false,
+        "receiver_universe_size": 128
+      },
+      "unknown_conjugation": {
+        "closed_in_F_mix": true,
+        "closed_in_own_family": true,
+        "receiver_universe_size": 64
+      },
+      "unknown_sign_flip": {
+        "closed_in_F_mix": true,
+        "closed_in_own_family": false,
+        "receiver_universe_size": 128
+      },
+      "unknown_single_edge_anomaly": {
+        "closed_in_F_mix": false,
+        "closed_in_own_family": false,
+        "receiver_universe_size": 448
+      }
+    }
+  },
+  "inputs": {
+    "chord_stream_sha256": "3479fbc31f21e7b517cfa281cce90df33432fc24c148cc4bde9b9227dc027915",
+    "family_sizes": {
+      "F_mix": 128,
+      "F_neg": 64
+    },
+    "full_program_count": 64,
+    "keys": [
+      "01",
+      "02",
+      "03",
+      "12",
+      "13",
+      "23"
+    ],
+    "support_count": 42
+  },
+  "m6_balanced_split_gauge_invariance": {
+    "conjugation_k1_failures": 14592,
+    "conjugation_k1_survival": 960,
+    "conjugation_k1_survival_rate": 0.061728,
+    "conjugation_k2_mirror_pair_survival": 15552,
+    "gauge_constructions": "Pure sign flip (c -> c+3 mod 6) breaks balanced k=1 (0/15552) but (p, p+3*1_S mod 6) restores 15552/15552 in k=2; conjugation breaks k=1 (14592/15552 fail) but (p, -p mod 6) restores 15552/15552 in k=2; quartet (p, p+3*1_S, -p, -(p+3*1_S)) restores all 4 Klein-four V4={id, sign_flip, conj, sign_flip o conj} elements in k<=4 on all 15552 worlds",
+    "k1_impossible_orbit4_witness_d": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "klein_four_v4_k2_mirror_pair_survival": 448,
+    "klein_four_v4_k2_survival_rate": 0.028807,
+    "klein_four_v4_k4_quartet_survival": 15552,
+    "sign_flip_k1_survival": 0,
+    "sign_flip_k1_survival_rate": 0.0,
+    "sign_flip_k2_split_shift_survival": 15552,
+    "total_worlds": 15552,
+    "witness_d_012345_single_covers_conj_c3": true,
+    "witness_d_012345_single_covers_orbit4": false
+  },
+  "mixed_device_40_gauge_audit": {
+    "models": {
+      "shared_convention": {
+        "exact_min_k": 2,
+        "expected_attempts": 1.5,
+        "programs": [
+          "+++i",
+          "++++"
+        ],
+        "receiver_orbit_size": 2,
+        "worst_attempts": 2
+      },
+      "sign_and_conjugation": {
+        "exact_min_k": 4,
+        "expected_attempts": 2.5,
+        "programs": [
+          "++-i",
+          "+++j",
+          "+++i",
+          "++-j"
+        ],
+        "receiver_orbit_size": 8,
+        "worst_attempts": 4
+      },
+      "unknown_conjugation": {
+        "exact_min_k": 2,
+        "expected_attempts": 1.5,
+        "programs": [
+          "+++j",
+          "+++i"
+        ],
+        "receiver_orbit_size": 4,
+        "worst_attempts": 2
+      },
+      "unknown_sign_flip": {
+        "exact_min_k": 3,
+        "expected_attempts": 1.75,
+        "programs": [
+          "++jj",
+          "++-i",
+          "+++i"
+        ],
+        "receiver_orbit_size": 4,
+        "worst_attempts": 3
+      },
+      "unknown_single_edge_anomaly": {
+        "exact_min_k": 4,
+        "expected_attempts": 1.785714,
+        "programs": [
+          "+++i",
+          "+++j",
+          "++-+",
+          "++-j"
+        ],
+        "receiver_orbit_size": 14,
+        "worst_attempts": 4
+      }
+    },
+    "w_neg": [
+      3,
+      1,
+      1,
+      0,
+      0,
+      2
+    ],
+    "w_pos": [
+      3,
+      3,
+      3,
+      0,
+      0,
+      0
+    ]
+  },
+  "moonshot_branch": "birth_of_a_compass",
+  "off_moonshot": "finite exact linear software devices, no hardware claim",
+  "research_gate": "diagnostic gauge-covariant transfer census and impossibility cliffs",
+  "schema": "compass_wave43b_gauge_covariant_handoff_v1",
+  "universal_covers_without_source": {
+    "F_mix": {
+      "exact_min_k_if_le_6": null,
+      "greedy_programs": [
+        "+jjj",
+        "+i-+",
+        "+jii",
+        "+i+-",
+        "+jj-",
+        "+ij-",
+        "+ji+",
+        "+ii+",
+        "+-jj",
+        "+-ji",
+        "+-j-",
+        "+-j+",
+        "+-ij",
+        "+-ii",
+        "+-i-",
+        "+-i+"
+      ],
+      "greedy_upper_k": 16
+    },
+    "F_neg": {
+      "exact_min_k_if_le_6": null,
+      "greedy_programs": [
+        "+jjj",
+        "+jji",
+        "+jj-",
+        "+jj+",
+        "+jij",
+        "+jii",
+        "+ji-",
+        "+ji+",
+        "+-jj",
+        "+-ji",
+        "+-j-",
+        "+-j+",
+        "+-ij",
+        "+-ii",
+        "+-i-",
+        "+-i+"
+      ],
+      "greedy_upper_k": 16
+    }
+  }
+}

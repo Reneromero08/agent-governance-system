@@ -1,0 +1,10048 @@
+{
+  "answer_summary": {
+    "all_failing_nonbipartite_graphs_repaired": true,
+    "all_unbalanced_bipartite_graphs_proved_impossible": true,
+    "anomaly_failing_omitted_edges": [
+      "1,4",
+      "2,5"
+    ],
+    "anomaly_mean_over_omitted_edges_failure_rate": "2/9",
+    "anomaly_worst_omitted_edge_failure_rate": "15552/15552",
+    "formula_free_unbalanced_split_detected_on_every_failing_graph": true,
+    "m8_both_graphs_repaired_with_seven_questions": true,
+    "m8_single_edge_lower_bound_is_eight": true
+  },
+  "branch_status": "OPEN",
+  "carrier": "catalytic_tape",
+  "core_target": "Formula-free unbalanced-split detection and composed-query repair across all 112 connected 6-vertex graphs (answering COMPASS-20261221040935)",
+  "frame": "bridge",
+  "module": "compass_wave43a_formula_free_unbalanced_repair",
+  "moonshot_branch": "birth_of_a_compass",
+  "off_moonshot": "finite exact linear software devices, no hardware claim",
+  "question_id": "COMPASS-20261221040935",
+  "research_gate": "diagnostic formula-free unbalanced-split census and falsifiers",
+  "step_a_formula_free_affine_closure": {
+    "affine_closure_matches_projection": true,
+    "affine_closure_size": 216,
+    "all_four_cycle_constraint_count": 45,
+    "expected_f6_size": 15552,
+    "f_six_constraint_violations": 0,
+    "four_edge_ambient_size": 1296,
+    "four_edge_projection_size": 216,
+    "four_edge_relation_violations": 0,
+    "induced_global_family_matches_f6": true,
+    "induced_global_family_size": 15552,
+    "induced_mod2_solution_count": 64,
+    "induced_mod3_solution_count": 243,
+    "m": 6,
+    "rank_mod2": 9,
+    "rank_mod3": 10,
+    "relation": "x(0,1) - x(0,2) + x(1,3) - x(2,3) = 0 mod 6",
+    "square_edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "three_edge_projection_size": 216,
+    "worlds_scanned": 15552
+  },
+  "step_b_complete_structural_census": {
+    "bipartite_count": 17,
+    "composed_repair_graph_count": 1,
+    "connected_graph_count": 112,
+    "graphs": [
+      {
+        "all_5_edge_subsets_checked": 1,
+        "all_5_edge_subsets_common_action_exists": false,
+        "bipartite": true,
+        "bipartition_sizes": [
+          1,
+          5
+        ],
+        "degree_sequence": [
+          5,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "detection_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "detection_zero_fiber_size": 2,
+        "disconnected_5_edge_subsets_checked": 0,
+        "edge_count": 5,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "five_subset_fiber_size_max": 2,
+        "five_subset_fiber_size_min": 2,
+        "impossibility": {
+          "all_query_common_action_exists": false,
+          "all_query_zero_fiber_size": 2,
+          "all_single_edge_query_count": 5,
+          "all_single_plus_pair_query_count": 15,
+          "all_single_zero_fiber_size": 2,
+          "reason": "phase offset is unobservable on every bipartite edge and the bipartition is unbalanced"
+        },
+        "index": 0,
+        "repaired": false,
+        "single_edge_5q_handoff": false,
+        "single_edge_lower_bound": 6,
+        "unbalanced_split_detected": true
+      },
+      {
+        "all_5_edge_subsets_checked": 1,
+        "all_5_edge_subsets_common_action_exists": false,
+        "bipartite": true,
+        "bipartition_sizes": [
+          2,
+          4
+        ],
+        "degree_sequence": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "detection_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "detection_zero_fiber_size": 2,
+        "disconnected_5_edge_subsets_checked": 0,
+        "edge_count": 5,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "five_subset_fiber_size_max": 2,
+        "five_subset_fiber_size_min": 2,
+        "impossibility": {
+          "all_query_common_action_exists": false,
+          "all_query_zero_fiber_size": 2,
+          "all_single_edge_query_count": 5,
+          "all_single_plus_pair_query_count": 15,
+          "all_single_zero_fiber_size": 2,
+          "reason": "phase offset is unobservable on every bipartite edge and the bipartition is unbalanced"
+        },
+        "index": 1,
+        "repaired": false,
+        "single_edge_5q_handoff": false,
+        "single_edge_lower_bound": 6,
+        "unbalanced_split_detected": true
+      },
+      {
+        "all_5_edge_subsets_checked": 6,
+        "all_5_edge_subsets_common_action_exists": false,
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "detection_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "detection_zero_fiber_size": 2,
+        "disconnected_5_edge_subsets_checked": 3,
+        "edge_count": 6,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "five_subset_fiber_size_max": 6,
+        "five_subset_fiber_size_min": 2,
+        "index": 2,
+        "repair": {
+          "chord": [
+            1,
+            2
+          ],
+          "exhaustive_verification": {
+            "all_fibers_size_two": true,
+            "all_programs_found": true,
+            "all_programs_work": true,
+            "program_count": 7776,
+            "transcript_count": 7776,
+            "worlds_checked": 15552
+          },
+          "half_turn_action": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "half_turn_fiber_size": 2,
+          "queries": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              [
+                0,
+                4
+              ]
+            ],
+            [
+              [
+                0,
+                5
+              ]
+            ]
+          ],
+          "replaced_tree_edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "replacement_count": 2,
+          "starting_tree": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "zero_action": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            2
+          ],
+          "zero_fiber_size": 2
+        },
+        "repaired": true,
+        "single_edge_5q_handoff": false,
+        "single_edge_lower_bound": 6,
+        "unbalanced_split_detected": true
+      },
+      {
+        "bipartite": true,
+        "bipartition_sizes": [
+          3,
+          3
+        ],
+        "degree_sequence": [
+          3,
+          3,
+          1,
+          1,
+          1,
+          1
+        ],
+        "edge_count": 5,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "index": 3,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "all_5_edge_subsets_checked": 1,
+        "all_5_edge_subsets_common_action_exists": false,
+        "bipartite": true,
+        "bipartition_sizes": [
+          2,
+          4
+        ],
+        "degree_sequence": [
+          3,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "detection_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "detection_zero_fiber_size": 2,
+        "disconnected_5_edge_subsets_checked": 0,
+        "edge_count": 5,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "five_subset_fiber_size_max": 2,
+        "five_subset_fiber_size_min": 2,
+        "impossibility": {
+          "all_query_common_action_exists": false,
+          "all_query_zero_fiber_size": 2,
+          "all_single_edge_query_count": 5,
+          "all_single_plus_pair_query_count": 15,
+          "all_single_zero_fiber_size": 2,
+          "reason": "phase offset is unobservable on every bipartite edge and the bipartition is unbalanced"
+        },
+        "index": 4,
+        "repaired": false,
+        "single_edge_5q_handoff": false,
+        "single_edge_lower_bound": 6,
+        "unbalanced_split_detected": true
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "edge_count": 6,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "index": 5,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "all_5_edge_subsets_checked": 6,
+        "all_5_edge_subsets_common_action_exists": false,
+        "bipartite": true,
+        "bipartition_sizes": [
+          2,
+          4
+        ],
+        "degree_sequence": [
+          4,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "detection_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "detection_zero_fiber_size": 2,
+        "disconnected_5_edge_subsets_checked": 2,
+        "edge_count": 6,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "five_subset_fiber_size_max": 12,
+        "five_subset_fiber_size_min": 2,
+        "impossibility": {
+          "all_query_common_action_exists": false,
+          "all_query_zero_fiber_size": 2,
+          "all_single_edge_query_count": 6,
+          "all_single_plus_pair_query_count": 21,
+          "all_single_zero_fiber_size": 2,
+          "reason": "phase offset is unobservable on every bipartite edge and the bipartition is unbalanced"
+        },
+        "index": 6,
+        "repaired": false,
+        "single_edge_5q_handoff": false,
+        "single_edge_lower_bound": 6,
+        "unbalanced_split_detected": true
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "index": 7,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "all_5_edge_subsets_checked": 6,
+        "all_5_edge_subsets_common_action_exists": false,
+        "bipartite": true,
+        "bipartition_sizes": [
+          2,
+          4
+        ],
+        "degree_sequence": [
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "detection_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "detection_zero_fiber_size": 2,
+        "disconnected_5_edge_subsets_checked": 2,
+        "edge_count": 6,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "five_subset_fiber_size_max": 12,
+        "five_subset_fiber_size_min": 2,
+        "impossibility": {
+          "all_query_common_action_exists": false,
+          "all_query_zero_fiber_size": 2,
+          "all_single_edge_query_count": 6,
+          "all_single_plus_pair_query_count": 21,
+          "all_single_zero_fiber_size": 2,
+          "reason": "phase offset is unobservable on every bipartite edge and the bipartition is unbalanced"
+        },
+        "index": 8,
+        "repaired": false,
+        "single_edge_5q_handoff": false,
+        "single_edge_lower_bound": 6,
+        "unbalanced_split_detected": true
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          2,
+          2,
+          1,
+          1
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "index": 9,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "all_5_edge_subsets_checked": 21,
+        "all_5_edge_subsets_common_action_exists": false,
+        "bipartite": true,
+        "bipartition_sizes": [
+          2,
+          4
+        ],
+        "degree_sequence": [
+          4,
+          3,
+          2,
+          2,
+          2,
+          1
+        ],
+        "detection_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "detection_zero_fiber_size": 2,
+        "disconnected_5_edge_subsets_checked": 9,
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "five_subset_fiber_size_max": 12,
+        "five_subset_fiber_size_min": 2,
+        "impossibility": {
+          "all_query_common_action_exists": false,
+          "all_query_zero_fiber_size": 2,
+          "all_single_edge_query_count": 7,
+          "all_single_plus_pair_query_count": 28,
+          "all_single_zero_fiber_size": 2,
+          "reason": "phase offset is unobservable on every bipartite edge and the bipartition is unbalanced"
+        },
+        "index": 10,
+        "repaired": false,
+        "single_edge_5q_handoff": false,
+        "single_edge_lower_bound": 6,
+        "unbalanced_split_detected": true
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          4,
+          2,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "index": 11,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "all_5_edge_subsets_checked": 56,
+        "all_5_edge_subsets_common_action_exists": false,
+        "bipartite": true,
+        "bipartition_sizes": [
+          2,
+          4
+        ],
+        "degree_sequence": [
+          4,
+          4,
+          2,
+          2,
+          2,
+          2
+        ],
+        "detection_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "detection_zero_fiber_size": 2,
+        "disconnected_5_edge_subsets_checked": 24,
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "five_subset_fiber_size_max": 12,
+        "five_subset_fiber_size_min": 2,
+        "impossibility": {
+          "all_query_common_action_exists": false,
+          "all_query_zero_fiber_size": 2,
+          "all_single_edge_query_count": 8,
+          "all_single_plus_pair_query_count": 36,
+          "all_single_zero_fiber_size": 2,
+          "reason": "phase offset is unobservable on every bipartite edge and the bipartition is unbalanced"
+        },
+        "index": 12,
+        "repaired": false,
+        "single_edge_5q_handoff": false,
+        "single_edge_lower_bound": 6,
+        "unbalanced_split_detected": true
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          5,
+          2,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "index": 13,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "edge_count": 6,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 14,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          3,
+          2,
+          1,
+          1
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 15,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          3,
+          3,
+          3,
+          1,
+          1
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 16,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": true,
+        "bipartition_sizes": [
+          3,
+          3
+        ],
+        "degree_sequence": [
+          3,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "edge_count": 5,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 17,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "edge_count": 6,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 18,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 19,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "edge_count": 6,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 20,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": true,
+        "bipartition_sizes": [
+          3,
+          3
+        ],
+        "degree_sequence": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "edge_count": 5,
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 21,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": true,
+        "bipartition_sizes": [
+          3,
+          3
+        ],
+        "degree_sequence": [
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "edge_count": 6,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 22,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "edge_count": 6,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 23,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          3,
+          2,
+          1,
+          1
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 24,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 6,
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 25,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          2,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 26,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          3,
+          3,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 27,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          3,
+          3,
+          1,
+          1
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 28,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          3,
+          3,
+          1,
+          1
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 29,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 6,
+        "edges": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 30,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          2,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 31,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          3,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 32,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          3,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 33,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 34,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          4,
+          3,
+          3,
+          2,
+          1
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 35,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": true,
+        "bipartition_sizes": [
+          3,
+          3
+        ],
+        "degree_sequence": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 6,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 36,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          2,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 37,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 38,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          3,
+          2,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 39,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": true,
+        "bipartition_sizes": [
+          3,
+          3
+        ],
+        "degree_sequence": [
+          3,
+          3,
+          3,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 40,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          3,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 41,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          2,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 42,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          2,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 43,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          3,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 44,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          4,
+          3,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 45,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          3,
+          3,
+          2,
+          2
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 46,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          5,
+          3,
+          3,
+          2,
+          2
+        ],
+        "edge_count": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "index": 47,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          3,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 48,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 49,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          3,
+          3,
+          3,
+          3,
+          1
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 50,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          3,
+          2,
+          2,
+          1
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 51,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 52,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          4,
+          3,
+          2,
+          1
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 53,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          1
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 54,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          3,
+          3,
+          3,
+          1
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 55,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          4,
+          4,
+          3,
+          3,
+          1
+        ],
+        "edge_count": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 56,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": true,
+        "bipartition_sizes": [
+          3,
+          3
+        ],
+        "degree_sequence": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 6,
+        "edges": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 57,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          2,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 58,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          3,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 59,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": true,
+        "bipartition_sizes": [
+          3,
+          3
+        ],
+        "degree_sequence": [
+          3,
+          3,
+          2,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 60,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          3,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 61,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          3,
+          3,
+          3,
+          2,
+          2
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 62,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          4,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 63,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          2
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 64,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          3,
+          3,
+          2,
+          2
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 65,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          4,
+          4,
+          3,
+          2,
+          2
+        ],
+        "edge_count": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 66,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": true,
+        "bipartition_sizes": [
+          3,
+          3
+        ],
+        "degree_sequence": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          2
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 67,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          3,
+          3,
+          2,
+          2
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 68,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 69,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          4,
+          3,
+          3,
+          3,
+          2
+        ],
+        "edge_count": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 70,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          4,
+          3,
+          3,
+          2
+        ],
+        "edge_count": 10,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 71,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          5,
+          4,
+          3,
+          3,
+          2
+        ],
+        "edge_count": 11,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "index": 72,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": true,
+        "bipartition_sizes": [
+          3,
+          3
+        ],
+        "degree_sequence": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "index": 73,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          3,
+          3,
+          3,
+          3
+        ],
+        "edge_count": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "index": 74,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          4,
+          4,
+          3,
+          3,
+          3
+        ],
+        "edge_count": 11,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "index": 75,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          5,
+          5,
+          3,
+          3,
+          3
+        ],
+        "edge_count": 12,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "index": 76,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 77,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          3,
+          3,
+          3,
+          1
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 78,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          1
+        ],
+        "edge_count": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 79,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          4,
+          4,
+          4,
+          4,
+          1
+        ],
+        "edge_count": 11,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 80,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          2,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 7,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 81,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          3,
+          2,
+          2,
+          2
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 82,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          3,
+          3,
+          3,
+          2,
+          2
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 83,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          2
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 84,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          3,
+          3,
+          2,
+          2
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 85,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          2
+        ],
+        "edge_count": 8,
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 86,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 87,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          3,
+          3,
+          2,
+          2
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 88,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          4,
+          3,
+          3,
+          3,
+          2
+        ],
+        "edge_count": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 89,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          4,
+          4,
+          2,
+          2
+        ],
+        "edge_count": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 90,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 91,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          4,
+          3,
+          3,
+          2
+        ],
+        "edge_count": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 92,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          4,
+          3,
+          3,
+          2
+        ],
+        "edge_count": 10,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 93,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          4,
+          4,
+          4,
+          3,
+          2
+        ],
+        "edge_count": 11,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 94,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          2
+        ],
+        "edge_count": 11,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 95,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          5,
+          4,
+          4,
+          4,
+          2
+        ],
+        "edge_count": 12,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 96,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          3,
+          3,
+          3,
+          3
+        ],
+        "edge_count": 10,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 97,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          5,
+          3,
+          3,
+          3,
+          3
+        ],
+        "edge_count": 11,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 98,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "edge_count": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 99,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "edge_count": 9,
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 100,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          3,
+          3,
+          3,
+          3
+        ],
+        "edge_count": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 101,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          4,
+          4,
+          3,
+          3,
+          3
+        ],
+        "edge_count": 11,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 102,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          3
+        ],
+        "edge_count": 11,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 103,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          5,
+          4,
+          4,
+          3,
+          3
+        ],
+        "edge_count": 12,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 104,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          3
+        ],
+        "edge_count": 11,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 105,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          4,
+          4,
+          4,
+          4,
+          3
+        ],
+        "edge_count": 12,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 106,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          5,
+          5,
+          4,
+          4,
+          3
+        ],
+        "edge_count": 13,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "index": 107,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "edge_count": 12,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "index": 108,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          5,
+          4,
+          4,
+          4,
+          4
+        ],
+        "edge_count": 13,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "index": 109,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          5,
+          5,
+          5,
+          4,
+          4
+        ],
+        "edge_count": 14,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "index": 110,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      },
+      {
+        "bipartite": false,
+        "bipartition_sizes": null,
+        "degree_sequence": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "edge_count": 15,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "index": 111,
+        "repaired": false,
+        "single_edge_5q_handoff": true,
+        "working_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "working_zero_action": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "working_zero_fiber_size": 2
+      }
+    ],
+    "nonbipartite_count": 95,
+    "single_edge_5q_failing_graph_count": 8,
+    "single_edge_5q_working_graph_count": 104,
+    "unbalanced_bipartite_impossibility_count": 7,
+    "unbalanced_split_detected_graph_count": 8
+  },
+  "step_c_scaling_and_falsifiers": {
+    "m6_isolated_single_edge_anomaly_falsifier": {
+      "anomaly_delta": 3,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "failing_omitted_edges": [
+        "1,4",
+        "2,5"
+      ],
+      "failure_count": 0,
+      "failure_rate_decimal": "0.000000000000",
+      "failure_rate_exact": "0/15552",
+      "failure_rate_unsimplified": "0/15552",
+      "graph_name": "triangle_plus_3_leaves",
+      "mean_over_omitted_edges_failure_rate_exact": "2/9",
+      "per_omitted_edge_failure_counts": {
+        "1,3": 0,
+        "1,4": 15552,
+        "1,5": 0,
+        "2,3": 0,
+        "2,4": 0,
+        "2,5": 15552,
+        "3,4": 0,
+        "3,5": 0,
+        "4,5": 0
+      },
+      "plan_queries": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            0,
+            5
+          ]
+        ]
+      ],
+      "plan_questions": 5,
+      "selected_omitted_edge": [
+        1,
+        3
+      ],
+      "worlds_evaluated": 15552,
+      "worst_omitted_edge_failure_count": 15552,
+      "worst_omitted_edge_failure_rate": "15552/15552"
+    },
+    "m8_scaling": {
+      "graphs": [
+        {
+          "composed_question_count": 7,
+          "composed_repair": {
+            "chord": [
+              1,
+              2
+            ],
+            "half_turn_action": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "half_turn_fiber_size": 2,
+            "queries": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              [
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              [
+                [
+                  0,
+                  4
+                ]
+              ],
+              [
+                [
+                  0,
+                  5
+                ]
+              ],
+              [
+                [
+                  0,
+                  6
+                ]
+              ],
+              [
+                [
+                  0,
+                  7
+                ]
+              ]
+            ],
+            "replaced_tree_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "replacement_count": 3,
+            "zero_action": [
+              0,
+              1,
+              2,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "zero_fiber_size": 2
+          },
+          "detection_zero_fiber_size": 2,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "eight_single_edge_common_action": true,
+          "eight_single_edge_zero_fiber_size": 1,
+          "graph_name": "triangle_plus_5_leaves",
+          "random_world_check": {
+            "failures": 0,
+            "seed": 43082026,
+            "successes": 2048,
+            "worlds": 2048
+          },
+          "seven_edge_subsets_checked": 8,
+          "single_edge_7q_any_common_action": false,
+          "single_edge_question_lower_bound": 8,
+          "spanning_tree_count": 3,
+          "starting_tree": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "unbalanced_split_detected": true,
+          "zero_fiber_proof": {
+            "all_transcripts_have_two_worlds_proved": true,
+            "query_matrix_rank_mod2": 7,
+            "zero_action_found": true,
+            "zero_fiber_size": 2
+          }
+        },
+        {
+          "composed_question_count": 7,
+          "composed_repair": {
+            "chord": [
+              3,
+              4
+            ],
+            "half_turn_action": [
+              0,
+              1,
+              4,
+              2,
+              3,
+              5,
+              6,
+              7
+            ],
+            "half_turn_fiber_size": 2,
+            "queries": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              [
+                [
+                  0,
+                  4
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              [
+                [
+                  0,
+                  5
+                ]
+              ],
+              [
+                [
+                  0,
+                  6
+                ]
+              ],
+              [
+                [
+                  0,
+                  7
+                ]
+              ],
+              [
+                [
+                  1,
+                  2
+                ]
+              ],
+              [
+                [
+                  2,
+                  3
+                ]
+              ]
+            ],
+            "replaced_tree_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                4
+              ]
+            ],
+            "replacement_count": 2,
+            "zero_action": [
+              0,
+              1,
+              0,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "zero_fiber_size": 2
+          },
+          "detection_zero_fiber_size": 2,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "eight_single_edge_common_action": true,
+          "eight_single_edge_zero_fiber_size": 1,
+          "graph_name": "5_cycle_plus_3_leaves",
+          "random_world_check": {
+            "failures": 0,
+            "seed": 43082027,
+            "successes": 2048,
+            "worlds": 2048
+          },
+          "seven_edge_subsets_checked": 8,
+          "single_edge_7q_any_common_action": false,
+          "single_edge_question_lower_bound": 8,
+          "spanning_tree_count": 5,
+          "starting_tree": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "unbalanced_split_detected": true,
+          "zero_fiber_proof": {
+            "all_transcripts_have_two_worlds_proved": true,
+            "query_matrix_rank_mod2": 7,
+            "zero_action_found": true,
+            "zero_fiber_size": 2
+          }
+        }
+      ],
+      "world_family_size_full": 4194304
+    }
+  },
+  "verification_checklist": [
+    "Exact F_6 affine closure on a 4-edge square recovers 216 of 1296 raw projections, and all 4-cycle constraints induce exactly 15552 worlds.",
+    "Canonical generation yields all 112 connected six-vertex graphs with exactly 17 bipartite and 95 nonbipartite graphs.",
+    "Every graph without a working 5-edge single-query tree is exhausted over all 5-edge subsets, with no common action on any zero-transcript fiber.",
+    "Every repaired graph has a 5-question composed plan exhaustively checked over all 15552 worlds, with every transcript fiber of size 2 and a transcript-derived program that works.",
+    "The m=8 graphs show a 7-question composed repair versus an 8-single-query lower bound, and the m=6 omitted-edge anomaly has an exact measured failure rate."
+  ]
+}
