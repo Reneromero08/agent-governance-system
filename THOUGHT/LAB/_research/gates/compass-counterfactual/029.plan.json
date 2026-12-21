@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/028",
+  "change": "The 028 lamp was fixed even on machines where all movement is provably useless. Give every arm the ability to program the measured return loop itself. Build sensors by editing past measurements and carry only restored native weights across new machines. No 028 device reuse.",
+  "objective": "Maximize uniquely identified anonymous workers on fresh machines under eleven measured columns and eight individual replies, separating ability to escape constant readouts from comparative score.",
+  "metric": "Count correct identities per family at the common column and diagnosis ceilings. Refuse unresolved identities. Charge all returns through first recurrence and all inversion and calibration work. Disclose CPU, native updates, scalar calls, actions and peak space separately.",
+  "direction": "max",
+  "mechanism": "Turn a prior measurement into an executable operand. Prefix changes the return permutation while cyclic shift preserves its spectrum. Challenge ties with both types, update NativeEigenCore on actual splits, restart through .holo. The frozen 027 policy uses the resulting table.",
+  "baseline": "Best fully metered alternative from uniform edit, shortest first, balanced rotation, frozen Eigen and device-local Eigen, each with 027 and balanced decoding. Include live with direct decoding and old movement.",
+  "baseline_reason": "Balanced rotation knows which measured sensor is closest to balanced and can move that information by conjugacy. Random editing can find nonconstant measurements without training. Resetting Eigen isolates inter-device carry.",
+  "prediction": "Over half the previously blind machines should acquire a usable distinction by reprogramming the loop. Trained selection may lose to simple alternatives. Require 12 additional identities in each family for a price win.",
+  "falsifier": "Any failed control, unmet budget or score margin, or less than one identity gained against movement alone on blind machines stops price competition.",
+  "intervention": "Extra unique identities on initially constant machines compared to fixed-lamp movement. A constant lamp stays constant under every prefix.",
+  "negative_control": "Mismatches in normalized outcomes, actions, updates and tape hashes under complementary channel symbols and decoding.",
+  "uncertainty_method": "Paired deterministic census by family, no conditioning on successful edits. Initial lamp constancy is explicitly scored within the census. Continuous order dependence precludes independent-sample inference.",
+  "min_effect": 12,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "columns": 132,
+    "scalar": 13000,
+    "permutation_steps": 14000000,
+    "updates": 120,
+    "tape_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "orbit_ring5_537511",
+    "orbit_grid7_537712",
+    "orbit_layer5_537513"
+  ]
+}

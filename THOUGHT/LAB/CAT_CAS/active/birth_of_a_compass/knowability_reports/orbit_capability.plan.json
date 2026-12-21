@@ -1,0 +1,25 @@
+{
+  "id": "orbit-029",
+  "competition": "compass-counterfactual/029",
+  "holdouts": [
+    "orbit_ring5_537511",
+    "orbit_grid7_537712",
+    "orbit_layer5_537513"
+  ],
+  "devices": 12,
+  "edits": 10,
+  "max_length": 16,
+  "diagnosis": 8,
+  "initial_checkpoint": "eaed01012bb28b1a0acd6c2fe5f5a7d3b63a7dc39c060efd129160887f5b851c",
+  "per_family": {
+    "min_flat": 1,
+    "min_rescue_fraction": [
+      2,
+      3
+    ],
+    "min_linked_devices": 2,
+    "min_weight_devices": 1,
+    "min_transfer_gain": 6
+  },
+  "rule": "All verdicts require integrity and identical negative replay on each stratum. Escape requires a strict tie split and at least one exact diagnosis on at least two thirds of initially flat machines per family. Recurrence needs two machines per family with strict depth >=2. Update mediation needs a strict edge lost on suppressing only the parent update on at least one device per family. Across-device benefit requires six more live identities than both frozen and device-local on every family. Report each separately. No price threshold for capability."
+}
