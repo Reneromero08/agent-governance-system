@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · observability from dynamics alone
+
+**Raúl · Codex-KB151-Audit · personal work only.** Does a reversible
+law determine which distinctions can become records and how influence
+travels? Supply no initial ray, observer, split or measurement alphabet.
+[Three-round contract](INTRINSIC.md). The prior history and network
+studies remain closed. Synthesize and stop after three rounds.
+
 ## Persistent research goal · consistency across all histories
 
 **Raúl · Codex-KB151-Audit · personal work only.** Can identity,
