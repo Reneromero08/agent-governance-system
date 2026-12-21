@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/spindle_pairs.json",
+  "sha256": "997a52b2da57da78da27d1b3f73eaf7645c674efb93d438e51e7e3b9d07b2350",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B audit_spindle.py check && python3 -B spindle_limits.py && python3 -B spindle_proof.py",
+  "limits": "Stopped. No fully verified generative links. Textwrap includes an impossible distinction, CSV missed a reachable one, shlex early stopping won. H5 packet interruption replayed with unchanged states and repaired history. Analytical counterexamples are outside the score."
+}
