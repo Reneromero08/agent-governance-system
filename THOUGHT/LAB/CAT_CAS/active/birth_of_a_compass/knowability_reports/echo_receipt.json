@@ -1,0 +1,169 @@
+{
+  "arms": {
+    "broad": {
+      "calibration": {
+        "ops": 868,
+        "reads": 194
+      },
+      "comparisons": 0,
+      "counts": {
+        "certified": 36
+      },
+      "letters": 127788,
+      "ops": 255576,
+      "proposed": 16207,
+      "reads": 16264,
+      "terms": 63127
+    },
+    "erased": {
+      "calibration": {
+        "ops": 868,
+        "reads": 194
+      },
+      "comparisons": 5815,
+      "counts": {
+        "certified": 36
+      },
+      "letters": 42892,
+      "ops": 85784,
+      "proposed": 4010,
+      "reads": 5506,
+      "terms": 20704
+    },
+    "fixed": {
+      "calibration": {
+        "ops": 0,
+        "reads": 0
+      },
+      "comparisons": 0,
+      "counts": {
+        "observations": 36
+      },
+      "letters": 1296,
+      "ops": 2592,
+      "proposed": 0,
+      "reads": 756,
+      "terms": 0
+    },
+    "live": {
+      "calibration": {
+        "ops": 868,
+        "reads": 194
+      },
+      "comparisons": 5246,
+      "counts": {
+        "certified": 36
+      },
+      "letters": 42820,
+      "ops": 85640,
+      "proposed": 3990,
+      "reads": 5482,
+      "terms": 20611
+    },
+    "oracle": {
+      "calibration": {
+        "ops": 868,
+        "reads": 194
+      },
+      "comparisons": 3162,
+      "counts": {
+        "certified": 36
+      },
+      "letters": 41240,
+      "ops": 82480,
+      "proposed": 3358,
+      "reads": 5308,
+      "terms": 20449
+    },
+    "two": {
+      "calibration": {
+        "ops": 0,
+        "reads": 6
+      },
+      "comparisons": 1537,
+      "counts": {
+        "capacity": 30,
+        "certified": 6
+      },
+      "letters": 690,
+      "ops": 1380,
+      "proposed": 478,
+      "reads": 421,
+      "terms": 353
+    }
+  },
+  "changed_transcripts": 11,
+  "deletion": {
+    "count": 56,
+    "statuses": {
+      "open": 56
+    },
+    "totals": {
+      "ops": 180600,
+      "reads": 10294,
+      "terms": 16379
+    }
+  },
+  "depths": {
+    "1": 96,
+    "2": 24,
+    "3": 6,
+    "4": 4,
+    "5": 4,
+    "6": 4,
+    "7": 4,
+    "8": 2,
+    "9": 2,
+    "10": 2,
+    "11": 2,
+    "12": 2,
+    "13": 2,
+    "14": 2,
+    "15": 2
+  },
+  "paths": {
+    "A": {
+      "actions": 6,
+      "direct_words": 5461,
+      "shortest": "111000",
+      "visited": 7
+    },
+    "B": {
+      "actions": 6,
+      "direct_words": 5461,
+      "shortest": "000111",
+      "visited": 7
+    },
+    "D": {
+      "actions": 14,
+      "direct_words": 357913941,
+      "shortest": "00000001111111",
+      "visited": 15
+    },
+    "E": {
+      "actions": 30,
+      "direct_words": 1537228672809129301,
+      "shortest": "000000000000000111111111111111",
+      "visited": 31
+    },
+    "G": {
+      "actions": 14,
+      "direct_words": 357913941,
+      "shortest": "11111110000000",
+      "visited": 15
+    },
+    "T": {
+      "actions": 30,
+      "direct_words": 1537228672809129301,
+      "shortest": "111111111111111000000000000000",
+      "visited": 31
+    }
+  },
+  "strict": {
+    "0": 6,
+    "1": 24,
+    "3": 2,
+    "7": 2,
+    "15": 2
+  }
+}
