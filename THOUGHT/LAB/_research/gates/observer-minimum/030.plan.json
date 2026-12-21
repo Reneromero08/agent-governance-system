@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/029",
+  "change": "Replace equivalence queries on small devices with exact edit costs on real source lines. Transport an alignment boundary and decode only at completion.",
+  "objective": "Compute the exact insert-delete cost of comparing two lines faster with one final readout.",
+  "metric": "Total QEMU elapsed ticks including observation and retirement against the fastest direct policy with equal access per paired seed and stratum.",
+  "direction": "min",
+  "mechanism": "Parallel arithmetic carries transport the horizontal increments of the entire edit grid with no intermediate score decisions.",
+  "baseline": "Fastest measured scalar row, packed subtraction, complementary packed addition, trimmed packed evaluations or bounded diagonal search with paid fallback.",
+  "baseline_reason": "Direct solvers can use SIMD byte matching, full packing, common-end elimination and short paths. The direct packed alternatives compute the same exact alignment.",
+  "prediction": "Wide changed lines should benefit versus a scalar row. Packed direct evaluation and trimming may absorb all gains on near copies.",
+  "falsifier": "Reject a general benefit if any family misses the full-cost margin or disabling carry propagation preserves repetitive answers.",
+  "intervention": "Fraction of changed answers on repetitive pairs after removing carry transport, minimum across seeds shared by all families.",
+  "negative_control": "Exact answer changes after simultaneous reversal, new unused slack and complemented guards.",
+  "uncertainty_method": "Maximum absolute deviation from the six paired median total ratios in each family.",
+  "min_effect": 0.05,
+  "min_signal": 0.5,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "clean_bytes": 256,
+    "readonly_bytes": 61568
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "33701-33706-short",
+    "33701-33706-wide",
+    "33701-33706-unrelated",
+    "33701-33706-near",
+    "33701-33706-repeat"
+  ]
+}
