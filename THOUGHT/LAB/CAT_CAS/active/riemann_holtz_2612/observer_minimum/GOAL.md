@@ -432,3 +432,15 @@ polarization modes without a supplied layout, test what geometry their
 relationships determine. Remove entanglement while matching all one-site
 statistics. Require a proof against every separable alternative before
 claiming necessity. Preserve both the scope and the failures of each test.
+
+### Quantum geometry 001 · one view survives
+
+[Proof and controls](ENTANGLEMENT.md) · [Interactive states](singlet.html) · [Exact ledger](singlet.json)
+
+A fully separable mixture preserved all one-site observables and the
+entire Z distribution on every singlet tested. No fully separable
+qubit state can keep two perpendicular views exactly balanced. The
+associated half-space construction gave a simplex in each basis.
+Global entanglement alone did not identify neighbors. Keep the program
+open. Next require a prediction of propagation from correlations and
+test competing dynamics with the same starting state.
