@@ -1,0 +1,17 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/knowability_reports",
+ "objective":"Certify every reachable product while lowering the total expense of experimentation and additional lamps on a single stream",
+ "metric":"mean units per world, one per physical read or operation including undo, posted price per extra lamp and one per distinct simulated binary computation or simulated lamp evaluation",
+ "direction":"min",
+ "mechanism":"Learn all prefix costs from self-constructed tables after acting. Pool by count of free names and count of unresolved stocks. Choose prefix by minimum cumulative bill at current price. Details in REGRET_TEST.md.",
+ "baseline":"Strongest in hindsight on each stratum among prepay, deferred purchase, all stock pairs, each fixed unresolved prefix 1..6 and noncontextual replay learner",
+ "baseline_reason":"Includes cheap always buy, never probe redundant pairs, full search of pairs, price-only self-replay and hindsight choice. Gives fixed policies free selection.",
+ "prediction":"Save at least 10 units per episode in every stratum, including all simulator charges, and 15 against erased experience",
+ "falsifier":"Any miss, cap, incorrect reconstruction or counterfactual mismatch stops the mechanism. One frozen evaluation.",
+ "intervention":"positive part of saving versus deleting all replay memory and training, hence zero extra probes before purchase",
+ "negative_control":"maximum absolute change in selected prefix under reversal of internal state labels throughout replay",
+ "uncertainty_method":"Exact paired finite census only. Alternate fresh six-state single swaps (Random 451871) and eight-state double swaps (Random 451872). 96 rounds of four worlds, low then high price for each size interleaved by size. No filtering. No population claim.",
+ "min_effect":10,"min_signal":15,"max_noise":0,
+ "caps":{"max reads":25000,"max operations":2000000,"max simulation units":2000000,"history cells":256},
+ "trial_limit":1,"holdouts":["six128","eight128","six8192","eight8192"]
+}
