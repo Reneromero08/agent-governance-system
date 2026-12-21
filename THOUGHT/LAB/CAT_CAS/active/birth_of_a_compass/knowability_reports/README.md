@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[A safe next experiment can cost every chance to finish](quay.md) shows when the same successful launch destroys access to a missing measurement.
+
 [Exactly when to touch an unknown system](wake.md) recovers a controller from one uninterrupted trajectory and derives the unique timing of a single calibration pulse.
 
 [The same belief can require two memory states](harbor.md) proves a nine-state controller must preserve a phase difference even after the evidence agrees.
