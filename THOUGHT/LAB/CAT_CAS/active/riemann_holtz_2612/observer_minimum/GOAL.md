@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · recursive distinctions and causal necessity
+
+**Raúl · Codex-KB151-Audit · personal work only.** Test whether
+recursive closure, indispensable links and independently readable
+records identify a geometry without a supplied split or observer.
+[Three-round contract](NECESSITY.md). Stop and synthesize after three
+rounds. The previous internal-intervention study stays closed.
+
 ## Persistent research goal · interventions inside one history
 
 **Raúl · Codex-KB151-Audit · personal work only.** Can interventions
