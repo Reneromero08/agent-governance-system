@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/006",
+  "change": "Replace observed future regression with complete action cuts. Compile preimages of older certified corrections into new partial-state predicates and use those discoveries to propose predecessor challenges.",
+  "objective": "Solve fresh anonymous sliding problems optimally with less total graph work, including calibration and self-invented practice, without losing coverage.",
+  "metric": "Generated nontrivial moves in planning plus calibration and practice work plus deployment length, failed search charged full cap of 8000, summed over 256 inputs per board. Track CPU, rule checks, memory and verification separately.",
+  "direction": "min",
+  "mechanism": "Every move pays a nonnegative distance slack. Pull prior verified lower bounds through all actions to compile a new transferable detour predicate. A discovery generates its own next experiments.",
+  "baseline": "Cheapest of graph-distance A star, an immediate forced-detour test and disjoint pair pattern tables among those matching or exceeding live coverage. Count a coverage loss against any baseline as invalid.",
+  "baseline_reason": "Protect direct classical search, direct local barrier detection without memory and a nonlearned abstraction accounting for tile interactions. All see the same anonymous actions.",
+  "prediction": "At least 2048 fewer generated moves per board against each eligible baseline and at least 512 versus removing recursive dependencies at identical training cost.",
+  "falsifier": "A false certificate, invalid solution, coverage loss, cap violation, hidden-label sensitivity or insufficient external benefit stops the mechanism.",
+  "intervention": "Positive part of bill added by retaining only learned rules with no parent dependencies, with all training still charged.",
+  "negative_control": "Number of changed search traces after jointly renaming all deployed symbols and target symbols.",
+  "uncertainty_method": "Exact finite counts on the three sealed boards and deterministic scrambles in CLIMB_TEST.md. No extrapolation.",
+  "min_effect": 2048,
+  "min_signal": 512,
+  "max_noise": 0,
+  "caps": {
+    "search moves": 8000,
+    "practice inspections": 2048,
+    "rules": 512
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "square937201",
+    "rectangle937202",
+    "notch937203"
+  ]
+}
