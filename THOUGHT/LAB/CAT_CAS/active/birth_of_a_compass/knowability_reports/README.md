@@ -38,6 +38,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Persistent Compass moonshot](GROWTH_TEST.md) · [How many walls can one learner cross?](growth.md) tests whether one discovered instrument enables another on an unfamiliar bench.
 
+[From a learned equation to a challenge](transport.md) tests a three-link chain and shows when a final probe can certify a predictor without adding a class.
+
 ## Which experiment would change the answer?
 
 The previous account brought together three failures that call for different repairs.
