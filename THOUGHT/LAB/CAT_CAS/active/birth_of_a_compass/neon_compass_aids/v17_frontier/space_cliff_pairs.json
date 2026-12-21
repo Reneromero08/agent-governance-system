@@ -1,0 +1,80 @@
+{
+  "plan_sha256": "11c17bacfda2a33dfeab80e63ce586fb02fff5ad022c3b2ff1621c78c2aa5a9a",
+  "rows": {
+    "virgin_r36_layered_s91000": {
+      "baseline": {
+        "costs": {
+          "clean_ram_bytes": 64,
+          "extra_oracle_info": 0,
+          "net_dirty_bits": 0,
+          "qemu_stratum_seconds": 2.528
+        },
+        "value": 116315.0
+      },
+      "candidate": {
+        "costs": {
+          "clean_ram_bytes": 40,
+          "extra_oracle_info": 0,
+          "net_dirty_bits": 0,
+          "qemu_stratum_seconds": 2.528
+        },
+        "value": 11406.167
+      },
+      "noise": 0,
+      "signal": 103281.833,
+      "uncertainty": 192.854,
+      "valid": true
+    },
+    "virgin_r42_funnel_s92000": {
+      "baseline": {
+        "costs": {
+          "clean_ram_bytes": 64,
+          "extra_oracle_info": 0,
+          "net_dirty_bits": 0,
+          "qemu_stratum_seconds": 3.813
+        },
+        "value": 116334.667
+      },
+      "candidate": {
+        "costs": {
+          "clean_ram_bytes": 40,
+          "extra_oracle_info": 0,
+          "net_dirty_bits": 0,
+          "qemu_stratum_seconds": 3.813
+        },
+        "value": 13114.583
+      },
+      "noise": 0,
+      "signal": 101573.417,
+      "uncertainty": 326.661,
+      "valid": true
+    },
+    "virgin_r48_braid_s93000": {
+      "baseline": {
+        "costs": {
+          "clean_ram_bytes": 64,
+          "extra_oracle_info": 0,
+          "net_dirty_bits": 0,
+          "qemu_stratum_seconds": 2.457
+        },
+        "value": 116328.333
+      },
+      "candidate": {
+        "costs": {
+          "clean_ram_bytes": 40,
+          "extra_oracle_info": 0,
+          "net_dirty_bits": 0,
+          "qemu_stratum_seconds": 2.457
+        },
+        "value": 20471.167
+      },
+      "noise": 0,
+      "signal": 94216.833,
+      "uncertainty": 574.655,
+      "valid": true
+    }
+  },
+  "trials": [
+    "v17_op65_reversible_bfs_trial1"
+  ]
+}

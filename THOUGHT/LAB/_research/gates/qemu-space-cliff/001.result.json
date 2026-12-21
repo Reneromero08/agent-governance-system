@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v17_frontier/space_cliff_pairs.json",
+  "sha256": "b3a0bb07757ae4c90ab2543bf50d1a1e6db27b68e73fc88de717ba108f0d7773",
+  "replay": ".venv-linux/bin/python -B -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v17_frontier/v17_frontier_suite.py",
+  "limits": "Tests exact-diameter-7 4-action automata past a 64-byte clean-RAM cap using a 1024-byte zero-initialized reversible scratchpad (0 net dirty bits, restored via SHA-256) plus dirty-RAM XOR commitment; on sub-cliff R=16 automata that fit in 64 clean bytes, the direct clean-RAM baseline wins 6/6 (910.5 vs 1121.0). During harness bringup, OP 65 negative-control mode 3 was corrected from skipping i=1 (whose record was (0,0)) to skipping i=n_found-1 without modifying candidate mode 1, baseline mode 0, or causal kill mode 2."
+}
