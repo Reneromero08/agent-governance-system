@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/011",
+  "change": "Replace fixed diagnosis with open production. An action changes the future experimental menu. Separate information from possession by retaining the product when erasing the model update.",
+  "objective": "Produce more distinct new objects under the same attempt budget on each fresh group of networks.",
+  "metric": "Distinct non-stock products summed by stratum. Each recipe execution costs one attempt. Report card inspections, physical restoration, serialized memory, policy CPU and maximum attempt count separately.",
+  "direction": "max",
+  "mechanism": "Generate minimal feature sets from opposite outcomes. Reuse distinguishing sets across networks whose response functions and dependency graphs change. A new product opens new testable pairs.",
+  "baseline": "Largest stratum yield among a persistent exact three-feature version space, cold minimal model, nearest-card prediction and public order.",
+  "baseline_reason": "Exact rival gets the true feature count, persistent beliefs and balance prior. Simpler rivals replan after every outcome and have equal access to all currently legal cards.",
+  "prediction": "At least four extra products per stratum and at least four lost on erasing memory between networks.",
+  "falsifier": "A missed stratum, no memory effect, changed trace under a global card polarity change or invalid production stops local tuning.",
+  "intervention": "Positive part of yield lost by emptying the inherited distinction memory before each network.",
+  "negative_control": "Count of plates with a changed sequence of recipe indices under complementing all nine feature bits.",
+  "uncertainty_method": "Exact discrete scores on a fixed stream of 24 independently generated graphs, with dependence through carried memory. No population claim.",
+  "min_effect": 4,
+  "min_signal": 4,
+  "max_noise": 0,
+  "caps": {
+    "attempts": 48,
+    "inspections": 18432
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "stock994101",
+    "shift994201",
+    "shift994301"
+  ]
+}
