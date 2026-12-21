@@ -1,0 +1,148 @@
+{
+  "schema_version": "v23_catkernel_libcatmem_v1",
+  "research_gate": "diagnostic portable phenom-safe catkernel 3-tenant crt 3-level nested leases k16 gpu surfing and 1m-doc in-vram catalytic rag",
+  "branch_status": "OPEN",
+  "phenom_isa_audit": {
+    "flags": "-march=x86-64 -mno-avx -mno-avx2 -mno-bmi2",
+    "banned_avx_bmi2_insns": 0
+  },
+  "pillar1_phenom_catkernel": {
+    "phenom_portable_no_avx": true,
+    "live_bank_bytes": 4194304,
+    "bank_sha256": "9fec907dfa64c0340590c02a5ca1979f5318b2a0b903885678f1b564e826749a",
+    "crt_3tenant_stacking": {
+      "ortho_verified": true,
+      "shared_words": 4096,
+      "out_of_order_unwind": "T2->T0->T1",
+      "t0_graph_rag_exact": true,
+      "t1_h3_128term_dot_exact": true,
+      "t2_compass_racks_resolved": 64,
+      "restored_exact": true
+    },
+    "recursive_3level_nesting": {
+      "levels": 3,
+      "shared_words": 8192,
+      "virtual_amplification_x": 3,
+      "l3_h3_exact": true,
+      "unwind_l3_to_l2_exact": true,
+      "unwind_l2_to_l1_exact": true,
+      "unwind_l1_to_l0_exact": true,
+      "pushes": 3,
+      "pops": 3
+    },
+    "bytecode_vm": {
+      "rc": 0,
+      "insns_executed": 11,
+      "s5_gates": 244,
+      "all_outputs_and_restore_exact": true
+    }
+  },
+  "pillar2_rtx3060_k16_rag": {
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "tf_layers": 32,
+    "tf_params": 1073741824,
+    "live_vram_bytes": 2147483648,
+    "k16_zero_stall_surfing": {
+      "K_banks": 16,
+      "borrowable_pct": 93.75,
+      "tokens": 16,
+      "standalone_16tok_ms": 136.41,
+      "standalone_tok_per_s": 117.3,
+      "budgeted_134m_h3_16tok_ms": 153.85,
+      "budgeted_tok_per_s": 104.0,
+      "budgeted_overhead_x": 1.128,
+      "k16_surfing_16tok_ms": 305.17,
+      "k16_surfing_tok_per_s": 52.4,
+      "k16_overhead_x": 2.237,
+      "surf_jobs_completed": 256,
+      "total_h3_commutators": 1073741824,
+      "h3_errors": 0,
+      "all_16tok_logits_exact": true,
+      "vram_2gb_restored_exact": true
+    },
+    "in_vram_catalytic_rag_1m": {
+      "corpus_docs": 1048576,
+      "queries": 16,
+      "llm_alone_exact_recall": 0,
+      "catalytic_rag_exact_doc": 16,
+      "catalytic_rag_exact_2hop": 16,
+      "fed_into_live_1b_llm_causal_exact": 16,
+      "total_ms": 275.0,
+      "vram_2gb_restored_exact": true
+    },
+    "vram_2gb_sha256": "98b11b89bf1451b2cb2916f4c59fc5b40be725f5fb325ebba00bbbd6d4ce7497"
+  },
+  "pillar3_phenom_64m_cgroup": {
+    "bfs_64m": {
+      "memory_max": "64M",
+      "flag": "--cgroup-bfs",
+      "truth": 1,
+      "returncode": -9,
+      "oom_killed": true,
+      "wall_ms": 288.61,
+      "result": null
+    },
+    "bfs_128m_control": {
+      "memory_max": "128M",
+      "flag": "--cgroup-bfs",
+      "truth": 1,
+      "returncode": 0,
+      "oom_killed": false,
+      "wall_ms": 488.19,
+      "result": {
+        "mode": "standard_bfs",
+        "truth": 1,
+        "ans": 1,
+        "ms": 6.23,
+        "live_mb": 58,
+        "borrowed_mb": 0,
+        "rss_before_kb": 61180,
+        "rss_after_kb": 73544,
+        "restored_exact": true
+      }
+    },
+    "cat_64m_reach1": {
+      "memory_max": "64M",
+      "flag": "--cgroup-cat",
+      "truth": 1,
+      "returncode": 0,
+      "oom_killed": false,
+      "wall_ms": 819.93,
+      "result": {
+        "mode": "phenom_scalar_libcatmem",
+        "truth": 1,
+        "ans": 1,
+        "ms": 332.43,
+        "live_mb": 58,
+        "borrowed_mb": 16,
+        "rss_before_kb": 61180,
+        "rss_after_kb": 61244,
+        "restored_exact": true
+      }
+    },
+    "cat_64m_reach0": {
+      "memory_max": "64M",
+      "flag": "--cgroup-cat",
+      "truth": 0,
+      "returncode": 0,
+      "oom_killed": false,
+      "wall_ms": 756.99,
+      "result": {
+        "mode": "phenom_scalar_libcatmem",
+        "truth": 0,
+        "ans": 0,
+        "ms": 271.95,
+        "live_mb": 58,
+        "borrowed_mb": 16,
+        "rss_before_kb": 61176,
+        "rss_after_kb": 61240,
+        "restored_exact": true
+      }
+    }
+  },
+  "regressions": {
+    "v16_verified": true,
+    "v10_sha256_prefix16": "b6717206614077cb"
+  },
+  "all_invariants_passed": true
+}
