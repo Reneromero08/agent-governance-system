@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/026",
+  "change": "Remove all supplied access words. Rely on a public upper bound on predictive size and pay to find distinguishing prefixes from the source.",
+  "objective": "Learn a minimum exact predictor from single-source terminal bits without a supplied cover, then compute offline.",
+  "metric": "Full guest time ratio including finding, certifying and retiring the tests and processing checked offline streams.",
+  "direction": "min",
+  "mechanism": "Grow access representatives from the first failing edge of a bounded continuation search. Prioritize the last revealing action at the newest representative.",
+  "baseline": "Fastest qualifying direct bounded search in ascending, reverse or repeated-letter-first order for each paired family and seed.",
+  "baseline_reason": "All direct policies cache transitions, shorten the proof horizon as evidence grows, skip access edges and reclassify only affected edges.",
+  "prediction": "Exact recovery including the seven-cycle with no prepared coverage. Prioritizing the last revealing action may save work on paths but must clear five percent in every family for a general time claim.",
+  "falsifier": "Any wrong in-bound transition or output, absent seven-cycle witness, missed negative control or excess memory rejects the trial.",
+  "intervention": "Fraction of devices for which a predictor retaining only the present bit merges distinct future behaviors.",
+  "negative_control": "In-bound training or prediction errors under changed future commands and complementary guards.",
+  "uncertainty_method": "Maximum absolute deviation from the six paired median total ratios in each family.",
+  "min_effect": 0.05,
+  "min_signal": 0.5,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "clean_bytes": 256,
+    "readonly_bytes": 61568
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "29321-29326-paths",
+    "29321-29326-rings",
+    "29321-29326-mixed",
+    "29321-29326-delayed"
+  ]
+}
