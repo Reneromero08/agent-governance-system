@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/discover_pairs.json",
+  "sha256": "93f1d940632c042de5f85ec6ab14cae004e44ae238faef68bdcffc9b00286043",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/discover.py --verify",
+  "limits": "Complete reset cover required. Raw SHA256 b0b5466dff4b1f63dfebd5a8facb8d11dee8330ed83c06924be6a1b55b507afd ledger SHA256 ee4f898a4985faa75e38fc7e9f6a741965ac6f46c0229a8ca16df3bbcbd61f4c"
+}

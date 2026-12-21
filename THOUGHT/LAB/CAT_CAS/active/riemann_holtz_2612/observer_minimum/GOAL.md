@@ -358,3 +358,16 @@ After a bounded trial, stop local tuning. The longer question is what
 evidence can replace an expensive assumption about access. Reopen with
 a different mechanism, a falsifier and fresh cases. Record both successes
 and failures here and on the board.
+
+### Trial 026 · the observer generates its own tests
+
+[Findings and proof](DISCOVER.md) · [Interactive trace](discover.html) · [Costs](discover_costs.json)
+
+The learner recovered the minimum predictive classes on all 144 primary
+panels with 239 clean bytes and no dirty bits. It used new questions to
+split collisions and discarded the questions before running offline.
+Complete reset coverage replaced the Compass adjoint promise. An
+incomplete seven-cycle produced a false stop. Only rings met the
+timing margin. Stop this tuning lane. The standing question remains
+open. Can the learner acquire a checkable substitute for coverage
+without shifting the cost of discovery to the supplier?

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When one bit stops being enough</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101923;color:#eef4f6;font:17px/1.52 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:clamp(16px,4vw,48px)}
+small,.tag{font:600 12px/1.5 monospace;letter-spacing:.12em;color:#8edad3;text-transform:uppercase}h1{font:500 clamp(32px,5vw,52px)/1.1 Georgia,serif;margin:15px 0}p{color:#b8c9d6}select,button{background:#213549;border:1px solid #486377;color:inherit;border-radius:8px;font:inherit;padding:8px 12px;max-width:100%}button:disabled{opacity:.35}button:enabled:hover{border-color:#8edad3;cursor:pointer}section{border-block:1px solid #354856;margin:22px 0;padding:18px 0}.controls,.groups,header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}input{flex:1;min-width:80px;accent-color:#82dfc7}.group{display:flex;flex-wrap:wrap;gap:4px;padding:7px;background:#203348;border-radius:10px;border:1px solid #3a5267}.hit{border-color:#ffcc79;background:#3b3430}.chip{display:grid;place-items:center;border-radius:50%;width:33px;height:33px;background:#45617c;color:white;font:600 15px monospace}.hit .chip{background:#ffcc79;color:#241f19}#reading{font-size:18px;margin:18px 0;color:#f8d298}#groups{min-height:110px;margin-top:18px;align-content:center}#count{color:#87e2ce;font-size:22px}a{color:#91dfd6}code{overflow-wrap:anywhere}
+</style>
+<main>
+<small>Observer minimum &nbsp; / &nbsp; QEMU 026 &nbsp; / &nbsp; Seed 28111</small>
+<h1>When one bit stops being enough</h1>
+<p>The sensor answers 0 or 1. Each box groups positions the learner still treats as identical. Gold marks the next group it can split. You see the true position numbers for explanation. The learner only gets reset handles and bits.</p>
+<header><select aria-label="Device" id="world"><option>Seven-step ring</option><option>Compass path · 16 positions + off</option><option>Sixteen positions with twins</option><option>Ring with missing resets</option></select><span id="count"></span></header>
+<section>
+<div class="tag" id="stage"></div>
+<div class="groups" id="groups"></div>
+<div id="reading" aria-live="polite"></div>
+<div class="controls"><button id="prev">Back</button><input id="step" type="range" min="0" value="0" aria-label="Completed splits"><button id="next">Next split</button></div>
+</section>
+<p id="note"></p><p>Each digit is one action. The learner builds a longer question by putting an action in front of a test that already separates two outcomes. At the end it discards the tests and computes using the learned transitions.</p>
+<small>Reconstructed from checked local splits · order 0</small>
+<p><a href="DISCOVER.md">Report</a> &nbsp;·&nbsp; <a href="discover_costs.json">Checked events</a></p>
+</main>
+<script>
+const examples=[[{"groups":[[1,2,3,4,5,6],[0]],"p":1,"q":6,"word":"0"},{"groups":[[1,2,3,4,5],[0],[6]],"p":1,"q":5,"word":"00"},{"groups":[[1,2,3,4],[0],[6],[5]],"p":1,"q":4,"word":"000"},{"groups":[[1,2,3],[0],[6],[5],[4]],"p":1,"q":3,"word":"0000"},{"groups":[[1,2],[0],[6],[5],[4],[3]],"p":1,"q":2,"word":"00000"},{"groups":[[1],[0],[6],[5],[4],[3],[2]]}],[{"groups":[[1,"off",3,4,5,6,7,8,9,10,11,12,13,14,15,16],[0]],"p":9,"q":1,"word":"1"},{"groups":[["off",3,4,5,6,7,8,9,10,11,12,13,14,15,16],[0],[1]],"p":9,"q":3,"word":"11"},{"groups":[["off",4,5,6,7,8,9,10,11,12,13,14,15,16],[0],[1],[3]],"p":9,"q":4,"word":"111"},{"groups":[["off",5,6,7,8,9,10,11,12,13,14,15,16],[0],[1],[3],[4]],"p":9,"q":5,"word":"1111"},{"groups":[["off",6,7,8,9,10,11,12,13,14,15,16],[0],[1],[3],[4],[5]],"p":9,"q":6,"word":"11111"},{"groups":[["off",7,8,9,10,11,12,13,14,15,16],[0],[1],[3],[4],[5],[6]],"p":9,"q":7,"word":"111111"},{"groups":[["off",8,9,10,11,12,13,14,15,16],[0],[1],[3],[4],[5],[6],[7]],"p":9,"q":8,"word":"1111111"},{"groups":[["off",9,10,11,12,13,14,15,16],[0],[1],[3],[4],[5],[6],[7],[8]],"p":12,"q":9,"word":"11111111"},{"groups":[["off",10,11,12,13,14,15,16],[0],[1],[3],[4],[5],[6],[7],[8],[9]],"p":12,"q":10,"word":"111111111"},{"groups":[["off",11,12,13,14,15,16],[0],[1],[3],[4],[5],[6],[7],[8],[9],[10]],"p":12,"q":11,"word":"1111111111"},{"groups":[["off",12,13,14,15,16],[0],[1],[3],[4],[5],[6],[7],[8],[9],[10],[11]],"p":16,"q":12,"word":"11111111111"},{"groups":[["off",13,14,15,16],[0],[1],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12]],"p":16,"q":13,"word":"111111111111"},{"groups":[["off",14,15,16],[0],[1],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13]],"p":16,"q":14,"word":"1111111111111"},{"groups":[["off",15,16],[0],[1],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14]],"p":16,"q":15,"word":"11111111111111"},{"groups":[["off",16],[0],[1],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15]],"p":"off","q":16,"word":"111111111111111"},{"groups":[["off"],[0],[1],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16]]}],[{"groups":[[0,2,4,6,7,8,10,12,14,15],[1,3,5,9,11,13]],"p":2,"q":8,"word":"2"},{"groups":[[2,6,7,10,14,15],[1,3,5,9,11,13],[0,4,8,12]],"p":14,"q":2,"word":"0"},{"groups":[[6,7,14,15],[1,3,5,9,11,13],[0,4,8,12],[2,10]],"p":14,"q":15,"word":"02"},{"groups":[[6,14],[1,3,5,9,11,13],[0,4,8,12],[2,10],[7,15]],"p":8,"q":4,"word":"12"},{"groups":[[6,14],[1,3,5,9,11,13],[0,8],[2,10],[7,15],[4,12]],"p":1,"q":11,"word":"02"},{"groups":[[6,14],[1,5,9,13],[0,8],[2,10],[7,15],[4,12],[3,11]],"p":13,"q":1,"word":"00"},{"groups":[[6,14],[5,13],[0,8],[2,10],[7,15],[4,12],[3,11],[1,9]]}],[{"groups":[[1],[0]]}]];
+const el=id=>document.getElementById(id), slider=el('step'), selector=el('world');
+function show(){
+ const w=examples[selector.selectedIndex], i=Number(slider.value), f=w[i];
+ el('stage').textContent='Split '+i+' of '+(w.length-1);
+ el('count').textContent=f.groups.length+' learned states';
+ el('groups').innerHTML=f.groups.map(g=>'<div class="group '+(g.includes(f.p)?'hit':'')+'">'+g.map(x=>'<span class="chip">'+x+'</span>').join('')+'</div>').join('');
+ el('reading').textContent=f.word?'Positions '+f.p+' and '+f.q+' look alike. Run '+f.word+' and the first gives 0, the second gives 1.':selector.selectedIndex===3?'False stop. From position 0 the model predicts 0 after seven moves. The actual bit is 1.':'Every group now agrees on its output and where each action leads.';
+ el('note').textContent=['Every action advances by one. Only position 0 lights up. The first new question separates the position one step from home.','Action 0 advances and 1 goes back. Leaving either end turns the signal off permanently. Only position 0 lights up.','Two physical positions can remain together forever. No future command distinguishes either member of a true twin pair.','Only positions 0 and 1 have reset handles. The other five still exist. This deliberately violates the coverage assumption.'][selector.selectedIndex];
+ el('prev').disabled=i===0;el('next').disabled=i===w.length-1;slider.disabled=w.length===1;
+}
+function reset(){slider.max=examples[selector.selectedIndex].length-1;slider.value=0;show()}
+el('prev').onclick=()=>{slider.value--;show()};el('next').onclick=()=>{slider.value++;show()};
+slider.oninput=show;selector.onchange=reset;reset();
+</script></html>
