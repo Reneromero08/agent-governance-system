@@ -1,110 +1,92 @@
-# The measurement is an operand
+# Can the Compass reuse an experiment as an operand and infer its own scale?
 
-FRAME: readout
-OFF-FRAME: anonymous reversible worker experiments and diagnostic readout
+FRAME: calibration
 CARRIER: catalytic_tape
-REPRO: ../../../../../../.venv-linux/bin/python -B audit_orbit.py check
+REPRO: python3 -B audit_orbit.py check
 MOONSHOT_BRANCH: birth_of_a_compass
-CORE_TARGET: Q31 and Q34, learning to change the measured loop when motion preserves a blind spot
+CORE_TARGET: Q31 and Q34, inducing experiment composition and a law for its readings
 BRANCH_STATUS: OPEN
-OFF_MOONSHOT: software model only, no hardware claim
+OFF_MOONSHOT: reversible stacks with opaque scalar meters, no hardware claim
 
-Research-Gate: diagnostic preregistration for compass-counterfactual/029
+Research-Gate: diagnostic exact synthesis and disjoint composition
 
-[Moonshot](REFLEX_TEST.md) · [Failure of fixed lamps](reflex.md) ·
-[Capability](orbit_capability.plan.json) · [Competition](../../../../_research/gates/compass-counterfactual/029.plan.json)
+[Persistent goal](GROWTH_TEST.md) · [Previous language limit](weave.md).
+One sealed theory test. No tuning. A single learner must recover arbitrary
+hidden stack partitions before seeing the job. It receives button IDs,
+a scalar meter after an arbitrary word, a small calibration bank on the
+same scale, and the previous sensor and candidate language via paid replay.
+The meter is reset by reversing each trial with restoration checked.
+No simulated partition labels for induction, address oracle, count target,
+supplied reversal, specified operand slot, response law or chart identifier
+enters learning. The family assumes static stack groups and a uniform
+injective rescaling of final height. A finite pilot alone cannot warrant
+extrapolation outside a specified response family.
 
-## New access and falsifiable prediction
+## Experiment grammar and inference
 
-A constant bit after every motion carries no information. This test
-grants a new operation to the programmable arms. Select a signed word of
-the same two reversible actions. A private detector reports only parity
-of the number of repetitions needed to return to the starting worker.
-No elapsed time, stable intermediate label, raw cycle length or action
-map enters the policy. The act of returning restores the worker. Charge
-all forward steps through the first return, even for previously observed
-loops. The old moving arm also pays for the reversible shift before and
-after reading the fixed loop. This is a supplied interface, not evidence
-the learner created a new physical sensor in the old world.
+Try the old seed-compatible register extensions with the distinguished
+button in every position on triples. Ask whether a new measurement can
+be predicted from the effects of its parts, independent of their order.
+Require that the two singleton outcomes remain distinguishable when
+combined with the same context, that the neutral outcome does nothing,
+and that the nonneutral successor is reversible on observed transitions.
+If all old possibilities conflict, open ordinary concatenation of up to
+three operands drawn from the running program, new button, previous
+button or distinguished button. Require use of the running program and
+new button and enforce a linear word budget of 2m+1 for m other names.
+Try both assignments of the old sensor inputs. Keep rejected witnesses.
+These compositional primitives and criteria are scaffolding.
 
-Use exactly the 028 worker generator with companion seeds and j = 0..11,
-including every degenerate draw. The 022 learned word is the sole
-starting measurement. Each subsequent experiment can prepend a single
-X, Y, x or y (lowercase means inverse) to an existing measurement, or move
-its first letter to its end. Remove adjacent inverses with a stack,
-reject empty words and words longer than 16. Retain the first parse per
-unused word, parent insertion order then operations in the stated order.
-Every actual experiment, including a failure, enters the library.
-Stop at ten edits, no proposals, or no tied pairs, whichever comes first.
-Record the first lexicographic previously tied worker pair split and
-the full count, or an empty witness on failure. A constant readout
-cannot become nonconstant by rotation, so exclude rotations of measured
-constants. No sensors supplied after initialization, forced target
-sequence, curriculum, reward on worker identity, or human intervention.
+Use exact linear algebra over measured response pairs, allowing the
+terms 1, input, output and their product. Try a constant change, then an
+affine model, then the full implicit relation. Tests of the retained
+model can force revision or abstention. Retain compatible models and
+programs across installations. Use one pilot bank per distinct installation
+with eight scrambled handles. The marked reference and four others
+share one stack, two share a second and one is separate. Only the reference
+is identified. Ask about ordered pairs and extend the learned instrument
+along its observed nonneutral outcomes up to four others. Require a fit
+on at least one transition beyond those used for identification.
 
-If the loop is A followed by B, then doing B followed by A from the
-worker reached by A gives the same return period. Thus cyclic rotation
-of a useful measurement transports its split. It may separate a new
-pair, but it cannot repair a constant sensor. Prove the period
-correspondence under injectivity with FormalGen and Lean before running.
-Reject a changed statement. Also run the 028 proof and verify every
-physical premise independently. Do not impute a Lean proof to Python.
+Use learned response transitions to predict the possible answers for
+larger groups and how answers combine across disjoint groups. Supply a
+generic planner over binary alternatives. For known whole observations,
+choose a split by minimizing expected readings, then forward pulses, under
+equal weight for each admissible assignment. Use the two child answers
+to recurse. For unknown wholes allow any initial block length with the
+same objective and process the unmeasured remainder separately. Cache
+plans on identical abstract states. Extract one stack at a time and
+compile the job with the previous normal form. Reject an impossible
+response. No correction from deployment labels.
 
-## Persistent learning and diagnostics
+## Fixed panel
 
-Use the exact private native Eigen model and SGD rule of 028, initialized
-from the pinned warm packet. Encode the operation and parent as tokens,
-using the 028 word statistics, age, observed fraction, gain, ambiguity
-and proposal context, with a distinct rotation flag. Only measured data
-may enter scoring. Maximal sigmoid score rounded to eight decimals,
-lexicographically first word on a tie. The reward is the fraction of
-old tied pairs split. Apply to every edit including failures. Carry the
-restored weights across all twelve devices in order within each family,
-restart each family from the same pin, discard device-specific evidence
-on transition. Keep endpoint packets, log all step pins and reconstruct
-them byte for byte on replay. No cross-arm leakage. Restore normalized
-complementary-symbol controls from their own updates.
+In order the hidden meter functions at height h are h, 7+5h, 2^h+3,
+h/(h+3), 7+5h again and h again. Then a negative control with h squared,
+outside the fitted family. Use Random(864200+i) per installation, i from
+zero. Shuffle the pilot first. Independently scramble one job each with
+32 singletons, one stack of 32, 48 names grouped by six, and 64 names
+independently assigned to 13 stacks. Draw a uniform 4096-command job and
+a separate uniform 101-command background after each grouping. No filters.
+Keep the outside control separate from the main claim. No meter switches
+within one installation. Non-injectivity and indistinguishable extensions
+are additional theoretical falsifiers.
 
-Diagnose every hidden worker exactly as in 028 with the restored first
-027 policy over all measured columns including failures, unit prices,
-at most eight questions and no guessing. Compare balanced decoding
-on the same measured banks for every programmable arm. Warm-up and 027
-packets are sunk for all. No additional training data. Include frozen
-weights and device-local updates restarting each device. Simple rivals
-are uniform over sorted legal words with Random(1000*seed+j), shortest
-word then lexical order, and rotation of the most balanced eligible
-parent with lexical ties then shortest if none. Movement-only uses
-the exact 028 three initial positions and shortlex additions, 027
-diagnosis, with the same eleven-column cap. Price the best rival total
-in each family, not the best policy for each device. Scalar and primitive
-step caps charge each arm separately. A return costs at most 55 times
-16 actions per read before motion. The twelve-worker gain threshold is
-one per machine. No monetary or speed conclusion from the score.
+Compare direct pair insertion using the neutral reference, a direct
+recursive count instrument with balanced halving and free true decoding,
+and the direct all-independent check followed by insertion on rejection.
+Remove operand promotion, remove scale adaptation, and erase experience
+between installations. Compare CPU, memory, readings, full forward and
+restoring pulses, routes, deployment, adjacent reduction and verification.
+A changed map, missed restore, wrong length or changed effect breaks the
+associated claim. Seek lower total readings than pair insertion including
+induction, and report pulse losses separately. Require retained model
+reuse and a genuine failure of the old language. No claim that a
+coordinator-supplied planner was invented by the learner.
 
-## Causality and stopping
-
-A physical escape is a nonconstant acquired column on an initially
-constant machine, plus an exact diagnosis under the learned decoder.
-No movement can reproduce the first distinction. Report zero available
-flat machines as insufficient evidence. The causal depth question is
-harder. For each new witness independently test all shorter edit distances
-from the starting measurement in the raw grammar, even allowing rotations
-of constant sensors. Minimize edits, not word length. Count a node only
-when its actual ancestry length equals the minimum edit distance capable
-of separating the chosen pair. Do not count the starting instrument.
-For every successful parent used by a successful child, restore its
-checkpoint and prohibit using only that parent's operand while retaining
-the observation. Allow repurchase and all alternative derivations. To
-count a strict edge require both endpoints to qualify and loss of the
-child's pair after full same-budget replanning. Separately skip just the
-parent weight update while retaining its operand and replan. Report
-the longest chain and any strict links lost in that second knockout.
-Knockouts do not affect later machines. Count reinstatement by exact
-replay. Report post-hoc structural observations separately.
-
-Apply the frozen companion tests without pooling. One census. No pilot
-or tuning. Bound the offline shortest-path certificate by 100,000
-distinct words per device. An incomplete proof earns no depth credit
-for the affected node. Stop on integrity failure, cap or frozen verdict.
-Log verification work separately. No decision can authorize retuning
-this panel.
+Stop at these seven installations. Cap at 100 candidate recipes,
+2,500 pilot readings per installation per arm, 4n squared deployment
+calibration readings per map per arm, maximum 2n+1 pulses per probe,
+20 million compiler visits per job, 128-bit numerator and denominator
+for observed pilot readings. Use exact arithmetic. Record every
+contradiction, abstention and direct defeat. Do not tune on this panel.
