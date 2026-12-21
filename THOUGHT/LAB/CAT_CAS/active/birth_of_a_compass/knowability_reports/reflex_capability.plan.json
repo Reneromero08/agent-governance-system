@@ -1,0 +1,26 @@
+{
+  "id": "reflex-028",
+  "competition": "compass-counterfactual/028",
+  "holdouts": [
+    "reflex_ring5_526511",
+    "reflex_grid7_526712",
+    "reflex_layer5_526513"
+  ],
+  "seed": 526300,
+  "warm_seed": 526310,
+  "warm": 8,
+  "devices": 12,
+  "proposals": 8,
+  "length": 16,
+  "diagnosis": 8,
+  "packet027": "02b8cefb177cf83335e9a3b6a9e6bbee15415ba6d37772fbd3c5ca7f56571694",
+  "packet022": "3d3717b82ca412f90eebe87fa3b4cfdaa6955e28d3e0106a03a82bd3408e1f45",
+  "per_family": {
+    "min_depth": 2,
+    "min_devices": 2,
+    "min_weight_links": 2,
+    "min_online_gain": 6,
+    "min_warm_gain": 6
+  },
+  "rule": "Causal recurrence requires two devices per family with depth at least two. Separately, adaptive weight contribution requires at least two distinct devices per family with a strict link lost on skipping its parent update and six more total diagnoses than each of frozen, reward-rotated and fixed-core. Transfer requires six more than cold per family. Integrity and negative controls mandatory. Price is separate. One fixed census, no post hoc substitution."
+}

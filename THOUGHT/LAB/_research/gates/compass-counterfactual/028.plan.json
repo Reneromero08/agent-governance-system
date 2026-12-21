@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/027",
+  "change": "027 stopped on a power alias. Replace the fixed response archive by active composition on new reversible workers, directly observing odd-cycle parity. Update NativeEigenCore online and restore each update before proposing more experiments. No assumed transfer of old tables.",
+  "objective": "Maximize exactly identified hidden workers within a fixed instrument and diagnostic budget. Separately measure recursive causal depth, transfer and weight dependence in reflex_capability.plan.json.",
+  "metric": "Total unique correct identities among all workers on twelve new machines per family after three calibration columns and up to eight further columns per machine and at most eight scalar replies per identity. Charge warmup again per family. Log setup, tape, raw permutation applications, training, verification and CPU separately.",
+  "direction": "max",
+  "mechanism": "Compose past operators, test current aliases, promote strict refinements into new operands and learn their value online. A sealed 027 neural chooser uses measured columns for anonymous identification.",
+  "baseline": "Best total from shortlex, newest-first extension, and uniform sampling over all distinct legal compositions, each paired with both 027 and direct balanced identification. Also compare live instruments with direct balanced identification.",
+  "baseline_reason": "Shortlex explores the two-action closure without training. Recent extensions exploit long horizons. Random composition tests the value of learning within the supplied grammar. Direct balanced decoding removes dependence on 027.",
+  "prediction": "A counterexample can become a reusable operand, with some links necessary under replanning. The trained end-to-end path might tie simple discovery. Require one extra correct identification per machine on average in every family for competitive advantage.",
+  "falsifier": "Failed integrity, gain below twelve in any family, cap breach, failure of a negative control or no material change after freezing updates closes competition.",
+  "intervention": "Absolute change in correctly identified workers under freezing the Eigen learner at its warm checkpoint with the same data, menus, updates disabled and 027 decoder retained.",
+  "negative_control": "Number of changed normalized traces or answers after complementing lamp output and decoding through reversed opaque symbols, including device-local weight history.",
+  "uncertainty_method": "Exact census of deterministic installed machines and every hidden worker. Report family and machine dispersion. No extrapolation or best-seed selection.",
+  "min_effect": 12,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "columns": 220,
+    "scalar": 22000,
+    "permutation_steps": 650000,
+    "updates": 160,
+    "tape_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "reflex_ring5_526511",
+    "reflex_grid7_526712",
+    "reflex_layer5_526513"
+  ]
+}
