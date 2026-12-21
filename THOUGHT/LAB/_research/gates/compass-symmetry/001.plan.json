@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/symmetry_transport",
+  "objective": "Identify all 16 anonymous service configurations across 96 shuffled racks per virgin parser/protocol family with lower total priced service work (discovery plus deployment plus unresolved surcharge) and zero unresolved racks, using only opaque interned response IDs and SHA-256 verified catalytic tape restoration",
+  "metric": "Exact total priced service bill (16*calls + input_bytes + 4096*unresolved_racks) over discovery plus 96 fresh shuffled racks per virgin family, requiring 0/96 unresolved racks",
+  "direction": "min",
+  "mechanism": "Autonomous Symmetry-Transport Learner: infers candidate single-char and commuting paired-char alphabet involutions tau and compatible service-partition maps pi_tau purely from already-paid opaque response partitions, predicts unresolved pair splits before querying, and executes highest-predicted transported witnesses with early stop upon full separation",
+  "baseline": "Cheapest of early-stop shortlex, early-stop multiscale random, early-stop spindle splice recombination, and random_swap_knockout (identical pipeline replacing inferred pi_tau symmetry prediction with uniform random character swaps)",
+  "baseline_reason": "Tests deterministic syntax sweep (shortlex), multiscale random with early stop (which beat Compass on shlex), Compass's spindle splice generator with fair early stop, and exact causal removal of inferred pi_tau prediction (random_swap_knockout)",
+  "prediction": "Candidate resolves 96/96 racks (0 unresolved) and saves at least 2048 priced service bill units versus the cheapest simple baseline AND versus random_swap_knockout on all three virgin holdout families with zero reference-order sensitivity and 100% catalytic tape restoration",
+  "falsifier": "Any unresolved rack, invalid support matching, broken SHA-256 catalytic tape restoration, any reference-order word or trace difference (noise > 0), saving below 2048 versus cheapest baseline, or causal knockout delta below 2048",
+  "intervention": "Positive part of total bill increase when replacing inferred partition-equivariance symmetry prediction (pi_tau) with uniform random character swaps (random_swap_knockout minus candidate)",
+  "negative_control": "Count of differing chosen discovery words and deployment traces when reversing the anonymous reference configuration order",
+  "uncertainty_method": "Exact finite deterministic totals across all 96 fixed-seed shuffled racks per virgin family (zero sampling variance; signed losses retained)",
+  "min_effect": 2048,
+  "min_signal": 2048,
+  "max_noise": 0,
+  "caps": {
+    "columns": 96,
+    "bytes": 32,
+    "diagnostic_calls_per_rack": 240,
+    "tape_restore_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "fresh_kv_dsl_961001",
+    "fresh_bracket_lex_961002",
+    "fresh_framed_proto_961003"
+  ]
+}
