@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/004",
+  "change": "Replace short adjoint elimination and Orbit row splitting by a learned code of single-match contrasts. A newly separated pulse pattern is the operand for the next experiment. Test the cost of compiling multiple alternatives into one measurement.",
+  "objective": "Recover each entire partition of a new stack device with less total priced motion and reading cost across 48 installations, including learning.",
+  "metric": "Forward plus restore pulses plus 32 units per reading, summed within each stream. Also report free readings, arithmetic, memory, verification and controller time separately.",
+  "direction": "min",
+  "mechanism": "Promote experimentally distinct insertion masks to parents, align their shared clocks and optimize partitions of current explanations by observed contrasts.",
+  "baseline": "Strongest total per stream of pair insertion, direct count halving with free decoding, optimal binary representative search and direct balanced multiway search with analytic codewords.",
+  "baseline_reason": "Includes prior Orbit control, a direct binary test of whole groups, and a hand-coded multiway alternative with no discovery bill. Also report an analytic clone using the identical planner to bound credit.",
+  "prediction": "At least 3072 units saved per stream relative to the best simple comparator and versus disabling recursive promotion. Each map must be exact.",
+  "falsifier": "Miss, dirty restore, cap, weak external gain, weak intervention or a changed program under hidden group renaming on any protected stream.",
+  "intervention": "Positive part of the excess cost after disabling promotion of a new mask to a parent. Keep all purchased calibration observations and planning with the remaining patterns.",
+  "negative_control": "Number of maps whose physical trace or answer changes under bijective renaming of all hidden groups.",
+  "uncertainty_method": "Exact deterministic census of the three frozen streams in PRISM_TEST.md. No population, timing or hardware inference.",
+  "min_effect": 3072,
+  "min_signal": 3072,
+  "max_noise": 0,
+  "caps": {
+    "max reads per map": 40000,
+    "max word": 193,
+    "training reads": 500
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "pairs917211",
+    "quartets917212",
+    "irregular917213"
+  ]
+}
