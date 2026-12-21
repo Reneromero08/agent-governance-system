@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[What five handoffs preserved](estuary.md) separates necessary memory from invention and shows when one remembered bit changes the next experiment.
+
 [When one more source settles every disagreement](atoll.md) derives a sharp limit on competing layouts and finds the recorded zero that the learner ignored.
 
 [When a local mystery already has a global answer](shoal.md) shows how the Compass separated identical echoes and spent almost half its launches on questions the rest of the evidence had settled.
