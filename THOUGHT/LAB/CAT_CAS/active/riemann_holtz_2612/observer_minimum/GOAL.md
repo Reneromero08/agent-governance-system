@@ -521,3 +521,17 @@ calibrate the diagnostic. Even symmetry among all possible observers
 allows exponential growth over any fixed window. Keep the goal open
 for a physical constraint on how often expanding paths must meet,
 independent of an assumed embedding.
+
+### Quantum geometry 008 · conservation, reconvergence and detection
+
+[Proof and checks](CONSERVATION.md) · [Follow the signal](conservation.html) · [Ledger](conservation.json)
+
+Conservation forbids exactly one common nonzero output for two
+orthogonal channel inputs. It permits one input to spread without
+rejoining. Even when almost every path shares an output port, the
+number of occupied stations can grow exponentially. In the forced
+square test at 196,608 stations, 86.22% of histories shared a channel
+at step eight while reach grew 34.65-fold from step four. All 39 runs
+reversed exactly. Keep the goal open for a physical rule constraining
+the rate of new encounters across scales. Distinguish reachable sites
+from locally detectable information.
