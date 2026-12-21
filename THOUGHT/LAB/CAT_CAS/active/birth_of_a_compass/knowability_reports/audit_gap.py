@@ -126,8 +126,13 @@ def census():
         verify(lab,other,states,minimum)
         for i,s in enumerate(other['steps']):
             s['batch'] = 0 if s['parent'] is None else i+1
-        legacy = causal(w,'ab',states,other,None,legacy=old)
-        legacy.update(receipt(lab,other))
+        if other['status']=='certified':
+            legacy = causal(w,'ab',states,other,None,legacy=old)
+            legacy.update(receipt(lab,other))
+        else:
+            assert other['status']=='cap'
+            legacy = dict(status='cap',depth=None,rounds=None,reads=other['reads'],
+                          operations=other['operations'],digest=lab.digest.hexdigest())
         yield dict(panel=name,size=len(w),states=len(states),live=live,legacy=legacy,
                    events=r['log'])
 
@@ -155,17 +160,19 @@ def score(data):
 def main(write):
     wall,cpu = perf_counter(),process_time()
     data = []
-    with (HERE/'gap_stream.jsonl').open('x' if write else 'r') as ledger:
+    path = HERE/'gap_stream.jsonl'
+    prior = path.read_text().splitlines(keepends=True) if path.exists() else []
+    with path.open('a' if write else 'r') as ledger:
         for row in census():
             line = json.dumps(row,sort_keys=True,separators=(',',':'))+'\n'
-            if write:
+            if len(data)<len(prior):
+                assert prior[len(data)]==line
+            else:
+                assert write
                 ledger.write(line)
                 ledger.flush()
-            else:
-                assert ledger.readline()==line
             data.append(row)
-        if not write:
-            assert not ledger.read()
+        assert len(data)==156 and len(prior)<=len(data)
     result = json.dumps(score(data),indent=2,sort_keys=True)+'\n'
     path = HERE/'gap_pairs.json'
     if write:

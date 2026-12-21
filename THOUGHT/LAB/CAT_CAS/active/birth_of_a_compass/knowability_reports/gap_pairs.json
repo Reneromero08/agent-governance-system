@@ -1,0 +1,74 @@
+{
+  "plan_sha256": "2ca8b2b3d96f5b51ee62b6b9f2e4d53bb2e35e4aa19ef2c14e137f469563303f",
+  "rows": {
+    "matching9gap": {
+      "baseline": {
+        "costs": {
+          "max operations": 1482,
+          "max reads": 224,
+          "memory counters": 0
+        },
+        "value": 2437.1666666666665
+      },
+      "candidate": {
+        "costs": {
+          "max operations": 1482,
+          "max reads": 224,
+          "memory counters": 460
+        },
+        "value": 2437.1666666666665
+      },
+      "noise": 0,
+      "signal": 149.125,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "swap8gap": {
+      "baseline": {
+        "costs": {
+          "max operations": 1510,
+          "max reads": 115,
+          "memory counters": 0
+        },
+        "value": 1930.7083333333333
+      },
+      "candidate": {
+        "costs": {
+          "max operations": 1510,
+          "max reads": 115,
+          "memory counters": 460
+        },
+        "value": 1930.25
+      },
+      "noise": 0,
+      "signal": 133.125,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "uniform6gap": {
+      "baseline": {
+        "costs": {
+          "max operations": 532,
+          "max reads": 89,
+          "memory counters": 0
+        },
+        "value": 1491.8958333333333
+      },
+      "candidate": {
+        "costs": {
+          "max operations": 554,
+          "max reads": 88,
+          "memory counters": 460
+        },
+        "value": 1501.4791666666667
+      },
+      "noise": 0,
+      "signal": 0.0,
+      "uncertainty": 0,
+      "valid": true
+    }
+  },
+  "trials": [
+    "gap"
+  ]
+}

@@ -49,8 +49,18 @@ def audit(lab,r,states):
     for batch,(x,y,i,z,size,lo,hi,mask) in enumerate(r['log'],1):
         assert cursor==lo<hi and max(x,y,i,z)<known and (x,y) not in table
         assert i not in {t for (a,b),t in table.items() if b==y}
-        # Earlier readings have only touched proved entries. Therefore both
-        # completions agree on all of them by induction.
+        # Negative tests may internally traverse open cells. Replay the whole
+        # prefix in both total extensions instead of evaluating on a partial map.
+        candidate = {**table,(x,y):i}
+        for col in range(known):
+            missing = [a for a in range(known) if (a,col) not in candidate]
+            used = {candidate[a,col] for a in range(known) if (a,col) in candidate}
+            free = sorted(set(range(known))-used)
+            for a,b in zip(missing,free,strict=True):
+                candidate[a,col] = b
+        for (lamp,word),answer in tape[:lo]:
+            for twist in (None,(x,y)):
+                assert int(execute(word,candidate,twist)==(sid(lamp),0))==answer
         (c,q),bit = tape[lo]
         assert execute(q,{**table,(x,y):i})==(sid(c),0)
         assert execute(q,{**table,(x,y):i},(x,y))==(sid(c),1)
@@ -64,8 +74,8 @@ def audit(lab,r,states):
             assert rows[j]['batch']==batch and rows[j]['parent']==table[j,y]
         known += size
         assert len(table)==known-s+batch
-        for (c,q),b in tape[lo:hi]:
-            assert int(execute(q,table)==(sid(c),0))==b
+        (c,q),b = tape[hi-1]
+        assert execute(q,table)==(sid(c),0) and b
         cursor = hi
     assert cursor==len(tape) and known==n
     assert len(r['log'])==sum(lab.answers.values())==n*n-n+s

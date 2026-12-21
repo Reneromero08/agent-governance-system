@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/gap_pairs.json",
+  "sha256": "8a49518e19673197377ba3175699ae0999d1c0ab2d6a756a3cd7a15c44406dbc",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B audit_gap.py check && python3 -B gap_ceiling.py",
+  "limits": "One deterministic trial. Failed pricing margins. Corrected partial-map verifier before first score and retained legacy caps outside primary panels. Evidence from constructed paths does not transfer depth to random panels."
+}
