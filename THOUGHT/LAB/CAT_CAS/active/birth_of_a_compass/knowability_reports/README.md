@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[How much does a failed plan rule out?](peel.md) finds 35 forced choices and checks how many the Compass could justify from its own rejection rules.
+
 [When is a repair unnecessary?](shuttle.md) shows how changing the order of observations eliminates a provably shortest local repair.
 
 [From a learned equation to a challenge](transport.md) tests a three-link chain and shows when a final probe can certify a predictor without adding a class.
