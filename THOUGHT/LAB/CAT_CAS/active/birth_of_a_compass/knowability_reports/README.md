@@ -50,6 +50,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [When a prediction becomes an ingredient](kiln.md) follows three successive experiments made possible by generalizing from familiar outcomes.
 
+[When one exception makes every input look essential](chorus.md) removes the two-input assumption, reconstructs exact tables from counts and separates rule growth from sparse changes.
+
 [From a learned equation to a challenge](transport.md) tests a three-link chain and shows when a final probe can certify a predictor without adding a class.
 
 [Learning from a paid reference](access.md) shows why an unnecessary purchase can teach a reusable experiment and why no online rule always buys the minimum.

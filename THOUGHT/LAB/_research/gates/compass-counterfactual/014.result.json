@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/chorus_pairs.json",
+  "sha256": "ba041b91a08c2015e631d58f2626ee6d0f90176cf755dbb2330b0596972778f2",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B -W error audit_chorus.py check && python3 -B -W error chorus_check.py && python3 -B -W error chorus_limits.py && python3 -B -W error chorus_proof.py",
+  "limits": "Stop local tuning. Exact recovery on all 18, but grouping predicted products was cheaper in two strata and the remaining gain was too small. Widening hurt more often than it helped on the exception group. Post-score recovery of a base rule assumes a separate width and corruption budget."
+}
