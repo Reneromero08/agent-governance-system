@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[What evidence makes a learned rule safe to reuse?](rivet.md) counts the unavoidable checkpoint comparisons and tests whether a new learner can replace the old instruments.
+
 [When a prediction error creates a new test](glyph.md) traces a hidden decoder state missed even after a perfect traffic replay and records the cost loss to direct bisection.
 
 [When is feedback worth paying for?](panel.md) proves two changes of reading order suffice where one loses, and prices learning before the next assignment.
