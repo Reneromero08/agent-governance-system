@@ -85,6 +85,14 @@ and qualified endpoints. The two passes took 3.23 seconds combined versus
 4.77 seconds for the aborted pass plus retry. This measures one concurrent
 addition scenario. It does not establish a general throughput improvement.
 
+The native worker normally has 900 seconds per attempt. On timeout it
+can keep the same process running once for the measured increase in its
+own cgroup's full I/O stall time, up to 900 extra seconds. This covers
+storage contention such as the December 21 SSD trim. The two attempts
+share 1,900 seconds including the snapshot waits. A retry needs room for
+a full attempt. Missing counters grant no extension. The timer, six
+workers and validation rules stay unchanged.
+
 When Codebase Memory preserves a previous publication, the worker checks for
 two matching source snapshots 25 seconds apart, for up to 100 seconds. It
 retries once with fresh inputs, then yields to the timer. Only a successful

@@ -729,13 +729,13 @@ class LiveTests(unittest.TestCase):
 
     def test_only_explicitly_preserved_index_can_defer(self):
         result = SimpleNamespace(returncode=1, stdout=b"", stderr=b'{"status":"aborted_previous_preserved"}')
-        with patch.object(engines.subprocess, "run", return_value=result), \
+        with patch.object(engines, "run_calls", return_value=result), \
              patch.object(engines, "write_call_policy"), \
              patch.object(Path, "is_file", return_value=True), patch.object(Path, "is_dir", return_value=False):
-            self.assertIsNone(engines.call_index({}, b""))
+            self.assertIsNone(engines.call_index({}, b"", deadline=1900))
             result.stderr = b"engine error"
             with self.assertRaises(RuntimeError):
-                engines.call_index({}, b"")
+                engines.call_index({}, b"", deadline=1900)
 
 
 class WorkerHealth(unittest.TestCase):
@@ -782,3 +782,41 @@ class RefreshReporting(unittest.TestCase):
     def test_synced_worker_does_not_display_old_delays(self):
         state = dict(generation="same", format=engines.index_format("docs"), deferred=20)
         self.assertEqual(cli.index_status("docs", state, "same", set(), "", 100), "synced")
+
+
+class CallTimeoutTests(unittest.TestCase):
+    def test_only_own_full_io_counts(self):
+        unit = "0::/user.slice/app.slice/ags-graph-index@calls.service\n"
+        psi = "some avg10=90 total=1000\nfull avg10=3 total=40\n"
+        with patch.object(Path, "read_text", side_effect=[unit, psi, unit, "some total=4",
+                                                          "0::/user.slice/app.scope", OSError()]):
+            self.assertEqual(engines.call_io_stalls(), 40)
+            for _ in range(3):
+                self.assertIsNone(engines.call_io_stalls())
+
+    def test_stall_credit_resumes_same_worker_and_caps_retry(self):
+        timeout = engines.subprocess.TimeoutExpired(["worker"], 900)
+        for end, deadline, expected in [(40100000, 1900, 40), (900100000, 925, 25),
+                                         (950100000, 1900, 900)]:
+            with patch.object(engines, "call_io_stalls", side_effect=[100000, end]), \
+                 patch.object(engines.time, "monotonic", return_value=900), \
+                 patch.object(engines.subprocess, "Popen") as launch:
+                proc = launch.return_value.__enter__.return_value
+                proc.communicate.side_effect = [timeout, (b"complete", b"")]
+                self.assertEqual(engines.run_calls(["worker"], deadline).stdout, b"complete")
+                launch.assert_called_once()
+                proc.kill.assert_not_called()
+                self.assertEqual([c.kwargs["timeout"] for c in proc.communicate.call_args_list],
+                                 [900, expected])
+
+    def test_timeout_fails_closed_on_missing_reset_or_exhausted_credit(self):
+        for pair, calls in [((None, 2), 1), ((2, None), 1), ((3, 2), 1), ((3, 3), 1),
+                            ((1, 5000001), 2)]:
+            with patch.object(engines, "call_io_stalls", side_effect=pair), \
+                 patch.object(engines.subprocess, "Popen") as launch:
+                proc = launch.return_value.__enter__.return_value
+                proc.communicate.side_effect = engines.subprocess.TimeoutExpired(["worker"], 900)
+                with self.assertRaises(engines.subprocess.TimeoutExpired):
+                    engines.run_calls(["worker"], engines.time.monotonic() + 1900)
+                self.assertEqual(proc.communicate.call_count, calls)
+                proc.kill.assert_called_once()

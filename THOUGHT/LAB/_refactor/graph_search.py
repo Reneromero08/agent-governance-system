@@ -146,9 +146,55 @@ def call_command(pins):
     return cmd
 
 
-def call_index(pins, rules):
+CALL_SECONDS = 900
+
+
+def worker_group(name):
+    lines = Path("/proc/self/cgroup").read_text().splitlines()
+    group = Path(next(line[3:] for line in lines if line.startswith("0::/")))
+    if group.name != f"ags-graph-index@{name}.service" or ".." in group.parts:
+        raise ValueError("Outside index service")
+    return Path("/sys/fs/cgroup") / group.relative_to("/")
+
+
+def call_io_stalls():
+    """Only credit time when the entire native service was blocked on I/O."""
+    try:
+        lines = (worker_group("calls") / "io.pressure").read_text().splitlines()
+        row = next(s for s in lines if s.startswith("full "))
+        total = int(dict(pair.split("=") for pair in row.split()[1:])["total"])
+        if total >= 0:
+            return total
+    except (OSError, StopIteration, KeyError, ValueError):
+        pass
+    return None
+
+
+def run_calls(command, deadline):
+    before = call_io_stalls()
+    with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
+        try:
+            try:
+                streams = proc.communicate(timeout=CALL_SECONDS)
+            except subprocess.TimeoutExpired:
+                after = call_io_stalls()
+                if before is None or after is None:
+                    raise
+                credit = min(CALL_SECONDS, (after - before) / 1_000_000,
+                             deadline - time.monotonic())
+                if credit <= 0:
+                    raise
+                print(f"calls: allowing {credit:.2f}s for measured I/O stalls", flush=True)
+                streams = proc.communicate(timeout=credit)
+        except BaseException:
+            proc.kill()
+            raise
+        return subprocess.CompletedProcess(command, proc.returncode, *streams)
+
+
+def call_index(pins, rules, *, deadline):
     write_call_policy(rules)
-    run = subprocess.run(call_command(pins), capture_output=True, timeout=900)
+    run = run_calls(call_command(pins), deadline)
     if run.returncode:
         if (BASE / "cbm/db/ags.db").is_file():
             for line in (run.stdout + b"\n" + run.stderr).splitlines():
@@ -409,11 +455,7 @@ def defer_index(name, old, start):
 def worker_peak(name):
     """Include sandbox descendants, but never borrow a desktop group's peak."""
     try:
-        lines = Path("/proc/self/cgroup").read_text().splitlines()
-        group = Path(next(line[3:] for line in lines if line.startswith("0::/")))
-        if group.name == f"ags-graph-index@{name}.service" and ".." not in group.parts:
-            peak = Path("/sys/fs/cgroup") / group.relative_to("/") / "memory.peak"
-            return int(peak.read_text()) // 1024
+        return int((worker_group(name) / "memory.peak").read_text()) // 1024
     except (OSError, StopIteration, ValueError):
         pass
     import resource
@@ -429,13 +471,16 @@ def publish(name, summary, generation, old, *, worker_ran=True):
 def refresh_calls(live, old):
     """One fresh retry after a preserved publication. Never spin on a busy tree."""
     start = memory_pressure()
+    deadline = time.monotonic() + 2 * CALL_SECONDS + 100  # two passes plus snapshot waits
     generation, pins, rules = call_inputs(live)
     for attempt in range(2):
         if index_current("calls", old, generation):
             return
         if defer_index("calls", old, start):
             return
-        summary = call_index(pins, rules)
+        if attempt and deadline - time.monotonic() < CALL_SECONDS:
+            break
+        summary = call_index(pins, rules, deadline=deadline)
         if summary is not None:
             publish("calls", summary, generation, old)
             print("calls", summary, flush=True)
