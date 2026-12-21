@@ -591,3 +591,18 @@ port names left all ball counts unchanged but changed the tentative
 rank from three to two. Reject the second fit. Keep the goal open for
 recovering how to align local directions across neighborhoods, using
 overlap and unseen route tests under independent port renaming.
+
+### Quantum geometry 013 · align local directions from overlap
+
+[Results and cost](OVERLAP.md) · [Translate routes](overlap.html) · [Ledger](overlap.json) · [Independent checks](overlap_audit.json) · [Frozen test](OVERLAP_PLAN.md)
+
+Shared neighbors corrected the renamed 3D control that failed in 012.
+The observer recovered all 558 tested local direction maps on the
+two-layer controls. All ten successful presentations predicted every
+four-step cross-branch comparison. The same rule recovered ranks two,
+three and four when supplied by those networks. No anonymous case
+passed both alignment and growth. The earlier periodic 3D control
+grew cubically but rejected the translation model. Directly asking
+the scored questions was cheaper. Keep the goal open for inferring
+internal state from overlapping neighborhoods before predicting
+new route meetings and volume growth.
