@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/012",
+  "change": "Switch from independent destinations to unknown shared local output rules. Prove recipe outcomes before observing them, compile virtual ingredients recursively and spend sensors on experiments they enable.",
+  "objective": "Supply an exact handbook for every reachable ordered pair and build one fresh batch containing every reachable product from stock at lower total price.",
+  "metric": "Group total of one per combination in calibration and delivery plus eight per measured outcome, with restoration, bytes, comparisons and CPU reported separately.",
+  "direction": "min",
+  "mechanism": "Maintain compatible output rules, generate new inputs by unanimous silent predictions, choose disagreements by carried feature supports and physically prepare just the selected ancestors.",
+  "baseline": "Cheapest complete stratum total among cold exact closure, persistent one-step active selection, and first unresolved pair with the same full closure.",
+  "baseline_reason": "All rivals get the same local bound, exact prediction, deterministic reuse, dialogue and delivery. Cold tests transfer, one-step can build a certified ingredient whenever it exhausts local questions.",
+  "prediction": "Save at least 16 price units per stratum over the strongest rival. Suppress recursive planning to lose at least 16 per stratum.",
+  "falsifier": "Wrong handbooks, unsupported builds, changed prices or actions under full coordinate complement, exhausted caps or small per-stratum savings stop local tuning.",
+  "intervention": "Positive extra total cost of one-step selection without virtual expansion.",
+  "negative_control": "Number of boards changing price or action trace after mapping all ingredient and product bits to their complements in the same stream.",
+  "uncertainty_method": "Exact totals and all reachable pairs on 24 named deterministic devices. Dependent transfers, no population claim.",
+  "min_effect": 16,
+  "min_signal": 16,
+  "max_noise": 0,
+  "caps": {
+    "readings": 256,
+    "combinations": 512
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "four995101",
+    "five995201",
+    "six995301"
+  ]
+}
