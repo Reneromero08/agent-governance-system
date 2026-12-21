@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/closure_pairs.json",
+  "sha256": "b6bb1bd3969b297496854c11a0dee9ec580566c02cd9c008e009f1410da19c8e",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B -W error audit_closure.py check && python3 -B -W error verify_closure.py",
+  "limits": "Price STOP. Large subsets cost less including acquisition. Separate capability score in closure_capability.result.json. New singleton preparations and arbitrary mixtures on the old service, supplied search and null solver. Shuffle and cold both complete. No evidence L2 information was needed to achieve final coverage. Priced pairs alone never expose the completeness gap."
+}
