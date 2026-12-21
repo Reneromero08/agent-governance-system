@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/013",
+  "change": "Remove the two-input promise. Learn output-specific projections of unrestricted width from contradictions. Add an explicit bit-count instrument with fully billed repeat mixes and variable return size. Reconstruct every reachable output exactly regardless of prediction quality.",
+  "objective": "Deliver a fresh batch and an exact reachable recipe handbook without trusting the input width, at lower aggregate sensor and execution cost.",
+  "metric": "Sum of executed mixes plus eight per returned d-bit plane per stratum. Report bits, sensors, computation, carry, verification and preparation separately.",
+  "direction": "min",
+  "mechanism": "Grow minimal projections from collisions, carry them as hypotheses, generate overlapping measurements when cheaper than grouping predicted products and resolve all inconsistent counts by subdivision.",
+  "baseline": "Lowest total per stratum of individual readings, pooling equal forecasts with the same learned model, always auditing by coordinate with that model, and a two-input model using the adaptive meter.",
+  "baseline_reason": "All rivals have the same meter, stock, composition rules, exact recovery and batch charges. Both fixed meter rivals get the learner's full inferred representation.",
+  "prediction": "Save at least one 32-reading panel (288 price units) over the best fixed alternative in each group, including a 288 unit gain over restricting supports to two.",
+  "falsifier": "Incorrect handbook or batch, changed actions under complement, caps, or insufficient intervention or cost improvement in any stratum stops tuning.",
+  "intervention": "Positive additional price on restricting learned input projections to size two and retaining exact auditing.",
+  "negative_control": "Number of boards where complementing the entire interface changes the ordered sensing schedule, restored delivery or total price after decoding.",
+  "uncertainty_method": "Exact totals over one fixed stream with all pairs checked. No claim of population generalization.",
+  "min_effect": 288,
+  "min_signal": 288,
+  "max_noise": 0,
+  "caps": {
+    "mixes": 500000,
+    "bits": 500000
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "sparse996101",
+    "wide996201",
+    "defects996301"
+  ]
+}
