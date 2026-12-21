@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/022",
+  "change": "Move from independent orientation matching to correlated populations with identical proper marginals. Synthesize a conditional cross-station operation from class labels obtained by the frozen 022 primitive. Score causal capability via the separately frozen recursive_capability.plan.json and competition here.",
+  "objective": "Competitive efficiency only. Minimize paid service transactions for 96 complete anonymous parity matchings per new family including the entire child acquisition bill. The distinct capability decision has no price or comparative threshold.",
+  "metric": "Total scalar local pilots plus complete joint service comparisons, one call each. Full completion mandatory for candidate and direct comparator. Count every child training call again in each stratum, common frozen parent is sunk. Log raw word and population work separately.",
+  "direction": "min",
+  "mechanism": "Synthesize variable-address programs from classes of locally measured variation. Close a low-level composition grammar and install one expression via a syntax-only packet.",
+  "baseline": "Cheapest complete direct joint composition using first variable local views, or applying the same learner from scratch per new rack. Also log blind search separately.",
+  "baseline_reason": "First-variable concatenation uses the same parent as a human programmer, benefits from the physical factorization, skips training and can stop scanning immediately. Per-device synthesis isolates reuse.",
+  "prediction": "The capable learned program may tie the direct policy at deployment but I predict no competitive advantage once acquisition is charged. To establish an advantage require at least 32 fewer calls per stratum than the cheapest complete rival. This is a single paired measurement on the capability census, no price optimization.",
+  "falsifier": "Failure to complete any live or direct rack, a price tie, margin below 32, cap breach, negative control discrepancy or surviving child deletion closes competition without tuning.",
+  "intervention": "Count of complete mappings lost after deleting the child operation while retaining the exact same local readings and executing all inherited proper-channel tests available to this matcher.",
+  "negative_control": "Number of changed mapped positions, receipts or programs after consistently relabeling opaque responses and reversing reference order, then decoding.",
+  "uncertainty_method": "Exact deterministic paired totals on all fixed cases. No stochastic generalization or repeated fits.",
+  "min_effect": 32,
+  "min_signal": 96,
+  "max_noise": 0,
+  "caps": {
+    "calls": 100000,
+    "raw_letters": 3000000,
+    "training_candidates": 640,
+    "per_rack_joint": 640,
+    "tape_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "joint_ring5_471501",
+    "joint_grid7_471702",
+    "joint_layer5_471503"
+  ]
+}
