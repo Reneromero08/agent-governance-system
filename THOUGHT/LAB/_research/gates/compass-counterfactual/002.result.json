@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/dispute_pairs.json",
+  "sha256": "4d60ef3588352d1d2d9f3577e25a8b280a3d34b542e7263a57787ea04adcac1c",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B audit_dispute.py check",
+  "limits": "A finite open stream. Active discrimination failed all three cost margins. Stop local tuning. Branch changes do not establish new causal detector levels."
+}

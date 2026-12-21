@@ -1,0 +1,80 @@
+{
+  "plan_sha256": "d6b43000bb67f8b6ca94f6197cc4554a22631489b037d6e220ace95ea30d5c2b",
+  "rows": {
+    "drift7": {
+      "baseline": {
+        "costs": {
+          "max operations": 3806,
+          "max reads": 280,
+          "max virtual products": 0,
+          "models": 8
+        },
+        "value": 2121.84375
+      },
+      "candidate": {
+        "costs": {
+          "max operations": 3802,
+          "max reads": 277,
+          "max virtual products": 1120,
+          "models": 8
+        },
+        "value": 2290.8854166666665
+      },
+      "noise": 0,
+      "signal": 0.0,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "new8": {
+      "baseline": {
+        "costs": {
+          "max operations": 6068,
+          "max reads": 295,
+          "max virtual products": 0,
+          "models": 0
+        },
+        "value": 3931.375
+      },
+      "candidate": {
+        "costs": {
+          "max operations": 11836,
+          "max reads": 378,
+          "max virtual products": 1277,
+          "models": 8
+        },
+        "value": 6737.25
+      },
+      "noise": 0,
+      "signal": 0.0,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "return6": {
+      "baseline": {
+        "costs": {
+          "max operations": 3048,
+          "max reads": 191,
+          "max virtual products": 0,
+          "models": 8
+        },
+        "value": 1409.15625
+      },
+      "candidate": {
+        "costs": {
+          "max operations": 3042,
+          "max reads": 190,
+          "max virtual products": 1185,
+          "models": 8
+        },
+        "value": 1569.7916666666667
+      },
+      "noise": 0,
+      "signal": 0.0,
+      "uncertainty": 0,
+      "valid": true
+    }
+  },
+  "trials": [
+    "dispute"
+  ]
+}
