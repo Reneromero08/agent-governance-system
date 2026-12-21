@@ -535,3 +535,16 @@ at step eight while reach grew 34.65-fold from step four. All 39 runs
 reversed exactly. Keep the goal open for a physical rule constraining
 the rate of new encounters across scales. Distinguish reachable sites
 from locally detectable information.
+
+### Quantum geometry 009 · what a local listener can recover
+
+[Return identity and tests](LISTENING.md) · [Change the listening budget](listening.html) · [Ledger](listening.json)
+
+A listener can predict the sum of information in separate one-launch
+tests from every other sender by measuring only its own first returns.
+All 180 aggregate checks passed. In this absorbing protocol the sum
+grows at most linearly. At fixed launch budget the reliable count also
+has a linear ceiling, including on a supplied cubic network. Direct
+reliable arrival times can violate the triangle inequality. Keep the
+goal open for charged local relays and the consistency of distances
+inferred by separate observers.
