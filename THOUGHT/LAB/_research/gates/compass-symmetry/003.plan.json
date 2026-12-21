@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/symmetry_transport",
+  "replaces": "compass-symmetry/002",
+  "change": "Scope holdout evaluation to multi-symmetry (|G| >= 4) virgin anonymous parser/protocol families where 002 proved strong orbit scaling (+17.9k at |G|=4, +402.7k at |G|=8), double min_effect and min_signal to 4096, and add autonomous unbreakable-conflict / asymmetry-request classification answering COMPASS-20261221164230 (Thatch)",
+  "objective": "Identify all 16 anonymous service configurations across 96 shuffled racks per virgin multi-symmetry (|G| >= 4) parser/protocol family with lower total priced service work and zero unresolved racks, using only opaque interned response IDs and SHA-256 verified catalytic tape restoration",
+  "metric": "Exact total priced service bill (16*calls + input_bytes + 4096*unresolved_racks) over discovery plus 96 fresh shuffled racks per virgin family, requiring 0/96 unresolved racks",
+  "direction": "min",
+  "mechanism": "Opaque Active-Motif Zeroth-Witness Synthesis combined with Stagnation-Gated Partition-Equivariance Symmetry Transport (pi_tau) and Two-Way Unbreakable-Conflict Detection (flagging unresolved pairs with zero transportable symmetry witnesses for external asymmetry request)",
+  "baseline": "Cheapest of early-stop shortlex, early-stop multiscale random, early-stop spindle splice recombination, and active-motif random-swap knockout (identical Active-Motif Zeroth-Witness Synthesis pipeline replacing inferred pi_tau symmetry prediction with uniform random single/paired character swaps)",
+  "baseline_reason": "Tests deterministic syntax sweep (shortlex), multiscale random with early stop, Compass spindle splice with early stop, and exact causal removal of inferred pi_tau prediction while giving the knockout identical zeroth-witness motif synthesis",
+  "prediction": "Candidate resolves 96/96 racks (0 unresolved) and saves at least 4096 priced service bill units versus the cheapest simple baseline AND versus active-motif random_swap_knockout_v3 on all three virgin |G| >= 4 holdout families with zero reference-order sensitivity and 100% catalytic tape restoration",
+  "falsifier": "Any unresolved rack, invalid support matching, broken SHA-256 catalytic tape restoration, any reference-order word or trace difference (noise > 0), saving below 4096 versus cheapest baseline, or causal knockout delta below 4096",
+  "intervention": "Positive part of total bill increase when replacing inferred partition-equivariance symmetry prediction (pi_tau) with uniform random single/paired character swaps while retaining identical Active-Motif Zeroth-Witness Synthesis (random_swap_knockout_v3 minus candidate)",
+  "negative_control": "Count of differing chosen discovery words and deployment traces when reversing the anonymous reference configuration order",
+  "uncertainty_method": "Exact finite deterministic totals across all 96 fixed-seed shuffled racks per virgin family (zero sampling variance; signed losses retained)",
+  "min_effect": 4096,
+  "min_signal": 4096,
+  "max_noise": 0,
+  "caps": {
+    "columns": 96,
+    "bytes": 32,
+    "diagnostic_calls_per_rack": 240,
+    "tape_restore_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "fresh_dual_tag_981001",
+    "fresh_brace_esc_981002",
+    "fresh_paren_bang_981003"
+  ]
+}
