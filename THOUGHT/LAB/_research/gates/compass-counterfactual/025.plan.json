@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/024",
+  "change": "024 induced address predicates for one supplied parity distinction. Here close the old four-station service under arbitrary mixtures and copies. Use measured equivalence classes to generate previously unspecified conflicting populations and synthesize a reusable battery. All seeds fresh.",
+  "objective": "Minimize calls for complete anonymous population matching on 120 installations per family. Adjudicate expressivity and L2 information dependency independently of price in closure_capability.plan.json.",
+  "metric": "Total service transactions for acquisition and 135 mappings per installation. One per local pilot, singleton comparison or population comparison. Require complete separation for arbitrary equal-mass populations. Charge full acquisition per family. Record letters, member work and verification separately.",
+  "direction": "min",
+  "mechanism": "Generate conflicting populations from the kernel of calibrated measurement partitions, search short compositions for a physical split, install and repeat until no new counterexample.",
+  "baseline": "Cheapest complete of direct all nonempty subsets largest first, direct subsets smallest first, and cold synthesis with pilot bindings but no L2.",
+  "baseline_reason": "The all-subsets policy has a triangular completeness proof whenever local signatures vary. It needs no calibration comparisons and can stop on the first split. Cold acquisition checks rediscovery at the same budget.",
+  "prediction": "A battery guided by residual ambiguity can complete all installations. Training may dominate early-exit savings against direct subsets. A competitive win requires saving at least one call per installation on average.",
+  "falsifier": "Any incomplete family, failed controls, cost breach or saving below 120 in any family ends competition.",
+  "intervention": "Number of installations losing arbitrary population completeness when the promoted battery is removed leaving L2 and the four local probes.",
+  "negative_control": "Number of disagreements after reversing references and renaming answers, including acquisition and normalized receipts.",
+  "uncertainty_method": "Exact paired deterministic census, one locked fit per arm and no extrapolation outside the generated devices.",
+  "min_effect": 120,
+  "min_signal": 8,
+  "max_noise": 0,
+  "caps": {
+    "calls": 1300000,
+    "raw_letters": 32000000,
+    "source_queries": 130000,
+    "added": 65,
+    "tape_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "closure_ring5_493511",
+    "closure_grid7_493712",
+    "closure_layer5_493513"
+  ]
+}

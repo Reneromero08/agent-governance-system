@@ -1,0 +1,26 @@
+{
+  "id": "closure-capability-025",
+  "competition": "compass-counterfactual/025",
+  "l1": "3d3717b82ca412f90eebe87fa3b4cfdaa6955e28d3e0106a03a82bd3408e1f45",
+  "l2": "efc12e8d76c5314b73da299cfbfd236b39eb131dca77141a93ea11c4caaebc75",
+  "holdouts": [
+    "closure_ring5_493511",
+    "closure_grid7_493712",
+    "closure_layer5_493513"
+  ],
+  "source": 493310,
+  "order": 493311,
+  "shuffle": 493312,
+  "per_family": {
+    "racks": 120,
+    "full": 120,
+    "min_l2_incomplete": 8,
+    "min_sham_losses": 8,
+    "min_cold_losses": 8,
+    "negative_disagreements": 0
+  },
+  "expansion": "Require genuine generated witnesses and their successful subsequent splits, old language failure, fit completion on 15 sources, exact fresh full rank and all 16200 correct per family, identical old and deletion results, restoration, no negative discrepancies or cap breach. No price term.",
+  "mediation": "Expansion plus at least eight fewer complete racks for the L2 training association shuffle per family, using the restored true L2 at deployment even for a partial fit.",
+  "necessity": "Mediation plus at least eight fewer complete for cold per family, limited to this search. No uniqueness claim.",
+  "rule": "One run. Conjunction across all families for each verdict. Never use price to score capability."
+}
