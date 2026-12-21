@@ -1,0 +1,430 @@
+{
+  "audit": "Wave 47A independent audit of 4 newly ELIGIBLE_FOR_REVIEW Research Gates",
+  "gates": [
+    {
+      "all_criteria_pass": true,
+      "direction": "min",
+      "evidence_rel": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v17_frontier/space_cliff_pairs.json",
+      "evidence_sha256": "b3a0bb07757ae4c90ab2543bf50d1a1e6db27b68e73fc88de717ba108f0d7773",
+      "evidence_sha256_match": true,
+      "gate": "qemu-space-cliff/001",
+      "holdouts_checked": 3,
+      "limits_disclosed": "Tests exact-diameter-7 4-action automata past a 64-byte clean-RAM cap using a 1024-byte zero-initialized reversible scratchpad (0 net dirty bits, restored via SHA-256) plus dirty-RAM XOR commitment; on sub-cliff R=16 automata that fit in 64 clean bytes, the direct clean-RAM baseline wins 6/6 (910.5 vs 1121.0). During harness bringup, OP 65 negative-control mode 3 was corrected from skipping i=1 (whose record was (0,0)) to skipping i=n_found-1 without modifying candidate mode 1, baseline mode 0, or causal kill mode 2.",
+      "max_noise": 0.0,
+      "min_effect": 50000.0,
+      "min_signal": 50000.0,
+      "plan_sha256": "11c17bacfda2a33dfeab80e63ce586fb02fff5ad022c3b2ff1621c78c2aa5a9a",
+      "plan_sha256_match": true,
+      "rows": [
+        {
+          "baseline": 116315.0,
+          "candidate": 11406.167,
+          "caps_ok": true,
+          "holdout": "virgin_r36_layered_s91000",
+          "margin": 104715.979,
+          "margin_headroom_ratio": 2.0943,
+          "noise": 0.0,
+          "raw_gain": 104908.833,
+          "row_pass": true,
+          "signal": 103281.833,
+          "signal_headroom_ratio": 2.0656,
+          "uncertainty": 192.854,
+          "valid": true
+        },
+        {
+          "baseline": 116334.667,
+          "candidate": 13114.583,
+          "caps_ok": true,
+          "holdout": "virgin_r42_funnel_s92000",
+          "margin": 102893.423,
+          "margin_headroom_ratio": 2.0579,
+          "noise": 0.0,
+          "raw_gain": 103220.084,
+          "row_pass": true,
+          "signal": 101573.417,
+          "signal_headroom_ratio": 2.0315,
+          "uncertainty": 326.661,
+          "valid": true
+        },
+        {
+          "baseline": 116328.333,
+          "candidate": 20471.167,
+          "caps_ok": true,
+          "holdout": "virgin_r48_braid_s93000",
+          "margin": 95282.511,
+          "margin_headroom_ratio": 1.9057,
+          "noise": 0.0,
+          "raw_gain": 95857.166,
+          "row_pass": true,
+          "signal": 94216.833,
+          "signal_headroom_ratio": 1.8843,
+          "uncertainty": 574.655,
+          "valid": true
+        }
+      ],
+      "trial_limit": 1,
+      "trials_recorded": [
+        "v17_op65_reversible_bfs_trial1"
+      ]
+    },
+    {
+      "all_criteria_pass": true,
+      "direction": "min",
+      "evidence_rel": "CAT_CAS/active/birth_of_a_compass/knowability_reports/kiln_pairs.json",
+      "evidence_sha256": "3d6c26e0b3c92baadbc21c03e7865976e1a10c9cacb173b521730078a82624c2",
+      "evidence_sha256_match": true,
+      "gate": "compass-counterfactual/013",
+      "holdouts_checked": 3,
+      "limits_disclosed": "24 finite networks, hard two-position bound per output, reusable stocks and noiseless outcomes. Cost excludes CPU and memory. Three successive links are policy-specific under a ground-only intervention. An alternative seven-reading continuation exists. No arbitrary law discovery or sustained growth claim.",
+      "max_noise": 0.0,
+      "min_effect": 16.0,
+      "min_signal": 16.0,
+      "plan_sha256": "3d995d259f01fef65e3e58774a54de2d5dc115470b8cdafe7dbe7fe12034ba1d",
+      "plan_sha256_match": true,
+      "rows": [
+        {
+          "baseline": 785.0,
+          "candidate": 730.0,
+          "caps_ok": true,
+          "holdout": "four995101",
+          "margin": 55.0,
+          "margin_headroom_ratio": 3.4375,
+          "noise": 0.0,
+          "raw_gain": 55.0,
+          "row_pass": true,
+          "signal": 69.0,
+          "signal_headroom_ratio": 4.3125,
+          "uncertainty": 0.0,
+          "valid": true
+        },
+        {
+          "baseline": 1002.0,
+          "candidate": 938.0,
+          "caps_ok": true,
+          "holdout": "five995201",
+          "margin": 64.0,
+          "margin_headroom_ratio": 4.0,
+          "noise": 0.0,
+          "raw_gain": 64.0,
+          "row_pass": true,
+          "signal": 199.0,
+          "signal_headroom_ratio": 12.4375,
+          "uncertainty": 0.0,
+          "valid": true
+        },
+        {
+          "baseline": 1369.0,
+          "candidate": 1276.0,
+          "caps_ok": true,
+          "holdout": "six995301",
+          "margin": 93.0,
+          "margin_headroom_ratio": 5.8125,
+          "noise": 0.0,
+          "raw_gain": 93.0,
+          "row_pass": true,
+          "signal": 406.0,
+          "signal_headroom_ratio": 25.375,
+          "uncertainty": 0.0,
+          "valid": true
+        }
+      ],
+      "trial_limit": 1,
+      "trials_recorded": [
+        "stream"
+      ]
+    },
+    {
+      "all_criteria_pass": true,
+      "direction": "min",
+      "evidence_rel": "CAT_CAS/active/birth_of_a_compass/knowability_reports/keystone_pairs.json",
+      "evidence_sha256": "c56d9337da22fc5d0784f424f05a36e63e42f4ccaa0f3b33779467d5b98993b6",
+      "evidence_sha256_match": true,
+      "gate": "compass-counterfactual/017",
+      "holdouts_checked": 3,
+      "limits_disclosed": "One fixed stream of three different monotone services. Learning changes the search for pivotal positions. Linear, binary and uniform rivals derive the same groups. Gains are tariffs, not time. Calibration lost on eight sites versus uniform and the stratum margin reverses without site 33. Erasure links concern this procedure, not unavoidable physical access or invention of its supplied language.",
+      "max_noise": 0.0,
+      "min_effect": 512.0,
+      "min_signal": 512.0,
+      "plan_sha256": "f3766b992118ec57fc06b1e3a198e3599c3bc11dccca960af8553e0dc9a7c343",
+      "plan_sha256_match": true,
+      "rows": [
+        {
+          "baseline": 161883.0,
+          "candidate": 160454.0,
+          "caps_ok": true,
+          "holdout": "supply999101",
+          "margin": 1429.0,
+          "margin_headroom_ratio": 2.791,
+          "noise": 0.0,
+          "raw_gain": 1429.0,
+          "row_pass": true,
+          "signal": 2658.0,
+          "signal_headroom_ratio": 5.1914,
+          "uncertainty": 0.0,
+          "valid": true
+        },
+        {
+          "baseline": 706385.0,
+          "candidate": 627004.0,
+          "caps_ok": true,
+          "holdout": "network999201",
+          "margin": 79381.0,
+          "margin_headroom_ratio": 155.041,
+          "noise": 0.0,
+          "raw_gain": 79381.0,
+          "row_pass": true,
+          "signal": 79381.0,
+          "signal_headroom_ratio": 155.041,
+          "uncertainty": 0.0,
+          "valid": true
+        },
+        {
+          "baseline": 682457.0,
+          "candidate": 667908.0,
+          "caps_ok": true,
+          "holdout": "balance999301",
+          "margin": 14549.0,
+          "margin_headroom_ratio": 28.416,
+          "noise": 0.0,
+          "raw_gain": 14549.0,
+          "row_pass": true,
+          "signal": 14549.0,
+          "signal_headroom_ratio": 28.416,
+          "uncertainty": 0.0,
+          "valid": true
+        }
+      ],
+      "trial_limit": 1,
+      "trials_recorded": [
+        "stream"
+      ]
+    },
+    {
+      "all_criteria_pass": true,
+      "direction": "min",
+      "evidence_rel": "CAT_CAS/active/birth_of_a_compass/knowability_reports/folio_pairs.json",
+      "evidence_sha256": "a7c261911158877fc1820134a44e193f17c664e8100cf567acfb12fd911dddcb",
+      "evidence_sha256_match": true,
+      "gate": "compass-counterfactual/020",
+      "holdouts_checked": 3,
+      "limits_disclosed": "One ordered census of synthetic pure conditional cells, complete inspection logs and stable operator names. Fewer paid sheet executions across rewiring within family, no general speed or new-law claim. Deepest direct return intervention spans two links. Replanning reduces the delayed chain to one. Single-operator synthesis is a separate analyst-supplied construction allowing repeated wires.",
+      "max_noise": 0.0,
+      "min_effect": 2.0,
+      "min_signal": 2.0,
+      "plan_sha256": "0063c38bbc409175c6f4ef5dc53d1c05733d7e28efafb8d9a41228ffff35587f",
+      "plan_sha256_match": true,
+      "rows": [
+        {
+          "baseline": 42.0,
+          "candidate": 31.0,
+          "caps_ok": true,
+          "holdout": "mixed1002101",
+          "margin": 11.0,
+          "margin_headroom_ratio": 5.5,
+          "noise": 0.0,
+          "raw_gain": 11.0,
+          "row_pass": true,
+          "signal": 16.0,
+          "signal_headroom_ratio": 8.0,
+          "uncertainty": 0.0,
+          "valid": true
+        },
+        {
+          "baseline": 34.0,
+          "candidate": 25.0,
+          "caps_ok": true,
+          "holdout": "dense1002201",
+          "margin": 9.0,
+          "margin_headroom_ratio": 4.5,
+          "noise": 0.0,
+          "raw_gain": 9.0,
+          "row_pass": true,
+          "signal": 16.0,
+          "signal_headroom_ratio": 8.0,
+          "uncertainty": 0.0,
+          "valid": true
+        },
+        {
+          "baseline": 16.0,
+          "candidate": 12.0,
+          "caps_ok": true,
+          "holdout": "short1002301",
+          "margin": 4.0,
+          "margin_headroom_ratio": 2.0,
+          "noise": 0.0,
+          "raw_gain": 4.0,
+          "row_pass": true,
+          "signal": 6.0,
+          "signal_headroom_ratio": 3.0,
+          "uncertainty": 0.0,
+          "valid": true
+        }
+      ],
+      "trial_limit": 1,
+      "trials_recorded": [
+        "ordered"
+      ]
+    }
+  ],
+  "keystone_017_summary": {
+    "author_disclosed_site33_reversal_in_limits": true,
+    "disclosed_limits_excerpt": "One fixed stream of three different monotone services. Learning changes the search for pivotal positions. Linear, binary and uniform rivals derive the same groups. Gains are tariffs, not time. Calibration lost on eight sites versus uniform and the stratum margin reverses without site 33. Erasure links concern this procedure, not unavoidable physical access or invention of its supplied language.",
+    "holdout_margins": {
+      "balance999301": {
+        "headroom_ratio": 28.416,
+        "margin": 14549.0
+      },
+      "network999201": {
+        "headroom_ratio": 155.041,
+        "margin": 79381.0
+      },
+      "supply999101": {
+        "headroom_ratio": 2.791,
+        "margin": 1429.0
+      }
+    },
+    "min_effect": 512.0,
+    "narrowest_aggregate_holdout": "supply999101"
+  },
+  "op65_three_way_clean_ram_stress": {
+    "key_finding": "1-byte bit-packed table[state_id-1]=(parent<<2)|action holds 48 non-root records (49 states including implicit root 0) inside the exact same 48B table + 16B scalar = 64B clean-RAM struct (OP 65 Mode 0 layout uses 2B/state as an equal-representation baseline). This eliminates overflow on all 3 qemu-space-cliff/001 holdouts (R=36, 42, 48), where 1-byte packing beats reversible BFS by 1.50x-1.87x (zero uncomputation overhead); reversible scratchpad BFS genuinely wins past the fixed 1-byte cliff R > 49 (R=56: 4.37x, R=64: 2.97x).",
+    "parity_max_abs_diff_vs_space_cliff_pairs": 0.0,
+    "strata": [
+      {
+        "clean_1b_cap49_mean": 910.5,
+        "clean_1b_overflows": 0,
+        "clean_2b_cap24_mean": 910.5,
+        "clean_2b_overflows": 0,
+        "family": "layered_random",
+        "instances": 6,
+        "latch_depth": 4,
+        "qemu_recorded_parity": null,
+        "r_states": 16,
+        "rev_bfs_mean": 1121.0,
+        "rev_mismatch_total": 0,
+        "rev_restored_exact": "6/6",
+        "speedup_1b_packed_vs_rev": 1.2312,
+        "speedup_rev_vs_1b_packed": 0.8122,
+        "speedup_rev_vs_2b": 0.8122,
+        "stratum": "subcliff_r16_ctrl",
+        "winner": "clean_1b_packed_64B"
+      },
+      {
+        "clean_1b_cap49_mean": 6087.58,
+        "clean_1b_overflows": 0,
+        "clean_2b_cap24_mean": 116315.0,
+        "clean_2b_overflows": 12,
+        "family": "layered_random",
+        "instances": 12,
+        "latch_depth": 7,
+        "qemu_recorded_parity": {
+          "recorded_baseline": 116315.0,
+          "recorded_candidate": 11406.167,
+          "sim_vs_recorded_baseline_diff": 0.0,
+          "sim_vs_recorded_candidate_diff": 0.0
+        },
+        "r_states": 36,
+        "rev_bfs_mean": 11406.17,
+        "rev_mismatch_total": 0,
+        "rev_restored_exact": "12/12",
+        "speedup_1b_packed_vs_rev": 1.8737,
+        "speedup_rev_vs_1b_packed": 0.5337,
+        "speedup_rev_vs_2b": 10.1976,
+        "stratum": "virgin_r36_layered_s91000",
+        "winner": "clean_1b_packed_64B"
+      },
+      {
+        "clean_1b_cap49_mean": 7875.5,
+        "clean_1b_overflows": 0,
+        "clean_2b_cap24_mean": 116334.67,
+        "clean_2b_overflows": 12,
+        "family": "funnel_alias",
+        "instances": 12,
+        "latch_depth": 7,
+        "qemu_recorded_parity": {
+          "recorded_baseline": 116334.667,
+          "recorded_candidate": 13114.583,
+          "sim_vs_recorded_baseline_diff": 0.0,
+          "sim_vs_recorded_candidate_diff": 0.0
+        },
+        "r_states": 42,
+        "rev_bfs_mean": 13114.58,
+        "rev_mismatch_total": 0,
+        "rev_restored_exact": "12/12",
+        "speedup_1b_packed_vs_rev": 1.6652,
+        "speedup_rev_vs_1b_packed": 0.6005,
+        "speedup_rev_vs_2b": 8.8706,
+        "stratum": "virgin_r42_funnel_s92000",
+        "winner": "clean_1b_packed_64B"
+      },
+      {
+        "clean_1b_cap49_mean": 13611.92,
+        "clean_1b_overflows": 0,
+        "clean_2b_cap24_mean": 116328.33,
+        "clean_2b_overflows": 12,
+        "family": "braid_corridor",
+        "instances": 12,
+        "latch_depth": 7,
+        "qemu_recorded_parity": {
+          "recorded_baseline": 116328.333,
+          "recorded_candidate": 20471.167,
+          "sim_vs_recorded_baseline_diff": 0.0,
+          "sim_vs_recorded_candidate_diff": 0.0
+        },
+        "r_states": 48,
+        "rev_bfs_mean": 20471.17,
+        "rev_mismatch_total": 0,
+        "rev_restored_exact": "12/12",
+        "speedup_1b_packed_vs_rev": 1.5039,
+        "speedup_rev_vs_1b_packed": 0.6649,
+        "speedup_rev_vs_2b": 5.6825,
+        "stratum": "virgin_r48_braid_s93000",
+        "winner": "clean_1b_packed_64B"
+      },
+      {
+        "clean_1b_cap49_mean": 122289.17,
+        "clean_1b_overflows": 6,
+        "clean_2b_cap24_mean": 116350.33,
+        "clean_2b_overflows": 6,
+        "family": "layered_random",
+        "instances": 6,
+        "latch_depth": 7,
+        "qemu_recorded_parity": null,
+        "r_states": 56,
+        "rev_bfs_mean": 27958.33,
+        "rev_mismatch_total": 0,
+        "rev_restored_exact": "6/6",
+        "speedup_1b_packed_vs_rev": 0.2286,
+        "speedup_rev_vs_1b_packed": 4.374,
+        "speedup_rev_vs_2b": 4.1616,
+        "stratum": "postpack_r56_layered_s94000",
+        "winner": "reversible_scratchpad_bfs"
+      },
+      {
+        "clean_1b_cap49_mean": 121655.83,
+        "clean_1b_overflows": 6,
+        "clean_2b_cap24_mean": 116395.83,
+        "clean_2b_overflows": 6,
+        "family": "braid_corridor",
+        "instances": 6,
+        "latch_depth": 7,
+        "qemu_recorded_parity": null,
+        "r_states": 64,
+        "rev_bfs_mean": 40975.33,
+        "rev_mismatch_total": 0,
+        "rev_restored_exact": "6/6",
+        "speedup_1b_packed_vs_rev": 0.3368,
+        "speedup_rev_vs_1b_packed": 2.969,
+        "speedup_rev_vs_2b": 2.8406,
+        "stratum": "postpack_r64_braid_s95000",
+        "winner": "reversible_scratchpad_bfs"
+      }
+    ]
+  },
+  "peer_findings": [
+    "All 4 gates pass exact plan_sha256, evidence_sha256, and research_gate thresholds.",
+    "compass-counterfactual/020 (folio) and 013 (kiln) clear every holdout cleanly (min headroom 2.00x and 3.44x); 017 (keystone) has narrowest aggregate headroom on supply999101 (2.79x vs min_effect=512) and Compass honestly disclosed in 017.result.json that balance999301 calibration loses on 8 sites vs uniform and reverses without site 33.",
+    "qemu-space-cliff/001 (OP 65) matches recorded KVM action means to 0.00 diff in exact Python replay on R=36,42,48, with 3 peer notes: (a) OP 65 Mode 0 uses 2B/state (cap=24) as a preregistered equal-representation baseline, whereas 1-byte bit-packed table[state_id-1]=(parent<<2)|action holds 49 states in the same 48B table, beating reversible BFS by 1.50x-1.87x on R=36,42,48 and moving the genuine 1-byte cliff to R > 49 (R=56: 4.36x, R=64: 2.96x); (b) OP 65 stores the tree in zero-initialized scratchpad (tape XOR is write-only; arbitrary unknown dirty RAM is proved separately in OP 66); (c) v17_frontier_suite.py overwrites tracked space_cliff_pairs.json in place with wall-clock qemu_stratum_seconds, mutating frozen SHA-256 on replay."
+  ],
+  "research_gate": "diagnostic independent peer audit of 4 eligible Research Gates"
+}

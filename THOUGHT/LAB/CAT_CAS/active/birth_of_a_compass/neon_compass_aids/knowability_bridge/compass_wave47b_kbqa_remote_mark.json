@@ -1,0 +1,885 @@
+{
+  "follows": "NEON-20261221100500",
+  "part1_kbqa12": {
+    "any_blind_site_left_vs_right": [
+      1
+    ],
+    "distance_matched": {
+      "d=1": {
+        "best_pair": [
+          6,
+          7
+        ],
+        "blind_pairs": [],
+        "max_prob_gap_t16": 0.4311994885562113,
+        "max_prob_gap_t16_exact": "88780150857472/205891132094649",
+        "min_first_diff_t": 2,
+        "min_hoeffding_shots_delta_0.01": 57,
+        "min_total_steps_d_plus_tstar": 3,
+        "num_pairs": 9,
+        "pairs": [
+          [
+            6,
+            6,
+            6,
+            7,
+            0.383127986301,
+            73
+          ],
+          [
+            6,
+            7,
+            2,
+            3,
+            0.431199488556,
+            57
+          ],
+          [
+            6,
+            8,
+            2,
+            3,
+            0.431199488556,
+            57
+          ],
+          [
+            7,
+            6,
+            2,
+            3,
+            0.431199488556,
+            57
+          ],
+          [
+            7,
+            7,
+            6,
+            7,
+            0.383127986301,
+            73
+          ],
+          [
+            7,
+            8,
+            2,
+            3,
+            0.431199488556,
+            57
+          ],
+          [
+            8,
+            6,
+            2,
+            3,
+            0.431199488556,
+            57
+          ],
+          [
+            8,
+            7,
+            2,
+            3,
+            0.431199488556,
+            57
+          ],
+          [
+            8,
+            8,
+            6,
+            7,
+            0.383127986301,
+            73
+          ]
+        ],
+        "v_left": [
+          6,
+          7,
+          8
+        ],
+        "v_right": [
+          6,
+          7,
+          8
+        ]
+      },
+      "d=2": {
+        "best_pair": [
+          2,
+          3
+        ],
+        "blind_pairs": [],
+        "max_prob_gap_t16": 0.453435512544614,
+        "max_prob_gap_t16_exact": "2168768/4782969",
+        "min_first_diff_t": 4,
+        "min_hoeffding_shots_delta_0.01": 52,
+        "min_total_steps_d_plus_tstar": 6,
+        "num_pairs": 12,
+        "pairs": [
+          [
+            2,
+            3,
+            4,
+            6,
+            0.453435512545,
+            52
+          ],
+          [
+            2,
+            4,
+            4,
+            6,
+            0.453435512545,
+            52
+          ],
+          [
+            2,
+            5,
+            4,
+            6,
+            0.453435512545,
+            52
+          ],
+          [
+            3,
+            3,
+            4,
+            6,
+            0.398558918427,
+            67
+          ],
+          [
+            3,
+            4,
+            4,
+            6,
+            0.35360463344,
+            85
+          ],
+          [
+            3,
+            5,
+            4,
+            6,
+            0.35360463344,
+            85
+          ],
+          [
+            4,
+            3,
+            4,
+            6,
+            0.35360463344,
+            85
+          ],
+          [
+            4,
+            4,
+            4,
+            6,
+            0.398558918427,
+            67
+          ],
+          [
+            4,
+            5,
+            4,
+            6,
+            0.35360463344,
+            85
+          ],
+          [
+            5,
+            3,
+            4,
+            6,
+            0.35360463344,
+            85
+          ],
+          [
+            5,
+            4,
+            4,
+            6,
+            0.35360463344,
+            85
+          ],
+          [
+            5,
+            5,
+            4,
+            6,
+            0.398558918427,
+            67
+          ]
+        ],
+        "v_left": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "v_right": [
+          3,
+          4,
+          5
+        ]
+      },
+      "d=3": {
+        "best_pair": [
+          9,
+          10
+        ],
+        "blind_pairs": [],
+        "max_prob_gap_t16": 0.5750401695521545,
+        "max_prob_gap_t16_exact": "118395671508992/205891132094649",
+        "min_first_diff_t": 6,
+        "min_hoeffding_shots_delta_0.01": 33,
+        "min_total_steps_d_plus_tstar": 9,
+        "num_pairs": 9,
+        "pairs": [
+          [
+            9,
+            9,
+            6,
+            9,
+            0.476084812487,
+            47
+          ],
+          [
+            9,
+            10,
+            6,
+            9,
+            0.575040169552,
+            33
+          ],
+          [
+            9,
+            11,
+            6,
+            9,
+            0.575040169552,
+            33
+          ],
+          [
+            10,
+            9,
+            6,
+            9,
+            0.575040169552,
+            33
+          ],
+          [
+            10,
+            10,
+            6,
+            9,
+            0.476084812487,
+            47
+          ],
+          [
+            10,
+            11,
+            6,
+            9,
+            0.575040169552,
+            33
+          ],
+          [
+            11,
+            9,
+            6,
+            9,
+            0.575040169552,
+            33
+          ],
+          [
+            11,
+            10,
+            6,
+            9,
+            0.575040169552,
+            33
+          ],
+          [
+            11,
+            11,
+            6,
+            9,
+            0.476084812487,
+            47
+          ]
+        ],
+        "v_left": [
+          9,
+          10,
+          11
+        ],
+        "v_right": [
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    "mark_symmetry": {
+      "max_TtT_minus_9I": 0,
+      "t6_reversal_max_diff": 0,
+      "t6_reversal_rule": "(T_v^6)^T = S (T_v^6) S"
+    },
+    "marks": [
+      {
+        "blind_left_vs_right": true,
+        "d_left": 4,
+        "d_right": 4,
+        "detect_left_mark_vs_passive_t": 8,
+        "detect_right_mark_vs_passive_t": 8,
+        "hoeffding_shots_delta_0.01": null,
+        "max_diag_prob_gap_t16_exact": "0",
+        "max_prob_gap_t16": 0.0,
+        "max_prob_gap_t16_exact": "0",
+        "t_star_left_vs_right": null,
+        "t_star_prob_all_ports": null,
+        "total_steps_d_plus_tstar": null,
+        "v": 1
+      },
+      {
+        "blind_left_vs_right": false,
+        "d_left": 2,
+        "d_right": 4,
+        "detect_left_mark_vs_passive_t": 4,
+        "detect_right_mark_vs_passive_t": 8,
+        "hoeffding_shots_delta_0.01": 94,
+        "max_diag_prob_gap_t16_exact": "1613248/4782969",
+        "max_prob_gap_t16": 0.33729008070092026,
+        "max_prob_gap_t16_exact": "1613248/4782969",
+        "t_star_left_vs_right": 4,
+        "t_star_prob_all_ports": 4,
+        "total_steps_d_plus_tstar": 8,
+        "v": 2
+      },
+      {
+        "blind_left_vs_right": false,
+        "d_left": 2,
+        "d_right": 2,
+        "detect_left_mark_vs_passive_t": 4,
+        "detect_right_mark_vs_passive_t": 4,
+        "hoeffding_shots_delta_0.01": 67,
+        "max_diag_prob_gap_t16_exact": "9117749657920/22876792454961",
+        "max_prob_gap_t16": 0.3985589184266411,
+        "max_prob_gap_t16_exact": "9117749657920/22876792454961",
+        "t_star_left_vs_right": 4,
+        "t_star_prob_all_ports": 4,
+        "total_steps_d_plus_tstar": 6,
+        "v": 3
+      },
+      {
+        "blind_left_vs_right": false,
+        "d_left": 2,
+        "d_right": 2,
+        "detect_left_mark_vs_passive_t": 4,
+        "detect_right_mark_vs_passive_t": 4,
+        "hoeffding_shots_delta_0.01": 67,
+        "max_diag_prob_gap_t16_exact": "9117749657920/22876792454961",
+        "max_prob_gap_t16": 0.3985589184266411,
+        "max_prob_gap_t16_exact": "9117749657920/22876792454961",
+        "t_star_left_vs_right": 4,
+        "t_star_prob_all_ports": 4,
+        "total_steps_d_plus_tstar": 6,
+        "v": 4
+      },
+      {
+        "blind_left_vs_right": false,
+        "d_left": 2,
+        "d_right": 2,
+        "detect_left_mark_vs_passive_t": 4,
+        "detect_right_mark_vs_passive_t": 4,
+        "hoeffding_shots_delta_0.01": 67,
+        "max_diag_prob_gap_t16_exact": "9117749657920/22876792454961",
+        "max_prob_gap_t16": 0.3985589184266411,
+        "max_prob_gap_t16_exact": "9117749657920/22876792454961",
+        "t_star_left_vs_right": 4,
+        "t_star_prob_all_ports": 4,
+        "total_steps_d_plus_tstar": 6,
+        "v": 5
+      },
+      {
+        "blind_left_vs_right": false,
+        "d_left": 1,
+        "d_right": 1,
+        "detect_left_mark_vs_passive_t": 2,
+        "detect_right_mark_vs_passive_t": 2,
+        "hoeffding_shots_delta_0.01": 73,
+        "max_diag_prob_gap_t16_exact": "12022962176/31381059609",
+        "max_prob_gap_t16": 0.3831279863013882,
+        "max_prob_gap_t16_exact": "12022962176/31381059609",
+        "t_star_left_vs_right": 6,
+        "t_star_prob_all_ports": 6,
+        "total_steps_d_plus_tstar": 7,
+        "v": 6
+      },
+      {
+        "blind_left_vs_right": false,
+        "d_left": 1,
+        "d_right": 1,
+        "detect_left_mark_vs_passive_t": 2,
+        "detect_right_mark_vs_passive_t": 2,
+        "hoeffding_shots_delta_0.01": 73,
+        "max_diag_prob_gap_t16_exact": "12022962176/31381059609",
+        "max_prob_gap_t16": 0.3831279863013882,
+        "max_prob_gap_t16_exact": "12022962176/31381059609",
+        "t_star_left_vs_right": 6,
+        "t_star_prob_all_ports": 6,
+        "total_steps_d_plus_tstar": 7,
+        "v": 7
+      },
+      {
+        "blind_left_vs_right": false,
+        "d_left": 1,
+        "d_right": 1,
+        "detect_left_mark_vs_passive_t": 2,
+        "detect_right_mark_vs_passive_t": 2,
+        "hoeffding_shots_delta_0.01": 73,
+        "max_diag_prob_gap_t16_exact": "12022962176/31381059609",
+        "max_prob_gap_t16": 0.3831279863013882,
+        "max_prob_gap_t16_exact": "12022962176/31381059609",
+        "t_star_left_vs_right": 6,
+        "t_star_prob_all_ports": 6,
+        "total_steps_d_plus_tstar": 7,
+        "v": 8
+      },
+      {
+        "blind_left_vs_right": false,
+        "d_left": 3,
+        "d_right": 3,
+        "detect_left_mark_vs_passive_t": 6,
+        "detect_right_mark_vs_passive_t": 6,
+        "hoeffding_shots_delta_0.01": 47,
+        "max_diag_prob_gap_t16_exact": "294064923047936/617673396283947",
+        "max_prob_gap_t16": 0.4760848124868132,
+        "max_prob_gap_t16_exact": "294064923047936/617673396283947",
+        "t_star_left_vs_right": 6,
+        "t_star_prob_all_ports": 6,
+        "total_steps_d_plus_tstar": 9,
+        "v": 9
+      },
+      {
+        "blind_left_vs_right": false,
+        "d_left": 3,
+        "d_right": 3,
+        "detect_left_mark_vs_passive_t": 6,
+        "detect_right_mark_vs_passive_t": 6,
+        "hoeffding_shots_delta_0.01": 47,
+        "max_diag_prob_gap_t16_exact": "294064923047936/617673396283947",
+        "max_prob_gap_t16": 0.4760848124868132,
+        "max_prob_gap_t16_exact": "294064923047936/617673396283947",
+        "t_star_left_vs_right": 6,
+        "t_star_prob_all_ports": 6,
+        "total_steps_d_plus_tstar": 9,
+        "v": 10
+      },
+      {
+        "blind_left_vs_right": false,
+        "d_left": 3,
+        "d_right": 3,
+        "detect_left_mark_vs_passive_t": 6,
+        "detect_right_mark_vs_passive_t": 6,
+        "hoeffding_shots_delta_0.01": 47,
+        "max_diag_prob_gap_t16_exact": "294064923047936/617673396283947",
+        "max_prob_gap_t16": 0.4760848124868132,
+        "max_prob_gap_t16_exact": "294064923047936/617673396283947",
+        "t_star_left_vs_right": 6,
+        "t_star_prob_all_ports": 6,
+        "total_steps_d_plus_tstar": 9,
+        "v": 11
+      }
+    ],
+    "passive_echo_through_t24_max_abs_diff": 0,
+    "shell_sizes": {
+      "left_switch_False": 4,
+      "right_switch_True": 3
+    }
+  },
+  "part2_holonomy": {
+    "coin_C4": [
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        -1,
+        0
+      ]
+    ],
+    "far_field_blindness": {
+      "R": 10,
+      "checks": [
+        {
+          "R": 10,
+          "d": 1,
+          "mark": [
+            1,
+            0
+          ],
+          "required_max_abs_diff": 0,
+          "required_max_t_checked": 8,
+          "required_t_lt_R_minus_d": 9,
+          "stronger_direct_max_abs_diff": 0,
+          "stronger_direct_t_checked": 19
+        },
+        {
+          "R": 10,
+          "d": 2,
+          "mark": [
+            1,
+            1
+          ],
+          "required_max_abs_diff": 0,
+          "required_max_t_checked": 7,
+          "required_t_lt_R_minus_d": 8,
+          "stronger_direct_max_abs_diff": 0,
+          "stronger_direct_t_checked": 19
+        }
+      ],
+      "control": "Z^2 torus side 20 vs side 24"
+    },
+    "networks": {
+      "p4_abelian_flat_2d": {
+        "comparisons": {
+          "X+X+ vs X+Y+": {
+            "coherent_amp_equiv_shots_at_tstar": 215,
+            "hoeffding_shots_at_tstar_all_ports": 4346,
+            "hoeffding_shots_through_horizon_all_ports": 4346,
+            "max_abs_amplitude_gap_at_tstar_integer": 2,
+            "max_abs_normalized_amplitude_gap_at_tstar": "2/9",
+            "max_all_port_probability_gap_at_tstar": "4/81",
+            "max_all_port_probability_gap_through_horizon": "4/81",
+            "max_diag_probability_gap_at_tstar": "4/81",
+            "max_diag_probability_gap_through_horizon": "4/81",
+            "placement_distance": 2,
+            "signed_normalized_amplitude_gap_port0_at_tstar": "2/9",
+            "signed_port0_amplitude_gap_at_tstar_integer": 2,
+            "t_star": 4,
+            "t_star_prob_all_ports": 4,
+            "total_steps_d_plus_tstar": 6
+          },
+          "X+X+ vs Y+X+": {
+            "coherent_amp_equiv_shots_at_tstar": 215,
+            "hoeffding_shots_at_tstar_all_ports": 4346,
+            "hoeffding_shots_through_horizon_all_ports": 4346,
+            "max_abs_amplitude_gap_at_tstar_integer": 2,
+            "max_abs_normalized_amplitude_gap_at_tstar": "2/9",
+            "max_all_port_probability_gap_at_tstar": "4/81",
+            "max_all_port_probability_gap_through_horizon": "4/81",
+            "max_diag_probability_gap_at_tstar": "4/81",
+            "max_diag_probability_gap_through_horizon": "4/81",
+            "placement_distance": 2,
+            "signed_normalized_amplitude_gap_port0_at_tstar": "2/9",
+            "signed_port0_amplitude_gap_at_tstar_integer": 2,
+            "t_star": 4,
+            "t_star_prob_all_ports": 4,
+            "total_steps_d_plus_tstar": 6
+          },
+          "X+Y+ vs Y+X+": {
+            "coherent_amp_equiv_shots_at_tstar": null,
+            "hoeffding_shots_at_tstar_all_ports": null,
+            "hoeffding_shots_through_horizon_all_ports": null,
+            "identical_forever_same_target": true,
+            "max_abs_amplitude_gap_at_tstar_integer": 0,
+            "max_abs_normalized_amplitude_gap_at_tstar": "0",
+            "max_all_port_probability_gap_at_tstar": "0",
+            "max_all_port_probability_gap_through_horizon": "0",
+            "max_diag_probability_gap_at_tstar": "0",
+            "max_diag_probability_gap_through_horizon": "0",
+            "placement_distance": 2,
+            "signed_normalized_amplitude_gap_port0_at_tstar": "0",
+            "signed_port0_amplitude_gap_at_tstar_integer": 0,
+            "t_star": null,
+            "t_star_prob_all_ports": null,
+            "total_steps_d_plus_tstar": null
+          }
+        },
+        "horizon": 8,
+        "passive_first_nonzero_return_step": 4,
+        "passive_t4_matrix": [
+          [
+            2,
+            1,
+            0,
+            -1
+          ],
+          [
+            -1,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            -1,
+            2,
+            -1
+          ],
+          [
+            1,
+            0,
+            1,
+            2
+          ]
+        ],
+        "targets": {
+          "X+X+": [
+            2,
+            0
+          ],
+          "X+Y+": [
+            1,
+            1
+          ],
+          "Y+X+": [
+            1,
+            1
+          ]
+        },
+        "targets_X_Y_plus_equal_Y_X_plus": true
+      },
+      "p4_nilpotent_heisenberg": {
+        "comparisons": {
+          "X+X+ vs X+Y+": {
+            "coherent_amp_equiv_shots_at_tstar": 1932,
+            "hoeffding_shots_at_tstar_all_ports": 791928,
+            "hoeffding_shots_through_horizon_all_ports": 791928,
+            "max_abs_amplitude_gap_at_tstar_integer": 6,
+            "max_abs_normalized_amplitude_gap_at_tstar": "2/27",
+            "max_all_port_probability_gap_at_tstar": "8/2187",
+            "max_all_port_probability_gap_through_horizon": "8/2187",
+            "max_diag_probability_gap_at_tstar": "4/2187",
+            "max_diag_probability_gap_through_horizon": "64/19683",
+            "placement_distance": 2,
+            "signed_normalized_amplitude_gap_port0_at_tstar": "2/27",
+            "signed_port0_amplitude_gap_at_tstar_integer": 6,
+            "t_star": 8,
+            "t_star_prob_all_ports": 8,
+            "total_steps_d_plus_tstar": 10
+          },
+          "X+X+ vs Y+X+": {
+            "coherent_amp_equiv_shots_at_tstar": 1932,
+            "hoeffding_shots_at_tstar_all_ports": 791928,
+            "hoeffding_shots_through_horizon_all_ports": 791928,
+            "max_abs_amplitude_gap_at_tstar_integer": 6,
+            "max_abs_normalized_amplitude_gap_at_tstar": "2/27",
+            "max_all_port_probability_gap_at_tstar": "8/2187",
+            "max_all_port_probability_gap_through_horizon": "8/2187",
+            "max_diag_probability_gap_at_tstar": "4/2187",
+            "max_diag_probability_gap_through_horizon": "64/19683",
+            "placement_distance": 2,
+            "signed_normalized_amplitude_gap_port0_at_tstar": "2/27",
+            "signed_port0_amplitude_gap_at_tstar_integer": 6,
+            "t_star": 8,
+            "t_star_prob_all_ports": 8,
+            "total_steps_d_plus_tstar": 10
+          },
+          "X+Y+ vs Y+X+": {
+            "coherent_amp_equiv_shots_at_tstar": 4346,
+            "hoeffding_shots_at_tstar_all_ports": 7127350,
+            "hoeffding_shots_through_horizon_all_ports": 1002284,
+            "max_abs_amplitude_gap_at_tstar_integer": 4,
+            "max_abs_normalized_amplitude_gap_at_tstar": "4/81",
+            "max_all_port_probability_gap_at_tstar": "8/6561",
+            "max_all_port_probability_gap_through_horizon": "64/19683",
+            "max_diag_probability_gap_at_tstar": "0",
+            "max_diag_probability_gap_through_horizon": "0",
+            "placement_distance": 2,
+            "signed_normalized_amplitude_gap_port0_at_tstar": "0",
+            "signed_port0_amplitude_gap_at_tstar_integer": 0,
+            "t_star": 8,
+            "t_star_prob_all_ports": 8,
+            "total_steps_d_plus_tstar": 10
+          }
+        },
+        "horizon": 10,
+        "passive_first_nonzero_return_step": 8,
+        "passive_t4_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "targets": {
+          "X+X+": [
+            2,
+            0,
+            0
+          ],
+          "X+Y+": [
+            1,
+            1,
+            1
+          ],
+          "Y+X+": [
+            1,
+            1,
+            0
+          ]
+        },
+        "targets_X_Y_plus_equal_Y_X_plus": false
+      },
+      "p4_noncommuting_4cycles": {
+        "comparisons": {
+          "X+X+ vs X+Y+": {
+            "coherent_amp_equiv_shots_at_tstar": 215,
+            "hoeffding_shots_at_tstar_all_ports": null,
+            "hoeffding_shots_through_horizon_all_ports": 285094,
+            "max_abs_amplitude_gap_at_tstar_integer": 2,
+            "max_abs_normalized_amplitude_gap_at_tstar": "2/9",
+            "max_all_port_probability_gap_at_tstar": "0",
+            "max_all_port_probability_gap_through_horizon": "40/6561",
+            "max_diag_probability_gap_at_tstar": "0",
+            "max_diag_probability_gap_through_horizon": "40/6561",
+            "placement_distance": 2,
+            "signed_normalized_amplitude_gap_port0_at_tstar": "-2/9",
+            "signed_port0_amplitude_gap_at_tstar_integer": -2,
+            "t_star": 4,
+            "t_star_prob_all_ports": 8,
+            "total_steps_d_plus_tstar": 6
+          },
+          "X+X+ vs Y+X+": {
+            "coherent_amp_equiv_shots_at_tstar": 215,
+            "hoeffding_shots_at_tstar_all_ports": null,
+            "hoeffding_shots_through_horizon_all_ports": 351968,
+            "max_abs_amplitude_gap_at_tstar_integer": 2,
+            "max_abs_normalized_amplitude_gap_at_tstar": "2/9",
+            "max_all_port_probability_gap_at_tstar": "0",
+            "max_all_port_probability_gap_through_horizon": "4/729",
+            "max_diag_probability_gap_at_tstar": "0",
+            "max_diag_probability_gap_through_horizon": "8/2187",
+            "placement_distance": 2,
+            "signed_normalized_amplitude_gap_port0_at_tstar": "-2/9",
+            "signed_port0_amplitude_gap_at_tstar_integer": -2,
+            "t_star": 4,
+            "t_star_prob_all_ports": 8,
+            "total_steps_d_plus_tstar": 6
+          },
+          "X+Y+ vs Y+X+": {
+            "coherent_amp_equiv_shots_at_tstar": 4346,
+            "hoeffding_shots_at_tstar_all_ports": 285094,
+            "hoeffding_shots_through_horizon_all_ports": 285094,
+            "max_abs_amplitude_gap_at_tstar_integer": 4,
+            "max_abs_normalized_amplitude_gap_at_tstar": "4/81",
+            "max_all_port_probability_gap_at_tstar": "40/6561",
+            "max_all_port_probability_gap_through_horizon": "40/6561",
+            "max_diag_probability_gap_at_tstar": "40/6561",
+            "max_diag_probability_gap_through_horizon": "40/6561",
+            "placement_distance": 2,
+            "signed_normalized_amplitude_gap_port0_at_tstar": "4/81",
+            "signed_port0_amplitude_gap_at_tstar_integer": 4,
+            "t_star": 8,
+            "t_star_prob_all_ports": 8,
+            "total_steps_d_plus_tstar": 10
+          }
+        },
+        "horizon": 10,
+        "passive_first_nonzero_return_step": 4,
+        "passive_t4_matrix": [
+          [
+            1,
+            -1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            -1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            -1,
+            0,
+            -1,
+            1
+          ]
+        ],
+        "targets": {
+          "X+X+": 10188,
+          "X+Y+": 7054,
+          "Y+X+": 2536
+        },
+        "targets_X_Y_plus_equal_Y_X_plus": false
+      }
+    },
+    "passive_separation": [
+      {
+        "first_separating_t": 4,
+        "horizon": 8,
+        "identical_through_t": 3,
+        "pair": "p4_abelian_flat_2d vs p4_nilpotent_heisenberg"
+      },
+      {
+        "first_separating_t": 4,
+        "horizon": 8,
+        "identical_through_t": 3,
+        "pair": "p4_abelian_flat_2d vs p4_noncommuting_4cycles"
+      },
+      {
+        "first_separating_t": 4,
+        "horizon": 10,
+        "identical_through_t": 3,
+        "pair": "p4_nilpotent_heisenberg vs p4_noncommuting_4cycles"
+      }
+    ]
+  },
+  "question": "KBQA-20261221185432",
+  "verdict": {
+    "blind_sites_part1": [
+      1
+    ],
+    "commutator_probe_first_diff_t": {
+      "abelian_flat_2d": null,
+      "nilpotent_heisenberg": 8,
+      "noncommuting_4cycles": 8
+    }
+  }
+}

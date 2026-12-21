@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/symmetry_transport/wave47c_symmetry_003_pairs.json",
+  "sha256": "c0ed6c9539145e8e79661c16de5aeba14a1d896f6e339ae021c7adefea2beaf8",
+  "replay": ".venv-linux/bin/python -B -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/symmetry_transport/wave47c_symmetry_gate_003.py",
+  "limits": "Evaluates 3 deterministic virgin |G|>=4 16-config protocol families (1 seed each, 96 racks each) under a fixed 14-character alphabet and 96-column cap, with reversed-reference negative control (1 permutation per family, not all permutations). On brace_esc and paren_bang, 393216 of the ~401k bill margin comes from the preregistered 4096*96 unresolved-rack penalty on failing baselines (raw service-cost savings without unresolved penalty remain +20640, +8855, +7546, all > 4096). In random_swap_knockout_v3, random swaps share one RNG stream with Phase 3 fallback and sample from gain-bearing parents rather than all split_words, so the knockout contrast is not strictly common-random-number-isolated. The auxiliary unbreakable-conflict detector (aux_erasure, aux_thatch) is a heuristic exhaustion check of the current alphabet and candidate-swap class within the 96-column cap, not a formal proof of impossibility, and is outside the 3 scored holdouts."
+}

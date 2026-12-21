@@ -1,0 +1,80 @@
+{
+  "plan_sha256": "424eb0868219b9be1ab5b2505cba763e71573a1a8132f98754bc2e13e68b76e8",
+  "rows": {
+    "fresh_brace_esc_981002": {
+      "baseline": {
+        "costs": {
+          "bytes": 6,
+          "columns": 96,
+          "diagnostic_calls_per_rack": 19,
+          "tape_restore_failures": 0
+        },
+        "value": 458882
+      },
+      "candidate": {
+        "costs": {
+          "bytes": 6,
+          "columns": 33,
+          "diagnostic_calls_per_rack": 28,
+          "tape_restore_failures": 0
+        },
+        "value": 56811
+      },
+      "noise": 0,
+      "signal": 402071,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "fresh_dual_tag_981001": {
+      "baseline": {
+        "costs": {
+          "bytes": 12,
+          "columns": 94,
+          "diagnostic_calls_per_rack": 32,
+          "tape_restore_failures": 0
+        },
+        "value": 83066
+      },
+      "candidate": {
+        "costs": {
+          "bytes": 6,
+          "columns": 29,
+          "diagnostic_calls_per_rack": 32,
+          "tape_restore_failures": 0
+        },
+        "value": 62426
+      },
+      "noise": 0,
+      "signal": 20640,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "fresh_paren_bang_981003": {
+      "baseline": {
+        "costs": {
+          "bytes": 6,
+          "columns": 96,
+          "diagnostic_calls_per_rack": 22,
+          "tape_restore_failures": 0
+        },
+        "value": 461812
+      },
+      "candidate": {
+        "costs": {
+          "bytes": 6,
+          "columns": 49,
+          "diagnostic_calls_per_rack": 27,
+          "tape_restore_failures": 0
+        },
+        "value": 61050
+      },
+      "noise": 0,
+      "signal": 400762,
+      "uncertainty": 0,
+      "valid": true
+    }
+  },
+  "trials": [
+    "symmetry-transport-v3-conflict"
+  ]
+}
