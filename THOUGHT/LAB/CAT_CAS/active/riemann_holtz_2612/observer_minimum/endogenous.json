@@ -1,0 +1,1451 @@
+{
+ "prior": [
+  {
+   "D": 4,
+   "field": "real",
+   "seed": 47421,
+   "squared_overlap": 0.25,
+   "pair_volume_squared": 0.75,
+   "rank": 2,
+   "triple_volume_squared": 0,
+   "orthogonal_pair": false
+  },
+  {
+   "D": 4,
+   "field": "real",
+   "seed": 47422,
+   "squared_overlap": 0.25,
+   "pair_volume_squared": 0.75,
+   "rank": 2,
+   "triple_volume_squared": 0,
+   "orthogonal_pair": false
+  },
+  {
+   "D": 4,
+   "field": "complex",
+   "seed": 47421,
+   "squared_overlap": 0.25,
+   "pair_volume_squared": 0.75,
+   "rank": 2,
+   "triple_volume_squared": 0,
+   "orthogonal_pair": false
+  },
+  {
+   "D": 4,
+   "field": "complex",
+   "seed": 47422,
+   "squared_overlap": 0.25,
+   "pair_volume_squared": 0.75,
+   "rank": 2,
+   "triple_volume_squared": 0,
+   "orthogonal_pair": false
+  },
+  {
+   "D": 9,
+   "field": "complex",
+   "seed": 47421,
+   "squared_overlap": 0.1111111111,
+   "pair_volume_squared": 0.8888888889,
+   "rank": 2,
+   "triple_volume_squared": 0,
+   "orthogonal_pair": false
+  },
+  {
+   "D": 9,
+   "field": "complex",
+   "seed": 47422,
+   "squared_overlap": 0.1111111111,
+   "pair_volume_squared": 0.8888888889,
+   "rank": 2,
+   "triple_volume_squared": 0,
+   "orthogonal_pair": false
+  }
+ ],
+ "cases": [
+  {
+   "law": "identity",
+   "seed": 55121,
+   "field": "real",
+   "D": 16,
+   "unit_volume_possible": false,
+   "first_nonzero_trace": 1
+  },
+  {
+   "law": "identity",
+   "seed": 55122,
+   "field": "real",
+   "D": 16,
+   "unit_volume_possible": false,
+   "first_nonzero_trace": 1
+  },
+  {
+   "law": "generic",
+   "seed": 55121,
+   "field": "real",
+   "D": 16,
+   "unit_volume_possible": false,
+   "first_nonzero_trace": 1
+  },
+  {
+   "law": "generic",
+   "seed": 55122,
+   "field": "real",
+   "D": 16,
+   "unit_volume_possible": false,
+   "first_nonzero_trace": 1
+  },
+  {
+   "law": "clock",
+   "seed": 55121,
+   "field": "real",
+   "D": 16,
+   "unit_volume_possible": true,
+   "first_nonzero_trace": null,
+   "q": 2,
+   "representatives": 2,
+   "origins_each": 16,
+   "combined_rank": 6,
+   "squared_volume": 1,
+   "repeated_volume": 0
+  },
+  {
+   "law": "clock",
+   "seed": 55122,
+   "field": "real",
+   "D": 16,
+   "unit_volume_possible": true,
+   "first_nonzero_trace": null,
+   "q": 2,
+   "representatives": 2,
+   "origins_each": 16,
+   "combined_rank": 6,
+   "squared_volume": 1,
+   "repeated_volume": 0
+  },
+  {
+   "law": "identity",
+   "seed": 55121,
+   "field": "complex",
+   "D": 16,
+   "unit_volume_possible": false,
+   "first_nonzero_trace": 1
+  },
+  {
+   "law": "identity",
+   "seed": 55122,
+   "field": "complex",
+   "D": 16,
+   "unit_volume_possible": false,
+   "first_nonzero_trace": 1
+  },
+  {
+   "law": "generic",
+   "seed": 55121,
+   "field": "complex",
+   "D": 16,
+   "unit_volume_possible": false,
+   "first_nonzero_trace": 1
+  },
+  {
+   "law": "generic",
+   "seed": 55122,
+   "field": "complex",
+   "D": 16,
+   "unit_volume_possible": false,
+   "first_nonzero_trace": 1
+  },
+  {
+   "law": "clock",
+   "seed": 55121,
+   "field": "complex",
+   "D": 16,
+   "unit_volume_possible": true,
+   "first_nonzero_trace": null,
+   "q": 2,
+   "representatives": 2,
+   "origins_each": 16,
+   "combined_rank": 6,
+   "squared_volume": 1,
+   "repeated_volume": 0
+  },
+  {
+   "law": "clock",
+   "seed": 55122,
+   "field": "complex",
+   "D": 16,
+   "unit_volume_possible": true,
+   "first_nonzero_trace": null,
+   "q": 2,
+   "representatives": 2,
+   "origins_each": 16,
+   "combined_rank": 6,
+   "squared_volume": 1,
+   "repeated_volume": 0
+  },
+  {
+   "law": "identity",
+   "seed": 55121,
+   "field": "complex",
+   "D": 45,
+   "unit_volume_possible": false,
+   "first_nonzero_trace": 1
+  },
+  {
+   "law": "identity",
+   "seed": 55122,
+   "field": "complex",
+   "D": 45,
+   "unit_volume_possible": false,
+   "first_nonzero_trace": 1
+  },
+  {
+   "law": "generic",
+   "seed": 55121,
+   "field": "complex",
+   "D": 45,
+   "unit_volume_possible": false,
+   "first_nonzero_trace": 1
+  },
+  {
+   "law": "generic",
+   "seed": 55122,
+   "field": "complex",
+   "D": 45,
+   "unit_volume_possible": false,
+   "first_nonzero_trace": 1
+  },
+  {
+   "law": "clock",
+   "seed": 55121,
+   "field": "complex",
+   "D": 45,
+   "unit_volume_possible": true,
+   "first_nonzero_trace": null,
+   "q": 3,
+   "representatives": 2,
+   "origins_each": 45,
+   "combined_rank": 9,
+   "squared_volume": 1,
+   "repeated_volume": 0
+  },
+  {
+   "law": "clock",
+   "seed": 55122,
+   "field": "complex",
+   "D": 45,
+   "unit_volume_possible": true,
+   "first_nonzero_trace": null,
+   "q": 3,
+   "representatives": 2,
+   "origins_each": 45,
+   "combined_rank": 9,
+   "squared_volume": 1,
+   "repeated_volume": 0
+  }
+ ],
+ "families": {
+  "2": {
+   "starts": [
+    0,
+    8
+   ],
+   "comparison_ticks": [
+    [
+     1,
+     3
+    ],
+    [
+     5,
+     9
+    ]
+   ],
+   "rules": [
+    {
+     "g": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "counts": {
+      "2": 4,
+      "1": 2
+     }
+    }
+   ],
+   "counts": {
+    "2": 4,
+    "1": 2
+   },
+   "examples": {
+    "2": {
+     "f": [
+      2,
+      0
+     ],
+     "table": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       3
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       1,
+       0,
+       3
+      ],
+      [
+       1,
+       1,
+       2
+      ],
+      [
+       1,
+       1,
+       3
+      ]
+     ],
+     "purity_BAC": [
+      [
+       0.5,
+       0.5,
+       1.0
+      ],
+      [
+       1.0,
+       0.5,
+       0.5
+      ]
+     ]
+    },
+    "1": {
+     "f": [
+      2,
+      2
+     ],
+     "table": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       3
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       1,
+       0,
+       3
+      ],
+      [
+       1,
+       1,
+       0
+      ],
+      [
+       1,
+       1,
+       3
+      ]
+     ],
+     "purity_BAC": [
+      [
+       0.5,
+       0.5,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   }
+  },
+  "3": {
+   "starts": [
+    0,
+    15,
+    30
+   ],
+   "comparison_ticks": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     16,
+     9
+    ],
+    [
+     11,
+     13,
+     31
+    ]
+   ],
+   "rules": [
+    {
+     "g": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       1,
+       2,
+       0
+      ]
+     ],
+     "counts": {
+      "2": 27,
+      "3": 18,
+      "1": 3
+     }
+    },
+    {
+     "g": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       2,
+       1,
+       0
+      ]
+     ],
+     "counts": {
+      "2": 27,
+      "3": 18,
+      "1": 3
+     }
+    },
+    {
+     "g": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       1,
+       2,
+       0
+      ]
+     ],
+     "counts": {
+      "2": 27,
+      "3": 18,
+      "1": 3
+     }
+    },
+    {
+     "g": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       0
+      ]
+     ],
+     "counts": {
+      "2": 27,
+      "3": 18,
+      "1": 3
+     }
+    },
+    {
+     "g": [
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       1,
+       2,
+       0
+      ]
+     ],
+     "counts": {
+      "2": 27,
+      "3": 18,
+      "1": 3
+     }
+    },
+    {
+     "g": [
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       2,
+       1,
+       0
+      ]
+     ],
+     "counts": {
+      "2": 27,
+      "3": 18,
+      "1": 3
+     }
+    },
+    {
+     "g": [
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       1,
+       2,
+       0
+      ]
+     ],
+     "counts": {
+      "2": 27,
+      "3": 18,
+      "1": 3
+     }
+    },
+    {
+     "g": [
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       0
+      ]
+     ],
+     "counts": {
+      "2": 27,
+      "3": 18,
+      "1": 3
+     }
+    }
+   ],
+   "counts": {
+    "2": 216,
+    "3": 144,
+    "1": 24
+   },
+   "examples": {
+    "2": {
+     "f": [
+      2,
+      0,
+      0
+     ],
+     "table": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       2,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       0
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       1,
+       2,
+       1
+      ],
+      [
+       2,
+       2,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       4
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       1,
+       0,
+       3
+      ],
+      [
+       1,
+       0,
+       4
+      ],
+      [
+       1,
+       1,
+       2
+      ],
+      [
+       1,
+       1,
+       3
+      ],
+      [
+       2,
+       0,
+       0
+      ],
+      [
+       2,
+       2,
+       1
+      ],
+      [
+       0,
+       2,
+       0
+      ],
+      [
+       1,
+       1,
+       4
+      ],
+      [
+       1,
+       2,
+       2
+      ],
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       1,
+       2,
+       4
+      ],
+      [
+       2,
+       0,
+       3
+      ],
+      [
+       2,
+       0,
+       4
+      ],
+      [
+       2,
+       1,
+       2
+      ],
+      [
+       2,
+       1,
+       3
+      ],
+      [
+       2,
+       1,
+       4
+      ],
+      [
+       2,
+       2,
+       2
+      ],
+      [
+       2,
+       2,
+       3
+      ],
+      [
+       2,
+       2,
+       4
+      ]
+     ],
+     "purity_BAC": [
+      [
+       0.3333333333,
+       0.3333333333,
+       1.0
+      ],
+      [
+       1.0,
+       0.5555555556,
+       0.5555555556
+      ]
+     ]
+    },
+    "3": {
+     "f": [
+      2,
+      0,
+      3
+     ],
+     "table": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       2,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       0
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       1,
+       2,
+       1
+      ],
+      [
+       2,
+       2,
+       3
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       4
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       1,
+       0,
+       3
+      ],
+      [
+       1,
+       0,
+       4
+      ],
+      [
+       1,
+       1,
+       2
+      ],
+      [
+       1,
+       1,
+       3
+      ],
+      [
+       2,
+       0,
+       0
+      ],
+      [
+       2,
+       2,
+       1
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       1,
+       1,
+       4
+      ],
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       1,
+       2,
+       2
+      ],
+      [
+       1,
+       2,
+       4
+      ],
+      [
+       2,
+       0,
+       3
+      ],
+      [
+       2,
+       0,
+       4
+      ],
+      [
+       2,
+       1,
+       2
+      ],
+      [
+       2,
+       1,
+       3
+      ],
+      [
+       2,
+       1,
+       4
+      ],
+      [
+       2,
+       2,
+       0
+      ],
+      [
+       2,
+       2,
+       2
+      ],
+      [
+       2,
+       2,
+       4
+      ]
+     ],
+     "purity_BAC": [
+      [
+       0.3333333333,
+       0.3333333333,
+       1.0
+      ],
+      [
+       1.0,
+       0.3333333333,
+       0.3333333333
+      ]
+     ]
+    },
+    "1": {
+     "f": [
+      2,
+      2,
+      2
+     ],
+     "table": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       2,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       2
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       2,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       1,
+       2,
+       2
+      ],
+      [
+       1,
+       2,
+       1
+      ],
+      [
+       2,
+       2,
+       2
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       4
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       1,
+       0,
+       3
+      ],
+      [
+       1,
+       0,
+       4
+      ],
+      [
+       1,
+       1,
+       0
+      ],
+      [
+       1,
+       1,
+       3
+      ],
+      [
+       2,
+       0,
+       0
+      ],
+      [
+       2,
+       2,
+       1
+      ],
+      [
+       0,
+       2,
+       2
+      ],
+      [
+       1,
+       1,
+       4
+      ],
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       1,
+       2,
+       4
+      ],
+      [
+       2,
+       0,
+       3
+      ],
+      [
+       2,
+       0,
+       4
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       2,
+       1,
+       3
+      ],
+      [
+       2,
+       1,
+       4
+      ],
+      [
+       2,
+       2,
+       0
+      ],
+      [
+       2,
+       2,
+       3
+      ],
+      [
+       2,
+       2,
+       4
+      ]
+     ],
+     "purity_BAC": [
+      [
+       0.3333333333,
+       0.3333333333,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

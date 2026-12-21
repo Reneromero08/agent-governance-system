@@ -431,7 +431,14 @@ work a direct implementation cannot absorb.
 and geometry arise internally without a supplied split, observer or
 external controls? [Three-round contract](ENDOGENOUS.md). Require the
 alternative contexts to occur through the same dynamics on one orbit.
-The prior law-only test stays closed. Stop at three rounds.
+The prior law-only test stays closed.
+
+**Three rounds complete · stopped.** [Proof and controls](ENDOGENOUS_RESULT.md)
+· [Interactive replay](endogenous.html) · [Ledger](endogenous.json).
+The old two-ray history lacks the required alternatives. Longer clocks
+visit all comparison states internally. The same visits, B algebra and
+A symbols permit one or two readable copies after B returns to zero.
+No unique intervention or geometry identified. No fourth round.
 
 ## Persistent research goal · observability from dynamics alone
 

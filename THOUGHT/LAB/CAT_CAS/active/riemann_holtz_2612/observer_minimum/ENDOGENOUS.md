@@ -81,3 +81,9 @@ A positive claim requires more than fitting roles to an orbit. The
 direct rival is time indexing on one cycle. Nonunique role dependence
 or a failed intrinsic selection test blocks promotion. Report resources,
 inconclusive and negative cases. No fourth round.
+
+## Closeout · stopped at 3/3
+
+[Result](ENDOGENOUS_RESULT.md) · [Replay](endogenous.html) · [Ledger](endogenous.json).
+The visits occur internally, while identifying C across visits remains
+ambiguous. Frozen at 94710dbd1. No further round scheduled.
