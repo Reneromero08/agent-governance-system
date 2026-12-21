@@ -1,0 +1,28 @@
+{
+ "fault_sets": 1035,
+ "inputs": {
+  "audit281.py": "756335f966e1bc25d5dbbb481b66ba9a6f7584eacbd3728340e86fba415248e7",
+  "partner280_0.json": "d1ac587d12d2b261c5416505b2dc5e13d72b98652f777bae2d5e46adb4e98eea",
+  "partner280_1.json": "45af76efe39134fece0a83c47c0930044ef1924dbb106a54ffb4610c4ee66a9f",
+  "partner280_2.json": "ecb072fe6233d95b6a72c4d10d8852db0cc30d004765a74591bb36f4112b5e8a",
+  "score281.json": "adcdecf20974c36b97b6e660f981c0b07390ca3b5f6a4572df40c4cdcbc16be4"
+ },
+ "least": [
+  7,
+  29,
+  61
+ ],
+ "pairs": 2850,
+ "tests": 2949750,
+ "wedge": [
+  -15,
+  24,
+  21,
+  -50,
+  80,
+  70,
+  -40,
+  64,
+  56
+ ]
+}
