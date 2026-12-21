@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/ballast_pairs.json",
+  "sha256": "fe72d91e9e79d54dd5102779ac59a62b56db2a40ea99fb81cfb3c79b8baffcf3",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B -W error audit_ballast.py check && python3 -B -W error ballast_check.py check && python3 -B -W error ballast_cuts.py check && python3 -B -W error ballast_proof.py",
+  "limits": "Stop local tuning. Safe calibration or exact closed obstruction on all 72 devices, but self-replay lost 37 and 96 units in the first two strata. Two individually indispensable recipe links at most. The separate group analysis after scoring finds up to six successive dependencies among sets. The controller did not infer those sets."
+}
