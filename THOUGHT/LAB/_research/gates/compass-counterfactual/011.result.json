@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/meridian_pairs.json",
+  "sha256": "13a1f83a7fc71888c82ebef4bb848b0c5a29ba653631f142a0f7c0f13d2654e4",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B -W error audit_meridian.py check && python3 -B -W error meridian_limits.py && python3 -B -W error meridian_proof.py",
+  "limits": "All diagnoses correct. No marginal cost change versus freezing initial landmarks on either three-factor panel. Stop local tuning. The separate post-score derivation of missing values assumes the complete product of half-circle tests. No new indispensable stage of autonomous discovery established."
+}

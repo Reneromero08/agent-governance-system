@@ -44,6 +44,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [When feedback saves an experiment](reprise.md) checks whether alternative openings remove the need for feedback and derives an exact phase example.
 
+[Which parts of a map do the readings force?](meridian.md) recovers hidden rings and separates conditional reconstruction from verified decisions.
+
 [From a learned equation to a challenge](transport.md) tests a three-link chain and shows when a final probe can certify a predictor without adding a class.
 
 [Learning from a paid reference](access.md) shows why an unnecessary purchase can teach a reusable experiment and why no online rule always buys the minimum.
