@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[The rule that writes the next sensor](thatch.md) follows three program revisions to a minimum-bit encoder and a two-way conflict the learned rule cannot escape.
+
 [Which trials can settle the comparison?](hedge.md) shows how the Compass learned an optimal batching rule and why five sites can require a conditional explanation of failure.
 
 [When verifying a saving costs the entire saving](tide.md) shows how one early experiment can pay for many later jobs, why the learner missed it, and what its own receipts cannot establish.
