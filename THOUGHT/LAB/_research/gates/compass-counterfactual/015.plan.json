@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/014",
+  "change": "Replace exact fitting of product fields and overlapping predicted masks by synthesis of count programs on anonymous channels. Price even unexecuted tests by counterfactual replay. Retain and reorganize earlier programs as units when the cost model favors them.",
+  "objective": "Restore every channel exactly after each incident for lower inclusive diagnosis and repair cost.",
+  "metric": "Sum per stratum of checked channel appearances plus eight per count bit plus one per flip, including final verification. Report planning CPU, retained bytes, program size and erasures separately.",
+  "direction": "min",
+  "mechanism": "Predict the cost of stopping versus probing within each group from past observations. Keep expensive intermediate count programs available inside larger groups and reuse selected subtrees to generate the next layout.",
+  "baseline": "Best stratum total among full compiler rebuilt on identical observations, fixed midpoint splits with optimized grouping, exact history classes with recursive verification and reading individual channels.",
+  "baseline_reason": "All methods have identical evidence, exact count access and verification. Rebuilding uses the same learned ordering algorithm, pricing and unrestricted interval splits. Midpoint removes only adaptive split construction on the fresh layout.",
+  "prediction": "Save at least 144 units per stratum over the best competitor, with a 144 unit effect of deleting the inherited groups.",
+  "falsifier": "Any bad diagnosis or repair, cap failure, negative-control drift or missed stratum margin stops local tuning.",
+  "intervention": "Positive extra price from removing the preceding compiled groups while rebuilding at every round on the identical historical incidents.",
+  "negative_control": "Count of incidents changing diagnosis tests after complementing all incident masks and all history. Compare action groups and diagnosis cost before the asymmetric number of flips.",
+  "uncertainty_method": "Exact deterministic totals on an uninterrupted fixed stream. No population inference. Every holdout includes setup and any losses.",
+  "min_effect": 144,
+  "min_signal": 144,
+  "max_noise": 0,
+  "caps": {
+    "calls": 128,
+    "visits": 4096
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "relays997101",
+    "drift997201",
+    "overlap997301"
+  ]
+}
