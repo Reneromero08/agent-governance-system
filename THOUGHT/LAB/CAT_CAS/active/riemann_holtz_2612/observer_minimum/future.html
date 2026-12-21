@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do these states have the same future?</title>
+<style>
+*{box-sizing:border-box}body{background:#0c1722;color:#e7f3fc;font:16px/1.5 system-ui;margin:0}
+main{max-width:820px;margin:auto;padding:clamp(14px,4vw,44px)}h1{font:500 clamp(30px,6vw,54px)/1.12 Georgia,serif;margin:10px 0}
+small,caption{letter-spacing:.11em;color:#88dec7;font:600 12px/1.6 monospace;text-transform:uppercase}
+a{color:#88dec7}p{color:#bed0e1}button,select{font:inherit;background:#1c3247;border:1px solid #56718a;color:inherit;padding:9px 14px;max-width:100%;border-radius:7px}
+button{cursor:pointer}button:hover,button:focus-visible{border-color:#88dec7}button:disabled{opacity:.5;cursor:default}
+label{display:block;font-size:14px;margin:16px 0 4px}#states,nav{display:flex;gap:8px;flex-wrap:wrap}
+article{flex:1;background:#162737;border-radius:10px;padding:16px}article b{display:block;font-size:22px;margin:8px 0}
+i{display:inline-block;border-radius:50%;width:16px;height:16px;vertical-align:-2px;background:#081018;box-shadow:0 0 0 1px #758293;margin-right:8px}
+.on{background:#ffdb87;box-shadow:0 0 14px #ffcc6688}#path{overflow-wrap:anywhere}strong,#result{color:#ffdb87}
+table{width:100%;border-collapse:collapse;min-width:470px}td,th{padding:8px 4px;border-bottom:1px solid #334559;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,caption{text-align:left}section{overflow:auto;margin:25px 0 8px}
+</style>
+<main><small>Observer minimum &nbsp; / &nbsp; QEMU 029</small>
+<h1>Same lamp, same future?</h1>
+<p>Send both states the same command. Can you make their lamps disagree? A single difference settles it. Agreement needs a proof.</p>
+<label for="pair">Measured starting pair</label>
+<select id="pair"><option>Different states, seven behaviors</option><option>First difference after five commands</option><option>Different states, always dark</option><option>Two paths, one physical state</option><option>Beyond the promise, eight behaviors</option></select>
+<p id="path"></p><div id="states" aria-live="polite"></div>
+<p id="result"></p>
+<nav><button>A</button><button>B</button><button>C</button><button>D</button><button id="reset">Reset</button><button id="show">Show shortest difference</button></nav>
+<p id="reason"></p>
+<section><table><caption>Cost of deciding the original pair</caption><thead><tr><th>Test</th><th>Ticks</th><th>Calls</th><th>Actions</th><th>Says equal</th></tr></thead><tbody id="cost"></tbody></table></section>
+<p id="note"></p>
+<p>State numbers are for inspection. The first three tests see only lamp or physical comparison bits. Only the last gets state IDs. QEMU ticks average two orders for this single case. The report uses every pair.</p>
+<a href="FUTURE.md">Proof and full accounting</a> &middot; <a href="future_costs.json">Verified ledger</a>
+</main>
+<script>
+const rows=[{"g": [[6, 11, 10, 5], [10, 7, 7, 8], [5, 11, 0, 13], [8, 4, 10, 0], [13, 0, 4, 11], [2, 12, 0, 4], [0, 12, 10, 2], [9, 7, 11, 10], [3, 13, 10, 6], [7, 9, 11, 1], [1, 9, 7, 3], [12, 6, 11, 7], [11, 0, 11, 9], [4, 6, 4, 12]], "b": [0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1], "start": [0, 6], "paths": [[], [0]], "sep": null, "arms": [["Physical identity", 943.5, 2, 1, 0], ["Direct closure", 396251.5, 296, 567, 1], ["Lamp profiles", 108706.0, 682, 2845, 1], ["Indexed closure", 122451.5, 72, 57, 1]], "n": 7, "d": 12}, {"g": [[0, 4, 0, 0], [1, 1, 1, 1], [2, 3, 2, 2], [3, 5, 3, 3], [4, 6, 4, 4], [5, 1, 5, 5], [6, 2, 6, 6]], "b": [0, 1, 0, 0, 0, 0, 0], "start": [0, 4], "paths": [[], [1]], "sep": [1, 1, 1, 1, 1], "arms": [["Physical identity", 906.5, 2, 1, 0], ["Direct closure", 29988.5, 156, 306, 0], ["Lamp profiles", 261590.0, 1366, 6607, 0], ["Indexed closure", 5994.0, 50, 37, 0]], "n": 7, "d": 40}, {"g": [[0, 0, 1, 0], [1, 0, 2, 1], [2, 0, 3, 2], [3, 0, 0, 3]], "b": [0, 0, 0, 0], "start": [0, 1], "paths": [[], [2]], "sep": null, "arms": [["Physical identity", 573.5, 2, 1, 0], ["Direct closure", 13542.0, 82, 131, 1], ["Lamp profiles", 538609.0, 2730, 14109, 1], ["Indexed closure", 3182.0, 32, 25, 1]], "n": 1, "d": 24}, {"g": [[4, 0, 1, 1], [2, 1, 6, 4], [0, 2, 4, 6], [4, 3, 2, 0], [5, 4, 0, 6], [6, 5, 3, 6], [5, 6, 5, 6]], "b": [0, 1, 1, 0, 1, 1, 1], "start": [6, 6], "paths": [[2, 2], [2, 2, 1]], "sep": null, "arms": [["Physical identity", 703.0, 2, 5, 1], ["Direct closure", 2035.0, 2, 5, 1], ["Lamp profiles", 138602.0, 682, 4209, 1], ["Indexed closure", 1091.5, 2, 5, 1]], "n": 7, "d": 2}, {"g": [[5, 0, 0, 0], [3, 1, 1, 1], [4, 2, 2, 2], [6, 3, 3, 3], [1, 4, 4, 4], [2, 5, 5, 5], [7, 6, 6, 6], [7, 7, 7, 7]], "b": [0, 0, 0, 0, 0, 0, 0, 1], "start": [0, 5], "paths": [[], [0]], "sep": [0, 0, 0, 0, 0, 0], "arms": [["Physical identity", 425.5, 2, 1, 0], ["Direct closure", 26288.5, 160, 328, 1], ["Lamp profiles", 426073.5, 2730, 14109, 1], ["Indexed closure", 5994.0, 58, 43, 0]], "n": 8, "d": 60}], get=id=>document.getElementById(id), letters=w=>w.map(a=>'ABCD'[a]).join('')||'(empty)';
+let w=[];
+function render(){
+ const {g,b,start,paths,sep,arms,n,d}=rows[get('pair').selectedIndex];
+ const hits=start.map(s=>w.reduce((v,a)=>g[v][a],s));
+ get('path').textContent='Common continuation  '+letters(w);
+ get('states').innerHTML=hits.map((v,j)=>'<article><small>From '+letters(paths[j])+'</small><b>State '+v+'</b><i class="'+(b[v]?'on':'')+'"></i>Lamp '+b[v]+'</article>').join('');
+ get('result').textContent=b[hits[0]]!==b[hits[1]]?'Different lamps. This word separates the original pair.':hits[0]===hits[1]?'Same physical state now. All further steps agree from here.':'Different states. The lamps agree right now.';
+ get('show').disabled=sep===null;
+ get('reason').textContent=sep===null?'No separating word exists. Every reachable pair under shared commands has matching lamps.':'The shortest difference from the original pair takes '+sep.length+' commands.'+(n>7?' The five-step guarantee fails here.':'');
+ get('cost').innerHTML=arms.map(([label,t,c,a,e])=>'<tr><td>'+label+'</td><td>'+t.toLocaleString('en-US')+'</td><td>'+c+'</td><td>'+a+'</td><td>'+(e?'Yes':'No')+'</td></tr>').join('');
+ get('note').textContent='Seed 31991, case '+d+' / '+g.length+' physical states / '+n+(n===1?' future behavior.':' future behaviors.');
+}
+document.querySelectorAll('nav button').forEach((el,i)=>{if(i<4)el.onclick=()=>{w.push(i);render()}});
+get('pair').onchange=get('reset').onclick=()=>{w=[];render()};
+get('show').onclick=()=>{w=rows[get('pair').selectedIndex].sep.slice();render()};
+render();
+</script></html>

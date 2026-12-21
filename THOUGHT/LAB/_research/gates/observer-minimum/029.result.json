@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/future_pairs.json",
+  "sha256": "09c9c8ebac318ff6f39557483d2f1219c70dfa1a634e4ca7c05104c6adeace81",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/future.py --verify",
+  "limits": "Seven future behaviors. Raw SHA256 50c2a0da99a1299d174754dc186da3ce0357b727e09fb72764c83dcb52cd21d7 ledger SHA256 b1f20013377cb4abd19010fd7cbb9a567f36f5998cd929fbebc58aaf9ef18f9a"
+}

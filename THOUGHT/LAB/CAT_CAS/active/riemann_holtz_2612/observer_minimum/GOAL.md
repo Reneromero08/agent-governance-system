@@ -398,3 +398,16 @@ solver captured both benefits. Adaptive ordering lost on every silent
 stratum. Zero dirty bits. Stop local tuning. The question left open
 is how cheaply an observer can establish that two different physical
 states have the same relevant future. Current lamp agreement is unsafe.
+
+### Trial 029 · different states with identical futures
+
+[Proof and QEMU results](FUTURE.md) · [Try shared commands](future.html) · [Ledger](future_costs.json)
+
+Of 360 pairs, 149 were physically different yet agreed forever. With
+at most seven reachable behaviors, five commands suffice to distinguish
+unequal futures. Observing more one-step profiles can shorten that proof.
+Lamp profiles cost 1.68 times the paired direct baseline overall. On
+rich copies they won by 4.02×, shrinking to 1.24× where the comparison
+table fit. An eighth behavior breaks the cutoff. Zero dirty bits. Stop
+local tuning. Seek proofs already maintained by the evolving computation
+and charge their upkeep before claiming a computational advantage.
