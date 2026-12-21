@@ -1,0 +1,94 @@
+{
+  "schema_version": "wave49a_v21_and_crashsafe_v2_audit_v1",
+  "research_gate": "diagnostic independent audit of v21 nonabelian gates and exhaustive crashsafe v2 instruction boundary fuzzer",
+  "v21_read_only_audit": {
+    "v21_results_sha256": "dc884ecb7a8db9d1daf5edec212e90fd7462678301e06ab89e8ffd2e7f92e310",
+    "v21_results_untouched": true,
+    "v21_claimed_s5_total_group_gates": 396288,
+    "v21_claimed_pipelined_overhead_x": 2.6,
+    "v21_shm_open_lines": [
+      452,
+      733
+    ],
+    "v21_c_acquire_fence_lines": [
+      179
+    ],
+    "v21_h_acquire_fence_lines": [
+      504,
+      540
+    ],
+    "v21_h_dead_pid_lines": [
+      367,
+      519,
+      549
+    ],
+    "independent_pillar2_replay": {
+      "s5_relu_exact": 256,
+      "s5_cmp37_exact": 256,
+      "s5_depth4_exact": 256,
+      "s5_total_group_gates": 396288,
+      "h3_dot_exact": true,
+      "compass_comm_resolved": 0,
+      "compass_nonabelian_resolved": 64,
+      "tape_sha256_restored": true,
+      "skip_uncompute_detected": true
+    },
+    "s5_gates_exact_match": true
+  },
+  "crashsafe_v2_audit": {
+    "cat_crashsafe_v2_shm_open_lines": [],
+    "fuzzer_results": {
+      "without_pre_set_cursor": {
+        "sampled_boundaries_checked": 1043,
+        "word_reads_checked": 83440,
+        "v1_torn_reads": 36,
+        "v1_step6_torn_count": 36,
+        "v1_first_torn_phase": 2,
+        "v1_first_torn_step": 6,
+        "v1_first_torn_word": 17,
+        "v2_torn_reads": 0,
+        "v2_max_reads": 4,
+        "v2_recover_ok": 1043,
+        "v2_recover_fail": 0,
+        "v2_hdr_invariants_fail": 0
+      },
+      "with_pre_set_cursor": {
+        "sampled_boundaries_checked": 1815,
+        "word_reads_checked": 145200,
+        "v1_torn_reads": 0,
+        "v2_torn_reads": 0,
+        "v2_max_reads": 4,
+        "v2_recover_ok": 1815,
+        "v2_recover_fail": 0,
+        "v2_hdr_invariants_fail": 0
+      },
+      "set_cursor_beta_crash_window": {
+        "v1_torn_reads": 40,
+        "v2_torn_reads": 0,
+        "v2_recovered_exact": true
+      },
+      "recover_refuses_live_worker": true,
+      "stable_seq_unstable_rejections": 1699,
+      "live_fork_sigkill": {
+        "live_concurrent_reads": 16000,
+        "live_concurrent_errs": 0,
+        "post_sigkill_errs": 0,
+        "sha256_recovered_exact": true
+      }
+    },
+    "v1_step6_torn_bug_reproduced": true,
+    "v1_set_cursor_beta_window_torn": true,
+    "v2_set_cursor_beta_window_closed": true,
+    "v2_zero_torn_reads_sampled_boundaries": true,
+    "v2_all_sampled_boundaries_sha256_and_hdr_recovered": true,
+    "v2_recover_refuses_live_worker": true,
+    "v2_stable_seq_rejected_unstable": true,
+    "v2_live_fork_sigkill_verified": true
+  },
+  "audit_scope_notes": {
+    "v21_pillar2_replay_uses_v21_header": true,
+    "v21_pillar3_4_not_reexecuted_here": true,
+    "v21_shm_open_observed_as_peer_finding": true
+  },
+  "all_invariants_passed": true
+}
