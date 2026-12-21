@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/symmetry_transport/wave45b_symmetry_pairs.json",
+  "limits": "Single preregistered run (trial_limit=1) of frozen opaque SymmetryTransportLearner on three virgin 16-config streaming parser/protocol families over 14-char ALPHABET with 32-byte DIRTY SHA-256 catalytic restoration and 96 shuffled racks per family. Crushes the 8-corner (Z_2)^3 holdout fresh_framed_proto_961003 (99,214 vs 139,918 random_swap_knockout, 462k-491k all other baselines, 96/96 complete racks, signal=+40,704, noise=0), beats random_swap_knockout on fresh_bracket_lex_961002 (+4,111, 96/96, 20 cols vs 36) while losing by 5,677 to early_random (74,722), and honestly stops on fresh_kv_dsl_961001 (0/96 across all arms, hits=0/0) where base exploration never found the zeroth doubled-quote witness within 96 columns. Auxiliary erasure_ctrl_961004 cleanly flagged erasure_suspect=True with 0/0 false predicted splits. Stop local tuning.",
+  "replay": "../../../.venv-linux/bin/python -B -W error active/birth_of_a_compass/neon_compass_aids/symmetry_transport/wave45b_symmetry_transport_gate.py",
+  "sha256": "b70ccde20cb34f275b2e4928f6c2538232df61355e8435aa0a15a292c6191d4e"
+}
