@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/protocol_language_pairs.json",
+  "sha256": "a5de55369622638205b96ef7eb61eba6bc126b74abbf75b8151753e763324905",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B -W error audit_protocol_language.py check && python3 -B -W error verify_protocol_language.py",
+  "limits": "One frozen census. STOP. On grid7_460702 the 96 versus 87 difference missed the required 12. Zero legacy and knockout completions on all three families. Learner-selected syntax inside a supplied finite grammar and reset interface. No claim of inventing the grammar, intrinsic necessity of the exact spelling or distributional generalization."
+}

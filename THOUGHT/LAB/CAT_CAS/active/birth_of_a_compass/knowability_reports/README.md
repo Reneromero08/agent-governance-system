@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[Level 3 protocol language gate](protocol_language.md) tested a learned order-sensitive instruction across three anonymous dispatcher families. The grid margin missed the registered threshold.
+
 [A failed correction becomes the next instrument](weir.md) certifies the dimension of unseen disturbances and gives a family where eight feedback batches are necessary and sufficient.
 
 [What the Compass can prove about its own blind spots](keel.md) shows when a surprise makes later checks cheaper, and which decisions depend on an assumed limit on hidden change.
