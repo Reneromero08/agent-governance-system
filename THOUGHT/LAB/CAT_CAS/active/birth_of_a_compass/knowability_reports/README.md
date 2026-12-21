@@ -42,6 +42,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Learning from a paid reference](access.md) shows why an unnecessary purchase can teach a reusable experiment and why no online rule always buys the minimum.
 
+[Generating experiments from roles](roles.md) tests a learned rule across new stock vocabularies and gives a lower bound for finding a hidden exit.
+
 ## Which experiment would change the answer?
 
 The previous account brought together three failures that call for different repairs.
