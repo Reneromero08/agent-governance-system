@@ -425,6 +425,13 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · locality from independent disturbances
+
+**Raúl · Codex-KB151-Audit · personal work only.** Can dynamics specify
+independently vulnerable parts without an observer or split? Does the
+triangle carry information holographically? [Frozen protocol](DISTURBANCE.md).
+Three rounds only, then synthesize and stop. Survival remains closed.
+
 ## Persistent research goal · survival and recursive self-repair
 
 **Raúl · Codex-KB151-Audit · personal work only.** Does survival
