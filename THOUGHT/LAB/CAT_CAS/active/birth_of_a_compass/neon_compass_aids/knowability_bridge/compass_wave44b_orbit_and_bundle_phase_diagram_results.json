@@ -1,0 +1,2264 @@
+{
+  "branch_status": "OPEN",
+  "carrier": "catalytic_tape",
+  "frame": "bridge",
+  "moonshot_branch": "birth_of_a_compass",
+  "off_moonshot": "finite exact software cost-scaling and online transfer simulations",
+  "part1_orbit_phase_diagram": {
+    "recorded_orbit_discovery_tax": {
+      "pulses": 5828,
+      "reads": 660,
+      "source": "orbit.md (137+523 reads, 774+5054 pulses)"
+    },
+    "records": [
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": 486,
+            "gain_per_map": 12.0
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 118,
+            "gain_per_map": 612.0
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 145,
+            "gain_per_map": 132.0
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 125,
+            "gain_per_map": 312.0
+          }
+        },
+        "breakeven_c_read_vs_both": 0.0,
+        "breakeven_c_read_vs_direct_pair": 0.0,
+        "breakeven_c_read_vs_screen_insert": 0.0,
+        "direct_pair_insertion": {
+          "pulses_per_map": 42.0,
+          "reads_per_map": 7.0
+        },
+        "n": 8,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 112.0,
+          "cold_map1_reads": 10.0,
+          "known_counts_learned": 5,
+          "steady_pulses_per_map": 30.0,
+          "steady_reads_per_map": 1.0
+        },
+        "partition": "all_same",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 0.7143,
+          "pulse_ratio_vs_screen_insert": 0.4167,
+          "read_ratio_vs_direct_pair": 0.1429,
+          "read_ratio_vs_screen_insert": 0.125
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 72.0,
+          "reads_per_map": 8.0
+        },
+        "stacks": 1,
+        "wins_pure_pulses_vs_both": true,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -96.0
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -696.0
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -216.0
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -396.0
+          }
+        },
+        "breakeven_c_read_vs_both": null,
+        "breakeven_c_read_vs_direct_pair": 0.0,
+        "breakeven_c_read_vs_screen_insert": null,
+        "direct_pair_insertion": {
+          "pulses_per_map": 168.0,
+          "reads_per_map": 28.0
+        },
+        "n": 8,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 128.0,
+          "cold_map1_reads": 8.0,
+          "known_counts_learned": 0,
+          "steady_pulses_per_map": 126.0,
+          "steady_reads_per_map": 7.0
+        },
+        "partition": "all_independent",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 0.75,
+          "pulse_ratio_vs_screen_insert": 4.2,
+          "read_ratio_vs_direct_pair": 0.25,
+          "read_ratio_vs_screen_insert": 7.0
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 30.0,
+          "reads_per_map": 1.0
+        },
+        "stacks": 8,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": false
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -21.067
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 204,
+            "gain_per_map": 352.267
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 355,
+            "gain_per_map": 53.6
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 235,
+            "gain_per_map": 165.6
+          }
+        },
+        "breakeven_c_read_vs_both": 5.6429,
+        "breakeven_c_read_vs_direct_pair": 5.6429,
+        "breakeven_c_read_vs_screen_insert": 0.0,
+        "direct_pair_insertion": {
+          "pulses_per_map": 60.0,
+          "reads_per_map": 10.0
+        },
+        "n": 8,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 106.0,
+          "cold_map1_reads": 9.0,
+          "known_counts_learned": 3,
+          "steady_pulses_per_map": 81.067,
+          "steady_reads_per_map": 6.267
+        },
+        "partition": "balanced_k2",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 1.3511,
+          "pulse_ratio_vs_screen_insert": 0.9007,
+          "read_ratio_vs_direct_pair": 0.6267,
+          "read_ratio_vs_screen_insert": 0.5697
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 90.0,
+          "reads_per_map": 11.0
+        },
+        "stacks": 2,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -28.933
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 141,
+            "gain_per_map": 511.067
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 241,
+            "gain_per_map": 79.067
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 162,
+            "gain_per_map": 241.067
+          }
+        },
+        "breakeven_c_read_vs_both": 5.358,
+        "breakeven_c_read_vs_direct_pair": 5.358,
+        "breakeven_c_read_vs_screen_insert": 0.0,
+        "direct_pair_insertion": {
+          "pulses_per_map": 96.0,
+          "reads_per_map": 16.0
+        },
+        "n": 8,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 132.0,
+          "cold_map1_reads": 12.0,
+          "known_counts_learned": 1,
+          "steady_pulses_per_map": 124.933,
+          "steady_reads_per_map": 10.6
+        },
+        "partition": "balanced_k4",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 1.3014,
+          "pulse_ratio_vs_screen_insert": 0.9915,
+          "read_ratio_vs_direct_pair": 0.6625,
+          "read_ratio_vs_screen_insert": 0.6235
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 126.0,
+          "reads_per_map": 17.0
+        },
+        "stacks": 4,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -30.375
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 195,
+            "gain_per_map": 370.042
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 383,
+            "gain_per_map": 49.708
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 229,
+            "gain_per_map": 169.833
+          }
+        },
+        "breakeven_c_read_vs_both": 7.5858,
+        "breakeven_c_read_vs_direct_pair": 7.5858,
+        "breakeven_c_read_vs_screen_insert": 0.0749,
+        "direct_pair_insertion": {
+          "pulses_per_map": 77.625,
+          "reads_per_map": 12.938
+        },
+        "n": 8,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 136.0,
+          "cold_map1_reads": 12.0,
+          "known_counts_learned": 2,
+          "steady_pulses_per_map": 108.0,
+          "steady_reads_per_map": 8.933
+        },
+        "partition": "sqrt_clusters",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 1.3913,
+          "pulse_ratio_vs_screen_insert": 1.0035,
+          "read_ratio_vs_direct_pair": 0.6905,
+          "read_ratio_vs_screen_insert": 0.641
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 107.625,
+          "reads_per_map": 13.938
+        },
+        "stacks": 3,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -30.0
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 141,
+            "gain_per_map": 510.0
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 244,
+            "gain_per_map": 78.0
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 162,
+            "gain_per_map": 240.0
+          }
+        },
+        "breakeven_c_read_vs_both": 5.5556,
+        "breakeven_c_read_vs_direct_pair": 5.5556,
+        "breakeven_c_read_vs_screen_insert": 0.0,
+        "direct_pair_insertion": {
+          "pulses_per_map": 96.0,
+          "reads_per_map": 16.0
+        },
+        "n": 8,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 134.0,
+          "cold_map1_reads": 13.0,
+          "known_counts_learned": 1,
+          "steady_pulses_per_map": 126.0,
+          "steady_reads_per_map": 10.6
+        },
+        "partition": "half_pairs",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 1.3125,
+          "pulse_ratio_vs_screen_insert": 1.0,
+          "read_ratio_vs_direct_pair": 0.6625,
+          "read_ratio_vs_screen_insert": 0.6235
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 126.0,
+          "reads_per_map": 17.0
+        },
+        "stacks": 4,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": 209,
+            "gain_per_map": 28.0
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 51,
+            "gain_per_map": 1428.0
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 62,
+            "gain_per_map": 308.0
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 54,
+            "gain_per_map": 728.0
+          }
+        },
+        "breakeven_c_read_vs_both": 0.0,
+        "breakeven_c_read_vs_direct_pair": 0.0,
+        "breakeven_c_read_vs_screen_insert": 0.0,
+        "direct_pair_insertion": {
+          "pulses_per_map": 90.0,
+          "reads_per_map": 15.0
+        },
+        "n": 16,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 244.0,
+          "cold_map1_reads": 14.0,
+          "known_counts_learned": 7,
+          "steady_pulses_per_map": 62.0,
+          "steady_reads_per_map": 1.0
+        },
+        "partition": "all_same",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 0.6889,
+          "pulse_ratio_vs_screen_insert": 0.4079,
+          "read_ratio_vs_direct_pair": 0.0667,
+          "read_ratio_vs_screen_insert": 0.0625
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 152.0,
+          "reads_per_map": 16.0
+        },
+        "stacks": 1,
+        "wins_pure_pulses_vs_both": true,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -448.0
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -1848.0
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -728.0
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -1148.0
+          }
+        },
+        "breakeven_c_read_vs_both": null,
+        "breakeven_c_read_vs_direct_pair": 0.0,
+        "breakeven_c_read_vs_screen_insert": null,
+        "direct_pair_insertion": {
+          "pulses_per_map": 720.0,
+          "reads_per_map": 120.0
+        },
+        "n": 16,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 512.0,
+          "cold_map1_reads": 16.0,
+          "known_counts_learned": 0,
+          "steady_pulses_per_map": 510.0,
+          "steady_reads_per_map": 15.0
+        },
+        "partition": "all_independent",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 0.7083,
+          "pulse_ratio_vs_screen_insert": 8.2258,
+          "read_ratio_vs_direct_pair": 0.125,
+          "read_ratio_vs_screen_insert": 15.0
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 62.0,
+          "reads_per_map": 1.0
+        },
+        "stacks": 16,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": false
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -79.467
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 85,
+            "gain_per_map": 853.867
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 178,
+            "gain_per_map": 107.2
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 101,
+            "gain_per_map": 387.2
+          }
+        },
+        "breakeven_c_read_vs_both": 8.5143,
+        "breakeven_c_read_vs_direct_pair": 8.5143,
+        "breakeven_c_read_vs_screen_insert": 1.6903,
+        "direct_pair_insertion": {
+          "pulses_per_map": 132.0,
+          "reads_per_map": 22.0
+        },
+        "n": 16,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 302.0,
+          "cold_map1_reads": 19.0,
+          "known_counts_learned": 5,
+          "steady_pulses_per_map": 211.467,
+          "steady_reads_per_map": 12.667
+        },
+        "partition": "balanced_k2",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 1.602,
+          "pulse_ratio_vs_screen_insert": 1.09,
+          "read_ratio_vs_direct_pair": 0.5758,
+          "read_ratio_vs_screen_insert": 0.5507
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 194.0,
+          "reads_per_map": 23.0
+        },
+        "stacks": 2,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -136.8
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 61,
+            "gain_per_map": 1183.2
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 150,
+            "gain_per_map": 127.2
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 75,
+            "gain_per_map": 523.2
+          }
+        },
+        "breakeven_c_read_vs_both": 10.3636,
+        "breakeven_c_read_vs_direct_pair": 10.3636,
+        "breakeven_c_read_vs_screen_insert": 5.2676,
+        "direct_pair_insertion": {
+          "pulses_per_map": 216.0,
+          "reads_per_map": 36.0
+        },
+        "n": 16,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 410.0,
+          "cold_map1_reads": 25.0,
+          "known_counts_learned": 3,
+          "steady_pulses_per_map": 352.8,
+          "steady_reads_per_map": 22.8
+        },
+        "partition": "balanced_k4",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 1.6333,
+          "pulse_ratio_vs_screen_insert": 1.2691,
+          "read_ratio_vs_direct_pair": 0.6333,
+          "read_ratio_vs_screen_insert": 0.6162
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 278.0,
+          "reads_per_map": 37.0
+        },
+        "stacks": 4,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -139.2
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 62,
+            "gain_per_map": 1167.467
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 156,
+            "gain_per_map": 122.133
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 76,
+            "gain_per_map": 514.133
+          }
+        },
+        "breakeven_c_read_vs_both": 10.6531,
+        "breakeven_c_read_vs_direct_pair": 10.6531,
+        "breakeven_c_read_vs_screen_insert": 5.4882,
+        "direct_pair_insertion": {
+          "pulses_per_map": 216.0,
+          "reads_per_map": 36.0
+        },
+        "n": 16,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 424.0,
+          "cold_map1_reads": 28.0,
+          "known_counts_learned": 3,
+          "steady_pulses_per_map": 355.2,
+          "steady_reads_per_map": 22.933
+        },
+        "partition": "sqrt_clusters",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 1.6444,
+          "pulse_ratio_vs_screen_insert": 1.2777,
+          "read_ratio_vs_direct_pair": 0.637,
+          "read_ratio_vs_screen_insert": 0.6198
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 278.0,
+          "reads_per_map": 37.0
+        },
+        "stacks": 4,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -135.6
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 22,
+            "gain_per_map": 3337.733
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 35,
+            "gain_per_map": 559.067
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 25,
+            "gain_per_map": 1601.067
+          }
+        },
+        "breakeven_c_read_vs_both": 3.904,
+        "breakeven_c_read_vs_direct_pair": 3.904,
+        "breakeven_c_read_vs_screen_insert": 2.0597,
+        "direct_pair_insertion": {
+          "pulses_per_map": 384.0,
+          "reads_per_map": 64.0
+        },
+        "n": 16,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 524.0,
+          "cold_map1_reads": 30.0,
+          "known_counts_learned": 1,
+          "steady_pulses_per_map": 519.6,
+          "steady_reads_per_map": 29.267
+        },
+        "partition": "half_pairs",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 1.3531,
+          "pulse_ratio_vs_screen_insert": 1.165,
+          "read_ratio_vs_direct_pair": 0.4573,
+          "read_ratio_vs_screen_insert": 0.4503
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 446.0,
+          "reads_per_map": 65.0
+        },
+        "stacks": 8,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": 98,
+            "gain_per_map": 60.0
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 24,
+            "gain_per_map": 3060.0
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 29,
+            "gain_per_map": 660.0
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 25,
+            "gain_per_map": 1560.0
+          }
+        },
+        "breakeven_c_read_vs_both": 0.0,
+        "breakeven_c_read_vs_direct_pair": 0.0,
+        "breakeven_c_read_vs_screen_insert": 0.0,
+        "direct_pair_insertion": {
+          "pulses_per_map": 186.0,
+          "reads_per_map": 31.0
+        },
+        "n": 32,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 504.0,
+          "cold_map1_reads": 18.0,
+          "known_counts_learned": 9,
+          "steady_pulses_per_map": 126.0,
+          "steady_reads_per_map": 1.0
+        },
+        "partition": "all_same",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 0.6774,
+          "pulse_ratio_vs_screen_insert": 0.4038,
+          "read_ratio_vs_direct_pair": 0.0323,
+          "read_ratio_vs_screen_insert": 0.0312
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 312.0,
+          "reads_per_map": 32.0
+        },
+        "stacks": 1,
+        "wins_pure_pulses_vs_both": true,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -1920.0
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -4920.0
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -2520.0
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -3420.0
+          }
+        },
+        "breakeven_c_read_vs_both": null,
+        "breakeven_c_read_vs_direct_pair": 0.0,
+        "breakeven_c_read_vs_screen_insert": null,
+        "direct_pair_insertion": {
+          "pulses_per_map": 2976.0,
+          "reads_per_map": 496.0
+        },
+        "n": 32,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 2048.0,
+          "cold_map1_reads": 32.0,
+          "known_counts_learned": 0,
+          "steady_pulses_per_map": 2046.0,
+          "steady_reads_per_map": 31.0
+        },
+        "partition": "all_independent",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 0.6875,
+          "pulse_ratio_vs_screen_insert": 16.2381,
+          "read_ratio_vs_direct_pair": 0.0625,
+          "read_ratio_vs_screen_insert": 31.0
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 126.0,
+          "reads_per_map": 1.0
+        },
+        "stacks": 32,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": false
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -219.2
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 35,
+            "gain_per_map": 2060.8
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 81,
+            "gain_per_map": 236.8
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 43,
+            "gain_per_map": 920.8
+          }
+        },
+        "breakeven_c_read_vs_both": 9.614,
+        "breakeven_c_read_vs_direct_pair": 9.614,
+        "breakeven_c_read_vs_screen_insert": 3.916,
+        "direct_pair_insertion": {
+          "pulses_per_map": 276.0,
+          "reads_per_map": 46.0
+        },
+        "n": 32,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 698.0,
+          "cold_map1_reads": 33.0,
+          "known_counts_learned": 10,
+          "steady_pulses_per_map": 495.2,
+          "steady_reads_per_map": 23.2
+        },
+        "partition": "balanced_k2",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 1.7942,
+          "pulse_ratio_vs_screen_insert": 1.2318,
+          "read_ratio_vs_direct_pair": 0.5043,
+          "read_ratio_vs_screen_insert": 0.4936
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 402.0,
+          "reads_per_map": 47.0
+        },
+        "stacks": 2,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -431.333
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 29,
+            "gain_per_map": 2562.0
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 114,
+            "gain_per_map": 167.333
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 37,
+            "gain_per_map": 1065.333
+          }
+        },
+        "breakeven_c_read_vs_both": 14.4098,
+        "breakeven_c_read_vs_direct_pair": 14.4098,
+        "breakeven_c_read_vs_screen_insert": 9.8707,
+        "direct_pair_insertion": {
+          "pulses_per_map": 456.0,
+          "reads_per_map": 76.0
+        },
+        "n": 32,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 1038.0,
+          "cold_map1_reads": 55.0,
+          "known_counts_learned": 7,
+          "steady_pulses_per_map": 887.333,
+          "steady_reads_per_map": 46.067
+        },
+        "partition": "balanced_k4",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 1.9459,
+          "pulse_ratio_vs_screen_insert": 1.5246,
+          "read_ratio_vs_direct_pair": 0.6061,
+          "read_ratio_vs_screen_insert": 0.5983
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 582.0,
+          "reads_per_map": 77.0
+        },
+        "stacks": 4,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -523.042
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 17,
+            "gain_per_map": 4270.708
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 44,
+            "gain_per_map": 435.708
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 21,
+            "gain_per_map": 1873.833
+          }
+        },
+        "breakeven_c_read_vs_both": 10.9109,
+        "breakeven_c_read_vs_direct_pair": 10.9109,
+        "breakeven_c_read_vs_screen_insert": 8.1132,
+        "direct_pair_insertion": {
+          "pulses_per_map": 629.625,
+          "reads_per_map": 104.938
+        },
+        "n": 32,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 1288.0,
+          "cold_map1_reads": 58.0,
+          "known_counts_learned": 5,
+          "steady_pulses_per_map": 1152.667,
+          "steady_reads_per_map": 57.0
+        },
+        "partition": "sqrt_clusters",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 1.8307,
+          "pulse_ratio_vs_screen_insert": 1.5254,
+          "read_ratio_vs_direct_pair": 0.5432,
+          "read_ratio_vs_screen_insert": 0.5381
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 755.625,
+          "reads_per_map": 105.938
+        },
+        "stacks": 6,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -537.467
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 5,
+            "gain_per_map": 17682.533
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 7,
+            "gain_per_map": 3106.533
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 5,
+            "gain_per_map": 8572.533
+          }
+        },
+        "breakeven_c_read_vs_both": 2.9499,
+        "breakeven_c_read_vs_direct_pair": 2.9499,
+        "breakeven_c_read_vs_screen_insert": 2.246,
+        "direct_pair_insertion": {
+          "pulses_per_map": 1536.0,
+          "reads_per_map": 256.0
+        },
+        "n": 32,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 2098.0,
+          "cold_map1_reads": 77.0,
+          "known_counts_learned": 1,
+          "steady_pulses_per_map": 2073.467,
+          "steady_reads_per_map": 73.8
+        },
+        "partition": "half_pairs",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 1.3499,
+          "pulse_ratio_vs_screen_insert": 1.2476,
+          "read_ratio_vs_direct_pair": 0.2883,
+          "read_ratio_vs_screen_insert": 0.2872
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 1662.0,
+          "reads_per_map": 257.0
+        },
+        "stacks": 16,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": 47,
+            "gain_per_map": 124.0
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 12,
+            "gain_per_map": 6324.0
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 14,
+            "gain_per_map": 1364.0
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 13,
+            "gain_per_map": 3224.0
+          }
+        },
+        "breakeven_c_read_vs_both": 0.0,
+        "breakeven_c_read_vs_direct_pair": 0.0,
+        "breakeven_c_read_vs_screen_insert": 0.0,
+        "direct_pair_insertion": {
+          "pulses_per_map": 378.0,
+          "reads_per_map": 63.0
+        },
+        "n": 64,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 1020.0,
+          "cold_map1_reads": 22.0,
+          "known_counts_learned": 11,
+          "steady_pulses_per_map": 254.0,
+          "steady_reads_per_map": 1.0
+        },
+        "partition": "all_same",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 0.672,
+          "pulse_ratio_vs_screen_insert": 0.4019,
+          "read_ratio_vs_direct_pair": 0.0159,
+          "read_ratio_vs_screen_insert": 0.0156
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 632.0,
+          "reads_per_map": 64.0
+        },
+        "stacks": 1,
+        "wins_pure_pulses_vs_both": true,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -7936.0
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -14136.0
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -9176.0
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -11036.0
+          }
+        },
+        "breakeven_c_read_vs_both": null,
+        "breakeven_c_read_vs_direct_pair": 0.0,
+        "breakeven_c_read_vs_screen_insert": null,
+        "direct_pair_insertion": {
+          "pulses_per_map": 12096.0,
+          "reads_per_map": 2016.0
+        },
+        "n": 64,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 8192.0,
+          "cold_map1_reads": 64.0,
+          "known_counts_learned": 0,
+          "steady_pulses_per_map": 8190.0,
+          "steady_reads_per_map": 63.0
+        },
+        "partition": "all_independent",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 0.6771,
+          "pulse_ratio_vs_screen_insert": 32.2441,
+          "read_ratio_vs_direct_pair": 0.0312,
+          "read_ratio_vs_screen_insert": 63.0
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 254.0,
+          "reads_per_map": 1.0
+        },
+        "stacks": 64,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": false
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -594.8
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 18,
+            "gain_per_map": 4145.2
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 54,
+            "gain_per_map": 353.2
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 22,
+            "gain_per_map": 1775.2
+          }
+        },
+        "breakeven_c_read_vs_both": 12.5485,
+        "breakeven_c_read_vs_direct_pair": 12.5485,
+        "breakeven_c_read_vs_screen_insert": 7.0413,
+        "direct_pair_insertion": {
+          "pulses_per_map": 564.0,
+          "reads_per_map": 94.0
+        },
+        "n": 64,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 1560.0,
+          "cold_map1_reads": 58.0,
+          "known_counts_learned": 18,
+          "steady_pulses_per_map": 1158.8,
+          "steady_reads_per_map": 46.6
+        },
+        "partition": "balanced_k2",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 2.0546,
+          "pulse_ratio_vs_screen_insert": 1.4166,
+          "read_ratio_vs_direct_pair": 0.4957,
+          "read_ratio_vs_screen_insert": 0.4905
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 818.0,
+          "reads_per_map": 95.0
+        },
+        "stacks": 2,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -1194.0
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 15,
+            "gain_per_map": 4946.0
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 560,
+            "gain_per_map": 34.0
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 21,
+            "gain_per_map": 1876.0
+          }
+        },
+        "breakeven_c_read_vs_both": 19.4463,
+        "breakeven_c_read_vs_direct_pair": 19.4463,
+        "breakeven_c_read_vs_screen_insert": 15.0641,
+        "direct_pair_insertion": {
+          "pulses_per_map": 936.0,
+          "reads_per_map": 156.0
+        },
+        "n": 64,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 2426.0,
+          "cold_map1_reads": 105.0,
+          "known_counts_learned": 12,
+          "steady_pulses_per_map": 2130.0,
+          "steady_reads_per_map": 94.6
+        },
+        "partition": "balanced_k4",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 2.2756,
+          "pulse_ratio_vs_screen_insert": 1.7899,
+          "read_ratio_vs_direct_pair": 0.6064,
+          "read_ratio_vs_screen_insert": 0.6025
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 1190.0,
+          "reads_per_map": 157.0
+        },
+        "stacks": 4,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -1805.333
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 6,
+            "gain_per_map": 12301.333
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 19,
+            "gain_per_map": 1016.0
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 8,
+            "gain_per_map": 5248.0
+          }
+        },
+        "breakeven_c_read_vs_both": 12.7977,
+        "breakeven_c_read_vs_direct_pair": 12.7977,
+        "breakeven_c_read_vs_screen_insert": 10.9198,
+        "direct_pair_insertion": {
+          "pulses_per_map": 1680.0,
+          "reads_per_map": 280.0
+        },
+        "n": 64,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 3752.0,
+          "cold_map1_reads": 144.0,
+          "known_counts_learned": 7,
+          "steady_pulses_per_map": 3485.333,
+          "steady_reads_per_map": 138.933
+        },
+        "partition": "sqrt_clusters",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 2.0746,
+          "pulse_ratio_vs_screen_insert": 1.8021,
+          "read_ratio_vs_direct_pair": 0.4962,
+          "read_ratio_vs_screen_insert": 0.4944
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 1934.0,
+          "reads_per_map": 281.0
+        },
+        "stacks": 8,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      },
+      {
+        "amortization_of_recorded_orbit_tax": {
+          "C_read_0": {
+            "M_star_to_repay_orbit_tax": null,
+            "gain_per_map": -2142.267
+          },
+          "C_read_100": {
+            "M_star_to_repay_orbit_tax": 1,
+            "gain_per_map": 82197.733
+          },
+          "C_read_20": {
+            "M_star_to_repay_orbit_tax": 2,
+            "gain_per_map": 14725.733
+          },
+          "C_read_50": {
+            "M_star_to_repay_orbit_tax": 1,
+            "gain_per_map": 40027.733
+          }
+        },
+        "breakeven_c_read_vs_both": 2.54,
+        "breakeven_c_read_vs_direct_pair": 2.54,
+        "breakeven_c_read_vs_screen_insert": 2.2362,
+        "direct_pair_insertion": {
+          "pulses_per_map": 6144.0,
+          "reads_per_map": 1024.0
+        },
+        "n": 64,
+        "orbit_equality_halving": {
+          "cold_map1_pulses": 8246.0,
+          "cold_map1_reads": 179.0,
+          "known_counts_learned": 1,
+          "steady_pulses_per_map": 8286.267,
+          "steady_reads_per_map": 180.6
+        },
+        "partition": "half_pairs",
+        "ratios_steady_vs_best_baseline": {
+          "pulse_ratio_vs_direct_pair": 1.3487,
+          "pulse_ratio_vs_screen_insert": 1.2951,
+          "read_ratio_vs_direct_pair": 0.1764,
+          "read_ratio_vs_screen_insert": 0.1762
+        },
+        "screen_then_pair_insertion": {
+          "pulses_per_map": 6398.0,
+          "reads_per_map": 1025.0
+        },
+        "stacks": 32,
+        "wins_pure_pulses_vs_both": false,
+        "wins_reads_vs_both": true
+      }
+    ],
+    "summary": {
+      "pure_pulse_conclusion": "At C_read=0 (pure pulses), S*a*rev(S) equality halving beats direct pair and screen+insert ONLY on degenerate single-cluster all_same (c=1: 4n-2 vs 6n-6 once cached), and wins 0/16 on all nontrivial multi-stack partitions (2<=c<=n/2) up to n=64 because each query of size m pays 2*(2*m+1) pulses. Under read-costed meters (C_read > C_read*), it wins all 16/16 nontrivial multi-stack cells plus all_same.",
+      "pure_pulse_wins_vs_both_baselines": 4,
+      "read_wins_vs_both_baselines": 20,
+      "read_wins_vs_direct_pair": 24,
+      "total_cells": 24
+    }
+  },
+  "part2_online_bundle_transfer": {
+    "family": "F_mix (128 learned Chord signatures)",
+    "records": [
+      {
+        "M": 10,
+        "flip_mode": "episode_0",
+        "flip_start_episode": 0,
+        "results": {
+          "composed_savings_vs_single_total": 306,
+          "composed_source_reduction_pct_vs_single": 30.0,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.5618,
+            "combined_queries_plus_attempts": 1211,
+            "failed_episodes": 34,
+            "failure_rate": 0.1,
+            "receiver_attempts": 497,
+            "receiver_per_episode": 1.4618,
+            "source_per_episode": 2.1,
+            "source_queries": 714,
+            "successful_episodes": 306
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.4618,
+            "combined_queries_plus_attempts": 1517,
+            "failed_episodes": 34,
+            "failure_rate": 0.1,
+            "receiver_attempts": 497,
+            "receiver_per_episode": 1.4618,
+            "source_per_episode": 3.0,
+            "source_queries": 1020,
+            "successful_episodes": 306
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.0,
+            "combined_queries_plus_attempts": 1360,
+            "failed_episodes": 340,
+            "failure_rate": 1.0,
+            "receiver_attempts": 340,
+            "receiver_per_episode": 1.0,
+            "source_per_episode": 3.0,
+            "source_queries": 1020,
+            "successful_episodes": 0
+          }
+        },
+        "support_count": 34,
+        "support_subset": "composed_wins_34"
+      },
+      {
+        "M": 10,
+        "flip_mode": "episode_0",
+        "flip_start_episode": 0,
+        "results": {
+          "composed_savings_vs_single_total": 306,
+          "composed_source_reduction_pct_vs_single": 25.0,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.8357,
+            "combined_queries_plus_attempts": 1611,
+            "failed_episodes": 42,
+            "failure_rate": 0.1,
+            "receiver_attempts": 693,
+            "receiver_per_episode": 1.65,
+            "source_per_episode": 2.1857,
+            "source_queries": 918,
+            "successful_episodes": 378
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.5643,
+            "combined_queries_plus_attempts": 1917,
+            "failed_episodes": 42,
+            "failure_rate": 0.1,
+            "receiver_attempts": 693,
+            "receiver_per_episode": 1.65,
+            "source_per_episode": 2.9143,
+            "source_queries": 1224,
+            "successful_episodes": 378
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.2857,
+            "combined_queries_plus_attempts": 1800,
+            "failed_episodes": 414,
+            "failure_rate": 0.985714,
+            "receiver_attempts": 540,
+            "receiver_per_episode": 1.2857,
+            "source_per_episode": 3.0,
+            "source_queries": 1260,
+            "successful_episodes": 6
+          }
+        },
+        "support_count": 42,
+        "support_subset": "all_42"
+      },
+      {
+        "M": 10,
+        "flip_mode": "mid_stream",
+        "flip_start_episode": 5,
+        "results": {
+          "composed_savings_vs_single_total": 136,
+          "composed_source_reduction_pct_vs_single": 13.33,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.8,
+            "combined_queries_plus_attempts": 1292,
+            "failed_episodes": 34,
+            "failure_rate": 0.1,
+            "receiver_attempts": 408,
+            "receiver_per_episode": 1.2,
+            "source_per_episode": 2.6,
+            "source_queries": 884,
+            "successful_episodes": 306
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.2,
+            "combined_queries_plus_attempts": 1428,
+            "failed_episodes": 34,
+            "failure_rate": 0.1,
+            "receiver_attempts": 408,
+            "receiver_per_episode": 1.2,
+            "source_per_episode": 3.0,
+            "source_queries": 1020,
+            "successful_episodes": 306
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.0,
+            "combined_queries_plus_attempts": 1360,
+            "failed_episodes": 170,
+            "failure_rate": 0.5,
+            "receiver_attempts": 340,
+            "receiver_per_episode": 1.0,
+            "source_per_episode": 3.0,
+            "source_queries": 1020,
+            "successful_episodes": 170
+          }
+        },
+        "support_count": 34,
+        "support_subset": "composed_wins_34"
+      },
+      {
+        "M": 10,
+        "flip_mode": "mid_stream",
+        "flip_start_episode": 5,
+        "results": {
+          "composed_savings_vs_single_total": 136,
+          "composed_source_reduction_pct_vs_single": 10.93,
+          "online_composed_gauge": {
+            "combined_per_episode": 4.0381,
+            "combined_queries_plus_attempts": 1696,
+            "failed_episodes": 42,
+            "failure_rate": 0.1,
+            "receiver_attempts": 588,
+            "receiver_per_episode": 1.4,
+            "source_per_episode": 2.6381,
+            "source_queries": 1108,
+            "successful_episodes": 378
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.3619,
+            "combined_queries_plus_attempts": 1832,
+            "failed_episodes": 42,
+            "failure_rate": 0.1,
+            "receiver_attempts": 588,
+            "receiver_per_episode": 1.4,
+            "source_per_episode": 2.9619,
+            "source_queries": 1244,
+            "successful_episodes": 378
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.1786,
+            "combined_queries_plus_attempts": 1755,
+            "failed_episodes": 209,
+            "failure_rate": 0.497619,
+            "receiver_attempts": 495,
+            "receiver_per_episode": 1.1786,
+            "source_per_episode": 3.0,
+            "source_queries": 1260,
+            "successful_episodes": 211
+          }
+        },
+        "support_count": 42,
+        "support_subset": "all_42"
+      },
+      {
+        "M": 25,
+        "flip_mode": "episode_0",
+        "flip_start_episode": 0,
+        "results": {
+          "composed_savings_vs_single_total": 816,
+          "composed_source_reduction_pct_vs_single": 32.0,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.5294,
+            "combined_queries_plus_attempts": 3000,
+            "failed_episodes": 34,
+            "failure_rate": 0.04,
+            "receiver_attempts": 1266,
+            "receiver_per_episode": 1.4894,
+            "source_per_episode": 2.04,
+            "source_queries": 1734,
+            "successful_episodes": 816
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.4894,
+            "combined_queries_plus_attempts": 3816,
+            "failed_episodes": 34,
+            "failure_rate": 0.04,
+            "receiver_attempts": 1266,
+            "receiver_per_episode": 1.4894,
+            "source_per_episode": 3.0,
+            "source_queries": 2550,
+            "successful_episodes": 816
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.0,
+            "combined_queries_plus_attempts": 3400,
+            "failed_episodes": 850,
+            "failure_rate": 1.0,
+            "receiver_attempts": 850,
+            "receiver_per_episode": 1.0,
+            "source_per_episode": 3.0,
+            "source_queries": 2550,
+            "successful_episodes": 0
+          }
+        },
+        "support_count": 34,
+        "support_subset": "composed_wins_34"
+      },
+      {
+        "M": 25,
+        "flip_mode": "episode_0",
+        "flip_start_episode": 0,
+        "results": {
+          "composed_savings_vs_single_total": 816,
+          "composed_source_reduction_pct_vs_single": 26.72,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.7619,
+            "combined_queries_plus_attempts": 3950,
+            "failed_episodes": 42,
+            "failure_rate": 0.04,
+            "receiver_attempts": 1712,
+            "receiver_per_episode": 1.6305,
+            "source_per_episode": 2.1314,
+            "source_queries": 2238,
+            "successful_episodes": 1008
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.539,
+            "combined_queries_plus_attempts": 4766,
+            "failed_episodes": 42,
+            "failure_rate": 0.04,
+            "receiver_attempts": 1712,
+            "receiver_per_episode": 1.6305,
+            "source_per_episode": 2.9086,
+            "source_queries": 3054,
+            "successful_episodes": 1008
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.3048,
+            "combined_queries_plus_attempts": 4520,
+            "failed_episodes": 1042,
+            "failure_rate": 0.992381,
+            "receiver_attempts": 1370,
+            "receiver_per_episode": 1.3048,
+            "source_per_episode": 3.0,
+            "source_queries": 3150,
+            "successful_episodes": 8
+          }
+        },
+        "support_count": 42,
+        "support_subset": "all_42"
+      },
+      {
+        "M": 25,
+        "flip_mode": "mid_stream",
+        "flip_start_episode": 12,
+        "results": {
+          "composed_savings_vs_single_total": 408,
+          "composed_source_reduction_pct_vs_single": 16.0,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.7565,
+            "combined_queries_plus_attempts": 3193,
+            "failed_episodes": 34,
+            "failure_rate": 0.04,
+            "receiver_attempts": 1051,
+            "receiver_per_episode": 1.2365,
+            "source_per_episode": 2.52,
+            "source_queries": 2142,
+            "successful_episodes": 816
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.2365,
+            "combined_queries_plus_attempts": 3601,
+            "failed_episodes": 34,
+            "failure_rate": 0.04,
+            "receiver_attempts": 1051,
+            "receiver_per_episode": 1.2365,
+            "source_per_episode": 3.0,
+            "source_queries": 2550,
+            "successful_episodes": 816
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.0,
+            "combined_queries_plus_attempts": 3400,
+            "failed_episodes": 442,
+            "failure_rate": 0.52,
+            "receiver_attempts": 850,
+            "receiver_per_episode": 1.0,
+            "source_per_episode": 3.0,
+            "source_queries": 2550,
+            "successful_episodes": 408
+          }
+        },
+        "support_count": 34,
+        "support_subset": "composed_wins_34"
+      },
+      {
+        "M": 25,
+        "flip_mode": "mid_stream",
+        "flip_start_episode": 12,
+        "results": {
+          "composed_savings_vs_single_total": 408,
+          "composed_source_reduction_pct_vs_single": 13.15,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.9552,
+            "combined_queries_plus_attempts": 4153,
+            "failed_episodes": 42,
+            "failure_rate": 0.04,
+            "receiver_attempts": 1459,
+            "receiver_per_episode": 1.3895,
+            "source_per_episode": 2.5657,
+            "source_queries": 2694,
+            "successful_episodes": 1008
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.3438,
+            "combined_queries_plus_attempts": 4561,
+            "failed_episodes": 42,
+            "failure_rate": 0.04,
+            "receiver_attempts": 1459,
+            "receiver_per_episode": 1.3895,
+            "source_per_episode": 2.9543,
+            "source_queries": 3102,
+            "successful_episodes": 1008
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.2133,
+            "combined_queries_plus_attempts": 4424,
+            "failed_episodes": 543,
+            "failure_rate": 0.517143,
+            "receiver_attempts": 1274,
+            "receiver_per_episode": 1.2133,
+            "source_per_episode": 3.0,
+            "source_queries": 3150,
+            "successful_episodes": 507
+          }
+        },
+        "support_count": 42,
+        "support_subset": "all_42"
+      },
+      {
+        "M": 50,
+        "flip_mode": "episode_0",
+        "flip_start_episode": 0,
+        "results": {
+          "composed_savings_vs_single_total": 1666,
+          "composed_source_reduction_pct_vs_single": 32.67,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.5194,
+            "combined_queries_plus_attempts": 5983,
+            "failed_episodes": 34,
+            "failure_rate": 0.02,
+            "receiver_attempts": 2549,
+            "receiver_per_episode": 1.4994,
+            "source_per_episode": 2.02,
+            "source_queries": 3434,
+            "successful_episodes": 1666
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.4994,
+            "combined_queries_plus_attempts": 7649,
+            "failed_episodes": 34,
+            "failure_rate": 0.02,
+            "receiver_attempts": 2549,
+            "receiver_per_episode": 1.4994,
+            "source_per_episode": 3.0,
+            "source_queries": 5100,
+            "successful_episodes": 1666
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.0,
+            "combined_queries_plus_attempts": 6800,
+            "failed_episodes": 1700,
+            "failure_rate": 1.0,
+            "receiver_attempts": 1700,
+            "receiver_per_episode": 1.0,
+            "source_per_episode": 3.0,
+            "source_queries": 5100,
+            "successful_episodes": 0
+          }
+        },
+        "support_count": 34,
+        "support_subset": "composed_wins_34"
+      },
+      {
+        "M": 50,
+        "flip_mode": "episode_0",
+        "flip_start_episode": 0,
+        "results": {
+          "composed_savings_vs_single_total": 1666,
+          "composed_source_reduction_pct_vs_single": 27.29,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.7919,
+            "combined_queries_plus_attempts": 7963,
+            "failed_episodes": 42,
+            "failure_rate": 0.02,
+            "receiver_attempts": 3525,
+            "receiver_per_episode": 1.6786,
+            "source_per_episode": 2.1133,
+            "source_queries": 4438,
+            "successful_episodes": 2058
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.5852,
+            "combined_queries_plus_attempts": 9629,
+            "failed_episodes": 42,
+            "failure_rate": 0.02,
+            "receiver_attempts": 3525,
+            "receiver_per_episode": 1.6786,
+            "source_per_episode": 2.9067,
+            "source_queries": 6104,
+            "successful_episodes": 2058
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.2876,
+            "combined_queries_plus_attempts": 9004,
+            "failed_episodes": 2082,
+            "failure_rate": 0.991429,
+            "receiver_attempts": 2704,
+            "receiver_per_episode": 1.2876,
+            "source_per_episode": 3.0,
+            "source_queries": 6300,
+            "successful_episodes": 18
+          }
+        },
+        "support_count": 42,
+        "support_subset": "all_42"
+      },
+      {
+        "M": 50,
+        "flip_mode": "mid_stream",
+        "flip_start_episode": 25,
+        "results": {
+          "composed_savings_vs_single_total": 816,
+          "composed_source_reduction_pct_vs_single": 16.0,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.7494,
+            "combined_queries_plus_attempts": 6374,
+            "failed_episodes": 34,
+            "failure_rate": 0.02,
+            "receiver_attempts": 2090,
+            "receiver_per_episode": 1.2294,
+            "source_per_episode": 2.52,
+            "source_queries": 4284,
+            "successful_episodes": 1666
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.2294,
+            "combined_queries_plus_attempts": 7190,
+            "failed_episodes": 34,
+            "failure_rate": 0.02,
+            "receiver_attempts": 2090,
+            "receiver_per_episode": 1.2294,
+            "source_per_episode": 3.0,
+            "source_queries": 5100,
+            "successful_episodes": 1666
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.0,
+            "combined_queries_plus_attempts": 6800,
+            "failed_episodes": 850,
+            "failure_rate": 0.5,
+            "receiver_attempts": 1700,
+            "receiver_per_episode": 1.0,
+            "source_per_episode": 3.0,
+            "source_queries": 5100,
+            "successful_episodes": 850
+          }
+        },
+        "support_count": 34,
+        "support_subset": "composed_wins_34"
+      },
+      {
+        "M": 50,
+        "flip_mode": "mid_stream",
+        "flip_start_episode": 25,
+        "results": {
+          "composed_savings_vs_single_total": 816,
+          "composed_source_reduction_pct_vs_single": 13.15,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.96,
+            "combined_queries_plus_attempts": 8316,
+            "failed_episodes": 42,
+            "failure_rate": 0.02,
+            "receiver_attempts": 2928,
+            "receiver_per_episode": 1.3943,
+            "source_per_episode": 2.5657,
+            "source_queries": 5388,
+            "successful_episodes": 2058
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.3486,
+            "combined_queries_plus_attempts": 9132,
+            "failed_episodes": 42,
+            "failure_rate": 0.02,
+            "receiver_attempts": 2928,
+            "receiver_per_episode": 1.3943,
+            "source_per_episode": 2.9543,
+            "source_queries": 6204,
+            "successful_episodes": 2058
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.2176,
+            "combined_queries_plus_attempts": 8857,
+            "failed_episodes": 1045,
+            "failure_rate": 0.497619,
+            "receiver_attempts": 2557,
+            "receiver_per_episode": 1.2176,
+            "source_per_episode": 3.0,
+            "source_queries": 6300,
+            "successful_episodes": 1055
+          }
+        },
+        "support_count": 42,
+        "support_subset": "all_42"
+      },
+      {
+        "M": 100,
+        "flip_mode": "episode_0",
+        "flip_start_episode": 0,
+        "results": {
+          "composed_savings_vs_single_total": 3366,
+          "composed_source_reduction_pct_vs_single": 33.0,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.5029,
+            "combined_queries_plus_attempts": 11910,
+            "failed_episodes": 34,
+            "failure_rate": 0.01,
+            "receiver_attempts": 5076,
+            "receiver_per_episode": 1.4929,
+            "source_per_episode": 2.01,
+            "source_queries": 6834,
+            "successful_episodes": 3366
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.4929,
+            "combined_queries_plus_attempts": 15276,
+            "failed_episodes": 34,
+            "failure_rate": 0.01,
+            "receiver_attempts": 5076,
+            "receiver_per_episode": 1.4929,
+            "source_per_episode": 3.0,
+            "source_queries": 10200,
+            "successful_episodes": 3366
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.0,
+            "combined_queries_plus_attempts": 13600,
+            "failed_episodes": 3400,
+            "failure_rate": 1.0,
+            "receiver_attempts": 3400,
+            "receiver_per_episode": 1.0,
+            "source_per_episode": 3.0,
+            "source_queries": 10200,
+            "successful_episodes": 0
+          }
+        },
+        "support_count": 34,
+        "support_subset": "composed_wins_34"
+      },
+      {
+        "M": 100,
+        "flip_mode": "episode_0",
+        "flip_start_episode": 0,
+        "results": {
+          "composed_savings_vs_single_total": 3366,
+          "composed_source_reduction_pct_vs_single": 27.58,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.7274,
+            "combined_queries_plus_attempts": 15655,
+            "failed_episodes": 42,
+            "failure_rate": 0.01,
+            "receiver_attempts": 6817,
+            "receiver_per_episode": 1.6231,
+            "source_per_episode": 2.1043,
+            "source_queries": 8838,
+            "successful_episodes": 4158
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.5288,
+            "combined_queries_plus_attempts": 19021,
+            "failed_episodes": 42,
+            "failure_rate": 0.01,
+            "receiver_attempts": 6817,
+            "receiver_per_episode": 1.6231,
+            "source_per_episode": 2.9057,
+            "source_queries": 12204,
+            "successful_episodes": 4158
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.29,
+            "combined_queries_plus_attempts": 18018,
+            "failed_episodes": 4178,
+            "failure_rate": 0.994762,
+            "receiver_attempts": 5418,
+            "receiver_per_episode": 1.29,
+            "source_per_episode": 3.0,
+            "source_queries": 12600,
+            "successful_episodes": 22
+          }
+        },
+        "support_count": 42,
+        "support_subset": "all_42"
+      },
+      {
+        "M": 100,
+        "flip_mode": "mid_stream",
+        "flip_start_episode": 50,
+        "results": {
+          "composed_savings_vs_single_total": 1666,
+          "composed_source_reduction_pct_vs_single": 16.33,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.7647,
+            "combined_queries_plus_attempts": 12800,
+            "failed_episodes": 34,
+            "failure_rate": 0.01,
+            "receiver_attempts": 4266,
+            "receiver_per_episode": 1.2547,
+            "source_per_episode": 2.51,
+            "source_queries": 8534,
+            "successful_episodes": 3366
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.2547,
+            "combined_queries_plus_attempts": 14466,
+            "failed_episodes": 34,
+            "failure_rate": 0.01,
+            "receiver_attempts": 4266,
+            "receiver_per_episode": 1.2547,
+            "source_per_episode": 3.0,
+            "source_queries": 10200,
+            "successful_episodes": 3366
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.0,
+            "combined_queries_plus_attempts": 13600,
+            "failed_episodes": 1700,
+            "failure_rate": 0.5,
+            "receiver_attempts": 3400,
+            "receiver_per_episode": 1.0,
+            "source_per_episode": 3.0,
+            "source_queries": 10200,
+            "successful_episodes": 1700
+          }
+        },
+        "support_count": 34,
+        "support_subset": "composed_wins_34"
+      },
+      {
+        "M": 100,
+        "flip_mode": "mid_stream",
+        "flip_start_episode": 50,
+        "results": {
+          "composed_savings_vs_single_total": 1666,
+          "composed_source_reduction_pct_vs_single": 13.43,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.9548,
+            "combined_queries_plus_attempts": 16610,
+            "failed_episodes": 42,
+            "failure_rate": 0.01,
+            "receiver_attempts": 5872,
+            "receiver_per_episode": 1.3981,
+            "source_per_episode": 2.5567,
+            "source_queries": 10738,
+            "successful_episodes": 4158
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.3514,
+            "combined_queries_plus_attempts": 18276,
+            "failed_episodes": 42,
+            "failure_rate": 0.01,
+            "receiver_attempts": 5872,
+            "receiver_per_episode": 1.3981,
+            "source_per_episode": 2.9533,
+            "source_queries": 12404,
+            "successful_episodes": 4158
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.2055,
+            "combined_queries_plus_attempts": 17663,
+            "failed_episodes": 2079,
+            "failure_rate": 0.495,
+            "receiver_attempts": 5063,
+            "receiver_per_episode": 1.2055,
+            "source_per_episode": 3.0,
+            "source_queries": 12600,
+            "successful_episodes": 2121
+          }
+        },
+        "support_count": 42,
+        "support_subset": "all_42"
+      },
+      {
+        "M": 250,
+        "flip_mode": "episode_0",
+        "flip_start_episode": 0,
+        "results": {
+          "composed_savings_vs_single_total": 8466,
+          "composed_source_reduction_pct_vs_single": 33.2,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.4989,
+            "combined_queries_plus_attempts": 29741,
+            "failed_episodes": 34,
+            "failure_rate": 0.004,
+            "receiver_attempts": 12707,
+            "receiver_per_episode": 1.4949,
+            "source_per_episode": 2.004,
+            "source_queries": 17034,
+            "successful_episodes": 8466
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.4949,
+            "combined_queries_plus_attempts": 38207,
+            "failed_episodes": 34,
+            "failure_rate": 0.004,
+            "receiver_attempts": 12707,
+            "receiver_per_episode": 1.4949,
+            "source_per_episode": 3.0,
+            "source_queries": 25500,
+            "successful_episodes": 8466
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.0,
+            "combined_queries_plus_attempts": 34000,
+            "failed_episodes": 8500,
+            "failure_rate": 1.0,
+            "receiver_attempts": 8500,
+            "receiver_per_episode": 1.0,
+            "source_per_episode": 3.0,
+            "source_queries": 25500,
+            "successful_episodes": 0
+          }
+        },
+        "support_count": 34,
+        "support_subset": "composed_wins_34"
+      },
+      {
+        "M": 250,
+        "flip_mode": "episode_0",
+        "flip_start_episode": 0,
+        "results": {
+          "composed_savings_vs_single_total": 8466,
+          "composed_source_reduction_pct_vs_single": 27.75,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.7406,
+            "combined_queries_plus_attempts": 39276,
+            "failed_episodes": 42,
+            "failure_rate": 0.004,
+            "receiver_attempts": 17238,
+            "receiver_per_episode": 1.6417,
+            "source_per_episode": 2.0989,
+            "source_queries": 22038,
+            "successful_episodes": 10458
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.5469,
+            "combined_queries_plus_attempts": 47742,
+            "failed_episodes": 42,
+            "failure_rate": 0.004,
+            "receiver_attempts": 17238,
+            "receiver_per_episode": 1.6417,
+            "source_per_episode": 2.9051,
+            "source_queries": 30504,
+            "successful_episodes": 10458
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.287,
+            "combined_queries_plus_attempts": 45014,
+            "failed_episodes": 10425,
+            "failure_rate": 0.992857,
+            "receiver_attempts": 13514,
+            "receiver_per_episode": 1.287,
+            "source_per_episode": 3.0,
+            "source_queries": 31500,
+            "successful_episodes": 75
+          }
+        },
+        "support_count": 42,
+        "support_subset": "all_42"
+      },
+      {
+        "M": 250,
+        "flip_mode": "mid_stream",
+        "flip_start_episode": 125,
+        "results": {
+          "composed_savings_vs_single_total": 4216,
+          "composed_source_reduction_pct_vs_single": 16.53,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.748,
+            "combined_queries_plus_attempts": 31858,
+            "failed_episodes": 34,
+            "failure_rate": 0.004,
+            "receiver_attempts": 10574,
+            "receiver_per_episode": 1.244,
+            "source_per_episode": 2.504,
+            "source_queries": 21284,
+            "successful_episodes": 8466
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.244,
+            "combined_queries_plus_attempts": 36074,
+            "failed_episodes": 34,
+            "failure_rate": 0.004,
+            "receiver_attempts": 10574,
+            "receiver_per_episode": 1.244,
+            "source_per_episode": 3.0,
+            "source_queries": 25500,
+            "successful_episodes": 8466
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.0,
+            "combined_queries_plus_attempts": 34000,
+            "failed_episodes": 4250,
+            "failure_rate": 0.5,
+            "receiver_attempts": 8500,
+            "receiver_per_episode": 1.0,
+            "source_per_episode": 3.0,
+            "source_queries": 25500,
+            "successful_episodes": 4250
+          }
+        },
+        "support_count": 34,
+        "support_subset": "composed_wins_34"
+      },
+      {
+        "M": 250,
+        "flip_mode": "mid_stream",
+        "flip_start_episode": 125,
+        "results": {
+          "composed_savings_vs_single_total": 4216,
+          "composed_source_reduction_pct_vs_single": 13.6,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.9497,
+            "combined_queries_plus_attempts": 41472,
+            "failed_episodes": 42,
+            "failure_rate": 0.004,
+            "receiver_attempts": 14684,
+            "receiver_per_episode": 1.3985,
+            "source_per_episode": 2.5512,
+            "source_queries": 26788,
+            "successful_episodes": 10458
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.3512,
+            "combined_queries_plus_attempts": 45688,
+            "failed_episodes": 42,
+            "failure_rate": 0.004,
+            "receiver_attempts": 14684,
+            "receiver_per_episode": 1.3985,
+            "source_per_episode": 2.9528,
+            "source_queries": 31004,
+            "successful_episodes": 10458
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.2163,
+            "combined_queries_plus_attempts": 44271,
+            "failed_episodes": 5223,
+            "failure_rate": 0.497429,
+            "receiver_attempts": 12771,
+            "receiver_per_episode": 1.2163,
+            "source_per_episode": 3.0,
+            "source_queries": 31500,
+            "successful_episodes": 5277
+          }
+        },
+        "support_count": 42,
+        "support_subset": "all_42"
+      },
+      {
+        "M": 500,
+        "flip_mode": "episode_0",
+        "flip_start_episode": 0,
+        "results": {
+          "composed_savings_vs_single_total": 16966,
+          "composed_source_reduction_pct_vs_single": 33.27,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.5043,
+            "combined_queries_plus_attempts": 59573,
+            "failed_episodes": 34,
+            "failure_rate": 0.002,
+            "receiver_attempts": 25539,
+            "receiver_per_episode": 1.5023,
+            "source_per_episode": 2.002,
+            "source_queries": 34034,
+            "successful_episodes": 16966
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.5023,
+            "combined_queries_plus_attempts": 76539,
+            "failed_episodes": 34,
+            "failure_rate": 0.002,
+            "receiver_attempts": 25539,
+            "receiver_per_episode": 1.5023,
+            "source_per_episode": 3.0,
+            "source_queries": 51000,
+            "successful_episodes": 16966
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.0,
+            "combined_queries_plus_attempts": 68000,
+            "failed_episodes": 17000,
+            "failure_rate": 1.0,
+            "receiver_attempts": 17000,
+            "receiver_per_episode": 1.0,
+            "source_per_episode": 3.0,
+            "source_queries": 51000,
+            "successful_episodes": 0
+          }
+        },
+        "support_count": 34,
+        "support_subset": "composed_wins_34"
+      },
+      {
+        "M": 500,
+        "flip_mode": "episode_0",
+        "flip_start_episode": 0,
+        "results": {
+          "composed_savings_vs_single_total": 16966,
+          "composed_source_reduction_pct_vs_single": 27.81,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.7495,
+            "combined_queries_plus_attempts": 78740,
+            "failed_episodes": 42,
+            "failure_rate": 0.002,
+            "receiver_attempts": 34702,
+            "receiver_per_episode": 1.6525,
+            "source_per_episode": 2.097,
+            "source_queries": 44038,
+            "successful_episodes": 20958
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.5574,
+            "combined_queries_plus_attempts": 95706,
+            "failed_episodes": 42,
+            "failure_rate": 0.002,
+            "receiver_attempts": 34702,
+            "receiver_per_episode": 1.6525,
+            "source_per_episode": 2.905,
+            "source_queries": 61004,
+            "successful_episodes": 20958
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.2837,
+            "combined_queries_plus_attempts": 89958,
+            "failed_episodes": 20901,
+            "failure_rate": 0.995286,
+            "receiver_attempts": 26958,
+            "receiver_per_episode": 1.2837,
+            "source_per_episode": 3.0,
+            "source_queries": 63000,
+            "successful_episodes": 99
+          }
+        },
+        "support_count": 42,
+        "support_subset": "all_42"
+      },
+      {
+        "M": 500,
+        "flip_mode": "mid_stream",
+        "flip_start_episode": 250,
+        "results": {
+          "composed_savings_vs_single_total": 8466,
+          "composed_source_reduction_pct_vs_single": 16.6,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.7464,
+            "combined_queries_plus_attempts": 63689,
+            "failed_episodes": 34,
+            "failure_rate": 0.002,
+            "receiver_attempts": 21155,
+            "receiver_per_episode": 1.2444,
+            "source_per_episode": 2.502,
+            "source_queries": 42534,
+            "successful_episodes": 16966
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.2444,
+            "combined_queries_plus_attempts": 72155,
+            "failed_episodes": 34,
+            "failure_rate": 0.002,
+            "receiver_attempts": 21155,
+            "receiver_per_episode": 1.2444,
+            "source_per_episode": 3.0,
+            "source_queries": 51000,
+            "successful_episodes": 16966
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.0,
+            "combined_queries_plus_attempts": 68000,
+            "failed_episodes": 8500,
+            "failure_rate": 0.5,
+            "receiver_attempts": 17000,
+            "receiver_per_episode": 1.0,
+            "source_per_episode": 3.0,
+            "source_queries": 51000,
+            "successful_episodes": 8500
+          }
+        },
+        "support_count": 34,
+        "support_subset": "composed_wins_34"
+      },
+      {
+        "M": 500,
+        "flip_mode": "mid_stream",
+        "flip_start_episode": 250,
+        "results": {
+          "composed_savings_vs_single_total": 8466,
+          "composed_source_reduction_pct_vs_single": 13.65,
+          "online_composed_gauge": {
+            "combined_per_episode": 3.945,
+            "combined_queries_plus_attempts": 82844,
+            "failed_episodes": 42,
+            "failure_rate": 0.002,
+            "receiver_attempts": 29306,
+            "receiver_per_episode": 1.3955,
+            "source_per_episode": 2.5494,
+            "source_queries": 53538,
+            "successful_episodes": 20958
+          },
+          "online_single_swap_gauge": {
+            "combined_per_episode": 4.3481,
+            "combined_queries_plus_attempts": 91310,
+            "failed_episodes": 42,
+            "failure_rate": 0.002,
+            "receiver_attempts": 29306,
+            "receiver_per_episode": 1.3955,
+            "source_per_episode": 2.9526,
+            "source_queries": 62004,
+            "successful_episodes": 20958
+          },
+          "shared_convention_compass": {
+            "combined_per_episode": 4.2129,
+            "combined_queries_plus_attempts": 88471,
+            "failed_episodes": 10434,
+            "failure_rate": 0.496857,
+            "receiver_attempts": 25471,
+            "receiver_per_episode": 1.2129,
+            "source_per_episode": 3.0,
+            "source_queries": 63000,
+            "successful_episodes": 10566
+          }
+        },
+        "support_count": 42,
+        "support_subset": "all_42"
+      }
+    ],
+    "supports_composed_beats_single": 34,
+    "supports_total": 42
+  },
+  "research_gate": "diagnostic amortization and crossover proof for Compass orbit and bundle transfer",
+  "schema": "compass_wave44b_orbit_and_bundle_phase_diagram_v1"
+}

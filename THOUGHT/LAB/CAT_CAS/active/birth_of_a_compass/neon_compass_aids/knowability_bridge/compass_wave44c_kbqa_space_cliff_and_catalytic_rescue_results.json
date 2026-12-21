@@ -1,0 +1,572 @@
+{
+  "bytes_per_entry": 16,
+  "carrier": "catalytic_tape",
+  "checks": {
+    "all_reversible_sha256_restored": true,
+    "closed_clean_iff_R_le_16": true,
+    "dirty_hash_register_restored": true,
+    "dirty_naive_xor_unreadable": true,
+    "gauge_gains_verified": true,
+    "gauge_live_10B_zero_dirty": true,
+    "gauge_n_verified": true,
+    "overflow_iff_R_gt_16": true,
+    "path_latch_matches_silence_row2": true,
+    "queue_256B_exact": true
+  },
+  "clean_cap_bytes": 256,
+  "dirty_tape_honesty": {
+    "catalytic_hash_register": {
+      "dirty_init_hex": "4330db5cdeaa0fd0",
+      "forward_updates": 63,
+      "injective_possible": false,
+      "net_dirty_bits": 0,
+      "reason": "XOR syndrome commits and uncomputes without knowing dirty offset but cannot decode individual records",
+      "record_bits": 504,
+      "restored": true,
+      "reverse_updates": 63,
+      "usable_as_readable_table": false,
+      "width_bits": 64
+    },
+    "conclusion": "arbitrary unknown dirty tape is not a readable visited table; zero-initialized reversible scratchpad restores SHA-256 exactly, whereas a dirty hash register only certifies.",
+    "dirty_sha256_before": "b2000514c8edfe007352550f05f23bc775ef8b3d1aee19b9042bc85fc8dff700",
+    "dirty_tape_len": 1024,
+    "exact_space_cliff_R_gt_16": true,
+    "naive_xor": {
+      "byte_restored": true,
+      "decode_failures": 63,
+      "decoded_correct": 0,
+      "reason": "unknown dirty byte masks each XOR record; reverse XOR restores only if code is re-derived externally",
+      "records": 63,
+      "sha256_after_reverse_xor": "b2000514c8edfe007352550f05f23bc775ef8b3d1aee19b9042bc85fc8dff700",
+      "usable_as_readable_table": false
+    }
+  },
+  "frame": "bridge",
+  "gauge_blind_benchmark": {
+    "dirty_bits": 0,
+    "expected_gain_triplet": [
+      73.0,
+      47.0,
+      80.0
+    ],
+    "gain_triplet": [
+      73.0,
+      47.0,
+      80.0
+    ],
+    "gains_verified": true,
+    "holdouts": {
+      "fresh86_d3": {
+        "baseline": 2236.0,
+        "candidate": 2327.21875,
+        "net_margin_after_uncertainty": 73.0,
+        "noise": 0,
+        "signal": 247.21875,
+        "uncertainty": 18.21875,
+        "valid": true
+      },
+      "fresh87_d5": {
+        "baseline": 2197.0,
+        "candidate": 2264.828125,
+        "net_margin_after_uncertainty": 47.0,
+        "noise": 0,
+        "signal": 135.828125,
+        "uncertainty": 20.828125,
+        "valid": true
+      },
+      "fresh88_d7": {
+        "baseline": 2268.0,
+        "candidate": 2362.265625,
+        "net_margin_after_uncertainty": 80.0,
+        "noise": 0,
+        "signal": 107.265625,
+        "uncertainty": 14.265625,
+        "valid": true
+      }
+    },
+    "kbqa_clean_cap_bytes": 256,
+    "layout": [
+      {
+        "bytes": 2,
+        "field": "t"
+      },
+      {
+        "bytes": 2,
+        "field": "a_sum"
+      },
+      {
+        "bytes": 2,
+        "field": "b_sum"
+      },
+      {
+        "bytes": 1,
+        "field": "lock"
+      },
+      {
+        "bytes": 1,
+        "field": "phase"
+      },
+      {
+        "bytes": 1,
+        "field": "tie_bit"
+      },
+      {
+        "bytes": 1,
+        "field": "pad"
+      }
+    ],
+    "live_clean_bytes": 10,
+    "n": 256,
+    "n_detection": "candidate.costs.calibration_trials",
+    "n_verified": true,
+    "note": "Read-only audit of compass-gauge/001 virgin holdouts (fresh86_d3=+73.0, fresh87_d5=+47.0, fresh88_d7=+80.0 net after uncertainty) with 10 live clean bytes (<4% of KBQA 256B cap) and 0 dirty bits.",
+    "percent_of_kbqa_cap": 3.90625,
+    "score_source": "json_direct_verified",
+    "source_file": "compass_wave42c_fresh_holdout_pairs.json",
+    "source_loaded": true,
+    "stream_budget_bytes": 32,
+    "under_4_percent": true
+  },
+  "kbqa_reference": {
+    "bytes_per_entry": 16,
+    "clean_bytes": 256,
+    "cliff_factor": 48.2646,
+    "direct_eq_closed_ops_R8_to_16": 514,
+    "direct_eq_overflow_ops_R17_to_20": 24808,
+    "path_latch_no_cache": {
+      "internal_lamp_reads": 28672,
+      "paths": 4096,
+      "replayed_actions": 24576
+    },
+    "queue_capacity_states": 16
+  },
+  "moonshot_branch": "birth_of_a_compass",
+  "queue_capacity_states": 16,
+  "reversible_scratch_rescue": {
+    "all_sha256_restored": true,
+    "borrow_bytes": 1024,
+    "clean_bytes": 96,
+    "initial_buffer": "zeroed_recoverable_scratchpad_not_unknown_dirty",
+    "net_dirty_bits": 0,
+    "restored_runs": 112,
+    "sample_R64": {
+      "access_replay_queries": 25925,
+      "clean_bytes": 96,
+      "forward_actions": 19893,
+      "forward_comparisons": 8354,
+      "forward_cost_units": 8611,
+      "forward_lamps": 257,
+      "net_dirty_bits": 0,
+      "oracle_queries": 11282,
+      "restored": true,
+      "reverse_actions": 6032,
+      "reverse_comparisons": 2587,
+      "reverse_cost_units": 2671,
+      "reverse_lamps": 84,
+      "sha256_after": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "sha256_before": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "sha256_forward": "8ab62013c1e15f5fb3b7c58ce01bca3f1ff1d5c660fd10014ce2ff1bed728159",
+      "total_replayed_actions": 25925
+    },
+    "total_runs": 112,
+    "uncompute_order": "reverse_BFS_index_R-1_to_1_from_readable_prefix"
+  },
+  "space_cliff": {
+    "R_values": [
+      6,
+      12,
+      16,
+      20,
+      32,
+      48,
+      64
+    ],
+    "automata_per_R": 16,
+    "depth": 6,
+    "families": [
+      "random_connected",
+      "path_alias"
+    ],
+    "overflow_cliff": {
+      "closed_at_R": 16,
+      "closed_mean_cost_units": 603.125,
+      "max_factor": 40.408,
+      "mean_factor": 41.339,
+      "overflow_at_R": 20,
+      "overflow_mean_cost_units": 24932.562,
+      "reproduced": true
+    },
+    "rows": [
+      {
+        "R": 6,
+        "direct_eq_clean_256B": {
+          "closed_clean": true,
+          "comparison_bound": 144,
+          "lamp_bound": 25,
+          "max_comparisons": 88,
+          "max_cost_units": 113,
+          "max_lamp_calls": 25,
+          "mean_cost_units": 107.312,
+          "overflow": false,
+          "within_bounds": true
+        },
+        "families": {
+          "path_alias": {
+            "closed_clean": 8,
+            "max_comparisons": 84,
+            "max_cost_units": 109,
+            "max_lamp_calls": 25,
+            "overflow": 0,
+            "seeds": 8
+          },
+          "random_connected": {
+            "closed_clean": 8,
+            "max_comparisons": 88,
+            "max_cost_units": 113,
+            "max_lamp_calls": 25,
+            "overflow": 0,
+            "seeds": 8
+          }
+        },
+        "path_latch_no_cache": {
+          "internal_lamp_reads": 28672,
+          "paths": 4096,
+          "replayed_actions": 24576
+        },
+        "reversible_scratch_bfs": {
+          "action_speedup_vs_24576": 107.377,
+          "borrow_bytes": 1024,
+          "call_speedup_vs_24576": 159.326,
+          "clean_bytes": 96,
+          "max_access_replay_queries": 323,
+          "max_oracle_queries": 172,
+          "max_replayed_actions": 323,
+          "mean_oracle_queries": 154.25,
+          "mean_replayed_actions": 228.875,
+          "net_dirty_bits": 0,
+          "runs": 16,
+          "sha256_restored": 16
+        },
+        "seed_count": 8,
+        "variants_per_seed": 2
+      },
+      {
+        "R": 12,
+        "direct_eq_clean_256B": {
+          "closed_clean": true,
+          "comparison_bound": 576,
+          "lamp_bound": 49,
+          "max_comparisons": 342,
+          "max_cost_units": 391,
+          "max_lamp_calls": 49,
+          "mean_cost_units": 359.0,
+          "overflow": false,
+          "within_bounds": true
+        },
+        "families": {
+          "path_alias": {
+            "closed_clean": 8,
+            "max_comparisons": 312,
+            "max_cost_units": 361,
+            "max_lamp_calls": 49,
+            "overflow": 0,
+            "seeds": 8
+          },
+          "random_connected": {
+            "closed_clean": 8,
+            "max_comparisons": 342,
+            "max_cost_units": 391,
+            "max_lamp_calls": 49,
+            "overflow": 0,
+            "seeds": 8
+          }
+        },
+        "path_latch_no_cache": {
+          "internal_lamp_reads": 28672,
+          "paths": 4096,
+          "replayed_actions": 24576
+        },
+        "reversible_scratch_bfs": {
+          "action_speedup_vs_24576": 16.263,
+          "borrow_bytes": 1024,
+          "call_speedup_vs_24576": 44.908,
+          "clean_bytes": 96,
+          "max_access_replay_queries": 2412,
+          "max_oracle_queries": 634,
+          "max_replayed_actions": 2412,
+          "mean_oracle_queries": 547.25,
+          "mean_replayed_actions": 1511.125,
+          "net_dirty_bits": 0,
+          "runs": 16,
+          "sha256_restored": 16
+        },
+        "seed_count": 8,
+        "variants_per_seed": 2
+      },
+      {
+        "R": 16,
+        "direct_eq_clean_256B": {
+          "closed_clean": true,
+          "comparison_bound": 1024,
+          "lamp_bound": 65,
+          "max_comparisons": 557,
+          "max_cost_units": 622,
+          "max_lamp_calls": 65,
+          "mean_cost_units": 603.125,
+          "overflow": false,
+          "within_bounds": true
+        },
+        "families": {
+          "path_alias": {
+            "closed_clean": 8,
+            "max_comparisons": 544,
+            "max_cost_units": 609,
+            "max_lamp_calls": 65,
+            "overflow": 0,
+            "seeds": 8
+          },
+          "random_connected": {
+            "closed_clean": 8,
+            "max_comparisons": 557,
+            "max_cost_units": 622,
+            "max_lamp_calls": 65,
+            "overflow": 0,
+            "seeds": 8
+          }
+        },
+        "path_latch_no_cache": {
+          "internal_lamp_reads": 28672,
+          "paths": 4096,
+          "replayed_actions": 24576
+        },
+        "reversible_scratch_bfs": {
+          "action_speedup_vs_24576": 7.288,
+          "borrow_bytes": 1024,
+          "call_speedup_vs_24576": 26.426,
+          "clean_bytes": 96,
+          "max_access_replay_queries": 5638,
+          "max_oracle_queries": 1102,
+          "max_replayed_actions": 5638,
+          "mean_oracle_queries": 930.0,
+          "mean_replayed_actions": 3372.062,
+          "net_dirty_bits": 0,
+          "runs": 16,
+          "sha256_restored": 16
+        },
+        "seed_count": 8,
+        "variants_per_seed": 2
+      },
+      {
+        "R": 20,
+        "direct_eq_clean_256B": {
+          "closed_clean": false,
+          "fallback_replayed_actions": 24576,
+          "max_comparisons": 497,
+          "max_cost_units": 25134,
+          "max_lamp_calls": 62,
+          "max_probe_lamp_calls": 62,
+          "mean_cost_units": 24932.562,
+          "overflow": true
+        },
+        "families": {
+          "path_alias": {
+            "closed_clean": 0,
+            "max_comparisons": 497,
+            "max_cost_units": 25134,
+            "max_lamp_calls": 62,
+            "overflow": 8,
+            "seeds": 8
+          },
+          "random_connected": {
+            "closed_clean": 0,
+            "max_comparisons": 148,
+            "max_cost_units": 24741,
+            "max_lamp_calls": 18,
+            "overflow": 8,
+            "seeds": 8
+          }
+        },
+        "path_latch_no_cache": {
+          "internal_lamp_reads": 28672,
+          "paths": 4096,
+          "replayed_actions": 24576
+        },
+        "reversible_scratch_bfs": {
+          "action_speedup_vs_24576": 3.892,
+          "borrow_bytes": 1024,
+          "call_speedup_vs_24576": 17.571,
+          "clean_bytes": 96,
+          "max_access_replay_queries": 10928,
+          "max_oracle_queries": 1698,
+          "max_replayed_actions": 10928,
+          "mean_oracle_queries": 1398.688,
+          "mean_replayed_actions": 6313.875,
+          "net_dirty_bits": 0,
+          "runs": 16,
+          "sha256_restored": 16
+        },
+        "seed_count": 8,
+        "variants_per_seed": 2
+      },
+      {
+        "R": 32,
+        "direct_eq_clean_256B": {
+          "closed_clean": false,
+          "fallback_replayed_actions": 24576,
+          "max_comparisons": 497,
+          "max_cost_units": 25134,
+          "max_lamp_calls": 62,
+          "max_probe_lamp_calls": 62,
+          "mean_cost_units": 24931.0,
+          "overflow": true
+        },
+        "families": {
+          "path_alias": {
+            "closed_clean": 0,
+            "max_comparisons": 497,
+            "max_cost_units": 25134,
+            "max_lamp_calls": 62,
+            "overflow": 8,
+            "seeds": 8
+          },
+          "random_connected": {
+            "closed_clean": 0,
+            "max_comparisons": 136,
+            "max_cost_units": 24728,
+            "max_lamp_calls": 17,
+            "overflow": 8,
+            "seeds": 8
+          }
+        },
+        "path_latch_no_cache": {
+          "internal_lamp_reads": 28672,
+          "paths": 4096,
+          "replayed_actions": 24576
+        },
+        "reversible_scratch_bfs": {
+          "action_speedup_vs_24576": 0.986,
+          "borrow_bytes": 1024,
+          "call_speedup_vs_24576": 6.739,
+          "clean_bytes": 96,
+          "max_access_replay_queries": 44302,
+          "max_oracle_queries": 4254,
+          "max_replayed_actions": 44302,
+          "mean_oracle_queries": 3646.875,
+          "mean_replayed_actions": 24926.375,
+          "net_dirty_bits": 0,
+          "runs": 16,
+          "sha256_restored": 16
+        },
+        "seed_count": 8,
+        "variants_per_seed": 2
+      },
+      {
+        "R": 48,
+        "direct_eq_clean_256B": {
+          "closed_clean": false,
+          "fallback_replayed_actions": 24576,
+          "max_comparisons": 497,
+          "max_cost_units": 25134,
+          "max_lamp_calls": 62,
+          "max_probe_lamp_calls": 62,
+          "mean_cost_units": 24931.0,
+          "overflow": true
+        },
+        "families": {
+          "path_alias": {
+            "closed_clean": 0,
+            "max_comparisons": 497,
+            "max_cost_units": 25134,
+            "max_lamp_calls": 62,
+            "overflow": 8,
+            "seeds": 8
+          },
+          "random_connected": {
+            "closed_clean": 0,
+            "max_comparisons": 136,
+            "max_cost_units": 24728,
+            "max_lamp_calls": 17,
+            "overflow": 8,
+            "seeds": 8
+          }
+        },
+        "path_latch_no_cache": {
+          "internal_lamp_reads": 28672,
+          "paths": 4096,
+          "replayed_actions": 24576
+        },
+        "reversible_scratch_bfs": {
+          "action_speedup_vs_24576": 0.303,
+          "borrow_bytes": 1024,
+          "call_speedup_vs_24576": 3.081,
+          "clean_bytes": 96,
+          "max_access_replay_queries": 148758,
+          "max_oracle_queries": 9454,
+          "max_replayed_actions": 148758,
+          "mean_oracle_queries": 7975.562,
+          "mean_replayed_actions": 81206.562,
+          "net_dirty_bits": 0,
+          "runs": 16,
+          "sha256_restored": 16
+        },
+        "seed_count": 8,
+        "variants_per_seed": 2
+      },
+      {
+        "R": 64,
+        "direct_eq_clean_256B": {
+          "closed_clean": false,
+          "fallback_replayed_actions": 24576,
+          "max_comparisons": 497,
+          "max_cost_units": 25134,
+          "max_lamp_calls": 62,
+          "max_probe_lamp_calls": 62,
+          "mean_cost_units": 24931.0,
+          "overflow": true
+        },
+        "families": {
+          "path_alias": {
+            "closed_clean": 0,
+            "max_comparisons": 497,
+            "max_cost_units": 25134,
+            "max_lamp_calls": 62,
+            "overflow": 8,
+            "seeds": 8
+          },
+          "random_connected": {
+            "closed_clean": 0,
+            "max_comparisons": 136,
+            "max_cost_units": 24728,
+            "max_lamp_calls": 17,
+            "overflow": 8,
+            "seeds": 8
+          }
+        },
+        "path_latch_no_cache": {
+          "internal_lamp_reads": 28672,
+          "paths": 4096,
+          "replayed_actions": 24576
+        },
+        "reversible_scratch_bfs": {
+          "action_speedup_vs_24576": 0.13,
+          "borrow_bytes": 1024,
+          "call_speedup_vs_24576": 1.772,
+          "clean_bytes": 96,
+          "max_access_replay_queries": 351774,
+          "max_oracle_queries": 16702,
+          "max_replayed_actions": 351774,
+          "mean_oracle_queries": 13872.375,
+          "mean_replayed_actions": 188549.375,
+          "net_dirty_bits": 0,
+          "runs": 16,
+          "sha256_restored": 16
+        },
+        "seed_count": 8,
+        "variants_per_seed": 2
+      }
+    ],
+    "seeds_per_R": 8,
+    "total_automata": 112
+  },
+  "wave": "wave44c"
+}
