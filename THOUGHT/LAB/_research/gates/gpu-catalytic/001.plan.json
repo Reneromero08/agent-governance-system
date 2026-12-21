@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v22_gpu_concurrent_transformer",
+  "objective": "Reduce end-to-end wall-clock latency (ms) of dual-stream co-execution on a real NVIDIA RTX 3060 (sm_86) running a live 32-layer 1.07B-parameter (2.00 GB) quantized causal Transformer on CUDA Stream 0 concurrently with two 1.00 GB in-place co-processor jobs on CUDA Stream 1 under a strict zero-extra-VRAM-allocation ceiling, while preserving bit-exact 2.00 GB VRAM restoration and zero GPU Transformer logit drift",
+  "metric": "mean end-to-end dual-stream co-execution wall-clock time in milliseconds per full 32-layer (2.00 GB) Transformer pass plus two 1.00 GB idle-bank co-processor jobs across 12 virgin paired instances per holdout stratum on an NVIDIA RTX 3060",
+  "direction": "min",
+  "mechanism": "Dual-stream GPU catalytic idle-bank borrowing via hand-crafted sm_86 PTX loaded through libcuda.so.1 (zero CUDA SDK): while CUDA Stream 0 executes live 16-layer Transformer Bank b (1.00 GB), CUDA Stream 1 borrows idle Bank 1-b (1.00 GB) directly in-place inside GDDR6 VRAM at 250-440 GB/s with zero PCIe traffic and zero extra cuMemAlloc calls, synchronized via hardware cuEventRecord/cuStreamWaitEvent, restoring all 2.00 GB of live Transformer weights bit-for-bit before Stream 0 reads the bank",
+  "baseline": "Full-speed pinned-memory (cuMemAllocHost, ~22 GB/s PCIe Gen4 x16) dual-stream PCIe Evict + Clean GPU Kernel + Reload co-execution using the exact same zero-extra-VRAM ceiling and CUDA stream/event handoff",
+  "baseline_reason": "On our bounded RTX 3060 diagnostic pilot, pinned cuMemAllocHost PCIe Gen4 x16 achieved 22.05 GB/s (90.71 ms per 1.00 GB round-trip), beating pageable malloc PCIe (7.01 GB/s, 285.15 ms) by 3.14x and providing the strongest honest zero-extra-VRAM non-catalytic GPU offload baseline on this hardware",
+  "prediction": "Across all three virgin RTX 3060 holdout strata (virgin_gpu_h3_1gb_s990001: 44.7M non-abelian Heisenberg H_3 commutators; virgin_gpu_krylov_d2_67m_s990002: 67.1M-vertex D=2 catalytic reachability; virgin_gpu_krylov_d3_67m_s990003: 67.1M-vertex D=3 catalytic reachability), dual-stream in-VRAM catalytic co-execution saves at least 25.0 ms per full 2-bank 1.07B-parameter Transformer pass after subtracting the 95% Student-t paired half-width, with 0 extra cuMemAlloc calls, 0 corrupted bits across all 2.00 GB of live Transformer VRAM, 0 GPU Transformer logit drift, 0 ground-truth mismatches, and 0 escaped omit-uncompute kills",
+  "falsifier": "Any virgin holdout stratum saves fewer than 25.0 ms after uncertainty deduction against full-speed pinned PCIe Gen4 x16, allocates any extra VRAM during co-execution, exhibits any bit mismatch on 2.00 GB VRAM restoration, exhibits any live 32-layer GPU Transformer logit drift, produces any ground-truth error, drops below 25.0 ms of causal signal when in-VRAM catalytic borrowing is suppressed (kill mode 1), or lets an omit-uncompute sabotage (kill mode 2) escape 2.00 GB digest and live GPU Transformer logit drift detection",
+  "intervention": "mean extra dual-stream co-execution wall-clock time in milliseconds forced on the RTX 3060 when in-VRAM catalytic borrowing is suppressed (kill mode 1, forcing fallback to full-speed pinned PCIe Gen4 x16 Evict + Clean GPU Kernel + Reload)",
+  "negative_control": "total count across all 12 holdout instances of 2.00 GB VRAM restoration digest mismatches, 16 MB CPU FIPS 180-4 SHA-256 spot-check mismatches, live 32-layer GPU Transformer logit mismatches, ground-truth co-processor errors, or undetected omit-uncompute sabotage runs (kill mode 2, which must fail both VRAM restoration digest and live 32-layer GPU Transformer logit parity)",
+  "uncertainty_method": "95% Student-t paired half-width (2.201 * sample_std(baseline_ms - candidate_ms) / sqrt(12)) over 12 virgin paired instances per stratum on the RTX 3060",
+  "min_effect": 25.0,
+  "min_signal": 25.0,
+  "max_noise": 0,
+  "caps": {
+    "extra_vram_alloc_calls": 0,
+    "net_dirty_bits": 0,
+    "gpu_transformer_logit_drift": 0,
+    "stratum_seconds": 60
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "virgin_gpu_h3_1gb_s990001",
+    "virgin_gpu_krylov_d2_67m_s990002",
+    "virgin_gpu_krylov_d3_67m_s990003"
+  ]
+}
