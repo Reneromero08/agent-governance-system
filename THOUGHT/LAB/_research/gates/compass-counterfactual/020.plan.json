@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/019",
+  "change": "Replace a global diminishing returns law with audited local reads in unfamiliar, rewired conditional programs. Synthesize a reusable interpreter and compile guaranteed disagreements through it.",
+  "objective": "Replace a stream of unfamiliar calculation sheets offline, reproducing every cell value and inspection path on every possible input with fewer paid recalculations.",
+  "metric": "Total paid full-sheet executions per stratum from empty memory including later installation and transfer. Report all inspected ports, wire, software compilation, checking and storage separately.",
+  "direction": "min",
+  "mechanism": "Construct missing local program branches and compose their exact activation constraints through partially reconstructed calls. Greedily satisfy multiple distinct disagreements in one input. Carry the discovered executable rules across wiring changes.",
+  "baseline": "Best stratum total of uniform unresolved assignment, single rarest gap with random completion, and simultaneous synthesis forgetting rules on every rewiring. All reconstruct the same conditional programs within a sheet.",
+  "baseline_reason": "The first two reuse every local program and skip all solved inputs. Targeting rare gaps directly tackles the coverage tail. Cold simultaneous synthesis isolates transfer.",
+  "prediction": "Save at least two whole executions per stratum versus the strongest rival, including two versus disabling joint synthesis.",
+  "falsifier": "Any wrong value or path, control drift, exceeded budget or missed margin stops local tuning before the next stratum.",
+  "intervention": "Extra executions when targeting one rare gap with uniform completion rather than synthesizing one input across compatible gaps.",
+  "negative_control": "Count sheet transcripts or learned programs changed by inverting then decoding all returned value bits in an independent twin.",
+  "uncertainty_method": "One frozen paired stream. Fixed random controls, no statistical extrapolation. No filtering, retries or tuning.",
+  "min_effect": 2,
+  "min_signal": 2,
+  "max_noise": 0,
+  "caps": {
+    "calls": 512,
+    "reads": 262144
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "mixed1002101",
+    "dense1002201",
+    "short1002301"
+  ]
+}
