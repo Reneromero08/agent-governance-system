@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/023",
+  "change": "Replace batch scoring of every address expression with single-rack physical intervention and induction of binding predicates from positive and negative substitutions. No previous data reused. New claim is that the acquired predicates can identify unfamiliar profile wirings after calibration on just one source and validation against seven counterexample devices.",
+  "objective": "Measure the competitive price of 96 complete anonymous mappings per family including intervention and induction. Separate paired capability endpoint in induction_capability.plan.json, independent of any price benefit.",
+  "metric": "Total scalar local pilots plus complete joint service comparisons, one call each. Full completion mandatory for candidate and direct comparator. Count every child training call again in each stratum, common frozen parent is sunk. Log raw word and population work separately.",
+  "direction": "min",
+  "mechanism": "Sample raw transactions through local pilot equivalence classes. On first distinguishing physical witness actively change one address at a time. Induce selectors from the intervention outcomes, challenge each site and veto on a cross-device counterexample.",
+  "baseline": "Cheapest complete direct joint composition using first variable local views, or applying the same learner from scratch per new rack. Also log blind search separately.",
+  "baseline_reason": "First-variable concatenation uses the same parent as a human programmer, benefits from the physical factorization, skips training and can stop scanning immediately. Per-device synthesis isolates reuse.",
+  "prediction": "A single induced program will transfer after physical address swaps and deletion challenges. I expect the hand-programmed direct comparator to avoid the acquisition expense. Require 32 fewer transactions in every stratum to claim competitive advantage. No tuning on prices.",
+  "falsifier": "Failure to complete any live or direct rack, a price tie, margin below 32, cap breach, negative control discrepancy or surviving child deletion closes competition without tuning.",
+  "intervention": "Count of complete mappings lost after deleting the child operation while retaining the exact same local readings and executing all inherited proper-channel tests available to this matcher.",
+  "negative_control": "Number of changed mapped positions, receipts or programs after consistently relabeling opaque responses and reversing reference order, then decoding.",
+  "uncertainty_method": "Exact deterministic paired totals on all fixed cases. No stochastic generalization or repeated fits.",
+  "min_effect": 32,
+  "min_signal": 96,
+  "max_noise": 0,
+  "caps": {
+    "calls": 100000,
+    "raw_letters": 3000000,
+    "training_candidates": 320,
+    "per_rack_joint": 640,
+    "tape_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "joint_ring5_482511",
+    "joint_grid7_482712",
+    "joint_layer5_482513"
+  ]
+}

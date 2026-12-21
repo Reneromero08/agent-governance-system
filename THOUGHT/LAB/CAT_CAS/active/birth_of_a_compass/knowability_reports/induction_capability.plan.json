@@ -1,0 +1,38 @@
+{
+  "id": "induction-capability-024",
+  "competition": "compass-counterfactual/024",
+  "parent_sha256": "3d3717b82ca412f90eebe87fa3b4cfdaa6955e28d3e0106a03a82bd3408e1f45",
+  "holdouts": [
+    "joint_ring5_482511",
+    "joint_grid7_482712",
+    "joint_layer5_482513"
+  ],
+  "train_seed": 482310,
+  "training_devices": 8,
+  "required_training_splits": 8,
+  "required_training_splits_after_erasing_pilot_values": 0,
+  "per_family": {
+    "racks": 96,
+    "live_exact": 96,
+    "parent_only": 0,
+    "child_deleted": 0,
+    "erased_training_only": 0,
+    "erased_pilots_max": 24,
+    "blind_replanning_max": 24,
+    "shuffled_pilots_max": 24,
+    "negative_control_discrepancies": 0
+  },
+  "requires": [
+    "Verified parent before training",
+    "No holdout synthesis or feedback in the live arm",
+    "No training address or hidden values in the child packet",
+    "A demonstrated independent obstruction for all proper subsets",
+    "All four inherited local effects present in the promoted joint operation",
+    "Restored tape and valid costs under common caps",
+    "No false positive matches in any arm",
+    "Every station removal destroys the witnessed distinction",
+    "Address replacement outcomes agree with the induced selector for all 32 substitutions",
+    "No acquisition counterexample on seven further training devices"
+  ],
+  "rule": "Conjunction on the same three complete strata. No rival gain or price threshold. One gate, one immutable stream. No rescue by pooling."
+}
