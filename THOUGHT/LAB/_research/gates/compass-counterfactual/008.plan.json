@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/007",
+  "change": "Replace graph-specific bounds with an empirical law of experimental composition learned from anonymous real library responses. Treat unresolved matches as the demand for new tests.",
+  "objective": "Identify all sixteen anonymous library configurations on each fresh rack with less total priced service work including discovery.",
+  "metric": "Sum of 16 plus input bytes per service call in development and deployment over 96 fresh racks per family. Add 4096 for each rack with residual ambiguity. Protect full coverage separately. Report planning, output, verification, memory and CPU separately.",
+  "direction": "min",
+  "mechanism": "Learn conditional survival and creation of pair distinctions after recombining purchased experiments. Use unresolved pair costs to bid on new programs and propagate paid improvements as both instruments and parents.",
+  "baseline": "Cheapest of shortlex, independent multiscale random, immediate stop on complete separation with independent random inputs, and uniform recombination with identical replay and parent rules.",
+  "baseline_reason": "Check cheap syntax coverage, long high-entropy probes, stopping early, and the same generator without learned experiment selection.",
+  "prediction": "Save 1536 service work units per family versus the cheapest simple method and 768 against disabling recursive promotion while solving every map.",
+  "falsifier": "Any unresolved live map, invalid support, broken tape restoration, sensitivity to reference order, inadequate saving or failed intervention stops this mechanism.",
+  "intervention": "Positive part of the additional total bill when newly composed probes remain usable in diagnosis and updates but cannot become parents.",
+  "negative_control": "Count differing chosen words and deployment traces after reversing the anonymous reference order with the same hidden services.",
+  "uncertainty_method": "Exact finite deterministic totals only for every case in SPINDLE_TEST.md with signed losses retained. No population estimate.",
+  "min_effect": 1536,
+  "min_signal": 768,
+  "max_noise": 0,
+  "caps": {
+    "columns": 96,
+    "bytes": 32,
+    "diagnostic calls per rack": 240
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "table951701",
+    "tokens951702",
+    "wrap951703"
+  ]
+}
