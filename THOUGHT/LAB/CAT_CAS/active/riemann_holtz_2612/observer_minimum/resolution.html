@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The observer's resolution</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1722;color:#eaf3fc;font:16px/1.5 system-ui;margin:0}
+main{max-width:820px;margin:auto;padding:clamp(16px,4vw,36px)}
+small{font:600 12px monospace;letter-spacing:.11em;color:#85e9d9}
+h1{font:normal clamp(30px,5vw,46px) Georgia;margin:.35em 0}h2{font-size:20px;margin:0}
+article{background:#13293b;border-radius:14px;padding:clamp(12px,3vw,24px);margin:1em 0}
+p{color:#c0d0de;margin:.7em 0}nav{display:flex;flex-wrap:wrap;gap:16px}
+select{margin-left:.5em;background:#1b3449;border:1px solid #567088;color:white;padding:7px;font:inherit;border-radius:6px}
+strong,a{color:#89e7db}b{color:#ffd28c}table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 4px;border-bottom:1px solid #2b455b}th{color:#adc2d2;font-size:14px}
+td:nth-child(2){width:46%;position:relative}i{position:absolute;bottom:2px;background:#89e7db;height:3px;left:4px}
+#result{font:normal 26px Georgia;color:#89e7db}footer{font-size:14px}
+</style>
+<main><small>QUANTUM GEOMETRY &nbsp; / &nbsp; 05</small>
+<h1>What can the observer resolve?</h1>
+<p>One sender and one receiver. Give the observer longer to wait or demand a more accurate prediction. Watch which hidden correlations become necessary.</p>
+<article>
+<h2>Fixed total coupling &middot; W = 1</h2>
+<p>Each row compares two states that agree on every smaller group. The states stay fixed when you change the settings.</p>
+<nav><label>Time limit<select id="time"><option>0.5</option><option>2</option><option>2&pi;</option></select></label>
+<label>Allowed error<select id="eps"><option>0.1</option><option>0.01</option><option>0.001</option></select></label></nav>
+<p id="result" aria-live="polite"></p>
+<p id="limit"></p>
+<table><thead><tr><th>Order</th><th>Peak gap</th><th>Evidence</th></tr></thead><tbody id="rows"></tbody></table>
+<p>Each peak uses nine simulated times. Bar length uses a logarithmic scale from 10&#8315;&#8313; to 2. A small sampled gap leaves the question open. The upper bound covers all times and states.</p>
+</article>
+<article><h2>Original coupling rule &middot; 1, &frac12;, &frac13;, ...</h2>
+<p>Here the total can grow. For <b>any chosen order</b>, a large enough pair of states can agree up to that order and still differ by <b>more than 0.65</b> throughout times 1.4 to 1.7. The proof uses extremely large coordinated groups of weakly coupled modes.</p>
+<p>This statement uses its own fixed window. It holds even when the detector averages across that window.</p></article>
+<footer><a href="RESOLUTION.md">Proof and costs</a> &middot; <a href="resolution.json">Ledger</a> &middot; <a href="hierarchy.html">Previous experiment</a></footer>
+</main>
+<script>
+const data={"budgets":[[{"degree":2,"order":4,"step":0.04892414486047464,"tail":0.0087890625},{"degree":3,"order":5,"step":0.004862843142612657,"tail":0.000823974609375},{"degree":4,"order":6,"step":0.0004860089146496232,"tail":6.1798095703125e-05}],[{"degree":5,"order":7,"step":0.015848304673766078,"tail":0.0158203125},{"degree":6,"order":8,"step":0.001579230848277044,"tail":0.0033900669642857144},{"degree":8,"order":10,"step":0.00015778122551974666,"tail":0.00010593959263392857}],[{"degree":13,"order":15,"step":0.0006354659188911358,"tail":0.030546924565080815},{"degree":15,"order":17,"step":6.352367485720954e-05,"tail":0.002826431823068121},{"degree":17,"order":19,"step":6.352161484712758e-06,"tail":0.00020511591147303048}]],"errors":[0.1,0.01,0.001],"normalized":[{"m":1,"by_horizon":[{"peak_pair_gap":0.2333057961,"quantized_max_errors":[0.0107049213,0.0005529572,8.64274e-05]},{"peak_pair_gap":0.9371646322,"quantized_max_errors":[0.0107643084,0.0014835257,8.16567e-05]},{"peak_pair_gap":1.0886621079,"quantized_max_errors":[0.0092101244,0.0008423468,6.02022e-05]}]},{"m":2,"by_horizon":[{"peak_pair_gap":0.0137777111,"quantized_max_errors":[0.0081562247,0.0010403796,0.0001027743]},{"peak_pair_gap":0.2390390421,"quantized_max_errors":[0.0133041881,0.000819709,0.0001044401]},{"peak_pair_gap":0.5948350006,"quantized_max_errors":[0.0099614619,0.0012924517,2.92388e-05]}]},{"m":3,"by_horizon":[{"peak_pair_gap":0.0004713261,"quantized_max_errors":[0.0100920878,0.0006748949,0.0001293821]},{"peak_pair_gap":0.0391568449,"quantized_max_errors":[0.0175471623,0.0021029181,9.70127e-05]},{"peak_pair_gap":0.3035544528,"quantized_max_errors":[0.0101727301,0.0008036108,0.0001344703]}]},{"m":4,"by_horizon":[{"peak_pair_gap":1.02205e-05,"quantized_max_errors":[0.0190199144,0.0012964886,5.50088e-05]},{"peak_pair_gap":0.0037025117,"quantized_max_errors":[0.0191395086,0.0010235393,0.0001286246]},{"peak_pair_gap":0.0805791204,"quantized_max_errors":[0.0050688789,0.0011345002,0.0001005526]}]},{"m":5,"by_horizon":[{"peak_pair_gap":1.678e-07,"quantized_max_errors":[0.0102166591,0.0002496483,6.34417e-05]},{"peak_pair_gap":0.0002570734,"quantized_max_errors":[0.0227849328,0.0013981445,0.0001503343]},{"peak_pair_gap":0.0189401596,"quantized_max_errors":[0.0047004567,0.0004328985,0.0001667225]}]},{"m":6,"by_horizon":[{"peak_pair_gap":2.1e-09,"quantized_max_errors":[0.0052981025,0.0008709641,7.40615e-05]},{"peak_pair_gap":1.33986e-05,"quantized_max_errors":[0.0137822393,0.000520632,0.0001160706]},{"peak_pair_gap":0.0030655303,"quantized_max_errors":[0.007844275,0.000582682,6.33151e-05]}]}]}, by=id=>document.getElementById(id);
+function draw(){
+ const t=by('time').selectedIndex,e=by('eps').selectedIndex,cut=2*data.errors[e];
+ const hi=t===0&&e===0?3:data.budgets[t][e].order;
+ let lo=0,rows='';
+ for(const d of data.normalized){
+  const gap=d.by_horizon[t].peak_pair_gap,order=d.m+2,yes=gap>cut;
+  if(yes)lo=order;
+  const width=96*(9+Math.log10(gap))/(9+Math.log10(2));
+  rows+='<tr><td>'+order+'</td><td>'+gap.toPrecision(4)+'<i style="width:'+width+'%"></i></td><td>'+
+   (yes?'<strong>Required</strong>':order>hi?'Can omit':'Unresolved')+'</td></tr>';
+ }
+ by('rows').innerHTML=rows;
+ by('result').textContent=lo===hi?'Exactly order '+hi:'Required order between '+lo+' and '+hi;
+ by('limit').textContent='A gap above '+cut+' rules out a predictor that sees only smaller groups. '+(lo===hi?'An exact calculation proves both bounds.':'The two bounds leave room for a better predictor or a stronger example.');
+}
+by('time').onchange=by('eps').onchange=draw;draw();
+</script></html>

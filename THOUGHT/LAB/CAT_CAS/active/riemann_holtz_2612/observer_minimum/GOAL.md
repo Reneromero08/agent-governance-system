@@ -481,3 +481,16 @@ time curve. At fixed N, singlet symmetry caps correlation order at
 ⌊3N/4⌋. The 16-mode pair agreed through seven modes and differed by
 7.62 percentage points in decoding success at 2π. Keep the goal open.
 Does a fixed error and time budget impose a uniform practical ceiling?
+
+### Quantum geometry 005 · how much can an observer resolve?
+
+[Proof and controls](RESOLUTION.md) · [Change the observer](resolution.html) · [Ledger](resolution.json)
+
+With total coupling fixed at one, prediction through time 0.5 to error
+0.1 requires exactly order three in the worst case. Waiting until time
+2 or tightening to 0.001 forces at least order four. At bounded total
+strength a finite horizon and precision always give a finite ceiling.
+With the original harmonic strengths, arbitrarily high orders can
+survive the same finite read window and tolerance. The proof requires
+enormous coordinated preparations. Keep the goal open for bounds that
+also charge preparation, coordination and repeated observations.
