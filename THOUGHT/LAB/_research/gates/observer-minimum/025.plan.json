@@ -1,0 +1,34 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/024",
+  "change": "Tighten to 7800 and use bounded preference flags to compute both branches from one common sum with exact multiply and shift maps.",
+  "objective": "Can one fixed site order meet 7800 advance and 5000 reply instructions on 64 sites alongside rotating order?",
+  "metric": "Paired full guest time ratio of best eligible rotation to best eligible fixed layout with both maxima capped, reporting feasibility separately.",
+  "direction": "min",
+  "mechanism": "Factor out the common whole cost. Use low-word product and shift for flag reversal and opposite preference carry in both layouts.",
+  "baseline": "Fastest eligible fixed SSE2 order across looped and compiled schedules with previous or factored arithmetic under identical memory limits.",
+  "baseline_reason": "Fixed order retains its cheaper reader, has both schedule options and gets the same exact maps and shared sum as rotation.",
+  "prediction": "Saving seven instructions per pair should put even the fixed loop below 7800. Rotation must separately save 5 percent against the best eligible direct method for a speed claim.",
+  "falsifier": "Any joint miss disqualifies that method. Any score, prefix, inverse or control error stops the batch. A small time difference cannot justify further tuning.",
+  "intervention": "Fraction of post-zero requests whose answers differ when applied to the immediately preceding layer",
+  "negative_control": "Faults under changed guards and changed future events including any difference in the state at the shared cut",
+  "uncertainty_method": "Largest deviation about six paired median total ratios after averaging complementary executions of each frozen stream.",
+  "min_effect": 0.05,
+  "min_signal": 0.1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "clean_bytes": 256,
+    "readonly_bytes": 61568,
+    "interval": 7800,
+    "reply": 5000
+  },
+  "trial_limit": 4,
+  "holdouts": [
+    "26981-26986-64-sparse",
+    "26981-26986-64-dense",
+    "26981-26986-64-burst",
+    "26981-26986-64-boundary",
+    "26981-26986-64-stress"
+  ]
+}
