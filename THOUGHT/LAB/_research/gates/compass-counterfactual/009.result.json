@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/relay_cert_pairs.json",
+  "sha256": "2d023caafef22a0034a1c33b1e2e9a73de0459292063df5c662c2cbc837f685a",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B audit_relay_cert.py check && python3 -B relay_cert_limits.py && python3 -B relay_cert_proof.py",
+  "limits": "Four of six live panels certified. Both fresh rare panels remain ambiguous. Simpler methods cost less on the other families. Zero necessary links. Earlier recovered failure is retrospective only."
+}
