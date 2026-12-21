@@ -1,0 +1,74 @@
+{
+  "plan_sha256": "276801d64ec6d46ac6e83dc536134cac9e95b61d434b9f8b54ba8ab0a8eb6864",
+  "rows": {
+    "mixed825802": {
+      "baseline": {
+        "costs": {
+          "max applications": 10056,
+          "max reads": 1045,
+          "max word": 6
+        },
+        "value": 20507
+      },
+      "candidate": {
+        "costs": {
+          "max applications": 69576,
+          "max reads": 5589,
+          "max word": 8
+        },
+        "value": 148375
+      },
+      "noise": 0,
+      "signal": 10048,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "narrow825803": {
+      "baseline": {
+        "costs": {
+          "max applications": 130240,
+          "max reads": 6877,
+          "max word": 12
+        },
+        "value": 304537
+      },
+      "candidate": {
+        "costs": {
+          "max applications": 130240,
+          "max reads": 6877,
+          "max word": 12
+        },
+        "value": 304537
+      },
+      "noise": 0,
+      "signal": 0,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "split825801": {
+      "baseline": {
+        "costs": {
+          "max applications": 10056,
+          "max reads": 1045,
+          "max word": 6
+        },
+        "value": 20259
+      },
+      "candidate": {
+        "costs": {
+          "max applications": 21504,
+          "max reads": 2465,
+          "max word": 8
+        },
+        "value": 48315
+      },
+      "noise": 0,
+      "signal": 79048,
+      "uncertainty": 0,
+      "valid": true
+    }
+  },
+  "trials": [
+    "energy-and-cancellation"
+  ]
+}

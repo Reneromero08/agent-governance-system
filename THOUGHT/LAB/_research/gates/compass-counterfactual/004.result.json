@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/energy_pairs.json",
+  "sha256": "f9db66ee9309187aeb46835734a81bafb33173d21ee95a56308ba2e7051357ed",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B audit_energy.py check",
+  "limits": "Exact returns on nine fresh devices. Physical cost below the required saving on all three strata. No tuning. Reused each assigned family commissioning ledger and billed once per stratum."
+}
