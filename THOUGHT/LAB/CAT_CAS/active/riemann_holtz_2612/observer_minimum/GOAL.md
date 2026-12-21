@@ -431,7 +431,14 @@ work a direct implementation cannot absorb.
 law determine which distinctions can become records and how influence
 travels? Supply no initial ray, observer, split or measurement alphabet.
 [Three-round contract](INTRINSIC.md). The prior history and network
-studies remain closed. Synthesize and stop after three rounds.
+studies remain closed.
+
+**Three rounds complete · stopped.** [Proof and controls](INTRINSIC_RESULT.md)
+· [Replay](intrinsic.html) · [Ledger](intrinsic.json). A real four-cycle
+can exchange an identifiable unordered pair. The same physical law
+and coherent trajectory admit both perfect symbol transfer and isolation
+when roles and alternative inputs vary. No unique observer or spatial
+geometry identified. No further round scheduled.
 
 ## Persistent research goal · consistency across all histories
 

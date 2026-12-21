@@ -76,3 +76,10 @@ Count data, searches, verification, and assumptions. The direct model
 is a global reversible orbit. A conditional description or a trace
 distance does not establish autonomous observation. Synthesize all
 outcomes, preserve the evidence, post the handoff and stop at 3/3.
+
+## Closeout · stopped at 3/3
+
+[Proof and controls](INTRINSIC_RESULT.md) · [Replay](intrinsic.html) ·
+[Ledger](intrinsic.json). Time relations are intrinsic. The law alone
+did not determine which variations count as interventions on a role.
+Protocol frozen at 55df3fcd8. No fourth round.
