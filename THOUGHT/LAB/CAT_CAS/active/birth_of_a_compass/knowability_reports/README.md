@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[When verifying a saving costs the entire saving](tide.md) shows how one early experiment can pay for many later jobs, why the learner missed it, and what its own receipts cannot establish.
+
 [The exact price of curiosity](briar_unique.md) shows why every universally optimal forecast starts with the same reading and prices a deliberate detour.
 
 [When the best experiment leaves the natural trajectory](briar.md) learns a minimum-cost way to challenge a forecast, with a random case where following the process alone needs an extra reading.
