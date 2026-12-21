@@ -1,0 +1,20 @@
+{
+  "scope":"CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces":"compass-counterfactual/003",
+  "change":"Replace discrete completion search by exact complex action modeling. A learned sum of squared operator lengths tests simultaneous closure. The learner cancels long terms in stored adjoints to derive a new action alphabet and returns to the full alphabet only on a physical residual.",
+  "objective":"Predict every future return from a fresh source with less total physical work including inherited training",
+  "metric":"Sum of distinct paid readings plus physical action applications including rollback across three deployments and all family training. Report controller arithmetic, replay, grading and memory separately.",
+  "direction":"min",
+  "mechanism":"Learn total energy as a short word polynomial and derive actions with short adjoints by linear elimination. Expand the resulting span and let measured missing energy reopen closed subspaces.",
+  "baseline":"Best exact arm per stratum of direct one-letter extension and the same energy solver with ordinary actions only",
+  "baseline_reason":"Protect both direct prediction without commissioning and a matched certificate without action invention. Give both access to the same data and caps.",
+  "prediction":"Save at least 100 physical units per three-device stratum over the strongest exact baseline and 100 versus removing derived actions. Sparse training directions must not induce false closure.",
+  "falsifier":"A miss, cap, invalid proof, failed control or inadequate gain on any required stratum stops the mechanism. One frozen trial.",
+  "intervention":"Positive part of the complete cost saved versus the same energy procedure without synthesized actions. Count zero if that comparator fails.",
+  "negative_control":"Count live devices whose work, status or selected action recipes change under simultaneous complex conjugation.",
+  "uncertainty_method":"Exact census, no population inference. ENERGY_TEST.md fixes the three fresh streams, prior billing, cap rules, controls and proof checks.",
+  "min_effect":100,"min_signal":100,"max_noise":0,
+  "caps":{"max reads":25000,"max applications":2000000,"max word":128},
+  "trial_limit":1,
+  "holdouts":["split825801","mixed825802","narrow825803"]
+}
