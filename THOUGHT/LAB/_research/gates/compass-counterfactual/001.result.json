@@ -1,0 +1,6 @@
+{
+  "evidence":"CAT_CAS/active/birth_of_a_compass/knowability_reports/regret_pairs.json",
+  "sha256":"3cd622e28b77f23e2d9579f1bb8b2748c76931deea241ec772d9c11ac2bcb05c",
+  "replay":"cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B audit_regret.py check && python3 -B regret_bound.py",
+  "limits":"One finite stream with deterministic reversible products. Oracle lower bounds apply to fixed prefix budgets only. All four primary cost comparisons failed. Stop local tuning."
+}

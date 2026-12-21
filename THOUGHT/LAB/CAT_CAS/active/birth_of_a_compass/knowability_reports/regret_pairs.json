@@ -1,0 +1,104 @@
+{
+  "plan_sha256": "3968a776d2f27f794fadee632deeb7da2fec414390fcddead314822e0756b65d",
+  "rows": {
+    "eight128": {
+      "baseline": {
+        "costs": {
+          "history cells": 0,
+          "max operations": 5016,
+          "max reads": 296,
+          "max simulation units": 0
+        },
+        "value": 3111.0520833333335
+      },
+      "candidate": {
+        "costs": {
+          "history cells": 126,
+          "max operations": 11330,
+          "max reads": 375,
+          "max simulation units": 3611
+        },
+        "value": 6533.708333333333
+      },
+      "noise": 0,
+      "signal": 0.0,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "eight8192": {
+      "baseline": {
+        "costs": {
+          "history cells": 0,
+          "max operations": 16060,
+          "max reads": 466,
+          "max simulation units": 0
+        },
+        "value": 8327.322916666666
+      },
+      "candidate": {
+        "costs": {
+          "history cells": 126,
+          "max operations": 16060,
+          "max reads": 527,
+          "max simulation units": 2578
+        },
+        "value": 8943.822916666666
+      },
+      "noise": 0,
+      "signal": 0.0,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "six128": {
+      "baseline": {
+        "costs": {
+          "history cells": 0,
+          "max operations": 1180,
+          "max reads": 126,
+          "max simulation units": 0
+        },
+        "value": 881.3020833333334
+      },
+      "candidate": {
+        "costs": {
+          "history cells": 126,
+          "max operations": 3312,
+          "max reads": 164,
+          "max simulation units": 1164
+        },
+        "value": 1634.4375
+      },
+      "noise": 0,
+      "signal": 0.0,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "six8192": {
+      "baseline": {
+        "costs": {
+          "history cells": 0,
+          "max operations": 6220,
+          "max reads": 289,
+          "max simulation units": 0
+        },
+        "value": 6668.083333333333
+      },
+      "candidate": {
+        "costs": {
+          "history cells": 126,
+          "max operations": 6220,
+          "max reads": 289,
+          "max simulation units": 1348
+        },
+        "value": 6997.072916666667
+      },
+      "noise": 0,
+      "signal": 492.3645833333333,
+      "uncertainty": 0,
+      "valid": true
+    }
+  },
+  "trials": [
+    "online-price-replay"
+  ]
+}
