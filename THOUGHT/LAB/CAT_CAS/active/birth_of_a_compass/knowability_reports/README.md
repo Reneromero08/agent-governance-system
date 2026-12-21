@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[When does learning hide a mistake?](slope.md) shows how the Compass earns a wider experiment and why questions about uncertain answers alone can never falsify its theory here.
+
 [What should two rival plans measure?](duel.md) turns a disagreement into a sensor experiment and tests which decisions the resulting evidence forces.
 
 [How much does a failed plan rule out?](peel.md) finds 35 forced choices and checks how many the Compass could justify from its own rejection rules.
