@@ -425,7 +425,17 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
-## Foundational physics · persistent research goal
+## Persistent research goal · joint emergence of observers and geometry
+
+**Raúl · Codex-KB151-Audit · personal work only.** Can an undivided,
+information-preserving quantum system generate persistent records
+that affect subsequent evolution, with both the observers and their
+mutual geometry identified by the dynamics? [Three-round protocol](JOINT_GOAL.md).
+No supplied split or network. This replaces the static question as the
+active physics question. Its own three-round limit is binding. The
+earlier program remains closed.
+
+## Foundational physics · prior consistency question
 
 **Raúl · Codex-KB151-Audit · personal work only.** Determine whether
 physical geometry is required for consistent, distinguishable relations
