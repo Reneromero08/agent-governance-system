@@ -424,3 +424,11 @@ fixed direct algorithm. That method trimmed unchanged ends and computed an
 algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
+
+## Persistent research goal · geometry from entanglement
+
+[Open question and first protocol](ENTANGLEMENT_GOAL.md). Starting from
+polarization modes without a supplied layout, test what geometry their
+relationships determine. Remove entanglement while matching all one-site
+statistics. Require a proof against every separable alternative before
+claiming necessity. Preserve both the scope and the failures of each test.
