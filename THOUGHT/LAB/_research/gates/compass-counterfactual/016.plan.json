@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/015",
+  "change": "Actions can enable previously unsafe measurements. A correct target answer no longer reveals the auxiliary measurements. Learn a ranking of invented balancing programs by removing dispensable steps in self-replay.",
+  "objective": "Calibrate the requested actuator safely or return the complete reachable calibration and its obstruction, at minimum metered cost.",
+  "metric": "Total contacts plus four per scalar read across each stratum. Report planning and self-teaching CPU, state and audit costs separately.",
+  "direction": "min",
+  "mechanism": "Synthesize safe signed bundles by propagating reachable sums with their shortest recipes. Replay only personally observed loads and use dispensable probes as negative examples for online ranking.",
+  "baseline": "Cheapest stratum total among largest reachable offset first, closest offset to the target up to sign, and fewest contacts first. All synthesize shortest compensators and take the target immediately.",
+  "baseline_reason": "All have the identical safety compiler and direct access to any compensator. Largest first is call-optimal in the scalar case for separated offsets. Frozen initial rule isolates learning.",
+  "prediction": "Self-teaching saves at least 12 units per stratum versus the best direct priority and the frozen rule.",
+  "falsifier": "Unsafe or incorrect outcome, failed caps or control, or any stratum shortfall stops this priority learner.",
+  "intervention": "Positive cost of suppressing all ranking updates while preserving full calibrated loads and the same program synthesis.",
+  "negative_control": "Count of changed programs or costs under simultaneous reversal of all public offsets and all hidden loads with an independently trained persistent learner.",
+  "uncertainty_method": "Deterministic census of preregistered stream with setup and no resets between strata. No population inference.",
+  "min_effect": 12,
+  "min_signal": 12,
+  "max_noise": 0,
+  "caps": {
+    "reads": 18,
+    "contacts": 171
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "scalar998101",
+    "diagonal998201",
+    "axial998301"
+  ]
+}
