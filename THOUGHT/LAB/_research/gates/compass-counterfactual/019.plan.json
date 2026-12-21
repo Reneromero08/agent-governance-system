@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/018",
+  "change": "Replace launch decisions by exact subset prediction throughout an arrival stream. Integer readings with a known diminishing returns law permit equality of unresolved extensions and tests for independent factors.",
+  "objective": "Return an offline exact model of every configuration after each handle arrives, at lower paid measurement cost over the full stream.",
+  "metric": "Sum 64 plus enabled handles per integer observation per board including discovery. Account for CPU, memory, wire and replay separately.",
+  "direction": "min",
+  "mechanism": "Compile future-equivalent configurations into representatives. Learn which previously independent factors the new handle joins by omitting groups and learning a price-sensitive decision tree from past couplings.",
+  "baseline": "Cheapest of midpoint group search, individual deletion and learned search without interior marginal bounds. All get identical decomposition and representative reuse.",
+  "baseline_reason": "Midpoint discovers the same factors without learning frequencies. Individual deletion avoids group planning entirely. Direct representative probing controls for interpolation.",
+  "prediction": "At least 128 tariff units saved per device over the strongest alternative including the fixed group tree.",
+  "falsifier": "Any missed margin, wrong model, failed control or exhausted resource stops the stream at that stratum.",
+  "intervention": "Extra tariff paid replacing the learned search by midpoint splits with identical marginal completion.",
+  "negative_control": "Count boards with trace, tariff or model changes under inverted then decoded ten-bit wire values.",
+  "uncertainty_method": "One ordered exact paired census. No population or wall-clock claim. No retries.",
+  "min_effect": 128,
+  "min_signal": 128,
+  "max_noise": 0,
+  "caps": {
+    "calls": 32768,
+    "visits": 8000000
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "mixed1001101",
+    "cover1001201",
+    "graph1001301",
+    "cap1001401"
+  ]
+}
