@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/005",
+  "change": "Replace hand-selected mask extension with self-supervised regression on reachable descendants of programs in opaque text editors. Freeze one inherited Eigen core and update its readout and executable memory across jobs.",
+  "objective": "Reproduce more externally specified strings within a fixed primitive-call budget on unseen Lab paths following a cold restart.",
+  "metric": "Exact transformations within 40 discovery calls per path on 64 fresh tasks per stratum. Replay chosen program separately, charge all training and deployment operations and account for CPU and memory.",
+  "direction": "max",
+  "mechanism": "Propagate attained similarity backwards through self-generated branches including failures, learn a value head on phase and ordinary features, and retain bounded reusable programs.",
+  "baseline": "Best count per stratum among short FIFO search, immediate similarity, nearest prior program plus immediate similarity, learned raw features alone and one-step credit.",
+  "baseline_reason": "Controls isolate stored programs, local targets, phase representation and value fitting under the same external access.",
+  "prediction": "At least four more exact jobs per 64 than the best direct arm, and at least two versus unrelated future labels.",
+  "falsifier": "Any protected count margin missed, failed cold replay, invalid label or budget violation stops local tuning.",
+  "intervention": "Positive part of exact count lost after rotating the future gains among expanded branches within each training job and retraining end to end.",
+  "negative_control": "Number of mismatched traces on fresh deployment after a separate process reopens the sealed live packet.",
+  "uncertainty_method": "One deterministic finite census as specified in OUTLOOK_TEST.md, no distributional or timing extrapolation.",
+  "min_effect": 4,
+  "min_signal": 2,
+  "max_noise": 0,
+  "caps": {
+    "max paid calls": 40,
+    "max execution": 40,
+    "memory entries": 16
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "source921901",
+    "prose921902",
+    "proof921903"
+  ]
+}
