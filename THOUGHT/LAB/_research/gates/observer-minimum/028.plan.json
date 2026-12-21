@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/027",
+  "change": "Ask only for absence. Replace a terminal read by a paid path latch or an exact one-bit comparison between replayed endpoints.",
+  "objective": "Decide if any future command can light the sensor. Price each observation geometry and test if online comparison order helps beyond direct search.",
+  "metric": "Total QEMU elapsed ticks including observation and retirement against the fastest direct policy with equal access per paired seed and stratum.",
+  "direction": "min",
+  "mechanism": "Detect a repeated endpoint via a paid equality reading, merge its continuations and prioritize recent matching endpoints in a clean list.",
+  "baseline": "Fastest of short or long first terminal search, two path latches and insertion or reverse order direct equality searches.",
+  "baseline_reason": "The direct algorithms have the same depth promise, paid equality sensor, cache capacity and fallback. The endpoint sweep is query optimal for silence.",
+  "prediction": "On compact silent graphs paid equality should remove most actions. Adaptive order needs a further five percent total benefit against equal access for a speed claim.",
+  "falsifier": "Any wrong answer, negative control failure or cap overrun stops the batch. State proliferation may erase the gain over simple temporal observation.",
+  "intervention": "Fraction of the twelve matched positive companions missed by replacing endpoint equality with lamp equality per seed, minimized across all seeds.",
+  "negative_control": "Wrong verdicts under consistent state renumbering and complemented unused guards.",
+  "uncertainty_method": "Maximum absolute deviation from the six paired median total ratios in each family.",
+  "min_effect": 0.05,
+  "min_signal": 0.5,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 0,
+    "clean_bytes": 256,
+    "readonly_bytes": 61568
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "30701-30706-compact",
+    "30701-30706-aliases",
+    "30701-30706-overflow",
+    "30701-30706-positive"
+  ]
+}
