@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/questions_pairs.json",
+  "sha256": "66b67f5afe8efc2cfdfce40fef2f442dc85e391356c1dc13b8a0391ff29c9d10",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B -W error audit_questions.py check && python3 -B -W error verify_questions.py",
+  "limits": "Competition STOP. The greedy adaptive tree was identical, including deployment price. Separate preregistered capability in questions_capability.result.json. Hindsight fixed bound assumes one binary channel and the frozen population menu. Same fifteen structural types, fresh banks. No necessity for L3-specific words or lookahead. Archive sunk."
+}
