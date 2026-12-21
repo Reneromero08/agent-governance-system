@@ -56,6 +56,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Which discoveries can a different experiment replace?](ballast.md) compares equally priced successes and shows why seven necessary rounds can coexist with few indispensable individual readings.
 
+[Can a failed test tell the Compass what it must try next?](keystone.md) finds necessary groups from one-bit replies and checks which discoveries depend on the learned search strategy.
+
 [From a learned equation to a challenge](transport.md) tests a three-link chain and shows when a final probe can certify a predictor without adding a class.
 
 [Learning from a paid reference](access.md) shows why an unnecessary purchase can teach a reusable experiment and why no online rule always buys the minimum.

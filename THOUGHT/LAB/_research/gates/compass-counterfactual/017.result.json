@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/keystone_pairs.json",
+  "sha256": "c56d9337da22fc5d0784f424f05a36e63e42f4ccaa0f3b33779467d5b98993b6",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B -W error audit_keystone.py check && python3 -B -W error keystone_check.py && python3 -B -W error keystone_proof.py",
+  "limits": "One fixed stream of three different monotone services. Learning changes the search for pivotal positions. Linear, binary and uniform rivals derive the same groups. Gains are tariffs, not time. Calibration lost on eight sites versus uniform and the stratum margin reverses without site 33. Erasure links concern this procedure, not unavoidable physical access or invention of its supplied language."
+}
