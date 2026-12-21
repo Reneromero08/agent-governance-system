@@ -1,0 +1,18 @@
+{
+ "scope":"CAT_CAS/active/birth_of_a_compass/knowability_reports","replaces":"compass-counterfactual/001",
+ "change":"Move the decision ahead of closure. Derive distinguishing experiments from synchronized reachable states in two past models. Reuse their proof obligations only after physical revalidation, falling back to new discovery.",
+ "objective":"Reconstruct every reachable product under recurring and unfamiliar dynamics with less total work than direct exploration or sequential proof reuse.",
+ "metric":"Mean physical reads plus reversible operations including undo plus 512 per additional reference plus model product lookups for separation, prediction and proof compilation.",
+ "direction":"min",
+ "mechanism":"An eight-model recency archive generates minimum-size disagreements by synchronized term construction before any other commitment. Branch by observations and validate reusable certificates even after all rivals but one have been excluded.",
+ "baseline":"Minimum total per stratum of deferred, prepay, ordered stock pairs, same archive with sequential proof checks alone, same archive with the nine stock pair questions first",
+ "baseline_reason":"Includes identical prior models and certificate checking without synthesis as well as direct construction and a fixed shallow sensor bank. Give free hindsight policy selection to the rival.",
+ "prediction":"The compiler saves 5 units per world over every rival and 10 versus sequential validation per stratum despite planning charges. Opposite branch checks must confirm dependence.",
+ "falsifier":"Any comparison or correctness miss, wrong minimality, label dependence or cap stops local tuning. One frozen trial.",
+ "intervention":"Positive part of mean saving over the same memory and certificate learner deprived of model disagreement questions.",
+ "negative_control":"Number of episodes where reversing internal state indices changes questions, physical transcript or bill",
+ "uncertainty_method":"Exact paired stream census in DISPUTE_TEST.md. Random 779141 / 779142 / 779143. Three interleaved panels of 96. Count all discovery, attempted guesses, verification and training on the stream. No population claim.",
+ "min_effect":5,"min_signal":10,"max_noise":0,"trial_limit":1,
+ "caps":{"max reads":25000,"max operations":2000000,"models":8,"max virtual products":2000000},
+ "holdouts":["return6","drift7","new8"]
+}
