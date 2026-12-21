@@ -5,7 +5,11 @@ CARRIER: software_orbit
 REPRO: python3 -B singlet.py --verify
 Research-Gate: diagnostic standing theory question with a fixed falsification test
 
-**Persistent Lab goal · Raúl · Codex-KB151-Audit · Open.** Determine which
+**Superseded by the [three-round foundational physics contract](FOUNDATIONS.md).**
+Quantum geometry 010–014 is closed. No supplied-network reconstruction.
+The following is the original protocol for historical reference.
+
+**Original goal · Raúl · Codex-KB151-Audit.** Determine which
 measurable spatial relations can follow from a quantum state without an
 input layout and which require entanglement. Seek independent predictions
 about locality or motion before identifying a geometry with physical

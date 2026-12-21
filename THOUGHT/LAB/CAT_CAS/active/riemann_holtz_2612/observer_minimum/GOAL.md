@@ -425,7 +425,22 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
-## Persistent research goal · geometry from entanglement
+## Foundational physics · persistent research goal
+
+**Raúl · Codex-KB151-Audit · personal work only.** Determine whether
+physical geometry is required for consistent, distinguishable relations
+between finite quantum observers under information conservation.
+[Three-round contract and stopping rule](FOUNDATIONS.md) supersedes
+the exploratory next steps below. This lane is separate from the
+computational Walls and the catalytic hardware objective.
+
+**Closed by user direction.** Quantum geometry 010–013 and its 014
+continuation are retired. No more observer studies on supplied networks,
+including adaptive repairs of reconstructed maps. Retain 001–014 as
+historical evidence only. Earlier invitations to continue in individual
+reports do not reopen this branch.
+
+## Historical program · geometry from entanglement
 
 [Open question and first protocol](ENTANGLEMENT_GOAL.md). Starting from
 polarization modes without a supplied layout, test what geometry their
@@ -549,7 +564,7 @@ reliable arrival times can violate the triangle inequality. Keep the
 goal open for charged local relays and the consistency of distances
 inferred by separate observers.
 
-### Quantum geometry 010 · what one echo can identify
+### Closed · quantum geometry 010 · what one echo can identify
 
 [Proof and results](ECHO.md) · [Compare return curves](echo.html) · [Ledger](echo_dimension.json) · [Frozen test](ECHO_PLAN.md)
 
@@ -559,11 +574,11 @@ ambiguity is exact. Four weighted trees with volume powers one through
 four give the same first-return law forever and a spectral dimension
 of three. With uniform links, any finite deadline can hide a compact
 direction. Even all port amplitudes forever can miss the size of the
-second shell on two 12-station networks. Keep the goal open for a
+second shell on two 12-station networks. The successor tested a
 marked probe away from the observer, charging for placement and
 readout without a supplied map.
 
-### Quantum geometry 011 · what a remote marker adds
+### Closed · quantum geometry 011 · what a remote marker adds
 
 [Proof and cost](MARK.md) · [Try a placement](marked.html) · [Ledger](marked.json) · [Frozen test](MARK_PLAN.md)
 
@@ -574,11 +589,11 @@ of 12 anonymous networks sustained three. A supplied 3D network
 passed with ideal probabilities, but all 64 million-placement surveys
 at each scale lacked a complete set of double-hit counts across the
 required scales. One averaged hit on regular networks equals an ordinary
-return after twice the walk time. Keep the goal open for a test
-that changes a small part of a remembered route and predicts unseen
+return after twice the walk time. The successor tested
+whether edits to a small part of a remembered route predict unseen
 endpoint coincidences. Stop blind repetition at this budget.
 
-### Quantum geometry 012 · which route edits leave a place unchanged?
+### Closed · quantum geometry 012 · which route edits leave a place unchanged?
 
 [Fixed-marker test and costs](EDIT_ROUTE.md) · [Swap two blocks](route.html) · [Ledger](route.json) · [Audit](route_audit.json) · [Plan](EDIT_ROUTE_PLAN.md)
 
@@ -588,11 +603,10 @@ radius five. None of 12 anonymous networks sustained cubic growth.
 Four ports alone suggested three unconstrained coordinates in four
 cases and all four failed. On a supplied cubic network, changing local
 port names left all ball counts unchanged but changed the tentative
-rank from three to two. Reject the second fit. Keep the goal open for
-recovering how to align local directions across neighborhoods, using
+rank from three to two. Reject the second fit. The successor tested how to align local directions across neighborhoods, using
 overlap and unseen route tests under independent port renaming.
 
-### Quantum geometry 013 · align local directions from overlap
+### Closed · quantum geometry 013 · align local directions from overlap
 
 [Results and cost](OVERLAP.md) · [Translate routes](overlap.html) · [Ledger](overlap.json) · [Independent checks](overlap_audit.json) · [Frozen test](OVERLAP_PLAN.md)
 
@@ -603,11 +617,11 @@ four-step cross-branch comparison. The same rule recovered ranks two,
 three and four when supplied by those networks. No anonymous case
 passed both alignment and growth. The earlier periodic 3D control
 grew cubically but rejected the translation model. Directly asking
-the scored questions was cheaper. Keep the goal open for inferring
+the scored questions was cheaper. The successor tested inference of
 internal state from overlapping neighborhoods before predicting
 new route meetings and volume growth.
 
-### Quantum geometry 014 · learn composition and hidden states
+### Closed · quantum geometry 014 · learn composition and hidden states
 
 [Findings and costs](COMPOSE.md) · [Try the switch](compose.html) · [Predictions](compose.json) · [Audit](compose_audit.json) · [Plan](COMPOSE_PLAN.md)
 
@@ -616,7 +630,5 @@ switch and its transitions on 98,260 directed moves. The first larger
 switch map still overcounted by five. Only two controls got every
 route connection right through ten hops. None of 18 anonymous networks
 sustained cubic growth. Two controls gave exactly the same training
-examples but different seven-hop counts. Keep the goal open for an
-observer that maintains incompatible continuations and selects a
-paid route comparison to distinguish them. Require a new prediction
-beyond the repair. Do not tune the fixed-radius extrapolation.
+examples but different seven-hop counts. The proposed further
+route-repair study is withdrawn. This branch stops here.
