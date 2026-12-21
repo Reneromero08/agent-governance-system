@@ -562,3 +562,18 @@ direction. Even all port amplitudes forever can miss the size of the
 second shell on two 12-station networks. Keep the goal open for a
 marked probe away from the observer, charging for placement and
 readout without a supplied map.
+
+### Quantum geometry 011 · what a remote marker adds
+
+[Proof and cost](MARK.md) · [Try a placement](marked.html) · [Ledger](marked.json) · [Frozen test](MARK_PLAN.md)
+
+A single marker and six queries distinguish 010's identical-echo pair
+in 32 travel ticks including retrieval. Repeated hits on one marker
+separate all four weighted growth controls in the ideal law. None
+of 12 anonymous networks sustained three. A supplied 3D network
+passed with ideal probabilities, but all 64 million-placement surveys
+at each scale lacked a complete set of double-hit counts across the
+required scales. One averaged hit on regular networks equals an ordinary
+return after twice the walk time. Keep the goal open for a test
+that changes a small part of a remembered route and predicts unseen
+endpoint coincidences. Stop blind repetition at this budget.
