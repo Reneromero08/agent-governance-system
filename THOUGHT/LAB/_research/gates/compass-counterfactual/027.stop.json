@@ -1,0 +1,4 @@
+{
+  "reason": "Gate stopped unscored on layer5 index 79, first fit, unit schedule. Word (0,0,1,2) collapses two source classes because squaring preserves every local odd cycle. The full eight-table check failed even though all 26 deployed representatives used the unchanged full word. No remaining cases scored. Grid's variable-fee margin also missed 12.",
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/strategy_stop.md and strategy_stop.json. From that directory run \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error strategy_stop.py check for deterministic training, independent cycle verification and spent prefix only. Frozen code 24a686cb5."
+}
