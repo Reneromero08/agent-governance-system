@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/prism_pairs.json",
+  "sha256": "b05212fd15332c344b2c4fcbf220d52088e73fb4649abb978d34397487579898",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B audit_prism.py check && python3 -B prism_proof.py",
+  "limits": "All 144 maps exact at a hypothetical read tariff of 32. Below the frozen minimum saving on pairs and quartets. The hand-derived code with identical planning exactly matched deployment and avoided training. Stop local tuning."
+}

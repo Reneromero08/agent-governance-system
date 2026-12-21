@@ -1,0 +1,74 @@
+{
+  "plan_sha256": "a52b598d5259c534a37583760bc107b94bd03ad128d74a5858e0ad1a3faa2d0e",
+  "rows": {
+    "irregular917213": {
+      "baseline": {
+        "costs": {
+          "max reads per map": 272,
+          "max word": 21,
+          "training reads": 0
+        },
+        "value": 746352
+      },
+      "candidate": {
+        "costs": {
+          "max reads per map": 274,
+          "max word": 20,
+          "training reads": 177
+        },
+        "value": 740220
+      },
+      "noise": 0,
+      "signal": 203412,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "pairs917211": {
+      "baseline": {
+        "costs": {
+          "max reads per map": 176,
+          "max word": 21,
+          "training reads": 0
+        },
+        "value": 486530
+      },
+      "candidate": {
+        "costs": {
+          "max reads per map": 176,
+          "max word": 20,
+          "training reads": 177
+        },
+        "value": 484674
+      },
+      "noise": 0,
+      "signal": 130358,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "quartets917212": {
+      "baseline": {
+        "costs": {
+          "max reads per map": 131,
+          "max word": 18,
+          "training reads": 0
+        },
+        "value": 359468
+      },
+      "candidate": {
+        "costs": {
+          "max reads per map": 138,
+          "max word": 17,
+          "training reads": 177
+        },
+        "value": 357896
+      },
+      "noise": 0,
+      "signal": 127596,
+      "uncertainty": 0,
+      "valid": true
+    }
+  },
+  "trials": [
+    "one-prism-stream"
+  ]
+}
