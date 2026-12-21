@@ -577,3 +577,17 @@ required scales. One averaged hit on regular networks equals an ordinary
 return after twice the walk time. Keep the goal open for a test
 that changes a small part of a remembered route and predicts unseen
 endpoint coincidences. Stop blind repetition at this budget.
+
+### Quantum geometry 012 · which route edits leave a place unchanged?
+
+[Fixed-marker test and costs](EDIT_ROUTE.md) · [Swap two blocks](route.html) · [Ledger](route.json) · [Audit](route_audit.json) · [Plan](EDIT_ROUTE_PLAN.md)
+
+One remote marker identifies the classes of routes reaching the same
+place. All 19 local counts matched independent graph search through
+radius five. None of 12 anonymous networks sustained cubic growth.
+Four ports alone suggested three unconstrained coordinates in four
+cases and all four failed. On a supplied cubic network, changing local
+port names left all ball counts unchanged but changed the tentative
+rank from three to two. Reject the second fit. Keep the goal open for
+recovering how to align local directions across neighborhoods, using
+overlap and unseen route tests under independent port renaming.
