@@ -257,3 +257,6 @@ balanced_s5_pingpong pruned (0.1066 s). Direct shared the sole small skip. Zero 
 ### 2026-12-22 · KBQA · recursive_observables · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/PULL_RESULT.md) · [Candidate](candidates/cand_s5_pull.py) · 126 exact no-row runs. One head coordinate forces at least floor(w/2)^w reads for literal expansion.
 balanced_s5_pingpong hybrid pruned (0.0608 s). Width 128 used 272 bits vs direct 208. All 55 transfer cases exact. [KBQA-20261222040451](../../../../_refactor/handoffs/KBQA-20261222040451.md).
+### 2026-12-22 · KBQA · shared_return_heads · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/BUNDLE_RESULT.md) · [Candidate](candidates/cand_s5_bundle.py) · Shared product discovery replaces literal expansion without a row. Exact on 8,190 small inputs and 55 transfer cases.
+balanced_s5_pingpong pruned (0.1713 s). Width 128 used 65 scans and 1,460 bits vs direct 208. [KBQA-20261222041527](../../../../_refactor/handoffs/KBQA-20261222041527.md).

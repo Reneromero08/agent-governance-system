@@ -431,7 +431,12 @@ work a direct implementation cannot absorb.
 Test whether the individual expansion can be eliminated within
 sub-square-root total workspace, including discovering the relationships.
 
-**Active · three rounds frozen.** Stop after the shared-head transfer audit.
+**Complete · 3/3 · transfer pruned.** [Results](BUNDLE_RESULT.md)
+· [Receipt](bundle_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222041527.md).
+Shared return heads replace individual expansion with polynomial work
+without a live row. The solver retains Θ(w) bits at balanced depth.
+The first five return heads distinguished all 65,536 width-16 inputs.
+C-Wall 2 remains open.
 
 ## Persistent research goal · recursive observables targeting C-Wall 2
 
