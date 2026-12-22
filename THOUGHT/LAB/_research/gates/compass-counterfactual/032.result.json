@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/coframe_pairs.json",
+  "sha256": "ae367d42f7d5bbcfe197e98f46c37c60623266d7f4fb9fbfd6d6021ff2b0e2b8",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B coframe_packet.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_coframe.py check && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_coframe.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error coframe_obstruction.py",
+  "limits": "Competition failed. Signed composition and orientation passed. No chain of three under either witness rule, no strict gradient link, no learning or transfer threshold. Post-hoc alternate signs establish ambiguity for 964 abstentions in the signed-involution model. Simulated full cubes with a supplied inference rule."
+}
