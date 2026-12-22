@@ -1,0 +1,28 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/078",
+  "change": "Remove the shared-phase assumption, known reference, minimum separation and known exception count. Synthesize a one-bit certificate from adversarial transfer failures. Require safety against arbitrary phases outside the predictive library.",
+  "objective": "Calibrate transport for a future donor update with an auditable worst-channel guarantee, using few one-bit readings despite wrong predictions.",
+  "metric": "Per family sum of 513 minus physical comparisons when both certification and blind adapter transfer succeed. Zero otherwise.",
+  "direction": "max",
+  "mechanism": "Use one measured phase as an additional variable in a separating-plane search. Fit a universal test by counterexamples. Compose measured donor patterns and challenge inferred repairs, recursively reusing or rejecting them.",
+  "baseline": "Best family score among direct bisection, fixed-axis differences, closed-form certification with prefix or balanced queries, and an analytic pilot-and-partition controller.",
+  "baseline_reason": "Analytic competitors know the strongest tangent construction and the exact v1 and v2 template operations. Include the same prediction candidates, fault handling and one-bit interface.",
+  "prediction": "Certify all six transfers per family, save six comparisons per family and lose at least three operator guarantees per family on removing the synthesized test and keeping all preceding calibration evidence.",
+  "falsifier": "Stop on unsound certificates, failed transfer, successful sham, inadequate savings or weak causal signal. Exact analytic recovery denies unique invention.",
+  "intervention": "Count successful installations in which an accepted block of at least two newly certified channels has a physically realizable counterexample matching all preceding replies but requiring a different transport without that reading.",
+  "negative_control": "Transfers passing operator and adapter error after cycling the final phase assignments one position.",
+  "uncertainty_method": "Exact finite totals, no extrapolation. Count training, optimization, verification, replay and attempted measurements separately.",
+  "min_effect": 6,
+  "min_signal": 3,
+  "max_noise": 0,
+  "caps": {
+    "models": 6,
+    "comparisons per model": 512
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "heron-product-83500",
+    "heron-quotient-83600"
+  ]
+}
