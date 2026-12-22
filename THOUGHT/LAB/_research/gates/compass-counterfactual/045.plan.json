@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/044",
+  "change": "End action-ranking edits. Ask whether all routes to identifying one unknown executable law require the information in a previously acquired law using finite relational sensing and indistinguishable rivals.",
+  "objective": "Discover a station's byte law and use it as a reference to discover another under provable informational dependence, without a scripted lesson order.",
+  "metric": "Sum of certified station laws available at each deadline through one purchase per edge over all assignments and layouts. Separate causal witnesses and advantage.",
+  "direction": "max",
+  "mechanism": "Blind difference readings on a connected network of anonymous 035/036 byte programs. Reuse 044 strict refinement and plan from disagreement about unresolved station laws. Export programs and attempt an isolated decoder on the next reading.",
+  "baseline": "Best by panel of conditional entropy, most immediate certified laws, minimum collisions, best fixed order per layout. Also report exact adaptive ceiling.",
+  "baseline_reason": "Greedy information and immediate goal policies test the planner. A best fixed order tests the value of feedback. Exhaustive identification over all probes bounds every alternative.",
+  "prediction": "At least one strict witness on each panel and at least 390 extra credits on each over the strongest baseline.",
+  "falsifier": "No link without different executable laws, prior certification, an actual new measurement, receiver knockout, decisive twins, and exhaustion of all alternative routes. No price pass on a tie.",
+  "intervention": "Number of assignments with a qualifying link lost by erasing the learned reference and by removing its last enabling measurement despite retaining every other measurement.",
+  "negative_control": "Reverse program labels in planning. Erase or swap the reference in the receiver. For strict links require ambiguity on erasure and exclusion of truth on swap.",
+  "uncertainty_method": "Exact finite census over all 6^5 assignments, for one canonical representative per connected graph shape. No IID or asymptotic inference.",
+  "min_effect": 390,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "worlds": 38880,
+    "edge_purchases": 194400,
+    "per_world": 5,
+    "partitions": 160,
+    "calibration_pairs": 65536
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "trees",
+    "unicyclic"
+  ]
+}
