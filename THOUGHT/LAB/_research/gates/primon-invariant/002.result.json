@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/pairs288.json",
+  "sha256": "bdbd71148ba219f013197aaf4217f6d85e3bf15fc1c44b68d06fac51137797c5",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit && bash ../compass_cpu.sh predict288.py --check && bash ../compass_cpu.sh verify288.py --check && bash ../compass_cpu.sh audit288.py --check",
+  "limits": "A deterministic closed catalogue of 99:1 synthetic mixtures with a known primary. Reported ties depend on calibrated intervals. Neither stratum clears 0.05 fewer rivals over the strongest comparator. No new test populations or tuning."
+}

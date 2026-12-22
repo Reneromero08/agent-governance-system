@@ -1,0 +1,60 @@
+{
+ "plan_sha256": "5ef0d685ed2f0dbca12277fa60784c6ebbdd2788110a07f8086577f89c054d60",
+ "rows": {
+  "cross_38_46_by_57_65_all_openers": {
+   "baseline": {
+    "costs": {
+     "catalogue_replies_per_episode": 18,
+     "mystery_replies": 2,
+     "public_means_per_episode": 30,
+     "train_coefficients": 8778,
+     "updates": 0
+    },
+    "value": 1.477366255144033
+   },
+   "candidate": {
+    "costs": {
+     "catalogue_replies_per_episode": 18,
+     "mystery_replies": 2,
+     "public_means_per_episode": 30,
+     "train_coefficients": 8778,
+     "updates": 4332
+    },
+    "value": 1.4526748971193415
+   },
+   "noise": 0.0,
+   "signal": 0.1831275720164609,
+   "uncertainty": 0,
+   "valid": true
+  },
+  "cross_47_56_by_66_75_all_openers": {
+   "baseline": {
+    "costs": {
+     "catalogue_replies_per_episode": 20,
+     "mystery_replies": 2,
+     "public_means_per_episode": 33,
+     "train_coefficients": 0,
+     "updates": 0
+    },
+    "value": 1.9933333333333334
+   },
+   "candidate": {
+    "costs": {
+     "catalogue_replies_per_episode": 20,
+     "mystery_replies": 2,
+     "public_means_per_episode": 33,
+     "train_coefficients": 8778,
+     "updates": 4332
+    },
+    "value": 1.9766666666666666
+   },
+   "noise": 0.0,
+   "signal": 0.19666666666666666,
+   "uncertainty": 0,
+   "valid": true
+  }
+ },
+ "trials": [
+  "seed288-partition"
+ ]
+}
