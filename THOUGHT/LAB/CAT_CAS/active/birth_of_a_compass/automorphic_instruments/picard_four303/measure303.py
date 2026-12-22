@@ -67,10 +67,19 @@ class Projector:
         u,v,y=fold(self.x,self.y,z)
         # Evaluate the same 26-term piecewise polynomials in compiled Horner form.
         # Kernel uses d=2*(8 log x - i) - 1 on piece i.
+        # PPoly chooses a piece at its left endpoint. Encode the right and
+        # left halves of each original piece separately, both starting at
+        # |d|=0 at the center. This preserves floor(t), even for d<0.
         powers=np.arange(len(k.poly))[::-1]
-        pp=PPoly(k.poly[::-1]*2.**powers[:,None],np.arange(k.poly.shape[1]+1)+.5)
+        coefficients=np.repeat(k.poly[::-1],2,axis=1)
+        coefficients[:,1::2]*=(-1.)**powers[:,None]
+        pp=PPoly(coefficients,np.arange(coefficients.shape[1]+1))
         def fast(x):
-            return pp(8*np.log(np.minimum(x,120.)))
+            t=8*np.log(np.minimum(x,120.))
+            i=np.floor(t)
+            d=2*(t-i)-1
+            slot=2*i+(d<0)
+            return pp(np.minimum(slot+abs(d),np.nextafter(slot+1,slot)))
         test=np.geomspace(1.01,130.,5001)
         discrepancy=float(np.max(abs(fast(test)-k(test))))
         field=np.empty_like(y)

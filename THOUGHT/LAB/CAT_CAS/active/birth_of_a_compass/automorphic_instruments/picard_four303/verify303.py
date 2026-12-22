@@ -83,10 +83,10 @@ def grade(pred,y,shift):
 
 
 def run():
-    sh=read("shell303.json")
-    check(pin("shell303.json")=="86d94b562d062c45cfabfb0ca5b4cb0d0066bd5c4b2f52a2e969cc0c18407b57","shell seal")
+    sh=read("fixed303.json")
+    check(pin("fixed303.json")=="6bb042e2e2fc8ad48518ab38be3dffca2488963ceb99973f2b7cc094ac144a41","shell seal")
     check(all(pin(Path("..")/p)==h for p,h in sh["inputs"].items()),"integrity")
-    check(len(set(sh["denied"]))==8 and "four302.json" in sh["denied"],"guard")
+    check(len(set(sh["denied"]))==10 and "four302.json" in sh["denied"],"guard")
     check(pin(OLD/"four302.json")=="8fa76927fe9498bf4c1ad7f2ba9290c15e87c82b6df02feae8b4ea3a4ffe9251","prior")
     frozen=read(OLD/"four302.json")
     check(frozen["observed"] is False and frozen["source"]==pin(OLD/"pred302.json"),"provenance")
@@ -138,13 +138,13 @@ def run():
     print(summary)
     print(primary)
     return dict(summary=summary,cases=cases,pins={str(p):pin(p) for p in (
-        "shell303.json","verify303.py","centers303.py",OLD/"four302.json",OLD/"audit302.json",
+        "fixed303.json","verify303.py","centers303.py",OLD/"four302.json",OLD/"audit302.json",
         OLD/"truth302.json",OLD/"pred302.json")})
 
 
 if __name__=="__main__":
     raw=(json.dumps(run(),indent=1,allow_nan=False,sort_keys=True)+"\n").encode("ascii")
-    out=Path("score303.json")
+    out=Path("result303.json")
     if sys.argv[1:]==["--write"]:
         with out.open("xb") as f:
             f.write(raw)

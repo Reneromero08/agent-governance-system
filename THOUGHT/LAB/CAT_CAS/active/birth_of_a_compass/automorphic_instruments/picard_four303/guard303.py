@@ -35,7 +35,7 @@ def gate(event,args):
 sys.addaudithook(gate)
 previous=here.parent/"picard_gas302"
 traps=[previous/(x+"302.json") for x in ("pred","four","audit","truth","score","packet")]
-traps.extend([here/"shell303.json",here/"score303.json"])
+traps.extend([here/f for f in ("shell303.json","score303.json","fixed303.json","result303.json")])
 for p in traps:
     try:
         p.read_bytes()
@@ -55,7 +55,7 @@ if blocked or allowed!=seen:
 obj.update(inputs=inputs,denied=sorted(p.name for p in traps))
 raw=(json.dumps(obj,sort_keys=True,allow_nan=False,indent=1)+"\n").encode("ascii")
 print("sealed",hashlib.sha256(raw).hexdigest())
-out=here/"shell303.json"
+out=here/"fixed303.json"
 allowed.add(out)
 if sys.argv[1]=="--write":
     with out.open("xb") as f:
