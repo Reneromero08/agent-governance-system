@@ -1,0 +1,36 @@
+# Maple · can the Compass learn which readings matter together?
+
+FRAME: readout
+OFF-FRAME: supervised verification across software encoders with supplied reference order
+CARRIER: catalytic_tape
+REPRO: python3 -B -m _tools.research_gate --before compass-counterfactual/084 from Lab
+MOONSHOT_BRANCH: birth_of_a_compass
+CORE_TARGET: Q34, identify informative measurements without disclosing a dependence order
+BRANCH_STATUS: OPEN
+OFF_MOONSHOT: benchmark construction supplies a common reference frame and controlled factorial interventions
+
+Research-Gate: diagnostic preregistration for compass-counterfactual/084.
+
+## Boundary
+
+[Page 12](Geometry_of_Knowability.pdf) shows that the information in an operation can depend on what else the observer retained. [Chime](chime.md) supplied a gate family. [Kauri](kauri.md) supplied a retrieval interface and optimized one separation at a time. [The board](../../../../_refactor/handoffs/NEON-20261222223720.md) warns about host translations. The [graph lead](../../../../_refactor/CONNECTIONS.md) on Joint Sampling motivates breaking the coupling while preserving every marginal. No other lane changes.
+
+Measure a learner with array inputs, binary training outcomes and no simulator. It sees shuffled rows of eight anonymous vector measurements. No word names, grouping, source identities, table generator, pair count, intended function, simulator calls, bit labels, masks or test data. One vector costs 128 real similarities, not one bit. The evaluator supplies the world, the common reference order, the supervision and a general search engine. Claim at most supervised discovery within those limits. A two-reading discovery means the learner itself selects the two indispensable instruments and a frozen function that transfers. A perfect revelation requires 256/256 in each bank. A competitive win and recursive invention are different claims. No recursive credit from this gate.
+
+## Frozen sources and construction
+
+Reuse only the four offline models, digests and CPU protocol in [KAURI_TEST](KAURI_TEST.md). Use new word assignments. Filter /usr/share/dict/american-english (SHA-256 9e66281f7e51445eab6857488ff6e3d768afffadb7fb1adbef5e4617bee4a53b) to sorted unique ASCII lowercase words of length 4 through 9, excluding all 777 Kauri words by casefold. Permute once with NumPy default_rng(94080). Archive the selection. First 128 are common references. Take disjoint successive batches of 14 words per bundle. Use 32 training bundles A to B, 64 sealed transfer bundles C to B, 64 more D to A. New allocations do not imply novelty to pretraining. No encoding transfer words until implementation, development evidence and learned .holo are committed. Do not batch-calibrate on tests.
+
+In one bundle the first two instruments measure the same ordered two-word repertoire, once per encoder. Each other instrument measures its own disjoint two-word repertoire, alternating encoders. A reading is the 128 raw cosines with the reference words in its own frame. Explore all 256 independent binary choices for the eight instruments. The supervisor rewards agreement of word identities on the first two. This factorial construction makes every single measurement exactly neutral and any rule missing either source at most half correct, even with all six distractors. It also makes generic deletion tests possible. Each bank uses the same hidden sensor permutation from default_rng(94081).permutation(8) so a discovered device retains its meaning. Shuffle development rows independently within 24 fit and 8 validation bundles (same generator after sensor draw). Learner may see both labeled splits. Keep individual predictions stateless. New test row orders use seeds 94082 and 94083.
+
+## Discovery and falsification
+
+Freeze one implementation before learning. Use equality of whole observations to find conflicts when channels are omitted. Search subsets by increasing size, prune with witnessed contradictions, choose first sufficient support in lexical order. A generic exact test, no privileged arity. Verify the selector separately on the same development inputs with a single source bit and parity of three other bits as outcomes, plus shuffled column names. A constant pair picker fails. A one-sensor majority must tie. Train no rule on these controls.
+
+Re-use Kauri's free expression generator and arithmetic evaluator on the selected leaves, with unary center, absolute value, sign and square, binary addition, subtraction and product, up to 13 nodes. Draw 2,048 trees from default_rng(94084), including unhelpful ones. Compute the mean of the resulting coordinates. Inputs to expressions are centered by their individual channel's fit mean. Fit a threshold in either direction on construction only. Prefer validation accuracy then fit accuracy then fewer nodes then earliest. Duplicate rows can be compressed by multiplicity. Do not supply equality, similarity, XOR, a cross term template or a distance as a primitive. The wrapper fits the threshold. Failure to learn an appropriate statistic is a result. Save and recompile from all development evidence. Recompilation should recover the same policy. It cannot prove ancestry.
+
+Compare the exact same search on all eight leaves, same seed and budget. Also search all 28 pairs for the best validation-then-fit threshold per method on raw and row-centered cosine, fit-mean corrected cosine, Euclidean and absolute distances and a ridge predictor (concatenate coordinate products and absolute differences of fit-mean corrected vectors, centered targets, intercept, unit ridge). Keep the strongest full-bank rival including flat search and the constant. No outcome selection for the candidate. All comparators may read all eight at test. Report actual selected reads. Ceiling on joint performance is 256 and on the marginal strategy 128. If a direct solution saturates, retain that obstruction.
+
+Score every replicate. Divide by 64 for effective decisions, verify invariance for the discovered instrument and report all rivals under the same weighting. Force independently replacing each required input by its other or original value with equal probability. This averages over the same four scored combinations and reduces any two-input policy to chance. Separately couple the second input to the third choice instead, leaving profiles and true labels unchanged. Check all marginal histograms. Retain old evidence. Require 192 correct and an exact support in each bank, both independent replacements at 128 and rewiring at 128. Check both columns alone, constant and full policy. Report paired differences. Any failed guard prevents promotion. No numerical tuning or second trial. Both strata form one sealed pass. No inference beyond these finite bundles.
+
+Charge all candidates the entire shared run CPU, including model loading, development, offline checks and scoring as an upper bound per arm. Include elapsed time, peak RSS, source and archive sizes, training measurements, access on test, reference encoding, verification and proposal counts. One 900 CPU second cap for the full shared run, independent replay reported separately. Save compact receipts, learned policy and sufficient evidence for deterministic offline replay. Use archived embeddings for replay, without re-encoding. No hardware claim or deployed weight edit.

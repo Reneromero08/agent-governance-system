@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/083",
+  "change": "Maple replaces adaptive retrieval with supervised acquisition of a sufficient set of anonymous instruments from conflicts between records. No question grammar, word list or candidate gallery is visible to the learner. Predict transferable joint evidence with exactly neutral single readings.",
+  "objective": "From anonymous reference-similarity profiles decide whether two strangers encoded the same word. Discover which readings to buy without being told their number, roles, response law or relation.",
+  "metric": "Correct decisions on 256 balanced word combinations per unseen encoder bank, counting each combination once after checking all nuisance replicates. No shared position or cross-trial memory.",
+  "direction": "max",
+  "mechanism": "Compress observed label contradictions to minimal difference sets, derive a minimum cover, then induce an executable statistic by reusing generic Kauri vector expressions. Fit only on the calibration bank.",
+  "baseline": "Strongest per-bank full score of all-pair raw, centered and reference-corrected cosine, distance, supervised joint ridge, one-reading majority and a flat equal-budget expression search. All have the same calibration data. See MAPLE_TEST.md.",
+  "baseline_reason": "A direct similarity test or a flat recompiler could explain the effect even with no knowledge of the sensor wiring. A marginal selector alone is too weak.",
+  "prediction": "Discover exactly the necessary columns and obtain at least 192/256 in each bank. Separately require six extra correct over every approved rival for competitive promotion.",
+  "falsifier": "Stop the mechanism on any broken balance, seal or budget, failed causal floor, sham, invalid support or missed effect. No tuning on these cases.",
+  "intervention": "Minimum loss of correct decisions replacing either essential reading by an independent fair draw within the bundle, enumerated exactly with old data intact.",
+  "negative_control": "Absolute departure from 128 correct after rewiring one live feed to a balanced nuisance bit with the same two profiles, preserving every one-channel marginal.",
+  "uncertainty_method": "Exact census conditional on the frozen bundles. Each quartet counted once, no independence or population claim. Report paired wins and losses.",
+  "min_effect": 6,
+  "min_signal": 64,
+  "max_noise": 0,
+  "caps": {
+    "training rows": 8192,
+    "reads per decision": 8,
+    "CPU seconds": 900,
+    "expression proposals": 2048
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "maple-CB-94082",
+    "maple-DA-94083"
+  ]
+}
