@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/willow_pairs.json",
+  "sha256": "2e6b4469bc0d5cf87400d229a56de4b957d4a20ecd7f0843f9c0e4bb2e47d443",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_willow.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_willow.py check",
+  "limits": "Stopped. Retraining without an explicit sent-word input produced the same eight expressions. Both models solved every syntax transfer by deadline but left 1714 record nodes unmatched. Binary rank cost 12476 less on records. Directed signaling was supplied. No recursive invention claim."
+}
