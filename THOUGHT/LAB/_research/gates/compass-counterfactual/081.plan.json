@@ -1,0 +1,28 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/080",
+  "change": "Replace calibrated phase forecasts by bidirectional access to a native query-key operator. Learn a recurrent experiment-selection program across dimensions. No live anchors. Use matched old transcripts under counterfactual projection weights.",
+  "objective": "Improve the weakest attention log odds increment for a common key edit under a strict measurement budget, including acquisition of development operators.",
+  "metric": "Mean ratio of achieved minimum increment to the full-information maximin value, over 32 installations per family.",
+  "direction": "max",
+  "mechanism": "Induce a recurrent vector program from failed steering attempts. Use it to request cotangents whose responses expand the span in which subsequent edits are possible.",
+  "baseline": "Best family mean of projected bottleneck, regularized Gram completion at several scales, conjugate gradients, worst coordinate, fixed batch, random and initial compiler. Give analytic adaptive methods seven rounds versus six, and score six as well.",
+  "baseline_reason": "Includes direct numerical control of the same native map and acquisition of additional information in lieu of paying for induction.",
+  "prediction": "At least 0.02 absolute gain each family and at least eight installations per family with three consecutive certified adaptive links and a useful final edit.",
+  "falsifier": "Stop this mechanism after one transfer even if rank expands, on weak causal signal, sham success, missing evidence or a competitive miss.",
+  "intervention": "Count cases reaching at least 80 percent of optimum with three consecutive links. Each must exhibit an indistinguishable native alternative before the new direction, an altered experiment after a changed forward reply and a strict increase in attainable margin.",
+  "negative_control": "Cases reaching 80 percent with the previous installation's live command substituted cyclically.",
+  "uncertainty_method": "Exact finite bank averages with deterministic seed order and a 0.00001 numerical allowance. Require full-information primal and dual agreement. No population inference.",
+  "min_effect": 0.02,
+  "min_signal": 8,
+  "max_noise": 0,
+  "caps": {
+    "native calls": 448,
+    "installations": 32
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "sorrel-concat-86200",
+    "sorrel-v2-86300"
+  ]
+}
