@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/076",
+  "change": "Leave phase steering. Test whether an observed obstruction in real Eigen Buddy R3 frozen vocabulary heads can drive synthesis of a reusable activation intervention that isolates confidence from token prediction.",
+  "objective": "Make a requested code token accessible at cross entropy below four in the full 248000-way R3 output while keeping the weight matrix fixed. Minimize mean loss across requested tokens.",
+  "metric": "Mean best achieved full-vocabulary cross entropy in nats over distinct held-out target IDs per model, then equally over models.",
+  "direction": "min",
+  "mechanism": "Identify a box obstruction from forward readings. Synthesize an update program on development replies and apply it closed loop through a scalar gain and bounded activation patch.",
+  "baseline": "Best fixed program per family among matched direction, sign, projected softmax descent with fixed or decaying steps and largest-rival correction. All use the same basis data, budget and gain.",
+  "baseline_reason": "These direct alternatives know how to invert a logit column and how to compensate for competing tokens. Include unconstrained solver checks outside the cost cap.",
+  "prediction": "Below four mean loss, advantage of at least 0.05 nats and loss of at least 0.1 nats if new reply vectors are disconnected in both transfers.",
+  "falsifier": "Stop on failed native reproduction, invalid original obstruction, shuffled successes, missing dependence, either loss threshold or insufficient advantage. Cold recovery precludes a claim of unique access.",
+  "intervention": "Mean increase in best loss when replacing the new competitor feedback vectors by zeros, keeping original data, gain and best-action selection.",
+  "negative_control": "Fraction of requests below four when replaying the next distinct token's selected action cyclically.",
+  "uncertainty_method": "Exact finite means over all fixed cases, no sampling generalization. Log all development, archive, transfer, verification and cold costs separately.",
+  "min_effect": 0.05,
+  "min_signal": 0.1,
+  "max_noise": 0,
+  "caps": {
+    "models": 4,
+    "basis queries per model": 32,
+    "attempts per target": 4
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "fulcrum-r3-81300",
+    "fulcrum-v2-81400"
+  ]
+}
