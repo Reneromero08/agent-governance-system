@@ -144,7 +144,7 @@ def grade(items):
 @torch.no_grad()
 def main(mode):
     start, wall = process_time(), monotonic()
-    assert __debug__ and mode in ('record', 'check') and digest(PLAN.read_bytes()) == PIN
+    assert __debug__ and mode in ('record', 'resume', 'check') and digest(PLAN.read_bytes()) == PIN
     for module, pin in SOURCES.items():
         assert digest(Path(module.__file__).read_bytes()) == pin
     torch.set_num_threads(1)
@@ -153,8 +153,15 @@ def main(mode):
     def clock():
         assert process_time()-start < 900
 
-    record = mode == 'record'
-    pin, program = freeze(record, clock)
+    record = mode != 'check'
+    if mode == 'resume':
+        # The first transfer halted at the direct RMS control's box assertion.
+        pin = 'ffc95479232dc16ee2f44a9bebeebf271283592ab72192ffffea3802bfe60c7f'
+        frozen = open_record((ROOT/'fulcrum.holo').read_bytes(), pin, KIND)
+        assert frozen['plan'] == PIN
+        program = frozen['trace']['program']
+    else:
+        pin, program = freeze(record, clock)
     original = observe(0, original=True)[2]
     print('original floor', min(original['floor']), flush=True)
     data, rows = {}, {}

@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/fulcrum_pairs.json",
+  "sha256": "a1dbb74db1bee6a061255732dd670f233d36bf62faa54415e523f25edeca5cb9",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_fulcrum.py check",
+  "limits": "Activation steering given target IDs. The gain was supplied. Both arms hit all targets, fixed projected descent scored lower loss. All responses are determined by the basis. Acquisition resumed from the original sealed program after the direct RMS control violated the unit box before any family score. Clipped it to the registered box. No program, trials or seeds replaced."
+}

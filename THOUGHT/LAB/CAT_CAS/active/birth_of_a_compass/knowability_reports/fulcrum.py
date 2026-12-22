@@ -93,7 +93,7 @@ class Archive:
             else:
                 source, shape, rate, decay = rival
                 if source == 'direct':
-                    h = (2**i/8)*unit(self.t, shape)
+                    h = np.clip((2**i/8)*unit(self.t, shape), -1., 1.)
                 else:
                     delta = self.t-(mean if source == 'mean' else peak)
                     h = np.clip(prev+rate*decay**i*unit(delta, shape), -1., 1.)
