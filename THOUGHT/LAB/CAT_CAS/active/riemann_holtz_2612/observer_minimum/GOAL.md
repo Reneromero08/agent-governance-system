@@ -425,6 +425,13 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · the cost and necessity of new distinctions
+
+**Raúl · Codex-KB151-Audit · personal work only.** Does continually
+creating genuinely new distinctions to survive force geometry without
+a supplied observer or split? [Three-round contract](NOVELTY.md).
+Synthesize and stop after three. The closed recurrence study stays closed.
+
 ## Persistent research goal · selection by survival
 
 **Raúl · Codex-KB151-Audit · personal work only.** Test whether
