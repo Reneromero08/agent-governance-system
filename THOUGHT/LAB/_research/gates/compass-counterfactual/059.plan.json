@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/058",
+  "change": "Switch from known addresses to the Lab Repair Geometry prior and sensor. Synthesize one-pass finite-state measurement programs from their own forecast errors before the future fault is available.",
+  "objective": "Keep the ability to forecast all untested interventions in the Lab Repair Geometry experiment using four bits of working state per sensor word.",
+  "metric": "Mean held-out excess Brier loss divided by the excess of the center forecast, in parts per million, rounded once per family. Lower is better.",
+  "direction": "min",
+  "mechanism": "Compile a stream of state transitions, then propagate each program's residual uncertainty back into the choice of earlier transitions and accept only a lower design risk.",
+  "baseline": "Best family mean among conditional Ward, one risk sweep, plain likelihood-score refinement, and retaining the last four bits. Audit original full replies separately at unrestricted memory.",
+  "baseline_reason": "They test greedy sufficiency, the first repair, iterative quantization without uncertainty feedback and direct truncation. All use exactly the same estimator and sensor paths.",
+  "prediction": "Save 10000 parts per million per family with at least one panel showing two nested repairs in the same prefix and full response rank on that panel.",
+  "falsifier": "Retire this design if either family misses the margin, if no linked distinction survives recompilation or if even one state relabeling control fails.",
+  "intervention": "Count panels where two successive accepted sweeps refine the same collapsed prefix in two steps. Require identical unread suffix, distinct final forecast increments preserved by the final machine and exact rank eleven. Recompile with the entire later sensor suffix exposed and all prior evidence retained.",
+  "negative_control": "Rename internal states bijectively, conjugate transitions and undo the final label change. Require the same code on all 2048 raw words. Independently check forecasts on the sealed tape.",
+  "uncertainty_method": "Frozen paired panel means and paired two-standard-error sensitivity reported separately. Registered comparison concerns only the finite census. Zero arithmetic uncertainty in the quantized scores.",
+  "min_effect": 10000,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "charts": 32,
+    "events": 393216,
+    "sensor_bits": 51904512,
+    "state_bits": 4,
+    "entries": 352
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "damask-local",
+    "damask-balanced"
+  ]
+}
