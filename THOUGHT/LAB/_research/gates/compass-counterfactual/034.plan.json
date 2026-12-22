@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/033",
+  "change": "Use the remaining part of a long experiment as a reusable question after any edge, including a return to a known state. Predict partition splits before purchase, re-label earlier hypotheses from actual readings and learn from them. Test generation by erasing an edge only from the planning recurrence. New seeds and one census.",
+  "objective": "Correctly predict entire unseen response columns on virgin signed dispatchers under the same short calibration budget.",
+  "metric": "Exact whole-column forecasts among 512 tests per family. Abstention gets zero. Charge source per using family, calibration reads, all reverse steps and gradients. Report planning, verification work, causal forks, CPU and peak process memory separately.",
+  "direction": "max",
+  "mechanism": "Estimate expected increase in executable prefix length across the entire no-repeat language, including unfinished predictions. NativeEigenCore predicts if the selected operation breaks the current partition. Restore through .holo and pass newly executable prefixes through observed edges into further experiments.",
+  "baseline": "Best family total over terminal coverage from 033, direct gap mass, shortest, newest, uniform, equal split odds, inverted feedback, frozen, source and warm restarts and terminal objective with identical split network.",
+  "baseline_reason": "Direct, coverage and short have been competitive. Terminal scoring isolates the value of enabling another experiment. Equal odds controls for planning without training.",
+  "prediction": "At least one chain of three purchases essential to generating the same fresh exact answer in each family. Price requires eight more exact answers than the best competitor and terminal scoring separately.",
+  "falsifier": "Stop on failed controls, missed gains or the single census limit. Successful invented questions alone cannot establish generalization.",
+  "intervention": "Positive part of live minus matched terminal-only planning. Report signed difference too. Independently cut individual transitions from the planner and replan to deadline.",
+  "negative_control": "Count mismatches between live and independently decoded complementary streams including graph, revisions, weight pins, tests and costs.",
+  "uncertainty_method": "Deterministic paired census on all original draws and devices, separate verdicts by family. Correlated interventions are not independent samples.",
+  "min_effect": 8,
+  "min_signal": 8,
+  "max_noise": 0,
+  "caps": {
+    "columns": 240,
+    "scalar": 1500000,
+    "actions": 62000000,
+    "updates": 228,
+    "tape_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "continuations_tree11_591321",
+    "continuations_mesh12_591422",
+    "continuations_full13_591523"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "continuations-034",
+  "competition": "compass-counterfactual/034",
+  "training": [
+    8,
+    4,
+    591120
+  ],
+  "holdouts": [
+    "continuations_tree11_591321",
+    "continuations_mesh12_591422",
+    "continuations_full13_591523"
+  ],
+  "devices": 8,
+  "tests": 64,
+  "criteria": {
+    "broken": 8,
+    "route": 1,
+    "return_route": 1,
+    "refutation_route": 1,
+    "strict_depth": 1,
+    "axis_depth": 1,
+    "weight_link": 1,
+    "intervention": 8,
+    "transfer": 8,
+    "learning": 8
+  },
+  "rule": "Verdict by criterion across all families, no pooling. Separate route and shortest-witness metrics, learning and price. See CONTINUATIONS_TEST.md."
+}
