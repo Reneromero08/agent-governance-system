@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/035",
+  "change": "Remove all intermediate examples and prior macros from the learner. Induce a hidden measurement by falsifying order claims in matched contexts with one-bit whole-task feedback. Require an independent verification before installing it. Use a new exposure task and fresh transfer data.",
+  "objective": "Discover an executable byte measurement from mistakes on decisions, then use it to synthesize exact unseen image transformations.",
+  "metric": "Exact whole programs per family of four. Zero errors required across corner, grid, blind byte and archived image windows. Abstention fails. Charge source search and control setup per using family, report all calls and work separately.",
+  "direction": "max",
+  "mechanism": "From conflicting answers infer missing order distinctions by holding the rest of an input fixed. Choose tests where surviving programs disagree. Keep one program only if it survives fresh intervention pairs. Freeze before any target access.",
+  "baseline": "Strongest per family of fixed branching, prior 035 library, fixed corner integration, matched passive, no interior feedback and scrambled feedback.",
+  "baseline_reason": "Prior 035 already knows four named transformations. Fixed interpolation solved its entire extrema panel. Passive can recover a feature if selecting experiments is immaterial.",
+  "prediction": "Install a verified composite after an actual interior refutation. Solve at least three tasks and earn at least one extra exact program per family against every rival. Separately require two extra per family over deletion.",
+  "falsifier": "Stop after this one census on any integrity error, weak margin, missing feature or failed intervention. No second panel or tuning.",
+  "intervention": "Positive part of live exact count minus unrestricted cold synthesis with that measurement removed and all target calibration preserved. Keep signed differences.",
+  "negative_control": "Reverse calibration order in the live arm and invert the external feedback bit encoding with matching decoder. Count changed learned programs or scores.",
+  "uncertainty_method": "Deterministic paired census. One hidden source and twelve transformations, repeated windows and related wirings are not independent trials. No significance or population claims.",
+  "min_effect": 1,
+  "min_signal": 2,
+  "max_noise": 0,
+  "caps": {
+    "fit_subtractions": 2400000,
+    "source_decisions": 256,
+    "calibration_rows": 2048,
+    "program_nodes": 256,
+    "source_scalar_ops": 100000000
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "gain_86131",
+    "overlap_86132",
+    "gap_86133"
+  ]
+}
