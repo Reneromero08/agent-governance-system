@@ -1,0 +1,33 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/039",
+  "change": "Learn directed rescue from aligned success and failure on new self-generated rehearsal programs. Commit to backups for a fixed primary before new five-variable tasks. No test-specific lookup or refitting.",
+  "objective": "Recover exact programs after the primary search abstains, before knowing which new tasks will arrive.",
+  "metric": "Exact outputs per 16-case family after primary-first routing. Separate transferable rescues, member dependence, and advantage over alternative selections.",
+  "direction": "max",
+  "mechanism": "Learn the failure sets of 42 frozen strategies on 64 rehearsal cases. Among all triples maximize joint coverage of the primary failures, favoring distinct irreplaceable contributions on ties. Store in a restored .holo.",
+  "baseline": "Best per family of greedy sequential repair, individual strength, top individual repair counts, prior 039 best, prior diversity choice, absolute correlation, analytic interpolation, 95th percentile of all teams and 95th percentile of 199 misaligned rehearsal selections.",
+  "baseline_reason": "Greedy set cover can duplicate exact selection. Shuffling rehearsal IDs preserves each rule’s domain-specific strength. Correlation won 038 and matched live in 039.",
+  "prediction": "At least one independently verified unique partner rescue per family over the primary and at least one additional exact task above every rival in each family.",
+  "falsifier": "A tie counts as no advantage. Any missed family, failed intervention, failed negative control or budget violation stops local tuning after one census.",
+  "intervention": "Positive part of exact solves minus the primary. Require at least one primary abstention per family repaired by a single backup whose deletion loses that solution.",
+  "negative_control": "Count team membership changes under common reversal of rehearsal rows. Also compare independent permutations preserving marginal wins within each operation family.",
+  "uncertainty_method": "Finite paired census, no population inference. Two correlated construction families, nearest-rank thresholds. Rehearsal outcomes do not count as external gains.",
+  "min_effect": 1,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "vector_subtractions": 170000000,
+    "priority_calls": 52000000,
+    "beam": 32,
+    "program_nodes": 256,
+    "packet_bytes": 16384,
+    "calibration_rows": 11776,
+    "team_evaluations": 2200000
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "exposure_100141",
+    "difference_100142"
+  ]
+}
