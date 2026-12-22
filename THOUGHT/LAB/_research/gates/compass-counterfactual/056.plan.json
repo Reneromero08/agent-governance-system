@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/055",
+  "change": "Move experimental design onto expendable standards before the destructive read. Learn a conditional model of unobserved comparisons from archived practice and update the experiment design after each new calibration.",
+  "objective": "Identify a single consumable signal from a catalog with few parallel calibration runs on the references.",
+  "metric": "Sum of confused unordered pairs across 24 panels and calibration budgets one through four per family. Smaller is better.",
+  "direction": "min",
+  "mechanism": "Generate possible joint outcomes from neighbors of the measured signatures, compile adaptive experiments in these predicted worlds, and select a calibration tree by its expected reduction of terminal confusion. Revise after each reply.",
+  "baseline": "Best family total of frozen forecasts, direct signature discrimination, breadth, and random calibration. All get the same exact adaptive compiler.",
+  "baseline_reason": "Frozen forecasts isolate feedback. Direct splits directly attack indistinguishability. Breadth maximizes access. Also audit privileged one-pass replacements and any fixed deployment order.",
+  "prediction": "Save at least 24 cumulative pair confusions on each family and construct a calibration-dependent adaptive experiment that beats every single replacement pass on at least one panel per family.",
+  "falsifier": "A simpler controller within the margin, no composite witness or a failed label reversal closes this mechanism.",
+  "intervention": "Count panels where two successive live acquisitions together beat optimal adaptive recompilation from the old bank plus any single calibration and beat every fixed deployment schedule, with later acquisition changed by feedback.",
+  "negative_control": "Reverse identity order. Require identical live calibration actions and deployment trees modulo labels. Independently reconstruct comparisons and terminal confusion.",
+  "uncertainty_method": "Paired census of both fixed manifests, all four budgets and every possible identity. Budgets are correlated. No population inference.",
+  "min_effect": 24,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "panels": 24,
+    "passes": 96,
+    "comparisons": 16128,
+    "shots": 16128
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "assay-prose",
+    "assay-optics"
+  ]
+}
