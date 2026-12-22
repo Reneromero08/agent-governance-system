@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/062",
+  "change": "Use universal correctness before any equality request is disclosed. Replace stream rewriting by synthesized circuits over opaque reference coincidences. Prove a feedback depth lower bound against arbitrary pooled queries.",
+  "objective": "Retain every possible future pair answer on an anonymous stream with fewer one-bit replies at equal feedback latency.",
+  "metric": "Sum of returned bits on sixteen 256-item banks per family. Charge every pool as one bit and count every equality wire separately.",
+  "direction": "min",
+  "mechanism": "Synthesize reusable OR circuits by eliminating collisions across all permitted equality classes in small fragments. Tile these fragments using classes recovered from earlier batches.",
+  "baseline": "Best of individual checks, exact two-input graph construction and the closure of that construction under all calibrated three-input cycles and disjoint packing.",
+  "baseline_reason": "The graph construction meets the two-input lower bound. Cycles saturate the unrestricted three-input density bound when calibrated vertices suffice. Their mixture can change with the evidence.",
+  "prediction": "At least 16 bits saved per family with a certified requirement of at least three feedback batches on every bank even for unrestricted fan-in.",
+  "falsifier": "Stop competitive testing at structural dominance on the complete template library or a missed threshold, error or invalid replay.",
+  "intervention": "Remove a feedback boundary with every earlier record and allow any program redesign. Bound the number of batches under the observed bit budget and construct disjoint-set rivals against a collapsed schedule.",
+  "negative_control": "Rename each raw value bijectively on each bank and require identical selected masks and replies.",
+  "uncertainty_method": "Exact paired archive census. Report paired two-standard-error sensitivities for competitive scoring only. No population claim.",
+  "min_effect": 16,
+  "min_signal": 3,
+  "max_noise": 0,
+  "caps": {
+    "banks": 16,
+    "batches": 256,
+    "bits": 522240,
+    "wires": 1566720
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "stencil-lab-markdown",
+    "stencil-lab-json"
+  ]
+}
