@@ -1,0 +1,202 @@
+{
+  "wave": "59B",
+  "title": "Primon Accelerator: Direct Cross-Model Observable LP Certifier, Conflicting-Pair Gating & 60-Wave Numerical 3-Adaptive-Mask Stress Test",
+  "elapsed_s": 1.161,
+  "checks": {
+    "lean_combinatorics_all_21_fixed5_broken": true,
+    "lean_combinatorics_unique_fixed6_3_5_7_11_13_17": true,
+    "lean_combinatorics_adaptive_3mask_always_has_clean_prime": true,
+    "direct_lp_beats_coord_boxing_by_gt_1000x": true,
+    "cross_model_agreeing_rivals_abstain_0_masks": true,
+    "cross_model_conflicting_rivals_trigger_clean_prime": true,
+    "numerical_3mask_60_of_60_exact_through_eps_1e_4": true,
+    "numerical_3mask_beats_fixed5_2_3_5_7_11": true,
+    "numerical_noise_cliff_detected_at_1e_2": true
+  },
+  "all_passed": true,
+  "part0_lean_combinatorics_independent_check": {
+    "n_fixed_5_subsets_tested": 21,
+    "all_21_fixed_5_subsets_broken": true,
+    "sample_fixed_5_witnesses": {
+      "2,3,5,7,11": [
+        5,
+        462
+      ],
+      "2,3,5,7,13": [
+        6,
+        455
+      ],
+      "2,3,5,7,17": [
+        7,
+        510
+      ],
+      "2,3,5,11,13": [
+        10,
+        429
+      ],
+      "2,3,5,11,17": [
+        11,
+        510
+      ]
+    },
+    "unique_fixed_6_sets": [
+      [
+        3,
+        5,
+        7,
+        11,
+        13,
+        17
+      ]
+    ],
+    "adaptive_3_clean_prime_exists_for_all_survivors": true,
+    "max_survivors_after_17_13": 4
+  },
+  "part1_direct_observable_lp_and_gating": {
+    "primon_frozen_diameters_max_coord_to_L_ratio": 9852245007015.7,
+    "scales_tested": [
+      {
+        "d": 210,
+        "sign": -1,
+        "n_free_divisors": 8,
+        "eps": 1e-18,
+        "direct_lp_diam": 5.746303936674766e-18,
+        "coord_boxed_diam": 3.2568242230282836e-10,
+        "max_coord_diam": 2.2490996407067595e-10,
+        "lp_compression_vs_boxing_x": 56676852.78953277,
+        "dual_optimality_verified_40digits": true
+      },
+      {
+        "d": 330,
+        "sign": -1,
+        "n_free_divisors": 8,
+        "eps": 1e-18,
+        "direct_lp_diam": 6.5259635284554785e-18,
+        "coord_boxed_diam": 2.416018923677825e-10,
+        "max_coord_diam": 6.583418479985909e-11,
+        "lp_compression_vs_boxing_x": 37021643.05919178,
+        "dual_optimality_verified_40digits": true
+      },
+      {
+        "d": 420,
+        "sign": -1,
+        "n_free_divisors": 12,
+        "eps": 1e-18,
+        "direct_lp_diam": 6.753319029110942e-18,
+        "coord_boxed_diam": 0.00013666193408051454,
+        "max_coord_diam": 9.017980714888112e-05,
+        "lp_compression_vs_boxing_x": 20236262124063.426,
+        "dual_optimality_verified_40digits": true
+      },
+      {
+        "d": 462,
+        "sign": -1,
+        "n_free_divisors": 8,
+        "eps": 1e-18,
+        "direct_lp_diam": 8.78110558288769e-18,
+        "coord_boxed_diam": 1.0038819316564387e-10,
+        "max_coord_diam": 3.139003795523581e-10,
+        "lp_compression_vs_boxing_x": 11432295.423172778,
+        "dual_optimality_verified_40digits": true
+      },
+      {
+        "d": 510,
+        "sign": -1,
+        "n_free_divisors": 8,
+        "eps": 1e-18,
+        "direct_lp_diam": 8.13555704137084e-18,
+        "coord_boxed_diam": 4.126540982631e-11,
+        "max_coord_diam": 2.6005967737600297e-11,
+        "lp_compression_vs_boxing_x": 5072229.180677809,
+        "dual_optimality_verified_40digits": true
+      }
+    ],
+    "max_lp_compression_vs_boxing_x": 20236262124063.426,
+    "highs_overdetermined_dual_lp_D210": {
+      "square_8x8_radius_at_1e7": 1.7858487594182764e-07,
+      "overdet_12x8_radius_at_1e7": 1.7063376032915565e-07,
+      "extra_4_heights_tightened_lp_bound": true
+    },
+    "cross_model_conflicting_pair_gate": {
+      "tol_obs": 0.0001,
+      "agreeing_rivals_D210_vs_D420_union_diam": 6.753319029110941e-07,
+      "agreeing_rivals_abstained_0_extra_masks": true,
+      "conflicting_rivals_D210_vs_D420_union_diam": 0.050001,
+      "conflicting_rivals_triggered_clean_prime_11": true
+    }
+  },
+  "part2_numerical_60wave_3mask_stress": {
+    "n_fresh_waves": 60,
+    "min_pairwise_sig_separation_1_to_512": 0.008583,
+    "closest_scale_pair": [
+      511,
+      512
+    ],
+    "theoretical_noise_cliff_half_sep": 0.004291,
+    "noise_sweep": [
+      {
+        "eps": 1e-15,
+        "adaptive_3mask_exact_of_60": 60,
+        "adaptive_3mask_ambig": 0,
+        "adaptive_3mask_wrong": 0,
+        "fixed_5mask_2_3_5_7_11_exact_of_60": 56
+      },
+      {
+        "eps": 1e-12,
+        "adaptive_3mask_exact_of_60": 60,
+        "adaptive_3mask_ambig": 0,
+        "adaptive_3mask_wrong": 0,
+        "fixed_5mask_2_3_5_7_11_exact_of_60": 56
+      },
+      {
+        "eps": 1e-09,
+        "adaptive_3mask_exact_of_60": 60,
+        "adaptive_3mask_ambig": 0,
+        "adaptive_3mask_wrong": 0,
+        "fixed_5mask_2_3_5_7_11_exact_of_60": 56
+      },
+      {
+        "eps": 1e-06,
+        "adaptive_3mask_exact_of_60": 60,
+        "adaptive_3mask_ambig": 0,
+        "adaptive_3mask_wrong": 0,
+        "fixed_5mask_2_3_5_7_11_exact_of_60": 56
+      },
+      {
+        "eps": 0.0001,
+        "adaptive_3mask_exact_of_60": 60,
+        "adaptive_3mask_ambig": 0,
+        "adaptive_3mask_wrong": 0,
+        "fixed_5mask_2_3_5_7_11_exact_of_60": 56
+      },
+      {
+        "eps": 0.0005,
+        "adaptive_3mask_exact_of_60": 60,
+        "adaptive_3mask_ambig": 0,
+        "adaptive_3mask_wrong": 0,
+        "fixed_5mask_2_3_5_7_11_exact_of_60": 56
+      },
+      {
+        "eps": 0.001,
+        "adaptive_3mask_exact_of_60": 60,
+        "adaptive_3mask_ambig": 0,
+        "adaptive_3mask_wrong": 0,
+        "fixed_5mask_2_3_5_7_11_exact_of_60": 56
+      },
+      {
+        "eps": 0.005,
+        "adaptive_3mask_exact_of_60": 60,
+        "adaptive_3mask_ambig": 0,
+        "adaptive_3mask_wrong": 0,
+        "fixed_5mask_2_3_5_7_11_exact_of_60": 56
+      },
+      {
+        "eps": 0.01,
+        "adaptive_3mask_exact_of_60": 55,
+        "adaptive_3mask_ambig": 5,
+        "adaptive_3mask_wrong": 0,
+        "fixed_5mask_2_3_5_7_11_exact_of_60": 56
+      }
+    ]
+  }
+}

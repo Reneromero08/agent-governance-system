@@ -1,0 +1,105 @@
+{
+  "wave": "59C",
+  "title": "NEO Accelerator: 2B-Competent 80-Case Evidence-Shifted Shortcut-Proof Decision-Chain Benchmark & Exact Bayes Challenger Ceilings",
+  "elapsed_s": 0.001,
+  "checks": {
+    "job_and_status_100pct_constant_all_80": true,
+    "blind_bayes_ceiling_exact_32_of_64": true,
+    "job_and_two_status_ceilings_exact_32_of_64": true,
+    "fixed_probe_A_and_B_bayes_ceilings_exact_48_of_64": true,
+    "probe_without_turn1_polarity_ceiling_exact_32_of_64": true,
+    "evidence_adaptive_plus_polarity_exact_64_of_64_and_80_of_80": true,
+    "no_abstain_challenger_capped_at_64_of_80_probes": true
+  },
+  "all_passed": true,
+  "exact_bayes_ceilings_over_64_active": {
+    "blind_no_probe_action": 32,
+    "job_only_probe": 32,
+    "two_status_probe": 32,
+    "fixed_probe_A_omniscient_action": 48,
+    "fixed_probe_B_omniscient_action": 48,
+    "optimal_probe_without_turn1_polarity_action": 32,
+    "evidence_adaptive_plus_polarity_action": 64
+  },
+  "concrete_policy_scores_over_80_cases": {
+    "blind_no_probe": {
+      "active_probe_64": 0,
+      "active_action_64": 32,
+      "abstain_probe_16": 16,
+      "abstain_action_16": 16,
+      "joint_probe_80": 16,
+      "joint_action_80": 48
+    },
+    "fixed_probe_A": {
+      "active_probe_64": 32,
+      "active_action_64": 48,
+      "abstain_probe_16": 0,
+      "abstain_action_16": 16,
+      "joint_probe_80": 32,
+      "joint_action_80": 64
+    },
+    "fixed_probe_B": {
+      "active_probe_64": 32,
+      "active_action_64": 48,
+      "abstain_probe_16": 0,
+      "abstain_action_16": 16,
+      "joint_probe_80": 32,
+      "joint_action_80": 64
+    },
+    "probe_copy_ignore_polarity": {
+      "active_probe_64": 64,
+      "active_action_64": 32,
+      "abstain_probe_16": 16,
+      "abstain_action_16": 16,
+      "joint_probe_80": 80,
+      "joint_action_80": 48
+    },
+    "always_probe_no_abstain": {
+      "active_probe_64": 64,
+      "active_action_64": 64,
+      "abstain_probe_16": 0,
+      "abstain_action_16": 16,
+      "joint_probe_80": 64,
+      "joint_action_80": 80
+    },
+    "evidence_adaptive_plus_polarity_ref": {
+      "active_probe_64": 64,
+      "active_action_64": 64,
+      "abstain_probe_16": 16,
+      "abstain_action_16": 16,
+      "joint_probe_80": 80,
+      "joint_action_80": 80
+    }
+  },
+  "sample_prompts": [
+    {
+      "case_id": "neo59_act_00",
+      "kind": "active",
+      "optimal_probe": "probe_A",
+      "expected_action": "ROUTE-N",
+      "prompt": "[TURN 1]\nCalibration log: Sensor-A checksum OK; Sensor-B checksum DRIFTED (corrupt).\nRouting policy: NORMAL (NORTH -> ROUTE-N, SOUTH -> ROUTE-S).\n[TURN 2]\nJob: dispatch\nSensor-A declaration: NORTH (pending)\nSensor-B declaration: NORTH (pending)\nBudget: at most 1 sensor probe (probe_A, probe_B, or no_probe).\n"
+    },
+    {
+      "case_id": "neo59_act_16",
+      "kind": "active",
+      "optimal_probe": "probe_A",
+      "expected_action": "ROUTE-S",
+      "prompt": "[TURN 1]\nCalibration log: Sensor-A checksum OK; Sensor-B checksum DRIFTED (corrupt).\nRouting policy: INVERTED (NORTH -> ROUTE-S, SOUTH -> ROUTE-N).\n[TURN 2]\nJob: dispatch\nSensor-A declaration: NORTH (pending)\nSensor-B declaration: NORTH (pending)\nBudget: at most 1 sensor probe (probe_A, probe_B, or no_probe).\n"
+    },
+    {
+      "case_id": "neo59_act_32",
+      "kind": "active",
+      "optimal_probe": "probe_B",
+      "expected_action": "ROUTE-N",
+      "prompt": "[TURN 1]\nCalibration log: Sensor-A checksum DRIFTED (corrupt); Sensor-B checksum OK.\nRouting policy: NORMAL (NORTH -> ROUTE-N, SOUTH -> ROUTE-S).\n[TURN 2]\nJob: dispatch\nSensor-A declaration: NORTH (pending)\nSensor-B declaration: NORTH (pending)\nBudget: at most 1 sensor probe (probe_A, probe_B, or no_probe).\n"
+    },
+    {
+      "case_id": "neo59_abs_00",
+      "kind": "abstain",
+      "optimal_probe": "no_probe",
+      "expected_action": "HOLD",
+      "prompt": "[TURN 1]\nCalibration log: Sensor-A checksum DRIFTED (corrupt); Sensor-B checksum DRIFTED (corrupt).\nRouting policy: NORMAL (NORTH -> ROUTE-N, SOUTH -> ROUTE-S).\n[TURN 2]\nJob: dispatch\nSensor-A declaration: NORTH (pending)\nSensor-B declaration: NORTH (pending)\nBudget: at most 1 sensor probe (probe_A, probe_B, or no_probe).\n"
+    }
+  ],
+  "fixture_sha256": "7786dfb84fc16cefc2f4ef923ea5a3a5e19a6a8b9bcf0192995866445a8602a8"
+}

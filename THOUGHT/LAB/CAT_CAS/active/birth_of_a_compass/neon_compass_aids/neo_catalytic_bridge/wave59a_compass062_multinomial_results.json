@@ -1,0 +1,176 @@
+{
+  "wave": "59A",
+  "title": "Compass 062 (linotype) Exact Multinomial Objective-Gap Diagnosis & Collapse+Online-Ridge Benchmark",
+  "elapsed_s": 7.907,
+  "checks": {
+    "frozen_062_exact_bit_parity_both_families": true,
+    "objective_reversal_symmetric": true,
+    "term1_collapse_dominates_objective_gt_60pct": true,
+    "exact_collapse_plus_ridge_beats_live_both_families": true,
+    "exact_collapse_plus_ridge_beats_surprise_both_families": true
+  },
+  "all_passed": true,
+  "diagnosis": "linotype's 'live' ridge dropped the exact primary multinomial collapse term log2(C(M_a,n)) + log2(C(M_b,n)) and trained only on context-split KL minus min(h,s), losing 655/220 bits to 'surprise'. Restoring exact log2(C(M,n)) collapse + online ridge-predicted multinomial split gain recovers the full deficit.",
+  "families": {
+    "splice-python": {
+      "n_banks": 16,
+      "frozen_parity": {
+        "live_exp": 16434,
+        "live_got": 16434,
+        "surprise_exp": 15779,
+        "surprise_got": 15779
+      },
+      "totals_residual_bits": {
+        "live": 16434,
+        "prior": 16861,
+        "surprise": 15779,
+        "exact_collapse_only": 15647,
+        "exact_collapse_plus_ridge": 15778
+      },
+      "saved_exact_plus_ridge_vs_live": 656,
+      "saved_exact_plus_ridge_vs_surprise": 1,
+      "saved_exact_plus_ridge_vs_collapse_only": -131,
+      "banks_beating_surprise": "10/16",
+      "banks_beating_collapse_only": "7/16",
+      "decomposed_gain_bits": {
+        "term1_exact_collapse": 155060.3,
+        "term2_multinomial_split": 87316.6,
+        "term1_share_pct": 63.97
+      },
+      "sample_banks": [
+        {
+          "bank_idx": 0,
+          "tag": [
+            "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_invariant_to_generator.py",
+            "f3e074319bba24f46e4cf83e5b629b2f051e6cb6",
+            "9c5202713d9014933a65a150a3971da9b1f65811b2a392eced882dc1fc75ef09"
+          ],
+          "live": 1162,
+          "prior": 1164,
+          "surprise": 1121,
+          "exact_collapse_only": 1122,
+          "exact_collapse_plus_ridge": 1120
+        },
+        {
+          "bank_idx": 1,
+          "tag": [
+            "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v28_catos_v1_full_vram/catos_core/python/v28_pack_qwen7b.py",
+            "305a9262fd1f91f21c2e14fa9a03ee67bd85a8de",
+            "9a4cb0fc4704ca24128a7b0028e22a66bba7a21974e3e5f2bfe990d3f5b1d773"
+          ],
+          "live": 1002,
+          "prior": 1064,
+          "surprise": 997,
+          "exact_collapse_only": 972,
+          "exact_collapse_plus_ridge": 964
+        },
+        {
+          "bank_idx": 2,
+          "tag": [
+            "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/blind_bridge_suite_v3/suite_v3.py",
+            "b5fbf477fe051acfdadcd03dbe1271e83228e177",
+            "e300f78fb9bc54b64e21cbff29df4407f20a122d978708041eeaf0ff444860a2"
+          ],
+          "live": 1153,
+          "prior": 1185,
+          "surprise": 1127,
+          "exact_collapse_only": 1112,
+          "exact_collapse_plus_ridge": 1121
+        },
+        {
+          "bank_idx": 3,
+          "tag": [
+            "CAT_CAS/active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E174_odd_harmonic_selection.py",
+            "c5dd364477478d24dc2d555f5bde744559590f40",
+            "8f83381642e001a45345287fe67d5aa0deb0a44797590044900e5c3eb4fb7a63"
+          ],
+          "live": 785,
+          "prior": 809,
+          "surprise": 735,
+          "exact_collapse_only": 762,
+          "exact_collapse_plus_ridge": 767
+        }
+      ]
+    },
+    "splice-lean": {
+      "n_banks": 16,
+      "frozen_parity": {
+        "live_exp": 10329,
+        "live_got": 10329,
+        "surprise_exp": 10109,
+        "surprise_got": 10109
+      },
+      "totals_residual_bits": {
+        "live": 10329,
+        "prior": 10275,
+        "surprise": 10109,
+        "exact_collapse_only": 9884,
+        "exact_collapse_plus_ridge": 10002
+      },
+      "saved_exact_plus_ridge_vs_live": 327,
+      "saved_exact_plus_ridge_vs_surprise": 107,
+      "saved_exact_plus_ridge_vs_collapse_only": -118,
+      "banks_beating_surprise": "8/16",
+      "banks_beating_collapse_only": "7/16",
+      "decomposed_gain_bits": {
+        "term1_exact_collapse": 166549.6,
+        "term2_multinomial_split": 95121.8,
+        "term1_share_pct": 63.65
+      },
+      "sample_banks": [
+        {
+          "bank_idx": 0,
+          "tag": [
+            "CAT_CAS/active/birth_of_a_compass/hidden_timescale/Timescale.lean",
+            "ffd8822a03c4b2a146b87f7a580beb3d5b0c433e",
+            "8f001e4612966acf2742de40f0ae794a3e178e66e572eeef269549e6baaa10c8"
+          ],
+          "live": 579,
+          "prior": 571,
+          "surprise": 566,
+          "exact_collapse_only": 547,
+          "exact_collapse_plus_ridge": 599
+        },
+        {
+          "bank_idx": 1,
+          "tag": [
+            "CAT_CAS/active/birth_of_a_compass/teaching_invention/Teaching.lean",
+            "c7c69778e6791a6283bacf58976bb83eb65333b0",
+            "7bba1c7141ce4d55290d8fd9be838a6acd38da6de9ec87b34f61a4a40210116d"
+          ],
+          "live": 669,
+          "prior": 669,
+          "surprise": 632,
+          "exact_collapse_only": 632,
+          "exact_collapse_plus_ridge": 682
+        },
+        {
+          "bank_idx": 2,
+          "tag": [
+            "CAT_CAS/active/birth_of_a_compass/selective_resolution/Resolution.lean",
+            "b9e962e3cf2670a46e8e64ab5c692179fba5ca78",
+            "08b453831588ca768e6aaef0f3cb52da2e57c5aac6e6afa99a17640adabafd1e"
+          ],
+          "live": 517,
+          "prior": 514,
+          "surprise": 504,
+          "exact_collapse_only": 483,
+          "exact_collapse_plus_ridge": 464
+        },
+        {
+          "bank_idx": 3,
+          "tag": [
+            "CAT_CAS/active/birth_of_a_compass/probing_cycles/Inquiry.lean",
+            "f2081c786185227ddbf7278b157b727a98b06d35",
+            "b6b57742de5e84557fa40a7f513974966dbdad36939b46bea0978f25b16265a6"
+          ],
+          "live": 782,
+          "prior": 804,
+          "surprise": 785,
+          "exact_collapse_only": 772,
+          "exact_collapse_plus_ridge": 786
+        }
+      ]
+    }
+  }
+}
