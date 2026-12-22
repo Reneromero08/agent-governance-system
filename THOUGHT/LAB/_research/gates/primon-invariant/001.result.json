@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/pairs287.json",
+  "sha256": "826a89fba061d1dd6ea618a7083a0a440d1b1c0b30132d29a61ed8f029c6b1ee",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit && bash ../compass_cpu.sh choose287.py --check && bash ../compass_cpu.sh verify287.py --check",
+  "limits": "One seed. Conditional interval arithmetic on artificial 99:1 mixtures of reused levels, with disjoint training and evaluation levels. A certificate excludes a single pure partner, without identifying a second source. Hindsight constant wins both panels. No continuation."
+}

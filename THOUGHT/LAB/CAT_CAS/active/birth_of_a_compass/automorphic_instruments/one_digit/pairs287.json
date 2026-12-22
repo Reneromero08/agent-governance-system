@@ -1,0 +1,52 @@
+{
+ "plan_sha256": "86793fc6427a75a973c633f750f3b1ece33b6b0d05d992e66c1ceba2ec033d91",
+ "rows": {
+  "mix01_38_56": {
+   "baseline": {
+    "costs": {
+     "coefficients_per_case": 5,
+     "training_coefficients": 0,
+     "updates": 0
+    },
+    "value": 285
+   },
+   "candidate": {
+    "costs": {
+     "coefficients_per_case": 5,
+     "training_coefficients": 9842,
+     "updates": 2812
+    },
+    "value": 277
+   },
+   "noise": 0,
+   "signal": 3,
+   "uncertainty": 0,
+   "valid": true
+  },
+  "mix01_57_75": {
+   "baseline": {
+    "costs": {
+     "coefficients_per_case": 5,
+     "training_coefficients": 0,
+     "updates": 0
+    },
+    "value": 278
+   },
+   "candidate": {
+    "costs": {
+     "coefficients_per_case": 5,
+     "training_coefficients": 9842,
+     "updates": 2812
+    },
+    "value": 259
+   },
+   "noise": 0,
+   "signal": 5,
+   "uncertainty": 0,
+   "valid": true
+  }
+ },
+ "trials": [
+  "seed287-single-pass"
+ ]
+}
