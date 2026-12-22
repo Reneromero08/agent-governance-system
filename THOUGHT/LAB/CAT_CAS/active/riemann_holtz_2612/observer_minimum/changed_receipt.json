@@ -1,0 +1,771 @@
+{
+  "harness": {
+    "alpha_top": 0.2844,
+    "marginal_vs_sqrtT": 1.0938,
+    "ratios_vs_sqrtT": [
+      399410.125,
+      4.25,
+      2.8125,
+      2.0,
+      1.5469
+    ],
+    "records": [
+      {
+        "T": 64,
+        "peak_bits": 3195281,
+        "ratio_vs_sqrtT": 399410.125,
+        "t": 8,
+        "w": 8
+      },
+      {
+        "T": 256,
+        "peak_bits": 68,
+        "ratio_vs_sqrtT": 4.25,
+        "t": 16,
+        "w": 16
+      },
+      {
+        "T": 1024,
+        "peak_bits": 90,
+        "ratio_vs_sqrtT": 2.8125,
+        "t": 32,
+        "w": 32
+      },
+      {
+        "T": 4096,
+        "peak_bits": 128,
+        "ratio_vs_sqrtT": 2.0,
+        "t": 64,
+        "w": 64
+      },
+      {
+        "T": 16384,
+        "peak_bits": 198,
+        "ratio_vs_sqrtT": 1.5469,
+        "t": 128,
+        "w": 128
+      }
+    ],
+    "target": "balanced_s5_pingpong",
+    "verdict": "PRUNED_NO_SUB_SQRT_SCALING"
+  },
+  "routes": {
+    "bad_route_wrong": 3456,
+    "cases": 4608,
+    "indistinguishable": 1152,
+    "omit_damaged": 1728,
+    "one_probe": 3456
+  },
+  "runs": [
+    {
+      "control": {
+        "edges": 12,
+        "layer_width": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "packed_bits": 338
+      },
+      "costs": {
+        "all_replays": 2304,
+        "composition_entries": 15360,
+        "direct_endpoint_bytes": 256,
+        "direct_jump_bytes": 61440,
+        "local_transitions": 30240,
+        "resident_bytes": 69120,
+        "setup_array_peak_bytes": 99840,
+        "single_replay_transitions": 36,
+        "states": 7680
+      },
+      "cuts": [
+        {
+          "best_fixed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            1
+          ],
+          "clean_lower": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            0
+          ],
+          "delta": false,
+          "insensitive_edges": 0,
+          "low_first": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            1
+          ],
+          "max_class": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            64
+          ]
+        },
+        {
+          "best_fixed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            1
+          ],
+          "clean_lower": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            0
+          ],
+          "delta": true,
+          "insensitive_edges": 0,
+          "low_first": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            1
+          ],
+          "max_class": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            64
+          ]
+        }
+      ],
+      "dag": {
+        "edges": 126,
+        "layer_width": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          1
+        ],
+        "packed_bits": 3560
+      },
+      "endpoint_hash": "318d3cec539a3439acdce6bad5e57b15ec8ec99ff0fe1920383917412098cbc2",
+      "stats": {
+        "changed_bank": 68,
+        "head_only": 2,
+        "reads": 768,
+        "repair_damaged": 68,
+        "repair_wrong": 0,
+        "restored": 128,
+        "route_damaged": 0,
+        "route_wrong": 128,
+        "tape_changed": 62,
+        "unchanged": 0,
+        "unique": 128
+      },
+      "w": 6
+    },
+    {
+      "control": {
+        "edges": 16,
+        "layer_width": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "packed_bits": 510
+      },
+      "costs": {
+        "all_replays": 16384,
+        "composition_entries": 92160,
+        "direct_endpoint_bytes": 1024,
+        "direct_jump_bytes": 245760,
+        "local_transitions": 122400,
+        "resident_bytes": 276480,
+        "setup_array_peak_bytes": 399360,
+        "single_replay_transitions": 64,
+        "states": 30720
+      },
+      "cuts": [
+        {
+          "best_fixed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            1
+          ],
+          "clean_lower": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0
+          ],
+          "delta": false,
+          "insensitive_edges": 0,
+          "low_first": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            1
+          ],
+          "max_class": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            256
+          ]
+        },
+        {
+          "best_fixed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            1
+          ],
+          "clean_lower": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0
+          ],
+          "delta": true,
+          "insensitive_edges": 0,
+          "low_first": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            1
+          ],
+          "max_class": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            256
+          ]
+        }
+      ],
+      "dag": {
+        "edges": 510,
+        "layer_width": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          1
+        ],
+        "packed_bits": 16868
+      },
+      "endpoint_hash": "730861e347268427940af54af55e86d54216a3e5c726d0a997d4deaff14e0181",
+      "stats": {
+        "changed_bank": 251,
+        "head_only": 0,
+        "probe": 2,
+        "reads": 4098,
+        "repair_damaged": 251,
+        "repair_wrong": 0,
+        "restored": 512,
+        "route_damaged": 0,
+        "route_wrong": 512,
+        "tape_changed": 256,
+        "unchanged": 0,
+        "unique": 510
+      },
+      "w": 8
+    },
+    {
+      "control": {
+        "edges": 20,
+        "layer_width": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "packed_bits": 714
+      },
+      "costs": {
+        "all_replays": 102400,
+        "composition_entries": 368640,
+        "direct_endpoint_bytes": 4096,
+        "direct_jump_bytes": 983040,
+        "local_transitions": 491040,
+        "resident_bytes": 1105920,
+        "setup_array_peak_bytes": 1597440,
+        "single_replay_transitions": 100,
+        "states": 122880
+      },
+      "cuts": [
+        {
+          "best_fixed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1
+          ],
+          "clean_lower": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            0
+          ],
+          "delta": false,
+          "insensitive_edges": 0,
+          "low_first": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1
+          ],
+          "max_class": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1024
+          ]
+        },
+        {
+          "best_fixed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1
+          ],
+          "clean_lower": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            0
+          ],
+          "delta": true,
+          "insensitive_edges": 0,
+          "low_first": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1
+          ],
+          "max_class": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1024
+          ]
+        }
+      ],
+      "dag": {
+        "edges": 2046,
+        "layer_width": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1
+        ],
+        "packed_bits": 77792
+      },
+      "endpoint_hash": "7ff6931b4a30ff95a7a6cfd371995c6547100f470e03cabb8da8dd8458856ef1",
+      "stats": {
+        "changed_bank": 1040,
+        "head_only": 3,
+        "probe": 22,
+        "reads": 20502,
+        "repair_damaged": 1040,
+        "repair_wrong": 0,
+        "restored": 2048,
+        "route_damaged": 0,
+        "route_wrong": 2048,
+        "tape_changed": 1021,
+        "unchanged": 0,
+        "unique": 2026
+      },
+      "w": 10
+    },
+    {
+      "control": {
+        "edges": 24,
+        "layer_width": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "packed_bits": 950
+      },
+      "costs": {
+        "all_replays": 589824,
+        "composition_entries": 1474560,
+        "direct_endpoint_bytes": 16384,
+        "direct_jump_bytes": 3932160,
+        "local_transitions": 1965600,
+        "resident_bytes": 4423680,
+        "setup_array_peak_bytes": 6389760,
+        "single_replay_transitions": 144,
+        "states": 491520
+      },
+      "cuts": [
+        {
+          "best_fixed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            1
+          ],
+          "clean_lower": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            0
+          ],
+          "delta": false,
+          "insensitive_edges": 0,
+          "low_first": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            1
+          ],
+          "max_class": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4096
+          ]
+        },
+        {
+          "best_fixed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            1
+          ],
+          "clean_lower": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            0
+          ],
+          "delta": true,
+          "insensitive_edges": 0,
+          "low_first": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            1
+          ],
+          "max_class": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4096
+          ]
+        }
+      ],
+      "dag": {
+        "edges": 8190,
+        "layer_width": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024,
+          2048,
+          1
+        ],
+        "packed_bits": 352220
+      },
+      "endpoint_hash": "8f682e7b2c14e502898f20839ab2ec3fa3fc63ee4f78bccd1f33026ad357e528",
+      "stats": {
+        "changed_bank": 4007,
+        "head_only": 1,
+        "probe": 74,
+        "reads": 98378,
+        "repair_damaged": 4007,
+        "repair_wrong": 0,
+        "restored": 8192,
+        "route_damaged": 0,
+        "route_wrong": 8192,
+        "tape_changed": 4095,
+        "unchanged": 0,
+        "unique": 8118
+      },
+      "w": 12
+    }
+  ],
+  "sources": {
+    "CHANGED.md": "75fb8a8096d5feb675854cae3c23cf7f202a84fa140891c39cce9ed95390267a",
+    "cand_s5_changed.py": "9ee24fe0e5015004067a48bcbb740e85570f5963eec0f02006587565cb9132a9",
+    "changed_check.py": "3fc7e1461332a4b96dfc82caa87c6a09662f293fd4c7e005d99a8526b732102a",
+    "core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb"
+  },
+  "transfer": [
+    {
+      "changed": 16,
+      "examined": 16,
+      "jumped": 16,
+      "peak": 3195281,
+      "w": 8
+    },
+    {
+      "changed": 16,
+      "examined": 16,
+      "fallback": 16,
+      "peak": 68,
+      "w": 16
+    },
+    {
+      "changed": 16,
+      "examined": 16,
+      "fallback": 16,
+      "peak": 90,
+      "w": 32
+    },
+    {
+      "changed": 16,
+      "examined": 16,
+      "fallback": 16,
+      "peak": 128,
+      "w": 64
+    },
+    {
+      "changed": 16,
+      "examined": 16,
+      "fallback": 16,
+      "peak": 198,
+      "w": 128
+    }
+  ]
+}

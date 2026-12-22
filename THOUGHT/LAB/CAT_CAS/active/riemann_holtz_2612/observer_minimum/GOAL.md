@@ -431,7 +431,12 @@ work a direct implementation cannot absorb.
 Test whether adaptive catalysis can predict a changed full answer without
 replaying its history, with exact restoration. Count all preprocessing.
 
-**Active · three rounds frozen.** Stop after the transfer and space audit.
+**Complete · 3/3 · transfer pruned.** [Results](CHANGED_RESULT.md)
+· [Receipt](changed_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222030531.md).
+All 5,440 full endpoints changed. Both seeds restored in every case.
+Direct lookup beat the compiled adaptive scheme. At widths 6, 8, 10
+and 12, signed output changes imply s + 2r ≥ w−1 even without a trace,
+where r counts probes after the last new bit. C-Wall 2 remains open.
 
 ## Persistent research goal · computing the endpoint targeting C-Wall 2
 

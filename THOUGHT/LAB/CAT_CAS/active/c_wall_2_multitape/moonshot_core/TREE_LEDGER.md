@@ -243,3 +243,7 @@ balanced_s5_pingpong pruned (0.0313 s). Width 128 used 270 clean + 16 dirty vs m
 ### 2026-12-22 · KBQA · folded_endpoint · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/ENDPOINT_RESULT.md) · [Candidate](candidates/cand_s5_endpoint.py) · no positive-width two-sweep return. Four sweeps return one word each at 14 and 124 through width 128.
 balanced_s5_pingpong pruned (0.0942 s). Run powering matched by direct, 251 clean + 1 borrowed at width 128. [KBQA-20261222025138](../../../../_refactor/handoffs/KBQA-20261222025138.md).
+
+### 2026-12-22 · KBQA · changed_endpoint · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/CHANGED_RESULT.md) · [Candidate](candidates/cand_s5_changed.py) · 10,880 exact seeded two-jump predictions. Direct dominates after compilation.
+balanced_s5_pingpong pruned (0.0949 s). At w=6,8,10,12 signed changes imply s + 2r ≥ w−1 for r probes after the last new bit. [KBQA-20261222030531](../../../../_refactor/handoffs/KBQA-20261222030531.md).
