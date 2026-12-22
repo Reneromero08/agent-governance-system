@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/sienna_pairs.json",
+  "sha256": "20454f5bf354c9fb93ab5a37dc90207bdcff49000ed7dde72845effb1d1df5a6",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_sienna.py check",
+  "limits": "Fresh Gaussian inputs on fixed CPU models. Transfer matched decisions but training costs lost to fresh analytic calibration. Stale replay initially requested an absent row before scoring, fixed to reuse exact rows. First acquisition repeated from the original sealed training archive, independent full replay identical."
+}
