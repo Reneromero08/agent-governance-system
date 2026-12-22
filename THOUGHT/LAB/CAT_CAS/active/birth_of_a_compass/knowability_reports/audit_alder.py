@@ -189,7 +189,7 @@ def audit(cls,o):
         mat = np.array([x['row'] for x in r['calls']])
         y = np.array([x['probe'][0] for x in r['calls']])
         w = np.array(r['program']['commands'])
-        z = w@gelu(X)
+        z = w@gelu(X).T
         law = z if mode=='sgd' else z/(1+z)
         assert np.max(abs(mat-law))<1e-10
         u = gelu(np.array(o['probe'])*(1. if mode=='sgd' else DECAY))
@@ -238,7 +238,7 @@ def audit(cls,o):
 
 def main(mode):
     import base64,json
-    assert __debug__ and mode in ('learn','run','check')
+    assert __debug__ and mode in ('learn','run','check','grade')
     start,wall = process_time(),monotonic()
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
@@ -246,7 +246,7 @@ def main(mode):
     assert digest((ROOT/'ALDER_THEORY.md').read_bytes())==PLAN
     assert digest((ROOT/'alder.py').read_bytes())=='561c58454baa6d32586dfec576b232da3bcf22374c1dbf5dc4b9eecb8741b82e'
     cls = native()
-    if mode!='run':
+    if mode in ('learn','check'):
         d = discovery(cls)
         raw = envelope(KIND,d,[transition({},d,'learn',0)],'before transfer')
         seal('alder.holo',raw,mode=='learn')
@@ -258,8 +258,10 @@ def main(mode):
     prior = open_record(raw,digest(raw),KIND)
     rule = prior['fit']['live']['rule']
     path = ROOT/'alder_calls.jsonl'
+    if mode=='grade':
+        assert digest(path.read_bytes())=='5c94de0c5cb40d011a0a7c6186ce36f33d87ee7fc6c512a950a86ca252c16c62'
     with path.open('xb' if mode=='run' else 'rb') as fp:
-        for case in banks():
+        for case in (() if mode=='grade' else banks()):
             assert process_time()-start<600
             obs = acquire(cls,rule,*case)
             data = pack(obs)
@@ -284,7 +286,7 @@ def main(mode):
               a['arms']['live'],a['arms']['open']['same'],
               [r['ok'] for r in a['witnesses']],flush=True)
     out = dict(holo=digest(raw),journal=digest(path.read_bytes()),results=results)
-    seal('alder_test.json',pack(out)+b'\n',mode=='run')
+    seal('alder_test.json',pack(out)+b'\n',mode in ('run','grade'))
     print('cpu',process_time()-start,'elapsed',monotonic()-wall,'KiB',getrusage(RUSAGE_SELF).ru_maxrss)
     assert process_time()-start<600
 
