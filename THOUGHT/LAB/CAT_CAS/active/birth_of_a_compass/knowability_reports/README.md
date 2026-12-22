@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [When can silence make another probe possible?](halite.md) | [Protocol](HALITE_TEST.md) · [Learner](halite.py) | [Seal](halite.holo) · [Counterexamples](halite_test.json) | [Replay](audit_halite.py) · [Proof](halite_proof.py) |
 | [Does learning make a previously unsafe probe admissible?](parallax.md) | [Protocol](PARALLAX_TEST.md) · [Learner](parallax.py) | [Law](parallax.holo) · [Native witnesses](parallax_test.json) | [Replay](audit_parallax.py) · [Proof](parallax_proof.py) |
 | [Can imagined experiments teach a calibration rule?](sienna.md) | [Protocol](SIENNA_TEST.md) · [Learner](sienna.py) | [Rule](sienna.holo) · [Decisions](sienna_decisions.json) | [Replay](audit_sienna.py) · [Proof](sienna_proof.py) |
 | [Can the learner answer later comparisons after disconnection?](fresco.md) | [Protocol](FRESCO_TEST.md) · [Learner](fresco.py) | [Programs](fresco.holo) · [Decisions](fresco_decisions.json) | [Replay](audit_fresco.py) · [Proof](fresco_proof.py) |
