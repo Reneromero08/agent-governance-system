@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/036",
+  "change": "Keep the byte language fixed. A learner constructs and mutates an executable priority rule on primitive-only self-reconstruction failures. No old traces, target expressions, second operator or target rewards in policy fitting. Use fresh cases. Test search rescue with independent execution and causal cuts.",
+  "objective": "Recover exact compositions on unseen image operations without supplying a strategy to find them.",
+  "metric": "Out of four per family, count exact programs over all blind rows, including three Lab image streams. Charge setup per family and all failed policy attempts. Require one more solution per family over the strongest alternative and at least two over unchanged ranking.",
+  "direction": "max",
+  "mechanism": "Evolve small arithmetic priority programs by performing controlled changes to which partial expressions survive. Learn from verified whole-task rescues and regressions. Replay which intermediate was discarded on fresh problems. Preserve code generation and grammar.",
+  "baseline": "Best per family of unchanged 036, doubled beam, smallest syntax first, correlation magnitude, randomized retention, fixed corner interpolation and a yoked sham rank chosen by misplaced credit.",
+  "baseline_reason": "Extra breadth, small programs and orientation-independent correlation can rescue useful intermediates without learning. The sham can exploit the same evolved slate.",
+  "prediction": "A self-written priority will rescue practice failures and survive an independent self-test. It will solve at least three per price family and preserve all prior competencies on fresh retention tasks.",
+  "falsifier": "Stop after one paired census, any failed control, missed threshold or cap. A better internal score, a larger beam or a tied hand heuristic never count as a competitive win.",
+  "intervention": "Positive part of exact count minus the original 036 ranking with all search credit refunded. Also ablate just ranking at matched reduced deployment cap. Retain signed differences and intervention witnesses.",
+  "negative_control": "Reverse calibration rows in deployed synthesis and count program or score mismatches. Cross-check the old policy directly with pinned 035 implementation.",
+  "uncertainty_method": "One deterministic paired census with correlated wirings. Score separately per family. Held-out checks including regression are read only after sealing. No population p-value.",
+  "min_effect": 1,
+  "min_signal": 2,
+  "max_noise": 0,
+  "caps": {
+    "fit_scalar_subtractions": 400000000,
+    "practice_calls": 1800,
+    "rank_nodes": 15,
+    "program_nodes": 256,
+    "calibration_rows": 12000
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "overlap_97311",
+    "accumulation_97312"
+  ]
+}
