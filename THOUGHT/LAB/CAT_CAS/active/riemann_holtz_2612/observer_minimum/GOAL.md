@@ -425,6 +425,13 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · unavoidable change and spatial geometry
+
+**Raúl · Codex-KB151-Audit · personal work only.** Test whether surviving
+unavoidable changes forces fresh distinctions or spatial geometry without
+an observer or split. [Three-round contract](UNAVOIDABLE.md). Keep all
+disturbances active. Then synthesize and stop.
+
 ## Persistent research goal · the cost and necessity of new distinctions
 
 **Raúl · Codex-KB151-Audit · personal work only.** Does continually
