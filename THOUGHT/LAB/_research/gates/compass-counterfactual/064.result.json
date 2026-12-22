@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/suture_pairs.json",
+  "sha256": "1a43f20191713b65504e9dd49097fc3617b274f86e839d1c0993bc74b5788746",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_suture.py check",
+  "limits": "Registered live and modal tied on both panels. A fixed sequence can reproduce the access links. Two native parsers implement one controlled route channel. No independent invention or competitive promotion."
+}
