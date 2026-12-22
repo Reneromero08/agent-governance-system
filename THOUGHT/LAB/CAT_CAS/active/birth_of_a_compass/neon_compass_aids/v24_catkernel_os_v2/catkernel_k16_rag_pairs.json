@@ -1,0 +1,80 @@
+{
+  "plan_sha256": "3371ffad4a87718d0c70ddcdbaf4a9c337969fc477d7ae4e512c804980dab63b",
+  "trials": [
+    "v24-catkernel-k16-rag-trial-1"
+  ],
+  "rows": {
+    "virgin_k16_surf_h3_16tok_s240101": {
+      "candidate": {
+        "value": 137.475,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "gpu_transformer_logit_drift": 0,
+          "stratum_seconds": 11.611
+        }
+      },
+      "baseline": {
+        "value": 421.588,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "gpu_transformer_logit_drift": 0,
+          "stratum_seconds": 11.611
+        }
+      },
+      "signal": 279.237,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 13.05
+    },
+    "virgin_k16_real_rag_1m_s240102": {
+      "candidate": {
+        "value": 143.326,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "gpu_transformer_logit_drift": 0,
+          "stratum_seconds": 10.756
+        }
+      },
+      "baseline": {
+        "value": 360.737,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "gpu_transformer_logit_drift": 0,
+          "stratum_seconds": 10.756
+        }
+      },
+      "signal": 271.052,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 11.87
+    },
+    "virgin_k16_crt_dual_gpu_s240103": {
+      "candidate": {
+        "value": 157.542,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "gpu_transformer_logit_drift": 0,
+          "stratum_seconds": 13.805
+        }
+      },
+      "baseline": {
+        "value": 562.336,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "gpu_transformer_logit_drift": 0,
+          "stratum_seconds": 13.805
+        }
+      },
+      "signal": 312.166,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 49.184
+    }
+  }
+}

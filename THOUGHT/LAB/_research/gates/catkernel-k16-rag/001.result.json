@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v24_catkernel_os_v2/catkernel_k16_rag_pairs.json",
+  "sha256": "6d3ede3518b9b175bc82cf0b487febafb6bb5ba9d19392af11fd617bbd01b8ba",
+  "replay": ".venv-linux/bin/python -B THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v24_catkernel_os_v2/v24_catkernel_gate_suite.py",
+  "limits": "Measured on one local NVIDIA GeForce RTX 3060 (sm_86, P0-warmed pinned PCIe ~16-20 GB/s). Stratum 2 uses real English 3-gram embeddings and real 2-hop citation links from 857 repo handoff cards padded with deterministic hard-negative distractors to 1,048,576 docs rather than a neural text encoder, and the live GPU Transformer uses deterministic int16 Q10 weights rather than pre-trained Qwen weights (while Pillar 1 proves disk-backed GGUF BF16 attachment ready for NEO Qwen3.5-2B). Standard BFS (5.47 ms) remains faster than scalar libcatmem_v2 (257.71 ms) when spare RAM avoids OOM. All five formal C-Walls remain OPEN."
+}
