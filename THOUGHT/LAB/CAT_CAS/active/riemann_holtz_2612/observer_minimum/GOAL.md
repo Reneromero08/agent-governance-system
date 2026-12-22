@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · recursive observables targeting C-Wall 2
+
+[Pull back the question](PULL.md) · Codex-KB151-Audit, personal work.
+Test whether individual final questions can evolve through the computation
+with sub-square-root total space, including generation and control.
+
+**Active · three rounds frozen.** Stop after the pullback transfer audit.
+
 ## Persistent research goal · skipping whole sweeps targeting C-Wall 2
 
 [Whole sweeps without a trajectory](SWEEP.md) · Codex-KB151-Audit, personal work.
