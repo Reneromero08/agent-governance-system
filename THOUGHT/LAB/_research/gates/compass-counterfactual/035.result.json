@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/bytecode_pairs.json",
+  "sha256": "c088143beffb893bbc7eebe6a36c96b5af960b994b4550c9b06e356f29af7af8",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_bytecode.py check && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_bytecode.py",
+  "limits": "One preregistered census. The learner solved 11/12 vs branching cold 0/12. Fixed corner interpolation solved all four extrema cases vs live three. The per-family competitive requirement failed. Supplied branching and search, supervised source examples, transfer of executable macros only."
+}
