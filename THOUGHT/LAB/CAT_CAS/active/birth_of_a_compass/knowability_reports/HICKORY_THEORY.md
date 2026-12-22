@@ -1,0 +1,40 @@
+# Hickory · can an inadequate measurement generate a law for a longer experiment?
+
+FRAME: readout
+OFF-FRAME: terminal signs on controlled Eigen Buddy adapter updates with changing optimizer schedules
+CARRIER: catalytic_tape
+REPRO: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 ../../../../../../.venv-linux/bin/python -B -W error audit_hickory.py check
+MOONSHOT_BRANCH: birth_of_a_compass
+CORE_TARGET: Q34, convert a failed learned instrument into measurements of an unknown transition law
+BRANCH_STATUS: OPEN
+OFF_MOONSHOT: scalar software control only, no language quality or deployment claim
+
+Research-Gate: diagnostic preregistered identifiability theorem and falsification checks following compass-counterfactual/082. No optimization, promotion or local tuning. The [Beech](beech.md) limit is the starting point.
+
+## Claims at risk
+
+1. Even the full continuum of Beech measurements can identify the wrong equivalence class for future control. Verify its continuous blind pair on the actual adapter. Let the controller try changing what its learned search register operates on. Do not supply a named optimizer, coefficients, winning coordinate or direction to the learner.
+2. Derive a sufficient set of pair experiments to identify the sign of **every** finite command at a fixed horizon for scalar zero-momentum RMSprop or Adagrad with unknown positive step rates and potentially changing RMS retention, positive initial square and zero stabilizer. Quantify the dimension and a lower bound for scalar cancellation readings. Seek a distinct response law agreeing on every pair outside this class.
+3. Can one program find its own discriminator among surviving explanations and extrapolate to control at longer horizons? The external question is whether a final pulse can reverse the sign after an arbitrary prefix and, if so, how to drive the final weight to zero. The last pulse must be chosen without a terminal reading of the target. A source-aware solver can attain the same ideal control with a minimal set of continuous cuts. No headroom for an empirical win over that exact ceiling. Compare costs and separate measurement synthesis from predicting by a supplied analytic shortcut.
+
+## Before any code
+
+Only the sign oracle enters synthesis. Use actual [LowRankPhaseAdapter](../../../../EIGEN_HOLO/eigen_buddy/training/auto_feedback.py) and PyTorch as in Beech, batched independent output weights, input and frozen down projection one, zero initial up. All columns share the same schedule on one station. Restore every query. Warm at zero learning rate with [s,0]. Epsilon, weight decay and momentum zero. Use RMSprop unless indicated, lr 0.001 times the rate, Adagrad without lr decay. The first rate is one. Supply the horizon and identities of public stations only. The auditor retains numerical outputs and optimizer settings separately.
+
+Use the actual Beech controller from beech.holo with cold recompilation from its development signs. Test the original pair [1,−2] at all 513 powers 2^(j/64), j = −256…256, on RMSprop with retention 0.99 and Adagrad with s = 1.13 / sqrt(ρ(4−ρ)), ρ respectively 0.99 and 1. Verify no native leak and compare all possible rescalings analytically. Search for a separating action by letting one slot take the varying magnitude independently of the other. Measure the two sign transitions with the other magnitude 0.5. Preserve both attempts and old observations. This is a falsification check. Do not change the subsequent procedure based on success.
+
+## One developmental station, no labeled dynamics
+
+Use five slots, s=1.12, RMS retention 0.956, rates [1,0.83,1.18,0.92,1.09]. Extend a pulse pair to different slots by inserting zero gradients. Compare slot zero with each subsequent slot. Try both choices of moving slot, fixing the other pulse magnitude x at [0.08,0.16,0.3,0.44,0.57,0.68]. Use absolute magnitudes with the inherited signs. Query both bracket endpoints 2^(±12) and 40 bisection decisions in that log interval using the inherited register program, oriented by the observed endpoints. Keep unbracketed rows as failures.
+
+Induce a coordinate for the reversal y from powers p ∈ {1,−1,2,−2,3,−3,4,−4}, q ∈ {1,2,3,4}. Fit z=(x/y)^p as a linear fractional function of x^q with two free numerator coefficients per comparison and one shared denominator coefficient. Use least squares on the cleared equation. Accept only positive intercepts C, positive common denominator slope e and positive magnitudes D of the decreasing slopes at zero in the transformed coordinate. Minimize maximum absolute reconstruction discrepancy in z over all development cuts and both slot choices. Require error below 1e−6. Use C₀=1 and D₀=e to define the source units. Compare a mismatched fit rotating each measured y row one place.
+
+Use these coordinates as terminals in a second grammar. At a nonzero pulse g, propose a signed contribution with magnitude |g|^a C^b (1+H)^c. H pools D^d |g|^f. Try a and f from 1,2,3, b and d from −1, 0, 1/2, 1, 2 and c from −1, −1/2, 1/2, 1. Pool over the current item, strictly earlier items, the forward inclusive prefix, the reverse inclusive suffix, all items, the last two active items including now, or current plus the largest previous item. Sum the signed contributions with the optimizer descent sign. Keep all programs matching the observed pair cancellations to relative residual 1e−6. Include full prior observations. If a disagreement remains, generate 4096 interventions from default_rng(89650), standard normal pulses times independent 2^uniform(−2,2) per entry. Choose an unanswered word maximizing smaller sign class then minimum relative margin, first tie. Read one physical bit and eliminate inconsistent explanations. Repeat on this same pool to uniqueness, exhausted disagreement or 16 questions. Seal all survivors and the first selected program in .holo before transfer. Stop on no survivor. The coordinate families, pooling primitives, disagreement learner and root finding are engineering. The selected transformation, surviving expressions, and discriminating experiments belong to the learner.
+
+## Sealed transfer and controls
+
+Use seeds 89700…89703 (Adagrad) and 89800…89803 (scheduled RMSprop). Within each bank use horizons 6, 9, 15, 24 in order. For each station use default_rng(seed), draw s uniform [1,1.7], then rates after the first uniform [0.8,1.2], then RMS retentions uniform [0.94,0.985] including the two warm steps where applicable. At each position there is one unknown rate and, on RMSprop, one retention. Calibrate the frozen representation with x = 0.08, 0.68 at every comparison and x = 0.3 at the first comparison only. Use zero other calibration data. Count the entire sign cost. Source equation comparator gets the same measurements and no induction bill, plus a full-information reference for the ceiling.
+
+Use default_rng(seed+5000) to draw 128 fresh dense prefixes of length horizon minus one as standard normal times independent 2^uniform(−2,2) per entry. Seal decisions before revealing their outcomes. Use bounded root finding for the chosen readout up to magnitude 10^6 in either direction, 80 bisections. Predict unattainable on failure to bracket. Verify every attainable prediction by one real optimizer sequence, count a control hit for the correct feasibility decision with absolute terminal weight ≤1e−8 where feasible. Grade feasibility from the analytic range separately. Compare the source law, ignoring previous accumulation beyond the most recent two active contributions, ignoring accumulation entirely, and permuting the learned post-anchor coordinates one slot. Check the identical full pair archive under the truncated law. Recompile from retained evidence and test the effect of withholding the self-generated disagreement bits. Report all misses, ties, costs and any failures. Finite empirical observations cannot prove exact identification. No free transfer oracle or optimizer-state reads by the learner.
+
+One acquisition plus one independent deterministic replay. Cap 900 process CPU seconds per pass. Preserve failures. No re-selection, replacements or additional trials.
