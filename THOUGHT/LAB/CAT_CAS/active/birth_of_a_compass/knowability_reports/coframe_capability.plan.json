@@ -1,0 +1,26 @@
+{
+  "id": "coframe-032",
+  "competition": "compass-counterfactual/032",
+  "training": [
+    8,
+    4,
+    570410
+  ],
+  "holdouts": [
+    "coframe_tree11_570611",
+    "coframe_mesh12_570812",
+    "coframe_full13_570913"
+  ],
+  "devices": 8,
+  "tests": 64,
+  "criteria": {
+    "composition": 32,
+    "orientation": 8,
+    "strict_depth": 1,
+    "axis_depth": 1,
+    "weight_link": 1,
+    "transfer": 8,
+    "learning": 8
+  },
+  "rule": "Require all checks and each threshold separately in every family. Composition and orientation are full signed forecasts gained over literal-only and dropping transition signs on the same acquisitions. Strict depth counts devices with a three-node chain on first lexicographic witnesses. Axis depth counts devices with three-node chains on canonical single-coordinate witnesses. Weight counts devices with at least one strict edge also lost on skipping just the parent update. Transfer is source restart minus warm restart. Learning is live minus max(frozen, direct)."
+}

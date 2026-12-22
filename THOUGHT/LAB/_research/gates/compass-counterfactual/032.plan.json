@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/031",
+  "change": "At 031 no grid pair could witness third depth. Switch to anonymous signed cubes with a proven depth lower bound. Infer a partial signed transition system. Use the first undefined step of a prospective experiment to generate the next probe. Predict whole columns for unseen words after freezing each model.",
+  "objective": "Predict fresh long intervention outcomes for every hidden configuration of an unseen reversible dispatcher without paying for those interventions.",
+  "metric": "Whole-column exact predictions among 512 tests per family under common per-device calibration cap. No guessing. Charge calibration including source once per using family, restoration, gradients and search. Report scoring, forks, CPU and peak memory separately.",
+  "direction": "max",
+  "mechanism": "Canonicalize full answer columns up to inversion, retain signed edges, then propagate unresolved future-word mass through the induced states to generate experiments. Learn the value of resolving each gap online with NativeEigenCore and persist the representation in .holo.",
+  "baseline": "Strongest family total among exact unresolved mass alone, shortest frontier, newest frontier, uniform, frozen source, independent source and warm restarts. All receive the same signed model and measurement budget.",
+  "baseline_reason": "Analytic unresolved mass can choose experiments without training. BFS and DFS exploit reversible reachability. Restart controls test whether transfer earns its extra training.",
+  "prediction": "Signed reuse should correctly predict many more unseen compositions than literal replay. Demand eight additional exact columns per family over the best baseline for competitive advantage.",
+  "falsifier": "Stop at one census, any failed controls, cap or gain smaller than eight per family. Failure of learning does not erase signed reuse or vice versa.",
+  "intervention": "Extra exact forecasts vs replay after stripping the learned transition orientations while preserving the root sign and all observed transitions.",
+  "negative_control": "Mismatches after complementing channel symbols then decoding in an independent live stream including updates, forecasts and tape pins.",
+  "uncertainty_method": "Complete deterministic paired census on frozen machine and word streams. No independence inference on words or devices. All failures and abstentions count.",
+  "min_effect": 8,
+  "min_signal": 8,
+  "max_noise": 0,
+  "caps": {
+    "columns": 240,
+    "scalar": 1500000,
+    "actions": 62000000,
+    "updates": 228,
+    "tape_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "coframe_tree11_570611",
+    "coframe_mesh12_570812",
+    "coframe_full13_570913"
+  ]
+}
