@@ -1,0 +1,351 @@
+{
+  "schema_version": "wave50b_primon285_and_compass028_v2",
+  "research_gate": "diagnostic exact honest-preserving minimal partial correspondence for primon study 285 and bounded constant-sensor measurement synthesis for compass 028",
+  "primon_study285_minimal_correspondence": {
+    "witness285_sha256": "3ef4d6af659ea9b548d5acfff7a1996b014b5064ce9fc18787ca7f18255e4c0b",
+    "witness285_sha256_verified": true,
+    "witness285_honest_edges": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "witness285_honest_nu": 4,
+    "witness285_spoiled_nu": 6,
+    "spoiled_matches_a0_paired_fault_0_3": true,
+    "baseline_preservation_enforced": true,
+    "scope_assumption": "Under a color partition, fault confusion at unknown a* can manufacture cross-edges only within a*'s color class.",
+    "model_a_pinned_wires_honest_preserving": {
+      "strict_honest_edge_compatible": {
+        "min_pinned_wires_k": 2,
+        "passing_subsets_count_by_k": {
+          "0": 0,
+          "1": 0,
+          "2": 1,
+          "3": 3,
+          "4": 3,
+          "5": 1,
+          "6": 0,
+          "7": 0
+        },
+        "example_min_pinned_subset": [
+          0,
+          3
+        ],
+        "below_min_passing_count": 0
+      },
+      "fault_confusion_only_honest_intact": {
+        "min_pinned_wires_k": 2,
+        "passing_subsets_count_by_k": {
+          "0": 0,
+          "1": 0,
+          "2": 5,
+          "3": 19,
+          "4": 28,
+          "5": 20,
+          "6": 7,
+          "7": 1
+        },
+        "example_min_pinned_subset": [
+          0,
+          3
+        ],
+        "below_min_passing_count": 0
+      }
+    },
+    "model_b_all_877_partitions_honest_preserving": {
+      "total_partitions_checked": 877,
+      "honest_compatible_partitions_count": 203,
+      "strict_honest_edge_compatible": {
+        "min_color_groups_g": 3,
+        "passing_partitions_count_by_g": {
+          "1": 0,
+          "2": 0,
+          "3": 27,
+          "4": 37,
+          "5": 12,
+          "6": 1,
+          "7": 0
+        },
+        "example_min_partition": [
+          0,
+          0,
+          0,
+          1,
+          2,
+          2,
+          0
+        ],
+        "example_group_sizes": [
+          4,
+          1,
+          2
+        ],
+        "below_min_passing_count": 0
+      },
+      "fault_confusion_only_honest_intact": {
+        "min_color_groups_g": 2,
+        "passing_partitions_count_by_g": {
+          "1": 0,
+          "2": 16,
+          "3": 173,
+          "4": 267,
+          "5": 123,
+          "6": 20,
+          "7": 1
+        },
+        "example_min_partition": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "example_group_sizes": [
+          5,
+          2
+        ],
+        "below_min_passing_count": 0
+      }
+    },
+    "universal_over_all_35_diagonal_4matchings": {
+      "min_color_groups_g": 7,
+      "passing_partitions_count_by_g": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 1
+      },
+      "example_min_universal_partition": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "theorem_explanation": "If any color class has size >= 2 containing two indices {a*, b}, choosing a diagonal 4-matching avoiding {a*, b} (possible since 7-2 = 5 >= 4) lets paired fault a* add both (a*, b) and (b, a*), jumping matching size 4 -> 6. Thus universal blocking across all C(7,4) = 35 healthy 4-subsets with zero side information forces g = 7 singletons (full point-to-point identity). On the concrete witness285 graph (honest edges 1->1, 2->2, 5->4, 6->6 preserved strictly with base_nu == 4): under strict honest-edge compatibility (colors[4] == colors[5]), the three unmatched components {0}, {3}, {4,5} force g = 3 coarse groups (27 partitions) or k = 2 pinned wires (unique {0,3}); under fault-confusion-only (honest intact, colors only restrict fault edges), separating unmatched mains {0,4} from unmatched monitors {3,5} suffices with g = 2 groups (16 bipartitions, e.g. {0,1,2,4,6} vs {3,5}) or k = 2 pins (5 subsets)."
+    }
+  },
+  "compass_028_constant_sensor_breakthrough": {
+    "machines_total": 15,
+    "total_state_pairs": 990,
+    "word_depth_bound": 10,
+    "words_evaluated_per_machine": 2046,
+    "unary_prefix_len10_resolved_pairs": 0,
+    "m1_fixed_point_len10_resolved_pairs": 521,
+    "m2_relational_len10_resolved_pairs": 305,
+    "combined_m1_m2_len10_resolved_pairs": 545,
+    "pair_resolution_fraction": 0.5505,
+    "m2_len10_matches_full_orbits_machines": 15,
+    "machines_with_nonzero_separation": 12,
+    "machines_fully_separated": 1,
+    "unseparated_machines": [
+      "ring_0",
+      "ring_1",
+      "grid_0"
+    ],
+    "per_machine": [
+      {
+        "machine": "ring_0",
+        "family": "ring",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 0,
+        "m2_relational_len10_resolved": 0,
+        "combined_m1_m2_len10_resolved": 0,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 1,
+        "distinct_orbits": 1
+      },
+      {
+        "machine": "ring_1",
+        "family": "ring",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 0,
+        "m2_relational_len10_resolved": 0,
+        "combined_m1_m2_len10_resolved": 0,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 1,
+        "distinct_orbits": 1
+      },
+      {
+        "machine": "ring_2",
+        "family": "ring",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 60,
+        "m2_relational_len10_resolved": 36,
+        "combined_m1_m2_len10_resolved": 60,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 6,
+        "distinct_orbits": 2
+      },
+      {
+        "machine": "ring_3",
+        "family": "ring",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 66,
+        "m2_relational_len10_resolved": 0,
+        "combined_m1_m2_len10_resolved": 66,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 12,
+        "distinct_orbits": 1
+      },
+      {
+        "machine": "ring_4",
+        "family": "ring",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 35,
+        "m2_relational_len10_resolved": 35,
+        "combined_m1_m2_len10_resolved": 35,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 2,
+        "distinct_orbits": 2
+      },
+      {
+        "machine": "grid_0",
+        "family": "grid",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 0,
+        "m2_relational_len10_resolved": 0,
+        "combined_m1_m2_len10_resolved": 0,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 1,
+        "distinct_orbits": 1
+      },
+      {
+        "machine": "grid_1",
+        "family": "grid",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 54,
+        "m2_relational_len10_resolved": 0,
+        "combined_m1_m2_len10_resolved": 54,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 4,
+        "distinct_orbits": 1
+      },
+      {
+        "machine": "grid_2",
+        "family": "grid",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 36,
+        "m2_relational_len10_resolved": 0,
+        "combined_m1_m2_len10_resolved": 36,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 2,
+        "distinct_orbits": 1
+      },
+      {
+        "machine": "grid_3",
+        "family": "grid",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 32,
+        "m2_relational_len10_resolved": 32,
+        "combined_m1_m2_len10_resolved": 32,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 2,
+        "distinct_orbits": 2
+      },
+      {
+        "machine": "layer_0",
+        "family": "layer",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 36,
+        "m2_relational_len10_resolved": 36,
+        "combined_m1_m2_len10_resolved": 36,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 2,
+        "distinct_orbits": 2
+      },
+      {
+        "machine": "layer_1",
+        "family": "layer",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 20,
+        "m2_relational_len10_resolved": 20,
+        "combined_m1_m2_len10_resolved": 20,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 2,
+        "distinct_orbits": 2
+      },
+      {
+        "machine": "layer_2",
+        "family": "layer",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 36,
+        "m2_relational_len10_resolved": 48,
+        "combined_m1_m2_len10_resolved": 60,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 2,
+        "distinct_orbits": 3
+      },
+      {
+        "machine": "layer_3",
+        "family": "layer",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 56,
+        "m2_relational_len10_resolved": 35,
+        "combined_m1_m2_len10_resolved": 56,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 8,
+        "distinct_orbits": 2
+      },
+      {
+        "machine": "layer_4",
+        "family": "layer",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 63,
+        "m2_relational_len10_resolved": 36,
+        "combined_m1_m2_len10_resolved": 63,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 9,
+        "distinct_orbits": 2
+      },
+      {
+        "machine": "layer_5",
+        "family": "layer",
+        "total_pairs": 66,
+        "unary_prefix_len10_resolved": 0,
+        "m1_fixed_point_len10_resolved": 27,
+        "m2_relational_len10_resolved": 27,
+        "combined_m1_m2_len10_resolved": 27,
+        "m2_len10_matches_full_orbits": true,
+        "distinct_fp_classes_len10": 2,
+        "distinct_orbits": 2
+      }
+    ],
+    "honest_limit": "Bounded-depth (|w| <= 10) anonymous M1/M2 requires an internal state-coincidence primitive eq(w(x), x) / eq(w(x), y) (which cannot be derived from constant L(x) === 0 alone without expanding the measurement grammar). On the 3 vertex-transitive regular Cayley machines (ring_0, ring_1, grid_0), every state has identical stabilizer words and a single orbit, so anonymous coincidence still separates 0/66 pairs without a reference anchor state; across all 15 machines, 12/15 achieve nonzero separation (545/990 pairs = 55.05%) and 1/15 achieves full pair separation, while intra-orbit automorphism-equivalent pairs remain unresolved on the remaining 11 separated machines."
+  },
+  "all_invariants_passed": true
+}

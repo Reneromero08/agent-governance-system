@@ -1,0 +1,175 @@
+{
+  "schema_version": "wave50a_v22_v23_redteam_audit_v2",
+  "research_gate": "diagnostic independent redteam audit of v22 gpu-catalytic/001 and v23 libcatmem with v24 crashsafe kernel",
+  "pinned_input_sha256": {
+    "v22_plan": "f21455d200358d4faddd454b2f4c497f1e2dfe238d12d662229bde6042bdc9fa",
+    "v22_result": "035542a23b615ec24d146ae7ed58c692cbf02add0609915bab101782febc7746",
+    "v22_pairs": "ce208a11d635818a857425a8c3b021b76a695418d16668101c36c0f0680c6d83",
+    "v22_companion": "c947de06141a0700c862bad35895330f273b6e84f84fd9df23d1b49b7fc11478",
+    "v22_source_c": "fc80d09119549fc67bd7da248e2a5b440c0a0197e30c2060be7fee7199c47777",
+    "v23_header_h": "71afbdcc0577643ed96d86ab632f6d57406e573c05dc818a0f55e68fd3d08b5f",
+    "v23_rag_c": "d99b3558a13fa6cd9458a5c031b43e12f3d86f1c029b121338d0b5f12c86dfac",
+    "v23_results_json": "ba3d9c60aeb4be569a386902bf80d108d70a65cff73db7bdf2a7e02fea2457ef",
+    "v24_header_h": "f08cfa2acb482c61fb4958d6b0287d4b42585e87ec174c3f53c42a139ba91da8",
+    "fuzzer_c": "f07001295790d3b237a2120a66566c8909b5d637b7d1bf3dfd427229a9dda71c"
+  },
+  "all_inputs_untouched": true,
+  "v22_gpu_catalytic_001_audit": {
+    "pairs_sha256_matches_gate_result": true,
+    "source_review_lines": {
+      "shm_open_lines": [],
+      "stream_sync_lines": [
+        615,
+        631,
+        659,
+        705,
+        727
+      ],
+      "cuMemAlloc_setup_lines": [
+        847,
+        848,
+        849,
+        850,
+        851,
+        852,
+        853,
+        854,
+        855,
+        856
+      ],
+      "tf_attn_mix_lines": [
+        235,
+        834
+      ],
+      "init_splitmix64_lines": [
+        132,
+        150,
+        832
+      ]
+    },
+    "independent_paired_stats": {
+      "min_effect_floor_ms": 25.0,
+      "total_paired_rows_verified": 36,
+      "all_strata_independently_verified": true,
+      "strata": {
+        "virgin_gpu_h3_1gb_s990001": {
+          "n_pairs": 12,
+          "mean_cand_ms": 27.61,
+          "mean_base_ms": 212.616,
+          "speedup_ratio_of_means_x": 7.701,
+          "raw_gain_ms": 185.006,
+          "t95_half_width_ms": 8.513,
+          "net_margin_ms": 176.494,
+          "clears_floor": true,
+          "matches_gate_pairs_json_tol_2us": true,
+          "all_pairs_exact": true,
+          "companion_reported_omit_uncompute_caught": true,
+          "gate_reported_noise": 0
+        },
+        "virgin_gpu_krylov_d2_67m_s990002": {
+          "n_pairs": 12,
+          "mean_cand_ms": 118.296,
+          "mean_base_ms": 235.932,
+          "speedup_ratio_of_means_x": 1.994,
+          "raw_gain_ms": 117.636,
+          "t95_half_width_ms": 18.572,
+          "net_margin_ms": 99.064,
+          "clears_floor": true,
+          "matches_gate_pairs_json_tol_2us": true,
+          "all_pairs_exact": true,
+          "companion_reported_omit_uncompute_caught": true,
+          "gate_reported_noise": 0
+        },
+        "virgin_gpu_krylov_d3_67m_s990003": {
+          "n_pairs": 12,
+          "mean_cand_ms": 169.724,
+          "mean_base_ms": 229.52,
+          "speedup_ratio_of_means_x": 1.352,
+          "raw_gain_ms": 59.796,
+          "t95_half_width_ms": 4.001,
+          "net_margin_ms": 55.795,
+          "clears_floor": true,
+          "matches_gate_pairs_json_tol_2us": true,
+          "all_pairs_exact": true,
+          "companion_reported_omit_uncompute_caught": true,
+          "gate_reported_noise": 0
+        }
+      }
+    },
+    "audit_notes": [
+      "Recomputed paired means, differences, and df=11 95% Student-t margins from the 36 paired rows in v22_companion_results.json; all 3 strata match gpu_catalytic_pairs.json aggregates within 0.002 ms and clear the 25.0 ms plan floor with gate-reported noise=0 and companion-reported omit-uncompute=true.",
+      "Source-review observations in v22_gpu_concurrent.c (pinned SHA-256 above): single-token elementwise tf_attn_mix, uniform init_splitmix64 weights (beta=0 probability ~0.99987), and 0 shm_open calls."
+    ]
+  },
+  "v23_catkernel_audit": {
+    "source_review_lines": {
+      "v23_h_inherits_v21_header_lines": [
+        24,
+        30
+      ],
+      "v23_h_bnode_or_lines": [],
+      "v23_h_revnet_tmp256_lines": [
+        286
+      ],
+      "v23_rag_p_target_doc_lines": [
+        277,
+        283
+      ],
+      "v23_rag_tail_literal_lines": [
+        212,
+        213,
+        214,
+        287
+      ],
+      "v23_rag_hop1_lines": [
+        571,
+        572,
+        589,
+        590
+      ]
+    },
+    "crt_boundary_fuzzer": {
+      "v23_crt_tail_bug": {
+        "adv_word_hex": "0xfffffffff0000000",
+        "v23_crt_limit_hex": "0xfffffffc630d0c68",
+        "v23_pm44_limit_hex": "0xfffffffffef00000",
+        "in_crt_pm44_gap": true,
+        "first_corrupting_delta": 1,
+        "deltas_corrupted_of_100": 55,
+        "v23_vm_rc": 0,
+        "v23_lease_beta": 0,
+        "v23_word_after_hex": "0x000000076de41518",
+        "v23_silently_corrupted": true
+      },
+      "v24_hardened_kernel": {
+        "crt_init_ok": true,
+        "fail_closed_unshifted_crt": true,
+        "overlap_pm44_in_crt_blocked": true,
+        "semantic_words_verified_of_1024": 1024,
+        "t2_s5_or_exact_of_4": 4,
+        "nested_3level_disjoint_ok": true,
+        "positive_vm_all_opcodes_ok": true,
+        "all_1024_sha256_restored": true,
+        "vm_bounds_and_alias_checks_ok": true,
+        "s5_gates_executed": 128
+      }
+    },
+    "v24_emitted_binary_disassembly_audit": {
+      "total_insns_decoded": 7427,
+      "saw_main_symbol": true,
+      "banned_avx_avx2_bmi1_bmi2_insns": 0
+    },
+    "v24_transitive_shm_audit": {
+      "nm_undefined_shm_symbols": [],
+      "preprocessed_header_closure_shm_tokens": [],
+      "zero_transitive_shm": true
+    },
+    "audit_findings": [
+      "CRITICAL V23 libcatmem.h executable reproduction: CAT_OP_LEASE_PUSH checks c21_limit(17) without ensuring < CAT23_CRT_LIMIT (364x wider tail); 0xFFFFFFFFF0000000ULL passes with beta=0 and silently corrupts to 0x000000076de41518 with rc=0 after CRT_ADD+CRT_SUB (55/100 of deltas 1..100).",
+      "V23 libcatmem.h source-review observations (pinned SHA-256 above): includes V21 cat_nonabelian.h, omits BNODE_OR, and has fixed tmp[256] RevNet stack buffer without hd <= 256 guard.",
+      "V23 v23_gpu_k16_rag.c source-review observations (pinned SHA-256 above): references p_target_doc in kernel, literal 0xFFFFFFFFFEF00000 tail guard, and host-side got_hop1/true_hop1 check.",
+      "Hardened libcatmem_crashsafe_v2.h closes all audited defects: 1,024/1,024 adversarial words semantically exercised & SHA-256 restored, fail-closed unshifted CRT ADD/SUB0/READ_DIFF (-6), fail-closed overlapping PM44-in-CRT (-8), alias & bounds checks (-5), full positive VM execution (rc=0), 0 AVX/AVX2/BMI1/BMI2 insns in emitted fuzzer binary, and 0 transitive SHM imports."
+    ]
+  },
+  "all_invariants_passed": true
+}
