@@ -1,0 +1,4 @@
+{
+  "reason": "Heron monitor numerical assertion at 85102 t=15 live comparison 22. No reply delivered. Both registered banks retired. No competitive verdict. STOP_LOCAL_TUNING.",
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/larch_calls.jsonl first 165131 bytes, SHA256 84ee0e5252a96497c332592314153d3e854ff93849015757a3d88974c9fb1228. At 2b5b7dcff audit_larch.py:120 via larch.py:128 to audit_heron.py:84. 376 complete sessions and 21 partial replies. Reconstruct only the captured prefix."
+}
