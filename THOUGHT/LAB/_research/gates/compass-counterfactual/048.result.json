@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/wicker_pairs.json",
+  "sha256": "38d83b6e510e384d18511f62e2545d74e96d0e579b9cab646f331a949e769923",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_wicker.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_wicker.py check",
+  "limits": "Exact histograms. Zero qualifying blocks on ink, one on source. Paid 52 and 207 extra counts. The intervention is local to a two-wire refit, full recompilation preserved every reply. No candidate tables supplied. Criterion, Boolean operators, training schedule and pooling were provided."
+}

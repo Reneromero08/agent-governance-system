@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [Prediction errors as sensors](wicker.md) | [Test](WICKER_TEST.md) | [Pairs](wicker_pairs.json) · [Ledger](wicker_ledger.json) | [Audit](audit_wicker.py) · [Verifier](verify_wicker.py) |
 | [Forced discovery order](interlock.md) | [Test](INTERLOCK_TEST.md) | [Pairs](interlock_pairs.json) · [Ledger](interlock_ledger.json) | [Audit](audit_interlock.py) · [Verifier](verify_interlock.py) |
 | [When the answer becomes a sample](reagent.md) | [Test](REAGENT_TEST.md) | [Pairs](reagent_pairs.json) · [Ledger](reagent_ledger.json) | [Audit](audit_reagent.py) · [Verifier](verify_reagent.py) |
 | [Dependence between discoveries](bearing.md) | [Test](BEARING_TEST.md) | [Pairs](bearing_pairs.json) · [Ledger](bearing_ledger.json) | [Audit](audit_bearing.py) · [Verifier](verify_bearing.py) |
@@ -102,6 +103,8 @@ controls, and the paired observations and ledger let you inspect the evidence.
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
 ### Choosing measurements and repairing mistakes
+
+[An error became a sensor](wicker.md) distinguishes two populations that agree on every three-input count. In 22 comparisons a more accurate predictor cost more readings.
 
 [When three discoveries have to happen in order](interlock.md) found two settings of one trio where no experiment can bypass the preceding discovery. Every comparator found the same chain.
 
