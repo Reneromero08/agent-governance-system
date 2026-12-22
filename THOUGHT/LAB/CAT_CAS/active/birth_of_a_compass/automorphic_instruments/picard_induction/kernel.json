@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "17f40d55089cfc01681f682791142db405078d2427a4007c32a0299021d52a06",
+ "source_hash": "c093010a1adee85ecc97be786c25b444ebf224440a215bafa1d496bf0542816e",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Origin.square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Origin.gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Origin.dilate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
