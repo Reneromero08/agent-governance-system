@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/030",
+  "change": "Retrospective transcript credit confused necessary answers with interchangeable sensors. Replace it with prospective reversible transport constraints. Construct conditional counts before acting, update the representation after each measurement and use a shared-node replacement only if all surviving workers agree up to complementation. Virgin cases.",
+  "objective": "Maximize exact worker diagnoses at eleven measured columns and eight individual replies on unseen reversible machines.",
+  "metric": "Total exact identities by family. Charge all new source training per using arm, queries, all return actions and updates. Log planning, tape restores, causal verification, CPU and memory separately.",
+  "direction": "max",
+  "mechanism": "Every measured conjugate gives an equation about the hidden motion. The learner uses those equations to estimate split probabilities inside current ties, proposes experiments and trains a native Eigen residual. Compile shorter equivalent questions before observing the worker.",
+  "baseline": "Best family total among global counts, direct conditional score, source frozen, independent source and warm restarts, matched random and balance, old rotation, motion and fixed pair Eigen. Compare 027 and balanced decoding for each.",
+  "baseline_reason": "Direct geometry isolates the need for learning. Marginal counts isolate the need for learned equations. Rotation, motion and fixed reward led prior panels.",
+  "prediction": "Conditioning on learned constraints should sometimes exclude useless actions and add six identities per family vs marginal-only planning. Require twelve more exact identities per family vs the strongest rival for price.",
+  "falsifier": "Stop for budget or control failure, gain under six vs the marginal intervention, or under twelve vs the strongest baseline in any stratum.",
+  "intervention": "Positive part of live minus marginal-only live with 027, preserving access to the same menu and population totals. Log signed differences.",
+  "negative_control": "Complement channel symbols and invert decoding. Count any normalized differences in source or target actions, predictions, detections, update pins, diagnoses or substitutions.",
+  "uncertainty_method": "One paired deterministic census, independent family restarts, complete workers and devices including degeneracies. No iid inference or reroll.",
+  "min_effect": 12,
+  "min_signal": 6,
+  "max_noise": 0,
+  "caps": {
+    "columns": 220,
+    "scalar": 21500,
+    "permutation_steps": 22000000,
+    "updates": 200,
+    "tape_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "flow_ring5_559511",
+    "flow_grid7_559712",
+    "flow_layer5_559513"
+  ]
+}

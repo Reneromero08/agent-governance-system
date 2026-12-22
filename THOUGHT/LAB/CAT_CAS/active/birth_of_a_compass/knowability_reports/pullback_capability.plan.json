@@ -1,0 +1,23 @@
+{
+  "id": "pullback-031",
+  "competition": "compass-counterfactual/031",
+  "source": 559310,
+  "training": 8,
+  "holdouts": [
+    "flow_ring5_559511",
+    "flow_grid7_559712",
+    "flow_layer5_559513"
+  ],
+  "devices": 12,
+  "edits": 10,
+  "diagnosis": 8,
+  "criteria": {
+    "structural": 6,
+    "transfer": 6,
+    "learning": 6,
+    "depth_three": 1,
+    "weight_link": 1,
+    "exchange": 1
+  },
+  "rule": "Require integrity and each individual threshold in all three families for its own verdict. Structural is live minus global-count control, transfer is same-policy source restarts minus warm restarts, learning is live minus stronger of pure geometry and frozen source, depth and weight count devices, exchange counts distinct reached nonconstant nodes with an actually used shorter substitute, retaining every decision. No pooling."
+}
