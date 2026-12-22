@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "5bf60292db09a3e89ee1c9e0dc474e3d039fdee7af405a0ff16261d73eee74e4",
+ "source_hash": "09d604e06f7b1cc5b637a78eaea1b50df1a278ccabe3d23a1463325ac05967de",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Period.blind' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Period.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Period.fork' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
