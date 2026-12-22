@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [When equal measurements generate different experiments](unison.md) | [Test](UNISON_TEST.md) | [Pairs](unison_pairs.json) · [Ledger](unison_ledger.json) | [Audit](audit_unison.py) · [Verifier](verify_unison.py) · [Proof](Unison.lean) |
 | [Learning to address a child port](willow.md) | [Test](WILLOW_TEST.md) | [Pairs](willow_pairs.json) · [Ledger](willow_ledger.json) | [Audit](audit_willow.py) · [Verifier](verify_willow.py) · [Proof](Willow.lean) |
 | [Experiments across anonymous branches](grove.md) | [Test](GROVE_TEST.md) | [Pairs](grove_pairs.json) · [Ledger](grove_ledger.json) | [Audit](audit_grove.py) · [Verifier](verify_grove.py) · [Proof](Grove.lean) |
 | [When repetition breaks](pleat.md) | [Test](PLEAT_TEST.md) | [Pairs](pleat_pairs.json) · [Ledger](pleat_ledger.json) | [Audit](audit_pleat.py) · [Verifier](verify_pleat.py) · [Proof](Pleat.lean) |

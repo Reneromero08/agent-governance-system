@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/unison_pairs.json",
+  "sha256": "b4e449e97995ed54ef49ed85739f168930ec1e7d2d54a2745bfcdf71394ed36f",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_unison.py check",
+  "limits": "Zero exclusive chains on both panels. Retaining raw variants allowed full rank in three stages. The live inverse had 7.82 percent less integrated error on nine sites but 17.36 percent more on ten than global incremental variance. Rank is access under linked measurement, not unique invention. Public exhaustive calibration and substantial offline computation."
+}
