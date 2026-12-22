@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/priority_pairs.json",
+  "sha256": "dc851dd42a00cfca43d4fd297a5473c2439c0b7148d9bfcfa368757ffc935c76",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_priority_memory.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_priority_memory.py check",
+  "limits": "Fresh nomination diversity improved by 362/64 per panel. Live exact counts 6/16 and 6/16, below respective 95th percentile counts 7 and 8. Neither family had a qualifying live-only solve. The retrospective best trio cannot earn credit. Fixed correlation anchor, one constructed panel per macro, no generalization claim."
+}

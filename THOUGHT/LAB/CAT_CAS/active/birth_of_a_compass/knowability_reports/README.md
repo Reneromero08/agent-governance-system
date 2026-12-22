@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[Preserving different judgments](priority_memory.md) kept 28.70 distinct nominations versus 23.05 for prior coverage. It added no exact solves over correlation. One of 10,660 teams captured every standalone success.
+
 [Preserving prior successes](archive.md) lost two future specialists. The shared archive solved four of 32 tasks and added no new solution over the standalone union.
 
 [Learning a search rule from failures](search_rule.md) improved fresh practice from 8 to 12 solves out of 20. Only the absolute correlation control solved all eight transfer cases.

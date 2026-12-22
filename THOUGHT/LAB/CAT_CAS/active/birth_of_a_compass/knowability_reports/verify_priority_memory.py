@@ -33,7 +33,7 @@ def truth(x,exposure,j,seed):
 
 
 def check_panels(bank,teams):
-    votes = [[set(row) for row in panel] for panel in bank['votes']]
+    votes = [[set(row) for row in panel] for panel in bank.get('train',bank)['votes']]
     assert len(votes)==64 and all(len(v)==42 for v in votes)
     assert all(len(s)==8 and min(s)>=0 and max(s)<64 for v in votes for s in v)
     counts = [sum(len(v[a]|v[b]|v[c]|v[41]) for v in votes) for a,b,c,_ in teams]
