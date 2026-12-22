@@ -1,0 +1,12 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "15f5896f9bcdd714a118a890d9b078827aa988d90141d6c1e2891072dd9b4522",
+ "source_hash": "84cbda716bc9ffa6ca5db6a25a3aef2daf41afed64800712b363113986fbf40b",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Shift.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Shift.common' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Shift.energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Shift.gauge' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
