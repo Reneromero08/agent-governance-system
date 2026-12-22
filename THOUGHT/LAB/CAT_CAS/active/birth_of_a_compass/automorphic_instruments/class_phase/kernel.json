@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "56312dafdbdffce1bd1c089731a461528d3f5ad847b8795644387568e8cb0b32",
+ "source_hash": "49c7fae7ffaaf221aed732443954f60a19ed475306f9956ab8d782e40ba5bbf0",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Alias.swap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Alias.recover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Alias.direction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
