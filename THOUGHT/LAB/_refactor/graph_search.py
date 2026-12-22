@@ -12,6 +12,11 @@ import time
 BASE = Path.home() / ".local/share/ags-graph"
 TOOLS = BASE / "tools"
 ROOT = Path(__file__).resolve().parents[3] if __name__ != "__main__" or __file__ != "/worker.py" else None
+if __package__:
+    from . import call_overlay
+elif ROOT is not None:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import call_overlay
 PY312 = Path.home() / ".local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12"
 STATE = BASE / "state"
 CONTROL = STATE / "indexes.db"
@@ -103,9 +108,8 @@ def call_ignore_file():
 
 
 def source_rules(files):
-    """Freeze frontier source names for one pass, never freeze file contents."""
-    roots = ("THOUGHT/LAB/CAT_CAS/active/", "THOUGHT/LAB/FORMALGEN/", "THOUGHT/LAB/_refactor/")
-    suffixes = (".py", ".lean", ".c", ".h", ".S", ".cpp", ".rs", ".sh", ".inc", ".ld", ".hpp", ".cc", ".s", ".asm")
+    """Freeze frontier source names independently of the hot content overlay."""
+    roots, suffixes = call_overlay.ROOTS, call_overlay.SUFFIXES
     # Only Git-visible regular paths can be named here. Refuse to form
     # patterns from metacharacters. Put original checkout rules last so an
     # exception here cannot unignore a path excluded by the repository.
@@ -129,7 +133,7 @@ def write_call_policy(rules):
     call_policy_file().write_text(json.dumps(policy) + "\n")
 
 
-def call_command(pins):
+def call_command(pins, mounts=()):
     # No network or writable checkout. Mask the root instructions and all gitlinks.
     cmd = isolated(BASE / "cbm")
     for k, v in dict(CBM_CACHE_DIR="/job/db", CBM_RUNTIME_DIR="/job/run", CBM_WORKERS="6",
@@ -141,6 +145,7 @@ def call_command(pins):
         if p.is_dir() and p.resolve() == p and p.is_relative_to(ROOT):
             cmd.extend(["--ro-bind", str(BASE / "empty"), str(p)])
     cmd.extend(["--ro-bind", str(call_ignore_file()), str(ROOT / ".gitignore")])
+    cmd.extend(mounts)
     cmd.extend(["/tools/codebase-memory-mcp", "cli", "--quiet", "index_repository",
                 "--repo-path", str(ROOT), "--name", "ags", "--mode", "fast"])
     return cmd
@@ -192,9 +197,23 @@ def run_calls(command, deadline):
         return subprocess.CompletedProcess(command, proc.returncode, *streams)
 
 
-def call_index(pins, rules, *, deadline):
+def call_index(pins, rules, *, deadline, hot=None):
     write_call_policy(rules)
-    run = run_calls(call_command(pins), deadline)
+    if hot:
+        if __package__:
+            from . import impact
+        else:
+            import impact
+        if any(parent.as_posix() in pins for name in hot for parent in Path(name).parents):
+            raise ValueError("Calls overlay crosses a gitlink")
+        try:
+            with call_overlay.bindings(ROOT, STATE / "cache/calls", hot, impact.InputScan(ROOT)) as mounts:
+                run = run_calls(call_command(pins, mounts), deadline)
+        except call_overlay.InputMoved:
+            print("calls: input changed before indexing. Waiting for the watcher.", flush=True)
+            return None
+    else:
+        run = run_calls(call_command(pins), deadline)
     if run.returncode:
         if (BASE / "cbm/db/ags.db").is_file():
             for line in (run.stdout + b"\n" + run.stderr).splitlines():
@@ -397,18 +416,28 @@ def lexical(query):
                           (expr,)).fetchall()
 
 
-def snapshot(live):
+def snapshot(live, *, hot=None):
     with closing(live.graph.readonly(live.DB)) as db:
         db.execute("BEGIN")
         generation = db.execute("SELECT value FROM meta WHERE key='generation'").fetchone()[0]
         files = dict(db.execute("SELECT path,sha FROM files"))
         pins = dict(db.execute("SELECT * FROM gitlinks"))
+        if hot is not None:
+            hot.update(call_overlay.recent(db, files, time.time_ns() - CALL_SECONDS * 10**9))
     return generation, files, pins
 
 
 def call_inputs(live):
-    _, files, pins = snapshot(live)
-    return call_key(live, files, pins), pins, source_rules(files)
+    hot = {}
+    _, files, pins = snapshot(live, hot=hot)
+    return call_key(live, files, pins), pins, source_rules(files), hot
+
+
+def overlay_changed(live, hot):
+    with closing(live.graph.readonly(live.DB)) as db:
+        db.execute("BEGIN")
+        return any(db.execute("SELECT sha FROM files WHERE path=?", (p,)).fetchone() != (sha,)
+                   for p, sha in hot.items())
 
 
 def memory_pressure():
@@ -464,15 +493,17 @@ def worker_peak(name):
 
 def publish(name, summary, generation, old, *, worker_ran=True):
     peak = worker_peak(name) if worker_ran else 0
-    record(name, dict(summary, generation=generation, updated=int(time.time()),
-                      format=index_format(name), peak_kib=peak or old.get("peak_kib", 0)))
+    state = dict(summary, generation=generation, updated=int(time.time()),
+                 format=index_format(name), peak_kib=peak or old.get("peak_kib", 0))
+    record(name, state)
+    return state
 
 
 def refresh_calls(live, old):
-    """One fresh retry after a preserved publication. Never spin on a busy tree."""
+    """Spend the second attempt on a retry or catch-up, never both."""
     start = memory_pressure()
     deadline = time.monotonic() + 2 * CALL_SECONDS + 100  # two passes plus snapshot waits
-    generation, pins, rules = call_inputs(live)
+    generation, pins, rules, hot = call_inputs(live)
     for attempt in range(2):
         if index_current("calls", old, generation):
             return
@@ -480,10 +511,14 @@ def refresh_calls(live, old):
             return
         if attempt and deadline - time.monotonic() < CALL_SECONDS:
             break
-        summary = call_index(pins, rules, deadline=deadline)
+        summary = call_index(pins, rules, deadline=deadline, hot=hot)
         if summary is not None:
-            publish("calls", summary, generation, old)
+            old = publish("calls", summary, generation, old)
             print("calls", summary, flush=True)
+            if not attempt and hot and overlay_changed(live, hot):
+                start = memory_pressure()
+                generation, pins, rules, hot = call_inputs(live)
+                continue
             return
         old = dict(old, deferred=int(time.time()), retries=old.get("retries", 0) + 1,
                    peak_kib=worker_peak("calls") or old.get("peak_kib", 0))
@@ -493,12 +528,12 @@ def refresh_calls(live, old):
             break
         # The watcher polls every 20s. Wait for two matching code snapshots,
         # with no SQLite transaction held while sleeping or indexing.
-        generation, pins, rules = call_inputs(live)
+        generation, pins, rules, hot = call_inputs(live)
         for _ in range(4):
             time.sleep(25)
             previous = generation
             start = memory_pressure()
-            generation, pins, rules = call_inputs(live)
+            generation, pins, rules, hot = call_inputs(live)
             if generation == previous:
                 break
         else:

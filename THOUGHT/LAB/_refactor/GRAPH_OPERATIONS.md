@@ -79,9 +79,8 @@ list of Python, Lean, C, headers, generated includes, linker scripts, assembly, 
 names at the start of a scan. This also covers additions in new experiment
 directories. New programs enter the next calls pass because their paths
 change the generation key. They remain visible to the file graph throughout.
-Edits to existing inputs still invalidate an in-flight scan. The private
-rules precede the checkout rules and never copy source files. Pattern-sensitive
-names disable this optimization for that pass.
+The private name rules precede the checkout rules. Pattern-sensitive
+names disable the name filter for that pass.
 
 On December 20, a native 0.13.0 check added C, include, assembly and Python
 files after discovery in an isolated 241-file fixture. Without the new lane
@@ -99,6 +98,34 @@ storage contention such as the December 21 SSD trim. The two attempts
 share 1,900 seconds including the snapshot waits. A retry needs room for
 a full attempt. Missing counters grant no extension. The timer, six
 workers and validation rules stay unchanged.
+
+For the same source families, the calls worker reads timestamps and hashes
+in one graph transaction. Files modified or metadata-changed within one
+normal attempt (900 seconds) receive a read-only bind mount in the worker
+only. The source bytes must match the graph SHA-256 before launch. The calls
+lock protects reusable private disk slots under `state/cache/calls`. Slots
+are emptied on exit. No Git checkout, branch or index is created.
+
+Only the starting generation is credited for that pass. If the watcher
+has already seen a change to a bound file, the worker spends its second
+attempt catching up immediately, subject to pressure and deadline checks.
+Later edits remain pending for the timer. Cold paths, renames, removals
+and changes to discovery inputs can still cause a native abort. Native
+validation and the two-endpoint hash check on imported edges remain in force.
+
+On December 21, 2026, Codebase Memory 0.13.0 indexed a synthetic Python
+provider and 240 consumers with 32 functions each. A Linux close-after-read
+notification triggered an in-place change to the provider's function and
+call graph. With 18 recent sources, three alternating comparisons produced
+three baseline aborts and three successful protected publications. Median
+native time for both passes excluding the retry wait was 2.92 s baseline
+and 3.51 s protected. Median unchanged runs were 0.965 s and 0.985 s.
+In a separate end-to-end run with the watcher updated at edit time, the
+original refresh loop took 28.00 s including its stability wait and the
+protected loop took 3.81 s. Final hashes for 241 sources and four native
+inputs, 8,183 nodes and 18,979 edges matched fresh builds. Comparisons
+included properties and resolved endpoints, independent of row IDs.
+These timings describe this fixture, not whole-repository throughput.
 
 When Codebase Memory preserves a previous publication, the worker checks for
 two matching source snapshots 25 seconds apart, for up to 100 seconds. It

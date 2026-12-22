@@ -222,8 +222,8 @@ class SymbolPolicyTests(unittest.TestCase):
         self.assertIn((str(engines.call_policy_file()), "/cbm-config/codebase-memory-mcp/config.json"), mounts)
 
     def test_retry_uses_fresh_pins_and_only_publishes_success(self):
-        inputs = [("old", {}, b"old"), ("middle", {}, b"mid"),
-                  ("new", {"vendor": "pin"}, b"new"), ("new", {"vendor": "pin"}, b"new")]
+        inputs = [("old", {}, b"old", {}), ("middle", {}, b"mid", {}),
+                  ("new", {"vendor": "pin"}, b"new", {}), ("new", {"vendor": "pin"}, b"new", {})]
         with patch.object(engines, "call_inputs", side_effect=inputs), patch.object(engines.time, "sleep"), \
              patch.object(engines, "call_index", side_effect=[None, {"nodes": 20}]) as run, \
              patch.object(engines, "record") as record:
@@ -237,7 +237,7 @@ class SymbolPolicyTests(unittest.TestCase):
 
     def test_busy_tree_and_repeated_aborts_have_bounded_cost(self):
         for keys, attempts in (("abcdef", 1), ("abb", 2)):
-            with patch.object(engines, "call_inputs", side_effect=[(k, {}, b"") for k in keys]), \
+            with patch.object(engines, "call_inputs", side_effect=[(k, {}, b"", {}) for k in keys]), \
                  patch.object(engines.time, "sleep"), patch.object(engines, "call_index", return_value=None) as run, \
                  patch.object(engines, "record") as record:
                 engines.refresh_calls(None, {"generation": "published"})
@@ -245,9 +245,24 @@ class SymbolPolicyTests(unittest.TestCase):
             self.assertEqual(record.call_args.args[1]["generation"], "published")
             self.assertEqual(record.call_args.args[1]["retries"], attempts)
 
+    def test_catch_up_once_without_sleep_and_keep_first_publication_on_abort(self):
+        first = ("one", {}, b"one", {"edit.py": "a"})
+        second = ("two", {}, b"two", {"edit.py": "b"})
+        for outcome, expected in ((None, "one"), ({"nodes": 30}, "two")):
+            with patch.object(engines, "call_inputs", side_effect=[first, second]), \
+                 patch.object(engines, "overlay_changed", return_value=True), \
+                 patch.object(engines.time, "sleep") as sleep, \
+                 patch.object(engines, "call_index", side_effect=[{"nodes": 20}, outcome]) as run, \
+                 patch.object(engines, "record") as record:
+                engines.refresh_calls(None, {"generation": "old"})
+            sleep.assert_not_called()
+            self.assertEqual([c.kwargs["hot"] for c in run.call_args_list], [first[3], second[3]])
+            self.assertEqual([c.args[1]["generation"] for c in record.call_args_list], ["one", expected])
+            self.assertEqual(record.call_args.args[1]["nodes"], 30 if outcome else 20)
+
     def test_current_code_skips_native_index(self):
         old = {"generation": "source", "format": engines.index_format("calls")}
-        with patch.object(engines, "call_inputs", return_value=("source", {}, b"")), \
+        with patch.object(engines, "call_inputs", return_value=("source", {}, b"", {})), \
              patch.object(engines, "call_index") as run, patch.object(engines, "record") as record:
             engines.refresh_calls(None, old)
         run.assert_not_called()
@@ -300,7 +315,7 @@ class MemorySchedulingTests(unittest.TestCase):
     def test_next_timer_resumes_without_changing_call_index_during_stalls(self):
         samples = [("user", 10, 1, 2), ("user", 11, 3, 2), ("user", 50, 1, 2), ("user", 50, 1, 2)]
         with patch.object(engines, "memory_pressure", side_effect=samples), \
-             patch.object(engines, "call_inputs", return_value=("fresh", {}, b"")), \
+             patch.object(engines, "call_inputs", return_value=("fresh", {}, b"", {})), \
              patch.object(engines, "call_index", return_value={"nodes": 5}) as run, \
              patch.object(engines, "record") as record, \
              patch("resource.getrusage", return_value=SimpleNamespace(ru_maxrss=512)):

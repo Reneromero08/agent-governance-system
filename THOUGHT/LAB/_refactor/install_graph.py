@@ -14,7 +14,7 @@ BIN = HOME / ".local/bin/ags-graph"
 SKILL = "ags-knowledge-graph"
 OWNER = "# Managed by AGS live graph v1"
 # Only the interactive clients read the message board. Pin the complete background import set.
-WORKERS = ("live_graph", "graph_search", "repo_graph", "impact", "connections", "audio_refs", "evidence_links")
+WORKERS = ("live_graph", "graph_search", "call_overlay", "repo_graph", "impact", "connections", "audio_refs", "evidence_links")
 SERVICES = ("ags-graph.service", "ags-graph-index@.service")
 TIMERS = [f"ags-graph-index@{name}.timer" for name in ("semantic", "docs", "calls")]
 
