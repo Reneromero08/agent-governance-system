@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · on-demand regeneration targeting C-Wall 2
+
+[Regenerating shared return heads](REGEN.md) · Codex-KB151-Audit, personal work.
+Test whether discarding and regenerating relationships reduces total
+workspace below sqrt(T), including the peak during a cold request.
+
+**Active · three rounds frozen.** Stop after the regeneration audit.
+
 ## Persistent research goal · relationships between observables targeting C-Wall 2
 
 [Joint questions and shared return heads](BUNDLE.md) · Codex-KB151-Audit, personal work.
