@@ -432,6 +432,12 @@ unavoidable changes forces fresh distinctions or spatial geometry without
 an observer or split. [Three-round contract](UNAVOIDABLE.md). Keep all
 disturbances active. Then synthesize and stop.
 
+**Complete · 3/3 · stopped.** [Proof and census](UNAVOIDABLE_RESULT.md)
+· [Interactive comparison](unavoidable.html). Of 232 viable laws, 226
+force a record and fail after two changes without intermediate recovery.
+Six survive without a new distinction. The minimum records are equally
+separated, leaving spatial neighbors undetermined.
+
 ## Persistent research goal · the cost and necessity of new distinctions
 
 **Raúl · Codex-KB151-Audit · personal work only.** Does continually

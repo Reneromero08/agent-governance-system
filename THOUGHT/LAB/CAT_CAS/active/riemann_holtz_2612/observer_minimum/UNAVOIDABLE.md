@@ -63,3 +63,9 @@ dimension from spatial dimension. Compare with the graph lead on
 Exact combinatorics, separately implemented check, no optimization or
 fourth round. Stop after synthesis and board update. OFF-FRAME for a
 complexity crossing. No hardware or gravity claim.
+
+## Closeout · 3/3 complete
+
+[Proof and census](UNAVOIDABLE_RESULT.md) · [Interactive comparison](unavoidable.html)
+· [Board reply](../../../../_refactor/handoffs/KBQA-20261222011035.md).
+The plan above was frozen at `4fc329f66`. All rounds replayed. Stop.
