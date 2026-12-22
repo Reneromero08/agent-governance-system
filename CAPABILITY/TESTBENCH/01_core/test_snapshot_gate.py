@@ -22,14 +22,33 @@ def test_no_fallback_to_live_gate(args, monkeypatch):
 
 
 def test_snapshot_needs_new_explicit_payload(tmp_path, monkeypatch):
-    monkeypatch.setattr(gate.ags_lab, "resolve_scratch", lambda folder: tmp_path)
-    assert gate.location(tmp_path / "verify") == tmp_path / "verify"
-    for folder in (tmp_path, tmp_path / "other", tmp_path / "nested/verify"):
+    # On private-mode filesystems pytest itself runs under the checkout.
+    # Model sibling paths without relying on where pytest placed tmp_path.
+    monkeypatch.setattr(gate, "ROOT", tmp_path / "project")
+    payload = tmp_path / "payload"
+    monkeypatch.setattr(gate.ags_lab, "resolve_scratch", lambda folder: payload)
+    assert gate.location(payload / "verify") == payload / "verify"
+    for folder in (payload, payload / "other", payload / "nested/verify"):
         with pytest.raises(ValueError):
             gate.location(folder)
     monkeypatch.setattr(gate.os.path, "lexists", lambda p: True)
     with pytest.raises(ValueError, match="new"):
-        gate.location(tmp_path / "verify")
+        gate.location(payload / "verify")
+
+
+@pytest.mark.parametrize("relative", [".", "LAW/CONTRACTS/_runs/_tmp/pytest/private"])
+def test_managed_payload_inside_checkout_is_rejected(relative, monkeypatch):
+    payload = gate.ROOT / relative
+    monkeypatch.setattr(gate.ags_lab, "resolve_scratch", lambda folder: payload)
+    with pytest.raises(ValueError, match="outside the checkout"):
+        gate.location(payload / "verify")
+
+
+def test_unrelated_scratch_payload_is_rejected(tmp_path, monkeypatch):
+    monkeypatch.setattr(gate, "ROOT", tmp_path / "project")
+    monkeypatch.setattr(gate.ags_lab, "resolve_scratch", lambda folder: tmp_path)
+    with pytest.raises(ValueError, match="managed Scratch"):
+        gate.location(tmp_path / "different/verify")
 
 
 def test_isolation_does_not_forward_live_git_or_test_overrides(monkeypatch, tmp_path):

@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 2026-12-21 — Snapshot gate test portability
+
+- Make the snapshot location test independent of pytest's temporary directory. Cover rejection of managed paths inside the checkout and of mismatched Scratch allocations.
+
 ## 2026-12-21 — Independent snapshot verification
 
 - Run the full release gate against a pinned commit in approved disk Scratch. Recheck the Git tree, selected test plan and remote base before publishing a range-specific receipt. Keep the ordinary gate and its receipt independent.
