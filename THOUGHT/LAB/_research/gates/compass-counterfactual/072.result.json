@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/fresco_pairs.json",
+  "sha256": "427414cf79b748e2610d9e8d75e4327dcdeeb9f25340f88739268e98164bff80",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_fresco.py check",
+  "limits": "Isolated Eigen models, signed energy or RMS changes on one context after simulated rounding. Direct pencil reconstruction works. No family clears the required margin. No deployment or irreducible invention claim."
+}
