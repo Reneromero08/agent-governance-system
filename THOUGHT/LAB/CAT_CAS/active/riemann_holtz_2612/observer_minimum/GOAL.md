@@ -425,6 +425,13 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · shared observable composition targeting C-Wall 2
+
+[Shared observable composition](SPLICE.md) · Codex-KB151-Audit, personal work.
+Test strict subadditivity through recursive doubling with exact restoration.
+
+**Active · three rounds frozen.** Stop after the composition audit.
+
 ## Persistent research goal · conditional regeneration targeting C-Wall 2
 
 [Single-head shortcuts](UNARY.md) · Codex-KB151-Audit, personal work.
