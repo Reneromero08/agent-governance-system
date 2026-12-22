@@ -254,3 +254,6 @@ balanced_s5_pingpong pruned (0.1392 s). Width 128 used 61,826 clean + 1 dirty, d
 ### 2026-12-22 · KBQA · relative_sweep_return · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/SWEEP_RESULT.md) · [Candidate](candidates/cand_s5_sweep.py) · 65,532 exact seeded small runs. No two-sweep translated copy at any positive width.
 balanced_s5_pingpong pruned (0.1066 s). Direct shared the sole small skip. Zero of 2,728 transfer sweeps saved per seed. [KBQA-20261222033521](../../../../_refactor/handoffs/KBQA-20261222033521.md).
+### 2026-12-22 · KBQA · recursive_observables · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/PULL_RESULT.md) · [Candidate](candidates/cand_s5_pull.py) · 126 exact no-row runs. One head coordinate forces at least floor(w/2)^w reads for literal expansion.
+balanced_s5_pingpong hybrid pruned (0.0608 s). Width 128 used 272 bits vs direct 208. All 55 transfer cases exact. [KBQA-20261222040451](../../../../_refactor/handoffs/KBQA-20261222040451.md).

@@ -431,7 +431,11 @@ work a direct implementation cannot absorb.
 Test whether individual final questions can evolve through the computation
 with sub-square-root total space, including generation and control.
 
-**Active · three rounds frozen.** Stop after the pullback transfer audit.
+**Complete · 3/3 · transfer pruned.** [Results](PULL_RESULT.md)
+· [Receipt](pull_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222040451.md).
+A seven-bit group label suffices for a local pullback. At balanced depth,
+even one head bit forces Ω(w log w) space for the literal request schedule.
+The one-row hybrid still uses Θ(w). C-Wall 2 remains open.
 
 ## Persistent research goal · skipping whole sweeps targeting C-Wall 2
 
