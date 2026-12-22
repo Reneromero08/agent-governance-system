@@ -1,0 +1,4 @@
+{
+  "reason": "User terminated the signed-cube direction during the single acquisition. SIGINT returned 130. The source stream was saved. No target ledger was sealed. Entire budget retired, no empirical claim or restart.",
+  "evidence": "Plan ee776c3b2, implementation 12829ba74. Verify the preserved source only with sha256sum CAT_CAS/active/birth_of_a_compass/knowability_reports/continuations_training.{jsonl,packet.json} from Lab. Expected 26c1a1c2951495095380d6dd7b1b9f0406885fe316e39d340217cfc930bcdd6a and cb2801355d0bbd1100a6c2511dcf2ffcf51026c6689e1a6f42bff6b1c277cd67. The interruption is administrative and has no reproducible performance result."
+}
