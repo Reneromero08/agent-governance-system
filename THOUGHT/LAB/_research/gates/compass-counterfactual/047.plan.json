@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/046",
+  "change": "Three unresolved processes exchange products. Synthesize conditional multistep separating recipes by agreement closure, and test discovery order against every possible transcript hiding a predecessor.",
+  "objective": "Let individually unidentifiable processes become one another's instruments and discover whether new knowledge is an unavoidable prerequisite for further knowledge.",
+  "metric": "Cumulative exact station identities over deadlines 1 through 6, uniform over all eight independent assignments per triple.",
+  "direction": "max",
+  "mechanism": "Recompute joint closure of recipes that preserve all current ties. Synthesize discriminating recipes at its boundary, plan recursively from their possible consequences and execute on anonymous benches.",
+  "baseline": "Best per panel of shortest separating recipe, greedy split with one-call opportunity forecast, direct split then first new sample. All may freely exchange samples.",
+  "baseline_reason": "The first uses the same closure without recursion. The second anticipates immediate downstream probes. Direct growth prices the value of search.",
+  "prediction": "At least one forced two-link order on each panel and 32 extra deadline credits against the strongest rival on each.",
+  "falsifier": "If a single alternative transcript can reveal the successor with the predecessor unresolved the link fails. No claims of invention from a forced order shared by controls.",
+  "intervention": "Number of solved worlds with an A before B before C chain where blocking each predecessor distinction defeats the successor even with unlimited compatible experiments. Price disposal with full logs and paid rebuilds.",
+  "negative_control": "Swapping each station's candidate order must preserve actions. Solo saturation must leave both alternatives indistinguishable. No mistaken certificates.",
+  "uncertainty_method": "Exact evaluation of the registered finite panels only. All eight settings per triple, no independent population inference.",
+  "min_effect": 32,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "trios": 256,
+    "worlds": 2048,
+    "per_case": 6,
+    "calls": 12288,
+    "catalog_cells": 113246208
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "cross4",
+    "feedback5"
+  ]
+}
