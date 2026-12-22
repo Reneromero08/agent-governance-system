@@ -1,0 +1,30 @@
+{
+ "checked": 112,
+ "scale": 10000000000,
+ "spaces": [
+  {
+   "k": 12,
+   "p": 7,
+   "old": 1,
+   "plus": 3,
+   "minus": 2,
+   "worst_ticks": 23283
+  },
+  {
+   "k": 24,
+   "p": 5,
+   "old": 2,
+   "plus": 4,
+   "minus": 3,
+   "worst_ticks": 2
+  },
+  {
+   "k": 24,
+   "p": 7,
+   "old": 2,
+   "plus": 6,
+   "minus": 5,
+   "worst_ticks": 315139
+  }
+ ]
+}
