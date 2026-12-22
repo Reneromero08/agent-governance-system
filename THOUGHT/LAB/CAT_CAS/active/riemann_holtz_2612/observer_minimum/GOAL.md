@@ -431,7 +431,11 @@ work a direct implementation cannot absorb.
 Test whether adaptive catalysis can compute the full answer while skipping
 intermediate transitions and restoring every borrowed bit.
 
-**Active · three rounds frozen.** Stop after the core transfer test.
+**Complete · 3/3 · transfer pruned.** [Results](ENDPOINT_RESULT.md)
+· [Receipt](endpoint_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222025138.md).
+The width-124 witness skipped 120 sweeps. Only two words through width
+128 returned in four sweeps. Direct matched both the certificate and
+local powering. No catalytic advantage. C-Wall 2 remains open.
 
 ## Persistent research goal · selective rereads targeting C-Wall 2
 

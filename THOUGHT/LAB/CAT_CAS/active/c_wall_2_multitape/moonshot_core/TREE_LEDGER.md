@@ -233,3 +233,7 @@ balanced_s5_pingpong pruned (0.0748 s). Width 128 used 216 clean + 128 borrowed 
 ### 2026-12-22 · KBQA · selective_source_frontier · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/REREAD_RESULT.md) · [Candidate](candidates/cand_s5_reread.py) · ordered S5 traces require E[rereads] ≥ (t−1) max(0,w−s) under uniform input and seed.
 balanced_s5_pingpong pruned (0.0313 s). Width 128 used 270 clean + 16 dirty vs matched 270 + 0 or raw 198 + 0. [KBQA-20261222023840](../../../../_refactor/handoffs/KBQA-20261222023840.md).
+
+### 2026-12-22 · KBQA · folded_endpoint · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/ENDPOINT_RESULT.md) · [Candidate](candidates/cand_s5_endpoint.py) · no positive-width two-sweep return. Four sweeps return one word each at 14 and 124 through width 128.
+balanced_s5_pingpong pruned (0.0942 s). Run powering matched by direct, 251 clean + 1 borrowed at width 128. [KBQA-20261222025138](../../../../_refactor/handoffs/KBQA-20261222025138.md).
