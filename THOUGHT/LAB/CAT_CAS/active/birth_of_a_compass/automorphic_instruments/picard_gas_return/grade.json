@@ -1,0 +1,92 @@
+{
+ "prediction": {
+  "5_prime": {
+   "within": 0,
+   "wrong_excluded": 4,
+   "disjoint": 4,
+   "min_gap": 1.832031832072,
+   "max_radius": 0.1239362037765
+  },
+  "5_square": {
+   "within": 0,
+   "wrong_excluded": 4,
+   "disjoint": 4,
+   "min_gap": 1.624891519646,
+   "max_radius": 0.3633579499525
+  },
+  "13_prime": {
+   "within": 4,
+   "wrong_excluded": 4,
+   "disjoint": 4,
+   "min_gap": 0.005943289536,
+   "max_radius": 0.0009551434485
+  },
+  "13_square": {
+   "within": 0,
+   "wrong_excluded": 0,
+   "disjoint": 0,
+   "min_gap": -0.894502436303,
+   "max_radius": 0.4571174113285
+  }
+ },
+ "enclosure": {
+  "5_prime": {
+   "within": 4,
+   "wrong_excluded": 4,
+   "disjoint": 4,
+   "min_gap": 2.074523445196,
+   "max_radius": 0.0024840375525
+  },
+  "5_square": {
+   "within": 4,
+   "wrong_excluded": 4,
+   "disjoint": 4,
+   "min_gap": 2.33759280754,
+   "max_radius": 0.0069635776165
+  },
+  "13_prime": {
+   "within": 4,
+   "wrong_excluded": 4,
+   "disjoint": 4,
+   "min_gap": 0.007158008408,
+   "max_radius": 0.0003477658775
+  },
+  "13_square": {
+   "within": 0,
+   "wrong_excluded": 0,
+   "disjoint": 0,
+   "min_gap": -0.35623456798,
+   "max_radius": 0.1879834408965
+  }
+ },
+ "joint": {
+  "5_prime": {
+   "within": 4,
+   "wrong_excluded": 4,
+   "disjoint": 4,
+   "min_gap": 2.077808537194,
+   "max_radius": 0.0008414927495
+  },
+  "5_square": {
+   "within": 4,
+   "wrong_excluded": 4,
+   "disjoint": 4,
+   "min_gap": 2.347061563062,
+   "max_radius": 0.0022291989805
+  },
+  "13_prime": {
+   "within": 4,
+   "wrong_excluded": 4,
+   "disjoint": 4,
+   "min_gap": 0.00677996822,
+   "max_radius": 0.000536785973
+  },
+  "13_square": {
+   "within": 4,
+   "wrong_excluded": 4,
+   "disjoint": 4,
+   "min_gap": 0.011243637103,
+   "max_radius": 0.0042443383565
+  }
+ }
+}
