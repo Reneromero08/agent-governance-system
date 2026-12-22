@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v27_live_qwen_cognitive_os",
+  "objective": "Reduce end-to-end wall-clock latency (ms) of dual-stream GPU co-execution on an NVIDIA RTX 3060 (sm_86) serving a LIVE REAL pre-trained Qwen/Qwen2.5-1.5B-Instruct model (3.09 GB lossless BF16, 28 layers, 1.54B parameters, real RoPE + 12Q/2KV GQA causal KV-cached softmax attention + SwiGLU + 151,936-vocab tied LM head) on CUDA Stream 0 concurrently with 56 idle live Qwen BF16 layer MLP bank borrows (82.58 MB per bank, 4.62 GB total borrowed per 8-token English generation burst) on CUDA Stream 1 (H_3 commutators, zero-shortcut stored 1,048,576 x 16B .holo-SVD + Eigen vector RAG with pure on-GPU CSR 2-hop walk, and full 3-tenant non-abelian S_5 GPU CRT) under a strict zero-extra-VRAM-allocation ceiling, while preserving 100% bit-exact 3.09 GB Qwen BF16 weight restoration and 0 bit drift on live generated Qwen logits and English tokens",
+  "metric": "mean end-to-end wall-clock time in milliseconds per 8-token live Qwen/Qwen2.5-1.5B-Instruct English generation burst plus 56 concurrent 82.58 MB idle Qwen BF16 layer bank jobs (4.62 GB borrowed real LLM weights) across 12 virgin paired instances per holdout stratum on an NVIDIA RTX 3060",
+  "direction": "min",
+  "mechanism": "K=28 per-layer ring-bank in-VRAM catalytic co-execution in hand-crafted sm_86 PTX via libcuda.so.1 (zero CUDA SDK, zero AVX/AVX2/BMI1/BMI2 host binary) over live real pre-trained Qwen/Qwen2.5-1.5B-Instruct BF16 weights governed by real Compass live-entropy epistemic gating, NativeEigenCore, and EIGEN_HOLO rank-16 SVD: CUDA Stream 1 borrows idle live Qwen BF16 MLP weight banks (idle_L = (L + 14) % 28, 82.58 MB each) directly in-place inside GDDR6 with zero PCIe traffic and zero extra cuMemAlloc calls, synchronized via hardware cuEventRecord/cuStreamWaitEvent, restoring every single Qwen BF16 weight bit-for-bit before Stream 0 reads that layer",
+  "baseline": "Full-speed P0-warmed pinned-memory (cuMemAllocHost, PCIe Gen4 x16 ~20-22 GB/s) Evict + Clean GPU Kernel + Reload co-execution of the identical 56 idle live Qwen/Qwen2.5-1.5B-Instruct 82.58 MB BF16 layer banks using the identical live 3.09 GB Qwen2.5-1.5B-Instruct GPU forward pass, identical 0 extra cuMemAlloc ceiling, identical cuEvent stream handoff, and identical stored .holo-SVD 1M-doc matrix and on-GPU CSR 2-hop graph",
+  "baseline_reason": "In our bounded RTX 3060 diagnostic pilot (seed 100004, 3 pairs, disjoint pilot queries), P0-warmed pinned cuMemAllocHost PCIe reached 20.17-22.10 GB/s and represents the strongest honest zero-extra-VRAM non-catalytic GPU offload comparator on this hardware",
+  "prediction": "Across all three virgin RTX 3060 holdout strata on live real Qwen/Qwen2.5-1.5B-Instruct (virgin_qwen15b_h3_bf16_s270101: 8 generated English tokens + 56 idle 82.58 MB live Qwen BF16 H_3 jobs = 192.7M commutators; virgin_qwen15b_holo_csr_rag_s270102: 8 generated English tokens + 56 zero-shortcut stored 1,048,576 x 16B .holo-SVD + Eigen vector scans and pure on-GPU CSR 2-hop walks inside idle live Qwen BF16 layers; virgin_qwen15b_crt3_s5_s270103: 8 generated English tokens + 56 full 3-tenant orthogonal GPU CRT jobs combining RAG, H_3, and non-abelian S_5 Barrington AND unwound T2->T0->T1 inside idle live Qwen BF16 layers), in-VRAM catalytic borrowing saves at least 60.0 ms per 8-token burst after subtracting the 95% Student-t paired half-width, with 0 extra cuMemAlloc calls, 0 corrupted bits across all 3.09 GB of live Qwen2.5-1.5B-Instruct weights, 0 logit or generated token drift, 0 ground-truth or stored-RAG errors, and 0 escaped omit-uncompute kills",
+  "falsifier": "Any virgin holdout stratum saves fewer than 60.0 ms after uncertainty deduction against P0-warmed pinned PCIe Gen4 x16, allocates any extra VRAM during co-execution, exhibits any bit mismatch on the 2.62 GB Qwen layer Merkle or 16 MB Layer-14 CPU FIPS 180-4 SHA-256 spot verification, exhibits any live Qwen2.5-1.5B-Instruct logit or generated token mismatch, produces any ground-truth or stored-RAG error, drops below 60.0 ms causal signal when in-VRAM catalytic borrowing is suppressed (Kill Mode 1), or lets an omit-uncompute sabotage on 1 idle Qwen BF16 layer (Kill Mode 2) escape both Qwen weight Merkle and live Qwen logit detection",
+  "intervention": "mean extra wall-clock time in milliseconds forced on the RTX 3060 when in-VRAM catalytic borrowing inside live Qwen2.5-1.5B-Instruct BF16 weights is suppressed (Kill Mode 1, forcing fallback to P0-warmed pinned PCIe Evict + Clean GPU Kernel + Reload)",
+  "negative_control": "total count across all 12 holdout instances of Qwen2.5-1.5B-Instruct weight Merkle mismatches, 16 MB Layer-14 CPU SHA-256 spot mismatches, live Qwen logit or token mismatches, ground-truth/stored-RAG errors, or undetected omit-uncompute sabotage runs (Kill Mode 2)",
+  "uncertainty_method": "95% Student-t paired half-width (2.201 * sample_std(baseline_ms - candidate_ms) / sqrt(12)) over 12 virgin paired instances per stratum on the RTX 3060",
+  "min_effect": 60.0,
+  "min_signal": 60.0,
+  "max_noise": 0,
+  "caps": {
+    "extra_vram_alloc_calls": 0,
+    "net_dirty_bits": 0,
+    "qwen_logit_and_token_drift": 0,
+    "stratum_seconds": 90
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "virgin_qwen15b_h3_bf16_s270101",
+    "virgin_qwen15b_holo_csr_rag_s270102",
+    "virgin_qwen15b_crt3_s5_s270103"
+  ]
+}
