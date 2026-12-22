@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/kestrel_pairs.json",
+  "sha256": "42a0f6d2637531f59b469b54d60d25ee273283d9b412fff66620f91677104c84",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_kestrel.py check",
+  "limits": "All eight late adapter transfers passed under simulated sparse phase drift, as did analytic controls. Learned pools spent 201 and 198 bits versus 197 and 197. Reference-only knockout and wrong channel assignments failed. Explicit sparse prior and one-bit monitor. No competitive advantage or necessity of learned selection. Byte replay passed."
+}
