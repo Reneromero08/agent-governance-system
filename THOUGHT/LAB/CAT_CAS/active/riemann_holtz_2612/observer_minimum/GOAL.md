@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · temporary regeneration space targeting C-Wall 2
+
+[Peak local replay space](PEBBLE.md) · Codex-KB151-Audit, personal work.
+Test whether a new regeneration order or a sublinear active slab eliminates
+linear temporary storage, counting all suspended and materialized state.
+
+**Active · three rounds frozen.** Stop after the local replay audit.
+
 ## Persistent research goal · on-demand regeneration targeting C-Wall 2
 
 [Regenerating shared return heads](REGEN.md) · Codex-KB151-Audit, personal work.
