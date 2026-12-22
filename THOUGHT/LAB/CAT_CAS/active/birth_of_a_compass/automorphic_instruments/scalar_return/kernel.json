@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "b42b629cedf1bdbd2d1de9d7abf4ef70848a72ec02efa99400ea30e8e0048ac8",
+ "source_hash": "8e420720647f665a6e2c08a852fd15a5533820a9ac207b8f9ecb37aa37f41d98",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Phase.moment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Phase.divisorStep' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Phase.doubleZero' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
