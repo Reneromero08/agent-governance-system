@@ -1,0 +1,42 @@
+{
+  "schema_version": "wave51b_neo_bf16_k16_cat_attention_v2",
+  "research_gate": "diagnostic disk-backed bf16 k16 multi-bank catalytic product parity and 3-window nonzero-edge sigkill recovery",
+  "source_sha256": {
+    "c_src": "afd3fbc699c4ee772e267d846681b279afc86fab211b3460b408564f85b884c5",
+    "header_h": "f08cfa2acb482c61fb4958d6b0287d4b42585e87ec174c3f53c42a139ba91da8",
+    "runner_py": "73a29086c04be6f6ca45355ab5e052ef3a1966aef0160d140bb2177478ca8806"
+  },
+  "scratch_disk_backed_verified": true,
+  "bridge_observations": {
+    "sha256_kat_abc_ok": true,
+    "k_banks": 16,
+    "bf16_lanes_in_slab": 2097152,
+    "payload_bytes": 4194304,
+    "bf16_h3_normal_exact": 4096,
+    "bf16_h3_normal_total": 4096,
+    "bf16_ieee754_edge_exact": 12,
+    "bf16_ieee754_edge_total": 12,
+    "t0_concurrent_exact": true,
+    "t2_s5_concurrent_exact": true,
+    "sigkill_windows_tested": 3,
+    "pre_kill_mutation_verified": 3,
+    "live_pid_refused": 3,
+    "sigkill_healed_sha256": 3,
+    "post_recover_headers_clean": 3,
+    "mciv_sampled_words_checked": 256,
+    "mciv_drift_errors": 0,
+    "mciv_sampled_nonfinite_errors": 0,
+    "mciv_max_reads": 4,
+    "full_payload_4mib_sha256_exact": true
+  },
+  "binary_disassembly_and_shm_audit": {
+    "total_insns_decoded_gt_200": true,
+    "saw_main_symbol": true,
+    "banned_avx_avx2_bmi1_bmi2_insns": 0,
+    "nm_undefined_shm_symbols": [],
+    "preprocessed_project_shm_tokens": [],
+    "zero_direct_and_linked_shm": true
+  },
+  "honest_scope": "Verifies elementwise BF16 4-nibble H_3 product parity (4,096 normal + 12 IEEE-754 special cases), simultaneous T0/T2 preservation, and serialized 3-window process-crash SIGKILL healing with real deg_in=2 PUSH_FWD reconstruction (mciv_max_reads == 4) over disk-backed MAP_SHARED; not full Transformer softmax and not physical power-loss durability.",
+  "all_invariants_passed": true
+}
