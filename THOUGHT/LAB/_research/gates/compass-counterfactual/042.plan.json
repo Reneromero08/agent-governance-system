@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/041",
+  "change": "Remove the full calibration grid. Buy one scalar observation at a time. Use counterfactual second questions to recognize which first readings enable settlement.",
+  "objective": "Recover exact byte programs from at most eight paid answers, with credit for earlier recovery on both unseen shapes.",
+  "metric": "Sum of exact program recoveries by deadlines one through eight over 81 tasks per shape. Each valid solve at t earns 9-t.",
+  "direction": "max",
+  "mechanism": "Group programs by their predictions. For each possible question count behaviors guaranteed identifiable by it and one branch-specific follow-up. Maximize coverage then entropy.",
+  "baseline": "Best per shape of active Shannon entropy, minimum collision, minimax, fixed joint entropy design, random order and cyclic donor question replay.",
+  "baseline_reason": "Entropy is a strong adaptive alternative. Joint design tests a preplanned sequence. Donor tests whether using one's own replies matters.",
+  "prediction": "At least nine deadline credits over every comparator per shape, at least nine over donor, 65 correct by eight, with no incorrect live declarations.",
+  "falsifier": "A miss on either shape, failing label invariance, a control mismatch or a tie stops local tuning. Report adaptive capability separately.",
+  "intervention": "Replay next task's live question order, padding by static design, with current answers for filtering only. Signed live advantage clipped at zero. Require a witnessed common prefix diverging after different responses with a paid recovery gain.",
+  "negative_control": "Bijectively rename every byte prediction and answer by y -> 255-y. Demand identical query and settlement histories after decoding.",
+  "uncertainty_method": "Exact paired census of the 81 assignments for each of two prescribed shapes. Fixed permutations, random order and simulated menu. No population inference.",
+  "min_effect": 9,
+  "min_signal": 9,
+  "max_noise": 0,
+  "caps": {
+    "paid": 648,
+    "per_case": 8,
+    "programs": 26880,
+    "simulated_cells": 3440640,
+    "decisions": 648
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "fork_120241",
+    "elbow_120242"
+  ]
+}
