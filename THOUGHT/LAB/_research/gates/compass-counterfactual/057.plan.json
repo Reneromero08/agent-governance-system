@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/056",
+  "change": "Retire the calibration bank. A distributed sensor can address only classes of sites whose previous replies differ. Successive measurements create new physically usable masks. Solve for a fresh truth table by inferring the remaining routing ambiguity.",
+  "objective": "Give positions in a signal distinct local addresses under a one bit communication limit without access to position or wiring.",
+  "metric": "Total pairs of sites with identical final records after eight transmissions over 24 tiles per family. Lower is better.",
+  "direction": "min",
+  "mechanism": "Infer exchangeable routing classes from previous experiments. Construct one Boolean function on records per transmission to split the most remaining collisions under that model.",
+  "baseline": "Best family total of exhaustive linear design with the same inference, single relay with the same inference, random tables, straight row, straight column, alternating and breadth relays.",
+  "baseline_reason": "Linear design has the identical feedback and inference and can XOR any subset. Fixed schedules exploit spatial regularity. Separately price every relay-only program with knowledge of each true tile.",
+  "prediction": "Resolve at least 24 more pairs per family and in each family find a linked access witness beating every relay-only program.",
+  "falsifier": "A failed label control, weak score on either family or no necessary successive access there retires this synthesis method.",
+  "intervention": "Count tiles strictly beating optimal relay compilation from scratch and with two consecutive linked earliest distinctions at rounds t-1 and t, both using nonlinear masks. Require a loss on recompiling the last two steps as relays from the live prefix while retaining all evidence.",
+  "negative_control": "Reverse site identifiers and conjugate the two routes. Require identical controllers and identical records after undoing the permutation.",
+  "uncertainty_method": "Paired census of all site pairs on each frozen file. Single registered seed for the randomized control. No confidence extrapolation.",
+  "min_effect": 24,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "tiles": 24,
+    "rounds": 192,
+    "bits": 49152
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "twill-code",
+    "twill-images"
+  ]
+}
