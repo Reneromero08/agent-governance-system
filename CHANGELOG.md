@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 2026-12-21 — Verified snapshot pushes
+
+- Allow an explicitly pinned fast-forward to origin/main while other agents stage files. Recheck the advertised base, literal tip and outgoing scope. Require fresh Lab range checks or the existing exact main receipt. Ordinary pushes and boundary maintenance retain the clean-index requirement.
+
 ## 2026-12-19 — Critic diagnostics
 
 - Distinguish prospective instructions, negative-control commentary and exact process checks from empirical gate decisions. Recognize two printed mathematical forms while retaining checks for adjacent measurements. Add regression coverage for five Lab findings.

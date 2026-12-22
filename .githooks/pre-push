@@ -25,6 +25,14 @@ LAB_ACCEPTANCE="CAPABILITY/TOOLS/utilities/lab_isolation_acceptance.py"
 REMOTE_NAME="$1"
 REF_UPDATES=$(cat)
 
+# Opt in per invocation. Never infer permission from staged work or a cache.
+SNAPSHOT=${AGS_VERIFIED_SNAPSHOT-}
+if [ "${AGS_VERIFIED_SNAPSHOT+x}" = x ]; then
+    export GIT_NO_REPLACE_OBJECTS=1 GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0
+    printf '%s\n' "$REF_UPDATES" | "$PYTHON_CMD" -B -m CAPABILITY.TOOLS.utilities.snapshot_push \
+        "$SNAPSHOT" "$REMOTE_NAME" "${2-}" || exit 1
+fi
+
 while read -r local_ref local_sha remote_ref remote_sha; do
     [ "$local_sha" != "$ZERO_SHA" ] || continue
     case "$remote_ref" in
@@ -54,6 +62,12 @@ if printf '%s\n' "$REF_UPDATES" | awk -v zero="$ZERO_SHA" 'NF && $2 != zero { fo
 fi
 
 SCOPE=$(printf '%s\n' "$REF_UPDATES" | "$PYTHON_CMD" "$SCOPE_TOOL" check-push --remote-name "$REMOTE_NAME") || exit $?
+if [ -n "$SNAPSHOT" ]; then
+    case "$SCOPE" in
+        LAB_PAYLOAD|MAIN) ;;
+        *) echo "Snapshot push blocked: use the ordinary route for $SCOPE"; exit 1 ;;
+    esac
+fi
 if [ "$SCOPE" = "EMPTY" ]; then
     echo "[PRE-PUSH] No commits are introduced."
     exit 0
@@ -61,6 +75,12 @@ fi
 
 if [ "$SCOPE" = "LAB_PAYLOAD" ]; then
     echo "[PRE-PUSH] Route: Lab payload (linear history, no main receipt)."
+    if [ -n "$SNAPSHOT" ]; then
+        "$PYTHON_CMD" -B CAPABILITY/TOOLS/utilities/lab_checks.py \
+            --base "${SNAPSHOT%..*}" --head "${SNAPSHOT#*..}" || exit 1
+        echo "[PRE-PUSH] Verified Lab snapshot approved."
+        exit 0
+    fi
     "$PYTHON_CMD" "$SCOPE_TOOL" audit --lab-session >/dev/null
     if ! git diff --cached --quiet; then
         echo "PUSH BLOCKED: staged changes are not committed"
@@ -90,6 +110,15 @@ printf '%s\n' "$REF_UPDATES" | "$PYTHON_CMD" "$GUARD" --token-file "$TOKEN_FILE"
 GUARD_RC=$?
 set -e
 
+if [ -n "$SNAPSHOT" ]; then
+    # No automatic gate against another agent's current checkout.
+    if [ "$GUARD_RC" -ne 0 ]; then
+        echo "Snapshot push blocked: matching main verification receipt required"
+        exit 1
+    fi
+    echo "[PRE-PUSH] Verified main snapshot approved."
+    exit 0
+fi
 if [ "$GUARD_RC" -eq 2 ]; then
     echo "[PRE-PUSH] Legacy/manual token detected; running the canonical full gate."
     "$PYTHON_CMD" CAPABILITY/TOOLS/utilities/ci_local_gate.py --full
