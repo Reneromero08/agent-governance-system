@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "83dce75cd8d60dca609a609b6ef90df2d3e26aefe8d20830b0e3033b9ca47a13",
+ "source_hash": "8ba66036719bdc4ab63cdcd6a15169d53ee3ddde9ffa85f27c6ab5d7824002da",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Mirror.cross' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Mirror.twoBranches' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Mirror.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
