@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/facet_pairs.json",
+  "sha256": "1707087d28a75a2386b739ee051c24218ebf8cfd3389ea9c75cb776648a653e3",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_facet.py check",
+  "limits": "All five live trees equal both balance and inherited. No consecutive forced choices certified. Each support is known at calibration, each hidden bijection persists and the model permits noiseless four-input probes."
+}
