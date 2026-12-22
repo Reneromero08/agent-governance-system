@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/interlock_pairs.json",
+  "sha256": "ce1f61b3319c9a0e2805b5206f3fc3968b1295e9124d0bacda67bc02ffb1ee1e",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_interlock.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_interlock.py check && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error interlock_proof.py",
+  "limits": "Two complete forced orders on a single feedback5 trio, none on cross4. All policies found both cases. Deadline deficits 86 and 190. Solo stock and hypotheses given, simulated access, no claim of autonomous search invention."
+}
