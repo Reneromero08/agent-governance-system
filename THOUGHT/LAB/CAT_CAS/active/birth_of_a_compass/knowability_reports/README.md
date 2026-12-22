@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [How many comparisons verify a proposed 32-channel transfer?](heron.md) | [Protocol](HERON_TEST.md) · [Learner](heron.py) | [Stopped acquisition](heron_stop.json) | [Counterexamples](heron_proof.py) · [Conditional arithmetic](Heron.lean) |
 | [When do three readings make an adapter experiment reliable?](kestrel.md) | [Protocol](KESTREL_TEST.md) · [Learner](kestrel.py) | [Decisions](kestrel.holo) · [Transfers](kestrel_test.json) | [Replay](audit_kestrel.py) · [Bounds](kestrel_proof.py) |
 | [Can a frozen output head prevent even an oracle from reaching the target?](fulcrum.md) | [Protocol](FULCRUM_TEST.md) · [Learner](fulcrum.py) | [Program](fulcrum.holo) · [Attempts](fulcrum_test.json) | [Replay](audit_fulcrum.py) · [Verified count and proof](fulcrum_proof.py) |
 | [Can the learner build a detector for a signal too weak to see alone?](ochre.md) | [Protocol](OCHRE_TEST.md) · [Learner](ochre.py) | [Instrument](ochre.holo) · [Measurements](ochre_decisions.json) | [Replay](audit_ochre.py) · [Proof](ochre_proof.py) |
