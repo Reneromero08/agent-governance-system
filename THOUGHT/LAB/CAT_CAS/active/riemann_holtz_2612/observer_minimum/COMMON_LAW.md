@@ -70,3 +70,11 @@ trace(r²)=0. Check every passing direction for the joint criterion.
 Keep the three-round limit even on failure. Distinguish intrinsic
 subspace selection from a preferred logical basis, preparation of an
 unknown message, literal spatial locality and passive protection.
+
+## Closeout · 3/3 complete
+
+[Proof, controls and limitations](COMMON_LAW_RESULT.md) · [Interactive comparison](common_law.html).
+The strict test fails. Conditional local moves and a shared rate select
+a three-part code on four of thirteen lines. Unknown replacement gives
+entanglement fidelity 5/21 after autonomous return. The three rounds are
+closed. The original protocol above is unchanged.

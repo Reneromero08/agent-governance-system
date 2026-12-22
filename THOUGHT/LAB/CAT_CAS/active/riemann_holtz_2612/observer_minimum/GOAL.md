@@ -432,6 +432,12 @@ generate local parts and preserve quantum information across them
 without a supplied observer, split or encoding? [Three frozen rounds](COMMON_LAW.md).
 The earlier independent-disturbance and survival studies remain closed.
 
+**Complete · 3/3 · stopped.** [Results and limits](COMMON_LAW_RESULT.md)
+· [Interactive return](common_law.html). Full independent noise forbids a
+stationary pure record. With a common rate the law identifies local
+moves and a protected qutrit. Every pair decodes it, while autonomous
+return after unknown replacement breaks entanglement.
+
 ## Persistent research goal · locality from independent disturbances
 
 **Raúl · Codex-KB151-Audit · personal work only.** Can dynamics specify

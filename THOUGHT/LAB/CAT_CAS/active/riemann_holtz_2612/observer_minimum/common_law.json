@@ -1,0 +1,263 @@
+{
+  "seeds": [
+    75231,
+    75232
+  ],
+  "constant": {
+    "rank": 24,
+    "center": 0,
+    "sectors": [
+      3,
+      3,
+      3
+    ],
+    "multiplicity": 1,
+    "off_block_norm": 0.0,
+    "status": "independent",
+    "stationary": 1
+  },
+  "cases": [
+    {
+      "direction": "100",
+      "norm": 0,
+      "raw": {
+        "rank": 24,
+        "status": "not adjoint closed"
+      },
+      "stationary": 9,
+      "record": 3,
+      "completion_rank": 72,
+      "zero_compression": true,
+      "normalized": {
+        "rank": 24,
+        "center": 0,
+        "sectors": [
+          3,
+          3,
+          3
+        ],
+        "multiplicity": 1,
+        "off_block_norm": 0.0,
+        "status": "independent"
+      },
+      "depletion_bound": 0.0703125,
+      "loss": [
+        {
+          "single": "I/3",
+          "pair_units": 9,
+          "dephased": "PPT",
+          "unflagged_entanglement_fidelity": "5/21",
+          "retained_contrast": "1/7"
+        },
+        {
+          "single": "I/3",
+          "pair_units": 9,
+          "dephased": "PPT",
+          "unflagged_entanglement_fidelity": "5/21",
+          "retained_contrast": "1/7"
+        },
+        {
+          "single": "I/3",
+          "pair_units": 9,
+          "dephased": "PPT",
+          "unflagged_entanglement_fidelity": "5/21",
+          "retained_contrast": "1/7"
+        }
+      ]
+    },
+    {
+      "direction": "001",
+      "norm": 2,
+      "stationary": 1
+    },
+    {
+      "direction": "010",
+      "norm": 2,
+      "stationary": 1
+    },
+    {
+      "direction": "011",
+      "norm": 1,
+      "stationary": 1
+    },
+    {
+      "direction": "012",
+      "norm": 1,
+      "stationary": 1
+    },
+    {
+      "direction": "101",
+      "norm": 0,
+      "raw": {
+        "rank": 24,
+        "status": "not adjoint closed"
+      },
+      "stationary": 9,
+      "record": 3,
+      "completion_rank": 72,
+      "zero_compression": true,
+      "normalized": {
+        "rank": 24,
+        "center": 0,
+        "sectors": [
+          3,
+          3,
+          3
+        ],
+        "multiplicity": 1,
+        "off_block_norm": 0.0,
+        "status": "independent"
+      },
+      "depletion_bound": 0.0703125,
+      "loss": [
+        {
+          "single": "I/3",
+          "pair_units": 9,
+          "dephased": "PPT",
+          "unflagged_entanglement_fidelity": "5/21",
+          "retained_contrast": "1/7"
+        },
+        {
+          "single": "I/3",
+          "pair_units": 9,
+          "dephased": "PPT",
+          "unflagged_entanglement_fidelity": "5/21",
+          "retained_contrast": "1/7"
+        },
+        {
+          "single": "I/3",
+          "pair_units": 9,
+          "dephased": "PPT",
+          "unflagged_entanglement_fidelity": "5/21",
+          "retained_contrast": "1/7"
+        }
+      ]
+    },
+    {
+      "direction": "102",
+      "norm": 1,
+      "stationary": 1
+    },
+    {
+      "direction": "110",
+      "norm": 2,
+      "stationary": 1
+    },
+    {
+      "direction": "111",
+      "norm": 2,
+      "stationary": 1
+    },
+    {
+      "direction": "112",
+      "norm": 0,
+      "raw": {
+        "rank": 24,
+        "status": "not adjoint closed"
+      },
+      "stationary": 9,
+      "record": 3,
+      "completion_rank": 72,
+      "zero_compression": true,
+      "normalized": {
+        "rank": 24,
+        "center": 0,
+        "sectors": [
+          3,
+          3,
+          3
+        ],
+        "multiplicity": 1,
+        "off_block_norm": 0.0,
+        "status": "independent"
+      },
+      "depletion_bound": 0.0703125,
+      "loss": [
+        {
+          "single": "I/3",
+          "pair_units": 9,
+          "dephased": "PPT",
+          "unflagged_entanglement_fidelity": "5/21",
+          "retained_contrast": "1/7"
+        },
+        {
+          "single": "I/3",
+          "pair_units": 9,
+          "dephased": "PPT",
+          "unflagged_entanglement_fidelity": "5/21",
+          "retained_contrast": "1/7"
+        },
+        {
+          "single": "I/3",
+          "pair_units": 9,
+          "dephased": "PPT",
+          "unflagged_entanglement_fidelity": "5/21",
+          "retained_contrast": "1/7"
+        }
+      ]
+    },
+    {
+      "direction": "120",
+      "norm": 2,
+      "stationary": 1
+    },
+    {
+      "direction": "121",
+      "norm": 2,
+      "stationary": 1
+    },
+    {
+      "direction": "122",
+      "norm": 0,
+      "raw": {
+        "rank": 24,
+        "status": "not adjoint closed"
+      },
+      "stationary": 9,
+      "record": 3,
+      "completion_rank": 72,
+      "zero_compression": true,
+      "normalized": {
+        "rank": 24,
+        "center": 0,
+        "sectors": [
+          3,
+          3,
+          3
+        ],
+        "multiplicity": 1,
+        "off_block_norm": 0.0,
+        "status": "independent"
+      },
+      "depletion_bound": 0.0703125,
+      "loss": [
+        {
+          "single": "I/3",
+          "pair_units": 9,
+          "dephased": "PPT",
+          "unflagged_entanglement_fidelity": "5/21",
+          "retained_contrast": "1/7"
+        },
+        {
+          "single": "I/3",
+          "pair_units": 9,
+          "dephased": "PPT",
+          "unflagged_entanglement_fidelity": "5/21",
+          "retained_contrast": "1/7"
+        },
+        {
+          "single": "I/3",
+          "pair_units": 9,
+          "dephased": "PPT",
+          "unflagged_entanglement_fidelity": "5/21",
+          "retained_contrast": "1/7"
+        }
+      ]
+    },
+    {
+      "direction": "mean",
+      "norm": null,
+      "stationary": 1
+    }
+  ]
+}
