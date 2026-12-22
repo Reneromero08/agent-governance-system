@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/051",
+  "change": "Allow a sparse one-bit exception at each outgoing slot. Synthesize a stateful local program from measured failures on old training trees and transfer it unchanged to disjoint source and record families. Price time and exceptions together.",
+  "objective": "Transfer more node identities early with fewer directed signals between relabeled views of real files.",
+  "metric": "Total anonymous vertex-rounds plus one per directed pulse and eight per still unresolved vertex after eight actions, per view.",
+  "direction": "min",
+  "mechanism": "Induce local counting expressions by virtual interventions on earlier trees. Each promoted operator produces new observations and a writable output history which subsequent operators may read. Freeze the resulting sequence across panels.",
+  "baseline": "Best total of static or dynamic ordinal codes, sparse pulses, elapsed broadcast alone, a balanced split, a shortest sparse code, and complete retraining without direct access to emitted histories.",
+  "baseline_reason": "Analytic occurrence ranks attain the known unlimited-time pulse minimum with full tree information. Binary and balanced signals compete on deadlines. Retraining checks whether using the previous actions as inputs adds value.",
+  "prediction": "Save at least one cost unit per tree on average per panel and induce at least two successive output-dependent experiments in one tree on each.",
+  "falsifier": "A tie or loss to a simple competitor, alternative expressibility for all candidates, bad correspondence or replay discrepancy stops the mechanism. No claim of beating the unlimited-time pulse bound.",
+  "intervention": "Trees with consecutive rounds each requiring access to an earlier output to reproduce the pulse vector over the frozen one-expression grammar and losing a singleton on same-state deletion. Keep all past observations and permit exhaustive recompilation.",
+  "negative_control": "Recompute the entire program from the training records. Require identical decisions under relabeling, correct unique matches and no matches to cyclically deranged truth.",
+  "uncertainty_method": "Paired census on archived files. No independent sampling claim for files, records or repeated decisions.",
+  "min_effect": 16,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "files": 16,
+    "rounds": 128,
+    "nodes": 100000,
+    "pulses": 800000
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "syntax16to31",
+    "records16to31"
+  ]
+}
