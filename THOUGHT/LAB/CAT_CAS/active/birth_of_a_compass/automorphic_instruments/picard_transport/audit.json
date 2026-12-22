@@ -1,0 +1,27 @@
+{
+ "scale": 1000000000000000000,
+ "even": {
+  "target": [
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    6
+   ]
+  ],
+  "other_full": 0,
+  "cases": 16
+ },
+ "terms": 379,
+ "overlap": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "compared": 28,
+ "separated": 28,
+ "minimum_coordinate_gap": 21174333197
+}
