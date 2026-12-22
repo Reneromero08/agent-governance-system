@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/carillon_pairs.json",
+  "sha256": "4b62ac769fceb073bf14094036fac200482aaea8d4e3a3b62bcb5786594262b3",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_carillon.py check",
+  "limits": "Direct ratio powers and graded monomials together tie every live price. Seven transitions per device require new information, yet calibration suffices to rebuild the code. Software exact rational controlled mixtures."
+}
