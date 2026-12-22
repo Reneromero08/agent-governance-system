@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "4114cf51e5dc71954952d048df17875a65bc88be482222b71b64cebc9cb58e83",
+ "source_hash": "523c83e8edfb89e5ad5f0cee06eb9aacc6d082b956d8dcde883aa021850d543e",
+ "mutation_rejected": true,
+ "axioms": [
+  "'CuspLaw.backward' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'CuspLaw.defect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'CuspLaw.third' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
