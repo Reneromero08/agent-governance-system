@@ -431,7 +431,12 @@ work a direct implementation cannot absorb.
 Target C-Wall 2 with C-Wall 3 support. Replace recursive answers by
 direct transformations while exactly restoring arbitrary borrowed bits.
 
-**Active · three rounds frozen.** Stop after the action audit.
+**Complete · 3/3 · representation passed, transfer pruned.** [Results](ACTION_RESULT.md)
+· [Receipt](action_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222065021.md).
+A common input perturbation and terminal XOR need bank width at least
+the binary response rank. The controlled-flip family attains 2^n−2.
+Repeated access escapes that assumption. The unrestricted candidate
+retained a linear row. C-Walls 2 and 3 remain open.
 
 ## Persistent research goal · recursive suspension targeting C-Wall 2
 

@@ -281,3 +281,6 @@ balanced_s5_pingpong prior [cursor](candidates/cand_s5_regen.py) rerun pruned (0
 ### 2026-12-22 · KBQA · coordinate_suspension · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/SUSPEND_RESULT.md) · Public row shared across H. Coupled generation and lazy replay both retain H(w−1)+1 row bits in tested schedules.
 balanced_s5_pingpong prior [cursor](candidates/cand_s5_regen.py) rerun pruned (0.3482 s). Query-state cost separated from local scratch. [KBQA-20261222062718](../../../../_refactor/handoffs/KBQA-20261222062718.md).
+### 2026-12-22 · KBQA · shared_reversible_action · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/ACTION_RESULT.md) · [Candidate](candidates/cand_s5_action.py) · Common input perturbation needs response rank in borrowed bits. Repeated access escapes this contract.
+balanced_s5_pingpong pruned (0.307 s). At 128, 8,672 cold bits vs direct 208. Exact restoration in 1,590 seeded transfers. [KBQA-20261222065021](../../../../_refactor/handoffs/KBQA-20261222065021.md).
