@@ -96,6 +96,11 @@ proves that 119 comparisons are impossible on the available menu.
 Matching histories remain fallible. One false link gave a correct
 forecast by chance.
 
+[Who spends from the same supply?](new_measurements/RESOURCES.md)
+Eight observers traced the effects of their own spending in 64 worlds.
+Larger supplies gave the same readings. A paid refusal exposed an
+absolute limit, and a simple depletion strategy recovered it too.
+
 [Checking the instrument](checking_the_instrument/README.md) tests
 claims of impossibility by temporarily changing a task channel.
 On a fresh panel the shorter intervention recovered all 692 solvable

@@ -18,6 +18,10 @@ panel through 53 and no suggested next width. A pair of stages of width
 [Constructor](invent.py) · [Lean proofs](Measurement.lean) ·
 [FormalGen receipt](verification.json)
 
+[Shared supplies](RESOURCES.md) extends this instrument to batches
+with a trusted total, attempts to infer that total and interventions
+that consume the quantity being measured.
+
 ## A discrepancy that two old readings cannot see
 
 Take $17+63=80$. A pulse adds a multiple of 17 to the second term and

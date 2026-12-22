@@ -1,0 +1,321 @@
+{
+  "bound": {
+    "fresh": {
+      "Next_history": 278702333,
+      "Next_history_added_widths": 15181,
+      "Next_mean": 279644029,
+      "Next_mean_added_widths": 15821,
+      "Open_history": 243100348,
+      "Open_history_added_widths": 27939,
+      "Open_mean": 243666364,
+      "Open_mean_added_widths": 28323,
+      "best_history": 242902466,
+      "best_mean": 243666364,
+      "initial": 178729472
+    },
+    "slack": {
+      "Next_history": 268804384,
+      "Next_history_added_widths": 13184,
+      "Next_mean": 270213280,
+      "Next_mean_added_widths": 13824,
+      "Open_history": 210568784,
+      "Open_history_added_widths": 21856,
+      "Open_mean": 220629840,
+      "Open_mean_added_widths": 24928,
+      "best_history": 210259920,
+      "best_mean": 220381216,
+      "initial": 178729472
+    },
+    "structured": {
+      "Next_history": 268804384,
+      "Next_history_added_widths": 13184,
+      "Next_mean": 270213280,
+      "Next_mean_added_widths": 13824,
+      "Open_history": 207088848,
+      "Open_history_added_widths": 20448,
+      "Open_mean": 220473040,
+      "Open_mean_added_widths": 24800,
+      "best_history": 206874528,
+      "best_mean": 220258720,
+      "initial": 178729472
+    },
+    "triples": 12442
+  },
+  "live": {
+    "first": {
+      "direct": {
+        "charged": 1153914254,
+        "control": 4194304,
+        "exact": 32,
+        "life": 131072,
+        "maxbits": 24,
+        "maxslots": 396,
+        "pool": 143,
+        "refused": 1848,
+        "send": 917504,
+        "slots": 7116,
+        "supply": 1153914254,
+        "work": 1148671374
+      },
+      "drain": {
+        "bits": 1275327,
+        "buys": 12608,
+        "charged": 1153914012,
+        "control": 4597760,
+        "exact": 32,
+        "group": 32,
+        "life": 146782,
+        "maxbits": 24,
+        "maxslots": 350,
+        "pad": 8624952,
+        "pool": 143,
+        "pred": 3072,
+        "pulse": 9689708,
+        "refused": 1664,
+        "remain": 242,
+        "send": 1098224,
+        "slots": 6013,
+        "sufficient": 63,
+        "supply": 1153914254,
+        "work": 1129756586
+      },
+      "live": {
+        "bits": 1275327,
+        "buys": 12608,
+        "charged": 18914386,
+        "control": 403456,
+        "group": 32,
+        "life": 15710,
+        "pad": 8624792,
+        "pool": 143,
+        "pred": 3072,
+        "pulse": 9689708,
+        "remain": 1134999868,
+        "send": 180720,
+        "supply": 1153914254
+      },
+      "silent": {
+        "abstain": 32,
+        "bits": 1100167,
+        "buys": 9536,
+        "charged": 16100160,
+        "control": 305152,
+        "life": 9536,
+        "pad": 7262212,
+        "pool": 143,
+        "pulse": 8388668,
+        "remain": 1137814094,
+        "send": 134592,
+        "supply": 1153914254
+      },
+      "twin": {
+        "bits": 1275327,
+        "buys": 12608,
+        "charged": 18914386,
+        "control": 403456,
+        "group": 32,
+        "life": 15710,
+        "pad": 8624792,
+        "pool": 143,
+        "pred": 3072,
+        "pulse": 9689708,
+        "remain": 2231052007350799269265081885929994848817468,
+        "send": 180720,
+        "supply": 2231052007350799269265081885929994867731854
+      }
+    },
+    "second": {
+      "direct": {
+        "charged": 986642502,
+        "control": 4194304,
+        "exact": 32,
+        "life": 131072,
+        "maxbits": 24,
+        "maxslots": 404,
+        "pool": 94,
+        "refused": 1405,
+        "send": 917504,
+        "slots": 4827,
+        "supply": 986642502,
+        "work": 981399622
+      },
+      "drain": {
+        "bits": 1268190,
+        "buys": 12608,
+        "charged": 986642309,
+        "control": 4597760,
+        "exact": 32,
+        "group": 32,
+        "life": 146782,
+        "maxbits": 24,
+        "maxslots": 360,
+        "pad": 8680664,
+        "pool": 94,
+        "pred": 3072,
+        "pulse": 9633996,
+        "refused": 1094,
+        "remain": 193,
+        "send": 1098224,
+        "slots": 4014,
+        "sufficient": 45,
+        "supply": 986642502,
+        "work": 962484883
+      },
+      "live": {
+        "bits": 1268190,
+        "buys": 12608,
+        "charged": 18914386,
+        "control": 403456,
+        "group": 32,
+        "life": 15710,
+        "pad": 8680504,
+        "pool": 94,
+        "pred": 3072,
+        "pulse": 9633996,
+        "remain": 967728116,
+        "send": 180720,
+        "supply": 986642502
+      },
+      "silent": {
+        "abstain": 32,
+        "bits": 1053847,
+        "buys": 9536,
+        "charged": 16100160,
+        "control": 305152,
+        "life": 9536,
+        "pad": 7635692,
+        "pool": 94,
+        "pulse": 8015188,
+        "remain": 970542342,
+        "send": 134592,
+        "supply": 986642502
+      },
+      "twin": {
+        "bits": 1268190,
+        "buys": 12608,
+        "charged": 18914386,
+        "control": 403456,
+        "group": 32,
+        "life": 15710,
+        "pad": 8680504,
+        "pool": 94,
+        "pred": 3072,
+        "pulse": 9633996,
+        "remain": 2231052007350799269265081885929994681545716,
+        "send": 180720,
+        "supply": 2231052007350799269265081885929994700460102
+      }
+    }
+  },
+  "sources": {
+    "../intervention_calibration/walk.py": "184deb47f3ef5fef5db514e1ed6a48393e2a04c978469617adff0798c034ac2f",
+    "../selective_resolution/faults.json": "8f919404b4776b5648439eae249364b59dc6cf760188e13e1dfc077450a259c7",
+    "../selective_resolution/run.py": "3d4182842ef751eea576eac5baceca1c6b64634175ef77fc64dacc64e0301c0f",
+    "../shared_world/observer.py": "81e320593ebe8f3f39bcc57820485449a3849f00eb33295b8fac0fd975ee0bd5",
+    "../shared_world/results.json": "38a921e06f450f96121b3921b2723dc89c50f250cc4d9aa012ecc68bdb28f8da",
+    "experiment.py": "2304253de17ea476226670ed247053751c31efc62f6c5dc98e1f119985edffae",
+    "invent.py": "32d1df53eaa4a9dfb4dd3389ddde0463cbad970023e7fb3ece58201cfd19d74c",
+    "resource_bound.py": "83d2ed23146759e22f3de6be7538300ca5f954ff5fd761e17e535015579de9f8",
+    "resource_live.py": "3b5de63bad17f4a6318f30fb7e1bf575bab281d567d57f9414ecad5fedbe31b1",
+    "resource_replay.py": "eaf3d73eb0d20f792df8e95a4efb5534c1e07c2364e22b9f4f422e00c645af9f",
+    "resource_static.py": "e0fd8a21c9ca8f8ee1cad994171f0e88d3ab920606c457e6150426f8ba177ed1",
+    "rig.py": "37b712643c912a8bca404742186e2331173cfcda98b7a64466596923db2d59b9"
+  },
+  "static": {
+    "redistributed": {
+      "meter": {
+        "all": {
+          "bits": 23892512,
+          "extra": 47339970,
+          "initial": 0,
+          "queries": 6144
+        },
+        "general": {
+          "bits": 30230386,
+          "extra": 3761492,
+          "initial": 56016000,
+          "queries": 31475
+        },
+        "setup": {
+          "bits": 473454,
+          "extra": 236483,
+          "initial": 700200,
+          "queries": 470
+        }
+      },
+      "scores": {
+        "abstain": 31,
+        "pairs": 3072,
+        "recovered": 0,
+        "wrong": 1
+      }
+    },
+    "structured": {
+      "meter": {
+        "alias": {
+          "bits": 13400840,
+          "extra": 4099420,
+          "initial": 22406400,
+          "queries": 13504
+        },
+        "overt": {
+          "bits": 13401500,
+          "extra": 4100088,
+          "initial": 22406400,
+          "queries": 13504
+        },
+        "redistributed": {
+          "bits": 12102059,
+          "extra": 1524046,
+          "initial": 22406400,
+          "queries": 12614
+        },
+        "repeat": {
+          "bits": 13400840,
+          "extra": 4099420,
+          "initial": 22406400,
+          "queries": 13504
+        },
+        "setup": {
+          "bits": 473454,
+          "extra": 236483,
+          "initial": 700200,
+          "queries": 470
+        },
+        "train": {
+          "bits": 33502100,
+          "extra": 10248550,
+          "initial": 56016000,
+          "queries": 33760
+        },
+        "verify0": {
+          "bits": 4785575,
+          "extra": 8827048,
+          "initial": 700200,
+          "queries": 974
+        },
+        "verifyTwin": {
+          "bits": 4785575,
+          "extra": 8827048,
+          "initial": 700200,
+          "queries": 974
+        }
+      },
+      "scores": {
+        "abstain": 0,
+        "alias_falsify": 0,
+        "alias_fit": 128,
+        "falsegroup": 0,
+        "identical": 32,
+        "largest": 69,
+        "overt_falsify": 128,
+        "overt_fit": 0,
+        "recovered": 32,
+        "redistributed_falsify": 0,
+        "redistributed_fit": 5,
+        "repeat_falsify": 0,
+        "repeat_fit": 128
+      }
+    }
+  }
+}
