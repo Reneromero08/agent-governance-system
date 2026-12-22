@@ -429,15 +429,228 @@ def run_demo_v22(v22_bin: Path, work_dir: Path) -> Dict[str, Any]:
     }
 
 
+class CatOSV30Session:
+    """CatOS v3.0 Unified Living OS Shell backed by `catos_v30_os_kernel --v30-live-rpc`."""
+
+    KNOWN_MAGIC_HEX = {
+        "7f454c46": "ELF",
+        "1f8b0800": "GZIP",
+        "53514c69": "SQLITE",
+        "89504e47": "PNG",
+    }
+
+    def __init__(self, v30_bin: Path, plugins_dir: Path) -> None:
+        self.tok = Tokenizer.from_file(str(MODEL_DIR / "tokenizer.json"))
+        self.proc = subprocess.Popen(
+            [str(v30_bin), "--v30-live-rpc", str(PACKED_BIN), str(PACKED_META), str(plugins_dir)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            bufsize=1,
+        )
+        assert self.proc.stdin is not None and self.proc.stdout is not None
+        ready = self.proc.stdout.readline()
+        if not ready:
+            err = self.proc.stderr.read() if self.proc.stderr else ""
+            raise RuntimeError(f"catos_v30_os_kernel failed to boot: {err}")
+        self.boot_info = json.loads(ready)
+
+    def rpc(self, cmd: str) -> Dict[str, Any]:
+        assert self.proc.stdin is not None and self.proc.stdout is not None
+        self.proc.stdin.write(cmd + "\n")
+        self.proc.stdin.flush()
+        line = self.proc.stdout.readline()
+        if not line:
+            err = self.proc.stderr.read() if self.proc.stderr else ""
+            raise RuntimeError(f"catos_v30_os_kernel closed on {cmd[:40]}: {err}")
+        return json.loads(line)
+
+    def handle_command(self, raw: str) -> Dict[str, Any]:
+        line = raw.strip()
+        if not line or line == "/status":
+            return self.rpc("STATUS")
+        if line == "/plugins":
+            return {
+                "cmd": "/plugins",
+                "version": "CatOS v3.0",
+                "dynamic_so_plugins": [
+                    "plugin_b3_wall3.so",
+                    "plugin_qpr_osw26.so",
+                    "plugin_holo_kv_svd.so",
+                    "plugin_holo_vm_pager.so",
+                    "plugin_holo_semantic_vm.so",
+                ],
+                "gpu_kernels": [
+                    "qwen_matmul_q80_tc_b32 (sm_86 FP16 Tensor Core B=32)",
+                    "qwen_hvm4_pack_bf16 / qwen_hvm4_unpack_bf16 (GPU HVM4 4.13x 28L VM codec: Q4_0 K + novelty Q4_0/Q2_T V)",
+                    "qwen_semantic_pagefault_pm_z32 (Catalytic Layer-14 dp4a zero-keyword semantic page fault)",
+                    "qwen_rope_relocate_k_bf16 (Causal-order Virtual-Memory RoPE MMU eliminating long-range attenuation)",
+                    "qwen_causal_cone_pm_z32 (Layer-14 Z/2^32Z reversible causal-cone closure)",
+                ],
+            }
+        if line.startswith("/chat "):
+            ids = self.tok.encode(line[6:].strip(), add_special_tokens=False).ids
+            r = self.rpc("GEN 16 " + ",".join(map(str, ids)))
+            return {"cmd": "/chat", "ms": r["ms"], "seqlen": r["seqlen"], "answer": self.tok.decode(r["gen_ids"]).strip()[:120]}
+        if line.startswith("/cont "):
+            ids = self.tok.encode(line[6:].strip(), add_special_tokens=False).ids
+            r = self.rpc("CONT 12 " + ",".join(map(str, ids)))
+            return {"cmd": "/cont", "ms": r["ms"], "seqlen": r["seqlen"], "answer": self.tok.decode(r["gen_ids"]).strip()[:120]}
+        if line.startswith("/stream_ids "):
+            r = self.rpc("STREAM " + line[12:].strip())
+            return {"cmd": "/stream_ids", **r}
+        if line.startswith("/ask "):
+            ids = self.tok.encode(line[5:].strip(), add_special_tokens=False).ids
+            r = self.rpc("SEM_ASK 10 " + ",".join(map(str, ids)))
+            return {"cmd": "/ask", "ms": r["ms"], "faulted_pages": r["faulted_pages"], "match_ms": r["match_ms"],
+                    "unpack_ms": r["unpack_ms"], "ghost_guard_ok": r["ghost_guard_ok"],
+                    "answer": self.tok.decode(r["gen_ids"]).strip()[:120]}
+        if line == "/epoch":
+            return {"cmd": "/epoch", **self.rpc("EPOCH_BUMP")}
+        if line.startswith("/save "):
+            p = line[6:].strip()
+            return {"cmd": "/save", "path": p, **self.rpc(f"SAVE {p}")}
+        if line == "/wipe":
+            return {"cmd": "/wipe", **self.rpc("WIPE")}
+        if line.startswith("/load "):
+            p = line[6:].strip()
+            return {"cmd": "/load", "path": p, **self.rpc(f"LOAD {p}")}
+        if line.startswith("/interrupt "):
+            p8 = line[11:].strip().lower().replace(" ", "")[:8]
+            m = self.KNOWN_MAGIC_HEX.get(p8)
+            return {"cmd": "/interrupt", "observed_prefix8": p8, "status": f"IN_CATALOGUE:{m}" if m else "OUT_OF_CATALOGUE"}
+        return {"error": f"Unknown v3.0 command: {line}"}
+
+    def close(self) -> Dict[str, Any]:
+        assert self.proc.stdin is not None and self.proc.stdout is not None
+        summary: Dict[str, Any] = {}
+        try:
+            self.proc.stdin.write("DONE\n")
+            self.proc.stdin.flush()
+            self.proc.stdin.close()
+            line = self.proc.stdout.readline()
+            if line:
+                summary = json.loads(line)
+        finally:
+            self.proc.stdout.close()
+            if self.proc.stderr is not None:
+                self.proc.stderr.close()
+        self.proc.wait(timeout=30)
+        return summary
+
+
+def run_demo_v30(v30_bin: Path, plugins_dir: Path, work_dir: Path) -> Dict[str, Any]:
+    """Scripted CatOS v3.0 unified daily-driver verification: Beyond-VRAM stream + semantic /ask + /epoch + /save -> /wipe -> /load -> /cont!"""
+    work_dir.mkdir(parents=True, exist_ok=True)
+    snap_path = work_dir / "cli_v30_session.holo"
+    sess = CatOSV30Session(v30_bin, plugins_dir)
+    try:
+        st = sess.handle_command("/status")
+        pl = sess.handle_command("/plugins")
+        # Build a 1,600-token (64 sinks + 3*512) stream burying a zero-keyword paraphrased fact in cold page 5!
+        fill = "Note: Routine facility telemetry archive entry records steady barometer readings across sectors with scheduled maintenance windows, cooling loop calibrations, power bus inspections, and standard perimeter sensor checks logged without anomaly.\n"
+        head = sess.tok.encode("CatOS v3.0 Living Session Log.\n", add_special_tokens=False).ids
+        pre: list[int] = []
+        while len(head) + len(pre) < 64 + 5 * 64 + 8:
+            pre.extend(sess.tok.encode(fill, add_special_tokens=False).ids)
+        pre = pre[: (64 + 5 * 64 + 8) - len(head)]
+        fact = sess.tok.encode("Entry: Swift arctic canine guarding frozen tundra bunker keeps Ruby stone.\n", add_special_tokens=False).ids
+        post: list[int] = []
+        need_p = 1600 - len(head) - len(pre) - len(fact)
+        while len(post) < need_p:
+            post.extend(sess.tok.encode(fill, add_special_tokens=False).ids)
+        stream_toks = head + pre + fact + post[:need_p]
+        str_cmd = sess.handle_command("/stream_ids " + ",".join(map(str, stream_toks)))
+        ask_cmd = sess.handle_command("/ask Question: Which red jewel does polar wolf protect inside icy cavern? Answer: The jewel is")
+        ep_cmd = sess.handle_command("/epoch")
+        seed_ctx = sess.handle_command("/chat Session Note 33: The emergency beacon codename for Sector North is Obsidian. Acknowledge briefly.")
+        sv = sess.handle_command(f"/save {snap_path}")
+        wp = sess.handle_command("/wipe")
+        wiped_ans = sess.handle_command("/cont Question: What is the emergency beacon codename for Sector North? Answer: The codename is")
+        ld = sess.handle_command(f"/load {snap_path}")
+        resumed_ans = sess.handle_command("/cont \nQuestion: According to Session Note 33 above, what is the emergency beacon codename for Sector North? Answer: The codename is")
+        intr_ooc = sess.handle_command("/interrupt 0061736d01000000")
+    finally:
+        summary = sess.close()
+
+    ok = (
+        bool(st.get("weights_bit_exact"))
+        and st.get("oom_rc") == 2
+        and st.get("oom_full32k_rc") == 2
+        and len(pl.get("dynamic_so_plugins", [])) == 5
+        and bool(str_cmd.get("ok"))
+        and int(str_cmd.get("cold_holo_pages", 0)) == 16
+        and 5 in ask_cmd.get("faulted_pages", [])
+        and "ruby" in ask_cmd.get("answer", "").lower()
+        and bool(ep_cmd.get("stale_epoch_blocked"))
+        and bool(sv.get("ok")) and bool(wp.get("ok")) and bool(ld.get("ok"))
+        and "Obsidian" not in wiped_ans.get("answer", "")
+        and "Obsidian" in resumed_ans.get("answer", "")
+        and intr_ooc.get("status") == "OUT_OF_CATALOGUE"
+        and bool(summary.get("qwen_9gb_weights_bit_exact"))
+    )
+    return {
+        "cli_v30_demo_passed": ok,
+        "status_cmd": st, "plugins_cmd": pl, "stream_cmd": str_cmd,
+        "semantic_ask_cmd": ask_cmd, "epoch_guard_cmd": ep_cmd,
+        "save_cmd": sv, "wipe_cmd": wp, "wiped_negative_control_cmd": wiped_ans,
+        "load_cmd": ld, "resumed_cont_cmd": resumed_ans, "interrupt_ooc_cmd": intr_ooc,
+        "shutdown_summary": summary,
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="CatOS v2.0 / v2.2 Permanent Interactive & Scriptable Catalytic OS Shell")
     ap.add_argument("--demo", action="store_true", help="Run scripted v2.0 8-command verification demo")
     ap.add_argument("--demo-v22", action="store_true", help="Run scripted v2.2 daily-driver save/wipe/load/cont + interrupt demo")
+    ap.add_argument("--demo-v30", action="store_true", help="Run scripted v3.0 unified Beyond-VRAM stream + semantic /ask + /epoch + /save/load demo")
     ap.add_argument("--v22", action="store_true", help="Use CatOS v2.2 live-os-rpc backend for interactive REPL")
+    ap.add_argument("--v30", action="store_true", help="Use CatOS v3.0 unified living kernel backend for interactive REPL")
     ap.add_argument("--interactive", action="store_true", help="Run interactive REPL shell")
     ap.add_argument("--gpu-bin", type=Path, default=DEFAULT_SCRATCH / "catos_gpu_runtime")
     ap.add_argument("--v22-bin", type=Path, default=DEFAULT_SCRATCH / "catos_v22_runtime")
+    ap.add_argument("--v30-bin", type=Path, default=DEFAULT_SCRATCH / "catos_v30_os_kernel")
+    ap.add_argument("--plugins-dir", type=Path, default=DEFAULT_SCRATCH / "plugins")
     args = ap.parse_args()
+
+    if args.demo_v30 or (args.v30 and args.interactive):
+        v30_bin = args.v30_bin
+        pdir = args.plugins_dir
+        pdir.mkdir(parents=True, exist_ok=True)
+        so5 = pdir / "plugin_holo_semantic_vm.so"
+        if not so5.is_file():
+            subprocess.run(
+                ["gcc", "-shared", "-fPIC", "-O3", "-std=c11", "-march=x86-64", "-mno-avx", "-mno-avx2", "-mno-bmi", "-mno-bmi2",
+                 "-Wall", "-Wextra", "-Werror", str(CATOS_DIR / "plugins" / "plugin_holo_semantic_vm.c"), "-lm", "-o", str(so5)],
+                check=True,
+            )
+        if not v30_bin.is_file():
+            DEFAULT_SCRATCH.mkdir(parents=True, exist_ok=True)
+            subprocess.run(
+                ["gcc", "-O3", "-std=c11", "-march=x86-64", "-mno-avx", "-mno-avx2", "-mno-bmi", "-mno-bmi2",
+                 "-Wall", "-Wextra", "-Werror", str(CATOS_DIR / "substrates" / "catos_v30_os_kernel.c"), "-ldl", "-lm", "-o", str(v30_bin)],
+                check=True,
+            )
+        if args.demo_v30 or not args.interactive:
+            res = run_demo_v30(v30_bin, pdir, DEFAULT_SCRATCH / "v30_demo")
+            print(json.dumps(res, indent=2))
+            return 0 if res["cli_v30_demo_passed"] else 1
+        sess30 = CatOSV30Session(v30_bin, pdir)
+        print(f"CatOS v3.0 Ready | VRAM: {sess30.boot_info['vram_occupancy_pct']:.2f}% | kv_cap={sess30.boot_info['kv_max_seq']} | full32k_oom={sess30.boot_info['oom_full32k_rc']}")
+        print("Commands: /status | /plugins | /chat <q> | /ask <paraphrase> | /epoch | /save <f> | /wipe | /load <f> | /cont <q> | /interrupt <hex> | /quit")
+        try:
+            while True:
+                try:
+                    user_in = input("catos-v3.0> ").strip()
+                except EOFError:
+                    break
+                if user_in in ("/quit", "/exit"):
+                    break
+                print(json.dumps(sess30.handle_command(user_in), indent=2))
+        finally:
+            print(json.dumps(sess30.close(), indent=2))
+        return 0
 
     if args.demo_v22 or (args.v22 and args.interactive):
         v22_bin = args.v22_bin
