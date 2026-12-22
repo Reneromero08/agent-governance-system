@@ -67,6 +67,18 @@ def semantic_generation(files, state, fallback):
     return digest.hexdigest()
 
 
+def document_inputs(files):
+    return {p: sha for p, sha in files.items() if p.endswith(".md") and p != "AGENTS.md"}
+
+
+def document_generation(files):
+    """Hash the same path IDs and full content hashes that XERJ reconciles."""
+    digest = hashlib.sha256(b"ags-documents-v1\0")
+    for path, sha in sorted(document_inputs(files).items()):
+        digest.update(os.fsencode(path) + b"\0" + sha.encode() + b"\0")
+    return digest.hexdigest()
+
+
 def index_format(name):
     # Rerun calls on the existing checkout generation when symbol discovery changes.
     return {"calls": 4, "docs": 3}.get(name, 2)
@@ -536,43 +548,46 @@ def publish(name, summary, generation, old, *, worker_ran=True):
     return state
 
 
-def schedule_call_check(delay):
+RECHECK_DELAYS = {"calls": (20, 40, 80, 160), "semantic": (20, 40, 80)}
+
+
+def schedule_recheck(name, delay):
     """Wake the same pinned, serialized unit. Never start the native tool directly."""
+    if name not in RECHECK_DELAYS or delay not in RECHECK_DELAYS[name]:
+        raise ValueError("Unexpected index recheck")
     try:
-        worker_group("calls")
+        worker_group(name)
         subprocess.run([
             "/usr/bin/systemd-run", "--user", "--quiet", "--collect",
-            "--unit=ags-graph-calls-recheck", f"--on-active={delay}s",
+            f"--unit=ags-graph-{name}-recheck", f"--on-active={delay}s",
             "--timer-property=AccuracySec=1s", "--timer-property=RemainAfterElapse=no",
             "/usr/bin/systemctl", "--user", "start", "--no-block",
-            "ags-graph-index@calls.service",
+            f"ags-graph-index@{name}.service",
         ], check=True, timeout=5)
     except (OSError, subprocess.SubprocessError, StopIteration, ValueError) as exc:
-        print(f"calls: recheck unavailable ({exc}). Regular timer remains active.", flush=True)
+        print(f"{name}: recheck unavailable ({exc}). Regular timer remains active.", flush=True)
         return False
     return True
 
 
-def run_scheduled_calls(live, old):
+def run_scheduled(name, live, old):
     """Allow the watcher one poll after publication. Back off under sustained churn."""
     started = int(time.time())
-    if not refresh_calls(live, old):
-        if "recheck_at" in old:
-            record("calls", {k: v for k, v in old.items() if k not in ("recheck_at", "rounds")})
-        return
-    now = int(time.time())
-    # An ordinary ten-minute timer starts a new burst. Bound even successful
-    # catch-ups so an always-changing checkout cannot monopolize the machine.
-    rounds = old.get("rounds", 0) if started - old.get("recheck_at", 0) < 600 else 0
-    current = read_state()["calls"]
-    if rounds < 4:
-        delay = 20 * 2**rounds
-        if schedule_call_check(delay):
-            record("calls", dict(current, rounds=rounds + 1, recheck_at=now + delay))
-            print(f"calls: rechecking source key in {delay}s", flush=True)
+    refresh_engine = {"calls": refresh_calls, "semantic": refresh_semantic}[name]
+    current = old
+    if refresh_engine(live, old):
+        # Preserve the worker's actual publication or deferral, including its slot.
+        current = read_state()[name]
+        interval = 600 if name == "calls" else 120
+        rounds = old.get("rounds", 0) if started - old.get("recheck_at", 0) < interval else 0
+        delays = RECHECK_DELAYS[name]
+        if rounds < len(delays) and schedule_recheck(name, delays[rounds]):
+            delay = delays[rounds]
+            record(name, dict(current, rounds=rounds + 1, recheck_at=int(time.time()) + delay))
+            print(f"{name}: rechecking source key in {delay}s", flush=True)
             return
     if "recheck_at" in current:
-        record("calls", {k: v for k, v in current.items() if k not in ("recheck_at", "rounds")})
+        record(name, {k: v for k, v in current.items() if k not in ("recheck_at", "rounds")})
 
 
 def refresh_calls(live, old):
@@ -634,7 +649,7 @@ def refresh_calls(live, old):
 def document_batch(live, generation, files, indexed, cached):
     """Retry one stale Markdown snapshot before any manifest or XERJ writes."""
     for attempt in range(2):
-        keep = {p: sha for p, sha in files.items() if p.endswith(".md") and p != "AGENTS.md"}
+        keep = document_inputs(files)
         pending = (Path(p) for p, h in keep.items() if not indexed.get(p) == cached.get(p) == h)
         rows = []
         try:
@@ -654,7 +669,8 @@ def document_batch(live, generation, files, indexed, cached):
         if not attempt:
             if not watcher_advanced(live, conflict, keep[conflict]):
                 return None
-            generation, files, _ = snapshot(live)
+            _, files, _ = snapshot(live)
+            generation = document_generation(files)
     return None
 
 
@@ -702,6 +718,19 @@ def semantic_batch(live, generation, files, old, start):
             return None
 
 
+def refresh_semantic(live, old):
+    start = memory_pressure()
+    generation, files, _ = snapshot(live)
+    if index_current("semantic", old, semantic_generation(files, old, generation)):
+        return False
+    batch = semantic_batch(live, generation, files, old, start)
+    if batch is not None:
+        generation, summary = batch
+        publish("semantic", summary, generation, old)
+        print("semantic", {k: v for k, v in summary.items() if k != "extensions"}, flush=True)
+    return True
+
+
 def refresh(name):
     import fcntl
     if name not in ("calls", "semantic", "docs"):
@@ -712,21 +741,14 @@ def refresh(name):
     with (STATE / (name+".lock")).open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         old = read_state().get(name, {})
-        if name == "calls":
-            return run_scheduled_calls(live_graph, old)
+        if name in RECHECK_DELAYS:
+            return run_scheduled(name, live_graph, old)
         start = memory_pressure()
-        generation, files, _ = snapshot(live_graph)
-        if name == "semantic":
-            generation = semantic_generation(files, old, generation)
+        _, files, _ = snapshot(live_graph)
+        generation = document_generation(files)
         if index_current(name, old, generation):
             return
-        worker_ran = True
-        if name == "semantic":
-            batch = semantic_batch(live_graph, generation, files, old, start)
-            if batch is None:
-                return
-            generation, summary = batch
-        elif name == "docs":
+        if name == "docs":
             with closing(sqlite3.connect(BASE / "docs/manifest.db")) as db, db:
                 db.execute("CREATE TABLE IF NOT EXISTS documents(path TEXT PRIMARY KEY,sha)")
                 db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS excerpts USING fts5(path,sha UNINDEXED,text)")

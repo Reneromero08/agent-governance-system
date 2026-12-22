@@ -849,8 +849,9 @@ class DocumentRaceTests(unittest.TestCase):
              patch.object(engines.time, "sleep") as sleep:
             stale = {"gone.md": hashlib.sha256(b"").hexdigest(), "note.md": "old"}
             result = engines.document_batch(None, "before", stale, {}, {})
-            self.assertEqual(result, engines.document_batch(None, "new", fresh, {}, {}))
-            self.assertEqual(result, ("new", {"note.md": pin},
+            key = engines.document_generation(fresh)
+            self.assertEqual(result, engines.document_batch(None, key, fresh, {}, {}))
+            self.assertEqual(result, (key, {"note.md": pin},
                                       [("note.md", pin, "note\n" + data[:3000].decode())]))
             sleep.assert_not_called()
             snapshot.assert_called_once()
@@ -861,7 +862,8 @@ class DocumentRaceTests(unittest.TestCase):
              patch.object(Path, "read_bytes", side_effect=FileNotFoundError(2, "gone", engines.ROOT / "doc.md")), \
              patch.object(engines, "snapshot", return_value=("new", {}, {})), \
              patch.object(engines, "watcher_advanced", return_value=True) as wait:
-            self.assertEqual(engines.document_batch(None, "old", files, {}, {}), ("new", {}, []))
+            self.assertEqual(engines.document_batch(None, "old", files, {}, {}),
+                             (engines.document_generation({}), {}, []))
             wait.assert_called_once_with(None, "doc.md", "old")
 
     def test_unrelated_update_does_not_mask_conflict_or_bypass_checks(self):

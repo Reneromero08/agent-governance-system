@@ -111,7 +111,8 @@ def test_xerj_parent_rename_retires_old_id_and_excerpt(tmp_path, watcher):
     path.parent.rename(tmp_path / "two")
     with patch.object(graph, "snapshot", return_value=("b", {new: sha}, {})):
         batch = graph.document_batch(watcher, "a", {old: sha}, {}, {})
-    assert batch == graph.document_batch(watcher, "b", {new: sha}, {}, {})
+    key = graph.document_generation({new: sha})
+    assert batch == graph.document_batch(watcher, key, {new: sha}, {}, {})
     _, keep, rows = batch
     with closing(sqlite3.connect(":memory:")) as db, patch.object(graph, "record"), \
          patch.object(graph, "docs_run", return_value=1) as run:

@@ -27,10 +27,21 @@ ignore rules and mounted Gitlink paths. A commit alone, a Markdown edit or a
 new JSON result does not trigger a calls rebuild. The full graph, Semble and
 XERJ keep their own inputs.
 
+Semble rechecks its supported paths and hashes after publication or a
+deferral. Its temporary timer wakes the guarded worker after 20 seconds,
+then 40 and 80 seconds if changes continue. A matching key ends the burst
+without loading the model. The regular two-minute timer remains active.
+Semble and Codebase Memory use separate locks, timers and retry counts.
+
+XERJ status and refresh use the same sorted Markdown paths and full file
+hashes, excluding the protected root AGENTS.md. A move, deletion or change
+beyond the indexed excerpt still invalidates the key. Code-only edits skip
+manifest reconciliation and the native worker.
+
 Before writing to XERJ, the worker checks each pending Markdown hash.
 If a file changes or disappears, it discards the entire prepared batch
 and rereads the graph. It retries immediately if the snapshot caught up,
-otherwise it allows 25 seconds for the 20-second watcher. A second
+otherwise it checks the affected path every five seconds for up to 100 seconds. A second
 conflict leaves both indexes intact and reports a delay until the next
 timer. Permission errors and unsafe paths still fail the scan.
 

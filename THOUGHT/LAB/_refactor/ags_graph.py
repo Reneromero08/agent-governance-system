@@ -88,7 +88,7 @@ def index_status(name, state, generation, running, warning, now):
             parts.append(f"prior index retained {state['retries']} times")
         if not active and not warning and state.get("recheck_at", 0) <= now:
             parts.append("retry scheduled")
-    if name == "calls" and not active and not warning and state.get("recheck_at", 0) > now:
+    if name in engines.RECHECK_DELAYS and not active and not warning and state.get("recheck_at", 0) > now:
         parts.append(f"source recheck in {int(state['recheck_at'] - now)}s")
     return " · ".join(parts)
 
@@ -116,6 +116,8 @@ def status(db):
         else:
             if name == "semantic":
                 generation = engines.semantic_generation(files, state, generation)
+            else:
+                generation = engines.document_generation(files)
             count = state.get("files_indexed", 0)
         condition = index_status(name, state, generation, running, warning, time.time())
         yield f"{title} · {count} files · {condition}"

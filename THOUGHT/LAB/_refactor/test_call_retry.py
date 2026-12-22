@@ -18,10 +18,10 @@ def worker(tmp_path, monkeypatch):
     monkeypatch.setattr(g.time, "sleep", lambda _: None)
     monkeypatch.setattr(g, "call_inputs", Mock(return_value=("new", {}, b"", {})))
     monkeypatch.setattr(g, "call_index", Mock(return_value={"nodes": 12}))
-    monkeypatch.setattr(g, "schedule_call_check", Mock(return_value=True))
+    monkeypatch.setattr(g, "schedule_recheck", Mock(return_value=True))
     g.record("calls", dict(generation="old", format=g.index_format("calls")))
     def run():
-        g.run_scheduled_calls(None, g.read_state()["calls"])
+        g.run_scheduled("calls", None, g.read_state()["calls"])
         return g.read_state()["calls"]
     return run
 
@@ -33,7 +33,7 @@ def test_late_edit_indexes_once_then_noop_returns_to_idle(worker):
     assert "recheck_at" not in worker()
     assert "rounds" not in worker()
     assert g.call_index.call_count == 2
-    assert g.schedule_call_check.call_args_list == [call(20), call(40)]
+    assert g.schedule_recheck.call_args_list == [call("calls", 20), call("calls", 40)]
 
 
 def test_conflicts_back_off_without_advancing_and_preserve_two_pass_limit(worker):
@@ -43,7 +43,7 @@ def test_conflicts_back_off_without_advancing_and_preserve_two_pass_limit(worker
         assert state["generation"] == "old"
         assert state["retries"] == 2 * n
         assert ("recheck_at" in state) == (n < 5)
-    assert g.schedule_call_check.call_args_list == [call(n) for n in (20, 40, 80, 160)]
+    assert g.schedule_recheck.call_args_list == [call("calls", n) for n in (20, 40, 80, 160)]
     assert g.call_index.call_count == 10
     g.call_index.return_value = {"nodes": 42}
     state = worker()
@@ -56,12 +56,12 @@ def test_success_then_aborted_catchup_preserves_verified_generation(worker):
     g.call_index.side_effect = [{"nodes": 42}, None]
     state = worker()
     assert (state["generation"], state["nodes"], state["retries"]) == ("a", 42, 1)
-    g.schedule_call_check.assert_called_once_with(20)
+    g.schedule_recheck.assert_called_once_with("calls", 20)
 
 
 def test_failed_scheduling_cannot_override_pressure_or_claim_a_timer(worker, monkeypatch):
     monkeypatch.setattr(g, "memory_pressure", Mock(side_effect=[("user", 1, 0, 0), ("user", 2, 3, 2)]))
-    g.schedule_call_check.return_value = False
+    g.schedule_recheck.return_value = False
     state = worker()
     assert state["generation"] == "old" and state["pressure"] == "active memory stalls"
     assert "recheck_at" not in state
@@ -72,7 +72,7 @@ def test_native_error_propagates_without_retry(worker):
     g.call_index.side_effect = RuntimeError("invalid index")
     with pytest.raises(RuntimeError, match="invalid index"):
         worker()
-    g.schedule_call_check.assert_not_called()
+    g.schedule_recheck.assert_not_called()
     assert g.read_state()["calls"]["generation"] == "old"
 
 
@@ -80,15 +80,15 @@ def test_fixed_timer_only_starts_the_guarded_service(monkeypatch):
     run = Mock()
     monkeypatch.setattr(g.subprocess, "run", run)
     monkeypatch.setattr(g, "worker_group", Mock())
-    assert g.schedule_call_check(20)
+    assert g.schedule_recheck("calls", 20)
     cmd = run.call_args.args[0]
     assert "--on-active=20s" in cmd and "--unit=ags-graph-calls-recheck" in cmd
     assert cmd[-5:] == ["/usr/bin/systemctl", "--user", "start", "--no-block",
                         "ags-graph-index@calls.service"]
     run.side_effect = subprocess.TimeoutExpired(cmd, 5)
-    assert not g.schedule_call_check(40)
+    assert not g.schedule_recheck("calls", 40)
     g.worker_group.side_effect = ValueError("outside worker")
-    assert not g.schedule_call_check(40)
+    assert not g.schedule_recheck("calls", 40)
     assert run.call_count == 2
 
 
