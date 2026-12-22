@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/079",
+  "change": "End fixed template selection. Acquire a stream of unknown native encoder fields. A failed repair can add a previously unavailable latent direction to the experiment compiler. No disclosed pattern bank, number of faults, reference channel or staged switch.",
+  "objective": "Transport later projection edits across anonymous code-driven frame changes, minimizing total one-bit measurements including learning.",
+  "metric": "Sum per family of 701 minus paid readings for each successful installation and zero on failures. Three streams of sixteen frames per family.",
+  "direction": "max",
+  "mechanism": "Extract independent residuals after forecast failures and synthesize adaptive mixed signed probes along discovered directions. Verify with the same three comparison test available to every predictor.",
+  "baseline": "Best family score of direct calibration, a velocity-only predictor, fixed rank one and two empirical bases, adaptive spectral rank, a coordinate-pivot alternative and a frequency-informed analytic regression.",
+  "baseline_reason": "Compare learning the basis and which directions to measure with both direct estimators and a controller given privileged information about the generating frequencies.",
+  "prediction": "All forty-eight frames per family succeed. Save at least a full 384-reading calibration per family. At least six installations per family require an informative mixed measurement for the fast path.",
+  "falsifier": "Retire on missing controls, failed transfers, inadequate causal signal, margin failure or budget exhaustion. Count a recomputed operator as reproducible, not irreducible invention.",
+  "intervention": "Number of live fast repairs lost by suppressing the learned row bank while keeping every earlier record, with a native alternative matching the earlier observations but requiring incompatible transport and a different new mixed response.",
+  "negative_control": "Successful sham transfers under cyclic reassignment of estimated phases.",
+  "uncertainty_method": "Exact totals on the two declared banks. Record measured commands, cold compilation, knockouts, stream costs, grading and native restoration separately. No population inference.",
+  "min_effect": 384,
+  "min_signal": 6,
+  "max_noise": 0,
+  "caps": {
+    "streams": 3,
+    "frames per stream": 16,
+    "comparisons per frame": 700
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "larch-single-85100",
+    "larch-relative-85200"
+  ]
+}
