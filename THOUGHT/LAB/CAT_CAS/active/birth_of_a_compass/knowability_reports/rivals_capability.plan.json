@@ -1,0 +1,27 @@
+{
+  "id": "rivals-033",
+  "competition": "compass-counterfactual/033",
+  "training": [
+    8,
+    4,
+    581410
+  ],
+  "holdouts": [
+    "rivals_tree11_581611",
+    "rivals_mesh12_581812",
+    "rivals_full13_581913"
+  ],
+  "devices": 8,
+  "tests": 64,
+  "criteria": {
+    "resolved": 8,
+    "recursive": 2,
+    "intervention": 8,
+    "strict_depth": 1,
+    "axis_depth": 1,
+    "weight_link": 1,
+    "transfer": 8,
+    "learning": 8
+  },
+  "rule": "Require each criterion separately on every family, with all checks intact. Resolved counts purchased long disagreements settled by actual observations. Recursive counts machines where a settled disagreement feeds a second settled disagreement via the purchased parent. Intervention is live exact columns minus identical learning with first-gap ranking. Depth and parent-gradient criteria as 032. Transfer compares source and warm restarts. Learning uses live minus max(equal outcome weights, cyclic credit, frozen)."
+}

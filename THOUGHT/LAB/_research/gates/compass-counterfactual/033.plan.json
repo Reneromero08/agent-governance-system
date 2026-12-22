@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/032",
+  "change": "Move the post-hoc sign audit into the learner. Before buying a column construct two complete signed cubes compatible with earlier evidence. Score options by prospective odd-edge disagreements which that reading could settle, using a learned distribution over destinations. No 032 test case reuse.",
+  "objective": "Correctly predict entire unseen response columns on virgin signed dispatchers under the same short calibration budget.",
+  "metric": "Exact whole-column forecasts among 512 tests per family. Abstention gets zero. Charge source per using family, calibration reads, all reverse steps and gradients. Report planning, verification work, causal forks, CPU and peak process memory separately.",
+  "direction": "max",
+  "mechanism": "Use observed cuts to propose reversible completions and generate long conflicting predictions. Propagate walk counts with a sign mark for each prospective edge, turn disagreement into a short probe and update NativeEigenCore from the observed destination.",
+  "baseline": "Strongest family total among analytic first gap, shortest, newest and uniform, equal countermodel weights, cyclic labels, coverage alone, first gap with the same learning machinery, source frozen and two restarts.",
+  "baseline_reason": "Direct mass and shortest led earlier panels. Equal and cyclic controls challenge learned credit. Removing the odd-sign test separates generic coverage from disagreement.",
+  "prediction": "The learner should settle at least eight self-generated long disagreements per family. Demand eight additional fresh test columns per family against both the strongest baseline and the intervention for a price win.",
+  "falsifier": "Stop on failed controls, missed gains or the single census limit. Successful invented questions alone cannot establish generalization.",
+  "intervention": "Nonnegative benefit of live vs first-gap ranking using the same menus, destination update and transfer protocol. Preserve signed difference.",
+  "negative_control": "Count mismatches between live and independently decoded complementary streams including graph, revisions, weight pins, tests and costs.",
+  "uncertainty_method": "Deterministic paired census on all original draws and devices, separate verdicts by family. Correlated interventions are not independent samples.",
+  "min_effect": 8,
+  "min_signal": 8,
+  "max_noise": 0,
+  "caps": {
+    "columns": 240,
+    "scalar": 1500000,
+    "actions": 62000000,
+    "updates": 228,
+    "tape_failures": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "rivals_tree11_581611",
+    "rivals_mesh12_581812",
+    "rivals_full13_581913"
+  ]
+}
