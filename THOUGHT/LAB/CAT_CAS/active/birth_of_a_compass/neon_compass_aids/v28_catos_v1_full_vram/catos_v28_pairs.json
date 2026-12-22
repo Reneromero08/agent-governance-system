@@ -1,0 +1,80 @@
+{
+  "plan_sha256": "7161d4ba7364895f7484cb12449e0dcd1da216e532ae289f77cb0a17b916de66",
+  "trials": [
+    "v28-catos-full-vram-trial-1"
+  ],
+  "rows": {
+    "virgin_qwen7b_wall3_b3_s280101": {
+      "candidate": {
+        "value": 267.651,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "qwen_logit_and_token_drift": 0,
+          "stratum_seconds": 42.616
+        }
+      },
+      "baseline": {
+        "value": 656.451,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "qwen_logit_and_token_drift": 0,
+          "stratum_seconds": 42.616
+        }
+      },
+      "signal": 416.64,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 35.207
+    },
+    "virgin_qwen7b_real5359_rag_s280102": {
+      "candidate": {
+        "value": 237.695,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "qwen_logit_and_token_drift": 0,
+          "stratum_seconds": 35.469
+        }
+      },
+      "baseline": {
+        "value": 619.197,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "qwen_logit_and_token_drift": 0,
+          "stratum_seconds": 35.469
+        }
+      },
+      "signal": 387.699,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 40.363
+    },
+    "virgin_qwen7b_crt3_k2sat_s280103": {
+      "candidate": {
+        "value": 370.968,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "qwen_logit_and_token_drift": 0,
+          "stratum_seconds": 46.212
+        }
+      },
+      "baseline": {
+        "value": 550.935,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "qwen_logit_and_token_drift": 0,
+          "stratum_seconds": 46.212
+        }
+      },
+      "signal": 313.123,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 11.447
+    }
+  }
+}
