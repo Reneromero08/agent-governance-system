@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/045",
+  "change": "Replace static observations with productive measurements. Every reading can supply a reusable input. Test successive necessary separations against the entire earlier reachable closure.",
+  "objective": "Identify unseen pixel processes exactly with fewer calls. Have the learner generate new experiments using previously unattainable samples, without stage instructions.",
+  "metric": "Sum of exact whole-function identifications at deadlines 1 through 8, one point per unique behavior per deadline.",
+  "direction": "max",
+  "mechanism": "Compile adaptive recipes from predicted replies and their value as future preparations on a two-stock image bench. Close over all possible preparations independently after sealing.",
+  "baseline": "Best by panel of two-step planning with current stock only in forecasts, immediate certification, minimum collisions, entropy. All may reuse actual samples.",
+  "baseline_reason": "Separate the effect of anticipating new equipment from two-step inference, simple information gain and free actual reuse.",
+  "prediction": "At least one two-link discovery chain in each layout and at least 16 more cumulative credits per layout than the strongest simple alternative.",
+  "falsifier": "No chain without two successive increases of intrinsic depth and handle-specific knockout witnesses. Zero credit for merely reordering equivalent measurements. Stop local tuning on either miss.",
+  "intervention": "Count cases with two linked losses of distinguishing experiments after deleting a produced input while retaining the entire transcript. Price replay, test no-reuse and empty-workbench recovery.",
+  "negative_control": "Reverse candidate order and require identical live choices. Rebuild from logs after deleting derived samples. Require correct replies and zero false certificates.",
+  "uncertainty_method": "Census over all distinct 8-bit functions per specified topology, uniform within topology. No population inference.",
+  "min_effect": 16,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "behaviors": 1728,
+    "per_case": 8,
+    "calls": 13824,
+    "catalog_cells": 113246208
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "cascade",
+    "parallel"
+  ]
+}
