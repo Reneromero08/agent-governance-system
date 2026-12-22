@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/064",
+  "change": "Replace error positions with one binary observation on a persistent map. Learn bounds on future measurements from the capacity of primitive responses. Test whether competing replies force incompatible experiments even with arbitrary redistribution of future calls.",
+  "objective": "Identify an unknown map from calibrated Lab families with fewer sensor replies, including when its family is undisclosed.",
+  "metric": "Sum of one-bit replies over every distinct supported map. Report total activated inputs, latency and compilation separately.",
+  "direction": "min",
+  "mechanism": "Synthesize unions of same-receiver singleton measurements. Induce a hereditary capacity bound from current response frequencies. Use the two conditional capacity profiles to forecast remaining decision costs and recompile after each observation.",
+  "baseline": "Best per panel of maximum current separation, minimum input count at the binary length floor, single receiver resolution, and direct one-step planning with the inherited capacity held fixed.",
+  "baseline_reason": "The three elementary strategies exploit immediate balance, length slack and coherent source resolution. The fourth has identical pooled access and the same dynamic relaxation but no branch-specific capacity update.",
+  "prediction": "Save at least one total sensor reply per panel with at least two consecutive decisions requiring incompatible next actions on a deployment path in each panel.",
+  "falsifier": "A tie or loss anywhere, no two-link necessity, wrong map or failed replay stops this competitive mechanism. Preserve mathematical capability findings independently.",
+  "intervention": "Number of maps with at least two consecutive action changes certified by a strict bound against every common next experiment after suppressing the preceding reply for selection only. Reveal it again for decoding and all later design.",
+  "negative_control": "Reverse calibration row order and recompile from the full transcript. Require identical payloads and recovered maps, and check predictions against the actual direct image.",
+  "uncertainty_method": "Exact totals over the registered finite supports. No sampling error, no claim that related supports are independent.",
+  "min_effect": 1,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "maps": 600,
+    "calls per map": 600,
+    "total activations": 1440000
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "facet-triples-6501",
+    "facet-pairs-6502",
+    "facet-stride-6503",
+    "facet-triples-stride-6504",
+    "facet-pairs-stride-6505"
+  ]
+}
