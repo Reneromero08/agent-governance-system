@@ -29,6 +29,9 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [Can two encoders assign the same meaning to a reply?](kauri.md) | [Protocol](KAURI_TEST.md) · [Program](kauri.holo) | [Scores](kauri_pairs.json) · [Decisions](kauri_results.json) | [Replay](kauri.sh) · [Audit](kauri_audit.py) |
+| [Can a hidden response conceal optimizer memory?](juniper.md) | [Protocol](JUNIPER_THEORY.md) · [Native verification](juniper_native_results.md) | [Native calls](juniper_native.json) | [Certificate](juniper_proof.py) · [Replay](audit_juniper_native.py) |
+| [How many signs certify a response law?](ironwood.md) | [Protocol](IRONWOOD_THEORY.md) | [Counterexample](ironwood_fork.py) | [Constructor](ironwood.py) · [Bound](ironwood_box.py) |
 | [Can sign readings reveal when a final correction is impossible?](hickory.md) | [Protocol](HICKORY_THEORY.md) · [Law](hickory.holo) | [Scores](hickory_test.json) · [Final weights](hickory_outcomes.jsonl) | [Replay](audit_hickory.py) · [Checker](hickory_proof.py) |
 | [When must an answer change the next experiment?](beech.md) | [Protocol](BEECH_THEORY.md) · [Program](beech.holo) | [Evidence](beech_test.json) · [Calls](beech_calls.jsonl) | [Replay](audit_beech.py) · [Checker](beech_proof.py) |
 | [Can every smaller training experiment miss the same answer?](alder.md) | [Protocol](ALDER_THEORY.md) · [Rule](alder.holo) | [Evidence](alder_test.json) · [Calls](alder_calls.jsonl) | [Replay](audit_alder.py) · [Checker](alder_proof.py) |

@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/kauri_pairs.json",
+  "sha256": "3ddb27f14e0c26cc5aa45b378569165bb2528777c6dc9ff66fee6589f8552f21",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash kauri.sh check",
+  "limits": "Finite retrieval from supplied candidates. Program 57 had no parent and matched shuffled ancestry. The second bank failed the starting-language condition in its first gallery. No competitive advantage or autonomous promotion."
+}
