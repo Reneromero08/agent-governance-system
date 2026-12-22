@@ -1,0 +1,129 @@
+{
+  "schema_version": "wave52c_v26_redteam_and_hardened_catmemd_v1",
+  "v26_independent_redteam": {
+    "plan_sha256_verified": true,
+    "pairs_sha256_verified": true,
+    "total_gpu_pairs_recomputed": 36,
+    "all_36_pairs_match_within_0_003ms": true,
+    "strata_audit": {
+      "virgin_v26_kv_h3_4gb_s260101": {
+        "pairs": 12,
+        "recomputed_mean_cand_ms": 259.241,
+        "recomputed_mean_base_ms": 554.185,
+        "recomputed_t95_hw_ms": 19.871,
+        "recomputed_net_margin_ms": 275.072,
+        "max_discrepancy_ms": 0.000583,
+        "passes_plan_min_effect": true,
+        "passes_plan_min_signal": true,
+        "zero_noise": true
+      },
+      "virgin_v26_stored_gpu_rag_1m_s260102": {
+        "pairs": 12,
+        "recomputed_mean_cand_ms": 263.668,
+        "recomputed_mean_base_ms": 678.883,
+        "recomputed_t95_hw_ms": 9.571,
+        "recomputed_net_margin_ms": 405.643,
+        "max_discrepancy_ms": 0.000511,
+        "passes_plan_min_effect": true,
+        "passes_plan_min_signal": true,
+        "zero_noise": true
+      },
+      "virgin_v26_kv_crt3_s5_s260103": {
+        "pairs": 12,
+        "recomputed_mean_cand_ms": 292.723,
+        "recomputed_mean_base_ms": 580.838,
+        "recomputed_t95_hw_ms": 24.974,
+        "recomputed_net_margin_ms": 263.141,
+        "max_discrepancy_ms": 0.000663,
+        "passes_plan_min_effect": true,
+        "passes_plan_min_signal": true,
+        "zero_noise": true
+      }
+    },
+    "ptx_crt_algebra_verified": true,
+    "v26_adopted_wave50a_header": true,
+    "v26_zero_p_target_doc_in_ptx": true,
+    "v26_binary_audits": {
+      "v26_hardened_catkernel_audit": {
+        "total_insns": 3682,
+        "banned_avx_bmi1_bmi2_insns": 0,
+        "linked_shm_refs": 0,
+        "preprocessed_user_shm_refs": 0
+      },
+      "v26_gpu_cognitive_engine": {
+        "total_insns": 5576,
+        "banned_avx_bmi1_bmi2_insns": 0,
+        "linked_shm_refs": 0,
+        "preprocessed_user_shm_refs": 0
+      }
+    },
+    "pillar2_audit": {
+      "train_virgin_src_id_overlap_count": 0,
+      "virgin_class_distribution": {
+        "0": 6,
+        "1": 11,
+        "2": 2,
+        "3": 13
+      },
+      "train_majority_class": 1,
+      "virgin_majority_baseline_acc": 0.3438,
+      "recorded_live_virgin_acc": 0.5312,
+      "recorded_shuffled_virgin_acc": 0.375,
+      "live_beats_majority_baseline": true
+    },
+    "methodological_red_team_catches": {
+      "stratum2_pcie_32x_copy_asymmetry": true,
+      "stratum2_planted_exact_copy_of_query": true,
+      "stratum2_bg_norm_3_2x_smaller_than_planted_R120": true,
+      "pillar2_svd_runs_on_synthetic_rank24_matrix_not_live_weights": true,
+      "ptx_forbidden_tail_silent_skip_exists": true
+    }
+  },
+  "hardened_catmemd_v2_verification": {
+    "binary_audits": {
+      "catmemd_hardened_v2": {
+        "total_insns": 4428,
+        "banned_avx_bmi1_bmi2_insns": 0,
+        "linked_shm_refs": 0,
+        "preprocessed_user_shm_refs": 0
+      },
+      "libcatmem_os_v2.so": {
+        "total_insns": 1138,
+        "banned_avx_bmi1_bmi2_insns": 0,
+        "linked_shm_refs": 0,
+        "preprocessed_user_shm_refs": 0
+      },
+      "catmemd_v2_security_torture": {
+        "total_insns": 1485,
+        "banned_avx_bmi1_bmi2_insns": 0,
+        "linked_shm_refs": 0,
+        "preprocessed_user_shm_refs": 0
+      }
+    },
+    "zero_avx_and_zero_shm_all_3": true,
+    "torture_results": {
+      "attacks_blocked_5of5": true,
+      "owner_clean_release_ok": true,
+      "victim_sigkilled": true,
+      "owner_shutdown_ok": true,
+      "daemon_clean_exit": true,
+      "daemon_telemetry": {
+        "live_bf16_rows": 160,
+        "live_bf16_drift": 0,
+        "live_bf16_nonfinite": 0,
+        "live_bf16_max_reads": 3,
+        "crash_heals": 1,
+        "ovf_reclaims": 1,
+        "auth_rejects": 5,
+        "inplace_leases_ok": 1,
+        "overflow_leases_ok": 1,
+        "slab_sha_ok": 1
+      },
+      "all_passed": true
+    },
+    "ld_preload_calloc_overflow_caught": true,
+    "leftover_daemon_files_after_shutdown": [],
+    "all_passed": true
+  },
+  "all_passed": true
+}

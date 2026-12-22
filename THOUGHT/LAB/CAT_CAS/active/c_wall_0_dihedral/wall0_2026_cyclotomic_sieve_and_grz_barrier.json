@@ -1,0 +1,175 @@
+{
+  "schema_version": "wave52b_wall0_2026_sieve_and_grz_v1",
+  "part1_classical_even_fold_control": {
+    "all_even_channels_blind": true,
+    "moduli": [
+      {
+        "q": 16,
+        "non_self_conjugate_secrets": 14,
+        "max_cos_diff_s_vs_neg_s": 6.106226635438361e-16,
+        "even_channel_completely_blind_to_sign": true
+      },
+      {
+        "q": 32,
+        "non_self_conjugate_secrets": 30,
+        "max_cos_diff_s_vs_neg_s": 6.106226635438361e-16,
+        "even_channel_completely_blind_to_sign": true
+      },
+      {
+        "q": 64,
+        "non_self_conjugate_secrets": 62,
+        "max_cos_diff_s_vs_neg_s": 6.800116025829084e-16,
+        "even_channel_completely_blind_to_sign": true
+      },
+      {
+        "q": 27,
+        "non_self_conjugate_secrets": 26,
+        "max_cos_diff_s_vs_neg_s": 6.661338147750939e-16,
+        "even_channel_completely_blind_to_sign": true
+      },
+      {
+        "q": 81,
+        "non_self_conjugate_secrets": 80,
+        "max_cos_diff_s_vs_neg_s": 6.938893903907228e-16,
+        "even_channel_completely_blind_to_sign": true
+      },
+      {
+        "q": 72,
+        "non_self_conjugate_secrets": 70,
+        "max_cos_diff_s_vs_neg_s": 7.771561172376096e-16,
+        "even_channel_completely_blind_to_sign": true
+      }
+    ]
+  },
+  "part2a_dihedral_2adic_sieve": [
+    {
+      "q": 16,
+      "t": 4,
+      "secrets_tested": 8,
+      "exact_recovered_incl_sign": 8,
+      "mean_coset_states_consumed": 13.75,
+      "mean_sieve_combines": 4.25
+    },
+    {
+      "q": 32,
+      "t": 5,
+      "secrets_tested": 8,
+      "exact_recovered_incl_sign": 8,
+      "mean_coset_states_consumed": 25.88,
+      "mean_sieve_combines": 12.25
+    },
+    {
+      "q": 64,
+      "t": 6,
+      "secrets_tested": 8,
+      "exact_recovered_incl_sign": 8,
+      "mean_coset_states_consumed": 40.38,
+      "mean_sieve_combines": 21.62
+    },
+    {
+      "q": 128,
+      "t": 7,
+      "secrets_tested": 8,
+      "exact_recovered_incl_sign": 8,
+      "mean_coset_states_consumed": 41.12,
+      "mean_sieve_combines": 21.25
+    }
+  ],
+  "part2b_ccp_prime_power_3adic_sieve": [
+    {
+      "p": 3,
+      "t": 3,
+      "q": 27,
+      "secrets_tested": 8,
+      "exact_recovered_incl_sign": 8,
+      "mean_ccp_states_consumed": 7.12,
+      "mean_sieve_combines": 2.25
+    },
+    {
+      "p": 3,
+      "t": 4,
+      "q": 81,
+      "secrets_tested": 8,
+      "exact_recovered_incl_sign": 8,
+      "mean_ccp_states_consumed": 14.12,
+      "mean_sieve_combines": 6.5
+    }
+  ],
+  "part2c_smooth_modulus_72_sieve": {
+    "q": 72,
+    "factors": "2^3 * 3^2",
+    "secrets_tested": 10,
+    "exact_recovered_incl_sign": 10,
+    "mean_states_consumed": 28.3
+  },
+  "part3_grz_2609_40062_helstrom_barrier": {
+    "n_bits": 6,
+    "N": 64,
+    "m_labels": 6,
+    "n_trials": 16,
+    "k_drop_sweep": [
+      {
+        "k_drop_bits": 0,
+        "bits_kept_per_label": 6,
+        "is_simon_two_thirds_drop": false,
+        "exact_enumeration": true,
+        "completions_evaluated": 1,
+        "mean_quantum_trace_distance": 0.97253,
+        "mean_helstrom_opt_prob": 0.986265
+      },
+      {
+        "k_drop_bits": 1,
+        "bits_kept_per_label": 5,
+        "is_simon_two_thirds_drop": false,
+        "exact_enumeration": true,
+        "completions_evaluated": 64,
+        "mean_quantum_trace_distance": 0.472583,
+        "mean_helstrom_opt_prob": 0.736291
+      },
+      {
+        "k_drop_bits": 2,
+        "bits_kept_per_label": 4,
+        "is_simon_two_thirds_drop": false,
+        "exact_enumeration": true,
+        "completions_evaluated": 4096,
+        "mean_quantum_trace_distance": 0.281217,
+        "mean_helstrom_opt_prob": 0.640608
+      },
+      {
+        "k_drop_bits": 3,
+        "bits_kept_per_label": 3,
+        "is_simon_two_thirds_drop": false,
+        "exact_enumeration": false,
+        "completions_evaluated": 8192,
+        "mean_quantum_trace_distance": 0.177979,
+        "mean_helstrom_opt_prob": 0.588989
+      },
+      {
+        "k_drop_bits": 4,
+        "bits_kept_per_label": 2,
+        "is_simon_two_thirds_drop": true,
+        "exact_enumeration": false,
+        "completions_evaluated": 8192,
+        "mean_quantum_trace_distance": 0.124592,
+        "mean_helstrom_opt_prob": 0.562296
+      },
+      {
+        "k_drop_bits": 5,
+        "bits_kept_per_label": 1,
+        "is_simon_two_thirds_drop": false,
+        "exact_enumeration": false,
+        "completions_evaluated": 8192,
+        "mean_quantum_trace_distance": 0.088406,
+        "mean_helstrom_opt_prob": 0.544203
+      }
+    ]
+  },
+  "part4_catalytic_workspace_vs_sample_conservation": {
+    "dirty_tape_sha256_before": "d656b5a9fdefe82a96998f3ef3f771c915d45da89ed5ccd1769037fdca389df4",
+    "dirty_tape_sha256_after": "d656b5a9fdefe82a96998f3ef3f771c915d45da89ed5ccd1769037fdca389df4",
+    "catalytic_bucket_workspace_sha256_exact": true,
+    "omit_uncompute_caught_by_sha256": true,
+    "sample_conservation_note": "Classical catalytic uncomputation restores bucket-table workspace bit-exact, but quantum coset states are projectively measured and strictly consumed (no-cloning): quasipolynomial EDCP/CCP sieves (arXiv:2609.34996, 2611.18857) require superpolynomial/quasipolynomial coset states and do NOT break standard LWE."
+  },
+  "all_passed": true
+}

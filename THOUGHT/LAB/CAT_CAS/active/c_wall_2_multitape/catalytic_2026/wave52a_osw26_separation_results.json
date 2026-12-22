@@ -1,0 +1,224 @@
+{
+  "schema_version": "wave52a_osw26_separation_v1",
+  "research_gate": "diagnostic catalytic O(log n)-clean-space time-space separation (arXiv:2610.24377)",
+  "binary_audit": {
+    "total_insns": 5622,
+    "banned_avx_bmi1_bmi2_insns": 0,
+    "linked_shm_refs": 0,
+    "preprocessed_user_shm_refs": 0
+  },
+  "scaling_summary": {
+    "dft_catalytic_log_slope": 1.1356,
+    "dft_direct_logspace_log_slope": 2.0,
+    "dft_max_n_speedup_x": 402.988,
+    "ed_n_catalytic_log_slope": 1.1092,
+    "ed_n_direct_logspace_log_slope": 2.0016,
+    "ed_n_max_n_speedup_x": 2.14,
+    "layered_2d_step_ratios": [
+      4.0,
+      2.5,
+      2.2,
+      2.0909,
+      2.0435
+    ],
+    "clean_workspace_model": "O(log n) scalar registers only (zero clean arrays; ED_n uses 1 saved 64-bit scalar and zero output tape)",
+    "honest_limits": "DFT uses the additive write-only output model (OUT += delta, never read); zero-output-tape 1-bit ED_n uses bounded universe U = 2n (for general unbounded 64-bit keys without hashing, universe size U enters M = 2*U); Part 3 proves O(|C|*2^d) for layered linear circuits (arbitrary nonlinear threshold gates without full arXiv:2610.24377 PDF remain unimplemented). Does NOT cross C-Wall 2 (DTIME(T) <= DSPACE(T^{1/2-eps}))."
+  },
+  "c_results": {
+    "sha256_kat_abc_passed": true,
+    "prime_P": 998244353,
+    "part1_catalytic_dft_vs_direct": [
+      {
+        "n": 64,
+        "cat_ops": 3680,
+        "direct_logspace_ops": 12288,
+        "speedup_x": 3.339,
+        "exact_parity": true,
+        "sha256_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      },
+      {
+        "n": 256,
+        "cat_ops": 18880,
+        "direct_logspace_ops": 196608,
+        "speedup_x": 10.414,
+        "exact_parity": true,
+        "sha256_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      },
+      {
+        "n": 1024,
+        "cat_ops": 92032,
+        "direct_logspace_ops": 3145728,
+        "speedup_x": 34.181,
+        "exact_parity": true,
+        "sha256_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      },
+      {
+        "n": 4096,
+        "cat_ops": 433920,
+        "direct_logspace_ops": 50331648,
+        "speedup_x": 115.993,
+        "exact_parity": true,
+        "sha256_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      },
+      {
+        "n": 16384,
+        "cat_ops": 1998336,
+        "direct_logspace_ops": 805306368,
+        "speedup_x": 402.988,
+        "exact_parity": true,
+        "sha256_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      }
+    ],
+    "part2_zero_output_tape_ed_n_cw07": [
+      {
+        "n": 128,
+        "U": 256,
+        "M": 512,
+        "cat_ops": 288384,
+        "direct_logspace_ops": 8128,
+        "speedup_x": 0.028,
+        "sum_sq_distinct": 128,
+        "sum_sq_dup": 130,
+        "distinct_correct": true,
+        "dup_correct": true,
+        "sha256_all3_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      },
+      {
+        "n": 512,
+        "U": 1024,
+        "M": 2048,
+        "cat_ops": 1384704,
+        "direct_logspace_ops": 130816,
+        "speedup_x": 0.094,
+        "sum_sq_distinct": 512,
+        "sum_sq_dup": 514,
+        "distinct_correct": true,
+        "dup_correct": true,
+        "sha256_all3_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      },
+      {
+        "n": 2048,
+        "U": 4096,
+        "M": 8192,
+        "cat_ops": 6459904,
+        "direct_logspace_ops": 2096128,
+        "speedup_x": 0.324,
+        "sum_sq_distinct": 2048,
+        "sum_sq_dup": 2050,
+        "distinct_correct": true,
+        "dup_correct": true,
+        "sha256_all3_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      },
+      {
+        "n": 8192,
+        "U": 16384,
+        "M": 32768,
+        "cat_ops": 29516800,
+        "direct_logspace_ops": 33550336,
+        "speedup_x": 1.137,
+        "sum_sq_distinct": 8192,
+        "sum_sq_dup": 8194,
+        "distinct_correct": true,
+        "dup_correct": true,
+        "sha256_all3_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      },
+      {
+        "n": 16384,
+        "U": 32768,
+        "M": 65536,
+        "cat_ops": 62710784,
+        "direct_logspace_ops": 134209536,
+        "speedup_x": 2.14,
+        "sum_sq_distinct": 16384,
+        "sum_sq_dup": 16386,
+        "distinct_correct": true,
+        "dup_correct": true,
+        "sha256_all3_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      }
+    ],
+    "part3_layered_circuit_2d": [
+      {
+        "depth": 1,
+        "wires": 64,
+        "edges": 256,
+        "ops_fwd": 576,
+        "ops_total": 1152,
+        "ops_fwd_over_layer_2d": 1.0,
+        "exact_parity": true,
+        "sha256_restored": true
+      },
+      {
+        "depth": 2,
+        "wires": 64,
+        "edges": 512,
+        "ops_fwd": 2304,
+        "ops_total": 4608,
+        "ops_fwd_over_layer_2d": 2.0,
+        "exact_parity": true,
+        "sha256_restored": true
+      },
+      {
+        "depth": 3,
+        "wires": 64,
+        "edges": 768,
+        "ops_fwd": 5760,
+        "ops_total": 11520,
+        "ops_fwd_over_layer_2d": 2.5,
+        "exact_parity": true,
+        "sha256_restored": true
+      },
+      {
+        "depth": 4,
+        "wires": 64,
+        "edges": 1024,
+        "ops_fwd": 12672,
+        "ops_total": 25344,
+        "ops_fwd_over_layer_2d": 2.75,
+        "exact_parity": true,
+        "sha256_restored": true
+      },
+      {
+        "depth": 5,
+        "wires": 64,
+        "edges": 1280,
+        "ops_fwd": 26496,
+        "ops_total": 52992,
+        "ops_fwd_over_layer_2d": 2.875,
+        "exact_parity": true,
+        "sha256_restored": true
+      },
+      {
+        "depth": 6,
+        "wires": 64,
+        "edges": 1536,
+        "ops_fwd": 54144,
+        "ops_total": 108288,
+        "ops_fwd_over_layer_2d": 2.9375,
+        "exact_parity": true,
+        "sha256_restored": true
+      }
+    ],
+    "all_passed": true
+  },
+  "all_passed": true
+}
