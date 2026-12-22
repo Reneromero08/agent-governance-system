@@ -58,6 +58,15 @@ The [direct comparator](direct296.py) also folds the odd wave. It projects W(p),
 
 At s=1/2+i, z=1021^(−s), the derived product over the two conjugate factors is 1/[(1−x₊z+z²)(1−x₋z+z²)]. The cross-reader discrepancy was at most 1.33 × 10⁻¹¹. This is a transformation of the same weights. There is no evaluation of the infinite Euler product or independent critical-line validation.
 
+
+## A necessary check for future deletion controls
+
+The cutoff failure generalizes before any spectrum is known. Let B be the maximum of h + |z|²/h over all sites and heights. With the same odd sector and radial cutoff, for a Gaussian prime q where z/q needs no translation, |q| > B implies that one inversion takes the zero-residue image to height at least |q|/B > 1. All available modes vanish numerically whenever
+
+    N(q) > [120 B / (2π√5)]².
+
+Here B = 1.41899160 and the right side is 146.89006. Thus **every prime of norm at least 147** at these sites has the same dead zero residue. At that size |z/q| < 1/2 everywhere on this panel. The conclusion concerns this numerical cutoff, regardless of the particular Hecke weights. Passing the reverse inequality alone cannot guarantee a live perturbation, since further cancellations can occur.
+
 ## Replay and cost
 
 In this directory use the repository Python with NumPy 2.5.1, SciPy 1.18.0, python-flint 0.9.0, Pillow 13.0.0, DejaVu fonts and managed disk Scratch. Run each line with the shared single-thread launcher. The first two lines regenerate the sealed numerical outputs in memory with Python file-access checks. Ordinary standalone equivalents are forecast296.py and even296.py with --check.
