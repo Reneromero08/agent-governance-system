@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/damask_pairs.json",
+  "sha256": "7811e2c8b08930d7cd98c800502556ac0eb842f215023a78c602affff066306a",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_damask.py check",
+  "limits": "Paired mean advantages meet both finite margins but each is smaller than two paired standard errors. Witnesses exclude a downstream decoder with the old state. A fresh program can be compiled from calibration alone. Supplied sensor, primitives, risk and revision rule. No new physical observations or autonomous discovery of the compiler."
+}
