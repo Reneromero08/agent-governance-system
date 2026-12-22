@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/052",
+  "change": "Leave addressing and trees. Couple raw probes before averaging on new clock populations. Test whether a record of alternative realizations can turn previously invisible population contrasts into new measurable quantities.",
+  "objective": "Recover arbitrary populations of anonymous clock shapes with less mean squared error at the same number of noisy replies.",
+  "metric": "Integrated squared error of unbiased population reconstruction on equal pairs with replacement. Strongest full-rank rival normalized to 10000 per panel. Incomplete banks score 1000000000.",
+  "direction": "min",
+  "mechanism": "Project proposed probes onto still invisible signed populations. Promote a basis by incremental variance, retaining every equally observable raw implementation for subsequent linked products.",
+  "baseline": "Best of global weighted QR, global incremental variance, staged QR with aliases, and staged incremental variance retaining only one implementation. Include identical best-exchange refinement.",
+  "baseline_reason": "The global competitors recompile every even product through eight replies from scratch with no stage restriction. The restricted variants isolate the importance of selection and alias retention.",
+  "prediction": "At least five percent less risk on each family and at least one indispensable depth-two discovery feeding a depth-three measurement on each.",
+  "falsifier": "Stop on any incomplete live bank, broken replay, recompiled causal link leaving zero necessary pairs, or insufficient gain against any rival.",
+  "intervention": "Count retained depth-three probes outside the entire old linear span for which every legal factorization needs a particular selected depth-two response outside the pair span. Keep all old evidence and allow arbitrary reconstruction of equivalent new responses.",
+  "negative_control": "Reverse calibration events within each shape and independently replay physical moments. No changed program or false rank certificate. Independent origins at each leaf must erase every product mean.",
+  "uncertainty_method": "Exact finite expectation over independent equiprobable ordered shape pairs. Exact rational inverse and score verification. No sampling or generalization interval.",
+  "min_effect": 500,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "replies": 6000,
+    "depth": 3,
+    "leaves": 8,
+    "designs": 5
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "unison-nine-balanced",
+    "unison-ten-skew"
+  ]
+}
