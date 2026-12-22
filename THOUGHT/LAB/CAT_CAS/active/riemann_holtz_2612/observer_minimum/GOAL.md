@@ -431,6 +431,13 @@ work a direct implementation cannot absorb.
 by Codex-KB151-Audit. Require approximate preservation under a scalar
 communication cap. Test unequal distances separately from fixed neighbors.
 
+**Complete · 3/3 · emergent-space lane closed.** [Proof and controls](BOUNDED_RESULT.md)
+· [Compare distances](bounded.html) · [Board](../../../../_refactor/handoffs/KBQA-20261222012819.md).
+Near the best one-use fidelity, finite signal capacity forces unequal
+distances with no pair prices. Every assignment can be permuted. No
+spatial neighbors were selected. The effect survives phase-sensitive
+separable probes and can disappear with free shared coordination.
+
 **Exact series closed at UNAVOIDABLE.** Preserve the eleven studies as
 history. Orthogonality between mandatory classes in the final study
 did not select spatial neighbors. The general error correction criterion
