@@ -107,9 +107,9 @@ lock protects reusable private disk slots under `state/cache/calls`. Slots
 are emptied on exit. No Git checkout, branch or index is created.
 
 Only the starting generation is credited for that pass. If the watcher
-has already seen a change to a bound file, the worker spends its second
+has already seen a change to the symbol inputs, the worker spends its second
 attempt catching up immediately, subject to pressure and deadline checks.
-Later edits remain pending for the timer. Cold paths, renames, removals
+Cold paths, renames, removals
 and changes to discovery inputs can still cause a native abort. Native
 validation and the two-endpoint hash check on imported edges remain in force.
 
@@ -127,11 +127,21 @@ inputs, 8,183 nodes and 18,979 edges matched fresh builds. Comparisons
 included properties and resolved endpoints, independent of row IDs.
 These timings describe this fixture, not whole-repository throughput.
 
-When Codebase Memory preserves a previous publication, the worker checks for
-two matching source snapshots 25 seconds apart, for up to 100 seconds. It
-retries once with fresh inputs, then yields to the timer. Only a successful
+After a native abort, the worker checks for two matching source snapshots
+25 seconds apart, for up to 100 seconds. If a recently edited file moves
+before indexing, it waits for that specific path to change in the graph.
+Both cases allow one retry with fresh inputs. Only a successful
 publication advances the calls generation. Results still require matching
 source hashes. Absence of an edge cannot prove a file is unused.
+
+After a publication or deferral, a temporary user timer asks the same
+guarded service to check again after one watcher poll (20 seconds). If the
+source key matches, the worker exits without native indexing. Continued
+changes or memory pressure extend the next waits to 40, 80 and 160 seconds.
+After four extra checks, or if scheduling fails, the regular ten-minute
+timer remains the fallback. Check `systemctl --user list-timers 'ags-graph*'`
+and the journal for `ags-graph-index@calls.service` to distinguish a
+scheduled check from a published index.
 
 Private engine data and models live in `~/.local/share/ags-graph` on disk
 outside Git. Codebase Memory and XERJ run in private network namespaces.

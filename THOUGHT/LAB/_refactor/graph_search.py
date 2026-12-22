@@ -536,16 +536,55 @@ def publish(name, summary, generation, old, *, worker_ran=True):
     return state
 
 
+def schedule_call_check(delay):
+    """Wake the same pinned, serialized unit. Never start the native tool directly."""
+    try:
+        worker_group("calls")
+        subprocess.run([
+            "/usr/bin/systemd-run", "--user", "--quiet", "--collect",
+            "--unit=ags-graph-calls-recheck", f"--on-active={delay}s",
+            "--timer-property=AccuracySec=1s", "--timer-property=RemainAfterElapse=no",
+            "/usr/bin/systemctl", "--user", "start", "--no-block",
+            "ags-graph-index@calls.service",
+        ], check=True, timeout=5)
+    except (OSError, subprocess.SubprocessError, StopIteration, ValueError) as exc:
+        print(f"calls: recheck unavailable ({exc}). Regular timer remains active.", flush=True)
+        return False
+    return True
+
+
+def run_scheduled_calls(live, old):
+    """Allow the watcher one poll after publication. Back off under sustained churn."""
+    started = int(time.time())
+    if not refresh_calls(live, old):
+        if "recheck_at" in old:
+            record("calls", {k: v for k, v in old.items() if k not in ("recheck_at", "rounds")})
+        return
+    now = int(time.time())
+    # An ordinary ten-minute timer starts a new burst. Bound even successful
+    # catch-ups so an always-changing checkout cannot monopolize the machine.
+    rounds = old.get("rounds", 0) if started - old.get("recheck_at", 0) < 600 else 0
+    current = read_state()["calls"]
+    if rounds < 4:
+        delay = 20 * 2**rounds
+        if schedule_call_check(delay):
+            record("calls", dict(current, rounds=rounds + 1, recheck_at=now + delay))
+            print(f"calls: rechecking source key in {delay}s", flush=True)
+            return
+    if "recheck_at" in current:
+        record("calls", {k: v for k, v in current.items() if k not in ("recheck_at", "rounds")})
+
+
 def refresh_calls(live, old):
-    """Spend the second attempt on a retry or catch-up, never both."""
+    """Return whether a delayed key check is needed. At most two native attempts."""
     start = memory_pressure()
     deadline = time.monotonic() + 2 * CALL_SECONDS + 100  # two passes plus snapshot waits
     generation, pins, rules, hot = call_inputs(live)
     for attempt in range(2):
         if index_current("calls", old, generation):
-            return
+            return bool(attempt)
         if defer_index("calls", old, start):
-            return
+            return True
         if attempt and deadline - time.monotonic() < CALL_SECONDS:
             break
         moved = None
@@ -563,7 +602,7 @@ def refresh_calls(live, old):
                 start = memory_pressure()
                 generation, pins, rules, hot = call_inputs(live)
                 continue
-            return
+            return True
         old = dict(old, deferred=int(time.time()), retries=old.get("retries", 0) + 1,
                    peak_kib=worker_peak("calls") or old.get("peak_kib", 0))
         old.pop("pressure", None)
@@ -589,6 +628,7 @@ def refresh_calls(live, old):
         else:
             break
     print("Codebase Memory kept the previous index. Retrying on the next timer.", flush=True)
+    return True
 
 
 def document_batch(live, generation, files, indexed, cached):
@@ -673,7 +713,7 @@ def refresh(name):
         fcntl.flock(lock, fcntl.LOCK_EX)
         old = read_state().get(name, {})
         if name == "calls":
-            return refresh_calls(live_graph, old)
+            return run_scheduled_calls(live_graph, old)
         start = memory_pressure()
         generation, files, _ = snapshot(live_graph)
         if name == "semantic":
