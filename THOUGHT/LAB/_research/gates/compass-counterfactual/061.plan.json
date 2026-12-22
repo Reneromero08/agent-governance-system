@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/060",
+  "change": "Use the cold rewrite theorem to acquire an exact decision certificate. Vary the instrument between scans of fresh anonymous banks and construct competing full distributions before each scan. No two-source split tuning.",
+  "objective": "Find an exactly optimal three-read predictor on each remote population with fewer aggregate scans.",
+  "metric": "Total bank scans per family including the common inventory and calibration. Lower is better.",
+  "direction": "min",
+  "mechanism": "Use disagreement between optimistic and certified prices of all possible prefixes to compile a probe addressing several competing decisions at once. Challenge each purchase with prospective alternative distributions.",
+  "baseline": "Best total of direct optimistic-tree acquisition, maximum remaining moment coverage, and a six-probe complete pair design. Every controller uses the same exact early stopping certificate.",
+  "baseline_reason": "The direct rule buys the apparent winner, the coverage rule recovers missing information cheaply and the fixed design covers all triples in six scans by pairing edges of two four-cliques.",
+  "prediction": "Save at least eight scans per family and certify at least one consecutive pair of necessary decision distinctions in each.",
+  "falsifier": "Stop the acquisition mechanism if either family misses the saving or chain, one returned tree is suboptimal or a replay fails.",
+  "intervention": "Construct two full outcome laws before acquisition matching the complete log. Require disjoint optimal tree sets after full redesign. On the following purchase also require the pair to agree on the different experiment the previous alternative would have caused.",
+  "negative_control": "Complement outcomes and price the same final program with complemented terminal forecasts. Validate the full optimum and all original count answers independently.",
+  "uncertainty_method": "Exact paired finite census on the two registered archive batches. Report paired two-standard-error sensitivities separately. No extrapolation from these files.",
+  "min_effect": 8,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "banks": 16,
+    "scans": 1024,
+    "visits": 14909440,
+    "address_bits": 2,
+    "prediction_reads": 3
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "marquetry-code",
+    "marquetry-prose"
+  ]
+}
