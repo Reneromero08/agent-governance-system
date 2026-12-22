@@ -1,0 +1,176 @@
+{
+  "plan_sha256": "e5ae68e1d6f13403736b580d35d05a5fd8bdd17b4a4a4ffb2e17325b900f4145",
+  "source": "104172472",
+  "method": "Transcribed flushed stdout and terminal traceback from the only acquisition. Costs only. No outcomes, bit trace or sealed submission.",
+  "command": " \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_heron.py record",
+  "exit_status": 1,
+  "columns": [
+    "family",
+    "index",
+    "live_depth",
+    "calls in order below"
+  ],
+  "arms": [
+    "live",
+    "algebra",
+    "balanced",
+    "prefix",
+    "parity",
+    "axis",
+    "direct"
+  ],
+  "completed_sessions": [
+    [
+      "heron-product-83500",
+      0,
+      15,
+      [
+        23,
+        23,
+        22,
+        23,
+        22,
+        145,
+        384
+      ]
+    ],
+    [
+      "heron-product-83500",
+      1,
+      15,
+      [
+        454,
+        454,
+        45,
+        45,
+        45,
+        166,
+        384
+      ]
+    ],
+    [
+      "heron-product-83500",
+      2,
+      15,
+      [
+        23,
+        23,
+        23,
+        23,
+        23,
+        146,
+        384
+      ]
+    ],
+    [
+      "heron-product-83500",
+      3,
+      15,
+      [
+        65,
+        65,
+        64,
+        65,
+        64,
+        185,
+        384
+      ]
+    ],
+    [
+      "heron-product-83500",
+      4,
+      15,
+      [
+        22,
+        22,
+        23,
+        22,
+        23,
+        146,
+        384
+      ]
+    ],
+    [
+      "heron-product-83500",
+      5,
+      15,
+      [
+        81,
+        81,
+        77,
+        77,
+        77,
+        198,
+        384
+      ]
+    ],
+    [
+      "heron-quotient-83600",
+      0,
+      15,
+      [
+        23,
+        23,
+        23,
+        23,
+        23,
+        146,
+        384
+      ]
+    ],
+    [
+      "heron-quotient-83600",
+      1,
+      15,
+      [
+        44,
+        44,
+        45,
+        44,
+        45,
+        166,
+        384
+      ]
+    ],
+    [
+      "heron-quotient-83600",
+      2,
+      15,
+      [
+        22,
+        22,
+        22,
+        23,
+        22,
+        145,
+        384
+      ]
+    ]
+  ],
+  "stopped": {
+    "family": "heron-quotient-83600",
+    "index": 3,
+    "arm": "axis",
+    "delivered": 512,
+    "traceback": [
+      "audit_heron.py:222 item = acquire(label,j)",
+      "audit_heron.py:145 arms = {m:session(bank,m,query) for m in ARMS}",
+      "audit_heron.py:101 item = operate(bank,mode,read)",
+      "heron.py:245 repair(rest, None)",
+      "heron.py:243 repair(right, at)",
+      "heron.py:243 repair(right, at)",
+      "heron.py:242 repair(left, at)",
+      "heron.py:242 repair(left, at)",
+      "heron.py:243 repair(right, at)",
+      "heron.py:223 answers = [read('axis',block,weights*rot) for rot in (1.,-1.,1j,-1j)]",
+      "audit_heron.py:94 assert len(calls) < 512",
+      "AssertionError"
+    ]
+  },
+  "unopened": [
+    83604,
+    83605
+  ],
+  "sealed": false,
+  "graded": 0
+}

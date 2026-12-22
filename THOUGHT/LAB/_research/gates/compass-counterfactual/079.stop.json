@@ -1,0 +1,4 @@
+{
+  "reason": "Fixed-axis comparator exhausted 512 readings on quotient index 3 before sealing. Nine complete cost rows, no adapter grades. Both banks retired. STOP_LOCAL_TUNING.",
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/heron_stop.json at source 104172472. Check the retained costs and trace against audit_heron.py lines 94, 145 and 222 and heron.py line 223. No new acquisition."
+}
