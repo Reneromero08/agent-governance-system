@@ -229,3 +229,7 @@ Wrapped tall_skinny_treeeval pruned (0.0151 s, 169 modeled bits at H=128 vs dire
 ### 2026-12-22 · KBQA · adaptive_live_dag · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/DAG_RESULT.md) · [Candidate](candidates/cand_s5_live_dag.py) · exact one-visit DAG. Full-output handoff requires s + r ≥ w with r late bit probes.
 balanced_s5_pingpong pruned (0.0748 s). Width 128 used 216 clean + 128 borrowed vs 198 clean direct with matched controls. [KBQA-20261222022539](../../../../_refactor/handoffs/KBQA-20261222022539.md).
+
+### 2026-12-22 · KBQA · selective_source_frontier · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/REREAD_RESULT.md) · [Candidate](candidates/cand_s5_reread.py) · ordered S5 traces require E[rereads] ≥ (t−1) max(0,w−s) under uniform input and seed.
+balanced_s5_pingpong pruned (0.0313 s). Width 128 used 270 clean + 16 dirty vs matched 270 + 0 or raw 198 + 0. [KBQA-20261222023840](../../../../_refactor/handoffs/KBQA-20261222023840.md).

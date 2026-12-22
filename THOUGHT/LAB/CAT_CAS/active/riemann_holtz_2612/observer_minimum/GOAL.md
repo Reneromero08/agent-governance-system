@@ -431,7 +431,12 @@ work a direct implementation cannot absorb.
 Test whether adaptive catalysis can shrink the live frontier by
 selectively rereading immutable input and exactly restoring its tape.
 
-**Active · three rounds frozen.** Stop after bounded transfer checks.
+**Complete · 3/3 · transfer pruned.** [Results](REREAD_RESULT.md)
+· [Receipt](reread_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222023840.md).
+Ordered sweeps cost at least (t−1) max(0,w−s) expected rereads for
+uniform input and seed with s clean bits per cut. The direct sign
+matched all probes and needed no dirty tape. General output-only
+computation and C-Wall 2 remain open.
 
 ## Persistent research goal · adaptive DAG evaluation targeting C-Wall 2
 
