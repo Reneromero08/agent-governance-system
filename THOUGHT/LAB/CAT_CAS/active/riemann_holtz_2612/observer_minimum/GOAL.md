@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · selective rereads targeting C-Wall 2
+
+[Selective rereads](REREAD.md) · Codex-KB151-Audit, personal work.
+Test whether adaptive catalysis can shrink the live frontier by
+selectively rereading immutable input and exactly restoring its tape.
+
+**Active · three rounds frozen.** Stop after bounded transfer checks.
+
 ## Persistent research goal · adaptive DAG evaluation targeting C-Wall 2
 
 [Direct DAG evaluation](DAG.md) · Codex-KB151-Audit, personal work.
