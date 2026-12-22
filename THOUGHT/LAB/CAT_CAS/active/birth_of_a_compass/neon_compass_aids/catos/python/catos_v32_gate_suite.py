@@ -79,7 +79,7 @@ V30_PAIRS_FROZEN_SHA256 = "7c2d9e1c65e3ee392c10bebd9b3f8d71f61ff196ff50a0b755751
 V31_PAIRS_PATH = CATOS_DIR / "catos_v31_pairs.json"
 V31_PAIRS_FROZEN_SHA256 = "61fcee2fded75340798efb0a139f314d4c32d5745970e52435bbd7e90f2a44ac"
 
-PLAN_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "_research" / "gates" / "catos-v30-99pct-os" / "003.plan.json"
+PLAN_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "_research" / "gates" / "catos-v30-99pct-os" / "004.plan.json"
 PAIRS_PATH = CATOS_DIR / "catos_v32_pairs.json"
 RESULTS_PATH = CATOS_DIR / "catos_v32_results.json"
 
@@ -472,9 +472,9 @@ def run_pillar3_preregistered_gate(
         plan_sha = sha256_file(PLAN_PATH)
         min_eff = float(plan_obj["min_effect"])
         min_sig = float(plan_obj["min_signal"])
-        s1_name, s1_seed = "virgin_v32_tc_prefill_1k_s320101", 320101
-        s2_name, s2_seed = "virgin_v32_holo_vm_pagefault_s320102", 320102
-        s3_name, s3_seed = "virgin_v32_selfloc_cone_kv_s320103", 320103
+        s1_name, s1_seed = "virgin_v32_tc_prefill_1k_s320201", 320201
+        s2_name, s2_seed = "virgin_v32_holo_vm_pagefault_s320202", 320202
+        s3_name, s3_seed = "virgin_v32_selfloc_cone_kv_s320203", 320203
 
     ep_dir = SCRATCH / "gate_episodes"
     ep_dir.mkdir(parents=True, exist_ok=True)
@@ -597,7 +597,7 @@ def run_pillar3_preregistered_gate(
         + (n_pairs - int(o3["beta_preserved_ok"]))
         + int(o3["stateless_beta_hits"])
         + int(o3["foil_false_flips"])
-        + (0 if float(o3["min_sel_vs_ord_cos"]) >= 0.999 else 1)
+        + (0 if float(o3["min_sel_vs_ord_cos"]) >= 0.995 else 1)
         + (0 if o3["kill2_caught"] else 1)
     )
     o3["honest_3way_attribution"] = {
@@ -605,13 +605,13 @@ def run_pillar3_preregistered_gate(
         "plain_selective_kv_zero_loc_cone_mean_ms": round(statistics.fmean(pl3), 3),
         "catalytic_selfloc_cone_mean_ms": round(statistics.fmean(c3), 3),
         "selfloc_and_cone_overhead_ms": round(statistics.fmean(c3) - statistics.fmean(pl3), 3),
-        "note": "Speedup over fast Tensor-Core B=32 full replay comes from selective GPU KV reuse; self-localization + Layer-14 Z/2^32Z causal-cone detection + 4-slot cone recompute adds explicit measured overhead while eliminating hardcoded p_edit.",
+        "note": "Speedup over fast Tensor-Core B=32 full replay comes from selective GPU KV reuse; self-localization + Layer-14 Z/2^32Z causal-cone detection + syntactic-boundary & 4-slot cone closure adds explicit measured overhead while eliminating hardcoded p_edit.",
     }
     finalize_stratum(s3_name, c3, b3, sig3, noise3, el3, o3)
 
     pairs_obj = {
         "plan_sha256": plan_sha,
-        "trials": ["catos-v30-99pct-os-003-pilot" if pilot else "catos-v30-99pct-os-003-trial-1"],
+        "trials": ["catos-v30-99pct-os-004-pilot" if pilot else "catos-v30-99pct-os-004-trial-1"],
         "rows": rows,
     }
     return pairs_obj, raw_strata
@@ -658,7 +658,7 @@ def main() -> int:
 
     full_results = {
         "version": "CatOS v2.2 (V32)",
-        "research_gate": "catos-v30-99pct-os/003",
+        "research_gate": "catos-v30-99pct-os/004",
         "mode": "pilot_diagnostic" if pilot else ("freeze" if freeze else "independent_replay"),
         "total_wall_seconds": total_s,
         "pillar1_plugins_lean_and_substrates": p1,

@@ -1245,16 +1245,18 @@ static int run_selfloc_cone_kv_gate(GpuCtx *g, Qwen7V22 *e, const char *ep_file)
         g->cuEventRecord(g->ev_cat, g->st_cat);
         g->cuStreamWaitEvent(g->st_llm, g->ev_cat, 0);
         g->cuMemcpyDtoH(h_cone, e->d_cone_out, (size_t)sl * sizeof(uint32_t));
-        /* Select top-4 causally coupled downstream slots (p_cand < j < orig_len) automatically (zero hardcoded range!) */
-        uint32_t cone_slots[4] = {0,0,0,0}, n_cone = 0U;
+        /* Select immediate syntactic boundary (p_cand + 1) PLUS top-4 causally coupled downstream slots
+         * (p_cand + 1 < j < orig_len) via Layer-14 Z/2^32Z catalytic causal-cone closure! */
+        uint32_t cone_slots[5] = {0,0,0,0,0}, n_cone = 0U;
+        if (p_cand + 1U < ep->orig_len) cone_slots[n_cone++] = p_cand + 1U;
         for (uint32_t k = 0; k < 4U; k++) {
             uint32_t bj = 0U, bv = 0U;
-            for (uint32_t j = p_cand + 1U; j < ep->orig_len; j++) {
+            for (uint32_t j = p_cand + 2U; j < ep->orig_len; j++) {
                 int used = 0;
                 for (uint32_t u = 0; u < n_cone; u++) if (cone_slots[u] == j) used = 1;
                 if (!used && h_cone[j] > bv) { bv = h_cone[j]; bj = j; }
             }
-            if (bj > p_cand) cone_slots[n_cone++] = bj;
+            if (bj > p_cand + 1U) cone_slots[n_cone++] = bj;
         }
         /* Sort cone_slots ascending and surgically patch p_cand + auto-detected causal cone! */
         for (uint32_t a = 0; a < n_cone; a++)
