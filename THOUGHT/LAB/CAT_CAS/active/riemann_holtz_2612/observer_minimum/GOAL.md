@@ -432,6 +432,13 @@ personal work only. Target C-Wall 2 through adaptive catalysis with
 exact restoration. Test the clean cost of finishing a subtree once.
 Three rounds, then stop.
 
+**Complete · 3/3 · transfer pruned.** [Proof and controls](SUBTREE_ONCE_RESULT.md)
+· [Receipt](subtree_once_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222015452.md).
+One dirty selector suffices to visit every node once with exact restoration.
+Direct evaluation matches the visit count. A fixed family forces Ω(bH)
+clean configuration for arbitrary adaptive read-once orders. Selective
+reentry remains unresolved. The wrapped oracle flags both direct controls.
+
 ## Persistent research goal · C-Wall 3 targeting C-Wall 2
 
 [Adaptive reuse across nested calls](ADAPTIVE_STACK.md) · personal work

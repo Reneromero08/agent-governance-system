@@ -214,3 +214,7 @@ New `lean_proofs/` directories are mechanically blocked by `tools/moonshot_lint.
 ### 2026-12-22 · KBQA · nested_predicate_reuse · BRANCH_STATUS: PRUNED
 [C-Wall 3 → 2](../../riemann_holtz_2612/observer_minimum/ADAPTIVE_STACK_RESULT.md) · [Candidate](candidates/cand_treeeval_nested_predicate.py) · two arbitrary bits restore through unfinished calls, but two mandatory right visits per row force ≥ (b+1)H clean configuration bits for this schedule.
 Immutable tall_skinny_treeeval pruned at 139 bits vs 76 for direct rolling at H=128. First pass 3.2969 s exceeded 2 s. Stop. [KBQA-20261222014342](../../../../_refactor/handoffs/KBQA-20261222014342.md).
+
+### 2026-12-22 · KBQA · adaptive_single_entry · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/SUBTREE_ONCE_RESULT.md) · [Candidate](candidates/cand_treeeval_single_entry.py) · one restored bit, 840 single-visit runs. Rigid gate family forces ≥ b ceil(H/4) clean bits for deterministic leaf-read-once evaluation, including adaptive orders.
+Wrapped tall_skinny_treeeval (0.052 s) flagged adaptive and both direct controls at 82/79/55 bits for H=128. No crossing. [KBQA-20261222015452](../../../../_refactor/handoffs/KBQA-20261222015452.md).
