@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "8743801a2d0144aadb959b2c35a805e9a71fb431656e60e02638546069e373f7",
+ "source_hash": "2d16d32ca5cd9105ba6aaf136ec87075a8d6cc897766f78469d2346703810678",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Moments.gram' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Moments.two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Moments.closure' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
