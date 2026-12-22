@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/059",
+  "change": "Remove the response law. Give anonymous conditional counts from actual files. The learner's four-bit address program determines which future correlations are exposed on the same archive.",
+  "objective": "Use aggregate evidence alone to synthesize measurements that improve prediction of the next bit on unseen files.",
+  "metric": "Mean binary Brier loss times one million rounded once per family. Lower is better.",
+  "direction": "min",
+  "mechanism": "Recursively route observations by evidence that a proposed split corrects prediction errors on two disjoint sources. Reallocate the sixteen states by optimal scalar pooling on each response.",
+  "baseline": "Best of greedy pooled variance reduction with the same optimal pooling, its four-step tree, a single shared coordinate per layer, retaining the last four bits, and constant prediction.",
+  "baseline_reason": "The first control has the full recursive compiler and all the same measurements. The others isolate state reuse, addressing, direct context and marginal frequency.",
+  "prediction": "At least four panels per family contain two linked measurement inventions and the robust controller saves 500 ppm per family.",
+  "falsifier": "Retire the selector if either family misses the effect or intervention threshold or one relabeling fails.",
+  "intervention": "Construct alternate raw banks agreeing on all previous evidence that give a different response and make the deterministic compiler choose a different experiment. Require the next alternate bank to be invisible even with that counterfactual experiment and the complete earlier history. Verify cold rebuilding.",
+  "negative_control": "Reverse all internal state labels, including initial state and receiver. Verify identical held-out predictions and all training responses up to the same permutation.",
+  "uncertainty_method": "Exact quantized arithmetic on the finite paired census. Report two paired standard errors over panels as sensitivity. No population claim.",
+  "min_effect": 500,
+  "min_signal": 4,
+  "max_noise": 0,
+  "caps": {
+    "panels": 16,
+    "reads": 144,
+    "training_rows_read": 1109952,
+    "states": 16,
+    "layers": 8,
+    "testing_rows": 123328
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "latticework-python",
+    "latticework-lean"
+  ]
+}
