@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [Can a search result make a previously impossible query useful?](shelf.md) | [Protocol](SHELF_TEST.md) · [Shortest path](SHELF_BOUND.md) | [Program](shelf.holo) · [Traces](shelf_ledger.json) | [Replay](audit_shelf.py) · [Proof](shelf_proof.py) |
 | [When do five readings replace 1,365 fixed probes?](umbra.md) | [Theory targets](UMBRA_THEORY.md) · [Theta energy](../automorphic_instruments/theta_return/ENERGY.md) | [Inherited rule](thimble.holo) | [Certificate](umbra_proof.py) · [Lean](Umbra.lean) |
 | [Can one completed transcript simulate every later experiment?](draft.md) | [Protocol](DRAFT_TEST.md) · [Cost identity](Draft.lean) | [Programs](draft.holo) · [Ledger](draft_ledger.json) | [Replay](audit_draft.py) · [Proof](draft_proof.py) |
 | [Can every optimal tree need three consecutive direction changes?](octant.md) | [Protocol](OCTANT_TEST.md) · [Axis bound](OCTANT_BOUND.md) · [Feedback](OCTANT_FEEDBACK.md) | [Trees](octant.holo) · [Certificates](octant_feedback.json) | [Replay](audit_octant.py) · [Proof](octant_proof.py) |
