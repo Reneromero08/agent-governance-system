@@ -1,0 +1,12 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "e1838dc99113dd2c3986604cc046fbe42945048bb8e16eae76d8268e4e763293",
+ "source_hash": "9334a908939b657aea0fe67e4419129c1995586368b2e4aba3c955165a03e0b9",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Phase.eight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Phase.sense' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Phase.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Phase.residue' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
