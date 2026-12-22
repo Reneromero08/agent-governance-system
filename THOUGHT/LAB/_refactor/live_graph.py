@@ -5,14 +5,16 @@ import hashlib
 from pathlib import Path
 import sqlite3
 import stat
+import subprocess
 import sys
 import time
 
 if __package__:
-    from . import repo_graph as graph
+    from . import graph_search as engines, repo_graph as graph
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import repo_graph as graph
+    import graph_search as engines
 
 ROOT = graph.ROOT
 BASE = Path.home() / ".local/share/ags-graph"
@@ -280,6 +282,69 @@ def refresh(live, full=False):
     return True
 
 
+def unit_states(names):
+    units = [f"ags-graph-index@{name}.{kind}" for name in names for kind in ("service", "timer")]
+    output = subprocess.check_output(
+        ["/usr/bin/systemctl", "--user", "show", "-p", "Id,ActiveState", *units],
+        text=True, timeout=3)
+    states = {}
+    for block in output.strip().split("\n\n"):
+        row = dict(line.split("=", 1) for line in block.splitlines())
+        states[row["Id"]] = row["ActiveState"]
+    return states
+
+
+class IndexEvents:
+    """One outstanding key per worker. Timers still own retries and recovery."""
+
+    def __init__(self):
+        self.keys = {}
+        self.pending = {}
+
+    def poll(self, published):
+        if self.keys and not published and not self.pending:
+            return
+        state = engines.read_state()
+        if published or not self.keys:
+            watcher = sys.modules[__name__]
+            generation, files, pins = engines.snapshot(watcher)
+            keys = {
+                "semantic": engines.semantic_generation(files, state.get("semantic", {}), generation),
+                "docs": engines.document_generation(files),
+            }
+            try:
+                keys["calls"] = engines.call_key(watcher, files, pins)
+            except sqlite3.Error as exc:
+                print("Calls key unavailable:", exc, flush=True)
+                self.pending.pop("calls", None)
+            for name, key in keys.items():
+                if key != self.keys.get(name):
+                    self.pending[name] = key
+            self.keys = keys
+        if not self.pending:
+            return
+        states = unit_states(self.pending)
+        ready = []
+        for name, key in list(self.pending.items()):
+            unit = "ags-graph-index@" + name
+            if states.get(unit + ".timer") != "active":
+                del self.pending[name]
+                continue
+            status = states.get(unit + ".service")
+            if status in ("activating", "active", "deactivating", "reloading"):
+                # Even a matching publication may be replaced by the busy worker.
+                continue
+            old = state.get(name, {})
+            del self.pending[name]
+            if (status == "inactive" and not engines.index_current(name, old, key)
+                    and "recheck_at" not in old and "deferred" not in old):
+                ready.append(unit + ".service")
+        if ready:
+            subprocess.run(["/usr/bin/systemctl", "--user", "start", "--no-block", *ready],
+                           check=True, timeout=3)
+            print("Graph event:", *ready, flush=True)
+
+
 def main():
     with (STATE / "writer.lock").open("a") as lock, closing(sqlite3.connect(DB, timeout=30)) as live:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -289,15 +354,21 @@ def main():
         if "--once" in sys.argv:
             refresh(live, "--full" in sys.argv)
             return
+        events = IndexEvents()
         while True:
             started = time.monotonic()
             try:
-                refresh(live)
+                published = refresh(live)
                 (STATE / "heartbeat").touch(mode=0o600)
             except Exception as exc:
                 print("Refresh paused:", type(exc).__name__, str(exc)[:180], flush=True)
                 time.sleep(20)
                 continue
+            try:
+                events.poll(published)
+            except Exception as exc:
+                print("Index timers taking over:", type(exc).__name__, str(exc)[:180], flush=True)
+                events = IndexEvents()
             time.sleep(max(1, 20 - (time.monotonic() - started)))
 
 

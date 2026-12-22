@@ -16,7 +16,23 @@ those candidates. Other new cross-folder references can wait for full
 reconciliation. A failed scan keeps the last published
 snapshot. A changed file may be temporarily unavailable for queries.
 
-The `ags-graph-index@semantic.timer` and `@docs.timer` units check every two
+After the first successful poll and each subsequent publication, the watcher
+computes the workers' own input keys from the committed SQLite snapshot.
+A changed key wakes the corresponding idle systemd service without waiting
+for the next timer. This is a publication event, so detection still takes
+one inventory scan. A busy worker leaves at most one pending key. At the
+next successful poll after completion, the watcher checks the publication
+again. The worker always reads its own snapshot under its usual lock.
+Head-only changes and calls overlay updates with identical keys do not
+trigger more builds. Idle polls with no pending keys skip dispatch entirely.
+
+Worker retries, memory deferrals and failed services remain on their own
+timers. Stopping a worker timer also disables its event starts. Dispatch
+errors do not roll back the file graph. Check `journalctl --user -u
+ags-graph.service` for `Graph event` and `Index timers taking over`.
+One-shot scans never launch workers.
+
+As a fallback, the `ags-graph-index@semantic.timer` and `@docs.timer` units check every two
 minutes after completion. `@calls.timer` checks every ten minutes. Unchanged
 generations skip the expensive step. Semble searches supported code and
 text types. XERJ searches Markdown titles and the first 3,000 bytes per
@@ -189,6 +205,37 @@ existing publication path. Inspect health with `ags-graph status`,
 `journalctl --user -u 'ags-graph*' -n 20`. To pause without removing data,
 stop the three timers and the file watcher with
 `systemctl --user stop 'ags-graph-index@*.timer' ags-graph.service`.
+
+## Incremental checks against fresh indexes
+
+From the Lab, set `TMPDIR` to a fresh managed disk Scratch payload. Run
+the following twice for six pairs per engine. Each invocation alternates
+update-first, fresh-first, update-first. The inputs are synthetic and
+each pair has private stores. No live indexes are written.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ionice -c3 nice -n 12 \
+  ~/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12 -IB \
+  _refactor/benchmark_index_updates.py calls semantic docs
+```
+
+December 21, 2026, median elapsed seconds including process startup,
+excluding seed builds and comparisons. Each pair edits, adds, renames
+and retires one file each. All 18 comparisons passed.
+
+| Worker | Inputs | Update | Fresh | Comparison |
+| --- | ---: | ---: | ---: | --- |
+| Codebase Memory | 200 Python | 1.36 | 1.24 | SQLite integrity, file hashes, nodes and resolved edges including multiplicities |
+| Semble | 200 Python | 1.89 | 2.04 | Manifest paths, chunk text and locations, dense vectors within 1e-5 absolute and relative tolerance |
+| XERJ | 20 Markdown | 4.57 | 6.53 | Counts and every path/hash returned by a shared query |
+
+Calls uses the production fast CLI with an existing database. The CLI
+decides what it can reuse. XERJ receives three upserts and two removals.
+The comparisons do not establish equal ranking on arbitrary queries.
+Concurrent load varied significantly, including one 14.60 s XERJ update.
+These small fixtures measure correctness and startup costs. They cannot
+predict whole-repository throughput. Keep the existing indexing algorithms.
+Event dispatch saves the wait until a timer, not native processing time.
 
 ## Heavy Lab jobs
 
