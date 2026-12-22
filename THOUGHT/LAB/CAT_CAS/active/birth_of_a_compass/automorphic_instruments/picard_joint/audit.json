@@ -1,0 +1,68 @@
+[
+ {
+  "name": "4",
+  "k": 0,
+  "undecided": 0,
+  "index": 1
+ },
+ {
+  "name": "4",
+  "k": 1,
+  "undecided": 0,
+  "index": 1
+ },
+ {
+  "name": "4",
+  "k": 2,
+  "undecided": 0,
+  "index": 1
+ },
+ {
+  "name": "8",
+  "k": 0,
+  "undecided": 0,
+  "index": 1
+ },
+ {
+  "name": "8",
+  "k": 1,
+  "undecided": 0,
+  "index": 1
+ },
+ {
+  "name": "8",
+  "k": 2,
+  "undecided": 0,
+  "index": 1
+ },
+ {
+  "name": "8",
+  "k": 3,
+  "undecided": 0,
+  "index": 1
+ },
+ {
+  "name": "complex",
+  "k": 0,
+  "undecided": 0,
+  "index": 1
+ },
+ {
+  "name": "complex",
+  "k": 1,
+  "undecided": 0,
+  "index": 1
+ },
+ {
+  "name": "complex",
+  "k": 2,
+  "undecided": 0,
+  "index": 1
+ },
+ {
+  "name": "complex",
+  "k": 3,
+  "undecided": 0,
+  "index": 1
+ }
+]

@@ -1,0 +1,12 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "c0299f727dad0e48a4bc606c90412bb6083f3405a3e66eb68cc2f904c787d955",
+ "source_hash": "e03feec37e491773a3951b83698b81846a8b32de807ccce12f37c8d4ccc82d69",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Joint.angular' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Joint.affine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Joint.jointGap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Joint.chooseRow' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
