@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/065",
+  "change": "Drop the map list and Boolean question menu. Learn a vector experiment from calibration replies in the presence of unknown linear interference. Apply the recovered operation recursively on its own unobserved outputs.",
+  "objective": "Obtain eight successive blocks of eight exact responses through mixed instruments with fewer physical vector exposures.",
+  "metric": "Total vector exposures over three independent calibrations per panel, including calibration. Charge all archive loading, compilation, bit widths and validation separately.",
+  "direction": "min",
+  "mechanism": "Construct coefficient functions by combining calibrated columns with prior experimental signatures. Reject indistinguishable target changes and promote the cheapest additional independent measurement by rank growth. Feed each decoded block directly into the next experiments.",
+  "baseline": "Best per device among separate decoding, geometric sequences from every ordered pair of nuisance coordinates, graded monomials in every coordinate ordering, and the same search without inherited signatures.",
+  "baseline_reason": "Simultaneous alignment with ratio powers is an explicit analytical bypass. Grant the rival the same calibration and rank test, all coordinate orderings, and the best device-specific answer.",
+  "prediction": "Save eight exposures over the best simple total on each scored panel and certify at least four successive new measurements needed by all universal exact policies at their given transcripts.",
+  "falsifier": "Any error or failed control, no necessary succession or no strict advantage closes this mechanism. The analytic two-interference calibration is a separate capability control.",
+  "intervention": "Minimum consecutive transitions on a panel where prior raw probes fail to determine the next response, witnessed by an explicit invisible operator perturbation. Preserve all history and test deletion with unrestricted recompilation separately.",
+  "negative_control": "Negate every nuisance operator and verify identical decoded blocks. Recompile from the original calibration without promoted state and confirm the same programs. Require no failures.",
+  "uncertainty_method": "Exact counts on sealed deterministic devices. No population inference or time advantage.",
+  "min_effect": 8,
+  "min_signal": 4,
+  "max_noise": 0,
+  "caps": {
+    "devices": 3,
+    "exposures per device": 400,
+    "blocks per device": 8
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "carillon-three-6610",
+    "carillon-four-6620"
+  ]
+}
