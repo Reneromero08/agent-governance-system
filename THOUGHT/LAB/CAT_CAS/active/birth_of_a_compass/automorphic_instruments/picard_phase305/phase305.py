@@ -69,7 +69,7 @@ def run():
                     expected.add((a,b))
         error = max((abs(first[k]-second[k]) for k in first.keys()&second.keys()),default=0.)
         out[name] = dict(train=x,test=y,error=error,samples=[521*len(offsets),601*len(offsets)],
-                         passed=set(first)==set(second)==expected and error<1e-9)
+                         passed=set(first)==set(second)==expected and bool(error<1e-9))
 
     bad,z = blind(cloud((7,4),tracked,17,0,rng))
     fine,_ = blind(cloud((7,4),tracked,601,.381,rng))
