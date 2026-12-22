@@ -1,0 +1,10 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "780f7d2c6c3aae615c6a046151678fc6dea2384bfa3c88c322b20b359b5dd83b",
+ "source_hash": "081a14f6209b7244fc13fd0ae9283da39994bb4f68f2a7f862dfc68d5f952b78",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Spatial.separate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Spatial.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
