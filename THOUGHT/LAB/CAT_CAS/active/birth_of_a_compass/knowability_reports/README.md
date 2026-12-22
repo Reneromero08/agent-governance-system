@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [When an answer changes the next measurement](latticework.md) | [Test](LATTICEWORK_TEST.md) | [Pairs](latticework_pairs.json) · [Ledger](latticework_ledger.json) | [Compiler](latticework.py) · [Replay](audit_latticework.py) · [Attribution](latticework_proof.py) |
 | [What does a four-bit instrument give up?](damask.md) | [Test](DAMASK_TEST.md) | [Pairs](damask_pairs.json) · [Ledger](damask_ledger.json) | [Compiler](damask.py) · [Replay](audit_damask.py) · [Capacity](damask_capacity.py) |
 | [What survives a change of wiring?](salvage.md) | [Protocol](SALVAGE_TEST.md) | [Receipt](salvage_receipt.json) | [Audit](audit_salvage.py) · [Repair](salvage.py) · [Proof](Salvage.lean) |
 | [When an address becomes an experiment](jacquard.md) | [Test](JACQUARD_TEST.md) | [Pairs](jacquard_pairs.json) · [Ledger](jacquard_ledger.json) | [Audit](audit_jacquard.py) · [Verifier](verify_jacquard.py) · [Two-step audit](jacquard_proof.py) |

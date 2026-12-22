@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/latticework_pairs.json",
+  "sha256": "f1da5b86bade2875bf425002c3e014dfb251ce4b78eb75d498f97de15a2a12ef",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_latticework.py check",
+  "limits": "Recursive access certificates reached two steps on 14 of 16 Python and 15 of 16 Lean panels. The simpler pooled compiler had lower mean held-out loss on both. Alternate binary banks can differ from valid source code. Supplied primitives, scoring and program compiler. No advantage, optimality or autonomous invention of the search rule."
+}
