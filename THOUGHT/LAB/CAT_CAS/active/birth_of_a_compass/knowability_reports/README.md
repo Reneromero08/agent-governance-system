@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [When a measurement destroys its successor](alloy.md) | [Test](ALLOY_TEST.md) | [Pairs](alloy_pairs.json) · [Ledger](alloy_ledger.json) | [Audit](audit_alloy.py) · [Verifier](verify_alloy.py) · [Proof](Alloy.lean) |
 | [A long history can hide one repeated question](spool.md) | [Test](SPOOL_TEST.md) | [Pairs](spool_pairs.json) · [Ledger](spool_ledger.json) | [Audit](audit_spool.py) · [Verifier](verify_spool.py) · [Proof](Spool.lean) |
 | [When equal measurements generate different experiments](unison.md) | [Test](UNISON_TEST.md) | [Pairs](unison_pairs.json) · [Ledger](unison_ledger.json) | [Audit](audit_unison.py) · [Verifier](verify_unison.py) · [Proof](Unison.lean) |
 | [Learning to address a child port](willow.md) | [Test](WILLOW_TEST.md) | [Pairs](willow_pairs.json) · [Ledger](willow_ledger.json) | [Audit](audit_willow.py) · [Verifier](verify_willow.py) · [Proof](Willow.lean) |

@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/alloy_pairs.json",
+  "sha256": "1ba7cf462a6ea20a5a35f469907abce430a33337000c9d51973f31340c1f93d7",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_alloy.py check",
+  "limits": "Three self-play updates with Eigen Buddy. No nested access witness. Prose lost 21 pairs versus 23 and optics 376 versus 367. Even perfect prose recovery cannot meet the 24-pair margin. A practice singleton bug was corrected before any fit. A terminal-state grading error was corrected after sealing, retaining both original packets. Complete replay byte-identical."
+}

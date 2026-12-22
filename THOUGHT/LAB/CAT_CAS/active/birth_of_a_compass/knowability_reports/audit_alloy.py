@@ -64,7 +64,15 @@ def price(reports,noise):
 
 
 def main(mode):
-    assert __debug__ and mode in ('record','check','verify')
+    assert __debug__ and mode in ('record','check','verify','grade')
+    grade = mode=='grade'
+    if grade:
+        mode = 'verify'
+    if mode=='verify':
+        for name,pin in (
+            ('alloy_policy.holo','1b3c138ce595cb22095b6db1fb9caffe9cdccd996c6e644a3d2b8a80244ee482'),
+            ('alloy.holo','09b80b5139666fcee2e898a82031826d9e6f6365267c0dce3890adfb41eb85d2')):
+            assert digest((ROOT/name).read_bytes())==pin
     start,cpu = monotonic(),process_time()
     assert digest(PLAN.read_bytes())==PIN
     keys = json.loads(PLAN.read_bytes())['holdouts']
@@ -115,9 +123,9 @@ def main(mode):
             noise += int(not same_labels(logs['live'],flip))
         ledger[k] = dict(data=stats[k],cases=items)
         rows[k] = price(items,noise)
-    seal('alloy_ledger.json',pack(ledger)+b'\n',mode=='record')
+    seal('alloy_ledger.json',pack(ledger)+b'\n',mode=='record' or grade)
     pairs = dict(plan_sha256=PIN,trials=['alloy'],rows=rows)
-    seal('alloy_pairs.json',pack(pairs)+b'\n',mode=='record')
+    seal('alloy_pairs.json',pack(pairs)+b'\n',mode=='record' or grade)
     print('grade CPU',process_time()-cpu3,'total wall',monotonic()-start,
           'peak KiB',getrusage(RUSAGE_SELF).ru_maxrss)
 

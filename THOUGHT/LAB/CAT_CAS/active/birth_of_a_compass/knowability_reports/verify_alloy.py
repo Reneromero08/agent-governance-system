@@ -90,7 +90,8 @@ class Audit:
         links = {}
         matches = 0
         for (g,e),(a,parts) in nodes.items():
-            if min(map(len,parts))<2:
+            # A final fusion has no successor even when both leaves are ambiguous.
+            if len(e)<2 or min(map(len,parts))<2:
                 continue
             nxt = tuple(v for v in e if v!=a)
             next_moves = [nodes[h,nxt][0] for h in parts]
