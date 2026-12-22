@@ -144,3 +144,18 @@ def test_boundary_never_advertises_snapshot(monkeypatch):
     monkeypatch.setattr(pr, "git", Mock(side_effect=[b"0", HEAD.encode()]))
     with pytest.raises(ValueError, match="ordinary"):
         pr.inspect(BASE, HEAD, lambda _: pr.scope.PathClass.LAB_BOUNDARY_CONTROL, True, True)
+
+
+def test_exact_snapshot_receipt_takes_precedence(tmp_path, monkeypatch):
+    monkeypatch.setattr(pr.snapshot_push, "validate", Mock())
+    monkeypatch.setattr(pr, "git", lambda *a: b"local")
+    monkeypatch.setattr(pr.snapshot_push, "ROOT", tmp_path)
+    token = pr.snapshot_push.receipt_path(BASE + ".." + HEAD)
+    token.parent.mkdir(parents=True)
+    token.write_text("invalid receipt")
+    load = Mock(return_value=None)
+    monkeypatch.setattr(pr.pre_push_guard, "load_receipt", load)
+    assert "blocked" in pr.snapshot_status(BASE, HEAD, True)
+    load.assert_called_once_with(token)
+    pr.snapshot_status(BASE, "d" * 40, True)
+    assert load.call_args.args[0] == pr.ROOT / "LAW/CONTRACTS/_runs/ALLOW_PUSH.token"

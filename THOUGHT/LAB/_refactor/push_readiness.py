@@ -138,7 +138,10 @@ def snapshot_status(base, head, main, strict=False):
     url = os.fsdecode(git("remote", "get-url", "origin").strip())
     snapshot_push.validate(f"{base}..{head}", (ref,), "origin", url)
     if main:
-        receipt = pre_push_guard.load_receipt(ROOT / "LAW/CONTRACTS/_runs/ALLOW_PUSH.token")
+        token = snapshot_push.receipt_path(f"{base}..{head}")
+        if not token.is_file():
+            token = ROOT / "LAW/CONTRACTS/_runs/ALLOW_PUSH.token"
+        receipt = pre_push_guard.load_receipt(token)
         decision = pre_push_guard.validate_push((ref,), receipt)
         if not decision.allowed:
             if strict:

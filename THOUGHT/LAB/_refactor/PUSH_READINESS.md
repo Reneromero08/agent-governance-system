@@ -22,6 +22,31 @@ To review the exact range from the Lab without sending anything, run
 python3 -IBS _refactor/push_readiness.py --live --snapshot "$BASE..$TIP"
 ```
 
+If the range contains main changes and needs a receipt, run the full
+gate on the same base and tip. Use an explicitly approved, new
+`verify` directory directly inside an allocated disk-backed Scratch
+payload. Set PAYLOAD to that allocation. Run from the Lab on Linux
+with Bubblewrap, the repository virtual environment and network access
+for the remote checks.
+
+```sh
+../../.venv-linux/bin/python -B ../../CAPABILITY/TOOLS/utilities/ci_local_gate.py \
+    --full --snapshot "$BASE..$TIP" --snapshot-dir "$PAYLOAD/verify"
+```
+
+The verification directory has private Git metadata and reads the source
+object store. It is never registered as a worktree. The inner gate runs
+the target revision's own tests with a private home and read-only access
+to the live checkout. The wrapper checks all tracked files before and
+after the run, compares the suite plan and verifies the remote base again.
+An incompatible older gate, a changed base or a failed check blocks publication.
+
+The hook and checker look for the exact pair in
+`LAW/CONTRACTS/_runs/snapshots/BASE..TIP.json` before falling back to the
+ordinary receipt. The snapshot gate leaves the ordinary receipt intact.
+The private copy remains disposable under the managed Scratch rules.
+Use a new approved location for each independent run.
+
 After explicit push approval for that exact tip, the one-invocation form is
 
 ```sh
