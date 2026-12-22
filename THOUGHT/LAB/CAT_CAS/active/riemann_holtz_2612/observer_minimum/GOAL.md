@@ -425,6 +425,13 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · eliminate compulsory subtree revisits
+
+[Single entry and adaptive order](SUBTREE_ONCE.md) · Codex-KB151-Audit,
+personal work only. Target C-Wall 2 through adaptive catalysis with
+exact restoration. Test the clean cost of finishing a subtree once.
+Three rounds, then stop.
+
 ## Persistent research goal · C-Wall 3 targeting C-Wall 2
 
 [Adaptive reuse across nested calls](ADAPTIVE_STACK.md) · personal work
