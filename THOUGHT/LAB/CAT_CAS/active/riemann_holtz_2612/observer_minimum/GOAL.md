@@ -432,6 +432,11 @@ by Codex-KB151-Audit. Test whether arbitrary borrowed bits can replace
 the clean recursion stack and return exactly. Count all control state,
 reconstruction and addressing. Three rounds, then stop.
 
+**Complete · 3/3 · branch pruned.** [Proof and transfer](ADAPTIVE_STACK_RESULT.md)
+· [Receipt](stack_receipt.json). Two dirty bits served all depths and
+returned exactly. This schedule still forces at least (b+1)H bits of
+clean configuration through compulsory right calls. Both walls stay open.
+
 ## Bounded preservation · one final three-round test
 
 [Bandwidth and distinguishability](BOUNDED_RECORDS.md) · personal work

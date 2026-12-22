@@ -1,0 +1,781 @@
+{
+  "single": [
+    {
+      "b": 1,
+      "checks": 512,
+      "traces": 8,
+      "fixed_wrong": 256,
+      "omit_dirty": 256,
+      "omit_wrong": 0
+    },
+    {
+      "b": 3,
+      "checks": 1536,
+      "traces": 48,
+      "fixed_wrong": 816,
+      "omit_dirty": 896,
+      "omit_wrong": 0
+    }
+  ],
+  "nested": [
+    {
+      "b": 1,
+      "h": 1,
+      "runs": 16,
+      "probes": [
+        5,
+        7
+      ],
+      "node_evals": [
+        4,
+        4
+      ],
+      "calls": [
+        5,
+        7
+      ],
+      "checks": 96,
+      "ancestor_changes": 0,
+      "direct_probes": 2,
+      "direct_nodes": 1,
+      "packed_payload": 1,
+      "continuation_bits": 5
+    },
+    {
+      "b": 1,
+      "h": 2,
+      "runs": 64,
+      "probes": [
+        16,
+        60
+      ],
+      "node_evals": [
+        32,
+        48
+      ],
+      "calls": [
+        20,
+        68
+      ],
+      "checks": 2816,
+      "ancestor_changes": 0,
+      "direct_probes": 4,
+      "direct_nodes": 3,
+      "packed_payload": 2,
+      "continuation_bits": 10
+    },
+    {
+      "b": 1,
+      "h": 3,
+      "runs": 1024,
+      "probes": [
+        152,
+        338
+      ],
+      "node_evals": [
+        248,
+        376
+      ],
+      "calls": [
+        183,
+        395
+      ],
+      "checks": 292864,
+      "ancestor_changes": 32768,
+      "direct_probes": 8,
+      "direct_nodes": 7,
+      "packed_payload": 3,
+      "continuation_bits": 15
+    },
+    {
+      "b": 2,
+      "h": 1,
+      "runs": 4,
+      "probes": [
+        21,
+        27
+      ],
+      "node_evals": [
+        16,
+        16
+      ],
+      "calls": [
+        21,
+        27
+      ],
+      "checks": 96,
+      "ancestor_changes": 0,
+      "direct_probes": 2,
+      "direct_nodes": 1,
+      "packed_payload": 2,
+      "continuation_bits": 6
+    },
+    {
+      "b": 2,
+      "h": 2,
+      "runs": 4,
+      "probes": [
+        201,
+        423
+      ],
+      "node_evals": [
+        280,
+        360
+      ],
+      "calls": [
+        220,
+        452
+      ],
+      "checks": 1344,
+      "ancestor_changes": 0,
+      "direct_probes": 4,
+      "direct_nodes": 3,
+      "packed_payload": 4,
+      "continuation_bits": 12
+    },
+    {
+      "b": 2,
+      "h": 3,
+      "runs": 4,
+      "probes": [
+        2540,
+        5804
+      ],
+      "node_evals": [
+        4064,
+        6048
+      ],
+      "calls": [
+        2780,
+        6236
+      ],
+      "checks": 17760,
+      "ancestor_changes": 2048,
+      "direct_probes": 8,
+      "direct_nodes": 7,
+      "packed_payload": 6,
+      "continuation_bits": 18
+    },
+    {
+      "b": 3,
+      "h": 1,
+      "runs": 4,
+      "probes": [
+        63,
+        81
+      ],
+      "node_evals": [
+        48,
+        48
+      ],
+      "calls": [
+        63,
+        81
+      ],
+      "checks": 288,
+      "ancestor_changes": 0,
+      "direct_probes": 2,
+      "direct_nodes": 1,
+      "packed_payload": 3,
+      "continuation_bits": 7
+    },
+    {
+      "b": 3,
+      "h": 2,
+      "runs": 4,
+      "probes": [
+        1295,
+        2497
+      ],
+      "node_evals": [
+        1696,
+        2144
+      ],
+      "calls": [
+        1353,
+        2583
+      ],
+      "checks": 7872,
+      "ancestor_changes": 0,
+      "direct_probes": 4,
+      "direct_nodes": 3,
+      "packed_payload": 6,
+      "continuation_bits": 14
+    },
+    {
+      "b": 3,
+      "h": 3,
+      "runs": 4,
+      "probes": [
+        28365,
+        76259
+      ],
+      "node_evals": [
+        46080,
+        76032
+      ],
+      "calls": [
+        29637,
+        78923
+      ],
+      "checks": 210720,
+      "ancestor_changes": 25632,
+      "direct_probes": 8,
+      "direct_nodes": 7,
+      "packed_payload": 9,
+      "continuation_bits": 21
+    },
+    {
+      "b": 2,
+      "h": 4,
+      "runs": 4,
+      "probes": [
+        31620,
+        82504
+      ],
+      "node_evals": [
+        53024,
+        94752
+      ],
+      "calls": [
+        34410,
+        88746
+      ],
+      "checks": 238336,
+      "ancestor_changes": 33024,
+      "direct_probes": 16,
+      "direct_nodes": 15,
+      "packed_payload": 8,
+      "continuation_bits": 24
+    }
+  ],
+  "transfer": {
+    "oracle": {
+      "target": "tall_skinny_treeeval",
+      "verdict": "PRUNED_LINEAR_HEIGHT_STACK",
+      "height_exp_top": 0.0318,
+      "marginal_vs_H": 0.0469,
+      "ratios_vs_H": [
+        15.875,
+        8.125,
+        4.1562,
+        2.125,
+        1.0859
+      ],
+      "records": [
+        {
+          "H": 8,
+          "b": 3,
+          "peak_bits": 127,
+          "ratio_vs_H": 15.875
+        },
+        {
+          "H": 16,
+          "b": 3,
+          "peak_bits": 130,
+          "ratio_vs_H": 8.125
+        },
+        {
+          "H": 32,
+          "b": 3,
+          "peak_bits": 133,
+          "ratio_vs_H": 4.1562
+        },
+        {
+          "H": 64,
+          "b": 3,
+          "peak_bits": 136,
+          "ratio_vs_H": 2.125
+        },
+        {
+          "H": 128,
+          "b": 3,
+          "peak_bits": 139,
+          "ratio_vs_H": 1.0859
+        }
+      ]
+    },
+    "runs": [
+      {
+        "seed": [
+          0,
+          0
+        ],
+        "H": 8,
+        "root": 1,
+        "calls": 45042,
+        "nodes": 55440,
+        "direct_bits": 72,
+        "direct_nodes": 64
+      },
+      {
+        "seed": [
+          0,
+          0
+        ],
+        "H": 8,
+        "root": 1,
+        "calls": 44579,
+        "nodes": 55200,
+        "direct_bits": 72,
+        "direct_nodes": 64
+      },
+      {
+        "seed": [
+          0,
+          0
+        ],
+        "H": 16,
+        "root": 4,
+        "calls": 90354,
+        "nodes": 110960,
+        "direct_bits": 73,
+        "direct_nodes": 128
+      },
+      {
+        "seed": [
+          0,
+          0
+        ],
+        "H": 16,
+        "root": 3,
+        "calls": 90383,
+        "nodes": 110992,
+        "direct_bits": 73,
+        "direct_nodes": 128
+      },
+      {
+        "seed": [
+          0,
+          0
+        ],
+        "H": 32,
+        "root": 5,
+        "calls": 182279,
+        "nodes": 222544,
+        "direct_bits": 74,
+        "direct_nodes": 256
+      },
+      {
+        "seed": [
+          0,
+          0
+        ],
+        "H": 32,
+        "root": 0,
+        "calls": 181755,
+        "nodes": 222304,
+        "direct_bits": 74,
+        "direct_nodes": 256
+      },
+      {
+        "seed": [
+          0,
+          0
+        ],
+        "H": 64,
+        "root": 4,
+        "calls": 364962,
+        "nodes": 445360,
+        "direct_bits": 75,
+        "direct_nodes": 512
+      },
+      {
+        "seed": [
+          0,
+          0
+        ],
+        "H": 64,
+        "root": 0,
+        "calls": 364470,
+        "nodes": 445216,
+        "direct_bits": 75,
+        "direct_nodes": 512
+      },
+      {
+        "seed": [
+          0,
+          0
+        ],
+        "H": 128,
+        "root": 1,
+        "calls": 729313,
+        "nodes": 890640,
+        "direct_bits": 76,
+        "direct_nodes": 1024
+      },
+      {
+        "seed": [
+          0,
+          0
+        ],
+        "H": 128,
+        "root": 0,
+        "calls": 727857,
+        "nodes": 889808,
+        "direct_bits": 76,
+        "direct_nodes": 1024
+      },
+      {
+        "seed": [
+          0,
+          1
+        ],
+        "H": 8,
+        "root": 1,
+        "calls": 56926,
+        "nodes": 55440,
+        "direct_bits": 72,
+        "direct_nodes": 64
+      },
+      {
+        "seed": [
+          0,
+          1
+        ],
+        "H": 8,
+        "root": 1,
+        "calls": 56423,
+        "nodes": 55200,
+        "direct_bits": 72,
+        "direct_nodes": 64
+      },
+      {
+        "seed": [
+          0,
+          1
+        ],
+        "H": 16,
+        "root": 4,
+        "calls": 113858,
+        "nodes": 110960,
+        "direct_bits": 73,
+        "direct_nodes": 128
+      },
+      {
+        "seed": [
+          0,
+          1
+        ],
+        "H": 16,
+        "root": 3,
+        "calls": 113975,
+        "nodes": 110992,
+        "direct_bits": 73,
+        "direct_nodes": 128
+      },
+      {
+        "seed": [
+          0,
+          1
+        ],
+        "H": 32,
+        "root": 5,
+        "calls": 228743,
+        "nodes": 222544,
+        "direct_bits": 74,
+        "direct_nodes": 256
+      },
+      {
+        "seed": [
+          0,
+          1
+        ],
+        "H": 32,
+        "root": 0,
+        "calls": 228283,
+        "nodes": 222304,
+        "direct_bits": 74,
+        "direct_nodes": 256
+      },
+      {
+        "seed": [
+          0,
+          1
+        ],
+        "H": 64,
+        "root": 4,
+        "calls": 458062,
+        "nodes": 445360,
+        "direct_bits": 75,
+        "direct_nodes": 512
+      },
+      {
+        "seed": [
+          0,
+          1
+        ],
+        "H": 64,
+        "root": 0,
+        "calls": 457954,
+        "nodes": 445216,
+        "direct_bits": 75,
+        "direct_nodes": 512
+      },
+      {
+        "seed": [
+          0,
+          1
+        ],
+        "H": 128,
+        "root": 1,
+        "calls": 916225,
+        "nodes": 890640,
+        "direct_bits": 76,
+        "direct_nodes": 1024
+      },
+      {
+        "seed": [
+          0,
+          1
+        ],
+        "H": 128,
+        "root": 0,
+        "calls": 914489,
+        "nodes": 889808,
+        "direct_bits": 76,
+        "direct_nodes": 1024
+      },
+      {
+        "seed": [
+          1,
+          0
+        ],
+        "H": 8,
+        "root": 1,
+        "calls": 69026,
+        "nodes": 67440,
+        "direct_bits": 72,
+        "direct_nodes": 64
+      },
+      {
+        "seed": [
+          1,
+          0
+        ],
+        "H": 8,
+        "root": 1,
+        "calls": 69529,
+        "nodes": 67680,
+        "direct_bits": 72,
+        "direct_nodes": 64
+      },
+      {
+        "seed": [
+          1,
+          0
+        ],
+        "H": 16,
+        "root": 4,
+        "calls": 138046,
+        "nodes": 134800,
+        "direct_bits": 73,
+        "direct_nodes": 128
+      },
+      {
+        "seed": [
+          1,
+          0
+        ],
+        "H": 16,
+        "root": 3,
+        "calls": 137929,
+        "nodes": 134768,
+        "direct_bits": 73,
+        "direct_nodes": 128
+      },
+      {
+        "seed": [
+          1,
+          0
+        ],
+        "H": 32,
+        "root": 5,
+        "calls": 275065,
+        "nodes": 268976,
+        "direct_bits": 74,
+        "direct_nodes": 256
+      },
+      {
+        "seed": [
+          1,
+          0
+        ],
+        "H": 32,
+        "root": 0,
+        "calls": 275525,
+        "nodes": 269216,
+        "direct_bits": 74,
+        "direct_nodes": 256
+      },
+      {
+        "seed": [
+          1,
+          0
+        ],
+        "H": 64,
+        "root": 4,
+        "calls": 549554,
+        "nodes": 537680,
+        "direct_bits": 75,
+        "direct_nodes": 512
+      },
+      {
+        "seed": [
+          1,
+          0
+        ],
+        "H": 64,
+        "root": 0,
+        "calls": 549662,
+        "nodes": 537824,
+        "direct_bits": 75,
+        "direct_nodes": 512
+      },
+      {
+        "seed": [
+          1,
+          0
+        ],
+        "H": 128,
+        "root": 1,
+        "calls": 1099007,
+        "nodes": 1075440,
+        "direct_bits": 76,
+        "direct_nodes": 1024
+      },
+      {
+        "seed": [
+          1,
+          0
+        ],
+        "H": 128,
+        "root": 0,
+        "calls": 1100743,
+        "nodes": 1076272,
+        "direct_bits": 76,
+        "direct_nodes": 1024
+      },
+      {
+        "seed": [
+          1,
+          1
+        ],
+        "H": 8,
+        "root": 1,
+        "calls": 80910,
+        "nodes": 67440,
+        "direct_bits": 72,
+        "direct_nodes": 64
+      },
+      {
+        "seed": [
+          1,
+          1
+        ],
+        "H": 8,
+        "root": 1,
+        "calls": 81373,
+        "nodes": 67680,
+        "direct_bits": 72,
+        "direct_nodes": 64
+      },
+      {
+        "seed": [
+          1,
+          1
+        ],
+        "H": 16,
+        "root": 4,
+        "calls": 161550,
+        "nodes": 134800,
+        "direct_bits": 73,
+        "direct_nodes": 128
+      },
+      {
+        "seed": [
+          1,
+          1
+        ],
+        "H": 16,
+        "root": 3,
+        "calls": 161521,
+        "nodes": 134768,
+        "direct_bits": 73,
+        "direct_nodes": 128
+      },
+      {
+        "seed": [
+          1,
+          1
+        ],
+        "H": 32,
+        "root": 5,
+        "calls": 321529,
+        "nodes": 268976,
+        "direct_bits": 74,
+        "direct_nodes": 256
+      },
+      {
+        "seed": [
+          1,
+          1
+        ],
+        "H": 32,
+        "root": 0,
+        "calls": 322053,
+        "nodes": 269216,
+        "direct_bits": 74,
+        "direct_nodes": 256
+      },
+      {
+        "seed": [
+          1,
+          1
+        ],
+        "H": 64,
+        "root": 4,
+        "calls": 642654,
+        "nodes": 537680,
+        "direct_bits": 75,
+        "direct_nodes": 512
+      },
+      {
+        "seed": [
+          1,
+          1
+        ],
+        "H": 64,
+        "root": 0,
+        "calls": 643146,
+        "nodes": 537824,
+        "direct_bits": 75,
+        "direct_nodes": 512
+      },
+      {
+        "seed": [
+          1,
+          1
+        ],
+        "H": 128,
+        "root": 1,
+        "calls": 1285919,
+        "nodes": 1075440,
+        "direct_bits": 76,
+        "direct_nodes": 1024
+      },
+      {
+        "seed": [
+          1,
+          1
+        ],
+        "H": 128,
+        "root": 0,
+        "calls": 1287375,
+        "nodes": 1076272,
+        "direct_bits": 76,
+        "direct_nodes": 1024
+      }
+    ]
+  }
+}
