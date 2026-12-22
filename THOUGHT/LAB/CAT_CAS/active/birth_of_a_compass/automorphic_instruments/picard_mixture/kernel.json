@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "c2defda6a2d71ec946966b6b23b72afe29f57b277099329c57dd2a941afa7eeb",
+ "source_hash": "5b5b34059be20f538802d7cd5f417ebb0933d3c136fe4dcc2eae3ca02c82233b",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Mixture.filter' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Mixture.separate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Mixture.tag' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
