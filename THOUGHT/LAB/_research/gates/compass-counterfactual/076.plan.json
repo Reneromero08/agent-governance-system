@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/075",
+  "change": "Remove per-coordinate range searches and recursive merge scheduling. Induce a common gain exponent from old bins and compile a transferable active sensing tree for a constant-modulus write. Prevent command amplitude from revealing the answer.",
+  "objective": "Steer equal-magnitude edits to at least 96 percent of their attainable coherent power without individually calibrating every unknown coordinate.",
+  "metric": "Sum of 513 minus diagnostic calls per successful installation and zero for failures. Six models per family.",
+  "direction": "max",
+  "mechanism": "Eliminate response laws using archived quantized trials. Use the inferred law for robust safe scaling, compile an adaptive mixture program by maximizing expected phase alignment over simulated responses, and run it on each unseen coordinate.",
+  "baseline": "Best family score among analytic threshold bisection at three, four or five trials per edit, and calibrated two-angle and three-angle interferometry.",
+  "baseline_reason": "The threshold specialist knows how to place and orient a weak reference experiment. Calibrated contrast estimates orientation directly without a learned law or a shared detector tree.",
+  "prediction": "All transfers pass. Gain at least six net readings in each family. On four or more models per family, the stored program fails with the reference removed and identical historical bins leave two incompatible writes possible without the mixed readings.",
+  "falsifier": "Stop on failed archived identification, unsafe calls, inconsistent replay, missing causal effect or insufficient margin. Analytic recompile denies unique invention.",
+  "intervention": "Number of successful installations losing the write after removing the reference component of designed probes with all earlier measurements retained, with a verified native alternative preserving reference history but demanding an incompatible phase-only write.",
+  "negative_control": "Installations with changed actions or grades on cold recompilation from raw history, or a discrepancy with direct arithmetic in the recorded bins.",
+  "uncertainty_method": "Count the paired outcomes exactly on the frozen random seeds. Report exposure, archive, compilation, calibration, actuation, failures and control costs separately. No extrapolation.",
+  "min_effect": 6,
+  "min_signal": 4,
+  "max_noise": 0,
+  "caps": {
+    "installations": 6,
+    "readings per installation": 512,
+    "tree depth": 5
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "ochre-concat-78100",
+    "ochre-born-78200"
+  ]
+}
