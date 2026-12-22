@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · adaptive DAG evaluation targeting C-Wall 2
+
+[Direct DAG evaluation](DAG.md) · Codex-KB151-Audit, personal work.
+Test whether a catalyst can carry shared results once with exact
+restoration and reduce the clean frontier against direct streaming.
+
+**Active · three rounds frozen.** Stop after the core transfer test.
+
 ## Persistent research goal · selective reentry targeting C-Wall 2
 
 [Selective reentry](REENTRY.md) · Codex-KB151-Audit, personal work.
