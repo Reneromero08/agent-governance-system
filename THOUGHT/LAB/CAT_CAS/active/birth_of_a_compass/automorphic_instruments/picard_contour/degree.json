@@ -1,0 +1,20 @@
+{
+  "edges": 96,
+  "scale": 1000000,
+  "counts": {
+    "plus": {
+      "winding": 9,
+      "lower_ticks": 9479749101,
+      "word": "EEEEEEEEEEEEEEEEENNWSSEENNWSSEENNWWSSEENWWSEENWWWWWWWWWWWWWWWWWWWWSEENWWSEENNWWSSEENNWSSEENNWSSE",
+      "line": 9,
+      "surplus": 0
+    },
+    "minus": {
+      "winding": 8,
+      "lower_ticks": 24721471,
+      "word": "EEEEEEEEEEEEEEEEENNWSSEENNWWSEENNWWSSENNWWSEENNWWWWNNNNEESSSSWWWWSSEENWWSSENNWWSSEENWWSSEENNWSSE",
+      "line": 8,
+      "surplus": 0
+    }
+  }
+}
