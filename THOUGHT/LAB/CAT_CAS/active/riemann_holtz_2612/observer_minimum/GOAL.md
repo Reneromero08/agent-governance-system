@@ -433,6 +433,12 @@ finite dynamics without supplying an observer or split. [Three-round
 contract](SELECTION.md). Then synthesize and stop. The open recovery
 model stays closed.
 
+**Complete · 3/3 · stopped.** [Census and proof](SELECTION_RESULT.md)
+· [View two descriptions](selection.html). Perfectly private histories
+admit independent message and record evolution. The same closed
+dynamics supports both interacting and independent accounts of the
+record. Recycling a record cannot absorb unlimited fresh information.
+
 ## Persistent research goal · private damage records
 
 **Raúl · Codex-KB151-Audit · personal work only.** Can a system register

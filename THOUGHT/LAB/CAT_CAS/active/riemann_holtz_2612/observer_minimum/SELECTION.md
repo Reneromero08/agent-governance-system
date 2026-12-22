@@ -70,3 +70,11 @@ Include the spectrum-preserving symmetry test for uniqueness.
 
 Record negative and positive results, verification, costs and limits.
 Stop after three rounds. OFF-FRAME for a complexity crossing.
+
+## Closeout · 3/3 complete
+
+[Proof and census](SELECTION_RESULT.md) · [Interactive counterexample](selection.html).
+Exact privacy of all histories forces a product representation. Requiring
+correct returns alone leaves intermediate privacy unresolved. Neither
+condition selects a unique physical coupling or an inexhaustible internal
+sink. Stopped at the frozen limit. The original protocol above is unchanged.

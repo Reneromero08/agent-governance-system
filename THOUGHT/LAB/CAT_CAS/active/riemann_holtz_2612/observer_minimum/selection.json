@@ -1,0 +1,200 @@
+{
+  "seeds": [
+    77431,
+    77432
+  ],
+  "census": {
+    "total": 1352078,
+    "passed": 34420,
+    "classes": {
+      "multiple_sizes": 1079,
+      "no_moving_product": 1277820,
+      "one_size": 33341,
+      "return_scalar_only": 39838
+    },
+    "by_size_period": {
+      "2/2": 456,
+      "2/3": 12264,
+      "2/4": 8367,
+      "2/6": 10837,
+      "3/3": 31,
+      "3/4": 1260,
+      "3/6": 3115,
+      "4/4": 7,
+      "4/6": 540,
+      "6/6": 1
+    },
+    "digest": "a12b98008f8cd334f0d9eaaf24afa00c0ad199cc595516582969b39af8afe24a"
+  },
+  "tests": {
+    "examples": 10,
+    "complete": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "identity": false,
+    "incommensurate": false
+  },
+  "history": [
+    {
+      "binary_events": 1,
+      "histories": 2,
+      "minimum_at_return": 4,
+      "minimum_with_away": 8,
+      "fits_at_return": true,
+      "fits_with_away": true
+    },
+    {
+      "binary_events": 2,
+      "histories": 4,
+      "minimum_at_return": 8,
+      "minimum_with_away": 16,
+      "fits_at_return": true,
+      "fits_with_away": false
+    },
+    {
+      "binary_events": 3,
+      "histories": 8,
+      "minimum_at_return": 16,
+      "minimum_with_away": 32,
+      "fits_at_return": false,
+      "fits_with_away": false
+    },
+    {
+      "binary_events": 4,
+      "histories": 16,
+      "minimum_at_return": 32,
+      "minimum_with_away": 64,
+      "fits_at_return": false,
+      "fits_with_away": false
+    },
+    {
+      "binary_events": 5,
+      "histories": 32,
+      "minimum_at_return": 64,
+      "minimum_with_away": 128,
+      "fits_at_return": false,
+      "fits_with_away": false
+    }
+  ],
+  "geometry": {
+    "frames": {
+      "residue": {
+        "operator_rank": 1,
+        "output_eigenvalues": [
+          0.0,
+          1.0
+        ],
+        "labels": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "carry": {
+        "operator_rank": 2,
+        "output_eigenvalues": [
+          0.5,
+          0.5
+        ],
+        "labels": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "moves": {
+      "residue": [
+        5,
+        3,
+        4,
+        2,
+        0,
+        1
+      ],
+      "carry": [
+        3,
+        4,
+        5,
+        1,
+        2,
+        0
+      ]
+    },
+    "verified_ticks": 36,
+    "symmetry_residual_squared": "20/3",
+    "biased_one_tick": [
+      0.4,
+      0
+    ]
+  }
+}
