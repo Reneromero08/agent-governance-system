@@ -51,6 +51,26 @@ every path and affected case. `cases[].differences` retains each case's
 expected and current hashes. A difference alone says nothing about the
 experiment's output.
 
+### Compass artifact inventory
+
+Run `ags-graph audit holo` for a summary of tracked Compass records. Add
+`--json` for every indexed path, size, SHA-256, identical-content count,
+declared input, graph warning and known tracked consumer linked by hash.
+The graph includes working edits. Its head identifies the checkout at
+indexing time. Check `ags-graph status` before relying on a recent change.
+
+- **Inspect** means the graph found a warning or could not resolve a pin.
+  A label such as `parent` may be a logical name. Inspect the writer before
+  interpreting it as a missing file. Large records may have metadata only.
+- **No indexed pins** means replay prerequisites are unknown.
+- **Needs history** means at least one pin resolves to a prior revision.
+- **Pins match** covers the declared inputs the graph checked. Establish
+  reproducibility separately by replaying in isolation and comparing output.
+
+Keep originals and receipts. Even identical content can have distinct
+consumers. No status authorizes archival. To inspect a single record, pass
+its Lab-relative path to `ags-graph map`.
+
 ### Historical HOLO scripts
 
 The [reviewed list](../_tools/holo_sources.sha256) covers 24 CAT_CAS scripts.

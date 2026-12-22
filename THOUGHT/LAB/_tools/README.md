@@ -7,6 +7,7 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 |---|---|
 | Plan tuning or report empirical progress | [Lab research gate](RESEARCH_GATE.md) |
 | Check research inputs or compatibility | [Replay checks](../_refactor/REPLAY_GUIDE.md) · `ags-graph replay` |
+| Triage Compass .holo files | [Artifact inventory](../_refactor/REPLAY_GUIDE.md#compass-artifact-inventory) · `ags-graph audit holo` |
 | Find consumers of a file | [Graph commands](../_refactor/GRAPH_USAGE.md) · `ags-graph trace PATH` |
 | Check service health | [Graph operations](../_refactor/GRAPH_OPERATIONS.md) · `ags-graph status` |
 | Find an old location | [Recorded moves](../_refactor/path_aliases.json) · `ags-graph find OLD_PATH` |

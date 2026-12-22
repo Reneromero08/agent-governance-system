@@ -502,6 +502,14 @@ def research_hits(args, db, overlay):
 def query(args, db, stack):
     mode, term = args.command, args.term
     if mode == "audit":
+        if term == "holo":
+            from _tools import compass_inventory
+            report = compass_inventory.inventory(db)
+            if args.json:
+                yield json.dumps(report, ensure_ascii=False)
+            else:
+                yield from compass_inventory.display(report, args.limit)
+            return
         report = graph_audit.review(db)
         if args.json:
             yield json.dumps(report, ensure_ascii=False)
