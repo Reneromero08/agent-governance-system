@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [Can one completed transcript simulate every later experiment?](draft.md) | [Protocol](DRAFT_TEST.md) · [Cost identity](Draft.lean) | [Programs](draft.holo) · [Ledger](draft_ledger.json) | [Replay](audit_draft.py) · [Proof](draft_proof.py) |
 | [Can every optimal tree need three consecutive direction changes?](octant.md) | [Protocol](OCTANT_TEST.md) · [Axis bound](OCTANT_BOUND.md) · [Feedback](OCTANT_FEEDBACK.md) | [Trees](octant.holo) · [Certificates](octant_feedback.json) | [Replay](audit_octant.py) · [Proof](octant_proof.py) |
 | [Can one pair of measurements teach a multichannel update?](thimble.md) | [Protocol](THIMBLE_TEST.md) · [Lean](Thimble.lean) | [Ledger](thimble_ledger.json) · [Program](thimble.holo) | [Replay](audit_thimble.py) · [Identification](thimble_proof.py) |
 | [How can learning a rule make its key term invisible?](vernier.md) | [Protocol](VERNIER_TEST.md) · [Lean](Vernier.lean) | [Ledger](vernier_ledger.json) · [Program](vernier.holo) | [Replay](audit_vernier.py) · [Counterexample](vernier_proof.py) |
