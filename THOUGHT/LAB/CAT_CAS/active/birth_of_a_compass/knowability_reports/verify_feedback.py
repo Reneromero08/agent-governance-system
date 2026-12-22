@@ -10,6 +10,7 @@ BRANCH_STATUS: OPEN
 OFF_MOONSHOT: software program induction only, no hardware claim
 """
 from itertools import combinations,product
+from hashlib import sha256
 import json
 from time import process_time
 import numpy as np

@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/feedback_pairs.json",
+  "sha256": "78fe437635559a5e8056048fc0005ffa03a4cc8914b439e6da8f496af26952fc",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_feedback.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_feedback.py check",
+  "limits": "After two interior refutations the active learner installed an exact byte measurement. Gain and gap 4/4 each, overlap 0/4. All competitive rivals 0/4 in all three families. Failure on overlap stops local tuning. One source, supplied branching and monotone hypothesis class, finite sample transfer. No independent claim of autonomous language design."
+}

@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[Learning a measurement from failed decisions](feedback.md) recovered the hidden exposure score on all byte pairs. It enabled eight exact programs and stalled on overlap.
+
 [Raw byte language expansion](bytecode.md) solved 11 of 12 held-out tasks. The strict gate failed because threshold interpolation was exact on all four extrema tasks.
 
 [Prospective rival worlds](rivals.md) settled 65 long questions. Every settlement returned to a familiar state and was ineligible as a parent. Strict depth peaked at two.
