@@ -1,0 +1,33 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/038",
+  "change": "Replace practice-hit coverage with pre-task disagreement over unfinished programs. No shared beam. Use identical independent search and blind execution across selections, two new target families and a complete fixed-size portfolio census.",
+  "objective": "Choose a small memory before deployment that recovers more exact byte programs than storing past winners.",
+  "metric": "Exact unseen tasks out of 16 per family after shortest calibration-fit routing. Also measure pre-task nomination diversity and oracle headroom independently.",
+  "direction": "max",
+  "mechanism": "Create 64 self-generated ranking panels. Select three of 41 frozen priorities maximizing the distinct partial computations retained alongside absolute correlation. Freeze the packet before any new task or validation panel.",
+  "baseline": "Best count per family among old coverage, practice top three, misbound profiles, absolute correlation, fixed error, analytic interpolation and nearest-rank 95th percentile of all 10660 equal teams.",
+  "baseline_reason": "Correlation alone dominated 038 live. The full fixed-size census guards against a lucky team. Frozen independent searches remove within-beam competition.",
+  "prediction": "Gain at least one exact program per family over the strongest rival and old coverage. Confirm at least one more distinct partial per panel on average than old coverage on the second panel bank.",
+  "falsifier": "Missed family margin, failed independent diversity confirmation, invalid control or exhausted allowance stops after this single census. Internal disagreement cannot qualify by itself.",
+  "intervention": "Positive part of signed exact solve gain over replacing live slots with prior coverage at identical search caps. Require a new successful program supplied by a live-only rule where every coverage member fails blind execution.",
+  "negative_control": "Reverse rows within every selection probe. Count changed nomination lists. Also permute profile-to-rule binding with a fixed seed.",
+  "uncertainty_method": "Finite census of two predeclared panels with shared examples. Random-team comparison is an exact distribution over all trios with fixed correlation. No population significance claim.",
+  "min_effect": 1,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "vector_subtractions": 4700000,
+    "priority_calls": 1800000,
+    "beam": 32,
+    "program_nodes": 256,
+    "packet_bytes": 16384,
+    "calibration_rows": 2560,
+    "teams_examined": 10660
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "exposure_99141",
+    "difference_99142"
+  ]
+}
