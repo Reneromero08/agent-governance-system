@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/043",
+  "change": "Freeze 043. Replace value fitting by online symbolic rule induction from counterexamples to the observer's proposed actions, with application knockouts during discovery and proof checks.",
+  "objective": "Test whether one law learned while correcting a measurement makes a second distinct law discoverable and improves transfer without an external curriculum.",
+  "metric": "Exact deadline credits per 81-case shape at 8 paid readings, 9-t on a correct declaration and zero otherwise. Separately score causal discovery and corrections.",
+  "direction": "max",
+  "mechanism": "Seek strict information-preserving substitutions of the 043 question. Induce executable sufficient conditions on projection cardinalities, with no supplied winning guard. Install and continue from the consequences.",
+  "baseline": "Best per shape of unchanged 043, 043 with constant questions replaced by entropy, direct strict substitution, entropy and collision. Include individual rule deletions as causal controls.",
+  "baseline_reason": "Direct substitution can compute the objective without induction. Entropy and collision were strong in 042 and 043. One simple filter addresses 043 stalls.",
+  "prediction": "A first correction enables an incomparable second law under selective discovery knockout. The second has a fresh paid effect. Competitive threshold is nine credits over the best simple alternative per shape.",
+  "falsifier": "Reject a chain on rediscovery, mere rewording or nesting, no state change or lack of an individual fresh consequence. Ties, missing controls or a failed price stop tuning.",
+  "intervention": "Positive part of credit gain over unchanged 043, plus selective application knockouts during rehearsal and frozen transfer deletions. Require a common witnessed chain with a positive deletion gain from its second law on each shape.",
+  "negative_control": "Invert answer names for the live policy; decoded decisions must agree. Refit with no deployments. Challenge transfer claims with direct strict replacements. FormalGen must reject statement mutation.",
+  "uncertainty_method": "One frozen census. Paired finite assignments by shape with fixed menus. Repeated functions allowed. No population inference.",
+  "min_effect": 9,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "paid": 648,
+    "per_case": 8,
+    "programs": 26880,
+    "simulated_cells": 3440640,
+    "rehearsal_reads": 1296,
+    "laws": 12
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "ladder_140241",
+    "spire_140242"
+  ]
+}
