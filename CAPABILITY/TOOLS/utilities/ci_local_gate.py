@@ -244,7 +244,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--workers", type=int, default=4, help="pytest-xdist workers when available")
     parser.add_argument("--serial", action="store_true", help="Run science separately for timing or diagnosis")
     parser.add_argument("--no-token", action="store_true", help="Run verification without writing a local receipt")
+    parser.add_argument("--snapshot", metavar="BASE..TIP", help="Verify an immutable origin/main range")
+    parser.add_argument("--snapshot-dir", type=Path, help="Approved new disk-backed Scratch payload/verify")
     args = parser.parse_args(argv)
+    if args.snapshot is not None or args.snapshot_dir is not None:
+        from CAPABILITY.TOOLS.utilities import snapshot_gate
+        try:
+            return snapshot_gate.run(args, writer)
+        except (ValueError, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
+            sys.stderr.write(f"[snapshot] FAIL: {exc}\n")
+            return 1
 
     try:
         head = _git_stdout(["git", "rev-parse", "HEAD"], required=True)

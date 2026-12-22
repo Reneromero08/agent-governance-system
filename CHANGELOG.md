@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 2026-12-21 — Independent snapshot verification
+
+- Run the full release gate against a pinned commit in approved disk Scratch. Recheck the Git tree, selected test plan and remote base before publishing a range-specific receipt. Keep the ordinary gate and its receipt independent.
+
 ## 2026-12-21 — Verified snapshot pushes
 
 - Allow an explicitly pinned fast-forward to origin/main while other agents stage files. Recheck the advertised base, literal tip and outgoing scope. Require fresh Lab range checks or the existing exact main receipt. Ordinary pushes and boundary maintenance retain the clean-index requirement.

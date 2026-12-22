@@ -97,6 +97,9 @@ else
     echo "[PRE-PUSH] Route: main governance."
 fi
 
+if [ -n "$SNAPSHOT" ] && [ -f "LAW/CONTRACTS/_runs/snapshots/$SNAPSHOT.json" ]; then
+    TOKEN_FILE="LAW/CONTRACTS/_runs/snapshots/$SNAPSHOT.json"
+fi
 if [ ! -f "$TOKEN_FILE" ]; then
     echo ""
     echo "PUSH BLOCKED: no verification receipt"

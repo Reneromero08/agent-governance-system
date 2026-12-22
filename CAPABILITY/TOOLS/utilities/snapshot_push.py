@@ -20,6 +20,12 @@ def git(*args: str) -> str:
     ).strip()
 
 
+def receipt_path(pin: str) -> Path:
+    if not re.fullmatch(r"[0-9a-f]{40}\.\.[0-9a-f]{40}", pin):
+        raise ValueError("Invalid snapshot receipt name")
+    return ROOT / "LAW/CONTRACTS/_runs/snapshots" / (pin + ".json")
+
+
 def validate(pin: str, refs: tuple[PushRef, ...], remote: str, url: str) -> None:
     """Check Git's advertised base and actual update, independent of the index."""
     if not re.fullmatch(r"[0-9a-f]{40}\.\.[0-9a-f]{40}", pin):
