@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/marquetry_pairs.json",
+  "sha256": "9e5282ae7520fe1b2fab1a7a2d2977bf8493bba63d55beef6047ea735fd4f240",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_marquetry.py check",
+  "limits": "The fixed schedule beat the live rule on every bank. Prospective disjoint optima on 182 of 236 questions, with 35 inexact LP recoveries receiving no credit. Fourteen banks reached two linked decisions. The alternatives are rational conditional probabilities, not competing actual files. An alternate question can expose the same distinction. No learning of the search algorithm or future-file prediction."
+}
