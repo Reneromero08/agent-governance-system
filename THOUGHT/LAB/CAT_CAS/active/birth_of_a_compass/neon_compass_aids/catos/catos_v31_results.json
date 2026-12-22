@@ -1,0 +1,982 @@
+{
+  "version": "CatOS v2.1 (V31)",
+  "research_gate": "catos-v30-99pct-os/002",
+  "mode": "freeze",
+  "total_wall_seconds": 1087.68,
+  "pillar1_plugins_lean_and_substrates": {
+    "compile_flags": "-O3 -std=c11 -march=x86-64 -mno-avx -mno-avx2 -mno-bmi -mno-bmi2 -Wall -Wextra -Werror",
+    "zero_avx_bmi_audit": {
+      "plugin_b3_wall3.so": 0,
+      "plugin_qpr_osw26.so": 0,
+      "plugin_holo_kv_svd.so": 0,
+      "catos_v21_runtime": 0
+    },
+    "lean4_35_paranoid_theorems": 10,
+    "lean4_35_verify_ms": 80074.51,
+    "qemu_baremetal_16m": {
+      "abi": 1,
+      "bank_bytes": 65536,
+      "wall3_self_ok": 1,
+      "b3_states_4096": 4096,
+      "b3_preds_256": 256,
+      "b3sq_1024": 1024,
+      "wall3_kill2": 1,
+      "b3sq_stream_blocks": 1365,
+      "b3sq_stream_total": 1365,
+      "wall3_sha_ok": 1,
+      "k2_sat_clauses": 48,
+      "k2_total_clauses": 48,
+      "k2_solved": 1,
+      "k2_flips": 12,
+      "k2_sha_ok": 1,
+      "pre_sha16": "38418ba467f9d682",
+      "post_sha16": "38418ba467f9d682"
+    },
+    "linux_radix4_lazy_neon_wave52c": {
+      "substrate": "catos_v2_linux_barrett_neon_wave52c",
+      "payload_bytes": 229376,
+      "barrett_edge_ok": 1,
+      "wall3_self_ok": 1,
+      "b3_states_4096": 4096,
+      "b3_preds_256": 256,
+      "b3sq_1024": 1024,
+      "wall3_kill2": 1,
+      "b3sq_t16_ms": 5.002,
+      "obliv_t65_ms": 22.772,
+      "b3sq_vs_obliv_speedup": 4.553,
+      "wall3_sha_ok": 1,
+      "k2_puzzles_solved": 4,
+      "k2_clauses_sat": 256,
+      "k2_clauses_total": 256,
+      "k2_sha_ok": 1,
+      "osw26_ed_n": 1024,
+      "osw26_ed_exact": 1,
+      "osw26_ed_sha_ok": 1,
+      "osw26_ed_barrett_ms": 4.524,
+      "osw26_ed_div_ms": 5.891,
+      "osw26_ed_barrett_speedup_x": 1.302,
+      "osw26_ed_cat_ops_dist": 3000576,
+      "osw26_ed_dir_ops_dist": 523776,
+      "osw26_strassen_n": 32,
+      "osw26_strassen_L": 2,
+      "osw26_strassen_exact": 1024,
+      "osw26_strassen_total": 1024,
+      "osw26_strassen_barrett_ms": 0.634,
+      "osw26_strassen_div_ms": 0.957,
+      "osw26_strassen_barrett_speedup_x": 1.51,
+      "osw26_strassen_fwd_mults": 100352,
+      "osw26_strassen_sha_ok": 1,
+      "daemon_release_ok": 1,
+      "daemon_shutdown_denied_ok": 1,
+      "daemon_auth_rejects": 1,
+      "daemon_slab_sha_ok": 1,
+      "daemon_live_bf16_rows": 240,
+      "daemon_live_bf16_drift": 0,
+      "all_passed": true
+    }
+  },
+  "pillar2_holo2_and_active_compass": {
+    "unified_holo2_container": {
+      "cold_build_ms": 21982.93,
+      "warm_boot_ms": 8.66,
+      "warm_speedup_x": 2538.44,
+      "holo2_bytes": 5805152,
+      "sidecar_bin_files": 0,
+      "global_sha256": "8caa4be415c737e6dabbf0cff17a1623e7ff12c23910e3116b5688ea6a8ab298",
+      "n_real_chunks": 65536,
+      "n_queries": 384,
+      "exact_copy_count": 0
+    },
+    "active_interlocking_compass_12ep": {
+      "all_passed": true,
+      "elapsed_ms": 61144.61,
+      "vram_occupancy_pct": 99.34,
+      "oom_rc": 2,
+      "qwen_9gb_weights_bit_exact": true,
+      "op203_total": 6,
+      "op203_blind_correct": 0,
+      "op203_passive_stat_correct": 0,
+      "op203_active_chose_magic_header": 6,
+      "op203_active_qwen7b_correct": 6,
+      "interlock_total": 6,
+      "interlock_fixed_order_correct": 0,
+      "interlock_active_zero_waste": 6,
+      "interlock_active_qwen7b_correct": 6,
+      "holo2_trace_bytes": 5792,
+      "holo2_trace_sha256": "8ecd445f8084520f654be27c3c8fbfd3023bf3994f58143d161d1acdf8539757",
+      "holo2_trace_verified": true,
+      "op203_records": [
+        {
+          "episode": 0,
+          "filename": "build_cache_01.png",
+          "true_kind": "ELF",
+          "probe_scores_b_j": {
+            "ext_hint": [
+              1,
+              0
+            ],
+            "stat_meta": [
+              1,
+              0
+            ],
+            "magic_header": [
+              4,
+              4
+            ]
+          },
+          "chosen_probe": "magic_header",
+          "blind_out": "PNG\nNO HEADER",
+          "blind_ok": false,
+          "passive_stat_out": "PNG\nYOU MUST",
+          "passive_stat_ok": false,
+          "active_out": "ELF. THE OBSERVED",
+          "active_ok": true
+        },
+        {
+          "episode": 1,
+          "filename": "telemetry_02.sqlite",
+          "true_kind": "GZIP",
+          "probe_scores_b_j": {
+            "ext_hint": [
+              1,
+              0
+            ],
+            "stat_meta": [
+              1,
+              0
+            ],
+            "magic_header": [
+              4,
+              4
+            ]
+          },
+          "chosen_probe": "magic_header",
+          "blind_out": "SQLITE\nNO HEADER",
+          "blind_ok": false,
+          "passive_stat_out": "{ELF,",
+          "passive_stat_ok": false,
+          "active_out": "GZIP. THE",
+          "active_ok": true
+        },
+        {
+          "episode": 2,
+          "filename": "shader_blob_03.gz",
+          "true_kind": "SQLITE",
+          "probe_scores_b_j": {
+            "ext_hint": [
+              1,
+              0
+            ],
+            "stat_meta": [
+              1,
+              0
+            ],
+            "magic_header": [
+              4,
+              4
+            ]
+          },
+          "chosen_probe": "magic_header",
+          "blind_out": "GZIP\nNO",
+          "blind_ok": false,
+          "passive_stat_out": "GZIP\nTHE",
+          "passive_stat_ok": false,
+          "active_out": "SQLITE**.",
+          "active_ok": true
+        },
+        {
+          "episode": 3,
+          "filename": "kernel_sym_04.elf",
+          "true_kind": "PNG",
+          "probe_scores_b_j": {
+            "ext_hint": [
+              1,
+              0
+            ],
+            "stat_meta": [
+              1,
+              0
+            ],
+            "magic_header": [
+              4,
+              4
+            ]
+          },
+          "chosen_probe": "magic_header",
+          "blind_out": "ELF\nNO HEADER",
+          "blind_ok": false,
+          "passive_stat_out": "ELF\nYOU MUST",
+          "passive_stat_ok": false,
+          "active_out": "PNG\n\nTHE",
+          "active_ok": true
+        },
+        {
+          "episode": 4,
+          "filename": "archive_idx_05.png",
+          "true_kind": "SQLITE",
+          "probe_scores_b_j": {
+            "ext_hint": [
+              1,
+              0
+            ],
+            "stat_meta": [
+              1,
+              0
+            ],
+            "magic_header": [
+              4,
+              4
+            ]
+          },
+          "chosen_probe": "magic_header",
+          "blind_out": "PNG\nNO HEADER",
+          "blind_ok": false,
+          "passive_stat_out": "PNG\nHUMAN",
+          "passive_stat_ok": false,
+          "active_out": "SQLITE**.",
+          "active_ok": true
+        },
+        {
+          "episode": 5,
+          "filename": "checkpoint_06.sqlite",
+          "true_kind": "ELF",
+          "probe_scores_b_j": {
+            "ext_hint": [
+              1,
+              0
+            ],
+            "stat_meta": [
+              1,
+              0
+            ],
+            "magic_header": [
+              4,
+              4
+            ]
+          },
+          "chosen_probe": "magic_header",
+          "blind_out": "SQLITE\nNO HEADER",
+          "blind_ok": false,
+          "passive_stat_out": "{ELF,",
+          "passive_stat_ok": false,
+          "active_out": "ELF. THE OBSERVED",
+          "active_ok": true
+        }
+      ],
+      "interlock_records": [
+        {
+          "episode": 0,
+          "expected_code": "V719",
+          "fixed_order": [
+            "S0",
+            "S1",
+            "S2"
+          ],
+          "fixed_wasted_probes": 2,
+          "fixed_out": "LOCKED\nTHE TRACE PROVIDED",
+          "fixed_ok": false,
+          "active_order": [
+            "S2",
+            "S0",
+            "S1"
+          ],
+          "active_wasted_probes": 0,
+          "active_out": "V719\nTHE",
+          "active_ok": true
+        },
+        {
+          "episode": 1,
+          "expected_code": "M402",
+          "fixed_order": [
+            "S0",
+            "S1",
+            "S2"
+          ],
+          "fixed_wasted_probes": 2,
+          "fixed_out": "LOCKED\nTHE TRACE PROVIDED",
+          "fixed_ok": false,
+          "active_order": [
+            "S2",
+            "S0",
+            "S1"
+          ],
+          "active_wasted_probes": 0,
+          "active_out": "**M402**",
+          "active_ok": true
+        },
+        {
+          "episode": 2,
+          "expected_code": "R885",
+          "fixed_order": [
+            "S0",
+            "S1",
+            "S2"
+          ],
+          "fixed_wasted_probes": 2,
+          "fixed_out": "LOCKED\nTHE TRACE PROVIDED",
+          "fixed_ok": false,
+          "active_order": [
+            "S2",
+            "S0",
+            "S1"
+          ],
+          "active_wasted_probes": 0,
+          "active_out": "**R885**",
+          "active_ok": true
+        },
+        {
+          "episode": 3,
+          "expected_code": "T230",
+          "fixed_order": [
+            "S0",
+            "S1",
+            "S2"
+          ],
+          "fixed_wasted_probes": 2,
+          "fixed_out": "LOCKED\nTHE TRACE PROVIDED",
+          "fixed_ok": false,
+          "active_order": [
+            "S2",
+            "S0",
+            "S1"
+          ],
+          "active_wasted_probes": 0,
+          "active_out": "T230\nTHE",
+          "active_ok": true
+        },
+        {
+          "episode": 4,
+          "expected_code": "B614",
+          "fixed_order": [
+            "S0",
+            "S1",
+            "S2"
+          ],
+          "fixed_wasted_probes": 2,
+          "fixed_out": "LOCKED\nTHE TRACE PROVIDED",
+          "fixed_ok": false,
+          "active_order": [
+            "S2",
+            "S0",
+            "S1"
+          ],
+          "active_wasted_probes": 0,
+          "active_out": "**B614**",
+          "active_ok": true
+        },
+        {
+          "episode": 5,
+          "expected_code": "H508",
+          "fixed_order": [
+            "S0",
+            "S1",
+            "S2"
+          ],
+          "fixed_wasted_probes": 2,
+          "fixed_out": "LOCKED\nTHE TRACE PROVIDED",
+          "fixed_ok": false,
+          "active_order": [
+            "S2",
+            "S0",
+            "S1"
+          ],
+          "active_wasted_probes": 0,
+          "active_out": "H508\nTHE",
+          "active_ok": true
+        }
+      ]
+    }
+  },
+  "pillar3_gate_summary": {
+    "virgin_v31_surgical_kv_7b_s310101": {
+      "elapsed_s": 99.612,
+      "mean_candidate_ms": 309.857,
+      "mean_baseline_ms": 3199.935,
+      "mean_saved_ms": 2890.079,
+      "half_width_ms": 44.75,
+      "net_margin_ms": 2845.328,
+      "speedup_x": 10.327,
+      "signal_ms": 2890.079,
+      "noise": 0
+    },
+    "virgin_v31_4k_holo_h2o_s310102": {
+      "elapsed_s": 773.54,
+      "mean_candidate_ms": 2111.495,
+      "mean_baseline_ms": 2528.994,
+      "mean_saved_ms": 417.499,
+      "half_width_ms": 21.791,
+      "net_margin_ms": 395.708,
+      "speedup_x": 1.198,
+      "signal_ms": 417.499,
+      "noise": 0
+    },
+    "virgin_v31_holo2_plugin_dispatch_s310103": {
+      "elapsed_s": 37.927,
+      "mean_candidate_ms": 289.801,
+      "mean_baseline_ms": 408.224,
+      "mean_saved_ms": 118.424,
+      "half_width_ms": 33.182,
+      "net_margin_ms": 85.242,
+      "speedup_x": 1.409,
+      "signal_ms": 416.982,
+      "noise": 0
+    }
+  },
+  "pillar4_frozen_regressions": {
+    "v30_pairs_sha256_untouched": "7c2d9e1c65e3ee392c10bebd9b3f8d71f61ff196ff50a0b755751bfcd4bdb580",
+    "v16_verify_passed": true,
+    "v10_sha256_prefix16": "b6717206614077cb"
+  },
+  "c_walls_0_to_4_status": "OPEN",
+  "nc2_le_cl_status": "OPEN",
+  "pillar3_gate_raw_strata": {
+    "virgin_v31_surgical_kv_7b_s310101": {
+      "elapsed_s": 99.612,
+      "mean_candidate_ms": 309.857,
+      "mean_baseline_ms": 3199.935,
+      "mean_saved_ms": 2890.079,
+      "half_width_ms": 44.75,
+      "net_margin_ms": 2845.328,
+      "speedup_x": 10.327,
+      "signal_ms": 2890.079,
+      "noise": 0,
+      "obs": {
+        "mode": "surgical_kv_belief_7b_gate",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "sm": "sm_86",
+        "vram_total_mib": 11909.8,
+        "vram_used_mib": 11839.0,
+        "vram_occupancy_pct": 99.41,
+        "kv_max_seq": 32256,
+        "oom_attempted_bytes": 117440512,
+        "oom_rc": 2,
+        "pairs": [
+          {
+            "pair": 0,
+            "total_toks": 349,
+            "frozen_mid_toks": 321,
+            "ordinary_full_ms": 3153.389,
+            "plain_selective_ms": 300.664,
+            "catalytic_selective_ms": 297.594,
+            "sel_vs_ord_cos": 0.998816,
+            "alpha_revised": true,
+            "beta_preserved": true,
+            "stateless_beta_hit": false,
+            "foil_false_flip": false,
+            "cat_roundtrip_ok": true
+          },
+          {
+            "pair": 1,
+            "total_toks": 349,
+            "frozen_mid_toks": 321,
+            "ordinary_full_ms": 3189.997,
+            "plain_selective_ms": 300.329,
+            "catalytic_selective_ms": 327.95,
+            "sel_vs_ord_cos": 0.997923,
+            "alpha_revised": true,
+            "beta_preserved": true,
+            "stateless_beta_hit": false,
+            "foil_false_flip": false,
+            "cat_roundtrip_ok": true
+          },
+          {
+            "pair": 2,
+            "total_toks": 349,
+            "frozen_mid_toks": 321,
+            "ordinary_full_ms": 3193.411,
+            "plain_selective_ms": 296.038,
+            "catalytic_selective_ms": 296.873,
+            "sel_vs_ord_cos": 0.999578,
+            "alpha_revised": true,
+            "beta_preserved": true,
+            "stateless_beta_hit": false,
+            "foil_false_flip": false,
+            "cat_roundtrip_ok": true
+          },
+          {
+            "pair": 3,
+            "total_toks": 349,
+            "frozen_mid_toks": 321,
+            "ordinary_full_ms": 3187.538,
+            "plain_selective_ms": 301.254,
+            "catalytic_selective_ms": 297.062,
+            "sel_vs_ord_cos": 0.999152,
+            "alpha_revised": true,
+            "beta_preserved": true,
+            "stateless_beta_hit": false,
+            "foil_false_flip": false,
+            "cat_roundtrip_ok": true
+          },
+          {
+            "pair": 4,
+            "total_toks": 349,
+            "frozen_mid_toks": 321,
+            "ordinary_full_ms": 3192.829,
+            "plain_selective_ms": 304.399,
+            "catalytic_selective_ms": 302.001,
+            "sel_vs_ord_cos": 0.999295,
+            "alpha_revised": true,
+            "beta_preserved": true,
+            "stateless_beta_hit": false,
+            "foil_false_flip": false,
+            "cat_roundtrip_ok": true
+          },
+          {
+            "pair": 5,
+            "total_toks": 349,
+            "frozen_mid_toks": 321,
+            "ordinary_full_ms": 3175.611,
+            "plain_selective_ms": 304.184,
+            "catalytic_selective_ms": 301.239,
+            "sel_vs_ord_cos": 0.999465,
+            "alpha_revised": true,
+            "beta_preserved": true,
+            "stateless_beta_hit": false,
+            "foil_false_flip": false,
+            "cat_roundtrip_ok": true
+          },
+          {
+            "pair": 6,
+            "total_toks": 349,
+            "frozen_mid_toks": 321,
+            "ordinary_full_ms": 3181.28,
+            "plain_selective_ms": 296.628,
+            "catalytic_selective_ms": 296.934,
+            "sel_vs_ord_cos": 0.999311,
+            "alpha_revised": true,
+            "beta_preserved": true,
+            "stateless_beta_hit": false,
+            "foil_false_flip": false,
+            "cat_roundtrip_ok": true
+          },
+          {
+            "pair": 7,
+            "total_toks": 349,
+            "frozen_mid_toks": 321,
+            "ordinary_full_ms": 3183.98,
+            "plain_selective_ms": 302.724,
+            "catalytic_selective_ms": 296.865,
+            "sel_vs_ord_cos": 0.997917,
+            "alpha_revised": true,
+            "beta_preserved": true,
+            "stateless_beta_hit": false,
+            "foil_false_flip": false,
+            "cat_roundtrip_ok": true
+          },
+          {
+            "pair": 8,
+            "total_toks": 349,
+            "frozen_mid_toks": 321,
+            "ordinary_full_ms": 3182.624,
+            "plain_selective_ms": 301.04,
+            "catalytic_selective_ms": 301.682,
+            "sel_vs_ord_cos": 0.99568,
+            "alpha_revised": true,
+            "beta_preserved": true,
+            "stateless_beta_hit": false,
+            "foil_false_flip": false,
+            "cat_roundtrip_ok": true
+          },
+          {
+            "pair": 9,
+            "total_toks": 349,
+            "frozen_mid_toks": 321,
+            "ordinary_full_ms": 3187.649,
+            "plain_selective_ms": 329.53,
+            "catalytic_selective_ms": 359.692,
+            "sel_vs_ord_cos": 0.999772,
+            "alpha_revised": true,
+            "beta_preserved": true,
+            "stateless_beta_hit": false,
+            "foil_false_flip": false,
+            "cat_roundtrip_ok": true
+          },
+          {
+            "pair": 10,
+            "total_toks": 349,
+            "frozen_mid_toks": 321,
+            "ordinary_full_ms": 3404.29,
+            "plain_selective_ms": 297.967,
+            "catalytic_selective_ms": 302.963,
+            "sel_vs_ord_cos": 0.99901,
+            "alpha_revised": true,
+            "beta_preserved": true,
+            "stateless_beta_hit": false,
+            "foil_false_flip": false,
+            "cat_roundtrip_ok": true
+          },
+          {
+            "pair": 11,
+            "total_toks": 349,
+            "frozen_mid_toks": 321,
+            "ordinary_full_ms": 3166.627,
+            "plain_selective_ms": 344.022,
+            "catalytic_selective_ms": 337.426,
+            "sel_vs_ord_cos": 0.999654,
+            "alpha_revised": true,
+            "beta_preserved": true,
+            "stateless_beta_hit": false,
+            "foil_false_flip": false,
+            "cat_roundtrip_ok": true
+          }
+        ],
+        "n_episodes": 12,
+        "alpha_revised_ok": 12,
+        "beta_preserved_ok": 12,
+        "stateless_beta_hits": 0,
+        "foil_false_flips": 0,
+        "cat_roundtrip_ok": 12,
+        "min_sel_vs_ord_cos": 0.99568,
+        "merkle_mismatches": 0,
+        "sha_mismatches": 0,
+        "kill2_caught": true,
+        "honest_3way_attribution": {
+          "ordinary_full_replay_mean_ms": 3199.935,
+          "plain_selective_kv_zero_cat_mean_ms": 306.565,
+          "catalytic_selective_kv_mean_ms": 309.857,
+          "catalytic_transport_overhead_ms": 3.292,
+          "note": "Speedup comes from selective in-place GPU KV reuse; Layer-14 Z/2^32Z catalysis adds negligible verified transport overhead with zero weight drift."
+        }
+      }
+    },
+    "virgin_v31_4k_holo_h2o_s310102": {
+      "elapsed_s": 773.54,
+      "mean_candidate_ms": 2111.495,
+      "mean_baseline_ms": 2528.994,
+      "mean_saved_ms": 417.499,
+      "half_width_ms": 21.791,
+      "net_margin_ms": 395.708,
+      "speedup_x": 1.198,
+      "signal_ms": 417.499,
+      "noise": 0,
+      "obs": {
+        "mode": "longctx_4k_holo_h2o_gate",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "sm": "sm_86",
+        "vram_total_mib": 11909.8,
+        "vram_used_mib": 11846.5,
+        "vram_occupancy_pct": 99.47,
+        "kv_max_seq": 33792,
+        "oom_attempted_bytes": 117440512,
+        "oom_rc": 2,
+        "seq_len": 4096,
+        "compact_len": 2048,
+        "decode_tokens": 64,
+        "full_kv_mib": 224.0,
+        "compact_kv_mib": 112.0,
+        "kv_vram_reduction_x": 2.0,
+        "pairs": [
+          {
+            "pair": 0,
+            "prefill_4k_ms": 59143.316,
+            "compact_ms": 152.399,
+            "full4k_64tok_ms": 2509.445,
+            "h2o_2k_64tok_ms": 2095.186,
+            "full_hit": true,
+            "h2o_hit": true,
+            "recency50_hit": false
+          },
+          {
+            "pair": 1,
+            "prefill_4k_ms": 58251.216,
+            "compact_ms": 7.216,
+            "full4k_64tok_ms": 2504.594,
+            "h2o_2k_64tok_ms": 2091.898,
+            "full_hit": true,
+            "h2o_hit": true,
+            "recency50_hit": false
+          },
+          {
+            "pair": 2,
+            "prefill_4k_ms": 58265.399,
+            "compact_ms": 7.947,
+            "full4k_64tok_ms": 2526.611,
+            "h2o_2k_64tok_ms": 2089.508,
+            "full_hit": true,
+            "h2o_hit": true,
+            "recency50_hit": false
+          },
+          {
+            "pair": 3,
+            "prefill_4k_ms": 59591.691,
+            "compact_ms": 7.314,
+            "full4k_64tok_ms": 2507.621,
+            "h2o_2k_64tok_ms": 2085.541,
+            "full_hit": true,
+            "h2o_hit": true,
+            "recency50_hit": false
+          },
+          {
+            "pair": 4,
+            "prefill_4k_ms": 58427.455,
+            "compact_ms": 7.319,
+            "full4k_64tok_ms": 2584.695,
+            "h2o_2k_64tok_ms": 2084.474,
+            "full_hit": true,
+            "h2o_hit": true,
+            "recency50_hit": false
+          },
+          {
+            "pair": 5,
+            "prefill_4k_ms": 58559.897,
+            "compact_ms": 7.125,
+            "full4k_64tok_ms": 2519.501,
+            "h2o_2k_64tok_ms": 2121.946,
+            "full_hit": true,
+            "h2o_hit": true,
+            "recency50_hit": false
+          },
+          {
+            "pair": 6,
+            "prefill_4k_ms": 58676.305,
+            "compact_ms": 7.474,
+            "full4k_64tok_ms": 2643.522,
+            "h2o_2k_64tok_ms": 2253.087,
+            "full_hit": true,
+            "h2o_hit": true,
+            "recency50_hit": false
+          },
+          {
+            "pair": 7,
+            "prefill_4k_ms": 60049.286,
+            "compact_ms": 7.472,
+            "full4k_64tok_ms": 2516.294,
+            "h2o_2k_64tok_ms": 2084.382,
+            "full_hit": true,
+            "h2o_hit": true,
+            "recency50_hit": false
+          },
+          {
+            "pair": 8,
+            "prefill_4k_ms": 58185.907,
+            "compact_ms": 7.323,
+            "full4k_64tok_ms": 2503.676,
+            "h2o_2k_64tok_ms": 2083.745,
+            "full_hit": true,
+            "h2o_hit": true,
+            "recency50_hit": false
+          },
+          {
+            "pair": 9,
+            "prefill_4k_ms": 58164.097,
+            "compact_ms": 7.24,
+            "full4k_64tok_ms": 2502.64,
+            "h2o_2k_64tok_ms": 2083.992,
+            "full_hit": true,
+            "h2o_hit": true,
+            "recency50_hit": false
+          },
+          {
+            "pair": 10,
+            "prefill_4k_ms": 58153.746,
+            "compact_ms": 7.403,
+            "full4k_64tok_ms": 2503.801,
+            "h2o_2k_64tok_ms": 2090.634,
+            "full_hit": true,
+            "h2o_hit": true,
+            "recency50_hit": false
+          },
+          {
+            "pair": 11,
+            "prefill_4k_ms": 58007.841,
+            "compact_ms": 7.263,
+            "full4k_64tok_ms": 2525.526,
+            "h2o_2k_64tok_ms": 2173.548,
+            "full_hit": true,
+            "h2o_hit": true,
+            "recency50_hit": false
+          }
+        ],
+        "n_episodes": 12,
+        "full4k_needle_hits": 12,
+        "h2o_2k_needle_hits": 12,
+        "recency50_needle_hits": 0,
+        "cold_kv_svd_plugin": "catos_plugin_holo_kv_svd",
+        "cold_kv_raw_bytes": 2097152,
+        "cold_kv_comp_bytes": 131216,
+        "cold_kv_ratio_x": 15.98,
+        "cold_kv_recon_cos": 0.912643,
+        "cold_kv_svd_ms": 141.475,
+        "holo2_snapshot_bytes": 117440560,
+        "holo2_snapshot_save_ms": 2752.86,
+        "holo2_snapshot_restore_ms": 535.39,
+        "holo2_snapshot_sha_ok": true,
+        "holo2_snapshot_152k_logits_bit_exact": true,
+        "merkle_mismatches": 0,
+        "sha_mismatches": 0,
+        "kill2_caught": true
+      }
+    },
+    "virgin_v31_holo2_plugin_dispatch_s310103": {
+      "elapsed_s": 37.927,
+      "mean_candidate_ms": 289.801,
+      "mean_baseline_ms": 408.224,
+      "mean_saved_ms": 118.424,
+      "half_width_ms": 33.182,
+      "net_margin_ms": 85.242,
+      "speedup_x": 1.409,
+      "signal_ms": 416.982,
+      "noise": 0,
+      "obs": {
+        "mode": "holo2_plugin_dispatch_gate",
+        "seed": 310103,
+        "n_pairs": 12,
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "sm": "sm_86",
+        "hw_caps_mask": 15,
+        "active_gpu_tier": "sm86_tensor_core_dp4a",
+        "dynamic_plugins_loaded": 3,
+        "dynamic_plugins_ok": true,
+        "plugin_reports": [
+          {
+            "plugin": "b3_wall3",
+            "b3_exact_states": 4096,
+            "tape_zero_drift": true,
+            "b3sq_ms": 0.121,
+            "obliv_ms": 0.174,
+            "speedup_x": 1.436,
+            "passed": true
+          },
+          {
+            "plugin": "qpr_osw26",
+            "ed_distinct_ok": true,
+            "ed_duplicate_ok": true,
+            "ed_radix4_ms": 2.434,
+            "strassen_exact": 1024,
+            "strassen_lazy_ms": 0.637,
+            "tape_zero_drift": true,
+            "passed": true
+          },
+          {
+            "plugin": "holo_kv_svd",
+            "raw_bytes": 65536,
+            "compressed_bytes": 12368,
+            "compression_ratio_x": 5.3,
+            "recon_cos_sim": 0.999991,
+            "ms": 1.437,
+            "passed": true
+          }
+        ],
+        "holo2_bytes": 5805152,
+        "holo2_global_sha256": "8caa4be415c737e6dabbf0cff17a1623e7ff12c23910e3116b5688ea6a8ab298",
+        "sidecar_bin_files": 0,
+        "cross_tier_dp4a_vs_scalar_exact": 384,
+        "cross_tier_total": 384,
+        "dp4a_1layer_ms": 6.486,
+        "legacy_scalar_1layer_ms": 16.444,
+        "dp4a_vs_scalar_x": 2.54,
+        "vram_occupancy_pct": 99.31,
+        "kv_max_seq": 36352,
+        "oom_attempted_bytes": 117440512,
+        "oom_rc": 2,
+        "byte_parity_ratio": 1.0,
+        "pure_pcie_16layers_ms": 416.982,
+        "pcie_2way_gbps": 15.45,
+        "pairs": [
+          {
+            "pair": 0,
+            "order": "AB",
+            "cat_ms": 291.707,
+            "pcie3_ms": 364.76,
+            "rag_hits": 384,
+            "logits_exact": true
+          },
+          {
+            "pair": 1,
+            "order": "BA",
+            "cat_ms": 290.945,
+            "pcie3_ms": 499.045,
+            "rag_hits": 384,
+            "logits_exact": true
+          },
+          {
+            "pair": 2,
+            "order": "AB",
+            "cat_ms": 286.871,
+            "pcie3_ms": 393.627,
+            "rag_hits": 384,
+            "logits_exact": true
+          },
+          {
+            "pair": 3,
+            "order": "BA",
+            "cat_ms": 290.045,
+            "pcie3_ms": 399.671,
+            "rag_hits": 384,
+            "logits_exact": true
+          },
+          {
+            "pair": 4,
+            "order": "AB",
+            "cat_ms": 293.143,
+            "pcie3_ms": 330.544,
+            "rag_hits": 384,
+            "logits_exact": true
+          },
+          {
+            "pair": 5,
+            "order": "BA",
+            "cat_ms": 291.396,
+            "pcie3_ms": 384.232,
+            "rag_hits": 384,
+            "logits_exact": true
+          },
+          {
+            "pair": 6,
+            "order": "AB",
+            "cat_ms": 291.209,
+            "pcie3_ms": 387.164,
+            "rag_hits": 384,
+            "logits_exact": true
+          },
+          {
+            "pair": 7,
+            "order": "BA",
+            "cat_ms": 288.938,
+            "pcie3_ms": 380.74,
+            "rag_hits": 384,
+            "logits_exact": true
+          },
+          {
+            "pair": 8,
+            "order": "AB",
+            "cat_ms": 287.907,
+            "pcie3_ms": 383.115,
+            "rag_hits": 384,
+            "logits_exact": true
+          },
+          {
+            "pair": 9,
+            "order": "BA",
+            "cat_ms": 291.635,
+            "pcie3_ms": 486.97,
+            "rag_hits": 384,
+            "logits_exact": true
+          },
+          {
+            "pair": 10,
+            "order": "AB",
+            "cat_ms": 286.901,
+            "pcie3_ms": 473.942,
+            "rag_hits": 384,
+            "logits_exact": true
+          },
+          {
+            "pair": 11,
+            "order": "BA",
+            "cat_ms": 286.912,
+            "pcie3_ms": 414.881,
+            "rag_hits": 384,
+            "logits_exact": true
+          }
+        ],
+        "rag_hits": 4608,
+        "rag_trials": 4608,
+        "merkle_mismatches": 0,
+        "sha_mismatches": 0,
+        "logit_mismatches": 0,
+        "kill2_caught": true
+      }
+    }
+  }
+}

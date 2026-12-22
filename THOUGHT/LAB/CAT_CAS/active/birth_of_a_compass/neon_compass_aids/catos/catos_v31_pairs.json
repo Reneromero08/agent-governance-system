@@ -1,0 +1,80 @@
+{
+  "plan_sha256": "8a8ea5ac824288cda64d9f3a3c7e59c22fcf4f55421974624919c7c179769f91",
+  "trials": [
+    "catos-v30-99pct-os-002-trial-1"
+  ],
+  "rows": {
+    "virgin_v31_surgical_kv_7b_s310101": {
+      "candidate": {
+        "value": 309.857,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "stratum_seconds": 99.612,
+          "sidecar_bin_files": 0
+        }
+      },
+      "baseline": {
+        "value": 3199.935,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "stratum_seconds": 99.612,
+          "sidecar_bin_files": 0
+        }
+      },
+      "uncertainty": 44.75,
+      "signal": 2890.079,
+      "noise": 0,
+      "valid": true
+    },
+    "virgin_v31_4k_holo_h2o_s310102": {
+      "candidate": {
+        "value": 2111.495,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "stratum_seconds": 773.54,
+          "sidecar_bin_files": 0
+        }
+      },
+      "baseline": {
+        "value": 2528.994,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "stratum_seconds": 773.54,
+          "sidecar_bin_files": 0
+        }
+      },
+      "uncertainty": 21.791,
+      "signal": 417.499,
+      "noise": 0,
+      "valid": true
+    },
+    "virgin_v31_holo2_plugin_dispatch_s310103": {
+      "candidate": {
+        "value": 289.801,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "stratum_seconds": 37.927,
+          "sidecar_bin_files": 0
+        }
+      },
+      "baseline": {
+        "value": 408.224,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "stratum_seconds": 37.927,
+          "sidecar_bin_files": 0
+        }
+      },
+      "uncertainty": 33.182,
+      "signal": 416.982,
+      "noise": 0,
+      "valid": true
+    }
+  }
+}

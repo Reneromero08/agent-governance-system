@@ -590,12 +590,9 @@ def run_pillar3_preregistered_gate(
     finalize_stratum(s3_name, c3, b3, sig3, noise3, el3, o3, {"sidecar_bin_files": int(o3["sidecar_bin_files"])})
 
     pairs_obj = {
-        "gate": "catos-v30-99pct-os/002",
-        "mode": "pilot_diagnostic" if pilot else "virgin_preregistered",
         "plan_sha256": plan_sha,
         "trials": ["catos-v30-99pct-os-002-pilot" if pilot else "catos-v30-99pct-os-002-trial-1"],
         "rows": rows,
-        "raw_strata": raw_strata,
     }
     return pairs_obj, raw_strata
 
@@ -638,7 +635,7 @@ def main() -> int:
 
     full_results = {
         "version": "CatOS v2.1 (V31)",
-        "gate": "catos-v30-99pct-os/002",
+        "research_gate": "catos-v30-99pct-os/002",
         "mode": "pilot_diagnostic" if pilot else ("freeze" if freeze else "independent_replay"),
         "total_wall_seconds": total_s,
         "pillar1_plugins_lean_and_substrates": p1,
@@ -646,6 +643,7 @@ def main() -> int:
         "pillar3_gate_summary": {
             k: {mk: mv for mk, mv in v.items() if mk != "obs"} for k, v in raw_strata.items()
         },
+        "pillar3_gate_raw_strata": raw_strata,
         "pillar4_frozen_regressions": p4,
         "c_walls_0_to_4_status": "OPEN",
         "nc2_le_cl_status": "OPEN",
