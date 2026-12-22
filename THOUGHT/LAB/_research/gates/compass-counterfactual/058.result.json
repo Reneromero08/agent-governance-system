@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/jacquard_pairs.json",
+  "sha256": "19b6653765d84fb355622a5142f4f6ed48f094047d41ede7e49ee8f03abe1398",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_jacquard.py check",
+  "limits": "All 48 tiles met the linked access criterion. The same compiler with linear pilots won both comparisons. Neither the mask-selection heuristic nor autonomous discovery of the compiler is established by this result. Two persistent permutations and two paid pilots per operational bit are supplied."
+}

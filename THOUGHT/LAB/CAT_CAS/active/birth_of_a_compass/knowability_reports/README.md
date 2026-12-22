@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [When an address becomes an experiment](jacquard.md) | [Test](JACQUARD_TEST.md) | [Pairs](jacquard_pairs.json) · [Ledger](jacquard_ledger.json) | [Audit](audit_jacquard.py) · [Verifier](verify_jacquard.py) · [Two-step audit](jacquard_proof.py) |
 | [A new address can become the next experiment](twill.md) | [Test](TWILL_TEST.md) | [Pairs](twill_pairs.json) · [Ledger](twill_ledger.json) | [Audit](audit_twill.py) · [Verifier](verify_twill.py) · [Depth check](twill_proof.py) |
 | [A discovery can guide construction and disappear from the device](assay.md) | [Test](ASSAY_TEST.md) | [Pairs](assay_pairs.json) · [Ledger](assay_ledger.json) | [Audit](audit_assay.py) · [Verifier](verify_assay.py) · [Depth check](assay_proof.py) |
 | [When a measurement destroys its successor](alloy.md) | [Test](ALLOY_TEST.md) | [Pairs](alloy_pairs.json) · [Ledger](alloy_ledger.json) | [Audit](audit_alloy.py) · [Verifier](verify_alloy.py) · [Proof](Alloy.lean) |
