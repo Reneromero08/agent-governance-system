@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [What can feedback make possible?](stencil.md) | [Protocol](STENCIL_TEST.md) · [Cycle control](STENCIL_SHORT.md) | [Ledger](stencil_ledger.json) · [Pairs](stencil_pairs.json) | [Replay](audit_stencil.py) · [Depth certificates](stencil_check.py) |
 | [Does a later experiment need the earlier discovery?](mortise.md) | [Knockout](MORTISE_TEST.md) · [Spelling](MORTISE_SPANS.md) · [Shared program](MORTISE_SHARED.md) | [Census](mortise.json) · [Bypass](mortise_shared.json) | [Verifier](mortise_check.py) · [Rebuild](mortise_shared.py) |
 | [What can a new symbol measure?](linotype.md) | [Gate](LINOTYPE_TEST.md) · [Links](LINOTYPE_LINKS.md) · [Order law](linotype_information.md) | [Corrected paths](linotype_witness.json) · [Alternatives](linotype_links.json) | [Replay](linotype_witness.py) · [Count](linotype_law.py) |
 | [When must the question change?](marquetry.md) | [Gate](MARQUETRY_TEST.md) · [Bound](MARQUETRY_BOUND.md) · [Joint proof](TENSION_TEST.md) | [Costs](marquetry_pairs.json) · [Conflicts](tension.json) | [Replay](audit_marquetry.py) · [Omissions](marquetry_omissions.py) · [Check](audit_tension.py) |
