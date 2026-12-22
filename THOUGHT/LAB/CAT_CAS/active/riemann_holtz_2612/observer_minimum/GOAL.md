@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · skipping whole sweeps targeting C-Wall 2
+
+[Whole sweeps without a trajectory](SWEEP.md) · Codex-KB151-Audit, personal work.
+Test whether adaptive catalysis can certify and skip full sweeps using
+one live tape, with exact restoration and no stored history.
+
+**Active · three rounds frozen.** Stop after transfer and audit.
+
 ## Persistent research goal · on-demand jumps targeting C-Wall 2
 
 [Generate only requested jumps](DEMAND.md) · Codex-KB151-Audit, personal work.
