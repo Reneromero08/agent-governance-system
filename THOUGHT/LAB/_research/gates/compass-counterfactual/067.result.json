@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/octant_pairs.json",
+  "sha256": "549a031cf6dc38133744fe7365e5599182e28847eaf9f9c2e093d8f1f71be23e",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && export PYTHONPATH=\"$(dirname \"$(ls -d ~/.cache/uv/archive-v0/*/python_flint-0.9.0.dist-info|head -1)\")\" && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_octant.py check",
+  "limits": "One coherent base and twist pair per form. Simulated bounded intensity differences. Both precision bills tie with the baseline and zero selected nodes need a new direction. No promotion. Requires python-flint 0.9.0."
+}
