@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · on-demand jumps targeting C-Wall 2
+
+[Generate only requested jumps](DEMAND.md) · Codex-KB151-Audit, personal work.
+Test whether adaptive catalysis can replace full jump compilation with
+on-demand generation and exact restoration. Charge replay and storage.
+
+**Active · three rounds frozen.** Stop after the transfer test.
+
 ## Persistent research goal · changed endpoints targeting C-Wall 2
 
 [Predict changed endpoints](CHANGED.md) · Codex-KB151-Audit, personal work.
