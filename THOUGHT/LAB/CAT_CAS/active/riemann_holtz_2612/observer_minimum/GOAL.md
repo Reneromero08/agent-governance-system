@@ -425,6 +425,17 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Bounded preservation · one final three-round test
+
+[Bandwidth and distinguishability](BOUNDED_RECORDS.md) · personal work
+by Codex-KB151-Audit. Require approximate preservation under a scalar
+communication cap. Test unequal distances separately from fixed neighbors.
+
+**Exact series closed at UNAVOIDABLE.** Preserve the eleven studies as
+history. Orthogonality between mandatory classes in the final study
+did not select spatial neighbors. The general error correction criterion
+permits nonorthogonal initial error records. No exact or cyclic extension.
+
 ## Persistent research goal · unavoidable change and spatial geometry
 
 **Raúl · Codex-KB151-Audit · personal work only.** Test whether surviving
