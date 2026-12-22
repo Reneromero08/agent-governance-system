@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/049",
+  "change": "Remove the state bound, tree meter and proof oracle. Turn latent loops in a self-built predictor into attempts to disprove it on two real text services. No external correction stream.",
+  "objective": "Forecast unseen output sizes with fewer calls and corrections after discovering where the current predictive language fails.",
+  "metric": "Paid calibration calls plus one correction call for each wrong frozen deployment length summed over four cold services per panel.",
+  "direction": "min",
+  "mechanism": "Synthesize repeatable experiments from cycles in the current learned state machine. Exploit a broken repetition to split states using residual output lengths, rebuild and generate again from the resulting machine.",
+  "baseline": "Best total among equal-budget random, periodic, one-step residual closure, shuffled cycle and direct pay-per-request policies.",
+  "baseline_reason": "The same model builder and residual search are available to blind alternatives. Simple repeated input tests target wrap effects. Direct service calls need no learning. Separately measure a privileged known-source selector.",
+  "prediction": "Save 100 calls per panel and observe consecutive informative revisions where reusing the preceding experiment strategy misses a failure.",
+  "falsifier": "A tie to a blind alternative, stale generation finding the same obstruction within budget on every chain, or a spurious split fails. No unconditional saving if source selection wins.",
+  "intervention": "Cold services with at least two consecutive external refutations at memo-consistent checkpoints and the later one missed by the stale generator for 32 new probes with all evidence retained.",
+  "negative_control": "Recompile from complete answer memory in reversed storage order. Require exact decision traces, programs and forecasts. Independently check every residual witness.",
+  "uncertainty_method": "Integer census on fixed paired corpora. Correlated lengths and related services. No population or statistical claims.",
+  "min_effect": 100,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "calibration": 12288,
+    "symbols": 3145728,
+    "deployment": 16384,
+    "corrections": 16384
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "quoted",
+    "wrap"
+  ]
+}
