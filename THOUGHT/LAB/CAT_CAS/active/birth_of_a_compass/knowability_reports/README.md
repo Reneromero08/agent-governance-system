@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [Which failed changes combine into a legal experiment?](mica.md) | [Protocol](MICA_TEST.md) · [Learner](mica.py) | [Rule](mica.holo) · [Decisions](mica_decisions.json) | [Replay](audit_mica.py) · [Proof](mica_proof.py) |
 | [Can a cancellation point predict whole weight edits?](opal.md) | [Protocol](OPAL_TEST.md) · [Learner](opal.py) | [Law](opal.holo) · [Writes](opal_ledger.json) | [Replay](audit_opal.py) · [Proof](opal_proof.py) |
 | [Can a failed weight edit teach the equations of a safe one?](etch.md) | [Protocol](ETCH_TEST.md) · [Learner](etch.py) | [Law](etch.holo) · [Writes](etch_ledger.json) | [Replay](audit_etch.py) · [Proof](etch_proof.py) |
 | [Can a search result make a previously impossible query useful?](shelf.md) | [Protocol](SHELF_TEST.md) · [Shortest path](SHELF_BOUND.md) | [Program](shelf.holo) · [Traces](shelf_ledger.json) | [Replay](audit_shelf.py) · [Proof](shelf_proof.py) |
