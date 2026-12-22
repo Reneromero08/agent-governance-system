@@ -221,3 +221,7 @@ Immutable tall_skinny_treeeval pruned at 139 bits vs 76 for direct rolling at H=
 ### 2026-12-22 · KBQA · adaptive_single_entry · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/SUBTREE_ONCE_RESULT.md) · [Candidate](candidates/cand_treeeval_single_entry.py) · one restored bit, 840 single-visit runs. Rigid gate family forces ≥ b ceil(H/4) clean bits for deterministic leaf-read-once evaluation, including adaptive orders.
 Wrapped tall_skinny_treeeval (0.052 s) flagged adaptive and both direct controls at 82/79/55 bits for H=128. No crossing. [KBQA-20261222015452](../../../../_refactor/handoffs/KBQA-20261222015452.md).
+
+### 2026-12-22 · KBQA · selective_reentry · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/REENTRY_RESULT.md) · [Candidate](candidates/cand_treeeval_reentry.py) · exact half-replay works locally but reread 16,077/16,384 positions at H=11. Distinct-address bound allows interleaved visits on rigid gates.
+Wrapped tall_skinny_treeeval pruned (0.0151 s, 169 modeled bits at H=128 vs direct 79/55). No crossing. [KBQA-20261222021023](../../../../_refactor/handoffs/KBQA-20261222021023.md).

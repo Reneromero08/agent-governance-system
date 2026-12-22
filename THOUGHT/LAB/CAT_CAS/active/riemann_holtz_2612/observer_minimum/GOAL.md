@@ -431,6 +431,12 @@ work a direct implementation cannot absorb.
 Test whether an adaptive catalyst can recover only the required portion
 of prior subtrees with exact restoration. Three frozen rounds, then stop.
 
+**Complete · 3/3 · transfer pruned.** [Proof and controls](REENTRY_RESULT.md)
+· [Receipt](reentry_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222021023.md).
+Partial revisits work locally. Core height 11 still reread 98.1% of
+positions. On the rigid gate family the proof now bounds distinct
+revisited addresses even with adaptive interleaving. C-Wall 2 remains open.
+
 ## Persistent research goal · eliminate compulsory subtree revisits
 
 [Single entry and adaptive order](SUBTREE_ONCE.md) · Codex-KB151-Audit,
