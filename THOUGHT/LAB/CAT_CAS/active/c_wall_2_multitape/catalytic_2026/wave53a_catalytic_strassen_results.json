@@ -1,0 +1,129 @@
+{
+  "schema_version": "wave53a_catalytic_strassen_v1",
+  "research_gate": "diagnostic O(log n)-clean-space catalytic Strassen matrix multiplication breaking Omega(n^3)",
+  "binary_audit": {
+    "total_insns": 7383,
+    "banned_avx_bmi1_bmi2_insns": 0,
+    "linked_shm_refs": 0,
+    "preprocessed_user_shm_refs": 0
+  },
+  "scaling_summary": {
+    "exact_strassen_log2_7": 2.807355,
+    "onthefly_catalytic_mult_slope": 2.807355,
+    "direct_logspace_mult_slope": 3.0,
+    "onthefly_n128_L4_mult_ratio": 1.706,
+    "buffered_4term_mult_slope_n16_to_n256": 2.903677,
+    "buffered_4term_fwd_total_ops_slope_n16_to_n256": 2.882873,
+    "buffered_4term_full_fwd_plus_uncomp_slope_n16_to_n256": 2.880561,
+    "analytic_1stage_buffered_total_ops_exponent": 2.903677,
+    "honest_limits": "Uses the OSW26 additive output tape (out[idx] += delta over canonical F_p dirty buffers; caller zero-initializes out_wo); on-the-fly L-level Strassen achieves exact log_2(7)=2.8074 mult slope while scatter/eval adds grow super-cubically (3^L n^2); 1-stage 4-term buffered Strassen achieves O(n^{2.9037}) total ops (BOTH forward and full forward+uncompute!) at L=(1/2)log_2 n (empirical full-op slope 2.883 < 3.0 across n=16..256, MAX_L=24); constant factor from 4-term bilinear + 2x uncompute exceeds direct 2*n^3 at small n (asymptotic crossover occurs at large n >> 256; multi-stage buffering reaches n^{omega+o(1)}). Does NOT cross C-Wall 2 (DTIME(T) <= DSPACE(T^{1/2-eps}))."
+  },
+  "c_results": {
+    "sha256_kat_abc_passed": true,
+    "prime_P": 998244353,
+    "part1_onthefly_catalytic_strassen": [
+      {
+        "n": 16,
+        "L": 1,
+        "leaf_m": 8,
+        "cat_fwd_mults": 3584,
+        "direct_n3_mults": 4096,
+        "mult_reduction_x": 1.1429,
+        "cat_fwd_adds": 9472,
+        "cat_full_fwd_plus_uncomp_ops": 26624,
+        "exact_parity": true,
+        "sha256_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      },
+      {
+        "n": 32,
+        "L": 2,
+        "leaf_m": 8,
+        "cat_fwd_mults": 25088,
+        "direct_n3_mults": 32768,
+        "mult_reduction_x": 1.3061,
+        "cat_fwd_adds": 131584,
+        "cat_full_fwd_plus_uncomp_ops": 315392,
+        "exact_parity": true,
+        "sha256_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      },
+      {
+        "n": 64,
+        "L": 3,
+        "leaf_m": 8,
+        "cat_fwd_mults": 175616,
+        "direct_n3_mults": 262144,
+        "mult_reduction_x": 1.4927,
+        "cat_fwd_adds": 1704448,
+        "cat_full_fwd_plus_uncomp_ops": 3768320,
+        "exact_parity": true,
+        "sha256_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      },
+      {
+        "n": 128,
+        "L": 4,
+        "leaf_m": 8,
+        "cat_fwd_mults": 1229312,
+        "direct_n3_mults": 2097152,
+        "mult_reduction_x": 1.706,
+        "cat_fwd_adds": 21331456,
+        "cat_full_fwd_plus_uncomp_ops": 45154304,
+        "exact_parity": true,
+        "sha256_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      }
+    ],
+    "part2_buffered_4term_catalytic_strassen": [
+      {
+        "n": 16,
+        "L": 1,
+        "leaf_m": 8,
+        "cat_fwd_mults": 14336,
+        "cat_fwd_adds": 22016,
+        "cat_fwd_total_ops": 36352,
+        "cat_full_fwd_plus_uncomp_ops": 73216,
+        "direct_n3_total_ops": 8192,
+        "exact_parity": true,
+        "sha256_all3_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      },
+      {
+        "n": 64,
+        "L": 2,
+        "leaf_m": 16,
+        "cat_fwd_mults": 802816,
+        "cat_fwd_adds": 1171456,
+        "cat_fwd_total_ops": 1974272,
+        "cat_full_fwd_plus_uncomp_ops": 3956736,
+        "direct_n3_total_ops": 524288,
+        "exact_parity": true,
+        "sha256_all3_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      },
+      {
+        "n": 256,
+        "L": 3,
+        "leaf_m": 32,
+        "cat_fwd_mults": 44957696,
+        "cat_fwd_adds": 62652416,
+        "cat_fwd_total_ops": 107610112,
+        "cat_full_fwd_plus_uncomp_ops": 215351296,
+        "direct_n3_total_ops": 33554432,
+        "exact_parity": true,
+        "sha256_all3_restored": true,
+        "omit_uncompute_caught": true,
+        "dirty_perturb_caught": true
+      }
+    ],
+    "all_passed": true
+  },
+  "all_passed": true
+}

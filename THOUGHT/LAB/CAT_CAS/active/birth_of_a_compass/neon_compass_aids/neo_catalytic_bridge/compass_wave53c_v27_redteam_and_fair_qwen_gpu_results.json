@@ -1,0 +1,383 @@
+{
+  "wave": "53C",
+  "title": "Independent V27 Live-Qwen Red-Team + 100% Fair Minimal-Bytes Live-Qwen GPU NTT64 & Matched-Norm Real-Corpus RAG128",
+  "research_gate": "diagnostic wave 53c v27 redteam and fair minimal bytes live qwen gpu",
+  "elapsed_s": 104.717,
+  "binary_hygiene": {
+    "exists": true,
+    "total_insns": 5203,
+    "banned_avx_bmi_count": 0,
+    "shm_syms": []
+  },
+  "part1_v27_redteam": {
+    "v27_plan_sha256": null,
+    "v27_pairs_sha256": "8f18a848fc56f29708a20ccd9e10dcd070b9ac338fd89c479224f114f3456c3e",
+    "pairs_verified_count": 36,
+    "max_mean_repro_err_ms": 0.000417,
+    "v27_base_merkle_sha256": "fbfec9efad6625804dc434e4614e0d63a55aeb033e2be3ab4490486be7cacbf4",
+    "v27_base_spot16mb_sha256": "89351bf14e3581a75d99355e1dd232cefd39c6250bdcf5e041e087244409ce7a",
+    "strata_reverified": {
+      "virgin_qwen15b_h3_bf16_s270101": {
+        "n_pairs": 12,
+        "recomputed_cat_mean_ms": 158.0017,
+        "recomputed_pcie_mean_ms": 443.6618,
+        "recomputed_cat_med_ms": 157.076,
+        "recomputed_pcie_med_ms": 433.376,
+        "recomputed_mean_ratio": 2.808,
+        "wins": "12/12",
+        "max_err_ms": 0.000333
+      },
+      "virgin_qwen15b_holo_csr_rag_s270102": {
+        "n_pairs": 12,
+        "recomputed_cat_mean_ms": 177.0453,
+        "recomputed_pcie_mean_ms": 549.9433,
+        "recomputed_cat_med_ms": 175.202,
+        "recomputed_pcie_med_ms": 533.7805,
+        "recomputed_mean_ratio": 3.1062,
+        "wins": "12/12",
+        "max_err_ms": 0.000333
+      },
+      "virgin_qwen15b_crt3_s5_s270103": {
+        "n_pairs": 12,
+        "recomputed_cat_mean_ms": 323.6666,
+        "recomputed_pcie_mean_ms": 487.7278,
+        "recomputed_cat_med_ms": 319.0085,
+        "recomputed_pcie_med_ms": 477.4945,
+        "recomputed_mean_ratio": 1.5069,
+        "wins": "12/12",
+        "max_err_ms": 0.000417
+      }
+    },
+    "byte_parity_audit": {
+      "borrow_bytes": 82575360,
+      "stratum1_h3_touched_bytes": 82575360,
+      "stratum1_h3_parity": 1.0,
+      "stratum3_crt3_touched_bytes": 82575360,
+      "stratum3_crt3_parity": 1.0,
+      "stratum2_rag_touched_bytes": 8388608,
+      "stratum2_rag_overswap_factor": 9.8438,
+      "stratum2_overswap_confirmed_in_source": true,
+      "stratum2_exact_copy_plant_confirmed_in_source": true
+    },
+    "pillar1_catmemd_v2_security": {
+      "wave51a_fixes_confirmed": {
+        "so_peercred": true,
+        "ovf_size_cap_before_round": true,
+        "ovf_owner_pid_reap": true,
+        "owner_checked_release_and_shutdown": true,
+        "wave50a_crashsafe_v2_include": true
+      },
+      "remaining_hardening_gaps_vs_wave52c": {
+        "missing_so_rcvtimeo_sndtimeo": true,
+        "missing_umask_0077_around_bind": true,
+        "missing_o_excl_o_nofollow_on_open": true,
+        "uses_signal_not_sigaction_no_restart": true,
+        "unchecked_snprintf_truncation": true
+      }
+    },
+    "v27_binaries_audit": {}
+  },
+  "part2_matched_norm_corpus": {
+    "n_docs": 1048576,
+    "dim": 128,
+    "n_queries": 16,
+    "exact_copy_count": 0,
+    "bg_norm_mean": 64.087,
+    "bg_norm_std": 0.294,
+    "target_norm_mean": 64.202,
+    "query_norm_mean": 64.209,
+    "norm_ratio_target_over_bg": 1.0018,
+    "disjoint_even_odd_cos_min": 0.7883,
+    "disjoint_even_odd_cos_med": 0.8173,
+    "disjoint_even_odd_cos_max": 0.9799,
+    "selected_cards": [
+      "FOLLOW_UPS.md",
+      "PRIMONSWARM-20261222023058.md",
+      "README.md",
+      "COMPASS-20261222003724.md",
+      "COMPASS-20261222011046.md",
+      "COMPASS-20261221234207.md",
+      "COMPASS-20261222000922.md",
+      "COMPASS-20261221213913.md"
+    ]
+  },
+  "part2_fair_live_qwen_ntt64": {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "workload": "ntt64",
+    "qwen_weight_bytes": 3087428608,
+    "touched_bytes": 67108864,
+    "pcie_swap_bytes": 67108864,
+    "byte_parity_ratio": 1.0,
+    "stock_qwen_8tok_ms": 134.6173,
+    "n_pairs": 12,
+    "cat_median_ms": 788.6495,
+    "pcie_median_ms": 669.4094,
+    "median_ratio_pcie_over_cat": 0.8488,
+    "cat_wins": "2/12",
+    "extra_vram_allocs": 0,
+    "all_qwen_drift_zero": true,
+    "all_qwen_logits_bit_exact": true,
+    "all_ntt_oracle_exact": true,
+    "cpu_oracle_ntt0": 67587237,
+    "cat_ntt0": 67587237,
+    "cln_ntt0": 67587237,
+    "guard_skips": 0,
+    "rag_cat_hits": 0,
+    "rag_cln_hits": 0,
+    "rag_possible_hits": 96,
+    "omit_uncompute_caught": true,
+    "base_merkle_sha": "fbfec9efad6625804dc434e4614e0d63a55aeb033e2be3ab4490486be7cacbf4",
+    "base_spot_sha": "89351bf14e3581a75d99355e1dd232cefd39c6250bdcf5e041e087244409ce7a",
+    "stock_logits_sha": "8fe55d05dd8373bd60d1670dab7ae309919acbfc07236ecd5aa1fb55d610e911",
+    "pairs": [
+      {
+        "pair": 0,
+        "order": 0,
+        "cat_ms": 789.0545,
+        "pcie_ms": 819.9527,
+        "ratio": 1.0392,
+        "rag_cat_hits": 0,
+        "rag_cln_hits": 0
+      },
+      {
+        "pair": 1,
+        "order": 1,
+        "cat_ms": 791.2335,
+        "pcie_ms": 644.8039,
+        "ratio": 0.8149,
+        "rag_cat_hits": 0,
+        "rag_cln_hits": 0
+      },
+      {
+        "pair": 2,
+        "order": 0,
+        "cat_ms": 795.5212,
+        "pcie_ms": 719.801,
+        "ratio": 0.9048,
+        "rag_cat_hits": 0,
+        "rag_cln_hits": 0
+      },
+      {
+        "pair": 3,
+        "order": 1,
+        "cat_ms": 805.6658,
+        "pcie_ms": 657.758,
+        "ratio": 0.8164,
+        "rag_cat_hits": 0,
+        "rag_cln_hits": 0
+      },
+      {
+        "pair": 4,
+        "order": 0,
+        "cat_ms": 823.4564,
+        "pcie_ms": 682.6204,
+        "ratio": 0.829,
+        "rag_cat_hits": 0,
+        "rag_cln_hits": 0
+      },
+      {
+        "pair": 5,
+        "order": 1,
+        "cat_ms": 807.9756,
+        "pcie_ms": 681.0608,
+        "ratio": 0.8429,
+        "rag_cat_hits": 0,
+        "rag_cln_hits": 0
+      },
+      {
+        "pair": 6,
+        "order": 0,
+        "cat_ms": 773.4693,
+        "pcie_ms": 599.6947,
+        "ratio": 0.7753,
+        "rag_cat_hits": 0,
+        "rag_cln_hits": 0
+      },
+      {
+        "pair": 7,
+        "order": 1,
+        "cat_ms": 788.2444,
+        "pcie_ms": 595.9015,
+        "ratio": 0.756,
+        "rag_cat_hits": 0,
+        "rag_cln_hits": 0
+      },
+      {
+        "pair": 8,
+        "order": 0,
+        "cat_ms": 773.338,
+        "pcie_ms": 567.9219,
+        "ratio": 0.7344,
+        "rag_cat_hits": 0,
+        "rag_cln_hits": 0
+      },
+      {
+        "pair": 9,
+        "order": 1,
+        "cat_ms": 767.4563,
+        "pcie_ms": 566.6301,
+        "ratio": 0.7383,
+        "rag_cat_hits": 0,
+        "rag_cln_hits": 0
+      },
+      {
+        "pair": 10,
+        "order": 0,
+        "cat_ms": 776.0812,
+        "pcie_ms": 819.5413,
+        "ratio": 1.056,
+        "rag_cat_hits": 0,
+        "rag_cln_hits": 0
+      },
+      {
+        "pair": 11,
+        "order": 1,
+        "cat_ms": 768.4105,
+        "pcie_ms": 738.8824,
+        "ratio": 0.9616,
+        "rag_cat_hits": 0,
+        "rag_cln_hits": 0
+      }
+    ]
+  },
+  "part2_fair_live_qwen_rag128": {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "workload": "rag128",
+    "qwen_weight_bytes": 3087428608,
+    "touched_bytes": 8388608,
+    "pcie_swap_bytes": 8388608,
+    "byte_parity_ratio": 1.0,
+    "stock_qwen_8tok_ms": 127.6238,
+    "n_pairs": 12,
+    "cat_median_ms": 826.3511,
+    "pcie_median_ms": 843.8319,
+    "median_ratio_pcie_over_cat": 1.0212,
+    "cat_wins": "11/12",
+    "extra_vram_allocs": 0,
+    "all_qwen_drift_zero": true,
+    "all_qwen_logits_bit_exact": true,
+    "all_ntt_oracle_exact": true,
+    "cpu_oracle_ntt0": 0,
+    "cat_ntt0": 0,
+    "cln_ntt0": 0,
+    "guard_skips": 0,
+    "rag_cat_hits": 72,
+    "rag_cln_hits": 72,
+    "rag_possible_hits": 96,
+    "omit_uncompute_caught": true,
+    "base_merkle_sha": "fbfec9efad6625804dc434e4614e0d63a55aeb033e2be3ab4490486be7cacbf4",
+    "base_spot_sha": "89351bf14e3581a75d99355e1dd232cefd39c6250bdcf5e041e087244409ce7a",
+    "stock_logits_sha": "8fe55d05dd8373bd60d1670dab7ae309919acbfc07236ecd5aa1fb55d610e911",
+    "pairs": [
+      {
+        "pair": 0,
+        "order": 0,
+        "cat_ms": 809.8156,
+        "pcie_ms": 834.7885,
+        "ratio": 1.0308,
+        "rag_cat_hits": 6,
+        "rag_cln_hits": 6
+      },
+      {
+        "pair": 1,
+        "order": 1,
+        "cat_ms": 812.8445,
+        "pcie_ms": 832.8224,
+        "ratio": 1.0246,
+        "rag_cat_hits": 6,
+        "rag_cln_hits": 6
+      },
+      {
+        "pair": 2,
+        "order": 0,
+        "cat_ms": 823.3564,
+        "pcie_ms": 838.8546,
+        "ratio": 1.0188,
+        "rag_cat_hits": 6,
+        "rag_cln_hits": 6
+      },
+      {
+        "pair": 3,
+        "order": 1,
+        "cat_ms": 821.8842,
+        "pcie_ms": 834.1688,
+        "ratio": 1.0149,
+        "rag_cat_hits": 6,
+        "rag_cln_hits": 6
+      },
+      {
+        "pair": 4,
+        "order": 0,
+        "cat_ms": 833.6612,
+        "pcie_ms": 845.164,
+        "ratio": 1.0138,
+        "rag_cat_hits": 6,
+        "rag_cln_hits": 6
+      },
+      {
+        "pair": 5,
+        "order": 1,
+        "cat_ms": 841.1081,
+        "pcie_ms": 862.7958,
+        "ratio": 1.0258,
+        "rag_cat_hits": 6,
+        "rag_cln_hits": 6
+      },
+      {
+        "pair": 6,
+        "order": 0,
+        "cat_ms": 819.6555,
+        "pcie_ms": 856.9396,
+        "ratio": 1.0455,
+        "rag_cat_hits": 6,
+        "rag_cln_hits": 6
+      },
+      {
+        "pair": 7,
+        "order": 1,
+        "cat_ms": 819.1472,
+        "pcie_ms": 858.4838,
+        "ratio": 1.048,
+        "rag_cat_hits": 6,
+        "rag_cln_hits": 6
+      },
+      {
+        "pair": 8,
+        "order": 0,
+        "cat_ms": 837.8233,
+        "pcie_ms": 872.1691,
+        "ratio": 1.041,
+        "rag_cat_hits": 6,
+        "rag_cln_hits": 6
+      },
+      {
+        "pair": 9,
+        "order": 1,
+        "cat_ms": 835.3667,
+        "pcie_ms": 835.9345,
+        "ratio": 1.0007,
+        "rag_cat_hits": 6,
+        "rag_cln_hits": 6
+      },
+      {
+        "pair": 10,
+        "order": 0,
+        "cat_ms": 829.3459,
+        "pcie_ms": 852.277,
+        "ratio": 1.0276,
+        "rag_cat_hits": 6,
+        "rag_cln_hits": 6
+      },
+      {
+        "pair": 11,
+        "order": 1,
+        "cat_ms": 852.8254,
+        "pcie_ms": 842.4997,
+        "ratio": 0.9879,
+        "rag_cat_hits": 6,
+        "rag_cln_hits": 6
+      }
+    ]
+  },
+  "all_passed": true
+}

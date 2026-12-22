@@ -1,0 +1,406 @@
+{
+  "wave": "53B",
+  "title": "C-Wall 3 Nonlinear B_3 TreeEval Plugin + Unconditional Z3/GF(2) Mobius t=4 Frontier Audit + HPR26 Trade-Off",
+  "research_gate": "diagnostic wave 53b nonlinear treeeval and z3 frontier audit",
+  "elapsed_s": 31.152,
+  "b3_standalone": {
+    "b3_exact_64": 64,
+    "omit_uncompute_caught": true,
+    "force_p1_corrupts_count": 8,
+    "dirty_bits": 6,
+    "clean_bits": 3,
+    "active_slice_bits": 8,
+    "calls_per_bit": 4,
+    "calls_3bit_node": 12,
+    "rom_bits": 0
+  },
+  "core_wall2_harness": {
+    "candidate": "cand_treeeval_b3_nonlinear_catalytic.py",
+    "overall_verdict": "PRUNED",
+    "elapsed_sec": 0.1893,
+    "results": [
+      {
+        "target": "tall_skinny_treeeval",
+        "verdict": "PRUNED_LINEAR_HEIGHT_STACK",
+        "height_exp_top": 0.8174,
+        "marginal_vs_H": 5.0,
+        "ratios_vs_H": [
+          13.5,
+          9.25,
+          7.125,
+          6.0625,
+          5.5312
+        ],
+        "records": [
+          {
+            "H": 8,
+            "b": 3,
+            "peak_bits": 108,
+            "ratio_vs_H": 13.5
+          },
+          {
+            "H": 16,
+            "b": 3,
+            "peak_bits": 148,
+            "ratio_vs_H": 9.25
+          },
+          {
+            "H": 32,
+            "b": 3,
+            "peak_bits": 228,
+            "ratio_vs_H": 7.125
+          },
+          {
+            "H": 64,
+            "b": 3,
+            "peak_bits": 388,
+            "ratio_vs_H": 6.0625
+          },
+          {
+            "H": 128,
+            "b": 3,
+            "peak_bits": 708,
+            "ratio_vs_H": 5.5312
+          }
+        ]
+      }
+    ]
+  },
+  "z3_frontier_audit": {
+    "positive_control_3d1c_s16": {
+      "regime": "3d+1c+1o_t4_S16_positive_control",
+      "status": "sat",
+      "elapsed_ms": 1150.91,
+      "verified_sat": true
+    },
+    "all_s8_3d0c_t4_and3_unconditional": {
+      "regime": "3d+0c+1o_t4_ALL_S8_unconditional_4_S3_orbits",
+      "status": "unsat",
+      "verified_unsat": true,
+      "orbits": {
+        "u3_0_eq_0": {
+          "status": "unsat",
+          "elapsed_ms": 3671.22
+        },
+        "u3_0_eq_1": {
+          "status": "unsat",
+          "elapsed_ms": 3473.64
+        },
+        "u3_0_eq_3": {
+          "status": "unsat",
+          "elapsed_ms": 3690.28
+        },
+        "u3_0_eq_7": {
+          "status": "unsat",
+          "elapsed_ms": 2738.4
+        }
+      },
+      "elapsed_ms": 13573.57
+    },
+    "coset_affine_s16_4d0c_t4": {
+      "regime": "4d0c_t4_non_affine_coset_affine_S16",
+      "scope_note": "full_4bit_x",
+      "non_affine_restoring_exists": true,
+      "distinct_non_affine_witnesses_audited": 8,
+      "stop_reason": "completed_target_samples",
+      "any_top_and_solvable": false,
+      "exact_max_subspace_anf_degree_observed": 2,
+      "subspace_dims_observed": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        6,
+        5,
+        6
+      ],
+      "exhaustive_all_s16_status": "OPEN_NOT_EXHAUSTIVELY_CLOSED",
+      "elapsed_ms": 9989.7,
+      "sample0": {
+        "sample": 0,
+        "u1": [
+          0,
+          5,
+          6,
+          3,
+          7,
+          2,
+          1,
+          4,
+          8,
+          13,
+          14,
+          11,
+          15,
+          10,
+          9,
+          12
+        ],
+        "u2": [
+          0,
+          1,
+          8,
+          9,
+          5,
+          4,
+          13,
+          12,
+          7,
+          15,
+          6,
+          14,
+          2,
+          10,
+          3,
+          11
+        ],
+        "u3": [
+          15,
+          2,
+          1,
+          12,
+          14,
+          3,
+          0,
+          13,
+          7,
+          10,
+          9,
+          4,
+          6,
+          11,
+          8,
+          5
+        ],
+        "computable_fn_subspace_dim": 5,
+        "exact_max_anf_degree": 1,
+        "top_and_solvable": false
+      }
+    },
+    "coset_affine_s16_4d1c_t4": {
+      "regime": "4d1c_t4_non_affine_coset_affine_S16",
+      "scope_note": "peeled_xhi1_3bit_xlo_slice_only",
+      "non_affine_restoring_exists": true,
+      "distinct_non_affine_witnesses_audited": 8,
+      "stop_reason": "completed_target_samples",
+      "any_top_and_solvable": false,
+      "exact_max_subspace_anf_degree_observed": 2,
+      "subspace_dims_observed": [
+        5,
+        6,
+        6,
+        6,
+        6,
+        5,
+        5,
+        4
+      ],
+      "exhaustive_all_s16_status": "OPEN_NOT_EXHAUSTIVELY_CLOSED",
+      "elapsed_ms": 5763.18,
+      "sample0": {
+        "sample": 0,
+        "u1": [
+          0,
+          5,
+          10,
+          15,
+          12,
+          9,
+          6,
+          3,
+          7,
+          2,
+          14,
+          11,
+          8,
+          13,
+          1,
+          4
+        ],
+        "u2": [
+          0,
+          2,
+          14,
+          12,
+          11,
+          9,
+          5,
+          7,
+          13,
+          15,
+          3,
+          1,
+          6,
+          4,
+          8,
+          10
+        ],
+        "u3": [
+          4,
+          9,
+          11,
+          1,
+          13,
+          7,
+          2,
+          15,
+          10,
+          0,
+          5,
+          8,
+          3,
+          14,
+          12,
+          6
+        ],
+        "computable_fn_subspace_dim": 5,
+        "exact_max_anf_degree": 2,
+        "top_and_solvable": false
+      }
+    }
+  },
+  "hpr26_vs_thm6_tradeoff": [
+    {
+      "b": 3,
+      "s_in_bits": 6,
+      "N_states": 64,
+      "thm6_nonlinear": {
+        "m": 3,
+        "dirty_bits": 6,
+        "clean_bits": 3,
+        "total_state_bits": 9,
+        "t_calls_per_bit": 4,
+        "t_calls_full_node": 12,
+        "agl_t_min_same_space": 5,
+        "fixed_rom_bits": 0,
+        "field_arith": "GF(2)_XOR_AND_only"
+      },
+      "hpr26_z6": {
+        "cells": 11,
+        "encoded_dirty_bits": 33,
+        "exact_group_log2_bits": 28.43,
+        "t_calls_full_node": 4,
+        "rom_bits_est": 2376,
+        "field_arith": "F_7"
+      },
+      "hpr26_z30": {
+        "cells": 6,
+        "encoded_dirty_bits": 30,
+        "exact_group_log2_bits": 29.44,
+        "t_calls_full_node": 12,
+        "rom_bits_est": 4205,
+        "field_arith": "F_31"
+      },
+      "dirty_ratio_z6_over_thm6": 5.5,
+      "dirty_ratio_z30_over_thm6": 5.0,
+      "mv_note": "exact_verified_code"
+    },
+    {
+      "b": 6,
+      "s_in_bits": 12,
+      "N_states": 4096,
+      "thm6_nonlinear": {
+        "m": 4,
+        "dirty_bits": 12,
+        "clean_bits": 8,
+        "total_state_bits": 20,
+        "t_calls_per_bit": 5,
+        "t_calls_full_node": 30,
+        "agl_t_min_same_space": 6,
+        "fixed_rom_bits": 0,
+        "field_arith": "GF(2)_XOR_AND_only"
+      },
+      "hpr26_z6": {
+        "cells": 67,
+        "encoded_dirty_bits": 201,
+        "exact_group_log2_bits": 173.19,
+        "t_calls_full_node": 4,
+        "rom_bits_est": 1646592,
+        "field_arith": "F_7"
+      },
+      "hpr26_z30": {
+        "cells": 10,
+        "encoded_dirty_bits": 50,
+        "exact_group_log2_bits": 49.07,
+        "t_calls_full_node": 12,
+        "rom_bits_est": 409600,
+        "field_arith": "F_31"
+      },
+      "dirty_ratio_z6_over_thm6": 16.75,
+      "dirty_ratio_z30_over_thm6": 4.17,
+      "mv_note": "explicit_crt_construction_upper_bound"
+    },
+    {
+      "b": 9,
+      "s_in_bits": 18,
+      "N_states": 262144,
+      "thm6_nonlinear": {
+        "m": 5,
+        "dirty_bits": 20,
+        "clean_bits": 15,
+        "total_state_bits": 35,
+        "t_calls_per_bit": 6,
+        "t_calls_full_node": 54,
+        "agl_t_min_same_space": 7,
+        "fixed_rom_bits": 0,
+        "field_arith": "GF(2)_XOR_AND_only"
+      },
+      "hpr26_z6": {
+        "cells": 515,
+        "encoded_dirty_bits": 1545,
+        "exact_group_log2_bits": 1331.26,
+        "t_calls_full_node": 4,
+        "rom_bits_est": 810024960,
+        "field_arith": "F_7"
+      },
+      "hpr26_z30": {
+        "cells": 25,
+        "encoded_dirty_bits": 125,
+        "exact_group_log2_bits": 122.67,
+        "t_calls_full_node": 12,
+        "rom_bits_est": 65536000,
+        "field_arith": "F_31"
+      },
+      "dirty_ratio_z6_over_thm6": 77.25,
+      "dirty_ratio_z30_over_thm6": 6.25,
+      "mv_note": "explicit_crt_construction_upper_bound"
+    },
+    {
+      "b": 12,
+      "s_in_bits": 24,
+      "N_states": 16777216,
+      "thm6_nonlinear": {
+        "m": 6,
+        "dirty_bits": 30,
+        "clean_bits": 24,
+        "total_state_bits": 54,
+        "t_calls_per_bit": 7,
+        "t_calls_full_node": 84,
+        "agl_t_min_same_space": 8,
+        "fixed_rom_bits": 0,
+        "field_arith": "GF(2)_XOR_AND_only"
+      },
+      "hpr26_z6": {
+        "cells": 4099,
+        "encoded_dirty_bits": 12297,
+        "exact_group_log2_bits": 10595.76,
+        "t_calls_full_node": 4,
+        "rom_bits_est": 412618850304,
+        "field_arith": "F_7"
+      },
+      "hpr26_z30": {
+        "cells": 66,
+        "encoded_dirty_bits": 330,
+        "exact_group_log2_bits": 323.85,
+        "t_calls_full_node": 12,
+        "rom_bits_est": 11072962560,
+        "field_arith": "F_31"
+      },
+      "dirty_ratio_z6_over_thm6": 409.9,
+      "dirty_ratio_z30_over_thm6": 11.0,
+      "mv_note": "explicit_crt_construction_upper_bound"
+    }
+  ],
+  "all_passed": true
+}
