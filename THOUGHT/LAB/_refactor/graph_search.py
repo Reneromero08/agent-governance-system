@@ -369,16 +369,74 @@ def prune_documents(send, removed):
             raise ValueError("Incomplete document removal")
 
 
+class XerjStartupTimeout(TimeoutError):
+    """No document request has been sent to this server yet."""
+
+
+def startup_activity(pid):
+    """Sample the server itself, not pressure from unrelated host processes."""
+    root = Path("/proc") / str(pid)
+    try:
+        reads = int((root / "io").read_text().splitlines()[0].split()[1])
+        queued = int((root / "schedstat").read_text().split()[1])
+        blocked = (root / "stat").read_text().rsplit(")", 1)[1].split()[0] == "D"
+        return reads, queued, blocked
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def await_xerj(server, url, background):
+    """Probe immediately. Extend only a live, progressing or stalled indexer."""
+    import urllib.request
+    import urllib.error
+    start = time.monotonic()
+    deadline = start + 15
+    last = "no response"
+    previous = startup_activity(server.pid) if background else None
+    while True:
+        code = server.poll()
+        elapsed = time.monotonic() - start
+        if code is not None:
+            raise RuntimeError(f"XERJ exited during startup: code={code} elapsed={elapsed:.2f}s last={last}")
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            current = startup_activity(server.pid) if background else None
+            detail = f"elapsed={elapsed:.2f}s last={last} activity(read_chars,queued_ns,blocked)={previous}->{current}"
+            if (not previous or not current or elapsed >= 60
+                    or not (current[0] > previous[0] or current[1] - previous[1] >= 10**9 or current[2])):
+                raise XerjStartupTimeout(detail)
+            previous = current
+            deadline = min(start + 60, deadline + 15)
+            print(f"XERJ extending startup to {deadline-start:.0f}s: {detail}", file=sys.stderr, flush=True)
+            continue
+        try:
+            with urllib.request.urlopen(url, timeout=min(1, remaining)):
+                return
+        except urllib.error.HTTPError as exc:
+            exc.close()
+            if exc.code not in (502, 503, 504):
+                raise
+            last = f"HTTP {exc.code}"
+        except OSError as exc:
+            reason = getattr(exc, "reason", exc)
+            last = f"{type(reason).__name__} errno={getattr(reason, 'errno', None)}"
+        time.sleep(min(.1, max(0, deadline - time.monotonic())))
+
+
 def documents(request):
     """Short-lived XERJ inside a private network namespace. No host listener."""
     import urllib.request
     import urllib.error
+    from collections import deque
+    from threading import Thread
+    background = "query" not in request
     job = Path("/job")
     (job / "config.toml").write_text('[embedding]\nlocal_model_dir = "/models/minilm"\n')
     server = subprocess.Popen(["/tools/xerj", "--config", "/job/config.toml", "--data-dir", "/job/index",
                                "--bind", "127.0.0.1", "--port", "9520", "--insecure",
                                "--disable-feedback", "--embed-mode", "neural"],
-                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                              stdout=subprocess.PIPE if background else subprocess.DEVNULL,
+                              stderr=subprocess.STDOUT)
     url = "http://127.0.0.1:9520/"
 
     def send(path, data, method="POST", bulk=False):
@@ -387,17 +445,21 @@ def documents(request):
                                                              if bulk else "application/json"})
         with urllib.request.urlopen(req, timeout=120) as reply:
             return json.load(reply)
+    # Drain continuously so verbose startup cannot block on a full pipe.
+    # Only report a bounded tail on startup failure, before sending any rows.
+    tail = deque(maxlen=2)
+    def drain():
+        with server.stdout:
+            while chunk := server.stdout.read1(2048):
+                tail.append(chunk)
+
+    reader = Thread(target=drain, daemon=True) if background else None
+    ready = False
     try:
-        for _ in range(150):
-            if server.poll() is not None:
-                raise RuntimeError("XERJ failed to start")
-            try:
-                with urllib.request.urlopen(url, timeout=1):
-                    break
-            except OSError:
-                time.sleep(.1)
-        else:
-            raise RuntimeError("XERJ offline")
+        if reader:
+            reader.start()
+        await_xerj(server, url, background)
+        ready = True
         if "query" in request:
             q = request["query"]
             obj = {"hybrid": {"queries": [
@@ -432,6 +494,10 @@ def documents(request):
         if server.poll() is None:
             server.terminate()
             server.wait(timeout=45)
+        if reader and reader.ident is not None:
+            reader.join(timeout=1)
+            if not ready:
+                print(f"XERJ startup log tail: {b''.join(tail)[-2048:]!r}", file=sys.stderr)
 
 
 def docs_run(request):
@@ -445,7 +511,10 @@ def docs_run(request):
         fcntl.flock(lock, fcntl.LOCK_EX)
         out = subprocess.check_output(cmd, input=json.dumps(request).encode(), timeout=1200,
                                       stderr=subprocess.DEVNULL if "query" in request else None)
-    return json.loads(out)
+    result = json.loads(out)
+    if isinstance(result, dict) and "startup_timeout" in result:
+        raise XerjStartupTimeout(result["startup_timeout"])
+    return result
 
 
 def lexical(query):
@@ -548,7 +617,7 @@ def publish(name, summary, generation, old, *, worker_ran=True):
     return state
 
 
-RECHECK_DELAYS = {"calls": (20, 40, 80, 160), "semantic": (20, 40, 80)}
+RECHECK_DELAYS = {"calls": (20, 40, 80, 160), "semantic": (20, 40, 80), "docs": (20, 40, 80)}
 
 
 def schedule_recheck(name, delay):
@@ -573,11 +642,13 @@ def schedule_recheck(name, delay):
 def run_scheduled(name, live, old):
     """Allow the watcher one poll after publication. Back off under sustained churn."""
     started = int(time.time())
-    refresh_engine = {"calls": refresh_calls, "semantic": refresh_semantic}[name]
-    current = old
-    if refresh_engine(live, old):
+    refresh_engine = {"calls": refresh_calls, "semantic": refresh_semantic, "docs": refresh_docs}[name]
+    retry = refresh_engine(live, old)
+    if not retry and "recheck_at" not in old:
+        return
+    current = read_state()[name]
+    if retry:
         # Preserve the worker's actual publication or deferral, including its slot.
-        current = read_state()[name]
         interval = 600 if name == "calls" else 120
         rounds = old.get("rounds", 0) if started - old.get("recheck_at", 0) < interval else 0
         delays = RECHECK_DELAYS[name]
@@ -731,6 +802,41 @@ def refresh_semantic(live, old):
     return True
 
 
+def refresh_docs(live, old):
+    """Schedule extra checks only for confirmed pre-write readiness timeouts."""
+    start = memory_pressure()
+    _, files, _ = snapshot(live)
+    generation = document_generation(files)
+    if index_current("docs", old, generation):
+        return False
+    with closing(sqlite3.connect(BASE / "docs/manifest.db")) as db, db:
+        db.execute("CREATE TABLE IF NOT EXISTS documents(path TEXT PRIMARY KEY,sha)")
+        db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS excerpts USING fts5(path,sha UNINDEXED,text)")
+        indexed = dict(db.execute("SELECT * FROM documents"))
+        cached = dict(db.execute("SELECT path,sha FROM excerpts"))
+        batch = document_batch(live, generation, files, indexed, cached)
+        if batch is None:
+            record("docs", dict(old, deferred=int(time.time()), pressure="Markdown changed during scan"))
+            print("docs: Markdown still differs from the graph. Retrying on the next timer.", flush=True)
+            return
+        generation, keep, rows = batch
+        try:
+            worker_ran = sync_documents(db, keep, indexed, cached, rows, old, start)
+        except XerjStartupTimeout as exc:
+            # sync_documents invalidated the generation before launching XERJ.
+            # Keep pending IDs for reconciliation even if the checkout reverts.
+            record("docs", dict(old, generation=None, deferred=int(time.time()),
+                                pressure="XERJ startup timeout"))
+            print(f"XERJ startup timeout: {exc}", flush=True)
+            return True
+        if worker_ran is None:
+            return
+        summary = dict(files_indexed=len(keep))
+    publish("docs", summary, generation, old, worker_ran=worker_ran)
+    print("docs", summary, flush=True)
+    return False
+
+
 def refresh(name):
     import fcntl
     if name not in ("calls", "semantic", "docs"):
@@ -741,39 +847,17 @@ def refresh(name):
     with (STATE / (name+".lock")).open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         old = read_state().get(name, {})
-        if name in RECHECK_DELAYS:
-            return run_scheduled(name, live_graph, old)
-        start = memory_pressure()
-        _, files, _ = snapshot(live_graph)
-        generation = document_generation(files)
-        if index_current(name, old, generation):
-            return
-        if name == "docs":
-            with closing(sqlite3.connect(BASE / "docs/manifest.db")) as db, db:
-                db.execute("CREATE TABLE IF NOT EXISTS documents(path TEXT PRIMARY KEY,sha)")
-                db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS excerpts USING fts5(path,sha UNINDEXED,text)")
-                indexed = dict(db.execute("SELECT * FROM documents"))
-                cached = dict(db.execute("SELECT path,sha FROM excerpts"))
-                batch = document_batch(live_graph, generation, files, indexed, cached)
-                if batch is None:
-                    record("docs", dict(old, deferred=int(time.time()), pressure="Markdown changed during scan"))
-                    print("docs: Markdown still differs from the graph. Retrying on the next timer.", flush=True)
-                    return
-                generation, keep, rows = batch
-                worker_ran = sync_documents(db, keep, indexed, cached, rows, old, start)
-                if worker_ran is None:
-                    return
-                summary = dict(files_indexed=len(keep))
-        else:
-            raise ValueError("Unknown index")
-        publish(name, summary, generation, old, worker_ran=worker_ran)
-        print(name, {k: v for k, v in summary.items() if k != "extensions"}, flush=True)
+        return run_scheduled(name, live_graph, old)
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "update":
         refresh(sys.argv[2])
     elif sys.argv[1] == "docs":
-        print(json.dumps(documents(json.load(sys.stdin))))
+        try:
+            result = documents(json.load(sys.stdin))
+        except XerjStartupTimeout as exc:
+            result = {"startup_timeout": str(exc)}
+        print(json.dumps(result))
     elif sys.argv[1] == "semantic":
         print(json.dumps(semantic(json.load(sys.stdin))))

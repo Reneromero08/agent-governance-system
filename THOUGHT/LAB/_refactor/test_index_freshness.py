@@ -81,7 +81,7 @@ def test_timer_is_scoped_to_guarded_semantic_service(monkeypatch):
     assert "--unit=ags-graph-semantic-recheck" in cmd
     assert cmd[-1] == "ags-graph-index@semantic.service"
     with pytest.raises(ValueError):
-        g.schedule_recheck("docs", 20)
+        g.schedule_recheck("unknown", 20)
     assert run.call_count == 1
 
 
@@ -135,3 +135,37 @@ def test_xerj_failed_publication_cannot_look_current_on_revert(indexes, tmp_path
     g.snapshot.return_value = ("reverted", {"code.py": "edited"}, {})
     assert indexes("docs")["generation"] == first["generation"]
     g.docs_run.assert_called_with(dict(rows=[], removed=["temp.md"], expected=0))
+
+
+def test_xerj_timeout_keeps_pending_ids_and_retries_fresh_documents(indexes, tmp_path):
+    indexes("docs")
+    path = tmp_path / "guide.md"
+    path.write_bytes(b"draft")
+    g.snapshot.return_value = ("one", {"guide.md": hashlib.sha256(b"draft").hexdigest()}, {})
+    g.docs_run.side_effect = g.XerjStartupTimeout("elapsed=15")
+    for n in range(4):
+        state = indexes("docs")
+        assert state["generation"] is None and state["pressure"] == "XERJ startup timeout"
+        assert ("recheck_at" in state) == (n < 3)
+    assert g.schedule_recheck.call_args_list == [call("docs", n) for n in (20, 40, 80)]
+    path.write_bytes(b"published")
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    files = {"guide.md": sha}
+    g.snapshot.return_value = ("two", files, {})
+    indexes("docs")
+    g.docs_run.side_effect = None
+    state = indexes("docs")
+    assert state["generation"] == g.document_generation(files)
+    assert "recheck_at" not in state and "pressure" not in state
+    assert g.docs_run.call_args.args[0]["rows"] == [("guide.md", sha, "guide\npublished")]
+    assert g.schedule_recheck.call_count == 4
+
+
+def test_xerj_integrity_failure_never_retried_as_timeout(indexes, tmp_path):
+    (tmp_path / "guide.md").write_bytes(b"test")
+    g.snapshot.return_value = ("new", {"guide.md": hashlib.sha256(b"test").hexdigest()}, {})
+    g.docs_run.side_effect = ValueError("XERJ document count differs from the graph")
+    with pytest.raises(ValueError, match="document count"):
+        indexes("docs")
+    assert g.read_state()["docs"]["generation"] is None
+    g.schedule_recheck.assert_not_called()

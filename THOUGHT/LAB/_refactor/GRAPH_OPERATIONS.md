@@ -51,6 +51,19 @@ manifest before publishing a generation. Interrupted writes leave pending
 IDs for reconciliation on retry. Search still checks each result against
 the current file hash because the checkout can change between refreshes.
 
+XERJ probes readiness immediately and then every 100 ms. After 15 seconds
+the background worker grants another 15 seconds if the server read more
+data, waited at least one second for CPU, or is blocked in the kernel.
+It stops extending at 60 seconds. Interactive searches keep a 15-second
+startup budget and can fall back to local text search.
+
+Only a background readiness timeout requests extra checks at 20, 40 and
+80 seconds. Each check reopens the current snapshot and reconciles pending
+IDs. A process exit, rejected batch or count mismatch still fails the run.
+Inspect `journalctl --user -u ags-graph-index@docs.service` for elapsed
+time, probe errors, activity samples and up to 2 KiB of startup output.
+The worker captures that diagnostic before sending any document rows.
+
 Before launching an optional index worker, AGS compares available memory with
 the last peak of that worker's own service, including sandbox processes.
 Outside a dedicated service it falls back to child peak RSS. Metadata-only
