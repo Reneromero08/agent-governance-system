@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · assumptions behind C-Wall 2
+
+[Recursive block extension](BLOCKLIFT.md) · Codex-KB151-Audit, personal work.
+Identify which implementation assumptions impose a square-root bill,
+then test their elimination including off-cube recursion.
+
+**Active · three rounds frozen.** Stop after the block extension audit.
+
 ## Persistent research goal · dynamic forgetting targeting C-Wall 2
 
 [Adaptive output retirement](RETIRE.md) · Codex-KB151-Audit, personal work.
