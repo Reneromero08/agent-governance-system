@@ -8,6 +8,40 @@ CORE_TARGET: Q31 and Q34 non-interfering infrastructure, blind challenge suite, 
 BRANCH_STATUS: OPEN
 OFF_MOONSHOT: standalone frontier aids and independent verifiers outside live experiment directories
 
+## Find a CatOS result
+
+Start with the version that produced the measurement. The paired trials
+and summary for that version share a `plan_sha256`. The follow-up audits
+change the comparison, so cite them separately.
+
+| Measurement | Original record | Follow-up |
+| --- | --- | --- |
+| [V28 · Full VRAM](v28_catos_v1_full_vram/README.md) | [Gate](v28_catos_v1_full_vram/catos_core/python/v28_catos_gate_suite.py) · [Pairs](v28_catos_v1_full_vram/catos_v28_pairs.json) · [Results](v28_catos_v1_full_vram/catos_v28_results.json) | [54A · Qwen 7B memory limit](neo_catalytic_bridge/compass_wave54a_v28_redteam_and_fair_qwen7b_oom_results.json) |
+| [V29 · Self-catalytic attention](v29_catos_v1_1_self_catalytic/README.md) | [Gate](v29_catos_v1_1_self_catalytic/catos_core/python/v29_catos_gate_suite.py) · [Pairs](v29_catos_v1_1_self_catalytic/catos_v29_pairs.json) · [Results](v29_catos_v1_1_self_catalytic/catos_v29_results.json) | [55A · Asynchronous PCIe comparison and 28-layer run](neo_catalytic_bridge/wave55a_v29_async_and_28layer_selfcat_results.json) |
+
+For the NEO bridge, follow the [driver](neo_catalytic_bridge/run_neo_catalytic_bridge.py)
+to its [results](neo_catalytic_bridge/neo_catalytic_bridge_results.json),
+[bank sweep](neo_catalytic_bridge/neo_multibank_sweep_results.json) and
+[BF16 attention test](neo_catalytic_bridge/neo_bf16_k16_cat_attention_results.json).
+For belief revision, compare [54B](neo_catalytic_bridge/wave54b_live_qwen_belief_revision_results.json)
+with [55B’s attribution test](neo_catalytic_bridge/wave55b_true_persistent_belief_revision_results.json).
+
+<details>
+<summary>Trace the earlier systems by version</summary>
+
+- **Execution** — [V17 frontier](v17_frontier/README.md) → [V18 live catalyst](v18_live_catalyst/README.md) → [V19 full catalytic](v19_full_catalytic/README.md) → [V20 server](v20_catalytic_server/README.md).
+- **Compute** — [V21 hypercore](v21_unified_hypercore/README.md) → [V22 concurrent transformer](v22_gpu_concurrent_transformer/README.md) → [V23 kernel and library](v23_catkernel_libcatmem/README.md).
+- **Operating system** — [V24 kernel](v24_catkernel_os_v2/README.md) → [V25 runtime](v25_catmem_os_runtime_8gb/README.md) → [V26 cognitive OS](v26_cognitive_cat_os/README.md) → [V27 live Qwen](v27_live_qwen_cognitive_os/README.md).
+
+</details>
+
+## Compass tools and challenges
+
+Other entry points include the [Knowability study records](knowability_bridge/study_records/README.md),
+[phase tape driver](qemu_phase_tape/run_qemu_phase_tape.py),
+[symmetry transport core](symmetry_transport/symmetry_core.py) and
+[round five challenge](blind_bridge_suite_v5/README.md).
+
 Six standalone, zero-interference modules built to unblock open bottlenecks across `self_expanding_compass` (`01a267bf`), `automorphic_instruments` / `geometry_of_knowability` (`01a2692a`), and the Wall 3/4 audit follow-ups:
 
 1. **[aperture_widening/](aperture_widening/widen_aperture.py)** (`widen_aperture.py`, `Widening.lean`, `LockedColumns.lean`, `locked_column_archive_check.py`, JSON results)
