@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [What survives a fresh start?](filament.md) | [Audit](FILAMENT_TEST.md) · [Reset](FILAMENT_RESET.md) | [Witnesses](filament_receipt.json) · [Exact costs](filament_reset.json) | [Replay](audit_filament.py) · [Lean](Filament.lean) · [Trees](filament_reset.py) |
 | [When an answer changes the next measurement](latticework.md) | [Test](LATTICEWORK_TEST.md) | [Pairs](latticework_pairs.json) · [Ledger](latticework_ledger.json) | [Compiler](latticework.py) · [Replay](audit_latticework.py) · [Attribution](latticework_proof.py) |
 | [What does a four-bit instrument give up?](damask.md) | [Test](DAMASK_TEST.md) | [Pairs](damask_pairs.json) · [Ledger](damask_ledger.json) | [Compiler](damask.py) · [Replay](audit_damask.py) · [Capacity](damask_capacity.py) |
 | [What survives a change of wiring?](salvage.md) | [Protocol](SALVAGE_TEST.md) | [Receipt](salvage_receipt.json) | [Audit](audit_salvage.py) · [Repair](salvage.py) · [Proof](Salvage.lean) |
