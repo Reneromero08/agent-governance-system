@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/048",
+  "change": "From predicting bits to learning the cost of an instrument itself by inventing substitution experiments. New anonymous calibration interfaces and disjoint archive blocks.",
+  "objective": "Infer a universally checkable experimental cost model from scalar interventions, then choose exact cheapest lossless encodings on unseen workloads.",
+  "metric": "Distinct paid scalar meter calls from empty memory through universal certification and deployment verification, per meter.",
+  "direction": "min",
+  "mechanism": "Use failures of substitutability to synthesize nested test contexts and compile a weighted binary tree machine. Interpret it under minimization for a new workload.",
+  "baseline": "Better of an independent privileged analytic certificate with greedy tests and a blind full table of substitution measurements. Both must certify from actual readings.",
+  "baseline_reason": "Separate discovering the meter from confirming the known answer. The direct verifier gets the exact law to propose a small certificate but cannot assume the meter obeys it. Also report zero-calibration white-box control outside the black-box contract.",
+  "prediction": "Save at least one call against both on each meter. All laws and downstream optima must be exact and every panel must need a learned distinction.",
+  "falsifier": "Any counterexample to the induced machine, loss to direct verification, unchanged capability with one state or invalid memo replay stops the gate. Test unbounded recompilation separately.",
+  "intervention": "Number of strictly necessary levels of surrounding context, computed by exact refinement from an undifferentiated residual. Require a failed equality and collapse with all tests removed on retained evidence.",
+  "negative_control": "Regenerate each learner from the sealed memo in reverse insertion order without a meter. Count discrepancies. Cross-check all reachable state pairs against independent truth.",
+  "uncertainty_method": "Exact finite certificates, counts and census of frozen archive workloads. No stochastic estimates or population generalization.",
+  "min_effect": 1,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "calls": 100000,
+    "leaves": 5000000,
+    "blocks": 16
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "bisect",
+    "span2",
+    "span3",
+    "span4"
+  ]
+}
