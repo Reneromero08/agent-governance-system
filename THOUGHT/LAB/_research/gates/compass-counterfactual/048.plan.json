@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/047",
+  "change": "Remove candidate tables and named stations. Synthesize a reusable Boolean measurement language from failures on earlier anonymous populations, with fresh data and exact intervention tests.",
+  "objective": "Recover complete joint populations from fewer aggregate readings, using newly learned prediction errors to build later instruments.",
+  "metric": "Total number of scalar counts paid across all blocks including cold start for exact recovery of every row-pattern histogram.",
+  "direction": "min",
+  "mechanism": "Induce triangular Boolean circuits from prior recovered populations. Compile a failed prediction as a new sensor and localize its exceptions by pooled measurements. Relearn the next program from measured outcomes.",
+  "baseline": "Best total of direct counting, unpredicted pooling, prior prefix lookup, strongest two-input raw predictor, and exact combination of lookup with raw fallback, all with the same learned order.",
+  "baseline_reason": "The raw compiler tests necessity of synthesized inputs. A full prefix lookup and fallback allow memorization and direct recompilation without a wiring limit. Direct measurement tests whether learning pays.",
+  "prediction": "Save 100 or more counts per panel with at least one chain of two necessary, cost-saving learned-wire uses on each.",
+  "falsifier": "No credit for wire naming, training accuracy without transfer, an equivalent substitute or any incorrect histogram. No unrestricted irreducibility claim when recompilation recovers the test.",
+  "intervention": "Number of evaluation blocks with two linked losses after deleting learned error sensors and refitting from all preserved evidence, tested separately at each edge.",
+  "negative_control": "Recompile every live probe as an unrestricted prefix lookup, require equal histories and costs. Reversing hidden row order must preserve replies.",
+  "uncertainty_method": "Exact replay on immutable panels. Distinct blocks of correlated real data. No population inference.",
+  "min_effect": 100,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "blocks": 16,
+    "calls": 131072,
+    "rows": 8192,
+    "per_block": 8192
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "ink",
+    "source"
+  ]
+}
