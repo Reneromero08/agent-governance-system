@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v25_catmem_os_runtime_8gb/catmem_os_8gb_pairs.json",
+  "sha256": "71555b5138bb9fc6ea23d2b57f3f504e696c9895a0d255294622c7c3cfcb2b79",
+  "replay": ".venv-linux/bin/python -B THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v25_catmem_os_runtime_8gb/v25_catmem_os_suite.py",
+  "limits": "Measured on one local NVIDIA GeForce RTX 3060 (sm_86, 12 GB GDDR6, P0-warmed pinned PCIe ~15.5-19.3 GB/s). The 64-layer 8.00 GB GPU Transformer uses deterministic int16 Q10 weights and single-token elementwise tf_attn_mix rather than pre-trained Qwen KV-cached weights. Stratum 2 synthesizes 4,194,304 candidate doc vectors on the fly around 8 virgin real-repo 3-gram query embeddings (using p_target_doc for planted needle alignment and host-side 2-hop lookup after GPU argmax). Pillar 1 LD_PRELOAD rescues unmodified legacy binaries via catmemd-managed reclaimable disk-backed MAP_SHARED overflow arenas (distinct from catmemd true in-place reversible catalytic BF16 bank borrowing). All five formal C-Walls remain OPEN."
+}
