@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/mica_pairs.json",
+  "sha256": "1e7610d33c92f35bc8599aeeb143b8e3c20ae166b0c6628159a04b1ad29d38eb",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_mica.py check",
+  "limits": "Isolated random Eigen weights, last-token readout, simulated int4. Recompiled derivative and legal motions. Analytic additive matched complex and won power. No autonomous architecture or deployment claim."
+}
