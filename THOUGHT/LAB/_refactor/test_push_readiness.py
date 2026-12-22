@@ -89,6 +89,7 @@ def test_errors_and_nonlab_routes_never_cached(monkeypatch):
 def test_cache_still_checks_live_remote_and_index(monkeypatch):
     monkeypatch.setattr(pr, "validate_checkout", lambda: None)
     monkeypatch.setattr(pr, "endpoints", lambda: (BASE, HEAD))
+    monkeypatch.setattr(pr, "snapshot_status", lambda *args: "snapshot")
     monkeypatch.setattr(pr, "check_commit", Mock(return_value=LAB))
     monkeypatch.setattr(pr.scope, "staged_paths", Mock(side_effect=[(), ("staged",)]))
     monkeypatch.setattr(pr, "git", Mock(side_effect=[b"0", HEAD.encode(), b"0", HEAD.encode(),
@@ -100,3 +101,46 @@ def test_cache_still_checks_live_remote_and_index(monkeypatch):
         assert run.hits == 1
         with pytest.raises(ValueError, match="differs"):
             pr.report(run, live=True)
+
+
+def test_snapshot_stays_pinned_when_agent_stages_and_advances_main(monkeypatch):
+    newer = "c" * 40
+    monkeypatch.setattr(pr, "validate_checkout", lambda: None)
+    monkeypatch.setattr(pr, "endpoints", Mock(side_effect=[(BASE, HEAD), (BASE, newer)]))
+    monkeypatch.setattr(pr.scope, "staged_paths", lambda: ("busy",))
+    monkeypatch.setattr(pr, "git", Mock(side_effect=[b"0", HEAD.encode(), b"local"]))
+    validate = Mock()
+    monkeypatch.setattr(pr.snapshot_push, "validate", validate)
+    result = pr.report(lambda _: LAB, pin=BASE + ".." + HEAD)
+    assert "Lab snapshot eligible" in result and "ordinary push only" in result
+    assert validate.call_args.args[0] == BASE + ".." + HEAD
+    assert validate.call_args.args[1][0].local_sha == HEAD
+
+
+def test_snapshot_never_uses_cached_main_authorization(monkeypatch):
+    monkeypatch.setattr(pr.snapshot_push, "validate", Mock())
+    monkeypatch.setattr(pr, "git", lambda *a: b"local")
+    monkeypatch.setattr(pr.pre_push_guard, "load_receipt", Mock(side_effect=[
+        {"head": HEAD, "base_sha": BASE}, None, {"head": HEAD, "base_sha": HEAD}]))
+    assert "matching receipt" in pr.snapshot_status(BASE, HEAD, True)
+    assert "blocked" in pr.snapshot_status(BASE, HEAD, True)
+    with pytest.raises(ValueError, match="blocked"):
+        pr.snapshot_status(BASE, HEAD, True, strict=True)
+
+
+def test_reject_stale_pin_before_inspecting(monkeypatch):
+    monkeypatch.setattr(pr, "validate_checkout", lambda: None)
+    monkeypatch.setattr(pr, "endpoints", lambda: (BASE, HEAD))
+    with pytest.raises(ValueError, match="origin/main"):
+        pr.report(None, pin="c" * 40 + ".." + HEAD)
+
+
+def test_snapshot_policy_dependencies_pinned():
+    assert pr.Path(pr.snapshot_push.__file__).resolve() in installer.INPUTS
+    assert pr.Path(pr.pre_push_guard.__file__).resolve() in installer.INPUTS
+
+
+def test_boundary_never_advertises_snapshot(monkeypatch):
+    monkeypatch.setattr(pr, "git", Mock(side_effect=[b"0", HEAD.encode()]))
+    with pytest.raises(ValueError, match="ordinary"):
+        pr.inspect(BASE, HEAD, lambda _: pr.scope.PathClass.LAB_BOUNDARY_CONTROL, True, True)

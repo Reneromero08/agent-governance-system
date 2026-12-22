@@ -14,6 +14,7 @@ OWNER = "# Managed by AGS Lab push readiness"
 INPUTS = (WORKER, Path(__file__).resolve(), *(ROOT / p for p in (
     ".githooks/pre-commit", ".githooks/pre-push", "CAPABILITY/__init__.py",
     "CAPABILITY/TOOLS/__init__.py", "CAPABILITY/TOOLS/utilities/__init__.py",
+    "CAPABILITY/TOOLS/utilities/pre_push_guard.py", "CAPABILITY/TOOLS/utilities/snapshot_push.py",
     "CAPABILITY/TOOLS/utilities/lab_scope.py", "CAPABILITY/TOOLS/utilities/lab_checks.py",
 )))
 

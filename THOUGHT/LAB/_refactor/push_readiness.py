@@ -11,7 +11,7 @@ import sys
 LAB = Path(__file__).resolve().parents[1]
 ROOT = LAB.parents[1]
 sys.path.insert(0, str(ROOT))
-from CAPABILITY.TOOLS.utilities import lab_checks, lab_scope as scope
+from CAPABILITY.TOOLS.utilities import lab_checks, lab_scope as scope, pre_push_guard, snapshot_push
 
 if __package__:
     from . import install_push_readiness as install
@@ -133,7 +133,22 @@ def cached_report(live):
         return f"{result} | {check.checked} checked, {check.hits} reused"
 
 
-def inspect(base, head, check):
+def snapshot_status(base, head, main, strict=False):
+    ref = pre_push_guard.PushRef(head, head, MAIN, base)
+    url = os.fsdecode(git("remote", "get-url", "origin").strip())
+    snapshot_push.validate(f"{base}..{head}", (ref,), "origin", url)
+    if main:
+        receipt = pre_push_guard.load_receipt(ROOT / "LAW/CONTRACTS/_runs/ALLOW_PUSH.token")
+        decision = pre_push_guard.validate_push((ref,), receipt)
+        if not decision.allowed:
+            if strict:
+                raise ValueError(f"MAIN snapshot blocked: {decision.reason}")
+            return f"MAIN snapshot blocked: {decision.reason}"
+        return "MAIN snapshot has matching receipt"
+    return "Lab snapshot eligible for fresh hook checks"
+
+
+def inspect(base, head, check, snapshots=False, strict=False):
     if git("rev-list", "--count", head + ".." + base).strip() != b"0":
         raise ValueError("Remote base is ahead or diverged")
     commits = git("rev-list", "--reverse", base + ".." + head).decode().splitlines()
@@ -144,27 +159,40 @@ def inspect(base, head, check):
         except (scope.ScopeViolation, ValueError, subprocess.CalledProcessError) as exc:
             raise ValueError(f"{commit}: {exc}") from exc
     if scope.PathClass.LAB_BOUNDARY_CONTROL in routes:
-        return "BOUNDARY acceptance and main gate required"
+        if strict:
+            raise ValueError("Boundary maintenance needs the ordinary push route")
+        return "BOUNDARY acceptance and main gate required (ordinary push only)"
     if scope.PathClass.MAIN in routes:
+        if snapshots:
+            return snapshot_status(base, head, True, strict)
         return "MAIN gate and exact push receipt required"
     if scope.PathClass.LAB_PAYLOAD not in routes:
+        if strict:
+            raise ValueError("No new payload for snapshot")
         return "No new payload"
-    return f"Lab preflight passed ({len(commits)} commits)"
+    result = f"Lab preflight passed ({len(commits)} commits)"
+    return result + " | " + snapshot_status(base, head, False) if snapshots else result
 
 
-def report(check, live=False):
+def report(check, live=False, pin=None):
     validate_checkout()
     base, head = endpoints()
+    if pin is not None:
+        expected, _, tip = pin.partition("..")
+        if expected != base or not scope.SHA40.fullmatch(tip) or tip == base:
+            raise ValueError("Expected current origin/main..TIP as two distinct full commit IDs")
+        head = tip
     if live:
         remote = git("ls-remote", "--exit-code", "origin", MAIN).split()
         if remote != [base.encode(), MAIN.encode()]:
             raise ValueError("GitHub differs from origin/main. Refresh remote tracking before pushing")
-    result = inspect(base, head, check)
+    result = inspect(base, head, check, True, pin is not None)
     staged = bool(scope.staged_paths())
-    if endpoints() != (base, head):
+    current_base, current_head = endpoints()
+    if current_base != base or (pin is None and current_head != head):
         raise ValueError("Refs changed during preflight. Recheck the new range")
     source = "remote checked" if live else "local tracking ref"
-    index = "WAIT for staged changes to be committed" if staged else "index clear"
+    index = "staging active: WAIT for ordinary push only" if staged else "index clear"
     return f"{base[:9]}..{head[:9]} ({source}) | {result} | {index}"
 
 
@@ -172,10 +200,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="Also compare origin/main with the remote")
     parser.add_argument("--fresh", action="store_true", help="Check every outgoing commit without the cache")
+    parser.add_argument("--snapshot", metavar="BASE..TIP", help="Check a pinned range without the cache")
     args = parser.parse_args()
     os.environ.update(GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1", GIT_NO_REPLACE_OBJECTS="1",
                       GIT_TERMINAL_PROMPT="0")
     try:
-        print(report(check_commit, args.live) if args.fresh else cached_report(args.live))
+        if args.snapshot is not None or args.fresh:
+            print(report(check_commit, args.live, args.snapshot))
+        else:
+            print(cached_report(args.live))
     except (ValueError, OSError, sqlite3.Error, scope.ScopeViolation, subprocess.CalledProcessError) as error:
         sys.exit(f"Preflight incomplete: {error}")

@@ -9,8 +9,36 @@ The local user timer checks every two minutes after completion. It uses
 the last known origin/main, with no network access. Read the latest timestamp
 and result with `journalctl --user -u ags-push-readiness.service -n 8`.
 If a check failed or its range no longer matches, run the command above.
-An empty staging area can change while another agent commits. Leave staged
-work with its owner and retry the approved revision when clear.
+Staging blocks ordinary pushes. A verified snapshot can proceed while
+another agent stages work. Leave their files and index untouched.
+
+## Verified snapshots
+
+Use this only for one existing origin/main fast-forward. Record the full
+40-character base and approved tip as literal values in BASE and TIP.
+To review the exact range from the Lab without sending anything, run
+
+```sh
+python3 -IBS _refactor/push_readiness.py --live --snapshot "$BASE..$TIP"
+```
+
+After explicit push approval for that exact tip, the one-invocation form is
+
+```sh
+AGS_VERIFIED_SNAPSHOT="$BASE..$TIP" git -c push.followTags=false push --no-recurse-submodules origin "$TIP:refs/heads/main"
+```
+
+Never export the variable for later commands. The hook compares both IDs
+to Git's actual update, requires consistent origin URLs and a commit on
+local main, and reruns the normal scope router. A newer descendant on
+local main stays local. If origin advances, review the new range first.
+
+Pure Lab ranges get fresh Python and JSON checks against the pinned tree.
+Ranges containing main changes need an existing valid receipt for the
+same base and tip. The hook never runs the main gate on a busy checkout
+in snapshot mode. Boundary maintenance, tags, deletions, new branches and
+multi-ref updates use the ordinary route. No snapshot command stages,
+unstages or stashes files.
 
 The advisory checks the outgoing ancestry, linear history, scope of each
 commit, Lab blobs over 100 MiB and the Lab Python and JSON checks. An
