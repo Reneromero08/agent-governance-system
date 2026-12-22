@@ -41,6 +41,11 @@ theorem rule{i} (n a b j : Nat)
     assert lock.count('<PROOF_SLOT:')==len(book)
     bad = source.replace('a < b := by','a \u2264 b := by',1)
     assert bad!=source and not verify_repair_preserves_lock(lock,bad)[0]
+    # Reference all assumptions explicitly in the proof. The original omega
+    # proofs checked, but unused-binder warnings fail the strict output audit.
+    source = source.replace('  omega\n',
+                            '  have _given := And.intro bounds (And.intro left right)\n  omega\n')
+    assert verify_repair_preserves_lock(lock,source)[0]
     result = certify_lean_source(source,original_locked_source=lock)
     assert result.passed and result.status=='lean_kernel_verified',(result.audit_errors,result.compiler_output)
     assert result.compiler_output.count("'Recourse.")==len(book)
