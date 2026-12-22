@@ -1,0 +1,13 @@
+{
+ "local_steps": 192,
+ "unit_checks": 1312,
+ "repeated_rejected": 6,
+ "norms": [
+  2,
+  5,
+  5,
+  9,
+  13,
+  13
+ ]
+}
