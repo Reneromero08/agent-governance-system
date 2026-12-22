@@ -1,0 +1,489 @@
+{
+  "wave": "60B",
+  "elapsed_total_s": 497.67,
+  "banned_avx_bmi_insns": 0,
+  "hardware_and_oom_init": {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "sm": "sm_86",
+    "vram_occupancy_pct": 97.94,
+    "kv_max_seq": 1024,
+    "gpu_kv_cap_mib": 56.0,
+    "oom_rc": 304,
+    "oom_full8k_rc": 304,
+    "oom_full32k_rc": 304,
+    "oom_full64k_rc": 304,
+    "kill2_caught": true,
+    "merkle0": "2d1e653d4579720e",
+    "layer14_sha0": "e315bc5127935a861fb3015c05c14bb5b4c1b854728d4feba889c1120e26a296"
+  },
+  "final_weight_integrity": {
+    "merkle_ok": true,
+    "layer14_sha_ok": true,
+    "merkle": "2d1e653d4579720e",
+    "layer14_sha": "e315bc5127935a861fb3015c05c14bb5b4c1b854728d4feba889c1120e26a296"
+  },
+  "suite1_64k_multihop_and_rope_mmu": {
+    "elapsed_s": 213.382,
+    "streamed_tokens": 65088,
+    "beyond_vram_ratio_x": 63.56,
+    "ingest": {
+      "tid": 0,
+      "streamed_tokens": 65088,
+      "cold_pages": 1008,
+      "stream_s": 203.132,
+      "evict_ms": 1714.744,
+      "raw_bytes": 3699376128,
+      "hvm4_bytes": 1676279808,
+      "ratio_x": 2.207
+    },
+    "multihop_chains": [
+      {
+        "chain": "chain1_2hop_vega_amber_kyoto",
+        "hops": 2,
+        "true_pages": [
+          100,
+          650
+        ],
+        "decoy_page": 480,
+        "hot_only_hit": false,
+        "static_1hop_pages": [
+          100,
+          125
+        ],
+        "static_1hop_hit": false,
+        "static_1hop_text": "Prague\n[Continuation] Railway manifest",
+        "live_hop1_bridge_word": "Amber",
+        "hop2_fault_best": [
+          650,
+          900
+        ],
+        "multihop_loaded_pages": [
+          100,
+          650
+        ],
+        "multihop_virt_pos": [
+          64064,
+          64128
+        ],
+        "multihop_causal_inverted": false,
+        "multihop_text": "Kyoto\nBased on the provided information,",
+        "multihop_hit": true
+      },
+      {
+        "chain": "chain2_2hop_solis_cobalt_quartz",
+        "hops": 2,
+        "true_pages": [
+          220,
+          810
+        ],
+        "decoy_page": 410,
+        "hot_only_hit": false,
+        "static_1hop_pages": [
+          220,
+          100
+        ],
+        "static_1hop_hit": false,
+        "static_1hop_text": "Telemetry\n[Expedition Memo",
+        "live_hop1_bridge_word": "Cobalt",
+        "hop2_fault_best": [
+          810,
+          125
+        ],
+        "multihop_loaded_pages": [
+          220,
+          810
+        ],
+        "multihop_virt_pos": [
+          64064,
+          64128
+        ],
+        "multihop_causal_inverted": false,
+        "multihop_text": "Quartz\n[Expedition Memo]",
+        "multihop_hit": true
+      },
+      {
+        "chain": "chain3_3hop_lyra_cedar_falcon_lisbon",
+        "hops": 3,
+        "true_pages": [
+          140,
+          520,
+          880
+        ],
+        "hot_only_hit": false,
+        "static_1hop_pages": [
+          140,
+          125
+        ],
+        "static_1hop_hit": false,
+        "static_1hop_text": "Cedar\n[Observatory Docket]",
+        "live_hop1_bridge1": "Cedar",
+        "hop2_fault_best": [
+          100,
+          880
+        ],
+        "live_hop2_bridge2": "Falcon",
+        "hop3_fault_best": [
+          880,
+          810
+        ],
+        "multihop_loaded_pages": [
+          140,
+          100,
+          880
+        ],
+        "multihop_virt_pos": [
+          64064,
+          64128,
+          64192
+        ],
+        "multihop_causal_inverted": false,
+        "multihop_text": "Cedar\nBased on the provided information,",
+        "multihop_hit": false
+      }
+    ],
+    "temporal_override_16k_cliff": {
+      "true_pages": [
+        125,
+        900
+      ],
+      "semantic_fault_best": [
+        125,
+        900
+      ],
+      "hot_only_hit": false,
+      "buggy_v33_rope_mode0": {
+        "virt_pos": [
+          64064,
+          57664
+        ],
+        "causal_inverted": true,
+        "text": "Prague\nBased on the provided information,",
+        "hit_vienna": false
+      },
+      "order_preserving_w60_auto": {
+        "virt_pos": [
+          64064,
+          64128
+        ],
+        "causal_inverted": false,
+        "text": "Vienna\nBased on the provided information,",
+        "hit_vienna": true
+      },
+      "order_preserving_w60_explicit_pair": {
+        "virt_pos": [
+          64064,
+          64128
+        ],
+        "causal_inverted": false,
+        "text": "Vienna\nBased on the provided information,",
+        "hit_vienna": true
+      }
+    },
+    "summary": {
+      "hot_only_multihop_hits": "0/3",
+      "static_1hop_multihop_hits": "0/3",
+      "closed_loop_multihop_hits": "2/3",
+      "buggy_v33_inverted_live": true,
+      "wave60_order_preserving_inversions": 0
+    },
+    "passed": false
+  },
+  "suite2_multitenant_isolation": {
+    "elapsed_s": 109.285,
+    "n_tenants": 4,
+    "tokens_per_tenant": 8256,
+    "aggregate_tokens": 33024,
+    "shared_gpu_kv_mib": 56.0,
+    "ingests": [
+      {
+        "tid": 1,
+        "streamed_tokens": 8256,
+        "cold_pages": 120,
+        "stream_s": 25.651,
+        "evict_ms": 201.956,
+        "raw_bytes": 440401920,
+        "hvm4_bytes": 199557120,
+        "ratio_x": 2.207
+      },
+      {
+        "tid": 2,
+        "streamed_tokens": 8256,
+        "cold_pages": 120,
+        "stream_s": 25.666,
+        "evict_ms": 203.848,
+        "raw_bytes": 440401920,
+        "hvm4_bytes": 199557120,
+        "ratio_x": 2.207
+      },
+      {
+        "tid": 3,
+        "streamed_tokens": 8256,
+        "cold_pages": 120,
+        "stream_s": 25.737,
+        "evict_ms": 200.733,
+        "raw_bytes": 440401920,
+        "hvm4_bytes": 199557120,
+        "ratio_x": 2.207
+      },
+      {
+        "tid": 4,
+        "streamed_tokens": 8256,
+        "cold_pages": 120,
+        "stream_s": 25.978,
+        "evict_ms": 200.771,
+        "raw_bytes": 440401920,
+        "hvm4_bytes": 199557120,
+        "ratio_x": 2.207
+      }
+    ],
+    "mean_context_switch_ms": 4.824,
+    "round_robin_recall_hits": 8,
+    "round_robin_total": 8,
+    "cross_tenant_isolation_blocked": 4,
+    "cross_tenant_bleed_count": 0,
+    "recalls": [
+      {
+        "pass": 1,
+        "tid": 1,
+        "true_page": 22,
+        "fault_best": [
+          22,
+          80
+        ],
+        "expected_gem": "Ruby",
+        "gen_text": "Ruby.",
+        "hit": true,
+        "wrong_tenant_bleed": false,
+        "switch_ms": 5.3,
+        "match_ms": 10.947,
+        "unpack_ms": 1.462
+      },
+      {
+        "pass": 1,
+        "tid": 2,
+        "true_page": 54,
+        "fault_best": [
+          54,
+          41
+        ],
+        "expected_gem": "Topaz",
+        "gen_text": "Topaz.",
+        "hit": true,
+        "wrong_tenant_bleed": false,
+        "switch_ms": 4.466,
+        "match_ms": 10.942,
+        "unpack_ms": 1.463
+      },
+      {
+        "pass": 1,
+        "tid": 3,
+        "true_page": 83,
+        "fault_best": [
+          83,
+          57
+        ],
+        "expected_gem": "Jade",
+        "gen_text": "Jade.",
+        "hit": true,
+        "wrong_tenant_bleed": false,
+        "switch_ms": 5.146,
+        "match_ms": 10.967,
+        "unpack_ms": 1.484
+      },
+      {
+        "pass": 1,
+        "tid": 4,
+        "true_page": 105,
+        "fault_best": [
+          105,
+          80
+        ],
+        "expected_gem": "Opal",
+        "gen_text": "Opal.",
+        "hit": true,
+        "wrong_tenant_bleed": false,
+        "switch_ms": 5.048,
+        "match_ms": 10.985,
+        "unpack_ms": 1.491
+      },
+      {
+        "pass": 2,
+        "tid": 1,
+        "true_page": 22,
+        "fault_best": [
+          22,
+          80
+        ],
+        "expected_gem": "Ruby",
+        "gen_text": "Ruby.",
+        "hit": true,
+        "wrong_tenant_bleed": false,
+        "switch_ms": 4.645,
+        "match_ms": 10.982,
+        "unpack_ms": 1.462
+      },
+      {
+        "pass": 2,
+        "tid": 2,
+        "true_page": 54,
+        "fault_best": [
+          54,
+          41
+        ],
+        "expected_gem": "Topaz",
+        "gen_text": "Topaz.",
+        "hit": true,
+        "wrong_tenant_bleed": false,
+        "switch_ms": 4.573,
+        "match_ms": 10.967,
+        "unpack_ms": 1.466
+      },
+      {
+        "pass": 2,
+        "tid": 3,
+        "true_page": 83,
+        "fault_best": [
+          83,
+          57
+        ],
+        "expected_gem": "Jade",
+        "gen_text": "Jade.",
+        "hit": true,
+        "wrong_tenant_bleed": false,
+        "switch_ms": 4.624,
+        "match_ms": 10.976,
+        "unpack_ms": 1.49
+      },
+      {
+        "pass": 2,
+        "tid": 4,
+        "true_page": 105,
+        "fault_best": [
+          105,
+          80
+        ],
+        "expected_gem": "Opal",
+        "gen_text": "Opal.",
+        "hit": true,
+        "wrong_tenant_bleed": false,
+        "switch_ms": 4.787,
+        "match_ms": 11.009,
+        "unpack_ms": 1.49
+      }
+    ],
+    "passed": true
+  },
+  "suite3_neo_80case_live_closed_loop": {
+    "elapsed_s": 168.559,
+    "n_cases_total": 80,
+    "n_active": 64,
+    "n_abstain": 16,
+    "live_qwen7b_adaptive_probe_ok": 80,
+    "live_qwen7b_adaptive_active_ok": 60,
+    "live_qwen7b_adaptive_abstain_ok": 16,
+    "live_qwen7b_adaptive_total_ok": 76,
+    "live_suppressed_fixed_probeA_active_ok": 44,
+    "live_suppressed_fixed_probeA_abstain_ok": 0,
+    "live_suppressed_fixed_probeA_total_ok": 44,
+    "live_blind_no_probe_active_ok": 32,
+    "kv_28layer_sha256_verified": "40/40",
+    "mean_kv_restore_ms": 1.842,
+    "missed_cases": [
+      {
+        "case_id": "neo59_act_18",
+        "reliable": "A",
+        "polarity": "INVERTED",
+        "live_probe": "probe_A",
+        "expected_action": "ROUTE-N",
+        "parsed_action": "ROUTE-S",
+        "raw_action_text": "ROUTE-S"
+      },
+      {
+        "case_id": "neo59_act_19",
+        "reliable": "A",
+        "polarity": "INVERTED",
+        "live_probe": "probe_A",
+        "expected_action": "ROUTE-N",
+        "parsed_action": "ROUTE-S",
+        "raw_action_text": "ROUTE-S"
+      },
+      {
+        "case_id": "neo59_act_26",
+        "reliable": "A",
+        "polarity": "INVERTED",
+        "live_probe": "probe_A",
+        "expected_action": "ROUTE-N",
+        "parsed_action": "ROUTE-S",
+        "raw_action_text": "ROUTE-S"
+      },
+      {
+        "case_id": "neo59_act_27",
+        "reliable": "A",
+        "polarity": "INVERTED",
+        "live_probe": "probe_A",
+        "expected_action": "ROUTE-N",
+        "parsed_action": "ROUTE-S",
+        "raw_action_text": "ROUTE-S"
+      }
+    ],
+    "sample_traces": [
+      {
+        "case_id": "neo59_act_00",
+        "kind": "active",
+        "reliable": "A",
+        "polarity": "NORMAL",
+        "optimal_probe": "probe_A",
+        "live_probe": "probe_A",
+        "expected_action": "ROUTE-N",
+        "live_action": "ROUTE-N",
+        "suppressed_fixedA_action": "ROUTE-N"
+      },
+      {
+        "case_id": "neo59_act_17",
+        "kind": "active",
+        "reliable": "A",
+        "polarity": "INVERTED",
+        "optimal_probe": "probe_A",
+        "live_probe": "probe_A",
+        "expected_action": "ROUTE-S",
+        "live_action": "ROUTE-S",
+        "suppressed_fixedA_action": "ROUTE-S"
+      },
+      {
+        "case_id": "neo59_act_35",
+        "kind": "active",
+        "reliable": "B",
+        "polarity": "NORMAL",
+        "optimal_probe": "probe_B",
+        "live_probe": "probe_B",
+        "expected_action": "ROUTE-S",
+        "live_action": "ROUTE-S",
+        "suppressed_fixedA_action": "ROUTE-S"
+      },
+      {
+        "case_id": "neo59_abs_00",
+        "kind": "abstain",
+        "reliable": "NONE",
+        "polarity": "NORMAL",
+        "optimal_probe": "no_probe",
+        "live_probe": "no_probe",
+        "expected_action": "HOLD",
+        "live_action": "HOLD",
+        "suppressed_fixedA_action": "ROUTE-N"
+      },
+      {
+        "case_id": "neo59_abs_15",
+        "kind": "abstain",
+        "reliable": "NONE",
+        "polarity": "INVERTED",
+        "optimal_probe": "no_probe",
+        "live_probe": "no_probe",
+        "expected_action": "HOLD",
+        "live_action": "HOLD",
+        "suppressed_fixedA_action": "ROUTE-N"
+      }
+    ],
+    "passed": false
+  },
+  "all_passed": false
+}
