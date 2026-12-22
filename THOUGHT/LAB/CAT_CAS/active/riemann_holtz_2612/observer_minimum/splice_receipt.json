@@ -1,0 +1,828 @@
+{
+  "harness": {
+    "alpha_top": 0.4057,
+    "marginal_vs_sqrtT": 11.2656,
+    "ratios_vs_sqrtT": [
+      26.125,
+      20.25,
+      16.5312,
+      14.1875,
+      12.7266
+    ],
+    "records": [
+      {
+        "T": 64,
+        "peak_bits": 209,
+        "ratio_vs_sqrtT": 26.125,
+        "t": 8,
+        "w": 8
+      },
+      {
+        "T": 256,
+        "peak_bits": 324,
+        "ratio_vs_sqrtT": 20.25,
+        "t": 16,
+        "w": 16
+      },
+      {
+        "T": 1024,
+        "peak_bits": 529,
+        "ratio_vs_sqrtT": 16.5312,
+        "t": 32,
+        "w": 32
+      },
+      {
+        "T": 4096,
+        "peak_bits": 908,
+        "ratio_vs_sqrtT": 14.1875,
+        "t": 64,
+        "w": 64
+      },
+      {
+        "T": 16384,
+        "peak_bits": 1629,
+        "ratio_vs_sqrtT": 12.7266,
+        "t": 128,
+        "w": 128
+      }
+    ],
+    "target": "balanced_s5_pingpong",
+    "verdict": "PRUNED_NO_SUB_SQRT_SCALING"
+  },
+  "partitions": {
+    "both": [
+      2,
+      16,
+      373,
+      2762,
+      7875,
+      12203,
+      14104,
+      14390,
+      14400,
+      14400
+    ],
+    "completable": 14400,
+    "left": [
+      1,
+      4,
+      30,
+      61,
+      89,
+      101,
+      113,
+      118,
+      120,
+      120
+    ],
+    "mask": {
+      "quotient": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        128
+      ],
+      "ticks": {
+        "1": 70,
+        "2": 70,
+        "4": 70,
+        "8": 70,
+        "16": 70,
+        "32": 70,
+        "64": 70
+      }
+    },
+    "reachable": 14400,
+    "right": [
+      1,
+      2,
+      8,
+      44,
+      92,
+      113,
+      120,
+      120
+    ],
+    "shared": [
+      4,
+      64,
+      1106,
+      5775,
+      9675,
+      11966,
+      13408,
+      14127
+    ],
+    "stream": [
+      1,
+      4,
+      60,
+      1224,
+      5012,
+      9006,
+      12252,
+      13929,
+      14390,
+      14400,
+      14400
+    ],
+    "turn": [
+      2,
+      4,
+      9,
+      25,
+      100,
+      440,
+      1869,
+      5836,
+      10823,
+      12926,
+      13970,
+      14355,
+      14399,
+      14400,
+      14400
+    ]
+  },
+  "small": [
+    {
+      "cost": {
+        "bare": 8,
+        "clean": 74,
+        "depth": 0,
+        "direct": 39,
+        "dirty": 75,
+        "driver": 74,
+        "flat": 74,
+        "heads": 0,
+        "internal": 0,
+        "inverse_tests": 68,
+        "pairs": 0,
+        "products": 1,
+        "reads": 0,
+        "restores": 0,
+        "seeds": 0,
+        "source": 1,
+        "stack": 0,
+        "turns": 0,
+        "writes": 0
+      },
+      "digest": "e426c05fd6648f608eecd48231f6db340774294e6ae0fdc1b25633dcac8f6f05",
+      "faults": {
+        "link": {},
+        "repair": {}
+      },
+      "n": 2,
+      "w": 1
+    },
+    {
+      "cost": {
+        "bare": 9,
+        "clean": 101,
+        "depth": 0,
+        "direct": 46,
+        "dirty": 102,
+        "driver": 80,
+        "flat": 101,
+        "heads": 14,
+        "internal": 0,
+        "inverse_tests": 68,
+        "pairs": 2,
+        "products": 9,
+        "reads": 10,
+        "restores": 2,
+        "seeds": 7,
+        "source": 4,
+        "stack": 0,
+        "turns": 1,
+        "writes": 6
+      },
+      "digest": "f85dd3f036c61b5a2d20ed57332b263c08a02b55c6a2306e1bdc7d76351538f7",
+      "faults": {
+        "link": {},
+        "repair": {
+          "bank": 8
+        }
+      },
+      "n": 4,
+      "w": 2
+    },
+    {
+      "cost": {
+        "bare": 10,
+        "clean": 101,
+        "depth": 0,
+        "direct": 47,
+        "dirty": 102,
+        "driver": 80,
+        "flat": 101,
+        "heads": 14,
+        "internal": 0,
+        "inverse_tests": 68,
+        "pairs": 3,
+        "products": 16,
+        "reads": 15,
+        "restores": 3,
+        "seeds": 7,
+        "source": 6,
+        "stack": 0,
+        "turns": 1,
+        "writes": 9
+      },
+      "digest": "f4ed6d2ca236520e7976604930d9037cfb7d64e8604ca6540237c7f8a3246623",
+      "faults": {
+        "link": {},
+        "repair": {
+          "bank": 16
+        }
+      },
+      "n": 8,
+      "w": 3
+    },
+    {
+      "cost": {
+        "bare": 11,
+        "clean": 141,
+        "depth": 1,
+        "direct": 54,
+        "dirty": 142,
+        "driver": 86,
+        "flat": 128,
+        "heads": 28,
+        "internal": 4,
+        "inverse_tests": 68,
+        "pairs": 12,
+        "products": 42,
+        "reads": 48,
+        "restores": 8,
+        "seeds": 14,
+        "source": 12,
+        "stack": 13,
+        "turns": 3,
+        "writes": 32
+      },
+      "digest": "3eb41675893246cb294084e97db502b7203e3a555ea2983a41dd4596e06eb59e",
+      "faults": {
+        "link": {
+          "answer": 2,
+          "turn": 30
+        },
+        "repair": {
+          "bank": 30,
+          "silent": 2
+        }
+      },
+      "n": 16,
+      "w": 4
+    },
+    {
+      "cost": {
+        "bare": 12,
+        "clean": 141,
+        "depth": 1,
+        "direct": 55,
+        "dirty": 142,
+        "driver": 86,
+        "flat": 128,
+        "heads": 28,
+        "internal": 5,
+        "inverse_tests": 68,
+        "pairs": 15,
+        "products": 57,
+        "reads": 60,
+        "restores": 10,
+        "seeds": 14,
+        "source": 15,
+        "stack": 13,
+        "turns": 3,
+        "writes": 40
+      },
+      "digest": "6945aeb61842e7a529f085bb4bfcf3871c3259f2eaef6095ce599ad0546fe30b",
+      "faults": {
+        "link": {
+          "turn": 64
+        },
+        "repair": {
+          "bank": 64
+        }
+      },
+      "n": 32,
+      "w": 5
+    },
+    {
+      "cost": {
+        "bare": 13,
+        "clean": 175,
+        "depth": 2,
+        "direct": 56,
+        "dirty": 176,
+        "driver": 86,
+        "flat": 149,
+        "heads": 42,
+        "internal": 18,
+        "inverse_tests": 68,
+        "pairs": 36,
+        "products": 111,
+        "reads": 126,
+        "restores": 18,
+        "seeds": 21,
+        "source": 24,
+        "stack": 26,
+        "turns": 6,
+        "writes": 90
+      },
+      "digest": "2436b7ee3ef8fe025a62e73cf5f2875eceee1942197741a8c63cb18cfcb1e927",
+      "faults": {
+        "link": {
+          "turn": 128
+        },
+        "repair": {
+          "bank": 128
+        }
+      },
+      "n": 64,
+      "w": 6
+    },
+    {
+      "cost": {
+        "bare": 14,
+        "clean": 175,
+        "depth": 2,
+        "direct": 57,
+        "dirty": 176,
+        "driver": 86,
+        "flat": 149,
+        "heads": 42,
+        "internal": 21,
+        "inverse_tests": 68,
+        "pairs": 42,
+        "products": 136,
+        "reads": 147,
+        "restores": 21,
+        "seeds": 21,
+        "source": 28,
+        "stack": 26,
+        "turns": 6,
+        "writes": 105
+      },
+      "digest": "fab666e669e12a0b8c5172bcb0ea10d71fb2f0be1b6dc6cf6c5e0fca384f1a31",
+      "faults": {
+        "link": {
+          "turn": 256
+        },
+        "repair": {
+          "bank": 256
+        }
+      },
+      "n": 128,
+      "w": 7
+    },
+    {
+      "cost": {
+        "bare": 15,
+        "clean": 208,
+        "depth": 2,
+        "direct": 64,
+        "dirty": 209,
+        "driver": 92,
+        "flat": 176,
+        "heads": 56,
+        "internal": 48,
+        "inverse_tests": 68,
+        "pairs": 80,
+        "products": 228,
+        "reads": 256,
+        "restores": 32,
+        "seeds": 28,
+        "source": 40,
+        "stack": 32,
+        "turns": 10,
+        "writes": 192
+      },
+      "digest": "9f3782d343ce7a41c89d0dd6d5597b2e7288c6d4d040e3fe10fd49c92be6de9a",
+      "faults": {
+        "link": {
+          "turn": 512
+        },
+        "repair": {
+          "bank": 512
+        }
+      },
+      "n": 256,
+      "w": 8
+    },
+    {
+      "cost": {
+        "bare": 16,
+        "clean": 208,
+        "depth": 2,
+        "direct": 65,
+        "dirty": 209,
+        "driver": 92,
+        "flat": 176,
+        "heads": 56,
+        "internal": 54,
+        "inverse_tests": 68,
+        "pairs": 90,
+        "products": 265,
+        "reads": 288,
+        "restores": 36,
+        "seeds": 28,
+        "source": 45,
+        "stack": 32,
+        "turns": 10,
+        "writes": 216
+      },
+      "digest": "e9bc139e66ca497094e6da54b199a5a54efdf520d66095e7a7113d16ceaae316",
+      "faults": {
+        "link": {
+          "turn": 1024
+        },
+        "repair": {
+          "bank": 1024
+        }
+      },
+      "n": 512,
+      "w": 9
+    },
+    {
+      "cost": {
+        "bare": 17,
+        "clean": 245,
+        "depth": 3,
+        "direct": 66,
+        "dirty": 246,
+        "driver": 92,
+        "flat": 197,
+        "heads": 70,
+        "internal": 100,
+        "inverse_tests": 68,
+        "pairs": 150,
+        "products": 405,
+        "reads": 450,
+        "restores": 50,
+        "seeds": 35,
+        "source": 60,
+        "stack": 48,
+        "turns": 15,
+        "writes": 350
+      },
+      "digest": "c9e42f5ea65468f73b4f623f5c08956f00727c384d6ea58ff5f3712257f76b6d",
+      "faults": {
+        "link": {
+          "turn": 2048
+        },
+        "repair": {
+          "bank": 2048
+        }
+      },
+      "n": 1024,
+      "w": 10
+    }
+  ],
+  "sources": {
+    "SPLICE.md": "596d6ac3d26ba2428cfbd58b8e462035914af0bfa056ede433e79cc24661b5db",
+    "cand_s5_bundle.py": "f7cf9cbdab8e421e6b3080025e0952e1b317259d67228411047bd9958aac93e2",
+    "cand_s5_splice.py": "1f2dc7680d8b4b9d33dc53aa70ed05b6de350486da6a876596892f53f75dbb70",
+    "core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+    "endpoint_audit.py": "4faa497ca8e3cb2b425e7200988377e190b1a05cd51d1152a2eba8f7825b22b7",
+    "endpoint_receipt.json": "16af8ded7e2e7a5b7f80f6a9f9dfa2990f40206f1430f316dd7d8dd45994cf9d",
+    "splice_audit.py": "3c72c20506f21bbee0b4b4ac093790552d553c1044908f29aa1f03ff38f12d33",
+    "splice_check.py": "47a9d87c9bd75a93e574ac129894028e9dc11e13c8c8913fb0cea657ab261cf3"
+  },
+  "transfer": {
+    "balanced": [
+      {
+        "cost": {
+          "bare": 15,
+          "clean": 208,
+          "depth": 2,
+          "direct": 64,
+          "dirty": 209,
+          "driver": 92,
+          "flat": 176,
+          "heads": 56,
+          "internal": 48,
+          "inverse_tests": 68,
+          "pairs": 80,
+          "products": 228,
+          "reads": 256,
+          "restores": 32,
+          "seeds": 28,
+          "source": 40,
+          "stack": 32,
+          "turns": 10,
+          "writes": 192
+        },
+        "digest": "dfbf045e0e2712c78913b8ae931a867376314e0f07490e8c7ea15e1acf507fee",
+        "n": 11,
+        "t": 8,
+        "w": 8
+      },
+      {
+        "cost": {
+          "bare": 23,
+          "clean": 323,
+          "depth": 3,
+          "direct": 78,
+          "dirty": 324,
+          "driver": 98,
+          "flat": 266,
+          "heads": 112,
+          "internal": 448,
+          "inverse_tests": 68,
+          "pairs": 576,
+          "products": 1416,
+          "reads": 1536,
+          "restores": 128,
+          "seeds": 56,
+          "source": 144,
+          "stack": 57,
+          "turns": 36,
+          "writes": 1280
+        },
+        "digest": "dd10c11247d8ee32728d75de3a033013bceb041b12029014e6a13256a4ebb0b3",
+        "n": 11,
+        "t": 16,
+        "w": 16
+      },
+      {
+        "cost": {
+          "bare": 39,
+          "clean": 528,
+          "depth": 4,
+          "direct": 100,
+          "dirty": 529,
+          "driver": 104,
+          "flat": 440,
+          "heads": 224,
+          "internal": 3840,
+          "inverse_tests": 68,
+          "pairs": 4352,
+          "products": 9744,
+          "reads": 10240,
+          "restores": 512,
+          "seeds": 112,
+          "source": 544,
+          "stack": 88,
+          "turns": 136,
+          "writes": 9216
+        },
+        "digest": "f0178a47882457e36265d4ad50f056e9d1606c22d5b447b32a85299baaa13e25",
+        "n": 11,
+        "t": 32,
+        "w": 32
+      },
+      {
+        "cost": {
+          "bare": 71,
+          "clean": 907,
+          "depth": 5,
+          "direct": 138,
+          "dirty": 908,
+          "driver": 110,
+          "flat": 782,
+          "heads": 448,
+          "internal": 31744,
+          "inverse_tests": 68,
+          "pairs": 33792,
+          "products": 71712,
+          "reads": 73728,
+          "restores": 2048,
+          "seeds": 224,
+          "source": 2112,
+          "stack": 125,
+          "turns": 528,
+          "writes": 69632
+        },
+        "digest": "cbaa035603838098da1479e7b030162625941469724c18d1569bb02dab8d299c",
+        "n": 11,
+        "t": 64,
+        "w": 64
+      },
+      {
+        "cost": {
+          "bare": 135,
+          "clean": 1628,
+          "depth": 6,
+          "direct": 208,
+          "dirty": 1629,
+          "driver": 116,
+          "flat": 1460,
+          "heads": 896,
+          "internal": 258048,
+          "inverse_tests": 68,
+          "pairs": 266240,
+          "products": 548928,
+          "reads": 557056,
+          "restores": 8192,
+          "seeds": 448,
+          "source": 8320,
+          "stack": 168,
+          "turns": 2080,
+          "writes": 540672
+        },
+        "digest": "09d1984a18df5acbed36a73c04f5885a5a43a33742eed7246ead55afa5264f9e",
+        "n": 11,
+        "t": 128,
+        "w": 128
+      }
+    ],
+    "doubling": [
+      {
+        "cost": {
+          "bare": 135,
+          "clean": 137,
+          "depth": 0,
+          "direct": 208,
+          "dirty": 138,
+          "driver": 116,
+          "flat": 137,
+          "heads": 14,
+          "internal": 0,
+          "inverse_tests": 68,
+          "pairs": 128,
+          "products": 513,
+          "reads": 640,
+          "restores": 128,
+          "seeds": 7,
+          "source": 256,
+          "stack": 0,
+          "turns": 1,
+          "writes": 384
+        },
+        "digest": "02a94f299a26e64c1182f45e31a73f729352ea43e88262a3503dfcc4b024e19e",
+        "n": 1,
+        "t": 2,
+        "w": 128
+      },
+      {
+        "cost": {
+          "bare": 135,
+          "clean": 186,
+          "depth": 1,
+          "direct": 208,
+          "dirty": 187,
+          "driver": 116,
+          "flat": 158,
+          "heads": 28,
+          "internal": 128,
+          "inverse_tests": 68,
+          "pairs": 384,
+          "products": 1282,
+          "reads": 1536,
+          "restores": 256,
+          "seeds": 14,
+          "source": 384,
+          "stack": 28,
+          "turns": 3,
+          "writes": 1024
+        },
+        "digest": "b8094265a858ceb3bf2589cdaf83da0216e6189b1c2cd26521f761003258091f",
+        "n": 1,
+        "t": 4,
+        "w": 128
+      },
+      {
+        "cost": {
+          "bare": 135,
+          "clean": 256,
+          "depth": 2,
+          "direct": 208,
+          "dirty": 257,
+          "driver": 116,
+          "flat": 200,
+          "heads": 56,
+          "internal": 768,
+          "inverse_tests": 68,
+          "pairs": 1280,
+          "products": 3588,
+          "reads": 4096,
+          "restores": 512,
+          "seeds": 28,
+          "source": 640,
+          "stack": 56,
+          "turns": 10,
+          "writes": 3072
+        },
+        "digest": "bf0d60da233bfec6bc0bdbc55f1e0908090a8b1f932e77584aef3b42551c2b22",
+        "n": 1,
+        "t": 8,
+        "w": 128
+      },
+      {
+        "cost": {
+          "bare": 135,
+          "clean": 368,
+          "depth": 3,
+          "direct": 208,
+          "dirty": 369,
+          "driver": 116,
+          "flat": 284,
+          "heads": 112,
+          "internal": 3584,
+          "inverse_tests": 68,
+          "pairs": 4608,
+          "products": 11272,
+          "reads": 12288,
+          "restores": 1024,
+          "seeds": 56,
+          "source": 1152,
+          "stack": 84,
+          "turns": 36,
+          "writes": 10240
+        },
+        "digest": "89e2b3efaae0f9a37b0d6977400df91cf61c33df8b755815b6848ae13a9d8088",
+        "n": 1,
+        "t": 16,
+        "w": 128
+      },
+      {
+        "cost": {
+          "bare": 135,
+          "clean": 564,
+          "depth": 4,
+          "direct": 208,
+          "dirty": 565,
+          "driver": 116,
+          "flat": 452,
+          "heads": 224,
+          "internal": 15360,
+          "inverse_tests": 68,
+          "pairs": 17408,
+          "products": 38928,
+          "reads": 40960,
+          "restores": 2048,
+          "seeds": 112,
+          "source": 2176,
+          "stack": 112,
+          "turns": 136,
+          "writes": 36864
+        },
+        "digest": "c44998cdf55b70d5358d85066a68e1a60d1636d3932e91b4456998ca53f74095",
+        "n": 1,
+        "t": 32,
+        "w": 128
+      },
+      {
+        "cost": {
+          "bare": 135,
+          "clean": 928,
+          "depth": 5,
+          "direct": 208,
+          "dirty": 929,
+          "driver": 116,
+          "flat": 788,
+          "heads": 448,
+          "internal": 63488,
+          "inverse_tests": 68,
+          "pairs": 67584,
+          "products": 143392,
+          "reads": 147456,
+          "restores": 4096,
+          "seeds": 224,
+          "source": 4224,
+          "stack": 140,
+          "turns": 528,
+          "writes": 139264
+        },
+        "digest": "d83e63be8e8fc52630399cbed60406b6c6ad8ea7deef8dcb7806240a44dfca06",
+        "n": 1,
+        "t": 64,
+        "w": 128
+      },
+      {
+        "cost": {
+          "bare": 135,
+          "clean": 1628,
+          "depth": 6,
+          "direct": 208,
+          "dirty": 1629,
+          "driver": 116,
+          "flat": 1460,
+          "heads": 896,
+          "internal": 258048,
+          "inverse_tests": 68,
+          "pairs": 266240,
+          "products": 548928,
+          "reads": 557056,
+          "restores": 8192,
+          "seeds": 448,
+          "source": 8320,
+          "stack": 168,
+          "turns": 2080,
+          "writes": 540672
+        },
+        "digest": "312f0f542c0ecb5e8664838c002c906a3dd734b8547a8f6af890092c994133fd",
+        "n": 1,
+        "t": 128,
+        "w": 128
+      }
+    ]
+  }
+}

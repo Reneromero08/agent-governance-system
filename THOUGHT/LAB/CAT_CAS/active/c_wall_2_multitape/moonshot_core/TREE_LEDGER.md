@@ -269,3 +269,6 @@ balanced_s5_pingpong one-row pruned (0.0604 s). Width 128 used 512 bits vs curso
 ### 2026-12-22 · KBQA · conditional_regeneration · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/UNARY_RESULT.md) · [Candidate](candidates/cand_s5_unary.py) · Exact single-head deductions saved no slots through width seven. All ones forces w code bits at every width ≥ 2.
 balanced_s5_pingpong pruned (0.0857 s). Width 128 used 307–308 bits vs direct 208. Full compatible sets omitted 1.82%. [KBQA-20261222050407](../../../../_refactor/handoffs/KBQA-20261222050407.md).
+### 2026-12-22 · KBQA · shared_observable_splice · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/SPLICE_RESULT.md) · [Candidate](candidates/cand_s5_splice.py) · All 14,400 folded heads separate within nine symbols. One shared wire restores exactly.
+balanced_s5_pingpong pruned (0.3349 s). Width 128 used 1,629 bits vs clean 1,628 and direct 208. [KBQA-20261222051858](../../../../_refactor/handoffs/KBQA-20261222051858.md).

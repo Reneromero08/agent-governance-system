@@ -430,7 +430,12 @@ work a direct implementation cannot absorb.
 [Shared observable composition](SPLICE.md) · Codex-KB151-Audit, personal work.
 Test strict subadditivity through recursive doubling with exact restoration.
 
-**Active · three rounds frozen.** Stop after the composition audit.
+**Complete · 3/3 · transfer pruned.** [Results](SPLICE_RESULT.md)
+· [Receipt](splice_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222051858.md).
+Rotating masks collapse to seven bits. All 14,400 S5 head pairs
+have different future outputs. Exact restoration passed, but the
+tree used 1,629 bits versus direct 208 at width 128. No bound on
+promised suffixes or arbitrary replay. C-Wall 2 stays open.
 
 ## Persistent research goal · conditional regeneration targeting C-Wall 2
 
