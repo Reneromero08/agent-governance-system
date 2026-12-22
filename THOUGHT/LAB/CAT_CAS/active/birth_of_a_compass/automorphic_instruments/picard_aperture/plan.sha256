@@ -1,0 +1,13 @@
+e39190d36a0a381fe13a1eca384c87063629b1003bc47b4f3b03753dcfe1eff6  PLAN.md
+78129ada66882effbd9ee966f2e7d822a6d2f8e0cf523400adce7e444ca6d096  ../theta_overlap/radial.json
+45e17186b56554600e08dbc54e856039c222cb23c4e0f90fba8e4c6da773ee03  ../picard_tail301/centers301.json
+e8b959299cc76bb02bb16eba82d01c5617040dc74462fddaa854e8f928cab339  ../picard_raw/source.py
+a084308e85f816ff736c7177acaf9294fea1a00d04be6131515320fd09c07c43  ../picard_raw/codec.py
+f96d8badb2e2f91a99656e6c0e07336b3fba1835fc014a790fc346e1517c7b82  ../two_masks/observe.py
+5e136ef061810906f796893e191482452b111bd5b0a498d7dbc4dfd509cd7993  ../picard_pair/even.json
+653ef4dd43f05ee154080063830cd236fe4e833a68fa530f4cdbb4cdfea25820  ../picard_mixture/second.json
+58dd67cf17f68367a9ac6302e52443c10140885d2838814ebb6f05e4f4649d30  ../picard_unpaired/cosine.json
+4f239fa9905e35cf19f894265c0509fabaaa666b144f002902193594ef3d38a7  ../picard_clock/fourth.json
+298a49ba4b4250e0aaa768685f548efafb2c23165d9ef95524186a0a3fba39b3  ../picard_completion/even.json
+3c504e9623cda9ff505b2036c7d994b11a4f4e35a2bad31cc4c47e9d4d0b6b19  ../picard_twist/even.json
+ff3bcd1e428f5f2dae309ebf7f46d88f3b569605236d43d5db371025cec19a22  ../picard_registration/even.json

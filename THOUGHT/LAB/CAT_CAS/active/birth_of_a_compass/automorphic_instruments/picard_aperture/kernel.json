@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "dd58403a5d852ae3b01c9cb31b6ebe23c8ed0677f45874880c13b42f42f862a8",
+ "source_hash": "fd2af9c3ac9d22da6a550ab68c2800c64a05c0723486808e7d14b3dcb5f6ba29",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Spread.residual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Spread.support' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Spread.gain' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
