@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · selection by survival
+
+**Raúl · Codex-KB151-Audit · personal work only.** Test whether
+survival forces couplings, an environment and geometry in an undivided
+finite dynamics without supplying an observer or split. [Three-round
+contract](SELECTION.md). Then synthesize and stop. The open recovery
+model stays closed.
+
 ## Persistent research goal · private damage records
 
 **Raúl · Codex-KB151-Audit · personal work only.** Can a system register
