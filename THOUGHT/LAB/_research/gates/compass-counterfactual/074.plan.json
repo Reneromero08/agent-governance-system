@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/073",
+  "change": "Replace redundant RMS calibration by robust safe sensing with indistinguishable NativeEigenCore realizations. An earlier answer must certify a previously inadmissible later intervention.",
+  "objective": "Synthesize a unit terminal edit delivering at least 1−1e-9 of optimal change power after as few three-bit safe probes as possible. Preserve the calibration envelope on every compatible model.",
+  "metric": "Sum over eight installations per family of 15 minus paid coarse readings on success, zero on failure. Same fixed service archive charged to every arm separately.",
+  "direction": "max",
+  "mechanism": "Compile ambiguous response coordinates from the learned Opal law. Evolve complex experiments against remaining predictions and rescale under a universal power bound. Close the loop after each read.",
+  "baseline": "Best family total of analytic coordinate separation, fresh random and matched-direction entropy design at equal proposal budget, or the same evolutionary search with safety frozen to the initial evidence.",
+  "baseline_reason": "The analytic arm can isolate one uncertain quadrature per call. Dense probe design can partition many alternatives at once. Frozen safety tests whether expanding access helps.",
+  "prediction": "All installations pass. Save four or more calls per family and obtain at least four installations with a certified chain of three or more probes terminating in incompatible optimal edits.",
+  "falsifier": "Any safety, realization or replay violation invalidates the claim. Weak causal depth or insufficient advantage ends local tuning. Equivalent recompile denies unique invention.",
+  "intervention": "Count installations with depth at least three. Deleting one observation while retaining all other earlier evidence makes the next linked probe unsafe in a verified native twin. The last missing observation precludes a common successful edit.",
+  "negative_control": "Installations where a cold replay changes a command or an analytic reconstruction changes a retained branch on the same transcript.",
+  "uncertainty_method": "Exact deterministic paired comparisons on seeded models. Score both architectures separately, no population extrapolation. Reject boundary ambiguities.",
+  "min_effect": 4,
+  "min_signal": 4,
+  "max_noise": 0,
+  "caps": {
+    "installations": 8,
+    "service readings per model": 19,
+    "coarse readings per model": 14,
+    "directions per turn": 256
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "parallax-concat-76100",
+    "parallax-born-76200"
+  ]
+}
