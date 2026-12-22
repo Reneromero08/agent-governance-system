@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "96ce23b497dc59a4d25bf8bafbe67ad0e784653021444244765c21d70b4c2535",
+ "source_hash": "ae839ab742550f51c7fa5682f52144c82b8f744e8be32647ab76ae7616e31bf2",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Clock.projection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Clock.metric' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Clock.lift' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
