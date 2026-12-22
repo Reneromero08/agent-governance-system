@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "d2a5fa25d83bc0308f734cd1f375bbb0238349b0d5c69101ad119f6999e0e269",
+ "source_hash": "8d16bbba30671f1e19f2041475094562be1700aa69687467ac5c36c616dbb4ab",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Pell.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Pell.recur' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Pell.tie' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
