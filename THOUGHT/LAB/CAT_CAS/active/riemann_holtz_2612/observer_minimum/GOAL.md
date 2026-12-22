@@ -432,6 +432,12 @@ its own damage and restore coherence without an observer, split, decoder
 or fault address? [Three frozen rounds](DAMAGE.md). Then stop. The prior
 common-law experiment remains closed.
 
+**Complete · 3/3 · stopped.** [Results](DAMAGE_RESULT.md) ·
+[Private record display](damage.html). A 32-level law can export a
+fault record without exporting the message. An energy-selective
+environment and restricted damage are essential here. The reduced
+law alone leaves the assignment of physical addresses ambiguous.
+
 ## Persistent research goal · one law for locality and recovery
 
 **Raúl · Codex-KB151-Audit · personal work only.** Can the same dynamics

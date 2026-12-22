@@ -68,3 +68,11 @@ Test every product of two nontrivial faults on distinct parts before
 recovery. Prove or refute that a single scalar loss of energy suffices.
 Count environment, selectivity, storage and time. State what the
 model does not discover. Verify independently, post and stop.
+
+## Closeout · 3/3 complete
+
+[Results and proof](DAMAGE_RESULT.md) · [Interactive comparison](damage.html).
+Four of eight laws restored coherence from every isolated single-part
+fault. The bare couplings are essential to identifying physical parts.
+Allowing equal-energy moves destroys the ongoing protection. Stopped
+at the three-round limit. The frozen protocol above is unchanged.
