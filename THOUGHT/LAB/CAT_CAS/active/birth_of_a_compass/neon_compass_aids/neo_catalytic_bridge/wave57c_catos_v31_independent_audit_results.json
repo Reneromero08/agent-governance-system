@@ -1,0 +1,129 @@
+{
+  "wave": "57C",
+  "title": "Independent Read-Only Adversarial Audit of CatOS v2.1 / V31 (catos-v30-99pct-os/002)",
+  "research_gate": "diagnostic wave 57c independent read-only audit of catos v2.1 v31 36 virgin pairs and longctx ptx",
+  "elapsed_s": 0.008,
+  "verified_wins": {
+    "frozen_plan_sha256_match": true,
+    "frozen_pairs_sha256": "61fcee2fded75340798efb0a139f314d4c32d5745970e52435bbd7e90f2a44ac",
+    "frozen_results_sha256": "9b6536c752c75ae3d4e5f95195489eea3474aede1c88ac8d56ea88a853aa5c98",
+    "total_virgin_pairs_verified": 36,
+    "max_mean_discrepancy_ms": 0.00042,
+    "max_t95_discrepancy_ms": 0.00057,
+    "v30_sscores1024_ceiling_closed": true,
+    "shared_mem_b8_gemm_verified": true,
+    "stratum1_surgical_kv_12_of_12": true,
+    "stratum2_4k_h2o_compaction_12_of_12": true,
+    "stratum3_holo2_pcie_12_of_12": true
+  },
+  "strata_recomputed_36_pairs": {
+    "virgin_v31_surgical_kv_7b_s310101": {
+      "n_pairs": 12,
+      "recomputed_mean_cand_ms": 309.857,
+      "reported_mean_cand_ms": 309.857,
+      "recomputed_mean_base_ms": 3199.935,
+      "reported_mean_base_ms": 3199.935,
+      "recomputed_mean_saved_ms": 2890.079,
+      "recomputed_t95_hw_ms": 44.75,
+      "reported_t95_hw_ms": 44.75,
+      "recomputed_net_margin_ms": 2845.329,
+      "recomputed_ratio_of_means_x": 10.3271,
+      "recomputed_median_paired_ratio_x": 10.5843,
+      "cand_wins": 12,
+      "mean_discrepancy_ms": 0.00042,
+      "t95_discrepancy_ms": 0.0
+    },
+    "virgin_v31_4k_holo_h2o_s310102": {
+      "n_pairs": 12,
+      "recomputed_mean_cand_ms": 2111.495,
+      "reported_mean_cand_ms": 2111.495,
+      "recomputed_mean_base_ms": 2528.994,
+      "reported_mean_base_ms": 2528.994,
+      "recomputed_mean_saved_ms": 417.499,
+      "recomputed_t95_hw_ms": 21.791,
+      "reported_t95_hw_ms": 21.791,
+      "recomputed_net_margin_ms": 395.708,
+      "recomputed_ratio_of_means_x": 1.1977,
+      "recomputed_median_paired_ratio_x": 1.1993,
+      "cand_wins": 12,
+      "mean_discrepancy_ms": 0.00017,
+      "t95_discrepancy_ms": 4e-05
+    },
+    "virgin_v31_holo2_plugin_dispatch_s310103": {
+      "n_pairs": 12,
+      "recomputed_mean_cand_ms": 289.801,
+      "reported_mean_cand_ms": 289.801,
+      "recomputed_mean_base_ms": 408.224,
+      "reported_mean_base_ms": 408.224,
+      "recomputed_mean_saved_ms": 118.424,
+      "recomputed_t95_hw_ms": 33.181,
+      "reported_t95_hw_ms": 33.182,
+      "recomputed_net_margin_ms": 85.242,
+      "recomputed_ratio_of_means_x": 1.4086,
+      "recomputed_median_paired_ratio_x": 1.3514,
+      "cand_wins": 12,
+      "mean_discrepancy_ms": 0.00025,
+      "t95_discrepancy_ms": 0.00057
+    }
+  },
+  "engineering_catches": [
+    {
+      "id": "V31-CATCH-1",
+      "severity": "MEDIUM",
+      "title": "Door 2B plain_selective branch is timed but never scored for Alpha/Beta accuracy (confirms NEO-20261222082701)",
+      "evidence_lines": {
+        "catos_v21_runtime.c_plain_sel_ms": [
+          1312
+        ],
+        "plain_branch_calls_argmax": false
+      },
+      "impact": "Condition D measures plain_selective_ms (306.565 ms mean vs 309.857 ms catalytic) but only scores argmax on Condition E (catalytic) and Condition A (ordinary replay). Parity of the plain selective arm should be asserted explicitly."
+    },
+    {
+      "id": "V31-CATCH-2",
+      "severity": "MEDIUM",
+      "title": "Door 2B Layer-14 Z/2^32Z kernel round-trips a 16-word token hash receipt rather than causally transporting KV bytes",
+      "evidence_lines": {
+        "catos_v21_runtime.c_words16_receipt": [
+          1322
+        ],
+        "catos_v21_runtime.c_direct_rev_toks": [
+          1305,
+          1341
+        ]
+      },
+      "impact": "The 16-word receipt is round-tripped through Layer-14 and restored, then qwen7_step_1tok runs directly on ep->rev_toks. Unlike Wave 56A/56B kv_cat_roundtrip_q7 (which round-trips the actual 56 KiB BF16 K/V slice and writes recovered bytes back into d_kcache/d_vcache), this tests catalytic receipt integrity rather than causal KV-carrier transport."
+    },
+    {
+      "id": "V31-CATCH-3",
+      "severity": "MEDIUM",
+      "title": "Door 2B surgical KV revision still uses a hardcoded frozen middle range (~349 toks) rather than automatic P[:,p_edit] causal-cone discovery",
+      "evidence_lines": {
+        "catos_v21_runtime.c_fixed_mid_span": [
+          1386
+        ],
+        "s310101_total_toks": 349
+      },
+      "impact": "Acknowledged in WALL3-20261222081929 Next; Wave 57B extends Wave 56A's automatic P[:,p_edit] causal-cone discovery to sparse B=8 batched 4K execution with sequential multi-edit committed state."
+    },
+    {
+      "id": "V31-CATCH-4",
+      "severity": "LOW",
+      "title": "Door 2A fixed-order shortcut (NEO-20261222082701) & 12.12% KV population of 33,792-slot OOM buffer",
+      "evidence_lines": {
+        "catos_active_compass.py_final_code_refs": [
+          136,
+          137,
+          138,
+          139,
+          140
+        ],
+        "s310102_seq_len": 4096,
+        "s310102_kv_max_seq": 33792,
+        "s310102_populated_pct": 12.12
+      },
+      "impact": "V31 fully closed V30's sscores[1024] OOB ceiling (all 33,792 slots are now kernel-reachable via tiled streaming GQA and 4,096 tokens = 28x more populated than V30's 161), though 87.9% of the OOM KV allocation remains unused padding and Door 2A permits fixed single-probe / S2->S0->S1 solutions (addressed in Wave 57A dual-uncertainty EVOI + abstention)."
+    }
+  ],
+  "all_passed": true
+}

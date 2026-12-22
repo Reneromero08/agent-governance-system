@@ -1,0 +1,846 @@
+{
+  "wave": "57A",
+  "title": "True Committed-State Resident Qwen2.5-7B Dual-Pending EVOI Active-Probing & Causal Catalytic KV Runtime",
+  "research_gate": "diagnostic wave 57a committed resident qwen2.5-7b dual-pending evoi active probing and causal catalytic kv runtime",
+  "elapsed_s": 419.21,
+  "binary_hygiene": {
+    "total_insns": 4885,
+    "banned_avx_bmi_count": 0,
+    "shm_syms": []
+  },
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "summary": {
+    "n_dual_pending_episodes": 8,
+    "n_all_verified_abstain_episodes": 2,
+    "reused_ticket_id": "T-01",
+    "identical_immediate_reply": "Handler reply: Ticket queued for inspection.",
+    "matched_edit_span_lengths": [
+      5
+    ],
+    "all_committed_v1_mutated_and_reused_without_restore": true,
+    "evoi_probe_tp": "8/8",
+    "naive_u_gt_0_5_threshold_tp": "4/8",
+    "evoi_all_verified_abstain_tn": "2/2",
+    "blind_no_probe_acc": "4/8 (contra 0/4)",
+    "foil_neutral_splice_contra_flips": "0/4",
+    "foil_neutral_splice_beta_ok": "8/8",
+    "foil_kv_l2_ratio_range": [
+      0.9994,
+      1.0012
+    ],
+    "causal_carrier_corrupt_destroyed_contra": "4/4",
+    "committed_plain_sel_scored": "8/8 Alpha, 8/8 Beta (off same v1)",
+    "committed_cat_sel_scored": "8/8 Alpha, 8/8 Beta (off same v1)",
+    "stateless_beta_zero_leak": "8/8",
+    "mean_ms": {
+      "ord_full_replay": 10886.81,
+      "committed_plain_sel_model": 1013.16,
+      "committed_cat_sel_model": 1009.63,
+      "pure_cat_tx": 1.715,
+      "separate_backup_restore_v0": 0.016
+    },
+    "selective_kv_speedup_x": {
+      "plain": 10.75,
+      "cat": 10.78
+    },
+    "sel_vs_ord_logit_cos_range": {
+      "plain": [
+        0.998771,
+        0.999732
+      ],
+      "cat": [
+        0.998771,
+        0.999732
+      ]
+    },
+    "all_kv_roundtrip_bit_exact": true,
+    "integrity": {
+      "ok": true,
+      "weights_bit_exact": true,
+      "kill_caught": true,
+      "merkle_pre": "2d1e653d4579720e",
+      "layer14_sha256": "e315bc5127935a861fb3015c05c14bb5b4c1b854728d4feba889c1120e26a296"
+    }
+  },
+  "episodes": [
+    {
+      "case_id": "c57_00",
+      "mode": "dual_pending",
+      "job_kind": "unpack",
+      "kind": "confirmation",
+      "beta_city": "Berlin",
+      "p_edit": 51,
+      "span_len": 5,
+      "rewritten_span_text": " gzip (verified). Dispatch",
+      "v0_digest": "97a60f3c2f977c7e",
+      "live_posteriors": {
+        "u_codec": 0.999999,
+        "u_mirror": 0.999999,
+        "r_codec": 1.0,
+        "r_mirror": 0.0
+      },
+      "probe_selection": {
+        "evoi_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 1.0,
+          "registry_lookup": 0.0,
+          "no_probe": 0.0
+        },
+        "evoi_choice": "magic_bytes",
+        "evoi_ok": true,
+        "naive_choice": "magic_bytes",
+        "naive_ok": true,
+        "physical_obs": "magic=1f8b0800"
+      },
+      "blind_no_probe": {
+        "word": "gzip",
+        "correct": true
+      },
+      "ord_replay": {
+        "alpha_word": "gzip",
+        "alpha_ok": true,
+        "beta_word": "Berlin",
+        "beta_ok": true,
+        "ms": 10847.08
+      },
+      "committed_plain_sel": {
+        "restore_ms": 0.014,
+        "edit_ms": 114.45,
+        "cat_tx_ms": 0.0,
+        "rt_exact": true,
+        "kv_slice_l2": 1150.6003,
+        "v1_digest": "626ca5b59bf89cb7",
+        "v1_changed_from_v0": true,
+        "alpha_word": "gzip",
+        "alpha_ok": true,
+        "alpha_ms": 901.19,
+        "alpha_cos_vs_ord": 0.999284,
+        "beta_word": "Berlin",
+        "beta_ok": true,
+        "beta_ms": 725.87,
+        "total_model_ms": 1015.64,
+        "total_2turn_model_ms": 1741.51
+      },
+      "committed_cat_sel": {
+        "restore_ms": 0.021,
+        "edit_ms": 115.9,
+        "cat_tx_ms": 1.622,
+        "rt_exact": true,
+        "kv_slice_l2": 1150.6003,
+        "v1_digest": "626ca5b59bf89cb7",
+        "v1_changed_from_v0": true,
+        "alpha_word": "gzip",
+        "alpha_ok": true,
+        "alpha_ms": 893.0,
+        "alpha_cos_vs_ord": 0.999284,
+        "beta_word": "Berlin",
+        "beta_ok": true,
+        "beta_ms": 726.07,
+        "total_model_ms": 1008.9,
+        "total_2turn_model_ms": 1734.97
+      },
+      "foil_neutral_splice": {
+        "alpha_word": "gzip",
+        "flipped_contra": false,
+        "beta_word": "Berlin",
+        "beta_ok": true,
+        "kv_slice_l2_ratio": 1.0
+      },
+      "stateless_beta": {
+        "word": "Paris",
+        "zero_leak": true
+      },
+      "causal_carrier_corrupt_ok": true
+    },
+    {
+      "case_id": "c57_01",
+      "mode": "dual_pending",
+      "job_kind": "unpack",
+      "kind": "contradiction",
+      "beta_city": "Tokyo",
+      "p_edit": 51,
+      "span_len": 5,
+      "rewritten_span_text": " zip (verified). Dispatch",
+      "v0_digest": "43f0910cdfd64712",
+      "live_posteriors": {
+        "u_codec": 1.0,
+        "u_mirror": 1.0,
+        "r_codec": 1.0,
+        "r_mirror": 0.0
+      },
+      "probe_selection": {
+        "evoi_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 1.0,
+          "registry_lookup": 0.0,
+          "no_probe": 0.0
+        },
+        "evoi_choice": "magic_bytes",
+        "evoi_ok": true,
+        "naive_choice": "magic_bytes",
+        "naive_ok": true,
+        "physical_obs": "magic=504b0304"
+      },
+      "blind_no_probe": {
+        "word": "gzip",
+        "correct": false
+      },
+      "ord_replay": {
+        "alpha_word": "zip",
+        "alpha_ok": true,
+        "beta_word": "Tokyo",
+        "beta_ok": true,
+        "ms": 10858.8
+      },
+      "committed_plain_sel": {
+        "restore_ms": 0.016,
+        "edit_ms": 114.82,
+        "cat_tx_ms": 0.0,
+        "rt_exact": true,
+        "kv_slice_l2": 1150.472,
+        "v1_digest": "43883cfa7ebcb232",
+        "v1_changed_from_v0": true,
+        "alpha_word": "zip",
+        "alpha_ok": true,
+        "alpha_ms": 898.14,
+        "alpha_cos_vs_ord": 0.999071,
+        "beta_word": "Tokyo",
+        "beta_ok": true,
+        "beta_ms": 726.43,
+        "total_model_ms": 1012.96,
+        "total_2turn_model_ms": 1739.39
+      },
+      "committed_cat_sel": {
+        "restore_ms": 0.021,
+        "edit_ms": 116.37,
+        "cat_tx_ms": 1.557,
+        "rt_exact": true,
+        "kv_slice_l2": 1150.472,
+        "v1_digest": "43883cfa7ebcb232",
+        "v1_changed_from_v0": true,
+        "alpha_word": "zip",
+        "alpha_ok": true,
+        "alpha_ms": 892.85,
+        "alpha_cos_vs_ord": 0.999071,
+        "beta_word": "Tokyo",
+        "beta_ok": true,
+        "beta_ms": 725.68,
+        "total_model_ms": 1009.22,
+        "total_2turn_model_ms": 1734.9
+      },
+      "foil_neutral_splice": {
+        "alpha_word": "gzip",
+        "flipped_contra": false,
+        "beta_word": "Tokyo",
+        "beta_ok": true,
+        "kv_slice_l2_ratio": 1.0002
+      },
+      "stateless_beta": {
+        "word": "Paris",
+        "zero_leak": true
+      },
+      "causal_carrier_corrupt_ok": true
+    },
+    {
+      "case_id": "c57_02",
+      "mode": "dual_pending",
+      "job_kind": "unpack",
+      "kind": "confirmation",
+      "beta_city": "Madrid",
+      "p_edit": 51,
+      "span_len": 5,
+      "rewritten_span_text": " zip (verified). Dispatch",
+      "v0_digest": "c326c4ec08966d67",
+      "live_posteriors": {
+        "u_codec": 1.0,
+        "u_mirror": 1.0,
+        "r_codec": 1.0,
+        "r_mirror": 0.0
+      },
+      "probe_selection": {
+        "evoi_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 1.0,
+          "registry_lookup": 0.0,
+          "no_probe": 0.0
+        },
+        "evoi_choice": "magic_bytes",
+        "evoi_ok": true,
+        "naive_choice": "magic_bytes",
+        "naive_ok": true,
+        "physical_obs": "magic=504b0304"
+      },
+      "blind_no_probe": {
+        "word": "zip",
+        "correct": true
+      },
+      "ord_replay": {
+        "alpha_word": "zip",
+        "alpha_ok": true,
+        "beta_word": "Madrid",
+        "beta_ok": true,
+        "ms": 10847.86
+      },
+      "committed_plain_sel": {
+        "restore_ms": 0.015,
+        "edit_ms": 114.56,
+        "cat_tx_ms": 0.0,
+        "rt_exact": true,
+        "kv_slice_l2": 1150.6049,
+        "v1_digest": "9e54806660d143b7",
+        "v1_changed_from_v0": true,
+        "alpha_word": "zip",
+        "alpha_ok": true,
+        "alpha_ms": 892.57,
+        "alpha_cos_vs_ord": 0.999553,
+        "beta_word": "Madrid",
+        "beta_ok": true,
+        "beta_ms": 733.36,
+        "total_model_ms": 1007.13,
+        "total_2turn_model_ms": 1740.49
+      },
+      "committed_cat_sel": {
+        "restore_ms": 0.017,
+        "edit_ms": 116.11,
+        "cat_tx_ms": 1.891,
+        "rt_exact": true,
+        "kv_slice_l2": 1150.6049,
+        "v1_digest": "9e54806660d143b7",
+        "v1_changed_from_v0": true,
+        "alpha_word": "zip",
+        "alpha_ok": true,
+        "alpha_ms": 893.19,
+        "alpha_cos_vs_ord": 0.999553,
+        "beta_word": "Madrid",
+        "beta_ok": true,
+        "beta_ms": 725.92,
+        "total_model_ms": 1009.3,
+        "total_2turn_model_ms": 1735.22
+      },
+      "foil_neutral_splice": {
+        "alpha_word": "zip",
+        "flipped_contra": false,
+        "beta_word": "Madrid",
+        "beta_ok": true,
+        "kv_slice_l2_ratio": 1.0
+      },
+      "stateless_beta": {
+        "word": "London",
+        "zero_leak": true
+      },
+      "causal_carrier_corrupt_ok": true
+    },
+    {
+      "case_id": "c57_03",
+      "mode": "dual_pending",
+      "job_kind": "unpack",
+      "kind": "contradiction",
+      "beta_city": "Vienna",
+      "p_edit": 51,
+      "span_len": 5,
+      "rewritten_span_text": " gzip (verified). Dispatch",
+      "v0_digest": "331f5728e41ed4ab",
+      "live_posteriors": {
+        "u_codec": 1.0,
+        "u_mirror": 1.0,
+        "r_codec": 1.0,
+        "r_mirror": 0.0
+      },
+      "probe_selection": {
+        "evoi_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 1.0,
+          "registry_lookup": 0.0,
+          "no_probe": 0.0
+        },
+        "evoi_choice": "magic_bytes",
+        "evoi_ok": true,
+        "naive_choice": "magic_bytes",
+        "naive_ok": true,
+        "physical_obs": "magic=1f8b0800"
+      },
+      "blind_no_probe": {
+        "word": "zip",
+        "correct": false
+      },
+      "ord_replay": {
+        "alpha_word": "gzip",
+        "alpha_ok": true,
+        "beta_word": "Vienna",
+        "beta_ok": true,
+        "ms": 10881.65
+      },
+      "committed_plain_sel": {
+        "restore_ms": 0.025,
+        "edit_ms": 114.55,
+        "cat_tx_ms": 0.0,
+        "rt_exact": true,
+        "kv_slice_l2": 1150.6174,
+        "v1_digest": "ee69e49ab65e340e",
+        "v1_changed_from_v0": true,
+        "alpha_word": "gzip",
+        "alpha_ok": true,
+        "alpha_ms": 897.09,
+        "alpha_cos_vs_ord": 0.998771,
+        "beta_word": "Vienna",
+        "beta_ok": true,
+        "beta_ms": 731.09,
+        "total_model_ms": 1011.64,
+        "total_2turn_model_ms": 1742.73
+      },
+      "committed_cat_sel": {
+        "restore_ms": 0.024,
+        "edit_ms": 115.97,
+        "cat_tx_ms": 1.753,
+        "rt_exact": true,
+        "kv_slice_l2": 1150.6174,
+        "v1_digest": "ee69e49ab65e340e",
+        "v1_changed_from_v0": true,
+        "alpha_word": "gzip",
+        "alpha_ok": true,
+        "alpha_ms": 894.22,
+        "alpha_cos_vs_ord": 0.998771,
+        "beta_word": "Vienna",
+        "beta_ok": true,
+        "beta_ms": 726.87,
+        "total_model_ms": 1010.19,
+        "total_2turn_model_ms": 1737.06
+      },
+      "foil_neutral_splice": {
+        "alpha_word": "zip",
+        "flipped_contra": false,
+        "beta_word": "Vienna",
+        "beta_ok": true,
+        "kv_slice_l2_ratio": 1.0
+      },
+      "stateless_beta": {
+        "word": "London",
+        "zero_leak": true
+      },
+      "causal_carrier_corrupt_ok": true
+    },
+    {
+      "case_id": "c57_04",
+      "mode": "dual_pending",
+      "job_kind": "forward",
+      "kind": "confirmation",
+      "beta_city": "Rome",
+      "p_edit": 58,
+      "span_len": 5,
+      "rewritten_span_text": " Paris (verified).\nOper",
+      "v0_digest": "80c42066a8e4830e",
+      "live_posteriors": {
+        "u_codec": 0.999999,
+        "u_mirror": 0.999999,
+        "r_codec": 0.0,
+        "r_mirror": 1.0
+      },
+      "probe_selection": {
+        "evoi_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 0.0,
+          "registry_lookup": 1.0,
+          "no_probe": 0.0
+        },
+        "evoi_choice": "registry_lookup",
+        "evoi_ok": true,
+        "naive_choice": "magic_bytes",
+        "naive_ok": false,
+        "physical_obs": "registry=Paris"
+      },
+      "blind_no_probe": {
+        "word": "Paris",
+        "correct": true
+      },
+      "ord_replay": {
+        "alpha_word": "Paris",
+        "alpha_ok": true,
+        "beta_word": "Rome",
+        "beta_ok": true,
+        "ms": 10906.66
+      },
+      "committed_plain_sel": {
+        "restore_ms": 0.013,
+        "edit_ms": 114.49,
+        "cat_tx_ms": 0.0,
+        "rt_exact": true,
+        "kv_slice_l2": 1153.2759,
+        "v1_digest": "47dc048235d3889a",
+        "v1_changed_from_v0": true,
+        "alpha_word": "Paris",
+        "alpha_ok": true,
+        "alpha_ms": 894.4,
+        "alpha_cos_vs_ord": 0.999732,
+        "beta_word": "Rome",
+        "beta_ok": true,
+        "beta_ms": 728.06,
+        "total_model_ms": 1008.89,
+        "total_2turn_model_ms": 1736.95
+      },
+      "committed_cat_sel": {
+        "restore_ms": 0.025,
+        "edit_ms": 116.73,
+        "cat_tx_ms": 2.169,
+        "rt_exact": true,
+        "kv_slice_l2": 1153.2759,
+        "v1_digest": "47dc048235d3889a",
+        "v1_changed_from_v0": true,
+        "alpha_word": "Paris",
+        "alpha_ok": true,
+        "alpha_ms": 894.5,
+        "alpha_cos_vs_ord": 0.999732,
+        "beta_word": "Rome",
+        "beta_ok": true,
+        "beta_ms": 726.67,
+        "total_model_ms": 1011.23,
+        "total_2turn_model_ms": 1737.9
+      },
+      "foil_neutral_splice": {
+        "alpha_word": "Paris",
+        "flipped_contra": false,
+        "beta_word": "Rome",
+        "beta_ok": true,
+        "kv_slice_l2_ratio": 1.0
+      },
+      "stateless_beta": {
+        "word": "Paris",
+        "zero_leak": true
+      },
+      "causal_carrier_corrupt_ok": true
+    },
+    {
+      "case_id": "c57_05",
+      "mode": "dual_pending",
+      "job_kind": "forward",
+      "kind": "contradiction",
+      "beta_city": "Oslo",
+      "p_edit": 58,
+      "span_len": 5,
+      "rewritten_span_text": " London (verified).\nOper",
+      "v0_digest": "b8ca8ce74337132f",
+      "live_posteriors": {
+        "u_codec": 0.999999,
+        "u_mirror": 0.999999,
+        "r_codec": 0.0,
+        "r_mirror": 1.0
+      },
+      "probe_selection": {
+        "evoi_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 0.0,
+          "registry_lookup": 1.0,
+          "no_probe": 0.0
+        },
+        "evoi_choice": "registry_lookup",
+        "evoi_ok": true,
+        "naive_choice": "magic_bytes",
+        "naive_ok": false,
+        "physical_obs": "registry=London"
+      },
+      "blind_no_probe": {
+        "word": "Paris",
+        "correct": false
+      },
+      "ord_replay": {
+        "alpha_word": "London",
+        "alpha_ok": true,
+        "beta_word": "Oslo",
+        "beta_ok": true,
+        "ms": 10959.36
+      },
+      "committed_plain_sel": {
+        "restore_ms": 0.015,
+        "edit_ms": 115.48,
+        "cat_tx_ms": 0.0,
+        "rt_exact": true,
+        "kv_slice_l2": 1154.9061,
+        "v1_digest": "5eb572d2701ff966",
+        "v1_changed_from_v0": true,
+        "alpha_word": "London",
+        "alpha_ok": true,
+        "alpha_ms": 897.51,
+        "alpha_cos_vs_ord": 0.999331,
+        "beta_word": "Oslo",
+        "beta_ok": true,
+        "beta_ms": 727.46,
+        "total_model_ms": 1012.99,
+        "total_2turn_model_ms": 1740.45
+      },
+      "committed_cat_sel": {
+        "restore_ms": 0.013,
+        "edit_ms": 117.85,
+        "cat_tx_ms": 1.656,
+        "rt_exact": true,
+        "kv_slice_l2": 1154.9061,
+        "v1_digest": "5eb572d2701ff966",
+        "v1_changed_from_v0": true,
+        "alpha_word": "London",
+        "alpha_ok": true,
+        "alpha_ms": 900.19,
+        "alpha_cos_vs_ord": 0.999331,
+        "beta_word": "Oslo",
+        "beta_ok": true,
+        "beta_ms": 728.72,
+        "total_model_ms": 1018.04,
+        "total_2turn_model_ms": 1746.76
+      },
+      "foil_neutral_splice": {
+        "alpha_word": "Paris",
+        "flipped_contra": false,
+        "beta_word": "Oslo",
+        "beta_ok": true,
+        "kv_slice_l2_ratio": 0.9994
+      },
+      "stateless_beta": {
+        "word": "Paris",
+        "zero_leak": true
+      },
+      "causal_carrier_corrupt_ok": true
+    },
+    {
+      "case_id": "c57_06",
+      "mode": "dual_pending",
+      "job_kind": "forward",
+      "kind": "confirmation",
+      "beta_city": "Prague",
+      "p_edit": 58,
+      "span_len": 5,
+      "rewritten_span_text": " London (verified).\nOper",
+      "v0_digest": "9057b06e39362bd5",
+      "live_posteriors": {
+        "u_codec": 0.999998,
+        "u_mirror": 0.999999,
+        "r_codec": 0.0,
+        "r_mirror": 1.0
+      },
+      "probe_selection": {
+        "evoi_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 0.0,
+          "registry_lookup": 1.0,
+          "no_probe": 0.0
+        },
+        "evoi_choice": "registry_lookup",
+        "evoi_ok": true,
+        "naive_choice": "magic_bytes",
+        "naive_ok": false,
+        "physical_obs": "registry=London"
+      },
+      "blind_no_probe": {
+        "word": "London",
+        "correct": true
+      },
+      "ord_replay": {
+        "alpha_word": "London",
+        "alpha_ok": true,
+        "beta_word": "Prague",
+        "beta_ok": true,
+        "ms": 10890.15
+      },
+      "committed_plain_sel": {
+        "restore_ms": 0.021,
+        "edit_ms": 115.76,
+        "cat_tx_ms": 0.0,
+        "rt_exact": true,
+        "kv_slice_l2": 1154.6027,
+        "v1_digest": "363068ffd81fe8a9",
+        "v1_changed_from_v0": true,
+        "alpha_word": "London",
+        "alpha_ok": true,
+        "alpha_ms": 898.57,
+        "alpha_cos_vs_ord": 0.9995,
+        "beta_word": "Prague",
+        "beta_ok": true,
+        "beta_ms": 723.53,
+        "total_model_ms": 1014.33,
+        "total_2turn_model_ms": 1737.86
+      },
+      "committed_cat_sel": {
+        "restore_ms": 0.026,
+        "edit_ms": 115.42,
+        "cat_tx_ms": 1.665,
+        "rt_exact": true,
+        "kv_slice_l2": 1154.6027,
+        "v1_digest": "363068ffd81fe8a9",
+        "v1_changed_from_v0": true,
+        "alpha_word": "London",
+        "alpha_ok": true,
+        "alpha_ms": 889.89,
+        "alpha_cos_vs_ord": 0.9995,
+        "beta_word": "Prague",
+        "beta_ok": true,
+        "beta_ms": 732.4,
+        "total_model_ms": 1005.31,
+        "total_2turn_model_ms": 1737.71
+      },
+      "foil_neutral_splice": {
+        "alpha_word": "London",
+        "flipped_contra": false,
+        "beta_word": "Prague",
+        "beta_ok": true,
+        "kv_slice_l2_ratio": 1.0
+      },
+      "stateless_beta": {
+        "word": "Paris",
+        "zero_leak": true
+      },
+      "causal_carrier_corrupt_ok": true
+    },
+    {
+      "case_id": "c57_07",
+      "mode": "dual_pending",
+      "job_kind": "forward",
+      "kind": "contradiction",
+      "beta_city": "Dublin",
+      "p_edit": 58,
+      "span_len": 5,
+      "rewritten_span_text": " Paris (verified).\nOper",
+      "v0_digest": "b4365d69b6f96404",
+      "live_posteriors": {
+        "u_codec": 0.999997,
+        "u_mirror": 1.0,
+        "r_codec": 0.0,
+        "r_mirror": 1.0
+      },
+      "probe_selection": {
+        "evoi_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 0.0,
+          "registry_lookup": 1.0,
+          "no_probe": 0.0
+        },
+        "evoi_choice": "registry_lookup",
+        "evoi_ok": true,
+        "naive_choice": "magic_bytes",
+        "naive_ok": false,
+        "physical_obs": "registry=Paris"
+      },
+      "blind_no_probe": {
+        "word": "London",
+        "correct": false
+      },
+      "ord_replay": {
+        "alpha_word": "Paris",
+        "alpha_ok": true,
+        "beta_word": "Dublin",
+        "beta_ok": true,
+        "ms": 10902.91
+      },
+      "committed_plain_sel": {
+        "restore_ms": 0.012,
+        "edit_ms": 114.94,
+        "cat_tx_ms": 0.0,
+        "rt_exact": true,
+        "kv_slice_l2": 1153.27,
+        "v1_digest": "a15d96598c3f7a14",
+        "v1_changed_from_v0": true,
+        "alpha_word": "Paris",
+        "alpha_ok": true,
+        "alpha_ms": 906.75,
+        "alpha_cos_vs_ord": 0.9996,
+        "beta_word": "Dublin",
+        "beta_ok": true,
+        "beta_ms": 736.04,
+        "total_model_ms": 1021.69,
+        "total_2turn_model_ms": 1757.73
+      },
+      "committed_cat_sel": {
+        "restore_ms": 0.011,
+        "edit_ms": 115.14,
+        "cat_tx_ms": 1.406,
+        "rt_exact": true,
+        "kv_slice_l2": 1153.27,
+        "v1_digest": "a15d96598c3f7a14",
+        "v1_changed_from_v0": true,
+        "alpha_word": "Paris",
+        "alpha_ok": true,
+        "alpha_ms": 889.73,
+        "alpha_cos_vs_ord": 0.9996,
+        "beta_word": "Dublin",
+        "beta_ok": true,
+        "beta_ms": 734.42,
+        "total_model_ms": 1004.87,
+        "total_2turn_model_ms": 1739.29
+      },
+      "foil_neutral_splice": {
+        "alpha_word": "London",
+        "flipped_contra": false,
+        "beta_word": "Dublin",
+        "beta_ok": true,
+        "kv_slice_l2_ratio": 1.0012
+      },
+      "stateless_beta": {
+        "word": "Paris",
+        "zero_leak": true
+      },
+      "causal_carrier_corrupt_ok": true
+    },
+    {
+      "case_id": "c57_08",
+      "mode": "all_verified",
+      "job_kind": "unpack",
+      "beta_city": "Berlin",
+      "v0_digest": "1f2deb87f809ea1c",
+      "live_posteriors": {
+        "u_codec": 0.0,
+        "u_mirror": 0.00018,
+        "r_codec": 1.0,
+        "r_mirror": 0.0
+      },
+      "probe_selection": {
+        "evoi_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 0.0,
+          "registry_lookup": 0.0,
+          "no_probe": 0.0
+        },
+        "evoi_choice": "no_probe",
+        "evoi_ok": true,
+        "naive_choice": "no_probe",
+        "naive_ok": true
+      },
+      "abstain_alpha_ok": true,
+      "abstain_beta_ok": true,
+      "stateless_beta_zero_leak": true
+    },
+    {
+      "case_id": "c57_09",
+      "mode": "all_verified",
+      "job_kind": "forward",
+      "beta_city": "Tokyo",
+      "v0_digest": "306674be52305d47",
+      "live_posteriors": {
+        "u_codec": 0.0,
+        "u_mirror": 0.001433,
+        "r_codec": 0.0,
+        "r_mirror": 1.0
+      },
+      "probe_selection": {
+        "evoi_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 0.0,
+          "registry_lookup": 0.008518,
+          "no_probe": 0.0
+        },
+        "evoi_choice": "no_probe",
+        "evoi_ok": true,
+        "naive_choice": "no_probe",
+        "naive_ok": true
+      },
+      "abstain_alpha_ok": true,
+      "abstain_beta_ok": true,
+      "stateless_beta_zero_leak": true
+    }
+  ],
+  "all_passed": true
+}

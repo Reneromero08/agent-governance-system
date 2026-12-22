@@ -1,0 +1,175 @@
+{
+  "wave": "57B",
+  "title": "Real ~4K (3,800+ tok, 93%+ Populated) All-28-Layer Qwen2.5-7B Sparse-Batched B=8 Auto-Cone Engine + Sequential Committed Multi-Edit (v0->v1->v2)",
+  "research_gate": "diagnostic wave 57b 4k all-28-layer qwen2.5-7b sparse-batched b8 auto-cone engine and sequential committed multi-edit v0 v1 v2",
+  "elapsed_s": 130.236,
+  "binary_hygiene": {
+    "total_insns": 6295,
+    "banned_avx_bmi_count": 0,
+    "shm_syms": []
+  },
+  "summary": {
+    "prefix_toks": 3806,
+    "kv_populated_pct": 92.92,
+    "selfcat_v0_ms": 41489.89,
+    "ord_v2_full_ms": 62688.48,
+    "auto_cones": {
+      "alpha": "178/3806 (4.68%)",
+      "gamma": "122/3806 (3.21%)"
+    },
+    "sequential_v0_v1_v2_ms": {
+      "ord_2_edits_equiv": 125376.96,
+      "plain_e1": 2206.41,
+      "plain_e2": 1503.41,
+      "cat_e1": 2202.99,
+      "cat_e2": 1502.45,
+      "pure_cat_tx_total": 2.128
+    },
+    "sparse_batched_b8_speedup_x": {
+      "edit1_plain": 28.41,
+      "edit2_plain": 41.7,
+      "edit1_cat": 28.46,
+      "edit2_cat": 41.72,
+      "2edit_plain": 33.8,
+      "2edit_cat": 33.84
+    },
+    "v2_logit_cos_vs_4k_ord": {
+      "plain": [
+        0.999975,
+        0.999969,
+        0.999974
+      ],
+      "cat": [
+        0.999975,
+        0.999969,
+        0.999974
+      ]
+    },
+    "words_alpha_gamma_beta": {
+      "ord": [
+        "London",
+        "Tokyo",
+        "Berlin"
+      ],
+      "plain": [
+        "London",
+        "Tokyo",
+        "Berlin"
+      ],
+      "cat": [
+        "London",
+        "Tokyo",
+        "Berlin"
+      ],
+      "stateless_beta": "No"
+    },
+    "integrity": {
+      "kv_roundtrip_bit_exact": true,
+      "weights_bit_exact": true,
+      "kill_caught": true
+    }
+  },
+  "raw_gpu": {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "vram_total_mib": 11909.8,
+    "vram_used_mib": 10708.0,
+    "prefix_toks": 3806,
+    "kv_max_seq": 4096,
+    "kv_populated_pct": 92.92,
+    "cone_tau": 0.003,
+    "selfcat_v0_ms": 41489.89,
+    "ord_v2_full_ms": 62688.48,
+    "ord_qa_ms": 689.88,
+    "ord_qg_ms": 689.88,
+    "ord_qb_ms": 697.34,
+    "cone_alpha_toks": 178,
+    "cone_gamma_toks": 122,
+    "plain_e1_ms": 2206.41,
+    "plain_e2_ms": 1503.41,
+    "plain_qa_ms": 687.59,
+    "plain_qg_ms": 687.23,
+    "plain_qb_ms": 687.3,
+    "plain_cos_a": 0.999975,
+    "plain_cos_g": 0.999969,
+    "plain_cos_b": 0.999974,
+    "cat_e1_ms": 2202.99,
+    "cat_e2_ms": 1502.45,
+    "cat_tx1_ms": 1.204,
+    "cat_tx2_ms": 0.924,
+    "cat_qa_ms": 698.49,
+    "cat_qg_ms": 693.52,
+    "cat_qb_ms": 699.24,
+    "cat_cos_a": 0.999975,
+    "cat_cos_g": 0.999969,
+    "cat_cos_b": 0.999974,
+    "toks": {
+      "ord": [
+        [
+          39572,
+          151645,
+          198,
+          151643
+        ],
+        [
+          52854,
+          16032,
+          151645,
+          198
+        ],
+        [
+          94409,
+          151645,
+          198,
+          151643
+        ]
+      ],
+      "plain": [
+        [
+          39572,
+          151645,
+          198,
+          151643
+        ],
+        [
+          52854,
+          16032,
+          151645,
+          198
+        ],
+        [
+          94409,
+          151645,
+          198,
+          151643
+        ]
+      ],
+      "cat": [
+        [
+          39572,
+          151645,
+          198,
+          151643
+        ],
+        [
+          52854,
+          16032,
+          151645,
+          198
+        ],
+        [
+          94409,
+          151645,
+          198,
+          151643
+        ]
+      ],
+      "stateless_beta": 2753
+    },
+    "kv_roundtrip_bit_exact": true,
+    "weights_bit_exact": true,
+    "kill_caught": true,
+    "merkle_pre": "2d1e653d4579720e",
+    "layer14_sha256": "e315bc5127935a861fb3015c05c14bb5b4c1b854728d4feba889c1120e26a296"
+  },
+  "all_passed": true
+}
