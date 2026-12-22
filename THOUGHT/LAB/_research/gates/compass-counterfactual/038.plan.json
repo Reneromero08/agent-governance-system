@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/037",
+  "change": "Freeze priorities. Replace single-winner deployment with coverage-preserving memory, shared partial expressions and explicit cross-rule composition. Use new five-channel families.",
+  "objective": "Recover complete programs on unseen byte traces where individual search strategies stall.",
+  "metric": "Exact transfers per 16-case family on grid, blind random rows and three immutable image streams. Count mixed rescues separately from competitive effect.",
+  "direction": "max",
+  "mechanism": "Restore a fixed coverage archive via .holo. Let each priority nominate partial programs, combine their union, and track disjoint nominations in successful derivations.",
+  "baseline": "Strongest family total among a retrospective portfolio of all 41 standalone rules plus absolute correlation, fixed analytic corner interpolation, two standard heuristics together, winner plus correlation, top three plus correlation, shuffled selection plus correlation and the cross-pair cut.",
+  "baseline_reason": "Absolute correlation dominated 037. Oracle pooling gives independent rankings more combined resources and perfect routing. Equal-width rival mixtures test whether preservation by coverage matters.",
+  "prediction": "At least one independently verified mixed rescue missed by the whole portfolio and both cuts per family, plus a net lead of at least one exact program per family.",
+  "falsifier": "No causal witness, no net gain, failed replay or cost violation ends this line. One census, no retries.",
+  "intervention": "Positive part of live exact count minus no disjoint parent pairs. Also require a witnessed case lost without coverage memory and absent from the oracle union.",
+  "negative_control": "Count changed solutions when reversing calibration rows. Inspect inert child replacements and a randomly selected archive.",
+  "uncertainty_method": "Complete paired census of two fixed shapes and all 16 binary labellings each. Correlated cases. No population extrapolation or reruns.",
+  "min_effect": 1,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "vector_subtractions": 46000000,
+    "priority_calls": 53000000,
+    "beam": 32,
+    "program_nodes": 256,
+    "archive_bytes": 32768,
+    "calibration_rows": 2560
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "fork_98121",
+    "chain_98122"
+  ]
+}
