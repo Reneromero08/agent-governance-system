@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/034",
+  "change": "Leave signed systems and weight tuning. Synthesize anonymous reusable byte programs from raw I/O, then solve three untrained families of nonlinear image changes with no task names or application grammar.",
+  "objective": "Infer exact executable transformations of unseen pixel windows from raw calibration examples.",
+  "metric": "Exact operator tasks out of four per family. All black-white assignments, exhaustive five-level grid, blind byte tuples and Lab image windows must agree. Abstention is failure.",
+  "direction": "max",
+  "mechanism": "Detect a one-register obstruction, branch over earlier expressions and promote the discovered programs as executable binary instructions. Use only clipped subtraction, input wires and endpoints.",
+  "baseline": "Best fixed language in each family among full branching primitive synthesis, static short macros, and analytic corner interpolation. Include unbounded one-register impossibility proof.",
+  "baseline_reason": "The branching competitor has the full expanded semantic power and no source charge. Short macros control for extra syntax. Piecewise linear interpolation solves ordinary rank and range functions directly.",
+  "prediction": "At least three exact operators in each family, at least two more than every fixed competitor and than a from-scratch library deletion.",
+  "falsifier": "Any tie, missed threshold, failed integrity control or exhausted census stops local tuning. Score expanded expressivity, macro dependency and competition separately.",
+  "intervention": "Extra exact tasks over cold deletion of all promoted operators with unrestricted branching and the full budget. Also remove each learned operator separately and resynthesize.",
+  "negative_control": "Rename and reorder source tasks and reverse calibration sample order. Count changed live programs and scores.",
+  "uncertainty_method": "One paired finite census on twelve predetermined tasks. No independence claim for pixels or confidence interval. Report every task and every stratum.",
+  "min_effect": 2,
+  "min_signal": 2,
+  "max_noise": 0,
+  "caps": {
+    "fit_subtractions": 2400000,
+    "source_tasks": 5,
+    "calibration_rows": 2048,
+    "program_nodes": 256
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "channel_73911",
+    "adjacent_73912",
+    "extrema_73913"
+  ]
+}
