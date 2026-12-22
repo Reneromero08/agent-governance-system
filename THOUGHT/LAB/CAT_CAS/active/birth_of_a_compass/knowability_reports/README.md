@@ -1,5 +1,7 @@
 # The Geometry of Knowability · Lab reports
 
+[Maple · when two individually uninformative measurements matter together](maple.md) follows up on page 12. The learner recovered both necessary sensors. Its fixed cutoff failed to transfer reliably.
+
 **[Final report through Compass gate 083](Geometry_of_Knowability.pdf)** · A 14-page synthesis of what an observer can distinguish, interpret and use. Page 9 compares real reply histories. Page 12 shows why two individually uninformative measurements can settle a question together. [Rebuild the figures and report](build_knowability_report.py) here with `python3 -B build_knowability_report.py` using NumPy, ReportLab and the system DejaVu fonts.
 
 Read [The Geometry of Knowability](THE_GEOMETRY_OF_KNOWABILITY.md) for the illustrated story of two worlds that look identical to an observer. The reports below trace the experiments behind it.

@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/maple_pairs.json",
+  "sha256": "f9ef5f828fa6c5e6241911128a92991dbe2f1f8424fec5333566c9636bcb2c1c",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash maple.sh check && python3 -B verify_maple.py",
+  "limits": "Exact balanced factorial rows, aligned references and supplied generic selector. Recovered both sources but missed the 192 control floor on DA and lost to centered cosine in both banks. No promotion."
+}
