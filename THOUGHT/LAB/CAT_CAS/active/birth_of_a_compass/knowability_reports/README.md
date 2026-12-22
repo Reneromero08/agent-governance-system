@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [When do eight rounds of feedback require only one measurement code?](carillon.md) | [Protocol](CARILLON_TEST.md) · [Lean](Carillon.lean) | [Ledger](carillon_ledger.json) · [Program](carillon.holo) | [Replay](audit_carillon.py) · [Witnesses](carillon_proof.py) |
 | [Why can every individual decision be replaceable when feedback is necessary?](facet.md) | [Protocol](FACET_TEST.md) · [Proof plan](FACET_BOUND.md) | [Ledger](facet_ledger.json) · [Replacements](facet_certificates.json) | [Replay](audit_facet.py) · [Optimality](facet_proof.py) · [Feedback](facet_delay.py) |
 | [How can a fixed script get a discovery chain?](suture.md) | [Protocol](SUTURE_TEST.md) · [Bypass](SUTURE_BOUND.md) | [Ledger](suture_ledger.json) · [Optimal trees](suture_optimum.json) | [Replay](audit_suture.py) · [Planner](suture_optimum.py) |
 | [What can feedback make possible?](stencil.md) | [Protocol](STENCIL_TEST.md) · [Cycle control](STENCIL_SHORT.md) | [Ledger](stencil_ledger.json) · [Pairs](stencil_pairs.json) | [Replay](audit_stencil.py) · [Depth certificates](stencil_check.py) |
