@@ -2,7 +2,7 @@
 """catos_v33_gate_suite.py - CatOS v3.0 (V33) Permanent Master Gate, Pilot & Replay Suite.
 
 Unites ALL FOUR Delusional Modular CatOS v3.0 Leaps into our 13th official preregistered Wall-3
-gate `catos-v30-99pct-os/006`, while keeping ALL frozen V30 (`catos_v30_*`), frozen V31 (`catos_v31_*`),
+gate `catos-v30-99pct-os/007`, while keeping ALL frozen V30 (`catos_v30_*`), frozen V31 (`catos_v31_*`),
 frozen V32 (`catos_v32_*`), and frozen `v10`/`v16..v29` artifacts 100% UNTOUCHED:
 
   Pillar 1 (5 Zero-AVX .so Plugins + Lean 4.35.0 Paranoid + QEMU -m 16M + Linux Wave 52C):
@@ -22,16 +22,16 @@ frozen V32 (`catos_v32_*`), and frozen `v10`/`v16..v29` artifacts 100% UNTOUCHED
     - Upgraded live daily-driver `catos_cli.py --demo-v30` (Beyond-VRAM `/stream_ids` + zero-keyword `/ask`
       + `/epoch` Anti-Ghost + `/save` -> `/wipe` -> `/load` -> `/cont` + `/interrupt`).
 
-  Pillar 3 (Preregistered Gate `catos-v30-99pct-os/006`, 36 Virgin Paired Instances across 3 Strata, `direction: min`):
-    - Stratum 1 `virgin_v33_8k_semantic_holo_vm_s330201`: Beyond-VRAM 8,256-token zero-shared-keyword semantic
+  Pillar 3 (Preregistered Gate `catos-v30-99pct-os/007`, 36 Virgin Paired Instances across 3 Strata, `direction: min`):
+    - Stratum 1 `virgin_v33_8k_semantic_holo_vm_s330301`: Beyond-VRAM 8,256-token zero-shared-keyword semantic
       `.holo` VM inside a hard 56 MiB (1,024-slot) GPU KV cap (`oom_full8k_rc=2`, 8.06x beyond VRAM!):
       GPU HVM4 + catalytic Layer-14 dp4a semantic page fault + 64-tok decode vs V32 CPU HVM3 1:1 work-equivalent
       baseline (0/12 Hot-Only, 0/12 Keyword-IDF, 12/12 Semantic page + answer, 12/12 Anti-Ghost Epoch Guard!).
-    - Stratum 2 `virgin_v33_chained_multiedit_epoch_s330202`: Chained committed multi-edit (`v0->v1->v2` WITHOUT
+    - Stratum 2 `virgin_v33_chained_multiedit_epoch_s330302`: Chained committed multi-edit (`v0->v1->v2` WITHOUT
       restore, ZERO hardcoded positions!) with syntactic-boundary + Layer-14 catalytic closure + Anti-Ghost Epoch
       Guard vs fast Tensor-Core B=32 2-edit full replay (12/12 self-loc Alpha + 12/12 self-loc Gamma + 36/36
       readback off committed v2 + honest 3-way attribution!).
-    - Stratum 3 `virgin_v33_unified_living_os_s330203`: ONE continuous living CatOS v3.0 session fusing ALL 4 ORGANS
+    - Stratum 3 `virgin_v33_unified_living_os_s330303`: ONE continuous living CatOS v3.0 session fusing ALL 4 ORGANS
       (Tensor-Core streaming + zero-keyword semantic cold recall + self-localized hot edit + Anti-Ghost epoch bump
       + bit-exact `.holo` v2 save/wipe/restore) vs full-replay living OS baseline!
 
@@ -79,7 +79,7 @@ V31_SHA = "61fcee2fded75340798efb0a139f314d4c32d5745970e52435bbd7e90f2a44ac"
 V32_PAIRS_PATH = CATOS_DIR / "catos_v32_pairs.json"
 V32_SHA = "d954a63df04d685f193e675f17c1cb3304827ead85c1230d4a8eaf630d2900bb"
 
-PLAN_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "_research" / "gates" / "catos-v30-99pct-os" / "006.plan.json"
+PLAN_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "_research" / "gates" / "catos-v30-99pct-os" / "007.plan.json"
 PAIRS_PATH = CATOS_DIR / "catos_v33_pairs.json"
 RESULTS_PATH = CATOS_DIR / "catos_v33_results.json"
 
@@ -183,7 +183,7 @@ SEMANTIC_PARAPHRASE_BANK = [
 ALPHA_OLD = ["Copper", "Marble", "Cedar", "Velvet", "Bronze", "Amber", "Granite", "Nickel", "Walnut", "Ivory", "Slate", "Brass"]
 ALPHA_NEW = ["Silver", "Quartz", "Maple", "Cotton", "Chrome", "Cherry", "Ebony", "Gold", "Iron", "Timber", "Pearl", "Coral"]
 GAMMA_OLD = ["Athens", "Vienna", "Lisbon", "Dublin", "Prague", "Madrid", "Zurich", "Boston", "Denver", "Austin", "Ottawa", "Sydney"]
-GAMMA_NEW = ["London", "Tokyo", "Berlin", "Munich", "Venice", "Geneva", "Dallas", "Oxford", "Naples", "Seville", "Milan", "Kyoto"]
+GAMMA_NEW = ["London", "Tokyo", "Berlin", "Munich", "Venice", "Geneva", "Dallas", "Oxford", "Naples", "Paris", "Milan", "Kyoto"]
 BETA_VALS = ["Falcon", "Raven", "Robin", "Finch", "Crane", "Eagle", "Swift", "Tiger", "Panda", "Wolf", "Bear", "Hawk"]
 
 
@@ -614,6 +614,13 @@ def run_pillar3_preregistered_gate(
     kern_exe: Path, plugins_dir: Path, pilot: bool = False
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     tok = Tokenizer.from_file(str(TOK_PATH))
+    # Pre-flight single-token BPE vocabulary invariant check across all 60 edit tokens BEFORE any GPU trial work!
+    for vname, vlist in (
+        ("ALPHA_OLD", ALPHA_OLD), ("ALPHA_NEW", ALPHA_NEW),
+        ("GAMMA_OLD", GAMMA_OLD), ("GAMMA_NEW", GAMMA_NEW), ("BETA_VALS", BETA_VALS),
+    ):
+        for word in vlist:
+            _single_tok_id(tok, word)
     n_pairs = 4 if pilot else N_PAIRS
     t_crit = 3.182 if pilot else T95_DF11
 
@@ -629,9 +636,9 @@ def run_pillar3_preregistered_gate(
         plan_sha = sha256_file(PLAN_PATH)
         min_eff = float(plan_obj["min_effect"])
         min_sig = float(plan_obj["min_signal"])
-        s1_name, s1_seed = "virgin_v33_8k_semantic_holo_vm_s330201", 330201
-        s2_name, s2_seed = "virgin_v33_chained_multiedit_epoch_s330202", 330202
-        s3_name, s3_seed = "virgin_v33_unified_living_os_s330203", 330203
+        s1_name, s1_seed = "virgin_v33_8k_semantic_holo_vm_s330301", 330301
+        s2_name, s2_seed = "virgin_v33_chained_multiedit_epoch_s330302", 330302
+        s3_name, s3_seed = "virgin_v33_unified_living_os_s330303", 330303
 
     ep_dir = SCRATCH / "gate_episodes"
     ep_dir.mkdir(parents=True, exist_ok=True)
@@ -775,7 +782,7 @@ def run_pillar3_preregistered_gate(
 
     pairs_obj = {
         "plan_sha256": plan_sha,
-        "trials": ["catos-v30-99pct-os-006-pilot" if pilot else "catos-v30-99pct-os-006-trial-1"],
+        "trials": ["catos-v30-99pct-os-007-pilot" if pilot else "catos-v30-99pct-os-007-trial-1"],
         "rows": rows,
     }
     return pairs_obj, raw_strata
@@ -824,7 +831,7 @@ def main() -> int:
 
     full_results = {
         "version": "CatOS v3.0 (V33)",
-        "research_gate": "catos-v30-99pct-os/006",
+        "research_gate": "catos-v30-99pct-os/007",
         "mode": "pilot_diagnostic" if pilot else ("freeze" if freeze else "independent_replay"),
         "total_wall_seconds": total_s,
         "pillar1_plugins_lean_and_substrates": p1,
