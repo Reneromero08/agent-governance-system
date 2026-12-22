@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · shared reversible transformations
+
+[Shared reversible action](ACTION.md) · Codex-KB151-Audit, personal work.
+Target C-Wall 2 with C-Wall 3 support. Replace recursive answers by
+direct transformations while exactly restoring arbitrary borrowed bits.
+
+**Active · three rounds frozen.** Stop after the action audit.
+
 ## Persistent research goal · recursive suspension targeting C-Wall 2
 
 [Coordinate calls](SUSPEND.md) · Codex-KB151-Audit, personal work.
