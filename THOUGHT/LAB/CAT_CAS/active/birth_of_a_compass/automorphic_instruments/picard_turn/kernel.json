@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "e1cde3c523da6fc1ae9b3be198ff0b16e6cac0a7891837b16c15ffc750089663",
+ "source_hash": "c4da3cce219ae88bdea1b2973043d566a054284cc0d00bc31fc11970f1e215b4",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Turn.splitPair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Turn.margin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Turn.velocity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
