@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/072",
+  "change": "Remove the two fixed edit catalogs. Transfer an experiment across unseen contexts with new hidden reference levels. Train on edits of support at most two and generate an acquisition rule from unmeasured compositions.",
+  "objective": "Predict long combinations and choose the least damaging after disconnection on fresh model inputs with few physical measurements, including calibration.",
+  "metric": "Per family sum of 280 minus acquisition readings on each fully successful transfer, zero for failure, less all training reads. Higher is better.",
+  "direction": "max",
+  "mechanism": "Fit a latent composition program from shifted singleton responses and counterexamples. Use its virtual higher-order interventions to induce a minimal dependency across measurement patches. Compile that dependency into new calibration experiments.",
+  "baseline": "Best family score among measured-pairs only, a fresh analytic pencil with cross interpolation on each context, and a direct alternating contrast with fixed test placement and the same efficient latent reconstruction.",
+  "baseline_reason": "One method reconstructs all second-order coefficients directly. The others exploit low rank and the specialist knows the contrast and additive latent law, without learner sensor labels.",
+  "prediction": "All transfers pass and save at least 12 net readings per family over the strongest comparator. In at least eight transfers retaining all readings but deleting the new calibration operation breaks a previously correct choice.",
+  "falsifier": "Any preservation or cold replay failure, missed transfer, insufficient net saving, or weak decision knockout stops local tuning. Equivalent recompile excludes irreducible invention.",
+  "intervention": "Successful transfers with at least one formerly correct late comparison or best-edit decision missed after replacing the new reference measurement by the training offset, keeping every old reading.",
+  "negative_control": "Number of transfers with any different acquired command or forecast after rebuilding from the training and transfer histories.",
+  "uncertainty_method": "Exact deterministic counts on fresh seeded models and contexts only. Separate conditioning, training, held-out commands, guards and cost. Include all losses.",
+  "min_effect": 12,
+  "min_signal": 8,
+  "max_noise": 0,
+  "caps": {
+    "installations": 4,
+    "training reads per installation": 225,
+    "transfer reads per input": 280,
+    "fresh inputs per installation": 4
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "sienna-concat-75100",
+    "sienna-born-75200"
+  ]
+}
