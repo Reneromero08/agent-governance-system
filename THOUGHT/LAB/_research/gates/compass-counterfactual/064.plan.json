@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/063",
+  "change": "Replace simultaneous match bits by a first-error channel. Anonymous record order controls the opening of a real nested message. A failed prediction stops the receiver. Discover corrections that let subsequent interventions reach previously hidden positions.",
+  "objective": "Recover every possible route between anonymous transmitter slots and a strict parser with fewer submitted messages.",
+  "metric": "Sum of complete calibration submissions over all routes on each panel. All later unseen binary payloads must be repaired without calls.",
+  "direction": "min",
+  "mechanism": "Use the live partition of rival routes to synthesize an opening and a predicted close jointly. Analyze the full tree of possible first errors for that opening. Choose the path that minimizes remaining equal-route pairs. Refine and repeat without instrument stages or a supplied repair schedule.",
+  "baseline": "Cheapest of fixed address digits with modal prefix repair, adaptive bisection of the first uncertain position with modal repair, a balanced random payload with modal repair, and the live design restricted to a modal repair.",
+  "baseline_reason": "Address codes guarantee separation. Splitting possible origins directly spends the first unresolved reply optimally for a single position. The last arm grants the same adaptive search over payloads. All arms may recompute and reuse every prior answer.",
+  "prediction": "Save at least one percent of the best simple total in each panel and produce two linked robust access changes on at least one route in each.",
+  "falsifier": "Any lost route, invalid submission accounting, control failure, insufficient improvement or missing links stops local tuning. Check whether direct recompilation erases individual instrument claims.",
+  "intervention": "Count routes with two consecutive links where a prior reply makes a specific deeper binary comparison universally reachable. With that reply suppressed and all earlier evidence intact, forbid credit if any replacement payload and close can safely make the same distinction.",
+  "negative_control": "Recompile with route list reversed and recheck first errors by a direct byte comparison. Replacing an earlier correct closing token by the other must mask every deeper difference.",
+  "uncertainty_method": "Exhaustive paired census of the two finite panels. Same access law across parsers. No population or independent-family inference.",
+  "min_effect": 100,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "routes": 720,
+    "max_calls": 40,
+    "deployments": 46080
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "suture-json-five",
+    "suture-xml-six"
+  ]
+}
