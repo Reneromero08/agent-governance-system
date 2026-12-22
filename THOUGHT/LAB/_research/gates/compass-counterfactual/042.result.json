@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/active_reads_pairs.json",
+  "sha256": "288452cd753840e56abacb9647bcc8bd11e080d175a7c300370ddc5372dac2b7",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_active_reads.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_active_reads.py check",
+  "limits": "Active recovery passed for the finite prior, 149 of 162, 13 abstentions, no incorrect declarations on the grading panels. Lost 16 deadline credits on each shape to collision or entropy. No tuning. Simulated 26880 programs on a public 128-input menu. Hand-designed decision rule, no claim of open-ended synthesis or exhaustive byte equivalence."
+}

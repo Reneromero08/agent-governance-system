@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[Choosing the next measurement](active_reads.md) recovered 149/162 programs from at most eight target replies each. Fixed design reached 131. Simpler adaptive rules won.
+
 [When identical counts hide different consequences](relevance.md) recovered 25 witnessed failures with learned context tests. They solved 32/32, tied with full response profiles.
 
 [Learning which failures a backup can repair](repair_team.md) selected rule 17 before transfer. It repaired two exposure failures. Greedy picked the same team, and difference tasks saw no gain.
