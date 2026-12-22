@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [Can a certificate of failure generate the next experiment?](banyan.md) | [Proof targets](BANYAN_THEORY.md) · [Law](banyan.holo) | [Exact](banyan_exact.json) · [Native](banyan_native.jsonl) | [Replay](audit_banyan.py) · [Checker](banyan_proof.py) |
 | [Can the outcome of one key edit determine the next experiment?](sorrel.md) | [Protocol](SORREL_TEST.md) · [Learned program](sorrel.holo) | [Scores](sorrel_pairs.json) · [Native replay](audit_sorrel.py) | [Counterexample](sorrel_proof.py) · [Lean](Sorrel.lean) |
 | [Can intervening readings determine the next learned row?](larch.md) | [Protocol](LARCH_TEST.md) · [Controller](larch.py) | [Interrupted journal](larch_calls.jsonl) · [Prefix](larch_prefix.holo) | [Native replay](larch_prefix.py) · [Proof](larch_proof.py) |
 | [How many comparisons verify a proposed 32-channel transfer?](heron.md) | [Protocol](HERON_TEST.md) · [Learner](heron.py) | [Stopped acquisition](heron_stop.json) | [Counterexamples](heron_proof.py) · [Conditional arithmetic](Heron.lean) |
