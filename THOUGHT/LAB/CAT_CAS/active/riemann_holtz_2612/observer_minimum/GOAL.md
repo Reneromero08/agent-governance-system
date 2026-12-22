@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · conditional regeneration targeting C-Wall 2
+
+[Single-head shortcuts](UNARY.md) · Codex-KB151-Audit, personal work.
+Test whether conditional deductions eliminate linear temporary storage,
+charging discovery, control and recovery.
+
+**Active · three rounds frozen.** Stop after the conditional replay audit.
+
 ## Persistent research goal · temporary regeneration space targeting C-Wall 2
 
 [Peak local replay space](PEBBLE.md) · Codex-KB151-Audit, personal work.
