@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit",
+  "replaces": "primon-invariant/001",
+  "change": "Replace hit-rate prediction by a conditional partition of a finite rival catalogue. After each possible first query select one other column to minimize surviving ordered rival pairs. New cross-group episodes with a known primary and hidden secondary. The action may depend on the observed first block but never on its hidden identity.",
+  "objective": "Reduce the mean number of other plausible secondaries after two ternary tests of a 99:1 mixture with known primary. Same interval widening as 287. All six openers and all secondary hypotheses equally weighted.",
+  "metric": "Mean surviving wrong rivals per hidden case and opener within each stratum. Both directions across groups 38..46 and 57..65, then across 47..56 and 66..75.",
+  "direction": "min",
+  "mechanism": "Predict ternary reply partitions from visible single-level means and their widths. A native Eigen update learns test decisiveness. Assign predicted sign from the rank-one contrast and round decisiveness at 0.5. Choose the unobserved column minimizing predicted ordered collisions on the current exact reply block. Ties by action index.",
+  "baseline": "Best per stratum of exact midpoint contrast sign alone, interval margin with nominal product padding, training isotonic calibration of that margin, restored 287, shuffled calibration labels, and best fixed follow-up per opener in hindsight.",
+  "baseline_reason": "The sign follows from rank one. Isotonic regression is a cheap calibration using the same labels. Hindsight grants six opener-specific choices without conditioning on the block.",
+  "prediction": "Conditional learned partitions remove at least 0.05 additional rivals per episode over every comparator on each panel.",
+  "falsifier": "Any baseline within 0.05 rivals, negligible effect of restoring weights, or losing the true hypothesis.",
+  "intervention": "Positive part of mean rival reduction over restoring Study 287 weights with the identical partition planner.",
+  "negative_control": "Fraction of episodes losing the true candidate or changing choice when candidate order reverses.",
+  "uncertainty_method": "Deterministic census at fixed seed 288. Zero sampling uncertainty on these exact reply tables. Previous archive used, no external inference. Train on every directed cross pair 0..18 versus 19..37, all six responses once, shuffled, one native update per answer. Both test panels disjoint from training and each other. Charge catalogue simulations and hidden reads separately.",
+  "min_effect": 0.05,
+  "min_signal": 0.01,
+  "max_noise": 0,
+  "caps": {
+    "train_coefficients": 8778,
+    "updates": 4332,
+    "public_means_per_episode": 33,
+    "catalogue_replies_per_episode": 20,
+    "mystery_replies": 2
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "cross_38_46_by_57_65_all_openers",
+    "cross_47_56_by_66_75_all_openers"
+  ]
+}
