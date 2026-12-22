@@ -1,0 +1,74 @@
+{
+ "global_exchanges": 1216,
+ "inputs": {
+  "audit286.py": "32422f8d353f35d1fd5b951e04ec4a429a2dae530920a2d00e7da22e1edb61db",
+  "balls286.json": "bdc2792991f018e19ee57c6e316578d859b17be08f16c2b4ee8288dbe5d7571e",
+  "relay286.json": "3e19fb5c152b1463e91d7bbfa32c0237dba820f8065a848c887200051109f7b7",
+  "reverse286.json": "e01abdbd3bbcb3f36f8479361651bfa1eef3fb01751744d8495a325fc41062e1",
+  "score286.json": "21c21e2885efde309c07af75340e58ef4601f6b294cdace91d594423445dd1c9",
+  "sealed286.json": "da13f21aa54bed9f5ca33f8d6b712a74c78f39f48b17593897f5584972b80deb"
+ },
+ "scale": 1000000000000000,
+ "signs": {
+  "angular": 228,
+  "gas": 228
+ },
+ "sites": [
+  {
+   "clearance": 1262996634511,
+   "pair": [
+    5,
+    11
+   ]
+  },
+  {
+   "clearance": 4645671444800,
+   "pair": [
+    6,
+    10
+   ]
+  },
+  {
+   "clearance": 5016965964798,
+   "pair": [
+    3,
+    11
+   ]
+  },
+  {
+   "clearance": 4907510968870,
+   "pair": [
+    3,
+    11
+   ]
+  },
+  {
+   "clearance": 483852257647,
+   "pair": [
+    1,
+    3
+   ]
+  },
+  {
+   "clearance": 10161432492598,
+   "pair": [
+    6,
+    10
+   ]
+  },
+  {
+   "clearance": 2225874535427,
+   "pair": [
+    6,
+    10
+   ]
+  },
+  {
+   "clearance": 1755071964315,
+   "pair": [
+    6,
+    10
+   ]
+  }
+ ]
+}
