@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/pullback_pairs.json",
+  "sha256": "74a692c125f7f9793de420bec2bb7e1dd1280290794534e98f2096b792ae036c",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_pullback.py check && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_pullback.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error pullback_ceiling.py",
+  "limits": "Price failed. Structural and shared exchange passed, sustained learning, transfer, depth three and local gradient necessity failed. Raw depth at most two suffices for every grid pair, making the cross-family depth criterion impossible here. Post-hoc bound, no rescoring. Supplied grammar and software model."
+}
