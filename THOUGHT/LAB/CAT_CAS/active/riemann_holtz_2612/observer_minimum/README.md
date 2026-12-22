@@ -13,6 +13,55 @@ after each one-slot move. Seeing 32 slots requires at least 138 bits of
 state for arbitrary future moves. Seeing 33 requires 171 bits, enough to
 specify the entire histogram. Both answers fit in eight bits right now.
 
+## Which memory cost are you looking for?
+
+- **How many states must the observer distinguish?** The derivation below covers the clock. Continue to [boundary changes](BOUNDARY_MINIMUM.md) and [prediction versus recovery](CONCLUSION.md).
+- **What can a computation forget if it must restore its input?** Start with [safe forgetting](FORGET.md), then use the receipt tables below.
+- **What can a record tell us about an observer?** Compare [who received a signal](JOINT_RESULT.md), [what one trajectory identifies](INTRINSIC_RESULT.md) and [how directions compose](COMPOSE.md).
+
+Each row links the recorded outcome to its design and evidence. Use the
+result’s `REPRO` line for the exact command. The [boundary stack trial](STACK.md)
+has a different replay from the nested calls study that uses `stack_receipt.json`.
+
+<details>
+<summary>What must survive a return or a second visit?</summary>
+
+| Result | Design | Evidence | Replay sources |
+| --- | --- | --- | --- |
+| [Nested calls and the return schedule](ADAPTIVE_STACK_RESULT.md) | [Plan](ADAPTIVE_STACK.md) | [Receipt](stack_receipt.json) | [Check](stack_check.py) |
+| [What survives a single subtree visit](SUBTREE_ONCE_RESULT.md) | [Plan](SUBTREE_ONCE.md) | [Receipt](subtree_once_receipt.json) | [Check](subtree_once_check.py) · [Rigidity](subtree_rigidity.py) |
+| [When a partial revisit works](REENTRY_RESULT.md) | [Plan](REENTRY.md) | [Receipt](reentry_receipt.json) | [Check](reentry_check.py) · [Audit](reentry_audit.py) |
+| [The cost of recovering a discarded head](REGEN_RESULT.md) | [Plan](REGEN.md) | [Receipt](regen_receipt.json) | [Check](regen_check.py) · [Audit](regen_audit.py) |
+| [Predictable writes and unknown heads](UNARY_RESULT.md) | [Plan](UNARY.md) | [Receipt](unary_receipt.json) | [Check](unary_check.py) · [Audit](unary_audit.py) |
+
+</details>
+
+<details>
+<summary>Which sweeps and transitions can be skipped?</summary>
+
+| Result | Design | Evidence | Replay sources |
+| --- | --- | --- | --- |
+| [Skipping sweeps](SWEEP_RESULT.md) | [Plan](SWEEP.md) | [Receipt](sweep_receipt.json) | [Check](sweep_check.py) · [Audit](sweep_audit.py) |
+| [Paying to reread a forgotten bit](REREAD_RESULT.md) | [Plan](REREAD.md) | [Receipt](reread_receipt.json) | [Check](reread_check.py) · [Audit](reread_audit.py) |
+| [Answering a sweep with one head](BUNDLE_RESULT.md) | [Plan](BUNDLE.md) | [Receipt](bundle_receipt.json) | [Check](bundle_check.py) · [Audit](bundle_audit.py) |
+| [Finding the next changed answer](CHANGED_RESULT.md) | [Plan](CHANGED.md) | [Receipt](changed_receipt.json) | [Check](changed_check.py) · [Audit](changed_audit.py) |
+| [Computing jumps on demand](DEMAND_RESULT.md) | [Plan](DEMAND.md) | [Receipt](demand_receipt.json) | [Check](demand_check.py) · [Audit](demand_audit.py) |
+| [A shortcut for a rare endpoint](ENDPOINT_RESULT.md) | [Plan](ENDPOINT.md) | [Receipt](endpoint_receipt.json) | [Check](endpoint_check.py) · [Audit](endpoint_audit.py) |
+
+</details>
+
+<details>
+<summary>Where does the remaining storage cost appear?</summary>
+
+| Result | Design | Evidence | Replay sources |
+| --- | --- | --- | --- |
+| [Shared gates and frontier space](DAG_RESULT.md) | [Plan](DAG.md) | [Receipt](dag_receipt.json) | [Check](dag_check.py) · [Audit](dag_audit.py) |
+| [Peak space across small pieces](PEBBLE_RESULT.md) | [Plan](PEBBLE.md) | [Receipt](pebble_receipt.json) | [Check](pebble_check.py) · [Audit](pebble_audit.py) |
+| [Question labels versus schedules](PULL_RESULT.md) | [Plan](PULL.md) | [Receipt](pull_receipt.json) | [Check](pull_check.py) · [Audit](pull_audit.py) |
+| [Distinguishing futures on a shared wire](SPLICE_RESULT.md) | [Plan](SPLICE.md) | [Receipt](splice_receipt.json) | [Check](splice_check.py) · [Audit](splice_audit.py) |
+
+</details>
+
 ## Derivation
 
 Assume fixed known population N and n positions. After initialization the
