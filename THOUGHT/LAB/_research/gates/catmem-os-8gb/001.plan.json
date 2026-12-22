@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v25_catmem_os_runtime_8gb",
+  "objective": "Reduce end-to-end wall-clock latency (ms) of K=32 ring-bank dual-stream GPU co-execution on an NVIDIA RTX 3060 (sm_86) serving a live 64-layer 4.29B-parameter (8.00 GB exact) causal Transformer on CUDA Stream 0 concurrently with high-volume 256 MB idle-bank workloads on CUDA Stream 1 (H_3 surfing, real-repo 4.19M-doc 2-hop RAG causally injected into live 4.29B GPU LLM logits, and simultaneous 3-tenant orthogonal CRT stacking combining linear RAG, H_3, and non-abelian S_5 Barrington nonlinear gates natively in sm_86 PTX) under a strict zero-extra-VRAM-allocation ceiling, while preserving bit-exact 8.00 GB VRAM restoration and zero GPU Transformer logit drift",
+  "metric": "mean end-to-end wall-clock time in milliseconds per 8-token 64-layer (8.00 GB, 4.29B-param) GPU Transformer burst plus 16 concurrent 256 MB idle-bank jobs (4.00 GB borrowed VRAM) across 12 virgin paired instances per holdout stratum on an NVIDIA RTX 3060",
+  "direction": "min",
+  "mechanism": "K=32 ring-bank (256 MB per bank, 31/32 = 96.875% = 7.75 GB borrowable) in-VRAM catalytic co-execution in hand-crafted sm_86 PTX via libcuda.so.1 (zero CUDA SDK): CUDA Stream 1 borrows idle 256 MB Transformer weight banks directly in-place inside GDDR6 with zero PCIe traffic and zero extra cuMemAlloc calls, synchronized via hardware cuEventRecord/cuStreamWaitEvent, executing reversible H_3 commutators, 4.19M-doc real-repo 2-hop vector RAG with causal 4.29B LLM injection, or simultaneous 3-tenant orthogonal CRT (q0=16381 RAG, q1=16369 H_3, q2=120 non-abelian S_5 Barrington AND/ReLU) unwound out-of-order (T2->T0->T1), restoring all 8.00 GB bit-for-bit before Stream 0 reads each bank",
+  "baseline": "Full-speed P0-warmed pinned-memory (cuMemAllocHost, PCIe Gen4 x16 ~16-20 GB/s) K=32 ring-bank PCIe Evict + Clean GPU Kernel + Reload co-execution using the identical live 8.00 GB 4.29B GPU Transformer, identical 0 extra cuMemAlloc ceiling, identical cuEvent stream handoff, and identical causal RAG fact injection",
+  "baseline_reason": "In our bounded RTX 3060 diagnostic pilot (seed 100002, 3 pairs, disjoint pilot queries), P0-warmed pinned cuMemAllocHost PCIe reached 16.4-19.4 GB/s and represents the strongest honest zero-extra-VRAM non-catalytic GPU offload comparator on this hardware",
+  "prediction": "Across all three virgin RTX 3060 holdout strata (virgin_8gb_k32_h3_surf_s250101: 8 tokens + 16 idle 256 MB H_3 jobs = 33.55M commutators; virgin_8gb_k32_real_rag_4m_s250102: 8 virgin unseen real-repo 2-hop handoff queries searching 4,194,304 docs per query causally injected into live 4.29B GPU LLM logits; virgin_8gb_k32_crt3_s5_gpu_s250103: 8 tokens + 16 simultaneous 3-tenant orthogonal GPU CRT jobs with non-abelian S_5 unwound out-of-order T2->T0->T1), K=32 in-VRAM catalytic co-execution saves at least 75.0 ms per 8-token burst after subtracting the 95% Student-t paired half-width, with 0 extra cuMemAlloc calls, 0 corrupted bits across all 8.00 GB VRAM, 0 GPU Transformer logit drift, 0 ground-truth or real-RAG errors, 0 escaped omit-uncompute kills, and 0/8 blind-LLM leaks on Stratum 2",
+  "falsifier": "Any virgin holdout stratum saves fewer than 75.0 ms after uncertainty deduction against P0-warmed pinned PCIe Gen4 x16, allocates any extra VRAM during co-execution, exhibits any bit mismatch on 8.00 GB Merkle or 16 MB CPU FIPS 180-4 SHA-256 spot verification, exhibits any live 64-layer 4.29B GPU Transformer logit drift, produces any ground-truth or real-RAG error, drops below 75.0 ms causal signal when in-VRAM catalytic borrowing is suppressed (Kill Mode 1), lets an omit-uncompute sabotage (Kill Mode 2) escape both 8.00 GB VRAM digest and live GPU logit detection, or allows blind LLM alone (Kill Mode 3 on Stratum 2) to match RAG-conditioned outputs",
+  "intervention": "mean extra wall-clock time in milliseconds forced on the RTX 3060 when in-VRAM catalytic borrowing is suppressed (Kill Mode 1, forcing fallback to P0-warmed pinned PCIe Evict + Clean GPU Kernel + Reload)",
+  "negative_control": "total count across all 12 holdout instances of 8.00 GB VRAM Merkle mismatches, 16 MB CPU SHA-256 spot mismatches, live 64-layer 4.29B GPU Transformer logit mismatches, ground-truth/RAG errors, undetected omit-uncompute sabotage runs (Kill Mode 2), or blind-LLM causal RAG leaks (Kill Mode 3 on Stratum 2)",
+  "uncertainty_method": "95% Student-t paired half-width (2.201 * sample_std(baseline_ms - candidate_ms) / sqrt(12)) over 12 virgin paired instances per stratum on the RTX 3060",
+  "min_effect": 75.0,
+  "min_signal": 75.0,
+  "max_noise": 0,
+  "caps": {
+    "extra_vram_alloc_calls": 0,
+    "net_dirty_bits": 0,
+    "gpu_transformer_logit_drift": 0,
+    "stratum_seconds": 90
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "virgin_8gb_k32_h3_surf_s250101",
+    "virgin_8gb_k32_real_rag_4m_s250102",
+    "virgin_8gb_k32_crt3_s5_gpu_s250103"
+  ]
+}
