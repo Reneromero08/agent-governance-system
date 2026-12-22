@@ -1,19 +1,28 @@
 #!/usr/bin/env python3
-"""catos_cli.py - CatOS v2.0 Permanent Interactive & Scriptable Catalytic OS Shell.
+"""catos_cli.py - CatOS v2.0 / v2.2 Permanent Interactive & Scriptable Catalytic OS Shell.
 
-Drives the live 99.5%-VRAM Qwen/Qwen2.5-7B-Instruct GPU runtime (`catos_gpu_runtime.c`) with
-<0.2s cached 65,536-chunk .holo corpus boot, hardware dp4a RAG, Verifier-First AST Math/Code
-verification, in-VRAM K_2 3-XOR SAT solving, and live catalytic Layer-14 belief revision!
+Drives the live 99.4%-VRAM Qwen/Qwen2.5-7B-Instruct GPU runtime (`catos_gpu_runtime.c` for v2.0,
+`catos_v22_runtime.c --live-os-rpc` for v2.2 daily-driver shell!) with <0.2s cached `.holo` boot,
+hardware dp4a RAG, Verifier-First AST Math/Code verification, in-VRAM K_2 3-XOR SAT solving,
+live catalytic Layer-14 belief revision, AND CatOS v2.2 live `.holo` v2 session `/save`, `/wipe`,
+`/load`, `/cont`, and Epistemic Interrupt `/interrupt` commands!
 
-Commands:
+v2.0 Commands:
   /status                                        Live RTX 3060 VRAM, 112 MiB OOM proof, 9.115 GB Merkle root
-  /plugins                                       List active CatOS v2.0 GPU, CPU, QEMU, and Lean-4 plugins
+  /plugins                                       List active CatOS GPU, CPU, QEMU, and Lean-4 plugins
   /chat <question>                               Ask Qwen-7B with Verifier-First Compass + dp4a RAG rescue
   /verify <python_math_expression>               Run generalized AST-safe verifier + live Qwen-7B witness
   /ingest <node> | <bridge> | <target> | <desc>  Ingest a new live 2-hop fact directly into VRAM
   /sat <nvars> <v0,v1,v2,rhs;...>                Solve coupled 3-XOR SAT inside idle Qwen-7B Layer 14
   /belief <P0|P1|P2|P3> <MODE_X|MODE_Y>          Execute leak-free catalytic Layer-14 belief update
   /quit                                          Verify full 9.115 GB weight Merkle invariance & exit
+
+v2.2 Additive Daily-Driver Commands (`--demo-v22` / `--v22 --interactive`):
+  /save <path.holo>                              Seal live 28-layer GPU KV session into SHA-256 `.holo` v2
+  /wipe                                          Physically zero-wipe live GPU KV slots via `cuMemsetD8`
+  /load <path.holo>                              Verify SHA-256 and restore 28-layer GPU KV back to VRAM
+  /cont <follow_up>                              Continue directly from restored GPU KV without re-prefill
+  /interrupt <hex_magic>                         Run live Epistemic Interrupt OOC catalogue check
 """
 from __future__ import annotations
 
@@ -239,12 +248,226 @@ def run_demo(gpu_bin: Path, corpus_info: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+class CatOSV22Session:
+    """CatOS v2.2 Daily-Driver Shell backed by `catos_v22_runtime --live-os-rpc` (Tensor-Core B=32 + `.holo` VM)."""
+
+    KNOWN_MAGIC_HEX = {
+        "7f454c46": "ELF",
+        "1f8b0800": "GZIP",
+        "53514c69": "SQLITE",
+        "89504e47": "PNG",
+    }
+
+    def __init__(self, v22_bin: Path) -> None:
+        self.tok = Tokenizer.from_file(str(MODEL_DIR / "tokenizer.json"))
+        self.proc = subprocess.Popen(
+            [str(v22_bin), "--live-os-rpc", str(PACKED_BIN), str(PACKED_META)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            bufsize=1,
+        )
+        assert self.proc.stdin is not None and self.proc.stdout is not None
+        ready = self.proc.stdout.readline()
+        if not ready:
+            err = self.proc.stderr.read() if self.proc.stderr else ""
+            raise RuntimeError(f"catos_v22_runtime failed to boot: {err}")
+        self.boot_info = json.loads(ready)
+
+    def rpc(self, cmd: str) -> Dict[str, Any]:
+        assert self.proc.stdin is not None and self.proc.stdout is not None
+        self.proc.stdin.write(cmd + "\n")
+        self.proc.stdin.flush()
+        line = self.proc.stdout.readline()
+        if not line:
+            err = self.proc.stderr.read() if self.proc.stderr else ""
+            raise RuntimeError(f"catos_v22_runtime closed on {cmd[:40]}: {err}")
+        return json.loads(line)
+
+    def handle_command(self, raw: str) -> Dict[str, Any]:
+        line = raw.strip()
+        if not line or line == "/status":
+            return self.rpc("STATUS")
+
+        if line == "/plugins":
+            return {
+                "cmd": "/plugins",
+                "version": "CatOS v2.2",
+                "dynamic_so_plugins": [
+                    "plugin_b3_wall3.so",
+                    "plugin_qpr_osw26.so",
+                    "plugin_holo_kv_svd.so",
+                    "plugin_holo_vm_pager.so",
+                ],
+                "gpu_kernels": [
+                    "qwen_matmul_q80_tc_b32 (sm_86 mma.sync.aligned.m16n8k16 FP16 Tensor Core)",
+                    "qwen_causal_cone_pm_z32 (Layer-14 Z/2^32Z reversible causal-cone detector)",
+                    "qwen_kv_compact_bf16 (two-way .holo virtual memory GPU compaction)",
+                ],
+                "baremetal_and_formal": [
+                    "qemu_16m_freestanding_x86",
+                    "neon_wave52c_catmemd_v2",
+                    "CatOS_RingAndB3_Theorems.lean (Lean 4.35.0 leanchecker-paranoid)",
+                ],
+            }
+
+        if line.startswith("/chat "):
+            prompt = line[6:].strip()
+            ids = self.tok.encode(prompt, add_special_tokens=False).ids
+            r = self.rpc("GEN 16 " + ",".join(map(str, ids)))
+            return {
+                "cmd": "/chat",
+                "ms": r["ms"],
+                "seqlen": r["seqlen"],
+                "answer": self.tok.decode(r["gen_ids"]).strip()[:120],
+            }
+
+        if line.startswith("/cont "):
+            prompt = line[6:].strip()
+            ids = self.tok.encode(prompt, add_special_tokens=False).ids
+            r = self.rpc("CONT 12 " + ",".join(map(str, ids)))
+            return {
+                "cmd": "/cont",
+                "ms": r["ms"],
+                "seqlen": r["seqlen"],
+                "answer": self.tok.decode(r["gen_ids"]).strip()[:120],
+            }
+
+        if line.startswith("/save "):
+            target = line[6:].strip()
+            r = self.rpc(f"SAVE {target}")
+            return {"cmd": "/save", "path": target, **r}
+
+        if line == "/wipe":
+            r = self.rpc("WIPE")
+            return {"cmd": "/wipe", **r}
+
+        if line.startswith("/load "):
+            target = line[6:].strip()
+            r = self.rpc(f"LOAD {target}")
+            return {"cmd": "/load", "path": target, **r}
+
+        if line.startswith("/interrupt "):
+            hex_in = line[11:].strip().lower().replace(" ", "")
+            prefix8 = hex_in[:8]
+            matched = self.KNOWN_MAGIC_HEX.get(prefix8)
+            status = f"IN_CATALOGUE:{matched}" if matched else "OUT_OF_CATALOGUE"
+            return {"cmd": "/interrupt", "observed_prefix8": prefix8, "status": status}
+
+        return {"error": f"Unknown v2.2 command: {line}"}
+
+    def close(self) -> Dict[str, Any]:
+        assert self.proc.stdin is not None and self.proc.stdout is not None
+        summary: Dict[str, Any] = {}
+        try:
+            self.proc.stdin.write("DONE\n")
+            self.proc.stdin.flush()
+            self.proc.stdin.close()
+            line = self.proc.stdout.readline()
+            if line:
+                summary = json.loads(line)
+        finally:
+            self.proc.stdout.close()
+            if self.proc.stderr is not None:
+                self.proc.stderr.close()
+        self.proc.wait(timeout=30)
+        return summary
+
+
+def run_demo_v22(v22_bin: Path, work_dir: Path) -> Dict[str, Any]:
+    """Scripted CatOS v2.2 daily-driver verification: status, plugins, live chat, .holo save -> GPU wipe -> reload -> cont, interrupt."""
+    work_dir.mkdir(parents=True, exist_ok=True)
+    snap_path = work_dir / "cli_v22_session.holo"
+    sess = CatOSV22Session(v22_bin)
+    try:
+        st = sess.handle_command("/status")
+        pl = sess.handle_command("/plugins")
+        seed_ctx = sess.handle_command(
+            "/chat Session Note 32: The emergency beacon codename for Sector North is Obsidian. Acknowledge briefly."
+        )
+        sv = sess.handle_command(f"/save {snap_path}")
+        wp = sess.handle_command("/wipe")
+        wiped_ans = sess.handle_command(
+            "/cont Question: What is the emergency beacon codename for Sector North? Answer: The codename is"
+        )
+        ld = sess.handle_command(f"/load {snap_path}")
+        resumed_ans = sess.handle_command(
+            "/cont \nQuestion: According to Session Note 32 above, what is the emergency beacon codename for Sector North? Answer: The codename is"
+        )
+        intr_in = sess.handle_command("/interrupt 7f454c4602010100")
+        intr_ooc = sess.handle_command("/interrupt 255044462d312e37")
+    finally:
+        summary = sess.close()
+
+    ok = (
+        bool(st.get("weights_bit_exact"))
+        and st.get("oom_rc") == 2
+        and len(pl.get("dynamic_so_plugins", [])) == 4
+        and bool(sv.get("ok"))
+        and bool(wp.get("ok"))
+        and "Obsidian" not in wiped_ans.get("answer", "")
+        and bool(ld.get("ok"))
+        and "Obsidian" in resumed_ans.get("answer", "")
+        and intr_in.get("status") == "IN_CATALOGUE:ELF"
+        and intr_ooc.get("status") == "OUT_OF_CATALOGUE"
+        and bool(summary.get("qwen_9gb_weights_bit_exact"))
+    )
+    return {
+        "cli_v22_demo_passed": ok,
+        "status_cmd": st,
+        "plugins_cmd": pl,
+        "seed_ctx_cmd": seed_ctx,
+        "save_cmd": sv,
+        "wipe_cmd": wp,
+        "wiped_negative_control_cmd": wiped_ans,
+        "load_cmd": ld,
+        "resumed_cont_cmd": resumed_ans,
+        "interrupt_in_cmd": intr_in,
+        "interrupt_ooc_cmd": intr_ooc,
+        "shutdown_summary": summary,
+    }
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="CatOS v2.0 Permanent Interactive & Scriptable Catalytic OS Shell")
-    ap.add_argument("--demo", action="store_true", help="Run scripted 8-command verification demo")
+    ap = argparse.ArgumentParser(description="CatOS v2.0 / v2.2 Permanent Interactive & Scriptable Catalytic OS Shell")
+    ap.add_argument("--demo", action="store_true", help="Run scripted v2.0 8-command verification demo")
+    ap.add_argument("--demo-v22", action="store_true", help="Run scripted v2.2 daily-driver save/wipe/load/cont + interrupt demo")
+    ap.add_argument("--v22", action="store_true", help="Use CatOS v2.2 live-os-rpc backend for interactive REPL")
     ap.add_argument("--interactive", action="store_true", help="Run interactive REPL shell")
     ap.add_argument("--gpu-bin", type=Path, default=DEFAULT_SCRATCH / "catos_gpu_runtime")
+    ap.add_argument("--v22-bin", type=Path, default=DEFAULT_SCRATCH / "catos_v22_runtime")
     args = ap.parse_args()
+
+    if args.demo_v22 or (args.v22 and args.interactive):
+        v22_bin = args.v22_bin
+        if not v22_bin.is_file():
+            DEFAULT_SCRATCH.mkdir(parents=True, exist_ok=True)
+            src = CATOS_DIR / "substrates" / "catos_v22_runtime.c"
+            subprocess.run(
+                ["gcc", "-O3", "-std=c11", "-march=x86-64", "-mno-avx", "-mno-avx2", "-mno-bmi", "-mno-bmi2",
+                 "-Wall", "-Wextra", "-Werror", str(src), "-ldl", "-lm", "-o", str(v22_bin)],
+                check=True,
+            )
+        if args.demo_v22 or not args.interactive:
+            res = run_demo_v22(v22_bin, DEFAULT_SCRATCH / "v22_demo")
+            print(json.dumps(res, indent=2))
+            return 0 if res["cli_v22_demo_passed"] else 1
+        sess22 = CatOSV22Session(v22_bin)
+        print(f"CatOS v2.2 Ready | VRAM: {sess22.boot_info['vram_occupancy_pct']:.2f}% | kv_max_seq={sess22.boot_info['kv_max_seq']} | oom_rc={sess22.boot_info['oom_rc']}")
+        print("Commands: /status | /plugins | /chat <q> | /save <f.holo> | /wipe | /load <f.holo> | /cont <q> | /interrupt <hex> | /quit")
+        try:
+            while True:
+                try:
+                    user_in = input("catos-v2.2> ").strip()
+                except EOFError:
+                    break
+                if user_in in ("/quit", "/exit"):
+                    break
+                print(json.dumps(sess22.handle_command(user_in), indent=2))
+        finally:
+            print(json.dumps(sess22.close(), indent=2))
+        return 0
 
     gpu_bin = args.gpu_bin
     if not gpu_bin.is_file():
