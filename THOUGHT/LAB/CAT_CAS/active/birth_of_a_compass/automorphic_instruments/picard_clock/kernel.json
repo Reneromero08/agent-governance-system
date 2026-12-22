@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "06ccc4a268fdc37add6f8d8032b2e999f224fe4573e8dd161f69affd49f1754d",
+ "source_hash": "2bd114f1868e135a1595ab48be379eb0547e4fa4bacba1d83dc1a1e2e9da9ae0",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Clock.step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Clock.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Clock.triple' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
