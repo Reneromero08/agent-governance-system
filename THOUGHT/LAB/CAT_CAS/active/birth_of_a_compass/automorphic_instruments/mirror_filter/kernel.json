@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "c4b2220d5ab5f240b229733fe99129ce07e4e3f05bbcf1dc4f56af8315751398",
+ "source_hash": "72d911c43bc3e1872213a3fc98fde6ab59e9e7daaf71c81d11917b7cf8aae7a6",
+ "mutation_rejected": true,
+ "axioms": [
+  "'FilterLaw.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'FilterLaw.forced' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'FilterLaw.erase' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}

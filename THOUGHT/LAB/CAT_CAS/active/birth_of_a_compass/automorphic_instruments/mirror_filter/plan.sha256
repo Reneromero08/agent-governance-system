@@ -1,0 +1,6 @@
+4527c287da2a558e64882c24c1cb9b19617d0020c69ce590e065c651528f24a1  PLAN.md
+e2f46c2dd9efc723a623bd2771e7e2fb91e87b7f371fcbe195c5bc8cfe4f130d  emit.py
+2add6f3ec824c2148544acd0019984eb1178712a75ec6b0aa8bd38daf3ad199b  ../trace_return/paths.py
+84805a2a4a7aef2af2ab14463894a10e7e16b45907ad559bad5067cb60665427  ../trace_return/common.py
+bce95329d96b265be95284621c2c1207a71d389d968aee15d85321b374a71ff9  ../trace_return/verify.py
+1e62b2d168fb3a1dd5c9cca0dfb338ebd2fe86b05d2eabc5f0df3c22a96496fe  ../trace_return/winding.py
