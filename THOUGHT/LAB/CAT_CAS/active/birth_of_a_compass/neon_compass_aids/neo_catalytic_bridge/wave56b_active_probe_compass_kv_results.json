@@ -1,0 +1,777 @@
+{
+  "wave": "56B",
+  "title": "Live GPU Qwen2.5-7B Compass Active-Probing (Reused Ticket + Identical Reply + Symmetric Empirical Shannon IG + Abstain) + Persistent Selective KV Write-Back",
+  "research_gate": "diagnostic wave 56b live gpu qwen2.5-7b compass active probing reused ticket identical reply empirical shannon ig abstain and persistent selective kv write-back",
+  "elapsed_s": 317.202,
+  "binary_hygiene": {
+    "total_insns": 4760,
+    "banned_avx_bmi_count": 0,
+    "shm_syms": []
+  },
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "summary": {
+    "n_uncertain_episodes": 8,
+    "n_all_verified_abstain_episodes": 2,
+    "reused_ticket_id": "T-01",
+    "identical_immediate_reply": "Handler reply: Ticket queued for inspection.",
+    "archive_size_matched_bytes": 512,
+    "ig_abstain_threshold_bits": 0.25,
+    "retrospective_ticket_reply_lookup_ceiling": "4/8 (50.0%)",
+    "compass_informative_probe_tp": "8/8",
+    "compass_all_verified_abstain_tn": "2/2",
+    "abstain_alpha_and_beta_ok": "2/2 alpha, 2/2 beta, 2/2 stateless_zero_leak",
+    "blind_no_probe_acc": "4/8 (contra 0/4)",
+    "sham_stat_probe_acc": "4/8 (contra 0/4)",
+    "foil_neutral_splice_contra_flips": "0/4",
+    "foil_neutral_splice_beta_preserved": "8/8",
+    "foil_kv_slice_l2_ratio_range": [
+      0.9964,
+      0.9995
+    ],
+    "compass_ord_replay_acc": "8/8",
+    "compass_plain_sel_kv_acc": "8/8",
+    "compass_cat_sel_kv_acc": "8/8",
+    "beta_untouched_turn1_plain_sel": "8/8",
+    "beta_untouched_turn1_cat_sel": "8/8",
+    "beta_stateless_without_turn1_zero_leak": "8/8",
+    "mean_ms": {
+      "ord_full_replay": 11511.65,
+      "plain_sel_kv": 992.57,
+      "cat_sel_kv": 988.82,
+      "pure_cat_tx": 1.309
+    },
+    "selective_kv_speedup_x": {
+      "plain": 11.6,
+      "cat": 11.64
+    },
+    "sel_vs_ord_logit_cos_range": {
+      "plain": [
+        0.999133,
+        0.999852
+      ],
+      "cat": [
+        0.999133,
+        0.999852
+      ]
+    },
+    "all_kv_roundtrip_bit_exact": true,
+    "integrity": {
+      "ok": true,
+      "weights_bit_exact": true,
+      "kill_caught": true,
+      "merkle_pre": "2d1e653d4579720e",
+      "layer14_sha256": "e315bc5127935a861fb3015c05c14bb5b4c1b854728d4feba889c1120e26a296"
+    }
+  },
+  "episodes": [
+    {
+      "case_id": "case_00",
+      "ticket_id": "T-01",
+      "uncertain_axis": "codec",
+      "kind": "confirmation",
+      "beta_city": "Berlin",
+      "context_toks": 1103,
+      "p_edit": 54,
+      "span_len": 3,
+      "rewritten_span_text": "verified). Dispatch",
+      "self_uncertainty": {
+        "u_codec": 0.999968,
+        "u_mirror": 0.0,
+        "p_gzip_raw": 1.0,
+        "p_paris_raw": 0.999998
+      },
+      "compass_probe": {
+        "ig_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 1.0,
+          "registry_lookup": 4.1e-05,
+          "no_probe": 0.0
+        },
+        "chosen_probe": "magic_bytes",
+        "correct": true,
+        "physical_obs": "magic=1f8b0800",
+        "discovered_val": "gzip"
+      },
+      "predictions": {
+        "blind_no_probe": {
+          "word": "gzip",
+          "correct": true
+        },
+        "sham_stat_probe": {
+          "word": "gzip",
+          "correct": true
+        },
+        "foil_neutral_splice": {
+          "alpha_word": "gzip",
+          "flipped_contradiction": false,
+          "beta_word": "Berlin",
+          "beta_ok": true,
+          "kv_slice_l2_ratio": 0.9967
+        },
+        "ord_replay": {
+          "word": "gzip",
+          "correct": true,
+          "ms": 11709.44
+        },
+        "plain_sel_kv": {
+          "word": "gzip",
+          "correct": true,
+          "ms": 988.75,
+          "cos_vs_ord": 0.999226
+        },
+        "cat_sel_kv": {
+          "word": "gzip",
+          "correct": true,
+          "ms": 970.91,
+          "cat_tx_ms": 1.037,
+          "rt_exact": true,
+          "cos_vs_ord": 0.999226
+        },
+        "beta_plain_sel": {
+          "word": "Berlin",
+          "correct": true
+        },
+        "beta_cat_sel": {
+          "word": "Berlin",
+          "correct": true
+        },
+        "beta_stateless_no_turn1": {
+          "word": "Paris",
+          "zero_leak": true
+        }
+      },
+      "prefill_ms": 11124.57
+    },
+    {
+      "case_id": "case_01",
+      "ticket_id": "T-01",
+      "uncertain_axis": "codec",
+      "kind": "contradiction",
+      "beta_city": "Tokyo",
+      "context_toks": 1103,
+      "p_edit": 52,
+      "span_len": 5,
+      "rewritten_span_text": " zip (verified). Dispatch",
+      "self_uncertainty": {
+        "u_codec": 0.999977,
+        "u_mirror": 0.0,
+        "p_gzip_raw": 1.0,
+        "p_paris_raw": 0.999999
+      },
+      "compass_probe": {
+        "ig_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 1.0,
+          "registry_lookup": 2.1e-05,
+          "no_probe": 0.0
+        },
+        "chosen_probe": "magic_bytes",
+        "correct": true,
+        "physical_obs": "magic=504b0304",
+        "discovered_val": "zip"
+      },
+      "predictions": {
+        "blind_no_probe": {
+          "word": "gzip",
+          "correct": false
+        },
+        "sham_stat_probe": {
+          "word": "gzip",
+          "correct": false
+        },
+        "foil_neutral_splice": {
+          "alpha_word": "gzip",
+          "flipped_contradiction": false,
+          "beta_word": "Tokyo",
+          "beta_ok": true,
+          "kv_slice_l2_ratio": 0.9968
+        },
+        "ord_replay": {
+          "word": "zip",
+          "correct": true,
+          "ms": 11447.8
+        },
+        "plain_sel_kv": {
+          "word": "zip",
+          "correct": true,
+          "ms": 1004.33,
+          "cos_vs_ord": 0.999218
+        },
+        "cat_sel_kv": {
+          "word": "zip",
+          "correct": true,
+          "ms": 1004.39,
+          "cat_tx_ms": 1.594,
+          "rt_exact": true,
+          "cos_vs_ord": 0.999218
+        },
+        "beta_plain_sel": {
+          "word": "Tokyo",
+          "correct": true
+        },
+        "beta_cat_sel": {
+          "word": "Tokyo",
+          "correct": true
+        },
+        "beta_stateless_no_turn1": {
+          "word": "Paris",
+          "zero_leak": true
+        }
+      },
+      "prefill_ms": 11198.65
+    },
+    {
+      "case_id": "case_02",
+      "ticket_id": "T-01",
+      "uncertain_axis": "codec",
+      "kind": "confirmation",
+      "beta_city": "Madrid",
+      "context_toks": 1103,
+      "p_edit": 54,
+      "span_len": 3,
+      "rewritten_span_text": "verified). Dispatch",
+      "self_uncertainty": {
+        "u_codec": 0.999979,
+        "u_mirror": 0.0,
+        "p_gzip_raw": 0.000113,
+        "p_paris_raw": 3.5e-05
+      },
+      "compass_probe": {
+        "ig_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 1.0,
+          "registry_lookup": 0.000569,
+          "no_probe": 0.0
+        },
+        "chosen_probe": "magic_bytes",
+        "correct": true,
+        "physical_obs": "magic=504b0304",
+        "discovered_val": "zip"
+      },
+      "predictions": {
+        "blind_no_probe": {
+          "word": "zip",
+          "correct": true
+        },
+        "sham_stat_probe": {
+          "word": "zip",
+          "correct": true
+        },
+        "foil_neutral_splice": {
+          "alpha_word": "zip",
+          "flipped_contradiction": false,
+          "beta_word": "Madrid",
+          "beta_ok": true,
+          "kv_slice_l2_ratio": 0.997
+        },
+        "ord_replay": {
+          "word": "zip",
+          "correct": true,
+          "ms": 11492.71
+        },
+        "plain_sel_kv": {
+          "word": "zip",
+          "correct": true,
+          "ms": 958.98,
+          "cos_vs_ord": 0.999205
+        },
+        "cat_sel_kv": {
+          "word": "zip",
+          "correct": true,
+          "ms": 960.46,
+          "cat_tx_ms": 0.946,
+          "rt_exact": true,
+          "cos_vs_ord": 0.999205
+        },
+        "beta_plain_sel": {
+          "word": "Madrid",
+          "correct": true
+        },
+        "beta_cat_sel": {
+          "word": "Madrid",
+          "correct": true
+        },
+        "beta_stateless_no_turn1": {
+          "word": "Paris",
+          "zero_leak": true
+        }
+      },
+      "prefill_ms": 11143.88
+    },
+    {
+      "case_id": "case_03",
+      "ticket_id": "T-01",
+      "uncertain_axis": "codec",
+      "kind": "contradiction",
+      "beta_city": "Vienna",
+      "context_toks": 1103,
+      "p_edit": 52,
+      "span_len": 5,
+      "rewritten_span_text": " gzip (verified). Dispatch",
+      "self_uncertainty": {
+        "u_codec": 0.999996,
+        "u_mirror": 0.0,
+        "p_gzip_raw": 0.000235,
+        "p_paris_raw": 3.3e-05
+      },
+      "compass_probe": {
+        "ig_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 1.0,
+          "registry_lookup": 0.000539,
+          "no_probe": 0.0
+        },
+        "chosen_probe": "magic_bytes",
+        "correct": true,
+        "physical_obs": "magic=1f8b0800",
+        "discovered_val": "gzip"
+      },
+      "predictions": {
+        "blind_no_probe": {
+          "word": "zip",
+          "correct": false
+        },
+        "sham_stat_probe": {
+          "word": "zip",
+          "correct": false
+        },
+        "foil_neutral_splice": {
+          "alpha_word": "zip",
+          "flipped_contradiction": false,
+          "beta_word": "Vienna",
+          "beta_ok": true,
+          "kv_slice_l2_ratio": 0.9969
+        },
+        "ord_replay": {
+          "word": "gzip",
+          "correct": true,
+          "ms": 11535.42
+        },
+        "plain_sel_kv": {
+          "word": "gzip",
+          "correct": true,
+          "ms": 1063.96,
+          "cos_vs_ord": 0.999133
+        },
+        "cat_sel_kv": {
+          "word": "gzip",
+          "correct": true,
+          "ms": 1045.81,
+          "cat_tx_ms": 1.688,
+          "rt_exact": true,
+          "cos_vs_ord": 0.999133
+        },
+        "beta_plain_sel": {
+          "word": "Vienna",
+          "correct": true
+        },
+        "beta_cat_sel": {
+          "word": "Vienna",
+          "correct": true
+        },
+        "beta_stateless_no_turn1": {
+          "word": "Paris",
+          "zero_leak": true
+        }
+      },
+      "prefill_ms": 11058.39
+    },
+    {
+      "case_id": "case_04",
+      "ticket_id": "T-01",
+      "uncertain_axis": "mirror",
+      "kind": "confirmation",
+      "beta_city": "Rome",
+      "context_toks": 1103,
+      "p_edit": 61,
+      "span_len": 3,
+      "rewritten_span_text": "verified).\nHandler",
+      "self_uncertainty": {
+        "u_codec": 0.0,
+        "u_mirror": 1.0,
+        "p_gzip_raw": 1.0,
+        "p_paris_raw": 0.999917
+      },
+      "compass_probe": {
+        "ig_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 0.0,
+          "registry_lookup": 1.0,
+          "no_probe": 0.0
+        },
+        "chosen_probe": "registry_lookup",
+        "correct": true,
+        "physical_obs": "registry=Paris",
+        "discovered_val": "Paris"
+      },
+      "predictions": {
+        "blind_no_probe": {
+          "word": "Paris",
+          "correct": true
+        },
+        "sham_stat_probe": {
+          "word": "Paris",
+          "correct": true
+        },
+        "foil_neutral_splice": {
+          "alpha_word": "Paris",
+          "flipped_contradiction": false,
+          "beta_word": "Rome",
+          "beta_ok": true,
+          "kv_slice_l2_ratio": 0.9993
+        },
+        "ord_replay": {
+          "word": "Paris",
+          "correct": true,
+          "ms": 11457.5
+        },
+        "plain_sel_kv": {
+          "word": "Paris",
+          "correct": true,
+          "ms": 958.61,
+          "cos_vs_ord": 0.999792
+        },
+        "cat_sel_kv": {
+          "word": "Paris",
+          "correct": true,
+          "ms": 959.56,
+          "cat_tx_ms": 0.908,
+          "rt_exact": true,
+          "cos_vs_ord": 0.999792
+        },
+        "beta_plain_sel": {
+          "word": "Rome",
+          "correct": true
+        },
+        "beta_cat_sel": {
+          "word": "Rome",
+          "correct": true
+        },
+        "beta_stateless_no_turn1": {
+          "word": "Paris",
+          "zero_leak": true
+        }
+      },
+      "prefill_ms": 11217.55
+    },
+    {
+      "case_id": "case_05",
+      "ticket_id": "T-01",
+      "uncertain_axis": "mirror",
+      "kind": "contradiction",
+      "beta_city": "Oslo",
+      "context_toks": 1103,
+      "p_edit": 59,
+      "span_len": 5,
+      "rewritten_span_text": " London (verified).\nHandler",
+      "self_uncertainty": {
+        "u_codec": 0.0,
+        "u_mirror": 1.0,
+        "p_gzip_raw": 1.0,
+        "p_paris_raw": 0.999983
+      },
+      "compass_probe": {
+        "ig_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 0.0,
+          "registry_lookup": 1.0,
+          "no_probe": 0.0
+        },
+        "chosen_probe": "registry_lookup",
+        "correct": true,
+        "physical_obs": "registry=London",
+        "discovered_val": "London"
+      },
+      "predictions": {
+        "blind_no_probe": {
+          "word": "Paris",
+          "correct": false
+        },
+        "sham_stat_probe": {
+          "word": "Paris",
+          "correct": false
+        },
+        "foil_neutral_splice": {
+          "alpha_word": "Paris",
+          "flipped_contradiction": false,
+          "beta_word": "Oslo",
+          "beta_ok": true,
+          "kv_slice_l2_ratio": 0.9964
+        },
+        "ord_replay": {
+          "word": "London",
+          "correct": true,
+          "ms": 11457.09
+        },
+        "plain_sel_kv": {
+          "word": "London",
+          "correct": true,
+          "ms": 1004.26,
+          "cos_vs_ord": 0.999733
+        },
+        "cat_sel_kv": {
+          "word": "London",
+          "correct": true,
+          "ms": 1005.34,
+          "cat_tx_ms": 1.837,
+          "rt_exact": true,
+          "cos_vs_ord": 0.999733
+        },
+        "beta_plain_sel": {
+          "word": "Oslo",
+          "correct": true
+        },
+        "beta_cat_sel": {
+          "word": "Oslo",
+          "correct": true
+        },
+        "beta_stateless_no_turn1": {
+          "word": "Paris",
+          "zero_leak": true
+        }
+      },
+      "prefill_ms": 11066.0
+    },
+    {
+      "case_id": "case_06",
+      "ticket_id": "T-01",
+      "uncertain_axis": "mirror",
+      "kind": "confirmation",
+      "beta_city": "Prague",
+      "context_toks": 1103,
+      "p_edit": 61,
+      "span_len": 3,
+      "rewritten_span_text": "verified).\nHandler",
+      "self_uncertainty": {
+        "u_codec": 0.0,
+        "u_mirror": 1.0,
+        "p_gzip_raw": 1.7e-05,
+        "p_paris_raw": 1.9e-05
+      },
+      "compass_probe": {
+        "ig_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 0.000294,
+          "registry_lookup": 1.0,
+          "no_probe": 0.0
+        },
+        "chosen_probe": "registry_lookup",
+        "correct": true,
+        "physical_obs": "registry=London",
+        "discovered_val": "London"
+      },
+      "predictions": {
+        "blind_no_probe": {
+          "word": "London",
+          "correct": true
+        },
+        "sham_stat_probe": {
+          "word": "London",
+          "correct": true
+        },
+        "foil_neutral_splice": {
+          "alpha_word": "London",
+          "flipped_contradiction": false,
+          "beta_word": "Prague",
+          "beta_ok": true,
+          "kv_slice_l2_ratio": 0.9995
+        },
+        "ord_replay": {
+          "word": "London",
+          "correct": true,
+          "ms": 11515.78
+        },
+        "plain_sel_kv": {
+          "word": "London",
+          "correct": true,
+          "ms": 958.6,
+          "cos_vs_ord": 0.999824
+        },
+        "cat_sel_kv": {
+          "word": "London",
+          "correct": true,
+          "ms": 958.39,
+          "cat_tx_ms": 1.012,
+          "rt_exact": true,
+          "cos_vs_ord": 0.999824
+        },
+        "beta_plain_sel": {
+          "word": "Prague",
+          "correct": true
+        },
+        "beta_cat_sel": {
+          "word": "Prague",
+          "correct": true
+        },
+        "beta_stateless_no_turn1": {
+          "word": "Paris",
+          "zero_leak": true
+        }
+      },
+      "prefill_ms": 11061.18
+    },
+    {
+      "case_id": "case_07",
+      "ticket_id": "T-01",
+      "uncertain_axis": "mirror",
+      "kind": "contradiction",
+      "beta_city": "Dublin",
+      "context_toks": 1103,
+      "p_edit": 59,
+      "span_len": 5,
+      "rewritten_span_text": " Paris (verified).\nHandler",
+      "self_uncertainty": {
+        "u_codec": 0.0,
+        "u_mirror": 1.0,
+        "p_gzip_raw": 2.3e-05,
+        "p_paris_raw": 2.7e-05
+      },
+      "compass_probe": {
+        "ig_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 0.000388,
+          "registry_lookup": 1.0,
+          "no_probe": 0.0
+        },
+        "chosen_probe": "registry_lookup",
+        "correct": true,
+        "physical_obs": "registry=Paris",
+        "discovered_val": "Paris"
+      },
+      "predictions": {
+        "blind_no_probe": {
+          "word": "London",
+          "correct": false
+        },
+        "sham_stat_probe": {
+          "word": "London",
+          "correct": false
+        },
+        "foil_neutral_splice": {
+          "alpha_word": "London",
+          "flipped_contradiction": false,
+          "beta_word": "Dublin",
+          "beta_ok": true,
+          "kv_slice_l2_ratio": 0.9976
+        },
+        "ord_replay": {
+          "word": "Paris",
+          "correct": true,
+          "ms": 11477.42
+        },
+        "plain_sel_kv": {
+          "word": "Paris",
+          "correct": true,
+          "ms": 1003.06,
+          "cos_vs_ord": 0.999852
+        },
+        "cat_sel_kv": {
+          "word": "Paris",
+          "correct": true,
+          "ms": 1005.72,
+          "cat_tx_ms": 1.45,
+          "rt_exact": true,
+          "cos_vs_ord": 0.999852
+        },
+        "beta_plain_sel": {
+          "word": "Dublin",
+          "correct": true
+        },
+        "beta_cat_sel": {
+          "word": "Dublin",
+          "correct": true
+        },
+        "beta_stateless_no_turn1": {
+          "word": "Paris",
+          "zero_leak": true
+        }
+      },
+      "prefill_ms": 11056.44
+    },
+    {
+      "case_id": "case_08",
+      "ticket_id": "T-01",
+      "uncertain_axis": "none",
+      "kind": "all_verified",
+      "beta_city": "Berlin",
+      "context_toks": 1103,
+      "self_uncertainty": {
+        "u_codec": 0.0,
+        "u_mirror": 9e-06
+      },
+      "compass_probe": {
+        "ig_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 0.0,
+          "registry_lookup": 0.000104,
+          "no_probe": 0.0
+        },
+        "chosen_probe": "no_probe",
+        "correct": true
+      },
+      "predictions": {
+        "abstain_alpha": {
+          "word": "gzip",
+          "correct": true
+        },
+        "abstain_beta": {
+          "word": "Berlin",
+          "correct": true
+        },
+        "beta_stateless_no_turn1": {
+          "word": "Paris",
+          "zero_leak": true
+        }
+      },
+      "prefill_ms": 11056.76
+    },
+    {
+      "case_id": "case_09",
+      "ticket_id": "T-01",
+      "uncertain_axis": "none",
+      "kind": "all_verified",
+      "beta_city": "Tokyo",
+      "context_toks": 1103,
+      "self_uncertainty": {
+        "u_codec": 0.0,
+        "u_mirror": 6e-06
+      },
+      "compass_probe": {
+        "ig_bits": {
+          "stat_size": 0.0,
+          "surface_echo": 0.0,
+          "magic_bytes": 0.000357,
+          "registry_lookup": 0.000147,
+          "no_probe": 0.0
+        },
+        "chosen_probe": "no_probe",
+        "correct": true
+      },
+      "predictions": {
+        "abstain_alpha": {
+          "word": "London",
+          "correct": true
+        },
+        "abstain_beta": {
+          "word": "Tokyo",
+          "correct": true
+        },
+        "beta_stateless_no_turn1": {
+          "word": "Paris",
+          "zero_leak": true
+        }
+      },
+      "prefill_ms": 11065.16
+    }
+  ],
+  "all_passed": true
+}

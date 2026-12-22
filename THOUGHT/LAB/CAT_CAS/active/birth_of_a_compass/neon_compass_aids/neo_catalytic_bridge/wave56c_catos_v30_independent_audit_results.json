@@ -1,0 +1,157 @@
+{
+  "wave": "56C",
+  "title": "Independent Read-Only Adversarial Audit of CatOS v2.0 / V30 (catos-v30-99pct-os/001)",
+  "research_gate": "diagnostic wave 56c independent read-only audit of catos v2.0 v30 36 virgin pairs and gpu runtime",
+  "elapsed_s": 0.012,
+  "verified_wins": {
+    "frozen_plan_sha256_match": true,
+    "frozen_pairs_sha256": "7c2d9e1c65e3ee392c10bebd9b3f8d71f61ff196ff50a0b755751bfcd4bdb580",
+    "frozen_results_sha256": "f9f15475dba190df3b676a357511fab5594e3419ca517082f7bb4da856a8fa9e",
+    "pairs_file_strata_count": 3,
+    "total_virgin_pairs_verified": 36,
+    "max_mean_discrepancy_ms": 0.0005,
+    "max_t95_discrepancy_ms": 0.00046,
+    "stratum1_tensor_core_mma_verified": true,
+    "stratum2_dp4a_symmetric_kernels_verified": true,
+    "stratum1_3stream_fullduplex_pcie_clean": true,
+    "stratum2_3stream_fullduplex_pcie_clean": true
+  },
+  "strata_recomputed_36_pairs": {
+    "virgin_v30_99pct_selfcat_s300101": {
+      "workload": "selfcat_attn",
+      "n_pairs": 12,
+      "vram_occupancy_pct": 99.2,
+      "kv_max_seq": 39424,
+      "oom_rc": 2,
+      "byte_parity_ratio": 1.0,
+      "recomputed_mean_cat_ms": 110.089,
+      "recomputed_median_cat_ms": 110.119,
+      "recomputed_mean_base_ms": 169.069,
+      "recomputed_median_base_ms": 168.468,
+      "recomputed_ratio_of_means_x": 1.5358,
+      "recomputed_median_paired_ratio_x": 1.5314,
+      "recomputed_t95_hw_ms": 1.586,
+      "recomputed_net_margin_ms": 57.394,
+      "cat_wins": 12,
+      "all_merkle_sha_logits_exact": true,
+      "mean_discrepancy_ms": 0.0003,
+      "t95_discrepancy_ms": 0.0005
+    },
+    "virgin_v30_99pct_dp4a_rag_s300102": {
+      "workload": "dp4a_rag",
+      "n_pairs": 12,
+      "vram_occupancy_pct": 99.03,
+      "kv_max_seq": 38912,
+      "oom_rc": 2,
+      "byte_parity_ratio": 1.0,
+      "recomputed_mean_cat_ms": 290.746,
+      "recomputed_median_cat_ms": 286.964,
+      "recomputed_mean_base_ms": 377.988,
+      "recomputed_median_base_ms": 375.297,
+      "recomputed_ratio_of_means_x": 1.3001,
+      "recomputed_median_paired_ratio_x": 1.3063,
+      "recomputed_t95_hw_ms": 3.314,
+      "recomputed_net_margin_ms": 83.928,
+      "cat_wins": 12,
+      "all_merkle_sha_logits_exact": true,
+      "mean_discrepancy_ms": 0.0005,
+      "t95_discrepancy_ms": 0.0001
+    },
+    "virgin_v30_99pct_wall3_b3_s300103": {
+      "workload": "wall3_b3_k2",
+      "n_pairs": 12,
+      "vram_occupancy_pct": 99.07,
+      "kv_max_seq": 38912,
+      "oom_rc": 2,
+      "byte_parity_ratio": 1.0,
+      "recomputed_mean_cat_ms": 223.812,
+      "recomputed_median_cat_ms": 222.25,
+      "recomputed_mean_base_ms": 337.341,
+      "recomputed_median_base_ms": 331.105,
+      "recomputed_ratio_of_means_x": 1.5072,
+      "recomputed_median_paired_ratio_x": 1.4818,
+      "recomputed_t95_hw_ms": 12.238,
+      "recomputed_net_margin_ms": 101.291,
+      "cat_wins": 12,
+      "all_merkle_sha_logits_exact": true,
+      "mean_discrepancy_ms": 0.0005,
+      "t95_discrepancy_ms": 0.0005
+    }
+  },
+  "engineering_catches": [
+    {
+      "id": "V30-CATCH-1",
+      "severity": "HIGH",
+      "title": "Allocated KV cache (34,816-39,424 toks) is 97.1-97.4% unreachable past 1024-tok RoPE/sscores/mask limits",
+      "evidence_lines": {
+        "catos_ptx_qwen7_v4.h_sscores_1024": [
+          208
+        ],
+        "catos_ptx_qwen7_v4.h_direct_sscores_store": [
+          239
+        ],
+        "catos_gpu_runtime.c_d_cos_1024": [
+          385
+        ],
+        "catos_gpu_runtime.c_d_mask_1024": [
+          428
+        ],
+        "longctx_kv_max_seq": 37376,
+        "longctx_prompt_toks": 161,
+        "kv_actually_populated_pct": 0.431,
+        "kv_kernel_reachable_pct": 2.74,
+        "kv_unreachable_range_pct": [
+          97.06,
+          97.4
+        ]
+      },
+      "impact": "qwen_gqa_attn_bf16 indexes sscores[j] directly for j=0..seqlen-1 (not tiled), so seqlen > 1024 writes OOB in shared memory alongside 1024-entry d_cos/d_mask buffers. The 99.03-99.55% VRAM single-chunk OOM state relies on pre-allocating 34,816-39,424 KV slots (~1.9-2.2 GiB) of which 97.1-97.4% cannot be attended to by its own attention kernel (only T=161 = 0.43% populated in longctx_28layer). Addressed in Wave 56A with online streaming GQA + 2.5K RoPE + genuinely populated 2K+ KV cache."
+    },
+    {
+      "id": "V30-CATCH-2",
+      "severity": "MEDIUM",
+      "title": "Stratum 2 (dp4a_rag) lacks clean-arm RAG output parity check (timing-only control on PCIe arm)",
+      "evidence_lines": {
+        "d_best_single_reset_before_burst": [
+          1676
+        ],
+        "pcie_else_branch": [
+          1775
+        ],
+        "pcie_arm_checks_rag": false
+      },
+      "impact": "RAG hit verification is checked on the catalytic arm only; the PCIe clean arm runs the symmetric dp4a kernel as a timing-only control without reading back d_best or asserting cat==pcie hit parity (and host-side d_best reset occurs once before the 16-launch burst rather than per launch)."
+    },
+    {
+      "id": "V30-CATCH-3",
+      "severity": "LOW",
+      "title": "Stratum 3 (wall3_b3_k2) kernel-parity caveat: 24B vs 48B block tiling and cat-only K_2 SAT",
+      "evidence_lines": {
+        "cat_b3t4_24B_blocks": [
+          614
+        ],
+        "clean_and12_48B_blocks": [
+          636,
+          1601
+        ],
+        "k2_sat_cat_only": [
+          1732
+        ]
+      },
+      "impact": "Interpretation caveat (conservative against catalytic rather than inflating it): Stratum 3 still pairs 24B-block wall3_b3_t4_cat_gpu + K_2 SAT on catalytic against 48B-block wall3_clean_and12_gpu on clean. Because the extra K_2 work penalizes catalytic, this does not inflate the measured speedup, but prevents strict identical-kernel attribution on Stratum 3."
+    },
+    {
+      "id": "V30-CATCH-4",
+      "severity": "LOW",
+      "title": "Explicit bounded-scope limit: all-28-layer self-catalytic H2O prefill is guarded at T <= 256 (tested T=161)",
+      "evidence_lines": {
+        "T_gt_256_guard": [
+          1042
+        ],
+        "prompt_toks_tested": 161
+      },
+      "impact": "Admitted scope limit: demonstrates high-accuracy H2O selection at T=161 (h2o_top50 cos=0.9969 vs recency=0.8321), without yet demonstrating physical KV compaction decode speedup or 2K+ populated-context scaling (addressed in Wave 56A)."
+    }
+  ],
+  "all_passed": true
+}
