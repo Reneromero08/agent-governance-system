@@ -8,6 +8,10 @@ CORE_TARGET: Q31 and Q34 non-interfering infrastructure, blind challenge suite, 
 BRANCH_STATUS: OPEN
 OFF_MOONSHOT: standalone frontier aids and independent verifiers outside live experiment directories
 
+## Active Architecture Blueprint: CatOS Knowability Runtime (CKR v1)
+
+- **[CATOS_KNOWABILITY_RUNTIME_DESIGN.md](neo_catalytic_bridge/CATOS_KNOWABILITY_RUNTIME_DESIGN.md)** — Canonical, red-team-hardened unified design wiring the Geometry of Knowability (surviving-world sets, tag-free structural calibration discovery, posterior evidence updates, abstention, and persistent `.holo` instrument compilation) directly onto CatOS v3.1 (`HFS3`) + live RTX 3060 `Qwen2.5-7B-Instruct`. Includes exact C11 structs, 192-slot serial fork/restore accounting, anti-circularity baselines, progressive Workloads A/C/B, and fail-closed gates `CKR-G0..G6` (Compass & Primon remain independent until `CKR-G0..G6` pass).
+
 ## Find a CatOS result
 
 Start with the version that produced the measurement. The paired trials
