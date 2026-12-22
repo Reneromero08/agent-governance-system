@@ -21,6 +21,20 @@ from verify_return_lens import Test, open_record, execute, inverse
 from protocol_service import rings
 
 
+class Target(Test):
+    def grade(self, rows, cert):
+        # 029 had only one decoder on the moving bank. Both now share
+        # exactly the same acquisition, whose initial prefix must be empty.
+        assert 'motion_balance' in rows and 'motion' in rows
+        for arm, row in rows.items():
+            if 'out' in row:
+                assert (row['out']['history'][0]['word'] == '') == (arm == 'motion')
+        return super().grade(rows, cert)
+
+    def history(self, bank, moving=False):
+        return super().history(bank, moving or bank[0]['word'] == '')
+
+
 class Source(Test):
     def __init__(self, seed, slot):
         rng = Random(seed)
@@ -125,7 +139,7 @@ def verify():
         depths, effects, weights = [], [], 0
         for j, ep in enumerate(read(kind, cfg['devices'])):
             rows, cert = ep['rows'], ep['cert']
-            test = Test(kind, 1000*int(seed)+j, slot)
+            test = Target(kind, 1000*int(seed)+j, slot)
             hits = test.grade(rows, cert)
             assert rows['rename_balance'] == rows['live_balance']
             if prev and prev['decision']:

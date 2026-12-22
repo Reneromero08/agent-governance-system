@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/appeal_pairs.json",
+  "sha256": "f88e3c5e44ae0b6f5a5e806fd31e09961f00586b6e8eae7d49ad7b528ec63b1f",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_appeal.py check && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_appeal.py",
+  "limits": "Competitive loss. Occasional causal improvement passed, sustained feedback, source transfer, recurrence and strict update mediation failed. Signed feedback -18/-32/-36 in ring/grid/layer. Gate signal is nonnegative benefit only. Success-path necessity can be lost on substitution. Simulation with supplied grammar and utility features."
+}
