@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/halite_pairs.json",
+  "sha256": "1d5c5ebc504a417b86dadf2c141c469de7904616ac3fa43a4bdba8ab6aea04f3",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_halite.py check",
+  "limits": "Blind absolute feedback on twelve isolated native models, continuous gain prior. Three Concat and five Born cases require at least three rounds. All live writes passed. Two-angle star saved 118 reads. Same artifacts on replay. Exposure updates and merge structure supplied."
+}
