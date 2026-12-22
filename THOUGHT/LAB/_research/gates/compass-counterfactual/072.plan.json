@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/071",
+  "change": "Replace optimization of one known calibration target with offline comparison of previously unmeasured joint interventions after disconnection. Learn an unknown observation coordinate and generate probes from its residual rank.",
+  "objective": "Answer late precision decisions about fresh legal joint edits after disconnecting from a model using fewer than half the available pair readings.",
+  "metric": "Total avoided pair reads relative to 1024 per installation. Credit 1024 minus queried pairs only if all late comparisons, the global least-error edit and the full table pass. Zero credit on a miss.",
+  "direction": "max",
+  "mechanism": "Induce a shared polynomial coordinate from empirical null relations among anonymous columns of measurements, select pivot experiments in the induced representation and compile a reusable cross interpolant.",
+  "baseline": "Best total among direct additive and raw and squared cross prediction, adaptive numerical low-rank completion, and an independent analytic quadratic matrix pencil that estimates a hidden offset.",
+  "baseline_reason": "These same-information comparators include an explicit specialist for offset magnitude measurements, rank selection and pivoting. All use the learned legal gestures and raw scalar interface.",
+  "prediction": "Resolve all four installations per family and save at least 16 additional pair readings per family against the strongest alternative. At least two installations per family must have a lost late decision when a learned pivot is withheld as an operator with data retained.",
+  "falsifier": "Any failure of full precision protection, cold discrepancy, missing intervention or insufficient advantage stops local tuning. A direct rederivation disqualifies irreducible invention.",
+  "intervention": "Number of installations with a wrong late comparison or wrong global winner after removing the final learned cross direction while retaining all original observations and restoring measured cells exactly.",
+  "negative_control": "Number of installations with different physical queries or different predictions after cold rederivation from the same records.",
+  "uncertainty_method": "Deterministic score on named fresh installations. Enumerate all configurations independently after sealing. Report coverage, error and cost per method and cases of near ties.",
+  "min_effect": 16,
+  "min_signal": 2,
+  "max_noise": 0,
+  "caps": {
+    "installations": 4,
+    "readings per installation": 365,
+    "diagnostic quarter turns per installation": 48
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "fresco-concat-power-74100",
+    "fresco-concat-rms-74200",
+    "fresco-born-power-74300",
+    "fresco-born-rms-74400"
+  ]
+}
