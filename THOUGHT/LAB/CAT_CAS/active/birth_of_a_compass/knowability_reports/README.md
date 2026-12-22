@@ -25,10 +25,11 @@ measurement, open its report first. The test records the question and
 controls, and the paired observations and ledger let you inspect the evidence.
 
 <details>
-<summary>Find the test, data and replay code for the eleven ledger studies</summary>
+<summary>Find the test, data and replay code for the ledger studies</summary>
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [When the answer becomes a sample](reagent.md) | [Test](REAGENT_TEST.md) | [Pairs](reagent_pairs.json) · [Ledger](reagent_ledger.json) | [Audit](audit_reagent.py) · [Verifier](verify_reagent.py) |
 | [Dependence between discoveries](bearing.md) | [Test](BEARING_TEST.md) | [Pairs](bearing_pairs.json) · [Ledger](bearing_ledger.json) | [Audit](audit_bearing.py) · [Verifier](verify_bearing.py) |
 | [Corrections that replace a test](recourse.md) | [Test](RECOURSE_TEST.md) | [Pairs](recourse_pairs.json) · [Ledger](recourse_ledger.json) | [Audit](audit_recourse.py) · [Verifier](verify_recourse.py) |
 | [Repeated questions](aftermath.md) | [Test](AFTERMATH_TEST.md) | [Pairs](aftermath_pairs.json) · [Ledger](aftermath_ledger.json) | [Audit](audit_aftermath.py) · [Verifier](verify_aftermath.py) |
@@ -100,6 +101,8 @@ controls, and the paired observations and ledger let you inspect the evidence.
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
 ### Choosing measurements and repairing mistakes
+
+[When the answer becomes a sample](reagent.md) traces 14 cases with two successive access gains. Every baseline reached the same 14. Even unlimited calls leave 200 cases unresolved.
 
 [A necessary reference and a hard limit on the third discovery](bearing.md) found 2,640 dependent transfers. Every recipient repeated a program already identified elsewhere. A fixed order reached the adaptive ceiling.
 

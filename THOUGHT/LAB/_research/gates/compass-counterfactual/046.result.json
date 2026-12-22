@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/reagent_pairs.json",
+  "sha256": "3ba5f03977f9ed11b6928b45070e77f92113db2b0ca0711a4712479a40fc56a4",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_reagent.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_reagent.py check",
+  "limits": "Relative to the sample interface and public finite candidate families. Two-link access on 8 cascade and 6 parallel cases. Every baseline also reached those totals. Gains +60 and +15 against minimum +16 each. Cold reconstruction recovers all reads with extra calls. Supplied search and production rules."
+}
