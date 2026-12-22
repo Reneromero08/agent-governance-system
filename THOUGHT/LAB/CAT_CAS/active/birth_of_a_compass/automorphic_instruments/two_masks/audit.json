@@ -1,0 +1,28 @@
+{
+ "scale": 54,
+ "sign": 54,
+ "point_disks": 648,
+ "holdout": 108,
+ "ties": 24,
+ "min_abs": 0.03926609462705677,
+ "max_hold_error": 8.559527115616235e-13,
+ "max_width": 2e-13,
+ "minimum": {
+  "3": 18,
+  "5": 18
+ },
+ "cross": {
+  "rejected": 2430,
+  "matched": 54,
+  "different": 216,
+  "third_world": 216
+ },
+ "distinct": {
+  "3": 18,
+  "5": 18
+ },
+ "shift_separation": {
+  "3": 0.11796642899761384,
+  "5": 0.08022928527818016
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "3a8c641449776b7be1751a61644d15ae6977733a705c7bbd3d8d40d5623ca80e",
+ "source_hash": "696a4daab7b4f3c980f50dcba149b4f644b58961f50c3725a447eedb393555a7",
+ "mutation_rejected": true,
+ "axioms": [
+  "'TwoMasks.splice' does not depend on any axioms",
+  "'TwoMasks.noAlarm' does not depend on any axioms",
+  "'TwoMasks.tagLaw' does not depend on any axioms",
+  "'TwoMasks.noBit' depends on axioms: [propext]",
+  "'TwoMasks.trit' does not depend on any axioms"
+ ]
+}
