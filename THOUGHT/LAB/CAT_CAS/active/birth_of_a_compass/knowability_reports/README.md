@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [Why can every individual decision be replaceable when feedback is necessary?](facet.md) | [Protocol](FACET_TEST.md) · [Proof plan](FACET_BOUND.md) | [Ledger](facet_ledger.json) · [Replacements](facet_certificates.json) | [Replay](audit_facet.py) · [Optimality](facet_proof.py) · [Feedback](facet_delay.py) |
 | [How can a fixed script get a discovery chain?](suture.md) | [Protocol](SUTURE_TEST.md) · [Bypass](SUTURE_BOUND.md) | [Ledger](suture_ledger.json) · [Optimal trees](suture_optimum.json) | [Replay](audit_suture.py) · [Planner](suture_optimum.py) |
 | [What can feedback make possible?](stencil.md) | [Protocol](STENCIL_TEST.md) · [Cycle control](STENCIL_SHORT.md) | [Ledger](stencil_ledger.json) · [Pairs](stencil_pairs.json) | [Replay](audit_stencil.py) · [Depth certificates](stencil_check.py) |
 | [Does a later experiment need the earlier discovery?](mortise.md) | [Knockout](MORTISE_TEST.md) · [Spelling](MORTISE_SPANS.md) · [Shared program](MORTISE_SHARED.md) | [Census](mortise.json) · [Bypass](mortise_shared.json) | [Verifier](mortise_check.py) · [Rebuild](mortise_shared.py) |
