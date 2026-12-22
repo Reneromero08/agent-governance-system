@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v26_cognitive_cat_os/cognitive_cat_os_pairs.json",
+  "sha256": "f2f8bce63a1166d0593427c558d58f62dd8e4b7845fcc6f93632860ca79cf4fe",
+  "replay": ".venv-linux/bin/python -B THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v26_cognitive_cat_os/v26_cognitive_gate_suite.py",
+  "limits": "Measured on one local NVIDIA GeForce RTX 3060 (sm_86, 12 GB GDDR6, P0-warmed pinned PCIe ~19.06-19.55 GB/s). The 32-layer 4.00 GB (2.15B-param) GPU Transformer executes real multi-token causal KV-cached scaled dot-product attention (verified via downstream token 1..15 perturbation self-test) over deterministic int16 Q10 weights rather than pre-trained Qwen BF16 weights. Stratum 2 eliminates both p_target_doc and host-side 2-hop lookup by uploading a real stored 1,048,576 x 16B VRAM doc matrix (populated with L2-normalized NativeEigenCore + real-repo 3-gram embeddings at 16 virgin slots and deterministic random int8 noise elsewhere) plus an 8 MB on-GPU 2-hop CSR graph walked purely in sm_86 PTX. Compass active training of NativeEigenCore runs over 32 pilot and 32 virgin real-repo cards (53.12% virgin accuracy vs 6.25% untrained and 37.50% label-shuffled). All five formal C-Walls remain OPEN."
+}
