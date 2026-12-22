@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/067",
+  "change": "Replace full model enumeration and optimal offline plans with an unknown byte stream. Write executable changes to the search queue from the failures induced by the current strategy, then use that descendant to select its own next training queries.",
+  "objective": "Recover unknown Lab continuations with fewer sequential verification requests at a fixed maximum proposal size and exact byte equality.",
+  "metric": "Total verification calls per held-out file family, reported as integer basis points of the best baseline total, rounded up for live. Log counts, proposal nodes, search, training, storage and replay separately.",
+  "direction": "min",
+  "mechanism": "Induce score corrections as decision trees over proposal evidence and previous program outputs. Each generation writes a new priority program, restores it, and uses its own frontiers and corrections to train its successor.",
+  "baseline": "Best family total of interpolated Witten-Bell tree, pure longest matching context tree, most recent longest suffix continuation, first edit, and equal-update reanalysis of all corrections from the initial policy with identical development selection.",
+  "baseline_reason": "The static trainer receives the entire byte tape and the same correction language, iteration and selection budgets. A single edit tests one-pass induction. Strong explicit retrieval rules can bypass the training.",
+  "prediction": "Reduce calls at least one percent on each family. At least two successive score edits must each matter for final calls when disabled individually.",
+  "falsifier": "Any error, replay discrepancy, failure of a two-edit effect or less than one percent saving anywhere stops this approach. Keep one-run results and give no credit for recompilable syntax.",
+  "intervention": "Longest run of consecutive edits in the selected program whose individual removal raises held-out total calls for that family. Recompute all later scores from raw prefixes. Separately recompile from the frozen practice tapes and compare the entire lineage.",
+  "negative_control": "Number of changes to selected policies or test action digests under rebuilding the learned programs from practice and independent checked-prefix replay. Require zero and exact decoded bytes on every arm.",
+  "uncertainty_method": "Exact paired call totals on fixed byte excerpts. No generalization claim about future files or language models.",
+  "min_effect": 100,
+  "min_signal": 2,
+  "max_noise": 0,
+  "caps": {
+    "files": 12,
+    "nodes per query": 16,
+    "calls per file": 512
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "draft-eigen-python",
+    "draft-formula-markdown"
+  ]
+}
