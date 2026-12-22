@@ -425,6 +425,13 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · private damage records
+
+**Raúl · Codex-KB151-Audit · personal work only.** Can a system register
+its own damage and restore coherence without an observer, split, decoder
+or fault address? [Three frozen rounds](DAMAGE.md). Then stop. The prior
+common-law experiment remains closed.
+
 ## Persistent research goal · one law for locality and recovery
 
 **Raúl · Codex-KB151-Audit · personal work only.** Can the same dynamics
