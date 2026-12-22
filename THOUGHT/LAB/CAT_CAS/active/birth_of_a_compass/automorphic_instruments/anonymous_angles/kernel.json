@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "bf9403931664f25bc6ff93a39607fdce10ed163fec314f3ccf9dfb9dcc43c2e2",
+ "source_hash": "e70249b674208a0081940dd892cf69bc02b6b0ae93d9c707a7cd63ee051e8135",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Angles.conic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Angles.nextStep' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Angles.orderSlope' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
