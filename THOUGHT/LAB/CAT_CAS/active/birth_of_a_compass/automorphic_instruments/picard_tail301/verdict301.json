@@ -1,0 +1,2885 @@
+{
+ "pins": {
+  "../picard_global300/audit300.json": "ba51a149554a0bacb77d38169d7bbfbfa8b5fd8e9d749b8d631a4d817e14f3e6",
+  "../picard_global300/even300.json": "99585261d8164972d6a6d27b23fc5b21cd12ba63f57965c68afafc9cb9484e16",
+  "../picard_global300/score300.json": "59ed29be28c0ea6819e94fbafba14ef3f1da0a799c6fc30afef56076140b3675",
+  "centers301.py": "b280993bb962b5467431c792b755a9159571e98919b422c7aeaf0bf9ce6db02e",
+  "proof301.json": "56f16b2c8000160200193950f271c5a2defa5690ca2e61485204ac790d0f94d3",
+  "verify301.py": "31a6e698e4d417cddde640f2d207c1f7668969022a1f1c5c9d6d78f957efd635"
+ },
+ "success": true,
+ "tests": [
+  {
+   "cases": [
+    {
+     "center": "64.45547594040859",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 445665292038,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 2744351784,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 445665292038,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.53829090844316",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 400572933457,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 266865043585,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 400572933457,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.64224840134801",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 6488621996,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 494913921104,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 494913921104,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.81620311282151",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      1,
+      1
+     ],
+     "reference": [
+      1,
+      1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 385196883156,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 385196883156,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 253615571638,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.89806071514572",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 373199027929,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 373199027929,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 246586708977,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.95557971080974",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 243181975950,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 241463835692,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 243181975950,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.96503204830037",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 363654345230,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 180151795563,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 363654345230,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.00128139364006",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 255660771211,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 429022120228,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 429022120228,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.04683861922136",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      1,
+      1
+     ],
+     "reference": [
+      1,
+      1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 332646801909,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 328991317650,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 332646801909,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.13228900601295",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 392138584604,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 392138584604,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 303041694284,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.30756489228644",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 401816974610,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 401816974610,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 292614395250,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.31012397942621",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 199119636857,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 458603401540,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 458603401540,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.31397649202559",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 163619595822,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 463319172498,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 463319172498,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.43926513126998",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 352996945802,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 352996945802,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 53838750224,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.71202833249542",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 397489242199,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 286996947604,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 397489242199,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.7326108793035",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      1,
+      1
+     ],
+     "reference": [
+      1,
+      1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 166248061488,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 450697555479,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 450697555479,
+       "robust": true
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "conflict": 0,
+    "contracted": 16,
+    "excluded": 48,
+    "full": 16,
+    "minMarginFloor": 2744351784,
+    "power": 10,
+    "robust": 48,
+    "shifted": 16
+   }
+  },
+  {
+   "cases": [
+    {
+     "center": "64.45547594040859",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 445665292038,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 2744351784,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 445665292038,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.53829090844316",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 400572933457,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 266865043585,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 400572933457,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.64224840134801",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 6488621996,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 494913921104,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 494913921104,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.81620311282151",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      1,
+      1
+     ],
+     "reference": [
+      1,
+      1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 385196883156,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 385196883156,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 253615571638,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.89806071514572",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 373199027929,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 373199027929,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 246586708977,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.95557971080974",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 243181975950,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 241463835692,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 243181975950,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.96503204830037",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 363654345230,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 180151795563,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 363654345230,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.00128139364006",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 255660771211,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 429022120228,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 429022120228,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.04683861922136",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      1,
+      1
+     ],
+     "reference": [
+      1,
+      1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 332646801909,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 328991317650,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 332646801909,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.13228900601295",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 392138584604,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 392138584604,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 303041694284,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.30756489228644",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 401816974610,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 401816974610,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 292614395250,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.31012397942621",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 199119636857,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 458603401540,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 458603401540,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.31397649202559",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 163619595822,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 463319172498,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 463319172498,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.43926513126998",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 352996945802,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 352996945802,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 53838750224,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.71202833249542",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 397489242199,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 286996947604,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 397489242199,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.7326108793035",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      1,
+      1
+     ],
+     "reference": [
+      1,
+      1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 166248061488,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 450697555479,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 450697555479,
+       "robust": true
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "conflict": 0,
+    "contracted": 16,
+    "excluded": 48,
+    "full": 16,
+    "minMarginFloor": 2744351784,
+    "power": 9,
+    "robust": 48,
+    "shifted": 16
+   }
+  },
+  {
+   "cases": [
+    {
+     "center": "64.45547594040859",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 445665292038,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 2744351784,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 445665292038,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.53829090844316",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 400572933457,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 266865043585,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 400572933457,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.64224840134801",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 6488621996,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 494913921104,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 494913921104,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.81620311282151",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      1,
+      1
+     ],
+     "reference": [
+      1,
+      1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 385196883156,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 385196883156,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 253615571638,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.89806071514572",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 373199027929,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 373199027929,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 246586708977,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.95557971080974",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 243181975950,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 241463835692,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 243181975950,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.96503204830037",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 363654345230,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 180151795563,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 363654345230,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.00128139364006",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 255660771211,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 429022120228,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 429022120228,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.04683861922136",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      1,
+      1
+     ],
+     "reference": [
+      1,
+      1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 332646801909,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 328991317650,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 332646801909,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.13228900601295",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 392138584604,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 392138584604,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 303041694284,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.30756489228644",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 401816974610,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 401816974610,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 292614395250,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.31012397942621",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 199119636857,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 458603401540,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 458603401540,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.31397649202559",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 163619595822,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 463319172498,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 463319172498,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.43926513126998",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 352996945802,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 352996945802,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 53838750224,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.71202833249542",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 397489242199,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 286996947604,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 397489242199,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.7326108793035",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      1,
+      1
+     ],
+     "reference": [
+      1,
+      1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 166248061488,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 450697555479,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 450697555479,
+       "robust": true
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "conflict": 0,
+    "contracted": 16,
+    "excluded": 48,
+    "full": 16,
+    "minMarginFloor": 2744351784,
+    "power": 8,
+    "robust": 48,
+    "shifted": 16
+   }
+  },
+  {
+   "cases": [
+    {
+     "center": "64.45547594040859",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 445665292038,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 2744351784,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 445665292038,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.53829090844316",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 400572933457,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 266865043585,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 400572933457,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.64224840134801",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 6488621996,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 494913921104,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 494913921104,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.81620311282151",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      1,
+      1
+     ],
+     "reference": [
+      1,
+      1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 385196883156,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 385196883156,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 253615571638,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.89806071514572",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 373199027929,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 373199027929,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 246586708977,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.95557971080974",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 243181975950,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 241463835692,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 243181975950,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "64.96503204830037",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 363654345230,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 180151795563,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 363654345230,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.00128139364006",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 255660771211,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 429022120228,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 429022120228,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.04683861922136",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      1,
+      1
+     ],
+     "reference": [
+      1,
+      1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 332646801909,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 328991317650,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 332646801909,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.13228900601295",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 392138584604,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 392138584604,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 303041694284,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.30756489228644",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 401816974610,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 401816974610,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 292614395250,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.31012397942621",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      1,
+      -1
+     ],
+     "reference": [
+      -1,
+      1,
+      -1
+     ],
+     "shiftedConflict": [
+      1,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 199119636857,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 458603401540,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 458603401540,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.31397649202559",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 163619595822,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 463319172498,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 463319172498,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.43926513126998",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      -1,
+      -1
+     ],
+     "reference": [
+      1,
+      -1,
+      -1
+     ],
+     "shiftedConflict": [
+      0,
+      2
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 352996945802,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 352996945802,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 53838750224,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.71202833249542",
+     "originalConflict": [],
+     "predicted": [
+      -1,
+      -1,
+      1
+     ],
+     "reference": [
+      -1,
+      -1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 397489242199,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 286996947604,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 397489242199,
+       "robust": true
+      }
+     ]
+    },
+    {
+     "center": "65.7326108793035",
+     "originalConflict": [],
+     "predicted": [
+      1,
+      1,
+      1
+     ],
+     "reference": [
+      1,
+      1,
+      1
+     ],
+     "shiftedConflict": [
+      0,
+      1
+     ],
+     "witnesses": [
+      {
+       "edges": [
+        0,
+        1
+       ],
+       "marginFloor": 166248061488,
+       "robust": true
+      },
+      {
+       "edges": [
+        0,
+        2
+       ],
+       "marginFloor": 450697555479,
+       "robust": true
+      },
+      {
+       "edges": [
+        1,
+        2
+       ],
+       "marginFloor": 450697555479,
+       "robust": true
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "conflict": 0,
+    "contracted": 16,
+    "excluded": 48,
+    "full": 16,
+    "minMarginFloor": 2744351784,
+    "power": 7,
+    "robust": 48,
+    "shifted": 16
+   }
+  }
+ ]
+}
