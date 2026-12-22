@@ -1,0 +1,28 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/081",
+  "change": "Leave adjoint steering. Discover temporal differencing and residual measurement operators from actual multi-token weight updates. Test a learned contraction program with missing receiver telemetry across unseen batch widths and data generators.",
+  "objective": "Rebuild query projection changes from value changes and minimal communication before the next prefix. Avoid transmitting the full missing complex matrix.",
+  "metric": "Sum of max(0,1024 minus charged complex readings) for each prefix within 0.005 relative Frobenius error, zero otherwise, less induction readings. Value telemetry shared by all arms and charged in costs.",
+  "direction": "max",
+  "mechanism": "Infer a time filter and compose measured image spaces into new bilinear sensors from training residuals. Invalidate low dimensional predictions using independent sketches.",
+  "baseline": "Best family total of oracle recurrence with matched and alternative probe policies, direct low rank, full transmission, simple persistence and fixed random measurements.",
+  "baseline_reason": "The oracle knows the actual prefix mean update equation. It pays no induction cost. A role for learning must survive this shortcut and the price of collecting the training data.",
+  "prediction": "At least one matrix worth of net savings and eight verified links in each bank. The claimed benefit would have to come from response geometry under overlapping training sequences.",
+  "falsifier": "Stop after one evaluation, including on insufficient advantage, broken causal checks or excessive sham recovery. Separate finding a law from outperforming an expert.",
+  "intervention": "Successful prefixes t>=3 with an informative new residual reading, lost when the newly generated measurement subspace is disabled holding prior outcomes, value data, validation probes and costs fixed. Also require failure when substituting the wrong predecessor in probe generation.",
+  "negative_control": "Successful reconstructions of these same linked prefixes after rotating the answer list by one within the new measurement block.",
+  "uncertainty_method": "Exact paired totals on two declared finite banks. No distributional inference. Include all installed sessions and causal checks. Record fallback and training costs.",
+  "min_effect": 1024,
+  "min_signal": 8,
+  "max_noise": 0,
+  "caps": {
+    "complex readings": 100000,
+    "prefixes": 42
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "linden-multi-88200",
+    "linden-rollout-88300"
+  ]
+}
