@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [Can intervening readings determine the next learned row?](larch.md) | [Protocol](LARCH_TEST.md) · [Controller](larch.py) | [Interrupted journal](larch_calls.jsonl) · [Prefix](larch_prefix.holo) | [Native replay](larch_prefix.py) · [Proof](larch_proof.py) |
 | [How many comparisons verify a proposed 32-channel transfer?](heron.md) | [Protocol](HERON_TEST.md) · [Learner](heron.py) | [Stopped acquisition](heron_stop.json) | [Counterexamples](heron_proof.py) · [Conditional arithmetic](Heron.lean) |
 | [When do three readings make an adapter experiment reliable?](kestrel.md) | [Protocol](KESTREL_TEST.md) · [Learner](kestrel.py) | [Decisions](kestrel.holo) · [Transfers](kestrel_test.json) | [Replay](audit_kestrel.py) · [Bounds](kestrel_proof.py) |
 | [Can a frozen output head prevent even an oracle from reaching the target?](fulcrum.md) | [Protocol](FULCRUM_TEST.md) · [Learner](fulcrum.py) | [Program](fulcrum.holo) · [Attempts](fulcrum_test.json) | [Replay](audit_fulcrum.py) · [Verified count and proof](fulcrum_proof.py) |
