@@ -425,6 +425,13 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · one law for locality and recovery
+
+**Raúl · Codex-KB151-Audit · personal work only.** Can the same dynamics
+generate local parts and preserve quantum information across them
+without a supplied observer, split or encoding? [Three frozen rounds](COMMON_LAW.md).
+The earlier independent-disturbance and survival studies remain closed.
+
 ## Persistent research goal · locality from independent disturbances
 
 **Raúl · Codex-KB151-Audit · personal work only.** Can dynamics specify
