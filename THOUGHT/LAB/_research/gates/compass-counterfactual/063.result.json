@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/stencil_pairs.json",
+  "sha256": "1ceb97b95d93a82be8e85f59810e6e708f971e9ee93d58e86b6077872de776a9",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_stencil.py check",
+  "limits": "Learned programs spent 4106 and 3610 extra reply bits against the registered cycle method. One extra shortened-cycle tile suffices to match all learned local prices. Universal correctness and feedback bounds hold for the specified single-pass OR channel. They do not establish autonomous strategy invention."
+}
