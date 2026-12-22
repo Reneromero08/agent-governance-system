@@ -225,3 +225,7 @@ Wrapped tall_skinny_treeeval (0.052 s) flagged adaptive and both direct controls
 ### 2026-12-22 · KBQA · selective_reentry · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/REENTRY_RESULT.md) · [Candidate](candidates/cand_treeeval_reentry.py) · exact half-replay works locally but reread 16,077/16,384 positions at H=11. Distinct-address bound allows interleaved visits on rigid gates.
 Wrapped tall_skinny_treeeval pruned (0.0151 s, 169 modeled bits at H=128 vs direct 79/55). No crossing. [KBQA-20261222021023](../../../../_refactor/handoffs/KBQA-20261222021023.md).
+
+### 2026-12-22 · KBQA · adaptive_live_dag · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/DAG_RESULT.md) · [Candidate](candidates/cand_s5_live_dag.py) · exact one-visit DAG. Full-output handoff requires s + r ≥ w with r late bit probes.
+balanced_s5_pingpong pruned (0.0748 s). Width 128 used 216 clean + 128 borrowed vs 198 clean direct with matched controls. [KBQA-20261222022539](../../../../_refactor/handoffs/KBQA-20261222022539.md).

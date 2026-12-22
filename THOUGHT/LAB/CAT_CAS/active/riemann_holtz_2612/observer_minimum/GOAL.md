@@ -431,7 +431,13 @@ work a direct implementation cannot absorb.
 Test whether a catalyst can carry shared results once with exact
 restoration and reduce the clean frontier against direct streaming.
 
-**Active · three rounds frozen.** Stop after the core transfer test.
+**Complete · 3/3 · transfer pruned.** [Results](DAG_RESULT.md)
+· [Receipt](dag_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222022539.md).
+Each shared gate ran once and every borrowed word was restored.
+Direct streaming matched the visit count with less space. At a
+full-result handoff with r late input probes the S5 core requires
+s + r ≥ w. Single-question bounds depend on the computation and
+access model. C-Wall 2 remains open.
 
 ## Persistent research goal · selective reentry targeting C-Wall 2
 
