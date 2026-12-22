@@ -425,6 +425,12 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · selective reentry targeting C-Wall 2
+
+[Selective reentry](REENTRY.md) · Codex-KB151-Audit, personal work.
+Test whether an adaptive catalyst can recover only the required portion
+of prior subtrees with exact restoration. Three frozen rounds, then stop.
+
 ## Persistent research goal · eliminate compulsory subtree revisits
 
 [Single entry and adaptive order](SUBTREE_ONCE.md) · Codex-KB151-Audit,
