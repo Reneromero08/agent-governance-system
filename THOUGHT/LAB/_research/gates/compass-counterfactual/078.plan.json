@@ -1,0 +1,28 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/077",
+  "change": "Move upstream of the complete logit archive. Replace confidence steering with a blind donor-to-recipient adapter transplant where even the entire ordinary function and full previous head archive leave distinct required writes.",
+  "objective": "Transport a donor projection update announced only after calibration to a functionally identical R3 recipient using few one-bit experiments.",
+  "metric": "Per family sum of 401 minus physical bit queries on successful models, zero on failures.",
+  "direction": "max",
+  "mechanism": "Synthesize separating functionals of subtracted responses on the surviving phase interval and choose pools by their predicted support splits. Refine uncertain coordinates and use the resulting transport for a later adapter. Compose earlier tests using set operations to split correlated supports where prefixes are imbalanced.",
+  "baseline": "Best family total of individual bisection, calibrated analytic pooled splitting, fixed-axis differential group tests and a calibrated entropy controller. Include reverse ordering, seeded subset search and variable-length angular codes.",
+  "baseline_reason": "Direct arithmetic knows the response geometry. Fixed differential tests may diagnose without an earlier phase estimate. Entropy pools exploit the same exact support prior.",
+  "prediction": "Four successful transfers per family, save at least two bits per family against the strongest fixed strategy and lose all four when later physical answers are removed.",
+  "falsifier": "Stop on a transfer failure, false comparison, insufficient margin, no incompatible native witness, successful sham, or exceeded budget. Distinguish necessity of feedback from existence of another policy.",
+  "intervention": "Successful installations lost when adaptive responses after the first bit are withheld with all old evidence retained, and an alternative native frame with same first reply needs a disjoint transport.",
+  "negative_control": "Successes with live calibration angles assigned cyclically to the wrong channels.",
+  "uncertainty_method": "Exact finite totals on fixed cases only. Report development, physical, simulation, comparator, verification, cold and knockout costs separately.",
+  "min_effect": 2,
+  "min_signal": 4,
+  "max_noise": 0,
+  "caps": {
+    "models": 4,
+    "bit queries per model": 400
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "kestrel-r3-82100",
+    "kestrel-v2-82200"
+  ]
+}
