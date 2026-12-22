@@ -279,6 +279,25 @@ def test_check_terminal_spawning_blocks_create_new_console(
     assert "bad.py" in hits[0]
 
 
+def test_terminal_scan_prunes_transient_runs_before_descent(tmp_path, monkeypatch):
+    contracts = tmp_path / "LAW" / "CONTRACTS"
+    runs = contracts / "_runs"
+    runs.mkdir(parents=True)
+    source = contracts / "_runs_helper"
+    source.mkdir()
+    (source / "bad.py").write_text("flags = subprocess.CREATE_NEW_CONSOLE\n")
+    monkeypatch.setattr(critic, "PROJECT_ROOT", tmp_path)
+    scandir = critic.os.scandir
+
+    def checked(path):
+        assert str(path) != str(runs), "must not enumerate live fixture output"
+        return scandir(path)
+
+    monkeypatch.setattr(critic.os, "scandir", checked)
+    hits = critic.check_terminal_spawning()
+    assert len(hits) == 1 and "bad.py" in hits[0]
+
+
 def test_token_receipt_deterministic_hash_and_jobspec_schema_validation() -> None:
     import json
     from jsonschema import Draft7Validator

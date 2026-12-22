@@ -28,7 +28,7 @@ import subprocess
 import sys
 import tokenize
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, Iterator, List, Tuple
 try:
     from . import schema_validator
 except ImportError:
@@ -321,6 +321,19 @@ def check_prompt_canon_hashes() -> List[str]:
     return violations
 
 
+def _terminal_scan_files(directory: Path) -> Iterator[Path]:
+    # Prune before descending. Concurrent fixtures can retire transient paths
+    # under _runs while Python 3.11's recursive glob is enumerating them.
+    with os.scandir(directory) as entries:
+        for entry in entries:
+            if entry.name in {"__pycache__", "_runs", "TESTBENCH"}:
+                continue
+            if entry.is_file():
+                yield Path(entry.path)
+            elif entry.is_dir(follow_symlinks=False):
+                yield from _terminal_scan_files(Path(entry.path))
+
+
 def check_terminal_spawning() -> List[str]:
     """Enforce INV-012 / ADR-029: no visible terminal spawning in CAPABILITY/ or LAW/ executable code."""
     violations: List[str] = []
@@ -337,13 +350,8 @@ def check_terminal_spawning() -> List[str]:
         base = PROJECT_ROOT / root_name
         if not base.exists():
             continue
-        for fp in sorted(base.rglob("*")):
-            if not fp.is_file():
-                continue
+        for fp in sorted(_terminal_scan_files(base)):
             rel_path = fp.relative_to(PROJECT_ROOT)
-            rel_parts = rel_path.parts
-            if "__pycache__" in rel_parts or "_runs" in rel_parts or "TESTBENCH" in rel_parts:
-                continue
             rel = rel_path.as_posix()
             if fp.name == "critic.py":
                 continue

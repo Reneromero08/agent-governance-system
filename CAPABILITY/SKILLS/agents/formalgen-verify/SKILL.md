@@ -62,8 +62,12 @@ JSON object written through `GuardedWriter`:
 - Deterministic output: parsed JSON re-serialized with sorted keys; the skill
   adds no volatile Lean version or timing fields of its own.
 - Writes go exclusively through `GuardedWriter`; no raw file writes.
-- `validate.py` compares only `passed`, `action`, `target`, `exit_code`, and
-  the type of `result`, so hosts with and without a Lean binary agree.
+- The fixture requires SciPy from `requirements.txt` and the Lean version in
+  `THOUGHT/LAB/CAT_CAS/_lib/lean/lean-toolchain`. Set `THOUGHT_LEAN_BIN`
+  to the executable if the CLI cannot discover it.
+- `validate.py` checks the wrapper verdict, action, target and exit code.
+  Successful certification also requires the CLI's own `passed` and
+  `lean_kernel_verified` flags. A static audit alone fails.
 
 ## Implementation
 

@@ -2,6 +2,11 @@
 
 # Changelog
 
+## 2026-12-21 — FormalGen contract verification
+
+- Install SciPy and checksum-verified Lean 4.35.0 for hosted contracts. Check the workflow prerequisites in the local core suite, require kernel evidence for certification and report CLI failures.
+- Prune existing exclusions before the terminal policy scan so concurrent fixtures cannot interrupt verification when transient directories disappear.
+
 ## 2026-12-21 — Snapshot gate test portability
 
 - Make the snapshot location test independent of pytest's temporary directory. Cover rejection of managed paths inside the checkout and of mismatched Scratch allocations.

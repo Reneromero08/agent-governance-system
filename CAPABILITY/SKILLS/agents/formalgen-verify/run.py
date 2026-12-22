@@ -197,7 +197,8 @@ def evaluate(payload: Dict[str, Any]) -> Dict[str, Any]:
             "target": target,
             "passed": False,
             "exit_code": exit_code,
-            "result": _error_result("invalid_json", detail[:500]),
+            # Python reports the underlying import error at the end of a traceback.
+            "result": _error_result("invalid_json", detail[-500:]),
         }
 
     return {

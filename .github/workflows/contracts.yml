@@ -108,6 +108,24 @@ jobs:
         if: steps.scope.outputs.route != 'LAB_PAYLOAD'
         run: python CAPABILITY/MCP/verify_governance.py
 
+      - name: Install pinned Lean for FormalGen
+        if: steps.scope.outputs.route != 'LAB_PAYLOAD'
+        shell: bash
+        env:
+          LEAN_VERSION: '4.35.0'
+          LEAN_SHA256: '7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d'
+        run: |
+          set -euo pipefail
+          test "$(cat THOUGHT/LAB/CAT_CAS/_lib/lean/lean-toolchain)" = "leanprover/lean4:v$LEAN_VERSION"
+          cd "$RUNNER_TEMP"
+          archive="lean-$LEAN_VERSION-linux.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/$archive"
+          echo "$LEAN_SHA256  $archive" | sha256sum --check -
+          tar --zstd -xf "$archive"
+          lean="$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin/lean"
+          "$lean" --version
+          echo "THOUGHT_LEAN_BIN=$lean" >> "$GITHUB_ENV"
+
       - name: Run contract and skill fixtures
         if: steps.scope.outputs.route != 'LAB_PAYLOAD'
         env:
