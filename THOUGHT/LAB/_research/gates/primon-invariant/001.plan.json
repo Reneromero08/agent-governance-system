@@ -1,0 +1,27 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit",
+  "objective": "Choose one second-moment test to exclude a pure partner under a five-coefficient budget on the archived 76 levels.",
+  "metric": "Count of correct first-choice interval exclusions over all 342 ordered 99:1 mixtures within each panel. Widen every input coefficient by 1/10000 on both sides after mixing.",
+  "direction": "max",
+  "mechanism": "Study 286 native Eigen checkpoint, seed 287. One shuffled pass over all 1406 ordered pairs within IDs 0-37. Randomly probe two distinct entries per case. Online core and head update per binary interval exclusion. Rank six D_ij entries (5,13,17) from rounded visible means, widths and action features only. No counterfactual labels in training.",
+  "baseline": "Strongest per panel of best constant in hindsight, frozen 286, shuffled training rewards, minimum propagated mean-product width, largest absolute mean diagonal, and uniform seeded action.",
+  "baseline_reason": "The constant grants hindsight about overall instrument quality. Large mean deviations can expose a small contaminant. Width minimizes visible nuisance. Frozen and sham use the same reader and budget.",
+  "prediction": "The learned reader earns at least three extra first-query certificates per stratum over the strongest rival.",
+  "falsifier": "A rival within two certificates in either stratum, unchanged results under removing updates, or any false exclusion of the 76 singles.",
+  "intervention": "Positive part of net certificates gained over restoring original checkpoint per stratum.",
+  "negative_control": "Number of false exclusions across all 456 single-source actions under the same interval model.",
+  "uncertainty_method": "Full finite census, exact interval decisions, fixed seed and deterministic replay. Zero sampling uncertainty for these panels alone. No independent population inference.",
+  "min_effect": 3,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "training_coefficients": 9842,
+    "coefficients_per_case": 5,
+    "updates": 2812
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "mix01_38_56",
+    "mix01_57_75"
+  ]
+}
