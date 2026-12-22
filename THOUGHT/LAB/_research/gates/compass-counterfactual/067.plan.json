@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/066",
+  "change": "Replace recurrence on a linear matrix with one-bit differential intensity on two coherent values of the same form. Use a learned elimination update to equalize competing witnesses and synthesize new measurement settings.",
+  "objective": "Identify the form at binary depth ceil(log2 d) with less precision expenditure under an unknown common phase.",
+  "metric": "Sum over every identity of the inverse error tolerance N of every charged bit on its path, allowing a different integer N per question. Report integer basis points of the baseline total, rounding live up and retaining the raw totals.",
+  "direction": "min",
+  "mechanism": "Use the Thimble instruction to recover contrast features, then generate new measurement directions by eliminating one and two competing response differences. Optimize a contingent binary tree over the generated settings.",
+  "baseline": "Optimal tree on a joint library of Cartesian axes, all pairwise contrast differences, and 2048 approximately uniform spherical settings, with the same predicted disks and thresholds.",
+  "baseline_reason": "The competitor has the best direction for every isolated pair and dense joint directions even where pairwise separation is insufficient. Both can replan on every branch. Check analytic recompilation separately.",
+  "prediction": "Save at least one percent of the baseline bill on each fresh weight pair with at least one lower priced decision that needs a constructed direction in each.",
+  "falsifier": "Any margin or case failure, ineffective removal, instability under common phase, or missed price target ends the mechanism.",
+  "intervention": "Count distinct selected internal nodes where the best baseline direction on the same split costs strictly more, retaining every prior observation and reoptimizing all menu thresholds.",
+  "negative_control": "Number of changes to response intervals on common quarter-turn rotation, or nonidentical direct analytic recompile of the synthesized direction set.",
+  "uncertainty_method": "Exact integer costs over all forms in each finite stratum. Independent ball validation of replies. Report zero sampling uncertainty with no population inference.",
+  "min_effect": 100,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "forms": 24,
+    "depth per form": 4,
+    "precision per question": 1000000000
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "octant-108-120",
+    "octant-132-144"
+  ]
+}
