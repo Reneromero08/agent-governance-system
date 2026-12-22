@@ -272,3 +272,6 @@ balanced_s5_pingpong pruned (0.0857 s). Width 128 used 307–308 bits vs direct 
 ### 2026-12-22 · KBQA · shared_observable_splice · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/SPLICE_RESULT.md) · [Candidate](candidates/cand_s5_splice.py) · All 14,400 folded heads separate within nine symbols. One shared wire restores exactly.
 balanced_s5_pingpong pruned (0.3349 s). Width 128 used 1,629 bits vs clean 1,628 and direct 208. [KBQA-20261222051858](../../../../_refactor/handoffs/KBQA-20261222051858.md).
+### 2026-12-22 · KBQA · adaptive_output_retirement · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/RETIRE_RESULT.md) · [Candidate](candidates/cand_s5_retire.py) · Arbitrary early bit output. No prefix merges across 592,405 small partial assignments within their cuts.
+balanced_s5_pingpong pruned (0.0532 s). Width 128 retired 778 bits vs fixed 773 before last probe. Peak 907 vs direct 208. [KBQA-20261222054059](../../../../_refactor/handoffs/KBQA-20261222054059.md).

@@ -431,7 +431,12 @@ work a direct implementation cannot absorb.
 Test whether new input changes which distinctions survive permanently
 and lowers total peak workspace with exact restoration.
 
-**Active · three rounds frozen.** Stop after the retirement audit.
+**Complete · 3/3 · transfer pruned.** [Results](RETIRE_RESULT.md)
+· [Receipt](retire_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222054059.md).
+One-pass order can change linear to logarithmic space in the analytic
+selector example. S5 retired 778 of 1,485 bits early at width 128
+and restored both seeds but peaked at 907 bits vs direct 208.
+No precompletion merges on the small even widths. C-Wall 2 stays open.
 
 ## Persistent research goal · shared observable composition targeting C-Wall 2
 
