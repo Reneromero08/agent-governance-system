@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · recursive suspension targeting C-Wall 2
+
+[Coordinate calls](SUSPEND.md) · Codex-KB151-Audit, personal work.
+Remove suspended local workspace where possible, charge every parent
+and challenge the mechanism with child-dependent construction.
+
+**Active · three rounds frozen.** Stop after the suspension audit.
+
 ## Persistent research goal · assumptions behind C-Wall 2
 
 [Recursive block extension](BLOCKLIFT.md) · Codex-KB151-Audit, personal work.
