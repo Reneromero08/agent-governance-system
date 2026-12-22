@@ -9,6 +9,7 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 | Check research inputs or compatibility | [Replay checks](../_refactor/REPLAY_GUIDE.md) · `ags-graph replay` |
 | Trace NEO and CatOS measurements | [Wave 56 and 57 drivers, pairs and independent audits](NEO_BRIDGE.md) |
 | Triage Compass .holo files | [Artifact inventory](../_refactor/REPLAY_GUIDE.md#compass-artifact-inventory) · `ags-graph audit holo` |
+| Find repeated Python harnesses | [Reuse review](#repeated-python-harnesses) · `ags-graph audit harnesses` |
 | Find consumers of a file | [Graph commands](../_refactor/GRAPH_USAGE.md) · `ags-graph trace PATH` |
 | Check service health | [Graph operations](../_refactor/GRAPH_OPERATIONS.md) · `ags-graph status` |
 | Find an old location | [Recorded moves](../_refactor/path_aliases.json) · `ags-graph find OLD_PATH` |
@@ -18,3 +19,25 @@ files and audit programs still use their original paths. The [HOLO source
 list](holo_sources.sha256) restricts compatibility runs to reviewed scripts.
 See [cross-project research](../_research/README.md) for experiments and
 [shared code](../_lib/README.md) for importable implementations.
+
+## Repeated Python harnesses
+
+Use `ags-graph audit harnesses --limit 6` for the largest matching groups.
+Add `--json` for file hashes, lines and the full list of sites. This view
+uses tracked Python function signatures already in the graph. It covers
+functions spanning at least 15 lines with harness-style names, including
+matches within one project. Comments and spacing can differ. Imported
+objects, working directories and globals can change behavior.
+
+| Family | Decision for new work | Constraint on existing runs |
+|---|---|---|
+| Compass paired verifiers | Start with [paired replay](../_refactor/paired_replay.py) | The receipts pin the original verifier. The registry lists compatible lanes. |
+| D07 `run_local` | Compare command arguments, timeouts, working directory and recorded output fields before sharing a runner | Preserve the sealed controllers and their timing records. |
+| D07 `copy_segmented_source` | Check the source layout and destination manifest together | Matching code does not establish that the source packets are interchangeable. |
+| FORMULA `to_builtin` | For new reports, test booleans, NumPy scalars, arrays and nonfinite values before extracting a common serializer | Preserve historical JSON and its digests. |
+
+From the Lab, run `../../.venv-linux/bin/python -B -m _refactor.paired_replay`
+to audit registered pairs without launching their experiment callbacks.
+
+Never replace a pinned verifier by matching its function name. The report
+groups matching syntax for review and does not execute any experiment.
