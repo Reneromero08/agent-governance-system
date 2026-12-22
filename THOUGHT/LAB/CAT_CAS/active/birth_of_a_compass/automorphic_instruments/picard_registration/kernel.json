@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "c5c3cbdda8dd88ccf1640136e96064135351c6a318abe01b84cc0b1bda82e4e0",
+ "source_hash": "79246f5ea199ebf4db9929c34450a3a4557d35e019de9e9998e7be1c13ac2857",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Orientation.direct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Orientation.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Orientation.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
