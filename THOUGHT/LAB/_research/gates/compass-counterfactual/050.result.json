@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/pleat_pairs.json",
+  "sha256": "ed6784d85b7e4d286c7ce53552efba798302c781aab769f0f4c6c0a310a34a50",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_pleat.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_pleat.py check",
+  "limits": "Stopped. Two quoted settings had one qualifying consecutive pair each. None on wrap. Paid 10238 and 5874 extra units over blind winners. Memo recompilation succeeded. One source-aware probe sufficed per interface. No physical access claim."
+}

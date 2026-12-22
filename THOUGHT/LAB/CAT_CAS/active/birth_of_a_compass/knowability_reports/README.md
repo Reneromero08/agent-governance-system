@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [When repetition breaks](pleat.md) | [Test](PLEAT_TEST.md) | [Pairs](pleat_pairs.json) · [Ledger](pleat_ledger.json) | [Audit](audit_pleat.py) · [Verifier](verify_pleat.py) · [Proof](Pleat.lean) |
 | [Learning the cost of a measurement](selvedge.md) | [Test](SELVEDGE_TEST.md) | [Pairs](selvedge_pairs.json) · [Ledger](selvedge_ledger.json) | [Audit](audit_selvedge.py) · [Verifier](verify_selvedge.py) · [Proof](Selvedge.lean) |
 | [Prediction errors as sensors](wicker.md) | [Test](WICKER_TEST.md) | [Pairs](wicker_pairs.json) · [Ledger](wicker_ledger.json) | [Audit](audit_wicker.py) · [Verifier](verify_wicker.py) |
 | [Forced discovery order](interlock.md) | [Test](INTERLOCK_TEST.md) | [Pairs](interlock_pairs.json) · [Ledger](interlock_ledger.json) | [Audit](audit_interlock.py) · [Verifier](verify_interlock.py) |
