@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/061",
+  "change": "Replace the fixed menu of moment queries with a stream that is rewritten by the experiments. The learner builds new types and learns which pairs reveal order. Arbitrary cold rewrites face a common bound on receptive length.",
+  "objective": "Recover more order from anonymous archive fragments using four rounds of parallel local joins. Deliver a lossless residual code conditional on the measured histograms.",
+  "metric": "Total exact residual bits, including the direction bit, over all 16 banks in each family.",
+  "direction": "min",
+  "mechanism": "Learn the information exposed on either side of a composite from the response to earlier joins. Use these surprises to synthesize directed cuts on the expanded alphabet.",
+  "baseline": "Best family total among a frozen prior for the same compiler, maximum contraction heuristic, and a local surprisal cut.",
+  "baseline_reason": "Same four rounds and action space. One ablates adaptation, another targets length and the third directly attacks the order code.",
+  "prediction": "Save at least 128 bits in each family and verify at least one bank per family with two successive questions that defeat unrestricted shallower recompilation and an alternate question.",
+  "falsifier": "Stop on any reconstruction, symmetry or replay error, missing chain, or missed bit saving. No second fit.",
+  "intervention": "Splice two actual fragments preserving all short windows. Require a change in a cell using a fresh type, a changed follow-up and a second splice surviving that alternate full reading and all previous observations.",
+  "negative_control": "Reverse all streams and exchange left and right action roles. The histogram must transpose at each round and the final bidirectional price must match.",
+  "uncertainty_method": "Exact finite census on the registered samples. Also report paired two-standard-error sensitivity on bank deltas. No distribution claim.",
+  "min_effect": 128,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "banks": 16,
+    "scans": 80,
+    "byte_visits": 327680
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "splice-python",
+    "splice-lean"
+  ]
+}
