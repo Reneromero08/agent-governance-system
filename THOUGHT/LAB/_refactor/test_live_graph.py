@@ -879,3 +879,44 @@ class DocumentRaceTests(unittest.TestCase):
             with patch.object(engines, "document_paths", side_effect=error), \
                  self.assertRaises(type(error)):
                 engines.document_batch(None, "old", {"a.md": "old"}, {}, {})
+
+
+class NativeReadTests(unittest.TestCase):
+    def test_mapping_is_limited_to_regular_files_and_fails_back(self):
+        from unittest.mock import Mock
+        db = Mock()
+        path = Mock()
+        path.lstat.return_value = SimpleNamespace(st_mode=stat.S_IFLNK, st_size=80)
+        live.map_native_reads(db, path)
+        db.execute.assert_not_called()
+        path.lstat.side_effect = FileNotFoundError()
+        live.map_native_reads(db, path)
+        db.execute.assert_not_called()
+        path.lstat.side_effect = None
+        path.lstat.return_value = SimpleNamespace(st_mode=stat.S_IFREG, st_size=800000000)
+        db.execute.side_effect = sqlite3.OperationalError("unsupported")
+        live.map_native_reads(db, path)
+        db.execute.assert_called_once_with("PRAGMA main.mmap_size=800000000")
+        db.execute.side_effect = sqlite3.DatabaseError("malformed")
+        with self.assertRaises(sqlite3.DatabaseError):
+            live.map_native_reads(db, path)
+
+
+def test_native_read_only_snapshot_survives_atomic_replacement(tmp_path):
+    from contextlib import closing
+    first, next_db = tmp_path / "current.db", tmp_path / "next.db"
+    for path, value in ((first, "old"), (next_db, "new")):
+        with closing(sqlite3.connect(path)) as writer, writer:
+            writer.execute("CREATE TABLE nodes(name)")
+            writer.execute("INSERT INTO nodes VALUES(?)", (value,))
+    with closing(live.graph.readonly(first)) as db:
+        live.map_native_reads(db, first)
+        assert db.execute("SELECT * FROM nodes").fetchall() == [("old",)]
+        first.rename(tmp_path / "prior.db")
+        next_db.rename(first)
+        assert db.execute("SELECT * FROM nodes").fetchall() == [("old",)]
+        with unittest.TestCase().assertRaises(sqlite3.OperationalError):
+            db.execute("INSERT INTO nodes VALUES('bad')")
+    with closing(live.graph.readonly(first)) as db:
+        live.map_native_reads(db, first)
+        assert db.execute("SELECT * FROM nodes").fetchall() == [("new",)]

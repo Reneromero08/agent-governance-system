@@ -54,6 +54,17 @@ def inventory():
     return head, pins, stamps
 
 
+def map_native_reads(db, path):
+    """Use demand-paged reads for the atomically published local calls DB only."""
+    try:
+        info = path.lstat()
+        if stat.S_ISREG(info.st_mode) and info.st_size > 0:
+            db.execute(f"PRAGMA main.mmap_size={info.st_size}")
+    except (OSError, sqlite3.OperationalError):
+        # Mapping is optional. All graph reads and checks still have to succeed.
+        pass
+
+
 def db_token():
     try:
         st = CBM.stat()
@@ -215,6 +226,7 @@ def index(db, snapshot, before=None, memory=None):
         db.execute("DELETE FROM edges WHERE basis IN ('indexed','ambiguous')")
         db.execute("UPDATE files SET cbm=0")
         with closing(graph.readonly(memory)) as cbm:
+            map_native_reads(cbm, memory)
             g.memory(cbm)
     elif before:
         for p in map(str, affected):

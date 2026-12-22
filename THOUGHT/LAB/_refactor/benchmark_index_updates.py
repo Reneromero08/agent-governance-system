@@ -19,8 +19,12 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def calls(job, root, previous):
+def calls(job, root, previous, *, mapped=False):
     cmd = g.isolated(job)
+    if mapped:
+        size = (job / "db/ags.db").stat().st_size
+        assert size > 64 * 1024**2, "Fixture does not exceed native default mapping"
+        cmd.extend(["--setenv", "CBM_SQLITE_MMAP_SIZE", str(size)])
     for k, v in dict(CBM_CACHE_DIR="/job/db", CBM_RUNTIME_DIR="/job/run", CBM_WORKERS="6",
                      CBM_LSP_DISABLED="1", XDG_CONFIG_HOME="/job/config").items():
         cmd.extend(["--setenv", k, v])
@@ -40,7 +44,48 @@ def call_result(job, root, slot):
         edges = Counter((nodes[src], nodes[dst], kind, props) for src, dst, kind, props in
                         db.execute("SELECT source_id,target_id,type,properties FROM edges"))
         assert nodes and edges
-        return Counter(nodes.values()), edges, Counter(hashes.items())
+        assert db.execute("SELECT recording_status,hash_records_complete,unresolved_calls_complete "
+                          "FROM index_coverage_meta WHERE project='ags'").fetchall() == [("complete", 1, 1)]
+        evidence = tuple(Counter(db.execute("SELECT * FROM " + table)) for table in (
+            "index_coverage", "index_unresolved_candidates", "lsp_surface",
+            "doc_link_candidates", "doc_link_unresolved"))
+        return Counter(nodes.values()), edges, Counter(hashes.items()), *evidence
+
+
+def large_calls():
+    """Cross the native 64 MiB window. Rotate order and compare identical final inputs."""
+    base = Path(tempfile.mkdtemp(dir=os.environ["TMPDIR"]))
+    root = base / "input"
+    root.mkdir()
+    for i in range(4600):
+        header = "from unit0 import read_0\n" if i else "def read_0(x):\n    return x+1\n"
+        functions = "".join(f"def transform_{i}_{k}(x):\n    return read_0(x)+{k}\n" for k in range(10))
+        (root / f"unit{i}.py").write_text(header + functions)
+
+    def run(name):
+        job = base / name
+        for sub in ("cache", "home", "run", "db"):
+            (job / sub).mkdir(parents=True, exist_ok=True)
+        start = time.monotonic()
+        calls(job, root, None, mapped=name == "mapped" and (job / "db/ags.db").exists())
+        print(name, round(time.monotonic() - start, 3), flush=True)
+
+    run("default")
+    run("mapped")
+    target = root / "unit1.py"
+    for trial in range(3):
+        text = target.read_text()
+        updated = text.replace(f"read_0(x)+{trial}", f"read_0(x)+{trial + 1}")
+        assert text != updated
+        target.write_text(updated)
+        names = ["default", "mapped", f"clean{trial}"]
+        for name in names[-trial:] + names[:-trial]:
+            run(name)
+        clean = call_result(base / names[2], root, None)
+        for name in names[:2]:
+            assert call_result(base / name, root, None) == clean, name
+        print("Matched", trial, flush=True)
+        del clean
 
 
 def semantic(job, root, previous):
@@ -147,6 +192,8 @@ if __name__ == "__main__":
         assert job.parent.parent == scratch and root == job.parent / "input"
         assert job.name in ("warm", "fresh")
         semantic_child(job, root)
+    elif sys.argv[1:] == ["large-calls"]:
+        large_calls()
     else:
         pairs = ((calls, call_result), (semantic, semantic_result), (docs, doc_result))
         if not sys.argv[1:] or set(sys.argv[1:]) - {engine.__name__ for engine, _ in pairs}:

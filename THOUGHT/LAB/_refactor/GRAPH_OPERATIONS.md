@@ -237,6 +237,51 @@ These small fixtures measure correctness and startup costs. They cannot
 predict whole-repository throughput. Keep the existing indexing algorithms.
 Event dispatch saves the wait until a timer, not native processing time.
 
+### Native calls database, December 21, 2026
+
+The live watcher requests SQLite memory mapping only on its read-only
+connection to the published calls database. The window follows the file
+size. Pages load on demand. The database is published by replacement.
+Do not truncate it in place. SQLite can limit or decline the mapping.
+The join, source-hash checks, ambiguity rules and write path are unchanged.
+
+Two six-read sequences on one 744 MiB publication started with opposite
+settings. All 248,412 joined rows matched in order, including properties
+selected by the query. Excluding the first read of each sequence, median
+query time fell from 0.980 s to 0.720 s. The process read-call counter
+rose by 50,976 versus 4 per query. Mapped page faults still incur I/O.
+The first reads were 2.643 s ordinary and 18.057 s mapped in different
+load conditions. These are not controlled cold-cache comparisons or
+end-to-end refresh times.
+
+**Keep the native writer default.** In Codebase Memory 0.13.0 an existing
+database permits an unchanged-input shortcut or a dependency repair.
+The planner can also decline repair and rebuild after checking the old
+database. A warm invocation alone says nothing about which route ran.
+See [the native routing code](https://github.com/DeusData/codebase-memory-mcp/blob/v0.13.0/src/pipeline/pipeline_incremental.c#L4733-L4795).
+
+To repeat the writer comparison, use the command above with `large-calls`
+as its only benchmark argument. Only this synthetic trial changes
+`CBM_SQLITE_MMAP_SIZE`. Three rounds rotate worker order across two
+seeded databases and independent fresh builds. Each edits a Python function
+body in a 4,600-file fixture. Times in seconds exclude fixture preparation
+and verification.
+
+| Run | Native default | Larger writer mapping | Fresh |
+| --- | ---: | ---: | ---: |
+| Instrumented 1 | 7.004 | 5.730 | 5.484 |
+| Instrumented 2 | 9.221 | 34.773 | 15.990 |
+| Instrumented 3 | 6.482 | 24.940 | 7.974 |
+| Replay 1 | 18.233 | 12.735 | 5.793 |
+| Replay 2 | 6.981 | 7.240 | 6.667 |
+| Replay 3 | 5.977 | 6.489 | 6.782 |
+
+Both warm variants matched each fresh build on SQLite integrity, hashes,
+55,215 nodes and 161,001 edges. Replay also compared coverage, unresolved
+candidates, document links and language surfaces. The larger mapping cut
+sampled worker read-call traffic but lost four of six timing comparisons
+under variable disk load. It stays out of the production writer.
+
 ## Heavy Lab jobs
 
 On this Ubuntu host, give a long compute job its own transient scope so it
