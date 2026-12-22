@@ -14,7 +14,7 @@ from hashlib import sha256
 import json
 from time import process_time
 import numpy as np
-from byte_examples import ROOT,random_rows,images,tests
+from byte_examples import ROOT,grid,random_rows,images,tests
 from verify_bytecode import independent,expand,layers
 from feedback_service import cases
 from audit_search_rule import RIVALS,RETAIN,preflight,PIN
@@ -48,6 +48,7 @@ def verify():
     assert setup['scalar']==sel['train']['scalar']+setup['test']['scalar']+sum(
         t['cost']*32+sum((p or '').count('-')*96 for p in t['programs']) for t in practice)
     files = images()
+    inverse = []
     for key,j,n,s in cases(plan['holdouts']+RETAIN):
         item = ledger['tasks'][key][j]
         assert rows[key][j]=={k:item[k] for k in rows[key][j]}
@@ -56,6 +57,13 @@ def verify():
         assert np.array_equal(truth(key,j,b),corner)
         train = np.vstack((b,random_rows(n,128,s))).astype(np.int16)
         y = truth(key,j,train)
+        # Post-score inspection only. No fitting or changed pass conditions.
+        if key in plan['holdouts']:
+            expression = item['ops']['corr']['expression']
+            term = expression[2] if key.startswith('overlap') else expression[2][1]
+            assert term[:2]==[0,'1'] and term[2][0]==1
+            z = independent(expand(term,library),train)
+            inverse.append(float(np.corrcoef(z,y)[0,1]))
         assert sha256(train.tobytes()+y.astype(np.int16).tobytes()).hexdigest()==item['input_sha']
         assert item['ops']['live']==item['ops']['reverse']
         programs = set()
@@ -89,6 +97,7 @@ def verify():
                 (arms[a] for a in RIVALS),key=lambda d:d['value'])
             assert entry['signal']==max(0,arms['live']['value']-arms['old']['value'])
             assert entry['noise']==0
+    print('Post-score correlations of complemented intermediates',inverse)
     print('Verified winner, credit shift, costs and all blind predictions. CPU',process_time()-start)
 
 

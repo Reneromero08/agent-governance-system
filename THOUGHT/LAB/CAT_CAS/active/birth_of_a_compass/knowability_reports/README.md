@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[Learning a search rule from failures](search_rule.md) improved fresh practice from 8 to 12 solves out of 20. Only the absolute correlation control solved all eight transfer cases.
+
 [Learning a measurement from failed decisions](feedback.md) recovered the hidden exposure score on all byte pairs. It enabled eight exact programs and stalled on overlap.
 
 [Raw byte language expansion](bytecode.md) solved 11 of 12 held-out tasks. The strict gate failed because threshold interpolation was exact on all four extrema tasks.

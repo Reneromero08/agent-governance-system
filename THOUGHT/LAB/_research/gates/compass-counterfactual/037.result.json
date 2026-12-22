@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/search_pairs.json",
+  "sha256": "2d29730d44f2afff112c8148b2e6ac8bb6304370a7c825e69df81fdc4a6b146a",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_search_rule.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_search_rule.py check",
+  "limits": "One deterministic census. Learned priority improved practice on both banks but scored zero on both transfer families, tied original and lost gap. Absolute correlation solved all sixteen. Valid includes the prespecified practice, retention, witness, matched removal and capability checks. Zero reversal mismatches. No autonomous diagnosis or promotion."
+}
