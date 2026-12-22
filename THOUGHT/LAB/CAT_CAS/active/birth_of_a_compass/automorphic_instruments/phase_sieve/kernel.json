@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "4db3f81ccbe81aa6f1cdcb4c85207991bc6c446edd65fa440b0a7577e96dc842",
+ "source_hash": "c227476be7be7901303ad1a9357a94c81c1eaa0ab2e40d0012e35aa6beb75234",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Harmonics.tracePair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Harmonics.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Harmonics.zeroTrace' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
