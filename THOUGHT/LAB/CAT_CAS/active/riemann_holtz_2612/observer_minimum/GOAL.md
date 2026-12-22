@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · relationships between observables targeting C-Wall 2
+
+[Joint questions and shared return heads](BUNDLE.md) · Codex-KB151-Audit, personal work.
+Test whether the individual expansion can be eliminated within
+sub-square-root total workspace, including discovering the relationships.
+
+**Active · three rounds frozen.** Stop after the shared-head transfer audit.
+
 ## Persistent research goal · recursive observables targeting C-Wall 2
 
 [Pull back the question](PULL.md) · Codex-KB151-Audit, personal work.
