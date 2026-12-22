@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[When identical counts hide different consequences](relevance.md) recovered 25 witnessed failures with learned context tests. They solved 32/32, tied with full response profiles.
+
 [Learning which failures a backup can repair](repair_team.md) selected rule 17 before transfer. It repaired two exposure failures. Greedy picked the same team, and difference tasks saw no gain.
 
 [Preserving different judgments](priority_memory.md) kept 28.70 distinct nominations versus 23.05 for prior coverage. It added no exact solves over correlation. One of 10,660 teams captured every standalone success.

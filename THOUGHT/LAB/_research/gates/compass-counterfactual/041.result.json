@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/relevance_pairs.json",
+  "sha256": "318992dbf73345af939187a060fc18390bd22fbc1c5c2d9b25a3e65b4f8bc947",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_relevance.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_relevance.py check",
+  "limits": "25 witnessed rescues across both families, 21 with repeated intermediate use. Both live and direct full profiles solved 32 of 32. No competitive lead. Complete factorial grid, designed substitution mechanism, per-case observations and family-specific primitive library. No query saving or autonomous discovery of the search architecture."
+}
