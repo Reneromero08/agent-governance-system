@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [Can the learner build a detector for a signal too weak to see alone?](ochre.md) | [Protocol](OCHRE_TEST.md) · [Learner](ochre.py) | [Instrument](ochre.holo) · [Measurements](ochre_decisions.json) | [Replay](audit_ochre.py) · [Proof](ochre_proof.py) |
 | [When can silence make another probe possible?](halite.md) | [Protocol](HALITE_TEST.md) · [Learner](halite.py) | [Seal](halite.holo) · [Counterexamples](halite_test.json) | [Replay](audit_halite.py) · [Proof](halite_proof.py) |
 | [Does learning make a previously unsafe probe admissible?](parallax.md) | [Protocol](PARALLAX_TEST.md) · [Learner](parallax.py) | [Law](parallax.holo) · [Native witnesses](parallax_test.json) | [Replay](audit_parallax.py) · [Proof](parallax_proof.py) |
 | [Can imagined experiments teach a calibration rule?](sienna.md) | [Protocol](SIENNA_TEST.md) · [Learner](sienna.py) | [Rule](sienna.holo) · [Decisions](sienna_decisions.json) | [Replay](audit_sienna.py) · [Proof](sienna_proof.py) |
