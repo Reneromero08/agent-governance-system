@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/054",
+  "change": "Abandon progressive certification. Comparing neighboring blocks irreversibly combines them. No recovery of the original components. Learn with Eigen Buddy from self-generated terminal confusions on source bytes and transfer without fitting to prose and optics.",
+  "objective": "Identify anonymous signal strips from irreversible comparisons while leaving fewer competing identities at the end of a single read.",
+  "metric": "Number of unordered candidate pairs still indistinguishable after the whole policy, summed over 24 panels per family. Smaller is better.",
+  "direction": "min",
+  "mechanism": "Fit a complex attention policy by replaying counterfactual branches of its own destructive experiments. Predict terminal confusion from current pairwise replies and choose which physical comparison to perform next.",
+  "baseline": "Best total of immediate pair separation, endpoint, preserved disjoint readings, random future order, tabular policy evaluation trained on identical failures, weight reset and first update.",
+  "baseline_reason": "These retain different information about the consequences of consumption. Tabulation and early weights test the value of the two recursive updates. Also bound the privileged optimum with full signal access outside the learner.",
+  "prediction": "Resolve at least 24 additional pairs per family and demonstrate at least one depth-two loss of future access under equal-answer substitutions on each.",
+  "falsifier": "No recursive access witness, no competitive margin, reconstruction disagreement or a failure of relabeling closes this mechanism. A new physical probe alone does not prove autonomous invention.",
+  "intervention": "Number of panels with two nested linked choices where an identical current reply leads to permanent pair blindness under a different fusion despite every legal recompile. Require dependency on the preceding product and the actual answer.",
+  "negative_control": "Reverse row labels and require identical action traces after undoing the permutation. Independently recover all final partitions and witness obstructions from archived signals.",
+  "uncertainty_method": "Paired finite census, no sampling interval or population claim. Fixed training and deployment order. Each unknown index is replayed.",
+  "min_effect": 24,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "panels": 24,
+    "signals": 576,
+    "shots": 4032,
+    "rounds": 3
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "alloy-prose",
+    "alloy-optics"
+  ]
+}
