@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/grove_pairs.json",
+  "sha256": "34db3bd0df3c21e5bd026b3b92cf63fa7e4b6e61ea8ff8a2ab9424f65d1886a4",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_grove.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_grove.py check",
+  "limits": "Stopped. Four syntax trees at forced depth three, zero records. A direct socket balance won by 95 vertex-rounds on syntax. Live led by seven on records, far below one point. The records full-message ceiling also misses the margin. No claim of unique algorithmic necessity."
+}

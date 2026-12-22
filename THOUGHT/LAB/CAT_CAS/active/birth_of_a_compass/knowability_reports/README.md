@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [Experiments across anonymous branches](grove.md) | [Test](GROVE_TEST.md) | [Pairs](grove_pairs.json) · [Ledger](grove_ledger.json) | [Audit](audit_grove.py) · [Verifier](verify_grove.py) · [Proof](Grove.lean) |
 | [When repetition breaks](pleat.md) | [Test](PLEAT_TEST.md) | [Pairs](pleat_pairs.json) · [Ledger](pleat_ledger.json) | [Audit](audit_pleat.py) · [Verifier](verify_pleat.py) · [Proof](Pleat.lean) |
 | [Learning the cost of a measurement](selvedge.md) | [Test](SELVEDGE_TEST.md) | [Pairs](selvedge_pairs.json) · [Ledger](selvedge_ledger.json) | [Audit](audit_selvedge.py) · [Verifier](verify_selvedge.py) · [Proof](Selvedge.lean) |
 | [Prediction errors as sensors](wicker.md) | [Test](WICKER_TEST.md) | [Pairs](wicker_pairs.json) · [Ledger](wicker_ledger.json) | [Audit](audit_wicker.py) · [Verifier](verify_wicker.py) |
