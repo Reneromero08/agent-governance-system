@@ -1,0 +1,86 @@
+{
+  "plan_sha256": "ab249e5c5da436eaa62761acfef6f54d3600d45ab1a0bfd5df3c139b572c1df6",
+  "trials": [
+    "catos-v30-99pct-os-trial-1"
+  ],
+  "rows": {
+    "virgin_v30_99pct_selfcat_s300101": {
+      "candidate": {
+        "value": 110.089,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "qwen_logit_and_token_drift": 0,
+          "byte_parity_ratio": 1.0,
+          "stratum_seconds": 11.026
+        }
+      },
+      "baseline": {
+        "value": 169.069,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "qwen_logit_and_token_drift": 0,
+          "byte_parity_ratio": 1.0,
+          "stratum_seconds": 11.026
+        }
+      },
+      "signal": 164.926,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 1.586
+    },
+    "virgin_v30_99pct_dp4a_rag_s300102": {
+      "candidate": {
+        "value": 290.746,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "qwen_logit_and_token_drift": 0,
+          "byte_parity_ratio": 1.0,
+          "stratum_seconds": 15.116
+        }
+      },
+      "baseline": {
+        "value": 377.988,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "qwen_logit_and_token_drift": 0,
+          "byte_parity_ratio": 1.0,
+          "stratum_seconds": 15.116
+        }
+      },
+      "signal": 286.06,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 3.314
+    },
+    "virgin_v30_99pct_wall3_b3_s300103": {
+      "candidate": {
+        "value": 223.812,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "qwen_logit_and_token_drift": 0,
+          "byte_parity_ratio": 1.0,
+          "stratum_seconds": 15.512
+        }
+      },
+      "baseline": {
+        "value": 337.341,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "qwen_logit_and_token_drift": 0,
+          "byte_parity_ratio": 1.0,
+          "stratum_seconds": 15.512
+        }
+      },
+      "signal": 349.245,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 12.238
+    }
+  }
+}
