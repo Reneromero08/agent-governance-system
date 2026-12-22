@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "ff421448281c8b12b95af8c9d3305b3d09ee76945a4d1b97beb33e0b3f4ddf18",
+ "source_hash": "faea7aa0de00c91394cf101af581d139486980af45ad14a844fe380cec7bc219",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Transfer.transfer' does not depend on any axioms",
+  "'Transfer.separate' does not depend on any axioms",
+  "'Transfer.kernel' does not depend on any axioms"
+ ]
+}
