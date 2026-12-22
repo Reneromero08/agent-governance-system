@@ -1,0 +1,12 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "ca4989ae3f44b7e9246567e155f616b1989be218182341366d4356f4fd25e2ac",
+ "source_hash": "5300456ac5486f900e8ca55506763613470b9d88aabcdbd4f1679999dc38b89d",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Masks.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Masks.single' depends on axioms: [propext, Quot.sound]",
+  "'Masks.pairs' does not depend on any axioms",
+  "'Masks.third' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
