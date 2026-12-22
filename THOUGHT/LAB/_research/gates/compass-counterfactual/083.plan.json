@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/082",
+  "change": "Replace temporal weight reconstruction with active cross-encoder retrieval. Let a frozen induction loop build executable sender tests from earlier operators on real calibration failures. Require feedback and disjoint transfer across two new encoder pairs.",
+  "objective": "Identify which of 128 candidate words a different encoder saw from at most 16 one-bit replies to probe directions. Both sides have the same 128 paired reference identities.",
+  "metric": "Correct top-one identifications among 256 disjoint sender targets per receiver pair. Ties use the lowest randomized gallery row. Charge every target and all failures.",
+  "direction": "max",
+  "mechanism": "Compose measurement programs over aligned references and the current distribution over possible messages. Select on withheld consequences of prior errors and feed successful programs back into the same synthesis language.",
+  "baseline": "Best full-stratum count of frozen single-anchor queries, centered contrasts, matched ridge, whitened Procrustes, feedback-driven discriminants, fixed projections, strongest one-generation search and equal-work flat synthesis. See KAURI_TEST.md.",
+  "baseline_reason": "A receiver can ask for signed linear combinations of the reference similarities without learning a policy. Give it the same calibration, all candidate similarities, response model, adaptive posterior and budget. Compare the best complete shortcut separately in each bank.",
+  "prediction": "At least 13 additional correct targets per 256 against the strongest comparator and at least eight irreducible feedback-linked rescues in each bank.",
+  "falsifier": "One trial. Stop the mechanism on either bank missing the margin, an invalid control, insufficient links, invalid data, cost overrun or no starting-language collision. Neither a program count nor a learned match licenses tuning.",
+  "intervention": "Count exact target hits requiring both a reused nontrivial ancestor and the current answer-dependent path. Require both ancestral deletion with retained experience and an equal-budget fresh flat recompiler to miss, plus a miss with updates to question selection suppressed. Require a verified raw-sign alias separated on the live path. Count only links passing the stronger proof requirements of KAURI_TEST.md.",
+  "negative_control": "Of those same rescues, count correct guesses after assigning each target the next sender row within its blinded gallery, keeping target labels unchanged and recomputing the interactive transcript.",
+  "uncertainty_method": "Exact enumeration of four finite blinded galleries, no sample inference. Compare paired outcomes on all words with ties, model revisions, costs, exclusions and transcript hashes recorded.",
+  "min_effect": 13,
+  "min_signal": 8,
+  "max_noise": 1,
+  "caps": {
+    "reply bits": 4096,
+    "reverse bytes": 2113536,
+    "development messages": 137,
+    "program evaluations": 4096,
+    "process CPU seconds": 3600
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "kauri-mpnet-to-paraphrase-92081",
+    "kauri-multiqa-to-allmini-92082"
+  ]
+}
