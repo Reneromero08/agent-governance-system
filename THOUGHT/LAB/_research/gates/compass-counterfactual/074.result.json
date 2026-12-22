@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/parallax_pairs.json",
+  "sha256": "9b9f962c968e8a8487380758212a9d46c4c9c1e19c35e2f93a6c750565139754",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_parallax.py check",
+  "limits": "Exact service plus restricted three-bit power. Four fixed-action depth-three chains in 16 native installations. Both causal frequency and competitive margins missed. Control with frozen safety matched or exceeded both family scores. Same artifacts on replay."
+}
