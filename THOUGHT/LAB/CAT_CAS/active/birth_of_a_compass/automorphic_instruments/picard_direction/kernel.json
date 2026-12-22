@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "21cd0830ace0b24228b389eda2eb53f78a270f17a808b2e66a9e3885f52a9397",
+ "source_hash": "a12fdf3ccee037c657470eb78a6b719f5d1aaa0d74607dfcd2586f518f27aad4",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Product.rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Product.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Product.transport' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
