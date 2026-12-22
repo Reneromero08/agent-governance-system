@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/twill_pairs.json",
+  "sha256": "7bf487e01a4702312301b89183ffdd86851b6280e39b5490ae8c9042e60fe982",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_twill.py check",
+  "limits": "Nine of 24 tiles in each family passed the paired access and relay tests. The measured benefit is against the specified alternatives. Planner, Boolean compiler, port prior and resolution goal supplied. This is not evidence of intrinsic nonlinear necessity against all possible linear planners or a self-invented learning rule."
+}
