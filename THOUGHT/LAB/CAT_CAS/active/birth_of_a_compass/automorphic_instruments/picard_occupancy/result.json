@@ -1,0 +1,23 @@
+{
+ "scale": 1000000000000000000000,
+ "modes": 327,
+ "nodes": 160,
+ "order": 72,
+ "bits": 448,
+ "trial_sha256": "d6f03f17ffaa5f766df6b71f729afb0542ae916d2eeb53f7fd1e69d019d5028b",
+ "norm_lower": 95188390696738902948,
+ "peak": 21756479,
+ "damaged_lower": 44675867952409016399,
+ "interpolant": 151493901,
+ "continuum_extra": 1,
+ "wall": 151493901,
+ "lambda_error": 3306780224644,
+ "offset": 28500001,
+ "center_distance": 26482741799,
+ "windows": [
+  7,
+  8,
+  9,
+  10
+ ]
+}
