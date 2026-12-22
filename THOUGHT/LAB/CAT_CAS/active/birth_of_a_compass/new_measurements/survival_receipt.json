@@ -1,0 +1,3981 @@
+{
+  "boundary": {
+    "abstain": 4307,
+    "adjacent": 256,
+    "short_margin_deaths": 84,
+    "short_margin_trials": 6366,
+    "verified": 812
+  },
+  "cases": [
+    {
+      "index": 0,
+      "live": {
+        "charged": 54959952,
+        "counts": {
+          "control": 112896,
+          "life": 3636,
+          "pad": 1127204,
+          "pulse": 1276604,
+          "raw_bits": 164869,
+          "reads": 848,
+          "refused": 8,
+          "requests": 85,
+          "rounds": 15,
+          "send": 31344,
+          "work": 52408268
+        },
+        "initial": 60619856,
+        "minimum": 707343,
+        "pools": 8,
+        "remaining": 5659904,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 2443076,
+        "counts": {
+          "control": 26880,
+          "life": 948,
+          "pad": 1126780,
+          "pulse": 1275996,
+          "raw_bits": 164765,
+          "reads": 840,
+          "send": 12472
+        },
+        "initial": 60619856,
+        "minimum": 4757935,
+        "pools": 8,
+        "remaining": 58176780,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 13,
+          "reads": 1
+        },
+        "initial": 53675869,
+        "minimum": 0,
+        "pools": 8,
+        "remaining": 53675868,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 2443076,
+        "counts": {
+          "control": 26880,
+          "life": 948,
+          "pad": 1126780,
+          "pulse": 1275996,
+          "raw_bits": 164765,
+          "reads": 840,
+          "send": 12472
+        },
+        "initial": 69720375229712477164533808935312364176656,
+        "minimum": 4757935,
+        "pools": 8,
+        "remaining": 69720375229712477164533808935312361733580,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 1,
+      "live": {
+        "charged": 21372135,
+        "counts": {
+          "control": 111872,
+          "life": 3618,
+          "pad": 253119,
+          "pulse": 280004,
+          "raw_bits": 37056,
+          "reads": 420,
+          "refused": 3,
+          "requests": 61,
+          "rounds": 27,
+          "send": 28343,
+          "work": 20695179
+        },
+        "initial": 22346844,
+        "minimum": 320231,
+        "pools": 3,
+        "remaining": 974709,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 564508,
+        "counts": {
+          "control": 22784,
+          "life": 834,
+          "pad": 252791,
+          "pulse": 279300,
+          "raw_bits": 36936,
+          "reads": 412,
+          "send": 8799
+        },
+        "initial": 22346844,
+        "minimum": 5394283,
+        "pools": 3,
+        "remaining": 21782336,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 15,
+          "reads": 1
+        },
+        "initial": 15400743,
+        "minimum": 0,
+        "pools": 3,
+        "remaining": 15400742,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 564508,
+        "counts": {
+          "control": 22784,
+          "life": 834,
+          "pad": 252791,
+          "pulse": 279300,
+          "raw_bits": 36936,
+          "reads": 412,
+          "send": 8799
+        },
+        "initial": 69720375229712477164533808935312325903644,
+        "minimum": 5394283,
+        "pools": 3,
+        "remaining": 69720375229712477164533808935312325339136,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 2,
+      "live": {
+        "charged": 31865384,
+        "counts": {
+          "control": 112896,
+          "life": 3615,
+          "pad": 567732,
+          "pulse": 649864,
+          "raw_bits": 84236,
+          "reads": 544,
+          "refused": 4,
+          "requests": 48,
+          "rounds": 15,
+          "send": 29782,
+          "work": 30501495
+        },
+        "initial": 34642852,
+        "minimum": 693967,
+        "pools": 4,
+        "remaining": 2777468,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1255281,
+        "counts": {
+          "control": 26880,
+          "life": 927,
+          "pad": 567436,
+          "pulse": 649128,
+          "raw_bits": 84116,
+          "reads": 536,
+          "send": 10910
+        },
+        "initial": 34642852,
+        "minimum": 4838009,
+        "pools": 4,
+        "remaining": 33387571,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 529,
+        "counts": {
+          "control": 96,
+          "life": 3,
+          "pad": 135,
+          "pulse": 253,
+          "raw_bits": 54,
+          "reads": 4,
+          "send": 42
+        },
+        "initial": 25337620,
+        "minimum": 0,
+        "pools": 4,
+        "remaining": 25337091,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1255281,
+        "counts": {
+          "control": 26880,
+          "life": 927,
+          "pad": 567436,
+          "pulse": 649128,
+          "raw_bits": 84116,
+          "reads": 536,
+          "send": 10910
+        },
+        "initial": 69720375229712477164533808935312338199652,
+        "minimum": 4838009,
+        "pools": 4,
+        "remaining": 69720375229712477164533808935312336944371,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 3,
+      "live": {
+        "charged": 21139332,
+        "counts": {
+          "control": 111872,
+          "life": 3597,
+          "pad": 249723,
+          "pulse": 283432,
+          "raw_bits": 37335,
+          "reads": 420,
+          "refused": 3,
+          "requests": 61,
+          "rounds": 27,
+          "send": 28337,
+          "work": 20462371
+        },
+        "initial": 22113561,
+        "minimum": 319751,
+        "pools": 3,
+        "remaining": 974229,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 564513,
+        "counts": {
+          "control": 22784,
+          "life": 813,
+          "pad": 249427,
+          "pulse": 282696,
+          "raw_bits": 37215,
+          "reads": 412,
+          "send": 8793
+        },
+        "initial": 22113561,
+        "minimum": 5290518,
+        "pools": 3,
+        "remaining": 21549048,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 353,
+        "counts": {
+          "control": 64,
+          "life": 2,
+          "pad": 74,
+          "pulse": 185,
+          "raw_bits": 45,
+          "reads": 3,
+          "send": 28
+        },
+        "initial": 16632291,
+        "minimum": 0,
+        "pools": 3,
+        "remaining": 16631938,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 564513,
+        "counts": {
+          "control": 22784,
+          "life": 813,
+          "pad": 249427,
+          "pulse": 282696,
+          "raw_bits": 37215,
+          "reads": 412,
+          "send": 8793
+        },
+        "initial": 69720375229712477164533808935312325670361,
+        "minimum": 6593707,
+        "pools": 3,
+        "remaining": 69720375229712477164533808935312325105848,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 4,
+      "live": {
+        "charged": 27396395,
+        "counts": {
+          "control": 112640,
+          "life": 3619,
+          "pad": 807984,
+          "pulse": 937080,
+          "raw_bits": 120410,
+          "reads": 568,
+          "refused": 4,
+          "requests": 26,
+          "rounds": 8,
+          "send": 30480,
+          "work": 25504592
+        },
+        "initial": 32736903,
+        "minimum": 1334927,
+        "pools": 4,
+        "remaining": 5340508,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1785435,
+        "counts": {
+          "control": 28416,
+          "life": 987,
+          "pad": 807592,
+          "pulse": 936440,
+          "raw_bits": 120306,
+          "reads": 560,
+          "send": 12000
+        },
+        "initial": 32736903,
+        "minimum": 4521541,
+        "pools": 4,
+        "remaining": 30951468,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 353,
+        "counts": {
+          "control": 64,
+          "life": 2,
+          "pad": 102,
+          "pulse": 157,
+          "raw_bits": 38,
+          "reads": 3,
+          "send": 28
+        },
+        "initial": 23983086,
+        "minimum": 0,
+        "pools": 4,
+        "remaining": 23982733,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1785435,
+        "counts": {
+          "control": 28416,
+          "life": 987,
+          "pad": 807592,
+          "pulse": 936440,
+          "raw_bits": 120306,
+          "reads": 560,
+          "send": 12000
+        },
+        "initial": 69720375229712477164533808935312336293703,
+        "minimum": 4521541,
+        "pools": 4,
+        "remaining": 69720375229712477164533808935312334508268,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 5,
+      "live": {
+        "charged": 49441673,
+        "counts": {
+          "control": 112640,
+          "life": 3626,
+          "pad": 1591124,
+          "pulse": 1867756,
+          "raw_bits": 240811,
+          "reads": 896,
+          "refused": 8,
+          "requests": 46,
+          "rounds": 8,
+          "send": 31683,
+          "work": 45834844
+        },
+        "initial": 60227377,
+        "minimum": 1348103,
+        "pools": 8,
+        "remaining": 10785704,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 3500461,
+        "counts": {
+          "control": 28416,
+          "life": 994,
+          "pad": 1590700,
+          "pulse": 1867148,
+          "raw_bits": 240707,
+          "reads": 888,
+          "send": 13203
+        },
+        "initial": 60227377,
+        "minimum": 3880649,
+        "pools": 8,
+        "remaining": 56726916,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 13,
+          "reads": 1
+        },
+        "initial": 53884296,
+        "minimum": 0,
+        "pools": 8,
+        "remaining": 53884295,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 3500461,
+        "counts": {
+          "control": 28416,
+          "life": 994,
+          "pad": 1590700,
+          "pulse": 1867148,
+          "raw_bits": 240707,
+          "reads": 888,
+          "send": 13203
+        },
+        "initial": 69720375229712477164533808935312363784177,
+        "minimum": 3880649,
+        "pools": 8,
+        "remaining": 69720375229712477164533808935312360283716,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 6,
+      "live": {
+        "charged": 31737166,
+        "counts": {
+          "control": 113152,
+          "life": 3628,
+          "pad": 557940,
+          "pulse": 659704,
+          "raw_bits": 85624,
+          "reads": 544,
+          "refused": 4,
+          "requests": 48,
+          "rounds": 16,
+          "send": 29841,
+          "work": 30372901
+        },
+        "initial": 34514314,
+        "minimum": 693967,
+        "pools": 4,
+        "remaining": 2777148,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1255337,
+        "counts": {
+          "control": 26880,
+          "life": 932,
+          "pad": 557612,
+          "pulse": 659000,
+          "raw_bits": 85504,
+          "reads": 536,
+          "send": 10913
+        },
+        "initial": 34514314,
+        "minimum": 5318945,
+        "pools": 4,
+        "remaining": 33258977,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 529,
+        "counts": {
+          "control": 96,
+          "life": 3,
+          "pad": 135,
+          "pulse": 253,
+          "raw_bits": 57,
+          "reads": 4,
+          "send": 42
+        },
+        "initial": 28881543,
+        "minimum": 0,
+        "pools": 4,
+        "remaining": 28881014,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1255337,
+        "counts": {
+          "control": 26880,
+          "life": 932,
+          "pad": 557612,
+          "pulse": 659000,
+          "raw_bits": 85504,
+          "reads": 536,
+          "send": 10913
+        },
+        "initial": 69720375229712477164533808935312338071114,
+        "minimum": 6400815,
+        "pools": 4,
+        "remaining": 69720375229712477164533808935312336815777,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 7,
+      "live": {
+        "charged": 25752032,
+        "counts": {
+          "control": 112896,
+          "life": 3625,
+          "pad": 243367,
+          "pulse": 289732,
+          "raw_bits": 38189,
+          "reads": 420,
+          "refused": 3,
+          "requests": 73,
+          "rounds": 31,
+          "send": 28552,
+          "work": 25073860
+        },
+        "initial": 26726501,
+        "minimum": 319511,
+        "pools": 3,
+        "remaining": 974469,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 564444,
+        "counts": {
+          "control": 22784,
+          "life": 809,
+          "pad": 242943,
+          "pulse": 289124,
+          "raw_bits": 38085,
+          "reads": 412,
+          "send": 8784
+        },
+        "initial": 26726501,
+        "minimum": 6094709,
+        "pools": 3,
+        "remaining": 26162057,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 529,
+        "counts": {
+          "control": 96,
+          "life": 3,
+          "pad": 171,
+          "pulse": 217,
+          "raw_bits": 49,
+          "reads": 4,
+          "send": 42
+        },
+        "initial": 15468977,
+        "minimum": 0,
+        "pools": 3,
+        "remaining": 15468448,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 564444,
+        "counts": {
+          "control": 22784,
+          "life": 809,
+          "pad": 242943,
+          "pulse": 289124,
+          "raw_bits": 38085,
+          "reads": 412,
+          "send": 8784
+        },
+        "initial": 69720375229712477164533808935312330283301,
+        "minimum": 6094709,
+        "pools": 3,
+        "remaining": 69720375229712477164533808935312329718857,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 8,
+      "live": {
+        "charged": 37850348,
+        "counts": {
+          "control": 113152,
+          "life": 3633,
+          "pad": 341972,
+          "pulse": 358416,
+          "raw_bits": 47156,
+          "reads": 480,
+          "refused": 4,
+          "requests": 109,
+          "rounds": 32,
+          "send": 28810,
+          "work": 37004365
+        },
+        "initial": 39185816,
+        "minimum": 333447,
+        "pools": 4,
+        "remaining": 1335468,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 731935,
+        "counts": {
+          "control": 22784,
+          "life": 809,
+          "pad": 341644,
+          "pulse": 357712,
+          "raw_bits": 47036,
+          "reads": 472,
+          "send": 8986
+        },
+        "initial": 39185816,
+        "minimum": 7751828,
+        "pools": 4,
+        "remaining": 38453881,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 881,
+        "counts": {
+          "control": 160,
+          "life": 5,
+          "pad": 241,
+          "pulse": 405,
+          "raw_bits": 81,
+          "reads": 6,
+          "send": 70
+        },
+        "initial": 31251030,
+        "minimum": 0,
+        "pools": 4,
+        "remaining": 31250149,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 731935,
+        "counts": {
+          "control": 22784,
+          "life": 809,
+          "pad": 341644,
+          "pulse": 357712,
+          "raw_bits": 47036,
+          "reads": 472,
+          "send": 8986
+        },
+        "initial": 69720375229712477164533808935312342742616,
+        "minimum": 8082194,
+        "pools": 4,
+        "remaining": 69720375229712477164533808935312342010681,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 9,
+      "live": {
+        "charged": 1534122,
+        "counts": {
+          "control": 113664,
+          "life": 3649,
+          "pad": 633186,
+          "pulse": 753620,
+          "raw_bits": 97335,
+          "reads": 519,
+          "refused": 3,
+          "requests": 3,
+          "rounds": 1,
+          "send": 30003
+        },
+        "initial": 25199003,
+        "minimum": 6395456,
+        "pools": 3,
+        "remaining": 23664881,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1429994,
+        "counts": {
+          "control": 31232,
+          "life": 1073,
+          "pad": 632786,
+          "pulse": 752988,
+          "raw_bits": 97233,
+          "reads": 511,
+          "send": 11915
+        },
+        "initial": 25199003,
+        "minimum": 6434504,
+        "pools": 3,
+        "remaining": 23769009,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 881,
+        "counts": {
+          "control": 160,
+          "life": 5,
+          "pad": 241,
+          "pulse": 405,
+          "raw_bits": 81,
+          "reads": 6,
+          "send": 70
+        },
+        "initial": 18284908,
+        "minimum": 0,
+        "pools": 3,
+        "remaining": 18284027,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1429994,
+        "counts": {
+          "control": 31232,
+          "life": 1073,
+          "pad": 632786,
+          "pulse": 752988,
+          "raw_bits": 97233,
+          "reads": 511,
+          "send": 11915
+        },
+        "initial": 69720375229712477164533808935312328755803,
+        "minimum": 7829928,
+        "pools": 3,
+        "remaining": 69720375229712477164533808935312327325809,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 10,
+      "live": {
+        "charged": 55013946,
+        "counts": {
+          "control": 112128,
+          "life": 3595,
+          "pad": 650112,
+          "pulse": 719360,
+          "raw_bits": 94054,
+          "reads": 720,
+          "refused": 8,
+          "requests": 160,
+          "rounds": 28,
+          "send": 30157,
+          "work": 53498594
+        },
+        "initial": 57789810,
+        "minimum": 346663,
+        "pools": 8,
+        "remaining": 2775864,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1402584,
+        "counts": {
+          "control": 22784,
+          "life": 803,
+          "pad": 649688,
+          "pulse": 718752,
+          "raw_bits": 93950,
+          "reads": 712,
+          "send": 10557
+        },
+        "initial": 57789810,
+        "minimum": 4206402,
+        "pools": 8,
+        "remaining": 56387226,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 13,
+          "reads": 1
+        },
+        "initial": 50654370,
+        "minimum": 0,
+        "pools": 8,
+        "remaining": 50654369,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1402584,
+        "counts": {
+          "control": 22784,
+          "life": 803,
+          "pad": 649688,
+          "pulse": 718752,
+          "raw_bits": 93950,
+          "reads": 712,
+          "send": 10557
+        },
+        "initial": 69720375229712477164533808935312361346610,
+        "minimum": 4206402,
+        "pools": 8,
+        "remaining": 69720375229712477164533808935312359944026,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 11,
+      "live": {
+        "charged": 1534111,
+        "counts": {
+          "control": 113664,
+          "life": 3643,
+          "pad": 646818,
+          "pulse": 739984,
+          "raw_bits": 95688,
+          "reads": 519,
+          "refused": 3,
+          "requests": 3,
+          "rounds": 1,
+          "send": 30002
+        },
+        "initial": 21581022,
+        "minimum": 5685068,
+        "pools": 3,
+        "remaining": 20046911,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1429983,
+        "counts": {
+          "control": 31232,
+          "life": 1067,
+          "pad": 646430,
+          "pulse": 739340,
+          "raw_bits": 95583,
+          "reads": 511,
+          "send": 11914
+        },
+        "initial": 21581022,
+        "minimum": 5711100,
+        "pools": 3,
+        "remaining": 20151039,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 15,
+          "reads": 1
+        },
+        "initial": 13011792,
+        "minimum": 0,
+        "pools": 3,
+        "remaining": 13011791,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1429983,
+        "counts": {
+          "control": 31232,
+          "life": 1067,
+          "pad": 646430,
+          "pulse": 739340,
+          "raw_bits": 95583,
+          "reads": 511,
+          "send": 11914
+        },
+        "initial": 69720375229712477164533808935312325137822,
+        "minimum": 5711100,
+        "pools": 3,
+        "remaining": 69720375229712477164533808935312323707839,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 12,
+      "live": {
+        "charged": 34728420,
+        "counts": {
+          "control": 111616,
+          "life": 3569,
+          "pad": 622200,
+          "pulse": 679060,
+          "raw_bits": 88138,
+          "reads": 560,
+          "refused": 4,
+          "requests": 49,
+          "rounds": 15,
+          "send": 29814,
+          "work": 33282161
+        },
+        "initial": 37684940,
+        "minimum": 738790,
+        "pools": 4,
+        "remaining": 2956520,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1336443,
+        "counts": {
+          "control": 25600,
+          "life": 881,
+          "pad": 620872,
+          "pulse": 678148,
+          "raw_bits": 87990,
+          "reads": 552,
+          "send": 10942
+        },
+        "initial": 37684940,
+        "minimum": 5913998,
+        "pools": 4,
+        "remaining": 36348497,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 4,
+          "reads": 1
+        },
+        "initial": 26326757,
+        "minimum": 0,
+        "pools": 4,
+        "remaining": 26326756,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1336443,
+        "counts": {
+          "control": 25600,
+          "life": 881,
+          "pad": 620872,
+          "pulse": 678148,
+          "raw_bits": 87990,
+          "reads": 552,
+          "send": 10942
+        },
+        "initial": 69720375229712477164533808935312341241740,
+        "minimum": 5913998,
+        "pools": 4,
+        "remaining": 69720375229712477164533808935312339905297,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 13,
+      "live": {
+        "charged": 25491944,
+        "counts": {
+          "control": 112896,
+          "life": 3635,
+          "pad": 636282,
+          "pulse": 680400,
+          "raw_bits": 88149,
+          "reads": 486,
+          "refused": 3,
+          "requests": 22,
+          "rounds": 9,
+          "send": 29502,
+          "work": 24029229
+        },
+        "initial": 29471013,
+        "minimum": 1321711,
+        "pools": 3,
+        "remaining": 3979069,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1356027,
+        "counts": {
+          "control": 28416,
+          "life": 995,
+          "pad": 635954,
+          "pulse": 679696,
+          "raw_bits": 88029,
+          "reads": 478,
+          "send": 10966
+        },
+        "initial": 29471013,
+        "minimum": 6726180,
+        "pools": 3,
+        "remaining": 28114986,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 177,
+        "counts": {
+          "control": 32,
+          "life": 1,
+          "pad": 53,
+          "pulse": 77,
+          "raw_bits": 27,
+          "reads": 2,
+          "send": 14
+        },
+        "initial": 17776856,
+        "minimum": 0,
+        "pools": 3,
+        "remaining": 17776679,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1356027,
+        "counts": {
+          "control": 28416,
+          "life": 995,
+          "pad": 635954,
+          "pulse": 679696,
+          "raw_bits": 88029,
+          "reads": 478,
+          "send": 10966
+        },
+        "initial": 69720375229712477164533808935312333027813,
+        "minimum": 6726180,
+        "pools": 3,
+        "remaining": 69720375229712477164533808935312331671786,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 14,
+      "live": {
+        "charged": 23972236,
+        "counts": {
+          "control": 115456,
+          "life": 3697,
+          "pad": 1101308,
+          "pulse": 1218980,
+          "raw_bits": 157526,
+          "reads": 724,
+          "refused": 4,
+          "requests": 19,
+          "rounds": 7,
+          "send": 32954,
+          "work": 21499841
+        },
+        "initial": 30328332,
+        "minimum": 1588884,
+        "pools": 4,
+        "remaining": 6356096,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 2361155,
+        "counts": {
+          "control": 31488,
+          "life": 1073,
+          "pad": 1098060,
+          "pulse": 1216004,
+          "raw_bits": 157102,
+          "reads": 716,
+          "send": 14530
+        },
+        "initial": 30328332,
+        "minimum": 3505954,
+        "pools": 4,
+        "remaining": 27967177,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 353,
+        "counts": {
+          "control": 64,
+          "life": 2,
+          "pad": 226,
+          "pulse": 33,
+          "raw_bits": 12,
+          "reads": 3,
+          "send": 28
+        },
+        "initial": 18585234,
+        "minimum": 0,
+        "pools": 4,
+        "remaining": 18584881,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 2361155,
+        "counts": {
+          "control": 31488,
+          "life": 1073,
+          "pad": 1098060,
+          "pulse": 1216004,
+          "raw_bits": 157102,
+          "reads": 716,
+          "send": 14530
+        },
+        "initial": 69720375229712477164533808935312333885132,
+        "minimum": 3505954,
+        "pools": 4,
+        "remaining": 69720375229712477164533808935312331523977,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 15,
+      "live": {
+        "charged": 14848344,
+        "counts": {
+          "control": 122880,
+          "life": 3924,
+          "pad": 3776108,
+          "pulse": 4054812,
+          "raw_bits": 516405,
+          "reads": 1264,
+          "refused": 8,
+          "requests": 12,
+          "rounds": 2,
+          "send": 36540,
+          "work": 6854080
+        },
+        "initial": 63198440,
+        "minimum": 3736711,
+        "pools": 8,
+        "remaining": 48350096,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 7878624,
+        "counts": {
+          "control": 40192,
+          "life": 1340,
+          "pad": 3770628,
+          "pulse": 4048068,
+          "raw_bits": 515531,
+          "reads": 1256,
+          "send": 18396
+        },
+        "initial": 63198440,
+        "minimum": 3751166,
+        "pools": 8,
+        "remaining": 55319816,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 4,
+          "reads": 1
+        },
+        "initial": 52905290,
+        "minimum": 0,
+        "pools": 8,
+        "remaining": 52905289,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 7878624,
+        "counts": {
+          "control": 40192,
+          "life": 1340,
+          "pad": 3770628,
+          "pulse": 4048068,
+          "raw_bits": 515531,
+          "reads": 1256,
+          "send": 18396
+        },
+        "initial": 69720375229712477164533808935312366755240,
+        "minimum": 3751166,
+        "pools": 8,
+        "remaining": 69720375229712477164533808935312358876616,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 16,
+      "live": {
+        "charged": 25782772,
+        "counts": {
+          "control": 130816,
+          "life": 4180,
+          "pad": 3068680,
+          "pulse": 3439964,
+          "raw_bits": 441392,
+          "reads": 1176,
+          "refused": 4,
+          "requests": 24,
+          "rounds": 8,
+          "send": 39870,
+          "work": 19099262
+        },
+        "initial": 29897676,
+        "minimum": 1028646,
+        "pools": 4,
+        "remaining": 4114904,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 6547750,
+        "counts": {
+          "control": 46592,
+          "life": 1548,
+          "pad": 3055712,
+          "pulse": 3422508,
+          "raw_bits": 439150,
+          "reads": 1168,
+          "send": 21390
+        },
+        "initial": 29897676,
+        "minimum": 4847749,
+        "pools": 4,
+        "remaining": 23349926,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 177,
+        "counts": {
+          "control": 32,
+          "life": 1,
+          "pad": 113,
+          "pulse": 17,
+          "raw_bits": 8,
+          "reads": 2,
+          "send": 14
+        },
+        "initial": 22677865,
+        "minimum": 0,
+        "pools": 4,
+        "remaining": 22677688,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 6547750,
+        "counts": {
+          "control": 46592,
+          "life": 1548,
+          "pad": 3055712,
+          "pulse": 3422508,
+          "raw_bits": 439150,
+          "reads": 1168,
+          "send": 21390
+        },
+        "initial": 69720375229712477164533808935312333454476,
+        "minimum": 4847749,
+        "pools": 4,
+        "remaining": 69720375229712477164533808935312326906726,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 17,
+      "live": {
+        "charged": 1796343,
+        "counts": {
+          "control": 112896,
+          "life": 3641,
+          "pad": 778695,
+          "pulse": 870292,
+          "raw_bits": 112158,
+          "reads": 555,
+          "refused": 3,
+          "requests": 3,
+          "rounds": 1,
+          "send": 30819
+        },
+        "initial": 28432220,
+        "minimum": 5967104,
+        "pools": 3,
+        "remaining": 26635877,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1691007,
+        "counts": {
+          "control": 30464,
+          "life": 1065,
+          "pad": 777359,
+          "pulse": 869388,
+          "raw_bits": 112012,
+          "reads": 547,
+          "send": 12731
+        },
+        "initial": 28432220,
+        "minimum": 6006605,
+        "pools": 3,
+        "remaining": 26741213,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 4,
+          "reads": 1
+        },
+        "initial": 21856758,
+        "minimum": 0,
+        "pools": 3,
+        "remaining": 21856757,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1691007,
+        "counts": {
+          "control": 30464,
+          "life": 1065,
+          "pad": 777359,
+          "pulse": 869388,
+          "raw_bits": 112012,
+          "reads": 547,
+          "send": 12731
+        },
+        "initial": 69720375229712477164533808935312331989020,
+        "minimum": 9360957,
+        "pools": 3,
+        "remaining": 69720375229712477164533808935312330298013,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 18,
+      "live": {
+        "charged": 20397548,
+        "counts": {
+          "control": 112128,
+          "life": 3584,
+          "pad": 815144,
+          "pulse": 929948,
+          "raw_bits": 119488,
+          "reads": 568,
+          "refused": 4,
+          "requests": 19,
+          "rounds": 6,
+          "send": 30372,
+          "work": 18506372
+        },
+        "initial": 25738136,
+        "minimum": 1335087,
+        "pools": 4,
+        "remaining": 5340588,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1785448,
+        "counts": {
+          "control": 28416,
+          "life": 968,
+          "pad": 814816,
+          "pulse": 929244,
+          "raw_bits": 119368,
+          "reads": 560,
+          "send": 12004
+        },
+        "initial": 25738136,
+        "minimum": 4608309,
+        "pools": 4,
+        "remaining": 23952688,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 15,
+          "reads": 1
+        },
+        "initial": 20683443,
+        "minimum": 0,
+        "pools": 4,
+        "remaining": 20683442,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1785448,
+        "counts": {
+          "control": 28416,
+          "life": 968,
+          "pad": 814816,
+          "pulse": 929244,
+          "raw_bits": 119368,
+          "reads": 560,
+          "send": 12004
+        },
+        "initial": 69720375229712477164533808935312329294936,
+        "minimum": 5388695,
+        "pools": 4,
+        "remaining": 69720375229712477164533808935312327509488,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 19,
+      "live": {
+        "charged": 13322091,
+        "counts": {
+          "control": 114944,
+          "life": 3697,
+          "pad": 826341,
+          "pulse": 999768,
+          "raw_bits": 128730,
+          "reads": 657,
+          "refused": 3,
+          "requests": 12,
+          "rounds": 5,
+          "send": 31884,
+          "work": 11345457
+        },
+        "initial": 18061933,
+        "minimum": 1575259,
+        "pools": 3,
+        "remaining": 4739842,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1866034,
+        "counts": {
+          "control": 31488,
+          "life": 1089,
+          "pad": 823861,
+          "pulse": 996024,
+          "raw_bits": 128218,
+          "reads": 649,
+          "send": 13572
+        },
+        "initial": 18061933,
+        "minimum": 3370790,
+        "pools": 3,
+        "remaining": 16195899,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 4,
+          "reads": 1
+        },
+        "initial": 14053267,
+        "minimum": 0,
+        "pools": 3,
+        "remaining": 14053266,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1866034,
+        "counts": {
+          "control": 31488,
+          "life": 1089,
+          "pad": 823861,
+          "pulse": 996024,
+          "raw_bits": 128218,
+          "reads": 649,
+          "send": 13572
+        },
+        "initial": 69720375229712477164533808935312321618733,
+        "minimum": 4988777,
+        "pools": 3,
+        "remaining": 69720375229712477164533808935312319752699,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 20,
+      "live": {
+        "charged": 13289170,
+        "counts": {
+          "control": 122880,
+          "life": 3935,
+          "pad": 3725884,
+          "pulse": 4105012,
+          "raw_bits": 523617,
+          "reads": 1264,
+          "refused": 8,
+          "requests": 11,
+          "rounds": 2,
+          "send": 36553,
+          "work": 5294906
+        },
+        "initial": 67712068,
+        "minimum": 5289019,
+        "pools": 8,
+        "remaining": 54422898,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 7878624,
+        "counts": {
+          "control": 40192,
+          "life": 1351,
+          "pad": 3720300,
+          "pulse": 4098372,
+          "raw_bits": 522745,
+          "reads": 1256,
+          "send": 18409
+        },
+        "initial": 67712068,
+        "minimum": 5303474,
+        "pools": 8,
+        "remaining": 59833444,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 4,
+          "reads": 1
+        },
+        "initial": 58293186,
+        "minimum": 0,
+        "pools": 8,
+        "remaining": 58293185,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 7878624,
+        "counts": {
+          "control": 40192,
+          "life": 1351,
+          "pad": 3720300,
+          "pulse": 4098372,
+          "raw_bits": 522745,
+          "reads": 1256,
+          "send": 18409
+        },
+        "initial": 69720375229712477164533808935312371268868,
+        "minimum": 5303474,
+        "pools": 8,
+        "remaining": 69720375229712477164533808935312363390244,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 21,
+      "live": {
+        "charged": 18914148,
+        "counts": {
+          "control": 130560,
+          "life": 4174,
+          "pad": 2667788,
+          "pulse": 3013592,
+          "raw_bits": 386046,
+          "reads": 1104,
+          "refused": 3,
+          "requests": 16,
+          "rounds": 7,
+          "send": 38899,
+          "work": 13059135
+        },
+        "initial": 21966906,
+        "minimum": 1012036,
+        "pools": 3,
+        "remaining": 3052758,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 5719573,
+        "counts": {
+          "control": 46592,
+          "life": 1550,
+          "pad": 2654592,
+          "pulse": 2996364,
+          "raw_bits": 383832,
+          "reads": 1096,
+          "send": 20475
+        },
+        "initial": 21966906,
+        "minimum": 3089753,
+        "pools": 3,
+        "remaining": 16247333,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 177,
+        "counts": {
+          "control": 32,
+          "life": 1,
+          "pad": 113,
+          "pulse": 17,
+          "raw_bits": 8,
+          "reads": 2,
+          "send": 14
+        },
+        "initial": 12506468,
+        "minimum": 0,
+        "pools": 3,
+        "remaining": 12506291,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 5719573,
+        "counts": {
+          "control": 46592,
+          "life": 1550,
+          "pad": 2654592,
+          "pulse": 2996364,
+          "raw_bits": 383832,
+          "reads": 1096,
+          "send": 20475
+        },
+        "initial": 69720375229712477164533808935312325523706,
+        "minimum": 3089753,
+        "pools": 3,
+        "remaining": 69720375229712477164533808935312319804133,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 22,
+      "live": {
+        "charged": 28760264,
+        "counts": {
+          "control": 111872,
+          "life": 3588,
+          "pad": 608624,
+          "pulse": 692624,
+          "raw_bits": 89612,
+          "reads": 560,
+          "refused": 4,
+          "requests": 42,
+          "rounds": 16,
+          "send": 29871,
+          "work": 27313685
+        },
+        "initial": 31715904,
+        "minimum": 738630,
+        "pools": 4,
+        "remaining": 2955640,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1336443,
+        "counts": {
+          "control": 25600,
+          "life": 892,
+          "pad": 607344,
+          "pulse": 691664,
+          "raw_bits": 89468,
+          "reads": 552,
+          "send": 10943
+        },
+        "initial": 31715904,
+        "minimum": 4994750,
+        "pools": 4,
+        "remaining": 30379461,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 353,
+        "counts": {
+          "control": 64,
+          "life": 2,
+          "pad": 226,
+          "pulse": 33,
+          "raw_bits": 12,
+          "reads": 3,
+          "send": 28
+        },
+        "initial": 26387055,
+        "minimum": 0,
+        "pools": 4,
+        "remaining": 26386702,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1336443,
+        "counts": {
+          "control": 25600,
+          "life": 892,
+          "pad": 607344,
+          "pulse": 691664,
+          "raw_bits": 89468,
+          "reads": 552,
+          "send": 10943
+        },
+        "initial": 69720375229712477164533808935312335272704,
+        "minimum": 5911963,
+        "pools": 4,
+        "remaining": 69720375229712477164533808935312333936261,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 23,
+      "live": {
+        "charged": 21904992,
+        "counts": {
+          "control": 112640,
+          "life": 3615,
+          "pad": 630738,
+          "pulse": 685900,
+          "raw_bits": 88575,
+          "reads": 486,
+          "refused": 3,
+          "requests": 20,
+          "rounds": 8,
+          "send": 29449,
+          "work": 20442650
+        },
+        "initial": 25884221,
+        "minimum": 1321951,
+        "pools": 3,
+        "remaining": 3979229,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1355974,
+        "counts": {
+          "control": 28416,
+          "life": 983,
+          "pad": 630410,
+          "pulse": 685196,
+          "raw_bits": 88455,
+          "reads": 478,
+          "send": 10969
+        },
+        "initial": 25884221,
+        "minimum": 7251884,
+        "pools": 3,
+        "remaining": 24528247,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 705,
+        "counts": {
+          "control": 128,
+          "life": 4,
+          "pad": 188,
+          "pulse": 329,
+          "raw_bits": 69,
+          "reads": 5,
+          "send": 56
+        },
+        "initial": 18177530,
+        "minimum": 0,
+        "pools": 3,
+        "remaining": 18176825,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1355974,
+        "counts": {
+          "control": 28416,
+          "life": 983,
+          "pad": 630410,
+          "pulse": 685196,
+          "raw_bits": 88455,
+          "reads": 478,
+          "send": 10969
+        },
+        "initial": 69720375229712477164533808935312329441021,
+        "minimum": 7320299,
+        "pools": 3,
+        "remaining": 69720375229712477164533808935312328085047,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 24,
+      "live": {
+        "charged": 28189343,
+        "counts": {
+          "control": 115200,
+          "life": 3689,
+          "pad": 1070044,
+          "pulse": 1250168,
+          "raw_bits": 160770,
+          "reads": 724,
+          "refused": 4,
+          "requests": 22,
+          "rounds": 6,
+          "send": 32894,
+          "work": 25717348
+        },
+        "initial": 34545999,
+        "minimum": 1589124,
+        "pools": 4,
+        "remaining": 6356656,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 2361075,
+        "counts": {
+          "control": 31488,
+          "life": 1073,
+          "pad": 1067244,
+          "pulse": 1246744,
+          "raw_bits": 160298,
+          "reads": 716,
+          "send": 14526
+        },
+        "initial": 34545999,
+        "minimum": 6990271,
+        "pools": 4,
+        "remaining": 32184924,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 881,
+        "counts": {
+          "control": 160,
+          "life": 5,
+          "pad": 565,
+          "pulse": 81,
+          "raw_bits": 24,
+          "reads": 6,
+          "send": 70
+        },
+        "initial": 25468104,
+        "minimum": 0,
+        "pools": 4,
+        "remaining": 25467223,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 2361075,
+        "counts": {
+          "control": 31488,
+          "life": 1073,
+          "pad": 1067244,
+          "pulse": 1246744,
+          "raw_bits": 160298,
+          "reads": 716,
+          "send": 14526
+        },
+        "initial": 69720375229712477164533808935312338102799,
+        "minimum": 6990271,
+        "pools": 4,
+        "remaining": 69720375229712477164533808935312335741724,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 25,
+      "live": {
+        "charged": 13769986,
+        "counts": {
+          "control": 122880,
+          "life": 3948,
+          "pad": 3681024,
+          "pulse": 4149884,
+          "raw_bits": 529565,
+          "reads": 1264,
+          "refused": 8,
+          "requests": 11,
+          "rounds": 2,
+          "send": 36535,
+          "work": 5775715
+        },
+        "initial": 59304260,
+        "minimum": 3511251,
+        "pools": 8,
+        "remaining": 45534274,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 7878631,
+        "counts": {
+          "control": 40192,
+          "life": 1364,
+          "pad": 3676020,
+          "pulse": 4142664,
+          "raw_bits": 528615,
+          "reads": 1256,
+          "send": 18391
+        },
+        "initial": 59304260,
+        "minimum": 3525706,
+        "pools": 8,
+        "remaining": 51425629,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 4,
+          "reads": 1
+        },
+        "initial": 53952383,
+        "minimum": 0,
+        "pools": 8,
+        "remaining": 53952382,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 7878631,
+        "counts": {
+          "control": 40192,
+          "life": 1364,
+          "pad": 3676020,
+          "pulse": 4142664,
+          "raw_bits": 528615,
+          "reads": 1256,
+          "send": 18391
+        },
+        "initial": 69720375229712477164533808935312362861060,
+        "minimum": 3525706,
+        "pools": 8,
+        "remaining": 69720375229712477164533808935312354982429,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 26,
+      "live": {
+        "charged": 33399346,
+        "counts": {
+          "control": 131328,
+          "life": 4197,
+          "pad": 3051624,
+          "pulse": 3457032,
+          "raw_bits": 440386,
+          "reads": 1176,
+          "refused": 4,
+          "requests": 32,
+          "rounds": 10,
+          "send": 39969,
+          "work": 26715196
+        },
+        "initial": 37514250,
+        "minimum": 1028486,
+        "pools": 4,
+        "remaining": 4114904,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 6547750,
+        "counts": {
+          "control": 46592,
+          "life": 1549,
+          "pad": 3037728,
+          "pulse": 3440504,
+          "raw_bits": 438264,
+          "reads": 1168,
+          "send": 21377
+        },
+        "initial": 37514250,
+        "minimum": 4345891,
+        "pools": 4,
+        "remaining": 30966500,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 4,
+          "reads": 1
+        },
+        "initial": 27787419,
+        "minimum": 0,
+        "pools": 4,
+        "remaining": 27787418,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 6547750,
+        "counts": {
+          "control": 46592,
+          "life": 1549,
+          "pad": 3037728,
+          "pulse": 3440504,
+          "raw_bits": 438264,
+          "reads": 1168,
+          "send": 21377
+        },
+        "initial": 69720375229712477164533808935312341071050,
+        "minimum": 4345891,
+        "pools": 4,
+        "remaining": 69720375229712477164533808935312334523300,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 27,
+      "live": {
+        "charged": 22016772,
+        "counts": {
+          "control": 110848,
+          "life": 3556,
+          "pad": 482294,
+          "pulse": 515288,
+          "raw_bits": 67179,
+          "reads": 498,
+          "refused": 3,
+          "requests": 31,
+          "rounds": 12,
+          "send": 29039,
+          "work": 20875747
+        },
+        "initial": 24207888,
+        "minimum": 725783,
+        "pools": 3,
+        "remaining": 2191116,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1032169,
+        "counts": {
+          "control": 25600,
+          "life": 892,
+          "pad": 481142,
+          "pulse": 514200,
+          "raw_bits": 67019,
+          "reads": 490,
+          "send": 10335
+        },
+        "initial": 24207888,
+        "minimum": 6685260,
+        "pools": 3,
+        "remaining": 23175719,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 4,
+          "reads": 1
+        },
+        "initial": 17173610,
+        "minimum": 0,
+        "pools": 3,
+        "remaining": 17173609,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1032169,
+        "counts": {
+          "control": 25600,
+          "life": 892,
+          "pad": 481142,
+          "pulse": 514200,
+          "raw_bits": 67019,
+          "reads": 490,
+          "send": 10335
+        },
+        "initial": 69720375229712477164533808935312327764688,
+        "minimum": 7600968,
+        "pools": 3,
+        "remaining": 69720375229712477164533808935312326732519,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 28,
+      "live": {
+        "charged": 22576074,
+        "counts": {
+          "control": 112896,
+          "life": 3627,
+          "pad": 837552,
+          "pulse": 907508,
+          "raw_bits": 117130,
+          "reads": 568,
+          "refused": 4,
+          "requests": 22,
+          "rounds": 9,
+          "send": 30552,
+          "work": 20683939
+        },
+        "initial": 27915942,
+        "minimum": 1334847,
+        "pools": 4,
+        "remaining": 5339868,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1785447,
+        "counts": {
+          "control": 28416,
+          "life": 987,
+          "pad": 837224,
+          "pulse": 906804,
+          "raw_bits": 117010,
+          "reads": 560,
+          "send": 12016
+        },
+        "initial": 27915942,
+        "minimum": 4357852,
+        "pools": 4,
+        "remaining": 26130495,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 177,
+        "counts": {
+          "control": 32,
+          "life": 1,
+          "pad": 53,
+          "pulse": 77,
+          "raw_bits": 27,
+          "reads": 2,
+          "send": 14
+        },
+        "initial": 22555624,
+        "minimum": 0,
+        "pools": 4,
+        "remaining": 22555447,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1785447,
+        "counts": {
+          "control": 28416,
+          "life": 987,
+          "pad": 837224,
+          "pulse": 906804,
+          "raw_bits": 117010,
+          "reads": 560,
+          "send": 12016
+        },
+        "initial": 69720375229712477164533808935312331472742,
+        "minimum": 4357852,
+        "pools": 4,
+        "remaining": 69720375229712477164533808935312329687295,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 29,
+      "live": {
+        "charged": 24162474,
+        "counts": {
+          "control": 115200,
+          "life": 3701,
+          "pad": 871881,
+          "pulse": 954212,
+          "raw_bits": 123193,
+          "reads": 657,
+          "refused": 3,
+          "requests": 18,
+          "rounds": 6,
+          "send": 31953,
+          "work": 22185527
+        },
+        "initial": 28902676,
+        "minimum": 1575499,
+        "pools": 3,
+        "remaining": 4740202,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 1866027,
+        "counts": {
+          "control": 31488,
+          "life": 1085,
+          "pad": 869049,
+          "pulse": 950820,
+          "raw_bits": 122729,
+          "reads": 649,
+          "send": 13585
+        },
+        "initial": 28902676,
+        "minimum": 8959331,
+        "pools": 3,
+        "remaining": 27036649,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 529,
+        "counts": {
+          "control": 96,
+          "life": 3,
+          "pad": 339,
+          "pulse": 49,
+          "raw_bits": 16,
+          "reads": 4,
+          "send": 42
+        },
+        "initial": 19305457,
+        "minimum": 0,
+        "pools": 3,
+        "remaining": 19304928,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 1866027,
+        "counts": {
+          "control": 31488,
+          "life": 1085,
+          "pad": 869049,
+          "pulse": 950820,
+          "raw_bits": 122729,
+          "reads": 649,
+          "send": 13585
+        },
+        "initial": 69720375229712477164533808935312332459476,
+        "minimum": 8993850,
+        "pools": 3,
+        "remaining": 69720375229712477164533808935312330593449,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 30,
+      "live": {
+        "charged": 12022171,
+        "counts": {
+          "control": 122880,
+          "life": 3951,
+          "pad": 3707968,
+          "pulse": 4122928,
+          "raw_bits": 526051,
+          "reads": 1264,
+          "refused": 8,
+          "requests": 11,
+          "rounds": 2,
+          "send": 36564,
+          "work": 4027880
+        },
+        "initial": 63604824,
+        "minimum": 4587864,
+        "pools": 8,
+        "remaining": 51582653,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 7878651,
+        "counts": {
+          "control": 40192,
+          "life": 1367,
+          "pad": 3702472,
+          "pulse": 4116200,
+          "raw_bits": 525167,
+          "reads": 1256,
+          "send": 18420
+        },
+        "initial": 63604824,
+        "minimum": 4602319,
+        "pools": 8,
+        "remaining": 55726173,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 4,
+          "reads": 1
+        },
+        "initial": 56474357,
+        "minimum": 0,
+        "pools": 8,
+        "remaining": 56474356,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 7878651,
+        "counts": {
+          "control": 40192,
+          "life": 1367,
+          "pad": 3702472,
+          "pulse": 4116200,
+          "raw_bits": 525167,
+          "reads": 1256,
+          "send": 18420
+        },
+        "initial": 69720375229712477164533808935312367161624,
+        "minimum": 4602319,
+        "pools": 8,
+        "remaining": 69720375229712477164533808935312359282973,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 31,
+      "live": {
+        "charged": 27090169,
+        "counts": {
+          "control": 131328,
+          "life": 4198,
+          "pad": 2836280,
+          "pulse": 2845136,
+          "raw_bits": 366196,
+          "reads": 1104,
+          "refused": 3,
+          "requests": 25,
+          "rounds": 10,
+          "send": 39069,
+          "work": 21234158
+        },
+        "initial": 30142767,
+        "minimum": 1011796,
+        "pools": 3,
+        "remaining": 3052598,
+        "status": "verified"
+      },
+      "modular": {
+        "charged": 5719611,
+        "counts": {
+          "control": 46592,
+          "life": 1550,
+          "pad": 2818476,
+          "pulse": 2832516,
+          "raw_bits": 364545,
+          "reads": 1096,
+          "send": 20477
+        },
+        "initial": 30142767,
+        "minimum": 6625988,
+        "pools": 3,
+        "remaining": 24423156,
+        "status": "modular"
+      },
+      "poor": {
+        "charged": 1,
+        "counts": {
+          "pulse": 1,
+          "raw_bits": 4,
+          "reads": 1
+        },
+        "initial": 20410210,
+        "minimum": 0,
+        "pools": 3,
+        "remaining": 20410209,
+        "status": "depleted"
+      },
+      "suite": 0,
+      "twin": {
+        "charged": 5719611,
+        "counts": {
+          "control": 46592,
+          "life": 1550,
+          "pad": 2818476,
+          "pulse": 2832516,
+          "raw_bits": 364545,
+          "reads": 1096,
+          "send": 20477
+        },
+        "initial": 69720375229712477164533808935312333699567,
+        "minimum": 6625988,
+        "pools": 3,
+        "remaining": 69720375229712477164533808935312327979956,
+        "status": "modular"
+      }
+    },
+    {
+      "index": 0,
+      "live": {
+        "charged": 82870321,
+        "counts": {
+          "control": 113408,
+          "life": 3652,
+          "pad": 611736,
+          "pulse": 757704,
+          "raw_bits": 98328,
+          "reads": 720,
+          "refused": 8,
+          "requests": 237,
+          "rounds": 33,
+          "send": 30432,
+          "work": 81353389
+        },
+        "initial": 85647665,
+        "minimum": 347023,
+        "pools": 8,
+        "remaining": 2777344,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 1,
+      "live": {
+        "charged": 9720603,
+        "counts": {
+          "control": 112640,
+          "life": 3642,
+          "pad": 149765,
+          "pulse": 178124,
+          "raw_bits": 23556,
+          "reads": 316,
+          "refused": 1,
+          "requests": 14,
+          "rounds": 14,
+          "send": 27310,
+          "work": 9249122
+        },
+        "initial": 10336874,
+        "minimum": 616271,
+        "pools": 1,
+        "remaining": 616271,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 2,
+      "live": {
+        "charged": 10844097,
+        "counts": {
+          "control": 113152,
+          "life": 3623,
+          "pad": 150229,
+          "pulse": 177684,
+          "raw_bits": 23436,
+          "reads": 316,
+          "refused": 1,
+          "requests": 16,
+          "rounds": 16,
+          "send": 27414,
+          "work": 10371995
+        },
+        "initial": 11460368,
+        "minimum": 616271,
+        "pools": 1,
+        "remaining": 616271,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 3,
+      "live": {
+        "charged": 8907780,
+        "counts": {
+          "control": 111360,
+          "life": 3581,
+          "pad": 85805,
+          "pulse": 112820,
+          "raw_bits": 15232,
+          "reads": 300,
+          "refused": 1,
+          "requests": 25,
+          "rounds": 25,
+          "send": 26768,
+          "work": 8567446
+        },
+        "initial": 9163691,
+        "minimum": 255911,
+        "pools": 1,
+        "remaining": 255911,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 4,
+      "live": {
+        "charged": 8529233,
+        "counts": {
+          "control": 112384,
+          "life": 3611,
+          "pad": 214770,
+          "pulse": 244980,
+          "raw_bits": 32081,
+          "reads": 322,
+          "refused": 1,
+          "requests": 7,
+          "rounds": 7,
+          "send": 27444,
+          "work": 7926044
+        },
+        "initial": 9786144,
+        "minimum": 1256911,
+        "pools": 1,
+        "remaining": 1256911,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 5,
+      "live": {
+        "charged": 70900305,
+        "counts": {
+          "control": 112896,
+          "life": 3634,
+          "pad": 1623732,
+          "pulse": 1835148,
+          "raw_bits": 234971,
+          "reads": 896,
+          "refused": 8,
+          "requests": 61,
+          "rounds": 9,
+          "send": 31739,
+          "work": 67293156
+        },
+        "initial": 81686289,
+        "minimum": 1348223,
+        "pools": 8,
+        "remaining": 10785984,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 6,
+      "live": {
+        "charged": 11240139,
+        "counts": {
+          "control": 113152,
+          "life": 3628,
+          "pad": 151557,
+          "pulse": 176404,
+          "raw_bits": 23209,
+          "reads": 316,
+          "refused": 1,
+          "requests": 16,
+          "rounds": 16,
+          "send": 27417,
+          "work": 10767981
+        },
+        "initial": 11856410,
+        "minimum": 616271,
+        "pools": 1,
+        "remaining": 616271,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 7,
+      "live": {
+        "charged": 628247,
+        "counts": {
+          "control": 113664,
+          "life": 3649,
+          "pad": 222926,
+          "pulse": 260200,
+          "raw_bits": 33972,
+          "reads": 333,
+          "refused": 1,
+          "requests": 1,
+          "rounds": 1,
+          "send": 27808
+        },
+        "initial": 11299539,
+        "minimum": 10671292,
+        "pools": 1,
+        "remaining": 10671292,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 8,
+      "live": {
+        "charged": 10051884,
+        "counts": {
+          "control": 112128,
+          "life": 3601,
+          "pad": 88437,
+          "pulse": 110156,
+          "raw_bits": 14879,
+          "reads": 300,
+          "refused": 1,
+          "requests": 28,
+          "rounds": 28,
+          "send": 26930,
+          "work": 9710632
+        },
+        "initial": 10307795,
+        "minimum": 255911,
+        "pools": 1,
+        "remaining": 255911,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 9,
+      "live": {
+        "charged": 10860490,
+        "counts": {
+          "control": 113152,
+          "life": 3633,
+          "pad": 149597,
+          "pulse": 178304,
+          "raw_bits": 23518,
+          "reads": 316,
+          "refused": 1,
+          "requests": 16,
+          "rounds": 16,
+          "send": 27413,
+          "work": 10388391
+        },
+        "initial": 11476761,
+        "minimum": 616271,
+        "pools": 1,
+        "remaining": 616271,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 10,
+      "live": {
+        "charged": 80931171,
+        "counts": {
+          "control": 112896,
+          "life": 3619,
+          "pad": 643004,
+          "pulse": 726468,
+          "raw_bits": 94495,
+          "reads": 720,
+          "refused": 8,
+          "requests": 232,
+          "rounds": 31,
+          "send": 30325,
+          "work": 79414859
+        },
+        "initial": 83708955,
+        "minimum": 347143,
+        "pools": 8,
+        "remaining": 2777784,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 11,
+      "live": {
+        "charged": 628278,
+        "counts": {
+          "control": 113664,
+          "life": 3643,
+          "pad": 225594,
+          "pulse": 257564,
+          "raw_bits": 33738,
+          "reads": 333,
+          "refused": 1,
+          "requests": 1,
+          "rounds": 1,
+          "send": 27813
+        },
+        "initial": 9818309,
+        "minimum": 9190031,
+        "pools": 1,
+        "remaining": 9190031,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 12,
+      "live": {
+        "charged": 8558595,
+        "counts": {
+          "control": 110848,
+          "life": 3545,
+          "pad": 188778,
+          "pulse": 201412,
+          "raw_bits": 26933,
+          "reads": 374,
+          "refused": 1,
+          "requests": 12,
+          "rounds": 12,
+          "send": 27338,
+          "work": 8026674
+        },
+        "initial": 9218703,
+        "minimum": 660108,
+        "pools": 1,
+        "remaining": 660108,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 13,
+      "live": {
+        "charged": 9145935,
+        "counts": {
+          "control": 112640,
+          "life": 3627,
+          "pad": 211058,
+          "pulse": 248748,
+          "raw_bits": 32540,
+          "reads": 322,
+          "refused": 1,
+          "requests": 8,
+          "rounds": 8,
+          "send": 27513,
+          "work": 8542349
+        },
+        "initial": 10402846,
+        "minimum": 1256911,
+        "pools": 1,
+        "remaining": 1256911,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 14,
+      "live": {
+        "charged": 1378257,
+        "counts": {
+          "control": 119808,
+          "life": 3833,
+          "pad": 580581,
+          "pulse": 642944,
+          "raw_bits": 83946,
+          "reads": 546,
+          "refused": 1,
+          "requests": 1,
+          "rounds": 1,
+          "send": 31091
+        },
+        "initial": 10814102,
+        "minimum": 9435845,
+        "pools": 1,
+        "remaining": 9435845,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 15,
+      "live": {
+        "charged": 25628850,
+        "counts": {
+          "control": 122880,
+          "life": 3924,
+          "pad": 3675200,
+          "pulse": 4155720,
+          "raw_bits": 531952,
+          "reads": 1264,
+          "refused": 8,
+          "requests": 16,
+          "rounds": 2,
+          "send": 36540,
+          "work": 17634586
+        },
+        "initial": 85004634,
+        "minimum": 7421973,
+        "pools": 8,
+        "remaining": 59375784,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 16,
+      "live": {
+        "charged": 18210668,
+        "counts": {
+          "control": 130816,
+          "life": 4180,
+          "pad": 2244184,
+          "pulse": 2610028,
+          "raw_bits": 336415,
+          "reads": 1032,
+          "refused": 2,
+          "requests": 15,
+          "rounds": 8,
+          "send": 37486,
+          "work": 13183974
+        },
+        "initial": 20201400,
+        "minimum": 978696,
+        "pools": 2,
+        "remaining": 1990732,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 17,
+      "live": {
+        "charged": 21372214,
+        "counts": {
+          "control": 111616,
+          "life": 3601,
+          "pad": 324244,
+          "pulse": 369600,
+          "raw_bits": 48155,
+          "reads": 436,
+          "refused": 2,
+          "requests": 30,
+          "rounds": 15,
+          "send": 28431,
+          "work": 20534722
+        },
+        "initial": 22798086,
+        "minimum": 699729,
+        "pools": 2,
+        "remaining": 1425872,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 18,
+      "live": {
+        "charged": 17261702,
+        "counts": {
+          "control": 112640,
+          "life": 3600,
+          "pad": 405316,
+          "pulse": 482900,
+          "raw_bits": 62248,
+          "reads": 404,
+          "refused": 2,
+          "requests": 15,
+          "rounds": 8,
+          "send": 28427,
+          "work": 16228819
+        },
+        "initial": 19879772,
+        "minimum": 1295879,
+        "pools": 2,
+        "remaining": 2618070,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 19,
+      "live": {
+        "charged": 16891888,
+        "counts": {
+          "control": 115200,
+          "life": 3705,
+          "pad": 596930,
+          "pulse": 735052,
+          "raw_bits": 94958,
+          "reads": 590,
+          "refused": 2,
+          "requests": 12,
+          "rounds": 6,
+          "send": 30778,
+          "work": 15410223
+        },
+        "initial": 20015476,
+        "minimum": 1548089,
+        "pools": 2,
+        "remaining": 3123588,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 20,
+      "live": {
+        "charged": 26109833,
+        "counts": {
+          "control": 122880,
+          "life": 3935,
+          "pad": 3796896,
+          "pulse": 4034000,
+          "raw_bits": 512848,
+          "reads": 1264,
+          "refused": 8,
+          "requests": 16,
+          "rounds": 2,
+          "send": 36553,
+          "work": 18115569
+        },
+        "initial": 85485617,
+        "minimum": 7421973,
+        "pools": 8,
+        "remaining": 59375784,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 21,
+      "live": {
+        "charged": 17088474,
+        "counts": {
+          "control": 130816,
+          "life": 4182,
+          "pad": 2265816,
+          "pulse": 2588348,
+          "raw_bits": 332023,
+          "reads": 1032,
+          "refused": 2,
+          "requests": 14,
+          "rounds": 8,
+          "send": 37474,
+          "work": 12061838
+        },
+        "initial": 19078926,
+        "minimum": 978296,
+        "pools": 2,
+        "remaining": 1990452,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 22,
+      "live": {
+        "charged": 19365232,
+        "counts": {
+          "control": 111616,
+          "life": 3580,
+          "pad": 323476,
+          "pulse": 370392,
+          "raw_bits": 48711,
+          "reads": 436,
+          "refused": 2,
+          "requests": 27,
+          "rounds": 15,
+          "send": 28435,
+          "work": 18527733
+        },
+        "initial": 20790744,
+        "minimum": 699729,
+        "pools": 2,
+        "remaining": 1425512,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 23,
+      "live": {
+        "charged": 18439425,
+        "counts": {
+          "control": 112896,
+          "life": 3623,
+          "pad": 408120,
+          "pulse": 480080,
+          "raw_bits": 62215,
+          "reads": 404,
+          "refused": 2,
+          "requests": 16,
+          "rounds": 9,
+          "send": 28495,
+          "work": 17406211
+        },
+        "initial": 21057295,
+        "minimum": 1295679,
+        "pools": 2,
+        "remaining": 2617870,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 24,
+      "live": {
+        "charged": 18195429,
+        "counts": {
+          "control": 115456,
+          "life": 3697,
+          "pad": 609430,
+          "pulse": 722528,
+          "raw_bits": 93542,
+          "reads": 590,
+          "refused": 2,
+          "requests": 13,
+          "rounds": 7,
+          "send": 30845,
+          "work": 16713473
+        },
+        "initial": 21318897,
+        "minimum": 1548089,
+        "pools": 2,
+        "remaining": 3123468,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 25,
+      "live": {
+        "charged": 82657594,
+        "counts": {
+          "control": 125696,
+          "life": 4036,
+          "pad": 2293964,
+          "pulse": 2452000,
+          "raw_bits": 315278,
+          "reads": 1080,
+          "refused": 8,
+          "requests": 252,
+          "rounds": 36,
+          "send": 35679,
+          "work": 77746219
+        },
+        "initial": 85127090,
+        "minimum": 308507,
+        "pools": 8,
+        "remaining": 2469496,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 26,
+      "live": {
+        "charged": 19402941,
+        "counts": {
+          "control": 130816,
+          "life": 4181,
+          "pad": 2359140,
+          "pulse": 2495084,
+          "raw_bits": 321206,
+          "reads": 1032,
+          "refused": 2,
+          "requests": 16,
+          "rounds": 8,
+          "send": 37473,
+          "work": 14376247
+        },
+        "initial": 21393793,
+        "minimum": 978696,
+        "pools": 2,
+        "remaining": 1990852,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 27,
+      "live": {
+        "charged": 18901557,
+        "counts": {
+          "control": 111360,
+          "life": 3572,
+          "pad": 326572,
+          "pulse": 367320,
+          "raw_bits": 48342,
+          "reads": 436,
+          "refused": 2,
+          "requests": 26,
+          "rounds": 14,
+          "send": 28392,
+          "work": 18064341
+        },
+        "initial": 20327189,
+        "minimum": 699729,
+        "pools": 2,
+        "remaining": 1425632,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 28,
+      "live": {
+        "charged": 20935714,
+        "counts": {
+          "control": 112896,
+          "life": 3627,
+          "pad": 411608,
+          "pulse": 476576,
+          "raw_bits": 61793,
+          "reads": 404,
+          "refused": 2,
+          "requests": 18,
+          "rounds": 9,
+          "send": 28495,
+          "work": 19902512
+        },
+        "initial": 23553984,
+        "minimum": 1296079,
+        "pools": 2,
+        "remaining": 2618270,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 29,
+      "live": {
+        "charged": 16620246,
+        "counts": {
+          "control": 115200,
+          "life": 3701,
+          "pad": 683558,
+          "pulse": 648408,
+          "raw_bits": 84874,
+          "reads": 590,
+          "refused": 2,
+          "requests": 12,
+          "rounds": 6,
+          "send": 30791,
+          "work": 15138588
+        },
+        "initial": 19743834,
+        "minimum": 1548089,
+        "pools": 2,
+        "remaining": 3123588,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 30,
+      "live": {
+        "charged": 25447271,
+        "counts": {
+          "control": 122880,
+          "life": 3951,
+          "pad": 3693448,
+          "pulse": 4137448,
+          "raw_bits": 528172,
+          "reads": 1264,
+          "refused": 8,
+          "requests": 16,
+          "rounds": 2,
+          "send": 36564,
+          "work": 17452980
+        },
+        "initial": 84823055,
+        "minimum": 7421973,
+        "pools": 8,
+        "remaining": 59375784,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 31,
+      "live": {
+        "charged": 17067607,
+        "counts": {
+          "control": 130816,
+          "life": 4182,
+          "pad": 2364756,
+          "pulse": 2489444,
+          "raw_bits": 317414,
+          "reads": 1032,
+          "refused": 2,
+          "requests": 15,
+          "rounds": 8,
+          "send": 37476,
+          "work": 12040933
+        },
+        "initial": 19058259,
+        "minimum": 978496,
+        "pools": 2,
+        "remaining": 1990652,
+        "status": "verified"
+      },
+      "suite": 1
+    },
+    {
+      "index": 0,
+      "live": {
+        "charged": 7321995,
+        "counts": {
+          "control": 114688,
+          "life": 3666,
+          "pad": 1016384,
+          "pulse": 1106268,
+          "raw_bits": 141985,
+          "reads": 624,
+          "refused": 4,
+          "requests": 5,
+          "rounds": 2,
+          "send": 31578,
+          "work": 5049411
+        },
+        "initial": 49414864,
+        "minimum": 6283820,
+        "pools": 4,
+        "remaining": 42092869,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 1,
+      "live": {
+        "charged": 44191638,
+        "counts": {
+          "control": 114688,
+          "life": 3665,
+          "pad": 558796,
+          "pulse": 658820,
+          "raw_bits": 85662,
+          "reads": 544,
+          "refused": 4,
+          "requests": 66,
+          "rounds": 22,
+          "send": 29832,
+          "work": 42825837
+        },
+        "initial": 46968586,
+        "minimum": 668175,
+        "pools": 4,
+        "remaining": 2776948,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 2,
+      "live": {
+        "charged": 29125440,
+        "counts": {
+          "control": 115968,
+          "life": 3708,
+          "pad": 234891,
+          "pulse": 298252,
+          "raw_bits": 39255,
+          "reads": 420,
+          "refused": 3,
+          "requests": 83,
+          "rounds": 43,
+          "send": 28957,
+          "work": 28443664
+        },
+        "initial": 30098389,
+        "minimum": 308135,
+        "pools": 3,
+        "remaining": 972949,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 3,
+      "live": {
+        "charged": 22470494,
+        "counts": {
+          "control": 114944,
+          "life": 3685,
+          "pad": 285882,
+          "pulse": 338588,
+          "raw_bits": 43996,
+          "reads": 392,
+          "refused": 2,
+          "requests": 33,
+          "rounds": 23,
+          "send": 28619,
+          "work": 21698776
+        },
+        "initial": 23805924,
+        "minimum": 655439,
+        "pools": 2,
+        "remaining": 1335430,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 4,
+      "live": {
+        "charged": 2118200,
+        "counts": {
+          "control": 115712,
+          "life": 3714,
+          "pad": 949335,
+          "pulse": 1018784,
+          "raw_bits": 131085,
+          "reads": 543,
+          "refused": 3,
+          "requests": 3,
+          "rounds": 1,
+          "send": 30655
+        },
+        "initial": 44558908,
+        "minimum": 11350848,
+        "pools": 3,
+        "remaining": 42440708,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 5,
+      "live": {
+        "charged": 59911152,
+        "counts": {
+          "control": 114432,
+          "life": 3674,
+          "pad": 1012130,
+          "pulse": 1161364,
+          "raw_bits": 149230,
+          "reads": 650,
+          "refused": 5,
+          "requests": 51,
+          "rounds": 15,
+          "send": 30802,
+          "work": 57588750
+        },
+        "initial": 66612099,
+        "minimum": 1322071,
+        "pools": 5,
+        "remaining": 6700947,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 6,
+      "live": {
+        "charged": 49373094,
+        "counts": {
+          "control": 115712,
+          "life": 3716,
+          "pad": 552928,
+          "pulse": 664656,
+          "raw_bits": 86241,
+          "reads": 544,
+          "refused": 4,
+          "requests": 72,
+          "rounds": 26,
+          "send": 30065,
+          "work": 48006017
+        },
+        "initial": 52148242,
+        "minimum": 666255,
+        "pools": 4,
+        "remaining": 2775148,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 7,
+      "live": {
+        "charged": 34983975,
+        "counts": {
+          "control": 115200,
+          "life": 3693,
+          "pad": 417591,
+          "pulse": 503484,
+          "raw_bits": 65367,
+          "reads": 468,
+          "refused": 3,
+          "requests": 51,
+          "rounds": 24,
+          "send": 29576,
+          "work": 33914431
+        },
+        "initial": 37039164,
+        "minimum": 679871,
+        "pools": 3,
+        "remaining": 2055189,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 8,
+      "live": {
+        "charged": 17883876,
+        "counts": {
+          "control": 112128,
+          "life": 3603,
+          "pad": 421383,
+          "pulse": 499632,
+          "raw_bits": 64683,
+          "reads": 468,
+          "refused": 3,
+          "requests": 28,
+          "rounds": 12,
+          "send": 28563,
+          "work": 16818567
+        },
+        "initial": 19940225,
+        "minimum": 654239,
+        "pools": 3,
+        "remaining": 2056349,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 9,
+      "live": {
+        "charged": 41944271,
+        "counts": {
+          "control": 117504,
+          "life": 3765,
+          "pad": 318516,
+          "pulse": 381940,
+          "raw_bits": 49872,
+          "reads": 480,
+          "refused": 4,
+          "requests": 120,
+          "rounds": 49,
+          "send": 29616,
+          "work": 41092930
+        },
+        "initial": 43273259,
+        "minimum": 288879,
+        "pools": 4,
+        "remaining": 1328988,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 10,
+      "live": {
+        "charged": 25055543,
+        "counts": {
+          "control": 111872,
+          "life": 3587,
+          "pad": 555440,
+          "pulse": 662196,
+          "raw_bits": 86189,
+          "reads": 544,
+          "refused": 4,
+          "requests": 39,
+          "rounds": 11,
+          "send": 29242,
+          "work": 23693206
+        },
+        "initial": 27833651,
+        "minimum": 668495,
+        "pools": 4,
+        "remaining": 2778108,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 11,
+      "live": {
+        "charged": 17005722,
+        "counts": {
+          "control": 112384,
+          "life": 3597,
+          "pad": 289498,
+          "pulse": 334932,
+          "raw_bits": 43610,
+          "reads": 392,
+          "refused": 2,
+          "requests": 25,
+          "rounds": 13,
+          "send": 28210,
+          "work": 16237101
+        },
+        "initial": 18342472,
+        "minimum": 642143,
+        "pools": 2,
+        "remaining": 1336750,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 12,
+      "live": {
+        "charged": 3954140,
+        "counts": {
+          "control": 113152,
+          "life": 3637,
+          "pad": 797487,
+          "pulse": 851620,
+          "raw_bits": 110075,
+          "reads": 555,
+          "refused": 3,
+          "requests": 4,
+          "rounds": 2,
+          "send": 30886,
+          "work": 2157358
+        },
+        "initial": 31970755,
+        "minimum": 4952560,
+        "pools": 3,
+        "remaining": 28016615,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 13,
+      "live": {
+        "charged": 35801519,
+        "counts": {
+          "control": 113408,
+          "life": 3641,
+          "pad": 824184,
+          "pulse": 920940,
+          "raw_bits": 118336,
+          "reads": 568,
+          "refused": 4,
+          "requests": 30,
+          "rounds": 11,
+          "send": 30284,
+          "work": 33909062
+        },
+        "initial": 41141267,
+        "minimum": 1321831,
+        "pools": 4,
+        "remaining": 5339748,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 14,
+      "live": {
+        "charged": 23517316,
+        "counts": {
+          "control": 115456,
+          "life": 3703,
+          "pad": 840109,
+          "pulse": 985944,
+          "raw_bits": 128059,
+          "reads": 657,
+          "refused": 3,
+          "requests": 17,
+          "rounds": 7,
+          "send": 32002,
+          "work": 21540102
+        },
+        "initial": 28257078,
+        "minimum": 1575139,
+        "pools": 3,
+        "remaining": 4739762,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 15,
+      "live": {
+        "charged": 41898992,
+        "counts": {
+          "control": 129280,
+          "life": 4135,
+          "pad": 1086101,
+          "pulse": 1242732,
+          "raw_bits": 160159,
+          "reads": 780,
+          "refused": 3,
+          "requests": 126,
+          "rounds": 50,
+          "send": 34522,
+          "work": 39402222
+        },
+        "initial": 42752158,
+        "minimum": 236352,
+        "pools": 3,
+        "remaining": 853166,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 16,
+      "live": {
+        "charged": 33794800,
+        "counts": {
+          "control": 131584,
+          "life": 4220,
+          "pad": 2705248,
+          "pulse": 2976132,
+          "raw_bits": 379056,
+          "reads": 1104,
+          "refused": 3,
+          "requests": 30,
+          "rounds": 11,
+          "send": 38468,
+          "work": 27939148
+        },
+        "initial": 36847878,
+        "minimum": 995426,
+        "pools": 3,
+        "remaining": 3053078,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 17,
+      "live": {
+        "charged": 7219923,
+        "counts": {
+          "control": 113152,
+          "life": 3640,
+          "pad": 1299909,
+          "pulse": 1390908,
+          "raw_bits": 178522,
+          "reads": 717,
+          "refused": 5,
+          "requests": 6,
+          "rounds": 2,
+          "send": 32106,
+          "work": 4380208
+        },
+        "initial": 49951419,
+        "minimum": 5531915,
+        "pools": 5,
+        "remaining": 42731496,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 18,
+      "live": {
+        "charged": 40398197,
+        "counts": {
+          "control": 114176,
+          "life": 3663,
+          "pad": 626562,
+          "pulse": 690064,
+          "raw_bits": 89214,
+          "reads": 486,
+          "refused": 3,
+          "requests": 33,
+          "rounds": 14,
+          "send": 29435,
+          "work": 38934297
+        },
+        "initial": 44377146,
+        "minimum": 1296079,
+        "pools": 3,
+        "remaining": 3978949,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 19,
+      "live": {
+        "charged": 38277548,
+        "counts": {
+          "control": 116224,
+          "life": 3732,
+          "pad": 1325619,
+          "pulse": 1488716,
+          "raw_bits": 191778,
+          "reads": 791,
+          "refused": 5,
+          "requests": 29,
+          "rounds": 10,
+          "send": 31795,
+          "work": 35311462
+        },
+        "initial": 46249538,
+        "minimum": 1560994,
+        "pools": 5,
+        "remaining": 7971990,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 20,
+      "live": {
+        "charged": 5983905,
+        "counts": {
+          "control": 130048,
+          "life": 4156,
+          "pad": 2757839,
+          "pulse": 3052452,
+          "raw_bits": 388525,
+          "reads": 936,
+          "refused": 3,
+          "requests": 3,
+          "rounds": 1,
+          "send": 39410
+        },
+        "initial": 45508458,
+        "minimum": 11249260,
+        "pools": 3,
+        "remaining": 39524553,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 21,
+      "live": {
+        "charged": 8188704,
+        "counts": {
+          "control": 136448,
+          "life": 4368,
+          "pad": 3930772,
+          "pulse": 4075312,
+          "raw_bits": 520714,
+          "reads": 1191,
+          "refused": 3,
+          "requests": 3,
+          "rounds": 1,
+          "send": 41804
+        },
+        "initial": 29425762,
+        "minimum": 2863573,
+        "pools": 3,
+        "remaining": 21237058,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 22,
+      "live": {
+        "charged": 5357797,
+        "counts": {
+          "control": 113152,
+          "life": 3629,
+          "pad": 1039348,
+          "pulse": 1130564,
+          "raw_bits": 145521,
+          "reads": 636,
+          "refused": 4,
+          "requests": 6,
+          "rounds": 2,
+          "send": 31488,
+          "work": 3039616
+        },
+        "initial": 50681959,
+        "minimum": 7350275,
+        "pools": 4,
+        "remaining": 45324162,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 23,
+      "live": {
+        "charged": 16668305,
+        "counts": {
+          "control": 112640,
+          "life": 3613,
+          "pad": 413964,
+          "pulse": 474236,
+          "raw_bits": 61132,
+          "reads": 404,
+          "refused": 2,
+          "requests": 14,
+          "rounds": 8,
+          "send": 28532,
+          "work": 15635320
+        },
+        "initial": 19286415,
+        "minimum": 1283023,
+        "pools": 2,
+        "remaining": 2618110,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 24,
+      "live": {
+        "charged": 26545449,
+        "counts": {
+          "control": 116480,
+          "life": 3732,
+          "pad": 612054,
+          "pulse": 719956,
+          "raw_bits": 93167,
+          "reads": 590,
+          "refused": 2,
+          "requests": 19,
+          "rounds": 11,
+          "send": 30410,
+          "work": 25062817
+        },
+        "initial": 29668917,
+        "minimum": 1520679,
+        "pools": 2,
+        "remaining": 3123468,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 25,
+      "live": {
+        "charged": 9887807,
+        "counts": {
+          "control": 122880,
+          "life": 3937,
+          "pad": 1607551,
+          "pulse": 1878112,
+          "raw_bits": 240919,
+          "reads": 849,
+          "refused": 3,
+          "requests": 4,
+          "rounds": 2,
+          "send": 33834,
+          "work": 6241493
+        },
+        "initial": 28225475,
+        "minimum": 3713869,
+        "pools": 3,
+        "remaining": 18337668,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 26,
+      "live": {
+        "charged": 8186076,
+        "counts": {
+          "control": 136448,
+          "life": 4374,
+          "pad": 3993048,
+          "pulse": 4012940,
+          "raw_bits": 512893,
+          "reads": 1191,
+          "refused": 3,
+          "requests": 3,
+          "rounds": 1,
+          "send": 39266
+        },
+        "initial": 32854683,
+        "minimum": 3339054,
+        "pools": 3,
+        "remaining": 24668607,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 27,
+      "live": {
+        "charged": 9435078,
+        "counts": {
+          "control": 113152,
+          "life": 3643,
+          "pad": 1031684,
+          "pulse": 1138196,
+          "raw_bits": 146350,
+          "reads": 636,
+          "refused": 4,
+          "requests": 6,
+          "rounds": 2,
+          "send": 31489,
+          "work": 7116914
+        },
+        "initial": 54214558,
+        "minimum": 7846547,
+        "pools": 4,
+        "remaining": 44779480,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 28,
+      "live": {
+        "charged": 46411271,
+        "counts": {
+          "control": 114176,
+          "life": 3644,
+          "pad": 852244,
+          "pulse": 892864,
+          "raw_bits": 115557,
+          "reads": 568,
+          "refused": 4,
+          "requests": 39,
+          "rounds": 14,
+          "send": 29996,
+          "work": 44518347
+        },
+        "initial": 51750739,
+        "minimum": 1308015,
+        "pools": 4,
+        "remaining": 5339468,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 29,
+      "live": {
+        "charged": 67276336,
+        "counts": {
+          "control": 116736,
+          "life": 3751,
+          "pad": 1548038,
+          "pulse": 1760408,
+          "raw_bits": 227023,
+          "reads": 858,
+          "refused": 6,
+          "requests": 48,
+          "rounds": 12,
+          "send": 33203,
+          "work": 63814200
+        },
+        "initial": 76865060,
+        "minimum": 1588724,
+        "pools": 6,
+        "remaining": 9588724,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 30,
+      "live": {
+        "charged": 18515345,
+        "counts": {
+          "control": 123136,
+          "life": 3949,
+          "pad": 1690355,
+          "pulse": 1795244,
+          "raw_bits": 231059,
+          "reads": 849,
+          "refused": 3,
+          "requests": 6,
+          "rounds": 3,
+          "send": 34527,
+          "work": 14868134
+        },
+        "initial": 40558472,
+        "minimum": 7257041,
+        "pools": 3,
+        "remaining": 22043127,
+        "status": "verified"
+      },
+      "suite": 2
+    },
+    {
+      "index": 31,
+      "live": {
+        "charged": 26444730,
+        "counts": {
+          "control": 131840,
+          "life": 4218,
+          "pad": 2267048,
+          "pulse": 2587176,
+          "raw_bits": 333692,
+          "reads": 1032,
+          "refused": 2,
+          "requests": 23,
+          "rounds": 12,
+          "send": 37718,
+          "work": 21416730
+        },
+        "initial": 28435462,
+        "minimum": 978696,
+        "pools": 2,
+        "remaining": 1990732,
+        "status": "verified"
+      },
+      "suite": 2
+    }
+  ],
+  "pins": {
+    "../selective_resolution/faults.json": "8f919404b4776b5648439eae249364b59dc6cf760188e13e1dfc077450a259c7",
+    "../shared_world/observer.py": "81e320593ebe8f3f39bcc57820485449a3849f00eb33295b8fac0fd975ee0bd5",
+    "../shared_world/results.json": "38a921e06f450f96121b3921b2723dc89c50f250cc4d9aa012ecc68bdb28f8da",
+    "SURVIVAL_PLAN.md": "faff8b71ca3766bef38daf2aad73cbd03bd3a6f8ed6c974a2ae899d92a588041",
+    "experiment.py": "2304253de17ea476226670ed247053751c31efc62f6c5dc98e1f119985edffae",
+    "invent.py": "32d1df53eaa4a9dfb4dd3389ddde0463cbad970023e7fb3ece58201cfd19d74c",
+    "resource_live.py": "3b5de63bad17f4a6318f30fb7e1bf575bab281d567d57f9414ecad5fedbe31b1",
+    "resource_receipt.json": "697b724a436b8933657ee13c34b8a1ed4d8a2dc75847ac88d99c16cc7adcaacd",
+    "rig.py": "37b712643c912a8bca404742186e2331173cfcda98b7a64466596923db2d59b9",
+    "survival.py": "0b0451f6157d5f088aeaf971c6e9a96975382309114457b798ab06553235fa5f"
+  }
+}

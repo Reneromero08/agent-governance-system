@@ -22,6 +22,10 @@ panel through 53 and no suggested next width. A pair of stages of width
 with a trusted total, attempts to infer that total and interventions
 that consume the quantity being measured.
 
+[Surviving verification](SURVIVAL.md) tests whether paid measurements
+and job refusals can certify the starting total while keeping every
+observer operating through the report and 256 more ticks.
+
 ## A discrepancy that two old readings cannot see
 
 Take $17+63=80$. A pulse adds a multiple of 17 to the second term and
