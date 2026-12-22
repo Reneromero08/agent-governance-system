@@ -263,3 +263,6 @@ balanced_s5_pingpong pruned (0.1713 s). Width 128 used 65 scans and 1,460 bits v
 ### 2026-12-22 · KBQA · reversible_regeneration · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/REGEN_RESULT.md) · [Candidate](candidates/cand_s5_regen.py) · 8,876 exact small cold requests. At infinitely many even widths the first head requires every input bit in the worst case without retained data.
 balanced_s5_pingpong pruned (0.3654 s). Width 128 used 1,012 peak bits vs bundle 1,460 and direct 208. [KBQA-20261222043107](../../../../_refactor/handoffs/KBQA-20261222043107.md).
+### 2026-12-22 · KBQA · local_replay_width · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/PEBBLE_RESULT.md) · [Candidate](candidates/cand_s5_pebble.py) · Pair-move local regeneration needs floor(w/2) slots even with recomputation. Conditional head-only inferences excluded.
+balanced_s5_pingpong one-row pruned (0.0604 s). Width 128 used 512 bits vs cursor 1,012 and direct 208. Nested through width 32. [KBQA-20261222044318](../../../../_refactor/handoffs/KBQA-20261222044318.md).

@@ -431,7 +431,12 @@ work a direct implementation cannot absorb.
 Test whether a new regeneration order or a sublinear active slab eliminates
 linear temporary storage, counting all suspended and materialized state.
 
-**Active · three rounds frozen.** Stop after the local replay audit.
+**Complete · 3/3 · transfer pruned.** [Results](PEBBLE_RESULT.md)
+· [Receipt](pebble_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222044318.md).
+Under pair moves even arbitrary replay needs at least floor(w/2) local
+slots. Conditional single-head deductions fall outside that proof.
+Restart kept a linear suspended stack. One saved row cost 512 bits at
+width 128 vs direct 208. C-Wall 2 remains open.
 
 ## Persistent research goal · on-demand regeneration targeting C-Wall 2
 
