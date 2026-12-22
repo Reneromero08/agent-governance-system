@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v29_catos_v1_1_self_catalytic",
+  "objective": "Reduce end-to-end wall-clock latency (ms) of dual-stream GPU co-execution on an NVIDIA RTX 3060 (sm_86) at >90% REAL physical VRAM occupancy (live pre-trained Qwen/Qwen2.5-7B-Instruct Q8_0+BF16 9.115 GB weights plus real 16,384-token BF16 KV cache where non-catalytic cuMemAlloc(1.750 GiB) physically fails with CUDA_ERROR_OUT_OF_MEMORY rc=2), enforcing STRICT 1.000000x exact touched-bytes PCIe parity across ALL THREE holdout strata: (1) True Self-Catalytic Long-Context Qwen2.5-7B Attention via 4-kernel Z / 2^32 Z ring homomorphism over 16 borrowed idle layers (16 x 112.00 MiB = 1.750 GiB touched == 1.750 GiB swapped), (2) 100% Fair 1.000000x-Parity Disjoint Even/Odd-Line 65,536-Chunk Real THOUGHT/LAB Corpus Z / 2^64 Z RAG (0 exact copies, 16 x 128.00 MiB = 2.000 GiB touched == 2.000 GiB swapped), and (3) 1.000000x-Parity Lean-4 C-Wall 3 B_3 t=4 + B_3^2 t=16 vs t=65 + In-VRAM K_2 3-XOR SAT (16 x 194.25 MiB = 3.035 GiB touched == 3.035 GiB swapped), under zero extra VRAM allocation and zero bit drift",
+  "metric": "mean end-to-end wall-clock time in milliseconds per 8-token live Qwen/Qwen2.5-7B-Instruct English generation burst plus 16 concurrent idle-layer catalytic workloads with strict 1.000000x touched-bytes parity against P0-warmed pinned PCIe eviction/reload across 12 virgin paired instances per holdout stratum on an NVIDIA RTX 3060 at >90% physical VRAM occupancy",
+  "direction": "min",
+  "mechanism": "CatOS v1.1 unified self-catalytic runtime combining: (1) true self-catalytic long-context Qwen2.5-7B-Instruct multi-head attention over the native 32-bit Z / 2^32 Z ring homomorphism (4 separate global-memory GPU kernels: baseline D@V_q + H2O colsum, real Qwen-7B softmax perturb D'=(D+p_q) mod 2^32, independent global-memory consumers Y_1=D'@V_q and C_1=sum_i D', and exact uncompute D''=(D'-p_q) mod 2^32 == D with zero guard skips and zero carry error), (2) 64-dim IDF disjoint even/odd-line 65,536-chunk real-corpus Z / 2^64 Z RAG with block-reduced atomics and 0 exact copies, (3) Lean-4 C-Wall 3 B_3/B_3^2 + K_2 3-XOR SAT, (4) Verifier-First Obstruction Compass rescuing low-entropy hallucinations + interactive catos_cli.py, and (5) direct integration of Neon Wave 52C hardened catmemd_hardened_v2 + Wave 52A 1-bit ED_n + Wave 53A Catalytic Strassen via QPR on live BF16 RAM plus bare-metal QEMU -m 16M",
+  "baseline": "Full-speed P0-warmed pinned-memory (cuMemAllocHost, PCIe Gen4 x16) Evict + Identical Clean GPU Kernel + Reload co-execution swapping STRICTLY the exact bytes touched per layer (byte_parity_ratio == 1.000000: 112.00 MiB/layer for selfcat_attn, 128.00 MiB/layer for fair_rag, 194.25 MiB/layer for wall3_b3_k2) using the identical live 9.115 GB Qwen2.5-7B-Instruct + 16K KV-cache GPU forward pass, identical 0 extra cuMemAlloc ceiling (forced physically because cuMemAlloc(1.750 GiB) fails with CUDA_ERROR_OUT_OF_MEMORY rc=2), and bit-identical clean attention / RAG / Wall-3 outputs",
+  "baseline_reason": "At >90% physical RTX 3060 VRAM occupancy, non-catalytic cuMemAlloc(1.750 GiB) fails with CUDA_ERROR_OUT_OF_MEMORY (rc=2); closing Neon Wave 53C red-team catches 100%, P0-warmed pinned PCIe eviction/reload of strictly the exact touched bytes (1.000000x parity) with identical vectorized clean kernels is the strongest honest non-OOM comparator on this GPU",
+  "prediction": "Across all three virgin RTX 3060 holdout strata on live >90%-VRAM Qwen/Qwen2.5-7B-Instruct (virgin_v29_selfcat_attn_s290101, virgin_v29_fair_1x_rag_s290102, virgin_v29_wall3_b3_k2_s290103), in-VRAM catalytic borrowing at exact 1.000000x touched-bytes parity saves at least 60.0 ms per 8-token burst after subtracting the 95% Student-t paired half-width, with 0 extra cuMemAlloc calls, real physical CUDA_ERROR_OUT_OF_MEMORY (rc=2) on 1.750 GiB, 0 bit drift across all 9.115 GB Qwen-7B weights, 0 live token drift, 0 self-catalytic-vs-clean Y/H2O parity errors, 0 fair disjoint-line RAG misses (3,072/3,072), 12/12 K_2 SAT solves, and 0 escaped omit-uncompute kills",
+  "falsifier": "Any virgin holdout stratum violates exact 1.000000x touched-bytes parity, saves fewer than 60.0 ms after uncertainty deduction against P0-warmed pinned PCIe eviction/reload, fails to prove real physical CUDA_ERROR_OUT_OF_MEMORY (rc=2) on 1.750 GiB non-catalytic allocation, allocates extra VRAM during co-execution, exhibits any bit mismatch on the 9.115 GB Qwen-7B GPU Merkle root or 16 MB Layer-14 CPU FIPS 180-4 SHA-256 spot check, exhibits any live Qwen-7B token mismatch, exhibits any self-catalytic-vs-clean Y/H2O mismatch, produces any fair disjoint-line RAG or K_2 SAT error, drops below 100.0 ms causal signal when catalytic borrowing is suppressed (Kill Mode 1), or lets an omit-uncompute sabotage on Layer 14 (Kill Mode 2) escape GPU Merkle detection",
+  "intervention": "mean extra wall-clock time in milliseconds forced on the RTX 3060 when in-VRAM catalytic borrowing inside live Qwen2.5-7B-Instruct MLP weights is suppressed (Kill Mode 1, forcing fallback to P0-warmed pinned PCIe Evict + Clean Kernel + Reload of strictly the exact touched bytes)",
+  "negative_control": "total count across all 12 holdout instances of 9.115 GB Qwen2.5-7B-Instruct GPU Merkle mismatches, 16 MB Layer-14 CPU SHA-256 mismatches, live Qwen-7B token mismatches, self-catalytic-vs-clean Y/H2O mismatches, fair disjoint-line RAG or K_2 SAT errors, or undetected omit-uncompute sabotage runs (Kill Mode 2)",
+  "uncertainty_method": "95% Student-t paired half-width (2.201 * sample_std(baseline_ms - candidate_ms) / sqrt(12)) over 12 virgin paired instances per stratum on the RTX 3060",
+  "min_effect": 60.0,
+  "min_signal": 100.0,
+  "max_noise": 0,
+  "caps": {
+    "extra_vram_alloc_calls": 0,
+    "net_dirty_bits": 0,
+    "qwen_logit_and_token_drift": 0,
+    "byte_parity_ratio": 1.0,
+    "stratum_seconds": 180
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "virgin_v29_selfcat_attn_s290101",
+    "virgin_v29_fair_1x_rag_s290102",
+    "virgin_v29_wall3_b3_k2_s290103"
+  ]
+}
