@@ -431,7 +431,11 @@ work a direct implementation cannot absorb.
 Test whether discarding and regenerating relationships reduces total
 workspace below sqrt(T), including the peak during a cold request.
 
-**Active · three rounds frozen.** Stop after the regeneration audit.
+**Complete · 3/3 · transfer pruned.** [Results](REGEN_RESULT.md)
+· [Receipt](regen_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222043107.md).
+Regeneration works with zero retained data but linear peak for deep requests.
+At infinitely many even widths an exact cold first-head request must read
+every bit on some input. This is an access bound. C-Wall 2 stays open.
 
 ## Persistent research goal · relationships between observables targeting C-Wall 2
 

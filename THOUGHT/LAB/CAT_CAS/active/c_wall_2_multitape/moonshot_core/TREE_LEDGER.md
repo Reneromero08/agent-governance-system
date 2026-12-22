@@ -260,3 +260,6 @@ balanced_s5_pingpong hybrid pruned (0.0608 s). Width 128 used 272 bits vs direct
 ### 2026-12-22 · KBQA · shared_return_heads · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/BUNDLE_RESULT.md) · [Candidate](candidates/cand_s5_bundle.py) · Shared product discovery replaces literal expansion without a row. Exact on 8,190 small inputs and 55 transfer cases.
 balanced_s5_pingpong pruned (0.1713 s). Width 128 used 65 scans and 1,460 bits vs direct 208. [KBQA-20261222041527](../../../../_refactor/handoffs/KBQA-20261222041527.md).
+### 2026-12-22 · KBQA · reversible_regeneration · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/REGEN_RESULT.md) · [Candidate](candidates/cand_s5_regen.py) · 8,876 exact small cold requests. At infinitely many even widths the first head requires every input bit in the worst case without retained data.
+balanced_s5_pingpong pruned (0.3654 s). Width 128 used 1,012 peak bits vs bundle 1,460 and direct 208. [KBQA-20261222043107](../../../../_refactor/handoffs/KBQA-20261222043107.md).
