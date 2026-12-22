@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/057",
+  "change": "Hide route identity, allow two disposable measurements before each one-bit installation, and infer the complete family of executable masks whose outcomes are fixed across all compatible two-route wirings. Generate the next challenge from the inferred routing ambiguity.",
+  "objective": "Give anonymous positions distinct operational addresses despite unknown changes in routing, predicting each installation from limited rehearsal.",
+  "metric": "Total pairs of sites with identical final records after eight transmissions over 24 tiles per family. Lower is better.",
+  "direction": "min",
+  "mechanism": "Infer possible persistent route assignments by exact joint counts, select two sequential tests by dispersion across possible matchings and compile a new one-bit mask over the resulting equivalence classes.",
+  "baseline": "Best total of random and linear probes with the full compiler, unconditioned balanced probing, arbitrary Boolean compression of the two pilots, and best certified affine installation with the same adaptive pilot design.",
+  "baseline_reason": "Distinguishes useful probe selection from the power of compilation and from compression of contemporaneous measurements alone. Also test actual hidden-route affine hindsight on every live prefix.",
+  "prediction": "Resolve at least 24 additional pairs per family and achieve two consecutive linked advances with strictly better actual responses than every affine installation on the same history.",
+  "falsifier": "Any wrong prediction, label control, missing link or smaller margin stops this protocol.",
+  "intervention": "Count tiles having two successive deployments beating every current pilot function and every affine history mask even with hindsight. The second must distinguish two still confused receivers whose two actual senders were indistinguishable before the first. Recompile the second with every Boolean function of the pre-first address, retaining all evidence.",
+  "negative_control": "Reverse site identifiers and conjugate both ports. Require identical commands, projected counts and predictions. Verify each forecast before committing the operational bit.",
+  "uncertainty_method": "Exact paired census. Costs cover both rehearsal bits plus deployment. Fixed schedule and deterministic single seed. No extrapolation.",
+  "min_effect": 24,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "tiles": 24,
+    "rounds": 192,
+    "bits": 147456
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "jacquard-source",
+    "jacquard-optics"
+  ]
+}
