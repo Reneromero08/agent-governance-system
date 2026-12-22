@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/050",
+  "change": "From free string generation to constrained relational access on real Lab trees. Generate possible wirings from received signals, synthesize new broadcast predicates and use the replies to acquire deeper distinctions.",
+  "objective": "Transfer as many vertex identities as possible between independently anonymized views of an archive under one-bit broadcasts.",
+  "metric": "Percentage of all vertex-rounds with a correct unique correspondence over ten broadcasts, aggregated per archive family.",
+  "direction": "max",
+  "mechanism": "Use old two-way signal histories to regenerate hidden socket matchings. Evaluate new binary experiments in the generated worlds for unique transfers and use actual replies to build the next predicates.",
+  "baseline": "Best panel total of random coding, two balanced coding methods, fixed binary class codes an adaptive split rule balancing the newest distinctions and a one-wiring forecast.",
+  "baseline_reason": "All see the same anonymous records and make one broadcast per round. A balanced history code is a direct way to maximize distinct messages. Compare the unconstrained full signature ceiling separately.",
+  "prediction": "Gain at least one percentage point on each family with a transferred identity on a forced route at least three new measurements deep.",
+  "falsifier": "Failure to beat the best direct broadcast on either family, an invalid correspondence, no consecutive channel dependence or replay failure stops this mechanism.",
+  "intervention": "Number of trees where a live singleton attains the unlimited-message minimum depth of at least three for a pair with one necessary incoming distinction at each layer. Knock out that port with all other observations retained.",
+  "negative_control": "Recompile decisions on independently permuted handles from retained evidence. Require identical canonical predicates, correct matches, zero matches to a deranged truth and no violation of the full-message ceiling.",
+  "uncertainty_method": "Paired exact census for the locked trees and seeds. Related files and dependent rounds. No statistical extrapolation.",
+  "min_effect": 1,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "files": 16,
+    "rounds": 160,
+    "vertices": 100000,
+    "bits": 4000000
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "syntax",
+    "records"
+  ]
+}
