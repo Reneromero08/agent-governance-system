@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/spool_pairs.json",
+  "sha256": "a1d1c50b676b24155fbc9b60e785894129e3fe2ee7e8417fd390eb9ad90c330f",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_spool.py check",
+  "limits": "All 32 circular sequences recovered up to rotation. Seven source and three board chains met the prospective three-level condition. Live needed 301 releases on each panel against 300 and 299. Longest chain repeatedly counts longer zero runs. Supplied width progression, compiler and planning rule. No invention or competitive promotion."
+}
