@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/v28_catos_v1_full_vram",
+  "objective": "Reduce end-to-end wall-clock latency (ms) of dual-stream GPU co-execution on an NVIDIA RTX 3060 (sm_86) at >90% REAL physical VRAM occupancy (live pre-trained Qwen/Qwen2.5-7B-Instruct Q8_0+BF16 9.115 GB weights plus real 16,384-token BF16 KV cache = ~11.0 GiB / 11.91 GiB where non-catalytic cuMemAlloc(1.63 GB) physically fails with CUDA_ERROR_OUT_OF_MEMORY rc=2), executing 8 live Qwen2.5-7B-Instruct English tokens concurrently with 16 borrowed idle live Qwen-7B int8 MLP banks (16 x 203.69 MB = 3.26 GB borrowed per burst) across Lean-4 C-Wall 3 Theorem 5/9 nonlinear B_3/B_3^2 catalytic gates, real 5,359+ THOUGHT/LAB markdown corpus .holo-SVD + on-GPU CSR 2-hop RAG (zero synthetic noise rows), and 3-tenant non-abelian S_5 GPU CRT plus in-VRAM catalytic Z/2^32Z K_2 3-XOR SAT verification under zero extra VRAM allocation and zero bit drift",
+  "metric": "mean end-to-end wall-clock time in milliseconds per 8-token live Qwen/Qwen2.5-7B-Instruct English generation burst plus 16 concurrent 203.69 MB idle live Qwen-7B MLP bank jobs (3.26 GB borrowed real LLM weights) across 12 virgin paired instances per holdout stratum on an NVIDIA RTX 3060 at >90% physical VRAM occupancy",
+  "direction": "min",
+  "mechanism": "CatOS v1.0 unified modular catalytic OS runtime (catos_core ABI across bare-metal QEMU -m 16M, hardened zero-AVX Linux catmemd_v2, and RTX 3060 sm_86 PTX via libcuda.so.1) governed by multi-signal Compass epistemic gating (live Qwen-7B entropy + top-2 margin + obstruction routing), live online-updating NativeEigenCore, EIGEN_HOLO rank-16 SVD .holo v1.4.0 cassette, Lean-4 C-Wall 3 nonlinear B_3/B_3^2 circuits, and in-VRAM catalytic K_2 3-XOR SAT verification: CUDA Stream 1 borrows idle live Qwen2.5-7B-Instruct MLP weight banks (idle_L = (L + 14) % 28, 203.69 MB each) directly in-place inside GDDR6 with zero PCIe traffic and zero extra cuMemAlloc calls, synchronized via hardware cuEventRecord/cuStreamWaitEvent, restoring every byte of the 9.115 GB Qwen-7B weights bit-for-bit before Stream 0 reads that layer",
+  "baseline": "Full-speed P0-warmed pinned-memory (cuMemAllocHost, PCIe Gen4 x16) Evict + Clean GPU Kernel + Reload co-execution of the identical 16 idle live Qwen/Qwen2.5-7B-Instruct 203.69 MB MLP layer banks using the identical live 9.115 GB Qwen2.5-7B-Instruct + 16K KV-cache GPU forward pass, identical 0 extra cuMemAlloc ceiling (forced physically because non-catalytic cuMemAlloc(1.63 GB) fails with CUDA_ERROR_OUT_OF_MEMORY), identical real 5,359+ repo-doc .holo-SVD matrix, and identical on-GPU CSR 2-hop graph",
+  "baseline_reason": "At >92% physical RTX 3060 VRAM occupancy, non-catalytic cuMemAlloc(1.63 GB) fails with CUDA_ERROR_OUT_OF_MEMORY (rc=2); in our bounded 2-pair diagnostic pilot (seed 280001), P0-warmed pinned cuMemAllocHost PCIe eviction/reload of the exact 16 borrowed 203.69 MB banks is the strongest honest non-OOM comparator on this GPU",
+  "prediction": "Across all three virgin RTX 3060 holdout strata on live real >90%-VRAM Qwen/Qwen2.5-7B-Instruct (virgin_qwen7b_wall3_b3_s280101: Lean-4 C-Wall 3 Theorem 5 B_3 t=4 nonlinear gates over 16 borrowed 203.69 MB layers = 4.35B AND_6 evals plus direct B_3^2 t=16 vs oblivious t=65 GPU speedup measurement; virgin_qwen7b_real5359_rag_s280102: real 5,359+ THOUGHT/LAB markdown corpus .holo-SVD RAG + on-GPU CSR 2-hop over 16 borrowed layers with zero synthetic noise rows; virgin_qwen7b_crt3_k2sat_s280103: 135.8M 3-tenant non-abelian S_5 GPU CRT + in-VRAM catalytic K_2 3-XOR SAT verification over 16 borrowed layers), in-VRAM catalytic borrowing saves at least 100.0 ms per 8-token burst after subtracting the 95% Student-t paired half-width, with 0 extra cuMemAlloc calls, real physical CUDA_ERROR_OUT_OF_MEMORY (rc=2) proved on non-catalytic 1.63 GB allocation, 0 corrupted bits across all 9.115 GB Qwen-7B weights, 0 live Qwen-7B token drift, 0 ground-truth/RAG/SAT errors, and 0 escaped omit-uncompute kills",
+  "falsifier": "Any virgin holdout stratum saves fewer than 100.0 ms after uncertainty deduction against P0-warmed pinned PCIe eviction/reload, fails to prove real physical CUDA_ERROR_OUT_OF_MEMORY on 1.63 GB non-catalytic allocation, allocates any extra VRAM during co-execution, exhibits any bit mismatch on the 9.115 GB Qwen-7B GPU Merkle root or 16 MB Layer-14 CPU FIPS 180-4 SHA-256 spot verification, exhibits any live Qwen-7B generated token mismatch, produces any ground-truth, real-corpus RAG, or K_2 SAT error, drops below 100.0 ms causal signal when in-VRAM catalytic borrowing is suppressed (Kill Mode 1), or lets an omit-uncompute sabotage on idle Layer 14 (Kill Mode 2) escape GPU Merkle detection",
+  "intervention": "mean extra wall-clock time in milliseconds forced on the RTX 3060 when in-VRAM catalytic borrowing inside live Qwen2.5-7B-Instruct MLP weights is suppressed (Kill Mode 1, forcing fallback to P0-warmed pinned PCIe Evict + Clean GPU Kernel + Reload)",
+  "negative_control": "total count across all 12 holdout instances of 9.115 GB Qwen2.5-7B-Instruct GPU Merkle mismatches, 16 MB Layer-14 CPU SHA-256 spot mismatches, live Qwen-7B token mismatches, ground-truth/real-corpus-RAG/K_2-SAT errors, or undetected omit-uncompute sabotage runs (Kill Mode 2)",
+  "uncertainty_method": "95% Student-t paired half-width (2.201 * sample_std(baseline_ms - candidate_ms) / sqrt(12)) over 12 virgin paired instances per stratum on the RTX 3060",
+  "min_effect": 100.0,
+  "min_signal": 100.0,
+  "max_noise": 0,
+  "caps": {
+    "extra_vram_alloc_calls": 0,
+    "net_dirty_bits": 0,
+    "qwen_logit_and_token_drift": 0,
+    "stratum_seconds": 120
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "virgin_qwen7b_wall3_b3_s280101",
+    "virgin_qwen7b_real5359_rag_s280102",
+    "virgin_qwen7b_crt3_k2sat_s280103"
+  ]
+}
