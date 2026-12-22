@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/assay_pairs.json",
+  "sha256": "6f9b2f98d37bee22455bd1f1423099372e4473779a75a1ebf44e51bfc0f1db70",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_assay.py check",
+  "limits": "The adaptive planner beat the registered comparator by 25 pairs on prose and 76 on optics. One qualifying optical panel and no prose witness. Certification requires measured reference columns. The solver, predictive sampler and objective were supplied. A finite replay does not establish independent invention."
+}
