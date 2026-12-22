@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/068",
+  "change": "Replace the eventually complete byte stream with a top-one retrieval service whose physical query span changes with every new result. Use a trained recurrent update and certify access against the entire previous span.",
+  "objective": "Recover more of the eight highest-scoring documents under eight top-one calls on unseen Lab indexes.",
+  "metric": "Total distinct true top-eight documents returned across 48 queries in each family, out of 384. Record training, compilation, scoring, verification, sizes and time separately.",
+  "direction": "max",
+  "mechanism": "Backpropagate ranking loss through repeated operations on the Gram matrix of received handles. Collect fresh practice histories after updating. Give no projection, suppression or cancellation instruction.",
+  "baseline": "Best family result from unmodified query, direct orthogonalization, ridge projections, centroid feedback, capped-score projections, teacher-history training and one training round.",
+  "baseline_reason": "Projection and capping can directly suppress prior results. The teacher sees optimal practice histories and the same model, labels, optimization and development budget. Standard top-k is an explicit interface ceiling.",
+  "prediction": "On each unseen bank recover at least eight more true hits than the strongest simple rival and certify chains of three successive changes in physical access on at least eight seeds.",
+  "falsifier": "Stop this training mechanism if either family misses its margin or depth count, arithmetic disagrees, or reconstruction changes the installation. No retuning on this corpus.",
+  "intervention": "Number of seeds with three consecutive transitions between distinct new relevant hits where removing the immediately preceding handle makes the next hit unreachable by any old-span query. Retain all answers and verify exact rational convex certificates.",
+  "negative_control": "Number of changed selected programs, live test actions or replies on cold training reconstruction and separate integer reranking. Require zero.",
+  "uncertainty_method": "Deterministic comparisons on two pinned banks. No claim on a population of sources.",
+  "min_effect": 8,
+  "min_signal": 8,
+  "max_noise": 0,
+  "caps": {
+    "queries": 48,
+    "calls per query": 8,
+    "bank entries": 192
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "shelf-eigen-6901",
+    "shelf-formula-6902"
+  ]
+}
