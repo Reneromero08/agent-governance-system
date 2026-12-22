@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/053",
+  "change": "Remove calibration, known populations and fixed-depth product search. Infer a cyclic event sequence from counts. Construct indistinguishable histories, then compile and acquire compound counts spanning multiple uncertain continuations until the orbit is known.",
+  "objective": "Exactly reconstruct a binary stream up to rotation using fewer private aggregate count releases while certifying each window size.",
+  "metric": "Sum of scalar releases over 16 streams including cold start. One paid call for any one binary predicate of the current window, applied at all positions.",
+  "direction": "min",
+  "mechanism": "From observed overlapping counts learn unresolved junctions, generate counterfactual cycles and search for a whole truth table using two-step predicted ambiguity. Apply the same loop to its own new evidence until identification.",
+  "baseline": "Best per panel of single-junction counting, direct packing, random split, greedy collision, entropy and static short-code search. All share the same exact closure, compiler, legal predicates and cold evidence.",
+  "baseline_reason": "A single test can recover two binary junctions by arithmetic packing. One-step rules can already exploit every coordinated question considered by the learner. Static coding tests if response-dependent compilation matters.",
+  "prediction": "At least eight fewer releases on each panel and at least one three-level ancestry of newly informative questions on each. Any wrong reconstruction or failed certificate stops.",
+  "falsifier": "Missing chain, replay disagreement, insufficient savings against any registered procedure, incomplete identification or failed negative control ends this mechanism.",
+  "intervention": "Count files with a chain on three successive window lengths. At each link two feasible cycles agree on all shorter probes and differ at the new junction. The selected separating mask is constant under a certified counterfactual preceding spectrum with the same shorter evidence. Preserve old readings, recompile and test full alternate masks.",
+  "negative_control": "Require identical live requests and outputs after rotation. Check every asserted rival and contrast against direct cyclic counting. Require cold recompilation from the previous releases alone.",
+  "uncertainty_method": "Exact paired census of archived file segments. No random population inference. Deterministic pseudorandom candidate lists.",
+  "min_effect": 8,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "streams": 16,
+    "calls": 2048,
+    "max_bits": 64
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "spool-formula-layout",
+    "spool-board-case"
+  ]
+}
