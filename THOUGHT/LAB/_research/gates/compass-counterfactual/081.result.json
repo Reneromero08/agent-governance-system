@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/sorrel_pairs.json",
+  "sha256": "6d25e33e24239dba3075a12b0e15a88c49b85e60d645c10bc4c825b9ab3e156f",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_sorrel.py check",
+  "limits": "Matched old evidence in isolated attention projections with explicit adjoint access. Adaptive links do not imply invention. Two concat and six V2 installations met the live causal and margin criteria, no shams. Regularized completion won both banks even with equal rounds. Recompilation and byte replay passed."
+}
