@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "75001b24b69b3ab35af632c93b4c1185d8b52bbc4bf5dc886d18e9414a7a709b",
+ "source_hash": "a9ea59952269cf030c1a727326e0332910bf01f81ecc124ac77581e82c3ce14b",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Angular.imaginary' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Angular.realPart' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Angular.shift' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
