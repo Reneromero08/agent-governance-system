@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [Learning the cost of a measurement](selvedge.md) | [Test](SELVEDGE_TEST.md) | [Pairs](selvedge_pairs.json) · [Ledger](selvedge_ledger.json) | [Audit](audit_selvedge.py) · [Verifier](verify_selvedge.py) · [Proof](Selvedge.lean) |
 | [Prediction errors as sensors](wicker.md) | [Test](WICKER_TEST.md) | [Pairs](wicker_pairs.json) · [Ledger](wicker_ledger.json) | [Audit](audit_wicker.py) · [Verifier](verify_wicker.py) |
 | [Forced discovery order](interlock.md) | [Test](INTERLOCK_TEST.md) | [Pairs](interlock_pairs.json) · [Ledger](interlock_ledger.json) | [Audit](audit_interlock.py) · [Verifier](verify_interlock.py) |
 | [When the answer becomes a sample](reagent.md) | [Test](REAGENT_TEST.md) | [Pairs](reagent_pairs.json) · [Ledger](reagent_ledger.json) | [Audit](audit_reagent.py) · [Verifier](verify_reagent.py) |

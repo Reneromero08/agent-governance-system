@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/selvedge_pairs.json",
+  "sha256": "3ab5ca24611d52ee92081914d3a433e31f60847ceef2fbc1dc4cd85da771e38c",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_selvedge.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_selvedge.py check",
+  "limits": "Exact on four scalar software meters under supplied state ceilings. Direct confirmation beat discovery on all four. Nested context depth two was necessary on three, depth one on bisection. The memo recompiled all experiments. No physical access or unrestricted chronology claim."
+}
