@@ -1,0 +1,1731 @@
+{
+ "pin": "e1948b844d6bb72cf1c7c68809cafa0d1129c9932b4ff223ffb88eb1c8730029",
+ "scale": 100000000000000000000000000,
+ "rows": [
+  {
+   "mask": 0,
+   "k": 24,
+   "level": 1,
+   "line": 0,
+   "sign": 0,
+   "sites": [
+    {
+     "real": 6142401036976794123542938,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 9,
+     "calls": 20
+    },
+    {
+     "real": 6142401036976794123542938,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 17,
+     "calls": 20
+    }
+   ]
+  },
+  {
+   "mask": 0,
+   "k": 24,
+   "level": 1,
+   "line": 1,
+   "sign": 0,
+   "sites": [
+    {
+     "real": -48728501845909488439562967,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 13,
+     "calls": 20
+    },
+    {
+     "real": -48728501845909488439562967,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 20,
+     "calls": 20
+    }
+   ]
+  },
+  {
+   "mask": 0,
+   "k": 24,
+   "level": 3,
+   "line": 0,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 15,
+     "calls": 20
+    },
+    {
+     "real": -88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 21,
+     "calls": 20
+    }
+   ]
+  },
+  {
+   "mask": 0,
+   "k": 24,
+   "level": 3,
+   "line": 1,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 14,
+     "calls": 20
+    },
+    {
+     "real": 88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 21,
+     "calls": 20
+    }
+   ]
+  },
+  {
+   "mask": 0,
+   "k": 24,
+   "level": 3,
+   "line": 2,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 14,
+     "calls": 20
+    },
+    {
+     "real": 88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 21,
+     "calls": 20
+    }
+   ]
+  },
+  {
+   "mask": 0,
+   "k": 36,
+   "level": 1,
+   "line": 0,
+   "sign": 0,
+   "sites": [
+    {
+     "real": 59524195812003557363952375,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 7,
+     "calls": 20
+    },
+    {
+     "real": 59524195812003557363952375,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 17,
+     "calls": 20
+    }
+   ]
+  },
+  {
+   "mask": 0,
+   "k": 36,
+   "level": 1,
+   "line": 1,
+   "sign": 0,
+   "sites": [
+    {
+     "real": 26618923618439737312053972,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 4,
+     "calls": 20
+    },
+    {
+     "real": 26618923618439737312053972,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 14,
+     "calls": 20
+    }
+   ]
+  },
+  {
+   "mask": 0,
+   "k": 36,
+   "level": 1,
+   "line": 2,
+   "sign": 0,
+   "sites": [
+    {
+     "real": -68096352678259467867610573,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 8,
+     "calls": 20
+    },
+    {
+     "real": -68096352678259467867610573,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 20,
+     "calls": 20
+    }
+   ]
+  },
+  {
+   "mask": 0,
+   "k": 36,
+   "level": 3,
+   "line": 0,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 8,
+     "calls": 20
+    },
+    {
+     "real": -88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 16,
+     "calls": 20
+    }
+   ]
+  },
+  {
+   "mask": 0,
+   "k": 36,
+   "level": 3,
+   "line": 1,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 7,
+     "calls": 20
+    },
+    {
+     "real": -88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 20
+    }
+   ]
+  },
+  {
+   "mask": 0,
+   "k": 36,
+   "level": 3,
+   "line": 2,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 8,
+     "calls": 20
+    },
+    {
+     "real": 88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 16,
+     "calls": 20
+    }
+   ]
+  },
+  {
+   "mask": 0,
+   "k": 36,
+   "level": 3,
+   "line": 3,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 9,
+     "calls": 20
+    },
+    {
+     "real": 88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 19,
+     "calls": 20
+    }
+   ]
+  },
+  {
+   "mask": 0,
+   "k": 36,
+   "level": 3,
+   "line": 4,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 8,
+     "calls": 20
+    },
+    {
+     "real": 88888888888888888888888889,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 20
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 24,
+   "level": 1,
+   "line": 0,
+   "sign": 0,
+   "sites": [
+    {
+     "real": 10483470048497607277053863,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 11,
+     "calls": 104
+    },
+    {
+     "real": 10483470048497607277053863,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 18,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 24,
+   "level": 1,
+   "line": 1,
+   "sign": 0,
+   "sites": [
+    {
+     "real": -34426726522097607277053863,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 13,
+     "calls": 104
+    },
+    {
+     "real": -34426726522097607277053863,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 20,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 24,
+   "level": 5,
+   "line": 0,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 14,
+     "calls": 104
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 22,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 24,
+   "level": 5,
+   "line": 1,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 15,
+     "calls": 104
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 21,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 24,
+   "level": 5,
+   "line": 2,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 14,
+     "calls": 104
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 21,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 24,
+   "level": 5,
+   "line": 3,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 14,
+     "calls": 104
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 22,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 24,
+   "level": 5,
+   "line": 4,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 104
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 22,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 24,
+   "level": 5,
+   "line": 5,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 15,
+     "calls": 104
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 21,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 24,
+   "level": 5,
+   "line": 6,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 14,
+     "calls": 104
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 21,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 36,
+   "level": 1,
+   "line": 0,
+   "sign": 0,
+   "sites": [
+    {
+     "real": 42994453109830071052176811,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 5,
+     "calls": 104
+    },
+    {
+     "real": 42994453109830071052176811,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 16,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 36,
+   "level": 1,
+   "line": 1,
+   "sign": 0,
+   "sites": [
+    {
+     "real": -44488696125076520512976481,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 7,
+     "calls": 104
+    },
+    {
+     "real": -44488696125076520512976481,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 16,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 36,
+   "level": 1,
+   "line": 2,
+   "sign": 0,
+   "sites": [
+    {
+     "real": -17226027388465345739200330,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 4,
+     "calls": 104
+    },
+    {
+     "real": -17226027388465345739200330,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 19,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 36,
+   "level": 5,
+   "line": 0,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 7,
+     "calls": 104
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 36,
+   "level": 5,
+   "line": 1,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 8,
+     "calls": 104
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 36,
+   "level": 5,
+   "line": 2,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 8,
+     "calls": 104
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 18,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 36,
+   "level": 5,
+   "line": 3,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 7,
+     "calls": 104
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 19,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 36,
+   "level": 5,
+   "line": 4,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 7,
+     "calls": 104
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 36,
+   "level": 5,
+   "line": 5,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 7,
+     "calls": 104
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 36,
+   "level": 5,
+   "line": 6,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 8,
+     "calls": 104
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 36,
+   "level": 5,
+   "line": 7,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 10,
+     "calls": 104
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 22,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 36,
+   "level": 5,
+   "line": 8,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 10,
+     "calls": 104
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 18,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 36,
+   "level": 5,
+   "line": 9,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 8,
+     "calls": 104
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 1,
+   "k": 36,
+   "level": 5,
+   "line": 10,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 6,
+     "calls": 104
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 104
+    }
+   ]
+  },
+  {
+   "mask": 2,
+   "k": 24,
+   "level": 1,
+   "line": 0,
+   "sign": 0,
+   "sites": [
+    {
+     "real": -62211318014114320548285608,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 16,
+     "calls": 10
+    },
+    {
+     "real": -62211318014114320548285608,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 20,
+     "calls": 10
+    }
+   ]
+  },
+  {
+   "mask": 2,
+   "k": 24,
+   "level": 1,
+   "line": 1,
+   "sign": 0,
+   "sites": [
+    {
+     "real": 49027724264114320548285608,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 14,
+     "calls": 10
+    },
+    {
+     "real": 49027724264114320548285608,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 20,
+     "calls": 10
+    }
+   ]
+  },
+  {
+   "mask": 2,
+   "k": 24,
+   "level": 2,
+   "line": 0,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 75000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 15,
+     "calls": 10
+    },
+    {
+     "real": 75000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 20,
+     "calls": 10
+    }
+   ]
+  },
+  {
+   "mask": 2,
+   "k": 36,
+   "level": 1,
+   "line": 0,
+   "sign": 0,
+   "sites": [
+    {
+     "real": 31492074553011680777253830,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 4,
+     "calls": 10
+    },
+    {
+     "real": 31492074553011680777253830,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 18,
+     "calls": 10
+    }
+   ]
+  },
+  {
+   "mask": 2,
+   "k": 36,
+   "level": 1,
+   "line": 1,
+   "sign": 0,
+   "sites": [
+    {
+     "real": -63242564285920232905236832,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 6,
+     "calls": 10
+    },
+    {
+     "real": -63242564285920232905236832,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 20,
+     "calls": 10
+    }
+   ]
+  },
+  {
+   "mask": 2,
+   "k": 36,
+   "level": 1,
+   "line": 2,
+   "sign": 0,
+   "sites": [
+    {
+     "real": 5113221666502302127983003,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 2,
+     "calls": 10
+    },
+    {
+     "real": 5113221666502302127983003,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 15,
+     "calls": 10
+    }
+   ]
+  },
+  {
+   "mask": 2,
+   "k": 36,
+   "level": 2,
+   "line": 0,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -75000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 7,
+     "calls": 10
+    },
+    {
+     "real": -75000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 19,
+     "calls": 10
+    }
+   ]
+  },
+  {
+   "mask": 2,
+   "k": 36,
+   "level": 2,
+   "line": 1,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 75000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 9,
+     "calls": 10
+    },
+    {
+     "real": 75000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 20,
+     "calls": 10
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 24,
+   "level": 1,
+   "line": 0,
+   "sign": 0,
+   "sites": [
+    {
+     "real": 10483470048497607277053863,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 10,
+     "calls": 78
+    },
+    {
+     "real": 10483470048497607277053863,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 18,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 24,
+   "level": 1,
+   "line": 1,
+   "sign": 0,
+   "sites": [
+    {
+     "real": -34426726522097607277053863,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 13,
+     "calls": 78
+    },
+    {
+     "real": -34426726522097607277053863,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 20,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 24,
+   "level": 5,
+   "line": 0,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 14,
+     "calls": 78
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 22,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 24,
+   "level": 5,
+   "line": 1,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 15,
+     "calls": 78
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 21,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 24,
+   "level": 5,
+   "line": 2,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 14,
+     "calls": 78
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 21,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 24,
+   "level": 5,
+   "line": 3,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 13,
+     "calls": 78
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 22,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 24,
+   "level": 5,
+   "line": 4,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 78
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 21,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 24,
+   "level": 5,
+   "line": 5,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 15,
+     "calls": 78
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 21,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 24,
+   "level": 5,
+   "line": 6,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 13,
+     "calls": 78
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 21,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 36,
+   "level": 1,
+   "line": 0,
+   "sign": 0,
+   "sites": [
+    {
+     "real": 42994453109830071052176811,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 5,
+     "calls": 78
+    },
+    {
+     "real": 42994453109830071052176811,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 16,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 36,
+   "level": 1,
+   "line": 1,
+   "sign": 0,
+   "sites": [
+    {
+     "real": -44488696125076520512976481,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 7,
+     "calls": 78
+    },
+    {
+     "real": -44488696125076520512976481,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 15,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 36,
+   "level": 1,
+   "line": 2,
+   "sign": 0,
+   "sites": [
+    {
+     "real": -17226027388465345739200330,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 4,
+     "calls": 78
+    },
+    {
+     "real": -17226027388465345739200330,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 19,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 36,
+   "level": 5,
+   "line": 0,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 7,
+     "calls": 78
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 16,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 36,
+   "level": 5,
+   "line": 1,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 8,
+     "calls": 78
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 36,
+   "level": 5,
+   "line": 2,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 8,
+     "calls": 78
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 18,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 36,
+   "level": 5,
+   "line": 3,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 7,
+     "calls": 78
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 19,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 36,
+   "level": 5,
+   "line": 4,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 7,
+     "calls": 78
+    },
+    {
+     "real": -96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 36,
+   "level": 5,
+   "line": 5,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 7,
+     "calls": 78
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 36,
+   "level": 5,
+   "line": 6,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 8,
+     "calls": 78
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 36,
+   "level": 5,
+   "line": 7,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 10,
+     "calls": 78
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 22,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 36,
+   "level": 5,
+   "line": 8,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 9,
+     "calls": 78
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 18,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 36,
+   "level": 5,
+   "line": 9,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 7,
+     "calls": 78
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 17,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 3,
+   "k": 36,
+   "level": 5,
+   "line": 10,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 6,
+     "calls": 78
+    },
+    {
+     "real": 96000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 16,
+     "calls": 78
+    }
+   ]
+  },
+  {
+   "mask": 4,
+   "k": 24,
+   "level": 1,
+   "line": 0,
+   "sign": 0,
+   "sites": [
+    {
+     "real": -62211318014114320548285608,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 15,
+     "calls": 5
+    },
+    {
+     "real": -62211318014114320548285608,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 19,
+     "calls": 5
+    }
+   ]
+  },
+  {
+   "mask": 4,
+   "k": 24,
+   "level": 1,
+   "line": 1,
+   "sign": 0,
+   "sites": [
+    {
+     "real": 49027724264114320548285608,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 13,
+     "calls": 5
+    },
+    {
+     "real": 49027724264114320548285608,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 19,
+     "calls": 5
+    }
+   ]
+  },
+  {
+   "mask": 4,
+   "k": 24,
+   "level": 2,
+   "line": 0,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 75000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 15,
+     "calls": 5
+    },
+    {
+     "real": 75000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 20,
+     "calls": 5
+    }
+   ]
+  },
+  {
+   "mask": 4,
+   "k": 36,
+   "level": 1,
+   "line": 0,
+   "sign": 0,
+   "sites": [
+    {
+     "real": 31492074553011680777253830,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 4,
+     "calls": 5
+    },
+    {
+     "real": 31492074553011680777253830,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 17,
+     "calls": 5
+    }
+   ]
+  },
+  {
+   "mask": 4,
+   "k": 36,
+   "level": 1,
+   "line": 1,
+   "sign": 0,
+   "sites": [
+    {
+     "real": -63242564285920232905236832,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 6,
+     "calls": 5
+    },
+    {
+     "real": -63242564285920232905236832,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 19,
+     "calls": 5
+    }
+   ]
+  },
+  {
+   "mask": 4,
+   "k": 36,
+   "level": 1,
+   "line": 2,
+   "sign": 0,
+   "sites": [
+    {
+     "real": 5113221666502302127983003,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 1,
+     "calls": 5
+    },
+    {
+     "real": 5113221666502302127983003,
+     "imag": 0,
+     "decision": "compatible",
+     "bits": 15,
+     "calls": 5
+    }
+   ]
+  },
+  {
+   "mask": 4,
+   "k": 36,
+   "level": 2,
+   "line": 0,
+   "sign": -1,
+   "sites": [
+    {
+     "real": -75000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 6,
+     "calls": 5
+    },
+    {
+     "real": -75000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 19,
+     "calls": 5
+    }
+   ]
+  },
+  {
+   "mask": 4,
+   "k": 36,
+   "level": 2,
+   "line": 1,
+   "sign": 1,
+   "sites": [
+    {
+     "real": 75000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 8,
+     "calls": 5
+    },
+    {
+     "real": 75000000000000000000000000,
+     "imag": 0,
+     "decision": "outside",
+     "bits": 20,
+     "calls": 5
+    }
+   ]
+  }
+ ]
+}
