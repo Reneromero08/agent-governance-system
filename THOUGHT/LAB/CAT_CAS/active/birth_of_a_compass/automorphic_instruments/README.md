@@ -20,6 +20,26 @@ Scratch payload. It keeps jobs on the same four logical CPUs
 at low priority. The [208–210 replay](one_digit/REPLAY208.md)
 shows the invocation and the separate verification steps.
 
+## Find a Picard study
+
+For the transition from calibration to new measurements, start with
+[Study 292](one_digit/STUDY292.md) and the [Study 293 plan](one_digit/PLAN293.md).
+The table follows the questions the Picard studies ask. Each report gives
+its replay command. Check the plan before comparing scores across studies.
+
+| Question | Report | Design and checks |
+| --- | --- | --- |
+| Can one reflection sector predict the other? | [294 · Sector transfer](picard_transfer294/STUDY294.md) | [Plan](picard_transfer294/PLAN294.md) · [Verifier](picard_transfer294/verify294.py) |
+| Do predictions extend to prime powers? | [295 · Prime powers](picard_powers295/STUDY295.md) | [Plan](picard_powers295/PLAN295.md) · [Verifier](picard_powers295/verify295.py) |
+| Why did matching predictions fail the intervention test? | [296 · Omitted prime](picard_missing296/STUDY296.md) | [Plan](picard_missing296/PLAN296.md) · [Verifier](picard_missing296/verify296.py) |
+| What changes when the gap is inside the wave? | [297 · Interior gap](picard_hole297/STUDY297.md) | [Plan](picard_hole297/PLAN297.md) · [Verifier](picard_hole297/verify297.py) |
+| Where did the transfer evaluation stop? | [298 · Reach](picard_reach298/STUDY298.md) | [Plan](picard_reach298/PLAN298.md) · [Overlap check](picard_reach298/overlap298.py) |
+| Why did the forecast stop before scoring? | [299 · Error budget](picard_budget299/STUDY299.md) | [Plan](picard_budget299/PLAN299.md) · [Control](picard_budget299/CONTROL299.md) · [Stop check](picard_budget299/stop299.py) |
+| Which local choices fit a single wave? | [300 · Global compatibility](picard_global300/STUDY300.md) | [Plan](picard_global300/PLAN300.md) · [Law](picard_global300/LAW300.md) · [Verifier](picard_global300/verify300.py) |
+| Could the infinite tail reverse the pairing? | [301 · Conditional exclusion](picard_tail301/STUDY301.md) | [Plan](picard_tail301/PLAN301.md) · [Verifier](picard_tail301/verify301.py) |
+| Can angular measurements reveal shared constraints? | [302 · Angular gas](picard_gas302/STUDY302.md) | [Plan](picard_gas302/PLAN302.md) · [Verifier](picard_gas302/verify302.py) |
+| Which branch laws can a fourth moment distinguish? | [303 · Original control failure and corrected run](picard_four303/STUDY303.md) | [Plan](picard_four303/PLAN303.md) · [Verifier](picard_four303/verify303.py) |
+
 ## Later experiments on missing prime weights
 
 In the [170 to 178 experiment](spectral_170_178/README.md), ten
