@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/draft_pairs.json",
+  "sha256": "ddc949085b8115ca709b3dbd58e5309f8a1f6efb054f58cc74c4c4e686de9368",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_draft.py check",
+  "limits": "Exact offline prefix verification on two fixed families. Reusing the initial inventory wins both with fewer practice calls. Installed edits have effects, all arms have the same physical query language and the program recompiles. No promotion or throughput claim."
+}
