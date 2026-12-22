@@ -431,7 +431,11 @@ work a direct implementation cannot absorb.
 Test whether adaptive catalysis can replace full jump compilation with
 on-demand generation and exact restoration. Charge replay and storage.
 
-**Active · three rounds frozen.** Stop after the transfer test.
+**Complete · 3/3 · transfer pruned.** [Results](DEMAND_RESULT.md)
+· [Receipt](demand_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222032138.md).
+Demand at the whole-state scale replayed every trip. The local
+generator handles width 128 without a global map and restores exactly,
+but direct shares its reuse. C-Wall 2 remains open.
 
 ## Persistent research goal · changed endpoints targeting C-Wall 2
 

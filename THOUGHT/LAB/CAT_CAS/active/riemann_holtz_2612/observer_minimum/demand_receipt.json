@@ -1,0 +1,2020 @@
+{
+  "harness": {
+    "alpha_top": 0.2491,
+    "marginal_vs_sqrtT": 481.25,
+    "ratios_vs_sqrtT": [
+      1949.375,
+      975.1875,
+      968.5938,
+      484.7969,
+      483.0234
+    ],
+    "records": [
+      {
+        "T": 64,
+        "peak_bits": 15595,
+        "ratio_vs_sqrtT": 1949.375,
+        "t": 8,
+        "w": 8
+      },
+      {
+        "T": 256,
+        "peak_bits": 15603,
+        "ratio_vs_sqrtT": 975.1875,
+        "t": 16,
+        "w": 16
+      },
+      {
+        "T": 1024,
+        "peak_bits": 30995,
+        "ratio_vs_sqrtT": 968.5938,
+        "t": 32,
+        "w": 32
+      },
+      {
+        "T": 4096,
+        "peak_bits": 31027,
+        "ratio_vs_sqrtT": 484.7969,
+        "t": 64,
+        "w": 64
+      },
+      {
+        "T": 16384,
+        "peak_bits": 61827,
+        "ratio_vs_sqrtT": 483.0234,
+        "t": 128,
+        "w": 128
+      }
+    ],
+    "target": "balanced_s5_pingpong",
+    "verdict": "PRUNED_NO_SUB_SQRT_SCALING"
+  },
+  "held": [
+    {
+      "case": 0,
+      "clean": 15594,
+      "eager": 1440,
+      "hits": 3,
+      "k": 2,
+      "matched": 58,
+      "misses": 29,
+      "raw": 64,
+      "run_predicates": 60,
+      "run_products": 52,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 74,
+          "probes": 8,
+          "products": 74
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 82,
+          "probes": 12,
+          "products": 80
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 8
+    },
+    {
+      "case": 1,
+      "clean": 15594,
+      "eager": 1440,
+      "hits": 4,
+      "k": 2,
+      "matched": 56,
+      "misses": 28,
+      "raw": 64,
+      "run_predicates": 53,
+      "run_products": 44,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 72,
+          "probes": 8,
+          "products": 72
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 64,
+          "probes": 4,
+          "products": 62
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 8
+    },
+    {
+      "case": 2,
+      "clean": 15594,
+      "eager": 1440,
+      "hits": 1,
+      "k": 2,
+      "matched": 62,
+      "misses": 31,
+      "raw": 64,
+      "run_predicates": 59,
+      "run_products": 53,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 78,
+          "probes": 8,
+          "products": 78
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 74,
+          "probes": 6,
+          "products": 72
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 8
+    },
+    {
+      "case": 3,
+      "clean": 15594,
+      "eager": 1440,
+      "hits": 2,
+      "k": 2,
+      "matched": 60,
+      "misses": 30,
+      "raw": 64,
+      "run_predicates": 55,
+      "run_products": 46,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 76,
+          "probes": 8,
+          "products": 76
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 84,
+          "probes": 12,
+          "products": 82
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 8
+    },
+    {
+      "case": 4,
+      "clean": 15594,
+      "eager": 1440,
+      "hits": 1,
+      "k": 2,
+      "matched": 62,
+      "misses": 31,
+      "raw": 64,
+      "run_predicates": 60,
+      "run_products": 54,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 78,
+          "probes": 8,
+          "products": 78
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 66,
+          "probes": 2,
+          "products": 64
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 8
+    },
+    {
+      "case": 5,
+      "clean": 15594,
+      "eager": 1440,
+      "hits": 1,
+      "k": 2,
+      "matched": 62,
+      "misses": 31,
+      "raw": 64,
+      "run_predicates": 59,
+      "run_products": 54,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 78,
+          "probes": 8,
+          "products": 78
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 66,
+          "probes": 2,
+          "products": 64
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 8
+    },
+    {
+      "case": 6,
+      "clean": 15594,
+      "eager": 1440,
+      "hits": 2,
+      "k": 2,
+      "matched": 60,
+      "misses": 30,
+      "raw": 64,
+      "run_predicates": 59,
+      "run_products": 51,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 76,
+          "probes": 8,
+          "products": 76
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 64,
+          "probes": 2,
+          "products": 62
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 8
+    },
+    {
+      "case": 7,
+      "clean": 15594,
+      "eager": 1440,
+      "hits": 0,
+      "k": 2,
+      "matched": 64,
+      "misses": 32,
+      "raw": 64,
+      "run_predicates": 62,
+      "run_products": 57,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 80,
+          "probes": 8,
+          "products": 80
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 76,
+          "probes": 6,
+          "products": 74
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 8
+    },
+    {
+      "case": "zero",
+      "clean": 15594,
+      "eager": 1440,
+      "hits": 1,
+      "k": 2,
+      "matched": 62,
+      "misses": 31,
+      "raw": 64,
+      "run_predicates": 55,
+      "run_products": 48,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 78,
+          "probes": 8,
+          "products": 78
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 66,
+          "probes": 2,
+          "products": 64
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 8
+    },
+    {
+      "case": "one",
+      "clean": 15594,
+      "eager": 1440,
+      "hits": 5,
+      "k": 2,
+      "matched": 54,
+      "misses": 27,
+      "raw": 64,
+      "run_predicates": 50,
+      "run_products": 41,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 70,
+          "probes": 8,
+          "products": 70
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 58,
+          "probes": 2,
+          "products": 56
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 8
+    },
+    {
+      "case": "alternating",
+      "clean": 15594,
+      "eager": 1440,
+      "hits": 0,
+      "k": 2,
+      "matched": 64,
+      "misses": 32,
+      "raw": 64,
+      "run_predicates": 62,
+      "run_products": 55,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 80,
+          "probes": 8,
+          "products": 80
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 72,
+          "probes": 4,
+          "products": 70
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 8
+    },
+    {
+      "case": 0,
+      "clean": 15602,
+      "eager": 1440,
+      "hits": 6,
+      "k": 2,
+      "matched": 244,
+      "misses": 122,
+      "raw": 256,
+      "run_predicates": 231,
+      "run_products": 203,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 276,
+          "probes": 16,
+          "products": 276
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 252,
+          "probes": 4,
+          "products": 250
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 16
+    },
+    {
+      "case": 1,
+      "clean": 15602,
+      "eager": 1440,
+      "hits": 10,
+      "k": 2,
+      "matched": 236,
+      "misses": 118,
+      "raw": 256,
+      "run_predicates": 221,
+      "run_products": 191,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 268,
+          "probes": 16,
+          "products": 268
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 240,
+          "probes": 2,
+          "products": 238
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 16
+    },
+    {
+      "case": 2,
+      "clean": 15602,
+      "eager": 1440,
+      "hits": 15,
+      "k": 2,
+      "matched": 226,
+      "misses": 113,
+      "raw": 256,
+      "run_predicates": 208,
+      "run_products": 178,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 258,
+          "probes": 16,
+          "products": 258
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 230,
+          "probes": 2,
+          "products": 228
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 16
+    },
+    {
+      "case": 3,
+      "clean": 15602,
+      "eager": 1440,
+      "hits": 15,
+      "k": 2,
+      "matched": 226,
+      "misses": 113,
+      "raw": 256,
+      "run_predicates": 224,
+      "run_products": 196,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 258,
+          "probes": 16,
+          "products": 258
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 234,
+          "probes": 4,
+          "products": 232
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 16
+    },
+    {
+      "case": 4,
+      "clean": 15602,
+      "eager": 1440,
+      "hits": 18,
+      "k": 2,
+      "matched": 220,
+      "misses": 110,
+      "raw": 256,
+      "run_predicates": 209,
+      "run_products": 179,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 252,
+          "probes": 16,
+          "products": 252
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 224,
+          "probes": 2,
+          "products": 222
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 16
+    },
+    {
+      "case": 5,
+      "clean": 15602,
+      "eager": 1440,
+      "hits": 7,
+      "k": 2,
+      "matched": 242,
+      "misses": 121,
+      "raw": 256,
+      "run_predicates": 243,
+      "run_products": 218,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 274,
+          "probes": 16,
+          "products": 274
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 246,
+          "probes": 2,
+          "products": 244
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 16
+    },
+    {
+      "case": 6,
+      "clean": 15602,
+      "eager": 1440,
+      "hits": 14,
+      "k": 2,
+      "matched": 228,
+      "misses": 114,
+      "raw": 256,
+      "run_predicates": 221,
+      "run_products": 193,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 260,
+          "probes": 16,
+          "products": 260
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 232,
+          "probes": 2,
+          "products": 230
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 16
+    },
+    {
+      "case": 7,
+      "clean": 15602,
+      "eager": 1440,
+      "hits": 7,
+      "k": 2,
+      "matched": 242,
+      "misses": 121,
+      "raw": 256,
+      "run_predicates": 219,
+      "run_products": 190,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 274,
+          "probes": 16,
+          "products": 274
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 246,
+          "probes": 2,
+          "products": 244
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 16
+    },
+    {
+      "case": "zero",
+      "clean": 15602,
+      "eager": 1440,
+      "hits": 9,
+      "k": 2,
+      "matched": 238,
+      "misses": 119,
+      "raw": 256,
+      "run_predicates": 230,
+      "run_products": 206,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 270,
+          "probes": 16,
+          "products": 270
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 246,
+          "probes": 4,
+          "products": 244
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 16
+    },
+    {
+      "case": "one",
+      "clean": 15602,
+      "eager": 1440,
+      "hits": 23,
+      "k": 2,
+      "matched": 210,
+      "misses": 105,
+      "raw": 256,
+      "run_predicates": 213,
+      "run_products": 184,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 242,
+          "probes": 16,
+          "products": 242
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 214,
+          "probes": 2,
+          "products": 212
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 16
+    },
+    {
+      "case": "alternating",
+      "clean": 15602,
+      "eager": 1440,
+      "hits": 12,
+      "k": 2,
+      "matched": 232,
+      "misses": 116,
+      "raw": 256,
+      "run_predicates": 234,
+      "run_products": 204,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 264,
+          "probes": 16,
+          "products": 264
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 236,
+          "probes": 2,
+          "products": 234
+        }
+      ],
+      "slots": 960,
+      "tail": 0,
+      "w": 16
+    },
+    {
+      "case": 0,
+      "clean": 30994,
+      "eager": 3424,
+      "hits": 33,
+      "k": 3,
+      "matched": 925,
+      "misses": 287,
+      "raw": 1024,
+      "run_predicates": 924,
+      "run_products": 803,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 989,
+          "probes": 32,
+          "products": 989
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 937,
+          "probes": 6,
+          "products": 935
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 32
+    },
+    {
+      "case": 1,
+      "clean": 30994,
+      "eager": 3424,
+      "hits": 30,
+      "k": 3,
+      "matched": 934,
+      "misses": 290,
+      "raw": 1024,
+      "run_predicates": 922,
+      "run_products": 814,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 998,
+          "probes": 32,
+          "products": 998
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 942,
+          "probes": 4,
+          "products": 940
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 32
+    },
+    {
+      "case": 2,
+      "clean": 30994,
+      "eager": 3424,
+      "hits": 33,
+      "k": 3,
+      "matched": 925,
+      "misses": 287,
+      "raw": 1024,
+      "run_predicates": 907,
+      "run_products": 780,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 989,
+          "probes": 32,
+          "products": 989
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 929,
+          "probes": 2,
+          "products": 927
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 32
+    },
+    {
+      "case": 3,
+      "clean": 30994,
+      "eager": 3424,
+      "hits": 27,
+      "k": 3,
+      "matched": 943,
+      "misses": 293,
+      "raw": 1024,
+      "run_predicates": 934,
+      "run_products": 823,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 1007,
+          "probes": 32,
+          "products": 1007
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 947,
+          "probes": 2,
+          "products": 945
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 32
+    },
+    {
+      "case": 4,
+      "clean": 30994,
+      "eager": 3424,
+      "hits": 32,
+      "k": 3,
+      "matched": 928,
+      "misses": 288,
+      "raw": 1024,
+      "run_predicates": 910,
+      "run_products": 799,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 992,
+          "probes": 32,
+          "products": 992
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 940,
+          "probes": 6,
+          "products": 938
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 32
+    },
+    {
+      "case": 5,
+      "clean": 30994,
+      "eager": 3424,
+      "hits": 36,
+      "k": 3,
+      "matched": 916,
+      "misses": 284,
+      "raw": 1024,
+      "run_predicates": 908,
+      "run_products": 797,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 980,
+          "probes": 32,
+          "products": 980
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 924,
+          "probes": 4,
+          "products": 922
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 32
+    },
+    {
+      "case": 6,
+      "clean": 30994,
+      "eager": 3424,
+      "hits": 37,
+      "k": 3,
+      "matched": 913,
+      "misses": 283,
+      "raw": 1024,
+      "run_predicates": 910,
+      "run_products": 790,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 977,
+          "probes": 32,
+          "products": 977
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 921,
+          "probes": 4,
+          "products": 919
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 32
+    },
+    {
+      "case": 7,
+      "clean": 30994,
+      "eager": 3424,
+      "hits": 24,
+      "k": 3,
+      "matched": 952,
+      "misses": 296,
+      "raw": 1024,
+      "run_predicates": 931,
+      "run_products": 812,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 1016,
+          "probes": 32,
+          "products": 1016
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 964,
+          "probes": 6,
+          "products": 962
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 32
+    },
+    {
+      "case": "zero",
+      "clean": 30994,
+      "eager": 3424,
+      "hits": 32,
+      "k": 3,
+      "matched": 928,
+      "misses": 288,
+      "raw": 1024,
+      "run_predicates": 890,
+      "run_products": 775,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 992,
+          "probes": 32,
+          "products": 992
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 932,
+          "probes": 2,
+          "products": 930
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 32
+    },
+    {
+      "case": "one",
+      "clean": 30994,
+      "eager": 3424,
+      "hits": 26,
+      "k": 3,
+      "matched": 946,
+      "misses": 294,
+      "raw": 1024,
+      "run_predicates": 859,
+      "run_products": 755,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 1010,
+          "probes": 32,
+          "products": 1010
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 954,
+          "probes": 4,
+          "products": 952
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 32
+    },
+    {
+      "case": "alternating",
+      "clean": 30994,
+      "eager": 3424,
+      "hits": 39,
+      "k": 3,
+      "matched": 907,
+      "misses": 281,
+      "raw": 1024,
+      "run_predicates": 905,
+      "run_products": 786,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 971,
+          "probes": 32,
+          "products": 971
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 911,
+          "probes": 2,
+          "products": 909
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 32
+    },
+    {
+      "case": 0,
+      "clean": 31026,
+      "eager": 3424,
+      "hits": 398,
+      "k": 3,
+      "matched": 2902,
+      "misses": 946,
+      "raw": 4096,
+      "run_predicates": 3670,
+      "run_products": 3196,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 3030,
+          "probes": 64,
+          "products": 3030
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 2906,
+          "probes": 2,
+          "products": 2904
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 64
+    },
+    {
+      "case": 1,
+      "clean": 31026,
+      "eager": 3424,
+      "hits": 391,
+      "k": 3,
+      "matched": 2923,
+      "misses": 953,
+      "raw": 4096,
+      "run_predicates": 3610,
+      "run_products": 3125,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 3051,
+          "probes": 64,
+          "products": 3051
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 2927,
+          "probes": 2,
+          "products": 2925
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 64
+    },
+    {
+      "case": 2,
+      "clean": 31026,
+      "eager": 3424,
+      "hits": 383,
+      "k": 3,
+      "matched": 2947,
+      "misses": 961,
+      "raw": 4096,
+      "run_predicates": 3707,
+      "run_products": 3230,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 3075,
+          "probes": 64,
+          "products": 3075
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 2955,
+          "probes": 4,
+          "products": 2953
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 64
+    },
+    {
+      "case": 3,
+      "clean": 31026,
+      "eager": 3424,
+      "hits": 391,
+      "k": 3,
+      "matched": 2923,
+      "misses": 953,
+      "raw": 4096,
+      "run_predicates": 3679,
+      "run_products": 3212,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 3051,
+          "probes": 64,
+          "products": 3051
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 2943,
+          "probes": 10,
+          "products": 2941
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 64
+    },
+    {
+      "case": 4,
+      "clean": 31026,
+      "eager": 3424,
+      "hits": 385,
+      "k": 3,
+      "matched": 2941,
+      "misses": 959,
+      "raw": 4096,
+      "run_predicates": 3645,
+      "run_products": 3190,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 3069,
+          "probes": 64,
+          "products": 3069
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 2953,
+          "probes": 6,
+          "products": 2951
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 64
+    },
+    {
+      "case": 5,
+      "clean": 31026,
+      "eager": 3424,
+      "hits": 376,
+      "k": 3,
+      "matched": 2968,
+      "misses": 968,
+      "raw": 4096,
+      "run_predicates": 3656,
+      "run_products": 3167,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 3096,
+          "probes": 64,
+          "products": 3096
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 2988,
+          "probes": 10,
+          "products": 2986
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 64
+    },
+    {
+      "case": 6,
+      "clean": 31026,
+      "eager": 3424,
+      "hits": 359,
+      "k": 3,
+      "matched": 3019,
+      "misses": 985,
+      "raw": 4096,
+      "run_predicates": 3638,
+      "run_products": 3160,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 3147,
+          "probes": 64,
+          "products": 3147
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 3031,
+          "probes": 6,
+          "products": 3029
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 64
+    },
+    {
+      "case": 7,
+      "clean": 31026,
+      "eager": 3424,
+      "hits": 385,
+      "k": 3,
+      "matched": 2941,
+      "misses": 959,
+      "raw": 4096,
+      "run_predicates": 3641,
+      "run_products": 3171,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 3069,
+          "probes": 64,
+          "products": 3069
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 2945,
+          "probes": 2,
+          "products": 2943
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 64
+    },
+    {
+      "case": "zero",
+      "clean": 31026,
+      "eager": 3424,
+      "hits": 384,
+      "k": 3,
+      "matched": 2944,
+      "misses": 960,
+      "raw": 4096,
+      "run_predicates": 3592,
+      "run_products": 3114,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 3072,
+          "probes": 64,
+          "products": 3072
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 2956,
+          "probes": 6,
+          "products": 2954
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 64
+    },
+    {
+      "case": "one",
+      "clean": 31026,
+      "eager": 3424,
+      "hits": 405,
+      "k": 3,
+      "matched": 2881,
+      "misses": 939,
+      "raw": 4096,
+      "run_predicates": 3525,
+      "run_products": 3042,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 3009,
+          "probes": 64,
+          "products": 3009
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 2901,
+          "probes": 10,
+          "products": 2899
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 64
+    },
+    {
+      "case": "alternating",
+      "clean": 31026,
+      "eager": 3424,
+      "hits": 378,
+      "k": 3,
+      "matched": 2962,
+      "misses": 966,
+      "raw": 4096,
+      "run_predicates": 3629,
+      "run_products": 3177,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 3090,
+          "probes": 64,
+          "products": 3090
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 2966,
+          "probes": 2,
+          "products": 2964
+        }
+      ],
+      "slots": 1920,
+      "tail": 64,
+      "w": 64
+    },
+    {
+      "case": 0,
+      "clean": 61826,
+      "eager": 7200,
+      "hits": 1562,
+      "k": 4,
+      "matched": 10136,
+      "misses": 2534,
+      "raw": 16384,
+      "run_predicates": 14447,
+      "run_products": 12543,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 10392,
+          "probes": 128,
+          "products": 10392
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 10140,
+          "probes": 2,
+          "products": 10138
+        }
+      ],
+      "slots": 3840,
+      "tail": 0,
+      "w": 128
+    },
+    {
+      "case": 1,
+      "clean": 61826,
+      "eager": 7200,
+      "hits": 1579,
+      "k": 4,
+      "matched": 10068,
+      "misses": 2517,
+      "raw": 16384,
+      "run_predicates": 14565,
+      "run_products": 12636,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 10324,
+          "probes": 128,
+          "products": 10324
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 10072,
+          "probes": 2,
+          "products": 10070
+        }
+      ],
+      "slots": 3840,
+      "tail": 0,
+      "w": 128
+    },
+    {
+      "case": 2,
+      "clean": 61826,
+      "eager": 7200,
+      "hits": 1557,
+      "k": 4,
+      "matched": 10156,
+      "misses": 2539,
+      "raw": 16384,
+      "run_predicates": 14453,
+      "run_products": 12552,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 10412,
+          "probes": 128,
+          "products": 10412
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 10172,
+          "probes": 8,
+          "products": 10170
+        }
+      ],
+      "slots": 3840,
+      "tail": 0,
+      "w": 128
+    },
+    {
+      "case": 3,
+      "clean": 61826,
+      "eager": 7200,
+      "hits": 1573,
+      "k": 4,
+      "matched": 10092,
+      "misses": 2523,
+      "raw": 16384,
+      "run_predicates": 14472,
+      "run_products": 12559,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 10348,
+          "probes": 128,
+          "products": 10348
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 10096,
+          "probes": 2,
+          "products": 10094
+        }
+      ],
+      "slots": 3840,
+      "tail": 0,
+      "w": 128
+    },
+    {
+      "case": 4,
+      "clean": 61826,
+      "eager": 7200,
+      "hits": 1575,
+      "k": 4,
+      "matched": 10084,
+      "misses": 2521,
+      "raw": 16384,
+      "run_predicates": 14505,
+      "run_products": 12580,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 10340,
+          "probes": 128,
+          "products": 10340
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 10088,
+          "probes": 2,
+          "products": 10086
+        }
+      ],
+      "slots": 3840,
+      "tail": 0,
+      "w": 128
+    },
+    {
+      "case": 5,
+      "clean": 61826,
+      "eager": 7200,
+      "hits": 1618,
+      "k": 4,
+      "matched": 9912,
+      "misses": 2478,
+      "raw": 16384,
+      "run_predicates": 14475,
+      "run_products": 12598,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 10168,
+          "probes": 128,
+          "products": 10168
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 9916,
+          "probes": 2,
+          "products": 9914
+        }
+      ],
+      "slots": 3840,
+      "tail": 0,
+      "w": 128
+    },
+    {
+      "case": 6,
+      "clean": 61826,
+      "eager": 7200,
+      "hits": 1547,
+      "k": 4,
+      "matched": 10196,
+      "misses": 2549,
+      "raw": 16384,
+      "run_predicates": 14620,
+      "run_products": 12642,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 10452,
+          "probes": 128,
+          "products": 10452
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 10200,
+          "probes": 2,
+          "products": 10198
+        }
+      ],
+      "slots": 3840,
+      "tail": 0,
+      "w": 128
+    },
+    {
+      "case": 7,
+      "clean": 61826,
+      "eager": 7200,
+      "hits": 1567,
+      "k": 4,
+      "matched": 10116,
+      "misses": 2529,
+      "raw": 16384,
+      "run_predicates": 14523,
+      "run_products": 12547,
+      "seeded": [
+        {
+          "changed": 0,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 10372,
+          "probes": 128,
+          "products": 10372
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 10124,
+          "probes": 4,
+          "products": 10122
+        }
+      ],
+      "slots": 3840,
+      "tail": 0,
+      "w": 128
+    },
+    {
+      "case": "zero",
+      "clean": 61826,
+      "eager": 7200,
+      "hits": 1572,
+      "k": 4,
+      "matched": 10096,
+      "misses": 2524,
+      "raw": 16384,
+      "run_predicates": 14373,
+      "run_products": 12504,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 10352,
+          "probes": 128,
+          "products": 10352
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 10100,
+          "probes": 2,
+          "products": 10098
+        }
+      ],
+      "slots": 3840,
+      "tail": 0,
+      "w": 128
+    },
+    {
+      "case": "one",
+      "clean": 61826,
+      "eager": 7200,
+      "hits": 1592,
+      "k": 4,
+      "matched": 10016,
+      "misses": 2504,
+      "raw": 16384,
+      "run_predicates": 14300,
+      "run_products": 12385,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 10272,
+          "probes": 128,
+          "products": 10272
+        },
+        {
+          "changed": 1,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 10020,
+          "probes": 2,
+          "products": 10018
+        }
+      ],
+      "slots": 3840,
+      "tail": 0,
+      "w": 128
+    },
+    {
+      "case": "alternating",
+      "clean": 61826,
+      "eager": 7200,
+      "hits": 1584,
+      "k": 4,
+      "matched": 10048,
+      "misses": 2512,
+      "raw": 16384,
+      "run_predicates": 14542,
+      "run_products": 12679,
+      "seeded": [
+        {
+          "changed": 1,
+          "checks": 1,
+          "escape": 0,
+          "predicates": 10304,
+          "probes": 128,
+          "products": 10304
+        },
+        {
+          "changed": 0,
+          "checks": 2,
+          "escape": 0,
+          "predicates": 10052,
+          "probes": 2,
+          "products": 10050
+        }
+      ],
+      "slots": 3840,
+      "tail": 0,
+      "w": 128
+    }
+  ],
+  "small": [
+    {
+      "changed": 68,
+      "escapes": 0,
+      "fold_reads": 634,
+      "generated": 2248,
+      "hit_tests": 20,
+      "hit_wrong": 20,
+      "hits": 28,
+      "misses": 1124,
+      "repair_damaged": 68,
+      "repair_wrong": 0,
+      "restored": 128,
+      "route_damaged": 0,
+      "route_wrong": 128,
+      "seeded": 128,
+      "w": 6
+    },
+    {
+      "changed": 251,
+      "escapes": 0,
+      "fold_reads": 3072,
+      "generated": 15694,
+      "hit_tests": 171,
+      "hit_wrong": 171,
+      "hits": 345,
+      "misses": 7847,
+      "repair_damaged": 251,
+      "repair_wrong": 0,
+      "restored": 512,
+      "route_damaged": 0,
+      "route_wrong": 512,
+      "seeded": 512,
+      "w": 8
+    },
+    {
+      "changed": 1040,
+      "escapes": 0,
+      "fold_reads": 14320,
+      "generated": 97364,
+      "hit_tests": 898,
+      "hit_wrong": 898,
+      "hits": 2518,
+      "misses": 48682,
+      "repair_damaged": 1040,
+      "repair_wrong": 0,
+      "restored": 2048,
+      "route_damaged": 0,
+      "route_wrong": 2048,
+      "seeded": 2048,
+      "w": 10
+    },
+    {
+      "changed": 4161,
+      "escapes": 0,
+      "fold_reads": 65618,
+      "generated": 553338,
+      "hit_tests": 3998,
+      "hit_wrong": 3998,
+      "hits": 18243,
+      "misses": 276669,
+      "repair_damaged": 4161,
+      "repair_wrong": 0,
+      "restored": 8192,
+      "route_damaged": 0,
+      "route_wrong": 8192,
+      "seeded": 8192,
+      "w": 12
+    }
+  ],
+  "sources": {
+    "DEMAND.md": "13e0c5304ce4ab9b77c03e9f01bf17d8f65d188acf2bfb834afa26b72ba9d4d9",
+    "cand_s5_demand.py": "fb03b8d6fe251a5901e44f4edb3fb97dd12327f844763e08940acce147d29093",
+    "changed_receipt.json": "f33974636afaed814f1ee39021844c74fb0648749e132eaf9942eefc99032fa3",
+    "core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+    "demand_check.py": "6fe686d807d9180c49f937bb33c131aa290bac040e227a9c08a9814e817dd67f",
+    "endpoint_audit.py": "4faa497ca8e3cb2b425e7200988377e190b1a05cd51d1152a2eba8f7825b22b7",
+    "endpoint_receipt.json": "16af8ded7e2e7a5b7f80f6a9f9dfa2990f40206f1430f316dd7d8dd45994cf9d"
+  },
+  "whole": {
+    "original": [
+      {
+        "cases": 128,
+        "leaves": 384,
+        "nodes": 512,
+        "requests": 512,
+        "saved_trips": 0,
+        "w": 6
+      },
+      {
+        "cases": 512,
+        "leaves": 2048,
+        "nodes": 3072,
+        "requests": 3072,
+        "saved_trips": 0,
+        "w": 8
+      },
+      {
+        "cases": 2048,
+        "leaves": 10240,
+        "nodes": 16384,
+        "requests": 16384,
+        "saved_trips": 0,
+        "w": 10
+      },
+      {
+        "cases": 8192,
+        "leaves": 49152,
+        "nodes": 81920,
+        "requests": 81920,
+        "saved_trips": 0,
+        "w": 12
+      }
+    ],
+    "two_cycle": {
+      "hits": 3,
+      "leaves": 2,
+      "nodes": 5,
+      "requests": 8
+    }
+  },
+  "witnesses": [
+    {
+      "escape": 0,
+      "long_checks": 2,
+      "short_checks": 1,
+      "t": 6,
+      "w": 14
+    },
+    {
+      "escape": 1,
+      "long_checks": 1,
+      "short_checks": 1,
+      "t": 8,
+      "w": 14
+    },
+    {
+      "escape": 0,
+      "long_checks": 2,
+      "short_checks": 1,
+      "t": 6,
+      "w": 124
+    },
+    {
+      "escape": 1,
+      "long_checks": 1,
+      "short_checks": 1,
+      "t": 8,
+      "w": 124
+    }
+  ]
+}
