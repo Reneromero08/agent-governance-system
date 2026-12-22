@@ -206,12 +206,8 @@ def call_index(pins, rules, *, deadline, hot=None):
             import impact
         if any(parent.as_posix() in pins for name in hot for parent in Path(name).parents):
             raise ValueError("Calls overlay crosses a gitlink")
-        try:
-            with call_overlay.bindings(ROOT, STATE / "cache/calls", hot, impact.InputScan(ROOT)) as mounts:
-                run = run_calls(call_command(pins, mounts), deadline)
-        except call_overlay.InputMoved:
-            print("calls: input changed before indexing. Waiting for the watcher.", flush=True)
-            return None
+        with call_overlay.bindings(ROOT, STATE / "cache/calls", hot, impact.InputScan(ROOT)) as mounts:
+            run = run_calls(call_command(pins, mounts), deadline)
     else:
         run = run_calls(call_command(pins), deadline)
     if run.returncode:
@@ -230,7 +226,7 @@ def call_index(pins, rules, *, deadline, hot=None):
     return {k: result[k] for k in ("files_indexed", "nodes", "edges")}
 
 
-def document_paths(paths):
+def document_paths(paths, *, with_stat=False):
     """Validate only the requested leaves and recheck their shared parents."""
     # The isolated XERJ subprocess has no checkout or sibling modules.
     if __package__:
@@ -242,16 +238,47 @@ def document_paths(paths):
     for path in paths:
         if scan is None:
             scan = impact.InputScan(ROOT)
-        scan.regular_stat(path)
-        yield path
+        info = scan.regular_stat(path)
+        yield (path, info) if with_stat else path
     if scan is not None:
         scan.verify()
 
 
-def semantic_paths(files, suffixes):
+def semantic_paths(files, suffixes, *, with_stat=False):
     paths = (Path(name) for name in sorted(files) if name != "AGENTS.md")
-    for relative in document_paths(p for p in paths if p.suffix.lower() in suffixes):
-        yield ROOT / relative
+    selected = (p for p in paths if p.suffix.lower() in suffixes)
+    for relative, info in document_paths(selected, with_stat=True):
+        yield (ROOT / relative, info) if with_stat else ROOT / relative
+
+
+def semantic_text(path, files):
+    """Semble suppresses OSError during chunking. Never silently drop an input."""
+    name = str(path.relative_to(ROOT))
+    try:
+        data = path.read_bytes()
+    except (FileNotFoundError, NotADirectoryError) as exc:
+        raise call_overlay.InputMoved(name) from exc
+    except OSError as exc:
+        raise RuntimeError(f"Cannot read semantic input {name}") from exc
+    if hashlib.sha256(data).hexdigest() != files[name]:
+        raise call_overlay.InputMoved(name)
+    return data.decode(errors="replace").replace("\r\n", "\n").replace("\r", "\n")
+
+
+def semantic_stats(create, files, suffixes, display_root, previous, skipped):
+    """Use the validated lstat instead of Semble's second, error-suppressing stat."""
+    rows = []
+    try:
+        for path, info in semantic_paths(files, suffixes, with_stat=True):
+            status = create.get_file_status(path, info)
+            if status is create.FileStatus.TOO_LARGE:
+                skipped.append(str(path))
+            if status is create.FileStatus.VALID:
+                name = str(path.relative_to(display_root) if display_root else path)
+                rows.append((path, name, info.st_mtime_ns, previous.get(name)))
+    except (FileNotFoundError, NotADirectoryError) as exc:
+        raise call_overlay.InputMoved(call_overlay.moved_path(ROOT, exc, files)) from exc
+    return rows
 
 
 def semantic(request):
@@ -264,7 +291,7 @@ def semantic(request):
                       SEMBLE_SPARSE_MODEL_NAME=str(BASE / "models/shimmer"))
     sys.path.insert(0, str(TOOLS / "sem_packages"))
     from semble import ContentType, SembleIndex
-    from semble.index import index, create
+    from semble.index import index, create, files as file_io
     from semble.index.types import PreviousIndex
     from semble.index.dense import load_model
     index.save_search_stats = lambda *a, **kw: None
@@ -280,12 +307,14 @@ def semantic(request):
 
     supported = set()
 
-    def walk(root, extensions):
+    def stats(root, extensions, display_root, previous_manifest, skipped_large):
         suffixes = set(extensions)
         supported.update(suffixes)
-        yield from semantic_paths(files, suffixes)
+        return semantic_stats(create, files, suffixes, display_root, previous_manifest, skipped_large)
 
-    create.walk_files = walk
+    # Private, single-use subprocess. Cover both empty-file checks and chunk reads.
+    create._stat_files = stats
+    create.read_file_text = file_io.read_file_text = lambda path: semantic_text(path, files)
     previous = None
     if slot is not None:
         try:
@@ -298,7 +327,10 @@ def semantic(request):
         except (OSError, ValueError):
             previous = None
     model, name = load_model()
-    result = index._build(ROOT, model, name, tuple(ContentType), False, previous)
+    try:
+        result = index._build(ROOT, model, name, tuple(ContentType), False, previous)
+    except call_overlay.InputMoved as exc:
+        return {"moved": exc.args[0]}
     new = int(slot == 0)
     result.save(paths[new])
     (paths[new] / "hashes.json").write_text(json.dumps(files))
@@ -433,11 +465,16 @@ def call_inputs(live):
     return call_key(live, files, pins), pins, source_rules(files), hot
 
 
-def overlay_changed(live, hot):
-    with closing(live.graph.readonly(live.DB)) as db:
-        db.execute("BEGIN")
-        return any(db.execute("SELECT sha FROM files WHERE path=?", (p,)).fetchone() != (sha,)
-                   for p, sha in hot.items())
+def watcher_advanced(live, name, sha):
+    """Wait only on conflicts. Poll one indexed row without holding a read lock."""
+    for attempt in range(21):
+        if attempt:
+            time.sleep(5)
+        with closing(live.graph.readonly(live.DB)) as db:
+            row = db.execute("SELECT sha FROM files WHERE path=?", (name,)).fetchone()
+        if row != (sha,):
+            return True
+    return False
 
 
 def memory_pressure():
@@ -511,11 +548,18 @@ def refresh_calls(live, old):
             return
         if attempt and deadline - time.monotonic() < CALL_SECONDS:
             break
-        summary = call_index(pins, rules, deadline=deadline, hot=hot)
+        moved = None
+        try:
+            summary = call_index(pins, rules, deadline=deadline, hot=hot)
+        except call_overlay.InputMoved as exc:
+            moved = exc.args[0]
+            summary = None
         if summary is not None:
             old = publish("calls", summary, generation, old)
             print("calls", summary, flush=True)
-            if not attempt and hot and overlay_changed(live, hot):
+            if not attempt:
+                # A cold source can move too. Compare the complete symbol key,
+                # including new names and gitlinks, without walking the checkout.
                 start = memory_pressure()
                 generation, pins, rules, hot = call_inputs(live)
                 continue
@@ -526,6 +570,12 @@ def refresh_calls(live, old):
         record("calls", old)
         if attempt:
             break
+        if moved:
+            if not watcher_advanced(live, moved, hot[moved]):
+                break
+            start = memory_pressure()
+            generation, pins, rules, hot = call_inputs(live)
+            continue
         # The watcher polls every 20s. Wait for two matching code snapshots,
         # with no SQLite transaction held while sleeping or indexing.
         generation, pins, rules, hot = call_inputs(live)
@@ -558,15 +608,13 @@ def document_batch(live, generation, files, indexed, cached):
                 rows.append((path, keep[path], relative.stem + "\n" + text))
             else:
                 return generation, keep, rows
-        except FileNotFoundError:
+        except (FileNotFoundError, NotADirectoryError) as exc:
             # A rename can race either a leaf read or the parent recheck.
-            conflict = None
+            conflict = call_overlay.moved_path(ROOT, exc, keep)
         if not attempt:
+            if not watcher_advanced(live, conflict, keep[conflict]):
+                return None
             generation, files, _ = snapshot(live)
-            if (files.get(conflict) == keep[conflict] if conflict else keep.keys() <= files.keys()):
-                # The watcher polls every 20s. No transaction or worker is open.
-                time.sleep(25)
-                generation, files, _ = snapshot(live)
     return None
 
 
@@ -596,6 +644,24 @@ def sync_documents(db, keep, indexed, cached, rows, old, start):
     return worker
 
 
+def semantic_batch(live, generation, files, old, start):
+    for attempt in range(2):
+        if defer_index("semantic", old, start):
+            return None
+        summary = sem_run(dict(files=files, slot=old.get("slot")))
+        if "moved" not in summary:
+            return semantic_generation(files, summary, generation), summary
+        path = summary["moved"]
+        if attempt or not watcher_advanced(live, path, files[path]):
+            record("semantic", dict(old, deferred=int(time.time()), pressure="semantic input moved"))
+            print("semantic: inputs still changing. Keeping previous slot.", flush=True)
+            return None
+        start = memory_pressure()
+        generation, files, _ = snapshot(live)
+        if index_current("semantic", old, semantic_generation(files, old, generation)):
+            return None
+
+
 def refresh(name):
     import fcntl
     if name not in ("calls", "semantic", "docs"):
@@ -616,10 +682,10 @@ def refresh(name):
             return
         worker_ran = True
         if name == "semantic":
-            if defer_index(name, old, start):
+            batch = semantic_batch(live_graph, generation, files, old, start)
+            if batch is None:
                 return
-            summary = sem_run(dict(files=files, slot=old.get("slot")))
-            generation = semantic_generation(files, summary, generation)
+            generation, summary = batch
         elif name == "docs":
             with closing(sqlite3.connect(BASE / "docs/manifest.db")) as db, db:
                 db.execute("CREATE TABLE IF NOT EXISTS documents(path TEXT PRIMARY KEY,sha)")

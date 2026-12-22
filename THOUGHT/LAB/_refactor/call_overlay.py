@@ -14,6 +14,18 @@ class InputMoved(Exception):
     """The watcher has not yet observed a new version."""
 
 
+def moved_path(root, error, names):
+    """Map a missing parent to one affected leaf in the old snapshot."""
+    if error.filename:
+        parent = Path(error.filename).relative_to(root).as_posix()
+        if parent in names:
+            return parent
+        for name in names:
+            if name.startswith(parent + "/"):
+                return name
+    raise error
+
+
 def recent(db, files, cutoff):
     """Use the same SQLite read transaction as the generation, including drafts."""
     return {name: files[name] for name, in db.execute(
@@ -58,7 +70,7 @@ def bindings(root, cache, inputs, scan):
             try:
                 before = scan.regular_stat(relative)
                 fd = os.open(source, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-            except FileNotFoundError as exc:
+            except (FileNotFoundError, NotADirectoryError) as exc:
                 raise InputMoved(name) from exc
             digest = hashlib.sha256()
             with os.fdopen(fd, "rb") as reader:
@@ -76,5 +88,8 @@ def bindings(root, cache, inputs, scan):
                     raise InputMoved(name)
             target.flush()
             mounts.extend(["--ro-bind", str(path), str(source)])
-        scan.verify()
+        try:
+            scan.verify()
+        except (FileNotFoundError, NotADirectoryError) as exc:
+            raise InputMoved(moved_path(root, exc, inputs)) from exc
         yield mounts

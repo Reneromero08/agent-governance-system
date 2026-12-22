@@ -52,7 +52,9 @@ def test_lagging_watcher_never_starts_native_worker(tmp_path):
     (tmp_path / "cache").mkdir()
     with patch.object(engines, "ROOT", tmp_path), patch.object(engines, "STATE", tmp_path), \
          patch.object(engines, "write_call_policy"), patch.object(engines, "run_calls") as run:
-        assert engines.call_index({}, b"", hot=HOT, deadline=1) is None
+        with pytest.raises(overlay.InputMoved) as conflict:
+            engines.call_index({}, b"", hot=HOT, deadline=1)
+        assert conflict.value.args == (NAME,)
         with pytest.raises(ValueError, match="gitlink"):
             engines.call_index({"THOUGHT/LAB": "pin"}, b"", hot=HOT, deadline=1)
         run.assert_not_called()

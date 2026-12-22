@@ -250,7 +250,6 @@ class SymbolPolicyTests(unittest.TestCase):
         second = ("two", {}, b"two", {"edit.py": "b"})
         for outcome, expected in ((None, "one"), ({"nodes": 30}, "two")):
             with patch.object(engines, "call_inputs", side_effect=[first, second]), \
-                 patch.object(engines, "overlay_changed", return_value=True), \
                  patch.object(engines.time, "sleep") as sleep, \
                  patch.object(engines, "call_index", side_effect=[{"nodes": 20}, outcome]) as run, \
                  patch.object(engines, "record") as record:
@@ -313,7 +312,8 @@ class MemorySchedulingTests(unittest.TestCase):
             self.assertEqual(record.call_args.args[1]["peak_kib"], 2048)
 
     def test_next_timer_resumes_without_changing_call_index_during_stalls(self):
-        samples = [("user", 10, 1, 2), ("user", 11, 3, 2), ("user", 50, 1, 2), ("user", 50, 1, 2)]
+        # The successful run also samples pressure before its final key check.
+        samples = [("user", 10, 1, 2), ("user", 11, 3, 2)] + [("user", 50, 1, 2)] * 3
         with patch.object(engines, "memory_pressure", side_effect=samples), \
              patch.object(engines, "call_inputs", return_value=("fresh", {}, b"", {})), \
              patch.object(engines, "call_index", return_value={"nodes": 5}) as run, \
@@ -844,6 +844,7 @@ class DocumentRaceTests(unittest.TestCase):
         fresh = {"note.md": pin, "AGENTS.md": "skip", "code.py": "skip"}
         with patch.object(engines, "document_paths", side_effect=lambda paths: paths), \
              patch.object(Path, "read_bytes", side_effect=[b"", data, data, data]), \
+             patch.object(engines, "watcher_advanced", return_value=True), \
              patch.object(engines, "snapshot", return_value=("new", fresh, {})) as snapshot, \
              patch.object(engines.time, "sleep") as sleep:
             stale = {"gone.md": hashlib.sha256(b"").hexdigest(), "note.md": "old"}
@@ -857,20 +858,21 @@ class DocumentRaceTests(unittest.TestCase):
     def test_watcher_lag_and_disappearance(self):
         files = {"doc.md": "old"}
         with patch.object(engines, "document_paths", side_effect=lambda paths: paths), \
-             patch.object(Path, "read_bytes", side_effect=FileNotFoundError), \
-             patch.object(engines, "snapshot", side_effect=[("old", files, {}), ("new", {}, {})]), \
-             patch.object(engines.time, "sleep") as sleep:
+             patch.object(Path, "read_bytes", side_effect=FileNotFoundError(2, "gone", engines.ROOT / "doc.md")), \
+             patch.object(engines, "snapshot", return_value=("new", {}, {})), \
+             patch.object(engines, "watcher_advanced", return_value=True) as wait:
             self.assertEqual(engines.document_batch(None, "old", files, {}, {}), ("new", {}, []))
-            sleep.assert_called_once_with(25)
+            wait.assert_called_once_with(None, "doc.md", "old")
 
     def test_unrelated_update_does_not_mask_conflict_or_bypass_checks(self):
         with patch.object(engines, "document_paths", side_effect=lambda paths: paths), \
              patch.object(Path, "read_bytes", return_value=b"different") as read, \
-             patch.object(engines, "snapshot", return_value=("new", {"a.md": "old", "b.md": "new"}, {})), \
-             patch.object(engines.time, "sleep") as sleep:
+             patch.object(engines, "snapshot") as snapshot, \
+             patch.object(engines, "watcher_advanced", return_value=False) as wait:
             self.assertIsNone(engines.document_batch(None, "old", {"a.md": "old"}, {}, {}))
-            sleep.assert_called_once_with(25)
-            self.assertEqual(read.call_count, 2)
+            wait.assert_called_once_with(None, "a.md", "old")
+            snapshot.assert_not_called()
+            read.assert_called_once()
         for error in (ValueError("Linked input directory"), PermissionError()):
             with patch.object(engines, "document_paths", side_effect=error), \
                  self.assertRaises(type(error)):
