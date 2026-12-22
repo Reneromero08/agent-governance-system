@@ -20,6 +20,31 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 ## What must survive until the next instrument arrives?
 
+Use the topic headings below to follow the argument. For a specific
+measurement, open its report first. The test records the question and
+controls, and the paired observations and ledger let you inspect the evidence.
+
+<details>
+<summary>Find the test, data and replay code for the eleven ledger studies</summary>
+
+| Report | Design | Data | Replay sources |
+| --- | --- | --- | --- |
+| [Dependence between discoveries](bearing.md) | [Test](BEARING_TEST.md) | [Pairs](bearing_pairs.json) · [Ledger](bearing_ledger.json) | [Audit](audit_bearing.py) · [Verifier](verify_bearing.py) |
+| [Corrections that replace a test](recourse.md) | [Test](RECOURSE_TEST.md) | [Pairs](recourse_pairs.json) · [Ledger](recourse_ledger.json) | [Audit](audit_recourse.py) · [Verifier](verify_recourse.py) |
+| [Repeated questions](aftermath.md) | [Test](AFTERMATH_TEST.md) | [Pairs](aftermath_pairs.json) · [Ledger](aftermath_ledger.json) | [Audit](audit_aftermath.py) · [Verifier](verify_aftermath.py) |
+| [Choosing the next observation](active_reads.md) | [Test](ACTIVE_READS_TEST.md) | [Pairs](active_reads_pairs.json) · [Ledger](active_reads_ledger.json) | [Audit](audit_active_reads.py) · [Verifier](verify_active_reads.py) |
+| [Consequences hidden by equal counts](relevance.md) | [Test](RELEVANCE_TEST.md) | [Pairs](relevance_pairs.json) · [Ledger](relevance_ledger.json) | [Audit](audit_relevance.py) · [Verifier](verify_relevance.py) |
+| [Choosing a backup](repair_team.md) | [Test](REPAIR_TEAM_TEST.md) | [Pairs](repair_pairs.json) · [Ledger](repair_ledger.json) | [Audit](audit_repair_team.py) · [Verifier](verify_repair_team.py) |
+| [Diversity before transfer](priority_memory.md) | [Test](PRIORITY_MEMORY_TEST.md) | [Pairs](priority_pairs.json) · [Ledger](priority_ledger.json) | [Audit](audit_priority_memory.py) · [Verifier](verify_priority_memory.py) |
+| [Discarded strategies](archive.md) | [Test](ARCHIVE_TEST.md) | [Pairs](archive_pairs.json) · [Ledger](archive_ledger.json) | [Audit](audit_archive.py) · [Verifier](verify_archive.py) |
+| [Pruning and failed transfer](search_rule.md) | [Test](SEARCH_RULE_TEST.md) | [Pairs](search_pairs.json) · [Ledger](search_ledger.json) | [Audit](audit_search_rule.py) · [Verifier](verify_search_rule.py) |
+| [Learning from a wrong decision](feedback.md) | [Test](FEEDBACK_TEST.md) | [Pairs](feedback_pairs.json) · [Ledger](feedback_ledger.json) | [Audit](audit_feedback.py) · [Verifier](verify_feedback.py) |
+| [Adding an instruction](bytecode.md) | [Test](BYTECODE_TEST.md) | [Pairs](bytecode_pairs.json) · [Ledger](bytecode_ledger.json) | [Audit](audit_bytecode.py) · [Verifier](verify_bytecode.py) |
+
+</details>
+
+### Shared references and control
+
 [The delayed reference](delayed_reference.md) returns to the four switches. A one-bit observer can change what it measures first to avoid losing a distinction it cannot yet use.
 
 [Can the observer build the instrument?](invention.md) checks synthesis from anonymous readings and identifies exactly which menus make it possible.
@@ -36,6 +61,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Which successful beliefs deserve a challenge?](challenge.md) derives the minimum audit and identifies when a precise alarm is impossible.
 
+### Learning from repairs and feedback
+
 [Persistent Compass moonshot](GROWTH_TEST.md) · [How many walls can one learner cross?](growth.md) tests whether one discovered instrument enables another on an unfamiliar bench.
 
 [Feedback and silent failure](bough.md) separates necessary rounds from new discoveries and derives the price of checking a route when the learned rules may be wrong.
@@ -51,6 +78,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 [When a prediction becomes an ingredient](kiln.md) follows three successive experiments made possible by generalizing from familiar outcomes.
 
 [When one exception makes every input look essential](chorus.md) removes the two-input assumption, reconstructs exact tables from counts and separates rule growth from sparse changes.
+
+### Which discoveries are necessary?
 
 [Could a technician have supplied every discovery?](canopy.md) replaces every live experiment, checks 96 unchanged learner states and derives the smallest groups needed to expose different test costs.
 
@@ -69,6 +98,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 [When does feedback change what can be built?](clasp.md) derives the exact price of a repair from a recovered cell and separates fixed measurements from adaptive decisions.
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
+
+### Choosing measurements and repairing mistakes
 
 [A necessary reference and a hard limit on the third discovery](bearing.md) found 2,640 dependent transfers. Every recipient repeated a program already identified elsewhere. A fixed order reached the adaptive ceiling.
 
@@ -92,6 +123,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Raw byte language expansion](bytecode.md) solved 11 of 12 held-out tasks. The strict gate failed because threshold interpolation was exact on all four extrema tasks.
 
+### Rival worlds and programmable observations
+
 [Prospective rival worlds](rivals.md) settled 65 long questions. Every settlement returned to a familiar state and was ineligible as a parent. Strict depth peaked at two.
 
 [Signed observations as an executable language](coframe.md) predicted 409 unseen interventions and certified ambiguity on 964 abstentions. Recovery kept strict depth at two.
@@ -106,6 +139,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Question selection from terminal rewards](strategy_stop.md) records the two completed families and the odd-cycle counterexample that stopped gate 027.
 
+### Learning a measurement protocol
+
 [Five adaptive questions or six fixed](protocol_questions.md) recovers the L2 equality partition from binary replies and checks every fixed five-question set.
 
 [Three measurements closed the gap](protocol_closure.md) tests whether L2 generates its own counterexamples and whether the resulting coverage depends on L2.
@@ -113,6 +148,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 [From local readings to a four-station test](protocol_induction.md) reports separate capability and price verdicts after a [stopped acquisition](recursive_stop.md).
 
 [Level 3 protocol language gate](protocol_language.md) tested a learned order-sensitive instruction across three anonymous dispatcher families. The grid margin missed the registered threshold.
+
+### Blind spots and controller memory
 
 [A failed correction becomes the next instrument](weir.md) certifies the dimension of unseen disturbances and gives a family where eight feedback batches are necessary and sufficient.
 
@@ -130,6 +167,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [When a local mystery already has a global answer](shoal.md) shows how the Compass separated identical echoes and spent almost half its launches on questions the rest of the evidence had settled.
 
+### Experiment cost and safe reuse
+
 [The rule that writes the next sensor](thatch.md) follows three program revisions to a minimum-bit encoder and a two-way conflict the learned rule cannot escape.
 
 [Which trials can settle the comparison?](hedge.md) shows how the Compass learned an optimal batching rule and why five sites can require a conditional explanation of failure.
@@ -145,6 +184,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 [When previous experience changes what can be known](chime.md) recovers four populations that no local experiment could identify and proves why one earlier installation always suffices here.
 
 [What evidence makes a learned rule safe to reuse?](rivet.md) counts the unavoidable checkpoint comparisons and tests whether a new learner can replace the old instruments.
+
+### Prediction errors and competing plans
 
 [When a prediction error creates a new test](glyph.md) traces a hidden decoder state missed even after a perfect traffic replay and records the cost loss to direct bisection.
 
