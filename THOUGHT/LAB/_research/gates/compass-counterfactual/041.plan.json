@@ -1,0 +1,33 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/040",
+  "change": "End portfolio tuning. A stalled solver extracts counterexamples to pooling, synthesizes executable observation contexts from calibration only, and uses the induced distinctions in a recursive program search.",
+  "objective": "Recover exact programs beyond all existing strategies by correcting information loss in relevance measurement.",
+  "metric": "Exact answers per 16-task family on new rows and fixed images. Separate new capabilities with counterexamples and deletion loss from competitive advantage.",
+  "direction": "max",
+  "mechanism": "Learn response codes by failed substitutions across unnamed input subsets. Store selected contexts in .holo. Rank intermediate program behaviors by the distinctions they preserve. No supplied decomposition, phase or complement test.",
+  "baseline": "Strongest per family of the retrospective union of 42 old standalone rankings, a direct full response profile, fixed single context, pooled only, shuffled learned distinctions, scalar restart with more width and corner interpolation.",
+  "baseline_reason": "The 42 old rankings define the previous reachable union. Direct profile matching can recover the same partition without learning sparse probes and wins a tie. Fixed context tests whether adaptive choice is needed.",
+  "prediction": "At least one independently witnessed new capability on each family, losing a solve to re-pooling, and at least one more exact program than the strongest alternative for competitive advantage.",
+  "falsifier": "Count a capability only on blind success with a used split of a pooled alias, failed original search, failed re-pooling and absence from all 42 old strategies. Any missed price, failed control or limit stops tuning.",
+  "intervention": "Positive part of exact solves minus same two-pass search with only learned contextual distinctions removed. Require signed gain of at least one and a witnessed rescue in each family.",
+  "negative_control": "Common calibration row reversal must preserve learned sensor programs and answers. Independently scramble labels within pooled classes. Reject any answer leak or codec mismatch.",
+  "uncertainty_method": "One paired census on a new expression shape with all 16 operation assignments per family. Shared inputs and grammars. No population significance inference.",
+  "min_effect": 1,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "vector_subtractions": 44000000,
+    "rank_evaluations": 13000000,
+    "beam": 48,
+    "program_nodes": 256,
+    "packet_bytes": 65536,
+    "context_tests": 3,
+    "calibration_rows": 18432
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "exposure_110241",
+    "difference_110242"
+  ]
+}
