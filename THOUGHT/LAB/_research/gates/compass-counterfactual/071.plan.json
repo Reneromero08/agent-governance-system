@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/070",
+  "change": "Move inside actual attention. Infer which simultaneous rotations preserve an unnamed service from individual failures. Use these operations to run previously invalid precision experiments and predict the response of unseen mixtures.",
+  "objective": "Lower the held-out distortion of rounding attention weights without changing the original supplied service, including when downstream consumers require phase.",
+  "metric": "Mean percent reduction of squared readout error over unrotated int4, equally weighted installations. Error is total squared deviation on unseen contexts from the original full precision readout.",
+  "direction": "max",
+  "mechanism": "Compile a differential measurement from archived cancellations. Infer joint edits from its measured kernel. Learn the order of interaction of their effects under rounding and use the fitted response to select a joint weight edit.",
+  "baseline": "Strongest stratum mean among unchanged rounding, analytic grouping with coordinate search, random whole edits, independent choices, additive response prediction, and matching the phase grid to weight error. Also test direct recompilation.",
+  "baseline_reason": "Give competitors the exact architecture and consumer symmetry, the same input contexts and at least the same number of physical rounding queries. Additive prediction can be exact on disjoint edits.",
+  "prediction": "Gain at least three percentage points over the strongest independent baseline on every stratum, enabling new precision experiments in at least six of eight installations each.",
+  "falsifier": "Any broken service, changed replay, fewer than six access witnesses or insufficient independent margin in any stratum stops local tuning.",
+  "intervention": "Installations where all individual rotations fail, a discovered joint rotation passes and changes the rounded output, and the same rounding experiment becomes invalid under a one-handle deletion with the complete history retained.",
+  "negative_control": "Installations whose inferred derivatives, promoted edits or chosen final command change on cold regeneration from retained evidence.",
+  "uncertainty_method": "Deterministic paired scores limited to the named seeds. Report each model, maxima, full-precision errors, development and unseen-context performance separately.",
+  "min_effect": 3,
+  "min_signal": 6,
+  "max_noise": 0,
+  "caps": {
+    "models": 8,
+    "single probes per model": 48,
+    "rounded queries per model": 64
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "mica-concat-complex-73100",
+    "mica-concat-power-73200",
+    "mica-born-complex-73300",
+    "mica-born-power-73400"
+  ]
+}
