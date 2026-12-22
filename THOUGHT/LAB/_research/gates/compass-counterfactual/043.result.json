@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/aftermath_pairs.json",
+  "sha256": "5cc5e3b507a599a0c1ce5cdb643bd59c8545750fd94e66dd186e928aed43ff58",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_aftermath.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_aftermath.py check",
+  "limits": "One fixed induction. Learned 152 of 162 vs parent 153 and failures erased 157. Live credit margins vs parent +7 and 0, both below nine. Shuffled credit beat live on both panels. Neither improvement nor attribution nor competitive advantage passed. Structural failure in 29 constant purchases identified after scoring, no follow-up policy tested."
+}
