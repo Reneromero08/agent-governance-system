@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/074",
+  "change": "Remove every service reading and scale hint. Address arbitrary continuous terminal responses under absolute three-bit exposure. Require indistinguishability against all safe probes for multiple rounds.",
+  "objective": "Recover a unit weight write attaining at least 96 percent of optimal terminal change power without calibration data, reducing physical reads.",
+  "metric": "Sum 513 minus measurements per successful installation, zero for failure. Higher is better. Six installations per architecture.",
+  "direction": "max",
+  "mechanism": "Use the Opal polynomial to simulate possible edit combinations. Predict the value of measurements, design mixtures, promote posterior optimal edits as instruments and repeat. Bound universal access from all-zero histories.",
+  "baseline": "Highest total per family among direct two-angle and three-angle star interferometry and recursive three-angle merging, each with maximal safe range changes.",
+  "baseline_reason": "Closed form quadrature and three equally spaced angles estimate relative phase directly. Star estimation avoids reacquiring combined gains.",
+  "prediction": "Every installation passes. At least three per family require at least three observation rounds even with unlimited parallelism and have a native missing-answer witness. Save at least six measurements net per family.",
+  "falsifier": "Reject unsafe exposure, failed cold replay or failed control. Stop on missing effect or insufficient depth. Matched arithmetic recompile denies irreducible invention.",
+  "intervention": "Successful installations needing three or more universal rounds with an actual indistinguishable incompatible twin, plus a missing silent answer making a later measurement unsafe.",
+  "negative_control": "Installations with a different issued command on cold replay or disagreement between the recomputed analytic response and a recorded bin.",
+  "uncertainty_method": "Exact paired counts on fixed fresh model seeds. Reject ambiguous threshold comparisons and report separate exposure, query and computation costs. No population claim.",
+  "min_effect": 6,
+  "min_signal": 3,
+  "max_noise": 0,
+  "caps": {
+    "installations": 6,
+    "readings per model": 512,
+    "candidate probes per decision": 168
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "halite-concat-77100",
+    "halite-born-77200"
+  ]
+}
