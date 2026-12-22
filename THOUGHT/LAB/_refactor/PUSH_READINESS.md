@@ -24,3 +24,16 @@ To install or renew after reviewing committed changes, run
 checks local SHA-256 pins before loading the worker. Renew only after
 reviewing changes to its inputs. Stop automatic checks with
 `systemctl --user disable --now ags-push-readiness.timer`.
+
+## Reusing verification
+
+The advisory stores successful Lab commit IDs and fingerprints in
+`~/.local/state/ags-push-readiness/verified.sqlite`. New commits and rewritten
+IDs get fresh checks. Worker, installer, hook, classifier, Lab checker,
+Python or Git version changes invalidate prior entries. Main, boundary,
+empty and rejected commits get no cache entries. The outgoing range, branch,
+hooks, current index and optional live remote are checked every run.
+
+Use `python3 -IBS _refactor/push_readiness.py --live --fresh` for an independent
+pass without reading or writing this cache. The push hook never uses the
+advisory cache. A cached pass cannot override its staging check.

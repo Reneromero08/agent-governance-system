@@ -1,5 +1,8 @@
 """Advisory checks for local Lab commits. Never authorizes a push."""
 import argparse
+from contextlib import closing
+import hashlib
+import sqlite3
 import os
 from pathlib import Path
 import subprocess
@@ -9,6 +12,12 @@ LAB = Path(__file__).resolve().parents[1]
 ROOT = LAB.parents[1]
 sys.path.insert(0, str(ROOT))
 from CAPABILITY.TOOLS.utilities import lab_checks, lab_scope as scope
+
+if __package__:
+    from . import install_push_readiness as install
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import install_push_readiness as install
 
 MAIN = "refs/heads/main"
 BASE = "refs/remotes/origin/main"
@@ -74,6 +83,56 @@ def check_commit(commit):
     return route
 
 
+def policy():
+    digest = hashlib.sha256()
+    for data in (os.fsencode(ROOT), sys.version.encode(), os.fsencode(sys.executable),
+                 git("--version"), *(p.read_bytes() for p in install.INPUTS)):
+        digest.update(hashlib.sha256(data).digest())
+    return digest.hexdigest()
+
+
+class Verified:
+    """Cache successes for immutable Lab commits only. No push hook reads this."""
+
+    def __init__(self, db, version):
+        self.db = db
+        self.version = version
+        self.hits = self.checked = 0
+        db.execute("CREATE TABLE IF NOT EXISTS verified (id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL)")
+
+    def __call__(self, commit):
+        if not scope.SHA40.fullmatch(commit):
+            raise ValueError("Expected a full commit ID")
+        key = hashlib.sha256((self.version + commit).encode()).hexdigest()
+        if self.db.execute("SELECT 1 FROM verified WHERE id=? AND fingerprint=?", (commit, key)).fetchone():
+            self.hits += 1
+            return scope.PathClass.LAB_PAYLOAD
+        route = check_commit(commit)
+        self.checked += 1
+        if route is scope.PathClass.LAB_PAYLOAD:
+            with self.db:
+                self.db.execute("INSERT OR REPLACE INTO verified VALUES(?,?)", (commit, key))
+        return route
+
+
+def cached_report(live):
+    state = install.STATE
+    state.mkdir(mode=0o700, parents=True, exist_ok=True)
+    path = state / "verified.sqlite"
+    if state.resolve() != state or path.is_symlink():
+        raise ValueError("Linked preflight cache")
+    if (git("rev-parse", "--is-shallow-repository").strip() != b"false"
+            or (ROOT / ".git/info/grafts").exists() or git("replace", "-l").strip()):
+        raise ValueError("Use --fresh for shallow or substituted history")
+    with closing(sqlite3.connect(path)) as db:
+        version = policy()
+        check = Verified(db, version)
+        result = report(check, live)
+        if version != policy():
+            raise ValueError("Preflight policy changed during validation")
+        return f"{result} | {check.checked} checked, {check.hits} reused"
+
+
 def inspect(base, head, check):
     if git("rev-list", "--count", head + ".." + base).strip() != b"0":
         raise ValueError("Remote base is ahead or diverged")
@@ -112,10 +171,11 @@ def report(check, live=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="Also compare origin/main with the remote")
+    parser.add_argument("--fresh", action="store_true", help="Check every outgoing commit without the cache")
     args = parser.parse_args()
     os.environ.update(GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1", GIT_NO_REPLACE_OBJECTS="1",
                       GIT_TERMINAL_PROMPT="0")
     try:
-        print(report(check_commit, args.live))
-    except (ValueError, OSError, scope.ScopeViolation, subprocess.CalledProcessError) as error:
+        print(report(check_commit, args.live) if args.fresh else cached_report(args.live))
+    except (ValueError, OSError, sqlite3.Error, scope.ScopeViolation, subprocess.CalledProcessError) as error:
         sys.exit(f"Preflight incomplete: {error}")

@@ -11,7 +11,7 @@ STATE = Path.home() / ".local/state/ags-push-readiness"
 UNITS = Path.home() / ".config/systemd/user"
 NAME = "ags-push-readiness"
 OWNER = "# Managed by AGS Lab push readiness"
-INPUTS = (WORKER, *(ROOT / p for p in (
+INPUTS = (WORKER, Path(__file__).resolve(), *(ROOT / p for p in (
     ".githooks/pre-commit", ".githooks/pre-push", "CAPABILITY/__init__.py",
     "CAPABILITY/TOOLS/__init__.py", "CAPABILITY/TOOLS/utilities/__init__.py",
     "CAPABILITY/TOOLS/utilities/lab_scope.py", "CAPABILITY/TOOLS/utilities/lab_checks.py",
@@ -33,7 +33,7 @@ NoNewPrivileges=yes
 RestrictAddressFamilies=AF_UNIX
 UMask=0077
 Environment=PATH=/usr/bin:/bin
-WorkingDirectory="{ROOT}"
+WorkingDirectory={ROOT}
 ExecStartPre=/usr/bin/sha256sum --check --status "{STATE}/inputs.sha256"
 ExecStart=/usr/bin/python3 -IBS "{WORKER}"
 """,
