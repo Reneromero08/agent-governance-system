@@ -137,7 +137,9 @@ def inspect(row, codes):
             for j in np.flatnonzero(fixed[after, i] & ~fixed[before, i]):
                 acquired[j] = (t, e)
         lengths[max(depth)] += 1
-    assert attempts == expected
+    # Export batches all worlds at each step. Inspection walks one world
+    # at a time. Match the original wire order without dropping duplicates.
+    assert attempts == sorted(expected, key=lambda packet: (packet[1], packet[0]))
     strict = np.asarray(witnesses, dtype='<u2').reshape(-1, 8)
     return dict(graph=g, arms=arms, attempts=len(attempts), links=len(strict),
                 signal=n-lengths[0], depths=dict(sorted(lengths.items())),

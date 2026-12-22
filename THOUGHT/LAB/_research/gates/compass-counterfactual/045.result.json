@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/bearing_pairs.json",
+  "sha256": "c4f995aee92eace024798209a603b4494ed368287f53bc6177b498cf5de7c72d",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_bearing.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_bearing.py check && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error bearing_components.py",
+  "limits": "Fixed library, static pairwise readings. 2640 strict links in 2400 assignments. No second hop or novel executable. Immediate certificates and best fixed order reach ceiling. Initial verifier compared packets in different orders after sealing. Matched by step and world on original bytes, no policy or protocol edits. Component explanation is post hoc."
+}
