@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/opal_pairs.json",
+  "sha256": "e55820533fc37ca709f5a554540a7eda2bd89402b35975d754d75b286067f1ae",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_opal.py check",
+  "limits": "Fresh CPU models and Gaussian requests. Power-only retention permits phase drift. Learned law reproduced direct formulas. Both families lost to warm Gauss-Newton. No promotion or semantic memory claim."
+}
