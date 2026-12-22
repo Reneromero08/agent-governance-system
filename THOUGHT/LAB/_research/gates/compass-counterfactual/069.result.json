@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/shelf_pairs.json",
+  "sha256": "90e590a171374cfbbf3514b32299292da3e4412b5ee79ed26b0986093b21ace3",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_shelf.py check",
+  "limits": "Offline signed-handle retrieval with artificial top-one access. Development selected the first update round. The learned rule fell short of ridge on both banks. Pointwise access chains missed their frequency threshold. No autonomous invention claim."
+}
