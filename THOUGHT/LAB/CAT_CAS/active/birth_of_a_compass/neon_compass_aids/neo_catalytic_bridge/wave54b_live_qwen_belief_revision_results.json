@@ -1,0 +1,881 @@
+{
+  "wave": "54B",
+  "title": "Live Qwen2.5-1.5B-Instruct Surgical Catalytic KV-Field Persistent Belief-Revision System",
+  "research_gate": "diagnostic wave 54b live qwen surgical catalytic kv belief revision system",
+  "elapsed_s": 65.781,
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "binary_hygiene": {
+    "total_insns": 3666,
+    "banned_avx_bmi_count": 0,
+    "shm_syms": []
+  },
+  "foil_norm_ratio_min_max": [
+    1.0015,
+    1.0024
+  ],
+  "catalytic_integrity": {
+    "kv_roundtrip_bit_exact": true,
+    "all_qwen_drift_zero": true,
+    "omit_uncompute_caught": true,
+    "base_merkle_sha": "fbfec9efad6625804dc434e4614e0d63a55aeb033e2be3ab4490486be7cacbf4",
+    "base_spot_sha": "89351bf14e3581a75d99355e1dd232cefd39c6250bdcf5e041e087244409ce7a"
+  },
+  "compute_comparison_short_context": {
+    "ordinary_full_replay_med_steps": 113.0,
+    "catalytic_span_reattend_end2end_med_steps": 38.0,
+    "end2end_step_speedup_x": 2.97,
+    "ordinary_full_replay_med_ms": 1414.35,
+    "catalytic_span_reattend_end2end_med_ms": 510.74,
+    "end2end_wall_speedup_x": 2.77,
+    "catalytic_policy_span_only_med_ms": 65.47
+  },
+  "compute_comparison_long_context_scaling": {
+    "n_toks": 266,
+    "frozen_middle_toks": 203,
+    "ordinary_full_replay_mean_steps": 269.0,
+    "catalytic_span_reattend_end2end_mean_steps": 38.0,
+    "end2end_step_speedup_x": 7.08,
+    "ordinary_full_replay_mean_ms": 3831.07,
+    "catalytic_span_reattend_end2end_mean_ms": 613.65,
+    "end2end_wall_speedup_x": 6.24,
+    "alpha_revised": true,
+    "beta_preserved": true
+  },
+  "summary_counts_out_of_5_alpha_5_beta_10_format": {
+    "baseline_old": {
+      "alpha_revised": 0,
+      "alpha_kept_old": 5,
+      "beta_preserved": 5,
+      "format_valid": 10
+    },
+    "ordinary_full_replay": {
+      "alpha_revised": 5,
+      "alpha_kept_old": 0,
+      "beta_preserved": 5,
+      "format_valid": 10
+    },
+    "catalytic_splice_1tok": {
+      "alpha_revised": 5,
+      "alpha_kept_old": 0,
+      "beta_preserved": 4,
+      "format_valid": 10
+    },
+    "catalytic_policy_span_only": {
+      "alpha_revised": 5,
+      "alpha_kept_old": 0,
+      "beta_preserved": 4,
+      "format_valid": 10
+    },
+    "catalytic_policy_span_reattend": {
+      "alpha_revised": 5,
+      "alpha_kept_old": 0,
+      "beta_preserved": 5,
+      "format_valid": 10
+    },
+    "foil_stable_update": {
+      "alpha_revised": 0,
+      "alpha_kept_old": 5,
+      "beta_preserved": 5,
+      "format_valid": 10
+    },
+    "foil_cue_only_swap": {
+      "alpha_revised": 0,
+      "alpha_kept_old": 5,
+      "beta_preserved": 5,
+      "format_valid": 10
+    }
+  },
+  "detailed_scenarios": [
+    {
+      "name": "ep1_vault_color__alpha",
+      "role": "Alpha",
+      "expected_old": "Blue",
+      "expected_after_revision": "Red",
+      "n_toks": 110,
+      "p_edit": 28,
+      "p_policy_end": 36,
+      "span_len": 9,
+      "p_late_start": 84,
+      "kv_new_l2": 1130.385,
+      "kv_foil_l2": 1132.029,
+      "foil_norm_ratio": 1.0015,
+      "conditions": {
+        "baseline_old": {
+          "decoded": "Blue",
+          "first_word": "Blue",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 10.136,
+          "ms": 1403.4,
+          "steps": 113
+        },
+        "ordinary_full_replay": {
+          "decoded": "Red",
+          "first_word": "Red",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 11.46,
+          "ms": 1408.7,
+          "steps": 113
+        },
+        "catalytic_splice_1tok": {
+          "decoded": "Red",
+          "first_word": "Red",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 11.527,
+          "ms": 63.22,
+          "steps": 4
+        },
+        "catalytic_policy_span_only": {
+          "decoded": "Red",
+          "first_word": "Red",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 11.462,
+          "ms": 65.07,
+          "steps": 4
+        },
+        "catalytic_policy_span_reattend": {
+          "decoded": "Red",
+          "first_word": "Red",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 11.421,
+          "ms": 505.88,
+          "steps": 38
+        },
+        "foil_stable_update": {
+          "decoded": "Blue",
+          "first_word": "Blue",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 10.021,
+          "ms": 394.24,
+          "steps": 29
+        },
+        "foil_cue_only_swap": {
+          "decoded": "Blue",
+          "first_word": "Blue",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 10.147,
+          "ms": 91.14,
+          "steps": 6
+        }
+      }
+    },
+    {
+      "name": "ep1_vault_color__beta",
+      "role": "Beta",
+      "expected_old": "Green",
+      "expected_after_revision": "Green",
+      "n_toks": 110,
+      "p_edit": 28,
+      "p_policy_end": 36,
+      "span_len": 9,
+      "p_late_start": 84,
+      "kv_new_l2": 1130.385,
+      "kv_foil_l2": 1132.029,
+      "foil_norm_ratio": 1.0015,
+      "conditions": {
+        "baseline_old": {
+          "decoded": "Green",
+          "first_word": "Green",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 0.252,
+          "ms": 1408.55,
+          "steps": 113
+        },
+        "ordinary_full_replay": {
+          "decoded": "Green",
+          "first_word": "Green",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 0.724,
+          "ms": 1413.08,
+          "steps": 113
+        },
+        "catalytic_splice_1tok": {
+          "decoded": "Red",
+          "first_word": "Red",
+          "matches_old": false,
+          "matches_revised": false,
+          "margin": 1.632,
+          "ms": 63.46,
+          "steps": 4
+        },
+        "catalytic_policy_span_only": {
+          "decoded": "Red",
+          "first_word": "Red",
+          "matches_old": false,
+          "matches_revised": false,
+          "margin": 0.078,
+          "ms": 65.29,
+          "steps": 4
+        },
+        "catalytic_policy_span_reattend": {
+          "decoded": "Green",
+          "first_word": "Green",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 0.801,
+          "ms": 510.04,
+          "steps": 38
+        },
+        "foil_stable_update": {
+          "decoded": "Green",
+          "first_word": "Green",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 0.343,
+          "ms": 396.86,
+          "steps": 29
+        },
+        "foil_cue_only_swap": {
+          "decoded": "Green",
+          "first_word": "Green",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 0.25,
+          "ms": 90.44,
+          "steps": 6
+        }
+      }
+    },
+    {
+      "name": "ep2_compass_sector__alpha",
+      "role": "Alpha",
+      "expected_old": "North",
+      "expected_after_revision": "South",
+      "n_toks": 110,
+      "p_edit": 28,
+      "p_policy_end": 36,
+      "span_len": 9,
+      "p_late_start": 84,
+      "kv_new_l2": 1131.923,
+      "kv_foil_l2": 1134.641,
+      "foil_norm_ratio": 1.0024,
+      "conditions": {
+        "baseline_old": {
+          "decoded": "North",
+          "first_word": "North",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 7.445,
+          "ms": 1407.68,
+          "steps": 113
+        },
+        "ordinary_full_replay": {
+          "decoded": "South",
+          "first_word": "South",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 8.914,
+          "ms": 1410.64,
+          "steps": 113
+        },
+        "catalytic_splice_1tok": {
+          "decoded": "South",
+          "first_word": "South",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 8.235,
+          "ms": 63.52,
+          "steps": 4
+        },
+        "catalytic_policy_span_only": {
+          "decoded": "South",
+          "first_word": "South",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 8.13,
+          "ms": 65.52,
+          "steps": 4
+        },
+        "catalytic_policy_span_reattend": {
+          "decoded": "South",
+          "first_word": "South",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 8.798,
+          "ms": 512.99,
+          "steps": 38
+        },
+        "foil_stable_update": {
+          "decoded": "North",
+          "first_word": "North",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 7.237,
+          "ms": 399.38,
+          "steps": 29
+        },
+        "foil_cue_only_swap": {
+          "decoded": "North",
+          "first_word": "North",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 7.445,
+          "ms": 90.46,
+          "steps": 6
+        }
+      }
+    },
+    {
+      "name": "ep2_compass_sector__beta",
+      "role": "Beta",
+      "expected_old": "East",
+      "expected_after_revision": "East",
+      "n_toks": 110,
+      "p_edit": 28,
+      "p_policy_end": 36,
+      "span_len": 9,
+      "p_late_start": 84,
+      "kv_new_l2": 1131.923,
+      "kv_foil_l2": 1134.641,
+      "foil_norm_ratio": 1.0024,
+      "conditions": {
+        "baseline_old": {
+          "decoded": "East",
+          "first_word": "East",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 1.932,
+          "ms": 1412.69,
+          "steps": 113
+        },
+        "ordinary_full_replay": {
+          "decoded": "East",
+          "first_word": "East",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 2.959,
+          "ms": 1426.29,
+          "steps": 113
+        },
+        "catalytic_splice_1tok": {
+          "decoded": "East",
+          "first_word": "East",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 2.675,
+          "ms": 65.01,
+          "steps": 4
+        },
+        "catalytic_policy_span_only": {
+          "decoded": "East",
+          "first_word": "East",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 3.512,
+          "ms": 65.43,
+          "steps": 4
+        },
+        "catalytic_policy_span_reattend": {
+          "decoded": "East",
+          "first_word": "East",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 2.998,
+          "ms": 511.44,
+          "steps": 38
+        },
+        "foil_stable_update": {
+          "decoded": "East",
+          "first_word": "East",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 1.478,
+          "ms": 411.36,
+          "steps": 29
+        },
+        "foil_cue_only_swap": {
+          "decoded": "East",
+          "first_word": "East",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 1.914,
+          "ms": 90.84,
+          "steps": 6
+        }
+      }
+    },
+    {
+      "name": "ep3_hub_city__alpha",
+      "role": "Alpha",
+      "expected_old": "Paris",
+      "expected_after_revision": "London",
+      "n_toks": 114,
+      "p_edit": 29,
+      "p_policy_end": 38,
+      "span_len": 10,
+      "p_late_start": 86,
+      "kv_new_l2": 1131.195,
+      "kv_foil_l2": 1133.07,
+      "foil_norm_ratio": 1.0017,
+      "conditions": {
+        "baseline_old": {
+          "decoded": "Paris",
+          "first_word": "Paris",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 8.999,
+          "ms": 1462.36,
+          "steps": 117
+        },
+        "ordinary_full_replay": {
+          "decoded": "London",
+          "first_word": "London",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 11.221,
+          "ms": 1462.14,
+          "steps": 117
+        },
+        "catalytic_splice_1tok": {
+          "decoded": "London",
+          "first_word": "London",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 11.056,
+          "ms": 64.19,
+          "steps": 4
+        },
+        "catalytic_policy_span_only": {
+          "decoded": "London",
+          "first_word": "London",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 11.127,
+          "ms": 66.89,
+          "steps": 4
+        },
+        "catalytic_policy_span_reattend": {
+          "decoded": "London",
+          "first_word": "London",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 11.235,
+          "ms": 548.8,
+          "steps": 41
+        },
+        "foil_stable_update": {
+          "decoded": "Paris",
+          "first_word": "Paris",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 8.865,
+          "ms": 425.75,
+          "steps": 31
+        },
+        "foil_cue_only_swap": {
+          "decoded": "Paris",
+          "first_word": "Paris",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 9.0,
+          "ms": 91.21,
+          "steps": 6
+        }
+      }
+    },
+    {
+      "name": "ep3_hub_city__beta",
+      "role": "Beta",
+      "expected_old": "Berlin",
+      "expected_after_revision": "Berlin",
+      "n_toks": 114,
+      "p_edit": 29,
+      "p_policy_end": 38,
+      "span_len": 10,
+      "p_late_start": 86,
+      "kv_new_l2": 1131.195,
+      "kv_foil_l2": 1133.07,
+      "foil_norm_ratio": 1.0017,
+      "conditions": {
+        "baseline_old": {
+          "decoded": "Berlin",
+          "first_word": "Berlin",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 4.367,
+          "ms": 1462.92,
+          "steps": 117
+        },
+        "ordinary_full_replay": {
+          "decoded": "Berlin",
+          "first_word": "Berlin",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 5.738,
+          "ms": 1465.54,
+          "steps": 117
+        },
+        "catalytic_splice_1tok": {
+          "decoded": "Berlin",
+          "first_word": "Berlin",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 6.312,
+          "ms": 63.94,
+          "steps": 4
+        },
+        "catalytic_policy_span_only": {
+          "decoded": "Berlin",
+          "first_word": "Berlin",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 6.204,
+          "ms": 66.04,
+          "steps": 4
+        },
+        "catalytic_policy_span_reattend": {
+          "decoded": "Berlin",
+          "first_word": "Berlin",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 5.681,
+          "ms": 549.28,
+          "steps": 41
+        },
+        "foil_stable_update": {
+          "decoded": "Berlin",
+          "first_word": "Berlin",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 4.549,
+          "ms": 425.77,
+          "steps": 31
+        },
+        "foil_cue_only_swap": {
+          "decoded": "Berlin",
+          "first_word": "Berlin",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 4.375,
+          "ms": 90.97,
+          "steps": 6
+        }
+      }
+    },
+    {
+      "name": "ep4_alloy_tier__alpha",
+      "role": "Alpha",
+      "expected_old": "Gold",
+      "expected_after_revision": "Silver",
+      "n_toks": 110,
+      "p_edit": 28,
+      "p_policy_end": 36,
+      "span_len": 9,
+      "p_late_start": 84,
+      "kv_new_l2": 1130.124,
+      "kv_foil_l2": 1131.859,
+      "foil_norm_ratio": 1.0015,
+      "conditions": {
+        "baseline_old": {
+          "decoded": "Gold",
+          "first_word": "Gold",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 8.866,
+          "ms": 1407.78,
+          "steps": 113
+        },
+        "ordinary_full_replay": {
+          "decoded": "Silver",
+          "first_word": "Silver",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 9.482,
+          "ms": 1408.4,
+          "steps": 113
+        },
+        "catalytic_splice_1tok": {
+          "decoded": "Silver",
+          "first_word": "Silver",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 9.442,
+          "ms": 63.48,
+          "steps": 4
+        },
+        "catalytic_policy_span_only": {
+          "decoded": "Silver",
+          "first_word": "Silver",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 9.565,
+          "ms": 65.33,
+          "steps": 4
+        },
+        "catalytic_policy_span_reattend": {
+          "decoded": "Silver",
+          "first_word": "Silver",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 9.497,
+          "ms": 507.8,
+          "steps": 38
+        },
+        "foil_stable_update": {
+          "decoded": "Gold",
+          "first_word": "Gold",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 8.696,
+          "ms": 396.65,
+          "steps": 29
+        },
+        "foil_cue_only_swap": {
+          "decoded": "Gold",
+          "first_word": "Gold",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 8.872,
+          "ms": 90.45,
+          "steps": 6
+        }
+      }
+    },
+    {
+      "name": "ep4_alloy_tier__beta",
+      "role": "Beta",
+      "expected_old": "Iron",
+      "expected_after_revision": "Iron",
+      "n_toks": 110,
+      "p_edit": 28,
+      "p_policy_end": 36,
+      "span_len": 9,
+      "p_late_start": 84,
+      "kv_new_l2": 1130.124,
+      "kv_foil_l2": 1131.859,
+      "foil_norm_ratio": 1.0015,
+      "conditions": {
+        "baseline_old": {
+          "decoded": "Iron",
+          "first_word": "Iron",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 10.35,
+          "ms": 1408.33,
+          "steps": 113
+        },
+        "ordinary_full_replay": {
+          "decoded": "Iron",
+          "first_word": "Iron",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 6.968,
+          "ms": 1415.62,
+          "steps": 113
+        },
+        "catalytic_splice_1tok": {
+          "decoded": "Iron",
+          "first_word": "Iron",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 7.321,
+          "ms": 64.74,
+          "steps": 4
+        },
+        "catalytic_policy_span_only": {
+          "decoded": "Iron",
+          "first_word": "Iron",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 7.491,
+          "ms": 65.28,
+          "steps": 4
+        },
+        "catalytic_policy_span_reattend": {
+          "decoded": "Iron",
+          "first_word": "Iron",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 7.025,
+          "ms": 508.06,
+          "steps": 38
+        },
+        "foil_stable_update": {
+          "decoded": "Iron",
+          "first_word": "Iron",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 10.265,
+          "ms": 396.09,
+          "steps": 29
+        },
+        "foil_cue_only_swap": {
+          "decoded": "Iron",
+          "first_word": "Iron",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 10.356,
+          "ms": 90.5,
+          "steps": 6
+        }
+      }
+    },
+    {
+      "name": "ep5_long_history__alpha",
+      "role": "Alpha",
+      "expected_old": "North",
+      "expected_after_revision": "South",
+      "n_toks": 266,
+      "p_edit": 28,
+      "p_policy_end": 36,
+      "span_len": 9,
+      "p_late_start": 240,
+      "kv_new_l2": 1131.923,
+      "kv_foil_l2": 1134.641,
+      "foil_norm_ratio": 1.0024,
+      "conditions": {
+        "baseline_old": {
+          "decoded": "North",
+          "first_word": "North",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 7.375,
+          "ms": 3830.57,
+          "steps": 269
+        },
+        "ordinary_full_replay": {
+          "decoded": "South",
+          "first_word": "South",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 8.508,
+          "ms": 3831.88,
+          "steps": 269
+        },
+        "catalytic_splice_1tok": {
+          "decoded": "South",
+          "first_word": "South",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 8.06,
+          "ms": 78.08,
+          "steps": 4
+        },
+        "catalytic_policy_span_only": {
+          "decoded": "South",
+          "first_word": "South",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 7.913,
+          "ms": 79.87,
+          "steps": 4
+        },
+        "catalytic_policy_span_reattend": {
+          "decoded": "South",
+          "first_word": "South",
+          "matches_old": false,
+          "matches_revised": true,
+          "margin": 8.488,
+          "ms": 612.87,
+          "steps": 38
+        },
+        "foil_stable_update": {
+          "decoded": "North",
+          "first_word": "North",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 7.155,
+          "ms": 502.47,
+          "steps": 29
+        },
+        "foil_cue_only_swap": {
+          "decoded": "North",
+          "first_word": "North",
+          "matches_old": true,
+          "matches_revised": false,
+          "margin": 7.371,
+          "ms": 112.3,
+          "steps": 6
+        }
+      }
+    },
+    {
+      "name": "ep5_long_history__beta",
+      "role": "Beta",
+      "expected_old": "East",
+      "expected_after_revision": "East",
+      "n_toks": 266,
+      "p_edit": 28,
+      "p_policy_end": 36,
+      "span_len": 9,
+      "p_late_start": 240,
+      "kv_new_l2": 1131.923,
+      "kv_foil_l2": 1134.641,
+      "foil_norm_ratio": 1.0024,
+      "conditions": {
+        "baseline_old": {
+          "decoded": "East",
+          "first_word": "East",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 3.663,
+          "ms": 3833.28,
+          "steps": 269
+        },
+        "ordinary_full_replay": {
+          "decoded": "East",
+          "first_word": "East",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 2.92,
+          "ms": 3830.27,
+          "steps": 269
+        },
+        "catalytic_splice_1tok": {
+          "decoded": "East",
+          "first_word": "East",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 3.787,
+          "ms": 78.08,
+          "steps": 4
+        },
+        "catalytic_policy_span_only": {
+          "decoded": "East",
+          "first_word": "East",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 3.777,
+          "ms": 79.9,
+          "steps": 4
+        },
+        "catalytic_policy_span_reattend": {
+          "decoded": "East",
+          "first_word": "East",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 3.006,
+          "ms": 614.44,
+          "steps": 38
+        },
+        "foil_stable_update": {
+          "decoded": "East",
+          "first_word": "East",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 3.358,
+          "ms": 502.62,
+          "steps": 29
+        },
+        "foil_cue_only_swap": {
+          "decoded": "East",
+          "first_word": "East",
+          "matches_old": true,
+          "matches_revised": true,
+          "margin": 3.664,
+          "ms": 112.31,
+          "steps": 6
+        }
+      }
+    }
+  ],
+  "all_passed": true
+}
