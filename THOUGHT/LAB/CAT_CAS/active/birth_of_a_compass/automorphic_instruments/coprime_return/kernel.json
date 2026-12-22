@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "5fb8ad005b5bdc7d8adf22d6b36dcb20cf07099e1c600a4abc9b38b681db3c48",
+ "source_hash": "c66160dbf9b0e4eaa43b1fdfb4c8dea5a43a0ab781bf3020df238cf02a15313e",
+ "mutation_rejected": true,
+ "axioms": [
+  "'ReturnLaw.correction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'ReturnLaw.central' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'ReturnLaw.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
