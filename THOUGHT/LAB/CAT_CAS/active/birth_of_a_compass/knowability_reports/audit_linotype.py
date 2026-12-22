@@ -101,6 +101,8 @@ def score(ledger):
 
 def main(mode):
     assert __debug__ and mode in ('record','check')
+    if mode=='check':
+        print('Historical 062 receipt only. Link signal superseded. Run linotype_witness.py check.')
     start = monotonic()
     assert digest(PLAN.read_bytes())==PIN
     keys = json.loads(PLAN.read_bytes())['holdouts']
@@ -129,7 +131,8 @@ def main(mode):
         ledger[k] = []
         for (tag,raw),record in zip(cases[k],saved[k],strict=True):
             assert record['source']==tag
-            ledger[k].append({m:verify(raw,m,record[m],lambda d:read(d)[1]) for m in MODES})
+            ledger[k].append({m:verify(raw,m,record[m],lambda d:read(d)[1],legacy=(mode=='check'))
+                              for m in MODES})
             if len(ledger[k])%4==0:
                 print(k,len(ledger[k]),monotonic()-end,flush=True)
         rows[k] = score(ledger[k])

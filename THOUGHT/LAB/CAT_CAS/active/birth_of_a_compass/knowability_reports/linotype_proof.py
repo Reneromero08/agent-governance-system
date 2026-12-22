@@ -145,12 +145,13 @@ def splices(raw,t):
             yield (offset,i,j),[a,b],[a[:offset]+b[offset:],b[:offset]+a[offset:]]
 
 
-def candidates(raw,history,t):
+def candidates(raw,history,t,*,legacy=False):
     fresh = history[t-1]
     eligible = {k for k,v in fresh.items() if t==1 or any(u in history[t-2] for u in v)}
     for key,before,after in islice(splices(raw,t),128):
         for rules in history[:t]:
             assert scan(before)==scan(after)
+            source,rival = before,after
             before,after = apply(before,rules),apply(after,rules)
         old,new = scan(before),scan(after)
         delta = new.copy()
@@ -159,7 +160,10 @@ def candidates(raw,history,t):
         cells = sorted(k for k in diff if eligible.intersection(k))
         if cells:
             cell = cells[0]
-            yield dict(key=key,cell=cell,change=diff[cell],diff=diff,before=before,after=after)
+            # The grant replaces the final join. Only historical receipt
+            # reproduction can apply it to the already joined rows.
+            yield dict(key=key,cell=cell,change=diff[cell],diff=diff,
+                       before=before if legacy else source,after=after if legacy else rival)
 
 
 def follow(state,w):
@@ -171,8 +175,8 @@ def follow(state,w):
     return build(current,choose(changed,update(fit,old,rules,changed),'live'),start)
 
 
-def paths(raw,history,states):
-    levels = [list(candidates(raw,history,t)) for t in range(1,5)]
+def paths(raw,history,states,*,legacy=False):
+    levels = [list(candidates(raw,history,t,legacy=legacy)) for t in range(1,5)]
     # Search all consecutive paths. Cache only demanded hypothetical questions.
     def find(i,remaining,alt=None):
         for w in levels[i]:
@@ -201,7 +205,7 @@ def paths(raw,history,states):
     return dict(counts=list(map(len,levels)),depth=0,path=[])
 
 
-def verify(raw,mode,run,receipt):
+def verify(raw,mode,run,receipt,*,legacy=False):
     rows = raw
     mirror = [r[::-1] for r in raw]
     history,states = [],[]
@@ -231,5 +235,5 @@ def verify(raw,mode,run,receipt):
     stats = dict(bits=bits,types=list(map(len,history)),symbols=sum(map(len,rows)),
                  volume=sum(t[1] for t in run['tables']))
     if mode=='live':
-        stats.update(paths(raw,history,states))
+        stats.update(paths(raw,history,states,legacy=legacy))
     return stats
