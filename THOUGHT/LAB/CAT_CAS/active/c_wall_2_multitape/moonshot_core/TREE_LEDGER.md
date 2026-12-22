@@ -275,3 +275,6 @@ balanced_s5_pingpong pruned (0.3349 s). Width 128 used 1,629 bits vs clean 1,628
 ### 2026-12-22 · KBQA · adaptive_output_retirement · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/RETIRE_RESULT.md) · [Candidate](candidates/cand_s5_retire.py) · Arbitrary early bit output. No prefix merges across 592,405 small partial assignments within their cuts.
 balanced_s5_pingpong pruned (0.0532 s). Width 128 retired 778 bits vs fixed 773 before last probe. Peak 907 vs direct 208. [KBQA-20261222054059](../../../../_refactor/handoffs/KBQA-20261222054059.md).
+### 2026-12-22 · KBQA · recursive_block_extension · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/BLOCKLIFT_RESULT.md) · Theoretical audit. No new solver. Degree at most q for q probes with callable coordinates. Full point and suspension costs remain.
+balanced_s5_pingpong prior [cursor](candidates/cand_s5_regen.py) rerun pruned (0.3656 s). At 128, 16,512 probes and 1,012 bits vs direct 208. [KBQA-20261222060606](../../../../_refactor/handoffs/KBQA-20261222060606.md).

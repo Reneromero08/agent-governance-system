@@ -431,7 +431,12 @@ work a direct implementation cannot absorb.
 Identify which implementation assumptions impose a square-root bill,
 then test their elimination including off-cube recursion.
 
-**Active · three rounds frozen.** Stop after the block extension audit.
+**Complete · 3/3 · conditional lemma, transfer pruned.** [Results](BLOCKLIFT_RESULT.md)
+· [Receipt](blocklift_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222060606.md).
+Under a chronological cover the power budget needs local plus
+per-level exponents below one. Bounded probes give a low-degree
+scalar extension with callable coordinates. The full point, parent
+suspension and general probe bound remain unpaid. C-Wall 2 stays open.
 
 ## Persistent research goal · dynamic forgetting targeting C-Wall 2
 
