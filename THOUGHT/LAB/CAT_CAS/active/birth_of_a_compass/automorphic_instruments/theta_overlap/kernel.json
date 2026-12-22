@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "147e8ea5a421f4b8bfc044e23a838d25ca323e0a2bc1e26d2e754dec339587b4",
+ "source_hash": "4adc77cb3901953ebb209edfe01c2785e4be54abd7c506876dbfd70cf8c2e8d5",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Scale.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Scale.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Scale.thirds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
