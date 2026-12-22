@@ -88,6 +88,27 @@ class ExperimentMapTests(unittest.TestCase):
         self.assertEqual(list(found), ["227"])
         self.assertEqual(len(nav.partition(self.folder, files, found)["227"]), 4)
 
+    def test_study_requires_matching_title_and_tracked_local_check(self):
+        self.folder /= "one_digit"
+        self.add("BAND222.md")
+        for n in range(269, 275):
+            title = 999 if n == 270 else n
+            script = "joint269.py" if n == 271 else f"joint{n}.py"
+            self.add(f"STUDY{n}.md", f"# Study {title}. Test\n"
+                     f"REPRO: bash ../compass_cpu.sh {script} --check\n", tracked=n != 272)
+            if n != 274:
+                self.add(f"joint{n}.py", tracked=n != 273)
+        self.add("data269.json")
+        self.add("between222and269.py")
+        db = self.db
+        out = nav.build(db, "one_digit", lambda *_: True, detail=True)
+        self.assertEqual(set(out["bands"]), {"222", "269"})
+        names = {x["path"]: x["group"] for x in out["inventory"]}
+        self.assertEqual(names["data269.json"], "269")
+        self.assertEqual(names["between222and269.py"], "shared")
+        item, = nav.build(db, "one_digit", lambda *_: True, band="269")["entries"]
+        self.assertIn("STUDY269.md", item["guides"])
+
     def test_report_replay_proof_and_later_work(self):
         report = self.report(band="222")
         entry, = report["entries"]

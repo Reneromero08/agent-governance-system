@@ -131,7 +131,20 @@ def numbered_guides(root, files):
         groups[m[2]].append(p)
     found = {}
     for key, docs in groups.items():
-        if len(docs) < 2 or root / f"BAND{key}.md" in files:
+        if root / f"BAND{key}.md" in files:
+            continue
+        # A titled STUDY is a standalone guide when its local check is pinned
+        # by the graph. Do not promote plans or generic single reports.
+        study = root / f"STUDY{key}.md"
+        if study in docs:
+            info = header(study, files[study][0])
+            check = re.fullmatch(
+                rf"bash \.\./compass_cpu\.sh ([a-zA-Z_]+{key}\.py) --check",
+                info.get("replay", ""))
+            if (info.get("title", "").startswith(f"Study {key}. ") and check
+                    and files.get(root / check[1], (None, False))[1]):
+                found[key] = [study]
+        if len(docs) < 2:
             continue
         linked = []
         for p in sorted(docs):
@@ -140,7 +153,7 @@ def numbered_guides(root, files):
             if any(n == key and files.get(root / name, (None, False))[1] for name, n in scripts):
                 linked.append(p)
         if len(linked) >= 2:
-            found[key] = linked
+            found[key] = sorted(linked, key=lambda p: p != study)
     return found
 
 
