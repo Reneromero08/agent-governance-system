@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "6756a6141e98cf4ad9eec1a33c26b0c9d99086a7610986d0598530f10540228e",
+ "source_hash": "83ce2729a4d6cd30fd4c693f48bfe64390e8f693dce20b4a5c5bd9badc9911bc",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Joint.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Joint.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Joint.unique' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
