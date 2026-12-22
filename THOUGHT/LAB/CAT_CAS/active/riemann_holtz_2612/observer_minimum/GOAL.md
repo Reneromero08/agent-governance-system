@@ -431,7 +431,12 @@ work a direct implementation cannot absorb.
 Test whether conditional deductions eliminate linear temporary storage,
 charging discovery, control and recovery.
 
-**Active · three rounds frozen.** Stop after the conditional replay audit.
+**Complete · 3/3 · transfer pruned.** [Results](UNARY_RESULT.md)
+· [Receipt](unary_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222050407.md).
+At width 128, 57.54% of writes were locally forced but the full
+compatible set could omit only 1.82%. All ones forces w stored symbols
+on the first sweep. No exact local schedule savings through width seven.
+The general conditional game and C-Wall 2 remain open.
 
 ## Persistent research goal · temporary regeneration space targeting C-Wall 2
 

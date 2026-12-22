@@ -1,0 +1,2155 @@
+{
+  "cell": [
+    {
+      "0->0": 240,
+      "1->1": 128,
+      "1->9": 112,
+      "10->15": 240,
+      "11->15": 240,
+      "12->12": 240,
+      "13->15": 240,
+      "14->15": 240,
+      "15->15": 240,
+      "2->2": 240,
+      "3->15": 240,
+      "4->4": 240,
+      "5->15": 240,
+      "6->15": 240,
+      "7->15": 240,
+      "8->8": 240,
+      "9->15": 128,
+      "9->9": 112
+    },
+    {
+      "0->0": 240,
+      "1->1": 76,
+      "1->9": 164,
+      "10->15": 240,
+      "11->15": 240,
+      "12->12": 240,
+      "13->15": 240,
+      "14->15": 240,
+      "15->15": 240,
+      "2->2": 240,
+      "3->15": 240,
+      "4->4": 240,
+      "5->15": 240,
+      "6->15": 240,
+      "7->15": 240,
+      "8->8": 240,
+      "9->15": 76,
+      "9->9": 164
+    }
+  ],
+  "games": [
+    {
+      "mixed": 1,
+      "pair": 1,
+      "transitions": {
+        "1->1": 4
+      },
+      "w": 2
+    },
+    {
+      "mixed": 1,
+      "pair": 1,
+      "transitions": {
+        "1->1": 8
+      },
+      "w": 3
+    },
+    {
+      "mixed": 2,
+      "pair": 2,
+      "transitions": {
+        "2->2": 16
+      },
+      "w": 4
+    },
+    {
+      "mixed": 2,
+      "pair": 2,
+      "transitions": {
+        "2->2": 32
+      },
+      "w": 5
+    },
+    {
+      "mixed": 2,
+      "pair": 3,
+      "transitions": {
+        "3->3": 64
+      },
+      "w": 6
+    },
+    {
+      "mixed": 2,
+      "pair": 3,
+      "transitions": {
+        "3->3": 128
+      },
+      "w": 7
+    }
+  ],
+  "harness": {
+    "alpha_top": 0.1712,
+    "marginal_vs_sqrtT": 1.1562,
+    "ratios_vs_sqrtT": [
+      18.375,
+      10.3125,
+      5.9688,
+      3.6406,
+      2.3984
+    ],
+    "records": [
+      {
+        "T": 64,
+        "peak_bits": 147,
+        "ratio_vs_sqrtT": 18.375,
+        "t": 8,
+        "w": 8
+      },
+      {
+        "T": 256,
+        "peak_bits": 165,
+        "ratio_vs_sqrtT": 10.3125,
+        "t": 16,
+        "w": 16
+      },
+      {
+        "T": 1024,
+        "peak_bits": 191,
+        "ratio_vs_sqrtT": 5.9688,
+        "t": 32,
+        "w": 32
+      },
+      {
+        "T": 4096,
+        "peak_bits": 233,
+        "ratio_vs_sqrtT": 3.6406,
+        "t": 64,
+        "w": 64
+      },
+      {
+        "T": 16384,
+        "peak_bits": 307,
+        "ratio_vs_sqrtT": 2.3984,
+        "t": 128,
+        "w": 128
+      }
+    ],
+    "target": "balanced_s5_pingpong",
+    "verdict": "PRUNED_NO_SUB_SQRT_SCALING"
+  },
+  "small": [
+    {
+      "diagnostic": {
+        "cap": 0,
+        "exact": 0,
+        "naive": 0,
+        "offline_options": 4
+      },
+      "digest": "598cbc342bbc6848c477d597c69236dfc8a67cb9dd0e356f1a6c330a2c45ed59",
+      "fault": {
+        "same": 2
+      },
+      "peak_hist": {
+        "0": 2
+      },
+      "requests": 0,
+      "w": 1,
+      "words": 2
+    },
+    {
+      "diagnostic": {
+        "cap": 3,
+        "exact": 3,
+        "naive": 6,
+        "offline_options": 38
+      },
+      "digest": "bf06950ec6f0245c565704b28fbd7adb2b1cdcf8ffaa5d518efa62992d51997d",
+      "fault": {
+        "rejected": 1,
+        "same": 3
+      },
+      "peak_hist": {
+        "2": 4
+      },
+      "requests": 4,
+      "w": 2,
+      "words": 4
+    },
+    {
+      "diagnostic": {
+        "cap": 22,
+        "exact": 22,
+        "naive": 34,
+        "offline_options": 200
+      },
+      "digest": "5cdb65a220ac3f89f9293afa2606b7ec37f4e692404f3d3e163a7950c52af896",
+      "fault": {
+        "rejected": 3,
+        "same": 5
+      },
+      "peak_hist": {
+        "2": 3,
+        "3": 5
+      },
+      "requests": 8,
+      "w": 3,
+      "words": 8
+    },
+    {
+      "diagnostic": {
+        "cap": 70,
+        "exact": 72,
+        "naive": 122,
+        "offline_options": 884
+      },
+      "digest": "ea63b60d280798b092c0caea3306429c482915d5907da74ab8b0827e573d5b9a",
+      "fault": {
+        "rejected": 14,
+        "same": 2
+      },
+      "peak_hist": {
+        "3": 7,
+        "4": 9
+      },
+      "requests": 32,
+      "w": 4,
+      "words": 16
+    },
+    {
+      "diagnostic": {
+        "cap": 187,
+        "exact": 198,
+        "naive": 421,
+        "offline_options": 2990
+      },
+      "digest": "2c0eef1a315374a84fb5570b27a6e9a74069a564dcb0fb9d6d9283015f3cde86",
+      "fault": {
+        "rejected": 29,
+        "same": 3
+      },
+      "peak_hist": {
+        "4": 23,
+        "5": 9
+      },
+      "requests": 64,
+      "w": 5,
+      "words": 32
+    },
+    {
+      "diagnostic": {
+        "cap": 494,
+        "exact": 541,
+        "naive": 1266,
+        "offline_options": 10164
+      },
+      "digest": "3acb7ce94a0564c8ec7957ea10c05f92a5c04fe9ba9d99ffc998c64b59b7226d",
+      "fault": {
+        "rejected": 64
+      },
+      "peak_hist": {
+        "5": 47,
+        "6": 17
+      },
+      "requests": 192,
+      "w": 6,
+      "words": 64
+    },
+    {
+      "diagnostic": {
+        "cap": 1220,
+        "exact": 1326,
+        "naive": 3399,
+        "offline_options": 31150
+      },
+      "digest": "f2707ecd01a9f29783a3ea3b331e64e90f16ba6f8f53426853e8fcc7dc20fe1b",
+      "fault": {
+        "rejected": 128
+      },
+      "peak_hist": {
+        "6": 115,
+        "7": 13
+      },
+      "requests": 384,
+      "w": 7,
+      "words": 128
+    },
+    {
+      "diagnostic": {
+        "cap": 2908,
+        "exact": 3253,
+        "naive": 9200,
+        "offline_options": 91224
+      },
+      "digest": "81a5a862126c0b2753fdc745a8f03a1d0fab272aa8871c0b0b01ecbff220ff0c",
+      "fault": {
+        "rejected": 256
+      },
+      "peak_hist": {
+        "7": 224,
+        "8": 32
+      },
+      "requests": 1024,
+      "w": 8,
+      "words": 256
+    },
+    {
+      "diagnostic": {
+        "cap": 6502,
+        "exact": 7339,
+        "naive": 22909,
+        "offline_options": 243540
+      },
+      "digest": "78a3ece083137a39eb5382c230651912ac11fa1c105670e08951ad7f5a602d57",
+      "fault": {
+        "rejected": 512
+      },
+      "peak_hist": {
+        "7": 1,
+        "8": 487,
+        "9": 24
+      },
+      "requests": 2048,
+      "w": 9,
+      "words": 512
+    },
+    {
+      "diagnostic": {
+        "cap": 15067,
+        "exact": 17301,
+        "naive": 58302,
+        "offline_options": 670518
+      },
+      "digest": "c454d77f4c3b089a6b918c8fd7a3658782f3b349b1873f468066a86ca5f0475e",
+      "fault": {
+        "rejected": 1024
+      },
+      "peak_hist": {
+        "9": 988,
+        "10": 36
+      },
+      "requests": 5120,
+      "w": 10,
+      "words": 1024
+    }
+  ],
+  "sources": {
+    "UNARY.md": "050520b51ad20a5f83725ac173625210ec7690f8c8cefb98e5c0d9039a6fdb81",
+    "cand_s5_pebble.py": "1d4ee3f4eb98958b608a2ed54e14fb610903371894dad70ddea6be5e4a16df7e",
+    "cand_s5_regen.py": "9b13a188b29bc6782bf6b2f0b1f5956a9c67919cf7f023acbece29bad3964a61",
+    "cand_s5_unary.py": "8d832f2494224c6daa7e8652f40265ce52f5c1f79bf3c30bce917f897d337b7d",
+    "core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+    "pebble_receipt.json": "54ff19583de8d92f175d7d4f3b56950f152f36bfcef1f801257ff67ccf33ed28",
+    "unary_check.py": "42e728df22051d1f807192fecdeae9a849f4050e97d45a84bb7db613c95d3cbf"
+  },
+  "transfer": [
+    {
+      "cases": [
+        {
+          "case": 0,
+          "cold": {
+            "code_peak": 7,
+            "decode": 354,
+            "encode": 106,
+            "omitted": 10,
+            "peak": 147,
+            "read": 112,
+            "stored": 46,
+            "transitions": 524
+          },
+          "diagnostic": {
+            "cap": 12,
+            "exact": 14,
+            "naive": 35,
+            "offline_options": 308
+          },
+          "full": {
+            "code_peak": 7,
+            "decode": 368,
+            "encode": 114,
+            "omitted": 12,
+            "peak": 147,
+            "read": 120,
+            "stored": 52,
+            "transitions": 546
+          }
+        },
+        {
+          "case": 1,
+          "cold": {
+            "code_peak": 7,
+            "decode": 140,
+            "encode": 64,
+            "omitted": 10,
+            "peak": 147,
+            "read": 63,
+            "stored": 46,
+            "transitions": 268
+          },
+          "diagnostic": {
+            "cap": 13,
+            "exact": 15,
+            "naive": 44,
+            "offline_options": 466
+          },
+          "full": {
+            "code_peak": 7,
+            "decode": 208,
+            "encode": 84,
+            "omitted": 13,
+            "peak": 147,
+            "read": 77,
+            "stored": 51,
+            "transitions": 356
+          }
+        },
+        {
+          "case": 2,
+          "cold": {
+            "code_peak": 7,
+            "decode": 324,
+            "encode": 100,
+            "omitted": 11,
+            "peak": 147,
+            "read": 115,
+            "stored": 45,
+            "transitions": 488
+          },
+          "diagnostic": {
+            "cap": 13,
+            "exact": 14,
+            "naive": 34,
+            "offline_options": 352
+          },
+          "full": {
+            "code_peak": 7,
+            "decode": 346,
+            "encode": 110,
+            "omitted": 13,
+            "peak": 147,
+            "read": 126,
+            "stored": 51,
+            "transitions": 520
+          }
+        },
+        {
+          "case": 3,
+          "cold": {
+            "code_peak": 8,
+            "decode": 330,
+            "encode": 106,
+            "omitted": 8,
+            "peak": 148,
+            "read": 128,
+            "stored": 48,
+            "transitions": 500
+          },
+          "diagnostic": {
+            "cap": 10,
+            "exact": 10,
+            "naive": 26,
+            "offline_options": 268
+          },
+          "full": {
+            "code_peak": 8,
+            "decode": 420,
+            "encode": 128,
+            "omitted": 10,
+            "peak": 148,
+            "read": 154,
+            "stored": 54,
+            "transitions": 612
+          }
+        },
+        {
+          "case": 4,
+          "cold": {
+            "code_peak": 7,
+            "decode": 182,
+            "encode": 82,
+            "omitted": 8,
+            "peak": 147,
+            "read": 71,
+            "stored": 48,
+            "transitions": 328
+          },
+          "diagnostic": {
+            "cap": 9,
+            "exact": 9,
+            "naive": 35,
+            "offline_options": 404
+          },
+          "full": {
+            "code_peak": 7,
+            "decode": 190,
+            "encode": 88,
+            "omitted": 9,
+            "peak": 147,
+            "read": 78,
+            "stored": 55,
+            "transitions": 342
+          }
+        },
+        {
+          "case": 5,
+          "cold": {
+            "code_peak": 7,
+            "decode": 280,
+            "encode": 98,
+            "omitted": 10,
+            "peak": 147,
+            "read": 104,
+            "stored": 46,
+            "transitions": 442
+          },
+          "diagnostic": {
+            "cap": 12,
+            "exact": 14,
+            "naive": 28,
+            "offline_options": 320
+          },
+          "full": {
+            "code_peak": 7,
+            "decode": 288,
+            "encode": 104,
+            "omitted": 12,
+            "peak": 147,
+            "read": 110,
+            "stored": 52,
+            "transitions": 456
+          }
+        },
+        {
+          "case": 6,
+          "cold": {
+            "code_peak": 7,
+            "decode": 144,
+            "encode": 66,
+            "omitted": 9,
+            "peak": 147,
+            "read": 68,
+            "stored": 47,
+            "transitions": 274
+          },
+          "diagnostic": {
+            "cap": 11,
+            "exact": 13,
+            "naive": 38,
+            "offline_options": 442
+          },
+          "full": {
+            "code_peak": 7,
+            "decode": 162,
+            "encode": 76,
+            "omitted": 11,
+            "peak": 147,
+            "read": 75,
+            "stored": 53,
+            "transitions": 302
+          }
+        },
+        {
+          "case": 7,
+          "cold": {
+            "code_peak": 7,
+            "decode": 340,
+            "encode": 108,
+            "omitted": 12,
+            "peak": 147,
+            "read": 132,
+            "stored": 44,
+            "transitions": 512
+          },
+          "diagnostic": {
+            "cap": 14,
+            "exact": 15,
+            "naive": 31,
+            "offline_options": 286
+          },
+          "full": {
+            "code_peak": 7,
+            "decode": 348,
+            "encode": 114,
+            "omitted": 14,
+            "peak": 147,
+            "read": 138,
+            "stored": 50,
+            "transitions": 526
+          }
+        },
+        {
+          "case": 8,
+          "cold": {
+            "code_peak": 7,
+            "decode": 336,
+            "encode": 98,
+            "omitted": 10,
+            "peak": 147,
+            "read": 119,
+            "stored": 46,
+            "transitions": 498
+          },
+          "diagnostic": {
+            "cap": 12,
+            "exact": 13,
+            "naive": 38,
+            "offline_options": 306
+          },
+          "full": {
+            "code_peak": 7,
+            "decode": 354,
+            "encode": 108,
+            "omitted": 12,
+            "peak": 147,
+            "read": 126,
+            "stored": 52,
+            "transitions": 526
+          }
+        },
+        {
+          "case": 9,
+          "cold": {
+            "code_peak": 8,
+            "decode": 256,
+            "encode": 92,
+            "omitted": 7,
+            "peak": 148,
+            "read": 105,
+            "stored": 49,
+            "transitions": 412
+          },
+          "diagnostic": {
+            "cap": 8,
+            "exact": 9,
+            "naive": 34,
+            "offline_options": 322
+          },
+          "full": {
+            "code_peak": 8,
+            "decode": 274,
+            "encode": 102,
+            "omitted": 8,
+            "peak": 148,
+            "read": 113,
+            "stored": 56,
+            "transitions": 440
+          }
+        },
+        {
+          "case": 10,
+          "cold": {
+            "code_peak": 7,
+            "decode": 386,
+            "encode": 110,
+            "omitted": 12,
+            "peak": 147,
+            "read": 116,
+            "stored": 44,
+            "transitions": 560
+          },
+          "diagnostic": {
+            "cap": 14,
+            "exact": 14,
+            "naive": 34,
+            "offline_options": 362
+          },
+          "full": {
+            "code_peak": 7,
+            "decode": 412,
+            "encode": 122,
+            "omitted": 14,
+            "peak": 147,
+            "read": 126,
+            "stored": 50,
+            "transitions": 598
+          }
+        }
+      ],
+      "cursor": {
+        "checks": 20,
+        "inverse_checks": 190,
+        "peak": 148,
+        "predicates": 352,
+        "products": 352,
+        "reads": 72,
+        "scans": 9
+      },
+      "digest": "1b8658686a1572c03055a0370db982bcaec583319b6822c81866155202d184d6",
+      "direct": {
+        "bare": 15,
+        "peak": 64,
+        "predicates": 64,
+        "products": 64,
+        "reads": 8
+      },
+      "slab": {
+        "block": 2,
+        "checks": 6,
+        "events": {
+          "build": 4,
+          "pairs": 6,
+          "passes": 6,
+          "raw": 3
+        },
+        "flips": 128,
+        "frames": 2,
+        "inverse_checks": 68,
+        "peak": 218,
+        "products": 164,
+        "row": 8,
+        "row_reads": 24,
+        "row_writes": 8,
+        "source": 24,
+        "stack": 1
+      },
+      "w": 8
+    },
+    {
+      "cases": [
+        {
+          "case": 0,
+          "cold": {
+            "code_peak": 15,
+            "decode": 564,
+            "encode": 200,
+            "omitted": 22,
+            "peak": 165,
+            "read": 310,
+            "stored": 218,
+            "transitions": 1020
+          },
+          "diagnostic": {
+            "cap": 23,
+            "exact": 27,
+            "naive": 158,
+            "offline_options": 2506
+          },
+          "full": {
+            "code_peak": 15,
+            "decode": 582,
+            "encode": 210,
+            "omitted": 23,
+            "peak": 165,
+            "read": 326,
+            "stored": 233,
+            "transitions": 1048
+          }
+        },
+        {
+          "case": 1,
+          "cold": {
+            "code_peak": 15,
+            "decode": 634,
+            "encode": 200,
+            "omitted": 24,
+            "peak": 165,
+            "read": 329,
+            "stored": 216,
+            "transitions": 1090
+          },
+          "diagnostic": {
+            "cap": 25,
+            "exact": 31,
+            "naive": 146,
+            "offline_options": 2064
+          },
+          "full": {
+            "code_peak": 15,
+            "decode": 642,
+            "encode": 206,
+            "omitted": 25,
+            "peak": 165,
+            "read": 344,
+            "stored": 231,
+            "transitions": 1104
+          }
+        },
+        {
+          "case": 2,
+          "cold": {
+            "code_peak": 15,
+            "decode": 996,
+            "encode": 248,
+            "omitted": 23,
+            "peak": 165,
+            "read": 407,
+            "stored": 217,
+            "transitions": 1500
+          },
+          "diagnostic": {
+            "cap": 24,
+            "exact": 32,
+            "naive": 150,
+            "offline_options": 2182
+          },
+          "full": {
+            "code_peak": 15,
+            "decode": 1018,
+            "encode": 258,
+            "omitted": 24,
+            "peak": 165,
+            "read": 427,
+            "stored": 232,
+            "transitions": 1532
+          }
+        },
+        {
+          "case": 3,
+          "cold": {
+            "code_peak": 15,
+            "decode": 534,
+            "encode": 188,
+            "omitted": 25,
+            "peak": 165,
+            "read": 315,
+            "stored": 215,
+            "transitions": 978
+          },
+          "diagnostic": {
+            "cap": 27,
+            "exact": 35,
+            "naive": 150,
+            "offline_options": 2386
+          },
+          "full": {
+            "code_peak": 15,
+            "decode": 542,
+            "encode": 194,
+            "omitted": 27,
+            "peak": 165,
+            "read": 329,
+            "stored": 229,
+            "transitions": 992
+          }
+        },
+        {
+          "case": 4,
+          "cold": {
+            "code_peak": 15,
+            "decode": 456,
+            "encode": 174,
+            "omitted": 20,
+            "peak": 165,
+            "read": 306,
+            "stored": 220,
+            "transitions": 886
+          },
+          "diagnostic": {
+            "cap": 21,
+            "exact": 23,
+            "naive": 150,
+            "offline_options": 2530
+          },
+          "full": {
+            "code_peak": 15,
+            "decode": 492,
+            "encode": 188,
+            "omitted": 21,
+            "peak": 165,
+            "read": 329,
+            "stored": 235,
+            "transitions": 936
+          }
+        },
+        {
+          "case": 5,
+          "cold": {
+            "code_peak": 15,
+            "decode": 804,
+            "encode": 228,
+            "omitted": 21,
+            "peak": 165,
+            "read": 376,
+            "stored": 219,
+            "transitions": 1288
+          },
+          "diagnostic": {
+            "cap": 23,
+            "exact": 28,
+            "naive": 151,
+            "offline_options": 2368
+          },
+          "full": {
+            "code_peak": 15,
+            "decode": 840,
+            "encode": 242,
+            "omitted": 23,
+            "peak": 165,
+            "read": 398,
+            "stored": 233,
+            "transitions": 1338
+          }
+        },
+        {
+          "case": 6,
+          "cold": {
+            "code_peak": 15,
+            "decode": 826,
+            "encode": 236,
+            "omitted": 21,
+            "peak": 165,
+            "read": 410,
+            "stored": 219,
+            "transitions": 1318
+          },
+          "diagnostic": {
+            "cap": 23,
+            "exact": 28,
+            "naive": 140,
+            "offline_options": 2116
+          },
+          "full": {
+            "code_peak": 15,
+            "decode": 840,
+            "encode": 244,
+            "omitted": 23,
+            "peak": 165,
+            "read": 426,
+            "stored": 233,
+            "transitions": 1340
+          }
+        },
+        {
+          "case": 7,
+          "cold": {
+            "code_peak": 15,
+            "decode": 1066,
+            "encode": 238,
+            "omitted": 24,
+            "peak": 165,
+            "read": 438,
+            "stored": 216,
+            "transitions": 1560
+          },
+          "diagnostic": {
+            "cap": 25,
+            "exact": 32,
+            "naive": 146,
+            "offline_options": 1872
+          },
+          "full": {
+            "code_peak": 15,
+            "decode": 1128,
+            "encode": 258,
+            "omitted": 25,
+            "peak": 165,
+            "read": 464,
+            "stored": 231,
+            "transitions": 1642
+          }
+        },
+        {
+          "case": 8,
+          "cold": {
+            "code_peak": 15,
+            "decode": 830,
+            "encode": 204,
+            "omitted": 20,
+            "peak": 165,
+            "read": 403,
+            "stored": 220,
+            "transitions": 1290
+          },
+          "diagnostic": {
+            "cap": 22,
+            "exact": 32,
+            "naive": 147,
+            "offline_options": 2350
+          },
+          "full": {
+            "code_peak": 15,
+            "decode": 838,
+            "encode": 210,
+            "omitted": 22,
+            "peak": 165,
+            "read": 417,
+            "stored": 234,
+            "transitions": 1304
+          }
+        },
+        {
+          "case": 9,
+          "cold": {
+            "code_peak": 16,
+            "decode": 644,
+            "encode": 190,
+            "omitted": 18,
+            "peak": 166,
+            "read": 397,
+            "stored": 222,
+            "transitions": 1090
+          },
+          "diagnostic": {
+            "cap": 19,
+            "exact": 25,
+            "naive": 135,
+            "offline_options": 2176
+          },
+          "full": {
+            "code_peak": 16,
+            "decode": 662,
+            "encode": 200,
+            "omitted": 19,
+            "peak": 166,
+            "read": 413,
+            "stored": 237,
+            "transitions": 1118
+          }
+        },
+        {
+          "case": 10,
+          "cold": {
+            "code_peak": 15,
+            "decode": 732,
+            "encode": 202,
+            "omitted": 21,
+            "peak": 165,
+            "read": 377,
+            "stored": 219,
+            "transitions": 1190
+          },
+          "diagnostic": {
+            "cap": 22,
+            "exact": 25,
+            "naive": 159,
+            "offline_options": 2506
+          },
+          "full": {
+            "code_peak": 15,
+            "decode": 740,
+            "encode": 208,
+            "omitted": 22,
+            "peak": 165,
+            "read": 392,
+            "stored": 234,
+            "transitions": 1204
+          }
+        }
+      ],
+      "cursor": {
+        "checks": 72,
+        "inverse_checks": 190,
+        "peak": 210,
+        "predicates": 2432,
+        "products": 2432,
+        "reads": 272,
+        "scans": 17
+      },
+      "digest": "aee170af8fc75b8c6220c311233a8e3cb318179f1d5e6fa3a300416c6a991cdd",
+      "direct": {
+        "bare": 23,
+        "peak": 78,
+        "predicates": 256,
+        "products": 256,
+        "reads": 16
+      },
+      "slab": {
+        "block": 3,
+        "checks": 15,
+        "events": {
+          "build": 8,
+          "pairs": 15,
+          "passes": 11,
+          "raw": 4
+        },
+        "flips": 608,
+        "frames": 3,
+        "inverse_checks": 68,
+        "peak": 259,
+        "products": 744,
+        "row": 16,
+        "row_reads": 112,
+        "row_writes": 32,
+        "source": 64,
+        "stack": 1
+      },
+      "w": 16
+    },
+    {
+      "cases": [
+        {
+          "case": 0,
+          "cold": {
+            "code_peak": 31,
+            "decode": 1860,
+            "encode": 482,
+            "omitted": 49,
+            "peak": 191,
+            "read": 1334,
+            "stored": 943,
+            "transitions": 3366
+          },
+          "diagnostic": {
+            "cap": 50,
+            "exact": 69,
+            "naive": 570,
+            "offline_options": 14456
+          },
+          "full": {
+            "code_peak": 31,
+            "decode": 1886,
+            "encode": 494,
+            "omitted": 50,
+            "peak": 191,
+            "read": 1369,
+            "stored": 974,
+            "transitions": 3404
+          }
+        },
+        {
+          "case": 1,
+          "cold": {
+            "code_peak": 31,
+            "decode": 1396,
+            "encode": 444,
+            "omitted": 49,
+            "peak": 191,
+            "read": 1171,
+            "stored": 943,
+            "transitions": 2864
+          },
+          "diagnostic": {
+            "cap": 52,
+            "exact": 61,
+            "naive": 635,
+            "offline_options": 19590
+          },
+          "full": {
+            "code_peak": 31,
+            "decode": 1452,
+            "encode": 462,
+            "omitted": 52,
+            "peak": 191,
+            "read": 1209,
+            "stored": 972,
+            "transitions": 2938
+          }
+        },
+        {
+          "case": 2,
+          "cold": {
+            "code_peak": 31,
+            "decode": 2440,
+            "encode": 522,
+            "omitted": 56,
+            "peak": 191,
+            "read": 1463,
+            "stored": 936,
+            "transitions": 3986
+          },
+          "diagnostic": {
+            "cap": 58,
+            "exact": 77,
+            "naive": 602,
+            "offline_options": 14204
+          },
+          "full": {
+            "code_peak": 31,
+            "decode": 2512,
+            "encode": 544,
+            "omitted": 58,
+            "peak": 191,
+            "read": 1503,
+            "stored": 966,
+            "transitions": 4080
+          }
+        },
+        {
+          "case": 3,
+          "cold": {
+            "code_peak": 31,
+            "decode": 1056,
+            "encode": 388,
+            "omitted": 45,
+            "peak": 191,
+            "read": 1129,
+            "stored": 947,
+            "transitions": 2468
+          },
+          "diagnostic": {
+            "cap": 47,
+            "exact": 56,
+            "naive": 571,
+            "offline_options": 17816
+          },
+          "full": {
+            "code_peak": 31,
+            "decode": 1064,
+            "encode": 394,
+            "omitted": 47,
+            "peak": 191,
+            "read": 1159,
+            "stored": 977,
+            "transitions": 2482
+          }
+        },
+        {
+          "case": 4,
+          "cold": {
+            "code_peak": 31,
+            "decode": 1804,
+            "encode": 430,
+            "omitted": 50,
+            "peak": 191,
+            "read": 1328,
+            "stored": 942,
+            "transitions": 3258
+          },
+          "diagnostic": {
+            "cap": 51,
+            "exact": 76,
+            "naive": 603,
+            "offline_options": 13356
+          },
+          "full": {
+            "code_peak": 31,
+            "decode": 1826,
+            "encode": 440,
+            "omitted": 51,
+            "peak": 191,
+            "read": 1364,
+            "stored": 973,
+            "transitions": 3290
+          }
+        },
+        {
+          "case": 5,
+          "cold": {
+            "code_peak": 31,
+            "decode": 2472,
+            "encode": 514,
+            "omitted": 47,
+            "peak": 191,
+            "read": 1545,
+            "stored": 945,
+            "transitions": 4010
+          },
+          "diagnostic": {
+            "cap": 49,
+            "exact": 72,
+            "naive": 578,
+            "offline_options": 14534
+          },
+          "full": {
+            "code_peak": 31,
+            "decode": 2486,
+            "encode": 522,
+            "omitted": 49,
+            "peak": 191,
+            "read": 1577,
+            "stored": 975,
+            "transitions": 4032
+          }
+        },
+        {
+          "case": 6,
+          "cold": {
+            "code_peak": 31,
+            "decode": 1696,
+            "encode": 440,
+            "omitted": 39,
+            "peak": 191,
+            "read": 1336,
+            "stored": 953,
+            "transitions": 3160
+          },
+          "diagnostic": {
+            "cap": 41,
+            "exact": 52,
+            "naive": 556,
+            "offline_options": 17618
+          },
+          "full": {
+            "code_peak": 31,
+            "decode": 1770,
+            "encode": 460,
+            "omitted": 41,
+            "peak": 191,
+            "read": 1379,
+            "stored": 983,
+            "transitions": 3254
+          }
+        },
+        {
+          "case": 7,
+          "cold": {
+            "code_peak": 31,
+            "decode": 3916,
+            "encode": 582,
+            "omitted": 49,
+            "peak": 191,
+            "read": 1895,
+            "stored": 943,
+            "transitions": 5522
+          },
+          "diagnostic": {
+            "cap": 51,
+            "exact": 66,
+            "naive": 567,
+            "offline_options": 15616
+          },
+          "full": {
+            "code_peak": 31,
+            "decode": 3930,
+            "encode": 590,
+            "omitted": 51,
+            "peak": 191,
+            "read": 1927,
+            "stored": 973,
+            "transitions": 5544
+          }
+        },
+        {
+          "case": 8,
+          "cold": {
+            "code_peak": 31,
+            "decode": 2688,
+            "encode": 450,
+            "omitted": 45,
+            "peak": 191,
+            "read": 1681,
+            "stored": 947,
+            "transitions": 4162
+          },
+          "diagnostic": {
+            "cap": 47,
+            "exact": 57,
+            "naive": 577,
+            "offline_options": 16478
+          },
+          "full": {
+            "code_peak": 31,
+            "decode": 2746,
+            "encode": 468,
+            "omitted": 47,
+            "peak": 191,
+            "read": 1721,
+            "stored": 977,
+            "transitions": 4238
+          }
+        },
+        {
+          "case": 9,
+          "cold": {
+            "code_peak": 32,
+            "decode": 2346,
+            "encode": 474,
+            "omitted": 46,
+            "peak": 192,
+            "read": 1659,
+            "stored": 946,
+            "transitions": 3844
+          },
+          "diagnostic": {
+            "cap": 47,
+            "exact": 62,
+            "naive": 564,
+            "offline_options": 14648
+          },
+          "full": {
+            "code_peak": 32,
+            "decode": 2354,
+            "encode": 480,
+            "omitted": 47,
+            "peak": 192,
+            "read": 1690,
+            "stored": 977,
+            "transitions": 3858
+          }
+        },
+        {
+          "case": 10,
+          "cold": {
+            "code_peak": 31,
+            "decode": 1600,
+            "encode": 458,
+            "omitted": 43,
+            "peak": 191,
+            "read": 1274,
+            "stored": 949,
+            "transitions": 3082
+          },
+          "diagnostic": {
+            "cap": 44,
+            "exact": 59,
+            "naive": 601,
+            "offline_options": 16394
+          },
+          "full": {
+            "code_peak": 31,
+            "decode": 1618,
+            "encode": 468,
+            "omitted": 44,
+            "peak": 191,
+            "read": 1306,
+            "stored": 980,
+            "transitions": 3110
+          }
+        }
+      ],
+      "cursor": {
+        "checks": 272,
+        "inverse_checks": 190,
+        "peak": 328,
+        "predicates": 17920,
+        "products": 17920,
+        "reads": 1056,
+        "scans": 33
+      },
+      "digest": "7870d954566338312b8c464a0c41b2c9c56df6eefd033f303ef88eab5ddad3e9",
+      "direct": {
+        "bare": 39,
+        "peak": 100,
+        "predicates": 1024,
+        "products": 1024,
+        "reads": 32
+      },
+      "slab": {
+        "block": 4,
+        "checks": 40,
+        "events": {
+          "build": 16,
+          "pairs": 40,
+          "passes": 20,
+          "raw": 5
+        },
+        "flips": 3072,
+        "frames": 4,
+        "inverse_checks": 68,
+        "peak": 308,
+        "products": 3600,
+        "row": 32,
+        "row_reads": 480,
+        "row_writes": 96,
+        "source": 160,
+        "stack": 1
+      },
+      "w": 32
+    },
+    {
+      "cases": [
+        {
+          "case": 0,
+          "cold": {
+            "code_peak": 63,
+            "decode": 2380,
+            "encode": 764,
+            "omitted": 93,
+            "peak": 233,
+            "read": 4340,
+            "stored": 3939,
+            "transitions": 7240
+          },
+          "diagnostic": {
+            "cap": 95,
+            "exact": 133,
+            "naive": 2380,
+            "offline_options": 121402
+          },
+          "full": {
+            "code_peak": 63,
+            "decode": 2406,
+            "encode": 776,
+            "omitted": 95,
+            "peak": 233,
+            "read": 4406,
+            "stored": 4001,
+            "transitions": 7278
+          }
+        },
+        {
+          "case": 1,
+          "cold": {
+            "code_peak": 63,
+            "decode": 3438,
+            "encode": 906,
+            "omitted": 96,
+            "peak": 233,
+            "read": 4662,
+            "stored": 3936,
+            "transitions": 8440
+          },
+          "diagnostic": {
+            "cap": 98,
+            "exact": 149,
+            "naive": 2293,
+            "offline_options": 109340
+          },
+          "full": {
+            "code_peak": 63,
+            "decode": 3482,
+            "encode": 922,
+            "omitted": 98,
+            "peak": 233,
+            "read": 4728,
+            "stored": 3998,
+            "transitions": 8500
+          }
+        },
+        {
+          "case": 2,
+          "cold": {
+            "code_peak": 63,
+            "decode": 3278,
+            "encode": 896,
+            "omitted": 102,
+            "peak": 233,
+            "read": 4552,
+            "stored": 3930,
+            "transitions": 8270
+          },
+          "diagnostic": {
+            "cap": 104,
+            "exact": 154,
+            "naive": 2416,
+            "offline_options": 105330
+          },
+          "full": {
+            "code_peak": 63,
+            "decode": 3286,
+            "encode": 902,
+            "omitted": 104,
+            "peak": 233,
+            "read": 4614,
+            "stored": 3992,
+            "transitions": 8284
+          }
+        },
+        {
+          "case": 3,
+          "cold": {
+            "code_peak": 63,
+            "decode": 3894,
+            "encode": 1000,
+            "omitted": 90,
+            "peak": 233,
+            "read": 4723,
+            "stored": 3942,
+            "transitions": 8990
+          },
+          "diagnostic": {
+            "cap": 92,
+            "exact": 141,
+            "naive": 2312,
+            "offline_options": 109694
+          },
+          "full": {
+            "code_peak": 63,
+            "decode": 3902,
+            "encode": 1006,
+            "omitted": 92,
+            "peak": 233,
+            "read": 4785,
+            "stored": 4004,
+            "transitions": 9004
+          }
+        },
+        {
+          "case": 4,
+          "cold": {
+            "code_peak": 63,
+            "decode": 2904,
+            "encode": 840,
+            "omitted": 94,
+            "peak": 233,
+            "read": 4521,
+            "stored": 3938,
+            "transitions": 7840
+          },
+          "diagnostic": {
+            "cap": 95,
+            "exact": 148,
+            "naive": 2344,
+            "offline_options": 105634
+          },
+          "full": {
+            "code_peak": 63,
+            "decode": 2912,
+            "encode": 846,
+            "omitted": 95,
+            "peak": 233,
+            "read": 4584,
+            "stored": 4001,
+            "transitions": 7854
+          }
+        },
+        {
+          "case": 5,
+          "cold": {
+            "code_peak": 63,
+            "decode": 3188,
+            "encode": 902,
+            "omitted": 95,
+            "peak": 233,
+            "read": 4508,
+            "stored": 3937,
+            "transitions": 8186
+          },
+          "diagnostic": {
+            "cap": 96,
+            "exact": 146,
+            "naive": 2390,
+            "offline_options": 112918
+          },
+          "full": {
+            "code_peak": 63,
+            "decode": 3206,
+            "encode": 912,
+            "omitted": 96,
+            "peak": 233,
+            "read": 4572,
+            "stored": 4000,
+            "transitions": 8214
+          }
+        },
+        {
+          "case": 6,
+          "cold": {
+            "code_peak": 63,
+            "decode": 2942,
+            "encode": 814,
+            "omitted": 97,
+            "peak": 233,
+            "read": 4521,
+            "stored": 3935,
+            "transitions": 7852
+          },
+          "diagnostic": {
+            "cap": 98,
+            "exact": 149,
+            "naive": 2292,
+            "offline_options": 110144
+          },
+          "full": {
+            "code_peak": 63,
+            "decode": 2968,
+            "encode": 826,
+            "omitted": 98,
+            "peak": 233,
+            "read": 4588,
+            "stored": 3998,
+            "transitions": 7890
+          }
+        },
+        {
+          "case": 7,
+          "cold": {
+            "code_peak": 63,
+            "decode": 2412,
+            "encode": 818,
+            "omitted": 97,
+            "peak": 233,
+            "read": 4388,
+            "stored": 3935,
+            "transitions": 7326
+          },
+          "diagnostic": {
+            "cap": 99,
+            "exact": 145,
+            "naive": 2311,
+            "offline_options": 117910
+          },
+          "full": {
+            "code_peak": 63,
+            "decode": 2420,
+            "encode": 824,
+            "omitted": 99,
+            "peak": 233,
+            "read": 4450,
+            "stored": 3997,
+            "transitions": 7340
+          }
+        },
+        {
+          "case": 8,
+          "cold": {
+            "code_peak": 63,
+            "decode": 7780,
+            "encode": 1000,
+            "omitted": 106,
+            "peak": 233,
+            "read": 6065,
+            "stored": 3926,
+            "transitions": 12876
+          },
+          "diagnostic": {
+            "cap": 107,
+            "exact": 137,
+            "naive": 2376,
+            "offline_options": 132286
+          },
+          "full": {
+            "code_peak": 63,
+            "decode": 7798,
+            "encode": 1010,
+            "omitted": 107,
+            "peak": 233,
+            "read": 6129,
+            "stored": 3989,
+            "transitions": 12904
+          }
+        },
+        {
+          "case": 9,
+          "cold": {
+            "code_peak": 64,
+            "decode": 9084,
+            "encode": 1130,
+            "omitted": 101,
+            "peak": 234,
+            "read": 7056,
+            "stored": 3931,
+            "transitions": 14310
+          },
+          "diagnostic": {
+            "cap": 102,
+            "exact": 132,
+            "naive": 2286,
+            "offline_options": 125274
+          },
+          "full": {
+            "code_peak": 64,
+            "decode": 9092,
+            "encode": 1136,
+            "omitted": 102,
+            "peak": 234,
+            "read": 7119,
+            "stored": 3994,
+            "transitions": 14324
+          }
+        },
+        {
+          "case": 10,
+          "cold": {
+            "code_peak": 63,
+            "decode": 3972,
+            "encode": 940,
+            "omitted": 96,
+            "peak": 233,
+            "read": 4796,
+            "stored": 3936,
+            "transitions": 9008
+          },
+          "diagnostic": {
+            "cap": 98,
+            "exact": 135,
+            "naive": 2352,
+            "offline_options": 124958
+          },
+          "full": {
+            "code_peak": 63,
+            "decode": 3990,
+            "encode": 950,
+            "omitted": 98,
+            "peak": 233,
+            "read": 4859,
+            "stored": 3998,
+            "transitions": 9036
+          }
+        }
+      ],
+      "cursor": {
+        "checks": 1056,
+        "inverse_checks": 190,
+        "peak": 558,
+        "predicates": 137216,
+        "products": 137216,
+        "reads": 4160,
+        "scans": 65
+      },
+      "digest": "4e56b0a127318e1d7dfbed3941a71956ded76fa128a8be0b2595da44c017edb9",
+      "direct": {
+        "bare": 71,
+        "peak": 138,
+        "predicates": 4096,
+        "products": 4096,
+        "reads": 64
+      },
+      "slab": {
+        "block": 6,
+        "checks": 108,
+        "events": {
+          "build": 32,
+          "pairs": 108,
+          "passes": 38,
+          "raw": 7
+        },
+        "flips": 15872,
+        "frames": 6,
+        "inverse_checks": 68,
+        "peak": 394,
+        "products": 17952,
+        "row": 64,
+        "row_reads": 1984,
+        "row_writes": 320,
+        "source": 448,
+        "stack": 1
+      },
+      "w": 64
+    },
+    {
+      "cases": [
+        {
+          "case": 0,
+          "cold": {
+            "code_peak": 127,
+            "decode": 5690,
+            "encode": 1660,
+            "omitted": 194,
+            "peak": 307,
+            "read": 17098,
+            "stored": 16062,
+            "transitions": 23734
+          },
+          "diagnostic": {
+            "cap": 195,
+            "exact": 298,
+            "naive": 9598,
+            "offline_options": 740470
+          },
+          "full": {
+            "code_peak": 127,
+            "decode": 5698,
+            "encode": 1666,
+            "omitted": 195,
+            "peak": 307,
+            "read": 17225,
+            "stored": 16189,
+            "transitions": 23748
+          }
+        },
+        {
+          "case": 1,
+          "cold": {
+            "code_peak": 127,
+            "decode": 5528,
+            "encode": 1620,
+            "omitted": 176,
+            "peak": 307,
+            "read": 17090,
+            "stored": 16080,
+            "transitions": 23532
+          },
+          "diagnostic": {
+            "cap": 178,
+            "exact": 269,
+            "naive": 9394,
+            "offline_options": 788850
+          },
+          "full": {
+            "code_peak": 127,
+            "decode": 5536,
+            "encode": 1626,
+            "omitted": 178,
+            "peak": 307,
+            "read": 17216,
+            "stored": 16206,
+            "transitions": 23546
+          }
+        },
+        {
+          "case": 2,
+          "cold": {
+            "code_peak": 127,
+            "decode": 5812,
+            "encode": 1754,
+            "omitted": 186,
+            "peak": 307,
+            "read": 17217,
+            "stored": 16070,
+            "transitions": 23950
+          },
+          "diagnostic": {
+            "cap": 187,
+            "exact": 311,
+            "naive": 9519,
+            "offline_options": 752156
+          },
+          "full": {
+            "code_peak": 127,
+            "decode": 5820,
+            "encode": 1760,
+            "omitted": 187,
+            "peak": 307,
+            "read": 17344,
+            "stored": 16197,
+            "transitions": 23964
+          }
+        },
+        {
+          "case": 3,
+          "cold": {
+            "code_peak": 127,
+            "decode": 5846,
+            "encode": 1654,
+            "omitted": 187,
+            "peak": 307,
+            "read": 17216,
+            "stored": 16069,
+            "transitions": 23884
+          },
+          "diagnostic": {
+            "cap": 189,
+            "exact": 295,
+            "naive": 9482,
+            "offline_options": 762656
+          },
+          "full": {
+            "code_peak": 127,
+            "decode": 5874,
+            "encode": 1666,
+            "omitted": 189,
+            "peak": 307,
+            "read": 17344,
+            "stored": 16195,
+            "transitions": 23924
+          }
+        },
+        {
+          "case": 4,
+          "cold": {
+            "code_peak": 127,
+            "decode": 9044,
+            "encode": 2082,
+            "omitted": 200,
+            "peak": 307,
+            "read": 17901,
+            "stored": 16056,
+            "transitions": 27510
+          },
+          "diagnostic": {
+            "cap": 202,
+            "exact": 307,
+            "naive": 9447,
+            "offline_options": 754260
+          },
+          "full": {
+            "code_peak": 127,
+            "decode": 9062,
+            "encode": 2092,
+            "omitted": 202,
+            "peak": 307,
+            "read": 18028,
+            "stored": 16182,
+            "transitions": 27538
+          }
+        },
+        {
+          "case": 5,
+          "cold": {
+            "code_peak": 127,
+            "decode": 11192,
+            "encode": 2160,
+            "omitted": 206,
+            "peak": 307,
+            "read": 18520,
+            "stored": 16050,
+            "transitions": 29736
+          },
+          "diagnostic": {
+            "cap": 207,
+            "exact": 285,
+            "naive": 9395,
+            "offline_options": 771272
+          },
+          "full": {
+            "code_peak": 127,
+            "decode": 11210,
+            "encode": 2170,
+            "omitted": 207,
+            "peak": 307,
+            "read": 18648,
+            "stored": 16177,
+            "transitions": 29764
+          }
+        },
+        {
+          "case": 6,
+          "cold": {
+            "code_peak": 127,
+            "decode": 7180,
+            "encode": 1858,
+            "omitted": 195,
+            "peak": 307,
+            "read": 17524,
+            "stored": 16061,
+            "transitions": 25422
+          },
+          "diagnostic": {
+            "cap": 197,
+            "exact": 304,
+            "naive": 9359,
+            "offline_options": 735016
+          },
+          "full": {
+            "code_peak": 127,
+            "decode": 7188,
+            "encode": 1864,
+            "omitted": 197,
+            "peak": 307,
+            "read": 17650,
+            "stored": 16187,
+            "transitions": 25436
+          }
+        },
+        {
+          "case": 7,
+          "cold": {
+            "code_peak": 127,
+            "decode": 6910,
+            "encode": 1802,
+            "omitted": 211,
+            "peak": 307,
+            "read": 17440,
+            "stored": 16045,
+            "transitions": 25096
+          },
+          "diagnostic": {
+            "cap": 212,
+            "exact": 300,
+            "naive": 9293,
+            "offline_options": 786630
+          },
+          "full": {
+            "code_peak": 127,
+            "decode": 6918,
+            "encode": 1808,
+            "omitted": 212,
+            "peak": 307,
+            "read": 17567,
+            "stored": 16172,
+            "transitions": 25110
+          }
+        },
+        {
+          "case": 8,
+          "cold": {
+            "code_peak": 127,
+            "decode": 28988,
+            "encode": 2316,
+            "omitted": 221,
+            "peak": 307,
+            "read": 24424,
+            "stored": 16035,
+            "transitions": 47688
+          },
+          "diagnostic": {
+            "cap": 222,
+            "exact": 329,
+            "naive": 9368,
+            "offline_options": 753570
+          },
+          "full": {
+            "code_peak": 127,
+            "decode": 28996,
+            "encode": 2322,
+            "omitted": 222,
+            "peak": 307,
+            "read": 24551,
+            "stored": 16162,
+            "transitions": 47702
+          }
+        },
+        {
+          "case": 9,
+          "cold": {
+            "code_peak": 128,
+            "decode": 23580,
+            "encode": 2074,
+            "omitted": 197,
+            "peak": 308,
+            "read": 25592,
+            "stored": 16059,
+            "transitions": 42038
+          },
+          "diagnostic": {
+            "cap": 198,
+            "exact": 299,
+            "naive": 9360,
+            "offline_options": 769202
+          },
+          "full": {
+            "code_peak": 128,
+            "decode": 23612,
+            "encode": 2088,
+            "omitted": 198,
+            "peak": 308,
+            "read": 25722,
+            "stored": 16186,
+            "transitions": 42084
+          }
+        },
+        {
+          "case": 10,
+          "cold": {
+            "code_peak": 127,
+            "decode": 6302,
+            "encode": 1794,
+            "omitted": 187,
+            "peak": 307,
+            "read": 17496,
+            "stored": 16069,
+            "transitions": 24480
+          },
+          "diagnostic": {
+            "cap": 188,
+            "exact": 283,
+            "naive": 9479,
+            "offline_options": 806098
+          },
+          "full": {
+            "code_peak": 127,
+            "decode": 6310,
+            "encode": 1800,
+            "omitted": 188,
+            "peak": 307,
+            "read": 17623,
+            "stored": 16196,
+            "transitions": 24494
+          }
+        }
+      ],
+      "cursor": {
+        "checks": 4160,
+        "inverse_checks": 190,
+        "peak": 1012,
+        "predicates": 1073152,
+        "products": 1073152,
+        "reads": 16512,
+        "scans": 129
+      },
+      "digest": "2f3eabe48478c68e29253b5478f825315f059a36c37edc4aad9cd0e5c46ff180",
+      "direct": {
+        "bare": 135,
+        "peak": 208,
+        "predicates": 16384,
+        "products": 16384,
+        "reads": 128
+      },
+      "slab": {
+        "block": 8,
+        "checks": 288,
+        "events": {
+          "build": 64,
+          "pairs": 288,
+          "passes": 72,
+          "raw": 9
+        },
+        "flips": 81920,
+        "frames": 8,
+        "inverse_checks": 68,
+        "peak": 512,
+        "products": 90176,
+        "row": 128,
+        "row_reads": 8064,
+        "row_writes": 896,
+        "source": 1152,
+        "stack": 1
+      },
+      "w": 128
+    }
+  ]
+}
