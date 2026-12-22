@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/linotype_pairs.json",
+  "sha256": "01399a4b027bcb488d9c7cd65b50617f92462c6b24b0ad6adbfdcab49d168fdc",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_linotype.py check",
+  "limits": "No linked pair under the registered 128-swap search, which includes permutations of rows. Surprisal used 655 and 220 fewer residual bits. Tables and codebooks are side information. No overall compression or autonomous update-law claim."
+}
