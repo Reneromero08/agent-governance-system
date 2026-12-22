@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [Can sign readings reveal when a final correction is impossible?](hickory.md) | [Protocol](HICKORY_THEORY.md) · [Law](hickory.holo) | [Scores](hickory_test.json) · [Final weights](hickory_outcomes.jsonl) | [Replay](audit_hickory.py) · [Checker](hickory_proof.py) |
 | [When must an answer change the next experiment?](beech.md) | [Protocol](BEECH_THEORY.md) · [Program](beech.holo) | [Evidence](beech_test.json) · [Calls](beech_calls.jsonl) | [Replay](audit_beech.py) · [Checker](beech_proof.py) |
 | [Can every smaller training experiment miss the same answer?](alder.md) | [Protocol](ALDER_THEORY.md) · [Rule](alder.holo) | [Evidence](alder_test.json) · [Calls](alder_calls.jsonl) | [Replay](audit_alder.py) · [Checker](alder_proof.py) |
 | [Which part of a weight change escapes the learned sensor?](linden.md) | [Protocol](LINDEN_TEST.md) · [Rule](linden.holo) | [Evidence](linden_test.json) · [Replay](audit_linden.py) | [Checker](linden_proof.py) · [Lean](Linden.lean) |
