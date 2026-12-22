@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/linden_pairs.json",
+  "sha256": "55e7d369aa5e13dd6c20e6033a7975703faa5cb0af9812ea45148222b4b9800b",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_linden.py check",
+  "limits": "Prefixes branch from fixed initial weights. Full value updates supplied. All 84 live query matrix repairs passed, with 25 and 23 paired intervention losses and zero linked sham successes. The analytic right extension spent 942 and 1064 query readings versus 5486 and 7528 live before induction charges. Both competitive margins failed. Byte replay passed."
+}
