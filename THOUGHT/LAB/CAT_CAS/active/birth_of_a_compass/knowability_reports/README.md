@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[Prospective rival worlds](rivals.md) settled 65 long questions. Every settlement returned to a familiar state and was ineligible as a parent. Strict depth peaked at two.
+
 [Signed observations as an executable language](coframe.md) predicted 409 unseen interventions and certified ambiguity on 964 abstentions. Recovery kept strict depth at two.
 
 [Inferring the next measurement](pullback.md) gained 123 identities over global counts and preserved 142 shared decisions. Only seven pairs could witness a third edit.

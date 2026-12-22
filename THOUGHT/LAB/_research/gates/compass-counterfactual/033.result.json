@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/rivals_pairs.json",
+  "sha256": "059cfbded66d6907333dcee9a8a12d5290dca06976227c85172d9130f22ece32",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_rivals.py check && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_rivals.py && python3 -B rivals_parent.py",
+  "limits": "One deterministic paired census. Signed differences against first gap were -20, -1, +7. Signal field floors losses at zero. Prior reading consistency and long settlements passed. No recursive parent, depth-three strict chain, transferable weight benefit or competitive win."
+}
