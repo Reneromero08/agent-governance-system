@@ -431,7 +431,12 @@ work a direct implementation cannot absorb.
 Remove suspended local workspace where possible, charge every parent
 and challenge the mechanism with child-dependent construction.
 
-**Active · three rounds frozen.** Stop after the suspension audit.
+**Complete · 3/3 · conditional elimination, transfer pruned.** [Results](SUSPEND_RESULT.md)
+· [Receipt](suspend_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222062718.md).
+One local workspace suffices when construction lies between child
+queries. Coupling the row to the child restored H(w−1)+1 live bits
+even under lazy replay. Logarithmic total query state on arbitrary
+blocks would imply P ⊆ L/poly. C-Wall 2 stays open.
 
 ## Persistent research goal · assumptions behind C-Wall 2
 

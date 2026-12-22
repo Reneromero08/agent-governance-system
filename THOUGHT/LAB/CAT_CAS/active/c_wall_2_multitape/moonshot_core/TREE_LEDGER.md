@@ -278,3 +278,6 @@ balanced_s5_pingpong pruned (0.0532 s). Width 128 retired 778 bits vs fixed 773 
 ### 2026-12-22 · KBQA · recursive_block_extension · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/BLOCKLIFT_RESULT.md) · Theoretical audit. No new solver. Degree at most q for q probes with callable coordinates. Full point and suspension costs remain.
 balanced_s5_pingpong prior [cursor](candidates/cand_s5_regen.py) rerun pruned (0.3656 s). At 128, 16,512 probes and 1,012 bits vs direct 208. [KBQA-20261222060606](../../../../_refactor/handoffs/KBQA-20261222060606.md).
+### 2026-12-22 · KBQA · coordinate_suspension · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/SUSPEND_RESULT.md) · Public row shared across H. Coupled generation and lazy replay both retain H(w−1)+1 row bits in tested schedules.
+balanced_s5_pingpong prior [cursor](candidates/cand_s5_regen.py) rerun pruned (0.3482 s). Query-state cost separated from local scratch. [KBQA-20261222062718](../../../../_refactor/handoffs/KBQA-20261222062718.md).
