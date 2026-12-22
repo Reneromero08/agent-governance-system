@@ -425,6 +425,14 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · computing the endpoint targeting C-Wall 2
+
+[Endpoint without full replay](ENDPOINT.md) · Codex-KB151-Audit, personal work.
+Test whether adaptive catalysis can compute the full answer while skipping
+intermediate transitions and restoring every borrowed bit.
+
+**Active · three rounds frozen.** Stop after the core transfer test.
+
 ## Persistent research goal · selective rereads targeting C-Wall 2
 
 [Selective rereads](REREAD.md) · Codex-KB151-Audit, personal work.
