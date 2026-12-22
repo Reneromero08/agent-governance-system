@@ -251,3 +251,6 @@ balanced_s5_pingpong pruned (0.0949 s). At w=6,8,10,12 signed changes imply s + 
 ### 2026-12-22 · KBQA · demand_jumps · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/DEMAND_RESULT.md) · [Candidate](candidates/cand_s5_demand.py) · 10,880 exact returns. Whole-power subdivision saved zero trips. Local jumps removed the global table.
 balanced_s5_pingpong pruned (0.1392 s). Width 128 used 61,826 clean + 1 dirty, direct shared local jumps without route checks. [KBQA-20261222032138](../../../../_refactor/handoffs/KBQA-20261222032138.md).
+### 2026-12-22 · KBQA · relative_sweep_return · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/SWEEP_RESULT.md) · [Candidate](candidates/cand_s5_sweep.py) · 65,532 exact seeded small runs. No two-sweep translated copy at any positive width.
+balanced_s5_pingpong pruned (0.1066 s). Direct shared the sole small skip. Zero of 2,728 transfer sweeps saved per seed. [KBQA-20261222033521](../../../../_refactor/handoffs/KBQA-20261222033521.md).

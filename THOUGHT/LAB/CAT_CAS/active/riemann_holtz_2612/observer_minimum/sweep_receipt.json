@@ -1,0 +1,5229 @@
+{
+  "controls": [
+    {
+      "flat": {
+        "clean": {
+          "cells": 28,
+          "clean_bits": 328,
+          "comparisons": 96,
+          "drift": 1,
+          "filter_pass": 1,
+          "parity_updates": 28,
+          "powers": 6,
+          "predicates": 220,
+          "prefix": 2,
+          "products": 130,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 960,
+          "set_writes": 28,
+          "skipped": 12,
+          "source_checks": 14,
+          "source_reads": 28,
+          "sweeps": 2
+        },
+        "cycle": {
+          "cells": 196,
+          "clean_bits": 86,
+          "predicates": 196,
+          "products": 196,
+          "saved_work": 0,
+          "source_reads": 14,
+          "sweeps": 14
+        },
+        "seed0": {
+          "cells": 28,
+          "clean_bits": 328,
+          "comparisons": 96,
+          "drift": 1,
+          "filter_pass": 1,
+          "parity_updates": 28,
+          "powers": 6,
+          "predicates": 220,
+          "prefix": 2,
+          "products": 130,
+          "repair_reads": 14,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 960,
+          "set_writes": 28,
+          "skipped": 12,
+          "source_checks": 14,
+          "source_reads": 42,
+          "sweeps": 2
+        },
+        "seed1": {
+          "cells": 28,
+          "clean_bits": 328,
+          "comparisons": 96,
+          "drift": 1,
+          "filter_pass": 1,
+          "parity_updates": 28,
+          "powers": 6,
+          "predicates": 220,
+          "prefix": 2,
+          "products": 130,
+          "repair_reads": 14,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 960,
+          "set_writes": 28,
+          "skipped": 12,
+          "source_checks": 14,
+          "source_reads": 42,
+          "sweeps": 2
+        }
+      },
+      "flat_direct": 32,
+      "flat_trip": 51,
+      "real": {
+        "clean": {
+          "cells": 84,
+          "clean_bits": 328,
+          "exact": 1,
+          "filter_pass": 2,
+          "parity_updates": 84,
+          "predicates": 84,
+          "prefix": 4,
+          "products": 84,
+          "returns": 1,
+          "saved_work": 1,
+          "set_writes": 56,
+          "skipped": 8,
+          "source_checks": 15,
+          "source_reads": 29,
+          "sweeps": 6
+        },
+        "cycle": {
+          "cells": 84,
+          "clean_bits": 86,
+          "exact": 1,
+          "filter_pass": 1,
+          "predicates": 84,
+          "prefix": 4,
+          "products": 84,
+          "returns": 1,
+          "saved_work": 1,
+          "skipped": 8,
+          "source_checks": 14,
+          "source_reads": 28,
+          "sweeps": 6
+        },
+        "seed0": {
+          "cells": 84,
+          "clean_bits": 328,
+          "exact": 1,
+          "filter_pass": 2,
+          "parity_updates": 84,
+          "predicates": 84,
+          "prefix": 4,
+          "products": 84,
+          "repair_reads": 14,
+          "returns": 1,
+          "saved_work": 1,
+          "set_writes": 56,
+          "skipped": 8,
+          "source_checks": 15,
+          "source_reads": 43,
+          "sweeps": 6
+        },
+        "seed1": {
+          "cells": 84,
+          "clean_bits": 328,
+          "exact": 1,
+          "filter_pass": 2,
+          "parity_updates": 84,
+          "predicates": 84,
+          "prefix": 4,
+          "products": 84,
+          "repair_reads": 14,
+          "returns": 1,
+          "saved_work": 1,
+          "set_writes": 56,
+          "skipped": 8,
+          "source_checks": 16,
+          "source_reads": 44,
+          "sweeps": 6
+        }
+      },
+      "w": 14
+    },
+    {
+      "flat": {
+        "clean": {
+          "cells": 248,
+          "clean_bits": 462,
+          "comparisons": 280,
+          "drift": 1,
+          "filter_pass": 1,
+          "parity_updates": 248,
+          "powers": 4,
+          "predicates": 808,
+          "prefix": 2,
+          "products": 532,
+          "returns": 1,
+          "saved_work": 1,
+          "set_tests": 480,
+          "set_writes": 248,
+          "skipped": 122,
+          "source_checks": 124,
+          "source_reads": 248,
+          "sweeps": 2
+        },
+        "cycle": {
+          "cells": 1240,
+          "clean_bits": 220,
+          "exact": 1,
+          "filter_pass": 1,
+          "predicates": 1240,
+          "prefix": 6,
+          "products": 1240,
+          "returns": 1,
+          "saved_work": 1,
+          "skipped": 114,
+          "source_checks": 124,
+          "source_reads": 248,
+          "sweeps": 10
+        },
+        "seed0": {
+          "cells": 248,
+          "clean_bits": 462,
+          "comparisons": 280,
+          "drift": 1,
+          "filter_pass": 1,
+          "parity_updates": 248,
+          "powers": 4,
+          "predicates": 808,
+          "prefix": 2,
+          "products": 532,
+          "repair_reads": 124,
+          "returns": 1,
+          "saved_work": 1,
+          "set_tests": 480,
+          "set_writes": 248,
+          "skipped": 122,
+          "source_checks": 124,
+          "source_reads": 372,
+          "sweeps": 2
+        },
+        "seed1": {
+          "cells": 248,
+          "clean_bits": 462,
+          "comparisons": 280,
+          "drift": 1,
+          "filter_pass": 1,
+          "parity_updates": 248,
+          "powers": 4,
+          "predicates": 808,
+          "prefix": 2,
+          "products": 532,
+          "repair_reads": 124,
+          "returns": 1,
+          "saved_work": 1,
+          "set_tests": 480,
+          "set_writes": 248,
+          "skipped": 122,
+          "source_checks": 124,
+          "source_reads": 372,
+          "sweeps": 2
+        }
+      },
+      "flat_direct": 257,
+      "flat_trip": 8,
+      "real": {
+        "clean": {
+          "cells": 496,
+          "clean_bits": 462,
+          "exact": 1,
+          "filter_pass": 1,
+          "parity_updates": 496,
+          "predicates": 496,
+          "prefix": 4,
+          "products": 496,
+          "returns": 1,
+          "saved_work": 1,
+          "set_writes": 496,
+          "skipped": 120,
+          "source_checks": 124,
+          "source_reads": 248,
+          "sweeps": 4
+        },
+        "cycle": {
+          "cells": 496,
+          "clean_bits": 220,
+          "exact": 1,
+          "filter_pass": 1,
+          "predicates": 496,
+          "prefix": 4,
+          "products": 496,
+          "returns": 1,
+          "saved_work": 1,
+          "skipped": 120,
+          "source_checks": 124,
+          "source_reads": 248,
+          "sweeps": 4
+        },
+        "seed0": {
+          "cells": 496,
+          "clean_bits": 462,
+          "exact": 1,
+          "filter_pass": 1,
+          "parity_updates": 496,
+          "predicates": 496,
+          "prefix": 4,
+          "products": 496,
+          "repair_reads": 124,
+          "returns": 1,
+          "saved_work": 1,
+          "set_writes": 496,
+          "skipped": 120,
+          "source_checks": 124,
+          "source_reads": 372,
+          "sweeps": 4
+        },
+        "seed1": {
+          "cells": 496,
+          "clean_bits": 462,
+          "exact": 1,
+          "filter_pass": 1,
+          "parity_updates": 496,
+          "predicates": 496,
+          "prefix": 4,
+          "products": 496,
+          "repair_reads": 124,
+          "returns": 1,
+          "saved_work": 1,
+          "set_writes": 496,
+          "skipped": 120,
+          "source_checks": 124,
+          "source_reads": 372,
+          "sweeps": 4
+        }
+      },
+      "w": 124
+    }
+  ],
+  "graph": {
+    "exhaustive": {
+      "blind_errors": 8,
+      "forever": 0,
+      "next": 0,
+      "tape_returns": 8
+    },
+    "forever": {
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cyclic": [],
+      "examples": {},
+      "productive": 1,
+      "states": 163
+    },
+    "next": {
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cyclic": [],
+      "examples": {},
+      "productive": 1,
+      "states": 185
+    },
+    "universal": [
+      0
+    ]
+  },
+  "harness": {
+    "alpha_top": 0.097,
+    "marginal_vs_sqrtT": 1.125,
+    "ratios_vs_sqrtT": [
+      40.375,
+      21.1875,
+      11.3438,
+      6.2969,
+      3.7109
+    ],
+    "records": [
+      {
+        "T": 64,
+        "peak_bits": 323,
+        "ratio_vs_sqrtT": 40.375,
+        "t": 8,
+        "w": 8
+      },
+      {
+        "T": 256,
+        "peak_bits": 339,
+        "ratio_vs_sqrtT": 21.1875,
+        "t": 16,
+        "w": 16
+      },
+      {
+        "T": 1024,
+        "peak_bits": 363,
+        "ratio_vs_sqrtT": 11.3438,
+        "t": 32,
+        "w": 32
+      },
+      {
+        "T": 4096,
+        "peak_bits": 403,
+        "ratio_vs_sqrtT": 6.2969,
+        "t": 64,
+        "w": 64
+      },
+      {
+        "T": 16384,
+        "peak_bits": 475,
+        "ratio_vs_sqrtT": 3.7109,
+        "t": 128,
+        "w": 128
+      }
+    ],
+    "target": "balanced_s5_pingpong",
+    "verdict": "PRUNED_NO_SUB_SQRT_SCALING"
+  },
+  "held": [
+    {
+      "case": 0,
+      "k": 2,
+      "local": {
+        "cells": 64,
+        "clean_bits": 15594,
+        "miss": 32
+      },
+      "raw": 64,
+      "runs": {
+        "clean": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 1,
+          "source_reads": 9,
+          "sweeps": 8
+        },
+        "cycle": {
+          "cells": 64,
+          "clean_bits": 80,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "source_reads": 8,
+          "sweeps": 8
+        },
+        "seed0": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 1,
+          "source_reads": 17,
+          "sweeps": 8
+        },
+        "seed1": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 1,
+          "source_reads": 17,
+          "sweeps": 8
+        }
+      },
+      "w": 8
+    },
+    {
+      "case": 1,
+      "k": 2,
+      "local": {
+        "cells": 64,
+        "clean_bits": 15594,
+        "miss": 32
+      },
+      "raw": 64,
+      "runs": {
+        "clean": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 2,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 3,
+          "source_reads": 11,
+          "sweeps": 8
+        },
+        "cycle": {
+          "cells": 64,
+          "clean_bits": 80,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "source_reads": 8,
+          "sweeps": 8
+        },
+        "seed0": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 2,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 3,
+          "source_reads": 19,
+          "sweeps": 8
+        },
+        "seed1": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 2,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 2,
+          "source_reads": 18,
+          "sweeps": 8
+        }
+      },
+      "w": 8
+    },
+    {
+      "case": 2,
+      "k": 2,
+      "local": {
+        "cells": 64,
+        "clean_bits": 15594,
+        "miss": 32
+      },
+      "raw": 64,
+      "runs": {
+        "clean": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 1,
+          "source_reads": 9,
+          "sweeps": 8
+        },
+        "cycle": {
+          "cells": 64,
+          "clean_bits": 80,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "source_reads": 8,
+          "sweeps": 8
+        },
+        "seed0": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 1,
+          "source_reads": 17,
+          "sweeps": 8
+        },
+        "seed1": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 3,
+          "source_reads": 19,
+          "sweeps": 8
+        }
+      },
+      "w": 8
+    },
+    {
+      "case": 3,
+      "k": 2,
+      "local": {
+        "cells": 64,
+        "clean_bits": 15594,
+        "miss": 32
+      },
+      "raw": 64,
+      "runs": {
+        "clean": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 4,
+          "source_reads": 12,
+          "sweeps": 8
+        },
+        "cycle": {
+          "cells": 64,
+          "clean_bits": 80,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "source_reads": 8,
+          "sweeps": 8
+        },
+        "seed0": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 4,
+          "source_reads": 20,
+          "sweeps": 8
+        },
+        "seed1": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 3,
+          "source_reads": 19,
+          "sweeps": 8
+        }
+      },
+      "w": 8
+    },
+    {
+      "case": 4,
+      "k": 2,
+      "local": {
+        "cells": 64,
+        "clean_bits": 15594,
+        "miss": 32
+      },
+      "raw": 64,
+      "runs": {
+        "clean": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 2,
+          "source_reads": 10,
+          "sweeps": 8
+        },
+        "cycle": {
+          "cells": 64,
+          "clean_bits": 80,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "source_reads": 8,
+          "sweeps": 8
+        },
+        "seed0": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 2,
+          "source_reads": 18,
+          "sweeps": 8
+        },
+        "seed1": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 1,
+          "source_reads": 17,
+          "sweeps": 8
+        }
+      },
+      "w": 8
+    },
+    {
+      "case": 5,
+      "k": 2,
+      "local": {
+        "cells": 58,
+        "clean_bits": 15594,
+        "hit": 3,
+        "miss": 29
+      },
+      "raw": 64,
+      "runs": {
+        "clean": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 1,
+          "source_reads": 9,
+          "sweeps": 8
+        },
+        "cycle": {
+          "cells": 64,
+          "clean_bits": 80,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "source_reads": 8,
+          "sweeps": 8
+        },
+        "seed0": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 1,
+          "source_reads": 17,
+          "sweeps": 8
+        },
+        "seed1": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 3,
+          "source_reads": 19,
+          "sweeps": 8
+        }
+      },
+      "w": 8
+    },
+    {
+      "case": 6,
+      "k": 2,
+      "local": {
+        "cells": 52,
+        "clean_bits": 15594,
+        "hit": 6,
+        "miss": 26
+      },
+      "raw": 64,
+      "runs": {
+        "clean": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 1,
+          "source_reads": 9,
+          "sweeps": 8
+        },
+        "cycle": {
+          "cells": 64,
+          "clean_bits": 80,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "source_reads": 8,
+          "sweeps": 8
+        },
+        "seed0": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 1,
+          "source_reads": 17,
+          "sweeps": 8
+        },
+        "seed1": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 1,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 1,
+          "source_reads": 17,
+          "sweeps": 8
+        }
+      },
+      "w": 8
+    },
+    {
+      "case": 7,
+      "k": 2,
+      "local": {
+        "cells": 64,
+        "clean_bits": 15594,
+        "miss": 32
+      },
+      "raw": 64,
+      "runs": {
+        "clean": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 2,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 3,
+          "source_reads": 11,
+          "sweeps": 8
+        },
+        "cycle": {
+          "cells": 64,
+          "clean_bits": 80,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "source_reads": 8,
+          "sweeps": 8
+        },
+        "seed0": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 2,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 3,
+          "source_reads": 19,
+          "sweeps": 8
+        },
+        "seed1": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 2,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 2,
+          "source_reads": 18,
+          "sweeps": 8
+        }
+      },
+      "w": 8
+    },
+    {
+      "case": "zero",
+      "k": 2,
+      "local": {
+        "cells": 62,
+        "clean_bits": 15594,
+        "hit": 1,
+        "miss": 31
+      },
+      "raw": 64,
+      "runs": {
+        "clean": {
+          "cells": 64,
+          "clean_bits": 322,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_reads": 8,
+          "sweeps": 8
+        },
+        "cycle": {
+          "cells": 64,
+          "clean_bits": 80,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "source_reads": 8,
+          "sweeps": 8
+        },
+        "seed0": {
+          "cells": 64,
+          "clean_bits": 322,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_reads": 16,
+          "sweeps": 8
+        },
+        "seed1": {
+          "cells": 64,
+          "clean_bits": 322,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_reads": 16,
+          "sweeps": 8
+        }
+      },
+      "w": 8
+    },
+    {
+      "case": "one",
+      "k": 2,
+      "local": {
+        "cells": 54,
+        "clean_bits": 15594,
+        "hit": 5,
+        "miss": 27
+      },
+      "raw": 64,
+      "runs": {
+        "clean": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 2,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 3,
+          "source_reads": 11,
+          "sweeps": 8
+        },
+        "cycle": {
+          "cells": 64,
+          "clean_bits": 80,
+          "filter_pass": 1,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "source_checks": 2,
+          "source_reads": 10,
+          "sweeps": 8
+        },
+        "seed0": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 2,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 3,
+          "source_reads": 19,
+          "sweeps": 8
+        },
+        "seed1": {
+          "cells": 64,
+          "clean_bits": 322,
+          "filter_pass": 2,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_checks": 3,
+          "source_reads": 19,
+          "sweeps": 8
+        }
+      },
+      "w": 8
+    },
+    {
+      "case": "alternating",
+      "k": 2,
+      "local": {
+        "cells": 64,
+        "clean_bits": 15594,
+        "miss": 32
+      },
+      "raw": 64,
+      "runs": {
+        "clean": {
+          "cells": 64,
+          "clean_bits": 322,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_reads": 8,
+          "sweeps": 8
+        },
+        "cycle": {
+          "cells": 64,
+          "clean_bits": 80,
+          "predicates": 64,
+          "products": 64,
+          "saved_work": 0,
+          "source_reads": 8,
+          "sweeps": 8
+        },
+        "seed0": {
+          "cells": 64,
+          "clean_bits": 322,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_reads": 16,
+          "sweeps": 8
+        },
+        "seed1": {
+          "cells": 64,
+          "clean_bits": 322,
+          "parity_updates": 64,
+          "predicates": 64,
+          "products": 64,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 64,
+          "source_reads": 16,
+          "sweeps": 8
+        }
+      },
+      "w": 8
+    },
+    {
+      "case": 0,
+      "k": 2,
+      "local": {
+        "cells": 232,
+        "clean_bits": 15602,
+        "hit": 12,
+        "miss": 116
+      },
+      "raw": 256,
+      "runs": {
+        "clean": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 3,
+          "source_reads": 19,
+          "sweeps": 16
+        },
+        "cycle": {
+          "cells": 256,
+          "clean_bits": 96,
+          "filter_pass": 1,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "source_checks": 2,
+          "source_reads": 18,
+          "sweeps": 16
+        },
+        "seed0": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 3,
+          "source_reads": 35,
+          "sweeps": 16
+        },
+        "seed1": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 8,
+          "source_reads": 40,
+          "sweeps": 16
+        }
+      },
+      "w": 16
+    },
+    {
+      "case": 1,
+      "k": 2,
+      "local": {
+        "cells": 232,
+        "clean_bits": 15602,
+        "hit": 12,
+        "miss": 116
+      },
+      "raw": 256,
+      "runs": {
+        "clean": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 1,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 1,
+          "source_reads": 17,
+          "sweeps": 16
+        },
+        "cycle": {
+          "cells": 256,
+          "clean_bits": 96,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "source_reads": 16,
+          "sweeps": 16
+        },
+        "seed0": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 1,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 1,
+          "source_reads": 33,
+          "sweeps": 16
+        },
+        "seed1": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 1,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 2,
+          "source_reads": 34,
+          "sweeps": 16
+        }
+      },
+      "w": 16
+    },
+    {
+      "case": 2,
+      "k": 2,
+      "local": {
+        "cells": 236,
+        "clean_bits": 15602,
+        "hit": 10,
+        "miss": 118
+      },
+      "raw": 256,
+      "runs": {
+        "clean": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 3,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 4,
+          "source_reads": 20,
+          "sweeps": 16
+        },
+        "cycle": {
+          "cells": 256,
+          "clean_bits": 96,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "source_reads": 16,
+          "sweeps": 16
+        },
+        "seed0": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 3,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 4,
+          "source_reads": 36,
+          "sweeps": 16
+        },
+        "seed1": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 3,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 5,
+          "source_reads": 37,
+          "sweeps": 16
+        }
+      },
+      "w": 16
+    },
+    {
+      "case": 3,
+      "k": 2,
+      "local": {
+        "cells": 228,
+        "clean_bits": 15602,
+        "hit": 14,
+        "miss": 114
+      },
+      "raw": 256,
+      "runs": {
+        "clean": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 7,
+          "source_reads": 23,
+          "sweeps": 16
+        },
+        "cycle": {
+          "cells": 256,
+          "clean_bits": 96,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "source_reads": 16,
+          "sweeps": 16
+        },
+        "seed0": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 7,
+          "source_reads": 39,
+          "sweeps": 16
+        },
+        "seed1": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 4,
+          "source_reads": 36,
+          "sweeps": 16
+        }
+      },
+      "w": 16
+    },
+    {
+      "case": 4,
+      "k": 2,
+      "local": {
+        "cells": 244,
+        "clean_bits": 15602,
+        "hit": 6,
+        "miss": 122
+      },
+      "raw": 256,
+      "runs": {
+        "clean": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 2,
+          "source_reads": 18,
+          "sweeps": 16
+        },
+        "cycle": {
+          "cells": 256,
+          "clean_bits": 96,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "source_reads": 16,
+          "sweeps": 16
+        },
+        "seed0": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 2,
+          "source_reads": 34,
+          "sweeps": 16
+        },
+        "seed1": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 3,
+          "source_reads": 35,
+          "sweeps": 16
+        }
+      },
+      "w": 16
+    },
+    {
+      "case": 5,
+      "k": 2,
+      "local": {
+        "cells": 236,
+        "clean_bits": 15602,
+        "hit": 10,
+        "miss": 118
+      },
+      "raw": 256,
+      "runs": {
+        "clean": {
+          "cells": 256,
+          "clean_bits": 338,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_reads": 16,
+          "sweeps": 16
+        },
+        "cycle": {
+          "cells": 256,
+          "clean_bits": 96,
+          "filter_pass": 1,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "source_checks": 1,
+          "source_reads": 17,
+          "sweeps": 16
+        },
+        "seed0": {
+          "cells": 256,
+          "clean_bits": 338,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_reads": 32,
+          "sweeps": 16
+        },
+        "seed1": {
+          "cells": 256,
+          "clean_bits": 338,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_reads": 32,
+          "sweeps": 16
+        }
+      },
+      "w": 16
+    },
+    {
+      "case": 6,
+      "k": 2,
+      "local": {
+        "cells": 226,
+        "clean_bits": 15602,
+        "hit": 15,
+        "miss": 113
+      },
+      "raw": 256,
+      "runs": {
+        "clean": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 3,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 4,
+          "source_reads": 20,
+          "sweeps": 16
+        },
+        "cycle": {
+          "cells": 256,
+          "clean_bits": 96,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "source_reads": 16,
+          "sweeps": 16
+        },
+        "seed0": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 3,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 4,
+          "source_reads": 36,
+          "sweeps": 16
+        },
+        "seed1": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 3,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 6,
+          "source_reads": 38,
+          "sweeps": 16
+        }
+      },
+      "w": 16
+    },
+    {
+      "case": 7,
+      "k": 2,
+      "local": {
+        "cells": 240,
+        "clean_bits": 15602,
+        "hit": 8,
+        "miss": 120
+      },
+      "raw": 256,
+      "runs": {
+        "clean": {
+          "cells": 256,
+          "clean_bits": 338,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_reads": 16,
+          "sweeps": 16
+        },
+        "cycle": {
+          "cells": 256,
+          "clean_bits": 96,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "source_reads": 16,
+          "sweeps": 16
+        },
+        "seed0": {
+          "cells": 256,
+          "clean_bits": 338,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_reads": 32,
+          "sweeps": 16
+        },
+        "seed1": {
+          "cells": 256,
+          "clean_bits": 338,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_reads": 32,
+          "sweeps": 16
+        }
+      },
+      "w": 16
+    },
+    {
+      "case": "zero",
+      "k": 2,
+      "local": {
+        "cells": 238,
+        "clean_bits": 15602,
+        "hit": 9,
+        "miss": 119
+      },
+      "raw": 256,
+      "runs": {
+        "clean": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 3,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 8,
+          "source_reads": 24,
+          "sweeps": 16
+        },
+        "cycle": {
+          "cells": 256,
+          "clean_bits": 96,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "source_reads": 16,
+          "sweeps": 16
+        },
+        "seed0": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 3,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 8,
+          "source_reads": 40,
+          "sweeps": 16
+        },
+        "seed1": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 3,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 6,
+          "source_reads": 38,
+          "sweeps": 16
+        }
+      },
+      "w": 16
+    },
+    {
+      "case": "one",
+      "k": 2,
+      "local": {
+        "cells": 210,
+        "clean_bits": 15602,
+        "hit": 23,
+        "miss": 105
+      },
+      "raw": 256,
+      "runs": {
+        "clean": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 3,
+          "source_reads": 19,
+          "sweeps": 16
+        },
+        "cycle": {
+          "cells": 256,
+          "clean_bits": 96,
+          "filter_pass": 1,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "source_checks": 2,
+          "source_reads": 18,
+          "sweeps": 16
+        },
+        "seed0": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 3,
+          "source_reads": 35,
+          "sweeps": 16
+        },
+        "seed1": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 5,
+          "source_reads": 37,
+          "sweeps": 16
+        }
+      },
+      "w": 16
+    },
+    {
+      "case": "alternating",
+      "k": 2,
+      "local": {
+        "cells": 232,
+        "clean_bits": 15602,
+        "hit": 12,
+        "miss": 116
+      },
+      "raw": 256,
+      "runs": {
+        "clean": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 2,
+          "source_reads": 18,
+          "sweeps": 16
+        },
+        "cycle": {
+          "cells": 256,
+          "clean_bits": 96,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "source_reads": 16,
+          "sweeps": 16
+        },
+        "seed0": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 2,
+          "source_reads": 34,
+          "sweeps": 16
+        },
+        "seed1": {
+          "cells": 256,
+          "clean_bits": 338,
+          "filter_pass": 2,
+          "parity_updates": 256,
+          "predicates": 256,
+          "products": 256,
+          "repair_reads": 16,
+          "saved_work": 0,
+          "set_writes": 256,
+          "source_checks": 9,
+          "source_reads": 41,
+          "sweeps": 16
+        }
+      },
+      "w": 16
+    },
+    {
+      "case": 0,
+      "k": 3,
+      "local": {
+        "cells": 943,
+        "clean_bits": 30994,
+        "hit": 27,
+        "miss": 293,
+        "tail": 32,
+        "tail_cells": 64
+      },
+      "raw": 1024,
+      "runs": {
+        "clean": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 5,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 9,
+          "source_reads": 41,
+          "sweeps": 32
+        },
+        "cycle": {
+          "cells": 1024,
+          "clean_bits": 120,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "source_reads": 32,
+          "sweeps": 32
+        },
+        "seed0": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 5,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 9,
+          "source_reads": 73,
+          "sweeps": 32
+        },
+        "seed1": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 5,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 13,
+          "source_reads": 77,
+          "sweeps": 32
+        }
+      },
+      "w": 32
+    },
+    {
+      "case": 1,
+      "k": 3,
+      "local": {
+        "cells": 913,
+        "clean_bits": 30994,
+        "hit": 37,
+        "miss": 283,
+        "tail": 32,
+        "tail_cells": 64
+      },
+      "raw": 1024,
+      "runs": {
+        "clean": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 5,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 8,
+          "source_reads": 40,
+          "sweeps": 32
+        },
+        "cycle": {
+          "cells": 1024,
+          "clean_bits": 120,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "source_reads": 32,
+          "sweeps": 32
+        },
+        "seed0": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 5,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 8,
+          "source_reads": 72,
+          "sweeps": 32
+        },
+        "seed1": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 5,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 20,
+          "source_reads": 84,
+          "sweeps": 32
+        }
+      },
+      "w": 32
+    },
+    {
+      "case": 2,
+      "k": 3,
+      "local": {
+        "cells": 931,
+        "clean_bits": 30994,
+        "hit": 31,
+        "miss": 289,
+        "tail": 32,
+        "tail_cells": 64
+      },
+      "raw": 1024,
+      "runs": {
+        "clean": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 3,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 4,
+          "source_reads": 36,
+          "sweeps": 32
+        },
+        "cycle": {
+          "cells": 1024,
+          "clean_bits": 120,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "source_reads": 32,
+          "sweeps": 32
+        },
+        "seed0": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 3,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 4,
+          "source_reads": 68,
+          "sweeps": 32
+        },
+        "seed1": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 3,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 5,
+          "source_reads": 69,
+          "sweeps": 32
+        }
+      },
+      "w": 32
+    },
+    {
+      "case": 3,
+      "k": 3,
+      "local": {
+        "cells": 949,
+        "clean_bits": 30994,
+        "hit": 25,
+        "miss": 295,
+        "tail": 32,
+        "tail_cells": 64
+      },
+      "raw": 1024,
+      "runs": {
+        "clean": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 3,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 8,
+          "source_reads": 40,
+          "sweeps": 32
+        },
+        "cycle": {
+          "cells": 1024,
+          "clean_bits": 120,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "source_reads": 32,
+          "sweeps": 32
+        },
+        "seed0": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 3,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 8,
+          "source_reads": 72,
+          "sweeps": 32
+        },
+        "seed1": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 3,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 3,
+          "source_reads": 67,
+          "sweeps": 32
+        }
+      },
+      "w": 32
+    },
+    {
+      "case": 4,
+      "k": 3,
+      "local": {
+        "cells": 910,
+        "clean_bits": 30994,
+        "hit": 38,
+        "miss": 282,
+        "tail": 32,
+        "tail_cells": 64
+      },
+      "raw": 1024,
+      "runs": {
+        "clean": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 4,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 4,
+          "source_reads": 36,
+          "sweeps": 32
+        },
+        "cycle": {
+          "cells": 1024,
+          "clean_bits": 120,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "source_reads": 32,
+          "sweeps": 32
+        },
+        "seed0": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 4,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 4,
+          "source_reads": 68,
+          "sweeps": 32
+        },
+        "seed1": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 4,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 12,
+          "source_reads": 76,
+          "sweeps": 32
+        }
+      },
+      "w": 32
+    },
+    {
+      "case": 5,
+      "k": 3,
+      "local": {
+        "cells": 964,
+        "clean_bits": 30994,
+        "hit": 20,
+        "miss": 300,
+        "tail": 32,
+        "tail_cells": 64
+      },
+      "raw": 1024,
+      "runs": {
+        "clean": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 6,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 10,
+          "source_reads": 42,
+          "sweeps": 32
+        },
+        "cycle": {
+          "cells": 1024,
+          "clean_bits": 120,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "source_reads": 32,
+          "sweeps": 32
+        },
+        "seed0": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 6,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 10,
+          "source_reads": 74,
+          "sweeps": 32
+        },
+        "seed1": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 6,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 16,
+          "source_reads": 80,
+          "sweeps": 32
+        }
+      },
+      "w": 32
+    },
+    {
+      "case": 6,
+      "k": 3,
+      "local": {
+        "cells": 925,
+        "clean_bits": 30994,
+        "hit": 33,
+        "miss": 287,
+        "tail": 32,
+        "tail_cells": 64
+      },
+      "raw": 1024,
+      "runs": {
+        "clean": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 3,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 5,
+          "source_reads": 37,
+          "sweeps": 32
+        },
+        "cycle": {
+          "cells": 1024,
+          "clean_bits": 120,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "source_reads": 32,
+          "sweeps": 32
+        },
+        "seed0": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 3,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 5,
+          "source_reads": 69,
+          "sweeps": 32
+        },
+        "seed1": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 3,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 3,
+          "source_reads": 67,
+          "sweeps": 32
+        }
+      },
+      "w": 32
+    },
+    {
+      "case": 7,
+      "k": 3,
+      "local": {
+        "cells": 952,
+        "clean_bits": 30994,
+        "hit": 24,
+        "miss": 296,
+        "tail": 32,
+        "tail_cells": 64
+      },
+      "raw": 1024,
+      "runs": {
+        "clean": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 6,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 14,
+          "source_reads": 46,
+          "sweeps": 32
+        },
+        "cycle": {
+          "cells": 1024,
+          "clean_bits": 120,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "source_reads": 32,
+          "sweeps": 32
+        },
+        "seed0": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 6,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 14,
+          "source_reads": 78,
+          "sweeps": 32
+        },
+        "seed1": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 6,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 7,
+          "source_reads": 71,
+          "sweeps": 32
+        }
+      },
+      "w": 32
+    },
+    {
+      "case": "zero",
+      "k": 3,
+      "local": {
+        "cells": 928,
+        "clean_bits": 30994,
+        "hit": 32,
+        "miss": 288,
+        "tail": 32,
+        "tail_cells": 64
+      },
+      "raw": 1024,
+      "runs": {
+        "clean": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 3,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 3,
+          "source_reads": 35,
+          "sweeps": 32
+        },
+        "cycle": {
+          "cells": 1024,
+          "clean_bits": 120,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "source_reads": 32,
+          "sweeps": 32
+        },
+        "seed0": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 3,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 3,
+          "source_reads": 67,
+          "sweeps": 32
+        },
+        "seed1": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 3,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 5,
+          "source_reads": 69,
+          "sweeps": 32
+        }
+      },
+      "w": 32
+    },
+    {
+      "case": "one",
+      "k": 3,
+      "local": {
+        "cells": 946,
+        "clean_bits": 30994,
+        "hit": 26,
+        "miss": 294,
+        "tail": 32,
+        "tail_cells": 64
+      },
+      "raw": 1024,
+      "runs": {
+        "clean": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 5,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 6,
+          "source_reads": 38,
+          "sweeps": 32
+        },
+        "cycle": {
+          "cells": 1024,
+          "clean_bits": 120,
+          "filter_pass": 1,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "source_checks": 2,
+          "source_reads": 34,
+          "sweeps": 32
+        },
+        "seed0": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 5,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 6,
+          "source_reads": 70,
+          "sweeps": 32
+        },
+        "seed1": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 5,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 7,
+          "source_reads": 71,
+          "sweeps": 32
+        }
+      },
+      "w": 32
+    },
+    {
+      "case": "alternating",
+      "k": 3,
+      "local": {
+        "cells": 907,
+        "clean_bits": 30994,
+        "hit": 39,
+        "miss": 281,
+        "tail": 32,
+        "tail_cells": 64
+      },
+      "raw": 1024,
+      "runs": {
+        "clean": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 7,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 11,
+          "source_reads": 43,
+          "sweeps": 32
+        },
+        "cycle": {
+          "cells": 1024,
+          "clean_bits": 120,
+          "predicates": 1024,
+          "products": 1024,
+          "saved_work": 0,
+          "source_reads": 32,
+          "sweeps": 32
+        },
+        "seed0": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 7,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 11,
+          "source_reads": 75,
+          "sweeps": 32
+        },
+        "seed1": {
+          "cells": 1024,
+          "clean_bits": 362,
+          "filter_pass": 7,
+          "parity_updates": 1024,
+          "predicates": 1024,
+          "products": 1024,
+          "repair_reads": 32,
+          "saved_work": 0,
+          "set_writes": 1024,
+          "source_checks": 12,
+          "source_reads": 76,
+          "sweeps": 32
+        }
+      },
+      "w": 32
+    },
+    {
+      "case": 0,
+      "k": 3,
+      "local": {
+        "cells": 2944,
+        "clean_bits": 31026,
+        "hit": 384,
+        "miss": 960,
+        "tail": 64,
+        "tail_cells": 64
+      },
+      "raw": 4096,
+      "runs": {
+        "clean": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 10,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 16,
+          "source_reads": 80,
+          "sweeps": 64
+        },
+        "cycle": {
+          "cells": 4096,
+          "clean_bits": 160,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "source_reads": 64,
+          "sweeps": 64
+        },
+        "seed0": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 10,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 16,
+          "source_reads": 144,
+          "sweeps": 64
+        },
+        "seed1": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 10,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 14,
+          "source_reads": 142,
+          "sweeps": 64
+        }
+      },
+      "w": 64
+    },
+    {
+      "case": 1,
+      "k": 3,
+      "local": {
+        "cells": 2956,
+        "clean_bits": 31026,
+        "hit": 380,
+        "miss": 964,
+        "tail": 64,
+        "tail_cells": 64
+      },
+      "raw": 4096,
+      "runs": {
+        "clean": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 9,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 27,
+          "source_reads": 91,
+          "sweeps": 64
+        },
+        "cycle": {
+          "cells": 4096,
+          "clean_bits": 160,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "source_reads": 64,
+          "sweeps": 64
+        },
+        "seed0": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 9,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 27,
+          "source_reads": 155,
+          "sweeps": 64
+        },
+        "seed1": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 9,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 15,
+          "source_reads": 143,
+          "sweeps": 64
+        }
+      },
+      "w": 64
+    },
+    {
+      "case": 2,
+      "k": 3,
+      "local": {
+        "cells": 2995,
+        "clean_bits": 31026,
+        "hit": 367,
+        "miss": 977,
+        "tail": 64,
+        "tail_cells": 64
+      },
+      "raw": 4096,
+      "runs": {
+        "clean": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 6,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 11,
+          "source_reads": 75,
+          "sweeps": 64
+        },
+        "cycle": {
+          "cells": 4096,
+          "clean_bits": 160,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "source_reads": 64,
+          "sweeps": 64
+        },
+        "seed0": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 6,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 11,
+          "source_reads": 139,
+          "sweeps": 64
+        },
+        "seed1": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 6,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 8,
+          "source_reads": 136,
+          "sweeps": 64
+        }
+      },
+      "w": 64
+    },
+    {
+      "case": 3,
+      "k": 3,
+      "local": {
+        "cells": 2977,
+        "clean_bits": 31026,
+        "hit": 373,
+        "miss": 971,
+        "tail": 64,
+        "tail_cells": 64
+      },
+      "raw": 4096,
+      "runs": {
+        "clean": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 5,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 6,
+          "source_reads": 70,
+          "sweeps": 64
+        },
+        "cycle": {
+          "cells": 4096,
+          "clean_bits": 160,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "source_reads": 64,
+          "sweeps": 64
+        },
+        "seed0": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 5,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 6,
+          "source_reads": 134,
+          "sweeps": 64
+        },
+        "seed1": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 5,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 7,
+          "source_reads": 135,
+          "sweeps": 64
+        }
+      },
+      "w": 64
+    },
+    {
+      "case": 4,
+      "k": 3,
+      "local": {
+        "cells": 2938,
+        "clean_bits": 31026,
+        "hit": 386,
+        "miss": 958,
+        "tail": 64,
+        "tail_cells": 64
+      },
+      "raw": 4096,
+      "runs": {
+        "clean": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 9,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 15,
+          "source_reads": 79,
+          "sweeps": 64
+        },
+        "cycle": {
+          "cells": 4096,
+          "clean_bits": 160,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "source_reads": 64,
+          "sweeps": 64
+        },
+        "seed0": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 9,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 15,
+          "source_reads": 143,
+          "sweeps": 64
+        },
+        "seed1": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 9,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 15,
+          "source_reads": 143,
+          "sweeps": 64
+        }
+      },
+      "w": 64
+    },
+    {
+      "case": 5,
+      "k": 3,
+      "local": {
+        "cells": 2896,
+        "clean_bits": 31026,
+        "hit": 400,
+        "miss": 944,
+        "tail": 64,
+        "tail_cells": 64
+      },
+      "raw": 4096,
+      "runs": {
+        "clean": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 7,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 12,
+          "source_reads": 76,
+          "sweeps": 64
+        },
+        "cycle": {
+          "cells": 4096,
+          "clean_bits": 160,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "source_reads": 64,
+          "sweeps": 64
+        },
+        "seed0": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 7,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 12,
+          "source_reads": 140,
+          "sweeps": 64
+        },
+        "seed1": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 7,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 15,
+          "source_reads": 143,
+          "sweeps": 64
+        }
+      },
+      "w": 64
+    },
+    {
+      "case": 6,
+      "k": 3,
+      "local": {
+        "cells": 2878,
+        "clean_bits": 31026,
+        "hit": 406,
+        "miss": 938,
+        "tail": 64,
+        "tail_cells": 64
+      },
+      "raw": 4096,
+      "runs": {
+        "clean": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 9,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 14,
+          "source_reads": 78,
+          "sweeps": 64
+        },
+        "cycle": {
+          "cells": 4096,
+          "clean_bits": 160,
+          "filter_pass": 1,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "source_checks": 2,
+          "source_reads": 66,
+          "sweeps": 64
+        },
+        "seed0": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 9,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 14,
+          "source_reads": 142,
+          "sweeps": 64
+        },
+        "seed1": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 9,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 18,
+          "source_reads": 146,
+          "sweeps": 64
+        }
+      },
+      "w": 64
+    },
+    {
+      "case": 7,
+      "k": 3,
+      "local": {
+        "cells": 2947,
+        "clean_bits": 31026,
+        "hit": 383,
+        "miss": 961,
+        "tail": 64,
+        "tail_cells": 64
+      },
+      "raw": 4096,
+      "runs": {
+        "clean": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 11,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 21,
+          "source_reads": 85,
+          "sweeps": 64
+        },
+        "cycle": {
+          "cells": 4096,
+          "clean_bits": 160,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "source_reads": 64,
+          "sweeps": 64
+        },
+        "seed0": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 11,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 21,
+          "source_reads": 149,
+          "sweeps": 64
+        },
+        "seed1": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 11,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 23,
+          "source_reads": 151,
+          "sweeps": 64
+        }
+      },
+      "w": 64
+    },
+    {
+      "case": "zero",
+      "k": 3,
+      "local": {
+        "cells": 2944,
+        "clean_bits": 31026,
+        "hit": 384,
+        "miss": 960,
+        "tail": 64,
+        "tail_cells": 64
+      },
+      "raw": 4096,
+      "runs": {
+        "clean": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 7,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 9,
+          "source_reads": 73,
+          "sweeps": 64
+        },
+        "cycle": {
+          "cells": 4096,
+          "clean_bits": 160,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "source_reads": 64,
+          "sweeps": 64
+        },
+        "seed0": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 7,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 9,
+          "source_reads": 137,
+          "sweeps": 64
+        },
+        "seed1": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 7,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 8,
+          "source_reads": 136,
+          "sweeps": 64
+        }
+      },
+      "w": 64
+    },
+    {
+      "case": "one",
+      "k": 3,
+      "local": {
+        "cells": 2881,
+        "clean_bits": 31026,
+        "hit": 405,
+        "miss": 939,
+        "tail": 64,
+        "tail_cells": 64
+      },
+      "raw": 4096,
+      "runs": {
+        "clean": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 8,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 9,
+          "source_reads": 73,
+          "sweeps": 64
+        },
+        "cycle": {
+          "cells": 4096,
+          "clean_bits": 160,
+          "filter_pass": 1,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "source_checks": 2,
+          "source_reads": 66,
+          "sweeps": 64
+        },
+        "seed0": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 8,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 9,
+          "source_reads": 137,
+          "sweeps": 64
+        },
+        "seed1": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 8,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 16,
+          "source_reads": 144,
+          "sweeps": 64
+        }
+      },
+      "w": 64
+    },
+    {
+      "case": "alternating",
+      "k": 3,
+      "local": {
+        "cells": 2962,
+        "clean_bits": 31026,
+        "hit": 378,
+        "miss": 966,
+        "tail": 64,
+        "tail_cells": 64
+      },
+      "raw": 4096,
+      "runs": {
+        "clean": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 6,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 8,
+          "source_reads": 72,
+          "sweeps": 64
+        },
+        "cycle": {
+          "cells": 4096,
+          "clean_bits": 160,
+          "predicates": 4096,
+          "products": 4096,
+          "saved_work": 0,
+          "source_reads": 64,
+          "sweeps": 64
+        },
+        "seed0": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 6,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 8,
+          "source_reads": 136,
+          "sweeps": 64
+        },
+        "seed1": {
+          "cells": 4096,
+          "clean_bits": 402,
+          "filter_pass": 6,
+          "parity_updates": 4096,
+          "predicates": 4096,
+          "products": 4096,
+          "repair_reads": 64,
+          "saved_work": 0,
+          "set_writes": 4096,
+          "source_checks": 7,
+          "source_reads": 135,
+          "sweeps": 64
+        }
+      },
+      "w": 64
+    },
+    {
+      "case": 0,
+      "k": 4,
+      "local": {
+        "cells": 10132,
+        "clean_bits": 61826,
+        "hit": 1563,
+        "miss": 2533
+      },
+      "raw": 16384,
+      "runs": {
+        "clean": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 14,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 24,
+          "source_reads": 152,
+          "sweeps": 128
+        },
+        "cycle": {
+          "cells": 16384,
+          "clean_bits": 232,
+          "filter_pass": 1,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "source_checks": 2,
+          "source_reads": 130,
+          "sweeps": 128
+        },
+        "seed0": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 14,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 24,
+          "source_reads": 280,
+          "sweeps": 128
+        },
+        "seed1": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 14,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 23,
+          "source_reads": 279,
+          "sweeps": 128
+        }
+      },
+      "w": 128
+    },
+    {
+      "case": 1,
+      "k": 4,
+      "local": {
+        "cells": 9972,
+        "clean_bits": 61826,
+        "hit": 1603,
+        "miss": 2493
+      },
+      "raw": 16384,
+      "runs": {
+        "clean": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 15,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 26,
+          "source_reads": 154,
+          "sweeps": 128
+        },
+        "cycle": {
+          "cells": 16384,
+          "clean_bits": 232,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "source_reads": 128,
+          "sweeps": 128
+        },
+        "seed0": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 15,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 26,
+          "source_reads": 282,
+          "sweeps": 128
+        },
+        "seed1": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 15,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 25,
+          "source_reads": 281,
+          "sweeps": 128
+        }
+      },
+      "w": 128
+    },
+    {
+      "case": 2,
+      "k": 4,
+      "local": {
+        "cells": 10092,
+        "clean_bits": 61826,
+        "hit": 1573,
+        "miss": 2523
+      },
+      "raw": 16384,
+      "runs": {
+        "clean": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 20,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 44,
+          "source_reads": 172,
+          "sweeps": 128
+        },
+        "cycle": {
+          "cells": 16384,
+          "clean_bits": 232,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "source_reads": 128,
+          "sweeps": 128
+        },
+        "seed0": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 20,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 44,
+          "source_reads": 300,
+          "sweeps": 128
+        },
+        "seed1": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 20,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 35,
+          "source_reads": 291,
+          "sweeps": 128
+        }
+      },
+      "w": 128
+    },
+    {
+      "case": 3,
+      "k": 4,
+      "local": {
+        "cells": 10104,
+        "clean_bits": 61826,
+        "hit": 1570,
+        "miss": 2526
+      },
+      "raw": 16384,
+      "runs": {
+        "clean": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 20,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 41,
+          "source_reads": 169,
+          "sweeps": 128
+        },
+        "cycle": {
+          "cells": 16384,
+          "clean_bits": 232,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "source_reads": 128,
+          "sweeps": 128
+        },
+        "seed0": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 20,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 41,
+          "source_reads": 297,
+          "sweeps": 128
+        },
+        "seed1": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 20,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 41,
+          "source_reads": 297,
+          "sweeps": 128
+        }
+      },
+      "w": 128
+    },
+    {
+      "case": 4,
+      "k": 4,
+      "local": {
+        "cells": 10080,
+        "clean_bits": 61826,
+        "hit": 1576,
+        "miss": 2520
+      },
+      "raw": 16384,
+      "runs": {
+        "clean": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 20,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 47,
+          "source_reads": 175,
+          "sweeps": 128
+        },
+        "cycle": {
+          "cells": 16384,
+          "clean_bits": 232,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "source_reads": 128,
+          "sweeps": 128
+        },
+        "seed0": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 20,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 47,
+          "source_reads": 303,
+          "sweeps": 128
+        },
+        "seed1": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 20,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 50,
+          "source_reads": 306,
+          "sweeps": 128
+        }
+      },
+      "w": 128
+    },
+    {
+      "case": 5,
+      "k": 4,
+      "local": {
+        "cells": 10136,
+        "clean_bits": 61826,
+        "hit": 1562,
+        "miss": 2534
+      },
+      "raw": 16384,
+      "runs": {
+        "clean": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 15,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 25,
+          "source_reads": 153,
+          "sweeps": 128
+        },
+        "cycle": {
+          "cells": 16384,
+          "clean_bits": 232,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "source_reads": 128,
+          "sweeps": 128
+        },
+        "seed0": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 15,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 25,
+          "source_reads": 281,
+          "sweeps": 128
+        },
+        "seed1": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 15,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 28,
+          "source_reads": 284,
+          "sweeps": 128
+        }
+      },
+      "w": 128
+    },
+    {
+      "case": 6,
+      "k": 4,
+      "local": {
+        "cells": 10180,
+        "clean_bits": 61826,
+        "hit": 1551,
+        "miss": 2545
+      },
+      "raw": 16384,
+      "runs": {
+        "clean": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 14,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 26,
+          "source_reads": 154,
+          "sweeps": 128
+        },
+        "cycle": {
+          "cells": 16384,
+          "clean_bits": 232,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "source_reads": 128,
+          "sweeps": 128
+        },
+        "seed0": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 14,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 26,
+          "source_reads": 282,
+          "sweeps": 128
+        },
+        "seed1": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 14,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 30,
+          "source_reads": 286,
+          "sweeps": 128
+        }
+      },
+      "w": 128
+    },
+    {
+      "case": 7,
+      "k": 4,
+      "local": {
+        "cells": 10212,
+        "clean_bits": 61826,
+        "hit": 1543,
+        "miss": 2553
+      },
+      "raw": 16384,
+      "runs": {
+        "clean": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 18,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 36,
+          "source_reads": 164,
+          "sweeps": 128
+        },
+        "cycle": {
+          "cells": 16384,
+          "clean_bits": 232,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "source_reads": 128,
+          "sweeps": 128
+        },
+        "seed0": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 18,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 36,
+          "source_reads": 292,
+          "sweeps": 128
+        },
+        "seed1": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 18,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 27,
+          "source_reads": 283,
+          "sweeps": 128
+        }
+      },
+      "w": 128
+    },
+    {
+      "case": "zero",
+      "k": 4,
+      "local": {
+        "cells": 10096,
+        "clean_bits": 61826,
+        "hit": 1572,
+        "miss": 2524
+      },
+      "raw": 16384,
+      "runs": {
+        "clean": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 18,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 31,
+          "source_reads": 159,
+          "sweeps": 128
+        },
+        "cycle": {
+          "cells": 16384,
+          "clean_bits": 232,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "source_reads": 128,
+          "sweeps": 128
+        },
+        "seed0": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 18,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 31,
+          "source_reads": 287,
+          "sweeps": 128
+        },
+        "seed1": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 18,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 27,
+          "source_reads": 283,
+          "sweeps": 128
+        }
+      },
+      "w": 128
+    },
+    {
+      "case": "one",
+      "k": 4,
+      "local": {
+        "cells": 10016,
+        "clean_bits": 61826,
+        "hit": 1592,
+        "miss": 2504
+      },
+      "raw": 16384,
+      "runs": {
+        "clean": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 16,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 29,
+          "source_reads": 157,
+          "sweeps": 128
+        },
+        "cycle": {
+          "cells": 16384,
+          "clean_bits": 232,
+          "filter_pass": 1,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "source_checks": 2,
+          "source_reads": 130,
+          "sweeps": 128
+        },
+        "seed0": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 16,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 29,
+          "source_reads": 285,
+          "sweeps": 128
+        },
+        "seed1": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 16,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 28,
+          "source_reads": 284,
+          "sweeps": 128
+        }
+      },
+      "w": 128
+    },
+    {
+      "case": "alternating",
+      "k": 4,
+      "local": {
+        "cells": 10048,
+        "clean_bits": 61826,
+        "hit": 1584,
+        "miss": 2512
+      },
+      "raw": 16384,
+      "runs": {
+        "clean": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 18,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 31,
+          "source_reads": 159,
+          "sweeps": 128
+        },
+        "cycle": {
+          "cells": 16384,
+          "clean_bits": 232,
+          "filter_pass": 1,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "source_checks": 1,
+          "source_reads": 129,
+          "sweeps": 128
+        },
+        "seed0": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 18,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 31,
+          "source_reads": 287,
+          "sweeps": 128
+        },
+        "seed1": {
+          "cells": 16384,
+          "clean_bits": 474,
+          "filter_pass": 18,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 128,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 48,
+          "source_reads": 304,
+          "sweeps": 128
+        }
+      },
+      "w": 128
+    }
+  ],
+  "small": [
+    {
+      "faults": {
+        "blind_damaged": 0,
+        "blind_wrong": 0,
+        "parity_damaged": 0,
+        "parity_wrong": 0,
+        "repair_damaged": 0,
+        "repair_wrong": 0
+      },
+      "runs": {
+        "clean": {
+          "cells": 2,
+          "clean_bits": 291,
+          "parity_updates": 2,
+          "predicates": 2,
+          "products": 2,
+          "saved_work": 0,
+          "set_writes": 2,
+          "source_reads": 2,
+          "sweeps": 2
+        },
+        "cycle": {
+          "cells": 2,
+          "clean_bits": 49,
+          "predicates": 2,
+          "products": 2,
+          "saved_work": 0,
+          "source_reads": 2,
+          "sweeps": 2
+        },
+        "seed0": {
+          "cells": 2,
+          "clean_bits": 291,
+          "parity_updates": 2,
+          "predicates": 2,
+          "products": 2,
+          "repair_reads": 2,
+          "saved_work": 0,
+          "set_writes": 2,
+          "source_reads": 4,
+          "sweeps": 2
+        },
+        "seed1": {
+          "cells": 2,
+          "clean_bits": 291,
+          "parity_updates": 2,
+          "predicates": 2,
+          "products": 2,
+          "repair_reads": 2,
+          "saved_work": 0,
+          "set_writes": 2,
+          "source_reads": 4,
+          "sweeps": 2
+        }
+      },
+      "skips": [],
+      "w": 1,
+      "words": 2
+    },
+    {
+      "faults": {
+        "blind_damaged": 0,
+        "blind_wrong": 0,
+        "parity_damaged": 0,
+        "parity_wrong": 0,
+        "repair_damaged": 8,
+        "repair_wrong": 0
+      },
+      "runs": {
+        "clean": {
+          "cells": 16,
+          "clean_bits": 300,
+          "parity_updates": 16,
+          "predicates": 16,
+          "products": 16,
+          "saved_work": 0,
+          "set_writes": 16,
+          "source_reads": 8,
+          "sweeps": 8
+        },
+        "cycle": {
+          "cells": 16,
+          "clean_bits": 58,
+          "predicates": 16,
+          "products": 16,
+          "saved_work": 0,
+          "source_reads": 8,
+          "sweeps": 8
+        },
+        "seed0": {
+          "cells": 16,
+          "clean_bits": 300,
+          "parity_updates": 16,
+          "predicates": 16,
+          "products": 16,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 16,
+          "source_reads": 16,
+          "sweeps": 8
+        },
+        "seed1": {
+          "cells": 16,
+          "clean_bits": 300,
+          "parity_updates": 16,
+          "predicates": 16,
+          "products": 16,
+          "repair_reads": 8,
+          "saved_work": 0,
+          "set_writes": 16,
+          "source_reads": 16,
+          "sweeps": 8
+        }
+      },
+      "skips": [],
+      "w": 2,
+      "words": 4
+    },
+    {
+      "faults": {
+        "blind_damaged": 0,
+        "blind_wrong": 0,
+        "parity_damaged": 0,
+        "parity_wrong": 0,
+        "repair_damaged": 6,
+        "repair_wrong": 0
+      },
+      "runs": {
+        "clean": {
+          "cells": 72,
+          "clean_bits": 301,
+          "parity_updates": 72,
+          "predicates": 72,
+          "products": 72,
+          "saved_work": 0,
+          "set_writes": 72,
+          "source_reads": 24,
+          "sweeps": 24
+        },
+        "cycle": {
+          "cells": 72,
+          "clean_bits": 59,
+          "predicates": 72,
+          "products": 72,
+          "saved_work": 0,
+          "source_reads": 24,
+          "sweeps": 24
+        },
+        "seed0": {
+          "cells": 72,
+          "clean_bits": 301,
+          "parity_updates": 72,
+          "predicates": 72,
+          "products": 72,
+          "repair_reads": 24,
+          "saved_work": 0,
+          "set_writes": 72,
+          "source_reads": 48,
+          "sweeps": 24
+        },
+        "seed1": {
+          "cells": 72,
+          "clean_bits": 301,
+          "parity_updates": 72,
+          "predicates": 72,
+          "products": 72,
+          "repair_reads": 24,
+          "saved_work": 0,
+          "set_writes": 72,
+          "source_reads": 48,
+          "sweeps": 24
+        }
+      },
+      "skips": [],
+      "w": 3,
+      "words": 8
+    },
+    {
+      "faults": {
+        "blind_damaged": 0,
+        "blind_wrong": 2,
+        "parity_damaged": 0,
+        "parity_wrong": 2,
+        "repair_damaged": 18,
+        "repair_wrong": 0
+      },
+      "runs": {
+        "clean": {
+          "cells": 256,
+          "clean_bits": 310,
+          "comparisons": 3,
+          "filter_pass": 6,
+          "parity_updates": 256,
+          "predicates": 262,
+          "products": 259,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 58,
+          "set_writes": 256,
+          "source_checks": 15,
+          "source_reads": 79,
+          "sweeps": 64
+        },
+        "cycle": {
+          "cells": 256,
+          "clean_bits": 68,
+          "filter_pass": 1,
+          "predicates": 256,
+          "products": 256,
+          "saved_work": 0,
+          "source_checks": 2,
+          "source_reads": 66,
+          "sweeps": 64
+        },
+        "seed0": {
+          "cells": 256,
+          "clean_bits": 310,
+          "comparisons": 3,
+          "filter_pass": 6,
+          "parity_updates": 256,
+          "predicates": 262,
+          "products": 259,
+          "repair_reads": 64,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 58,
+          "set_writes": 256,
+          "source_checks": 15,
+          "source_reads": 143,
+          "sweeps": 64
+        },
+        "seed1": {
+          "cells": 256,
+          "clean_bits": 310,
+          "comparisons": 3,
+          "filter_pass": 6,
+          "parity_updates": 256,
+          "predicates": 262,
+          "products": 259,
+          "repair_reads": 64,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 58,
+          "set_writes": 256,
+          "source_checks": 10,
+          "source_reads": 138,
+          "sweeps": 64
+        }
+      },
+      "skips": [],
+      "w": 4,
+      "words": 16
+    },
+    {
+      "faults": {
+        "blind_damaged": 0,
+        "blind_wrong": 2,
+        "parity_damaged": 0,
+        "parity_wrong": 0,
+        "repair_damaged": 32,
+        "repair_wrong": 0
+      },
+      "runs": {
+        "clean": {
+          "cells": 800,
+          "clean_bits": 311,
+          "comparisons": 1,
+          "filter_pass": 15,
+          "parity_updates": 800,
+          "predicates": 802,
+          "products": 801,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 34,
+          "set_writes": 800,
+          "source_checks": 28,
+          "source_reads": 188,
+          "sweeps": 160
+        },
+        "cycle": {
+          "cells": 800,
+          "clean_bits": 69,
+          "predicates": 800,
+          "products": 800,
+          "saved_work": 0,
+          "source_reads": 160,
+          "sweeps": 160
+        },
+        "seed0": {
+          "cells": 800,
+          "clean_bits": 311,
+          "comparisons": 1,
+          "filter_pass": 15,
+          "parity_updates": 800,
+          "predicates": 802,
+          "products": 801,
+          "repair_reads": 160,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 34,
+          "set_writes": 800,
+          "source_checks": 28,
+          "source_reads": 348,
+          "sweeps": 160
+        },
+        "seed1": {
+          "cells": 800,
+          "clean_bits": 311,
+          "comparisons": 1,
+          "filter_pass": 15,
+          "parity_updates": 800,
+          "predicates": 802,
+          "products": 801,
+          "repair_reads": 160,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 34,
+          "set_writes": 800,
+          "source_checks": 26,
+          "source_reads": 346,
+          "sweeps": 160
+        }
+      },
+      "skips": [],
+      "w": 5,
+      "words": 32
+    },
+    {
+      "faults": {
+        "blind_damaged": 0,
+        "blind_wrong": 0,
+        "parity_damaged": 0,
+        "parity_wrong": 0,
+        "repair_damaged": 52,
+        "repair_wrong": 0
+      },
+      "runs": {
+        "clean": {
+          "cells": 2304,
+          "clean_bits": 312,
+          "filter_pass": 32,
+          "parity_updates": 2304,
+          "predicates": 2304,
+          "products": 2304,
+          "saved_work": 0,
+          "set_writes": 2304,
+          "source_checks": 57,
+          "source_reads": 441,
+          "sweeps": 384
+        },
+        "cycle": {
+          "cells": 2304,
+          "clean_bits": 70,
+          "predicates": 2304,
+          "products": 2304,
+          "saved_work": 0,
+          "source_reads": 384,
+          "sweeps": 384
+        },
+        "seed0": {
+          "cells": 2304,
+          "clean_bits": 312,
+          "filter_pass": 32,
+          "parity_updates": 2304,
+          "predicates": 2304,
+          "products": 2304,
+          "repair_reads": 384,
+          "saved_work": 0,
+          "set_writes": 2304,
+          "source_checks": 57,
+          "source_reads": 825,
+          "sweeps": 384
+        },
+        "seed1": {
+          "cells": 2304,
+          "clean_bits": 312,
+          "filter_pass": 32,
+          "parity_updates": 2304,
+          "predicates": 2304,
+          "products": 2304,
+          "repair_reads": 384,
+          "saved_work": 0,
+          "set_writes": 2304,
+          "source_checks": 57,
+          "source_reads": 825,
+          "sweeps": 384
+        }
+      },
+      "skips": [],
+      "w": 6,
+      "words": 64
+    },
+    {
+      "faults": {
+        "blind_damaged": 0,
+        "blind_wrong": 2,
+        "parity_damaged": 0,
+        "parity_wrong": 0,
+        "repair_damaged": 126,
+        "repair_wrong": 0
+      },
+      "runs": {
+        "clean": {
+          "cells": 6272,
+          "clean_bits": 313,
+          "comparisons": 2,
+          "filter_pass": 63,
+          "parity_updates": 6272,
+          "predicates": 6276,
+          "products": 6274,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 25,
+          "set_writes": 6272,
+          "source_checks": 101,
+          "source_reads": 997,
+          "sweeps": 896
+        },
+        "cycle": {
+          "cells": 6272,
+          "clean_bits": 71,
+          "filter_pass": 1,
+          "predicates": 6272,
+          "products": 6272,
+          "saved_work": 0,
+          "source_checks": 2,
+          "source_reads": 898,
+          "sweeps": 896
+        },
+        "seed0": {
+          "cells": 6272,
+          "clean_bits": 313,
+          "comparisons": 2,
+          "filter_pass": 63,
+          "parity_updates": 6272,
+          "predicates": 6276,
+          "products": 6274,
+          "repair_reads": 896,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 25,
+          "set_writes": 6272,
+          "source_checks": 101,
+          "source_reads": 1893,
+          "sweeps": 896
+        },
+        "seed1": {
+          "cells": 6272,
+          "clean_bits": 313,
+          "comparisons": 2,
+          "filter_pass": 63,
+          "parity_updates": 6272,
+          "predicates": 6276,
+          "products": 6274,
+          "repair_reads": 896,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 25,
+          "set_writes": 6272,
+          "source_checks": 138,
+          "source_reads": 1930,
+          "sweeps": 896
+        }
+      },
+      "skips": [],
+      "w": 7,
+      "words": 128
+    },
+    {
+      "faults": {
+        "blind_damaged": 0,
+        "blind_wrong": 0,
+        "parity_damaged": 0,
+        "parity_wrong": 6,
+        "repair_damaged": 250,
+        "repair_wrong": 0
+      },
+      "runs": {
+        "clean": {
+          "cells": 16384,
+          "clean_bits": 322,
+          "filter_pass": 256,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 477,
+          "source_reads": 2525,
+          "sweeps": 2048
+        },
+        "cycle": {
+          "cells": 16384,
+          "clean_bits": 80,
+          "filter_pass": 5,
+          "predicates": 16384,
+          "products": 16384,
+          "saved_work": 0,
+          "source_checks": 16,
+          "source_reads": 2064,
+          "sweeps": 2048
+        },
+        "seed0": {
+          "cells": 16384,
+          "clean_bits": 322,
+          "filter_pass": 256,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 2048,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 477,
+          "source_reads": 4573,
+          "sweeps": 2048
+        },
+        "seed1": {
+          "cells": 16384,
+          "clean_bits": 322,
+          "filter_pass": 256,
+          "parity_updates": 16384,
+          "predicates": 16384,
+          "products": 16384,
+          "repair_reads": 2048,
+          "saved_work": 0,
+          "set_writes": 16384,
+          "source_checks": 487,
+          "source_reads": 4583,
+          "sweeps": 2048
+        }
+      },
+      "skips": [],
+      "w": 8,
+      "words": 256
+    },
+    {
+      "faults": {
+        "blind_damaged": 0,
+        "blind_wrong": 8,
+        "parity_damaged": 0,
+        "parity_wrong": 12,
+        "repair_damaged": 494,
+        "repair_wrong": 0
+      },
+      "runs": {
+        "clean": {
+          "cells": 41472,
+          "clean_bits": 323,
+          "comparisons": 7,
+          "filter_pass": 502,
+          "parity_updates": 41472,
+          "predicates": 41486,
+          "products": 41479,
+          "returns": 4,
+          "saved_work": 0,
+          "set_tests": 70,
+          "set_writes": 41472,
+          "source_checks": 914,
+          "source_reads": 5522,
+          "sweeps": 4608
+        },
+        "cycle": {
+          "cells": 41472,
+          "clean_bits": 81,
+          "filter_pass": 10,
+          "predicates": 41472,
+          "products": 41472,
+          "saved_work": 0,
+          "source_checks": 29,
+          "source_reads": 4637,
+          "sweeps": 4608
+        },
+        "seed0": {
+          "cells": 41472,
+          "clean_bits": 323,
+          "comparisons": 7,
+          "filter_pass": 502,
+          "parity_updates": 41472,
+          "predicates": 41486,
+          "products": 41479,
+          "repair_reads": 4608,
+          "returns": 4,
+          "saved_work": 0,
+          "set_tests": 70,
+          "set_writes": 41472,
+          "source_checks": 914,
+          "source_reads": 10130,
+          "sweeps": 4608
+        },
+        "seed1": {
+          "cells": 41472,
+          "clean_bits": 323,
+          "comparisons": 7,
+          "filter_pass": 502,
+          "parity_updates": 41472,
+          "predicates": 41486,
+          "products": 41479,
+          "repair_reads": 4608,
+          "returns": 4,
+          "saved_work": 0,
+          "set_tests": 70,
+          "set_writes": 41472,
+          "source_checks": 1025,
+          "source_reads": 10241,
+          "sweeps": 4608
+        }
+      },
+      "skips": [],
+      "w": 9,
+      "words": 512
+    },
+    {
+      "faults": {
+        "blind_damaged": 0,
+        "blind_wrong": 6,
+        "parity_damaged": 0,
+        "parity_wrong": 20,
+        "repair_damaged": 1112,
+        "repair_wrong": 0
+      },
+      "runs": {
+        "clean": {
+          "cells": 102400,
+          "clean_bits": 324,
+          "comparisons": 6,
+          "filter_pass": 1089,
+          "parity_updates": 102400,
+          "predicates": 102412,
+          "products": 102406,
+          "returns": 4,
+          "saved_work": 0,
+          "set_tests": 102,
+          "set_writes": 102400,
+          "source_checks": 2086,
+          "source_reads": 12326,
+          "sweeps": 10240
+        },
+        "cycle": {
+          "cells": 102400,
+          "clean_bits": 82,
+          "filter_pass": 13,
+          "predicates": 102400,
+          "products": 102400,
+          "saved_work": 0,
+          "source_checks": 35,
+          "source_reads": 10275,
+          "sweeps": 10240
+        },
+        "seed0": {
+          "cells": 102400,
+          "clean_bits": 324,
+          "comparisons": 6,
+          "filter_pass": 1089,
+          "parity_updates": 102400,
+          "predicates": 102412,
+          "products": 102406,
+          "repair_reads": 10240,
+          "returns": 4,
+          "saved_work": 0,
+          "set_tests": 102,
+          "set_writes": 102400,
+          "source_checks": 2086,
+          "source_reads": 22566,
+          "sweeps": 10240
+        },
+        "seed1": {
+          "cells": 102400,
+          "clean_bits": 324,
+          "comparisons": 6,
+          "filter_pass": 1089,
+          "parity_updates": 102400,
+          "predicates": 102412,
+          "products": 102406,
+          "repair_reads": 10240,
+          "returns": 4,
+          "saved_work": 0,
+          "set_tests": 102,
+          "set_writes": 102400,
+          "source_checks": 2294,
+          "source_reads": 22774,
+          "sweeps": 10240
+        }
+      },
+      "skips": [],
+      "w": 10,
+      "words": 1024
+    },
+    {
+      "faults": {
+        "blind_damaged": 0,
+        "blind_wrong": 4,
+        "parity_damaged": 0,
+        "parity_wrong": 34,
+        "repair_damaged": 1966,
+        "repair_wrong": 0
+      },
+      "runs": {
+        "clean": {
+          "cells": 247808,
+          "clean_bits": 325,
+          "comparisons": 2,
+          "filter_pass": 2034,
+          "parity_updates": 247808,
+          "predicates": 247812,
+          "products": 247810,
+          "returns": 2,
+          "saved_work": 0,
+          "set_tests": 5,
+          "set_writes": 247808,
+          "source_checks": 3815,
+          "source_reads": 26343,
+          "sweeps": 22528
+        },
+        "cycle": {
+          "cells": 247808,
+          "clean_bits": 83,
+          "filter_pass": 38,
+          "predicates": 247808,
+          "products": 247808,
+          "saved_work": 0,
+          "source_checks": 98,
+          "source_reads": 22626,
+          "sweeps": 22528
+        },
+        "seed0": {
+          "cells": 247808,
+          "clean_bits": 325,
+          "comparisons": 2,
+          "filter_pass": 2034,
+          "parity_updates": 247808,
+          "predicates": 247812,
+          "products": 247810,
+          "repair_reads": 22528,
+          "returns": 2,
+          "saved_work": 0,
+          "set_tests": 5,
+          "set_writes": 247808,
+          "source_checks": 3815,
+          "source_reads": 48871,
+          "sweeps": 22528
+        },
+        "seed1": {
+          "cells": 247808,
+          "clean_bits": 325,
+          "comparisons": 2,
+          "filter_pass": 2034,
+          "parity_updates": 247808,
+          "predicates": 247812,
+          "products": 247810,
+          "repair_reads": 22528,
+          "returns": 2,
+          "saved_work": 0,
+          "set_tests": 5,
+          "set_writes": 247808,
+          "source_checks": 4157,
+          "source_reads": 49213,
+          "sweeps": 22528
+        }
+      },
+      "skips": [],
+      "w": 11,
+      "words": 2048
+    },
+    {
+      "faults": {
+        "blind_damaged": 0,
+        "blind_wrong": 4,
+        "parity_damaged": 0,
+        "parity_wrong": 116,
+        "repair_damaged": 4012,
+        "repair_wrong": 0
+      },
+      "runs": {
+        "clean": {
+          "cells": 589824,
+          "clean_bits": 326,
+          "comparisons": 2,
+          "filter_pass": 6187,
+          "parity_updates": 589824,
+          "predicates": 589828,
+          "products": 589826,
+          "returns": 2,
+          "saved_work": 0,
+          "set_tests": 2,
+          "set_writes": 589824,
+          "source_checks": 11986,
+          "source_reads": 61138,
+          "sweeps": 49152
+        },
+        "cycle": {
+          "cells": 589824,
+          "clean_bits": 84,
+          "filter_pass": 95,
+          "predicates": 589824,
+          "products": 589824,
+          "saved_work": 0,
+          "source_checks": 206,
+          "source_reads": 49358,
+          "sweeps": 49152
+        },
+        "seed0": {
+          "cells": 589824,
+          "clean_bits": 326,
+          "comparisons": 2,
+          "filter_pass": 6187,
+          "parity_updates": 589824,
+          "predicates": 589828,
+          "products": 589826,
+          "repair_reads": 49152,
+          "returns": 2,
+          "saved_work": 0,
+          "set_tests": 2,
+          "set_writes": 589824,
+          "source_checks": 11986,
+          "source_reads": 110290,
+          "sweeps": 49152
+        },
+        "seed1": {
+          "cells": 589824,
+          "clean_bits": 326,
+          "comparisons": 2,
+          "filter_pass": 6187,
+          "parity_updates": 589824,
+          "predicates": 589828,
+          "products": 589826,
+          "repair_reads": 49152,
+          "returns": 2,
+          "saved_work": 0,
+          "set_tests": 2,
+          "set_writes": 589824,
+          "source_checks": 12405,
+          "source_reads": 110709,
+          "sweeps": 49152
+        }
+      },
+      "skips": [],
+      "w": 12,
+      "words": 4096
+    },
+    {
+      "faults": {
+        "blind_damaged": 0,
+        "blind_wrong": 2,
+        "parity_damaged": 0,
+        "parity_wrong": 204,
+        "repair_damaged": 8080,
+        "repair_wrong": 0
+      },
+      "runs": {
+        "clean": {
+          "cells": 1384448,
+          "clean_bits": 327,
+          "comparisons": 1,
+          "filter_pass": 12237,
+          "parity_updates": 1384448,
+          "predicates": 1384450,
+          "products": 1384449,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 6,
+          "set_writes": 1384448,
+          "source_checks": 23478,
+          "source_reads": 129974,
+          "sweeps": 106496
+        },
+        "cycle": {
+          "cells": 1384448,
+          "clean_bits": 85,
+          "filter_pass": 202,
+          "predicates": 1384448,
+          "products": 1384448,
+          "saved_work": 0,
+          "source_checks": 532,
+          "source_reads": 107028,
+          "sweeps": 106496
+        },
+        "seed0": {
+          "cells": 1384448,
+          "clean_bits": 327,
+          "comparisons": 1,
+          "filter_pass": 12237,
+          "parity_updates": 1384448,
+          "predicates": 1384450,
+          "products": 1384449,
+          "repair_reads": 106496,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 6,
+          "set_writes": 1384448,
+          "source_checks": 23478,
+          "source_reads": 236470,
+          "sweeps": 106496
+        },
+        "seed1": {
+          "cells": 1384448,
+          "clean_bits": 327,
+          "comparisons": 1,
+          "filter_pass": 12237,
+          "parity_updates": 1384448,
+          "predicates": 1384450,
+          "products": 1384449,
+          "repair_reads": 106496,
+          "returns": 1,
+          "saved_work": 0,
+          "set_tests": 6,
+          "set_writes": 1384448,
+          "source_checks": 24842,
+          "source_reads": 237834,
+          "sweeps": 106496
+        }
+      },
+      "skips": [],
+      "w": 13,
+      "words": 8192
+    },
+    {
+      "faults": {
+        "blind_damaged": 0,
+        "blind_wrong": 2,
+        "parity_damaged": 0,
+        "parity_wrong": 442,
+        "repair_damaged": 16246,
+        "repair_wrong": 0
+      },
+      "runs": {
+        "clean": {
+          "cells": 3211152,
+          "clean_bits": 328,
+          "comparisons": 1,
+          "exact": 1,
+          "filter_pass": 24659,
+          "parity_updates": 3211152,
+          "predicates": 3211154,
+          "prefix": 4,
+          "products": 3211153,
+          "returns": 2,
+          "saved_work": 1,
+          "set_tests": 10,
+          "set_writes": 3211124,
+          "skipped": 8,
+          "source_checks": 47875,
+          "source_reads": 277251,
+          "sweeps": 229368
+        },
+        "cycle": {
+          "cells": 3211152,
+          "clean_bits": 86,
+          "exact": 1,
+          "filter_pass": 419,
+          "predicates": 3211152,
+          "prefix": 4,
+          "products": 3211152,
+          "returns": 1,
+          "saved_work": 1,
+          "skipped": 8,
+          "source_checks": 961,
+          "source_reads": 230337,
+          "sweeps": 229368
+        },
+        "seed0": {
+          "cells": 3211152,
+          "clean_bits": 328,
+          "comparisons": 1,
+          "exact": 1,
+          "filter_pass": 24659,
+          "parity_updates": 3211152,
+          "predicates": 3211154,
+          "prefix": 4,
+          "products": 3211153,
+          "repair_reads": 229376,
+          "returns": 2,
+          "saved_work": 1,
+          "set_tests": 10,
+          "set_writes": 3211124,
+          "skipped": 8,
+          "source_checks": 47875,
+          "source_reads": 506627,
+          "sweeps": 229368
+        },
+        "seed1": {
+          "cells": 3211152,
+          "clean_bits": 328,
+          "comparisons": 1,
+          "exact": 1,
+          "filter_pass": 24659,
+          "parity_updates": 3211152,
+          "predicates": 3211154,
+          "prefix": 4,
+          "products": 3211153,
+          "repair_reads": 229376,
+          "returns": 2,
+          "saved_work": 1,
+          "set_tests": 10,
+          "set_writes": 3211124,
+          "skipped": 8,
+          "source_checks": 49423,
+          "source_reads": 508175,
+          "sweeps": 229368
+        }
+      },
+      "skips": [
+        {
+          "clean": {
+            "cells": 84,
+            "clean_bits": 328,
+            "exact": 1,
+            "filter_pass": 2,
+            "parity_updates": 84,
+            "predicates": 84,
+            "prefix": 4,
+            "products": 84,
+            "returns": 1,
+            "saved_work": 1,
+            "set_writes": 56,
+            "skipped": 8,
+            "source_checks": 15,
+            "source_reads": 29,
+            "sweeps": 6
+          },
+          "word": "10100010110000"
+        }
+      ],
+      "w": 14,
+      "words": 16384
+    }
+  ],
+  "sources": {
+    "SWEEP.md": "4cbacedd15dc1b32a0342ca188c19faf186de95747dc9d61ec2e3ce99aba7b99",
+    "cand_s5_demand.py": "fb03b8d6fe251a5901e44f4edb3fb97dd12327f844763e08940acce147d29093",
+    "cand_s5_sweep.py": "f494c907534e1d0d796eef948c545b60d06539312002710163ea64379f2dad0f",
+    "core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+    "endpoint_receipt.json": "16af8ded7e2e7a5b7f80f6a9f9dfa2990f40206f1430f316dd7d8dd45994cf9d",
+    "sweep_check.py": "d208b06968e01920e90fe354eaf2d1bd5f6c8506d3103d03cd4008f35a92cd78"
+  }
+}

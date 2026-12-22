@@ -431,7 +431,11 @@ work a direct implementation cannot absorb.
 Test whether adaptive catalysis can certify and skip full sweeps using
 one live tape, with exact restoration and no stored history.
 
-**Active · three rounds frozen.** Stop after transfer and audit.
+**Complete · 3/3 · transfer pruned.** [Results](SWEEP_RESULT.md)
+· [Receipt](sweep_receipt.json) · [Board](../../../../_refactor/handoffs/KBQA-20261222033521.md).
+One exact cycle saved eight sweeps across 32,766 small words. Direct
+matched it. No fresh input skipped a sweep. The two-sweep translation
+test fails at every positive width. C-Wall 2 stays open.
 
 ## Persistent research goal · on-demand jumps targeting C-Wall 2
 
