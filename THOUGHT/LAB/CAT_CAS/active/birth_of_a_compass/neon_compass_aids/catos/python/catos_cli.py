@@ -483,7 +483,7 @@ class CatOSV30Session:
                 ],
                 "gpu_kernels": [
                     "qwen_matmul_q80_tc_b32 (sm_86 FP16 Tensor Core B=32)",
-                    "qwen_hvm4_pack_bf16 / qwen_hvm4_unpack_bf16 (GPU HVM4 4.13x 28L VM codec: Q4_0 K + novelty Q4_0/Q2_T V)",
+                    "qwen_hvm4_pack_bf16 / qwen_hvm4_unpack_bf16 (GPU HVM4-Q8Q4 2.21x 28L VM codec: Q8_0 K [cos>0.9999] + novelty Q8/Q4 V)",
                     "qwen_semantic_pagefault_pm_z32 (Catalytic Layer-14 dp4a zero-keyword semantic page fault)",
                     "qwen_rope_relocate_k_bf16 (Causal-order Virtual-Memory RoPE MMU eliminating long-range attenuation)",
                     "qwen_causal_cone_pm_z32 (Layer-14 Z/2^32Z reversible causal-cone closure)",

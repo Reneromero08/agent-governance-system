@@ -29,13 +29,14 @@
 #define VM_FAULT_TOKS  128U /* 2 cold pages paged in -> 704 active slots = 38.50 MiB! */
 #define VM_PAGED_TOTAL (VM_HOT_TOTAL + VM_FAULT_TOKS) /* 704 active slots */
 #define VM_MAX_PAGES   512U /* Up to 32,768 evicted cold tokens! */
-#define VM_Q4_ROW_B    288U
+#define VM_Q8_ROW_B    544U /* Q8_0: 32 B bf16 scales[16] + 512 B int8 (cos=0.99996!) */
+#define VM_Q4_ROW_B    288U /* Q4_0: 32 B bf16 scales[16] + 256 B q4 nibbles (cos=0.994!) */
 #define VM_Q2_ROW_B    160U
-#define VM_Q4_PER_PAGE 24U /* Top 37.5% smoothed-novelty span on V -> 100% Q4_0 coverage of 15-20 tok facts! */
+#define VM_Q8_PER_PAGE 24U /* Top 37.5% smoothed-novelty V rows -> Q8_0 (0.99996); bottom 62.5% -> Q4_0 (0.994)! */
 #define VM_KEY_POOL_K  12U /* Top 12 sharpest unsmoothed novelty tokens -> pure entity semantic page key! */
-#define VM_K_PAGE_B    (VM_PAGE_SZ * VM_Q4_ROW_B) /* 18,432 B/page/layer: Q4_0 on all K (exact softmax gate, cos=0.998!) */
-#define VM_V_PAGE_B    (VM_Q4_PER_PAGE * VM_Q4_ROW_B + (VM_PAGE_SZ - VM_Q4_PER_PAGE) * VM_Q2_ROW_B) /* 13,312 B/page/layer: HVM4 Q4/Q2_T on V! */
-#define VM_PAGE_COMP_B ((VM_K_PAGE_B + VM_V_PAGE_B) / 2U) /* 15,872 B avg/page/layer (4.13x across all 28 layers!) */
+#define VM_K_PAGE_B    (VM_PAGE_SZ * VM_Q8_ROW_B) /* 34,816 B/page/layer: Q8_0 on all K (near-exact softmax, cosK=0.99996!) */
+#define VM_V_PAGE_B    (VM_Q8_PER_PAGE * VM_Q8_ROW_B + (VM_PAGE_SZ - VM_Q8_PER_PAGE) * VM_Q4_ROW_B) /* 24,576 B/page/layer: HVM4 Q8/Q4 on V! */
+#define VM_PAGE_COMP_B ((VM_K_PAGE_B + VM_V_PAGE_B) / 2U) /* 29,696 B avg/page/layer (2.21x across all 28 layers!) */
 
 typedef struct {
     uint32_t n_pages;
@@ -176,10 +177,10 @@ static int holo_vm_evict_chunk_gpu(
         }
         uint8_t *pq4 = vm->page_is_q4 + (size_t)pg * VM_PAGE_SZ;
         uint32_t *poff = vm->page_row_off + (size_t)pg * VM_PAGE_SZ;
-        memset(pq4, 0, VM_PAGE_SZ);
+        memset(pq4, 1, VM_PAGE_SZ); /* Default background V row mode = 1 (Q4_0, cos=0.994!) */
         memset(centered_pool, 0, sizeof(centered_pool));
-        /* Top 24 smoothed-novelty tokens get Q4_0 precision on V */
-        for (uint32_t k = 0; k < VM_Q4_PER_PAGE; k++) pq4[ord[k]] = 1U;
+        /* Top 24 smoothed-novelty tokens get mode = 2 (Q8_0, cos=0.99996!) on V */
+        for (uint32_t k = 0; k < VM_Q8_PER_PAGE; k++) pq4[ord[k]] = 2U;
         /* Top 12 sharpest unsmoothed novelty tokens build the pure entity semantic page key! */
         for (uint32_t k = 0; k < VM_KEY_POOL_K; k++) {
             uint32_t r = kord[k];
@@ -197,25 +198,25 @@ static int holo_vm_evict_chunk_gpu(
             poff[r] = cur;
             chunk_q4[lp * VM_PAGE_SZ + r] = pq4[r];
             chunk_off[lp * VM_PAGE_SZ + r] = lp * VM_V_PAGE_B + cur;
-            cur += pq4[r] ? VM_Q4_ROW_B : VM_Q2_ROW_B;
+            cur += (pq4[r] == 2U) ? VM_Q8_ROW_B : VM_Q4_ROW_B;
         }
     }
 
-    /* 3. GPU-Accelerated HVM4 Pack across ALL 28 layers:
-     *    - K: Q4_0 across all 512 rows (preserves exponential softmax precision, cosK=0.998!)
-     *    - V: Novelty-gated Q4_0 (top-24/page) + Q2_T (bottom-40/page) -> 4.13x total 28-layer ratio! */
-    uint8_t k_all_q4[VM_HOT_WIN];
+    /* 3. GPU-Accelerated HVM4-Q8Q4 Pack across ALL 28 layers:
+     *    - K: Q8_0 (mode 2) across all 512 rows (near-exact BF16 softmax precision, cosK=0.99996!)
+     *    - V: Novelty-gated Q8_0 (mode 2, top-24/page) + Q4_0 (mode 1, bottom-40/page) -> 2.21x total 28-layer ratio! */
+    uint8_t k_all_q8[VM_HOT_WIN];
     uint32_t k_all_off[VM_HOT_WIN];
-    for (uint32_t r = 0; r < VM_HOT_WIN; r++) { k_all_q4[r] = 1U; k_all_off[r] = r * VM_Q4_ROW_B; }
+    for (uint32_t r = 0; r < VM_HOT_WIN; r++) { k_all_q8[r] = 2U; k_all_off[r] = r * VM_Q8_ROW_B; }
     const size_t kv_layer_bytes = (size_t)e->kv_max_seq * (size_t)Q7_KVDIM * 2ULL;
     const size_t hot_off_b = (size_t)VM_SINKS * Q7_KVDIM * 2ULL;
     const size_t hot_wipe_b = (size_t)VM_HOT_WIN * Q7_KVDIM * 2ULL;
-    const size_t chunk_k_b = 8ULL * VM_K_PAGE_B; /* 147,456 B/layer */
-    const size_t chunk_v_b = 8ULL * VM_V_PAGE_B; /* 106,496 B/layer */
+    const size_t chunk_k_b = 8ULL * VM_K_PAGE_B; /* 278,528 B/layer */
+    const size_t chunk_v_b = 8ULL * VM_V_PAGE_B; /* 196,608 B/layer */
     uint8_t *tmp_comp = (uint8_t *)malloc(chunk_k_b);
 
-    /* Pack K across all 28 layers in one metadata upload! */
-    g->cuMemcpyHtoD(e->d_hvm4_q4, k_all_q4, VM_HOT_WIN);
+    /* Pack K (Q8_0) across all 28 layers in one metadata upload! */
+    g->cuMemcpyHtoD(e->d_hvm4_q4, k_all_q8, VM_HOT_WIN);
     g->cuMemcpyHtoD(e->d_hvm4_off, k_all_off, VM_HOT_WIN * sizeof(uint32_t));
     for (uint32_t L = 0; L < Q7_LAYERS; L++) {
         CUdeviceptr kc_hot = e->d_kcache + (uint64_t)L * kv_layer_bytes + hot_off_b;
@@ -413,9 +414,9 @@ static int holo_vm_semantic_pagefault_and_load(
 
     /* 3. GPU-Accelerated HVM4 Page-In of [best0, best1] (128 tokens) across ALL 28 layers into slots 576..703! */
     double tu0 = v3_now_ms();
-    uint8_t k_pair_q4[VM_FAULT_TOKS], v_pair_q4[VM_FAULT_TOKS];
+    uint8_t k_pair_q8[VM_FAULT_TOKS], v_pair_q4[VM_FAULT_TOKS];
     uint32_t k_pair_off[VM_FAULT_TOKS], v_pair_off[VM_FAULT_TOKS];
-    for (uint32_t r = 0; r < VM_FAULT_TOKS; r++) { k_pair_q4[r] = 1U; k_pair_off[r] = r * VM_Q4_ROW_B; }
+    for (uint32_t r = 0; r < VM_FAULT_TOKS; r++) { k_pair_q8[r] = 2U; k_pair_off[r] = r * VM_Q8_ROW_B; }
     for (uint32_t r = 0; r < VM_PAGE_SZ; r++) {
         v_pair_q4[r]               = vm->page_is_q4[(size_t)best0 * VM_PAGE_SZ + r];
         v_pair_off[r]              = vm->page_row_off[(size_t)best0 * VM_PAGE_SZ + r];
@@ -428,18 +429,15 @@ static int holo_vm_semantic_pagefault_and_load(
     uint8_t pair_blob_k[2ULL * VM_K_PAGE_B];
     uint8_t pair_blob_v[2ULL * VM_V_PAGE_B];
 
-    /* Unpack K (Q4_0) + Causal-Order Virtual-Memory RoPE MMU Relocation!
-     * Relocates distant cold pages (> 1,024 tokens in the past) cleanly to [T - 1024 .. T - 897],
-     * strictly BEFORE the hot window [T - 512 .. T - 1], preserving exact causal order while
-     * eliminating long-range (> 20K) RoPE attenuation! */
+    /* Unpack K (Q8_0, cosK=0.99996!) + Per-Page Distance-Gated Causal-Order Virtual-Memory RoPE MMU! */
     uint32_t orig0 = VM_SINKS + best0 * VM_PAGE_SZ;
     uint32_t orig1 = VM_SINKS + best1 * VM_PAGE_SZ;
     uint32_t target0 = (vm->total_streamed_toks > 1024U) ? (vm->total_streamed_toks - 1024U) : orig0;
     uint32_t target1 = (vm->total_streamed_toks > 960U)  ? (vm->total_streamed_toks - 960U)  : orig1;
-    uint32_t delta0 = (orig0 < target0) ? (target0 - orig0) : 0U;
-    uint32_t delta1 = (orig1 < target1) ? (target1 - orig1) : 0U;
+    uint32_t delta0 = (vm->total_streamed_toks > orig0 + 16384U && orig0 < target0) ? (target0 - orig0) : 0U;
+    uint32_t delta1 = (vm->total_streamed_toks > orig1 + 16384U && orig1 < target1) ? (target1 - orig1) : 0U;
     uint32_t nkv = Q7_KVHEADS, hd = Q7_HDIM;
-    g->cuMemcpyHtoD(e->d_hvm4_q4, k_pair_q4, VM_FAULT_TOKS);
+    g->cuMemcpyHtoD(e->d_hvm4_q4, k_pair_q8, VM_FAULT_TOKS);
     g->cuMemcpyHtoD(e->d_hvm4_off, k_pair_off, VM_FAULT_TOKS * sizeof(uint32_t));
     for (uint32_t L = 0; L < Q7_LAYERS; L++) {
         CUdeviceptr kc_sw = e->d_kcache + (uint64_t)L * kv_layer_bytes + swap_off_b;

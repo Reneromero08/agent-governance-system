@@ -367,7 +367,7 @@ static int qwen7_v3_load_base(GpuV3 *g, Qwen7V3 *e, const char *packed_bin, cons
     g->cuMemAlloc(&e->d_cone_out,  8192ULL * 4ULL);
 
     /* Pre-allocated tiny GPU HVM4 + Semantic Directory scratch (~2.5 MiB total -> 0 runtime cuMemAlloc!) */
-    g->cuMemAlloc(&e->d_hvm4_buf,   512ULL * 288ULL);   /* 147 KB: 1 chunk of 512 rows HVM4 compressed */
+    g->cuMemAlloc(&e->d_hvm4_buf,   512ULL * 544ULL);   /* 278 KB: 1 chunk of 512 rows HVM4 Q8_0/Q4_0 compressed */
     g->cuMemAlloc(&e->d_hvm4_off,   512ULL * 4ULL);     /* 2 KB */
     g->cuMemAlloc(&e->d_hvm4_q4,    512ULL);            /* 512 B */
     g->cuMemAlloc(&e->d_sem_pkeys,  512ULL * Q7_D);     /* 1.83 MB: up to 512 cold pages = 32,768 toks! */
