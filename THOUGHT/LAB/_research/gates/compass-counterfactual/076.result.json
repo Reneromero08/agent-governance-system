@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/ochre_pairs.json",
+  "sha256": "b99308bdb5cdd78be08c0f62bf3b5e80e637ffee9c090b149f54e737e1b9ef91",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_ochre.py check",
+  "limits": "Native phase-only steering on fresh Gaussian contexts. All learned and analytic four-step transfers passed with equal cost. No margin. All reference deletions lost the write. The analytic surface recompiles the command sequence. Reproduction identical."
+}
