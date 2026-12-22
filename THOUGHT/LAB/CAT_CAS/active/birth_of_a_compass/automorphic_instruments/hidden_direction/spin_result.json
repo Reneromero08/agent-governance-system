@@ -1,0 +1,1 @@
+{"tally":{"clean":147,"clean_correct":147,"dirty":21,"dirty_wrong":21,"periods":56,"wire":14560},"worst":{"speed":31.630081563712007,"drift":3.1007734932414452,"observed_drift_turns":0.18444277810029913,"wire":1.4027378084997679e-24},"missed":[]}
