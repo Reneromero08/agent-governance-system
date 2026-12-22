@@ -29,6 +29,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 | Report | Design | Data | Replay sources |
 | --- | --- | --- | --- |
+| [Does learning make a previously unsafe probe admissible?](parallax.md) | [Protocol](PARALLAX_TEST.md) · [Learner](parallax.py) | [Law](parallax.holo) · [Native witnesses](parallax_test.json) | [Replay](audit_parallax.py) · [Proof](parallax_proof.py) |
 | [Can imagined experiments teach a calibration rule?](sienna.md) | [Protocol](SIENNA_TEST.md) · [Learner](sienna.py) | [Rule](sienna.holo) · [Decisions](sienna_decisions.json) | [Replay](audit_sienna.py) · [Proof](sienna_proof.py) |
 | [Can the learner answer later comparisons after disconnection?](fresco.md) | [Protocol](FRESCO_TEST.md) · [Learner](fresco.py) | [Programs](fresco.holo) · [Decisions](fresco_decisions.json) | [Replay](audit_fresco.py) · [Proof](fresco_proof.py) |
 | [Which failed changes combine into a legal experiment?](mica.md) | [Protocol](MICA_TEST.md) · [Learner](mica.py) | [Rule](mica.holo) · [Decisions](mica_decisions.json) | [Replay](audit_mica.py) · [Proof](mica_proof.py) |
