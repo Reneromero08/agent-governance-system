@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/repair_pairs.json",
+  "sha256": "f9652e4a487627854d52c51010d711f9595edef94ebbd509c2b95ebbd1871496",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_repair_team.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_repair_team.py check",
+  "limits": "Rule 17 repaired exposure cases 5 and 6, lost on deletion. Difference had no qualifying rescue. Live and greedy selected the same backups. Both families missed strict advantage. Alternative tied choices and the best future team are retrospective. Fixed primary, supplied training grammar, no task-specific refit."
+}
