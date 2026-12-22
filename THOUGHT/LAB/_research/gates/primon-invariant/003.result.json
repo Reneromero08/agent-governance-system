@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit/pairs291.json",
+  "sha256": "92c664c679ae704da3ba90e2cc8af70ef75a8fdb83917c2c5e6b9c77cbe4e92b",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit && bash ../compass_cpu.sh propose291.py --check && bash ../compass_cpu.sh verify291.py --check",
+  "limits": "One calibration-only trial. Exact replay on synthetic intervals, familiar levels, new mixtures. Margin tie-break misses the registered effect against balance alone in both panels. Stop local tuning."
+}

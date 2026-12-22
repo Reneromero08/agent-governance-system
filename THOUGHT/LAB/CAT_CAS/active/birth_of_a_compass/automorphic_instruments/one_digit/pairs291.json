@@ -1,0 +1,60 @@
+{
+ "plan_sha256": "3b99abe1df7abbb99954b3416e3f25347ee9ba6190ab788e44cf520303564757",
+ "rows": {
+  "mix97_first36": {
+   "baseline": {
+    "costs": {
+     "calibration_vectors": 0,
+     "extra_bits": 1,
+     "gas_means": 108,
+     "policies_per_context": 30,
+     "spatial_boxes": 540
+    },
+    "value": 3.4158730158730157
+   },
+   "candidate": {
+    "costs": {
+     "calibration_vectors": 3645,
+     "extra_bits": 1,
+     "gas_means": 108,
+     "policies_per_context": 30,
+     "spatial_boxes": 540
+    },
+    "value": 3.3777777777777778
+   },
+   "noise": 0,
+   "signal": 1.2952380952380953,
+   "uncertainty": 0,
+   "valid": true
+  },
+  "mix97_second36": {
+   "baseline": {
+    "costs": {
+     "calibration_vectors": 0,
+     "extra_bits": 1,
+     "gas_means": 108,
+     "policies_per_context": 30,
+     "spatial_boxes": 540
+    },
+    "value": 3.320634920634921
+   },
+   "candidate": {
+    "costs": {
+     "calibration_vectors": 3645,
+     "extra_bits": 1,
+     "gas_means": 108,
+     "policies_per_context": 30,
+     "spatial_boxes": 540
+    },
+    "value": 3.3253968253968256
+   },
+   "noise": 0,
+   "signal": 1.773015873015873,
+   "uncertainty": 0,
+   "valid": true
+  }
+ },
+ "trials": [
+  "calibrate_once"
+ ]
+}
