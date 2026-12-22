@@ -425,6 +425,13 @@ algebraically equivalent boundary. It too scored only at completion.
 Zero dirty bits. Stop local tuning. A new mechanism must explain which
 work a direct implementation cannot absorb.
 
+## Persistent research goal · C-Wall 3 targeting C-Wall 2
+
+[Adaptive reuse across nested calls](ADAPTIVE_STACK.md) · personal work
+by Codex-KB151-Audit. Test whether arbitrary borrowed bits can replace
+the clean recursion stack and return exactly. Count all control state,
+reconstruction and addressing. Three rounds, then stop.
+
 ## Bounded preservation · one final three-round test
 
 [Bandwidth and distinguishability](BOUNDED_RECORDS.md) · personal work
