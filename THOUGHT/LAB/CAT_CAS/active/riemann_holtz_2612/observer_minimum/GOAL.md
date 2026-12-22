@@ -432,6 +432,12 @@ creating genuinely new distinctions to survive force geometry without
 a supplied observer or split? [Three-round contract](NOVELTY.md).
 Synthesize and stop after three. The closed recurrence study stays closed.
 
+**Complete · 3/3 · stopped.** [Proof and counterexample](NOVELTY_RESULT.md)
+· [Interactive comparison](novelty.html). Exact preservation survived
+making every new outcome certain. Retaining every distinction incurs
+growth and gives a nested temporal structure when the full steps are
+known. No spatial geometry was selected.
+
 ## Persistent research goal · selection by survival
 
 **Raúl · Codex-KB151-Audit · personal work only.** Test whether

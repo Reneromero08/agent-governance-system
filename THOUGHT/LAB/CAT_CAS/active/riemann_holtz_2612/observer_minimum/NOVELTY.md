@@ -69,3 +69,12 @@ Two global orientations (78531, 78532), independently mixed Kraus
 representations, complex arithmetic, tolerance 1e-8. Use exact arguments
 and an independent check. No tuning. Stop after three rounds and post
 the results. OFF-FRAME for a complexity crossing.
+
+## Closeout · 3/3 complete
+
+[Proof and results](NOVELTY_RESULT.md) · [Interactive removal test](novelty.html).
+Fixing all new outcomes kept the original quantum message intact.
+Keeping the full earlier information identifies ordered algebras from
+the individual maps. Neither a spatial geometry nor the physical origin
+of the added randomness followed. Stopped at three rounds. Frozen plan
+above unchanged.
