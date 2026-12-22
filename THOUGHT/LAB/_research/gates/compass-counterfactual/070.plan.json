@@ -1,0 +1,29 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/069",
+  "change": "Replace ranked retrieval and imitation with a terminal weight actuator. Derive a power response law from failures, then synthesize changes under accumulated constraints with a physical displacement budget.",
+  "objective": "Write more independently requested high or low powers into a fixed set of native model weights while retaining every prior power and staying close to the original weights.",
+  "metric": "Sum of consecutive accepted commitments across twelve installations per family. Every target is checked on the actual CPU model. Report measurement calls, model passes, reconstruction, optimization work and movement separately.",
+  "direction": "max",
+  "mechanism": "Use a prior learned cancellation operation as a latent coordinate. Discover a transferable polynomial of the control and that coordinate from earlier trial logs. Compile its derivatives into a feedback controller seeking solutions of growing sets of scalar equations near the starting weights.",
+  "baseline": "Strongest family total among minimum-change fixed complex responses, warm Gauss-Newton and trust-region least squares starting from the last accepted weights or the original, with direct complex polarization and exact derivatives.",
+  "baseline_reason": "Fixed responses control changing the contract. Three optimization baselines can exploit the same free phases with the analytic instrument and no training. They can approach the local rank ceiling.",
+  "prediction": "Add at least six valid writes per family over the best simple controller. At least eight installations in each must accept two or more beyond width and reject the second extra write when constrained to preserve full old complex responses.",
+  "falsifier": "Any replay discrepancy, fewer than eight certified witnesses per family, or missing six extra accepted writes in either family ends local tuning. Report any conditioning or output phase loss.",
+  "intervention": "Count models with at least width plus two learned commitments where the full-complex-preservation counterfactual at width plus two has full column rank on the old responses and the current weights fail the new request. Retain the complete transcript.",
+  "negative_control": "Number of changed installed equations or acceptance decisions after rebuilding the learned law from archived trials and replaying recorded weights independently on the model. Require zero.",
+  "uncertainty_method": "Deterministic totals on the pinned model and seeds. No extrapolation to an input population. Cross-check full-rank witnesses and the fixed readback tolerance.",
+  "min_effect": 6,
+  "min_signal": 8,
+  "max_noise": 0,
+  "caps": {
+    "installations": 12,
+    "requests per installation": 29,
+    "calibration powers per request": 40
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "opal-concat-71000",
+    "opal-born-72000"
+  ]
+}
