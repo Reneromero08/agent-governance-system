@@ -70,6 +70,8 @@ In [Study 268](../automorphic_instruments/one_digit/STUDY268.md), knowing that e
 
 [Knowing what is possible and knowing how to do it](hinge.md) learns when one wiring works across competing explanations and exhibits eight intervals where the same capabilities require different actions.
 
+[A rule against wasted questions grew into a replacement test](recourse.md) fixed the 29 wasted rehearsal purchases. The first rule advanced the second discovery by two cases. The knockout recovered it anyway.
+
 [When the Compass paid for answers it already knew](aftermath.md) found 29 uninformative purchases. The induced policy solved 152/162 and its parent solved 153.
 
 [Choosing the next measurement](active_reads.md) recovered 149/162 programs from at most eight target replies each. Fixed design reached 131. Simpler adaptive rules won.

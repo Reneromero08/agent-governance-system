@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/recourse_pairs.json",
+  "sha256": "0cd14270c8dd2f6d18517130f47af36039fc8b9743fe7168848e48d622469dbe",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_recourse.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_recourse.py check",
+  "limits": "Two verified conditions. The second subsumes the first and was rediscovered without any deployment. Zero qualifying dependent links. Two extra solves vs 043 and identical transfer to direct substitution. No advantage. Initial proof-output audit stopped on unused-binder warnings before transfer. Replayed the same rehearsal to diagnose, repaired proof bodies only under identical FormalGen statement locks. No feedback to induction. One holdout census."
+}
