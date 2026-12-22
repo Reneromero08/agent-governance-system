@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/archive_pairs.json",
+  "sha256": "f12c2d7cfd48e9b9631fd4f14e251089fa2d327e070737b32902fa4fd09848df",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error verify_archive.py && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B -W error audit_archive.py check",
+  "limits": "One paired census. Live fork 4 and chain 0 versus standalone oracle 7 and 4. Disjoint-pair cut 6 and 0. No mixed rescue, so both witness flags are false. Reverse control unchanged. Post-score contrasts do not qualify. Common prior training excluded from deployment. Software reference only."
+}
