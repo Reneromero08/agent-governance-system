@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "4d73d6ddacfa66cefc057ad3d01053bc50f71b08da5186820cbc57310f62e091",
+ "source_hash": "853e8ec54edfbb8a4e80bd1a10a874509f7adf215bfda95a44facf75b16ce29a",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Phase.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Phase.erase' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Phase.resolve' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}
