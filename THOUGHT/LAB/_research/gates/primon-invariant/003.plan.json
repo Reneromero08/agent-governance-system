@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/one_digit",
+  "replaces": "primon-invariant/002",
+  "change": "Synthesize a one-bit measurement from unlabeled paired calibration vectors. Freeze its public context policy before reading spatial intervals. No fitted weights or conditional second queries. Fresh 97 to 3 within-panel mixtures, excluding all four IDs of the known 290 merger.",
+  "objective": "Reduce plausible wrong secondary identities per case at one extra transmitted bit, given public primary and cross signs and six spatial flags.",
+  "metric": "Mean other secondaries giving the same word and context under the spatial decoder. Uniform directed pairs per panel. Use lower(i)>upper(j) for a positive bit, default zero on overlap.",
+  "direction": "min",
+  "mechanism": "Keep nonconstant affine threshold bits with six ternary coefficients and intercept -1, 0 or 1 unchanged by four synthetic recalibrations. For each context maximize the smaller side of the gas-predicted split then minimum absolute margin then positive count then lexicographically smallest ordered indices. Use rank-one products of gas mean differences rounded at 1e-12 before differencing.",
+  "baseline": "Best per panel of all fixed oriented comparisons in hindsight including the known 5 versus 17 repair, maximum balance alone with first lexicographic tie, and cyclic channel misbinding.",
+  "baseline_reason": "One fixed comparison needs no context planning. Direct balancing has identical access to ideal candidates. Misbinding detects incidental splits.",
+  "prediction": "Calibration-derived relative measurements beat each alternative by at least 0.05 fewer surviving rivals in both new panels. Expect 30 nonconstant rules. Separately replay the old 65 frozen obligations with zero appended to legacy masks.",
+  "falsifier": "Any margin below 0.05, failure to recover the comparison class, any decisive sign or positive comparison contradicting the ideal gas values, or row reversal changes the planner.",
+  "intervention": "Positive part of extra mean rivals after replacing each chosen index by its cyclic successor mod six.",
+  "negative_control": "Count sign contradictions, positive comparison contradictions and candidate-order dependence of the proposed policy.",
+  "uncertainty_method": "Finite exact census, zero sampling margin for this numerical table only. Each new panel has 36 levels. First 0 to 18 plus 38 to 55 except 47. Second 19 to 37 plus 56 to 75 except 67, 71, 73. Prior levels reused. Exhaustive synthetic triples of values -1,0,1 on six axes, shifts by 7, halving, and stretching either gap sevenfold. Charge public channel setup and one extra transmitted bit per observation. No new bands, no generalization beyond these episodes.",
+  "min_effect": 0.05,
+  "min_signal": 0.01,
+  "max_noise": 0,
+  "caps": {
+    "extra_bits": 1,
+    "gas_means": 108,
+    "spatial_boxes": 540,
+    "calibration_vectors": 3645,
+    "policies_per_context": 30
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "mix97_first36",
+    "mix97_second36"
+  ]
+}
