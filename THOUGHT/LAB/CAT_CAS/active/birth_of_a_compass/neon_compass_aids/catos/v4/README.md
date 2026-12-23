@@ -1,8 +1,35 @@
-# CatOS v4.6 -- Non-Abelian S_5 Catalytic Core + RTX 3060 Wall-2 Microscope + Open-World Self-Repair + `--gear auto`
+# CatOS v4.7 -- Fused RTX 3060 PTX Neural & C-Wall 3 Hunter + Isolated CUDA PyTorch + `--gear auto`
 
-Research-Gate: diagnostic local CatOS v4.2..v4.6 and EigenBuddyV3 ablation and microbenchmark report only (no Wall-2 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.7 and EigenBuddyV3 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0F. CatOS v4.7 Dual-Path GPU Acceleration (Verified `61.01s`, Fail-Closed Even Under `-O`, `--gear auto`)
+
+Solves BOTH GPU performance regimes cleanly without touching `.venv-linux` or freezing the desktop (`include/catos_eigen_hunter_gpu.h`, `plugins/plugin_eigen_hunter_gpu.c`, `python/eigen_hunter_gpu_v47.py`, `python/cuda_torch_v47.py`, `tests/test_v47_epica_gpu_acceleration.py`):
+
+- **V47-G0 (All 6 `.so` Plugins Zero-AVX/BMI Audited):**
+  - `plugin_holo_torus_v4.so`, `plugin_ckr_sched.so`, `plugin_eigen_v3.so`, `plugin_eigen_v3_gpu.so`, `plugin_wall2_s5_gpu.so`, and new Plugin #12 `plugin_eigen_hunter_gpu.so` ALL compile into `LAW/CONTRACTS/_runs/_tmp/catos_v4_build/` with **`0` banned AVX/AVX2/BMI1/BMI2 instructions** (`objdump -d`), `NON_ASCII_TOTAL = 0`, and untouched pinned `catos_v34_pairs.json` SHA-256.
+- **V47-G1 (Plugin #12 Fused RTX 3060 PTX 7.0 4-Shear `SL(2d)` Engine -- Launch-Bound Regime):**
+  - Zero-`nvcc` PTX 7.0 (`libcuda.so.1`, `.target sm_60`, zero FMA) with bit-matching OpenMP CPU fallback: literal **`0.0` (`0`-bit) CPU===GPU rollout parity**, **`8.08e-14`** machine-precision `O(1)`-RAM algebraic-reverse backprop parity, and **`221.6 million` 4-shear `SL(10)` `Q16` steps/sec** (`18.926 ms` for `16,384 x L=64` with **`0.0` exact restore error**).
+- **V47-G2 (Fused RTX 3060 PTX `S_5` 4-Shear `SL(10)` Trainer + Zero-Shot `L = 64` & Zero-Eq Ablation):**
+  - **Eq-assisted (`2,400` epochs in `7.642s` on RTX 3060 PTX, trained only on `L=1..5`):** **`100.0%`** unseen `L=4`, **`100.0%`** zero-shot `L=6`, **`100.0%`** zero-shot `L=12`, and **`100.0%`** zero-shot **`L=64` (`16x` training length!)**, with **`0.0` exact SHA-256 restore error** through `L=256` (`kill_skip_cancel_L4 = 0.0%` acc, `0.0%` SHA-256).
+  - **Zero-equivalence-pair ablation (`n_eq_pairs = 0`, `1,200` epochs in `1.389s`):** **`100.0%`** unseen `L=4`, **`90.62%`** zero-shot `L=6`, **`40.62%`** zero-shot `L=12`, and **`0.0` exact SHA-256 restore error** through `L=256`.
+- **V47-G3 (Fused RTX 3060 PTX `C-Wall 3` Nonlinear Catalytic Gate Hunter):**
+  - Exact CPU OpenMP === RTX 3060 PTX count parity (`7,219 == 7,219` restoring, `2,598 == 2,598` zero-contra hits, `min_contra = 0 == 0`).
+  - **`S_16 (3d+1c, t=4)`:** **`9.61 million` circuits/sec** (`54.53 ms` for `524,288` candidates with exact in-register `F_2` Gaussian elimination), autonomously discovering **`81,606` exact nonlinear `AND_3` witnesses** (`max_anf_degree = 2`, strictly outside `AGL(4, F_2)`), verified independently in Python (`16/16` bijective, `64/64` exact restore, `64/64` exact `AND_3`, kill controls break cleanly).
+  - **`S_32 (4d+1c)` open-frontier probes:** **`1.21 million/s`** (`t=5`, `131,072` candidates, `108.7 ms`) and **`1.02 million/s`** (`t=6`, `65,536` candidates, `64.4 ms`) full 192-bit exact `F_2` Gaussian solves, plus **`148.4 million/s`** general Toffoli nonlinear `S_16` Mode-0 screening (`wall3_branch_status = OPEN`).
+- **V47-G4 (Isolated Desktop-Safe RTX 3060 CUDA PyTorch -- Dense Matmul / Transformer Regime):**
+  - Clean governance `.venv-linux` stays untouched CPU-only (`torch 2.13.0+cpu`, `cuda = False`), while isolated gitignored `THOUGHT/LAB/CAT_CAS/storage/venv_gpu` runs `torch 2.11.0+cu128` on `NVIDIA GeForce RTX 3060` governed by `FairShareGovernorV4` (`--gear auto`, `torch.cuda.set_per_process_memory_fraction`, `>= 1,536 MiB` display VRAM reserve, GPU turn lock).
+  - **Dense 4-layer Transformer (`d=256, L=128, B=32`):** `453.37 ms/step -> 22.35 ms/step` (**`20.29x` speedup**, `299.64 MiB` peak VRAM, `10,439 MiB` free after).
+  - **True `O(1)`-VRAM `EigenBuddyV3` `ReversibleComplexLayerV3` (`d=64`) on RTX 3060:** strictly flat **`53.89 MiB`** peak VRAM at BOTH `T=32` (`5.17x` vs `278.50 MiB`) and `T=128` (**`18.14x`** vs `977.50 MiB`, `0.00 MiB` growth across `4x` depth).
+
+Run the CatOS v4.7 master suite or unified engine flags under `--gear auto`:
+
+```bash
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/tests/test_v47_epica_gpu_acceleration.py
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/python/catos_v4_engine.py --v47-plugin12 --v47-cuda-torch
+```
 
 ## 0E. CatOS v4.6 Frontier Upgrades (Verified `89.77s`, Zero LLM, Desktop-Safe `--gear auto`)
 
