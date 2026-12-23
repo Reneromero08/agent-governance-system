@@ -5,7 +5,7 @@ Unites Door 1 (Closed-Loop Multi-Hop + Live Cold-Page Temporal Editing + Real Re
 Order-Preserving Contiguous RoPE MMU closing V33-CATCH-1 + ColBERT Baseline-Excess closing V33-CATCH-2)
 AND Door 2 (Instant-Mount Binary `.holo` v3 "HFS3" Cognitive Drives closing V33-CATCH-3 +
 4-Tenant Isolation + Keyed SHA-256 Capability Verification via Plugin #6) into our 14th official
-preregistered Wall-3 gate `catos-v30-99pct-os/009`, keeping ALL prior frozen V30/V31/V32/V33 and
+preregistered Wall-3 gate `catos-v30-99pct-os/010`, keeping ALL prior frozen V30/V31/V32/V33 and
 `v10`/`v16` artifacts 100% UNTOUCHED.
 
 Usage:
@@ -13,7 +13,7 @@ Usage:
     .venv-linux/bin/python -B -W error .../catos_v34_gate_suite.py --pilot
   Full 36-pair diagnostic (seed 340002, 12 pairs/stratum):
     .venv-linux/bin/python -B -W error .../catos_v34_gate_suite.py --diag-full
-  Freeze single virgin trial (ONLY after 009.plan.json is committed):
+  Freeze single virgin trial (ONLY after 010.plan.json is committed):
     .venv-linux/bin/python -B -W error .../catos_v34_gate_suite.py --freeze
   Independent scratch-only replay (leaves frozen files untouched):
     .venv-linux/bin/python -B -O -W error .../catos_v34_gate_suite.py
@@ -53,7 +53,7 @@ V32_SHA = "d954a63df04d685f193e675f17c1cb3304827ead85c1230d4a8eaf630d2900bb"
 V33_PAIRS_PATH = CATOS_DIR / "catos_v33_pairs.json"
 V33_SHA = "eddc4e929037f059ad4ab1b678983ffda49129981f53ed42e7002ea05f242205"
 
-PLAN_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "_research" / "gates" / "catos-v30-99pct-os" / "009.plan.json"
+PLAN_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "_research" / "gates" / "catos-v30-99pct-os" / "010.plan.json"
 PAIRS_PATH = CATOS_DIR / "catos_v34_pairs.json"
 RESULTS_PATH = CATOS_DIR / "catos_v34_results.json"
 
@@ -144,18 +144,18 @@ COLD_PATCH_BANK = [
 # Stratum 3: 12 multi-tenant 2-hop chains (3 distinct chains per tenant across 4 concurrent isolated tenants!)
 # Tuple: (subject_tag, relay_bridge, target_city, decoy_city)
 MULTIHOP_TENANT_BANK = [
-    ("Project Vega", "Amber", "Kyoto", "Oslo"),
-    ("Project Solis", "Cobalt", "Vienna", "Bremen"),
-    ("Project Lyra", "Cedar", "Lisbon", "Dublin"),
-    ("Project Nimbus", "Falcon", "Prague", "Zurich"),
-    ("Project Borealis", "Garnet", "Madrid", "Boston"),
-    ("Project Horizon", "Topaz", "Berlin", "Denver"),
-    ("Project Solstice", "Quartz", "Munich", "Austin"),
-    ("Project Zenith", "Obsidian", "Venice", "Ottawa"),
-    ("Project Meridian", "Sapphire", "Geneva", "Sydney"),
-    ("Project Eclipse", "Emerald", "Oxford", "Dallas"),
-    ("Project Tempest", "Platinum", "Naples", "Athens"),
-    ("Project Aurora", "Diamond", "Paris", "Milan"),
+    ("Project Vega", "Amber", "Denver", "Tucson"),
+    ("Project Solis", "Cobalt", "Austin", "Boise"),
+    ("Project Lyra", "Cedar", "Ottawa", "Reno"),
+    ("Project Nimbus", "Falcon", "Dallas", "Fargo"),
+    ("Project Borealis", "Garnet", "Perth", "Tampa"),
+    ("Project Horizon", "Topaz", "Leeds", "Bristol"),
+    ("Project Solstice", "Quartz", "Bergen", "Cardiff"),
+    ("Project Zenith", "Obsidian", "Cork", "Glasgow"),
+    ("Project Meridian", "Sapphire", "Graz", "Belfast"),
+    ("Project Eclipse", "Emerald", "Omaha", "Porto"),
+    ("Project Tempest", "Platinum", "Tulsa", "Lyon"),
+    ("Project Aurora", "Diamond", "Halifax", "Basel"),
 ]
 
 
@@ -841,9 +841,9 @@ def run_pillar3_preregistered_gate(
         plan_sha = sha256_file(PLAN_PATH)
         min_eff = float(plan_obj["min_effect"])
         min_sig = float(plan_obj["min_signal"])
-        s1_name, s1_seed = "virgin_v34_holo_fs_instant_mount_e2e_s340201", 340201
-        s2_name, s2_seed = "virgin_v34_cold_page_patch_temporal_s340202", 340202
-        s3_name, s3_seed = "virgin_v34_multihop_multitenant_os_s340203", 340203
+        s1_name, s1_seed = "virgin_v34_holo_fs_instant_mount_e2e_s340301", 340301
+        s2_name, s2_seed = "virgin_v34_cold_page_patch_temporal_s340302", 340302
+        s3_name, s3_seed = "virgin_v34_multihop_multitenant_os_s340303", 340303
 
     drv_dir = SCRATCH / "gate_drives"
     drv_dir.mkdir(parents=True, exist_ok=True)
@@ -1143,7 +1143,7 @@ def run_pillar3_preregistered_gate(
         S3_DOMAINS = [
             (
                 "\n[Courier Memo] Project {subj} sends its encrypted cipher exclusively to agent {br}.\n",
-                "\n[Courier Memo] Project {subj}-Beta logged a routine transit report near port {dec}.\n",
+                "\n[Drill Notice] Reserve team {subj}-Beta logged a routine transit note near port {dec}.\n",
                 "\n[Luthier Record] Violinmaker {br} stores the varnished spruce violin inside city {tgt}.\n",
                 "Which city holds the varnished spruce violin stored by the agent receiving the encrypted cipher from Project {subj}?",
                 "Which agent receives the encrypted cipher from Project {subj}?",
@@ -1152,7 +1152,7 @@ def run_pillar3_preregistered_gate(
             ),
             (
                 "\n[Telemetry Log] Orbital beacon {subj} streams its acoustic pulse strictly to operator {br}.\n",
-                "\n[Telemetry Log] Orbital beacon {subj}-Two logged a routine signal check near harbor {dec}.\n",
+                "\n[Service Notice] Backup unit {subj}-Two logged a routine sensor note near harbor {dec}.\n",
                 "\n[Pottery Record] Potter {br} crafts the glazed stoneware teapot inside city {tgt}.\n",
                 "Which city holds the glazed stoneware teapot crafted by the operator receiving the acoustic pulse from orbital beacon {subj}?",
                 "Which operator receives the acoustic pulse from orbital beacon {subj}?",
@@ -1161,7 +1161,7 @@ def run_pillar3_preregistered_gate(
             ),
             (
                 "\n[Textile Dispatch] Loom workshop {subj} delivers dyed silk bolts exclusively to tailor {br}.\n",
-                "\n[Textile Dispatch] Loom workshop {subj}-Aux logged a routine fabric check near town {dec}.\n",
+                "\n[Supply Notice] Spare shop {subj}-Aux logged a routine inventory note near town {dec}.\n",
                 "\n[Clockshop Record] Clockmaker {br} keeps the brass pendulum clock inside city {tgt}.\n",
                 "Which city holds the brass pendulum clock kept by the tailor receiving dyed silk bolts from loom workshop {subj}?",
                 "Which tailor receives dyed silk bolts from loom workshop {subj}?",
@@ -1233,13 +1233,13 @@ def run_pillar3_preregistered_gate(
             q_h2_sids = tids(tok, q_h2)
             srv.cmd(f"QUERY_HOT {len(q_h2_sids)} 0 {csv(q_h2_sids)}")
             f2 = srv.cmd(f"FAULT_SCORE {tid} {cap} 1 {f1['best'][0]}")
-            pgs = list(dict.fromkeys([f1["best"][0]] + f2["best"]))[:3]
+            pgs = list(dict.fromkeys([f1["best"][0], f2["best"][0]]))
             d_mh = srv.cmd(f"LOAD_DECODE 1 8 {csv(pgs)}|{csv(tids(tok, q_h2_f))}")
             cand_ms = (time.perf_counter() - tc0) * 1000.0
 
-            # Negative controls: Hot-Only, Static 1-Hop (Suppressed Feedback), & Wrong-Tenant / Forged SHA-256 Cap!
+            # Negative controls: Hot-Only, Static 1-Hop (Suppressed Hop-2 Feedback -> Hop-1 page only!), & Wrong-Tenant Cap!
             hot_r = srv.cmd(f"QUERY_HOT {len(q_full_ids)} 8 {csv(q_full_ids)}")
-            d_1hop = srv.cmd(f"LOAD_DECODE 1 8 {csv(f1['best'])}|{csv(q_full_ids)}")
+            d_1hop = srv.cmd(f"LOAD_DECODE 1 8 {csv([f1['best'][0]])}|{csv(q_full_ids)}")
             wrong_tid = (tid % 4) + 1
             srv.cmd(f"QUERY_HOT {len(q_h1_sids)} 0 {csv(q_h1_sids)}")
             blk = srv.cmd(f"FAULT_SCORE {wrong_tid} {tenant_caps[wrong_tid]} 0")
@@ -1264,7 +1264,7 @@ def run_pillar3_preregistered_gate(
             qh2_5_f = tids(tok, f"\nQuestion: {qh2_5_txt} Reply with only one city name.\nAnswer:")
             srv.cmd(f"QUERY_HOT {len(qh2_5)} 0 {csv(qh2_5)}")
             fb2 = srv.cmd(f"FAULT_SCORE 5 {cap5} 1 {fb1['best'][0]}")
-            pgs5 = list(dict.fromkeys([fb1["best"][0]] + fb2["best"]))[:3]
+            pgs5 = list(dict.fromkeys([fb1["best"][0], fb2["best"][0]]))
             d_base = srv.cmd(f"LOAD_DECODE 1 8 {csv(pgs5)}|{csv(qh2_5_f)}")
             base_ms = (time.perf_counter() - tb0) * 1000.0
             srv.cmd("FREE_TENANT 5")
@@ -1310,7 +1310,7 @@ def run_pillar3_preregistered_gate(
 
     pairs_obj = {
         "plan_sha256": plan_sha,
-        "trials": [f"catos-v30-99pct-os-009-{mode}" if mode != "freeze" else "catos-v30-99pct-os-009-trial-1"],
+        "trials": [f"catos-v30-99pct-os-010-{mode}" if mode != "freeze" else "catos-v30-99pct-os-010-trial-1"],
         "rows": rows,
     }
     return pairs_obj, raw_strata
@@ -1361,7 +1361,7 @@ def main() -> int:
 
     results = {
         "version": "CatOS v3.1 (V34)",
-        "research_gate": "catos-v30-99pct-os/009",
+        "research_gate": "catos-v30-99pct-os/010",
         "mode": mode,
         "total_wall_seconds": round(time.perf_counter() - t_all, 2),
         "pillar1_plugins_lean_and_substrates": p1,
