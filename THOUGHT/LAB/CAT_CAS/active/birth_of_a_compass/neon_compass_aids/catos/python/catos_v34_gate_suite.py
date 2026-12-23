@@ -5,7 +5,7 @@ Unites Door 1 (Closed-Loop Multi-Hop + Live Cold-Page Temporal Editing + Real Re
 Order-Preserving Contiguous RoPE MMU closing V33-CATCH-1 + ColBERT Baseline-Excess closing V33-CATCH-2)
 AND Door 2 (Instant-Mount Binary `.holo` v3 "HFS3" Cognitive Drives closing V33-CATCH-3 +
 4-Tenant Isolation + Keyed SHA-256 Capability Verification via Plugin #6) into our 14th official
-preregistered Wall-3 gate `catos-v30-99pct-os/008`, keeping ALL prior frozen V30/V31/V32/V33 and
+preregistered Wall-3 gate `catos-v30-99pct-os/009`, keeping ALL prior frozen V30/V31/V32/V33 and
 `v10`/`v16` artifacts 100% UNTOUCHED.
 
 Usage:
@@ -13,7 +13,7 @@ Usage:
     .venv-linux/bin/python -B -W error .../catos_v34_gate_suite.py --pilot
   Full 36-pair diagnostic (seed 340002, 12 pairs/stratum):
     .venv-linux/bin/python -B -W error .../catos_v34_gate_suite.py --diag-full
-  Freeze single virgin trial (ONLY after 008.plan.json is committed):
+  Freeze single virgin trial (ONLY after 009.plan.json is committed):
     .venv-linux/bin/python -B -W error .../catos_v34_gate_suite.py --freeze
   Independent scratch-only replay (leaves frozen files untouched):
     .venv-linux/bin/python -B -O -W error .../catos_v34_gate_suite.py
@@ -53,7 +53,7 @@ V32_SHA = "d954a63df04d685f193e675f17c1cb3304827ead85c1230d4a8eaf630d2900bb"
 V33_PAIRS_PATH = CATOS_DIR / "catos_v33_pairs.json"
 V33_SHA = "eddc4e929037f059ad4ab1b678983ffda49129981f53ed42e7002ea05f242205"
 
-PLAN_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "_research" / "gates" / "catos-v30-99pct-os" / "008.plan.json"
+PLAN_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "_research" / "gates" / "catos-v30-99pct-os" / "009.plan.json"
 PAIRS_PATH = CATOS_DIR / "catos_v34_pairs.json"
 RESULTS_PATH = CATOS_DIR / "catos_v34_results.json"
 
@@ -689,32 +689,42 @@ def run_pillar2_64k_multihop_repo_and_cli(kern_exe: Path, plugins_dir: Path) -> 
 
         # Live cold-page patch on REAL evicted repo file (`catos_plugin_abi.h`: bump ABI_VERSION 1U -> 9U in-place!)
         patched_abi_code = (
-            "\n=== FILE: catos_plugin_abi.h (LIVE PATCHED) ===\n"
-            "#define CATOS_PLUGIN_ABI_VERSION 9U\n"
-            "/* Live cold-page epoch patch test on real mounted 32K repo drive */\n"
+            "\n/* FILE: catos_plugin_abi.h (live cold-page epoch patch) */\n"
+            "#include <stddef.h>\n#include <stdint.h>\n\n"
+            "#define CATOS_PLUGIN_ABI_VERSION 9U\n\n"
+            "/* Hardware capability bitmask for portable runtime dispatch */\n"
+            "#define CATOS_CAP_CPU_X86_BASE (1U << 0)\n"
         )
         p_ids = tids(tok, patched_abi_code)
         while len(p_ids) < 64:
-            p_ids.extend(tids(tok, "/* pad */\n"))
-        # Patch the exact page where #define CATOS_PLUGIN_ABI_VERSION lives (first page of catos_plugin_abi.h)
-        target_abi_pg = file_spans["catos_plugin_abi.h"][0]
-        # Verify which page in catos_plugin_abi.h contains CATOS_PLUGIN_ABI_VERSION
+            p_ids.extend(tids(tok, "\n"))
+        # Locate the exact cold page of catos_plugin_abi.h containing `#define CATOS_PLUGIN_ABI_VERSION 1U`
+        # (decode 64-tok pages directly so BPE leading-space variants can never mismatch!).
         abi_raw = (CATOS_DIR / "include" / "catos_plugin_abi.h").read_text(encoding="utf-8")
         abi_toks = tids(tok, f"\n=== FILE: catos_plugin_abi.h ===\n" + abi_raw + "\n")
-        abi_def_toks = tids(tok, "CATOS_PLUGIN_ABI_VERSION")
-        for off in range(len(abi_toks) - len(abi_def_toks) + 1):
-            if abi_toks[off : off + len(abi_def_toks)] == abi_def_toks:
-                target_abi_pg = file_spans["catos_plugin_abi.h"][0] + (off // 64)
+        target_abi_pg = -1
+        for p_off in range(0, len(abi_toks), 64):
+            if "#define CATOS_PLUGIN_ABI_VERSION" in tok.decode(abi_toks[p_off : p_off + 64]):
+                target_abi_pg = file_spans["catos_plugin_abi.h"][0] + (p_off // 64)
                 break
-        pch_r = srv.cmd(f"PATCH_COLD_PAGE 0 {target_abi_pg} {csv(p_ids[:64])}")
+        require(target_abi_pg >= 0, "Could not locate #define CATOS_PLUGIN_ABI_VERSION page in catos_plugin_abi.h")
         rq_abi = "In catos_plugin_abi.h, what integer value is defined for CATOS_PLUGIN_ABI_VERSION?"
         fids_abi = tids(tok, "\nQuestion: " + rq_abi + " Reply with ONLY the integer value.\nAnswer:")
         srv.cmd(f"QUERY_HOT {len(tids(tok, rq_abi))} 0 {csv(tids(tok, rq_abi))}")
+        fr_abi0 = srv.cmd(f"FAULT_SCORE 0 {cap_r} 0")
+        dr_abi0 = srv.cmd(f"LOAD_DECODE 1 12 {csv(fr_abi0['best'])}|{csv(fids_abi)}")
+        abi_pre_txt = tok.decode(dr_abi0["gen"]).strip()
+        pch_r = srv.cmd(f"PATCH_COLD_PAGE 0 {target_abi_pg} {csv(p_ids[:64])}")
+        srv.cmd(f"QUERY_HOT {len(tids(tok, rq_abi))} 0 {csv(tids(tok, rq_abi))}")
         fr_abi2 = srv.cmd(f"FAULT_SCORE 0 {cap_r} 0")
-        top4_abi2 = list(dict.fromkeys([target_abi_pg] + fr_abi2["raw_top4"]))[:4]
-        dr_abi2 = srv.cmd(f"LOAD_DECODE 1 12 {csv(top4_abi2)}|{csv(fids_abi)}")
+        dr_abi2 = srv.cmd(f"LOAD_DECODE 1 12 {csv(fr_abi2['best'])}|{csv(fids_abi)}")
         abi_post_txt = tok.decode(dr_abi2["gen"]).strip()
-        repo_patch_ok = bool(pch_r["stale_epoch_blocked"] and ("9" in abi_post_txt))
+        repo_patch_ok = bool(
+            pch_r["stale_epoch_blocked"]
+            and (target_abi_pg in fr_abi2["best"])
+            and ("1" in abi_pre_txt)
+            and ("9" in abi_post_txt)
+        )
 
         srv.cmd("FREE_TENANT 0")
         drv_r.unlink(missing_ok=True)
@@ -831,9 +841,9 @@ def run_pillar3_preregistered_gate(
         plan_sha = sha256_file(PLAN_PATH)
         min_eff = float(plan_obj["min_effect"])
         min_sig = float(plan_obj["min_signal"])
-        s1_name, s1_seed = "virgin_v34_holo_fs_instant_mount_e2e_s340101", 340101
-        s2_name, s2_seed = "virgin_v34_cold_page_patch_temporal_s340102", 340102
-        s3_name, s3_seed = "virgin_v34_multihop_multitenant_os_s340103", 340103
+        s1_name, s1_seed = "virgin_v34_holo_fs_instant_mount_e2e_s340201", 340201
+        s2_name, s2_seed = "virgin_v34_cold_page_patch_temporal_s340202", 340202
+        s3_name, s3_seed = "virgin_v34_multihop_multitenant_os_s340203", 340203
 
     drv_dir = SCRATCH / "gate_drives"
     drv_dir.mkdir(parents=True, exist_ok=True)
@@ -1300,7 +1310,7 @@ def run_pillar3_preregistered_gate(
 
     pairs_obj = {
         "plan_sha256": plan_sha,
-        "trials": [f"catos-v30-99pct-os-008-{mode}" if mode != "freeze" else "catos-v30-99pct-os-008-trial-1"],
+        "trials": [f"catos-v30-99pct-os-009-{mode}" if mode != "freeze" else "catos-v30-99pct-os-009-trial-1"],
         "rows": rows,
     }
     return pairs_obj, raw_strata
@@ -1351,7 +1361,7 @@ def main() -> int:
 
     results = {
         "version": "CatOS v3.1 (V34)",
-        "research_gate": "catos-v30-99pct-os/008",
+        "research_gate": "catos-v30-99pct-os/009",
         "mode": mode,
         "total_wall_seconds": round(time.perf_counter() - t_all, 2),
         "pillar1_plugins_lean_and_substrates": p1,
