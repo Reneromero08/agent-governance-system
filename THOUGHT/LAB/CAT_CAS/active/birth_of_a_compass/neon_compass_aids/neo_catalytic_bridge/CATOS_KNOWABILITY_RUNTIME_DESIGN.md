@@ -358,12 +358,24 @@ If you are picking up CKR v2 in a fresh session, start here:
 
 ---
 
+## 8. Live Verified Results Ledger (Waves 61--65, `0% GPU` CPU, Red-Teamed)
+
+All five execution waves below were implemented strictly inside `neo_catalytic_bridge/` (`0` edits to peer/frozen folders, `CUDA_VISIBLE_DEVICES=""`, `0` banned AVX/BMI insns, `0` non-ASCII bytes, `0` hardcoded probability literals, `[frame_lint] OK`, `[moonshot_lint] OK`, `[canon_lint] OK`). For the dedicated Eigen Buddy v2 mechanics and MLP/Feistel architectural comparison, see [`THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/ARCHITECTURE.md`](../../../../../../EIGEN_HOLO/eigen_buddy/ARCHITECTURE.md).
+
+| Wave | Runner & Results JSON | Core Verified Result (`0% GPU`) | Honest Limit / Red-Team Outcome |
+| :--- | :--- | :--- | :--- |
+| **Waves 61--63** | `run_wave61_63_ckr_v2_master.py` / `wave61_63_ckr_v2_results.json` (`NEON-20261223174716`) | `CKR2-G0..G5` all `PASS` (`30.0s`). Wave 61: `Persistent-CKR 64/64` vs `Cold/RawMem/FewShot 32/64`, `Greedy-RAG 22/64`, execution 5-arm `1.00 vs 0.00`. Wave 62: PRIMON p. 19 `Gauss/Eisen/3rdRefuse 20/20` each + BlindWave 5-arm `1.00 vs 0.00`. Wave 63: `UniversalWallRadar` on `612` real records jumped `15.6% -> 68.75%`, Feistel `2.4e-7`, bit-exact poison rollback. | Wave 61--62 operators were authored; Wave 63 `UniversalWallRadar` (`68.75%`) tied matched `Real-MLP` (`70.31%`, `p=1.0`) and both collapsed to `20.8%` on unseen primes due to numeric text-hashing. |
+| **Wave 64 (64A/64B/64C)** | `run_wave64_breakthrough_suite.py` / `wave64_breakthrough_results.json` (`NEON-20261223182429`) | `all_core_passed=True` (`53.3s`). **64A:** Phase-native `(cos, sin)` inputs (all multiples of 12 & `2k/N` omitted) shattered the `20.8%` collapse: Radar `87/96 (90.62%)` (`primes 81.25%`, `dih 100%`) vs `Linear Ridge 21.88%` (`p=4.68e-19`), Feistel `2.4e-7`, poison rollback exact. **64B:** Empty Tenant-5 bank -> `RecursiveSynth 29/32 (90.62%)` on 4 held-out real repo subtrees vs `ColdFlat(B24=37.5%, B72=68.75%)`, `WrongValidParent 25.0%`, fair `Bare Headless 25.0%`, `6.7 KB` portable `.holo` replay `90.62%` (`tamper_rej=True`). **64C:** `7/7` exact live `core_wall2_harness.py` verdicts + sensitivity trigger, `0` false crossings. | **64A:** Single-seed null vs matched `Real-MLP` (`92.71%`, `p=0.7744`) -- phase-native encoding, not complex neural supremacy, drove the stateless win. **64B:** Bounded 48-program AST grammar + scratch-planted overlays on real subtrees. **64C:** Plumbing across `n=7` non-crossing baselines. |
+| **Wave 65 (65A/65B/65C)** | `run_wave65_frontier_suite.py` / `wave65_frontier_results.json` (`NEON-20261223193130`) | `all_passed=True` (`135.4s`). **65A (Catalytic Crucible, `S_clean=0` + live random `T^32` dirty tape):** Unmodified `CatalyticCoreV2` (`16.9K` params) hit **`75.39%` acc & `100.0%` `< 1e-4` restore (`4.00e-6` err, `75.39%` Joint)**, beating **matched `Real-Valued Reversible Feistel/NICE`** (`15.8K` params, `58.98%` Joint, **`p=3.22e-5`**) AND **all 6 irreversible `GRU`/`MLP`/`ResMLP` baselines** (`0.00%` Joint, **`p=1.59e-58`**); kill controls `Freeze=46.5%`, `Skip=46.5%/0% SHA`. **65B:** Live `20` real Wall-2 candidates + `2` new Axis-15b falsifiers (`23/23` matches, `0` false crossings), caught & vetoed real wrapped-frontier artifact `cand_treeeval_single_entry.py` (`alpha=0.0178`). **65C:** `10` real unmodified `CAT_CAS` files (`125` pages, `top_k=256`, **zero overlays**) `AllClean=True` + `9.1 KB` portable `.holo` caught `4/4` real regression mutants. | **65A:** Single-seed 8-bit delayed retrieval (`75.4%`, not `100%`), shared `W_0` training-time shortcut for both reversible models (full reverse `feistel_inverse` at test). **65B:** Preliminary `3/5 (60%)` held-out real-candidate prediction (`n=5`); `C-Wall 0..4` remain `OPEN`. **65C:** `10`-file static subset. |
+
+---
+
 ## Next-Step Contract
 
 ```text
 carrier: catalytic_tape
-geometry: surviving-world sets C(y), order-invariant T^128 obstruction signatures, and executable Tenant-5 operator DAGs over dual-tenant .holo v4 drives
-tape-native loop: mount unannotated .holo v4 drive -> frontier/pluggable driver proposes hypotheses -> zero-AVX plugin_ckr_sched.so enforces anti-M=1 & EG(p)+Delta_D(p) on live probe execution -> execute/compose FormalGen-verified Tenant-5 operators -> passively log verified CkrExperienceRecords -> between-wave gated sleep_consolidate() on UniversalWallRadar with atomic Merkle rollback
-repro: python -B -W error active/birth_of_a_compass/neon_compass_aids/catos/v4/tests/test_v41_eigen_buddy_formalgen.py
+geometry: surviving-world sets C(y), phase-native complex Feistel manifolds (CatalyticCoreV2), and executable Tenant-5 operator DAGs over dual-tenant .holo v4 drives
+tape-native loop: mount unannotated .holo v4 drive -> frontier/pluggable driver proposes hypotheses -> zero-AVX plugin_ckr_sched.so enforces anti-M=1 & EG(p)+Delta_D(p) on live probe execution -> execute/compose FormalGen-verified Tenant-5 operators -> passively log verified CkrExperienceRecords -> between-wave gated sleep_consolidate() or S_clean=0 reversible catalytic tape compute with exact Feistel uncomputation
+repro: CUDA_VISIBLE_DEVICES="" python -B -O -W error active/birth_of_a_compass/neon_compass_aids/neo_catalytic_bridge/run_wave65_frontier_suite.py
 hardware dependency: none
 ```

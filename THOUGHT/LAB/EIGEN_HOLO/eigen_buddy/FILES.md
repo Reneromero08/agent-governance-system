@@ -10,6 +10,7 @@ The [Platonic Idealism inventory](../../PLATONIC_IDEALISM/INVENTORY.tsv) tracks 
 
 ## Project guides and training entry points
 
+- [ARCHITECTURE.md](ARCHITECTURE.md) — v2 mechanics, MLP/Feistel comparison, and Waves 63-65 evidence
 - [FILES.md](FILES.md) — File catalog
 - [FINAL_REPORT.md](FINAL_REPORT.md) — Original Phase 1 results
 - [HANDOFF.md](HANDOFF.md) — Task selection and CPU checks

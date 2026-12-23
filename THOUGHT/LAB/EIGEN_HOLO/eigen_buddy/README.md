@@ -7,6 +7,7 @@ Check each split and ablation before comparing a recorded score with a target.
 
 | Task | Code and evidence |
 | --- | --- |
+| Understand v2 mechanics vs. MLPs & Feistel nets | [Eigen Buddy v2 architecture & comparison](ARCHITECTURE.md) (`CatalyticCoreV2`, `NativeEigenCoreV2`, Waves 63–65 stateless vs. catalytic dirty-tape results). |
 | Change phase attention | [Complex vector core](core/__init__.py) and [original curriculum results](FINAL_REPORT.md). The [shared token model](../../_lib/native_eigen.py) returns logits. [CPU parity](../../_refactor/test_native_eigen_contract.py) covers its legacy entry point. |
 | Trace Feral reasoning | [Reasoner](feral/reasoner.py) and [Feral caller](../../AGENTS/feral_resident/cognition/vector_brain.py). Verify the checkpoint loaded before interpreting a result. |
 | Align embeddings | [ESAP](docs/ALIGNMENT_README.md), [shared math](_lib/alignment/) and [benchmark](alignment/benchmarks/results/report.md). Use random embeddings as a baseline on held-out pairs and measure retrieval separately. |

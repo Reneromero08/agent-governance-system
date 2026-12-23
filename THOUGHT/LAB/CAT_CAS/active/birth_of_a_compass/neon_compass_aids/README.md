@@ -8,9 +8,11 @@ CORE_TARGET: Q31 and Q34 non-interfering infrastructure, blind challenge suite, 
 BRANCH_STATUS: OPEN
 OFF_MOONSHOT: standalone frontier aids and independent verifiers outside live experiment directories
 
-## Active Architecture Blueprint: CatOS Knowability Runtime (CKR v2)
+## Active Architecture Blueprint & Verified Runtime: CatOS Knowability Runtime (CKR v2)
 
-- **[CATOS_KNOWABILITY_RUNTIME_DESIGN.md](neo_catalytic_bridge/CATOS_KNOWABILITY_RUNTIME_DESIGN.md)** — Canonical `CKR v2` master blueprint: `0% GPU`, agent-driven (`ModelBackend`-pluggable) Knowability Engine linking CatOS v4's zero-AVX `plugin_ckr_sched.so`, `.holo` v4 (`HFS4`), and real `FORMALGEN` + Lean 4.35 gates with **fast Day-1 compounding** (real executable sandboxed Tenant-5 instruments + execution-level 5-arm causal controls) and **slow drift-free compounding** (automatic passive experience logging -> gated between-wave sleep consolidation on ONE universal complex-phase `EigenBuddy` probe-gain radar). Preserves frozen CatOS v3.1 (`HFS3`) white-box GPU KV specs as an optional future backend; Compass & Primon remain independent until `CKR2-G0..G5` pass live.
+- **[CATOS_KNOWABILITY_RUNTIME_DESIGN.md](neo_catalytic_bridge/CATOS_KNOWABILITY_RUNTIME_DESIGN.md)** — Canonical `CKR v2` master blueprint & verified Waves 61–65 ledger (`0% GPU`, zero-AVX `plugin_ckr_sched.so`, `.holo` v4 `HFS4`, real `FORMALGEN`, AST-sandboxed executable Tenant-5 bank, and passive-logged universal `EigenBuddy` radar). Preserves frozen CatOS v3.1 (`HFS3`) white-box GPU KV specs as an optional future backend; Compass & Primon remain independent.
+- **[Eigen Buddy v2 Architecture & Comparison](../../../../../EIGEN_HOLO/eigen_buddy/ARCHITECTURE.md)** — Plain-English technical synthesis of `CatalyticCoreV2` + `NativeEigenCoreV2`, mechanical comparison vs. `Real-MLP`, `GRU`, `ResMLP`, and `Real-Valued Reversible Feistel/NICE`, and the consolidated Waves 63–65 stateless vs. `S_clean = 0` catalytic dirty-tape evidence.
+- **Live `0% GPU` Verification Runners:** [Waves 61–63 Master](neo_catalytic_bridge/run_wave61_63_ckr_v2_master.py) ([JSON](neo_catalytic_bridge/wave61_63_ckr_v2_results.json)) · [Wave 64 Breakthrough Suite](neo_catalytic_bridge/run_wave64_breakthrough_suite.py) ([JSON](neo_catalytic_bridge/wave64_breakthrough_results.json)) · [Wave 65 Frontier Suite](neo_catalytic_bridge/run_wave65_frontier_suite.py) ([JSON](neo_catalytic_bridge/wave65_frontier_results.json)).
 
 ## Find a CatOS result
 
