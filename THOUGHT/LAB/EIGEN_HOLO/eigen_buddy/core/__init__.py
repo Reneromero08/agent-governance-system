@@ -6,6 +6,15 @@ from .catalytic_core_v2 import (
     SiCoupledCurvatureV2,
 )
 from .curvature import CurvatureModulator
+from .eigen_buddy_v3 import (
+    ComplexBilinearCouplingNetV3,
+    CyberneticDfThermostatV3,
+    DirectFeedbackTrainerV3,
+    EigenBuddyV3,
+    FusedComplexHermitianAttnV3,
+    ReversibleComplexLayerV3,
+    UnitaryCayleyMixerV3,
+)
 from .engine import NativeEigenCore
 from .engine_v2 import NativeEigenCoreV2
 from .forward_adapter_v2 import CatalyticForwardAdapterV2
@@ -24,4 +33,11 @@ __all__ = [
     'ComplexPositionEncoding',
     'NativeEigenCore',
     'NativeEigenCoreV2',
+    'EigenBuddyV3',
+    'ReversibleComplexLayerV3',
+    'FusedComplexHermitianAttnV3',
+    'ComplexBilinearCouplingNetV3',
+    'UnitaryCayleyMixerV3',
+    'CyberneticDfThermostatV3',
+    'DirectFeedbackTrainerV3',
 ]

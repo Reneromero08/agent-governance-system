@@ -1,10 +1,10 @@
-# Eigen Buddy v2 Architecture: Complex Phase Attention, Reversible Feistel Catalysis, and Comparison vs. MLPs
+# Eigen Buddy v2/v3 Architecture: Complex Phase Attention, Reversible Feistel Catalysis, and Comparison vs. MLPs
 
 [Start here](README.md) · [Family overview](../README.md) · [Known limitations](KNOWN_LIMITATIONS.md) · [CKR v2 Runtime Design](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/neo_catalytic_bridge/CATOS_KNOWABILITY_RUNTIME_DESIGN.md)
 
-Research-Gate: diagnostic consolidation of Eigen Buddy v2 mechanics and recorded Waves 63-65 comparisons; no optimization, no gate promotion, and no complexity-wall crossing claimed.
+Research-Gate: diagnostic consolidation of Eigen Buddy v2/v3 mechanics and recorded Waves 63-66 comparisons; no optimization, no gate promotion, and no complexity-wall crossing claimed.
 
-This guide consolidates how **Eigen Buddy v2** (`CatalyticCoreV2` + `NativeEigenCoreV2`) actually works in code, how it differs mechanically from standard real-valued MLPs, GRUs, residual nets, and real-valued reversible Feistel networks, and what live controlled experiments (Waves 63–65) proved about **where that difference matters vs. where it does not**.
+This guide consolidates how **Eigen Buddy v2** (`CatalyticCoreV2` + `NativeEigenCoreV2`) and **Eigen Buddy v3** (`EigenBuddyV3`, integrated from CatOS v4.3/v4.4) actually work in code, how they differ mechanically from standard real-valued MLPs, GRUs, residual nets, and real-valued reversible Feistel networks, and what live controlled experiments (Waves 63–66) proved about **where that difference matters vs. where it does not**.
 
 ---
 
@@ -19,6 +19,7 @@ Eigen Buddy v2 is implemented as opt-in complex-valued PyTorch modules (CPU-capa
 | **`PhaseAccumulator`** | [phase.py](core/phase.py) | Per-channel complex phase rotation `z * exp(i * ang)` (`unit_phasors`, `circular_order`). |
 | **`CatalyticCoreV2`** | [catalytic_core_v2.py](core/catalytic_core_v2.py) | Multi-layer stack of `CatalyticFeistelV2 -> SiCoupledCurvatureV2 -> PhaseAccumulator`. |
 | **`NativeEigenCoreV2`** | [engine_v2.py](core/engine_v2.py) | Opt-in v2 complex attention stack (`attention_v2.py`, geometric initialization) for phase-native navigation and sequence representations. |
+| **`EigenBuddyV3`** | [eigen_buddy_v3.py](core/eigen_buddy_v3.py) | Opt-in unified end-to-end reversible v3 core: merges `CatalyticFeistel` + fused QKV Hermitian attention + complex bilinear phase-interference (`z * roll(z)`, `z_t * z_{t-1}`), exact unitary Cayley rotations `U = (I - A)(I + A)^{-1}` (`use_cayley=True`) OR bit-exact `Q16` integer-lattice STE (`quant_scale=65536.0` -> `0.0` drift), first-class `catalytic_step_forward/inverse`, `CyberneticDfThermostatV3`, and zero-`.backward()` `DirectFeedbackTrainerV3`. Supports `O(1)`-RAM reversible autograd via CatOS v4.4 `unbounded_depth_v4.py`. |
 
 ---
 
@@ -36,7 +37,8 @@ A standard MLP (`Linear -> GELU -> Linear`) is a **real-valued, irreversible map
 | **`Real-MLP` (`GELU`)** | Real | Irreversible (one-way) | Dense real matmul + GELU | Strong on stateless 1-shot lookup (`92.7%`); destroys dirty tapes (`0.0%` Joint in Wave 65A, `err = 1.60–2.12`). |
 | **`Real-GRU` / `Real-ResMLP`** | Real | Irreversible (even with residual skip & reverse decoder) | Gated / residual real matmul | Cannot meet exact `< 1e-4` restoration while storing stream bits (`0.0%` Joint, `err = 0.30–1.56`). |
 | **`Real-Valued Reversible Feistel / NICE`** | Real | **Algebraically reversible** (`err = 5.4e-7`) | Dense real MLP on `(half, step)` | Restores dirty tape `100%`, **but** linear first-layer mixing gets swamped by random dirty-tape noise (`58.98%` Joint). |
-| **`CatalyticCoreV2` (Eigen Buddy v2)** | **Complex phasors** | **Algebraically reversible** (`err = 4.0e-6`) | **Causal Hermitian phase-attention (`sr`, `si`)** | Restores dirty tape `100%` **and** isolates signal from dirty noise (`75.39%` Joint, `+16.4 pp` over `Real-Feistel`, `p = 3.22e-5`). |
+| **`CatalyticCoreV2` (Eigen Buddy v2)** | **Complex phasors** | **Algebraically reversible** (`err = 2.2e-6` to `6.3e-6`) | **Causal Hermitian phase-attention (`sr`, `si`)** | Leads matched-LR `T=4` retrieval (`84.25%` Joint) and ties at `T=8..12` (`65.1% / 63.2%`), with `~0.98–0.99` `q1000` SHA-256 due to float32 rounding. |
+| **`EigenBuddyV3 (Q16)` (Eigen Buddy v3)** | **Complex Q16 lattice** | **Bit-exact `0.0` error** (`100.0%` `q1000` & `q65536` SHA-256 across all horizons & fixed tapes) | **Fused Hermitian attn + complex bilinear phase-interference** | Only neural model with `0.0` restore drift across `T=4..12` & `T=2,048` (`complex128`); leads cross-step nonlinear XOR (`64.58%` vs `Real-Feistel 57.55%`, `p=1.02e-3`); trails `CatalyticCoreV2` on matched-LR `T=4` retrieval (`79.04% vs 84.25%`, `p=1.98e-4`). |
 
 ---
 
@@ -79,10 +81,18 @@ Every result below was run on CPU (`CUDA_VISIBLE_DEVICES=""`), checked with pair
   - **Causal Kill Controls:** `Clean-Only (no tape) = 0.4609`, `Freeze-Dirty-Tape = 0.4648`, `Skip-Uncompute = 0.4648 acc` & `0.0000 sha`, `Corrupt-Mid-Tape = 0.0000 sha`.
 - **Takeaway:** Under the exact Geometry-of-Knowability pressure (`S_clean = 0` + live high-entropy dirty tape restoration), **both** parts of Eigen Buddy v2 earn their keep: algebraic Feistel reversibility beats every irreversible neural net (`75.4% vs 0.0%`), and causal complex phase-attention beats real-valued reversible Feistel (`75.4% vs 59.0%`, `p = 3.22e-5`).
 
+### 4.3 Multi-Seed Scaling Law, Cross-Step XOR, & `EigenBuddyV3 (Q16)` (Wave 66A, Red-Teamed)
+
+- **Wave 66A ([wave66a_catalytic_scaling_law.py](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/neo_catalytic_bridge/wave66a_catalytic_scaling_law.py), [wave66_v44_frontier_results.json](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/neo_catalytic_bridge/wave66_v44_frontier_results.json)):** Eliminated Wave 65A's training-time `W_0` shortcut completely (every reversible model runs **TRUE reverse algebraic uncomputation on every training batch and test batch**), matched `lr = 3.5e-3` across all 4 models (`d = 32`, 1 round, `3` independent seeds = `768` pooled unseen test episodes per model per setting, sample SD `ddof=1`), and added 3-seed averaged kill controls + KB151 adversarial fixed tapes (`all_ones`, `all_zeros`, `alt_pm1`, `const_pi3`):
+  - **`T = 4` (8 bits):** `CatalyticCoreV2 = 84.25% ± 2.60%` (`err = 2.19e-6`, `q1k = 0.9922`), `EigenBuddyV3(Q16) = 79.04% ± 5.04%` (`err = 0.0`, `q1k = 1.0000`, `q16 = 1.0000`), `Real-Feistel = 73.83% ± 4.08%` (`err = 1.01e-6`), `Irreversible GRU = 0.00%` (`err = 0.952`). `V3 > Real-Feistel` by `+5.21 pp` (`p = 2.93e-4`), `V2 > V3` by `+5.21 pp` (`p = 1.98e-4`), `V3 > GRU` by `+79.04 pp` (`p = 3.77e-183`).
+  - **Cross-Step Nonlinear 2-Bit XOR (`T = 4`, `bit[q_step, 0] ^ bit[(q_step+1)%4, 1]`):** **`EigenBuddyV3(Q16) = 64.58% ± 4.71%`** (`err = 0.0`, `q1k = 1.0000`) broke the Wave 65A `50%` saddle and led all 4 models — beating `Real-Feistel` (`57.55% ± 6.07%`) by `+7.03 pp` (`p = 1.02e-3`), edging `CatalyticCoreV2` (`62.50% ± 10.96%`, `p = 0.261`), and beating `GRU` (`0.00%`, `p = 9.78e-150`).
+  - **Longer Horizons at Fixed `d = 32` (`T = 8` 16 bits, `T = 12` 24 bits):** Accuracy drops toward `~60–67%` and `Real-Feistel` matches/edges complex models at ~7x lower training time (`T=8`: `Real-Feistel 67.06%`, `V2 65.10%`, `V3 63.54%`, `V3 vs Feistel p = 0.072`; `T=12`: `V2 63.15%`, `Real-Feistel 61.72%`, `V3 60.16%`, `V3 vs Feistel p = 0.420`; `GRU = 0.00%` everywhere). Meanwhile `EigenBuddyV3(Q16)` remained the **only** model with literal `0.0` restoration error and `100.0%` `q1000`/`q65536` SHA-256 across all horizons and all 4 KB151 fixed tapes.
+  - **CatOS v4.4 `O(1)`-RAM & GPU Parity (Wave 66C):** `unbounded_depth_v4.py` verified `float64` reversible gradient parity (`1.05e-12`), strictly flat `16.0 KiB` activation RAM from `T=16..512` (`14,982.8x` reduction vs standard autograd), `0.0` error at `T=2,048` (`complex128` Q16), `0` AVX/BMI across all 4 C11 `.so` plugins, and bit-for-bit `CPU === RTX 3060 PTX` parity (`0.76 ms` kernel under `--gear auto`).
+
 ---
 
 ## 5. Honest Limits and Open Tests
 
-1. **Wave 65A scope:** Single-seed run on 8-bit delayed retrieval (`75.39%`, not `100%`). During forward training, both `CatalyticCoreV2` and `Real-Feistel` used `W_0` directly as `W_rec` for CPU speed while running full reverse algebraic uncomputation without `W_0` on all `256` test episodes; both share the identical training shortcut and analytic invertibility, so the `+16.4 pp` gap (`p = 3.22e-5`) isolates complex phase-attention over real Feistel mixing.
-2. **Still open:** Multi-seed sweeps, harder nonlinear streaming tasks (e.g., 2-bit XOR / $S_5$ composition where Wave 65A initially hit a gradient saddle point), longer horizons (`T = 8..16`), and scaling `CatalyticCoreV2` on high-volume real `CKR v2` Wall-2 trajectories.
-3. **Zero complexity-wall claims:** None of Waves 63–65 claims a crossing of `C-Wall 0..4` (all remain `OPEN`).
+1. **Wave 66A honest scope & red-team caveats:** Under strictly matched `lr = 3.5e-3`, `EigenBuddyV3(Q16)` (`27.7K–29.7K` params) did NOT beat `CatalyticCoreV2` (`23.5K–25.5K` params) on `T=4..12` ordinary retrieval (`V2` beat `V3` by `+5.21 pp` at `T=4`), and `Real-Feistel` (`24.7K–27.0K` params) tied/edged both at `T=8..12` while training ~7x faster. `V3`'s verified strengths are (a) literal `0.0` Q16 restoration error / `100%` `q1000` & `q65536` SHA-256 across all horizons & KB151 fixed tapes, (b) `O(1)`-RAM unbounded-depth reversible autograd (`unbounded_depth_v4.py`), and (c) leading cross-step nonlinear XOR (`64.58%` vs `Real-Feistel 57.55%`, `p = 1.02e-3`). Also, `freeze_tape_no_write` drops accuracy to chance (`45.7%–51.0%`), proving tape causation, whereas `skip_uncompute` & `corrupt_mid` destroy `sha_q16` (`0.0000` -> `Joint = 0.0`) while leaving raw `T=4` eval accuracy at `75.5%` because additive write amplitude exceeds `|W_0| = 1`.
+2. **Still open:** Scaling tape width `d` proportionally with horizon `T = 8..32` (`d = 64..128` under `O(1)`-RAM backprop), deeper nonlinear algebraic streams ($S_5$ composition), and GPU-accelerated multi-seed sweeps under CatOS v4.4 `--gear auto`.
+3. **Zero complexity-wall claims:** None of Waves 63–66 claims a crossing of `C-Wall 0..4` (all remain `OPEN`).
