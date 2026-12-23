@@ -1,0 +1,336 @@
+{
+  "cuts": [
+    {
+      "excess_copies": 0,
+      "first_exception": null,
+      "incomplete_support": 0,
+      "min_distinct": 64,
+      "r": 6,
+      "restrictions": 59136,
+      "sets": 924,
+      "w": 12
+    },
+    {
+      "excess_copies": 0,
+      "first_exception": null,
+      "incomplete_support": 0,
+      "min_distinct": 256,
+      "r": 6,
+      "restrictions": 768768,
+      "sets": 3003,
+      "w": 14
+    },
+    {
+      "excess_copies": 0,
+      "first_exception": null,
+      "incomplete_support": 0,
+      "min_distinct": 1024,
+      "r": 6,
+      "restrictions": 8200192,
+      "sets": 8008,
+      "w": 16
+    },
+    {
+      "excess_copies": 2,
+      "first_exception": {
+        "distinct": 2048,
+        "free": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missing": 1
+      },
+      "incomplete_support": 650,
+      "min_distinct": 2047,
+      "r": 5,
+      "restrictions": 8945664,
+      "sets": 4368,
+      "w": 16
+    }
+  ],
+  "digests": {
+    "AUTONOMY.md": "5e3925f8e20e7516e453644171f2b04cc66d7375953bab4998319eb44b8c7be2",
+    "autonomy.py": "d2810d3444f54b9f9d6c2964842cfef22506fb1189bdd4a6ebfcb78ff3e09971",
+    "autonomy_check.py": "a59703774cf35440b2dcffbe0d1185dc8051e1e5bd67518cf22066ac6b0d0bd9",
+    "cand_s5_projection.py": "865ce941bdc0f534b8a2c167f11a820c2b3f1b57c06952856caa3f8fb1a05a46",
+    "core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb"
+  },
+  "parity": {
+    "excess_copies": 57288,
+    "first_exception": {
+      "distinct": 2,
+      "free": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": 0
+    },
+    "incomplete_support": 0,
+    "min_distinct": 2,
+    "r": 6,
+    "restrictions": 59136,
+    "sets": 924,
+    "w": 12
+  },
+  "prior_hybrid": [
+    251,
+    416,
+    508,
+    616,
+    756
+  ],
+  "tests": [
+    {
+      "bit0_sha256": "df0a4bd9758f07c3dc8698f389f3c1d384e1ca7375c6e929e65d403c034c9f1c",
+      "bit0_tables": [
+        {
+          "label_bits": 6,
+          "nodes": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            29,
+            8,
+            2
+          ],
+          "packed_bits": 589
+        },
+        {
+          "label_bits": 6,
+          "nodes": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            30,
+            8,
+            2
+          ],
+          "packed_bits": 597
+        }
+      ],
+      "coordinates": 15,
+      "inputs": 256,
+      "omitted_toggle_failures": 7680,
+      "predicate_bits": 30720,
+      "routed_bits": 1966080,
+      "seeded_answers": 7680,
+      "width": 8,
+      "wrong_prehead_bit0_full_domain": 131
+    },
+    {
+      "bit0_sha256": "5d94773592be022247e4d2765cf9b043f41882b267d425d5c4d483afecbabe1d",
+      "bit0_tables": [
+        {
+          "label_bits": 8,
+          "nodes": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            81,
+            8,
+            2
+          ],
+          "packed_bits": 2477
+        },
+        {
+          "label_bits": 8,
+          "nodes": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            83,
+            8,
+            2
+          ],
+          "packed_bits": 2493
+        }
+      ],
+      "coordinates": 17,
+      "inputs": 128,
+      "omitted_toggle_failures": 4352,
+      "predicate_bits": 122880,
+      "routed_bits": 12288000,
+      "seeded_answers": 4352,
+      "width": 10,
+      "wrong_prehead_bit0_full_domain": 530
+    },
+    {
+      "bit0_sha256": "ac3d23e5501c6151489e86d0ae44ceca64f029194df1bfc25566ee02be39a662",
+      "bit0_tables": [
+        {
+          "label_bits": 9,
+          "nodes": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            123,
+            8,
+            2
+          ],
+          "packed_bits": 9213
+        },
+        {
+          "label_bits": 9,
+          "nodes": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            126,
+            8,
+            2
+          ],
+          "packed_bits": 9237
+        }
+      ],
+      "coordinates": 1,
+      "inputs": 4096,
+      "omitted_toggle_failures": 8192,
+      "predicate_bits": 491520,
+      "routed_bits": 70778880,
+      "seeded_answers": 8192,
+      "width": 12,
+      "wrong_prehead_bit0_full_domain": 2030
+    },
+    {
+      "bit0_sha256": "7202758e67c26844113b9ebb4fd8cfc36211e227a5b0445ad249a6c4613ebf93",
+      "bit0_tables": [
+        {
+          "label_bits": 11,
+          "nodes": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1004,
+            128,
+            8,
+            2
+          ],
+          "packed_bits": 37605
+        },
+        {
+          "label_bits": 11,
+          "nodes": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1004,
+            128,
+            8,
+            2
+          ],
+          "packed_bits": 37605
+        }
+      ],
+      "coordinates": 1,
+      "inputs": 16384,
+      "omitted_toggle_failures": 32768,
+      "predicate_bits": 1966080,
+      "routed_bits": 385351680,
+      "seeded_answers": 32768,
+      "width": 14,
+      "wrong_prehead_bit0_full_domain": 8220
+    },
+    {
+      "bit0_sha256": "fdd90c23ae024ce016c9efa38bf203d51a90e61f9504cb42384b22f78ac8a8e9",
+      "bit0_tables": [
+        {
+          "label_bits": 13,
+          "nodes": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            3851,
+            128,
+            8,
+            2
+          ],
+          "packed_bits": 160981
+        },
+        {
+          "label_bits": 13,
+          "nodes": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            3851,
+            128,
+            8,
+            2
+          ],
+          "packed_bits": 160981
+        }
+      ],
+      "coordinates": 1,
+      "inputs": 65536,
+      "omitted_toggle_failures": 131072,
+      "predicate_bits": 7864320,
+      "routed_bits": 2013265920,
+      "seeded_answers": 131072,
+      "width": 16,
+      "wrong_prehead_bit0_full_domain": 32882
+    }
+  ]
+}

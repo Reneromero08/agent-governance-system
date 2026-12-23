@@ -293,3 +293,6 @@ balanced_s5_pingpong pruned (0.0226 s). In-place interpolation still materialize
 ### 2026-12-23 · KBQA · streamed_projection · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/PROJECTION_RESULT.md) · [Candidate](candidates/cand_s5_projection.py) · Exact one-block regeneration restores every cursor. Direct selection cancels the transform.
 balanced_s5_pingpong pruned (0.0267 s). Hybrid keeps a row and full recursion keeps one frame per sweep. [KBQA-20261223205720](../../../../_refactor/handoffs/KBQA-20261223205720.md).
+### 2026-12-23 · KBQA · autonomous_question · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/AUTONOMY_RESULT.md) · Single final predicate, exponential compiler. Exact adaptive read-once width 2,046 at the 11th probe of 16 for final bit zero.
+balanced_s5_pingpong prior [projection](candidates/cand_s5_projection.py) rerun pruned (0.0748 s). No new unrestricted solver. [KBQA-20261223210851](../../../../_refactor/handoffs/KBQA-20261223210851.md).
