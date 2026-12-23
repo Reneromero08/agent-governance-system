@@ -22,8 +22,8 @@ single-pair result separate from the earlier three-pair benchmark.
 
 ## Shared implementations
 
-- The [v2 engine](core/engine_v2.py) and unified reversible [v3 engine](core/eigen_buddy_v3.py) are opt-in. Use the [v2 regression tests](alignment/tests/test_core_v2.py) and [v3 regression tests](alignment/tests/test_core_v3.py)
-  for their attention, catalytic core, Q16 exact-lattice reversibility, thermostat and DFA checks. Historical replays
+- The [v2 engine](core/engine_v2.py), unified reversible [v3 engine](core/eigen_buddy_v3.py), and 4-shear `SL(2d)` [non-abelian group core](core/nonabelian_v3.py) are opt-in. Use the [v2 regression tests](alignment/tests/test_core_v2.py), [v3 regression tests](alignment/tests/test_core_v3.py), and [non-abelian v3 tests](alignment/tests/test_nonabelian_v3.py)
+  for their attention, catalytic core, Q16 exact-lattice reversibility, shadow-cancellation, thermostat and DFA checks. Historical replays
   still use the original modules.
 - [Complex attention](core/attention.py) computes causal scores and merges heads.
   The core rotates values using the imaginary score. The [language model](models/language.py)

@@ -1,0 +1,259 @@
+{
+  "wave": "wave67_frontier_breakthrough",
+  "research_gate": "diagnostic linear-vs-adaptive boundary, GPU microscope, and controlled benchmarks; no optimization or wall crossing claimed",
+  "resource_mode": "CatOS v4.6 --gear auto (desktop-safe fair-share + RTX 3060 PTX)",
+  "all_passed": true,
+  "ascii_audit": {
+    "pure_ascii": true,
+    "non_ascii_counts": {}
+  },
+  "wave67a_linear_vs_nonlinear_catalysis": {
+    "passed": true,
+    "regime1_linear_oblivious_s5": {
+      "abelian_bag_l4_exact_perm": 0.0312,
+      "nonabelian_v3_l4": {
+        "exact_perm_acc": 1.0,
+        "slot_acc": 1.0,
+        "sha256_restore": 1.0,
+        "restore_max_err": 0.0,
+        "shadow_cancel_w0_leak_max": 0.000107
+      },
+      "nonabelian_v3_l6_zeroshot": {
+        "exact_perm_acc": 1.0,
+        "slot_acc": 1.0,
+        "sha256_restore": 1.0,
+        "restore_max_err": 0.0,
+        "shadow_cancel_w0_leak_max": 0.000168
+      },
+      "nonabelian_v3_l12_zeroshot": {
+        "exact_perm_acc": 1.0,
+        "slot_acc": 1.0,
+        "sha256_restore": 1.0,
+        "restore_max_err": 0.0,
+        "shadow_cancel_w0_leak_max": 0.000183
+      }
+    },
+    "regime2_adaptive_state_dependent_s5": {
+      "description": "Step t generator flips via intermediate state parity nlL[q_{t-1}] (C-Wall 2/3 boundary)",
+      "linear_bckls_2pass": {
+        "exact_perm_acc": 0.0547,
+        "slot_acc": 0.525,
+        "sha256_restore": 1.0,
+        "restore_max_err": 0.0,
+        "shadow_cancel_w0_leak_max": 0.00029
+      },
+      "nonlinear_shear_2pass_shadow": {
+        "exact_perm_acc": 0.0,
+        "slot_acc": 0.2852,
+        "sha256_restore": 1.0,
+        "restore_max_err": 0.0,
+        "shadow_cancel_w0_leak_max": 1.159882
+      },
+      "nonlinear_eigen_v3_q16_singlepass": {
+        "exact_perm_acc": 0.0,
+        "slot_acc": 0.3766,
+        "sha256_restore": 1.0,
+        "restore_max_err": 0.0
+      }
+    },
+    "linearity_breakdown_ratio": 10840.0,
+    "elapsed_sec": 84.32
+  },
+  "wave67b_gpu_wall2_coupled_microscope": {
+    "passed": true,
+    "wall2_branch_status": "OPEN",
+    "core_family": "coupled_2tape_nonoblivious (Axis-15b, 3rd core_wall2_harness family)",
+    "core_wall2_harness_sha256": "beb11727f7d5f667",
+    "plugin_zero_avx_bmi": true,
+    "banned_avx_bmi_count": 0,
+    "active_backend": "rtx_3060_ptx",
+    "parity_1024_cases": {
+      "python_exact_matches": "1024/1024",
+      "cpu_equals_gpu_exact": true,
+      "python_ms": 20.93,
+      "cpu_openmp_ms": 0.57,
+      "gpu_ptx_ms": 0.031
+    },
+    "throughput_262k_w16_steps64": {
+      "n_trajectories": 262144,
+      "total_coupled_steps": 16777216,
+      "cpu_openmp_ms": 9.38,
+      "cpu_m_steps_per_sec": 1787.9,
+      "gpu_ptx_kernel_ms": 0.363,
+      "gpu_m_steps_per_sec": 46223.7,
+      "speedup_vs_python_x": 19685.6,
+      "mean_reversals": 5.28
+    },
+    "kbqa_exhaustive_65536_w8_address_predictability": [
+      {
+        "steps": 4,
+        "kernel_ms": 0.032,
+        "distinct_q_of_120": 30,
+        "H_q_bits": 4.4822,
+        "distinct_head_pairs_of_64": 11,
+        "H_head_pair_bits": 3.0359,
+        "H_head_given_8b_cut_bits": 0.0,
+        "MI_head_vs_8b_cut_bits": 3.0359,
+        "bayes_acc_head_from_8b_cut": 1.0,
+        "uncond_mode_acc_head": 0.1953,
+        "mean_reversals": 0.0
+      },
+      {
+        "steps": 8,
+        "kernel_ms": 0.031,
+        "distinct_q_of_120": 119,
+        "H_q_bits": 6.4117,
+        "distinct_head_pairs_of_64": 49,
+        "H_head_pair_bits": 4.7942,
+        "H_head_given_8b_cut_bits": 1.5546,
+        "MI_head_vs_8b_cut_bits": 3.2397,
+        "bayes_acc_head_from_8b_cut": 0.4886,
+        "uncond_mode_acc_head": 0.0881,
+        "mean_reversals": 0.18
+      },
+      {
+        "steps": 16,
+        "kernel_ms": 0.04,
+        "distinct_q_of_120": 120,
+        "H_q_bits": 6.6863,
+        "distinct_head_pairs_of_64": 64,
+        "H_head_pair_bits": 5.4293,
+        "H_head_given_8b_cut_bits": 4.3273,
+        "MI_head_vs_8b_cut_bits": 1.102,
+        "bayes_acc_head_from_8b_cut": 0.1366,
+        "uncond_mode_acc_head": 0.0595,
+        "mean_reversals": 2.09
+      },
+      {
+        "steps": 32,
+        "kernel_ms": 0.069,
+        "distinct_q_of_120": 120,
+        "H_q_bits": 6.6933,
+        "distinct_head_pairs_of_64": 64,
+        "H_head_pair_bits": 5.8235,
+        "H_head_given_8b_cut_bits": 5.4573,
+        "MI_head_vs_8b_cut_bits": 0.3662,
+        "bayes_acc_head_from_8b_cut": 0.0664,
+        "uncond_mode_acc_head": 0.0349,
+        "mean_reversals": 5.36
+      },
+      {
+        "steps": 64,
+        "kernel_ms": 0.111,
+        "distinct_q_of_120": 120,
+        "H_q_bits": 6.5735,
+        "distinct_head_pairs_of_64": 64,
+        "H_head_pair_bits": 5.8973,
+        "H_head_given_8b_cut_bits": 5.677,
+        "MI_head_vs_8b_cut_bits": 0.2203,
+        "bayes_acc_head_from_8b_cut": 0.0501,
+        "uncond_mode_acc_head": 0.0233,
+        "mean_reversals": 12.63
+      }
+    ],
+    "elapsed_sec": 1.08
+  },
+  "wave67c_nonabelian_neo_and_multifeature_discovery": {
+    "passed": true,
+    "part3a_neo_noncommutative_pipeline": {
+      "passed": true,
+      "n_anagram_test_cases": 64,
+      "max_pair_static_feature_diff": 0.0,
+      "nonabelian_v3_acc": 1.0,
+      "nonabelian_v3_restore_max_err": 0.0,
+      "nonabelian_v3_sha256_restore": 1.0,
+      "probe_conditioned_flip_acc": 1.0,
+      "static_linear_ridge_acc": 0.5,
+      "static_real_mlp_acc": 0.5,
+      "static_real_mlp_same_25d_perm_labels_acc": 0.5,
+      "mcnemar_vs_ridge": {
+        "na_only": 32,
+        "ridge_only": 0,
+        "p": 4.656612873077393e-10
+      },
+      "mcnemar_vs_static_mlp": {
+        "na_only": 32,
+        "mlp_only": 0,
+        "p": 4.656612873077393e-10
+      },
+      "elapsed_sec": 29.82
+    },
+    "part3b_multifeature_bilinear_open_world": {
+      "passed": true,
+      "n_dev_witnesses": 57,
+      "n_heldout_unseen_moduli_witnesses": 74,
+      "best_1d_threshold_vetoed": {
+        "feature": "cos_abs",
+        "op": "<",
+        "tau": 0.524307,
+        "dev_acc": 0.6667
+      },
+      "n_1d_rules_vetoed": 362,
+      "discovered_bilinear_rule": {
+        "f1": "sin_q",
+        "f2": "ref_sin",
+        "op": "<",
+        "threshold": -0.041049,
+        "margin": 0.218002,
+        "normalized_margin": 0.122469,
+        "dev_tp": 28,
+        "dev_fp": 0
+      },
+      "dos_all_blocked": true,
+      "formalgen_lean_rh01_rh04": [
+        "ff47eb2156f36666",
+        "a522bdb07226c553"
+      ],
+      "cold_restart_heldout_acc": 1.0,
+      "cold_restart_heldout_score": "74/74",
+      "causal_5arm_heldout": {
+        "full": {
+          "correct": 74,
+          "total": 74,
+          "accuracy": 1.0
+        },
+        "valid_shuffle": {
+          "correct": 39,
+          "total": 74,
+          "accuracy": 0.527
+        },
+        "neutral_replace": {
+          "correct": 0,
+          "total": 74,
+          "accuracy": 0.0
+        },
+        "corrupt": {
+          "correct": 0,
+          "total": 74,
+          "accuracy": 0.0
+        },
+        "no_parent": {
+          "correct": 0,
+          "total": 74,
+          "accuracy": 0.0
+        }
+      },
+      "auto_catalytic_holo_borrow": {
+        "passed": true,
+        "holo_bytes_borrowed": 4345,
+        "holo_pages_preserved": 4,
+        "clean_bits_carried": 512,
+        "clean_bit_recovery": 1.0,
+        "sha256_exact_match": true,
+        "holo_full_audit_ok": true,
+        "elapsed_ms": 0.72
+      },
+      "tamper_and_cap_audit": {
+        "full_audit_ok": true,
+        "cross_tenant_rc": -11,
+        "cross_tenant_blocked": true,
+        "tamper_1byte_rc": -12,
+        "tamper_1byte_rejected": true,
+        "passed": true
+      },
+      "elapsed_sec": 7.27
+    },
+    "elapsed_sec": 37.1
+  },
+  "total_elapsed_sec": 122.52
+}

@@ -18,6 +18,7 @@ from .eigen_buddy_v3 import (
 from .engine import NativeEigenCore
 from .engine_v2 import NativeEigenCoreV2
 from .forward_adapter_v2 import CatalyticForwardAdapterV2
+from .nonabelian_v3 import NonAbelianGroupFeistelV3, ste_quantize_q16
 from .phase import PhaseAccumulator
 from .position import ComplexPositionEncoding
 
@@ -40,4 +41,6 @@ __all__ = [
     'UnitaryCayleyMixerV3',
     'CyberneticDfThermostatV3',
     'DirectFeedbackTrainerV3',
+    'NonAbelianGroupFeistelV3',
+    'ste_quantize_q16',
 ]

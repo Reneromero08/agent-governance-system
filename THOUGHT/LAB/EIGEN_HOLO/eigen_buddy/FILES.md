@@ -164,6 +164,7 @@ The [Platonic Idealism inventory](../../PLATONIC_IDEALISM/INVENTORY.tsv) tracks 
 - [test_eigen_compress.py](alignment/tests/test_eigen_compress.py) — Codec round trips and costs
 - [test_handshake.py](alignment/tests/test_handshake.py) — Handshake
 - [test_mds.py](alignment/tests/test_mds.py) — Distance embedding
+- [test_nonabelian_v3.py](alignment/tests/test_nonabelian_v3.py) — Opt-in 4-shear SL(2d) Q16 non-abelian group-action and shadow-cancellation checks
 - [test_procrustes.py](alignment/tests/test_procrustes.py) — Rotation fitting
 - [test_protocol.py](alignment/tests/test_protocol.py) — Protocol serialization
 
@@ -184,6 +185,7 @@ The [Platonic Idealism inventory](../../PLATONIC_IDEALISM/INVENTORY.tsv) tracks 
 - [forward_adapter_v2.py](core/forward_adapter_v2.py) — Multi-token forward credit adapter
 - [gpu_distill.py](core/gpu_distill.py) — GPU distillation experiment
 - [hybrid.py](core/hybrid.py) — Bidirectional hybrid
+- [nonabelian_v3.py](core/nonabelian_v3.py) — Opt-in 4-shear universal SL(2d) Q16 reversible non-abelian catalytic group core
 - [nvme_harness.py](core/nvme_harness.py) — NVMe stencil experiment
 - [phase.py](core/phase.py) — Learned phase shifts, unit directions and circular order shared with HOLO
 - [phase_projection.py](core/phase_projection.py) — Teacher curvature experiment
