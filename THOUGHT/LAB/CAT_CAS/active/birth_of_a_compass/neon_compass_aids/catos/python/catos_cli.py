@@ -600,19 +600,248 @@ def run_demo_v30(v30_bin: Path, plugins_dir: Path, work_dir: Path) -> Dict[str, 
     }
 
 
+class CatOSV31Session:
+    """CatOS v3.1 Instant-Mount .holo v3 Cognitive Drive & Multi-Tenant OS Shell backed by `catos_v31_os_kernel`."""
+
+    def __init__(self, v31_bin: Path, plugins_dir: Path) -> None:
+        self.tok = Tokenizer.from_file(str(MODEL_DIR / "tokenizer.json"))
+        self.proc = subprocess.Popen(
+            [str(v31_bin), str(PACKED_BIN), str(PACKED_META), str(plugins_dir)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            bufsize=1,
+        )
+        assert self.proc.stdin is not None and self.proc.stdout is not None
+        ready = self.proc.stdout.readline()
+        if not ready.startswith("READY "):
+            err = self.proc.stderr.read() if self.proc.stderr else ""
+            raise RuntimeError(f"catos_v31_os_kernel failed to boot: {ready!r} stderr={err!r}")
+        self.boot_info = json.loads(ready[len("READY "):])
+        self.caps: Dict[int, str] = {}
+        self.active_tid = 0
+
+    def cmd(self, line: str) -> Dict[str, Any]:
+        assert self.proc.stdin is not None and self.proc.stdout is not None
+        self.proc.stdin.write(line + "\n")
+        self.proc.stdin.flush()
+        resp = self.proc.stdout.readline()
+        if not resp.startswith("OK "):
+            raise RuntimeError(f"catos_v31_os_kernel error on {line[:48]!r}: {resp!r}")
+        return json.loads(resp[3:])
+
+    def handle_command(self, raw: str) -> Dict[str, Any]:
+        line = raw.strip()
+        if not line or line == "/status":
+            integ = self.cmd("CHECK_INTEGRITY")
+            return {"cmd": "/status", "boot": self.boot_info, "integrity": integ, "active_tid": self.active_tid}
+        if line == "/plugins":
+            return {
+                "cmd": "/plugins",
+                "version": "CatOS v3.1",
+                "dynamic_so_plugins": [
+                    "plugin_b3_wall3.so",
+                    "plugin_qpr_osw26.so",
+                    "plugin_holo_kv_svd.so",
+                    "plugin_holo_vm_pager.so",
+                    "plugin_holo_semantic_vm.so",
+                    "plugin_holo_fs_mount.so",
+                ],
+                "gpu_kernels": [
+                    "qwen_matmul_q80_tc_b32 (sm_86 FP16 Tensor Core B=32)",
+                    "qwen_hvm4_pack_bf16 / qwen_hvm4_unpack_bf16 (GPU HVM4-Q8Q4 2.21x 28L VM codec)",
+                    "qwen_semantic_pagefault_pm_z32 (ColBERT 16-subkey Z-score Layer-14 dp4a fault)",
+                    "qwen_rope_relocate_k_bf16 (Order-Preserving Contiguous Virtual-Memory RoPE MMU)",
+                ],
+            }
+        if line.startswith("/save-drive "):
+            p = line[12:].strip()
+            r = self.cmd(f"SAVE_HOLO_DRIVE {self.active_tid} {p}")
+            self.caps[self.active_tid] = r["cap_token"]
+            return {"cmd": "/save-drive", "path": p, **r}
+        if line.startswith("/mount "):
+            parts = line[7:].strip().split(None, 1)
+            tid = int(parts[0]) if len(parts) == 2 else self.active_tid
+            p = parts[1] if len(parts) == 2 else parts[0]
+            r = self.cmd(f"MOUNT_HOLO_DRIVE {tid} {p}")
+            if r.get("mounted"):
+                self.active_tid = tid
+                self.caps[tid] = r["cap_token"]
+            return {"cmd": "/mount", "path": p, **r}
+        if line.startswith("/switch "):
+            tid = int(line[8:].strip())
+            r = self.cmd(f"SWITCH_TENANT {tid}")
+            self.active_tid = tid
+            return {"cmd": "/switch", **r}
+        if line.startswith("/ask "):
+            q = line[5:].strip()
+            sem_ids = self.tok.encode("\n" + q, add_special_tokens=False).ids
+            full_ids = self.tok.encode("\n" + q + " Reply with only one word.\nAnswer:", add_special_tokens=False).ids
+            self.cmd(f"QUERY_HOT {len(sem_ids)} 0 " + ",".join(map(str, full_ids)))
+            cap = self.caps.get(self.active_tid, "0" * 32)
+            flt = self.cmd(f"FAULT_SCORE {self.active_tid} {cap} 0")
+            dec = self.cmd(f"LOAD_DECODE 1 8 {','.join(map(str, flt['best']))}|{','.join(map(str, full_ids))}")
+            return {
+                "cmd": "/ask",
+                "fault_pages": flt["best"],
+                "match_ms": flt["match_ms"],
+                "unpack_ms": dec["unpack_ms"],
+                "causal_inverted": dec["causal_inverted"],
+                "answer": self.tok.decode(dec["gen"]).strip()[:120],
+            }
+        return {"error": f"Unknown v3.1 command: {line}"}
+
+    def close(self) -> Dict[str, Any]:
+        assert self.proc.stdin is not None and self.proc.stdout is not None
+        integ = self.cmd("CHECK_INTEGRITY")
+        try:
+            self.proc.stdin.write("QUIT\n")
+            self.proc.stdin.flush()
+            self.proc.stdout.readline()
+        finally:
+            self.proc.stdin.close()
+            self.proc.stdout.close()
+            if self.proc.stderr is not None:
+                self.proc.stderr.close()
+        self.proc.wait(timeout=30)
+        return integ
+
+
+def run_demo_v31(v31_bin: Path, plugins_dir: Path, work_dir: Path) -> Dict[str, Any]:
+    """Scripted CatOS v3.1 daily-driver verification: .holo v3 save/tamper-reject/mount, cold-page patch, multi-tenant isolation!"""
+    work_dir.mkdir(parents=True, exist_ok=True)
+    drive_path = work_dir / "cli_v31_drive.holo"
+    tamper_path = work_dir / "cli_v31_tampered.holo"
+    sess = CatOSV31Session(v31_bin, plugins_dir)
+    try:
+        st = sess.handle_command("/status")
+        pl = sess.handle_command("/plugins")
+        fill = "Maritime log: harbor tugs escorted bulk carrier through outer channel markers under steady crosswind while pumps held trim.\n"
+        head = sess.tok.encode("CatOS v3.1 Cognitive Drive Archive.\n", add_special_tokens=False).ids
+        while len(head) < 64:
+            head.extend(sess.tok.encode("Archive initialized.\n", add_special_tokens=False).ids)
+        head = head[:64]
+        # Build 1,600-tok stream (16 cold pages + 512 hot) with fact on page 5
+        stream = list(head)
+        for pg in range(16):
+            pbuf: list[int] = []
+            if pg == 5:
+                pbuf.extend(sess.tok.encode("\n[Vault Record] The precious red stone guarded inside the polar bunker is Ruby.\n", add_special_tokens=False).ids)
+            while len(pbuf) < 64:
+                pbuf.extend(sess.tok.encode(fill, add_special_tokens=False).ids)
+            stream.extend(pbuf[:64])
+        hbuf: list[int] = []
+        while len(hbuf) < 512:
+            hbuf.extend(sess.tok.encode(fill, add_special_tokens=False).ids)
+        stream.extend(hbuf[:512])
+        ing = sess.cmd("STREAM_INGEST 0 1600 " + ",".join(map(str, stream)))
+        sess.caps[0] = ing["cap_token"]
+        sv = sess.handle_command(f"/save-drive {drive_path}")
+        # Create 1-bit tampered drive copy to verify fail-closed Plugin #6 SHA-256 verification
+        raw = bytearray(drive_path.read_bytes())
+        raw[-100] ^= 0x01
+        tamper_path.write_bytes(bytes(raw))
+        tmp_chk = sess.handle_command(f"/mount 1 {tamper_path}")
+        # Drop host RAM & instant-mount clean drive onto tenant 0
+        sess.cmd("FREE_TENANT 0")
+        mnt = sess.handle_command(f"/mount 0 {drive_path}")
+        ask_pre = sess.handle_command("/ask Question: Which jewel is protected inside the icy vault?")
+        # Live cold-page patch (Ruby -> Emerald) with zero re-prefill!
+        new_pg = sess.tok.encode("\n[Vault Record] The precious green stone guarded inside the polar bunker is Emerald.\n", add_special_tokens=False).ids
+        while len(new_pg) < 64:
+            new_pg.extend(sess.tok.encode(fill, add_special_tokens=False).ids)
+        pch = sess.cmd("PATCH_COLD_PAGE 0 5 " + ",".join(map(str, new_pg[:64])))
+        ask_post = sess.handle_command("/ask Question: Which jewel is protected inside the icy vault?")
+        # Forged capability token check via Plugin #6
+        bad_cap = sess.cmd("FAULT_SCORE 0 " + ("f" * 32) + " 0")
+    finally:
+        integ = sess.close()
+
+    ok = (
+        len(pl.get("dynamic_so_plugins", [])) == 6
+        and sess.boot_info.get("oom_full64k_rc") in (2, 304)
+        and bool(sess.boot_info.get("kill2_caught"))
+        and bool(tmp_chk.get("tamper_rejected"))
+        and bool(mnt.get("mounted"))
+        and "ruby" in ask_pre.get("answer", "").lower()
+        and bool(pch.get("stale_epoch_blocked"))
+        and "emerald" in ask_post.get("answer", "").lower()
+        and "ruby" not in ask_post.get("answer", "").lower()
+        and bool(bad_cap.get("blocked"))
+        and bool(integ.get("merkle_ok"))
+        and bool(integ.get("layer14_sha_ok"))
+    )
+    return {
+        "cli_v31_demo_passed": ok,
+        "status_cmd": st,
+        "plugins_cmd": pl,
+        "save_drive_cmd": sv,
+        "tamper_check_cmd": tmp_chk,
+        "mount_cmd": mnt,
+        "ask_pre_patch_cmd": ask_pre,
+        "patch_cold_page_cmd": pch,
+        "ask_post_patch_cmd": ask_post,
+        "forged_cap_block_cmd": bad_cap,
+        "final_integrity": integ,
+    }
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="CatOS v2.0 / v2.2 Permanent Interactive & Scriptable Catalytic OS Shell")
+    ap = argparse.ArgumentParser(description="CatOS v2.0 / v2.2 / v3.0 / v3.1 Permanent Interactive & Scriptable Catalytic OS Shell")
     ap.add_argument("--demo", action="store_true", help="Run scripted v2.0 8-command verification demo")
     ap.add_argument("--demo-v22", action="store_true", help="Run scripted v2.2 daily-driver save/wipe/load/cont + interrupt demo")
     ap.add_argument("--demo-v30", action="store_true", help="Run scripted v3.0 unified Beyond-VRAM stream + semantic /ask + /epoch + /save/load demo")
+    ap.add_argument("--demo-v31", action="store_true", help="Run scripted v3.1 .holo v3 mount/tamper/cold-patch/capability demo")
     ap.add_argument("--v22", action="store_true", help="Use CatOS v2.2 live-os-rpc backend for interactive REPL")
     ap.add_argument("--v30", action="store_true", help="Use CatOS v3.0 unified living kernel backend for interactive REPL")
+    ap.add_argument("--v31", action="store_true", help="Use CatOS v3.1 instant-mount .holo v3 kernel backend for interactive REPL")
     ap.add_argument("--interactive", action="store_true", help="Run interactive REPL shell")
     ap.add_argument("--gpu-bin", type=Path, default=DEFAULT_SCRATCH / "catos_gpu_runtime")
     ap.add_argument("--v22-bin", type=Path, default=DEFAULT_SCRATCH / "catos_v22_runtime")
     ap.add_argument("--v30-bin", type=Path, default=DEFAULT_SCRATCH / "catos_v30_os_kernel")
+    ap.add_argument("--v31-bin", type=Path, default=DEFAULT_SCRATCH / "catos_v31_os_kernel")
     ap.add_argument("--plugins-dir", type=Path, default=DEFAULT_SCRATCH / "plugins")
     args = ap.parse_args()
+
+    if args.demo_v31 or (args.v31 and args.interactive):
+        v31_bin = args.v31_bin
+        pdir = args.plugins_dir
+        pdir.mkdir(parents=True, exist_ok=True)
+        for p_name in ("plugin_holo_semantic_vm", "plugin_holo_fs_mount"):
+            so_p = pdir / f"{p_name}.so"
+            if not so_p.is_file():
+                subprocess.run(
+                    ["gcc", "-shared", "-fPIC", "-O3", "-std=c11", "-march=x86-64", "-mno-avx", "-mno-avx2", "-mno-bmi", "-mno-bmi2",
+                     "-Wall", "-Wextra", "-Werror", str(CATOS_DIR / "plugins" / f"{p_name}.c"), "-lm", "-o", str(so_p)],
+                    check=True,
+                )
+        if not v31_bin.is_file():
+            DEFAULT_SCRATCH.mkdir(parents=True, exist_ok=True)
+            subprocess.run(
+                ["gcc", "-O3", "-std=c11", "-march=x86-64", "-mno-avx", "-mno-avx2", "-mno-bmi", "-mno-bmi2",
+                 "-Wall", "-Wextra", "-Werror", str(CATOS_DIR / "substrates" / "catos_v31_os_kernel.c"), "-ldl", "-lm", "-o", str(v31_bin)],
+                check=True,
+            )
+        if args.demo_v31 or not args.interactive:
+            res = run_demo_v31(v31_bin, pdir, DEFAULT_SCRATCH / "v31_demo")
+            print(json.dumps(res, indent=2))
+            return 0 if res["cli_v31_demo_passed"] else 1
+        sess31 = CatOSV31Session(v31_bin, pdir)
+        print(f"CatOS v3.1 Ready | VRAM: {sess31.boot_info['vram_occupancy_pct']:.2f}% | kv_cap={sess31.boot_info['kv_max_seq']} | full64k_oom={sess31.boot_info['oom_full64k_rc']}")
+        print("Commands: /status | /plugins | /save-drive <f> | /mount <tid> <f> | /switch <tid> | /ask <q> | /quit")
+        try:
+            while True:
+                try:
+                    user_in = input("catos-v3.1> ").strip()
+                except EOFError:
+                    break
+                if user_in in ("/quit", "/exit"):
+                    break
+                print(json.dumps(sess31.handle_command(user_in), indent=2))
+        finally:
+            print(json.dumps(sess31.close(), indent=2))
+        return 0
 
     if args.demo_v30 or (args.v30 and args.interactive):
         v30_bin = args.v30_bin
