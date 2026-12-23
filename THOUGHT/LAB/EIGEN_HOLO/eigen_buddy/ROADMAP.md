@@ -1,8 +1,8 @@
 # EIGEN_BUDDY ROADMAP (UNIFIED)
 
-This plan consolidates the 2026-05-20 research targets. See the
-[guide and Phase 1 report](FINAL_REPORT.md), [open limitations](KNOWN_LIMITATIONS.md)
-and [handoff](HANDOFF.md) for current code and checks.
+Research-Gate: diagnostic roadmap status update pointing to recorded December 2026 benchmarks; no new optimization, no gate promotion, and no complexity-wall crossing claimed.
+
+This plan consolidates the 2026-05-20 research targets and links their December 2026 measurements. See [ARCHITECTURE.md](ARCHITECTURE.md), the [December frontier benchmarks](benchmarks/frontier_r1_r2_r5/README.md), the [Phase 1 report](FINAL_REPORT.md), [open limitations](KNOWN_LIMITATIONS.md), and [handoff](HANDOFF.md) for current code and checks.
 
 ## 0. What this file replaces
 
@@ -58,14 +58,16 @@ Phase 2.4 (tape universality): Tracks A, D, E, F, G implemented. Tracks B (dimen
 
 ## 5. Open targets, each with a falsifier
 
-| Target | Success | Falsifier |
-| --- | --- | --- |
-| R1 · Learned multiplication | ≥90% held out with the odd component available, no [product lookup](models/holographic_calc.py) or per-operation scale or bias | ≤40% at 3× width and 100 epochs |
-| R2 · Modulus | ≥90% on unseen moduli with the modulus in the compute path | 0% persists at mod ≥23 |
-| R3 · Non-Hebbian credit assignment | CE <4.0 on a 248K vocabulary without `.backward()` | Plateau at 12.42 |
-| R4 · Df stability | Within 10% of initial after 100 cycles | 33% drop persists under per-dimension noise |
-| R5 · Phase readout | Re+Im beats Re-only by ≥10 percentage points on arithmetic | No separation in the matched comparison |
-| R6 · Syntax without attention | ≥2 correct code tokens from VSA alone | Zero grammar at any binding depth |
+All six targets below have recorded December 2026 benchmark measurements in [benchmarks/frontier_r1_r2_r5/README.md](benchmarks/frontier_r1_r2_r5/README.md) and [ARCHITECTURE.md](ARCHITECTURE.md) (keep the recorded scope limits attached to every score):
+
+| Target | Success | Falsifier | Dec 2026 Recorded Status |
+| --- | --- | --- | --- |
+| R1 · Learned multiplication | ≥90% held out with the odd component available, no [product lookup](models/holographic_calc.py) or per-operation scale or bias | ≤40% at 3× width and 100 epochs | **Cleared on `1..30` split** (`CatalyticCoreV2` `96.49%` `*`, `98.75%` overall; compact head `96.0%` zero-shot `31..40` vs `2.0%` real-only; see [frontier README](benchmarks/frontier_r1_r2_r5/README.md)) |
+| R2 · Modulus | ≥90% on unseen moduli with the modulus in the compute path | 0% persists at mod ≥23 | **Cleared on unseen primes `23..59`** (pure-attention `95.11%` `(a+b)` vs `54.00%` real; plus Wave 64A phase-native `81.25%` unseen primes / `100%` dihedral; see [ARCHITECTURE.md](ARCHITECTURE.md)) |
+| R3 · Non-Hebbian credit assignment | CE <4.0 on a 248K vocabulary without `.backward()` | Plateau at 12.42 | **Cleared on structured `V=248K` suite** (`CE = 0.6296 < 4.0`, `86.96%` top-1, zero `.backward()`, zero weight transport; synthetic code vocab, not 27B pretraining) |
+| R4 · Df stability | Within 10% of initial after 100 cycles | 33% drop persists under per-dimension noise | **Cleared** (`-1.04%` under per-dim phase jitter, `-6.46%` orthogonal mean-repulsion across 100 cycles) |
+| R5 · Phase readout | Re+Im beats Re-only by ≥10 percentage points on arithmetic | No separation in the matched comparison | **Mixed / regime-dependent** (`+41.1 pp` on pure-attention unseen mod `R2`; tied `Real-MLP` on stateless Wave 64A `p=0.77`; **`+16.4 pp` over matched `Real-Feistel` (`75.4%` vs `59.0%`, `p=3.22e-5`) and `+75.4 pp` over all 6 irreversible nets (`p=1.59e-58`) on `S_clean=0` catalytic dirty-tape Wave 65A**; see [ARCHITECTURE.md](ARCHITECTURE.md)) |
+| R6 · Syntax without attention | ≥2 correct code tokens from VSA alone | Zero grammar at any binding depth | **Cleared on controlled Python suites** (`mean_consec = 4.70`, `96.1%` tok acc, `9/10` AST valid, `10/10` SHA-256 restored vs `0.00` phase-stripped null; not full HumanEval NL-to-code) |
 
 ## 6. Baseline and ownership
 

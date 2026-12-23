@@ -14,10 +14,7 @@ defines the open tests.
 | Test a spectral projection | Run the [offline demo](alignment/examples/compress_llm.py) with `--demo`. The [shared codec](_lib/alignment/eigen_compress.py) also powers [HOLO's model adapter](../holo/weights/pipeline/03_adapter/README.md). |
 | Distill weights | [HOLO weights](../holo/weights/README.md) owns the [Qwen distiller](../holo/weights/pipeline/01_distill/distill_qwen.py). See the [input and output requirements](HANDOFF.md#3-distillation). |
 
-The [attention implementation](core/attention.py) uses a signed phase rotation.
-The [calculator](models/holographic_calc.py) reads
-products from a table. Learned multiplication in this calculator and catalytic
-restoration in native attention remain open.
+The [v1 attention implementation](core/attention.py) uses a signed phase rotation, and the historical [calculator](models/holographic_calc.py) reads products from a table. For the opt-in v2 reversible architecture (`CatalyticCoreV2`, `NativeEigenCoreV2`), `R1–R6` December 2026 benchmarks, and live `S_clean=0` catalytic dirty-tape restoration tests, see [ARCHITECTURE.md](ARCHITECTURE.md) and [benchmarks/frontier_r1_r2_r5/README.md](benchmarks/frontier_r1_r2_r5/README.md).
 
 ---
 

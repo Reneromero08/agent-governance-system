@@ -1,18 +1,17 @@
 # Eigen Buddy handoff
 
+Research-Gate: diagnostic handoff index pointing to recorded checks and v2 architecture documentation; no optimization, no gate promotion, and no crossing claimed.
+
 ## 1. Choosing a source
 
-Use the [project guide](README.md) to locate code and the
-[Phase 1 report](FINAL_REPORT.md) for original measurements.
-Use the [evidence timeline](KNOWN_LIMITATIONS.md#evidence-timeline) for dated
-results and the [roadmap](ROADMAP.md) for open tests.
-The [May 18](_archive/roadmaps_v1/HANDOFF.md) and
-[May 19](_archive/roadmaps_v1/HANDOFF_V2.md) handoffs are historical.
+Use the [project guide](README.md) to locate code, [ARCHITECTURE.md](ARCHITECTURE.md) for how v2 (`CatalyticCoreV2`, `NativeEigenCoreV2`) works vs. MLPs/Feistel nets, and the [Phase 1 report](FINAL_REPORT.md) for original measurements.
+Use the [evidence timeline](KNOWN_LIMITATIONS.md#evidence-timeline) for dated results, the [December frontier benchmarks](benchmarks/frontier_r1_r2_r5/README.md) for `R1–R6` results, and the [roadmap](ROADMAP.md) for targets and falsifiers.
+The [May 18](_archive/roadmaps_v1/HANDOFF.md) and [May 19](_archive/roadmaps_v1/HANDOFF_V2.md) handoffs are historical.
 
 ## 2. Code ownership
 
-- [`core`](core/__init__.py) exports `NativeEigenCore` for complex vectors.
-  The original handoff described a 12K-parameter configuration.
+- [`core`](core/__init__.py) exports both pinned v1 (`NativeEigenCore`, `MultiHeadComplexAttention`) and opt-in v2 (`CatalyticCoreV2`, `CatalyticFeistelV2`, `NativeEigenCoreV2`, `MultiHeadComplexAttentionV2`, `CatalyticForwardAdapterV2`).
+  The original handoff described a 12K-parameter v1 configuration.
   [`NativeEigen`](../../_lib/native_eigen.py) takes token IDs and returns logits.
   The [training entry point](native_eigen.py) loads WikiText when run directly.
 - [`feral/reasoner.py`](feral/reasoner.py) owns `NativeEigenReasoner`.
@@ -61,24 +60,22 @@ and the Feral flag. Record which configuration a comparison uses.
 
 ## 6. Next steps
 
-For R1, isolate the learned multiplication readout in [the calculator](models/holographic_calc.py)
-from its product table and per-operation parameters. For R5, compare matched
-real-only and complex readouts. Interpret R3 credit assignment only after
-both report. See the [targets and falsifiers](ROADMAP.md#5-open-targets-each-with-a-falsifier).
+`R1–R6` initial December 2026 benchmarks are recorded in [benchmarks/frontier_r1_r2_r5/README.md](benchmarks/frontier_r1_r2_r5/README.md) and Waves 63–65 `S_clean=0` catalytic comparisons in [ARCHITECTURE.md](ARCHITECTURE.md). Open follow-ups are multi-seed and nonlinear streaming XOR / longer-horizon (`T = 8..16`) catalytic dirty-tape scaling for `CatalyticCoreV2`, plus natural-codebase `R3`/`R6` stress tests. See [ROADMAP.md](ROADMAP.md) and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) for exact caveats.
 
 ## 7. Quick verification
 
 From `THOUGHT/LAB`, use the AGS Python environment with PyTorch, NumPy and pytest.
-Both commands use local inputs and need no model download.
+All commands use local inputs (`0% GPU`) and need no model download.
 
 ```sh
 ../../.venv-linux/bin/python -B -m pytest -q -p no:cacheprovider EIGEN_HOLO/eigen_buddy/alignment/tests _refactor/test_native_eigen_contract.py
+../../.venv-linux/bin/python -IB EIGEN_HOLO/test_navigation.py
 ../../.venv-linux/bin/python -IB EIGEN_HOLO/eigen_buddy/alignment/examples/compress_llm.py --demo
 ```
 
-The first checks [ESAP](alignment/tests/) and [CPU equivalence to FORMULA Q12](../../_refactor/test_native_eigen_contract.py).
-The [second](alignment/examples/compress_llm.py) fits a projection on synthetic
-data, reports held-out error and estimates attention tensor sizes.
+The first checks [ESAP](alignment/tests/), opt-in v2 invariants ([`test_core_v2.py`](alignment/tests/test_core_v2.py), including the `S_clean=0` causal Feistel uncompute contract), and [CPU equivalence to FORMULA Q12](../../_refactor/test_native_eigen_contract.py).
+The second verifies `EIGEN_HOLO` file catalogs, Markdown links/anchors, import roots, and native source hashes.
+The third fits a projection on synthetic data, reports held-out error and estimates attention tensor sizes.
 Running `core/engine.py` alone only defines the class. The curriculum scripts train models.
 
 ## 8. Environment

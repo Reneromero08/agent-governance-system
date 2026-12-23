@@ -147,3 +147,55 @@ def test_strict_causal_prefix_invariance():
         l_full = adapter.forward_states(x_full)[0]
         l_pref = adapter.forward_states(x_full[:, :4])[0]
     assert float((l_full[:, :4] - l_pref).abs().max().item()) < 1e-5
+
+
+def test_core_v2_package_exports():
+    """Verify opt-in v2 classes are cleanly exported from core.__init__ without altering v1 exports."""
+    import EIGEN_HOLO.eigen_buddy.core as core_pkg
+
+    for name in (
+        "NativeEigenCore",
+        "MultiHeadComplexAttention",
+        "NativeEigenCoreV2",
+        "MultiHeadComplexAttentionV2",
+        "CatalyticCoreV2",
+        "CatalyticFeistelV2",
+        "SiCoupledCurvatureV2",
+        "CatalyticForwardAdapterV2",
+    ):
+        assert hasattr(core_pkg, name), f"Missing core export: {name}"
+
+
+def test_causal_s_clean_zero_streaming_uncompute():
+    """Lock the Wave 65A S_clean=0 catalytic streaming contract on CatalyticFeistelV2.
+
+    For S=2 pairs [step_tok_t, W_t], causal attention guarantees token 0 of feistel_forward
+    depends ONLY on step_tok_t (zero dependence on W_t), so carrying ONLY W_{t+1} across T=4
+    steps and running feistel_inverse in reverse with recomputed prefix y0 restores W_0 exact!
+    """
+    torch.manual_seed(65)
+    feistel = CatalyticFeistelV2(d=32, heads=4, rounds=2)
+    w0 = torch.complex(torch.randn(4, 32), torch.randn(4, 32))
+    steps = [torch.complex(torch.randn(4, 32), torch.randn(4, 32)) for _ in range(4)]
+
+    with torch.no_grad():
+        # 1. Verify token-0 causal independence from W_t
+        y_real, _ = feistel.feistel_forward(torch.stack([steps[0], w0], dim=1))
+        y_zero, _ = feistel.feistel_forward(torch.stack([steps[0], torch.zeros_like(w0)], dim=1))
+        assert float((y_real[:, 0, :] - y_zero[:, 0, :]).abs().max().item()) < 1e-6
+
+        # 2. Forward borrow->disturb carrying ONLY W_{t+1} (S_clean=0)
+        w = w0
+        for st in steps:
+            yp, _ = feistel.feistel_forward(torch.stack([st, w], dim=1))
+            w = yp[:, 1, :]
+        assert float((w - w0).abs().max().item()) > 1e-3
+
+        # 3. Reverse uncompute using ONLY read-only stream steps (zero saved W_0 or y0)
+        w_rec = w
+        zeros_dummy = torch.zeros_like(w_rec)
+        for st in reversed(steps):
+            y0_only, _ = feistel.feistel_forward(torch.stack([st, zeros_dummy], dim=1))
+            x_prev = feistel.feistel_inverse(torch.stack([y0_only[:, 0, :], w_rec], dim=1))
+            w_rec = x_prev[:, 1, :]
+        assert float((w_rec - w0).abs().max().item()) < 1e-4
