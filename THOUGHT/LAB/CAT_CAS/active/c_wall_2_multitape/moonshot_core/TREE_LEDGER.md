@@ -296,3 +296,6 @@ balanced_s5_pingpong pruned (0.0267 s). Hybrid keeps a row and full recursion ke
 ### 2026-12-23 · KBQA · autonomous_question · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/AUTONOMY_RESULT.md) · Single final predicate, exponential compiler. Exact adaptive read-once width 2,046 at the 11th probe of 16 for final bit zero.
 balanced_s5_pingpong prior [projection](candidates/cand_s5_projection.py) rerun pruned (0.0748 s). No new unrestricted solver. [KBQA-20261223210851](../../../../_refactor/handoffs/KBQA-20261223210851.md).
+### 2026-12-23 · KBQA · selective_reprobe · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/REPROBE_RESULT.md) · [Candidate](candidates/cand_s5_reprobe.py) · One late address replaces two saved bits in a seven-bit cut for a single answer. Exact return removes all benefit of a bank alone at zero clean history.
+balanced_s5_pingpong pruned (0.0287 s). Four hypotheses cost more than two fixed probes and one row. [KBQA-20261223211706](../../../../_refactor/handoffs/KBQA-20261223211706.md).
