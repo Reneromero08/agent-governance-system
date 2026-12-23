@@ -287,3 +287,6 @@ balanced_s5_pingpong pruned (0.307 s). At 128, 8,672 cold bits vs direct 208. Ex
 ### 2026-12-23 · KBQA · borrowed_evaluation_point · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/BORROWED_POINT_RESULT.md) · [Candidate](candidates/cand_s5_borrowed_point.py) · All 524,288 late comparisons exact with restoration. Every selector admits a collision.
 balanced_s5_pingpong pruned (0.0154 s). Total charged width remains linear. Uniform starting tape helps expected unequal rereads only. [KBQA-20261223203523](../../../../_refactor/handoffs/KBQA-20261223203523.md).
+### 2026-12-23 · KBQA · endogenous_point_coverage · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/DISPERSION_RESULT.md) · [Candidate](candidates/cand_s5_dispersion.py) · Input steering guarantees coverage on all tapes. Fixed order matches the sharp worst-case probe count.
+balanced_s5_pingpong pruned (0.0226 s). In-place interpolation still materializes at least w bits. [KBQA-20261223204425](../../../../_refactor/handoffs/KBQA-20261223204425.md).

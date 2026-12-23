@@ -1,0 +1,222 @@
+{
+  "census": [
+    {
+      "bad_restore": 8192,
+      "direct_late_reads": 130560,
+      "feedback1": 57344,
+      "feedback2": 7376,
+      "feedback3": 816,
+      "fixed1": 57344,
+      "fixed2": 7328,
+      "fixed3": 864,
+      "frozen_false": 7936,
+      "minority0": 766,
+      "minority1": 42293,
+      "minority2": 16564,
+      "minority3": 5098,
+      "minority4": 815,
+      "paths": 63,
+      "seed": 0,
+      "short_false": 560
+    },
+    {
+      "bad_restore": 6060,
+      "direct_late_reads": 130560,
+      "feedback1": 59476,
+      "feedback2": 5346,
+      "feedback3": 714,
+      "fixed1": 59476,
+      "fixed2": 5464,
+      "fixed3": 596,
+      "frozen_false": 5804,
+      "minority0": 766,
+      "minority1": 42293,
+      "minority2": 16564,
+      "minority3": 5098,
+      "minority4": 815,
+      "paths": 64,
+      "seed": 1,
+      "short_false": 458
+    },
+    {
+      "bad_restore": 5966,
+      "direct_late_reads": 130560,
+      "feedback1": 59570,
+      "feedback2": 5342,
+      "feedback3": 624,
+      "fixed1": 59570,
+      "fixed2": 5314,
+      "fixed3": 652,
+      "frozen_false": 5710,
+      "minority0": 766,
+      "minority1": 42293,
+      "minority2": 16564,
+      "minority3": 5098,
+      "minority4": 815,
+      "paths": 63,
+      "seed": 2,
+      "short_false": 368
+    },
+    {
+      "bad_restore": 5960,
+      "direct_late_reads": 130560,
+      "feedback1": 59576,
+      "feedback2": 5304,
+      "feedback3": 656,
+      "fixed1": 59576,
+      "fixed2": 5304,
+      "fixed3": 656,
+      "frozen_false": 5704,
+      "minority0": 766,
+      "minority1": 42293,
+      "minority2": 16564,
+      "minority3": 5098,
+      "minority4": 815,
+      "paths": 63,
+      "seed": 3,
+      "short_false": 400
+    },
+    {
+      "bad_restore": 5962,
+      "direct_late_reads": 130560,
+      "feedback1": 59574,
+      "feedback2": 5316,
+      "feedback3": 646,
+      "fixed1": 59574,
+      "fixed2": 5340,
+      "fixed3": 622,
+      "frozen_false": 5706,
+      "minority0": 766,
+      "minority1": 42293,
+      "minority2": 16564,
+      "minority3": 5098,
+      "minority4": 815,
+      "paths": 63,
+      "seed": 4,
+      "short_false": 390
+    },
+    {
+      "bad_restore": 5960,
+      "direct_late_reads": 130560,
+      "feedback1": 59576,
+      "feedback2": 5268,
+      "feedback3": 692,
+      "fixed1": 59576,
+      "fixed2": 5208,
+      "fixed3": 752,
+      "frozen_false": 5704,
+      "minority0": 766,
+      "minority1": 42293,
+      "minority2": 16564,
+      "minority3": 5098,
+      "minority4": 815,
+      "paths": 63,
+      "seed": 5,
+      "short_false": 436
+    },
+    {
+      "bad_restore": 5960,
+      "direct_late_reads": 130560,
+      "feedback1": 59576,
+      "feedback2": 5280,
+      "feedback3": 680,
+      "fixed1": 59576,
+      "fixed2": 5338,
+      "fixed3": 622,
+      "frozen_false": 5704,
+      "minority0": 766,
+      "minority1": 42293,
+      "minority2": 16564,
+      "minority3": 5098,
+      "minority4": 815,
+      "paths": 61,
+      "seed": 6,
+      "short_false": 424
+    },
+    {
+      "bad_restore": 5962,
+      "direct_late_reads": 130560,
+      "feedback1": 59574,
+      "feedback2": 5252,
+      "feedback3": 710,
+      "fixed1": 59574,
+      "fixed2": 5194,
+      "fixed3": 768,
+      "frozen_false": 5706,
+      "minority0": 766,
+      "minority1": 42293,
+      "minority2": 16564,
+      "minority3": 5098,
+      "minority4": 815,
+      "paths": 62,
+      "seed": 7,
+      "short_false": 454
+    }
+  ],
+  "core": {
+    "direct": {
+      "bits": [
+        15,
+        23,
+        39,
+        71,
+        135
+      ],
+      "marginal": 1.0,
+      "verdict": "PRUNED_NO_SUB_SQRT_SCALING"
+    },
+    "feedback": {
+      "bits": [
+        119,
+        208,
+        272,
+        344,
+        454
+      ],
+      "marginal": 1.7188,
+      "verdict": "PRUNED_NO_SUB_SQRT_SCALING"
+    }
+  },
+  "digests": {
+    "cand_s5_dispersion.py": "6fd1e5b88d71b0b2a2220d7faa3ea0c702781fbca4ffd30b2916f00cacb51f70",
+    "core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+    "dispersion_check.py": "5a4ee700b791d837ce6c1a86d579cf23dfcadbf0ede4cb139774ab861f4186cf"
+  },
+  "widths_k_p_n_fullchecks": [
+    [
+      8,
+      3,
+      11,
+      3,
+      16
+    ],
+    [
+      16,
+      8,
+      257,
+      2,
+      16
+    ],
+    [
+      32,
+      10,
+      1031,
+      4,
+      16
+    ],
+    [
+      64,
+      12,
+      4099,
+      6,
+      16
+    ],
+    [
+      128,
+      14,
+      16411,
+      10,
+      16
+    ]
+  ]
+}
