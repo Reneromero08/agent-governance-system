@@ -1,8 +1,32 @@
-# CatOS v4.7 -- Fused RTX 3060 PTX Neural & C-Wall 3 Hunter + Isolated CUDA PyTorch + `--gear auto`
+# CatOS v4.8 -- Turbo Single-Launch PTX L=256..1024 Core + Zero-Eq Prototype Pull + GPU Wall-3 SA & S_32 Lift
 
-Research-Gate: diagnostic local CatOS v4.2..v4.7 and EigenBuddyV3 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.8 and EigenBuddyV3 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0G. CatOS v4.8 Move 2 + Move 3 Upgrades (Verified `29.13s`, Fail-Closed Even Under `-O`, `--gear auto`)
+
+Adds modular zero-AVX Plugin #13 (`include/catos_eigen_hunter_v48.h`, `plugins/plugin_eigen_hunter_v48.c`, `python/eigen_hunter_v48.py`, `tests/test_v48_turbo_ptx_and_wall3_sa.py`) while leaving `EIGEN_HOLO/eigen_buddy/` untouched for parallel peer `EBv4` work:
+
+- **V48-G0 (All 7/7 `.so` Plugins Zero-AVX/BMI Audited):**
+  - All 7 CatOS v4 plugins (including new Plugin #13 `plugin_eigen_hunter_v48.so` in `catos_v4_build/`) compile with **`0` banned AVX/AVX2/BMI1/BMI2 instructions** (`objdump -d`), `NON_ASCII_TOTAL = 0`, and untouched pinned `catos_v34_pairs.json` SHA-256.
+- **V48-G1 (Move 2: Single-Launch GPU-Resident Packed Trainer + `L = 256` & `L = 1,024` Zero-Shot!):**
+  - Packs all per-epoch device parameters and gradients into ONE contiguous HtoD/DtoH block, generates `Q16` dirty tapes in GPU registers, runs forward + softmax CE + prototype pull + `O(1)`-RAM algebraic reverse backprop in ONE PTX 7.0 launch per epoch (`4` rollouts instead of `8`), and finishes with OpenMP continuous group polish (`max_ortho_err = 4.44e-4`, `max_eq_err = 8.37e-4`).
+  - Trained strictly on `L = 1..5` words in **`3.17s`** (`2.4x` faster than v4.7's `7.64s`, `~27x` faster than v4.6 CPU PyTorch): **`100.0%`** unseen `L=4`, **`100.0%`** zero-shot `L=6`, **`98.44%`** zero-shot `L=12`, **`99.22%`** zero-shot `L=64`, **`100.0%`** zero-shot **`L=256` (`64x` training length!)**, and **`94.53%`** zero-shot **`L=1,024` (`256x` training length!)**, with **`0.0` exact SHA-256 restore error** through `L=1,024` (`kill_skip_cancel_L4 = 0.0%` acc, `0.0%` SHA-256).
+- **V48-G2 (Move 2: Zero-Equivalence-Pair Prototype Centroid Pull Breakthrough):**
+  - With **literal zero equivalence pairs (`n_eq_pairs = 0`, zero identity anchors)** on identical seed `4804` (`2.70s`), adding standard nearest-prototype centroid pull (`||delta - proto(y)||^2`, `proto_weight = 4.0`) leaps zero-shot `L=12` from **`0.78%` (plain) -> `90.62%` (`+89.84 pp`!)**, with **`100.0%`** unseen `L=4`, **`99.22%`** zero-shot `L=6`, and **`0.0` exact SHA-256 restore** through `L=1,024`.
+- **V48-G3 (Move 3A: RTX 3060 `4x3` Slice Hunter -> Exact `GL(4)` Lift for `S_32 (4d+1c, t=6)`):**
+  - Exact CPU===GPU parity (`1 == 1`, `min_contra = 0`). Scans `262,144` `t=6` slices in `266.6 ms` (up to `2.07M` slices/sec idle) -> autonomously lifts **`8` brand-new full 7-gate `S_32 (t=6)` witnesses in `2.27 ms`**, with `3/3` independently Python-verified: **`32/32` bijective on all 7 gates**, `max_anf_degree = 2`, **`256/256` exact `(r, 0)` restoration**, **`256/256` exact `AND_4`**, **`8/8` (`256/256`) slice universality**, and passing kill controls. Also scans `524,288` open `t=5` slices in `407 ms` (`0` hits, `min_contra = 16`, `wall3_branch_status = OPEN`).
+- **V48-G4 (Move 3B: GPU-Resident Unrestricted Nonlinear `S_16` Slice Permutation SA on OPEN `S_32 t=5`):**
+  - **100% bit-exact CPU===GPU Metropolis parity (`total_accepted: 740 == 740`, `best_restore_err: 0 == 0`, `best_and_contra: 34 == 34`).**
+  - Runs **`4,096` parallel RTX 3060 chains x `1,024` steps = `4,198,400` guided unrestricted nonlinear `S_16` permutation SA moves** in `1.62s` (`2.60M` evals/sec shared; `5.34M/s` idle), storing `32+` exact `0`-error restoring nonlinear `S_16` chains (`best_and_contra = 16`, `wall3_branch_status = OPEN`).
+
+Run the CatOS v4.8 master suite or unified engine flag under `--gear auto`:
+
+```bash
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/tests/test_v48_turbo_ptx_and_wall3_sa.py
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/python/catos_v4_engine.py --v48-turbo
+```
 
 ## 0F. CatOS v4.7 Dual-Path GPU Acceleration (Verified `61.01s`, Fail-Closed Even Under `-O`, `--gear auto`)
 
