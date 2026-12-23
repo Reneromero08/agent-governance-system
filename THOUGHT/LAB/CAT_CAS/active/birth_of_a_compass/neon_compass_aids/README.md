@@ -8,9 +8,9 @@ CORE_TARGET: Q31 and Q34 non-interfering infrastructure, blind challenge suite, 
 BRANCH_STATUS: OPEN
 OFF_MOONSHOT: standalone frontier aids and independent verifiers outside live experiment directories
 
-## Active Architecture Blueprint: CatOS Knowability Runtime (CKR v1)
+## Active Architecture Blueprint: CatOS Knowability Runtime (CKR v2)
 
-- **[CATOS_KNOWABILITY_RUNTIME_DESIGN.md](neo_catalytic_bridge/CATOS_KNOWABILITY_RUNTIME_DESIGN.md)** — Canonical, red-team-hardened unified design wiring the Geometry of Knowability (surviving-world sets, tag-free structural calibration discovery, posterior evidence updates, abstention, and persistent `.holo` instrument compilation) directly onto CatOS v3.1 (`HFS3`) + live RTX 3060 `Qwen2.5-7B-Instruct`. Includes exact C11 structs, 192-slot serial fork/restore accounting, anti-circularity baselines, progressive Workloads A/C/B, and fail-closed gates `CKR-G0..G6` (Compass & Primon remain independent until `CKR-G0..G6` pass).
+- **[CATOS_KNOWABILITY_RUNTIME_DESIGN.md](neo_catalytic_bridge/CATOS_KNOWABILITY_RUNTIME_DESIGN.md)** — Canonical `CKR v2` master blueprint: `0% GPU`, agent-driven (`ModelBackend`-pluggable) Knowability Engine linking CatOS v4's zero-AVX `plugin_ckr_sched.so`, `.holo` v4 (`HFS4`), and real `FORMALGEN` + Lean 4.35 gates with **fast Day-1 compounding** (real executable sandboxed Tenant-5 instruments + execution-level 5-arm causal controls) and **slow drift-free compounding** (automatic passive experience logging -> gated between-wave sleep consolidation on ONE universal complex-phase `EigenBuddy` probe-gain radar). Preserves frozen CatOS v3.1 (`HFS3`) white-box GPU KV specs as an optional future backend; Compass & Primon remain independent until `CKR2-G0..G5` pass live.
 
 ## Find a CatOS result
 
