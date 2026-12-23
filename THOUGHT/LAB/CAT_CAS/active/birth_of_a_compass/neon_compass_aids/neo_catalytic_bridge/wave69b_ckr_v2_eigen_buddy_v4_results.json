@@ -1,0 +1,88 @@
+{
+  "wave": "wave69b_ckr_v2_eigen_buddy_v4_live",
+  "research_gate": "diagnostic live CKR v2 + EigenBuddyV4 integration verification; no Wall-2 crossing claimed",
+  "device_meta": {
+    "device": "cpu",
+    "cuda_available": false
+  },
+  "all_passed": true,
+  "track1_ckr_v2_real_experience_dropin": {
+    "passed": true,
+    "n_real_experience_records": 612,
+    "n_synthetic_rows_used": 0,
+    "n_unseen_prospective_pools": 64,
+    "eigen_buddy_v4_radar": {
+      "params": 9126,
+      "cold_top1": 0.2344,
+      "sleep_top1": 0.6875,
+      "sleep_ndcg_at_3": 0.8153,
+      "by_domain_top1": {
+        "blind_arithmetic": 0.1667,
+        "blind_wave": 1.0,
+        "repo_debug": 1.0
+      },
+      "speculative_rollback_max_err": 0.0,
+      "speculative_rollback_sha256": 1.0,
+      "joint_exact_rollback_top1": 0.6875,
+      "train_sec": 3.07
+    },
+    "baselines_same_64_pools": {
+      "old_catalytic_core_v2_top1": 0.6875,
+      "old_catalytic_core_v2_feistel_err": 2.4e-07,
+      "real_mlp_raw_top1": 0.7031,
+      "real_mlp_joint_rollback_top1": 0.0,
+      "linear_ridge_top1": 0.6406,
+      "torus_similarity_top1": 0.5781,
+      "random_top1": 0.2969
+    },
+    "poison_sleep_rollback": {
+      "clean_val_loss": 0.0066,
+      "poison_val_loss": 81.7239,
+      "rollback_exact_sha256": true,
+      "disk_1byte_tamper_rejected": true
+    },
+    "wave61_persistent_ckr": 1.0,
+    "wave62_primon_3rd_refusal": 1.0,
+    "elapsed_sec": 31.96
+  },
+  "track2_noncommutative_ckr_v2_probe_chains": {
+    "passed": true,
+    "op_names": [
+      "macro_override",
+      "cache_flush",
+      "alias_rebind",
+      "header_guard"
+    ],
+    "n_train_chains": 192,
+    "n_unseen_anagram_pairs": 32,
+    "max_static_bag_diff": 0.0,
+    "eigen_buddy_v4": {
+      "params": 3844,
+      "unseen_chain_acc": 0.9844,
+      "anagram_pair_select_rate": 1.0,
+      "live_ckr_v2_resolved": "32/32",
+      "live_ckr_v2_mean_eg_bits": 0.8805,
+      "speculative_rollback_max_err": 0.0,
+      "speculative_rollback_sha256": 1.0,
+      "joint_exact_rollback_acc": 0.9844,
+      "train_sec": 2.36
+    },
+    "old_catalytic_core_v2": {
+      "params": 6972,
+      "unseen_chain_acc": 0.6875,
+      "feistel_restore_max_err": 8.4e-07
+    },
+    "param_matched_static_mlp": {
+      "params": 6170,
+      "unseen_chain_acc": 0.5,
+      "joint_exact_rollback_acc": 0.0
+    },
+    "param_matched_irreversible_gru": {
+      "params": 5738,
+      "unseen_chain_raw_acc": 0.9531,
+      "joint_exact_rollback_acc": 0.0
+    },
+    "elapsed_sec": 6.76
+  },
+  "total_elapsed_sec": 38.73
+}

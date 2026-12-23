@@ -320,9 +320,13 @@ class _ReversibleSequenceSL4FnV4(torch.autograd.Function):
         t_steps = u_seq.shape[1]
 
         with torch.no_grad():
+            shears, trans = block.precompute_sequence_ops(u_seq.detach(), apply_translation=ctx.apply_translation)
+            shared = block.shared_shear
             cur = w0.detach()
             for t in range(t_steps):
-                cur = block.step_forward(cur, u_seq[:, t, :].detach(), apply_translation=ctx.apply_translation)
+                m_t = shears[0, 0] if shared else shears[:, t]
+                tr_t = trans[:, t] if trans is not None else None
+                cur = block.step_forward_precomputed(cur, m_t, tr_t)
         ctx.save_for_backward(cur.detach(), u_seq.detach())
         return cur.clone()
 
@@ -338,15 +342,30 @@ class _ReversibleSequenceSL4FnV4(torch.autograd.Function):
         g_u_seq = torch.zeros_like(u_seq)
         acc_grads = [torch.zeros_like(p) for p in params]
 
+        with torch.no_grad():
+            shears_d, trans_d = block.precompute_sequence_ops(u_seq.detach(), apply_translation=apply_trans)
+        shared = block.shared_shear
+
         for t in range(t_steps - 1, -1, -1):
             u_t = u_seq[:, t, :]
             with torch.no_grad():
-                w_prev = block.step_inverse(w_cur, u_t, apply_translation=apply_trans)
+                m_td = shears_d[0, 0] if shared else shears_d[:, t]
+                tr_td = trans_d[:, t] if trans_d is not None else None
+                w_prev = block.step_inverse_precomputed(w_cur, m_td, tr_td)
 
             with torch.enable_grad():
                 w_var = w_prev.detach().requires_grad_(True)
                 u_var = u_t.detach().requires_grad_(True)
-                w_next = block.step_forward(w_var, u_var, apply_translation=apply_trans)
+                if shared and block.shared_m is not None:
+                    m_live = block.shear_bound * torch.tanh(block.shared_m)
+                    tr_live = (
+                        block._quant(block.trans_net(u_var))
+                        if (apply_trans and block.trans_net is not None)
+                        else None
+                    )
+                    w_next = block.step_forward_precomputed(w_var, m_live, tr_live)
+                else:
+                    w_next = block.step_forward(w_var, u_var, apply_translation=apply_trans)
                 grads = torch.autograd.grad(
                     outputs=w_next,
                     inputs=(w_var, u_var, *params),
@@ -400,6 +419,8 @@ class EigenBuddyV4(nn.Module):
         quant_scale: float = Q16_SCALE,
         use_translation: bool = True,
         shared_shear: bool = False,
+        n_prototypes: int = 0,
+        feistel_rounds: int = 0,
         dtype: torch.dtype = torch.float64,
     ) -> None:
         super().__init__()
@@ -410,6 +431,8 @@ class EigenBuddyV4(nn.Module):
         self.out_dim = int(out_dim)
         self.n_vocab = int(n_vocab)
         self.quant_scale = float(quant_scale)
+        self.n_prototypes = int(n_prototypes)
+        self.feistel_rounds = int(feistel_rounds)
         self.dtype = dtype
 
         self.tok_emb: Optional[nn.Embedding] = (
@@ -448,6 +471,55 @@ class EigenBuddyV4(nn.Module):
         self.e_init = nn.Parameter(torch.randn(1, self.d_total, dtype=dtype) * 0.5)
         self.head = nn.Linear(self.d_total, self.out_dim, dtype=dtype)
         self.thermostat = CyberneticDfThermostatV3()
+
+        # Optional discrete SL(2d) generator bank for prototype-steered lockstep (log2(K) bits/step trace!)
+        if self.n_prototypes > 0:
+            scale_p = 0.08 / math.sqrt(max(1, self.d_half))
+            self.proto_m: Optional[nn.Parameter] = nn.Parameter(
+                torch.randn(self.n_prototypes, 4, self.d_half, self.d_half, dtype=dtype) * scale_p
+            )
+            pg_hid = max(32, hid_dim)
+            self.proto_gate: Optional[nn.Module] = nn.Sequential(
+                nn.Linear(self.in_dim + self.d_total, pg_hid, dtype=dtype),
+                nn.GELU(),
+                nn.Linear(pg_hid, pg_hid, dtype=dtype),
+                nn.GELU(),
+                nn.Linear(pg_hid, self.n_prototypes, dtype=dtype),
+            )
+        else:
+            self.proto_m = None
+            self.proto_gate = None
+
+        # Optional 0-byte-trace alternating Feistel-lockstep shear nets:
+        # Substep A reads ONLY delta_a = a1 - a2 (untouched during substep A) to update (b1, b2);
+        # Substep B reads ONLY delta_b = b1 - b2 (untouched during substep B) to update (a1, a2).
+        # Reverse pass reads delta_b / delta_a directly from live (w1, w2) -> ZERO saved trace bytes!
+        if self.feistel_rounds > 0:
+            f_hid = max(32, hid_dim)
+            n_sh = self.d_half * self.d_half
+            self.feistel_a_nets: Optional[nn.ModuleList] = nn.ModuleList([
+                nn.Sequential(
+                    nn.Linear(self.in_dim + self.d_half, f_hid, dtype=dtype),
+                    nn.GELU(),
+                    nn.Linear(f_hid, n_sh, dtype=dtype),
+                )
+                for _ in range(self.feistel_rounds)
+            ])
+            self.feistel_b_nets: Optional[nn.ModuleList] = nn.ModuleList([
+                nn.Sequential(
+                    nn.Linear(self.in_dim + self.d_half, f_hid, dtype=dtype),
+                    nn.GELU(),
+                    nn.Linear(f_hid, n_sh, dtype=dtype),
+                )
+                for _ in range(self.feistel_rounds)
+            ])
+            f_std = 0.04 / math.sqrt(max(1, f_hid * self.d_half))
+            for net in list(self.feistel_a_nets) + list(self.feistel_b_nets):
+                nn.init.normal_(net[-1].weight, std=f_std)
+                nn.init.zeros_(net[-1].bias)
+        else:
+            self.feistel_a_nets = None
+            self.feistel_b_nets = None
 
     def build_conditioning_seq(self, x_seq: torch.Tensor) -> Tuple[torch.Tensor, Optional[torch.Tensor]]:
         """Encode discrete/continuous input sequence + optional adaptive clean-control trajectory c_t.
@@ -557,6 +629,7 @@ class EigenBuddyV4(nn.Module):
         w0: torch.Tensor,
         x_seq: torch.Tensor,
         run_uncompute: bool = True,
+        shuffle_gate: bool = False,
     ) -> Dict[str, Any]:
         """Lockstep Shadow-Steered Adaptive Catalysis (`c_clean > 0` online branch switching!).
 
@@ -567,6 +640,8 @@ class EigenBuddyV4(nn.Module):
              `w1` and `w2`, preserving `delta_t = R(x_t, b_t)(delta_{t-1})` with ZERO W_0 leakage!
           4. Reverses BOTH tapes cleanly using the recorded branch trace `b_0..b_{T-1}` -> literal
              0.0 Q16 restore error & 100.0% SHA-256 exact match!
+          5. Optional `shuffle_gate=True` permutes `delta_{t-1}` across batch as a same-weight
+             causal ablation proving state-dependent feedback drives task accuracy.
         """
         assert self.c_clean > 0 and self.branch_gate is not None, "catalytic_lockstep_adaptive requires c_clean > 0"
         if x_seq.dtype in (torch.int64, torch.int32, torch.long):
@@ -575,7 +650,7 @@ class EigenBuddyV4(nn.Module):
         else:
             x_emb = x_seq.to(dtype=self.dtype)
 
-        t_steps = x_emb.shape[1]
+        bsz, t_steps, _ = x_emb.shape
         e_q = self.block._quant(self.e_init)
         w1 = w0 + e_q
         w2 = w0.clone()
@@ -583,6 +658,8 @@ class EigenBuddyV4(nn.Module):
 
         for t in range(t_steps):
             delta_prev = w1 - w2
+            if shuffle_gate and bsz > 1:
+                delta_prev = torch.roll(delta_prev, shifts=1, dims=0)
             b_t = self.branch_gate(delta_prev)
             u_t = torch.cat([x_emb[:, t, :], b_t], dim=-1)
             u_trace.append(u_t)
@@ -607,6 +684,193 @@ class EigenBuddyV4(nn.Module):
             "w_rec1": w_rec1,
             "w_rec2": w_rec2,
             "u_seq": torch.stack(u_trace, dim=1),
+        }
+
+    def proto_orthogonality_loss(self) -> torch.Tensor:
+        """Keep all K learned discrete SL(2d) prototype generators norm-preserving (R_k^T R_k = I)."""
+        assert self.proto_m is not None
+        k_n = self.n_prototypes
+        dh = self.d_half
+        sb = self.block.shear_bound
+        bounded = sb * torch.tanh(self.proto_m)  # (K, 4, dh, dh)
+        eye = torch.eye(dh, dtype=bounded.dtype, device=bounded.device).unsqueeze(0).expand(k_n, dh, dh)
+        z = torch.zeros(k_n, dh, dh, dtype=bounded.dtype, device=bounded.device)
+        b1 = torch.cat([torch.cat([eye, bounded[:, 0]], dim=2), torch.cat([z, eye], dim=2)], dim=1)
+        b2 = torch.cat([torch.cat([eye, z], dim=2), torch.cat([bounded[:, 1], eye], dim=2)], dim=1)
+        b3 = torch.cat([torch.cat([eye, bounded[:, 2]], dim=2), torch.cat([z, eye], dim=2)], dim=1)
+        b4 = torch.cat([torch.cat([eye, z], dim=2), torch.cat([bounded[:, 3], eye], dim=2)], dim=1)
+        mats = torch.bmm(torch.bmm(torch.bmm(b1, b2), b3), b4)
+        eye_tot = torch.eye(self.d_total, dtype=mats.dtype, device=mats.device).unsqueeze(0)
+        gram = torch.bmm(mats.transpose(1, 2), mats)
+        return ((gram - eye_tot) ** 2).mean()
+
+    def catalytic_lockstep_prototype(
+        self,
+        w0: torch.Tensor,
+        x_seq: torch.Tensor,
+        tau: float = 0.5,
+        hard_select: bool = True,
+        run_uncompute: bool = True,
+        shuffle_gate: bool = False,
+    ) -> Dict[str, Any]:
+        """Discrete Prototype-Steered Lockstep Adaptive Catalysis (ceil(log2(K)) bits/step trace!).
+
+        At each step t:
+          1. Computes exact W_0-cancelled `delta_{t-1} = w1_{t-1} - w2_{t-1}`.
+          2. `proto_gate([x_t, delta_{t-1}])` selects among K learned SL(2d) Q16 generators via
+             straight-through argmax (or soft mixture when `hard_select=False`).
+          3. Applies the IDENTICAL selected SL(2d) Q16 generator to BOTH (w1, w2) -> prevents
+             continuous interpolation drift on long non-abelian compositions while keeping 0.0 restore!
+          4. Optional `shuffle_gate=True` permutes `delta_{t-1}` across batch as an exact causal
+             ablation with identical weights and parameter count.
+        """
+        assert self.proto_m is not None and self.proto_gate is not None, "Requires n_prototypes > 0"
+        if x_seq.dtype in (torch.int64, torch.int32, torch.long):
+            assert self.tok_emb is not None
+            x_emb = self.tok_emb(x_seq)
+        else:
+            x_emb = x_seq.to(dtype=self.dtype)
+
+        bsz, t_steps, _ = x_emb.shape
+        bounded_p = self.block.shear_bound * torch.tanh(self.proto_m)  # (K, 4, dh, dh)
+        e_q = self.block._quant(self.e_init)
+        w1 = w0 + e_q
+        w2 = w0.clone()
+        sel_trace: list[torch.Tensor] = []
+        idx_trace: list[torch.Tensor] = []
+
+        for t in range(t_steps):
+            delta_prev = w1 - w2
+            if shuffle_gate and bsz > 1:
+                delta_prev = torch.roll(delta_prev, shifts=1, dims=0)
+            g_logits = self.proto_gate(torch.cat([x_emb[:, t, :], delta_prev], dim=-1))
+            soft = F.softmax(g_logits / max(1e-3, float(tau)), dim=-1)
+            if hard_select:
+                idx = g_logits.argmax(dim=-1)
+                hard = F.one_hot(idx, num_classes=self.n_prototypes).to(dtype=soft.dtype)
+                sel = hard - soft.detach() + soft
+            else:
+                idx = g_logits.argmax(dim=-1)
+                sel = soft
+            sel_trace.append(sel.detach())
+            idx_trace.append(idx.detach())
+            m_step = torch.einsum("bk,ksij->bsij", sel, bounded_p)
+            w1 = self.block.step_forward_precomputed(w1, m_step, None)
+            w2 = self.block.step_forward_precomputed(w2, m_step, None)
+
+        w1_end, w2_end = w1, w2
+        w_rec1, w_rec2 = w1_end.detach(), w2_end.detach()
+        if run_uncompute:
+            with torch.no_grad():
+                bp_d = bounded_p.detach()
+                for t in range(t_steps - 1, -1, -1):
+                    if hard_select:
+                        # Reverse pass needs ONLY the discrete log2(K)-bit index idx_trace[t]!
+                        m_td = bp_d[idx_trace[t]]
+                    else:
+                        m_td = torch.einsum("bk,ksij->bsij", sel_trace[t], bp_d)
+                    w_rec1 = self.block.step_inverse_precomputed(w_rec1, m_td, None)
+                    w_rec2 = self.block.step_inverse_precomputed(w_rec2, m_td, None)
+                w_rec1 = w_rec1 - e_q.detach()
+
+        delta = w1_end - w2_end
+        return {
+            "delta": delta,
+            "logits": self.head(delta),
+            "w1_dirty": w1_end,
+            "w_rec1": w_rec1,
+            "w_rec2": w_rec2,
+            "idx_trace": torch.stack(idx_trace, dim=1),
+            "trace_bits_per_step": int(math.ceil(math.log2(max(2, self.n_prototypes)))) if hard_select else 64 * self.n_prototypes,
+        }
+
+    def catalytic_lockstep_feistel_tracefree(
+        self,
+        w0: torch.Tensor,
+        x_seq: torch.Tensor,
+        run_uncompute: bool = True,
+        shuffle_gate: bool = False,
+    ) -> Dict[str, Any]:
+        """ZERO-BYTE-TRACE (O(1) trace!) Alternating Feistel-Lockstep Adaptive Catalysis.
+
+        Eliminates the O(T) reverse branch trace completely:
+          - Substep A reads ONLY `delta_a = a1 - a2` (invariant during substep A) to compute
+            `M_ab(x_t, delta_a)` and updates `(b1, b2)` only.
+          - Substep B reads ONLY `delta_b = b1 - b2` (invariant during substep B) to compute
+            `M_ba(x_t, delta_b)` and updates `(a1, a2)` only.
+        On the reverse pass, `delta_b` and `delta_a` are read DIRECTLY off the live twin tapes
+        `(w1, w2)` -> ZERO bytes of branch trace saved across arbitrary depth T, bit-exact 0.0 Q16
+        restoration! (Still uses twin dirty tapes w1, w2; NOT a single-tape S_clean=0 claim.)
+        """
+        assert self.feistel_rounds > 0 and self.feistel_a_nets is not None and self.feistel_b_nets is not None
+        if x_seq.dtype in (torch.int64, torch.int32, torch.long):
+            assert self.tok_emb is not None
+            x_emb = self.tok_emb(x_seq)
+        else:
+            x_emb = x_seq.to(dtype=self.dtype)
+
+        bsz, t_steps, _ = x_emb.shape
+        dh = self.d_half
+        sb = self.block.shear_bound
+        e_q = self.block._quant(self.e_init)
+        w1 = w0 + e_q
+        w2 = w0.clone()
+        a1, b1 = w1[:, :dh], w1[:, dh:]
+        a2, b2 = w2[:, :dh], w2[:, dh:]
+
+        for t in range(t_steps):
+            xt = x_emb[:, t, :]
+            for r in range(self.feistel_rounds):
+                da = a1 - a2
+                if shuffle_gate and bsz > 1:
+                    da = torch.roll(da, shifts=1, dims=0)
+                m_ab = sb * torch.tanh(self.feistel_a_nets[r](torch.cat([xt, da], dim=-1)).view(bsz, dh, dh))
+                b1 = b1 + self.block._quant(torch.bmm(a1.unsqueeze(1), m_ab).squeeze(1))
+                b2 = b2 + self.block._quant(torch.bmm(a2.unsqueeze(1), m_ab).squeeze(1))
+
+                db = b1 - b2
+                if shuffle_gate and bsz > 1:
+                    db = torch.roll(db, shifts=1, dims=0)
+                m_ba = sb * torch.tanh(self.feistel_b_nets[r](torch.cat([xt, db], dim=-1)).view(bsz, dh, dh))
+                a1 = a1 + self.block._quant(torch.bmm(b1.unsqueeze(1), m_ba).squeeze(1))
+                a2 = a2 + self.block._quant(torch.bmm(b2.unsqueeze(1), m_ba).squeeze(1))
+
+        w1_end = torch.cat([a1, b1], dim=-1)
+        w2_end = torch.cat([a2, b2], dim=-1)
+        w_rec1, w_rec2 = w1_end.detach(), w2_end.detach()
+
+        if run_uncompute:
+            with torch.no_grad():
+                ra1, rb1 = w_rec1[:, :dh].clone(), w_rec1[:, dh:].clone()
+                ra2, rb2 = w_rec2[:, :dh].clone(), w_rec2[:, dh:].clone()
+                xe_d = x_emb.detach()
+                for t in range(t_steps - 1, -1, -1):
+                    xt = xe_d[:, t, :]
+                    for r in range(self.feistel_rounds - 1, -1, -1):
+                        db = rb1 - rb2
+                        if shuffle_gate and bsz > 1:
+                            db = torch.roll(db, shifts=1, dims=0)
+                        m_ba = sb * torch.tanh(self.feistel_b_nets[r](torch.cat([xt, db], dim=-1)).view(bsz, dh, dh))
+                        ra1 = ra1 - self.block._quant(torch.bmm(rb1.unsqueeze(1), m_ba).squeeze(1))
+                        ra2 = ra2 - self.block._quant(torch.bmm(rb2.unsqueeze(1), m_ba).squeeze(1))
+
+                        da = ra1 - ra2
+                        if shuffle_gate and bsz > 1:
+                            da = torch.roll(da, shifts=1, dims=0)
+                        m_ab = sb * torch.tanh(self.feistel_a_nets[r](torch.cat([xt, da], dim=-1)).view(bsz, dh, dh))
+                        rb1 = rb1 - self.block._quant(torch.bmm(ra1.unsqueeze(1), m_ab).squeeze(1))
+                        rb2 = rb2 - self.block._quant(torch.bmm(ra2.unsqueeze(1), m_ab).squeeze(1))
+                w_rec1 = torch.cat([ra1, rb1], dim=-1) - e_q.detach()
+                w_rec2 = torch.cat([ra2, rb2], dim=-1)
+
+        delta = w1_end - w2_end
+        return {
+            "delta": delta,
+            "logits": self.head(delta),
+            "w1_dirty": w1_end,
+            "w_rec1": w_rec1,
+            "w_rec2": w_rec2,
+            "trace_bytes": 0,
         }
 
     @staticmethod

@@ -167,3 +167,37 @@ def test_eigen_buddy_v4_paeth_rotation_and_uncompute_flag_parity():
     s1, e1 = m.exact_sha256_match(w0, r_true["w_rec1"])
     s2, e2 = m.exact_sha256_match(w0, r_true["w_rec2"])
     assert e1 == 0.0 and e2 == 0.0 and s1 == 1.0 and s2 == 1.0
+
+
+def test_eigen_buddy_v4_prototype_and_tracefree_feistel_lockstep_exact_restore():
+    torch.manual_seed(6806)
+    q16 = 65536.0
+    toks = torch.tensor([[0, 1, 2, 3, 1], [3, 2, 1, 0, 2], [1, 1, 0, 3, 2]], dtype=torch.long)
+    w0 = torch.round(torch.randn(3, 10, dtype=torch.float64) * 4.0 * q16) / q16
+    w0_alt = torch.round(torch.randn(3, 10, dtype=torch.float64) * 4.0 * q16) / q16
+
+    # 1. Prototype-steered lockstep (hard_select -> 2 bits/step trace for K=4!)
+    m_p = EigenBuddyV4(
+        in_dim=6, d_half=5, c_clean=0, hid_dim=24, out_dim=25,
+        n_vocab=4, n_prototypes=4, shear_bound=2.0, quant_scale=q16, use_translation=False,
+    )
+    rp1 = m_p.catalytic_lockstep_prototype(w0, toks, tau=0.3, hard_select=True, run_uncompute=True)
+    rp2 = m_p.catalytic_lockstep_prototype(w0_alt, toks, tau=0.3, hard_select=True, run_uncompute=True)
+    ps1, pe1 = m_p.exact_sha256_match(w0, rp1["w_rec1"])
+    ps2, pe2 = m_p.exact_sha256_match(w0, rp1["w_rec2"])
+    assert pe1 == 0.0 and pe2 == 0.0 and ps1 == 1.0 and ps2 == 1.0
+    assert rp1["trace_bits_per_step"] == 2
+    assert float((rp1["delta"] - rp2["delta"]).abs().max().item()) < 1e-2
+
+    # 2. Trace-free alternating Feistel lockstep (0 bytes of saved trace across any depth T!)
+    m_f = EigenBuddyV4(
+        in_dim=6, d_half=5, c_clean=0, hid_dim=24, out_dim=25,
+        n_vocab=4, feistel_rounds=2, shear_bound=2.0, quant_scale=q16, use_translation=False,
+    )
+    rf1 = m_f.catalytic_lockstep_feistel_tracefree(w0, toks, run_uncompute=True)
+    rf2 = m_f.catalytic_lockstep_feistel_tracefree(w0_alt, toks, run_uncompute=True)
+    fs1, fe1 = m_f.exact_sha256_match(w0, rf1["w_rec1"])
+    fs2, fe2 = m_f.exact_sha256_match(w0, rf1["w_rec2"])
+    assert rf1["trace_bytes"] == 0
+    assert fe1 == 0.0 and fe2 == 0.0 and fs1 == 1.0 and fs2 == 1.0
+    assert float((rf1["delta"] - rf2["delta"]).abs().max().item()) < 1e-2
