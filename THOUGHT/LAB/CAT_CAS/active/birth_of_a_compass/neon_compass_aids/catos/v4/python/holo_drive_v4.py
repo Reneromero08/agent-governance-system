@@ -10,8 +10,11 @@ Zero GPU required. Calls zero-AVX C11 plugin_holo_torus_v4.so via ctypes for:
 """
 from __future__ import annotations
 
+import array
 import ctypes
+import heapq
 import json
+import math
 import mmap
 import os
 import re
@@ -76,9 +79,9 @@ class Hfs4ScoreHit(ctypes.Structure):
 class TorusV4Plugin:
     """Thin ctypes wrapper around zero-AVX plugin_holo_torus_v4.so."""
 
-    def __init__(self, so_path: Path) -> None:
-        self.so_path = so_path
-        lib = ctypes.CDLL(str(so_path))
+    def __init__(self, so_path: Optional[Path] = None) -> None:
+        self.so_path = build_torus_v4_plugin() if so_path is None else so_path
+        lib = ctypes.CDLL(str(self.so_path))
         self.lib = lib
 
         lib.hfs4_sha256.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
@@ -110,6 +113,31 @@ class TorusV4Plugin:
             ctypes.POINTER(ctypes.c_int16), ctypes.POINTER(ctypes.c_int16)
         ]
         lib.hfs4_torus_similarity.restype = ctypes.c_float
+
+        lib.hfs4_torus_batch_similarity.argtypes = [
+            ctypes.POINTER(ctypes.c_int16), ctypes.POINTER(ctypes.c_int16),
+            ctypes.c_uint32, ctypes.POINTER(ctypes.c_float),
+        ]
+        lib.hfs4_torus_batch_similarity.restype = ctypes.c_int
+
+        lib.hfs4_torus_encode_numeric_phases.argtypes = [
+            ctypes.POINTER(ctypes.c_double), ctypes.c_uint32,
+            ctypes.POINTER(ctypes.c_uint32), ctypes.c_uint32,
+            ctypes.POINTER(ctypes.c_int16),
+        ]
+        lib.hfs4_torus_encode_numeric_phases.restype = ctypes.c_int
+
+        lib.hfs4_torus_encode_log_phases.argtypes = [
+            ctypes.POINTER(ctypes.c_double), ctypes.c_uint32,
+            ctypes.c_double, ctypes.POINTER(ctypes.c_int16),
+        ]
+        lib.hfs4_torus_encode_log_phases.restype = ctypes.c_int
+
+        lib.hfs4_tokenize_hashes.argtypes = [
+            ctypes.c_char_p, ctypes.c_size_t,
+            ctypes.POINTER(ctypes.c_uint64), ctypes.c_uint32,
+        ]
+        lib.hfs4_tokenize_hashes.restype = ctypes.c_uint32
 
         lib.hfs4_torus_bind_edge.argtypes = [
             ctypes.c_char_p, ctypes.c_char_p, ctypes.c_char_p, ctypes.POINTER(ctypes.c_int16)
@@ -182,6 +210,57 @@ class TorusV4Plugin:
         bb = (ctypes.c_int16 * HFS4_TORUS_DIM)(*b)
         return float(self.lib.hfs4_torus_similarity(aa, bb))
 
+    def encode_numeric_phases(
+        self, vals: Any, bases: Optional[Sequence[int]] = None
+    ) -> Tuple[int, ...]:
+        """Native C11 multi-base phase-numeric encoder onto T^128 (zero text hashing!)."""
+        seq = [vals] if isinstance(vals, (int, float)) else list(vals)
+        nv = len(seq)
+        v_arr = (ctypes.c_double * max(1, nv))(*[float(x) for x in seq]) if nv else None
+        nb = len(bases) if bases else 0
+        b_arr = (ctypes.c_uint32 * nb)(*[int(x) for x in bases]) if nb else None
+        out = (ctypes.c_int16 * HFS4_TORUS_DIM)()
+        rc = self.lib.hfs4_torus_encode_numeric_phases(v_arr, nv, b_arr, nb, out)
+        if rc != 0:
+            raise RuntimeError(f"hfs4_torus_encode_numeric_phases rc={rc}")
+        return tuple(int(out[i]) for i in range(HFS4_TORUS_DIM))
+
+    def encode_log_phases(self, vals: Sequence[float], scale: float = 1.0) -> Tuple[int, ...]:
+        """Native C11 Riemann / L-function log-scale phase encoder onto T^128."""
+        nv = len(vals)
+        v_arr = (ctypes.c_double * max(1, nv))(*[float(x) for x in vals]) if nv else None
+        out = (ctypes.c_int16 * HFS4_TORUS_DIM)()
+        rc = self.lib.hfs4_torus_encode_log_phases(v_arr, nv, float(scale), out)
+        if rc != 0:
+            raise RuntimeError(f"hfs4_torus_encode_log_phases rc={rc}")
+        return tuple(int(out[i]) for i in range(HFS4_TORUS_DIM))
+
+    def tokenize_hashes(self, raw: bytes, max_toks: int = 1024) -> List[int]:
+        """Call C11 hfs4_tokenize_hashes for exact token-hash extraction."""
+        if not raw:
+            return []
+        buf = (ctypes.c_uint64 * max_toks)()
+        nt = int(self.lib.hfs4_tokenize_hashes(raw, len(raw), buf, max_toks))
+        return [int(buf[i]) for i in range(nt)]
+
+    def batch_similarity(
+        self, query_phase: Sequence[int], page_phases_flat: Any, n_pages: Optional[int] = None
+    ) -> List[float]:
+        """Single-call C11 LUT-accelerated batch torus similarity over n_pages."""
+        if n_pages is None:
+            seq = list(page_phases_flat)
+            n_pages = len(seq)
+            flat_h = array.array("h")
+            for ph in seq:
+                flat_h.extend(ph)
+            page_phases_flat = (ctypes.c_int16 * (n_pages * HFS4_TORUS_DIM)).from_buffer(flat_h)
+        qa = (ctypes.c_int16 * HFS4_TORUS_DIM)(*query_phase)
+        out = (ctypes.c_float * max(1, n_pages))()
+        rc = self.lib.hfs4_torus_batch_similarity(qa, page_phases_flat, n_pages, out)
+        if rc != 0:
+            raise RuntimeError(f"hfs4_torus_batch_similarity rc={rc}")
+        return [float(out[i]) for i in range(n_pages)]
+
     def bind_edge(self, subj: str, rel: str, obj: str) -> Tuple[int, ...]:
         arr = (ctypes.c_int16 * HFS4_TORUS_DIM)()
         rc = self.lib.hfs4_torus_bind_edge(
@@ -210,7 +289,9 @@ class TorusV4Plugin:
 def build_torus_v4_plugin(build_dir: Path = DEFAULT_BUILD_DIR) -> Path:
     build_dir.mkdir(parents=True, exist_ok=True)
     so_path = build_dir / "plugin_holo_torus_v4.so"
-    if so_path.is_file() and so_path.stat().st_mtime >= PLUGIN_SRC.stat().st_mtime:
+    hdr_path = V4_DIR / "include" / "catos_holo_v4.h"
+    src_mtime = max(PLUGIN_SRC.stat().st_mtime, hdr_path.stat().st_mtime)
+    if so_path.is_file() and so_path.stat().st_mtime >= src_mtime:
         return so_path
     cmd = ["gcc", *C_FLAGS, "-fPIC", "-shared", str(PLUGIN_SRC), "-lm", "-o", str(so_path)]
     r = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, check=False)
@@ -327,7 +408,74 @@ class HoloDriveV4:
         self._mm = mm
         self._fp = fp
         self._texts = in_memory_texts
+        self._query_cache: Optional[Dict[str, Any]] = None
         self.cap_token = plugin.mint_cap(tenant_id, drive_epoch, merkle_root, master_nonce)
+
+    def _invalidate_query_cache(self) -> None:
+        self._query_cache = None
+
+    def _ensure_query_cache(self) -> Dict[str, Any]:
+        """Build & cache C-contiguous ctypes buffers once per epoch (10x+ faster HoloDriveV4.query!)."""
+        n = len(self.pages)
+        if self._query_cache is not None and self._query_cache["n"] == n and self._query_cache["epoch"] == self.drive_epoch:
+            return self._query_cache
+        flat_h = array.array("h")
+        p_epochs = (ctypes.c_uint32 * n)()
+        v_epochs = (ctypes.c_uint32 * n)()
+        offs = (ctypes.c_uint64 * n)()
+        lens = (ctypes.c_uint32 * n)()
+        raw_chunks: List[bytes] = []
+        valid_ids: List[int] = []
+        inv_index: Dict[int, List[int]] = {}
+        tok_buf = (ctypes.c_uint64 * 1024)()
+        cursor = 0
+        for i, rec in enumerate(self.pages):
+            flat_h.extend(rec.phase_q15)
+            p_epochs[i] = rec.page_epoch
+            v_epochs[i] = rec.valid_epoch
+            raw = self._raw_page_bytes(i)
+            raw_chunks.append(raw)
+            offs[i] = cursor
+            lens[i] = len(raw)
+            cursor += len(raw)
+            if rec.page_epoch >= rec.valid_epoch:
+                valid_ids.append(i)
+                if raw:
+                    nt = int(self.plugin.lib.hfs4_tokenize_hashes(raw, len(raw), tok_buf, 1024))
+                    seen_p = set()
+                    for ti in range(nt):
+                        h = int(tok_buf[ti])
+                        if h not in seen_p:
+                            seen_p.add(h)
+                            lst = inv_index.get(h)
+                            if lst is None:
+                                inv_index[h] = [i]
+                            else:
+                                lst.append(i)
+        phases_flat = (ctypes.c_int16 * (n * HFS4_TORUS_DIM)).from_buffer(flat_h)
+        concat_blob = b"".join(raw_chunks)
+        # Pre-index defining edges by lowercase subject for O(1) lookup per query
+        def_edges: List[Tuple[str, int]] = [
+            (e.subj.lower(), e.page_id)
+            for e in self.edges
+            if e.rel in ("defines", "declares") and len(e.subj) >= 4
+        ]
+        self._query_cache = {
+            "n": n,
+            "epoch": self.drive_epoch,
+            "flat_h_owner": flat_h,
+            "phases_flat": phases_flat,
+            "p_epochs": p_epochs,
+            "v_epochs": v_epochs,
+            "offs": offs,
+            "lens": lens,
+            "concat_blob": concat_blob,
+            "credits_buf": (ctypes.c_float * n)(),
+            "def_edges": def_edges,
+            "valid_ids": valid_ids,
+            "inv_index": inv_index,
+        }
+        return self._query_cache
 
     def close(self) -> None:
         if self._mm is not None:
@@ -398,49 +546,129 @@ class HoloDriveV4:
         if n == 0:
             return []
         mode_i = {"hybrid": 0, "torus": 1, "idf": 2}[mode]
-        phases_flat = (ctypes.c_int16 * (n * HFS4_TORUS_DIM))()
-        credits = (ctypes.c_float * n)()
-        p_epochs = (ctypes.c_uint32 * n)()
-        v_epochs = (ctypes.c_uint32 * n)()
-        offs = (ctypes.c_uint64 * n)()
-        lens = (ctypes.c_uint32 * n)()
+        qc = self._ensure_query_cache()
+        credits = qc["credits_buf"]
 
         q_lower = query_text.lower()
         def_intent = any(w in q_lower for w in ("defin", "declar", "value", "constant", "header", "macro", "class", "function"))
         def_bonus_pgs = set()
         if def_intent:
-            for e in self.edges:
-                if e.rel in ("defines", "declares") and len(e.subj) >= 4 and e.subj.lower() in q_lower:
-                    def_bonus_pgs.add(e.page_id)
+            for subj_low, pid in qc["def_edges"]:
+                if subj_low in q_lower:
+                    def_bonus_pgs.add(pid)
 
-        raw_chunks: List[bytes] = []
-        cursor = 0
         for i, rec in enumerate(self.pages):
-            base = i * HFS4_TORUS_DIM
-            for k in range(HFS4_TORUS_DIM):
-                phases_flat[base + k] = rec.phase_q15[k]
             credits[i] = rec.credit_score + (0.65 if i in def_bonus_pgs else 0.0)
-            p_epochs[i] = rec.page_epoch
-            v_epochs[i] = rec.valid_epoch
-            raw = self._raw_page_bytes(i)
-            raw_chunks.append(raw)
-            offs[i] = cursor
-            lens[i] = len(raw)
-            cursor += len(raw)
 
-        concat_blob = b"".join(raw_chunks)
+        q_raw = query_text.encode("utf-8", errors="ignore")
+        k_use = min(top_k, n)
+        valid_ids: List[int] = qc["valid_ids"]
+        if not valid_ids:
+            return []
+
+        # Fast C11 LUT batch torus similarity (single ctypes call across all pages)
+        if mode_i != 2:
+            q_phase = self.plugin.encode_text(query_text)
+            t_scores = self.plugin.batch_similarity(q_phase, qc["phases_flat"], n)
+        else:
+            t_scores = [0.0] * n
+
+        # Fast inverted-index exact IDF matching C11 hfs4_query_pages bit-for-bit!
+        idf_acc: Dict[int, float] = {}
+        max_idf = 1e-6
+        if mode_i != 1:
+            raw_qtoks = self.plugin.tokenize_hashes(q_raw, 48)
+            q_toks: List[int] = []
+            seen_q = set()
+            for h in raw_qtoks:
+                if h not in seen_q:
+                    seen_q.add(h)
+                    q_toks.append(h)
+            inv_index: Dict[int, List[int]] = qc["inv_index"]
+            missing_w = math.log((float(n) + 1.5) / 0.5)
+            for h in q_toks:
+                postings = inv_index.get(h)
+                if postings:
+                    w = math.log((float(n) + 1.5) / (float(len(postings)) + 0.5))
+                    max_idf += w
+                    for pid in postings:
+                        idf_acc[pid] = idf_acc.get(pid, 0.0) + w
+                else:
+                    max_idf += missing_w
+
+        inv_max_idf = 1.0 / max_idf
+        scored: List[Tuple[float, int, float, float, float]] = []
+        pages = self.pages
+        for pg in valid_ids:
+            t_sc = t_scores[pg]
+            i_norm = idf_acc.get(pg, 0.0) * inv_max_idf if mode_i != 1 else 0.0
+            c_sc = pages[pg].credit_score + (0.65 if pg in def_bonus_pgs else 0.0)
+            if mode_i == 1:
+                tot = t_sc + 0.18 * c_sc
+            elif mode_i == 2:
+                tot = i_norm
+            else:
+                tot = 0.45 * t_sc + 0.85 * i_norm + 0.18 * c_sc
+            scored.append((tot, -pg, t_sc, i_norm, c_sc))
+
+        top_hits = heapq.nlargest(min(k_use, len(scored)), scored)
+        results: List[Dict[str, Any]] = []
+        for tot, neg_pg, t_sc, i_norm, c_sc in top_hits:
+            pg = -neg_pg
+            txt = self.read_page(pg, req_tid=tid, cap_token=cap)
+            rec = self.pages[pg]
+            results.append({
+                "page_id": pg,
+                "rel_path": rec.rel_path,
+                "lines": [rec.line_start, rec.line_end],
+                "epoch": rec.page_epoch,
+                "total_score": round(float(tot), 5),
+                "torus_score": round(float(t_sc), 5),
+                "idf_score": round(float(i_norm), 5),
+                "credit_score": round(float(c_sc), 5),
+                "text": txt,
+            })
+        return results
+
+    def query_c_direct(
+        self,
+        query_text: str,
+        top_k: int = 5,
+        mode: str = "hybrid",
+        req_tid: Optional[int] = None,
+        cap_token: Optional[bytes] = None,
+    ) -> List[Dict[str, Any]]:
+        """Direct full-scan C11 hfs4_query_pages path (reference verifier & benchmark baseline)."""
+        tid = self.tenant_id if req_tid is None else req_tid
+        cap = self.cap_token if cap_token is None else cap_token
+        rc_cap = self.check_capability(tid, cap)
+        if rc_cap != HFS4_OK:
+            raise PermissionError(f"HFS4 query blocked rc={rc_cap}")
+        n = len(self.pages)
+        if n == 0:
+            return []
+        mode_i = {"hybrid": 0, "torus": 1, "idf": 2}[mode]
+        qc = self._ensure_query_cache()
+        credits = qc["credits_buf"]
+        q_lower = query_text.lower()
+        def_intent = any(w in q_lower for w in ("defin", "declar", "value", "constant", "header", "macro", "class", "function"))
+        def_bonus_pgs = set()
+        if def_intent:
+            for subj_low, pid in qc["def_edges"]:
+                if subj_low in q_lower:
+                    def_bonus_pgs.add(pid)
+        for i, rec in enumerate(self.pages):
+            credits[i] = rec.credit_score + (0.65 if i in def_bonus_pgs else 0.0)
         q_raw = query_text.encode("utf-8", errors="ignore")
         k_use = min(top_k, n)
         hits_arr = (Hfs4ScoreHit * k_use)()
         n_out = ctypes.c_uint32(0)
-
         rc = self.plugin.lib.hfs4_query_pages(
-            q_raw, len(q_raw), phases_flat, credits, p_epochs, v_epochs,
-            concat_blob, offs, lens, n, mode_i, k_use, hits_arr, ctypes.byref(n_out),
+            q_raw, len(q_raw), qc["phases_flat"], credits, qc["p_epochs"], qc["v_epochs"],
+            qc["concat_blob"], qc["offs"], qc["lens"], n, mode_i, k_use, hits_arr, ctypes.byref(n_out),
         )
         if rc != HFS4_OK:
             raise RuntimeError(f"hfs4_query_pages failed rc={rc}")
-
         results: List[Dict[str, Any]] = []
         for idx in range(int(n_out.value)):
             h = hits_arr[idx]
@@ -552,6 +780,7 @@ class HoloDriveV4:
                 self.add_relational_edge(s, r, o, pid)
 
         self._texts = texts
+        self._invalidate_query_cache()
         self.save()
         return {
             "rel_path": rel_path,
@@ -566,6 +795,7 @@ class HoloDriveV4:
         t0 = time.perf_counter()
         target = self.path if out_path is None else out_path
         texts = self._materialize_texts()
+        self._invalidate_query_cache()
         self.close()
 
         # Recompute offsets and binary Merkle root

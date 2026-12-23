@@ -91,4 +91,29 @@ typedef struct {
     float    credit_score;
 } Hfs4ScoreHit;
 
+/* CatOS v4.2 additive zero-AVX C11 phase-numeric, log-scale & batch similarity exports */
+int hfs4_torus_encode_numeric_phases(
+    const double *vals, uint32_t n_vals,
+    const uint32_t *bases, uint32_t n_bases,
+    int16_t phase_q15_out[HFS4_TORUS_DIM]
+);
+
+int hfs4_torus_encode_log_phases(
+    const double *vals, uint32_t n_vals,
+    double scale,
+    int16_t phase_q15_out[HFS4_TORUS_DIM]
+);
+
+int hfs4_torus_batch_similarity(
+    const int16_t query_phase[HFS4_TORUS_DIM],
+    const int16_t *page_phases,
+    uint32_t n_pages,
+    float *sims_out
+);
+
+uint32_t hfs4_tokenize_hashes(
+    const char *text, size_t len,
+    uint64_t *hashes_out, uint32_t max_toks
+);
+
 #endif /* CATOS_HOLO_V4_H */

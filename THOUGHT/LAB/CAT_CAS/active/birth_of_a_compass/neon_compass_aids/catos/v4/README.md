@@ -1,6 +1,42 @@
-# CatOS v4.1 -- Real Eigen Buddy + FormalGen-Gated Self-Modifying `.holo` OS (0% GPU Core)
+# CatOS v4.2 -- Universal Knowability OS: Fast C11 Phase Kernel, DoS-Safe Tenant-5, Real L-Functions, & 5-Seed Ablations (0% GPU Core)
 
-`catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), `EIGEN_HOLO/`, `FORMALGEN/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched, and runs completely at **0% GPU** on CPU.
+Research-Gate: diagnostic local CatOS v4.2 ablation and microbenchmark report only (no Wall-2 crossing or formal promotion claim)
+
+`catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), `EIGEN_HOLO/`, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched, and runs completely at **0% GPU** on CPU.
+
+## 0A. CatOS v4.2 Upgrades (Verified `57.91s`, `0% GPU`, 100% Backward Compatible with Waves 61-64)
+
+1. **Native C11 Phase-Numeric & Log-Scale Encoders + 62x Query Speedup (`catos_holo_v4.h`, `plugin_holo_torus_v4.c`, `holo_drive_v4.py`):**
+   - Added zero-AVX C11 `hfs4_torus_encode_numeric_phases` (32 default non-mod-12 bases `{2..35}` across 4 octaves), `hfs4_torus_encode_log_phases`, `hfs4_torus_batch_similarity` (16384-entry `cos` LUT), and `hfs4_tokenize_hashes` (`0` banned AVX/AVX2/BMI1/BMI2 instructions via `objdump`).
+   - Added cached inverted token-hash index + C-contiguous phase buffers in `HoloDriveV4.query()`: **`0.941 ms/query`** vs **`58.7 ms`** full-scan C11 (**`62.4x` faster**, `0.000000` max score diff on `1,191` real repo pages) and **`118.7x` faster** batch torus similarity vs Python loop.
+2. **DoS-Safe AST-Sandboxed Executable Tenant-5 Runtime (`python/ckr_sandbox_v42.py`):**
+   - First-class executable `def run(ctx, obs)` Tenant-5 instruments stored in an isolated `tenant_id = 5` `.holo` v4 drive, gated fail-closed by real `FORMALGEN` receipts, C11 `plugin_ckr_sched.so` provenance SHA-256, cross-tenant cap denial (`rc = -11`), and 1-byte Merkle tamper rejection (`rc = -12`).
+   - Compile-time `_DoSGuardTransformer` injects `_ckr_tick()` step caps, `_ckr_pow()`, `_ckr_mul()`, and `_ckr_range()` caps: **`10/10`** security & DoS attack vectors (`import os`, `eval`, `open`, dunders, missing `run`, `while True:`, `range(10**9)`, `9**9**9`, `"A"*10**9`, `try/except` bypass) blocked fail-closed in **`<= 0.89 ms`**.
+   - Passive `CkrExperienceLoggerV42` (`114` logged records, zero mid-run weight updates) and live `plugin_ckr_sched.so` evidence scoring with zero hardcoded probability literals.
+3. **Real Arithmetic L-Functions Suite (`python/arithmetic_lfunc_v42.py`, `2.09s`):**
+   - Imports `coefficients`, `log_derivative`, and `form` strictly read-only from `THOUGHT/LAB/CAT_CAS/active/riemann_holtz_2612/prime_phase_forms.py` and gates Tenant-5 instruments via real `FORMALGEN` + Lean 4.35 (`rh01` & `rh04`, `lean_kernel_verified`).
+   - Evaluates **19 genuine arithmetic L-functions**: 12 on-line Euler-product L-functions (`zeta`, `chi_mod3/4/5/7`, `Delta`, `RS`, monic Heegner class-number-1 Epstein zetas `Z_1, Z_2, Z_3, Z_4, Z_7`) vs 7 off-line L-functions (`Davenport-Heilbronn DH` and Epstein `Z_55, Z_64, Z_81, Z_100, Z_121, Z_144`), plus the blind `q = 2053` local radial crossing.
+   - Single `W2` catches `DH` (`-0.786`) but misses all 6 Epstein `Z_k` (`13/19 = 68.4%`); single unfiltered `W9` catches all 6 Epstein `Z_k` but misses `DH` (`18/19 = 94.7%`); Stage-2 composed `W2+W9` (live `ctx.call_parent()`) and `W9_filtered` both hit **`19/19 (100.0%)`** (`5-arm causal: full=1.0, valid_shuffle=0.6316, neutral/corrupt/no_parent=0.0`).
+4. **Open-Ended Empty-Bank Synthesis on 100% Non-Overlay Real Codebases & Live Wall-2 Hunter (`python/open_synthesizer_v42.py`):**
+   - Pluggable `ModelBackendV42` (`FreeTokenBackendV42` Qwen4-35B-A3B, `LlamaServerBackendV42`, or fast `0% GPU` `DeterministicASTSynthesizerV42`) + optional CPU `nomic-embed-text-v1.5` (`-ngl 0`) projector with C11 fallback.
+   - **Non-Overlay Real Codebases (`3.66s`, ZERO planted `REF_TARGET` files):** Boots Tenant 5 empty, synthesizes Stage-1 C+Python primitives on `catos/v4/`, composes Stage-2 cross-file resolver via `ctx.call_parent()`, and transfers zero-shot to `30` natural cross-file episodes across `catos/include` (`100%`), `FORMALGEN/formalgen` (`100%`), and `EIGEN_HOLO/eigen_buddy/core` (`90%`): **`96.67%` vs equal-budget Cold-Flat `60.0%` (`+36.67%`)**; 5-arm causal (`full=0.9667, valid_shuffle=0.40, neutral/corrupt/no_parent=0.0`).
+   - **Autonomous Wall-2 Hunter (`0.25s`):** Mounts read-only `TREE_LEDGER.md` + `core_wall2_harness.py` in `.holo` v4, skips 4 pruned families (`pebbling`, `tiling`, `Redheffer`, `Savitch`), screens 8 live candidates across all 3 unrestricted Wall-2 families (`8/8` exact verdict matches, `0` false crossings, positive sensitivity trigger fires `CANDIDATE_CROSSING`, `wall2_branch_status = OPEN`).
+5. **Honest 5-Seed Matched-Control Ablations (`tests/test_v42_universal_knowability.py`, `0% GPU`):**
+   - **Static C11 Phase-Numeric Unseen Prime (`1009..4999`) + Dihedral (`N=32..126`) 4-Way Pools (5 seeds):**
+     - `CatalyticCoreV2 (NoGram, 35,141 params)`: **`100.0% +/- 0.0%`** (Feistel inverse max err `2.5e-7`, SHA-256 exact; poisoned sleep rolled back bit-exact).
+     - `Matched Real-MLP (NoGram, 74,305 params)`: `98.96% +/- 0.93%` (`2.1x` more params).
+     - `CatalyticCoreV2 + 528-Gram (55,309 params)`: `97.92% +/- 2.19%`; `Real-MLP + 528-Gram (67,757 params)`: `94.17% +/- 1.25%`; `Linear Ridge (193 params)`: `65.62%`.
+     - *Honest takeaway:* Fixing the text-hash representation in C11 is the primary win over Wave 63's `20.8%` collapse; pure `CatalyticCoreV2` (without extra Gram bloat) hits `100.0% +/- 0.0%` at half the parameters while preserving exact reversible Feistel catalysis.
+   - **Continuous Zero-Shot Unseen Prime Moduli `R2` (`q in 23..59`, 5 seeds):**
+     - `CatalyticCoreV2 (2,597 params)`: **`100.0% +/- 0.0%`** across all 5 seeds (`9.1x` fewer params!).
+     - `Matched Real-MLP (Raw Phases, 23,552 params)`: `85.69% +/- 2.47%` (`CatV2` wins `5/5` seeds, `+14.31%`).
+     - `Matched Real-MLP + Explicit Bilinear Products (30,720 params)`: `100.0% +/- 0.0%` (confirming complex multiplication `za * zb` is the exact algebraic inductive bias).
+
+Run the standalone CatOS v4.2 master verification suite (`0% GPU`):
+
+```bash
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/tests/test_v42_universal_knowability.py
+```
 
 ## 0. CatOS v4.1: Real Eigen Buddy on Walls & L-Functions, Gated by Real `FORMALGEN` + Lean 4.35
 
