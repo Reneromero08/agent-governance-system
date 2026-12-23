@@ -5,7 +5,7 @@ Unites Door 1 (Closed-Loop Multi-Hop + Live Cold-Page Temporal Editing + Real Re
 Order-Preserving Contiguous RoPE MMU closing V33-CATCH-1 + ColBERT Baseline-Excess closing V33-CATCH-2)
 AND Door 2 (Instant-Mount Binary `.holo` v3 "HFS3" Cognitive Drives closing V33-CATCH-3 +
 4-Tenant Isolation + Keyed SHA-256 Capability Verification via Plugin #6) into our 14th official
-preregistered Wall-3 gate `catos-v30-99pct-os/010`, keeping ALL prior frozen V30/V31/V32/V33 and
+preregistered Wall-3 gate `catos-v30-99pct-os/011`, keeping ALL prior frozen V30/V31/V32/V33 and
 `v10`/`v16` artifacts 100% UNTOUCHED.
 
 Usage:
@@ -13,7 +13,7 @@ Usage:
     .venv-linux/bin/python -B -W error .../catos_v34_gate_suite.py --pilot
   Full 36-pair diagnostic (seed 340002, 12 pairs/stratum):
     .venv-linux/bin/python -B -W error .../catos_v34_gate_suite.py --diag-full
-  Freeze single virgin trial (ONLY after 010.plan.json is committed):
+  Freeze single virgin trial (ONLY after 011.plan.json is committed):
     .venv-linux/bin/python -B -W error .../catos_v34_gate_suite.py --freeze
   Independent scratch-only replay (leaves frozen files untouched):
     .venv-linux/bin/python -B -O -W error .../catos_v34_gate_suite.py
@@ -53,7 +53,7 @@ V32_SHA = "d954a63df04d685f193e675f17c1cb3304827ead85c1230d4a8eaf630d2900bb"
 V33_PAIRS_PATH = CATOS_DIR / "catos_v33_pairs.json"
 V33_SHA = "eddc4e929037f059ad4ab1b678983ffda49129981f53ed42e7002ea05f242205"
 
-PLAN_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "_research" / "gates" / "catos-v30-99pct-os" / "010.plan.json"
+PLAN_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "_research" / "gates" / "catos-v30-99pct-os" / "011.plan.json"
 PAIRS_PATH = CATOS_DIR / "catos_v34_pairs.json"
 RESULTS_PATH = CATOS_DIR / "catos_v34_results.json"
 
@@ -102,23 +102,23 @@ SEMANTIC_PARAPHRASE_BANK = [
     ("Topaz", "\nEntry: Swift arctic canine guarding frozen tundra bunker keeps Topaz stone.\n",
      "Which jewel does polar wolf protect inside icy cavern?"),
     ("Garnet", "\nEntry: Nocturnal woodland raptor perched atop tall timber tower keeps Garnet stone.\n",
-     "Which jewel does night owl protect upon old oak spire?"),
+     "Which jewel does night owl protect on old oak perch?"),
     ("Amethyst", "\nEntry: Giant marine mammal swimming beneath deep ocean reef keeps Amethyst stone.\n",
-     "Which jewel does huge whale protect under dark sea trench?"),
+     "Which jewel does huge whale protect below dark sea trench?"),
     ("Jade", "\nEntry: Golden desert feline prowling arid dune canyon keeps Jade stone.\n",
-     "Which jewel does wild lion protect across dry sand valley?"),
+     "Which jewel does wild lion protect inside dry sand gorge?"),
     ("Opal", "\nEntry: Antlered alpine deer climbing steep snowy summit keeps Opal stone.\n",
-     "Which jewel does mountain stag protect near rocky peak?"),
+     "Which jewel does highland stag protect on rocky peak?"),
     ("Quartz", "\nEntry: Tropical jungle primate swinging through dense vine canopy keeps Quartz stone.\n",
      "Which jewel does rain monkey protect amid lush tree branches?"),
     ("Ruby", "\nEntry: Armored coastal reptile nesting beside quiet tidal cove keeps Ruby stone.\n",
-     "Which jewel does beach turtle protect along calm shore bay?"),
+     "Which jewel does beach turtle protect on calm shore inlet?"),
     ("Sapphire", "\nEntry: Winged crimson insect hovering over fragrant meadow blossom keeps Sapphire stone.\n",
      "Which jewel does scarlet moth protect above sweet flower garden?"),
     ("Emerald", "\nEntry: Clever river rodent building muddy creek lodge keeps Emerald stone.\n",
      "Which jewel does stream beaver protect inside wet wooden dam?"),
     ("Turquoise", "\nEntry: Swift chestnut steed racing through sunlit clover pasture keeps Turquoise stone.\n",
-     "Which jewel does fast horse protect over bright grass field?"),
+     "Which jewel does fast horse protect over bright grass plain?"),
     ("Onyx", "\nEntry: Huge grey tusked mammal marching near muddy watering hole keeps Onyx stone.\n",
      "Which jewel does giant elephant protect beside savanna water basin?"),
     ("Citrine", "\nEntry: Silent glacial penguin diving below frigid polar shelf keeps Citrine stone.\n",
@@ -809,9 +809,15 @@ def run_pillar3_preregistered_gate(
     kern_exe: Path, plugins_dir: Path, mode: str
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     tok = Tokenizer.from_file(str(TOK_PATH))
-    # Pre-flight vocabulary & overlap invariant check BEFORE running ANY GPU work!
+    # Pre-flight vocabulary & strict mathematical zero-token-overlap invariant check BEFORE running ANY GPU work!
+    prose_toks = set()
+    for d in MESSY_PROSE_DOMAINS:
+        prose_toks |= set(tids(tok, d.format(i=100, h=150, m=20, q=5)))
     for ans, fact_txt, q_txt in SEMANTIC_PARAPHRASE_BANK:
         require(len(tids(tok, fact_txt)) <= 44 and len(tids(tok, q_txt)) <= 40, f"Bad S1 length on {ans}")
+        q_set = set(tids(tok, q_txt))
+        require(len(q_set & set(tids(tok, fact_txt))) == 0, f"S1 q/fact token overlap on {ans}")
+        require(len(q_set & prose_toks) == 0, f"S1 q/prose token overlap on {ans}")
     for subj, oldv, newv, r2, cool in COLD_PATCH_BANK:
         for w in (oldv, newv, cool):
             require(len(tids(tok, " " + w)) <= 2, f"Unexpected multi-tok S2 word {w}")
@@ -841,9 +847,9 @@ def run_pillar3_preregistered_gate(
         plan_sha = sha256_file(PLAN_PATH)
         min_eff = float(plan_obj["min_effect"])
         min_sig = float(plan_obj["min_signal"])
-        s1_name, s1_seed = "virgin_v34_holo_fs_instant_mount_e2e_s340301", 340301
-        s2_name, s2_seed = "virgin_v34_cold_page_patch_temporal_s340302", 340302
-        s3_name, s3_seed = "virgin_v34_multihop_multitenant_os_s340303", 340303
+        s1_name, s1_seed = "virgin_v34_holo_fs_instant_mount_e2e_s340401", 340401
+        s2_name, s2_seed = "virgin_v34_cold_page_patch_temporal_s340402", 340402
+        s3_name, s3_seed = "virgin_v34_multihop_multitenant_os_s340403", 340403
 
     drv_dir = SCRATCH / "gate_drives"
     drv_dir.mkdir(parents=True, exist_ok=True)
@@ -1310,7 +1316,7 @@ def run_pillar3_preregistered_gate(
 
     pairs_obj = {
         "plan_sha256": plan_sha,
-        "trials": [f"catos-v30-99pct-os-010-{mode}" if mode != "freeze" else "catos-v30-99pct-os-010-trial-1"],
+        "trials": [f"catos-v30-99pct-os-011-{mode}" if mode != "freeze" else "catos-v30-99pct-os-011-trial-1"],
         "rows": rows,
     }
     return pairs_obj, raw_strata
@@ -1361,7 +1367,7 @@ def main() -> int:
 
     results = {
         "version": "CatOS v3.1 (V34)",
-        "research_gate": "catos-v30-99pct-os/010",
+        "research_gate": "catos-v30-99pct-os/011",
         "mode": mode,
         "total_wall_seconds": round(time.perf_counter() - t_all, 2),
         "pillar1_plugins_lean_and_substrates": p1,
