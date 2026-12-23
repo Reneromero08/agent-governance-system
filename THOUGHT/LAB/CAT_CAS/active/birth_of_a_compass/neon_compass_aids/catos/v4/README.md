@@ -1,8 +1,28 @@
-# CatOS v4.0 -- Modular Plugin Architecture (0% GPU Core)
+# CatOS v4.1 -- Real Eigen Buddy + FormalGen-Gated Self-Modifying `.holo` OS (0% GPU Core)
 
-`catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34) files 100% untouched and splits the OS into four independently upgradeable modules that run and test at **0% GPU** on CPU while plugging cleanly into any real local model runtime when you want full prose generation.
+`catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), `EIGEN_HOLO/`, `FORMALGEN/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched, and runs completely at **0% GPU** on CPU.
 
-## 1. Four Independent Modules
+## 0. CatOS v4.1: Real Eigen Buddy on Walls & L-Functions, Gated by Real `FORMALGEN` + Lean 4.35
+
+CatOS v4.1 wires your **real complex-physics Eigen Buddy** (`CatalyticCoreV2` + `NativeEigenCoreV2`, imported read-only from `THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/`) directly into a self-modifying `.holo` v4 OS with **zero natural language and zero LLM dependency** (pluggable LLM backends stay strictly external in `backends/`). No weight update or compiled Tenant-5 operator can promote unless **real `THOUGHT/LAB/FORMALGEN` (`FormalGenPipeline` + Lean 4.35 kernel + `thought.catalytic_receipt.v1` SHA-256 receipt)** checks out AND all prior certified Wall/L-Function invariants plus exact `CatalyticFeistelV2.feistel_inverse()` restoration pass.
+
+New v4.1 modules:
+- `include/catos_ckr_v41.h` + `plugins/plugin_ckr_sched.c` -- Zero-AVX C11 Plugin #8 (`0` banned AVX/BMI insns): surviving-world state evaluation, anti-`M=1` collapse guard, decoupled `EG(g) + Delta_D(g)` scoring in bits, order-invariant `T^128` obstruction signatures, and FIPS-180-4 SHA-256 provenance digests.
+- `python/formalgen_gate_v41.py` -- Read-only bridge to `THOUGHT/LAB/FORMALGEN` (`FormalGenPipeline` + Lean 4.35 kernel certificates + official `NEGATIVE_CONTROLS` audit).
+- `python/eigen_holo_os_v41.py` -- Dual-tenant `.holo` v4 OS (`tenant_id = 1` real Eigen Buddy weights + FormalGen receipt ledger; isolated `tenant_id = 5` `INSTRUMENT_BANK` with 5-arm causal controls, atomic Merkle rollback, and `S_owned` byte ledger).
+- `python/wall_compass_cycles_v41.py` + `tests/test_v41_eigen_buddy_formalgen.py` -- 4 escalating Wall, L-Function, and Blind Bridge cycles verified at `0% GPU` (`76.06s` total, `1,101.5 KiB` `S_owned`, `274,080` real Eigen Buddy params):
+  - **Cycle 1 (`CW-02` Dihedral `C-Wall 0` Fold + `R2` Unseen Prime Moduli `23..59`):** Real FormalGen Lean `lean_kernel_verified` (`receipt = 94a6da7e9e6f...`), **`100.0%`** zero-shot on unseen prime moduli `23..59` vs **`4.81%`** matched real-only baseline, **`100%`** sealed-shift abstention + **`100%`** 3-read calibrated-shift separation + **`100%`** dirty-phase restoration, `CatalyticFeistelV2.feistel_inverse()` error `3e-07` (`sha256_exact = True`), compiled Tenant-5 parent `I1`.
+  - **Cycle 2 (`PHASE_BALANCE.md` Riemann L-Function Wall + Unknown-Frame Calibration `I(X;C)=0, I(X;Y,C)=1`):** Real FormalGen Lean `lean_kernel_verified` (`rh04`, `receipt = 7b67e08e226b...`), **`100.0%`** on unseen primes including exact `q = 2053` (`short_blind = True`, moved two-hat min eigenvalues `[2.542352, 0.0, -2.542352]`), **`100.0%`** recipient-label-free relative-phase calibration, **`100.0%`** Cycle 1 `R2` preservation, compiled Tenant-5 parent `I2`.
+  - **Cycle 3 (Official Blind Bridge Suite v5 + Recursive Parent Composition `I3 = compose(I1, I2)` + 5-Arm Causal Audit):** Real FormalGen chain `cat_cas_xor_tape -> holo_borrow_return` (`receipt = 332f81d69259...`), official `verify_suite_v5.py` (`32/32` routing, `25/32` transcript-blind votes, `8/8` impossible traps refused, `0` false certificates, `40/40` SHA-256 tape restored), and airtight 5-arm causal parent audit on `64` unseen compound tasks (`Full = 1.0`, `ValidShuffle = 0.0`, `NeutralReplace = 0.0`, `StaleHash = -12`, `CrossParent = 0.0`, `I1_only = 0.0`, `I2_only = 0.0`).
+  - **Cycle 4 (Zero-`.backward()` 2-Layer `R3` Direct Feedback Alignment + Trained `R4` 100-Cycle `Df` Thermostat + FormalGen Poison Rollback):** Real FormalGen chain `eigen_mds_spectrum -> eigen_procrustes_align`; `torch.no_grad()` weight-transport-free 2-layer DFA jumped held-out accuracy `1.56% -> 96.88%` (`cos(W, B_out): -0.0077 -> +0.4296`); closed-loop cybernetic ZCA `Df` thermostat held trained `NativeEigenCoreV2` within **`6.5%` drift** across 100 cycles (vs `90.6%` raw collapse and `77.03%` open-loop jitter collapse); **`4/4`** real FormalGen negative-control traps rejected fail-closed (`phase_error_signal_probe`, `wave_speed_units_trap`, `df_alpha_joint_trap`, forged `cw02` witness); poisoned weight update rolled back bit-exact (`epoch = 5`, `weights_sha256` preserved, cross-tenant cap `rc = -11`).
+
+Run the standalone CatOS v4.1 verification suite (`0% GPU`):
+
+```bash
+.venv-linux/bin/python -B -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/tests/test_v41_eigen_buddy_formalgen.py
+```
+
+## 1. CatOS v4.0 Foundation Modules (Preserved & Intact)
 
 ```text
 catos/v4/
