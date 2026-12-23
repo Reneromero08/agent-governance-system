@@ -1,0 +1,88 @@
+{
+  "census": {
+    "collisions_by_seed": [
+      7936,
+      5804,
+      5710,
+      5704,
+      5706,
+      5704,
+      5704,
+      5706
+    ],
+    "equal_cases": 2048,
+    "equal_extra_x_reads": 5,
+    "exact_and_restored": 524288,
+    "full_endpoints_and_restorations": 2048,
+    "pairs_with_n_bad_points": {
+      "0": 29238,
+      "1": 24110,
+      "2": 11932
+    },
+    "unequal_cases": 522240,
+    "unequal_extra_x_reads": 239870,
+    "worst_extra_x_reads": 5,
+    "wrong_without_fallback": 47974
+  },
+  "full_core": {
+    "borrowed": {
+      "bits": [
+        91,
+        160,
+        204,
+        264,
+        356
+      ],
+      "marginal": 1.4375,
+      "verdict": "PRUNED_NO_SUB_SQRT_SCALING"
+    },
+    "direct": {
+      "bits": [
+        15,
+        23,
+        39,
+        71,
+        135
+      ],
+      "marginal": 1.0,
+      "verdict": "PRUNED_NO_SUB_SQRT_SCALING"
+    }
+  },
+  "sha256": {
+    "borrowed_point_check.py": "0ebda0d7b465f3866d32e2eefa1ff3f6b23a4e36298ab5ed7ebed10a5dae0f02",
+    "cand_s5_borrowed_point.py": "5cf67db355a2f235de81018a8d78945d567128edecad2cf7787ba9543a0c125f",
+    "core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb"
+  },
+  "width_k_prime_max_mean_bound": [
+    [
+      8,
+      3,
+      11,
+      1.25
+    ],
+    [
+      16,
+      8,
+      257,
+      0.03125
+    ],
+    [
+      32,
+      10,
+      1031,
+      0.064453125
+    ],
+    [
+      64,
+      12,
+      4099,
+      0.0634765625
+    ],
+    [
+      128,
+      14,
+      16411,
+      0.0626220703125
+    ]
+  ]
+}

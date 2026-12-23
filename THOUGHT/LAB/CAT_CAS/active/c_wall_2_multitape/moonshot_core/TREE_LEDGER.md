@@ -284,3 +284,6 @@ balanced_s5_pingpong prior [cursor](candidates/cand_s5_regen.py) rerun pruned (0
 ### 2026-12-22 · KBQA · shared_reversible_action · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/ACTION_RESULT.md) · [Candidate](candidates/cand_s5_action.py) · Common input perturbation needs response rank in borrowed bits. Repeated access escapes this contract.
 balanced_s5_pingpong pruned (0.307 s). At 128, 8,672 cold bits vs direct 208. Exact restoration in 1,590 seeded transfers. [KBQA-20261222065021](../../../../_refactor/handoffs/KBQA-20261222065021.md).
+### 2026-12-23 · KBQA · borrowed_evaluation_point · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/BORROWED_POINT_RESULT.md) · [Candidate](candidates/cand_s5_borrowed_point.py) · All 524,288 late comparisons exact with restoration. Every selector admits a collision.
+balanced_s5_pingpong pruned (0.0154 s). Total charged width remains linear. Uniform starting tape helps expected unequal rereads only. [KBQA-20261223203523](../../../../_refactor/handoffs/KBQA-20261223203523.md).
