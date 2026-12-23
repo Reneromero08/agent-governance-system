@@ -296,7 +296,7 @@ class CatOSV4Engine:
         import eigen_hunter_gpu_v47 as eh47  # noqa: PLC0415
         import eigen_hunter_v48 as eh48  # noqa: PLC0415
         return {
-            "catos_version": "4.8",
+            "catos_version": "4.9",
             "governor_mode": self.governor.gear_name,
             "gear_status": self.gear_info,
             "plugins": {
@@ -305,6 +305,7 @@ class CatOSV4Engine:
                 "eigen_v3_gpu_ptx_so": str(self.ram.gpu_so),
                 "eigen_hunter_gpu_ptx_so": str(eh47.SO_PATH),
                 "eigen_hunter_v48_ptx_so": str(eh48.SO_PATH),
+                "ebv4_triton_v49_py": str(V4_DIR / "python" / "ebv4_turbo_v49.py"),
                 "cuda_torch_gpu_venv": str(ct47.GPU_VENV_PY) if ct47.gpu_venv_available() else "not_installed",
             },
             "external_llm_driver": {
@@ -472,6 +473,11 @@ class CatOSV4Engine:
         import eigen_hunter_v48 as eh48  # noqa: PLC0415
         return eh48.run_v48_turbo_and_wall3_sa_suite(gear=self.governor.gear_name)
 
+    def run_v49_ebv4_turbo_suite(self) -> Dict[str, Any]:
+        """Run CatOS v4.9: Fused Triton EBv4 + O(log T) Pebbling + SL(2d) Commutator + Matched Transformer."""
+        import ebv4_turbo_v49 as eb49  # noqa: PLC0415
+        return eb49.run_v49_ebv4_turbo_suite(gear=self.governor.gear_name)
+
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="CatOS v4 Unified Self-Aware Fair-Share Live Engine")
@@ -488,6 +494,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--v47-plugin12", action="store_true", help="Run CatOS v4.7 Plugin #12 PTX 4-shear trainer + C-Wall 3 hunter")
     ap.add_argument("--v47-cuda-torch", action="store_true", help="Run CatOS v4.7 isolated RTX 3060 CUDA PyTorch paired benchmark")
     ap.add_argument("--v48-turbo", action="store_true", help="Run CatOS v4.8 Plugin #13 turbo L=256..1024 + GPU Wall-3 SA & S_32 lift")
+    ap.add_argument("--v49-ebv4-turbo", action="store_true", help="Run CatOS v4.9 fused Triton EBv4 + O(log T) pebbling + SL(2d) commutator suite")
     ap.add_argument("--mount-dir", default=str(V4_DIR), help="Workspace directory to mount in .holo v4")
     ap.add_argument("--drive", default=str(DEFAULT_ENGINE_DRIVE), help="Output .holo v4 drive path")
     args = ap.parse_args(argv)
@@ -525,6 +532,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             ran_any = True
         if args.v48_turbo:
             out["v48_turbo"] = eng.run_v48_turbo_suite()
+            ran_any = True
+        if args.v49_ebv4_turbo:
+            out["v49_ebv4_turbo"] = eng.run_v49_ebv4_turbo_suite()
             ran_any = True
         if args.cycles > 0:
             cyc_rows = []

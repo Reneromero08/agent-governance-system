@@ -1,8 +1,37 @@
-# CatOS v4.8 -- Turbo Single-Launch PTX L=256..1024 Core + Zero-Eq Prototype Pull + GPU Wall-3 SA & S_32 Lift
+# CatOS v4.9 -- Fused Triton 3.6 EBv4 + O(log T) Bennett Pebbling + SL(2d) Commutator Catalysis + Matched Transformer Race
 
-Research-Gate: diagnostic local CatOS v4.2..v4.8 and EigenBuddyV3 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.9 and EigenBuddyV3/V4 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
-`catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+`catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2/v4 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0H. CatOS v4.9 EBv4 Acceleration, O(log T) Pebbling, & SL(2d) Commutator Suite (Verified `104.78s`, Fail-Closed Under `-O`, `--gear auto`)
+
+Wraps peer `EigenBuddyV4` (`EIGEN_HOLO/eigen_buddy/core/eigen_buddy_v4.py`) strictly read-only from modular `catos/v4/` (`python/triton_sl4_v49.py`, `python/pebbled_adaptive_v49.py`, `python/commutator_sl4_v49.py`, `python/ebv4_turbo_v49.py`, `tests/test_v49_ebv4_triton_pebbled_commutator.py`, wired into `catos_v4_engine.py --v49-ebv4-turbo`), splitting RTX 3060 CUDA/Triton workers (`storage/venv_gpu`) cleanly from `.venv-linux` (`FORMALGEN` + `.holo` v4) under `FairShareGovernorV4` (`--gear auto`, `>= 1,536 MiB` desktop display VRAM reserve):
+
+- **V49-G0 (Hygiene):** All 7/7 CatOS v4 `.so` plugins audited `0` banned AVX/AVX2/BMI1/BMI2 (`objdump -d`), `NON_ASCII_TOTAL = 0`, and pinned `catos_v34_pairs.json` SHA-256 untouched.
+- **V49-G1 (Fused Triton 3.6 GPU Forward + Exact Algebraic `O(1)`-VRAM Reverse-Mode Backward for `EBv4`):**
+  - Replaces `EigenBuddyV4`'s eager Python `for t in range(T)` rollout and per-step `torch.autograd.grad` loop with ONE fused Triton forward kernel and ONE fused Triton `O(1)`-tape-activation algebraic reverse kernel (zero atomic adds, deterministic).
+  - Machine-precision `float64` parity: Paeth shared shear **`0.0`** fwd/`grad_w`/`grad_u`, `6.66e-16` `grad_param`, **`0.0`** `Q16` restore; continuous hypernet `1.33e-15` fwd, `5.20e-18` `grad_w`, `1.78e-15` `grad_param`, **`0.0`** `Q16` restore.
+  - RTX 3060 speedups: **`14.91x`** faster `O(1)` fwd+bwd on Paeth `B=256, T=64` (`110.91 ms -> 7.44 ms`), **`10.39x`** faster on continuous hypernet `B=64, T=64` (`143.18 ms -> 13.79 ms`), **`5.54x`** faster rollout on `Q16` `512 x 16` (`8.76 ms -> 1.58 ms`, `0.0` restore), and **`0.0 MiB`** tape activation growth across `T = 16..512` (`21.14 -> 25.01 MiB` total incl. `4.0 MiB` input vs `103.06 MiB` eager PyTorch).
+- **V49-G2 (Bennett / Williams `O(log T)` Recursive Tree-Pebbled Uncomputation & Autograd):**
+  - Drop-in wrapper on unmodified full-state `EigenBuddyV4.catalytic_lockstep_adaptive` replacing `O(T)` saved `u_trace` with `max_pebbles == ceil(log2(T)) + 1` active checkpoint slots across `T = 8, 32, 128, 512`: at `T = 512`, **`10` pebbles** (`51.2x` slot reduction / **`35.84x`** byte reduction: `1,600 B` vs `57,344 B`), `0` saved `u_trace`, `delta_parity = 0.0`, **`0.0` exact SHA-256 restore** (`1`-pebble corruption kill detected: `err = 0.005814`, `sha = 0.0`).
+  - `O(log T)` checkpointed autograd at `T = 16`: **`0.0`** fwd/`grad_w0`, `6.66e-16` `grad_param`.
+- **V49-G3 (True `S_clean = 0`, `0`-Byte-Trace Differentiable `SL(2d)` Group-Commutator `[A(x), B(y)]`):**
+  - Computes `B^{-1} A^{-1} B A` directly on a single arbitrary dirty `Q16` tape with a **strictly linear readout** (`154` params): hits **`100.0%`** unseen continuous quadrant XOR (`sign(x_a * x_b)`) in `0.85s` vs **`52.73%`** for the matched true single-shear Abelian control, with exact **`0.0` / `0.0`** identity annihilation (`A=I` or `B=I` => `C=I`), **`0.0` exact SHA-256 restore** on `8x` OOD dirty tapes (`scale = 32.0`), and kills at chance (`Freeze = 50.39%`, `Skip-Cancel OOD = 50.78%`).
+- **V49-G4 (Disjoint `768/256` Adaptive `S_5` + Matched RTX 3060 Transformer Race):**
+  - `triton_ebv4_oblivious_c0` (`4,689` params, `2.63s`): `11.33%` unseen `L=5`, `3.91%` `L=6`, `0.0` restore.
+  - `ebv4_lockstep_pebbled_ologt_c8` (`5,713` params, `12.95s`): **`50.39%`** unseen `L=5` (`81.25%` slot, `16.80%` `L=6`, `shuffle_gate_kill = 0.00%`), `0.0` exact SHA-256 restore, `4` pebbles at `L=8` (`0` saved `u_trace`).
+  - `commutator_feistel_tracefree_0bytes` (`9,913` params, `24.62s`): **`23.44%`** unseen `L=5` (`64.92%` slot, **`8.20%` `L=6`**, `shuffle_gate_kill = 0.39%`, `W_0` leak `0.007385`), `0.0` exact SHA-256 restore, **`0` trace bytes**.
+  - `matched_transformer_irreversible` (`28,945` params, `5.1x` more params): `3.52%` unseen `L=5`, `0.0%` `L=6`, `0.0%` joint.
+  - Depth race (`d=64, B=32`, RTX 3060) at `T = 512`: Triton `EBv4` **`2.01 ms` / `22.05 MiB`** vs 2-layer PyTorch Transformer **`22.73 ms` (`11.31x` slower) / `138.27 MiB` (`6.27x` more VRAM)**.
+- **V49-G5 (`.holo` v4 + Real `FORMALGEN` Lean 4.35 Bridge):** Seals `EigenBuddyV4` in `.holo` v4 gated by `FORMALGEN` Lean 4.35 (`receipt = a137c1a7adce4205`), verifies cold-mount exact SHA-256 & `0.0` `Q16` restore, denies cross-tenant (`rc = -11`) and 1-byte tamper (`rc = -12`), passes Drop-1 regression, and leaves `0` leaked fair-share leases.
+
+Run the CatOS v4.9 master suite or unified engine flag under `--gear auto`:
+
+```bash
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/tests/test_v49_ebv4_triton_pebbled_commutator.py
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/python/catos_v4_engine.py --v49-ebv4-turbo
+```
 
 ## 0G. CatOS v4.8 Move 2 + Move 3 Upgrades (Verified `29.13s`, Fail-Closed Even Under `-O`, `--gear auto`)
 

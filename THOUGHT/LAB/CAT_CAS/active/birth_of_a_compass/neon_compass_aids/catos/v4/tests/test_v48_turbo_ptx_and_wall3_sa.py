@@ -182,7 +182,7 @@ def main() -> int:
         text=True,
     )
     st_json = json.loads(st_out)["status"]
-    _req(st_json["catos_version"] == "4.8", f"Unexpected version: {st_json}")
+    _req(tuple(int(x) for x in st_json["catos_version"].split(".")) >= (4, 8), f"Unexpected version: {st_json}")
     _req("eigen_hunter_v48_ptx_so" in st_json["plugins"], "Missing Plugin #13 in status")
 
     drop1 = subprocess.run(
