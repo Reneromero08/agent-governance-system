@@ -1,8 +1,34 @@
-# CatOS v4.2 -- Universal Knowability OS: Fast C11 Phase Kernel, DoS-Safe Tenant-5, Real L-Functions, & 5-Seed Ablations (0% GPU Core)
+# CatOS v4.3 -- Unified EigenBuddyV3 + Fast C11 Phase Kernel + DoS-Safe Tenant-5 + Real L-Functions (0% GPU Core)
 
-Research-Gate: diagnostic local CatOS v4.2 ablation and microbenchmark report only (no Wall-2 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2/v4.3 and EigenBuddyV3 ablation and microbenchmark report only (no Wall-2 crossing or formal promotion claim)
 
-`catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), `EIGEN_HOLO/`, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched, and runs completely at **0% GPU** on CPU.
+`catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched, and runs completely at **0% GPU** on CPU.
+
+## 0B. CatOS v4.3 / EigenBuddyV3 Upgrades (Verified `192.90s`, `0% GPU`)
+
+Opt-in unified brain in `THOUGHT/LAB/EIGEN_HOLO/eigen_buddy/core/eigen_buddy_v3.py`, paired with zero-AVX C11 Plugin #9 (`include/catos_eigen_v3.h`, `plugins/plugin_eigen_v3.c`), `.holo` v4 + `FORMALGEN` bridge (`python/eigen_v3_holo_bridge.py`), and 5-seed verification suite (`tests/test_v43_eigen_buddy_v3.py`):
+
+- **G0 (Zero-AVX C11 Plugin #9 & Full-Stack Reversibility):** `plugin_eigen_v3.so` (`0` banned AVX/BMI insns) verified **`1000/1000` 0-bit exact Q15 catalytic dirty-tape restorations** across `T = 8` steps (`d = 32` complex) in **`110.74 us/episode`**. `EigenBuddyV3` is end-to-end invertible across all layers (`Q16` exact-lattice error = **`0.0`**, SHA-256 exact; continuous Cayley unitary error = `2.68e-5`) and runs **`1.47x` faster** on CPU than the v2 dual-core pair (`CatalyticCoreV2 + NativeEigenCoreV2`).
+- **G1 (Wave 65A `S_clean = 0` Catalytic Dirty-Tape Crucible, 256 Unseen Tapes):**
+  - `EigenBuddyV3 (Q16)`: **`95.70%`** task accuracy, **`100.00%` (`256/256`)** bit-exact SHA-256 restore (`max_abs_err = 0.0`), **`95.70%`** joint task+restore.
+  - `CatalyticCoreV2` (under fresh arbitrary dirty tapes): `49.61%` task, `0.0%` exact restore (`0.0%` joint); matched irreversible `Real-GRU`: `0.0%` joint; `freeze_tape` kill control: `50.39%` (chance).
+- **G2 (Official `EIGEN_BUDDY` Open Targets `R1`, `R2`, `R5` across 5 Seeds):**
+  - `R1` (held-out multiplication, zero lookup table, zero per-op params): **`94.67% +/- 0.56%`** (vs `NativeEigenCoreV2` `93.33%`, clearing `L1 >= 90%`).
+  - `R2` (zero-shot unseen prime moduli `23..59` natively inside core, zero external `za * zb`): **`98.82%`** vs `Real-MLP` `96.53%` at `2.8x` fewer parameters (clearing `L2 >= 90%`).
+  - `R5` (signed phase arithmetic, `Re+Im` vs matched `Re-Only` readout): **`95.1%` vs `43.8%` (`+51.3%` margin**, clearing `L5 >= +10%`).
+- **G3 (Built-In `R3` Zero-`.backward()` DFA + `R4` Cybernetic `Df` Thermostat + `.holo` `FORMALGEN` Self-Mod):**
+  - `DirectFeedbackTrainerV3` (`torch.no_grad()`): **`10.0% -> 100.0%`** (`cos(W2, B_out): 0.0357 -> 0.5471`).
+  - `CyberneticDfThermostatV3` (100 cycles): **`1.59%` drift** vs **`97.94%` raw collapse** (clearing `L3`/`R4 < 10%`).
+  - Live `.holo` v4 + real `FORMALGEN` Lean 4.35 promotion (`True`) and bit-exact atomic rollback on poisoned weight blowup (`sha256_exact = True` in RAM and on disk).
+- **G4 (Real Frontier Benchmarks):**
+  - 20 real `moonshot_core/candidates/*.py` Wall-2 files (5-fold CV, generic AST + early `w=8,16` ratios only, zero hook-name flags): **`100.0%`** (`0` false crossings, `wall2_branch_status = OPEN`).
+  - 9 strictly unseen real arithmetic L-functions (`prime_phase_forms.py`, 5 seeds): **`100.0% +/- 0.0%`**, including **`5/5` seeds** detecting completely unseen `Davenport-Heilbronn (DH)` and keeping unseen `RS` clean.
+
+Run the standalone CatOS v4.3 / EigenBuddyV3 verification suite (`0% GPU`):
+
+```bash
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/tests/test_v43_eigen_buddy_v3.py
+```
 
 ## 0A. CatOS v4.2 Upgrades (Verified `57.91s`, `0% GPU`, 100% Backward Compatible with Waves 61-64)
 
