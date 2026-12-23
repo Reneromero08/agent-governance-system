@@ -621,6 +621,86 @@ class ExecutableTenant5BankV42:
             self.drive.close()
             self.drive = None
 
+    @classmethod
+    def mount_existing(
+        cls,
+        holo_path: Path,
+        torus_plugin: hv4.TorusV4Plugin,
+        ckr_plugin: CkrSchedPlugin,
+    ) -> "ExecutableTenant5BankV42":
+        """Cold-restart a sealed Tenant-5 `.holo` v4 drive from disk, re-verifying Merkle & C11 provenance."""
+        obj = cls.__new__(cls)
+        obj.holo_path = Path(holo_path)
+        obj.torus = torus_plugin
+        obj.ckr = ckr_plugin
+        obj.instruments = {}
+        obj.name_to_id = {}
+        obj._compiled_fns = {}
+        obj._next_id = 1
+        obj.drive, _ = hv4.HoloDriveV4.mount(
+            obj.holo_path,
+            master_nonce=cls.NONCE,
+            plugin=torus_plugin,
+            full_audit=True,
+        )
+        ok, rc = obj.drive.full_audit()
+        if not ok or rc != 0:
+            obj.close()
+            raise RuntimeError(f"Tenant-5 cold-restart Merkle audit failed (rc={rc})")
+
+        # Reassemble each `t5_inst_*.json` file from live pages and fail-closed re-verify provenance!
+        file_chunks: Dict[str, List[Tuple[int, int, str]]] = {}
+        for idx, p in enumerate(obj.drive.pages):
+            if p.page_epoch >= p.valid_epoch and p.rel_path.startswith("t5_inst_") and p.rel_path.endswith(".json"):
+                file_chunks.setdefault(p.rel_path, []).append((p.line_start, idx, obj.drive.read_page(idx)))
+
+        for rel_path in sorted(file_chunks):
+            chunks = sorted(file_chunks[rel_path], key=lambda t: (t[0], t[1]))
+            pg_id = chunks[0][1]
+            # Strip `[FILE: ...]` header prepended by HoloDriveV4 if present
+            raw_parts = []
+            for _, _, txt in chunks:
+                if txt.startswith("[FILE: "):
+                    nl = txt.find("\n")
+                    txt = txt[nl + 1 :] if nl >= 0 else ""
+                raw_parts.append(txt)
+            rec = json.loads("\n".join(raw_parts))
+            iid = int(rec["instrument_id"])
+            name = str(rec["name"])
+            domain = str(rec["domain"])
+            parent_ids = tuple(int(x) for x in rec["parent_ids"])
+            code_src = str(rec["code_source"])
+            code_sha = hashlib.sha256(code_src.encode("ascii")).hexdigest()
+            if code_sha != str(rec["code_sha256"]):
+                obj.close()
+                raise RuntimeError(f"Cold-restart code_sha256 mismatch for {name}")
+            fg_hash = str(rec["formalgen_receipt_hash"])
+            prov = ckr_plugin.provenance_sha256(code_sha, list(parent_ids), fg_hash)
+            if prov != str(rec["provenance_sha256"]):
+                obj.close()
+                raise RuntimeError(f"Cold-restart C11 provenance_sha256 mismatch for {name}")
+            fn = verify_and_compile_instrument(code_src)
+            sig = torus_plugin.encode_text(f"{domain} {name}")
+            inst = ExecutableInstrumentV42(
+                instrument_id=iid,
+                name=name,
+                domain=domain,
+                epoch=int(obj.drive.drive_epoch),
+                code_source=code_src,
+                code_sha256=code_sha,
+                parent_ids=parent_ids,
+                formalgen_receipt_hash=fg_hash,
+                obstruction_sig=sig,
+                provenance_sha256=prov,
+                page_id=pg_id,
+            )
+            obj.instruments[iid] = inst
+            obj.name_to_id[name] = iid
+            obj._compiled_fns[iid] = fn
+            if iid >= obj._next_id:
+                obj._next_id = iid + 1
+        return obj
+
     def compile_instrument(
         self,
         name: str,

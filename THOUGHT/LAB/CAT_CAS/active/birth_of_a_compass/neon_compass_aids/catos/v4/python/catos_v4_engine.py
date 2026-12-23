@@ -426,6 +426,32 @@ class CatOSV4Engine:
         }
 
 
+    def run_wall2_microscope(self) -> Dict[str, Any]:
+        """Run Move 2: Desktop-safe RTX 3060 PTX Wall-2 S_5 & TreeEval microscope under active gear."""
+        import wall2_gpu_microscope_v46 as w2m  # noqa: PLC0415
+        with w2m.Wall2GpuMicroscopeV46(gear=self.governor.gear_name, registry_path=self.governor.registry_path) as mic:
+            return mic.run_full_wall2_microscope_suite()
+
+    def run_nonabelian_v3(self) -> Dict[str, Any]:
+        """Run Move 1A: Non-abelian S_5 & multi-step nonlinear XOR EigenBuddyV3 catalytic benchmarks."""
+        import eigen_v3_nonabelian_v46 as na46  # noqa: PLC0415
+        s5 = na46.run_nonabelian_s5_catalytic_benchmark()
+        xor = na46.run_nonlinear_xor_horizon_benchmark()
+        return {"passed": bool(s5["passed"] and xor["passed"]), "nonabelian_s5": s5, "nonlinear_xor_horizons": xor}
+
+    def run_open_world_repair(self, work_dir: Optional[Path] = None) -> Dict[str, Any]:
+        """Run Move 1B: Zero-LLM w_other surprise -> residual synthesis -> FORMALGEN -> cold-restart transfer."""
+        import open_world_repair_v46 as ow46  # noqa: PLC0415
+        wdir = work_dir or (REPO_ROOT / "LAW" / "CONTRACTS" / "_runs" / "_tmp" / "catos_v46_open_world")
+        return ow46.run_open_world_repair_cycle_v46(
+            work_dir=wdir,
+            gear=self.governor.gear_name,
+            formalgen=self.formalgen,
+            torus_plugin=self.torus,
+            ckr_plugin=self.ckr,
+        )
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="CatOS v4 Unified Self-Aware Fair-Share Live Engine")
     ap.add_argument("--gear", choices=GEAR_NAMES, default="auto", help="Resource gear (auto|eco|balanced|turbo|max100)")
@@ -435,6 +461,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--benchmark-gears", action="store_true", help="Benchmark all 4 static gears on 64 MiB CPU OpenMP + RTX 3060 PTX")
     ap.add_argument("--demo-unbounded", action="store_true", help="Run O(1)-RAM unbounded-depth + 64 MiB catalytic RAM demo")
     ap.add_argument("--parallel-bench", action="store_true", help="Benchmark parallel multi-seed EigenBuddyV3 speedup")
+    ap.add_argument("--wall2-microscope", action="store_true", help="Run RTX 3060 PTX Wall-2 S_5 & TreeEval microscope")
+    ap.add_argument("--nonabelian-v3", action="store_true", help="Run EigenBuddyV3 non-abelian S_5 & nonlinear XOR benchmarks")
+    ap.add_argument("--open-world-repair", action="store_true", help="Run zero-LLM w_other surprise -> FORMALGEN self-repair cycle")
     ap.add_argument("--mount-dir", default=str(V4_DIR), help="Workspace directory to mount in .holo v4")
     ap.add_argument("--drive", default=str(DEFAULT_ENGINE_DRIVE), help="Output .holo v4 drive path")
     args = ap.parse_args(argv)
@@ -454,6 +483,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             ran_any = True
         if args.parallel_bench:
             out["parallel_multiseed"] = benchmark_parallel_multiseed(gear=args.gear)
+            ran_any = True
+        if args.wall2_microscope:
+            out["wall2_gpu_microscope"] = eng.run_wall2_microscope()
+            ran_any = True
+        if args.nonabelian_v3:
+            out["nonabelian_v3"] = eng.run_nonabelian_v3()
+            ran_any = True
+        if args.open_world_repair:
+            out["open_world_repair"] = eng.run_open_world_repair()
             ran_any = True
         if args.cycles > 0:
             cyc_rows = []

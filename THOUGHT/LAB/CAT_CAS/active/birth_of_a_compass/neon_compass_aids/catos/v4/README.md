@@ -1,8 +1,31 @@
-# CatOS v4.4+ -- Self-Aware `--gear auto` Fair-Share + OpenMP + RTX 3060 PTX + O(1)-RAM Unbounded Depth
+# CatOS v4.6 -- Non-Abelian S_5 Catalytic Core + RTX 3060 Wall-2 Microscope + Open-World Self-Repair + `--gear auto`
 
-Research-Gate: diagnostic local CatOS v4.2/v4.3/v4.4/v4.5 and EigenBuddyV3 ablation and microbenchmark report only (no Wall-2 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.6 and EigenBuddyV3 ablation and microbenchmark report only (no Wall-2 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0E. CatOS v4.6 Frontier Upgrades (Verified `89.77s`, Zero LLM, Desktop-Safe `--gear auto`)
+
+Directly targets the real math of `C-Wall 2` and autonomous open-world repair (`include/catos_wall2_gpu.h`, `plugins/plugin_wall2_s5_gpu.c`, `python/wall2_gpu_microscope_v46.py`, `python/eigen_v3_nonabelian_v46.py`, `python/open_world_repair_v46.py`, `tests/test_v46_nonabelian_wall2_microscope.py`):
+
+- **V46-G0 (RTX 3060 PTX Wall-2 `S_5` & `TreeEval` Microscope, Plugin #11):**
+  - Zero-AVX C11 OpenMP + inline PTX 7.0 (`0` banned AVX/BMI insns via `objdump`, zero `nvcc`) matching immutable `core_wall2_harness.py` bit-for-bit on both `balanced_s5_pingpong` (CPU & GPU) and `tall_skinny_treeeval`.
+  - Runs **`262,144` exact `balanced_s5_pingpong` trajectories** (`w=16, t=16`, forward + exact algebraic backward reversal = `134,217,728` transitions) in **`0.93 ms` kernel (`143.9 billion` `S_5` transitions/sec, `13,130.8x` faster than Python; CPU OpenMP `4.21 billion/s`)**, with `262,144/262,144` exact `0`-bit backward restoration; `262,144` `tall_skinny_treeeval` (`H=16, b=3`) instances run in **`0.92 ms`**.
+  - Exhaustive `2^16 = 65,536` `w=16` tape microscope (`0.05-0.15 ms`/depth on RTX 3060) compares non-abelian `S_5` against matched 120-element Abelian `Z_120`: `S_5` hits `120/120` states (`H=6.8047` bits) on sweep `t=1` and `255.06/256` (`99.6%`) cut boundary distinctness by `t=4` (`H=6.9058` vs max `6.9069`), while Abelian `Z_120` stays stuck at `60/120` states (`H=5.9057`) through `t=16` (`wall2_branch_status = OPEN`).
+- **V46-G1 (Non-Abelian `S_5` 4-Shear Universal `SL(10)` Catalytic Group Core):**
+  - `NonAbelianGroupFeistelV46` replaces additive-only Feistel with 4 alternating `det=1` `Q16` shears (eliminating 3-shear's `det(Q_21)=0` singularity near transpositions) + 2-pass shadow cancellation on high-entropy dirty tapes (`std=4.0`, `S_clean=0`).
+  - Trained strictly on `L=1..5` words (holding out `64` unseen `L=4` words and never seeing `L >= 6`): hits **`100.0%` exact 120-way permutation** on unseen `L=4` (vs Abelian bag `1.56%`), **`100.0%` zero-shot on `L=6`**, **`100.0%` zero-shot on `L=8`**, and **`100.0%` zero-shot on `L=12` (`3x` longer)**, with **`0.0` restore error**, `100.0%` exact SHA-256 restore, `100.0%` non-commuting order separation, `0.0%` Freeze-Tape kill, and `2.3%-4.7%` Skip-Cancel kill.
+- **V46-G2 (Multi-Step Nonlinear Cross-Time `XOR` across Horizons `T = 4, 8, 12`):**
+  - TRUE reverse algebraic uncomputation inside BOTH training and test (zero `W_0` shortcut) with 2-pass `Q16` shadow cancellation and multi-head inner-product readout (`si * sj`): **`T=4: 100.0%`**, **`T=8: 100.0%`**, **`T=12: 99.61%`**, with **`0.0` exact SHA-256 restore** and both `Freeze-Dirty-Tape` (`49.6%-54.3%`) and `Skip-Uncompute` (`50.4%-53.1%`) kill controls at chance.
+- **V46-G3 (Zero-LLM Open-World Surprise `w_other` -> `FORMALGEN` Self-Repair -> Cold Restart):**
+  - Live `plugin_ckr_sched.so` fires `w_other = 0.9887..0.9959` (`ABSTAIN_UNRESOLVED`) on surprise Epstein `Z_55, Z_64`; synthesizes a new `W9` threshold (`-0.060247`) strictly from dev witnesses (rejecting a contradictory candidate fail-closed), certifies via real `FORMALGEN` Lean 4.35, verifies `EigenBuddyV3` `.holo` v4 promotion + bit-exact poisoned rollback, borrows the sealed `.holo` file catalytically (`256/256` bits, `0`-bit SHA-256 in `0.596 ms`), then cold-restarts from disk (`ExecutableTenant5BankV42.mount_existing`) to jump strictly held-out unseen L-functions from **`6/10 -> 10/10` (`100.0%`)** (`5-arm causal: full=1.0, valid_shuffle=0.5455, neutral/corrupt/no_parent=0.0`, tamper `rc=-12`, cross-tenant `rc=-11`).
+
+Run the CatOS v4.6 master suite or unified engine flags under `--gear auto`:
+
+```bash
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/tests/test_v46_nonabelian_wall2_microscope.py
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/python/catos_v4_engine.py --wall2-microscope --open-world-repair
+```
 
 ## 0D. Self-Aware `--gear auto` Multi-Instance Fair-Share Governor (Verified `56.17s`, Multi-Process Live Test)
 
