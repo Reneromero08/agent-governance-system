@@ -48,7 +48,7 @@ def build_eigen_v3_plugin(build_dir: Optional[Path] = None) -> Path:
     src_mtime = max(EV3_SRC.stat().st_mtime, EV3_HDR.stat().st_mtime)
     if so_path.is_file() and so_path.stat().st_mtime >= src_mtime:
         return so_path
-    cmd = ["gcc", *hv4.C_FLAGS, "-fPIC", "-shared", str(EV3_SRC), "-lm", "-o", str(so_path)]
+    cmd = ["gcc", *hv4.C_FLAGS, "-O3", "-fopenmp", "-fPIC", "-shared", str(EV3_SRC), "-lm", "-o", str(so_path)]
     r = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, check=False)
     if r.returncode != 0:
         raise RuntimeError(f"Failed compiling plugin_eigen_v3.so:\n{r.stderr}")

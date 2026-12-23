@@ -19,7 +19,11 @@
 
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#ifdef _OPENMP
+#include <omp.h>
+#endif
 
 #include "../include/catos_eigen_v3.h"
 #include "../../include/catos_plugin_abi.h"
@@ -226,6 +230,165 @@ int ev3_complex_phase_mul_q15(
         out_im[i] = (int32_t)((ar * bi + ai * br) >> EV3_Q15_SHIFT);
     }
     return EV3_OK;
+}
+
+/* ============================================================================
+ * Megabyte-Scale Multi-Core OpenMP Exact Catalytic RAM Engine (v4.4)
+ * Matches plugin_eigen_v3_gpu.c PTX kernel BIT-FOR-BIT!
+ * ========================================================================== */
+static inline uint32_t ev3_mix_u32(uint32_t x, uint32_t key, uint32_t idx) {
+    uint32_t h = x ^ key ^ (idx * 2654435761U);
+    h ^= (h >> 16);
+    h *= 2246822519U;
+    h ^= (h >> 13);
+    h *= 3266489917U;
+    h ^= (h >> 16);
+    return h;
+}
+
+int ev3_omp_feistel_borrow(
+    uint32_t *tape_u32,
+    size_t n_pairs,
+    const uint32_t *step_keys,
+    uint32_t T,
+    const uint32_t *inject_idx,
+    const int32_t *inject_delta,
+    size_t K,
+    int n_threads
+) {
+    if (!tape_u32 || !step_keys || n_pairs == 0ULL || T == 0U) return EV3_ERR_ARG;
+#ifdef _OPENMP
+    if (n_threads > 0) omp_set_num_threads(n_threads);
+#else
+    (void)n_threads;
+#endif
+    uint32_t *L = tape_u32;
+    uint32_t *R = tape_u32 + n_pairs;
+
+    for (uint32_t t = 0U; t < T; t++) {
+        uint32_t k0 = step_keys[t];
+        uint32_t k1 = k0 ^ 0x9e3779b9U;
+#ifdef _OPENMP
+        #pragma omp parallel for schedule(static)
+#endif
+        for (size_t i = 0ULL; i < n_pairs; i++) {
+            uint32_t idx32 = (uint32_t)i;
+            uint32_t li = L[i] + ev3_mix_u32(R[i], k0, idx32);
+            uint32_t ri = R[i] + ev3_mix_u32(li, k1, idx32);
+            L[i] = li;
+            R[i] = ri;
+        }
+    }
+    /* Optional orthogonal clean-delta injection in Z / 2^32 Z (reversible!) */
+    if (inject_idx && inject_delta && K > 0ULL) {
+        size_t total_u32 = n_pairs * 2ULL;
+        for (size_t j = 0ULL; j < K; j++) {
+            size_t slot = (size_t)inject_idx[j] % total_u32;
+            tape_u32[slot] += (uint32_t)inject_delta[j];
+        }
+    }
+    return EV3_OK;
+}
+
+int ev3_omp_feistel_uncompute(
+    uint32_t *tape_u32,
+    size_t n_pairs,
+    const uint32_t *step_keys,
+    uint32_t T,
+    const uint32_t *inject_idx,
+    const int32_t *inject_delta,
+    size_t K,
+    int n_threads
+) {
+    if (!tape_u32 || !step_keys || n_pairs == 0ULL || T == 0U) return EV3_ERR_ARG;
+#ifdef _OPENMP
+    if (n_threads > 0) omp_set_num_threads(n_threads);
+#else
+    (void)n_threads;
+#endif
+    if (inject_idx && inject_delta && K > 0ULL) {
+        size_t total_u32 = n_pairs * 2ULL;
+        for (size_t j = 0ULL; j < K; j++) {
+            size_t slot = (size_t)inject_idx[j] % total_u32;
+            tape_u32[slot] -= (uint32_t)inject_delta[j];
+        }
+    }
+    uint32_t *L = tape_u32;
+    uint32_t *R = tape_u32 + n_pairs;
+
+    for (uint32_t s = 0U; s < T; s++) {
+        uint32_t t = T - 1U - s;
+        uint32_t k0 = step_keys[t];
+        uint32_t k1 = k0 ^ 0x9e3779b9U;
+#ifdef _OPENMP
+        #pragma omp parallel for schedule(static)
+#endif
+        for (size_t i = 0ULL; i < n_pairs; i++) {
+            uint32_t idx32 = (uint32_t)i;
+            uint32_t li = L[i];
+            uint32_t ri = R[i] - ev3_mix_u32(li, k1, idx32);
+            li = li - ev3_mix_u32(ri, k0, idx32);
+            L[i] = li;
+            R[i] = ri;
+        }
+    }
+    return EV3_OK;
+}
+
+int ev3_omp_catalytic_capacity_roundtrip(
+    uint32_t *tape_u32,
+    size_t n_pairs,
+    const uint32_t *step_keys,
+    uint32_t T,
+    const uint8_t *clean_bits_in,
+    uint8_t *clean_bits_out,
+    size_t K,
+    int n_threads
+) {
+    if (!tape_u32 || !step_keys || !clean_bits_in || !clean_bits_out || n_pairs == 0ULL || T == 0U || K == 0ULL) {
+        return EV3_ERR_ARG;
+    }
+    size_t total_u32 = n_pairs * 2ULL;
+    if (K > total_u32) return EV3_ERR_ARG;
+    uint32_t *snap_dist = (uint32_t *)malloc(K * sizeof(uint32_t));
+    uint32_t *idxs = (uint32_t *)malloc(K * sizeof(uint32_t));
+    int32_t *deltas = (int32_t *)malloc(K * sizeof(int32_t));
+    if (!snap_dist || !idxs || !deltas) {
+        free(snap_dist); free(idxs); free(deltas);
+        return EV3_ERR_ARG;
+    }
+    /* Spread K clean bits uniformly across the entire borrowed dirty tape */
+    size_t stride = total_u32 / K;
+    if (stride == 0ULL) stride = 1ULL;
+    const int32_t AMP = 16384;
+    for (size_t j = 0ULL; j < K; j++) {
+        idxs[j] = (uint32_t)((j * stride) % total_u32);
+        deltas[j] = clean_bits_in[j] ? AMP : -AMP;
+    }
+
+    /* 1. Scramble entire dirty tape through T reversible Feistel rounds + inject K clean deltas */
+    int rc = ev3_omp_feistel_borrow(tape_u32, n_pairs, step_keys, T, idxs, deltas, K, n_threads);
+    if (rc != EV3_OK) { free(snap_dist); free(idxs); free(deltas); return rc; }
+
+    /* 2. Carry payload across T more reversible Feistel rounds (payload deeply scrambled inside 64 MiB tape!) */
+    rc = ev3_omp_feistel_borrow(tape_u32, n_pairs, step_keys, T, NULL, NULL, 0ULL, n_threads);
+    if (rc != EV3_OK) { free(snap_dist); free(idxs); free(deltas); return rc; }
+
+    /* 3. Uncompute outer T rounds, snapshot disturbed payload slots, uncompute payload, extract via cancellation! */
+    rc = ev3_omp_feistel_uncompute(tape_u32, n_pairs, step_keys, T, NULL, NULL, 0ULL, n_threads);
+    if (rc != EV3_OK) { free(snap_dist); free(idxs); free(deltas); return rc; }
+    for (size_t j = 0ULL; j < K; j++) snap_dist[j] = tape_u32[idxs[j]];
+
+    for (size_t j = 0ULL; j < K; j++) {
+        tape_u32[idxs[j]] -= (uint32_t)deltas[j];
+        int32_t diff = (int32_t)(snap_dist[j] - tape_u32[idxs[j]]);
+        clean_bits_out[j] = (diff > 0) ? 1U : 0U;
+    }
+
+    /* 4. Uncompute inner T rounds back to exact bit-for-bit W_0! */
+    rc = ev3_omp_feistel_uncompute(tape_u32, n_pairs, step_keys, T, NULL, NULL, 0ULL, n_threads);
+    free(snap_dist); free(idxs); free(deltas);
+    return rc;
 }
 
 /* ============================================================================

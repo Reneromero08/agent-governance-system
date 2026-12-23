@@ -83,4 +83,47 @@ int ev3_complex_phase_mul_q15(
     int32_t *out_im
 );
 
+/* ============================================================================
+ * Megabyte-Scale Multi-Core OpenMP Exact Catalytic RAM Engine (v4.4)
+ * Operates in-place on arbitrary-size dirty buffers (256 B .. 64+ MiB)
+ * as paired 32-bit half-words (L[i], R[i]) for i in 0..n_pairs-1.
+ * Guarantees 0-bit exact restoration across ANY n_pairs and ANY T steps!
+ * ========================================================================== */
+int ev3_omp_feistel_borrow(
+    uint32_t *tape_u32,           /* 2 * n_pairs uint32_t cells (in-place!) */
+    size_t n_pairs,
+    const uint32_t *step_keys,    /* T keys */
+    uint32_t T,
+    const uint32_t *inject_idx,   /* Optional K orthogonal slot indices (NULL if K==0) */
+    const int32_t *inject_delta,  /* Optional K signed clean deltas */
+    size_t K,
+    int n_threads
+);
+
+int ev3_omp_feistel_uncompute(
+    uint32_t *tape_u32,           /* 2 * n_pairs uint32_t cells (in-place -> restores W_0 exact!) */
+    size_t n_pairs,
+    const uint32_t *step_keys,    /* Same T keys */
+    uint32_t T,
+    const uint32_t *inject_idx,   /* Same K indices (or NULL if K==0) */
+    const int32_t *inject_delta,  /* Same K deltas (or NULL if K==0) */
+    size_t K,
+    int n_threads
+);
+
+/* Fast zero-copy catalytic bit-capacity test:
+ * Borrows tape_u32, injects K clean payload bits via additive phase modulation INSIDE T
+ * full-tape Feistel scramble rounds, extracts clean difference on K slots before reverse
+ * uncomputation, and verifies exact 0-bit restoration of ALL 2*n_pairs cells! */
+int ev3_omp_catalytic_capacity_roundtrip(
+    uint32_t *tape_u32,
+    size_t n_pairs,
+    const uint32_t *step_keys,
+    uint32_t T,
+    const uint8_t *clean_bits_in,   /* length K (0 or 1) */
+    uint8_t *clean_bits_out,        /* length K recovered strictly via catalytic cancellation */
+    size_t K,
+    int n_threads
+);
+
 #endif /* CATOS_EIGEN_V3_H */

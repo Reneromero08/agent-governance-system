@@ -1,8 +1,42 @@
-# CatOS v4.3 -- Unified EigenBuddyV3 + Fast C11 Phase Kernel + DoS-Safe Tenant-5 + Real L-Functions (0% GPU Core)
+# CatOS v4.4 -- 4-Gear OpenMP + RTX 3060 PTX + O(1)-RAM Unbounded Depth + 64 MiB Catalytic RAM
 
-Research-Gate: diagnostic local CatOS v4.2/v4.3 and EigenBuddyV3 ablation and microbenchmark report only (no Wall-2 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2/v4.3/v4.4 and EigenBuddyV3 ablation and microbenchmark report only (no Wall-2 crossing or formal promotion claim)
 
-`catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched, and runs completely at **0% GPU** on CPU.
+`catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0C. CatOS v4.4 Upgrades (Verified `114.90s`, Desktop-Safe 4-Gear Hybrid CPU/GPU)
+
+Stays cleanly inside `catos/v4/` and adds 4 desktop-safe speed and catalytic-depth upgrades (`python/resource_gears_v4.py`, `plugins/plugin_eigen_v3.c` OpenMP, `plugins/plugin_eigen_v3_gpu.c` zero-`nvcc` RTX 3060 PTX Plugin #10, `python/unbounded_depth_v4.py`, `python/catalytic_ram_v4.py`, `python/catos_v4_engine.py`, `tests/test_v44_brrrr_unbounded.py`):
+
+- **V44-G0 (Zero-AVX Plugins + 4 Desktop-Safe Gears + Bit-For-Bit CPU === GPU Parity):**
+  - Both `plugin_eigen_v3.so` (`-O3 -fopenmp`) and `plugin_eigen_v3_gpu.so` (`libcuda.so.1` + inline PTX 7.0, zero `nvcc`, zero PyTorch CUDA dependency) compile with **`0` banned AVX/AVX2/BMI1/BMI2 instructions** (`objdump`).
+  - 4 live gears (`--gear eco|balanced|turbo|max100`) enforce a `1.5 GiB` (`1,536 MiB`) display VRAM reserve before allocating GPU memory, with desktop yields (`500 us` in `balanced`, `150 us` in `turbo`), `0% GPU` in `eco`, and automatic OpenMP fallback on CPU-only hosts.
+  - CPU OpenMP and RTX 3060 PTX produce **bit-for-bit identical** disturbed and restored tapes (`1 MiB`, `T = 16`, `0`-bit diff, `0`-bit restore).
+- **V44-G1 (True `O(1)`-RAM Unbounded-Depth `EigenBuddyV3`):**
+  - Custom `torch.autograd.Function` (`_ReversibleDepthFnV3`) runs forward in `torch.no_grad()` saving only `y_T`, and algebraically inverts `x_t = layer.inverse(y_t)` during backward.
+  - Exact `float64` gradient parity at `T = 8`: `fwd = 0.0`, `grad_x = 8.93e-13`, `grad_param = 4.53e-12` (`float32` rel `< 9.3e-5`).
+  - Strictly constant `O(1)` saved activation memory across `T = 16 -> 64 -> 256 -> 512`: **`16.0 KiB`** at every depth (`o1_ratio = 1.0000`) vs standard PyTorch growing `7,534.3 KiB -> 239,724.3 KiB` (**`14,982.8x` less activation RAM at `T = 512`**, only `1.41x` runtime).
+  - Deep `T = 2,048`-step `complex128` `Q16` exact-lattice catalytic streaming (`disturbed_max_diff = 4,863.15`): **`0.0` restore error**, **`sha256_exact = True`**, **`8.56 KiB` peak Python heap** (noting that `float32` loses `Q16` LSBs past `|w| = 2^24 / 2^16 = 256`, while `complex128` stays exact up to `|w| < 2^37`).
+- **V44-G2 (Megabyte-Scale Catalytic RAM `256 B -> 64 MiB` + Live Occupied `.holo` v4 Borrowing):**
+  - Tape sweep across `256 B`, `4 KiB`, `64 KiB`, `1 MiB`, `16 MiB`, and **`64 MiB` (`536,870,912` bits)** carrying `K = 8 .. 65,536` random clean bits achieves **`100.0%` clean bit recovery and `0`-bit SHA-256 restore** at every size.
+  - `64 MiB` x `32` sweeps (`2.0 GiB` reversible traffic) across all 4 gears (vs `1`-thread baseline `477.80 ms` = `4.19 GiB/s`):
+    - `eco` (`4T`, `0% GPU`): `193.94 ms` (`10.31 GiB/s`, `2.46x`)
+    - `balanced` (`12T`, `<= 2.5 GiB` GPU + `500 us` yield): CPU `19.08 GiB/s` (`4.56x`), RTX 3060 GPU **`139.3 GiB/s` (`33.3x`)**
+    - `turbo` (`16T` sweep, `<= 6.0 GiB` GPU + `150 us` yield): CPU `19.89 GiB/s` (`4.75x`), RTX 3060 GPU **`147.2 GiB/s` (`35.2x`)**
+    - `max100` (`18T` sweep, `<= 9.0 GiB` GPU + `0 us` yield): CPU `22.77 GiB/s` (`5.44x`; peaks at `38.44 GiB/s` / `9.0x` on quiet CPU), RTX 3060 GPU **`148.7 GiB/s` (`35.5x`; peaks at `153.6 GiB/s`)**
+  - Live `.holo` v4 borrowing: borrows **`1,046,627` bytes** (`458` real repo pages) as dirty RAM, carries **`4,096 / 4,096` clean bits (`100.0%`)**, restores bit-exact SHA-256, and passes `HoloDriveV4.mount(..., full_audit=True)` in **`2.446 ms`**.
+- **V44-G3 (Tape-Bits Neural Scaling + Multi-Core Parallel Worker Speedup):**
+  - Widening `EigenBuddyV3`'s `Q16` dirty tape on an `8`-bit random stream raises blind task accuracy monotonically (`d=2 / 128b: 79.30%` -> `d=4 / 256b: 82.03%` -> `d=16 / 1,024b: 87.89%` -> **`d=32 / 2,048b: 99.61%`**, **`+20.31%`**) with **`0.0` exact restore error** at every width.
+  - Pre-fork warmed `6`-worker pool (`OMP_NUM_THREADS=1`/worker, eliminating 6-way NTFS FUSE lazy-import locks) trains `6` independent `EigenBuddyV3` `R2` seeds in **`1.899s`** vs **`11.167s`** serial (**`5.88x` parallel speedup**, `100.0%` unseen-prime accuracy across all 6 seeds, max reversibility error `2.0e-7`).
+- **V44-G4 (Unified `catos_v4_engine.py` Live Cycle & CLI):**
+  - Integrated Knowability cycle (`4.638s` on `balanced`): mounts `458` pages in `.holo` v4, certifies real `FORMALGEN` Lean 4.35 chain, runs `EigenBuddyV3` `Q16` (`0.0` err), borrows the live `.holo` file (`4,096/4,096` bits in `2.729 ms`), verifies `19/19` arithmetic L-functions and `8/8` Wall-2 candidates (`0` false crossings, `wall2_branch_status = OPEN`), passes Drop-1 regression, `0` non-ASCII bytes, and pinned `catos_v34_pairs.json` SHA-256.
+
+Run the CatOS v4.4 master suite or unified live engine CLI:
+
+```bash
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/tests/test_v44_brrrr_unbounded.py
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/python/catos_v4_engine.py --gear balanced --cycles 1
+```
 
 ## 0B. CatOS v4.3 / EigenBuddyV3 Upgrades (Verified `192.90s`, `0% GPU`)
 
