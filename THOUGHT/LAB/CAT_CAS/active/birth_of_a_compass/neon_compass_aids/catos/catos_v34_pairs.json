@@ -1,0 +1,80 @@
+{
+  "plan_sha256": "b28691d1e8ecc6a510e88f9d158c51fd79ab2838fd17601a45962256ffcf594b",
+  "trials": [
+    "catos-v30-99pct-os-013-trial-1"
+  ],
+  "rows": {
+    "virgin_v34_holo_fs_instant_mount_e2e_s340601": {
+      "candidate": {
+        "value": 3049.951,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "stratum_seconds": 427.462,
+          "sidecar_bin_files": 0
+        }
+      },
+      "baseline": {
+        "value": 28141.879,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "stratum_seconds": 427.462,
+          "sidecar_bin_files": 0
+        }
+      },
+      "uncertainty": 15.234,
+      "signal": 25091.928,
+      "noise": 0,
+      "valid": true
+    },
+    "virgin_v34_cold_page_patch_temporal_s340602": {
+      "candidate": {
+        "value": 779.106,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "stratum_seconds": 663.775,
+          "sidecar_bin_files": 0
+        }
+      },
+      "baseline": {
+        "value": 26680.143,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "stratum_seconds": 663.775,
+          "sidecar_bin_files": 0
+        }
+      },
+      "uncertainty": 46.517,
+      "signal": 25901.037,
+      "noise": 0,
+      "valid": true
+    },
+    "virgin_v34_multihop_multitenant_os_s340603": {
+      "candidate": {
+        "value": 1264.132,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "stratum_seconds": 460.219,
+          "sidecar_bin_files": 0
+        }
+      },
+      "baseline": {
+        "value": 27335.415,
+        "costs": {
+          "extra_vram_alloc_calls": 0,
+          "net_dirty_bits": 0,
+          "stratum_seconds": 460.219,
+          "sidecar_bin_files": 0
+        }
+      },
+      "uncertainty": 2.407,
+      "signal": 26071.283,
+      "noise": 0,
+      "valid": true
+    }
+  }
+}

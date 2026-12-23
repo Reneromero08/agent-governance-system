@@ -1,0 +1,1541 @@
+{
+  "version": "CatOS v3.1 (V34)",
+  "research_gate": "catos-v30-99pct-os/013",
+  "mode": "freeze",
+  "total_wall_seconds": 1988.98,
+  "pillar1_plugins_lean_and_substrates": {
+    "compile_flags": "-O3 -std=c11 -march=x86-64 -mno-avx -mno-avx2 -mno-bmi -mno-bmi2 -Wall -Wextra -Werror",
+    "dynamic_so_plugins_count": 6,
+    "zero_avx_bmi_audit": {
+      "plugin_b3_wall3.so": 0,
+      "plugin_qpr_osw26.so": 0,
+      "plugin_holo_kv_svd.so": 0,
+      "plugin_holo_vm_pager.so": 0,
+      "plugin_holo_semantic_vm.so": 0,
+      "plugin_holo_fs_mount.so": 0,
+      "catos_v31_os_kernel": 0
+    },
+    "lean4_35_paranoid_theorems": 10,
+    "lean4_35_verify_ms": 27252.3,
+    "qemu_baremetal_16m": {
+      "abi": 1,
+      "bank_bytes": 65536,
+      "wall3_self_ok": 1,
+      "b3_states_4096": 4096,
+      "b3_preds_256": 256,
+      "b3sq_1024": 1024,
+      "wall3_kill2": 1,
+      "b3sq_stream_blocks": 1365,
+      "b3sq_stream_total": 1365,
+      "wall3_sha_ok": 1,
+      "k2_sat_clauses": 48,
+      "k2_total_clauses": 48,
+      "k2_solved": 1,
+      "k2_flips": 12,
+      "k2_sha_ok": 1,
+      "pre_sha16": "38418ba467f9d682",
+      "post_sha16": "38418ba467f9d682"
+    },
+    "linux_radix4_lazy_neon_wave52c": {
+      "substrate": "catos_v2_linux_barrett_neon_wave52c",
+      "payload_bytes": 229376,
+      "barrett_edge_ok": 1,
+      "wall3_self_ok": 1,
+      "b3_states_4096": 4096,
+      "b3_preds_256": 256,
+      "b3sq_1024": 1024,
+      "wall3_kill2": 1,
+      "b3sq_t16_ms": 5.015,
+      "obliv_t65_ms": 22.206,
+      "b3sq_vs_obliv_speedup": 4.427,
+      "wall3_sha_ok": 1,
+      "k2_puzzles_solved": 4,
+      "k2_clauses_sat": 256,
+      "k2_clauses_total": 256,
+      "k2_sha_ok": 1,
+      "osw26_ed_n": 1024,
+      "osw26_ed_exact": 1,
+      "osw26_ed_sha_ok": 1,
+      "osw26_ed_barrett_ms": 4.342,
+      "osw26_ed_div_ms": 5.653,
+      "osw26_ed_barrett_speedup_x": 1.302,
+      "osw26_ed_cat_ops_dist": 3000576,
+      "osw26_ed_dir_ops_dist": 523776,
+      "osw26_strassen_n": 32,
+      "osw26_strassen_L": 2,
+      "osw26_strassen_exact": 1024,
+      "osw26_strassen_total": 1024,
+      "osw26_strassen_barrett_ms": 0.608,
+      "osw26_strassen_div_ms": 0.913,
+      "osw26_strassen_barrett_speedup_x": 1.503,
+      "osw26_strassen_fwd_mults": 100352,
+      "osw26_strassen_sha_ok": 1,
+      "daemon_release_ok": 1,
+      "daemon_shutdown_denied_ok": 1,
+      "daemon_auth_rejects": 1,
+      "daemon_slab_sha_ok": 1,
+      "daemon_live_bf16_rows": 224,
+      "daemon_live_bf16_drift": 0,
+      "all_passed": true
+    }
+  },
+  "pillar2_64k_multihop_repo_and_cli_v31": {
+    "hardware_and_oom_init": {
+      "version": "CatOS v3.1",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "sm": "sm_86",
+      "vram_occupancy_pct": 98.84,
+      "kv_max_seq": 1024,
+      "gpu_kv_cap_mib": 56.0,
+      "oom_rc": 304,
+      "oom_full8k_rc": 304,
+      "oom_full32k_rc": 304,
+      "oom_full64k_rc": 304,
+      "kill2_caught": true,
+      "merkle0": "2d1e653d4579720e",
+      "layer14_sha0": "e315bc5127935a861fb3015c05c14bb5b4c1b854728d4feba889c1120e26a296",
+      "plugin_svm": {
+        "plugin": "holo_semantic_vm",
+        "codec": "HVM4_novelty_q4_q2",
+        "raw_bytes": 65536,
+        "compressed_bytes": 12376,
+        "ratio_x": 5.3,
+        "outlier_q4_cos": 0.997703,
+        "bg_q2_cos": 0.948449,
+        "stale_epoch_blocked": true,
+        "pack_ms": 0.113,
+        "unpack_ms": 0.04,
+        "passed": true
+      },
+      "plugin_fs": {
+        "plugin": "holo_fs_mount",
+        "format": "HFS3_v3",
+        "header_bytes": 128,
+        "valid_img_ok": true,
+        "tamper_1bit_rejected": true,
+        "cap_mint_verify_ok": true,
+        "wrong_tenant_denied": true,
+        "forged_cap_denied": true,
+        "stale_epoch_denied": true,
+        "verify_64kb_ms": 0.176,
+        "passed": true
+      }
+    },
+    "beyond_vram_64k_multihop": {
+      "streamed_tokens": 65088,
+      "beyond_vram_ratio_x": 63.56,
+      "ingest": {
+        "tid": 0,
+        "streamed_tokens": 65088,
+        "cold_pages": 1008,
+        "stream_ms": 204425.855,
+        "evict_ms": 1626.69,
+        "raw_bytes": 3699376128,
+        "hvm4_bytes": 1676279808,
+        "ratio_x": 2.207,
+        "cap_token": "d21bf8b30a63096584dc35d959a6bb7c"
+      },
+      "chains": [
+        {
+          "chain": "2hop_vega_amber_kyoto",
+          "hops": 2,
+          "true_pages": [
+            100,
+            650
+          ],
+          "model_hop1_q": "Which relay station is assigned to Project Vega?",
+          "f1": [
+            100,
+            125
+          ],
+          "live_bridge": "Amber",
+          "f2": [
+            650,
+            924
+          ],
+          "loaded": [
+            100,
+            650
+          ],
+          "virt_pos": [
+            64064,
+            64128
+          ],
+          "causal_inverted": false,
+          "hot_hit": false,
+          "static_1hop_hit": false,
+          "multihop_hit": true,
+          "ans": "Kyoto\nBased on the provided information,"
+        },
+        {
+          "chain": "2hop_solis_cobalt_quartz",
+          "hops": 2,
+          "true_pages": [
+            220,
+            810
+          ],
+          "model_hop1_q": "Which outpost is receiving data from beacon Solis?",
+          "f1": [
+            220,
+            924
+          ],
+          "live_bridge": "Cobalt",
+          "f2": [
+            810,
+            125
+          ],
+          "loaded": [
+            220,
+            810
+          ],
+          "virt_pos": [
+            64064,
+            64128
+          ],
+          "causal_inverted": false,
+          "hot_hit": false,
+          "static_1hop_hit": false,
+          "multihop_hit": true,
+          "ans": "Quartz"
+        },
+        {
+          "chain": "3hop_lyra_cedar_falcon_lisbon",
+          "hops": 3,
+          "true_pages": [
+            140,
+            520,
+            880
+          ],
+          "model_hop1_q": "Which station, outpost, or depot is directly connected to telescope array Lyra?",
+          "f1": [
+            140,
+            125
+          ],
+          "live_bridge1": "Cedar",
+          "f2": [
+            520,
+            924
+          ],
+          "live_bridge2": "Falcon",
+          "f3": [
+            880,
+            924
+          ],
+          "loaded": [
+            140,
+            520,
+            880
+          ],
+          "virt_pos": [
+            64064,
+            64128,
+            64192
+          ],
+          "causal_inverted": false,
+          "hot_hit": false,
+          "static_1hop_hit": false,
+          "multihop_hit": true,
+          "ans": "Lisbon\nBased on the maritime log entry"
+        }
+      ],
+      "multihop_hits": 3,
+      "static_1hop_hits": 0,
+      "hot_only_hits": 0,
+      "causal_inversions": 0,
+      "drive_64k_save_bytes": 1767744516,
+      "drive_64k_tamper_rejected": true,
+      "drive_64k_mount_ms": 6908.613,
+      "drive_64k_verify_ms": 4647.947,
+      "drive_64k_mount_speedup_x": 29.59
+    },
+    "v33_catch1_rope_cliff_4pairs": {
+      "pairs": [
+        {
+          "pages": [
+            125,
+            900
+          ],
+          "stale_rev1": "Prague",
+          "current_rev2": "Vienna",
+          "buggy_mode0_inverted": true,
+          "buggy_mode0_virt": [
+            64064,
+            57664
+          ],
+          "buggy_mode0_ans": "Prague. [Directive Rev 1 -",
+          "buggy_mode0_got_stale": true,
+          "fixed_mode1_inverted": false,
+          "fixed_mode1_virt": [
+            64064,
+            64128
+          ],
+          "fixed_mode1_ans": "Vienna. [End of Directive Rev",
+          "fixed_mode1_got_current": true
+        },
+        {
+          "pages": [
+            180,
+            924
+          ],
+          "stale_rev1": "Dublin",
+          "current_rev2": "Madrid",
+          "buggy_mode0_inverted": true,
+          "buggy_mode0_virt": [
+            64064,
+            59200
+          ],
+          "buggy_mode0_ans": "Dublin",
+          "buggy_mode0_got_stale": true,
+          "fixed_mode1_inverted": false,
+          "fixed_mode1_virt": [
+            64064,
+            64128
+          ],
+          "fixed_mode1_ans": "Madrid.",
+          "fixed_mode1_got_current": true
+        },
+        {
+          "pages": [
+            260,
+            940
+          ],
+          "stale_rev1": "Mercury",
+          "current_rev2": "Helium",
+          "buggy_mode0_inverted": true,
+          "buggy_mode0_virt": [
+            64064,
+            60224
+          ],
+          "buggy_mode0_ans": "Mercury.",
+          "buggy_mode0_got_stale": true,
+          "fixed_mode1_inverted": false,
+          "fixed_mode1_virt": [
+            64064,
+            64128
+          ],
+          "fixed_mode1_ans": "Helium.",
+          "fixed_mode1_got_current": true
+        },
+        {
+          "pages": [
+            310,
+            964
+          ],
+          "stale_rev1": "Marcus",
+          "current_rev2": "Elena",
+          "buggy_mode0_inverted": true,
+          "buggy_mode0_virt": [
+            64064,
+            61760
+          ],
+          "buggy_mode0_ans": "Marcus",
+          "buggy_mode0_got_stale": true,
+          "fixed_mode1_inverted": false,
+          "fixed_mode1_virt": [
+            64064,
+            64128
+          ],
+          "fixed_mode1_ans": "Elena.",
+          "fixed_mode1_got_current": true
+        }
+      ],
+      "buggy_mode0_inversions": 4,
+      "buggy_mode0_stale_answers": 4,
+      "fixed_mode1_inversions": 0,
+      "fixed_mode1_current_answers": 4
+    },
+    "real_ags_repo_32k_drive": {
+      "streamed_tokens": 32832,
+      "files_ingested": 12,
+      "stream_ms": 103171.468,
+      "mount_ms": 3517.762,
+      "mount_speedup_x": 29.33,
+      "queries": [
+        {
+          "file": "catos_holo_fs_v31.h",
+          "expected": "73728",
+          "sem_top4": [
+            224,
+            272,
+            128,
+            131
+          ],
+          "idf_top2": [
+            131,
+            0
+          ],
+          "loaded_hybrid4": [
+            224,
+            272,
+            131,
+            0
+          ],
+          "hot_text": "1024\n=== REAL AGS CATOS REPOSITORY SOURC",
+          "hot_hit": false,
+          "paged_text": "73728U\n```",
+          "paged_hit": true,
+          "causal_inverted": false
+        },
+        {
+          "file": "catos_holo_fs_v31.h",
+          "expected": "-12",
+          "sem_top4": [
+            256,
+            434,
+            425,
+            365
+          ],
+          "idf_top2": [
+            256,
+            365
+          ],
+          "loaded_hybrid4": [
+            256,
+            434,
+            365,
+            425
+          ],
+          "hot_text": "-10\n\n=== REAL AGS CATOS REPOSITORY SOURC",
+          "hot_hit": false,
+          "paged_text": "-12\n```",
+          "paged_hit": true,
+          "causal_inverted": false
+        },
+        {
+          "file": "plugin_holo_fs_mount.c",
+          "expected": "-11",
+          "sem_top4": [
+            436,
+            364,
+            311,
+            491
+          ],
+          "idf_top2": [
+            363,
+            364
+          ],
+          "loaded_hybrid4": [
+            436,
+            364,
+            363,
+            311
+          ],
+          "hot_text": "-10\n=== REAL AGS CATOS REPOSITORY SOURCE",
+          "hot_hit": false,
+          "paged_text": "-11\n```",
+          "paged_hit": true,
+          "causal_inverted": false
+        }
+      ],
+      "paged_hits": 3,
+      "hot_only_hits": 0,
+      "live_cold_patch": {
+        "target_page": 113,
+        "patch_ms": 183.733,
+        "stale_epoch_blocked": true,
+        "post_patch_answer": "9\n\nQuestion: What is the purpose of the ",
+        "passed": true
+      }
+    },
+    "catos_cli_v31_demo": {
+      "cli_v31_demo_passed": true,
+      "status_cmd": {
+        "cmd": "/status",
+        "boot": {
+          "version": "CatOS v3.1",
+          "gpu": "NVIDIA GeForce RTX 3060",
+          "sm": "sm_86",
+          "vram_occupancy_pct": 98.84,
+          "kv_max_seq": 1024,
+          "gpu_kv_cap_mib": 56.0,
+          "oom_rc": 304,
+          "oom_full8k_rc": 304,
+          "oom_full32k_rc": 304,
+          "oom_full64k_rc": 304,
+          "kill2_caught": true,
+          "merkle0": "2d1e653d4579720e",
+          "layer14_sha0": "e315bc5127935a861fb3015c05c14bb5b4c1b854728d4feba889c1120e26a296",
+          "plugin_svm": {
+            "plugin": "holo_semantic_vm",
+            "codec": "HVM4_novelty_q4_q2",
+            "raw_bytes": 65536,
+            "compressed_bytes": 12376,
+            "ratio_x": 5.3,
+            "outlier_q4_cos": 0.997703,
+            "bg_q2_cos": 0.948449,
+            "stale_epoch_blocked": true,
+            "pack_ms": 0.107,
+            "unpack_ms": 0.047,
+            "passed": true
+          },
+          "plugin_fs": {
+            "plugin": "holo_fs_mount",
+            "format": "HFS3_v3",
+            "header_bytes": 128,
+            "valid_img_ok": true,
+            "tamper_1bit_rejected": true,
+            "cap_mint_verify_ok": true,
+            "wrong_tenant_denied": true,
+            "forged_cap_denied": true,
+            "stale_epoch_denied": true,
+            "verify_64kb_ms": 0.175,
+            "passed": true
+          }
+        },
+        "integrity": {
+          "merkle_ok": true,
+          "layer14_sha_ok": true,
+          "merkle": "2d1e653d4579720e",
+          "layer14_sha": "e315bc5127935a861fb3015c05c14bb5b4c1b854728d4feba889c1120e26a296"
+        },
+        "active_tid": 0
+      },
+      "plugins_cmd": {
+        "cmd": "/plugins",
+        "version": "CatOS v3.1",
+        "dynamic_so_plugins": [
+          "plugin_b3_wall3.so",
+          "plugin_qpr_osw26.so",
+          "plugin_holo_kv_svd.so",
+          "plugin_holo_vm_pager.so",
+          "plugin_holo_semantic_vm.so",
+          "plugin_holo_fs_mount.so"
+        ],
+        "gpu_kernels": [
+          "qwen_matmul_q80_tc_b32 (sm_86 FP16 Tensor Core B=32)",
+          "qwen_hvm4_pack_bf16 / qwen_hvm4_unpack_bf16 (GPU HVM4-Q8Q4 2.21x 28L VM codec)",
+          "qwen_semantic_pagefault_pm_z32 (ColBERT 16-subkey Z-score Layer-14 dp4a fault)",
+          "qwen_rope_relocate_k_bf16 (Order-Preserving Contiguous Virtual-Memory RoPE MMU)"
+        ]
+      },
+      "save_drive_cmd": {
+        "cmd": "/save-drive",
+        "path": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v34_gate_run/p2_delusional/cli_v31_demo/cli_v31_drive.holo",
+        "tid": 0,
+        "bytes": 60607748,
+        "save_ms": 500.961,
+        "drive_sha256": "3c8ce206f2205666923dacb021ae8ae4ec35fca960d98b6757a77c9ad08f748c",
+        "cap_token": "d2c6521c218b66c94c397ae4d4585035"
+      },
+      "tamper_check_cmd": {
+        "cmd": "/mount",
+        "path": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v34_gate_run/p2_delusional/cli_v31_demo/cli_v31_tampered.holo",
+        "mounted": false,
+        "tamper_rejected": true,
+        "rc": -12,
+        "reason": "HFS3_TAMPER_DETECTED"
+      },
+      "mount_cmd": {
+        "cmd": "/mount",
+        "path": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v34_gate_run/p2_delusional/cli_v31_demo/cli_v31_drive.holo",
+        "mounted": true,
+        "tamper_rejected": false,
+        "tid": 0,
+        "bytes": 60607748,
+        "streamed_tokens": 1600,
+        "cold_pages": 16,
+        "mount_ms": 252.822,
+        "verify_ms": 165.736,
+        "drive_sha256": "3c8ce206f2205666923dacb021ae8ae4ec35fca960d98b6757a77c9ad08f748c",
+        "cap_token": "d2c6521c218b66c94c397ae4d4585035"
+      },
+      "ask_pre_patch_cmd": {
+        "cmd": "/ask",
+        "fault_pages": [
+          5,
+          0
+        ],
+        "match_ms": 7.586,
+        "unpack_ms": 1.523,
+        "causal_inverted": false,
+        "answer": "Ruby"
+      },
+      "patch_cold_page_cmd": {
+        "tid": 0,
+        "page": 5,
+        "new_page_epoch": 2,
+        "stale_epoch_blocked": true,
+        "patch_ms": 184.283
+      },
+      "ask_post_patch_cmd": {
+        "cmd": "/ask",
+        "fault_pages": [
+          5,
+          0
+        ],
+        "match_ms": 7.607,
+        "unpack_ms": 1.496,
+        "causal_inverted": false,
+        "answer": "Emerald."
+      },
+      "forged_cap_block_cmd": {
+        "blocked": true,
+        "rc": -11,
+        "reason": "TENANT_CAP_DENIED",
+        "active_tid": 0,
+        "requested_tid": 0
+      },
+      "final_integrity": {
+        "merkle_ok": true,
+        "layer14_sha_ok": true,
+        "merkle": "2d1e653d4579720e",
+        "layer14_sha": "e315bc5127935a861fb3015c05c14bb5b4c1b854728d4feba889c1120e26a296"
+      }
+    },
+    "final_weight_integrity": {
+      "merkle_ok": true,
+      "layer14_sha_ok": true,
+      "merkle": "2d1e653d4579720e",
+      "layer14_sha": "e315bc5127935a861fb3015c05c14bb5b4c1b854728d4feba889c1120e26a296"
+    }
+  },
+  "pillar3_gate_summary": {
+    "virgin_v34_holo_fs_instant_mount_e2e_s340601": {
+      "elapsed_s": 427.462,
+      "mean_candidate_ms": 3049.951,
+      "mean_baseline_ms": 28141.879,
+      "mean_saved_ms": 25091.928,
+      "half_width_ms": 15.234,
+      "net_margin_ms": 25076.693,
+      "speedup_x": 9.227,
+      "signal_ms": 25091.928,
+      "noise": 0
+    },
+    "virgin_v34_cold_page_patch_temporal_s340602": {
+      "elapsed_s": 663.775,
+      "mean_candidate_ms": 779.106,
+      "mean_baseline_ms": 26680.143,
+      "mean_saved_ms": 25901.037,
+      "half_width_ms": 46.517,
+      "net_margin_ms": 25854.521,
+      "speedup_x": 34.245,
+      "signal_ms": 25901.037,
+      "noise": 0
+    },
+    "virgin_v34_multihop_multitenant_os_s340603": {
+      "elapsed_s": 460.219,
+      "mean_candidate_ms": 1264.132,
+      "mean_baseline_ms": 27335.415,
+      "mean_saved_ms": 26071.283,
+      "half_width_ms": 2.407,
+      "net_margin_ms": 26068.876,
+      "speedup_x": 21.624,
+      "signal_ms": 26071.283,
+      "noise": 0
+    }
+  },
+  "pillar3_gate_raw_strata": {
+    "virgin_v34_holo_fs_instant_mount_e2e_s340601": {
+      "elapsed_s": 427.462,
+      "mean_candidate_ms": 3049.951,
+      "mean_baseline_ms": 28141.879,
+      "mean_saved_ms": 25091.928,
+      "half_width_ms": 15.234,
+      "net_margin_ms": 25076.693,
+      "speedup_x": 9.227,
+      "signal_ms": 25091.928,
+      "noise": 0,
+      "obs": {
+        "n_pairs": 12,
+        "tokens": 8256,
+        "beyond_vram_ratio_x": 8.06,
+        "sem_page_hits": 12,
+        "sem_ans_hits": 12,
+        "hot_only_hits": 0,
+        "idf_hits": 0,
+        "tamper_1bit_rejected": 12,
+        "causal_inversions": 0,
+        "dirty_bits": 0,
+        "pairs": [
+          {
+            "pair": 0,
+            "ans": "Emerald",
+            "true_page": 16,
+            "cand_mount_e2e_ms": 3198.727,
+            "base_fresh_e2e_ms": 28230.033,
+            "one_time_save_ms": 1989.295,
+            "mount_ms": 952.221,
+            "verify_ms": 642.474,
+            "match_ms": 13.586,
+            "unpack_ms": 1.603,
+            "fault_best": [
+              16,
+              40
+            ],
+            "idf_top2": [
+              0,
+              1
+            ],
+            "cand_text": "Emerald\nBased on the provided maritime l",
+            "sem_pg": true,
+            "sem_ans": true,
+            "hot_hit": false,
+            "idf_hit": false,
+            "tamper_rejected": true,
+            "causal_inverted": false
+          },
+          {
+            "pair": 1,
+            "ans": "Garnet",
+            "true_page": 25,
+            "cand_mount_e2e_ms": 3253.675,
+            "base_fresh_e2e_ms": 28366.822,
+            "one_time_save_ms": 2043.378,
+            "mount_ms": 937.734,
+            "verify_ms": 630.019,
+            "match_ms": 13.199,
+            "unpack_ms": 1.642,
+            "fault_best": [
+              25,
+              56
+            ],
+            "idf_top2": [
+              0,
+              1
+            ],
+            "cand_text": "Garnet\nBased on the provided information",
+            "sem_pg": true,
+            "sem_ans": true,
+            "hot_hit": false,
+            "idf_hit": false,
+            "tamper_rejected": true,
+            "causal_inverted": false
+          },
+          {
+            "pair": 2,
+            "ans": "Ruby",
+            "true_page": 34,
+            "cand_mount_e2e_ms": 2892.634,
+            "base_fresh_e2e_ms": 27986.233,
+            "one_time_save_ms": 2081.946,
+            "mount_ms": 963.961,
+            "verify_ms": 635.914,
+            "match_ms": 13.73,
+            "unpack_ms": 1.616,
+            "fault_best": [
+              34,
+              96
+            ],
+            "idf_top2": [
+              0,
+              1
+            ],
+            "cand_text": "Ruby\nBased on the provided log entry, th",
+            "sem_pg": true,
+            "sem_ans": true,
+            "hot_hit": false,
+            "idf_hit": false,
+            "tamper_rejected": true,
+            "causal_inverted": false
+          },
+          {
+            "pair": 3,
+            "ans": "Amethyst",
+            "true_page": 43,
+            "cand_mount_e2e_ms": 3264.18,
+            "base_fresh_e2e_ms": 28341.364,
+            "one_time_save_ms": 2109.042,
+            "mount_ms": 946.137,
+            "verify_ms": 634.962,
+            "match_ms": 13.531,
+            "unpack_ms": 1.581,
+            "fault_best": [
+              43,
+              72
+            ],
+            "idf_top2": [
+              0,
+              1
+            ],
+            "cand_text": "Amethyst\nBased on the provided informati",
+            "sem_pg": true,
+            "sem_ans": true,
+            "hot_hit": false,
+            "idf_hit": false,
+            "tamper_rejected": true,
+            "causal_inverted": false
+          },
+          {
+            "pair": 4,
+            "ans": "Citrine",
+            "true_page": 52,
+            "cand_mount_e2e_ms": 3236.091,
+            "base_fresh_e2e_ms": 28335.034,
+            "one_time_save_ms": 5481.701,
+            "mount_ms": 944.069,
+            "verify_ms": 635.482,
+            "match_ms": 14.009,
+            "unpack_ms": 1.622,
+            "fault_best": [
+              52,
+              56
+            ],
+            "idf_top2": [
+              0,
+              1
+            ],
+            "cand_text": "Citrine\nBased on the provided log entrie",
+            "sem_pg": true,
+            "sem_ans": true,
+            "hot_hit": false,
+            "idf_hit": false,
+            "tamper_rejected": true,
+            "causal_inverted": false
+          },
+          {
+            "pair": 5,
+            "ans": "Turquoise",
+            "true_page": 61,
+            "cand_mount_e2e_ms": 3270.711,
+            "base_fresh_e2e_ms": 28381.517,
+            "one_time_save_ms": 2028.183,
+            "mount_ms": 944.714,
+            "verify_ms": 633.276,
+            "match_ms": 13.741,
+            "unpack_ms": 1.569,
+            "fault_best": [
+              61,
+              72
+            ],
+            "idf_top2": [
+              0,
+              1
+            ],
+            "cand_text": "Turquoise\nBased on the provided log entr",
+            "sem_pg": true,
+            "sem_ans": true,
+            "hot_hit": false,
+            "idf_hit": false,
+            "tamper_rejected": true,
+            "causal_inverted": false
+          },
+          {
+            "pair": 6,
+            "ans": "Onyx",
+            "true_page": 70,
+            "cand_mount_e2e_ms": 3180.885,
+            "base_fresh_e2e_ms": 28292.362,
+            "one_time_save_ms": 5333.541,
+            "mount_ms": 943.502,
+            "verify_ms": 633.904,
+            "match_ms": 13.291,
+            "unpack_ms": 1.573,
+            "fault_best": [
+              70,
+              88
+            ],
+            "idf_top2": [
+              0,
+              1
+            ],
+            "cand_text": "Onyx\nBased on the provided maritime log ",
+            "sem_pg": true,
+            "sem_ans": true,
+            "hot_hit": false,
+            "idf_hit": false,
+            "tamper_rejected": true,
+            "causal_inverted": false
+          },
+          {
+            "pair": 7,
+            "ans": "Sapphire",
+            "true_page": 79,
+            "cand_mount_e2e_ms": 3189.077,
+            "base_fresh_e2e_ms": 28308.549,
+            "one_time_save_ms": 2009.794,
+            "mount_ms": 940.432,
+            "verify_ms": 629.258,
+            "match_ms": 13.719,
+            "unpack_ms": 1.616,
+            "fault_best": [
+              79,
+              104
+            ],
+            "idf_top2": [
+              0,
+              1
+            ],
+            "cand_text": "Sapphire\nBased on the provided informati",
+            "sem_pg": true,
+            "sem_ans": true,
+            "hot_hit": false,
+            "idf_hit": false,
+            "tamper_rejected": true,
+            "causal_inverted": false
+          },
+          {
+            "pair": 8,
+            "ans": "Jade",
+            "true_page": 88,
+            "cand_mount_e2e_ms": 3268.494,
+            "base_fresh_e2e_ms": 28349.309,
+            "one_time_save_ms": 5667.577,
+            "mount_ms": 947.03,
+            "verify_ms": 629.335,
+            "match_ms": 13.71,
+            "unpack_ms": 1.572,
+            "fault_best": [
+              88,
+              96
+            ],
+            "idf_top2": [
+              0,
+              1
+            ],
+            "cand_text": "Jade\nBased on the provided maritime log ",
+            "sem_pg": true,
+            "sem_ans": true,
+            "hot_hit": false,
+            "idf_hit": false,
+            "tamper_rejected": true,
+            "causal_inverted": false
+          },
+          {
+            "pair": 9,
+            "ans": "Quartz",
+            "true_page": 97,
+            "cand_mount_e2e_ms": 1553.109,
+            "base_fresh_e2e_ms": 26648.116,
+            "one_time_save_ms": 2132.82,
+            "mount_ms": 949.338,
+            "verify_ms": 632.617,
+            "match_ms": 13.341,
+            "unpack_ms": 1.471,
+            "fault_best": [
+              97,
+              96
+            ],
+            "idf_top2": [
+              0,
+              1
+            ],
+            "cand_text": "Quartz stone.",
+            "sem_pg": true,
+            "sem_ans": true,
+            "hot_hit": false,
+            "idf_hit": false,
+            "tamper_rejected": true,
+            "causal_inverted": false
+          },
+          {
+            "pair": 10,
+            "ans": "Opal",
+            "true_page": 106,
+            "cand_mount_e2e_ms": 3076.763,
+            "base_fresh_e2e_ms": 28172.964,
+            "one_time_save_ms": 2047.791,
+            "mount_ms": 954.724,
+            "verify_ms": 634.796,
+            "match_ms": 13.772,
+            "unpack_ms": 1.61,
+            "fault_best": [
+              106,
+              56
+            ],
+            "idf_top2": [
+              0,
+              1
+            ],
+            "cand_text": "Opal\nBased on the provided information, ",
+            "sem_pg": true,
+            "sem_ans": true,
+            "hot_hit": false,
+            "idf_hit": false,
+            "tamper_rejected": true,
+            "causal_inverted": false
+          },
+          {
+            "pair": 11,
+            "ans": "Topaz",
+            "true_page": 11,
+            "cand_mount_e2e_ms": 3215.072,
+            "base_fresh_e2e_ms": 28290.244,
+            "one_time_save_ms": 2104.663,
+            "mount_ms": 944.786,
+            "verify_ms": 628.896,
+            "match_ms": 14.013,
+            "unpack_ms": 1.885,
+            "fault_best": [
+              11,
+              96
+            ],
+            "idf_top2": [
+              0,
+              1
+            ],
+            "cand_text": "Topaz\nBased on the provided maritime log",
+            "sem_pg": true,
+            "sem_ans": true,
+            "hot_hit": false,
+            "idf_hit": false,
+            "tamper_rejected": true,
+            "causal_inverted": false
+          }
+        ]
+      }
+    },
+    "virgin_v34_cold_page_patch_temporal_s340602": {
+      "elapsed_s": 663.775,
+      "mean_candidate_ms": 779.106,
+      "mean_baseline_ms": 26680.143,
+      "mean_saved_ms": 25901.037,
+      "half_width_ms": 46.517,
+      "net_margin_ms": 25854.521,
+      "speedup_x": 34.245,
+      "signal_ms": 25901.037,
+      "noise": 0,
+      "obs": {
+        "n_pairs": 12,
+        "tokens": 8256,
+        "pre_old_ok": 12,
+        "post_new_ok": 12,
+        "stale_old_leak": 0,
+        "ghost_epoch_blocked": 12,
+        "factb_preserved": 12,
+        "hot_only_hits": 0,
+        "dirty_bits": 0,
+        "pairs": [
+          {
+            "pair": 0,
+            "subj": "Sector Cetus",
+            "old": "Walnut",
+            "new": "Cherry",
+            "pg_a": 12,
+            "pg_b": 74,
+            "cand_patch_e2e_ms": 736.097,
+            "base_reprefill_e2e_ms": 26618.075,
+            "patch_ms": 184.471,
+            "pre_old_ok": true,
+            "post_new_ok": true,
+            "old_leak": false,
+            "ghost_blocked": true,
+            "factb_ok": true,
+            "hot_hit": false
+          },
+          {
+            "pair": 1,
+            "subj": "Sector Corvus",
+            "old": "Ivory",
+            "new": "Quartz",
+            "pg_a": 19,
+            "pg_b": 79,
+            "cand_patch_e2e_ms": 784.84,
+            "base_reprefill_e2e_ms": 26820.948,
+            "patch_ms": 184.716,
+            "pre_old_ok": true,
+            "post_new_ok": true,
+            "old_leak": false,
+            "ghost_blocked": true,
+            "factb_ok": true,
+            "hot_hit": false
+          },
+          {
+            "pair": 2,
+            "subj": "Sector Draco",
+            "old": "Cedar",
+            "new": "Maple",
+            "pg_a": 26,
+            "pg_b": 84,
+            "cand_patch_e2e_ms": 830.613,
+            "base_reprefill_e2e_ms": 26728.208,
+            "patch_ms": 185.943,
+            "pre_old_ok": true,
+            "post_new_ok": true,
+            "old_leak": false,
+            "ghost_blocked": true,
+            "factb_ok": true,
+            "hot_hit": false
+          },
+          {
+            "pair": 3,
+            "subj": "Sector Aquila",
+            "old": "Slate",
+            "new": "Basalt",
+            "pg_a": 33,
+            "pg_b": 89,
+            "cand_patch_e2e_ms": 776.816,
+            "base_reprefill_e2e_ms": 26666.449,
+            "patch_ms": 188.408,
+            "pre_old_ok": true,
+            "post_new_ok": true,
+            "old_leak": false,
+            "ghost_blocked": true,
+            "factb_ok": true,
+            "hot_hit": false
+          },
+          {
+            "pair": 4,
+            "subj": "Sector Taurus",
+            "old": "Bronze",
+            "new": "Chrome",
+            "pg_a": 40,
+            "pg_b": 94,
+            "cand_patch_e2e_ms": 739.164,
+            "base_reprefill_e2e_ms": 26616.871,
+            "patch_ms": 184.106,
+            "pre_old_ok": true,
+            "post_new_ok": true,
+            "old_leak": false,
+            "ghost_blocked": true,
+            "factb_ok": true,
+            "hot_hit": false
+          },
+          {
+            "pair": 5,
+            "subj": "Sector Cygnus",
+            "old": "Marble",
+            "new": "Granite",
+            "pg_a": 47,
+            "pg_b": 99,
+            "cand_patch_e2e_ms": 923.409,
+            "base_reprefill_e2e_ms": 26675.809,
+            "patch_ms": 183.612,
+            "pre_old_ok": true,
+            "post_new_ok": true,
+            "old_leak": false,
+            "ghost_blocked": true,
+            "factb_ok": true,
+            "hot_hit": false
+          },
+          {
+            "pair": 6,
+            "subj": "Sector Lynx",
+            "old": "Amber",
+            "new": "Ruby",
+            "pg_a": 54,
+            "pg_b": 104,
+            "cand_patch_e2e_ms": 737.269,
+            "base_reprefill_e2e_ms": 26640.698,
+            "patch_ms": 186.193,
+            "pre_old_ok": true,
+            "post_new_ok": true,
+            "old_leak": false,
+            "ghost_blocked": true,
+            "factb_ok": true,
+            "hot_hit": false
+          },
+          {
+            "pair": 7,
+            "subj": "Sector Orion",
+            "old": "Copper",
+            "new": "Silver",
+            "pg_a": 16,
+            "pg_b": 109,
+            "cand_patch_e2e_ms": 695.514,
+            "base_reprefill_e2e_ms": 26575.886,
+            "patch_ms": 186.568,
+            "pre_old_ok": true,
+            "post_new_ok": true,
+            "old_leak": false,
+            "ghost_blocked": true,
+            "factb_ok": true,
+            "hot_hit": false
+          },
+          {
+            "pair": 8,
+            "subj": "Sector Vela",
+            "old": "Nickel",
+            "new": "Cobalt",
+            "pg_a": 23,
+            "pg_b": 69,
+            "cand_patch_e2e_ms": 877.288,
+            "base_reprefill_e2e_ms": 26763.914,
+            "patch_ms": 183.137,
+            "pre_old_ok": true,
+            "post_new_ok": true,
+            "old_leak": false,
+            "ghost_blocked": true,
+            "factb_ok": true,
+            "hot_hit": false
+          },
+          {
+            "pair": 9,
+            "subj": "Sector Pegasus",
+            "old": "Brass",
+            "new": "Birch",
+            "pg_a": 30,
+            "pg_b": 74,
+            "cand_patch_e2e_ms": 730.147,
+            "base_reprefill_e2e_ms": 26627.503,
+            "patch_ms": 182.893,
+            "pre_old_ok": true,
+            "post_new_ok": true,
+            "old_leak": false,
+            "ghost_blocked": true,
+            "factb_ok": true,
+            "hot_hit": false
+          },
+          {
+            "pair": 10,
+            "subj": "Sector Hydra",
+            "old": "Velvet",
+            "new": "Cotton",
+            "pg_a": 37,
+            "pg_b": 79,
+            "cand_patch_e2e_ms": 694.514,
+            "base_reprefill_e2e_ms": 26723.887,
+            "patch_ms": 186.053,
+            "pre_old_ok": true,
+            "post_new_ok": true,
+            "old_leak": false,
+            "ghost_blocked": true,
+            "factb_ok": true,
+            "hot_hit": false
+          },
+          {
+            "pair": 11,
+            "subj": "Sector Perseus",
+            "old": "Flint",
+            "new": "Obsidian",
+            "pg_a": 44,
+            "pg_b": 84,
+            "cand_patch_e2e_ms": 823.601,
+            "base_reprefill_e2e_ms": 26703.473,
+            "patch_ms": 185.055,
+            "pre_old_ok": true,
+            "post_new_ok": true,
+            "old_leak": false,
+            "ghost_blocked": true,
+            "factb_ok": true,
+            "hot_hit": false
+          }
+        ]
+      }
+    },
+    "virgin_v34_multihop_multitenant_os_s340603": {
+      "elapsed_s": 460.219,
+      "mean_candidate_ms": 1264.132,
+      "mean_baseline_ms": 27335.415,
+      "mean_saved_ms": 26071.283,
+      "half_width_ms": 2.407,
+      "net_margin_ms": 26068.876,
+      "speedup_x": 21.624,
+      "signal_ms": 26071.283,
+      "noise": 0,
+      "obs": {
+        "n_pairs": 12,
+        "n_tenants": 4,
+        "aggregate_tokens": 33024,
+        "multihop_hits": 12,
+        "static_1hop_hits": 0,
+        "hot_only_hits": 0,
+        "cross_tenant_cap_blocked": 12,
+        "cross_tenant_bleed": 0,
+        "causal_inversions": 0,
+        "dirty_bits": 0,
+        "pairs": [
+          {
+            "pair": 0,
+            "tid": 1,
+            "subj": "Aurora",
+            "exp_bridge": "Diamond",
+            "live_bridge": "Diamond",
+            "exp_target": "Halifax",
+            "true_pages": [
+              9,
+              31
+            ],
+            "loaded": [
+              9,
+              31
+            ],
+            "cand_switch_2hop_ms": 1049.238,
+            "base_cold_2hop_ms": 27119.847,
+            "switch_ms": 4.618,
+            "mh_hit": true,
+            "static_1hop_hit": false,
+            "hot_hit": false,
+            "cap_blocked": true,
+            "wrong_bleed": false,
+            "causal_inverted": false
+          },
+          {
+            "pair": 1,
+            "tid": 2,
+            "subj": "Meridian",
+            "exp_bridge": "Sapphire",
+            "live_bridge": "Sapphire",
+            "exp_target": "Graz",
+            "true_pages": [
+              10,
+              32
+            ],
+            "loaded": [
+              10,
+              32
+            ],
+            "cand_switch_2hop_ms": 1111.604,
+            "base_cold_2hop_ms": 27177.389,
+            "switch_ms": 4.688,
+            "mh_hit": true,
+            "static_1hop_hit": false,
+            "hot_hit": false,
+            "cap_blocked": true,
+            "wrong_bleed": false,
+            "causal_inverted": false
+          },
+          {
+            "pair": 2,
+            "tid": 3,
+            "subj": "Zenith",
+            "exp_bridge": "Obsidian",
+            "live_bridge": "Obsidian",
+            "exp_target": "Cork",
+            "true_pages": [
+              11,
+              33
+            ],
+            "loaded": [
+              11,
+              33
+            ],
+            "cand_switch_2hop_ms": 1321.518,
+            "base_cold_2hop_ms": 27390.721,
+            "switch_ms": 4.594,
+            "mh_hit": true,
+            "static_1hop_hit": false,
+            "hot_hit": false,
+            "cap_blocked": true,
+            "wrong_bleed": false,
+            "causal_inverted": false
+          },
+          {
+            "pair": 3,
+            "tid": 4,
+            "subj": "Borealis",
+            "exp_bridge": "Garnet",
+            "live_bridge": "Garnet",
+            "exp_target": "Perth",
+            "true_pages": [
+              12,
+              34
+            ],
+            "loaded": [
+              12,
+              34
+            ],
+            "cand_switch_2hop_ms": 1388.702,
+            "base_cold_2hop_ms": 27458.112,
+            "switch_ms": 4.973,
+            "mh_hit": true,
+            "static_1hop_hit": false,
+            "hot_hit": false,
+            "cap_blocked": true,
+            "wrong_bleed": false,
+            "causal_inverted": false
+          },
+          {
+            "pair": 4,
+            "tid": 1,
+            "subj": "Vega",
+            "exp_bridge": "Amber",
+            "live_bridge": "Amber",
+            "exp_target": "Denver",
+            "true_pages": [
+              43,
+              65
+            ],
+            "loaded": [
+              43,
+              65
+            ],
+            "cand_switch_2hop_ms": 1294.132,
+            "base_cold_2hop_ms": 27368.557,
+            "switch_ms": 4.681,
+            "mh_hit": true,
+            "static_1hop_hit": false,
+            "hot_hit": false,
+            "cap_blocked": true,
+            "wrong_bleed": false,
+            "causal_inverted": false
+          },
+          {
+            "pair": 5,
+            "tid": 2,
+            "subj": "Horizon",
+            "exp_bridge": "Topaz",
+            "live_bridge": "Topaz",
+            "exp_target": "Leeds",
+            "true_pages": [
+              44,
+              66
+            ],
+            "loaded": [
+              44,
+              66
+            ],
+            "cand_switch_2hop_ms": 1112.578,
+            "base_cold_2hop_ms": 27180.801,
+            "switch_ms": 5.268,
+            "mh_hit": true,
+            "static_1hop_hit": false,
+            "hot_hit": false,
+            "cap_blocked": true,
+            "wrong_bleed": false,
+            "causal_inverted": false
+          },
+          {
+            "pair": 6,
+            "tid": 3,
+            "subj": "Lyra",
+            "exp_bridge": "Cedar",
+            "live_bridge": "Cedar",
+            "exp_target": "Ottawa",
+            "true_pages": [
+              45,
+              67
+            ],
+            "loaded": [
+              45,
+              67
+            ],
+            "cand_switch_2hop_ms": 1348.199,
+            "base_cold_2hop_ms": 27424.735,
+            "switch_ms": 4.445,
+            "mh_hit": true,
+            "static_1hop_hit": false,
+            "hot_hit": false,
+            "cap_blocked": true,
+            "wrong_bleed": false,
+            "causal_inverted": false
+          },
+          {
+            "pair": 7,
+            "tid": 4,
+            "subj": "Eclipse",
+            "exp_bridge": "Emerald",
+            "live_bridge": "Emerald",
+            "exp_target": "Omaha",
+            "true_pages": [
+              46,
+              68
+            ],
+            "loaded": [
+              46,
+              68
+            ],
+            "cand_switch_2hop_ms": 1150.341,
+            "base_cold_2hop_ms": 27224.281,
+            "switch_ms": 4.717,
+            "mh_hit": true,
+            "static_1hop_hit": false,
+            "hot_hit": false,
+            "cap_blocked": true,
+            "wrong_bleed": false,
+            "causal_inverted": false
+          },
+          {
+            "pair": 8,
+            "tid": 1,
+            "subj": "Nimbus",
+            "exp_bridge": "Falcon",
+            "live_bridge": "Falcon",
+            "exp_target": "Dallas",
+            "true_pages": [
+              77,
+              99
+            ],
+            "loaded": [
+              77,
+              99
+            ],
+            "cand_switch_2hop_ms": 1334.138,
+            "base_cold_2hop_ms": 27404.72,
+            "switch_ms": 4.505,
+            "mh_hit": true,
+            "static_1hop_hit": false,
+            "hot_hit": false,
+            "cap_blocked": true,
+            "wrong_bleed": false,
+            "causal_inverted": false
+          },
+          {
+            "pair": 9,
+            "tid": 2,
+            "subj": "Solstice",
+            "exp_bridge": "Quartz",
+            "live_bridge": "Quartz",
+            "exp_target": "Bergen",
+            "true_pages": [
+              78,
+              100
+            ],
+            "loaded": [
+              78,
+              100
+            ],
+            "cand_switch_2hop_ms": 1222.512,
+            "base_cold_2hop_ms": 27301.071,
+            "switch_ms": 4.722,
+            "mh_hit": true,
+            "static_1hop_hit": false,
+            "hot_hit": false,
+            "cap_blocked": true,
+            "wrong_bleed": false,
+            "causal_inverted": false
+          },
+          {
+            "pair": 10,
+            "tid": 3,
+            "subj": "Solis",
+            "exp_bridge": "Cobalt",
+            "live_bridge": "Cobalt",
+            "exp_target": "Austin",
+            "true_pages": [
+              79,
+              101
+            ],
+            "loaded": [
+              79,
+              101
+            ],
+            "cand_switch_2hop_ms": 1457.67,
+            "base_cold_2hop_ms": 27527.76,
+            "switch_ms": 4.732,
+            "mh_hit": true,
+            "static_1hop_hit": false,
+            "hot_hit": false,
+            "cap_blocked": true,
+            "wrong_bleed": false,
+            "causal_inverted": false
+          },
+          {
+            "pair": 11,
+            "tid": 4,
+            "subj": "Tempest",
+            "exp_bridge": "Platinum",
+            "live_bridge": "Platinum",
+            "exp_target": "Tulsa",
+            "true_pages": [
+              80,
+              102
+            ],
+            "loaded": [
+              80,
+              102
+            ],
+            "cand_switch_2hop_ms": 1378.956,
+            "base_cold_2hop_ms": 27446.987,
+            "switch_ms": 4.68,
+            "mh_hit": true,
+            "static_1hop_hit": false,
+            "hot_hit": false,
+            "cap_blocked": true,
+            "wrong_bleed": false,
+            "causal_inverted": false
+          }
+        ]
+      }
+    }
+  },
+  "pillar4_frozen_regressions": {
+    "v30_pairs_sha256_untouched": "7c2d9e1c65e3ee392c10bebd9b3f8d71f61ff196ff50a0b755751bfcd4bdb580",
+    "v31_pairs_sha256_untouched": "61fcee2fded75340798efb0a139f314d4c32d5745970e52435bbd7e90f2a44ac",
+    "v32_pairs_sha256_untouched": "d954a63df04d685f193e675f17c1cb3304827ead85c1230d4a8eaf630d2900bb",
+    "v33_pairs_sha256_untouched": "eddc4e929037f059ad4ab1b678983ffda49129981f53ed42e7002ea05f242205",
+    "v16_verify_passed": true,
+    "v10_sha256_prefix16": "b6717206614077cb"
+  },
+  "c_walls_0_to_4_status": "OPEN",
+  "nc2_le_cl_status": "OPEN"
+}
