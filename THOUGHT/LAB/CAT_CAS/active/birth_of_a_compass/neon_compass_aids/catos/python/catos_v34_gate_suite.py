@@ -5,7 +5,7 @@ Unites Door 1 (Closed-Loop Multi-Hop + Live Cold-Page Temporal Editing + Real Re
 Order-Preserving Contiguous RoPE MMU closing V33-CATCH-1 + ColBERT Baseline-Excess closing V33-CATCH-2)
 AND Door 2 (Instant-Mount Binary `.holo` v3 "HFS3" Cognitive Drives closing V33-CATCH-3 +
 4-Tenant Isolation + Keyed SHA-256 Capability Verification via Plugin #6) into our 14th official
-preregistered Wall-3 gate `catos-v30-99pct-os/011`, keeping ALL prior frozen V30/V31/V32/V33 and
+preregistered Wall-3 gate `catos-v30-99pct-os/012`, keeping ALL prior frozen V30/V31/V32/V33 and
 `v10`/`v16` artifacts 100% UNTOUCHED.
 
 Usage:
@@ -13,7 +13,7 @@ Usage:
     .venv-linux/bin/python -B -W error .../catos_v34_gate_suite.py --pilot
   Full 36-pair diagnostic (seed 340002, 12 pairs/stratum):
     .venv-linux/bin/python -B -W error .../catos_v34_gate_suite.py --diag-full
-  Freeze single virgin trial (ONLY after 011.plan.json is committed):
+  Freeze single virgin trial (ONLY after 012.plan.json is committed):
     .venv-linux/bin/python -B -W error .../catos_v34_gate_suite.py --freeze
   Independent scratch-only replay (leaves frozen files untouched):
     .venv-linux/bin/python -B -O -W error .../catos_v34_gate_suite.py
@@ -53,7 +53,7 @@ V32_SHA = "d954a63df04d685f193e675f17c1cb3304827ead85c1230d4a8eaf630d2900bb"
 V33_PAIRS_PATH = CATOS_DIR / "catos_v33_pairs.json"
 V33_SHA = "eddc4e929037f059ad4ab1b678983ffda49129981f53ed42e7002ea05f242205"
 
-PLAN_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "_research" / "gates" / "catos-v30-99pct-os" / "011.plan.json"
+PLAN_PATH = REPO_ROOT / "THOUGHT" / "LAB" / "_research" / "gates" / "catos-v30-99pct-os" / "012.plan.json"
 PAIRS_PATH = CATOS_DIR / "catos_v34_pairs.json"
 RESULTS_PATH = CATOS_DIR / "catos_v34_results.json"
 
@@ -847,9 +847,9 @@ def run_pillar3_preregistered_gate(
         plan_sha = sha256_file(PLAN_PATH)
         min_eff = float(plan_obj["min_effect"])
         min_sig = float(plan_obj["min_signal"])
-        s1_name, s1_seed = "virgin_v34_holo_fs_instant_mount_e2e_s340401", 340401
-        s2_name, s2_seed = "virgin_v34_cold_page_patch_temporal_s340402", 340402
-        s3_name, s3_seed = "virgin_v34_multihop_multitenant_os_s340403", 340403
+        s1_name, s1_seed = "virgin_v34_holo_fs_instant_mount_e2e_s340501", 340501
+        s2_name, s2_seed = "virgin_v34_cold_page_patch_temporal_s340502", 340502
+        s3_name, s3_seed = "virgin_v34_multihop_multitenant_os_s340503", 340503
 
     drv_dir = SCRATCH / "gate_drives"
     drv_dir.mkdir(parents=True, exist_ok=True)
@@ -1157,11 +1157,11 @@ def run_pillar3_preregistered_gate(
                 "agent",
             ),
             (
-                "\n[Telemetry Log] Orbital beacon {subj} streams its acoustic pulse strictly to operator {br}.\n",
+                "\n[Telemetry Log] Orbital beacon {subj} streams its laser telemetry strictly to operator {br}.\n",
                 "\n[Service Notice] Backup unit {subj}-Two logged a routine sensor note near harbor {dec}.\n",
                 "\n[Pottery Record] Potter {br} crafts the glazed stoneware teapot inside city {tgt}.\n",
-                "Which city holds the glazed stoneware teapot crafted by the operator receiving the acoustic pulse from orbital beacon {subj}?",
-                "Which operator receives the acoustic pulse from orbital beacon {subj}?",
+                "Which city holds the glazed stoneware teapot crafted by the operator receiving the laser telemetry from orbital beacon {subj}?",
+                "Which operator receives the laser telemetry from orbital beacon {subj}?",
                 "Potter {lbr} crafts the glazed stoneware teapot inside which city?",
                 "operator",
             ),
@@ -1238,7 +1238,7 @@ def run_pillar3_preregistered_gate(
             q_h2_f = f"\nQuestion: {q_h2} Reply with only one city name.\nAnswer:"
             q_h2_sids = tids(tok, q_h2)
             srv.cmd(f"QUERY_HOT {len(q_h2_sids)} 0 {csv(q_h2_sids)}")
-            f2 = srv.cmd(f"FAULT_SCORE {tid} {cap} 1 {f1['best'][0]}")
+            f2 = srv.cmd(f"FAULT_SCORE {tid} {cap} 2 {csv(f1['best'])}")
             pgs = list(dict.fromkeys([f1["best"][0], f2["best"][0]]))
             d_mh = srv.cmd(f"LOAD_DECODE 1 8 {csv(pgs)}|{csv(tids(tok, q_h2_f))}")
             cand_ms = (time.perf_counter() - tc0) * 1000.0
@@ -1251,7 +1251,12 @@ def run_pillar3_preregistered_gate(
             blk = srv.cmd(f"FAULT_SCORE {wrong_tid} {tenant_caps[wrong_tid]} 0")
             cap_blocked = bool(blk.get("blocked") and blk.get("rc") == -11)
 
-            mh_hit = (sp["pg1"] in pgs) and (sp["pg2"] in pgs) and answer_matches(tok, d_mh["gen"], exp_tgt)
+            mh_hit = (
+                (sp["pg1"] in f1["best"])
+                and (live_br.lower() == exp_br.lower())
+                and (sp["pg2"] == f2["best"][0])
+                and answer_matches(tok, d_mh["gen"], exp_tgt)
+            )
             one_hop_hit = answer_matches(tok, d_1hop["gen"], exp_tgt)
             hot_hit = answer_matches(tok, hot_r["gen"], exp_tgt)
             wrong_bleed = any(answer_matches(tok, d_mh["gen"], ot) for ot in other_targets if ot != exp_tgt)
@@ -1269,13 +1274,18 @@ def run_pillar3_preregistered_gate(
             qh2_5 = tids(tok, qh2_5_txt)
             qh2_5_f = tids(tok, f"\nQuestion: {qh2_5_txt} Reply with only one city name.\nAnswer:")
             srv.cmd(f"QUERY_HOT {len(qh2_5)} 0 {csv(qh2_5)}")
-            fb2 = srv.cmd(f"FAULT_SCORE 5 {cap5} 1 {fb1['best'][0]}")
+            fb2 = srv.cmd(f"FAULT_SCORE 5 {cap5} 2 {csv(fb1['best'])}")
             pgs5 = list(dict.fromkeys([fb1["best"][0], fb2["best"][0]]))
             d_base = srv.cmd(f"LOAD_DECODE 1 8 {csv(pgs5)}|{csv(qh2_5_f)}")
             base_ms = (time.perf_counter() - tb0) * 1000.0
             srv.cmd("FREE_TENANT 5")
 
-            base_mh_hit = (sp["pg1"] in pgs5) and (sp["pg2"] in pgs5) and answer_matches(tok, d_base["gen"], exp_tgt)
+            base_mh_hit = (
+                (sp["pg1"] in fb1["best"])
+                and (lbr5.lower() == exp_br.lower())
+                and (sp["pg2"] == fb2["best"][0])
+                and answer_matches(tok, d_base["gen"], exp_tgt)
+            )
             if mh_hit and base_mh_hit:
                 s3_mh_ok += 1
             if one_hop_hit:
@@ -1316,7 +1326,7 @@ def run_pillar3_preregistered_gate(
 
     pairs_obj = {
         "plan_sha256": plan_sha,
-        "trials": [f"catos-v30-99pct-os-011-{mode}" if mode != "freeze" else "catos-v30-99pct-os-011-trial-1"],
+        "trials": [f"catos-v30-99pct-os-012-{mode}" if mode != "freeze" else "catos-v30-99pct-os-012-trial-1"],
         "rows": rows,
     }
     return pairs_obj, raw_strata
@@ -1367,7 +1377,7 @@ def main() -> int:
 
     results = {
         "version": "CatOS v3.1 (V34)",
-        "research_gate": "catos-v30-99pct-os/011",
+        "research_gate": "catos-v30-99pct-os/012",
         "mode": mode,
         "total_wall_seconds": round(time.perf_counter() - t_all, 2),
         "pillar1_plugins_lean_and_substrates": p1,
