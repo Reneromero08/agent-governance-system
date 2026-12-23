@@ -290,3 +290,6 @@ balanced_s5_pingpong pruned (0.0154 s). Total charged width remains linear. Unif
 ### 2026-12-23 · KBQA · endogenous_point_coverage · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/DISPERSION_RESULT.md) · [Candidate](candidates/cand_s5_dispersion.py) · Input steering guarantees coverage on all tapes. Fixed order matches the sharp worst-case probe count.
 balanced_s5_pingpong pruned (0.0226 s). In-place interpolation still materializes at least w bits. [KBQA-20261223204425](../../../../_refactor/handoffs/KBQA-20261223204425.md).
+### 2026-12-23 · KBQA · streamed_projection · BRANCH_STATUS: PRUNED
+[Study](../../riemann_holtz_2612/observer_minimum/PROJECTION_RESULT.md) · [Candidate](candidates/cand_s5_projection.py) · Exact one-block regeneration restores every cursor. Direct selection cancels the transform.
+balanced_s5_pingpong pruned (0.0267 s). Hybrid keeps a row and full recursion keeps one frame per sweep. [KBQA-20261223205720](../../../../_refactor/handoffs/KBQA-20261223205720.md).
