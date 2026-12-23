@@ -1,8 +1,24 @@
-# CatOS v4.4 -- 4-Gear OpenMP + RTX 3060 PTX + O(1)-RAM Unbounded Depth + 64 MiB Catalytic RAM
+# CatOS v4.4+ -- Self-Aware `--gear auto` Fair-Share + OpenMP + RTX 3060 PTX + O(1)-RAM Unbounded Depth
 
-Research-Gate: diagnostic local CatOS v4.2/v4.3/v4.4 and EigenBuddyV3 ablation and microbenchmark report only (no Wall-2 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2/v4.3/v4.4/v4.5 and EigenBuddyV3 ablation and microbenchmark report only (no Wall-2 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0D. Self-Aware `--gear auto` Multi-Instance Fair-Share Governor (Verified `56.17s`, Multi-Process Live Test)
+
+Default `--gear auto` in `python/resource_gears_v4.py`, `python/catalytic_ram_v4.py`, and `python/catos_v4_engine.py` makes every CatOS instance aware of other running CatOS instances via an atomic `fcntl.flock` lease registry (`LAW/CONTRACTS/_runs/_tmp/catos_v4_leases.json`), verified in `tests/test_v45_fair_share_auto.py`:
+
+- **V45-G0 (Dynamic `1 -> 2 -> 3 -> 1` Fair-Share Split):** Under the default desktop-safe ceiling (`75%` CPU = `18/24` threads, reserving `>= 1,536 MiB` display VRAM; tunable via `CATOS_AUTO_CPU_PCT` and `CATOS_RESERVE_VRAM_MIB`), real concurrent OS processes automatically split CPU threads **`18 -> 9 -> 6 -> 18`** and RTX 3060 VRAM **`9,192 -> 4,596 -> 3,045 -> 9,227 MiB`** (`100% -> 50% -> 33% -> 100%`), reclaiming full capacity immediately when peers exit.
+- **V45-G1 (Hard Crash / `SIGKILL` Auto-Recovery):** Killing a peer abruptly with `kill -9` (`SIGKILL`) leaves zero leaked slots; surviving instances immediately prune the dead PID via `os.kill(pid, 0)` and reclaim **`18/18`** threads (`peers: 1 -> 2 -> 1`).
+- **V45-G2 (3 Concurrent Processes on `16 MiB` CPU OpenMP + `64 MiB` RTX 3060 GPU Turn Lock):** All 3 concurrent processes stayed strictly within the desktop ceiling (`sum_cpu = 18/18`), completed `0`-bit exact SHA-256 catalytic roundtrips (`14.16-15.24 ms` GPU kernel per `64 MiB` sweep), enforced **`0 / 6`** overlapping GPU intervals via `fcntl.flock` turn-taking, and left `0` leases on exit.
+- **V45-G3 (Host Sensing + Fallbacks + Manual Overrides):** Automatically trims CPU share under heavy non-CatOS external load (`18 -> 8` at load `22/24`), falls back cleanly to CPU OpenMP when free VRAM is tight (`<= reserve + 64 MiB`) or on CPU-only hosts (Phenom), and preserves manual overrides (`--gear eco|balanced|turbo|max100`).
+
+Run the multi-process fair-share verification suite or default `--gear auto` engine:
+
+```bash
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/tests/test_v45_fair_share_auto.py
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/python/catos_v4_engine.py --cycles 1
+```
 
 ## 0C. CatOS v4.4 Upgrades (Verified `114.90s`, Desktop-Safe 4-Gear Hybrid CPU/GPU)
 

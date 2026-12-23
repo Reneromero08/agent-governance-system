@@ -238,16 +238,31 @@ def benchmark_parallel_multiseed(
 # ---------------------------------------------------------------------------
 
 class CatOSV4Engine:
-    """Unified desktop-safe CatOS v4 live engine connecting Gears, .holo v4, EigenBuddyV3, & FORMALGEN."""
+    """Unified desktop-safe CatOS v4 live engine connecting Self-Aware Gears, .holo v4, EigenBuddyV3, & FORMALGEN."""
 
-    def __init__(self, gear: str = "balanced") -> None:
-        self.gear_info = apply_gear(gear)
-        self.gear_cfg = build_gear(gear)
-        self.ram = cr4.CatalyticRamEngineV4(gear=gear)
+    def __init__(self, gear: str = "auto", registry_path: Optional[Path] = None) -> None:
+        self.ram = cr4.CatalyticRamEngineV4(gear=gear, registry_path=registry_path)
+        self.governor = self.ram.governor
+        self.gear_info = self.ram.gear_info
+        self.gear_cfg = self.ram.gear_cfg
         self.torus = hv4.TorusV4Plugin()
         self._ckr: Optional[Any] = None
         self._formalgen: Optional[Any] = None
         self._llm_driver: Optional[Any] = None
+
+    def __enter__(self) -> "CatOSV4Engine":
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        self.close()
+
+    def close(self) -> None:
+        self.ram.close()
+
+    def rebalance(self) -> Dict[str, Any]:
+        self.gear_info = self.ram.rebalance()
+        self.gear_cfg = self.ram.gear_cfg
+        return self.gear_info
 
     @property
     def ckr(self) -> Any:
@@ -272,12 +287,14 @@ class CatOSV4Engine:
 
     def set_gear(self, gear: str) -> Dict[str, Any]:
         self.gear_info = self.ram.set_gear(gear)
-        self.gear_cfg = build_gear(gear)
+        self.gear_cfg = self.ram.gear_cfg
         return self.gear_info
 
     def status(self) -> Dict[str, Any]:
+        self.rebalance()
         return {
             "catos_version": "4.4",
+            "governor_mode": self.governor.gear_name,
             "gear_status": self.gear_info,
             "plugins": {
                 "torus_v4_so": str(self.torus.so_path),
@@ -410,53 +427,52 @@ class CatOSV4Engine:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    ap = argparse.ArgumentParser(description="CatOS v4.4 Unified Desktop-Safe 4-Gear Live Engine")
-    ap.add_argument("--gear", choices=GEAR_NAMES, default="balanced", help="Resource gear (eco|balanced|turbo|max100)")
-    ap.add_argument("--status", action="store_true", help="Print hardware, gear, GPU VRAM headroom, and plugin status")
+    ap = argparse.ArgumentParser(description="CatOS v4 Unified Self-Aware Fair-Share Live Engine")
+    ap.add_argument("--gear", choices=GEAR_NAMES, default="auto", help="Resource gear (auto|eco|balanced|turbo|max100)")
+    ap.add_argument("--status", action="store_true", help="Print hardware, gear, live peer share, GPU headroom, and plugins")
     ap.add_argument("--cycles", type=int, default=0, help="Run N integrated Knowability cycles")
     ap.add_argument("--skip-frontiers", action="store_true", help="Skip L-function & Wall-2 frontier sweeps inside cycles")
-    ap.add_argument("--benchmark-gears", action="store_true", help="Benchmark all 4 gears on 64 MiB CPU OpenMP + RTX 3060 PTX")
+    ap.add_argument("--benchmark-gears", action="store_true", help="Benchmark all 4 static gears on 64 MiB CPU OpenMP + RTX 3060 PTX")
     ap.add_argument("--demo-unbounded", action="store_true", help="Run O(1)-RAM unbounded-depth + 64 MiB catalytic RAM demo")
     ap.add_argument("--parallel-bench", action="store_true", help="Benchmark parallel multi-seed EigenBuddyV3 speedup")
     ap.add_argument("--mount-dir", default=str(V4_DIR), help="Workspace directory to mount in .holo v4")
     ap.add_argument("--drive", default=str(DEFAULT_ENGINE_DRIVE), help="Output .holo v4 drive path")
     args = ap.parse_args(argv)
 
-    eng = CatOSV4Engine(gear=args.gear)
     out: Dict[str, Any] = {}
     ran_any = False
-
-    if args.status:
-        out["status"] = eng.status()
-        ran_any = True
-    if args.demo_unbounded:
-        out["unbounded_depth_o1"] = ud4.verify_o1_unbounded_depth_suite()
-        out["cpu_gpu_parity"] = eng.ram.verify_cpu_gpu_bit_parity()
-        ran_any = True
-    if args.benchmark_gears:
-        out["gear_and_tape_scaling"] = eng.ram.benchmark_tape_scaling_and_gears()
-        ran_any = True
-    if args.parallel_bench:
-        out["parallel_multiseed"] = benchmark_parallel_multiseed(gear=args.gear)
-        ran_any = True
-    if args.cycles > 0:
-        cyc_rows = []
-        for idx in range(1, args.cycles + 1):
-            cyc_rows.append(
-                eng.run_knowability_cycle(
-                    root_dir=Path(args.mount_dir),
-                    holo_path=Path(args.drive),
-                    cycle_idx=idx,
-                    verify_lfunc=not args.skip_frontiers,
-                    verify_wall2=not args.skip_frontiers,
-                    borrow_holo=True,
+    with CatOSV4Engine(gear=args.gear) as eng:
+        if args.status:
+            out["status"] = eng.status()
+            ran_any = True
+        if args.demo_unbounded:
+            out["unbounded_depth_o1"] = ud4.verify_o1_unbounded_depth_suite()
+            out["cpu_gpu_parity"] = eng.ram.verify_cpu_gpu_bit_parity()
+            ran_any = True
+        if args.benchmark_gears:
+            out["gear_and_tape_scaling"] = eng.ram.benchmark_tape_scaling_and_gears()
+            ran_any = True
+        if args.parallel_bench:
+            out["parallel_multiseed"] = benchmark_parallel_multiseed(gear=args.gear)
+            ran_any = True
+        if args.cycles > 0:
+            cyc_rows = []
+            for idx in range(1, args.cycles + 1):
+                cyc_rows.append(
+                    eng.run_knowability_cycle(
+                        root_dir=Path(args.mount_dir),
+                        holo_path=Path(args.drive),
+                        cycle_idx=idx,
+                        verify_lfunc=not args.skip_frontiers,
+                        verify_wall2=not args.skip_frontiers,
+                        borrow_holo=True,
+                    )
                 )
-            )
-        out["cycles"] = cyc_rows
-        ran_any = True
+            out["cycles"] = cyc_rows
+            ran_any = True
 
-    if not ran_any:
-        out["status"] = eng.status()
+        if not ran_any:
+            out["status"] = eng.status()
 
     print(json.dumps(out, indent=2))
     return 0

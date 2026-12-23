@@ -46,7 +46,7 @@ for p in (str(V4_DIR / "python"), str(LAB_ROOT)):
 import holo_drive_v4 as hv4  # noqa: E402
 from EIGEN_HOLO.eigen_buddy.core.eigen_buddy_v3 import EigenBuddyV3  # noqa: E402
 from eigen_v3_holo_bridge import build_eigen_v3_plugin  # noqa: E402
-from resource_gears_v4 import apply_gear, build_gear  # noqa: E402
+from resource_gears_v4 import FairShareGovernorV4, apply_gear, build_gear  # noqa: E402
 
 
 def build_eigen_v3_gpu_plugin(build_dir: Optional[Path] = None) -> Path:
@@ -66,11 +66,18 @@ def build_eigen_v3_gpu_plugin(build_dir: Optional[Path] = None) -> Path:
 
 
 class CatalyticRamEngineV4:
-    """Gear-governed Multi-Core OpenMP + Desktop-Safe RTX 3060 PTX Catalytic RAM Engine."""
+    """Self-Aware Fair-Share & 4-Gear Multi-Core OpenMP + Desktop-Safe RTX 3060 PTX Catalytic RAM Engine."""
 
-    def __init__(self, gear: str = "balanced", build_dir: Optional[Path] = None) -> None:
-        self.gear_info = apply_gear(gear)
-        self.gear_cfg = build_gear(gear)
+    def __init__(
+        self,
+        gear: str = "auto",
+        build_dir: Optional[Path] = None,
+        registry_path: Optional[Path] = None,
+    ) -> None:
+        self.governor = FairShareGovernorV4(gear=gear, registry_path=registry_path)
+        self.gear_info = self.governor.last_info
+        self.gear_cfg = self.governor.last_cfg
+        self.last_gpu_turn_window: Tuple[float, float] = (0.0, 0.0)
         self.cpu_so = build_eigen_v3_plugin(build_dir or DEFAULT_V44_BUILD)
         self.gpu_so = build_eigen_v3_gpu_plugin(build_dir or DEFAULT_V44_BUILD)
 
@@ -99,9 +106,23 @@ class CatalyticRamEngineV4:
         ]
         self.gpu.ev3_gpu_feistel_roundtrip.restype = ctypes.c_int
 
+    def __enter__(self) -> "CatalyticRamEngineV4":
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        self.close()
+
+    def close(self) -> None:
+        self.governor.release()
+
+    def rebalance(self) -> Dict[str, Any]:
+        self.gear_info = self.governor.rebalance()
+        self.gear_cfg = self.governor.last_cfg
+        return self.gear_info
+
     def set_gear(self, gear: str) -> Dict[str, Any]:
-        self.gear_info = apply_gear(gear)
-        self.gear_cfg = build_gear(gear)
+        self.gear_info = self.governor.set_gear(gear)
+        self.gear_cfg = self.governor.last_cfg
         return self.gear_info
 
     def run_cpu_roundtrip(
@@ -109,6 +130,8 @@ class CatalyticRamEngineV4:
     ) -> Tuple[float, bool]:
         """Execute T forward + T reverse OpenMP Feistel sweeps in-place; verify exact 0-bit restore."""
         assert tape_u32.dtype == np.uint32 and (len(tape_u32) % 2 == 0)
+        if n_threads is None and self.governor.gear_name == "auto":
+            self.rebalance()
         n_pairs = len(tape_u32) // 2
         u32p = ctypes.POINTER(ctypes.c_uint32)
         th = self.gear_cfg.omp_sweep_threads if n_threads is None else int(n_threads)
@@ -128,8 +151,11 @@ class CatalyticRamEngineV4:
         tape_u32: np.ndarray,
         keys_u32: np.ndarray,
         disturbed_out: Optional[np.ndarray] = None,
+        gpu_turn_timeout_s: float = 5.0,
     ) -> Tuple[int, float, float]:
-        """Run desktop-safe RTX 3060 PTX Feistel round-trip obeying active gear VRAM cap & yield."""
+        """Run desktop-safe RTX 3060 PTX Feistel round-trip obeying fair-share VRAM cap & GPU turn lock."""
+        if self.governor.gear_name == "auto":
+            self.rebalance()
         if not self.gear_info["gpu_active"]:
             return -2, 0.0, 0.0
         n_pairs = len(tape_u32) // 2
@@ -137,17 +163,23 @@ class CatalyticRamEngineV4:
         d_ptr = disturbed_out.ctypes.data_as(u32p) if disturbed_out is not None else None
         kms = ctypes.c_double(0.0)
         t0 = time.perf_counter()
-        rc = int(self.gpu.ev3_gpu_feistel_roundtrip(
-            tape_u32.ctypes.data_as(u32p),
-            n_pairs,
-            keys_u32.ctypes.data_as(u32p),
-            len(keys_u32),
-            int(self.gear_info["granted_vram_mib"]),
-            int(self.gear_cfg.gpu_chunk_steps),
-            int(self.gear_cfg.gpu_yield_us),
-            d_ptr,
-            ctypes.byref(kms),
-        ))
+        with self.governor.gpu_turn(timeout_s=gpu_turn_timeout_s) as got_turn:
+            if not got_turn:
+                return -3, 0.0, 0.0
+            t_in = time.time()
+            rc = int(self.gpu.ev3_gpu_feistel_roundtrip(
+                tape_u32.ctypes.data_as(u32p),
+                n_pairs,
+                keys_u32.ctypes.data_as(u32p),
+                len(keys_u32),
+                int(self.gear_info["granted_vram_mib"]),
+                int(self.gear_cfg.gpu_chunk_steps),
+                int(self.gear_cfg.gpu_yield_us),
+                d_ptr,
+                ctypes.byref(kms),
+            ))
+            t_out = time.time()
+            self.last_gpu_turn_window = (t_in, t_out)
         tot_ms = (time.perf_counter() - t0) * 1000.0
         return rc, tot_ms, float(kms.value)
 
