@@ -157,6 +157,7 @@ The [Platonic Idealism inventory](../../PLATONIC_IDEALISM/INVENTORY.tsv) tracks 
 - [test_cli.py](alignment/tests/test_cli.py) — CLI fitting and failure cases
 - [test_core_v2.py](alignment/tests/test_core_v2.py) — Opt-in v2 regression and invariant checks
 - [test_core_v3.py](alignment/tests/test_core_v3.py) — Opt-in v3 regression, Q16 exact-lattice reversibility, thermostat and DFA checks
+- [test_core_v4.py](alignment/tests/test_core_v4.py) — Opt-in v4 continuous 4-shear Q16, O(1)-RAM reversible autograd, adaptive c_clean and verified checkpoint checks
 - [test_curriculum.py](alignment/tests/test_curriculum.py) — Curriculum aliases, gradients and retrieval defaults
 - [test_phase_attention.py](alignment/tests/test_phase_attention.py) — Checkpoint shapes, causal masking, value rotation and gradients
 - [test_distill_imports.py](alignment/tests/test_distill_imports.py) — Deferred distillation and local input checks
@@ -180,6 +181,7 @@ The [Platonic Idealism inventory](../../PLATONIC_IDEALISM/INVENTORY.tsv) tracks 
 - [catalytic_inference.py](core/catalytic_inference.py) — Phase mapping experiment
 - [curvature.py](core/curvature.py) — Boundary modulation
 - [eigen_buddy_v3.py](core/eigen_buddy_v3.py) — Opt-in unified end-to-end reversible v3 engine with Q16 lattice, Cayley mixer, Df thermostat and DFA trainer
+- [eigen_buddy_v4.py](core/eigen_buddy_v4.py) — Opt-in GPU-ready unified v4 engine with continuous 4-shear SL(2d) Q16, native O(1)-RAM autograd, adaptive c_clean gate and verified checkpoints
 - [engine.py](core/engine.py) — NativeEigenCore
 - [engine_v2.py](core/engine_v2.py) — Opt-in NativeEigenCoreV2
 - [forward_adapter_v2.py](core/forward_adapter_v2.py) — Multi-token forward credit adapter

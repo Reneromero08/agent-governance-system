@@ -15,6 +15,12 @@ from .eigen_buddy_v3 import (
     ReversibleComplexLayerV3,
     UnitaryCayleyMixerV3,
 )
+from .eigen_buddy_v4 import (
+    ContinuousShearSL4BlockV4,
+    EigenBuddyV4,
+    reversible_rollout_sl4,
+    select_safe_device,
+)
 from .engine import NativeEigenCore
 from .engine_v2 import NativeEigenCoreV2
 from .forward_adapter_v2 import CatalyticForwardAdapterV2
@@ -43,4 +49,8 @@ __all__ = [
     'DirectFeedbackTrainerV3',
     'NonAbelianGroupFeistelV3',
     'ste_quantize_q16',
+    'EigenBuddyV4',
+    'ContinuousShearSL4BlockV4',
+    'reversible_rollout_sl4',
+    'select_safe_device',
 ]

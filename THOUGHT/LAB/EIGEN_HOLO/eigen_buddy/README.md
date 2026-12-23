@@ -7,7 +7,7 @@ Check each split and ablation before comparing a recorded score with a target.
 
 | Task | Code and evidence |
 | --- | --- |
-| Understand v2/v3 mechanics vs. MLPs & Feistel nets | [Eigen Buddy v2/v3 architecture & comparison](ARCHITECTURE.md) (`CatalyticCoreV2`, `NativeEigenCoreV2`, `EigenBuddyV3`, Waves 63–66 stateless vs. catalytic dirty-tape results). |
+| Understand v2/v3/v4 mechanics vs. MLPs & Feistel nets | [Eigen Buddy v2/v3/v4 architecture & comparison](ARCHITECTURE.md) (`CatalyticCoreV2`, `NativeEigenCoreV2`, `EigenBuddyV3`, `NonAbelianGroupFeistelV3`, `EigenBuddyV4`, Waves 63–68 stateless, catalytic dirty-tape, and GPU crucible results). |
 | Change phase attention | [Complex vector core](core/__init__.py) and [original curriculum results](FINAL_REPORT.md). The [shared token model](../../_lib/native_eigen.py) returns logits. [CPU parity](../../_refactor/test_native_eigen_contract.py) covers its legacy entry point. |
 | Trace Feral reasoning | [Reasoner](feral/reasoner.py) and [Feral caller](../../AGENTS/feral_resident/cognition/vector_brain.py). Verify the checkpoint loaded before interpreting a result. |
 | Align embeddings | [ESAP](docs/ALIGNMENT_README.md), [shared math](_lib/alignment/) and [benchmark](alignment/benchmarks/results/report.md). Use random embeddings as a baseline on held-out pairs and measure retrieval separately. |
@@ -22,8 +22,8 @@ single-pair result separate from the earlier three-pair benchmark.
 
 ## Shared implementations
 
-- The [v2 engine](core/engine_v2.py), unified reversible [v3 engine](core/eigen_buddy_v3.py), and 4-shear `SL(2d)` [non-abelian group core](core/nonabelian_v3.py) are opt-in. Use the [v2 regression tests](alignment/tests/test_core_v2.py), [v3 regression tests](alignment/tests/test_core_v3.py), and [non-abelian v3 tests](alignment/tests/test_nonabelian_v3.py)
-  for their attention, catalytic core, Q16 exact-lattice reversibility, shadow-cancellation, thermostat and DFA checks. Historical replays
+- The [v2 engine](core/engine_v2.py), unified reversible [v3 engine](core/eigen_buddy_v3.py), 4-shear `SL(2d)` [non-abelian group core](core/nonabelian_v3.py), and GPU-ready continuous `SL(2d)` [v4 engine](core/eigen_buddy_v4.py) are opt-in. Use the [v2 regression tests](alignment/tests/test_core_v2.py), [v3 regression tests](alignment/tests/test_core_v3.py), [non-abelian v3 tests](alignment/tests/test_nonabelian_v3.py), and [v4 regression tests](alignment/tests/test_core_v4.py)
+  for their attention, catalytic core, Q16 exact-lattice reversibility, Paeth 3-shear orthogonality, `O(1)` tape-activation reversible autograd, lockstep adaptive branching, thermostat, verified checkpoint tamper rejection, and DFA checks. Historical replays
   still use the original modules.
 - [Complex attention](core/attention.py) computes causal scores and merges heads.
   The core rotates values using the imaginary score. The [language model](models/language.py)

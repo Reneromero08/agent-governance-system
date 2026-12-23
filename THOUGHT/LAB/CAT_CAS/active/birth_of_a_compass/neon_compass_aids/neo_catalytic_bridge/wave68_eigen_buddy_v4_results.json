@@ -1,0 +1,212 @@
+{
+  "wave": "wave68_eigen_buddy_v4_crucible",
+  "research_gate": "diagnostic EigenBuddyV4 architecture verification & adaptive c_clean phase-transition benchmark; no Wall-2 crossing claimed",
+  "device_meta": {
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "free_mib": 11023,
+    "total_mib": 11909,
+    "memory_fraction_cap": 0.6,
+    "reserve_vram_mib": 1536
+  },
+  "all_passed": true,
+  "pillar1_o1_speed_and_parity": {
+    "passed": true,
+    "device": "cuda:0",
+    "grad_parity_T16_float64": {
+      "fwd_max_diff": 0.0,
+      "grad_w_max_diff": 0.0,
+      "grad_u_max_diff": 1.3010426069826053e-18,
+      "grad_param_max_diff": 1.7763568394002505e-15
+    },
+    "o1_saved_memory": [
+      {
+        "depth_T": 16,
+        "std_kib": 10040.0,
+        "rev_o1_kib": 40.0,
+        "reduction_x": 251.0
+      },
+      {
+        "depth_T": 64,
+        "std_kib": 38552.0,
+        "rev_o1_kib": 136.0,
+        "reduction_x": 283.5
+      },
+      {
+        "depth_T": 256,
+        "std_kib": 152600.0,
+        "rev_o1_kib": 520.0,
+        "reduction_x": 293.5
+      }
+    ],
+    "batched_512x16_q16_fwd_inv": {
+      "cpu_ms": 133.0,
+      "gpu_ms": 23.78,
+      "gpu_speedup_x": 5.59,
+      "cpu_restore_err": 0.0,
+      "gpu_restore_err": 0.0
+    },
+    "elapsed_sec": 2.93
+  },
+  "pillar2_continuous_r2_unseen_primes": {
+    "passed": true,
+    "train_primes": [
+      7,
+      11,
+      13,
+      17,
+      19
+    ],
+    "unseen_primes": [
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59
+    ],
+    "unseen_prime_acc": 1.0,
+    "restore_max_err": 0.0,
+    "sha256_restore": 1.0,
+    "elapsed_sec": 9.36
+  },
+  "pillar3_long_horizon_xor_T4_to_T32": {
+    "passed": true,
+    "rows": [
+      {
+        "T": 4,
+        "d_total": 32,
+        "xor_acc": 1.0,
+        "restore_max_err": 0.0,
+        "sha256_restore": 1.0,
+        "kill_freeze_tape": 0.5273,
+        "kill_skip_cancel_raw_ood_scale32": 0.4883,
+        "kill_skip_cancel_raw_indist_scale4": 0.7617,
+        "train_sec": 1.4
+      },
+      {
+        "T": 8,
+        "d_total": 32,
+        "xor_acc": 1.0,
+        "restore_max_err": 0.0,
+        "sha256_restore": 1.0,
+        "kill_freeze_tape": 0.5195,
+        "kill_skip_cancel_raw_ood_scale32": 0.5273,
+        "kill_skip_cancel_raw_indist_scale4": 0.6172,
+        "train_sec": 3.06
+      },
+      {
+        "T": 16,
+        "d_total": 48,
+        "xor_acc": 1.0,
+        "restore_max_err": 0.0,
+        "sha256_restore": 1.0,
+        "kill_freeze_tape": 0.4727,
+        "kill_skip_cancel_raw_ood_scale32": 0.5234,
+        "kill_skip_cancel_raw_indist_scale4": 0.5391,
+        "train_sec": 6.65
+      },
+      {
+        "T": 32,
+        "d_total": 64,
+        "xor_acc": 1.0,
+        "restore_max_err": 0.0,
+        "sha256_restore": 1.0,
+        "kill_freeze_tape": 0.4688,
+        "kill_skip_cancel_raw_ood_scale32": 0.5078,
+        "kill_skip_cancel_raw_indist_scale4": 0.5117,
+        "train_sec": 17.28
+      }
+    ],
+    "elapsed_sec": 28.64
+  },
+  "pillar4_adaptive_s5_cclean_phase_transition": {
+    "passed": true,
+    "split": "strictly disjoint 768 train / 256 unseen L=5 + 256 zero-shot L=6",
+    "lockstep_memory_accounting": "c_clean > 0 uses catalytic_lockstep_adaptive: twin dirty SL(10) tapes (w1, w2) plus O(T * c_clean) branch-selector trace u_trace saved for exact reverse uncomputation (explicitly NOT S_clean=0 and NOT a C-Wall 2 crossing claim)",
+    "rows": [
+      {
+        "c_clean": 0,
+        "v4_catalytic_unseen_l5_exact": 0.0586,
+        "v4_catalytic_unseen_l5_slot": 0.525,
+        "v4_catalytic_zeroshot_l6_exact": 0.0352,
+        "clean_only_unseen_l5_exact": 0.0,
+        "clean_only_zeroshot_l6_exact": 0.0,
+        "catalytic_gain_l5_pp": 5.86,
+        "restore_max_err": 0.0,
+        "sha256_restore": 1.0,
+        "w0_shadow_leak_max": 0.000336,
+        "train_sec": 7.8
+      },
+      {
+        "c_clean": 1,
+        "v4_catalytic_unseen_l5_exact": 0.3281,
+        "v4_catalytic_unseen_l5_slot": 0.7328,
+        "v4_catalytic_zeroshot_l6_exact": 0.207,
+        "clean_only_unseen_l5_exact": 0.0,
+        "clean_only_zeroshot_l6_exact": 0.0,
+        "catalytic_gain_l5_pp": 32.81,
+        "restore_max_err": 0.0,
+        "sha256_restore": 1.0,
+        "w0_shadow_leak_max": 0.00325,
+        "train_sec": 16.83
+      },
+      {
+        "c_clean": 2,
+        "v4_catalytic_unseen_l5_exact": 0.2188,
+        "v4_catalytic_unseen_l5_slot": 0.6789,
+        "v4_catalytic_zeroshot_l6_exact": 0.1367,
+        "clean_only_unseen_l5_exact": 0.0,
+        "clean_only_zeroshot_l6_exact": 0.0,
+        "catalytic_gain_l5_pp": 21.88,
+        "restore_max_err": 0.0,
+        "sha256_restore": 1.0,
+        "w0_shadow_leak_max": 0.003311,
+        "train_sec": 16.66
+      },
+      {
+        "c_clean": 4,
+        "v4_catalytic_unseen_l5_exact": 0.418,
+        "v4_catalytic_unseen_l5_slot": 0.7859,
+        "v4_catalytic_zeroshot_l6_exact": 0.1562,
+        "clean_only_unseen_l5_exact": 0.0117,
+        "clean_only_zeroshot_l6_exact": 0.0078,
+        "catalytic_gain_l5_pp": 40.62,
+        "restore_max_err": 0.0,
+        "sha256_restore": 1.0,
+        "w0_shadow_leak_max": 0.001984,
+        "train_sec": 16.69
+      },
+      {
+        "c_clean": 8,
+        "v4_catalytic_unseen_l5_exact": 0.5156,
+        "v4_catalytic_unseen_l5_slot": 0.8227,
+        "v4_catalytic_zeroshot_l6_exact": 0.2695,
+        "clean_only_unseen_l5_exact": 0.0508,
+        "clean_only_zeroshot_l6_exact": 0.0117,
+        "catalytic_gain_l5_pp": 46.48,
+        "restore_max_err": 0.0,
+        "sha256_restore": 1.0,
+        "w0_shadow_leak_max": 0.00209,
+        "train_sec": 17.21
+      }
+    ],
+    "c0_baseline_l5": 0.0586,
+    "best_c_clean_l5": 8,
+    "best_v4_l5_exact": 0.5156,
+    "elapsed_sec": 82.58
+  },
+  "pillar5_df_and_verified_checkpoint": {
+    "passed": true,
+    "target_df": 25.13,
+    "raw_100cyc_drift_pct": 84.75,
+    "thermostat_100cyc_drift_pct": 1.96,
+    "checkpoint_sha_exact": true,
+    "checkpoint_1byte_tamper_rejected": true,
+    "elapsed_sec": 0.07
+  },
+  "total_elapsed_sec": 123.82
+}

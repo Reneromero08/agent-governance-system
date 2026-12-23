@@ -1,0 +1,169 @@
+"""Regression and invariant tests for opt-in EigenBuddyV4 (continuous 4-shear Q16, O(1)-RAM, adaptive c_clean)."""
+from __future__ import annotations
+
+import sys
+import tempfile
+from pathlib import Path
+
+import torch
+
+_LAB = Path(__file__).resolve().parents[4]
+if str(_LAB) not in sys.path:
+    sys.path.insert(0, str(_LAB))
+
+from EIGEN_HOLO.eigen_buddy.core import (
+    ContinuousShearSL4BlockV4,
+    EigenBuddyV4,
+    reversible_rollout_sl4,
+    select_safe_device,
+)
+
+
+def test_core_v4_exports_and_batched_det_one():
+    import EIGEN_HOLO.eigen_buddy.core as core_pkg
+
+    for sym in ("EigenBuddyV4", "ContinuousShearSL4BlockV4", "reversible_rollout_sl4", "select_safe_device"):
+        assert hasattr(core_pkg, sym), f"Missing core export: {sym}"
+
+    torch.manual_seed(6801)
+    blk = ContinuousShearSL4BlockV4(cond_dim=6, d_half=5, hid_dim=24)
+    u = torch.randn(8, 6, dtype=torch.float64)
+    mats = blk.batched_matrices(u)
+    assert mats.shape == (8, 10, 10)
+    dets = torch.linalg.det(mats)
+    assert float((dets - 1.0).abs().max().item()) < 1e-12
+
+
+def test_eigen_buddy_v4_continuous_and_adaptive_q16_exact_restore_and_zero_leak():
+    torch.manual_seed(6802)
+    # Test BOTH c_clean=0 (continuous phase input) AND c_clean=4 (adaptive discrete input)!
+    m_cont = EigenBuddyV4(in_dim=4, d_half=5, c_clean=0, hid_dim=24, out_dim=8)
+    w0 = torch.round(torch.randn(8, 10, dtype=torch.float64) * 4.0 * 65536.0) / 65536.0
+    x_cont = torch.randn(8, 10, 4, dtype=torch.float64)
+    rep_c = m_cont.verify_reversibility(w0, x_cont)
+    assert rep_c["passed"] and rep_c["max_abs_err"] == 0.0 and rep_c["sha256_exact_rate"] == 1.0
+
+    # Adaptive c_clean=4 with discrete token sequence -> MUST keep 0.0 restore AND ~0 W_0 shadow leak!
+    m_ad = EigenBuddyV4(in_dim=6, d_half=5, c_clean=4, hid_dim=24, out_dim=25, n_vocab=4, use_translation=False)
+    toks = torch.randint(0, 4, (8, 8), dtype=torch.long)
+    w0_alt = torch.round(torch.randn(8, 10, dtype=torch.float64) * 4.0 * 65536.0) / 65536.0
+    res1 = m_ad.catalytic_2pass(w0, toks, reversible_grad=False, run_uncompute=True)
+    res2 = m_ad.catalytic_2pass(w0_alt, toks, reversible_grad=False, run_uncompute=True)
+    s1, e1 = m_ad.exact_sha256_match(w0, res1["w_rec1"])
+    s2, e2 = m_ad.exact_sha256_match(w0, res1["w_rec2"])
+    assert e1 == 0.0 and e2 == 0.0 and s1 == 1.0 and s2 == 1.0
+    # Shadow cancellation cancels W_0 even under adaptive c_clean steering!
+    assert float((res1["delta"] - res2["delta"]).abs().max().item()) < 1e-2
+
+    # Lockstep shadow-steered adaptive catalysis -> exact 0.0 restore AND ~0 W_0 leak!
+    lk1 = m_ad.catalytic_lockstep_adaptive(w0, toks, run_uncompute=True)
+    lk2 = m_ad.catalytic_lockstep_adaptive(w0_alt, toks, run_uncompute=True)
+    ls1, le1 = m_ad.exact_sha256_match(w0, lk1["w_rec1"])
+    ls2, le2 = m_ad.exact_sha256_match(w0, lk1["w_rec2"])
+    assert le1 == 0.0 and le2 == 0.0 and ls1 == 1.0 and ls2 == 1.0
+    assert float((lk1["delta"] - lk2["delta"]).abs().max().item()) < 1e-2
+
+
+def test_eigen_buddy_v4_native_o1_reversible_grad_parity_and_constant_ram():
+    torch.manual_seed(6803)
+    # Continuous (quant_scale=0.0) machine-precision gradient parity against standard O(T) autograd
+    blk = ContinuousShearSL4BlockV4(cond_dim=4, d_half=4, hid_dim=16, quant_scale=0.0)
+    w0 = torch.randn(4, 8, dtype=torch.float64)
+    u = torch.randn(4, 12, 4, dtype=torch.float64)
+
+    w_std = w0.clone().requires_grad_(True)
+    u_std = u.clone().requires_grad_(True)
+    cur = w_std
+    for t in range(12):
+        cur = blk.step_forward(cur, u_std[:, t, :], apply_translation=True)
+    cur.pow(2).mean().backward()
+    gw_std = w_std.grad.detach().clone()
+    gu_std = u_std.grad.detach().clone()
+    gp_std = [p.grad.detach().clone() for p in blk.parameters()]
+
+    blk.zero_grad(set_to_none=True)
+    w_rev = w0.clone().requires_grad_(True)
+    u_rev = u.clone().requires_grad_(True)
+    y_rev = reversible_rollout_sl4(w_rev, u_rev, blk, apply_translation=True)
+    y_rev.pow(2).mean().backward()
+    assert float((cur.detach() - y_rev.detach()).abs().max().item()) < 1e-12
+    assert float((gw_std - w_rev.grad.detach()).abs().max().item()) < 1e-11
+    assert float((gu_std - u_rev.grad.detach()).abs().max().item()) < 1e-11
+    assert max(float((a - b.grad.detach()).abs().max().item()) for a, b in zip(gp_std, blk.parameters())) < 1e-11
+
+    # Verify O(1) saved tape tensors across depth T=8 vs T=64 (only terminal w_T + input u_seq saved!)
+    def _saved_bytes(t_steps: int, rev: bool) -> int:
+        tot = [0]
+        seen = set()
+
+        def pack(x: torch.Tensor) -> torch.Tensor:
+            if x.data_ptr() not in seen:
+                seen.add(x.data_ptr())
+                tot[0] += x.numel() * x.element_size()
+            return x
+
+        wb = torch.randn(4, 8, dtype=torch.float64, requires_grad=True)
+        ub = torch.randn(4, t_steps, 4, dtype=torch.float64, requires_grad=True)
+        with torch.autograd.graph.saved_tensors_hooks(pack, lambda x: x):
+            if rev:
+                y = reversible_rollout_sl4(wb, ub, blk, apply_translation=True)
+            else:
+                y = wb
+                for t in range(t_steps):
+                    y = blk.step_forward(y, ub[:, t, :], apply_translation=True)
+        saved = tot[0]
+        y.pow(2).mean().backward()
+        return saved
+
+    std_64 = _saved_bytes(64, rev=False)
+    rev_64 = _saved_bytes(64, rev=True)
+    assert std_64 > rev_64 * 10
+
+
+def test_eigen_buddy_v4_verified_checkpoint_roundtrip_and_tamper_reject():
+    torch.manual_seed(6804)
+    m1 = EigenBuddyV4(in_dim=4, d_half=4, c_clean=2, hid_dim=16, out_dim=5)
+    m2 = EigenBuddyV4(in_dim=4, d_half=4, c_clean=2, hid_dim=16, out_dim=5)
+    with tempfile.TemporaryDirectory(prefix="ev4_ckpt_") as td:
+        p = Path(td) / "ev4.pt"
+        d1 = m1.save_verified(p)
+        d2 = m2.load_verified(p)
+        assert d1 == d2
+        for a, b in zip(m1.parameters(), m2.parameters()):
+            assert torch.equal(a, b)
+
+        # Flip 1 byte inside state_bytes -> MUST raise ValueError!
+        env = torch.load(p, map_location="cpu", weights_only=False)
+        ba = bytearray(env["state_bytes"])
+        ba[len(ba) // 2] ^= 0x01
+        env["state_bytes"] = bytes(ba)
+        torch.save(env, p)
+        rejected = False
+        try:
+            m2.load_verified(p)
+        except ValueError:
+            rejected = True
+        assert rejected
+
+    dev, meta = select_safe_device(prefer="cpu")
+    assert dev.type == "cpu" and meta["device"] == "cpu"
+
+
+def test_eigen_buddy_v4_paeth_rotation_and_uncompute_flag_parity():
+    torch.manual_seed(6805)
+    q16 = 65536.0
+    m = EigenBuddyV4(
+        in_dim=5, d_half=8, c_clean=0, hid_dim=16, out_dim=4,
+        shear_bound=1.5, quant_scale=q16, use_translation=True, shared_shear=True,
+    )
+    x = torch.randn(4, 6, 5, dtype=torch.float64)
+    # Paeth 3-shear Fourier init must be orthogonal to ~1e-30 at initialization!
+    ortho_err = float(m.block.orthogonality_loss(x[:1, 0, :]).item())
+    assert ortho_err < 1e-28
+    w0 = torch.round(torch.randn(4, 16, dtype=torch.float64) * 4.0 * q16) / q16
+    r_true = m.catalytic_2pass(w0, x, run_uncompute=True)
+    r_false = m.catalytic_2pass(w0, x, run_uncompute=False)
+    assert float((r_true["delta"] - r_false["delta"]).abs().max().item()) == 0.0
+    s1, e1 = m.exact_sha256_match(w0, r_true["w_rec1"])
+    s2, e2 = m.exact_sha256_match(w0, r_true["w_rec2"])
+    assert e1 == 0.0 and e2 == 0.0 and s1 == 1.0 and s2 == 1.0
