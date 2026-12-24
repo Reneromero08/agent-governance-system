@@ -24,6 +24,7 @@ Architectural upgrades unifying EigenBuddyV3 and NonAbelianGroupFeistelV3:
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import io
 import math
 from contextlib import contextmanager
@@ -45,6 +46,42 @@ else:
         sys.path.insert(0, str(_CORE))
     from eigen_buddy_v3 import CyberneticDfThermostatV3, DirectFeedbackTrainerV3
     from nonabelian_v3 import Q16_SCALE, ste_quantize_q16
+
+
+_TRITON_V410_MOD: Any = False  # False = uninitialized, None = unavailable
+
+
+def _get_triton_v410() -> Optional[Any]:
+    """Lazily load CatOS v4.10 FP32/Int64-Q16 Triton SL(2d) kernel read-only if available."""
+    global _TRITON_V410_MOD
+    if _TRITON_V410_MOD is not False:
+        return _TRITON_V410_MOD
+    _TRITON_V410_MOD = None
+    try:
+        lab_root = Path(__file__).resolve().parents[3]
+        mod_path = (
+            lab_root
+            / "CAT_CAS"
+            / "active"
+            / "birth_of_a_compass"
+            / "neon_compass_aids"
+            / "catos"
+            / "v4"
+            / "python"
+            / "triton_sl4_v410.py"
+        )
+        if not mod_path.is_file():
+            return None
+        spec = importlib.util.spec_from_file_location("_catos_triton_sl4_v410_ro", str(mod_path))
+        if spec is None or spec.loader is None:
+            return None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        if getattr(mod, "HAS_TRITON", False):
+            _TRITON_V410_MOD = mod
+    except Exception:
+        _TRITON_V410_MOD = None
+    return _TRITON_V410_MOD
 
 
 def select_safe_device(
@@ -665,7 +702,7 @@ class SpeculativeTapeSession:
         with torch.no_grad():
             u_seq, _ = self.model.build_conditioning_seq(x_seq)
             e_q = (
-                self.model.block._quant(self.model.e_init)
+                self.model.block._quant(self.model.e_init).to(dtype=self.w_live.dtype)
                 if (parent_depth == 0 and self.inject_e_init)
                 else None
             )
@@ -678,7 +715,7 @@ class SpeculativeTapeSession:
             self.n_branches_speculated += 1
             self.n_nested_branches += 1
             self.snapshot_bytes_saved += tape_bytes
-            delta = self.w_live - self._w_shadow
+            delta = (self.w_live - self._w_shadow).to(dtype=self.model.dtype)
             out = {
                 "depth": self.depth,
                 "delta": delta,
@@ -752,7 +789,11 @@ class SpeculativeTapeSession:
         assert self.depth == 0, "Exit all nested branch() blocks before calling commit()"
         with torch.no_grad():
             u_seq, _ = self.model.build_conditioning_seq(x_seq)
-            e_q = self.model.block._quant(self.model.e_init) if self.inject_e_init else torch.zeros_like(self.model.e_init)
+            e_q = (
+                self.model.block._quant(self.model.e_init).to(dtype=self.w_live.dtype)
+                if self.inject_e_init
+                else torch.zeros_like(self.model.e_init, dtype=self.w_live.dtype)
+            )
             self.w_live = self.model.rollout_forward(self.w_live + e_q, u_seq, reversible_grad=False, apply_translation=True)
             self.committed_seq = x_seq.detach()
             self._committed_e_q = e_q.detach()
@@ -816,6 +857,7 @@ class EigenBuddyV4(nn.Module):
         feistel_rounds: int = 0,
         n_layers: int = 1,
         use_phase_attn: bool = False,
+        use_triton_v410: bool = False,
         dtype: torch.dtype = torch.float64,
     ) -> None:
         super().__init__()
@@ -830,6 +872,7 @@ class EigenBuddyV4(nn.Module):
         self.feistel_rounds = int(feistel_rounds)
         self.n_layers = max(1, int(n_layers))
         self.use_phase_attn = bool(use_phase_attn)
+        self.use_triton_v410 = bool(use_triton_v410)
         self.dtype = dtype
 
         self.tok_emb: Optional[nn.Embedding] = (
@@ -975,6 +1018,11 @@ class EigenBuddyV4(nn.Module):
         apply_translation: bool = True,
     ) -> torch.Tensor:
         if self.n_layers == 1:
+            if self.use_triton_v410 and w0.is_cuda and self.quant_scale > 0.0:
+                tv410 = _get_triton_v410()
+                if tv410 is not None:
+                    shears, trans = self.block.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
+                    return tv410.fused_rollout_sl4_turbo_q16(w0, shears, trans, u_seq.shape[1], self.quant_scale)
             if reversible_grad and torch.is_grad_enabled():
                 return reversible_rollout_sl4(w0, u_seq, self.block, apply_translation=apply_translation)
             shears, trans = self.block.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
@@ -1005,6 +1053,11 @@ class EigenBuddyV4(nn.Module):
         apply_translation: bool = True,
     ) -> torch.Tensor:
         if self.n_layers == 1:
+            if self.use_triton_v410 and w_end.is_cuda and self.quant_scale > 0.0:
+                tv410 = _get_triton_v410()
+                if tv410 is not None:
+                    shears, trans = self.block.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
+                    return tv410.fused_rollout_sl4_turbo_q16_inverse(w_end, shears, trans, u_seq.shape[1], self.quant_scale)
             shears, trans = self.block.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
             shared = self.block.shared_shear
             cur = w_end
@@ -1056,7 +1109,11 @@ class EigenBuddyV4(nn.Module):
         `c_clean > 0` steers adaptive state-dependent shears!
         """
         u_seq, c_final = self.build_conditioning_seq(x_seq)
-        e_q = self.block._quant(self.e_init) if inject_e_init else torch.zeros_like(self.e_init)
+        e_q = (
+            self.block._quant(self.e_init).to(dtype=w0.dtype)
+            if inject_e_init
+            else torch.zeros_like(self.e_init, dtype=w0.dtype)
+        )
 
         # Pass 1 (with e_init + optional translation)
         w1_in = w0 + e_q
@@ -1073,7 +1130,7 @@ class EigenBuddyV4(nn.Module):
             with torch.no_grad():
                 w_rec2 = self.rollout_inverse(w2_end.detach(), u_seq.detach(), apply_translation=False)
 
-        delta = w1_end - w2_end
+        delta = (w1_end - w2_end).to(dtype=self.dtype)
         out: Dict[str, torch.Tensor] = {
             "delta": delta,
             "logits": self.head(delta),

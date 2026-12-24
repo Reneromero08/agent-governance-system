@@ -1,0 +1,211 @@
+{
+  "wave": "wave73_eigen_buddy_v44_triton_and_wall3_frontier",
+  "research_gate": "diagnostic EigenBuddyV4.4 Triton v4.10 integration and live C-Wall 3 t*(5; F_2) multi-matrix pair-jump guidance; no C-Wall 0..4 crossing claimed",
+  "device_meta": {
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "free_mib": 11116,
+    "total_mib": 11909,
+    "memory_fraction_cap": 0.6,
+    "reserve_vram_mib": 1536
+  },
+  "all_passed": true,
+  "part1_triton_v410_speedups": {
+    "passed": true,
+    "worst_ood16x_restore_err": 0.0,
+    "all_sha256_exact": true,
+    "benchmarks": [
+      {
+        "mode": "shared_paeth_d32",
+        "T": 16,
+        "ebv4_params": 9843,
+        "gru_params": 13794,
+        "ebv4_triton_v410_ms": 2.543,
+        "ebv4_eager_fp64_ms": 22.365,
+        "gru_fp32_ms": 2.826,
+        "speedup_triton_vs_eager_x": 8.79,
+        "ratio_triton_vs_gru_x": 0.9,
+        "ood16x_restore_err": 0.0,
+        "ood16x_sha256": 1.0
+      },
+      {
+        "mode": "shared_paeth_d32",
+        "T": 64,
+        "ebv4_params": 9843,
+        "gru_params": 13794,
+        "ebv4_triton_v410_ms": 2.77,
+        "ebv4_eager_fp64_ms": 84.055,
+        "gru_fp32_ms": 10.392,
+        "speedup_triton_vs_eager_x": 30.34,
+        "ratio_triton_vs_gru_x": 0.27,
+        "ood16x_restore_err": 0.0,
+        "ood16x_sha256": 1.0
+      },
+      {
+        "mode": "shared_paeth_d32",
+        "T": 256,
+        "ebv4_params": 9843,
+        "gru_params": 13794,
+        "ebv4_triton_v410_ms": 2.925,
+        "ebv4_eager_fp64_ms": 340.569,
+        "gru_fp32_ms": 41.805,
+        "speedup_triton_vs_eager_x": 116.45,
+        "ratio_triton_vs_gru_x": 0.07,
+        "ood16x_restore_err": 0.0,
+        "ood16x_sha256": 1.0
+      },
+      {
+        "mode": "hypernet_d32",
+        "T": 16,
+        "ebv4_params": 60771,
+        "gru_params": 54498,
+        "ebv4_triton_v410_ms": 2.859,
+        "ebv4_eager_fp64_ms": 23.583,
+        "gru_fp32_ms": 2.822,
+        "speedup_triton_vs_eager_x": 8.25,
+        "ratio_triton_vs_gru_x": 1.01,
+        "ood16x_restore_err": 0.0,
+        "ood16x_sha256": 1.0
+      },
+      {
+        "mode": "hypernet_d32",
+        "T": 64,
+        "ebv4_params": 60771,
+        "gru_params": 54498,
+        "ebv4_triton_v410_ms": 3.035,
+        "ebv4_eager_fp64_ms": 113.411,
+        "gru_fp32_ms": 10.51,
+        "speedup_triton_vs_eager_x": 37.36,
+        "ratio_triton_vs_gru_x": 0.29,
+        "ood16x_restore_err": 0.0,
+        "ood16x_sha256": 1.0
+      },
+      {
+        "mode": "hypernet_d32",
+        "T": 256,
+        "ebv4_params": 60771,
+        "gru_params": 54498,
+        "ebv4_triton_v410_ms": 10.065,
+        "ebv4_eager_fp64_ms": 1115.148,
+        "gru_fp32_ms": 40.962,
+        "speedup_triton_vs_eager_x": 110.79,
+        "ratio_triton_vs_gru_x": 0.25,
+        "ood16x_restore_err": 0.0,
+        "ood16x_sha256": 1.0
+      }
+    ],
+    "elapsed_sec": 16.43
+  },
+  "part2_corrupted_s14_pair_recovery": {
+    "n_dev_basins": 512,
+    "n_unseen_test_basins": 128,
+    "n_candidate_pairs": 91,
+    "chance_top1": 0.011,
+    "chance_top5": 0.0549,
+    "test_start_viol_mean": 100.88,
+    "eigen_buddy_v44": {
+      "params": 12572,
+      "train_sec": 4.92,
+      "ood16x_restore_err": 0.0,
+      "ood16x_sha256": 1.0,
+      "arm": "eigen_buddy_v44_triton",
+      "pair_top1_acc": 0.6641,
+      "pair_top3_acc": 0.8203,
+      "pair_top5_acc": 0.875,
+      "live_exact_s14_recovered_k1": "85/128",
+      "live_exact_s14_recovered_k3": "105/128",
+      "live_exact_s14_recovered_k5": "112/128",
+      "live_recovery_rate_k5": 0.875,
+      "exhaustive_33m_verified_k5": "112/112"
+    },
+    "capacity_matched_gru": {
+      "params": 17841,
+      "train_sec": 3.1,
+      "arm": "capacity_matched_gru",
+      "pair_top1_acc": 0.0312,
+      "pair_top3_acc": 0.1016,
+      "pair_top5_acc": 0.1484,
+      "live_exact_s14_recovered_k1": "4/128",
+      "live_exact_s14_recovered_k3": "13/128",
+      "live_exact_s14_recovered_k5": "19/128",
+      "live_recovery_rate_k5": 0.1484,
+      "exhaustive_33m_verified_k5": "19/19"
+    },
+    "catos_v49_1step_greedy": {
+      "arm": "catos_v49_1step_greedy",
+      "pair_top1_acc": 0.125,
+      "pair_top3_acc": 0.3203,
+      "pair_top5_acc": 0.4297,
+      "live_exact_s14_recovered_k1": "16/128",
+      "live_exact_s14_recovered_k3": "41/128",
+      "live_exact_s14_recovered_k5": "55/128",
+      "live_recovery_rate_k5": 0.4297,
+      "exhaustive_33m_verified_k5": "55/55"
+    },
+    "random_pair_budget": {
+      "arm": "random_pair_budget",
+      "pair_top1_acc": 0.0,
+      "pair_top3_acc": 0.0234,
+      "pair_top5_acc": 0.0469,
+      "live_exact_s14_recovered_k1": "0/128",
+      "live_exact_s14_recovered_k3": "3/128",
+      "live_exact_s14_recovered_k5": "6/128",
+      "live_recovery_rate_k5": 0.0469,
+      "exhaustive_33m_verified_k5": "6/6"
+    },
+    "elapsed_sec": 14.77
+  },
+  "part3_open_t12_nonbordered_pair_jumps": {
+    "hunter_evals": 33554432,
+    "polish_label_sec": 4.15,
+    "n_dev_basins": 128,
+    "n_unseen_test_basins": 64,
+    "n_candidate_pairs": 66,
+    "test_base_viol_mean": 57.94,
+    "test_base_viol_min": 57,
+    "oracle_mean_best_drop": 0.0,
+    "oracle_min_post_viol": 57,
+    "eigen_buddy_v44": {
+      "params": 10947,
+      "ood16x_restore_err": 0.0,
+      "ood16x_sha256": 1.0,
+      "arm": "eigen_buddy_v44_triton",
+      "mean_drop_k3": 0.0,
+      "mean_drop_k5": 0.0,
+      "oracle_fraction_k3": 0.0,
+      "oracle_fraction_k5": 0.0,
+      "best_nonbordered_t12_viol_k5": 57,
+      "mean_post_viol_k5": 57.94
+    },
+    "capacity_matched_gru": {
+      "params": 15618,
+      "arm": "capacity_matched_gru",
+      "mean_drop_k3": 0.0,
+      "mean_drop_k5": 0.0,
+      "oracle_fraction_k3": 0.0,
+      "oracle_fraction_k5": 0.0,
+      "best_nonbordered_t12_viol_k5": 57,
+      "mean_post_viol_k5": 57.94
+    },
+    "catos_v49_1step_greedy": {
+      "arm": "catos_v49_1step_greedy",
+      "mean_drop_k3": 0.0,
+      "mean_drop_k5": 0.0,
+      "oracle_fraction_k3": 0.0,
+      "oracle_fraction_k5": 0.0,
+      "best_nonbordered_t12_viol_k5": 57,
+      "mean_post_viol_k5": 57.94
+    },
+    "random_pair_budget": {
+      "arm": "random_pair_budget",
+      "mean_drop_k3": 0.0,
+      "mean_drop_k5": 0.0,
+      "oracle_fraction_k3": 0.0,
+      "oracle_fraction_k5": 0.0,
+      "best_nonbordered_t12_viol_k5": 57,
+      "mean_post_viol_k5": 57.94
+    },
+    "elapsed_sec": 15.71
+  },
+  "total_elapsed_sec": 47.17
+}

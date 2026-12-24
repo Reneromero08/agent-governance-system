@@ -330,3 +330,49 @@ def test_nested_speculative_tree_semigroup_parity_and_exception_rollback():
     assert float((gxa - x_b.grad.detach()).abs().max().item()) < 1e-11
     gpb = [p.grad.detach().clone() for blk in m_ml.blocks for p in blk.parameters()]
     assert max(float((a - b).abs().max().item()) for a, b in zip(gpa, gpb)) < 1e-11
+
+
+def test_eigen_buddy_v4_triton_v410_turbo_and_cpu_fallback():
+    torch.manual_seed(6809)
+    q16 = 65536.0
+    # 1. CPU fallback must work seamlessly when use_triton_v410=True on CPU!
+    m_cpu = EigenBuddyV4(
+        in_dim=8, d_half=16, c_clean=0, hid_dim=24, out_dim=4,
+        use_phase_attn=True, use_triton_v410=True, shear_bound=1.2, quant_scale=q16,
+        use_translation=True, shared_shear=False, dtype=torch.float32,
+    )
+    w0_cpu = torch.round(torch.randn(2, 32, dtype=torch.float32) * 4.0 * q16) / q16
+    x_cpu = torch.randn(2, 6, 8, dtype=torch.float32)
+    r_cpu = m_cpu.catalytic_2pass(w0_cpu, x_cpu, run_uncompute=True)
+    s1, e1 = m_cpu.exact_sha256_match(w0_cpu, r_cpu["w_rec1"])
+    assert e1 == 0.0 and s1 == 1.0
+
+    # 2. On CUDA (RTX 3060), exercise live FP32-compute / Int64-Q16 Triton v4.10 + nested branch()!
+    dev, _ = select_safe_device(prefer="auto", reserve_vram_mib=1536, max_vram_fraction=0.60)
+    if dev.type == "cuda":
+        m_gpu = EigenBuddyV4(
+            in_dim=8, d_half=16, c_clean=0, hid_dim=32, out_dim=4,
+            use_phase_attn=True, use_triton_v410=True, shear_bound=1.2, quant_scale=q16,
+            use_translation=True, shared_shear=True, dtype=torch.float32,
+        ).to(dev)
+        # Mixed-precision: exact float64/int64 16x OOD dirty tape + full FP32 Triton compute!
+        w0_g = (torch.round(torch.randn(4, 32, dtype=torch.float64, device=dev) * 16.0 * q16) / q16)
+        x_g = torch.randn(4, 16, 8, dtype=torch.float32, device=dev)
+        r_g = m_gpu.catalytic_2pass(w0_g, x_g, run_uncompute=True)
+        r_g["logits"].pow(2).mean().backward()
+        sg1, eg1 = m_gpu.exact_sha256_match(w0_g, r_g["w_rec1"])
+        sg2, eg2 = m_gpu.exact_sha256_match(w0_g, r_g["w_rec2"])
+        assert eg1 == 0.0 and eg2 == 0.0 and sg1 == 1.0 and sg2 == 1.0
+
+        # Nested 2-level zero-copy branch() on Triton v4.10 must match flat rollout bit-for-bit!
+        m_gpu.eval()
+        w0_1 = w0_g[:1].clone()
+        x1 = x_g[:1, :4, :]
+        x2 = x_g[:1, 4:10, :]
+        ref = m_gpu.catalytic_2pass(w0_1, torch.cat([x1, x2], dim=1), run_uncompute=True)
+        with m_gpu.borrow_tape(w0_1, verify_sha=True, restore_on_exit=True) as tape:
+            with tape.branch(x1):
+                with tape.branch(x2) as o2:
+                    assert float((o2["delta"] - ref["delta"]).abs().max().item()) == 0.0
+                    assert float((o2["logits"] - ref["logits"]).abs().max().item()) == 0.0
+        assert float((w0_1 - tape.w_live).abs().max().item()) == 0.0
