@@ -59,20 +59,21 @@ python -B -m EIGEN_HOLO.holo.container.cli verify path/to/file.holo
 # Scan a whole directory tree and classify all .holo species
 python -B -m EIGEN_HOLO.holo.container.cli scan THOUGHT/LAB
 
-# Pack a source repo, import v1.4.0 geometries, upgrade HFS4, or vacuum/compact dead blocks
+# Pack a source repo, import v1.4.0 geometries, upgrade HFS4, import legacy images, or vacuum/compact
 python -B -m EIGEN_HOLO.holo.container.cli pack-dir src_dir out_v5.holo
 python -B -m EIGEN_HOLO.holo.container.cli import-v14 knowability_reports/maple.holo out_v5.holo
 python -B -m EIGEN_HOLO.holo.container.cli import-hfs4 catos_v4.holo out_v5.holo
+python -B -m EIGEN_HOLO.holo.container.cli import-image plato.holo out_v5.holo
 python -B -m EIGEN_HOLO.holo.container.cli compact out_v5.holo --keep-gens 0 3
 
 # Diff any two generations inside an HFS5 container
 python -B -m EIGEN_HOLO.holo.container.cli diff out_v5.holo 0 3
 ```
 
-## 4. Unified Weight Codecs & Zero-AVX C11 Accelerator (`codecs_v5.py`, `hfs5_accel.c`)
+## 4. Unified Codecs, Canonical Receipts & Zero-AVX C11 Accelerator
 
-- **Zero-AVX C11 Accelerator ([hfs5_accel.c](hfs5_accel.c) · [accel_v5.py](accel_v5.py)):** Compiled lazily with `-O3 -std=c11 -march=x86-64 -mno-avx -mno-avx2 -mno-bmi -mno-bmi2 -Wall -Wextra -Werror` (`0` AVX/BMI instructions verified by `objdump`), accelerating FIPS-180-4 SHA-256, variable-dim `T^D` batch cosine similarity, and BF16 palette streaming decode / direct-product dot with automatic pure-Python/NumPy fallback.
-- **Canonical SVD (`HoloLinear`) & MERA Cassettes ([codecs_v5.py](codecs_v5.py)):** Stores `U(out, k)`, `SVh(k, in)`, optional bias, and MERA rotation chains (`L0.U`, `L1..Lk.R`, quantized residuals) as 4K zero-copy `mmap` tensors inside HFS5.
+- **Clean Module Split:** [spec_v5.py](spec_v5.py) (binary layout & Merkle/HMAC), [records_v5.py](records_v5.py) (typed manifest descriptors & exceptions), [phase_v5.py](phase_v5.py) (variable-dim `T^D` phase/chunking), [holo_v5.py](holo_v5.py) (`HoloDriveV5` runtime, `compact()`, and canonical `holo_receipt` borrow sessions), [accel_v5.py](accel_v5.py) + [hfs5_accel.c](hfs5_accel.c) (zero-AVX C11 accelerator, `0` AVX/BMI insns), [codecs_v5.py](codecs_v5.py), [universal.py](universal.py), [cli.py](cli.py).
+- **Canonical SVD (`HoloLinear`), MERA, & Image Codecs ([codecs_v5.py](codecs_v5.py)):** Stores `U(out, k)`, `SVh(k, in)`, optional bias, MERA rotation chains, Plato's Cave PCA images (`render_image_pca(render_k=...)`), and CatCas sparse 2D Fourier topology images (`illuminate_image_fourier(output_shape=...)`) as 4K zero-copy `mmap` tensors inside HFS5.
 - **`HOLO_ARITHMETIC` Lossless BF16 Palette Direct-Product Codec ([codecs_v5.py](codecs_v5.py)):** Implements the NEO `HOLO_ARITHMETIC.md` trust-boundary layout — pinning `source_raw_sha256` & `source_file_sha256`, splitting BF16 into `sf_bytes` + 14-entry palette 3-bit/escape exponent bitstreams in independent authenticated groups, and computing bit-for-bit exact FP32 direct products for normal in-range BF16 weights with explicitly counted IEEE-754 fallback (`fallback_reconstructed_weights`).
 
-Verification suites: [test_holo_v5_container.py](../tests/test_holo_v5_container.py) (`8/8`) and [test_holo_v5_codecs_and_accel.py](../tests/test_holo_v5_codecs_and_accel.py) (`5/5`). See [LAYOUT_MAP.md](../LAYOUT_MAP.md) for the full three-tier directory map.
+Verification suites: [test_holo_v5_container.py](../tests/test_holo_v5_container.py) (`8/8`) and [test_holo_v5_codecs_and_accel.py](../tests/test_holo_v5_codecs_and_accel.py) (`6/6`, zero warnings). See [LAYOUT_MAP.md](../LAYOUT_MAP.md) for the full three-tier directory map.

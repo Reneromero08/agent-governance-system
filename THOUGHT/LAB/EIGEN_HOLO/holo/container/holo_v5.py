@@ -20,19 +20,40 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import importlib.util
 import json
 import math
 import mmap
 import os
-import re
 import secrets
+import sys
 import time
-from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional, Sequence, Tuple
 
 import numpy as np
 
+from .phase_v5 import (
+    SKIP_DIRS,
+    TEXT_EXTS,
+    bind_edge_phase_q15,
+    chunk_file_with_headers,
+    encode_text_phase_q15,
+    extract_auto_edges,
+    phase_similarity_q15,
+    tokenize_hashes,
+    unbind_object_phase_q15,
+)
+from .records_v5 import (
+    BlockRef,
+    HoloCapabilityError,
+    HoloEdgeV5,
+    HoloGeometryDescV5,
+    HoloIntegrityError,
+    HoloPageV5,
+    HoloSlotDescV5,
+    HoloTensorDescV5,
+)
 from .spec_v5 import (
     ALIGN_4K,
     ALIGN_64,
@@ -74,356 +95,29 @@ from .spec_v5 import (
     verify_capability_token,
 )
 
-TEXT_EXTS = {
-    ".c", ".h", ".py", ".md", ".txt", ".lean", ".json", ".toml", ".yaml", ".yml", ".sh", ".rs", ".js", ".ts",
-}
-SKIP_DIRS = {".git", "__pycache__", ".venv", ".venv-linux", "node_modules", ".pytest_cache", "_tmp"}
-_TOKEN_RE = re.compile(r"[A-Za-z0-9_]{2,64}")
+_HOLO_RECEIPT_MOD: Optional[Any] = None
 
 
-class HoloIntegrityError(ValueError):
-    """Raised on any cryptographic, structural, or catalytic restoration tamper."""
-
-    def __init__(self, message: str, rc: int = HFS5_TAMPER_DETECTED) -> None:
-        super().__init__(f"{message} (rc={rc})")
-        self.rc = rc
-
-
-class HoloCapabilityError(PermissionError):
-    """Raised on capability token denial or Anti-Ghost stale epoch violation."""
-
-    def __init__(self, message: str, rc: int = HFS5_TENANT_CAP_DENIED) -> None:
-        super().__init__(f"{message} (rc={rc})")
-        self.rc = rc
-
-
-# ---------------------------------------------------------------------------
-# Deterministic pure-NumPy variable-dim Torus phase & tokenization primitives
-# ---------------------------------------------------------------------------
-
-def tokenize_hashes(text: str, max_toks: int = 2048) -> List[str]:
-    """Deterministic lowercase token hashes (16-hex truncated SHA-256)."""
-    out: List[str] = []
-    seen = set()
-    for m in _TOKEN_RE.finditer(text.lower()):
-        tok = m.group(0)
-        if tok in seen:
-            continue
-        seen.add(tok)
-        out.append(hashlib.sha256(tok.encode("ascii", errors="ignore")).hexdigest()[:16])
-        if len(out) >= max_toks:
-            break
-    return out
-
-
-def encode_text_phase_q15(text: str, torus_dim: int = 128) -> np.ndarray:
-    """Encode arbitrary text onto T^D as int16 Q15 quantized angles in (-pi, pi]."""
-    toks = _TOKEN_RE.findall(text.lower())[:2048]
-    if not toks:
-        return np.zeros((torus_dim,), dtype=np.int16)
-    acc_re = np.zeros((torus_dim,), dtype=np.float64)
-    acc_im = np.zeros((torus_dim,), dtype=np.float64)
-    idx = np.arange(torus_dim, dtype=np.float64)
-    for tok in toks:
-        d = hashlib.sha256(tok.encode("utf-8", errors="ignore")).digest()
-        h0 = int.from_bytes(d[0:8], "little")
-        h1 = int.from_bytes(d[8:16], "little")
-        base = ((h0 % 65536) / 65536.0) * (2.0 * math.pi)
-        step = ((h1 % 65536) / 65536.0) * (2.0 * math.pi)
-        ang = base + step * (idx + 1.0)
-        acc_re += np.cos(ang)
-        acc_im += np.sin(ang)
-    phases = np.arctan2(acc_im, acc_re)
-    q15 = np.clip(np.round(phases * (32767.0 / math.pi)), -32767, 32767).astype(np.int16)
-    return q15
-
-
-def bind_edge_phase_q15(subj: str, rel: str, obj: str, torus_dim: int = 128) -> np.ndarray:
-    """Bind (subj, rel, obj) via additive phase composition on T^D."""
-    ps = encode_text_phase_q15(subj, torus_dim).astype(np.float64) * (math.pi / 32767.0)
-    pr = encode_text_phase_q15(rel, torus_dim).astype(np.float64) * (math.pi / 32767.0)
-    po = encode_text_phase_q15(obj, torus_dim).astype(np.float64) * (math.pi / 32767.0)
-    # Circular shift on object phase for non-commutative binding
-    po_shift = np.roll(po, 1)
-    bound = np.arctan2(np.sin(ps + pr + po_shift), np.cos(ps + pr + po_shift))
-    return np.clip(np.round(bound * (32767.0 / math.pi)), -32767, 32767).astype(np.int16)
-
-
-def unbind_object_phase_q15(bound_q15: np.ndarray, subj: str, rel: str) -> np.ndarray:
-    """Unbind (subj, rel) from bound_q15 to recover shifted object phase on T^D."""
-    dim = int(bound_q15.shape[0])
-    pb = bound_q15.astype(np.float64) * (math.pi / 32767.0)
-    ps = encode_text_phase_q15(subj, dim).astype(np.float64) * (math.pi / 32767.0)
-    pr = encode_text_phase_q15(rel, dim).astype(np.float64) * (math.pi / 32767.0)
-    diff = pb - ps - pr
-    rec = np.roll(np.arctan2(np.sin(diff), np.cos(diff)), -1)
-    return np.clip(np.round(rec * (32767.0 / math.pi)), -32767, 32767).astype(np.int16)
-
-
-def phase_similarity_q15(a_q15: np.ndarray, b_q15: np.ndarray) -> float:
-    """Mean cosine similarity on T^D."""
-    if a_q15.shape != b_q15.shape or a_q15.size == 0:
-        return 0.0
-    diff = (a_q15.astype(np.float64) - b_q15.astype(np.float64)) * (math.pi / 32767.0)
-    return float(np.mean(np.cos(diff)))
-
-
-def chunk_file_with_headers(
-    rel_path: str, text: str, max_lines: int = 36, max_chars: int = 1600
-) -> List[Tuple[int, int, str]]:
-    """Split a text file along line boundaries, prefixing [FILE: ... | LINES: ...]."""
-    lines = text.splitlines()
-    if not lines:
-        return [(1, 1, f"[FILE: {rel_path} | LINES: 1-1]\n")]
-    chunks: List[Tuple[int, int, str]] = []
-    i = 0
-    while i < len(lines):
-        start = i
-        buf: List[str] = []
-        chars = 0
-        while i < len(lines) and (i - start) < max_lines:
-            ln = lines[i]
-            if buf and chars + len(ln) + 1 > max_chars:
-                break
-            buf.append(ln)
-            chars += len(ln) + 1
-            i += 1
-        ls, le = start + 1, i
-        body = f"[FILE: {rel_path} | LINES: {ls}-{le}]\n" + "\n".join(buf) + "\n"
-        chunks.append((ls, le, body))
-    return chunks
-
-
-def extract_auto_edges(rel_path: str, text: str, page_id: int) -> List[Tuple[str, str, str, int]]:
-    edges: List[Tuple[str, str, str, int]] = []
-    ext = Path(rel_path).suffix.lower()
-    if ext in (".c", ".h", ".hpp"):
-        for m in re.finditer(r"^\s*#define\s+([A-Za-z_][A-Za-z0-9_]*)\s+([^\s/*]+)", text, flags=re.MULTILINE):
-            edges.append((m.group(1), "defines", m.group(2), page_id))
-    elif ext == ".py":
-        for m in re.finditer(r"^\s*(?:def|class)\s+([A-Za-z_][A-Za-z0-9_]*)\b", text, flags=re.MULTILINE):
-            edges.append((Path(rel_path).name, "declares", m.group(1), page_id))
-    return edges[:16]
-
-
-# ---------------------------------------------------------------------------
-# In-memory descriptors for HFS5 sections
-# ---------------------------------------------------------------------------
-
-@dataclass
-class BlockRef:
-    btype: int
-    codec: int
-    alignment: int
-    block_off: int
-    payload_off: int
-    raw_len: int
-    stored_len: int
-    sha256: str
-
-    def to_dict(self) -> Dict[str, Any]:
-        return {
-            "btype": self.btype,
-            "codec": self.codec,
-            "alignment": self.alignment,
-            "block_off": self.block_off,
-            "payload_off": self.payload_off,
-            "raw_len": self.raw_len,
-            "stored_len": self.stored_len,
-            "sha256": self.sha256,
-        }
-
-    @classmethod
-    def from_dict(cls, d: Dict[str, Any]) -> "BlockRef":
-        return cls(
-            btype=int(d["btype"]),
-            codec=int(d["codec"]),
-            alignment=int(d["alignment"]),
-            block_off=int(d["block_off"]),
-            payload_off=int(d["payload_off"]),
-            raw_len=int(d["raw_len"]),
-            stored_len=int(d["stored_len"]),
-            sha256=str(d["sha256"]),
-        )
-
-
-@dataclass
-class HoloPageV5:
-    page_id: int
-    page_epoch: int
-    valid_epoch: int
-    tenant_id: int
-    rel_path: str
-    line_start: int
-    line_end: int
-    credit_re: float
-    credit_im: float
-    credit_score: float
-    phase_dim: int
-    phase_dtype: str
-    text_ref: BlockRef
-    phase_ref: BlockRef
-
-    def to_manifest(self) -> Dict[str, Any]:
-        return {
-            "page_id": self.page_id,
-            "page_epoch": self.page_epoch,
-            "valid_epoch": self.valid_epoch,
-            "tenant_id": self.tenant_id,
-            "rel_path": self.rel_path,
-            "line_start": self.line_start,
-            "line_end": self.line_end,
-            "credit_re": round(float(self.credit_re), 7),
-            "credit_im": round(float(self.credit_im), 7),
-            "credit_score": round(float(self.credit_score), 7),
-            "phase_dim": self.phase_dim,
-            "phase_dtype": self.phase_dtype,
-            "text_ref": self.text_ref.to_dict(),
-            "phase_ref": self.phase_ref.to_dict(),
-        }
-
-    @classmethod
-    def from_manifest(cls, d: Dict[str, Any]) -> "HoloPageV5":
-        return cls(
-            page_id=int(d["page_id"]),
-            page_epoch=int(d["page_epoch"]),
-            valid_epoch=int(d["valid_epoch"]),
-            tenant_id=int(d["tenant_id"]),
-            rel_path=str(d["rel_path"]),
-            line_start=int(d["line_start"]),
-            line_end=int(d["line_end"]),
-            credit_re=float(d["credit_re"]),
-            credit_im=float(d["credit_im"]),
-            credit_score=float(d["credit_score"]),
-            phase_dim=int(d["phase_dim"]),
-            phase_dtype=str(d["phase_dtype"]),
-            text_ref=BlockRef.from_dict(d["text_ref"]),
-            phase_ref=BlockRef.from_dict(d["phase_ref"]),
-        )
-
-
-@dataclass
-class HoloEdgeV5:
-    page_id: int
-    epoch: int
-    subj: str
-    rel: str
-    obj: str
-    phase_dim: int
-    bound_ref: BlockRef
-
-    def to_manifest(self) -> Dict[str, Any]:
-        return {
-            "page_id": self.page_id,
-            "epoch": self.epoch,
-            "subj": self.subj,
-            "rel": self.rel,
-            "obj": self.obj,
-            "phase_dim": self.phase_dim,
-            "bound_ref": self.bound_ref.to_dict(),
-        }
-
-    @classmethod
-    def from_manifest(cls, d: Dict[str, Any]) -> "HoloEdgeV5":
-        return cls(
-            page_id=int(d["page_id"]),
-            epoch=int(d["epoch"]),
-            subj=str(d["subj"]),
-            rel=str(d["rel"]),
-            obj=str(d["obj"]),
-            phase_dim=int(d["phase_dim"]),
-            bound_ref=BlockRef.from_dict(d["bound_ref"]),
-        )
-
-
-@dataclass
-class HoloGeometryDescV5:
-    geo_id: str
-    schema_family: str
-    schema_version: str
-    carrier_type: str
-    restored: bool
-    object_digest: str
-    block_ref: BlockRef
-
-    def to_manifest(self) -> Dict[str, Any]:
-        return {
-            "geo_id": self.geo_id,
-            "schema_family": self.schema_family,
-            "schema_version": self.schema_version,
-            "carrier_type": self.carrier_type,
-            "restored": bool(self.restored),
-            "object_digest": self.object_digest,
-            "block_ref": self.block_ref.to_dict(),
-        }
-
-    @classmethod
-    def from_manifest(cls, d: Dict[str, Any]) -> "HoloGeometryDescV5":
-        return cls(
-            geo_id=str(d["geo_id"]),
-            schema_family=str(d["schema_family"]),
-            schema_version=str(d["schema_version"]),
-            carrier_type=str(d["carrier_type"]),
-            restored=bool(d["restored"]),
-            object_digest=str(d["object_digest"]),
-            block_ref=BlockRef.from_dict(d["block_ref"]),
-        )
-
-
-@dataclass
-class HoloTensorDescV5:
-    name: str
-    group: str
-    dtype: str
-    shape: Tuple[int, ...]
-    nbytes: int
-    block_ref: BlockRef
-    meta: Dict[str, Any] = field(default_factory=dict)
-
-    def to_manifest(self) -> Dict[str, Any]:
-        return {
-            "name": self.name,
-            "group": self.group,
-            "dtype": self.dtype,
-            "shape": list(self.shape),
-            "nbytes": self.nbytes,
-            "block_ref": self.block_ref.to_dict(),
-            "meta": self.meta,
-        }
-
-    @classmethod
-    def from_manifest(cls, d: Dict[str, Any]) -> "HoloTensorDescV5":
-        return cls(
-            name=str(d["name"]),
-            group=str(d["group"]),
-            dtype=str(d["dtype"]),
-            shape=tuple(int(x) for x in d["shape"]),
-            nbytes=int(d["nbytes"]),
-            block_ref=BlockRef.from_dict(d["block_ref"]),
-            meta=dict(d.get("meta", {})),
-        )
-
-
-@dataclass
-class HoloSlotDescV5:
-    model_id: str
-    kind: str
-    block_ref: BlockRef
-
-    def to_manifest(self) -> Dict[str, Any]:
-        return {
-            "model_id": self.model_id,
-            "kind": self.kind,
-            "block_ref": self.block_ref.to_dict(),
-        }
-
-    @classmethod
-    def from_manifest(cls, d: Dict[str, Any]) -> "HoloSlotDescV5":
-        return cls(
-            model_id=str(d["model_id"]),
-            kind=str(d["kind"]),
-            block_ref=BlockRef.from_dict(d["block_ref"]),
-        )
+def _get_holo_receipt_module() -> Optional[Any]:
+    """Lazily load sibling EIGEN_HOLO/holo/weights/lib/holo_receipt.py for canonical Lab receipts."""
+    global _HOLO_RECEIPT_MOD
+    if _HOLO_RECEIPT_MOD is not None:
+        return _HOLO_RECEIPT_MOD
+    path = Path(__file__).resolve().parents[1] / "weights" / "lib" / "holo_receipt.py"
+    if not path.is_file():
+        return None
+    cached = sys.modules.get("holo_receipt")
+    if cached is not None and Path(getattr(cached, "__file__", "") or "").resolve() == path:
+        _HOLO_RECEIPT_MOD = cached
+        return cached
+    spec = importlib.util.spec_from_file_location("holo_receipt", str(path))
+    if spec is None or spec.loader is None:
+        return None
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules.setdefault("holo_receipt", mod)
+    spec.loader.exec_module(mod)
+    _HOLO_RECEIPT_MOD = mod
+    return mod
 
 
 # ---------------------------------------------------------------------------
@@ -1399,17 +1093,21 @@ class HoloDriveV5:
         return out
 
     @contextlib.contextmanager
-    def borrow_tensor(self, name: str) -> Iterator[Tuple[np.ndarray, Dict[str, Any]]]:
-        """Catalytic borrow-disturb-uncompute context manager with fail-closed SHA-256 verification.
+    def borrow_tensor(
+        self, name: str, operation: str = "borrow_compute_return"
+    ) -> Iterator[Tuple[np.ndarray, Dict[str, Any]]]:
+        """Catalytic borrow-disturb-uncompute context manager emitting canonical Lab receipts.
 
-        Yields `(mutable_buffer, receipt_dict)`. On exit, asserts bit-exact SHA-256
-        restoration (`post_sha256 == pre_sha256`); raises HoloIntegrityError if not restored.
+        Yields `(mutable_buffer, receipt_dict)`. On exit, populates `receipt_dict` using
+        `holo_receipt.build_holo_receipt` (verified via `THOUGHT/LAB/_lib/receipt.py`)
+        and raises `HoloIntegrityError` fail-closed if `post_sha256 != pre_sha256`.
         """
         view = self.get_tensor_numpy(name, verify=True, zero_copy=True)
         buf = np.array(view, copy=True)
         pre_sha = sha256_hex(buf.tobytes(order="C"))
         receipt: Dict[str, Any] = {
-            "layer": "holo_v5_tensor",
+            "layer": "holo_weights",
+            "operation": operation,
             "tensor_name": name,
             "borrowed_bytes": int(buf.nbytes),
             "pre_sha256": pre_sha,
@@ -1420,13 +1118,37 @@ class HoloDriveV5:
             yield buf, receipt
         finally:
             post_sha = sha256_hex(buf.tobytes(order="C"))
-            receipt["post_sha256"] = post_sha
-            receipt["restored"] = (post_sha == pre_sha)
-            if not receipt["restored"]:
-                raise HoloIntegrityError(
-                    f"Catalytic borrow restoration failed for tensor '{name}': "
-                    f"pre={pre_sha[:16]} post={post_sha[:16]}"
+            restored = (post_sha == pre_sha)
+            rmod = _get_holo_receipt_module()
+            if rmod is not None:
+                built = rmod.build_holo_receipt(
+                    operation=operation,
+                    pre_sha256=pre_sha,
+                    post_sha256=post_sha,
+                    pure_catalytic=True,
+                    metadata={
+                        "container": "hfs5",
+                        "tensor_name": name,
+                        "borrowed_bytes": int(buf.nbytes),
+                        "super_root_sha256": self.super_root.hex(),
+                    },
                 )
+                receipt.clear()
+                receipt.update(built)
+                errs = rmod.verify_holo_receipt(receipt)
+                if errs or not restored:
+                    raise HoloIntegrityError(
+                        f"Catalytic borrow restoration failed for tensor '{name}': "
+                        f"pre={pre_sha[:16]} post={post_sha[:16]} errors={errs}"
+                    )
+            else:
+                receipt["post_sha256"] = post_sha
+                receipt["restored"] = restored
+                if not restored:
+                    raise HoloIntegrityError(
+                        f"Catalytic borrow restoration failed for tensor '{name}': "
+                        f"pre={pre_sha[:16]} post={post_sha[:16]}"
+                    )
 
     # ------------------------------------------------------------------
     # Section 6: General Model Slots (Backward-Compatible with HFS4 Slots)

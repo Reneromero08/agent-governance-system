@@ -1,5 +1,7 @@
 # HOLO image codecs
 
+> **Tier-3 legacy image codecs:** Both Patch PCA (`holo.py`) and Sparse 2D Fourier (`catcas_holo_image.py`) archives can now be inspected and imported losslessly into Tier-1 `.holo` v5 (`HFS5`) via `python -B -m EIGEN_HOLO.holo.container.cli import-image` (see [LAYOUT_MAP.md](../../LAYOUT_MAP.md) and [HOLO_SPEC_V5.md](../../container/HOLO_SPEC_V5.md)).
+
 Pick the reader by the fields in the archive. The old TINY_COMPRESS reports
 use `.holo` for several different payloads.
 

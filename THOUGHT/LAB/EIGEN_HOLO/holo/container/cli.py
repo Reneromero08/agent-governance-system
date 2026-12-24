@@ -20,6 +20,7 @@ from typing import Optional, Sequence
 from .holo_v5 import HoloDriveV5
 from .universal import (
     import_hfs4_into_v5,
+    import_image_holo_into_v5,
     import_v14_into_v5,
     inspect_holo,
     scan_holo_directory,
@@ -60,6 +61,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_h4.add_argument("in_hfs4", type=Path)
     p_h4.add_argument("out_v5", type=Path)
 
+    p_img = sub.add_parser("import-image", help="Import a legacy PCA or Fourier image .holo into HFS5")
+    p_img.add_argument("in_image_holo", type=Path)
+    p_img.add_argument("out_v5", type=Path)
+
     p_cmp = sub.add_parser("compact", help="Garbage-collect unreachable blocks in an HFS5 .holo drive")
     p_cmp.add_argument("src", type=Path)
     p_cmp.add_argument("--out", type=Path, default=None)
@@ -91,6 +96,12 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
     elif args.cmd == "import-hfs4":
         drv, res = import_hfs4_into_v5(args.in_hfs4, args.out_v5)
         drv.close()
+    elif args.cmd == "import-image":
+        drv = HoloDriveV5.create(args.out_v5, note="image import genesis")
+        try:
+            res = import_image_holo_into_v5(drv, args.in_image_holo)
+        finally:
+            drv.close()
     elif args.cmd == "compact":
         res = HoloDriveV5.compact(args.src, out_path=args.out, keep_generations=args.keep_gens)
     else:

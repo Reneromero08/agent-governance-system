@@ -351,7 +351,8 @@ def bf16_palette_dot_f32_py(
         fallbacks += 1
         w_f32 = np.uint32((sw << 31) | (ew << 23) | (fw << 16)).view(np.float32)
         x_f32 = np.uint32(xbi << 16).view(np.float32)
-        acc = np.float32(acc + np.float32(w_f32 * x_f32))
+        with np.errstate(over="ignore", under="ignore", invalid="ignore"):
+            acc = np.float32(acc + np.float32(w_f32 * x_f32))
     return float(acc), fallbacks
 
 
@@ -522,3 +523,130 @@ def bf16_palette_matvec_exact(
         "source_raw_sha256": meta["source_raw_sha256"],
     }
     return y, telemetry
+
+
+# ---------------------------------------------------------------------------
+# 4. Holographic Image Codecs in HFS5 (PCA Plato's Cave + Sparse 2D Fourier)
+# ---------------------------------------------------------------------------
+
+def put_image_pca(
+    drv: HoloDriveV5,
+    image_name: str,
+    coefficients: np.ndarray,
+    basis: np.ndarray,
+    mean: np.ndarray,
+    patch_size: int,
+    image_shape: Sequence[int],
+    alignment: int = ALIGN_4K,
+) -> Dict[str, Any]:
+    """Store a Plato's Cave PCA holographic image natively as 4K zero-copy HFS5 tensors."""
+    c_arr = np.ascontiguousarray(coefficients, dtype=np.float32)
+    b_arr = np.ascontiguousarray(basis, dtype=np.float32)
+    m_arr = np.ascontiguousarray(mean, dtype=np.float32)
+    if c_arr.ndim != 2 or b_arr.ndim != 2 or c_arr.shape[1] != b_arr.shape[0]:
+        raise ValueError(f"Invalid PCA image shapes: coeff={c_arr.shape}, basis={b_arr.shape}")
+    group = f"img_pca::{image_name}"
+    drv.put_tensor(f"{group}::coefficients", c_arr, group=group, compress=False, alignment=alignment)
+    drv.put_tensor(f"{group}::basis", b_arr, group=group, compress=False, alignment=alignment)
+    drv.put_tensor(f"{group}::mean", m_arr, group=group, compress=False, alignment=ALIGN_64)
+    meta = {
+        "codec": "holo_image_pca_v5",
+        "image_name": image_name,
+        "patch_size": int(patch_size),
+        "image_shape": [int(x) for x in image_shape],
+        "k": int(b_arr.shape[0]),
+        "n_patches": int(c_arr.shape[0]),
+    }
+    drv.put_slot(group, "codec_meta", canonical_json_bytes(meta), compress=True)
+    return meta
+
+
+def render_image_pca(
+    drv: HoloDriveV5,
+    image_name: str,
+    render_k: Optional[int] = None,
+    verify: bool = True,
+) -> np.ndarray:
+    """Render a PCA holographic image at arbitrary focus `render_k` directly off zero-copy HFS5 mmap."""
+    group = f"img_pca::{image_name}"
+    m_raw = drv.get_slot(group, "codec_meta")
+    if m_raw is None:
+        raise KeyError(f"PCA image not found in HFS5: {image_name}")
+    meta = json.loads(m_raw.decode("ascii"))
+    coeff = drv.get_tensor_numpy(f"{group}::coefficients", verify=verify, zero_copy=True)
+    basis = drv.get_tensor_numpy(f"{group}::basis", verify=verify, zero_copy=True)
+    mean = drv.get_tensor_numpy(f"{group}::mean", verify=verify, zero_copy=True)
+
+    k_max = int(meta["k"])
+    k_use = k_max if render_k is None else max(1, min(int(render_k), k_max))
+    ps = int(meta["patch_size"])
+    h, w, ch = [int(x) for x in meta["image_shape"]]
+    ph, pw = h // ps, w // ps
+
+    patches = coeff[:, :k_use] @ basis[:k_use, :] + mean[None, :]
+    img = patches.reshape(ph, pw, ps, ps, ch).transpose(0, 2, 1, 3, 4).reshape(ph * ps, pw * ps, ch)
+    return np.clip(img, 0, 255).astype(np.uint8)
+
+
+def put_image_fourier(
+    drv: HoloDriveV5,
+    image_name: str,
+    mode_y: np.ndarray,
+    mode_x: np.ndarray,
+    coeffs: np.ndarray,
+    energy: np.ndarray,
+    source_shape: Sequence[int],
+    alignment: int = ALIGN_4K,
+) -> Dict[str, Any]:
+    """Store a CatCas sparse 2D complex Fourier topology image natively inside HFS5."""
+    my = np.ascontiguousarray(mode_y, dtype=np.int32)
+    mx = np.ascontiguousarray(mode_x, dtype=np.int32)
+    cf = np.ascontiguousarray(coeffs, dtype=np.complex64)
+    en = np.ascontiguousarray(energy, dtype=np.float32)
+    if not (my.shape == mx.shape == en.shape and cf.ndim == 2 and cf.shape[0] == my.shape[0]):
+        raise ValueError("Mismatched Fourier image mode shapes")
+    group = f"img_fourier::{image_name}"
+    drv.put_tensor(f"{group}::mode_y", my, group=group, compress=False, alignment=ALIGN_64)
+    drv.put_tensor(f"{group}::mode_x", mx, group=group, compress=False, alignment=ALIGN_64)
+    drv.put_tensor(f"{group}::coeffs", cf, group=group, compress=False, alignment=alignment)
+    drv.put_tensor(f"{group}::energy", en, group=group, compress=False, alignment=ALIGN_64)
+    meta = {
+        "codec": "holo_image_fourier_v5",
+        "image_name": image_name,
+        "source_shape": [int(x) for x in source_shape],
+        "k": int(cf.shape[0]),
+    }
+    drv.put_slot(group, "codec_meta", canonical_json_bytes(meta), compress=True)
+    return meta
+
+
+def illuminate_image_fourier(
+    drv: HoloDriveV5,
+    image_name: str,
+    render_k: Optional[int] = None,
+    output_shape: Optional[Tuple[int, int]] = None,
+    verify: bool = True,
+) -> np.ndarray:
+    """Illuminate a stored sparse 2D Fourier topology onto an arbitrary `(out_h, out_w)` lattice."""
+    group = f"img_fourier::{image_name}"
+    m_raw = drv.get_slot(group, "codec_meta")
+    if m_raw is None:
+        raise KeyError(f"Fourier image not found in HFS5: {image_name}")
+    meta = json.loads(m_raw.decode("ascii"))
+    my = drv.get_tensor_numpy(f"{group}::mode_y", verify=verify, zero_copy=True)
+    mx = drv.get_tensor_numpy(f"{group}::mode_x", verify=verify, zero_copy=True)
+    cf = drv.get_tensor_numpy(f"{group}::coeffs", verify=verify, zero_copy=True)
+
+    src_h, src_w, ch = [int(x) for x in meta["source_shape"]]
+    out_h, out_w = (src_h, src_w) if output_shape is None else (int(output_shape[0]), int(output_shape[1]))
+    k_use = int(meta["k"]) if render_k is None else max(1, min(int(render_k), int(meta["k"])))
+
+    spectrum = np.zeros((out_h, out_w, ch), dtype=np.complex64)
+    scale = (out_h * out_w) / float(src_h * src_w)
+    for i in range(k_use):
+        spectrum[int(my[i]) % out_h, int(mx[i]) % out_w, :] += cf[i, :] * scale
+    field = np.empty((out_h, out_w, ch), dtype=np.complex64)
+    for c in range(ch):
+        field[:, :, c] = np.fft.ifft2(spectrum[:, :, c]).astype(np.complex64)
+    return np.clip(np.rint(np.abs(field) * 255.0), 0, 255).astype(np.uint8)
+

@@ -37,13 +37,20 @@ from EIGEN_HOLO.holo.container import (
     build_hfs5_accel,
     decode_bf16_palette_group,
     decode_mera_layer_u,
+    detect_holo_format,
     float32_to_bf16_u16,
     get_hfs5_accel,
+    illuminate_image_fourier,
+    import_image_holo_into_v5,
+    inspect_holo,
     iter_bf16_palette_groups,
     load_svd_layer,
     put_bf16_palette_tensor,
+    put_image_fourier,
+    put_image_pca,
     put_mera_cassette,
     put_svd_layer,
+    render_image_pca,
     svd_layer_forward,
 )
 from EIGEN_HOLO.holo.container.cli import run_cli
@@ -59,11 +66,12 @@ def _ref_bf16_matvec_f32_ltr(w_u16: np.ndarray, x_u16: np.ndarray) -> np.ndarray
     w_f32 = bf16_u16_to_float32(w_u16)
     x_f32 = bf16_u16_to_float32(x_u16)
     out = np.zeros((w_f32.shape[0],), dtype=np.float32)
-    for r in range(w_f32.shape[0]):
-        acc = np.float32(0.0)
-        for c in range(w_f32.shape[1]):
-            acc = np.float32(acc + np.float32(w_f32[r, c] * x_f32[c]))
-        out[r] = acc
+    with np.errstate(over="ignore", under="ignore", invalid="ignore"):
+        for r in range(w_f32.shape[0]):
+            acc = np.float32(0.0)
+            for c in range(w_f32.shape[1]):
+                acc = np.float32(acc + np.float32(w_f32[r, c] * x_f32[c]))
+            out[r] = acc
     return out
 
 
@@ -304,3 +312,99 @@ def test_compact_reclaims_dead_blocks_and_preserves_pinned_gens(
     finally:
         d_p0.close()
         d_p1.close()
+
+
+# ---------------------------------------------------------------------------
+# 5. Unified Image Codecs (PCA + Sparse Fourier), Legacy Import, & Canonical Receipts
+# ---------------------------------------------------------------------------
+
+def test_image_pca_fourier_codecs_legacy_import_and_canonical_receipts(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import sys
+
+    lib_dir = Path(__file__).resolve().parents[1] / "weights" / "lib"
+    if str(lib_dir) not in sys.path:
+        sys.path.insert(0, str(lib_dir))
+    import holo_receipt  # noqa: E402
+
+    # Build a legacy PCA .holo.npz file matching compression/image/holo.py
+    rng = np.random.default_rng(123)
+    img_arr = rng.integers(0, 256, size=(16, 16, 3), dtype=np.uint8).astype(np.float32)
+    ps = 8
+    patches = np.stack([
+        img_arr[py : py + ps, px : px + ps].reshape(-1)
+        for py in range(0, 16, ps)
+        for px in range(0, 16, ps)
+    ], axis=0)
+    mean = patches.mean(axis=0)
+    centered = patches - mean
+    _u, _s, vt = np.linalg.svd(centered, full_matrices=False)
+    k = 3
+    coeffs = centered @ vt[:k].T
+    basis = vt[:k]
+
+    pca_legacy = tmp_path / "plato.holo"
+    with pca_legacy.open("wb") as fp:
+        np.savez_compressed(
+            fp,
+            coefficients=coeffs.astype(np.float16),
+            basis=basis.astype(np.float16),
+            mean=mean.astype(np.float16),
+            patch_size=np.int32(ps),
+            image_shape=np.array([16, 16, 3], dtype=np.int32),
+        )
+    assert detect_holo_format(pca_legacy) == "eigen_holo_image_pca"
+    insp_pca = inspect_holo(pca_legacy)
+    assert insp_pca["summary"]["k"] == 3
+
+    # Build a legacy Sparse-Fourier topology .holo matching compression/image/catcas_holo_image.py
+    f_legacy = tmp_path / "topo.holo"
+    mode_y = np.array([0, 1, -1, 2], dtype=np.int32)
+    mode_x = np.array([0, 1, 2, -1], dtype=np.int32)
+    f_coeffs = (rng.normal(size=(4, 3)) + 1j * rng.normal(size=(4, 3))).astype(np.complex64) * 10.0
+    energy = np.sum(np.abs(f_coeffs) ** 2, axis=1).astype(np.float32)
+    f_meta = {"magic": "CAT_CAS_TOPO_IMAGE_HOLO_V2", "source_shape": [16, 16, 3], "k": 4}
+    with f_legacy.open("wb") as fp:
+        np.savez_compressed(
+            fp,
+            meta=np.asarray(json.dumps(f_meta), dtype=np.str_),
+            mode_y=mode_y,
+            mode_x=mode_x,
+            coeffs=f_coeffs,
+            energy=energy,
+        )
+    assert detect_holo_format(f_legacy) == "eigen_holo_image_fourier"
+    insp_f = inspect_holo(f_legacy)
+    assert insp_f["summary"]["magic"] == "CAT_CAS_TOPO_IMAGE_HOLO_V2"
+
+    # Import BOTH legacy image .holo files into ONE HFS5 drive (including via CLI)
+    v5_img = tmp_path / "images_v5.holo"
+    assert run_cli(["import-image", str(pca_legacy), str(v5_img)]) == 0
+    cli_out = json.loads(capsys.readouterr().out)
+    assert cli_out["source_format"] == "eigen_holo_image_pca"
+
+    drv, _ = HoloDriveV5.mount(v5_img, full_audit=True)
+    try:
+        imp_f = import_image_holo_into_v5(drv, f_legacy)
+        assert imp_f["source_format"] == "eigen_holo_image_fourier"
+
+        # Render PCA at k=1 (essence) and k=3 (full) directly off zero-copy mmap
+        r1 = render_image_pca(drv, "plato", render_k=1)
+        r3 = render_image_pca(drv, "plato", render_k=3)
+        assert r1.shape == (16, 16, 3) and r3.shape == (16, 16, 3)
+        assert not np.array_equal(r1, r3)
+
+        # Illuminate Fourier topology at 2x upscaled lattice (32x32)!
+        illum32 = illuminate_image_fourier(drv, "topo", render_k=4, output_shape=(32, 32))
+        assert illum32.shape == (32, 32, 3)
+
+        # Verify HoloDriveV5.borrow_tensor emits a canonical Lab holo_receipt!
+        with drv.borrow_tensor("img_pca::plato::basis") as (buf, receipt):
+            buf += 1.0
+            buf -= 1.0
+        assert receipt["layer"] == "holo_weights"
+        assert receipt["restored"] is True
+        assert holo_receipt.verify_holo_receipt(receipt) == []
+    finally:
+        drv.close()

@@ -29,9 +29,11 @@ For model formats use the [weights guide](weights/README.md).
 - [cli.py](container/cli.py) — Unified `.holo` inspect, verify, scan, diff, compact and migration CLI
 - [codecs_v5.py](container/codecs_v5.py) — Unified HFS5 SVD (HoloLinear), MERA and NEO HOLO_ARITHMETIC BF16 palette codecs
 - [hfs5_accel.c](container/hfs5_accel.c) — Zero-AVX C11 SHA-256, variable-dim T^D batch cosine and exact BF16 palette kernels
-- [holo_v5.py](container/holo_v5.py) — Append-only, full-tree Merkle, zero-copy 4K mmap `HoloDriveV5` runtime with `compact()`
+- [holo_v5.py](container/holo_v5.py) — Append-only, full-tree Merkle, zero-copy 4K mmap `HoloDriveV5` runtime with `compact()` and canonical Lab receipts
+- [phase_v5.py](container/phase_v5.py) — Deterministic pure-NumPy variable-dim T^D phase encoding, edge binding and text chunking primitives
+- [records_v5.py](container/records_v5.py) — Typed HFS5 manifest descriptors and fail-closed integrity/capability exception classes
 - [spec_v5.py](container/spec_v5.py) — HFS5 binary headers, alignment, SHA-256 Merkle and HMAC capability primitives
-- [universal.py](container/universal.py) — Cross-format `.holo` detector, verifier and lossless `v1.4.0` / `HFS4` migrator
+- [universal.py](container/universal.py) — Cross-format `.holo` detector, verifier and lossless `v1.4.0` / `HFS4` / legacy-image migrator
 
 ## History only · `_archive/archives`
 

@@ -1,5 +1,7 @@
 # HOLO weights
 
+> **Tier-2 legacy weight formats:** For new unified `.holo` v5 (`HFS5`) storage, zero-copy 4K `SVD`/`MERA`/`BF16-palette` codecs, and cross-format CLI, start with [LAYOUT_MAP.md](../LAYOUT_MAP.md) and [HOLO_SPEC_V5.md](../container/HOLO_SPEC_V5.md).
+
 Choose the reader by the stored keys. For calibration, correction tapes
 and inference, use the [model experiment guide](../pipeline/README.md).
 The [HOLO overview](../README.md) explains the two numbering schemes.

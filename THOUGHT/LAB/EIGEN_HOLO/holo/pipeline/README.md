@@ -1,5 +1,7 @@
 # HOLO model experiments
 
+> **Tier-2 legacy experiment wrappers:** See [LAYOUT_MAP.md](../LAYOUT_MAP.md) for the three-tier architecture and the side-by-side mapping against `weights/pipeline/01..05` and Tier-1 [HFS5](../container/HOLO_SPEC_V5.md).
+
 Start with the model and the artifact you have. The five numbered folders
 group experiments by task. A DeepSeek extraction can feed an engine directly.
 Qwen calibration starts with per-layer teacher factors and a compressed

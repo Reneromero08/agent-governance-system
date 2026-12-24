@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
+from .codecs_v5 import put_image_fourier, put_image_pca
 from .holo_v5 import HoloDriveV5, HoloIntegrityError
 from .spec_v5 import ALIGN_4K, HFS5_MAGIC, HFS5_TAMPER_DETECTED, sha256_bytes, sha256_hex
 
@@ -75,11 +76,17 @@ def detect_holo_format(path: Path) -> str:
     if head.startswith(b"CATCAS_PHASE_PRO"):
         return "catcas_phase_prog"
     if head.startswith(b"PK\x03\x04"):
-        # NPZ or Torch ZIP archive
+        # NPZ or Torch ZIP archive: classify specific EIGEN_HOLO sub-formats cleanly!
         try:
             with zipfile.ZipFile(p, "r") as zf:
-                names = zf.namelist()
+                names = set(zf.namelist())
             if any(n.endswith(".npy") for n in names):
+                if {"coefficients.npy", "basis.npy", "mean.npy", "patch_size.npy", "image_shape.npy"} <= names:
+                    return "eigen_holo_image_pca"
+                if {"meta.npy", "mode_y.npy", "mode_x.npy", "coeffs.npy", "energy.npy"} <= names:
+                    return "eigen_holo_image_fourier"
+                if any("grating" in n or "phase" in n for n in names):
+                    return "eigen_holo_phase_grating"
                 return "eigen_holo_npz"
             return "eigen_holo_zip_archive"
         except zipfile.BadZipFile:
@@ -272,16 +279,28 @@ def inspect_holo(path: Path, full_audit: bool = False) -> Dict[str, Any]:
             },
         }
 
-    if fmt == "eigen_holo_npz":
+    if fmt in ("eigen_holo_npz", "eigen_holo_image_pca", "eigen_holo_image_fourier", "eigen_holo_phase_grating"):
         with zipfile.ZipFile(p, "r") as zf:
             names = sorted(zf.namelist())
+        extra: Dict[str, Any] = {"n_entries": len(names), "sample_entries": names[:12]}
+        if fmt == "eigen_holo_image_pca":
+            with np.load(p, allow_pickle=False) as data:
+                extra["image_shape"] = [int(x) for x in data["image_shape"].tolist()]
+                extra["patch_size"] = int(data["patch_size"])
+                extra["k"] = int(data["basis"].shape[0])
+        elif fmt == "eigen_holo_image_fourier":
+            with np.load(p, allow_pickle=False) as data:
+                meta = json.loads(str(data["meta"].item()))
+                extra["magic"] = meta.get("magic")
+                extra["source_shape"] = meta.get("source_shape")
+                extra["k"] = meta.get("k")
         return {
             "path": str(p),
-            "format": "eigen_holo_npz",
+            "format": fmt,
             "bytes": size,
-            "integrity": "zip_entries_listed",
+            "integrity": "npz_archive_parsed",
             "warnings": warnings,
-            "summary": {"n_entries": len(names), "sample_entries": names[:12]},
+            "summary": extra,
         }
 
     return {
@@ -496,4 +515,50 @@ def import_hfs4_into_v5(
         "unpacked_zero_copy_tensors": unpacked_tensors,
         "super_root_sha256": cinfo["super_root_sha256"],
         "total_bytes": cinfo["total_bytes"],
+    }
+
+
+def import_image_holo_into_v5(
+    v5_drive: HoloDriveV5,
+    image_holo_path: Path,
+    image_name: Optional[str] = None,
+    note: str = "import legacy image .holo",
+) -> Dict[str, Any]:
+    """Losslessly import a legacy PCA or Sparse-Fourier image .holo file into HFS5."""
+    p = Path(image_holo_path)
+    fmt = detect_holo_format(p)
+    name = p.stem if image_name is None else str(image_name)
+    if fmt == "eigen_holo_image_pca":
+        with np.load(p, allow_pickle=False) as data:
+            meta = put_image_pca(
+                v5_drive,
+                image_name=name,
+                coefficients=data["coefficients"].astype(np.float32),
+                basis=data["basis"].astype(np.float32),
+                mean=data["mean"].astype(np.float32),
+                patch_size=int(data["patch_size"]),
+                image_shape=tuple(int(x) for x in data["image_shape"].tolist()),
+            )
+    elif fmt == "eigen_holo_image_fourier":
+        with np.load(p, allow_pickle=False) as data:
+            fmeta = json.loads(str(data["meta"].item()))
+            meta = put_image_fourier(
+                v5_drive,
+                image_name=name,
+                mode_y=data["mode_y"].astype(np.int32),
+                mode_x=data["mode_x"].astype(np.int32),
+                coeffs=data["coeffs"].astype(np.complex64),
+                energy=data["energy"].astype(np.float32),
+                source_shape=tuple(int(x) for x in fmeta["source_shape"]),
+            )
+    else:
+        raise ValueError(f"Unsupported image .holo format '{fmt}' for {p}")
+
+    cinfo = v5_drive.commit(note=note)
+    return {
+        "source_format": fmt,
+        "image_name": name,
+        "codec_meta": meta,
+        "generation": cinfo["generation"],
+        "super_root_sha256": cinfo["super_root_sha256"],
     }
