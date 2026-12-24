@@ -17,7 +17,11 @@ import sys
 from pathlib import Path
 from typing import Optional, Sequence
 
+from .git_weights_v5 import diff_weights, merge_drives
 from .holo_v5 import HoloDriveV5
+from .model_cartridge_v5 import pack_gguf_to_hfs5, pack_safetensors_to_hfs5
+from .qemu_cartridge_v5 import run_qemu_cartridge_verify
+from .spec_v5 import resolve_compress_codec
 from .universal import (
     import_hfs4_into_v5,
     import_image_holo_into_v5,
@@ -26,6 +30,7 @@ from .universal import (
     scan_holo_directory,
     verify_holo,
 )
+from .xray_v5 import generate_xray_html, run_holo_doctor
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -48,6 +53,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_df.add_argument("gen_a", type=int)
     p_df.add_argument("gen_b", type=int)
 
+    p_dw = sub.add_parser("diff-weights", help="Structural weight, paged-tensor, and geometry diff across generations or drives")
+    p_dw.add_argument("path_a", type=Path)
+    p_dw.add_argument("--gen-a", type=int, default=None)
+    p_dw.add_argument("--gen-b", type=int, default=None)
+    p_dw.add_argument("--path-b", type=Path, default=None)
+
+    p_mg = sub.add_parser("merge", help="Cryptographically merge two verified HFS5 drives with SHA-256 deduplication")
+    p_mg.add_argument("drive_a", type=Path)
+    p_mg.add_argument("drive_b", type=Path)
+    p_mg.add_argument("out_holo", type=Path)
+    p_mg.add_argument("--policy", choices=["fail", "prefer_a", "prefer_b", "namespace"], default="prefer_b")
+
     p_pk = sub.add_parser("pack-dir", help="Ingest a source directory into a new HFS5 .holo drive")
     p_pk.add_argument("src_dir", type=Path)
     p_pk.add_argument("out_holo", type=Path)
@@ -56,6 +73,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_v14 = sub.add_parser("import-v14", help="Import CAT_CAS_HOLO_GEOMETRY v1.4.0 .holo file(s) into HFS5")
     p_v14.add_argument("src", type=Path)
     p_v14.add_argument("out_holo", type=Path)
+    p_v14.add_argument("--codec", choices=["zlib", "zstd", "auto"], default="auto")
 
     p_h4 = sub.add_parser("import-hfs4", help="Losslessly migrate an HFS4 .holo drive into HFS5")
     p_h4.add_argument("in_hfs4", type=Path)
@@ -65,10 +83,36 @@ def build_parser() -> argparse.ArgumentParser:
     p_img.add_argument("in_image_holo", type=Path)
     p_img.add_argument("out_v5", type=Path)
 
+    p_st = sub.add_parser("pack-safetensors", help="Pack a .safetensors model into a Merkle-sealed HFS5 cartridge")
+    p_st.add_argument("in_safetensors", type=Path)
+    p_st.add_argument("out_holo", type=Path)
+    p_st.add_argument("--no-bf16-palette", action="store_true")
+    p_st.add_argument("--codec", choices=["zlib", "zstd", "auto"], default="auto")
+    p_st.add_argument("--extra", type=Path, nargs="*", default=None)
+
+    p_gg = sub.add_parser("pack-gguf", help="Pack a GGUF v2/v3 model into a Merkle-sealed HFS5 cartridge")
+    p_gg.add_argument("in_gguf", type=Path)
+    p_gg.add_argument("out_holo", type=Path)
+    p_gg.add_argument("--no-bf16-palette", action="store_true")
+    p_gg.add_argument("--codec", choices=["zlib", "zstd", "auto"], default="auto")
+
     p_cmp = sub.add_parser("compact", help="Garbage-collect unreachable blocks in an HFS5 .holo drive")
     p_cmp.add_argument("src", type=Path)
     p_cmp.add_argument("--out", type=Path, default=None)
     p_cmp.add_argument("--keep-gens", type=int, nargs="*", default=None)
+
+    p_xr = sub.add_parser("xray", help="Generate a self-contained zero-CDN glass-box HTML X-Ray report")
+    p_xr.add_argument("path", type=Path)
+    p_xr.add_argument("out_html", type=Path)
+    p_xr.add_argument("--no-full-audit", action="store_true")
+
+    p_doc = sub.add_parser("doctor", help="Audit all .holo files under a directory for integrity, duplicates, and savings")
+    p_doc.add_argument("root", type=Path)
+    p_doc.add_argument("--no-verify", action="store_true")
+    p_doc.add_argument("--limit", type=int, default=None)
+
+    p_qm = sub.add_parser("qemu-verify", help="Boot live bare-metal QEMU with an HFS5 .holo hardware cartridge")
+    p_qm.add_argument("path", type=Path)
 
     return p
 
@@ -84,11 +128,17 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
         res = scan_holo_directory(args.root, limit=args.limit)
     elif args.cmd == "diff":
         res = HoloDriveV5.diff_generations(args.path, args.gen_a, args.gen_b)
+    elif args.cmd == "diff-weights":
+        res = diff_weights(args.path_a, gen_a=args.gen_a, gen_b=args.gen_b, path_b=args.path_b)
+    elif args.cmd == "merge":
+        res = merge_drives(args.drive_a, args.drive_b, args.out_holo, conflict_policy=args.policy)
     elif args.cmd == "pack-dir":
         drv, res = HoloDriveV5.from_directory(args.src_dir, args.out_holo, max_files=args.max_files)
         drv.close()
     elif args.cmd == "import-v14":
-        drv = HoloDriveV5.create(args.out_holo, note="v1.4.0 import genesis")
+        drv = HoloDriveV5.create(
+            args.out_holo, note="v1.4.0 import genesis", compress_codec=resolve_compress_codec(args.codec)
+        )
         try:
             res = import_v14_into_v5(drv, args.src)
         finally:
@@ -102,8 +152,29 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
             res = import_image_holo_into_v5(drv, args.in_image_holo)
         finally:
             drv.close()
+    elif args.cmd == "pack-safetensors":
+        res = pack_safetensors_to_hfs5(
+            args.in_safetensors,
+            args.out_holo,
+            bf16_palette=not args.no_bf16_palette,
+            extra_files=args.extra,
+            codec=args.codec,
+        )
+    elif args.cmd == "pack-gguf":
+        res = pack_gguf_to_hfs5(
+            args.in_gguf,
+            args.out_holo,
+            bf16_palette=not args.no_bf16_palette,
+            codec=args.codec,
+        )
     elif args.cmd == "compact":
         res = HoloDriveV5.compact(args.src, out_path=args.out, keep_generations=args.keep_gens)
+    elif args.cmd == "xray":
+        res = generate_xray_html(args.path, args.out_html, full_audit=not args.no_full_audit)
+    elif args.cmd == "doctor":
+        res = run_holo_doctor(args.root, verify_files=not args.no_verify, limit=args.limit)
+    elif args.cmd == "qemu-verify":
+        res = run_qemu_cartridge_verify(args.path)
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

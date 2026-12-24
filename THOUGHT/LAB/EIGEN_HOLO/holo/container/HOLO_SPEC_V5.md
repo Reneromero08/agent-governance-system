@@ -59,21 +59,32 @@ python -B -m EIGEN_HOLO.holo.container.cli verify path/to/file.holo
 # Scan a whole directory tree and classify all .holo species
 python -B -m EIGEN_HOLO.holo.container.cli scan THOUGHT/LAB
 
-# Pack a source repo, import v1.4.0 geometries, upgrade HFS4, import legacy images, or vacuum/compact
+# Pack a source repo, import v1.4.0 geometries (Zstd or Zlib), upgrade HFS4, import legacy images, or vacuum/compact
 python -B -m EIGEN_HOLO.holo.container.cli pack-dir src_dir out_v5.holo
-python -B -m EIGEN_HOLO.holo.container.cli import-v14 knowability_reports/maple.holo out_v5.holo
+python -B -m EIGEN_HOLO.holo.container.cli import-v14 knowability_reports/maple.holo out_v5.holo --codec auto
 python -B -m EIGEN_HOLO.holo.container.cli import-hfs4 catos_v4.holo out_v5.holo
 python -B -m EIGEN_HOLO.holo.container.cli import-image plato.holo out_v5.holo
 python -B -m EIGEN_HOLO.holo.container.cli compact out_v5.holo --keep-gens 0 3
 
-# Diff any two generations inside an HFS5 container
+# Git-for-weights: diff generations/weights & cryptographically merge two verified drives
 python -B -m EIGEN_HOLO.holo.container.cli diff out_v5.holo 0 3
+python -B -m EIGEN_HOLO.holo.container.cli diff-weights out_v5.holo --gen-a 1 --gen-b 2
+python -B -m EIGEN_HOLO.holo.container.cli merge drive_a.holo drive_b.holo merged.holo --policy namespace
+
+# Model cartridges, bare-metal QEMU hardware verification, glass-box X-Ray & Lab doctor
+python -B -m EIGEN_HOLO.holo.container.cli pack-safetensors model.safetensors model.holo --extra tokenizer_config.json
+python -B -m EIGEN_HOLO.holo.container.cli pack-gguf model.gguf model.holo
+python -B -m EIGEN_HOLO.holo.container.cli qemu-verify out_v5.holo
+python -B -m EIGEN_HOLO.holo.container.cli xray out_v5.holo xray.html
+python -B -m EIGEN_HOLO.holo.container.cli doctor THOUGHT/LAB
 ```
 
-## 4. Unified Codecs, Canonical Receipts & Zero-AVX C11 Accelerator
+## 4. Phase-5 Super-HFS5 Architecture (All 5 Pillars)
 
-- **Clean Module Split:** [spec_v5.py](spec_v5.py) (binary layout & Merkle/HMAC), [records_v5.py](records_v5.py) (typed manifest descriptors & exceptions), [phase_v5.py](phase_v5.py) (variable-dim `T^D` phase/chunking), [holo_v5.py](holo_v5.py) (`HoloDriveV5` runtime, `compact()`, and canonical `holo_receipt` borrow sessions), [accel_v5.py](accel_v5.py) + [hfs5_accel.c](hfs5_accel.c) (zero-AVX C11 accelerator, `0` AVX/BMI insns), [codecs_v5.py](codecs_v5.py), [universal.py](universal.py), [cli.py](cli.py).
-- **Canonical SVD (`HoloLinear`), MERA, & Image Codecs ([codecs_v5.py](codecs_v5.py)):** Stores `U(out, k)`, `SVh(k, in)`, optional bias, MERA rotation chains, Plato's Cave PCA images (`render_image_pca(render_k=...)`), and CatCas sparse 2D Fourier topology images (`illuminate_image_fourier(output_shape=...)`) as 4K zero-copy `mmap` tensors inside HFS5.
-- **`HOLO_ARITHMETIC` Lossless BF16 Palette Direct-Product Codec ([codecs_v5.py](codecs_v5.py)):** Implements the NEO `HOLO_ARITHMETIC.md` trust-boundary layout — pinning `source_raw_sha256` & `source_file_sha256`, splitting BF16 into `sf_bytes` + 14-entry palette 3-bit/escape exponent bitstreams in independent authenticated groups, and computing bit-for-bit exact FP32 direct products for normal in-range BF16 weights with explicitly counted IEEE-754 fallback (`fallback_reconstructed_weights`).
+1. **Git for Neural Weights & Manifolds ([git_weights_v5.py](git_weights_v5.py)):** Sub-tensor 4K-paged storage (`put_paged_tensor`, `patch_paged_tensor_rows`) appends ONLY changed tiles (`25` generations of a `512 KB` tensor in `1.52 MB` = `89.75%` savings vs naive `25x`), structural `diff_weights()` (`l_inf`, `l2_rel`, cosine, tile reuse), and cryptographic multi-agent `merge_drives()` with mandatory `full_audit=True` on both inputs, zero-recompression SHA-256 deduplication, conflict policies, and two-parent `super_root_sha256` provenance.
+2. **Stdlib Zstd (`BLOCK_CODEC_ZSTD = 2`) + Zero-JSON Binary `mmap` CSR/SimHash Index ([spec_v5.py](spec_v5.py), [index_v5.py](index_v5.py)):** Python 3.14 stdlib `compression.zstd` compresses all `863` real Lab `v1.4.0` `.holo` files (`1.216 GB`) to **`132.99 MiB` (`8.72x`, `88.53%` saved)** with **`1.44 s` `full_audit()`** (`1.41x` faster than Zlib). `build_binary_index()` stores 4K-aligned zero-copy CSR token tables + SimHash `T^D` buckets (`query_binary_index()`, `query_cross_modal()`), eliminating `json.loads()` on cold query (`6.24 ms` cold IDF across `10,000` pages).
+3. **Bare-Metal QEMU Hardware-Mounted `.holo` Cartridge ([hfs5_guest.h](hfs5_guest.h), [qemu_cartridge_v5.py](qemu_cartridge_v5.py)):** Freestanding zero-libc, zero-heap, zero-SIMD/AVX C11 header (`13,716`-byte Multiboot ELF, `0` banned SIMD/AVX insns verified via `objdump`) boots live `qemu-system-x86_64 -initrd <drive.holo>` in `~108 ms`, verifies header/footer/every HBLK + RAW SHA-256 in guest RAM, executes live catalytic borrow -> disturb -> extract -> uncompute -> SHA-256 restore (`pre_sha256 == post_sha256`) on a 4K-aligned tensor, and fails closed (`rc = -12`) on 1-bit tamper.
+4. **Zero-Copy `.safetensors`/`.gguf` Cartridges & Dual-Track SIMD Oracle Parity ([model_cartridge_v5.py](model_cartridge_v5.py), [hfs5_simd_opt.c](hfs5_simd_opt.c), [codecs_v5.py](codecs_v5.py)):** Pure-Python/NumPy packers route 2D BF16 weights into lossless NEO `HOLO_ARITHMETIC` BF16 palettes (`~11.09` bits/weight) and other tensors into 4K zero-copy RAW blocks with PyTorch zero-copy streaming (`stream_cartridge_tensors_torch`). Golden [hfs5_accel.c](hfs5_accel.c) (`libhfs5_accel.so`) stays 100% zero-AVX/zero-BMI (`0` banned insns), while strictly opt-in [hfs5_simd_opt.c](hfs5_simd_opt.c) (`libhfs5_simd_opt.so`) runs `1024 x 3584` BF16-palette matvec in **`4.58 ms`** (`10.43x` faster than zero-AVX `47.75 ms`, within `1.22x` of uncompressed OpenBLAS FP32 `3.75 ms`, `max_abs_diff = 5.25e-6` vs zero-AVX oracle).
+5. **Glass-Box X-Ray Inspector & Lab Doctor ([xray_v5.py](xray_v5.py)):** `generate_xray_html()` outputs a zero-CDN interactive dark-mode HTML dashboard (Merkle status, SVG byte-budget bar, SVG generation DAG, BF16 palette exponent chart, tensor directory, verified episodes); `run_holo_doctor()` audits format health, integrity, SHA-256 duplicates, and HFS5 migration savings across any tree.
 
-Verification suites: [test_holo_v5_container.py](../tests/test_holo_v5_container.py) (`8/8`) and [test_holo_v5_codecs_and_accel.py](../tests/test_holo_v5_codecs_and_accel.py) (`6/6`, zero warnings). See [LAYOUT_MAP.md](../LAYOUT_MAP.md) for the full three-tier directory map.
+Verification suites: [test_holo_v5_container.py](../tests/test_holo_v5_container.py) (`9/9`), [test_holo_v5_codecs_and_accel.py](../tests/test_holo_v5_codecs_and_accel.py) (`6/6`), and [test_holo_v5_super_pillars.py](../tests/test_holo_v5_super_pillars.py) (`6/6`, **`21/21` with `-W error`, zero warnings**). See [LAYOUT_MAP.md](../LAYOUT_MAP.md) and [ACCOUNTING_REPORT.md](../ACCOUNTING_REPORT.md).

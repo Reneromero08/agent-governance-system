@@ -60,6 +60,7 @@ from .spec_v5 import (
     BLK_HDR_SIZE,
     BLOCK_CODEC_RAW,
     BLOCK_CODEC_ZLIB,
+    BLOCK_CODEC_ZSTD,
     BTYPE_COMMIT,
     BTYPE_EPISODE_CHUNK,
     BTYPE_GEOMETRY,
@@ -152,6 +153,7 @@ class HoloDriveV5:
         block_cache: Optional[Dict[str, BlockRef]] = None,
         mm: Optional[mmap.mmap] = None,
         fp: Optional[Any] = None,
+        compress_codec: int = BLOCK_CODEC_ZLIB,
     ) -> None:
         self.path = Path(path)
         self.tenant_id = int(tenant_id)
@@ -178,6 +180,7 @@ class HoloDriveV5:
         self._staged_blocks: Dict[str, Tuple[int, int, int, int, bytes, bytes]] = {}
         self._mm = mm
         self._fp = fp
+        self.compress_codec = int(compress_codec)
         self._cached_index: Optional[Dict[str, List[int]]] = None
         self._index_dirty = False
         self._episodes_loaded = episodes is not None
@@ -216,6 +219,7 @@ class HoloDriveV5:
         master_nonce: Optional[bytes] = None,
         branch: str = "main",
         note: str = "genesis",
+        compress_codec: int = BLOCK_CODEC_ZLIB,
     ) -> "HoloDriveV5":
         """Create a fresh HFS5 .holo container with a sealed genesis commit."""
         target = Path(path)
@@ -229,6 +233,7 @@ class HoloDriveV5:
             generation=0,
             branch=branch,
             episodes=[],
+            compress_codec=compress_codec,
         )
         drv.commit(note=note, branch=branch)
         return drv
@@ -710,7 +715,7 @@ class HoloDriveV5:
             ph_arr = encode_text_phase_q15(text, torus_dim=torus_dim)
             ph_dim = torus_dim
             ph_dtype = "int16"
-        t_ref = self._stage_block(BTYPE_PAGE_TEXT, raw, codec=BLOCK_CODEC_ZLIB, alignment=ALIGN_64)
+        t_ref = self._stage_block(BTYPE_PAGE_TEXT, raw, codec=self.compress_codec, alignment=ALIGN_64)
         p_ref = self._stage_block(BTYPE_PHASE_VEC, ph_arr.tobytes(), codec=BLOCK_CODEC_RAW, alignment=ALIGN_64)
         ep = max(1, self.generation + 1) if page_epoch is None else int(page_epoch)
         vep = ep if valid_epoch is None else int(valid_epoch)
@@ -766,7 +771,7 @@ class HoloDriveV5:
         for idx, (ls, le, body) in enumerate(chunks):
             raw = body.encode("utf-8", errors="ignore")
             ph = encode_text_phase_q15(body, torus_dim=torus_dim)
-            t_ref = self._stage_block(BTYPE_PAGE_TEXT, raw, codec=BLOCK_CODEC_ZLIB, alignment=ALIGN_64)
+            t_ref = self._stage_block(BTYPE_PAGE_TEXT, raw, codec=self.compress_codec, alignment=ALIGN_64)
             p_ref = self._stage_block(BTYPE_PHASE_VEC, ph.tobytes(), codec=BLOCK_CODEC_RAW, alignment=ALIGN_64)
             if idx < len(old_indices):
                 pg = old_indices[idx]
@@ -995,7 +1000,7 @@ class HoloDriveV5:
         if "geometry" not in geo_obj or "carrier" not in geo_obj:
             raise ValueError("Geometry object missing required 'geometry' or 'carrier' sections")
         raw = bytes(raw_bytes) if raw_bytes is not None else canonical_json_bytes(geo_obj)
-        ref = self._stage_block(BTYPE_GEOMETRY, raw, codec=BLOCK_CODEC_ZLIB, alignment=ALIGN_64)
+        ref = self._stage_block(BTYPE_GEOMETRY, raw, codec=self.compress_codec, alignment=ALIGN_64)
         carrier = geo_obj.get("carrier", {})
         rest = geo_obj.get("restoration", {})
         desc = HoloGeometryDescV5(
@@ -1031,7 +1036,7 @@ class HoloDriveV5:
         """Stage a NumPy tensor for zero-copy 4K/64B aligned storage (or zlib compressed)."""
         arr = np.ascontiguousarray(array)
         raw = arr.tobytes(order="C")
-        codec = BLOCK_CODEC_ZLIB if compress else BLOCK_CODEC_RAW
+        codec = self.compress_codec if compress else BLOCK_CODEC_RAW
         eff_align = ALIGN_64 if compress else int(alignment)
         ref = self._stage_block(BTYPE_TENSOR, raw, codec=codec, alignment=eff_align)
         desc = HoloTensorDescV5(
@@ -1202,7 +1207,7 @@ class HoloDriveV5:
     # ------------------------------------------------------------------
 
     def put_slot(self, model_id: str, kind: str, payload: bytes, compress: bool = True) -> HoloSlotDescV5:
-        codec = BLOCK_CODEC_ZLIB if compress else BLOCK_CODEC_RAW
+        codec = self.compress_codec if compress else BLOCK_CODEC_RAW
         ref = self._stage_block(BTYPE_SLOT_BLOB, bytes(payload), codec=codec, alignment=ALIGN_64)
         desc = HoloSlotDescV5(model_id=str(model_id), kind=str(kind), block_ref=ref)
         self.slots[(desc.model_id, desc.kind)] = desc
@@ -1241,7 +1246,7 @@ class HoloDriveV5:
         # Prepare persisted inverted index block & verified episodes block
         inv = self._get_inverted_index()
         inv_raw = canonical_json_bytes(inv)
-        idx_ref = self._stage_block(BTYPE_INDEX, inv_raw, codec=BLOCK_CODEC_ZLIB, alignment=ALIGN_64)
+        idx_ref = self._stage_block(BTYPE_INDEX, inv_raw, codec=self.compress_codec, alignment=ALIGN_64)
 
         eps = self.get_episodes()
         ep_raw = (
@@ -1249,7 +1254,7 @@ class HoloDriveV5:
             if eps
             else b""
         )
-        ep_ref = self._stage_block(BTYPE_EPISODE_CHUNK, ep_raw, codec=BLOCK_CODEC_ZLIB, alignment=ALIGN_64)
+        ep_ref = self._stage_block(BTYPE_EPISODE_CHUNK, ep_raw, codec=self.compress_codec, alignment=ALIGN_64)
 
         # Ensure file exists with 64-byte header if brand new
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -1375,7 +1380,7 @@ class HoloDriveV5:
             sroot_bytes, sroot_hex = compute_super_root(commit_body)
 
             commit_raw = canonical_json_bytes(commit_body)
-            commit_ref = _write_one(BTYPE_COMMIT, BLOCK_CODEC_ZLIB, ALIGN_64, commit_raw)
+            commit_ref = _write_one(BTYPE_COMMIT, self.compress_codec, ALIGN_64, commit_raw)
 
             # Append 64-byte aligned EOF footer pointing to this commit block
             ftr_off = align_up(cursor, ALIGN_64)

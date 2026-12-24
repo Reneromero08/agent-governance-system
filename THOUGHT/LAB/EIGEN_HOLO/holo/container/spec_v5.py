@@ -21,6 +21,13 @@ import struct
 import zlib
 from typing import Any, Dict, Sequence, Tuple
 
+try:
+    from compression import zstd as _stdlib_zstd  # Python 3.14+ stdlib
+    HAS_ZSTD = True
+except ImportError:  # pragma: no cover
+    _stdlib_zstd = None
+    HAS_ZSTD = False
+
 # ---------------------------------------------------------------------------
 # Magic tags, versions, alignment, and fail-closed return codes
 # ---------------------------------------------------------------------------
@@ -47,6 +54,23 @@ BTYPE_COMMIT = 8
 # Compression codecs
 BLOCK_CODEC_RAW = 0
 BLOCK_CODEC_ZLIB = 1
+BLOCK_CODEC_ZSTD = 2
+
+
+def resolve_compress_codec(name: str = "auto") -> int:
+    """Resolve compression codec name ('raw', 'zlib', 'zstd', 'auto') to integer code."""
+    key = str(name).strip().lower()
+    if key == "raw":
+        return BLOCK_CODEC_RAW
+    if key == "zlib":
+        return BLOCK_CODEC_ZLIB
+    if key == "zstd":
+        if not HAS_ZSTD:
+            raise RuntimeError("Zstd codec requested but Python stdlib compression.zstd is unavailable")
+        return BLOCK_CODEC_ZSTD
+    if key == "auto":
+        return BLOCK_CODEC_ZSTD if HAS_ZSTD else BLOCK_CODEC_ZLIB
+    raise ValueError(f"Unknown HFS5 compression codec: {name}")
 
 # Fail-closed return codes (aligned with CatOS HFS4 ABI)
 HFS5_OK = 0
@@ -167,6 +191,10 @@ def encode_block_payload(raw: bytes, codec: int) -> bytes:
         return raw
     if codec == BLOCK_CODEC_ZLIB:
         return zlib.compress(raw, level=6)
+    if codec == BLOCK_CODEC_ZSTD:
+        if not HAS_ZSTD or _stdlib_zstd is None:
+            raise ValueError("HFS5 zstd codec unavailable on this Python runtime")
+        return _stdlib_zstd.compress(raw, level=3)
     raise ValueError(f"Unsupported HFS5 block codec: {codec}")
 
 
@@ -178,6 +206,13 @@ def decode_block_payload(stored: bytes | memoryview, codec: int, expected_raw_le
             out = zlib.decompress(stored)
         except zlib.error as exc:
             raise ValueError(f"HFS5 zlib tamper/corruption rc={HFS5_TAMPER_DETECTED}: {exc}") from exc
+    elif codec == BLOCK_CODEC_ZSTD:
+        if not HAS_ZSTD or _stdlib_zstd is None:
+            raise ValueError("HFS5 zstd codec unavailable on this Python runtime")
+        try:
+            out = _stdlib_zstd.decompress(bytes(stored))
+        except Exception as exc:
+            raise ValueError(f"HFS5 zstd tamper/corruption rc={HFS5_TAMPER_DETECTED}: {exc}") from exc
     else:
         raise ValueError(f"Unsupported HFS5 block codec: {codec}")
     if len(out) != expected_raw_len:

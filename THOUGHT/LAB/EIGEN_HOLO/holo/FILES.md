@@ -26,16 +26,23 @@ For model formats use the [weights guide](weights/README.md).
 ## Unified `.holo` v5 (`HFS5`) container · `container`
 
 - [HOLO_SPEC_V5.md](container/HOLO_SPEC_V5.md) — Unified `.holo` v5 (`HFS5`) specification, format map and CLI guide
-- [__init__.py](container/__init__.py) — Public HFS5, codec, accelerator and cross-format bridge exports
+- [__init__.py](container/__init__.py) — Public HFS5, codec, accelerator, Git-for-weights, binary index, QEMU cartridge, model packer and X-Ray exports
 - [accel_v5.py](container/accel_v5.py) — Lazy zero-AVX C11 accelerator loader for HFS5
-- [cli.py](container/cli.py) — Unified `.holo` inspect, verify, scan, diff, compact and migration CLI
-- [codecs_v5.py](container/codecs_v5.py) — Unified HFS5 SVD (HoloLinear), MERA and NEO HOLO_ARITHMETIC BF16 palette codecs
+- [cli.py](container/cli.py) — Unified `.holo` inspect, verify, scan, diff, diff-weights, merge, compact, pack-safetensors, pack-gguf, xray, doctor, qemu-verify and migration CLI
+- [codecs_v5.py](container/codecs_v5.py) — Unified HFS5 SVD (HoloLinear), MERA, PCA/Fourier image and NEO HOLO_ARITHMETIC BF16 palette codecs
+- [git_weights_v5.py](container/git_weights_v5.py) — Sub-tensor paged O(changed_tiles) delta checkpoints, structural weight/manifold diffs and cryptographic two-parent DAG merges
 - [hfs5_accel.c](container/hfs5_accel.c) — Zero-AVX C11 SHA-256, variable-dim T^D batch cosine and exact BF16 palette kernels
-- [holo_v5.py](container/holo_v5.py) — Append-only, full-tree Merkle, zero-copy 4K mmap `HoloDriveV5` runtime with `compact()` and canonical Lab receipts
+- [hfs5_guest.h](container/hfs5_guest.h) — Freestanding zero-libc, zero-heap, zero-SIMD/AVX C11 HFS5 reader and bare-metal catalytic dirty-tape verifier
+- [hfs5_simd_opt.c](container/hfs5_simd_opt.c) — Strictly opt-in native AVX2+FMA batch BF16 palette matvec kernel verified against the zero-AVX C11 oracle
+- [holo_v5.py](container/holo_v5.py) — Append-only, full-tree Merkle, zero-copy 4K mmap `HoloDriveV5` runtime with Zlib/Zstd codecs, `compact()` and canonical Lab receipts
+- [index_v5.py](container/index_v5.py) — Zero-JSON 4K-mmap binary CSR inverted index, SimHash multi-probe T^D phase pruning and cross-modal query engine
+- [model_cartridge_v5.py](container/model_cartridge_v5.py) — Pure-Python `.safetensors` and GGUF v2/v3 HFS5 cartridge packers, zero-copy PyTorch streaming and AVX2 oracle verification
 - [phase_v5.py](container/phase_v5.py) — Deterministic pure-NumPy variable-dim T^D phase encoding, edge binding and text chunking primitives
+- [qemu_cartridge_v5.py](container/qemu_cartridge_v5.py) — Live bare-metal x86 Multiboot QEMU hardware-mounted `.holo` v5 cartridge builder and verifier
 - [records_v5.py](container/records_v5.py) — Typed HFS5 manifest descriptors and fail-closed integrity/capability exception classes
-- [spec_v5.py](container/spec_v5.py) — HFS5 binary headers, alignment, SHA-256 Merkle and HMAC capability primitives
+- [spec_v5.py](container/spec_v5.py) — HFS5 binary headers, alignment, Zlib/Zstd block codecs, SHA-256 Merkle and HMAC capability primitives
 - [universal.py](container/universal.py) — Cross-format `.holo` detector, verifier and lossless `v1.4.0` / `HFS4` / legacy-image migrator
+- [xray_v5.py](container/xray_v5.py) — Zero-CDN glass-box HTML X-Ray visual inspector and Lab-wide `.holo` doctor
 
 ## Model comparisons · `analysis`
 
@@ -252,6 +259,7 @@ For model formats use the [weights guide](weights/README.md).
 - [test_holo_receipt.py](tests/test_holo_receipt.py) — Artifact receipts
 - [test_holo_v5_codecs_and_accel.py](tests/test_holo_v5_codecs_and_accel.py) — Zero-AVX C11 accelerator, SVD/MERA/BF16-palette direct-product and HFS5 compact checks
 - [test_holo_v5_container.py](tests/test_holo_v5_container.py) — Unified HFS5 container, 11-section tamper rejection, 4K zero-copy mmap, generation DAG and cross-format migration checks
+- [test_holo_v5_super_pillars.py](tests/test_holo_v5_super_pillars.py) — Phase-5 Super-HFS5 tests: paged delta weights, DAG merge, Zstd, zero-JSON binary CSR+SimHash index, live bare-metal QEMU cartridge, safetensors/GGUF packers, AVX2 oracle parity and X-Ray/doctor CLI
 - [test_image_archive.py](tests/test_image_archive.py) — PCA path and round trip
 - [test_inference_benchmark.py](tests/test_inference_benchmark.py) — Benchmark modes
 - [test_memory_hierarchy.py](tests/test_memory_hierarchy.py) — Memory hierarchy
