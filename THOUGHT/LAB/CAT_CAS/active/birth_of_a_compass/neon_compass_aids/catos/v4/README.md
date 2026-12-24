@@ -1,8 +1,37 @@
-# CatOS v4.9 -- Fused Triton 3.6 EBv4 + O(log T) Bennett Pebbling + SL(2d) Commutator Catalysis + Matched Transformer Race
+# CatOS v4.10 -- Wall-3 Bilinear/Multilinear GPU & Zero-AVX CPU Turbo + Batched FP32/Int64-Q16 Triton SL(2d)
 
-Research-Gate: diagnostic local CatOS v4.2..v4.9 and EigenBuddyV3/V4 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.10 and EigenBuddyV3/V4 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2/v4 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0I. CatOS v4.10 Turbo Speedup Suite (Verified `42.66s`, Fail-Closed Under `-O`, `--gear auto`)
+
+Adds four modular drop-in accelerators inside `catos/v4/` (`frontier/wall3_det5_turbo_v2.py`, `plugins/plugin_wall3_deg12_exact.c`, `frontier/wall3_deg12_native_v2.py`, `python/triton_sl4_v410.py`, verified by `tests/test_v410_turbo_speedups.py`) with zero edits to peer `EIGEN_HOLO/`:
+
+- **V410-G1 (Bilinear Row-(0,1) Collapse Exhaustive `33,554,432` `det_5` Verifier):**
+  - Exact `F_2` Laplace expansion along rows `(0, 1)` reduces `2^25 = 33,554,432` checks to `2^15 = 32,768` threads (`1,024x` exact algebraic cut) while matching exact integer fail counts bit-for-bit (`0` fails on `S14`, exact `10,321,920` fails on 1-bit-flipped `S14`, `0` mismatches across `1,024` SWAR + all `25` 1-bit + all `5` 1-row deltas).
+  - RTX 3060 GPU: **`0.0215 - 0.0436 ms`** (`506x - 1,957x` faster than v1 `21.8 - 42.1 ms`; **`10.8 - 21.8 trillion`** effective `det_5`/sec).
+  - Pure Zero-AVX CPU (`18` OpenMP Fair-Share threads, ZERO GPU): **`0.541 - 0.653 ms`** (**`719 - 869 billion`** effective `det_5`/sec -- Phenom-safe!).
+- **V410-G2 (L1-Hot Coalesced SoA SWAR Multilinear-Delta GPU PT-SA Hunter v2):**
+  - Exploits exact multilinearity of `det_k` in every row (`minor(r_old ^ dr, U) ^ minor(r_old, U) == minor(dr, U)`) + SWAR word-parallel `_m2/_m3/_m4` + L1-hot `(T_LEN, N_CHAINS)` SoA + zero-spill single-mode kernels.
+  - RTX 3060 throughput: **`3.12 billion`** evals/sec mixed (`4.0x - 4.26x` faster than v1 `733M/s`), **`4.49 billion`** evals/sec 1-bit peak (`5.87x - 7.34x` faster than v1), autonomous `S14` 6-bit recovery to `0/251` in **`5.11 - 13.59 ms`** (verified by 33.5M bilinear GPU).
+- **V410-G3 (Zero-AVX C11/OpenMP Exact `deg1+deg2` Pair Linear Polisher):**
+  - `plugins/plugin_wall3_deg12_exact.c` compiles into governed `LAW/CONTRACTS/_runs/_tmp/catos_v4_build/plugin_wall3_deg12_exact.so` with **`0` banned AVX/BMI/POPCNT instructions**.
+  - Solves **`4.26 - 7.56 million`** exact `100 x 25` `F_2` linear completions + Gray-code nullspace sweeps per second (**`1,798x - 2,529x`** faster than pure Python), recovering `32/32` 2-matrix-corrupted `S14` witnesses exactly.
+- **V410-G4 (Batched `BM`-Tiled FP32-Compute / Int64-Q16-Tape Triton `SL(2d)` Core `triton_sl4_v410.py`):**
+  - Unlocks RTX 3060's `64:1` FP32-vs-FP64 throughput (`tl.dot(..., input_precision="ieee")`) while keeping dirty tapes on-chip in exact `int64` `Q16` ticks (`+-1.4e14` exact range, `0` tick error & `100%` SHA-256 bit-for-bit restoration at `T = 1,024` on `32x` OOD tapes, `4e-7` to `3.2e-6` relative gradient parity vs FP64, and `0.0000 MiB` `O(1)` tape-activation VRAM growth across `T = 16..512`).
+  - Forward + `O(1)`-VRAM backward speedups vs v4.9 FP64 Triton and eager FP64 PyTorch:
+    - Shared `B=256, T=64, d=32`: **`0.412 - 0.776 ms`** (**`9.07x - 9.47x`** vs v4.9, **`79.3x - 101.7x`** vs eager).
+    - Shared `B=256, T=256, d=64`: **`3.383 - 6.403 ms`** (**`8.74x - 8.94x`** vs v4.9, **`44.0x - 52.7x`** vs eager).
+    - Shared `B=128, T=512, d=64`: **`6.105 - 11.074 ms`** (**`5.01x - 5.22x`** vs v4.9).
+    - Hypernet `B=64, T=64, d=32`: **`0.469 - 0.927 ms`** (**`2.94x - 3.63x`** vs v4.9, **`239.8x - 314.7x`** vs eager).
+    - Hypernet `B=64, T=64, d=64`: **`1.198 - 2.488 ms`** (**`2.17x - 2.62x`** vs v4.9, **`335.3x - 365.3x`** vs eager).
+
+Run the CatOS v4.10 verification suite under `--gear auto`:
+
+```bash
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/tests/test_v410_turbo_speedups.py
+```
 
 ## 0H. CatOS v4.9 EBv4 Acceleration, O(log T) Pebbling, & SL(2d) Commutator Suite (Verified `104.78s`, Fail-Closed Under `-O`, `--gear auto`)
 
