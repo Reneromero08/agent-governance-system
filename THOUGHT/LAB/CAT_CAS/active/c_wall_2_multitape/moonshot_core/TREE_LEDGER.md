@@ -340,3 +340,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-24 · KBQA · global_branching · BRANCH_STATUS: OPEN
 [Study](../catalytic_2026/GLOBAL_BRANCHING.md) · General rank-r answer discovery costs O((r+1) log² T) bits. Prune separate head and adjacent tape assertions. The last balanced S5 write needs rank w at every w≥27.
 [KBQA-20261224104208](../../../../_refactor/handoffs/KBQA-20261224104208.md) · [Persistent goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) needs an efficiently generated joint interface. Full-state truth tables hide exponential cost.
+### 2026-12-24 · KBQA · global_joint · BRANCH_STATUS: PRUNED
+[Study](../catalytic_2026/GLOBAL_JOINT.md) · Joint S5 head and pair conditions expire after three single-premise sweeps. Adaptive half-row facts need rank n on a fast source that a broad weighted scan solves in logarithmic space.
+[KBQA-20261224105342](../../../../_refactor/handoffs/KBQA-20261224105342.md) · Stop small projections. The [persistent goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) needs compact whole-row relations across nonlinear transitions.

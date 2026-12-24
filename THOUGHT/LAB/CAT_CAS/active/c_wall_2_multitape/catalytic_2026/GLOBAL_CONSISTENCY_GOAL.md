@@ -122,3 +122,12 @@ tape predicates. An unrestricted joint truth table gives rank zero
 at exponential cost. **Active.** Require a compact joint relation
 with charged generation and implication tests. No general space
 lower bound follows from proof rank.
+
+[Tenth test](GLOBAL_JOINT.md) permits joint head and tape claims.
+A single S5 pair projection survives two sweeps but loses every
+restriction after three at w≥70. A fast interpolation family
+requires rank n even for adaptive half-row claims, yet one streamed
+global parity gives a rank-zero chain and O(log n) direct space.
+**Active.** Whole-row predicates with s-bit scanners and only local
+side claims admit O((r+1)s log T) search. Require a uniform small
+scanner and a charged implication test across nonlinear dynamics.
