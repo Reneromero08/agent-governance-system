@@ -1,6 +1,6 @@
 # HOLO Directory & Tier Layout Map
 
-[HOLO guide](README.md) · [Unified `.holo` v5 (`HFS5`) spec](container/HOLO_SPEC_V5.md) · [HOLO evidence](EVIDENCE.md) · [File catalog](FILES.md) · [Family overview](../README.md)
+[HOLO guide](README.md) · [Unified `.holo` v5 (`HFS5`) spec](container/HOLO_SPEC_V5.md) · [Deep accounting & benchmarks](ACCOUNTING_REPORT.md) · [HOLO evidence](EVIDENCE.md) · [File catalog](FILES.md) · [Family overview](../README.md)
 
 Research-Gate: diagnostic architectural layout map resolving legacy folder overlaps inside `EIGEN_HOLO/holo/`; preserves all historical experiments, tests, and canonical pointers without breaking callers.
 

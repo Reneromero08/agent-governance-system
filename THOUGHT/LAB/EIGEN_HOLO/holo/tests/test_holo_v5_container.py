@@ -444,3 +444,78 @@ def test_cli_end_to_end(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> N
     assert run_cli(["scan", str(tmp_path)]) == 0
     sc = json.loads(capsys.readouterr().out)
     assert sc["by_format"]["hfs5"] == 1
+
+
+def test_precompressed_staging_raw_bytes_and_collision_free_v14_import(tmp_path: Path) -> None:
+    """Verify pre-compressed staging reads pre-commit, exact raw_bytes SHA, and collision-free v1.4 import."""
+    import hashlib
+
+    d1 = tmp_path / "src" / "sub_a"
+    d2 = tmp_path / "src" / "sub_b"
+    d1.mkdir(parents=True)
+    d2.mkdir(parents=True)
+
+    obj1 = {
+        "schema_family": "CAT_CAS_HOLO_GEOMETRY",
+        "schema_version": "1.4.0",
+        "carrier": {"carrier_type": "catalytic_tape"},
+        "geometry": {"geometry_basis": "B" * 2048, "relation_graph": "R" * 1024, "constraint_set": ["c1"]},
+        "restoration": {"restored": True},
+        "evolution": {"operator_id": "op_a"},
+    }
+    obj2 = {
+        "schema_family": "CAT_CAS_HOLO_GEOMETRY",
+        "schema_version": "1.4.0",
+        "carrier": {"carrier_type": "software_orbit"},
+        "geometry": {"geometry_basis": "basis_b", "relation_graph": "graph_b", "constraint_set": ["c2"]},
+        "restoration": {"restored": True},
+        "evolution": {"operator_id": "op_b"},
+    }
+    # Deliberately non-canonical pretty-printed JSON with identical basenames in different subdirs
+    raw1 = (json.dumps(obj1, indent=2) + "\n").encode("utf-8")
+    raw2 = (json.dumps(obj2, indent=4) + "\n").encode("utf-8")
+    f1 = d1 / "same_name.holo"
+    f2 = d2 / "same_name.holo"
+    f1.write_bytes(raw1)
+    f2.write_bytes(raw2)
+
+    out_holo = tmp_path / "coll_free.holo"
+    with HoloDriveV5.create(out_holo, tenant_id=3) as drv:
+        # Pre-commit read of pre-compressed staged geometry and compressed tensor
+        drv.add_geometry("precheck", obj2, raw_bytes=raw2)
+        assert drv.get_geometry("precheck") == obj2
+        t_comp = np.arange(16, dtype=np.float32).reshape(4, 4)
+        drv.put_tensor("comp_t", t_comp, compress=True)
+        assert np.array_equal(drv.get_tensor_numpy("comp_t", zero_copy=False), t_comp)
+
+        imp = import_v14_into_v5(drv, tmp_path / "src", add_searchable_pages=True)
+        assert imp["imported"] == 2
+        assert "sub_a/same_name" in drv.geometries
+        assert "sub_b/same_name" in drv.geometries
+        # Exact original source byte SHA-256 preserved without re-serialization
+        assert drv.geometries["sub_a/same_name"].block_ref.sha256 == hashlib.sha256(raw1).hexdigest()
+        assert drv.geometries["sub_b/same_name"].block_ref.sha256 == hashlib.sha256(raw2).hexdigest()
+        # Summary page capped rather than dumping multi-KB raw metadata into inverted index
+        for p in drv.pages:
+            if p.rel_path.endswith("sub_a/same_name.holo"):
+                txt = drv.read_page(p.page_id)
+                assert "...[truncated]" in txt
+                assert len(txt) < 2000
+
+    # Zero-copy RAW full_audit tamper check
+    raw_holo = tmp_path / "raw_audit.holo"
+    arr = np.linspace(-1.0, 1.0, 2048, dtype=np.float32)
+    with HoloDriveV5.create(raw_holo, tenant_id=4) as drv:
+        drv.put_tensor("w", arr, compress=False, alignment=ALIGN_4K)
+        drv.commit(note="raw tensor")
+    drv_ok, _ = HoloDriveV5.mount(raw_holo, full_audit=True)
+    pay_off = drv_ok.tensors["w"].block_ref.payload_off
+    drv_ok.close()
+
+    # Flip 1 bit inside RAW payload -> full_audit must fail closed via zero-copy memoryview hash
+    buf = bytearray(raw_holo.read_bytes())
+    buf[pay_off + 17] ^= 0x01
+    raw_holo.write_bytes(bytes(buf))
+    with pytest.raises(HoloIntegrityError) as ei:
+        HoloDriveV5.mount(raw_holo, full_audit=True)
+    assert ei.value.rc == HFS5_TAMPER_DETECTED

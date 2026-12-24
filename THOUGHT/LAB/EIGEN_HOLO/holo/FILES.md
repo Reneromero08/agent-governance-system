@@ -13,6 +13,7 @@ For model formats use the [weights guide](weights/README.md).
 
 ## Project guides
 
+- [ACCOUNTING_REPORT.md](ACCOUNTING_REPORT.md) — Forensic directory accounting, duplicate/caller audit, 1.216 GB real-corpus & BF16 HFS5 benchmarks, and retirement menu
 - [CHANGELOG.md](CHANGELOG.md) — Change record
 - [EVIDENCE.md](EVIDENCE.md) — Current measurements, limits and reproduction links
 - [FILES.md](FILES.md) — File catalog

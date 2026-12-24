@@ -393,11 +393,20 @@ def import_v14_into_v5(
     note: str = "import CAT_CAS_HOLO_GEOMETRY v1.4.0",
 ) -> Dict[str, Any]:
     """Ingest one or more Compass/Primon/LPN v1.4.0 JSON .holo files natively into HFS5."""
+    base_dir: Optional[Path] = None
     if isinstance(paths_or_dir, (str, Path)):
         p = Path(paths_or_dir)
-        files = sorted(p.rglob("*.holo")) if p.is_dir() else [p]
+        if p.is_dir():
+            base_dir = p.resolve()
+            files = sorted(p.rglob("*.holo"))
+        else:
+            files = [p]
     else:
         files = [Path(x) for x in paths_or_dir]
+
+    def _cap_snippet(val: Any, limit: int = 512) -> str:
+        s = str(val)
+        return s if len(s) <= limit else (s[:limit] + "...[truncated]")
 
     imported = 0
     skipped = 0
@@ -405,21 +414,34 @@ def import_v14_into_v5(
         if detect_holo_format(f) != "catcas_geometry_v14":
             skipped += 1
             continue
-        obj = json.loads(f.read_text(encoding="utf-8"))
-        geo_id = f.stem if isinstance(paths_or_dir, Sequence) else str(f.name)
+        raw_bytes = f.read_bytes()
+        obj = json.loads(raw_bytes.decode("utf-8"))
+        if base_dir is not None:
+            geo_id = f.resolve().relative_to(base_dir).as_posix()
+            if geo_id.endswith(".holo"):
+                geo_id = geo_id[:-5]
+        else:
+            geo_id = f.stem
+            if geo_id in v5_drive.geometries:
+                geo_id = f"{f.parent.name}/{f.stem}"
         if geo_id in v5_drive.geometries:
-            geo_id = f"{f.parent.name}/{f.name}"
-        desc = v5_drive.add_geometry(geo_id, obj)
+            base_gid = geo_id
+            suffix = 2
+            while f"{base_gid}#{suffix}" in v5_drive.geometries:
+                suffix += 1
+            geo_id = f"{base_gid}#{suffix}"
+
+        desc = v5_drive.add_geometry(geo_id, obj, raw_bytes=raw_bytes)
         if add_searchable_pages:
             evol = obj.get("evolution", {})
             geom = obj.get("geometry", {})
             summary_txt = (
                 f"[HOLO_GEOMETRY: {geo_id}]\n"
                 f"schema={desc.schema_family} v{desc.schema_version} carrier={desc.carrier_type} "
-                f"restored={desc.restored} operator={evol.get('operator_id') if isinstance(evol, dict) else None}\n"
-                f"basis={geom.get('geometry_basis') if isinstance(geom, dict) else None} "
-                f"relation_graph={geom.get('relation_graph') if isinstance(geom, dict) else None}\n"
-                f"constraints={geom.get('constraint_set') if isinstance(geom, dict) else None}\n"
+                f"restored={desc.restored} operator={_cap_snippet(evol.get('operator_id') if isinstance(evol, dict) else None, 128)}\n"
+                f"basis={_cap_snippet(geom.get('geometry_basis') if isinstance(geom, dict) else None)} "
+                f"relation_graph={_cap_snippet(geom.get('relation_graph') if isinstance(geom, dict) else None)}\n"
+                f"constraints={_cap_snippet(geom.get('constraint_set') if isinstance(geom, dict) else None)}\n"
             )
             v5_drive.add_page(rel_path=f"geometries/{geo_id}.holo", text=summary_txt, line_start=1, line_end=4)
         imported += 1

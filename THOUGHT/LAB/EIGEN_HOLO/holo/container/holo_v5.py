@@ -174,8 +174,8 @@ class HoloDriveV5:
         self.episodes_ref = episodes_ref
         self.commit_history: List[Dict[str, Any]] = list(commit_history) if commit_history else []
         self._block_cache: Dict[str, BlockRef] = dict(block_cache) if block_cache else {}
-        # Staged raw payloads keyed by sha256_hex -> (btype, codec, alignment, raw_bytes)
-        self._staged_blocks: Dict[str, Tuple[int, int, int, bytes]] = {}
+        # Staged payloads keyed by sha256_hex -> (btype, codec, alignment, raw_len, stored_bytes, raw_sha_bytes)
+        self._staged_blocks: Dict[str, Tuple[int, int, int, int, bytes, bytes]] = {}
         self._mm = mm
         self._fp = fp
         self._cached_index: Optional[Dict[str, List[int]]] = None
@@ -556,13 +556,44 @@ class HoloDriveV5:
     def _read_ref_bytes(self, ref: BlockRef) -> bytes:
         staged = self._staged_blocks.get(ref.sha256)
         if staged is not None:
-            return staged[3]
+            _bt, codec, _al, raw_len, stored, _rsha = staged
+            if codec == BLOCK_CODEC_RAW:
+                return stored
+            return decode_block_payload(stored, codec, raw_len)
         if self._mm is None:
             raise HoloIntegrityError("HFS5 drive has no active mmap for on-disk block")
         btype, _codec, _align, raw = self._read_block_from_mm(self._mm, ref.block_off, expected_sha_hex=ref.sha256)
         if btype != ref.btype or len(raw) != ref.raw_len:
             raise HoloIntegrityError(f"HFS5 block metadata mismatch at offset {ref.block_off}")
         return raw
+
+    def _verify_ref_on_mm(self, ref: BlockRef) -> None:
+        """Verify block header + SHA-256 on disk without copying RAW payloads to heap."""
+        if self._mm is None:
+            raise HoloIntegrityError("HFS5 drive has no active mmap for on-disk block")
+        if ref.codec == BLOCK_CODEC_RAW:
+            fsize = len(self._mm)
+            block_off = ref.block_off
+            if block_off < FILE_HDR_SIZE or block_off + BLK_HDR_SIZE > fsize:
+                raise HoloIntegrityError(f"HFS5 block offset out of bounds: {block_off}")
+            with memoryview(self._mm) as mv:
+                with mv[block_off : block_off + BLK_HDR_SIZE] as hdr_mv:
+                    btype, codec, _al_log2, raw_len, stored_len, raw_sha = unpack_block_header(hdr_mv)
+                pay_off = block_off + BLK_HDR_SIZE
+                if (
+                    btype != ref.btype
+                    or codec != BLOCK_CODEC_RAW
+                    or raw_len != ref.raw_len
+                    or stored_len != ref.raw_len
+                    or pay_off + stored_len > fsize
+                ):
+                    raise HoloIntegrityError(f"HFS5 raw block metadata mismatch at offset {block_off}")
+                with mv[pay_off : pay_off + stored_len] as pay_mv:
+                    actual_sha = hashlib.sha256(pay_mv).digest()
+            if actual_sha != raw_sha or actual_sha.hex() != ref.sha256:
+                raise HoloIntegrityError(f"HFS5 block SHA-256 mismatch at offset {block_off}")
+            return
+        self._read_ref_bytes(ref)
 
     def full_audit(self) -> Dict[str, Any]:
         """Exhaustively verify header, footer, every section Merkle root, every block SHA-256, and commit history."""
@@ -604,7 +635,7 @@ class HoloDriveV5:
                 raise HoloIntegrityError(
                     f"HFS5 alignment violation at payload_off={ref.payload_off} align={ref.alignment}"
                 )
-            self._read_ref_bytes(ref)
+            self._verify_ref_on_mm(ref)
             checked_blocks += 1
 
         # Verify every historical commit block in the DAG
@@ -632,11 +663,15 @@ class HoloDriveV5:
     # ------------------------------------------------------------------
 
     def _stage_block(self, btype: int, raw: bytes, codec: int = BLOCK_CODEC_ZLIB, alignment: int = ALIGN_64) -> BlockRef:
-        digest_hex = sha256_hex(raw)
+        raw_sha = sha256_bytes(raw)
+        digest_hex = raw_sha.hex()
         existing = self._block_cache.get(digest_hex)
         if existing is not None and existing.btype == btype and existing.alignment >= alignment:
             return existing
-        self._staged_blocks[digest_hex] = (btype, codec, alignment, raw)
+        if digest_hex not in self._staged_blocks:
+            stored = encode_block_payload(raw, codec)
+            self._staged_blocks[digest_hex] = (btype, codec, alignment, len(raw), stored, raw_sha)
+        stored_len = len(self._staged_blocks[digest_hex][4])
         return BlockRef(
             btype=btype,
             codec=codec,
@@ -644,7 +679,7 @@ class HoloDriveV5:
             block_off=-1,
             payload_off=-1,
             raw_len=len(raw),
-            stored_len=-1,
+            stored_len=stored_len,
             sha256=digest_hex,
         )
 
@@ -943,13 +978,23 @@ class HoloDriveV5:
     # Section 4: Native CAT_CAS_HOLO_GEOMETRY v1.4.0 Storage
     # ------------------------------------------------------------------
 
-    def add_geometry(self, geo_id: str, geo_obj: Dict[str, Any]) -> HoloGeometryDescV5:
-        """Store a CAT_CAS_HOLO_GEOMETRY record natively (content-addressed + Merkle-sealed)."""
+    def add_geometry(
+        self,
+        geo_id: str,
+        geo_obj: Dict[str, Any],
+        raw_bytes: Optional[bytes] = None,
+    ) -> HoloGeometryDescV5:
+        """Store a CAT_CAS_HOLO_GEOMETRY record natively (content-addressed + Merkle-sealed).
+
+        When ``raw_bytes`` is supplied (e.g. during lossless migration of large v1.4.0 JSON
+        files), the exact source bytes are preserved verbatim without paying a redundant
+        ``json.dumps(sort_keys=True)`` re-serialization pass.
+        """
         if not isinstance(geo_obj, dict):
             raise ValueError("Geometry object must be a dict")
         if "geometry" not in geo_obj or "carrier" not in geo_obj:
             raise ValueError("Geometry object missing required 'geometry' or 'carrier' sections")
-        raw = canonical_json_bytes(geo_obj)
+        raw = bytes(raw_bytes) if raw_bytes is not None else canonical_json_bytes(geo_obj)
         ref = self._stage_block(BTYPE_GEOMETRY, raw, codec=BLOCK_CODEC_ZLIB, alignment=ALIGN_64)
         carrier = geo_obj.get("carrier", {})
         rest = geo_obj.get("restoration", {})
@@ -1018,7 +1063,9 @@ class HoloDriveV5:
         # Uncommitted staged tensor in memory
         staged = self._staged_blocks.get(ref.sha256)
         if staged is not None:
-            arr = np.frombuffer(staged[3], dtype=dt).reshape(desc.shape)
+            _bt, scodec, _sal, sraw_len, sstored, _ssha = staged
+            sraw = sstored if scodec == BLOCK_CODEC_RAW else decode_block_payload(sstored, scodec, sraw_len)
+            arr = np.frombuffer(sraw, dtype=dt).reshape(desc.shape)
             return arr if zero_copy else arr.copy()
 
         if self._mm is None:
@@ -1227,11 +1274,11 @@ class HoloDriveV5:
             written_refs: Dict[str, BlockRef] = dict(self._block_cache)
             new_blocks = 0
 
-            def _write_one(btype: int, codec: int, alignment: int, raw: bytes) -> BlockRef:
+            def _write_prebuilt(
+                btype: int, codec: int, alignment: int, raw_len: int, stored: bytes, raw_sha: bytes
+            ) -> BlockRef:
                 nonlocal cursor, new_blocks
-                raw_sha = sha256_bytes(raw)
                 sha_h = raw_sha.hex()
-                stored = encode_block_payload(raw, codec)
                 # Ensure payload_off is strictly aligned to `alignment` (64 or 4096)
                 eff_align = alignment if codec == BLOCK_CODEC_RAW else ALIGN_64
                 payload_off = align_up(cursor + BLK_HDR_SIZE, eff_align)
@@ -1240,7 +1287,7 @@ class HoloDriveV5:
                     fp.write(b"\x00" * (block_off - cursor))
                     cursor = block_off
                 align_log2 = int(round(math.log2(eff_align)))
-                bhdr = pack_block_header(btype, codec, align_log2, len(raw), len(stored), raw_sha)
+                bhdr = pack_block_header(btype, codec, align_log2, raw_len, len(stored), raw_sha)
                 fp.write(bhdr)
                 fp.write(stored)
                 cursor += BLK_HDR_SIZE + len(stored)
@@ -1251,12 +1298,17 @@ class HoloDriveV5:
                     alignment=eff_align,
                     block_off=block_off,
                     payload_off=payload_off,
-                    raw_len=len(raw),
+                    raw_len=raw_len,
                     stored_len=len(stored),
                     sha256=sha_h,
                 )
                 written_refs[sha_h] = ref
                 return ref
+
+            def _write_one(btype: int, codec: int, alignment: int, raw: bytes) -> BlockRef:
+                raw_sha = sha256_bytes(raw)
+                stored = encode_block_payload(raw, codec)
+                return _write_prebuilt(btype, codec, alignment, len(raw), stored, raw_sha)
 
             # Flush all referenced staged blocks deterministically
             active_refs = self._collect_active_refs() + [idx_ref, ep_ref]
@@ -1265,7 +1317,7 @@ class HoloDriveV5:
                     continue
                 staged = self._staged_blocks.get(ref.sha256)
                 if staged is not None:
-                    _write_one(*staged)
+                    _write_prebuilt(*staged)
 
             # Bind final on-disk BlockRefs onto all live descriptors
             def _resolve(r: BlockRef) -> BlockRef:
@@ -1501,55 +1553,95 @@ class HoloDriveV5:
                             branch=src_g.branch,
                             episodes=[],
                         )
-                    # Replace live state with exact snapshot of generation `gen`
+                    def _copy_verified_ref(ref: BlockRef) -> BlockRef:
+                        assert new_drv is not None and src_g._mm is not None
+                        existing = new_drv._block_cache.get(ref.sha256)
+                        if existing is not None and existing.btype == ref.btype and existing.alignment >= ref.alignment:
+                            return existing
+                        if ref.sha256 not in new_drv._staged_blocks:
+                            stored = bytes(src_g._mm[ref.payload_off : ref.payload_off + ref.stored_len])
+                            new_drv._staged_blocks[ref.sha256] = (
+                                ref.btype,
+                                ref.codec,
+                                ref.alignment,
+                                ref.raw_len,
+                                stored,
+                                bytes.fromhex(ref.sha256),
+                            )
+                        return BlockRef(
+                            btype=ref.btype,
+                            codec=ref.codec,
+                            alignment=ref.alignment,
+                            block_off=-1,
+                            payload_off=-1,
+                            raw_len=ref.raw_len,
+                            stored_len=ref.stored_len,
+                            sha256=ref.sha256,
+                        )
+
+                    # Replace live state with exact snapshot of generation `gen` (zero re-compression!)
                     new_drv.pages = []
                     for p in src_g.pages:
-                        raw_txt = src_g._read_ref_bytes(p.text_ref).decode("utf-8", errors="ignore")
-                        ph_arr = src_g.read_page_phase(p.page_id)
-                        new_drv.add_page(
-                            rel_path=p.rel_path,
-                            text=raw_txt,
-                            line_start=p.line_start,
-                            line_end=p.line_end,
-                            torus_dim=p.phase_dim,
-                            phase_override=ph_arr,
-                            credit_re=p.credit_re,
-                            credit_im=p.credit_im,
-                            credit_score=p.credit_score,
-                            page_epoch=p.page_epoch,
-                            valid_epoch=p.valid_epoch,
+                        new_drv.pages.append(
+                            HoloPageV5(
+                                page_id=p.page_id,
+                                tenant_id=p.tenant_id,
+                                rel_path=p.rel_path,
+                                line_start=p.line_start,
+                                line_end=p.line_end,
+                                page_epoch=p.page_epoch,
+                                valid_epoch=p.valid_epoch,
+                                credit_re=p.credit_re,
+                                credit_im=p.credit_im,
+                                credit_score=p.credit_score,
+                                phase_dim=p.phase_dim,
+                                phase_dtype=p.phase_dtype,
+                                text_ref=_copy_verified_ref(p.text_ref),
+                                phase_ref=_copy_verified_ref(p.phase_ref),
+                            )
                         )
+                    new_drv._index_dirty = True
                     new_drv.edges = []
                     for e in src_g.edges:
-                        b_arr = np.frombuffer(src_g._read_ref_bytes(e.bound_ref), dtype=np.int16).copy()
-                        new_drv.add_edge(
-                            subj=e.subj,
-                            rel=e.rel,
-                            obj=e.obj,
-                            page_id=e.page_id,
-                            torus_dim=e.phase_dim,
-                            bound_override=b_arr,
-                            epoch=e.epoch,
+                        new_drv.edges.append(
+                            HoloEdgeV5(
+                                page_id=e.page_id,
+                                epoch=e.epoch,
+                                subj=e.subj,
+                                rel=e.rel,
+                                obj=e.obj,
+                                phase_dim=e.phase_dim,
+                                bound_ref=_copy_verified_ref(e.bound_ref),
+                            )
                         )
                     new_drv.geometries = {}
                     for gid, gd in sorted(src_g.geometries.items()):
-                        new_drv.add_geometry(gid, src_g.get_geometry(gid))
+                        new_drv.geometries[gid] = HoloGeometryDescV5(
+                            geo_id=gd.geo_id,
+                            schema_family=gd.schema_family,
+                            schema_version=gd.schema_version,
+                            carrier_type=gd.carrier_type,
+                            restored=gd.restored,
+                            object_digest=gd.object_digest,
+                            block_ref=_copy_verified_ref(gd.block_ref),
+                        )
                     new_drv.tensors = {}
                     for tname, td in sorted(src_g.tensors.items()):
-                        t_arr = src_g.get_tensor_numpy(tname, verify=True, zero_copy=False)
-                        new_drv.put_tensor(
-                            name=tname,
-                            array=t_arr,
+                        new_drv.tensors[tname] = HoloTensorDescV5(
+                            name=td.name,
                             group=td.group,
-                            compress=(td.block_ref.codec == BLOCK_CODEC_ZLIB),
-                            alignment=td.block_ref.alignment,
-                            meta=td.meta,
+                            dtype=td.dtype,
+                            shape=td.shape,
+                            nbytes=td.nbytes,
+                            block_ref=_copy_verified_ref(td.block_ref),
+                            meta=dict(td.meta),
                         )
                     new_drv.slots = {}
                     for (mid, kind), sd in sorted(src_g.slots.items()):
-                        s_raw = src_g._read_ref_bytes(sd.block_ref)
-                        new_drv.put_slot(
-                            mid, kind, s_raw, compress=(sd.block_ref.codec == BLOCK_CODEC_ZLIB)
+                        new_drv.slots[(mid, kind)] = HoloSlotDescV5(
+                            model_id=sd.model_id,
+                            kind=sd.kind,
+                            block_ref=_copy_verified_ref(sd.block_ref),
                         )
                     new_drv.episodes = src_g.get_episodes()
                     new_drv._episodes_loaded = True
