@@ -682,3 +682,76 @@ def catalytic_phase_conjugate_op(
         "H_min_post_bits": round(hmin_post, 8),
         "H_min_conserved": abs(hmin_pre - hmin_post) < 1e-12,
     }
+
+
+# ---------------------------------------------------------------------------
+# 7. Regime-3 Conditional Entropy: Classical Dirty-Tape (>= 0) vs Quantum Bulk (< 0)
+# ---------------------------------------------------------------------------
+
+def analyze_eh04_conditional_entropy(
+    classical_joint_p_ab: Optional[np.ndarray] = None,
+    pure_bipartite_psi: Optional[np.ndarray] = None,
+) -> Dict[str, Any]:
+    """Exact EH-04 separation of classical S(A|B) >= 0 vs pure-bulk quantum S(A|B) < 0.
+
+    Matches `CAT_CAS/active/entropy_hardening/eh04_negative_conditional_entropy.py`:
+      - Classical joint distribution P(A, B): S_classical(A|B) = H(A,B) - H(B) >= 0.
+      - Globally pure bipartite complex state |psi_AB> reshaped as (d_A, d_B):
+        Schmidt spectrum lam_i = s_i^2 gives S(AB) = 0, S(A) = S(B) = H(lam),
+        and strictly negative S(A|B) = S(AB) - S(B) = -S(A) <= 0; projective
+        measurement on A collapses S_post(A|B) to 0.0 while dumping S(A) record bits.
+    """
+    out: Dict[str, Any] = {}
+
+    def _h_bits(probs: np.ndarray) -> float:
+        p = probs[probs > 1e-15]
+        return float(-np.sum(p * np.log2(p)))
+
+    if classical_joint_p_ab is not None:
+        p_ab = np.asarray(classical_joint_p_ab, dtype=np.float64)
+        if p_ab.ndim != 2 or np.any(p_ab < -1e-12):
+            raise ValueError("classical_joint_p_ab must be a non-negative 2D matrix")
+        s_tot = float(np.sum(p_ab))
+        if s_tot <= 0.0:
+            raise ValueError("classical_joint_p_ab must have positive sum")
+        p_ab = p_ab / s_tot
+        p_a = np.sum(p_ab, axis=1)
+        p_b = np.sum(p_ab, axis=0)
+        h_ab = _h_bits(p_ab.ravel())
+        h_a = _h_bits(p_a)
+        h_b = _h_bits(p_b)
+        s_a_given_b = h_ab - h_b
+        out["classical"] = {
+            "H_A_bits": round(h_a, 8),
+            "H_B_bits": round(h_b, 8),
+            "H_AB_bits": round(h_ab, 8),
+            "S_A_given_B_bits": round(max(0.0, s_a_given_b), 8),
+            "I_AB_bits": round(max(0.0, h_a - s_a_given_b), 8),
+            "strictly_nonnegative": bool(s_a_given_b >= -1e-12),
+        }
+
+    if pure_bipartite_psi is not None:
+        mat = np.asarray(pure_bipartite_psi, dtype=np.complex128)
+        if mat.ndim != 2:
+            raise ValueError("pure_bipartite_psi must be a 2D (d_A, d_B) amplitude matrix")
+        norm = float(np.linalg.norm(mat))
+        if norm <= 0.0:
+            raise ValueError("pure_bipartite_psi must have positive norm")
+        mat = mat / norm
+        svals = np.linalg.svd(mat, compute_uv=False)
+        lam = svals * svals
+        s_a = _h_bits(lam)
+        s_a_given_b_pre = -s_a
+        # Post-projective-measurement in Schmidt/computational basis collapses entanglement:
+        # classical correlated record has S_post(AB) = S(A), S_post(B) = S(A) -> S_post(A|B) = 0.0
+        out["quantum_pure_bulk"] = {
+            "dims": [int(mat.shape[0]), int(mat.shape[1])],
+            "S_AB_global_bits": 0.0,
+            "S_A_boundary_bits": round(s_a, 8),
+            "S_A_given_B_pre_bits": round(s_a_given_b_pre, 8),
+            "S_A_given_B_post_measurement_bits": 0.0,
+            "record_bits_dumped": round(s_a, 8),
+            "negative_conditional_entropy": bool(s_a_given_b_pre < -1e-12),
+        }
+
+    return out

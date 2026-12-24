@@ -22,6 +22,12 @@ from .holo_v5 import HoloDriveV5
 from .model_cartridge_v5 import pack_gguf_to_hfs5, pack_safetensors_to_hfs5
 from .optics_v5 import analyze_shannon_spectrum
 from .qemu_cartridge_v5 import run_qemu_cartridge_verify
+from .spc_v5 import (
+    build_spc_codebook,
+    pack_conditional_weight_delta,
+    reconstruct_conditional_weight_delta,
+    spc_resolve_symbol,
+)
 from .spec_v5 import resolve_compress_codec
 from .universal import (
     import_hfs4_into_v5,
@@ -118,6 +124,26 @@ def build_parser() -> argparse.ArgumentParser:
     p_sh = sub.add_parser("shannon-audit", help="Compute Dimensional Shannon metrics (D_pr, D_shannon, H_min, O_shannon) on HFS5 tensors")
     p_sh.add_argument("path", type=Path)
 
+    p_sp = sub.add_parser("spc-pack", help="Build and commit an @H:<sha12> SPC synchronized codebook inside an HFS5 drive")
+    p_sp.add_argument("path", type=Path)
+
+    p_sr = sub.add_parser("spc-resolve", help="Resolve an @H:<sha12> or alias SPC pointer from an HFS5 codebook")
+    p_sr.add_argument("path", type=Path)
+    p_sr.add_argument("pointer", type=str)
+
+    p_cp = sub.add_parser("cond-pack", help="Pack a conditional H(W_new|W_base) weight delta cartridge from base and target HFS5 drives")
+    p_cp.add_argument("base_holo", type=Path)
+    p_cp.add_argument("target_holo", type=Path)
+    p_cp.add_argument("out_delta_holo", type=Path)
+    p_cp.add_argument("--sparse-threshold", type=float, default=0.15)
+    p_cp.add_argument("--codec", choices=["zlib", "zstd", "auto"], default="auto")
+
+    p_cr = sub.add_parser("cond-reconstruct", help="Reconstruct an exact (ECR=1.0) target HFS5 drive from base + conditional delta")
+    p_cr.add_argument("base_holo", type=Path)
+    p_cr.add_argument("delta_holo", type=Path)
+    p_cr.add_argument("out_target_holo", type=Path)
+    p_cr.add_argument("--codec", choices=["zlib", "zstd", "auto"], default="auto")
+
     return p
 
 
@@ -192,6 +218,50 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
             res = {"path": str(args.path), "super_root_sha256": info["super_root_sha256"], "tensors": reports}
         finally:
             drv.close()
+    elif args.cmd == "spc-pack":
+        drv, _ = HoloDriveV5.mount(args.path, full_audit=True)
+        try:
+            cb = build_spc_codebook(drv)
+            cinfo = drv.commit(note="build SPC @H:<sha12> codebook")
+            res = {
+                "ok": True,
+                "path": str(args.path),
+                "codebook_sha256": cb["codebook_sha256"],
+                "super_root_sha256": cinfo["super_root_sha256"],
+                "n_symbols": cb["n_symbols"],
+                "total_addressed_raw_bytes": cb["total_addressed_raw_bytes"],
+            }
+        finally:
+            drv.close()
+    elif args.cmd == "spc-resolve":
+        drv, info = HoloDriveV5.mount(args.path, full_audit=False)
+        try:
+            raw, entry = spc_resolve_symbol(drv, args.pointer, verify=True)
+            res = {
+                "ok": True,
+                "path": str(args.path),
+                "super_root_sha256": info["super_root_sha256"],
+                "pointer": args.pointer,
+                "entry": entry,
+                "verified_bytes": len(raw),
+            }
+        finally:
+            drv.close()
+    elif args.cmd == "cond-pack":
+        res = pack_conditional_weight_delta(
+            args.base_holo,
+            args.target_holo,
+            args.out_delta_holo,
+            sparse_threshold=args.sparse_threshold,
+            codec=args.codec,
+        )
+    elif args.cmd == "cond-reconstruct":
+        res = reconstruct_conditional_weight_delta(
+            args.base_holo,
+            args.delta_holo,
+            args.out_target_holo,
+            codec=args.codec,
+        )
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2
