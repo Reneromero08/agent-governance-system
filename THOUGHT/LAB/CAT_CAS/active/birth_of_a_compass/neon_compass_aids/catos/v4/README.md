@@ -1,8 +1,37 @@
-# CatOS v4.15 -- Lean 4.35.0 Kernel Proof of Balanced Schur Tower (S3..S20) + Hardened Stealth Multi-Wall .holo Living Brain (Gen 5->7)
+# CatOS v4.16 -- Unified Even+Odd O(2^{m/2}) Tower (Lean 4.35 Certified m=2..8 up to 18.4 Quintillion Matrices) + Exact 923-Minor m=6 GPU Hunter + Syndrome-Aware V4.7 Living Brain vs Irreversible 2-Round GNN
 
-Research-Gate: diagnostic local CatOS v4.2..v4.15 and EigenBuddyV3/V4 ablation, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.16 and EigenBuddyV3/V4 ablation, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2/v4 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0O. CatOS v4.16 Unified Even+Odd Tower (Lean 4.35 m=2..8) + m=6 GPU Hunter + Syndrome-Aware V4.7 vs Irreversible GNN (Verified, `--gear auto`)
+
+Adds two modular frontier scripts (`frontier/unified_schur_tower_and_m6_hunt_v416.py` emitting `frontier/unified_schur_tower_v416.lean`, and `frontier/syndrome_v47_brain_and_gnn_rival_v416.py`), adopting Neon's unmodified Wave 76 `EigenBuddyV4.7` (`exact_equiv_pool=True, unitary_mode="analytic_2x2"`) with zero edits to `EIGEN_HOLO/` or `FORMALGEN/`:
+
+- **V416-G1 (Complete Unified Even + Odd `O(2^{m/2})` Tower + Pure Lean 4.35.0 Kernel Certification `m = 2..8` -- `unified_schur_tower_and_m6_hunt_v416.py`, `24.35s` total, `20.45s` Lean kernel):**
+  - Completes the unified recursion for ALL integers `m >= 2`:
+    - **Odd `m = 2k - 1` (`BR = 0`):** `t*(2k - 1; F_2) <= 2*(2^k - 1)` -> `m=3: 6`, `m=5: 14`, **`m=7: 30` vs `62` (`2.07x` smaller)**, **`m=9: 62` vs `254` (`4.10x` smaller)**, **`m=11: 126` vs `1,022` (`8.11x` smaller)**!
+    - **Even `m = 2k` (`BR = I_k` + `sub_k` in `TL`):** `t*(2k; F_2) <= 2*(2^k - 1) + t*(k; F_2)` -> `m=2: 3`, `m=4: 9`, `m=6: 20`, **`m=8: 39` vs `126` (`3.23x` smaller)**, `m=10: 76`, `m=12: 146`.
+  - **50x-Faster List-SWAR-DP Lean 4.35.0 Proof (`unified_schur_tower_v416.lean`, `20.445s`, `0` `sorry`, `0` `native_decide` / `ofReduceBool`, ONLY `[propext]`!):** Certifies ALL 7 sizes `m = 2..8`, including **`m = 7` `S30` (all `3,431` minors => `562.9 trillion` matrices)** and **`m = 8` `S39` (all `12,869` minors => `2^64 = 18.4 quintillion` `8x8` matrices!)**.
+  - **First Exact `923`-Minor `uint64`-SWAR Triton GPU Hunter on `m = 6` (`19.5M` evals/sec, `0` parity mismatches vs Python):** In `0.161s` at `t = 19`, autonomously discovered an exact `0/923` `19`-matrix witness (`S19`, `0/5,000` random fails for `Sum det_6(B+A_i) = det_6(B) + 1`, algebraically equivalent to `S20` minus the zero matrix after shifting `S6 -> S5` in `TL`, leaving the total-term record at `20`); at `t = 18` (`0.317s`) reached **`2/923`** (`v_deg2=1, v_deg3=1`, `0` deg1/deg4/deg5/det6 errors).
+- **V416-G2 (Syndrome-Aware `EigenBuddyV4.7` `.holo` v4 Living Brain vs Matched Irreversible 2-Round Edge-Gated GNN -- `syndrome_v47_brain_and_gnn_rival_v416.py`, `47.48s`, `0.51 MiB`, `1.94 ms` cold mount):**
+  - Verifies Neon Wave 76 `EigenBuddyV4.7` (`61.0k` params, `unitary_mode="analytic_2x2", exact_equiv_pool=True`): **literal `0.0` `S_12` permutation equivariance drift** AND **literal `0.0` `32x` OOD `Q16` dirty-tape restore**!
+  - Adds 6 strictly `S_N`-equivariant broken-minor syndrome-vision channels (`node_dim=16, pair_dim=10`) + True `60`-Triple Scorer (`t=12` 6-matrix leaps) + `30`-Portal 2-Hop Scorer, and hardens `m = 6` `S20` to **Zero-Sum Paired 1-Bit Stealth** (`S' == S`, `M'_i^M'_j == M_i^M_j`, cutting Node-Only MLP from `98.96% -> 86.46%` and 1-Hop Edge MLP to `87.50%`).
+  - **Head-to-Head Across All 4 Frozen Unseen Suites:**
+    - **Syndrome Vision Lift (`Blindfolded V4.7` vs `Syndrome V4.7 Gen 3`, same `61k` params):** `m=5 S14` jumped **`63.54% -> 91.67%` (`+28.13 pp`)**, live `t=12` 8-matrix 2-hop tunnel portals jumped **`31.58% -> 47.37%` (`+15.79 pp`, vs `34.85%` random!)**, composite **`68.75 -> 75.79`**.
+    - **Reversible `V4.7` (`61.0k`, `0.0` restore, `0.0` drift) vs Irreversible 2-Round Edge-Gated GNN (`171.3k`, `2.8x` bigger, non-reversible):**
+      - `m=5 S14`: **`91.67%` (`100%` Top-5)** vs `92.71%` (`100%` Top-5)
+      - `Zero-Sum 1-Bit m=6 S20`: **`97.92%`** vs `97.92%` (both `+11.5 pp` over Node-Only!)
+      - `Hardened 2-Hop A_5 Petersen`: **`100.0%`** vs `100.0%` (both `+56.2 pp` over 1-hop ceiling!)
+      - `Live t=12 2-Hop Portals`: **`47.37%`** vs `10.53%` (Reversible `V4.7` wins by `+36.8 pp`!)
+      - `Live t=12 60-Triple 6-Matrix`: `13.56%` (`0.97x` random) vs **`23.73%` (`1.45x` random)** (honestly shows our `61k` `d_tot=32` triple head needs wider capacity + more canyons to match the `171k` GNN on 60-way triples!).
+
+Run both v4.16 modules under `--gear auto`:
+
+```bash
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/unified_schur_tower_and_m6_hunt_v416.py
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/syndrome_v47_brain_and_gnn_rival_v416.py
+```
 
 ## 0N. CatOS v4.15 Lean 4.35.0 Kernel Certification + Hardened Stealth Multi-Wall `.holo` Brain (Verified, `--gear auto`)
 

@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "python": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "active_peers": 1,
+    "granted_vram_mib": 9231,
+    "total_vram_mib": 11909,
+    "free_vram_before_mib": 10767,
+    "memory_fraction_cap": 0.7751,
+    "desktop_reserve_mib": 1536,
+    "total_wall_sec": 24.35
+  },
+  "unified_even_odd_schur_tower_m2_to_m12": {
+    "odd_formula": "t*(2k - 1; F_2) <= 2*(2^k - 1)   [BR = 0]",
+    "even_formula": "t*(2k; F_2)     <= 2*(2^k - 1) + t*(k; F_2)  [BR = I_k + sub_k in TL]",
+    "table": [
+      {
+        "m": 2,
+        "parity": "even",
+        "t_unified_schur": 3,
+        "t_naive_frob_schur": 3,
+        "reduction_x": 1.0,
+        "unique_matrices": 3,
+        "random_B_checked": 16,
+        "random_B_fails": 0,
+        "lean4_kernel_certified": true
+      },
+      {
+        "m": 3,
+        "parity": "odd",
+        "t_unified_schur": 6,
+        "t_naive_frob_schur": 6,
+        "reduction_x": 1.0,
+        "unique_matrices": 6,
+        "random_B_checked": 64,
+        "random_B_fails": 0,
+        "lean4_kernel_certified": true
+      },
+      {
+        "m": 4,
+        "parity": "even",
+        "t_unified_schur": 9,
+        "t_naive_frob_schur": 6,
+        "reduction_x": 0.67,
+        "unique_matrices": 9,
+        "random_B_checked": 500,
+        "random_B_fails": 0,
+        "lean4_kernel_certified": true
+      },
+      {
+        "m": 5,
+        "parity": "odd",
+        "t_unified_schur": 14,
+        "t_naive_frob_schur": 14,
+        "reduction_x": 1.0,
+        "unique_matrices": 14,
+        "random_B_checked": 500,
+        "random_B_fails": 0,
+        "lean4_kernel_certified": true
+      },
+      {
+        "m": 6,
+        "parity": "even",
+        "t_unified_schur": 20,
+        "t_naive_frob_schur": 30,
+        "reduction_x": 1.5,
+        "unique_matrices": 20,
+        "random_B_checked": 500,
+        "random_B_fails": 0,
+        "lean4_kernel_certified": true
+      },
+      {
+        "m": 7,
+        "parity": "odd",
+        "t_unified_schur": 30,
+        "t_naive_frob_schur": 62,
+        "reduction_x": 2.07,
+        "unique_matrices": 30,
+        "random_B_checked": 500,
+        "random_B_fails": 0,
+        "lean4_kernel_certified": true
+      },
+      {
+        "m": 8,
+        "parity": "even",
+        "t_unified_schur": 39,
+        "t_naive_frob_schur": 126,
+        "reduction_x": 3.23,
+        "unique_matrices": 39,
+        "random_B_checked": 500,
+        "random_B_fails": 0,
+        "lean4_kernel_certified": true
+      },
+      {
+        "m": 9,
+        "parity": "odd",
+        "t_unified_schur": 62,
+        "t_naive_frob_schur": 254,
+        "reduction_x": 4.1,
+        "unique_matrices": 62,
+        "random_B_checked": 400,
+        "random_B_fails": 0,
+        "lean4_kernel_certified": false
+      },
+      {
+        "m": 10,
+        "parity": "even",
+        "t_unified_schur": 76,
+        "t_naive_frob_schur": 510,
+        "reduction_x": 6.71,
+        "unique_matrices": 76,
+        "random_B_checked": 300,
+        "random_B_fails": 0,
+        "lean4_kernel_certified": false
+      },
+      {
+        "m": 11,
+        "parity": "odd",
+        "t_unified_schur": 126,
+        "t_naive_frob_schur": 1022,
+        "reduction_x": 8.11,
+        "unique_matrices": 126,
+        "random_B_checked": 200,
+        "random_B_fails": 0,
+        "lean4_kernel_certified": false
+      },
+      {
+        "m": 12,
+        "parity": "even",
+        "t_unified_schur": 146,
+        "t_naive_frob_schur": 2046,
+        "reduction_x": 14.01,
+        "unique_matrices": 146,
+        "random_B_checked": 120,
+        "random_B_fails": 0,
+        "lean4_kernel_certified": false
+      }
+    ]
+  },
+  "lean4_kernel_certification_m2_to_m8": {
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "lean_file": "unified_schur_tower_v416.lean",
+    "lean_file_sha256": "33f1065ba08272c27c35d387e3208a969db289f5de213055d1a32679db9d2644",
+    "lean_kernel_verify_sec": 20.445,
+    "zero_sorry": true,
+    "zero_native_decide_axioms": true,
+    "axioms_output": [
+      "'CatOSUnifiedSchurV416.s3_m2_exact' depends on axioms: [propext]",
+      "'CatOSUnifiedSchurV416.s6_m3_exact' depends on axioms: [propext]",
+      "'CatOSUnifiedSchurV416.s9_m4_exact' depends on axioms: [propext]",
+      "'CatOSUnifiedSchurV416.s14_m5_exact' depends on axioms: [propext]",
+      "'CatOSUnifiedSchurV416.s20_m6_exact' depends on axioms: [propext]",
+      "'CatOSUnifiedSchurV416.s30_m7_all_3431_minors_exact' depends on axioms: [propext]",
+      "'CatOSUnifiedSchurV416.s39_m8_all_12869_minors_exact' depends on axioms: [propext]"
+    ],
+    "largest_matrix_space_proven": "m=8 S39 (2^64 = 18,446,744,073,709,551,616 matrices, all 12,869 minors!)"
+  },
+  "m6_exact_923minor_gpu_hunt_below_20": {
+    "t19_hunt": {
+      "m": 6,
+      "t_len": 19,
+      "n_chains": 2048,
+      "total_evals": 3145728,
+      "gpu_elapsed_ms": 161.23,
+      "exact_923minor_evals_per_sec": 19511276.5,
+      "parity_mismatches_vs_python": 0,
+      "best_viol_out_of_923": 0,
+      "best_autopsy": {
+        "total_viol_923": 0,
+        "v_deg1": 0,
+        "v_deg2": 0,
+        "v_deg3": 0,
+        "v_deg4": 0,
+        "v_deg5": 0,
+        "v_det6": 0,
+        "unique_matrices": 19,
+        "rank_histogram": {
+          "1": 1,
+          "2": 3,
+          "3": 8,
+          "6": 7
+        }
+      },
+      "best_tuple_hex": [
+        "0x9d62fac5d",
+        "0x9d62f8c18",
+        "0x9573abf32",
+        "0x89135136f",
+        "0x000001045",
+        "0x8d4298810",
+        "0x912260408",
+        "0x000000080",
+        "0x8d429e8d4",
+        "0x000001007",
+        "0x9573a8e30",
+        "0x891350228",
+        "0x912264489",
+        "0x9933357e6",
+        "0x0000031c7",
+        "0x000003105",
+        "0x8553cfbbb",
+        "0x993330620",
+        "0x8553c8a38"
+      ]
+    },
+    "t18_hunt": {
+      "m": 6,
+      "t_len": 18,
+      "n_chains": 2048,
+      "total_evals": 3145728,
+      "gpu_elapsed_ms": 316.7,
+      "exact_923minor_evals_per_sec": 9932988.9,
+      "parity_mismatches_vs_python": 0,
+      "best_viol_out_of_923": 2,
+      "best_autopsy": {
+        "total_viol_923": 2,
+        "v_deg1": 0,
+        "v_deg2": 1,
+        "v_deg3": 1,
+        "v_deg4": 0,
+        "v_deg5": 0,
+        "v_det6": 0,
+        "unique_matrices": 18,
+        "rank_histogram": {
+          "2": 2,
+          "3": 9,
+          "6": 7
+        }
+      },
+      "best_tuple_hex": [
+        "0x8d4298810",
+        "0x9573a8e30",
+        "0x000002140",
+        "0x912260408",
+        "0x89135136f",
+        "0x9573abf32",
+        "0x0000031c2",
+        "0x993330620",
+        "0x8553cfbbb",
+        "0x000003103",
+        "0x000002181",
+        "0x8553c8a38",
+        "0x9d62f8c18",
+        "0x9933357e6",
+        "0x9d62fac5d",
+        "0x8d429e8d4",
+        "0x912264489",
+        "0x891350228"
+      ]
+    }
+  },
+  "passed": true
+}
