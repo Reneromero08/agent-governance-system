@@ -6,8 +6,9 @@ Search for the filename or folder. Each row records the file’s role.
 Run experiments explicitly. The [entry-point checks](../test_navigation.py)
 scan Python literals for drive paths and flag common model and I/O calls at import.
 
-Use [GPT-2](compression/models/gpt2/) for the four tokenizer files previously
-duplicated in `eigen_gpt2_k200`. The compressed model has its own bundle.
+Use [GPT-2](compression/models/gpt2/) for the canonical GPT-2 tokenizer bundle
+(redundant tokenizer copies in `compressed_gpt2` and orphaned `models/` were
+retired to recoverable trash in Phase 4; see [ACCOUNTING_REPORT.md](ACCOUNTING_REPORT.md)).
 The two benchmark aliases preserve existing commands.
 For model formats use the [weights guide](weights/README.md).
 
@@ -35,16 +36,6 @@ For model formats use the [weights guide](weights/README.md).
 - [records_v5.py](container/records_v5.py) — Typed HFS5 manifest descriptors and fail-closed integrity/capability exception classes
 - [spec_v5.py](container/spec_v5.py) — HFS5 binary headers, alignment, SHA-256 Merkle and HMAC capability primitives
 - [universal.py](container/universal.py) — Cross-format `.holo` detector, verifier and lossless `v1.4.0` / `HFS4` / legacy-image migrator
-
-## History only · `_archive/archives`
-
-- [eigen_layer_mapping.py](_archive/archives/eigen_layer_mapping.py) — Earlier layer mapping
-- [holographic_text_generator.py](_archive/archives/holographic_text_generator.py) — Early text generation
-
-## Superseded code · `_archive/deprecated`
-
-- [_autotune.py](_archive/deprecated/_autotune.py) — Old autotune
-- [superconducting_cavity.py](_archive/deprecated/superconducting_cavity.py) — Cavity prototype
 
 ## Model comparisons · `analysis`
 
@@ -179,15 +170,9 @@ For model formats use the [weights guide](weights/README.md).
 - [sweep_task4.json](compression/llm_spectral/sweeps/sweep_task4.json) — Task 4 data
 - [sweep_task5.json](compression/llm_spectral/sweeps/sweep_task5.json) — Task 5 data
 
-## Compressed GPT-2 bundle · `compression/models/compressed_gpt2`
+## Compressed GPT-2 metrics · `compression/models/compressed_gpt2`
 
 - [compression_stats.json](compression/models/compressed_gpt2/compression_stats.json) — Compression metrics
-- [config.json](compression/models/compressed_gpt2/config.json) — Architecture
-- [merges.txt](compression/models/compressed_gpt2/merges.txt) — Shared BPE merges
-- [special_tokens_map.json](compression/models/compressed_gpt2/special_tokens_map.json) — Special tokens
-- [tokenizer.json](compression/models/compressed_gpt2/tokenizer.json) — Tokenizer
-- [tokenizer_config.json](compression/models/compressed_gpt2/tokenizer_config.json) — Tokenizer settings
-- [vocab.json](compression/models/compressed_gpt2/vocab.json) — Vocabulary
 
 ## Baseline GPT-2 bundle · `compression/models/gpt2`
 
@@ -212,11 +197,6 @@ For model formats use the [weights guide](weights/README.md).
 - [REPORT_4_5.md](docs/REPORT_4_5.md) — Phase 4.5 results
 - [ROADMAP_2.md](docs/ROADMAP_2.md) — Second roadmap
 - [ROADMAP_PHASE4.md](docs/ROADMAP_PHASE4.md) — Phase 4 plan
-
-## Tokenizer assets · `models`
-
-- [tokenizer.json](models/tokenizer.json) — Tokenizer
-- [tokenizer_config.json](models/tokenizer_config.json) — Special token settings
 
 ## Model experiments · `pipeline`
 

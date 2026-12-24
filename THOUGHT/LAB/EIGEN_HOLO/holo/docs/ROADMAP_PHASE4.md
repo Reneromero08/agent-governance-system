@@ -1,9 +1,10 @@
 # Phase 4: Neural Network Distillation (The Holographic Brain)
 
 > Historical proposal first committed on 2026-05-22 (`51b5ceca`). The
-> checkboxes describe prototype work. The [layer mapping](../_archive/archives/eigen_layer_mapping.py)
-> and [text generator](../_archive/archives/holographic_text_generator.py)
-> are archived. See the [measured results](../EVIDENCE.md#dated-evidence)
+> checkboxes describe prototype work. The legacy `eigen_layer_mapping.py`
+> and `holographic_text_generator.py` prototypes were retired to recoverable
+> trash in Phase 4 (see [ACCOUNTING_REPORT.md](../ACCOUNTING_REPORT.md)).
+> See the [measured results](../EVIDENCE.md#dated-evidence)
 > and [current weights guide](../weights/README.md) before using this plan.
 
 **Objective:** Compress massive LLMs (billion-parameter scale) into pure, continuous optical wave equations, retaining intelligence while discarding 99% of discrete weights.

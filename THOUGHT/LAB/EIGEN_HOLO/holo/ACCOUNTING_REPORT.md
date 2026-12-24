@@ -2,7 +2,7 @@
 
 [HOLO guide](README.md) · [Layout & tier map](LAYOUT_MAP.md) · [Unified `.holo` v5 (`HFS5`) spec](container/HOLO_SPEC_V5.md) · [HOLO evidence](EVIDENCE.md) · [File catalog](FILES.md)
 
-Research-Gate: diagnostic forensic accounting of `EIGEN_HOLO/holo/` and measured real-corpus `HFS5` infrastructure benchmarks (`LAW/CONTRACTS/_runs/_tmp/holo_v5_bench/`); read-only across all peer directories (`CAT_CAS/`, `catos/v4/`, `Neo3000/`, `FORMALGEN/`); zero files deleted pending explicit owner approval; no hardware-speedup or complexity-wall claim.
+Research-Gate: diagnostic forensic accounting of `EIGEN_HOLO/holo/` and measured real-corpus `HFS5` infrastructure benchmarks (`LAW/CONTRACTS/_runs/_tmp/holo_v5_bench/`); read-only across all peer directories (`CAT_CAS/`, `catos/v4/`, `Neo3000/`, `FORMALGEN/`); approved retirement (`R1 + R2 + R3`, `12` files / `10.69 MiB`) moved to managed recoverable trash with SHA-256 manifest; no hardware-speedup or complexity-wall claim.
 
 ---
 
@@ -114,14 +114,14 @@ Calibrated to NEO's `HOLO_ARITHMETIC.md` `Qwen3.5-0.8B` `blk.12.ffn_down.weight`
 
 ---
 
-## 5. Proposed Retirement / Recoverable Trash Menu (Awaiting Explicit Owner Approval)
+## 5. Executed Retirement / Recoverable Trash Ledger (Approved `R1 + R2 + R3`)
 
-Per `THOUGHT/LAB/AGENTS.md`, **no files have been removed in Phase 4**. Approve any subset below (files will be moved to recoverable trash, `FILES.md` updated, and `test_navigation.py` + full `holo/tests/` re-verified):
+Following explicit owner approval, all **`12` approved files (`11,210,533` B = `10.69 MiB`, `69.6%` of the pre-cleanup `holo/` footprint)** were moved to managed disk-backed recoverable trash (`LAW/CONTRACTS/_runs/_tmp/recoverable_trash/holo_phase4_retirement_20261224/` with full SHA-256 `TRASH_MANIFEST.json`), reducing `EIGEN_HOLO/holo/` from **`15.36 MiB` (`302` files)** down to **`~4.69 MiB` (`291` files)** with zero broken tests or navigation links:
 
-| Option | Target Paths | Files | Reclaimable | Test / Code Impact |
+| Option | Target Paths | Files | Reclaimed | Status & Test Impact |
 | --- | --- | ---: | ---: | --- |
-| **R1 (Recommended)** | `compression/models/compressed_gpt2/{tokenizer.json,vocab.json,merges.txt,config.json,tokenizer_config.json,special_tokens_map.json}` *(keep `compression_stats.json` `17 KB`)* | 6 | **`4.59 MiB`** (`4,813,644` B) | **Zero** (`0` test callers, `0` code callers; exact/semantic duplicate of `compression/models/gpt2/`) |
-| **R2 (Recommended)** | `models/tokenizer.json`, `models/tokenizer_config.json` | 2 | **`6.07 MiB`** (`6,367,947` B) | **Zero** (`0` test callers, `0` active code callers; orphaned DeepSeek tokenizer without weights or `config.json`) |
-| **R3 (Optional)** | `_archive/archives/{eigen_layer_mapping.py,holographic_text_generator.py}`, `_archive/deprecated/{_autotune.py,superconducting_cavity.py}` | 4 | **`28.3 KiB`** (`28,942` B) | **Zero** (`0` test callers, `0` code callers; superseded historical prototypes) |
-| **R1 + R2 combined** | Both redundant/orphaned tokenizer bundles | **8** | **`10.66 MiB` (`69.4%` of `holo/`!)** | **Zero** (`271/271` tests + `test_navigation.py` stay 100% green) |
-| **Keep intact** | `compression/models/gpt2/` (`1.39 MiB`), `weights/native/CANONICAL_POINTERS.json` (`192 KB`), all test-pinned aliases (`analysis/`, `pipeline/`, `tests/`), all Tier-2/Tier-3 study records (`plv_matrix.json`, `facts.db`, reports) | 290+ | `0` B | Preserves full Lab reproducibility, `431` CAT_CAS pointers, and `271/271` tests |
+| **R1** | `compression/models/compressed_gpt2/{tokenizer.json,vocab.json,merges.txt,config.json,tokenizer_config.json,special_tokens_map.json}` *(kept `compression_stats.json` `17 KB`)* | 6 | **`4.59 MiB`** (`4,813,644` B) | **Retired to recoverable trash** (`0` test/code impact) |
+| **R2** | `models/tokenizer.json`, `models/tokenizer_config.json` | 2 | **`6.07 MiB`** (`6,367,947` B) | **Retired to recoverable trash** (`0` test/code impact) |
+| **R3** | `_archive/archives/{eigen_layer_mapping.py,holographic_text_generator.py}`, `_archive/deprecated/{_autotune.py,superconducting_cavity.py}` | 4 | **`28.3 KiB`** (`28,942` B) | **Retired to recoverable trash** (`0` test/code impact) |
+| **Total retired** | `R1 + R2 + R3` | **12** | **`10.69 MiB` (`69.6%`!)** | **`271/271` `holo/tests/` + `test_navigation.py` green** |
+| **Kept intact** | `compression/models/gpt2/` (`1.39 MiB`), `weights/native/CANONICAL_POINTERS.json` (`192 KB`), all test-pinned aliases (`analysis/`, `pipeline/`, `tests/`), all Tier-2/Tier-3 study records (`plv_matrix.json`, `facts.db`, reports) | 291 | `0` B | Preserves full Lab reproducibility, `431` CAT_CAS pointers, and `271/271` tests |
