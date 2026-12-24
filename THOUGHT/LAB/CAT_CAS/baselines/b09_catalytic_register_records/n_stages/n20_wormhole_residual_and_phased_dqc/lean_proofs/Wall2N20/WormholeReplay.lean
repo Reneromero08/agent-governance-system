@@ -409,6 +409,7 @@ theorem splitTimeCap_cuts_bound (b : Nat) (hb : 0 < b) (len : Nat) :
     have _hlt : len - b < len := by omega
     have hne : 1 ≤ (splitTimeCap b hb (len - b)).length := by
       rw [splitTimeCap]
+      dsimp only
       split <;> simp
     have hih := splitTimeCap_cuts_bound b hb (len - b)
     have hlen : (splitTimeCap b hb (len - b)).length =

@@ -12,7 +12,7 @@ Checks and records:
      6 catalytic algorithms (A0, A1, A2, A3, B1, B2) and all 5 adversarial dirty memory modes,
      asserting bit-exact restoration of EVERY single catalytic word + exact call counts
   5. Pareto Frontier & Crossover Analysis vs Cook-Pyne (ITCS 2026) and arXiv:2610.24377v1
-  6. Zero-Mathlib Lean 4.35.0 Hygiene, AxiomAudit (24 theorems), and Sequential Leaf leanchecker Receipt
+  6. Zero-Mathlib Lean 4.37.1 source hygiene, historical AxiomAudit (24 theorems), and Sequential Leaf leanchecker Receipt
   7. 100% Pure 7-Bit ASCII check across all deliverable files (.md, .py, .json, .txt, .c, .h)
 
 Outputs: evidence_n13_stconn.json
@@ -259,10 +259,10 @@ def verify_strided_shift_lemma() -> Dict:
 
 
 def verify_lean_artifacts() -> Dict:
-    """Verify Lean 4.35.0 toolchain, zero Mathlib, zero sorry/native_decide, AxiomAudit & leanchecker."""
+    """Verify Lean 4.37.1 toolchain, zero Mathlib, zero sorry/native_decide and historical receipts."""
     lean_dir = BASE_DIR / "lean_proofs"
     toolchain = (lean_dir / "lean-toolchain").read_text(encoding="ascii").strip()
-    assert toolchain == "leanprover/lean4:v4.35.0", f"Wrong toolchain: {toolchain}"
+    assert toolchain == "leanprover/lean4:v4.37.1", f"Wrong toolchain: {toolchain}"
 
     lakefile = (lean_dir / "lakefile.toml").read_text(encoding="ascii")
     assert "autoImplicit = false" in lakefile, "autoImplicit = false missing!"
@@ -329,6 +329,7 @@ def verify_lean_artifacts() -> Dict:
 
     return {
         "toolchain": toolchain,
+        "historical_receipt_toolchain": "leanprover/lean4:v4.35.0",
         "zero_mathlib": True,
         "autoImplicit_false": True,
         "lean_files_count": len(lean_files),
@@ -493,10 +494,10 @@ def main() -> None:
     pareto = compute_pareto_table()
     print("[PASS] Pareto Frontier & Crossover tables computed.")
 
-    # 7. Lean 4.35.0 Hygiene, AxiomAudit & Sequential Leaf leanchecker Receipt
+    # 7. Lean 4.37.1 source hygiene, historical AxiomAudit & Sequential Leaf leanchecker Receipt
     lean_audit = verify_lean_artifacts()
     print(
-        f"[PASS] Lean 4.35.0 Formal Certificate: {lean_audit['audited_theorems_count']} theorems audited, "
+        f"[PASS] Lean 4.37.1 sources and historical audit: {lean_audit['audited_theorems_count']} theorems audited, "
         f"{len(lean_audit['leanchecker_leaves_passed'])} leaf modules passed leanchecker."
     )
 

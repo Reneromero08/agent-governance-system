@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
 Standalone Verification & Hygiene Audit for Stage N12-B:
-  Door B Master-Key Closure (Lean 4.35.0) & *-Algebra / Structured Matrix-Operator Probe.
+  Door B Master-Key Closure (Lean 4.37.1) & *-Algebra / Structured Matrix-Operator Probe.
 
 Checks:
   1. Required deliverables present inside n12_door_b_star_algebra/.
   2. Strict 100% pure ASCII audit across all non-.lean text/code/data files.
-  3. Zero-Mathlib Lean 4.35.0 hygiene audit (zero sorry/admit/axiom/native_decide/unsafe).
+  3. Zero-Mathlib Lean 4.37.1 hygiene audit (zero sorry/admit/axiom/native_decide/unsafe).
   4. AxiomAudit output verification (all 23 non-vacuous theorems, standard axioms only).
   5. Sequential leaf-only leanchecker receipt verification (all 10 modules, exit 0, RSS < 6 GiB).
   6. evidence_n12_star_doorb.json consistency verification.
@@ -179,9 +179,9 @@ def section1_files_and_ascii():
 
 
 def section2_lean_hygiene():
-    print("\n=== 2. ZERO-MATHLIB LEAN 4.35.0 HYGIENE AUDIT ===")
+    print("\n=== 2. ZERO-MATHLIB LEAN 4.37.1 HYGIENE AUDIT ===")
     tc = open(os.path.join(BASE_DIR, "lean_proofs/lean-toolchain"), "r", encoding="ascii").read().strip()
-    check(tc == "leanprover/lean4:v4.35.0", f"lean-toolchain pinned to v4.35.0 (got {tc!r})")
+    check(tc == "leanprover/lean4:v4.37.1", f"lean-toolchain pinned to v4.37.1 (got {tc!r})")
 
     lf = open(os.path.join(BASE_DIR, "lean_proofs/lakefile.toml"), "r", encoding="ascii").read()
     check("mathlib" not in lf.lower(), "lakefile.toml has ZERO Mathlib dependency")

@@ -279,6 +279,58 @@ Bubblewrap and Lean 4.35.0. The runner checks the three proof records against
 the reviewed revision before mounting its verified module blobs read-only.
 Other matches do not authorize execution or establish reproducibility.
 
+### Archived catalytic-register proofs
+
+Use [the B09 rebuild](rebuild_archived_lean.py) from the Lab root with the
+4.37.1 release of Lean on PATH and an empty managed receipts directory.
+All 30 packages use that pin. N8-B is a standalone source. The command
+reads Git's source inventory and each project's Lean options, then compiles
+every module in dependency order into its own project's ignored Lake build
+directory. The script runs one compiler at a time. Large N10 and
+N11 proofs use one worker. Only the last four small T1 files allow four
+workers inside Lean. Their imports still require sequential compilation.
+Allow several hours for a fresh build on a desktop.
+
+```sh
+python3 -B _refactor/rebuild_archived_lean.py "$RECEIPTS"
+```
+
+A fresh run ignores prior objects. To continue a trusted run after an
+interruption, pass the same directory and add `--resume`. Reuse requires
+a matching compiler, options, source hash, direct dependency hashes and
+object hash. All 30 axiom audits run again. Compare the generated
+[receipt](archived_lean_437.json) with Git before accepting a migration.
+Only `--record` skips that final comparison. It still enforces the inventory,
+audit counts and axiom allowlist.
+
+The 273 files include entry points, proof modules and audits. The 95 missing
+from the first migration pass were 13 in N10 tame discovery and 82 in N11
+universal commutative. N20's `WormholeReplay.lean` needed `dsimp only` to
+expose the expression for `split`. The proposition is unchanged.
+
+Of 2,412 named checks, 2,338 have an archived 4.35.0 report across 26
+packages. The other 74 have no matching historical text report. Of the
+comparable checks, 1,083 kept their axiom sets, 1,248 added
+`Classical.choice` and seven added it while dropping `Quot.sound`.
+The receipt lists the changes by name. Only `propext`, `Classical.choice`
+and `Quot.sound` are allowed. To reproduce one source of differences,
+run the same input with each compiler.
+
+```lean
+theorem omegaProbe (x y : Nat) (h : x < y) : x + 1 ≤ y := by omega
+theorem exactProbe (x y : Nat) (h : x < y) : x + 1 ≤ y := h
+#print axioms omegaProbe
+#print axioms exactProbe
+```
+
+In 4.37.1 the tactic proof adds choice. The direct proof uses no axioms
+in either version. This control does not attribute every change to that
+tactic. Original evidence files, generator snapshots and leanchecker
+receipts describe their historical runs. The new receipt records direct
+Lean compilation and the named axiom reports. It does not certify an
+independent checker replay, the experimental claims or the external
+abc/RH development.
+
 ### Lab-wide path review
 
 Run `python -B -m _refactor.path_audit --detail` from the Lab. It reads

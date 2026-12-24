@@ -1,5 +1,9 @@
 # Neon Catalytic Phase Frontier (`neon/catalytic-phase-frontier`)
 
+**Lean replay.** The archived projects now target Lean 4.37.1. See the
+[rebuild guide and axiom comparison](../../../../_refactor/REPLAY_GUIDE.md#archived-catalytic-register-proofs).
+Historical 4.35.0 reports describe the original runs.
+
 **Canonical Wall Map:** `THOUGHT/LAB/CAT_CAS/THREE_WALLS_INDEX.md` (`C-Wall 0..4`)
 **Active Moonshot Factory (START HERE):**
 - `moonshot_core/TREE_LEDGER.md` -- Single source of truth for pruned methods and open moonshot strikes.

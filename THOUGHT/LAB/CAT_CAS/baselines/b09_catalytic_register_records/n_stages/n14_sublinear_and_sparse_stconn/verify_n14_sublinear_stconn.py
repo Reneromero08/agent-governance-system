@@ -10,7 +10,7 @@ Executes 7 hard verification suites and writes evidence_n14_sublinear_stconn.jso
   4. Attack 2: Dot-Product Expander G_dot(q, d) Sharp Bounds + Parity-LONG + 3-Block SHORT
   5. Attack 3A (Deterministic polylog(n) Locally-Revertible Thm 5) + Streaming B2 Baseline
   6. Static Python AST Clean-Space Honesty Audit (ZERO O(n)/O(n^2) clean arrays)
-  7. Lean 4.35.0 Formal Certificate, AxiomAudit, Leaf Leanchecker & 100% 7-Bit ASCII Audit
+  7. Lean 4.37.1 source checks, historical AxiomAudit and leaf leanchecker receipts & 100% 7-Bit ASCII Audit
 """
 
 from __future__ import annotations
@@ -794,13 +794,13 @@ def suite_6_ast_clean_space_audit() -> Dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Suite 7: Lean 4.35.0 Hygiene, AxiomAudit, Leanchecker & Pure 7-Bit ASCII
+# Suite 7: Lean 4.37.1 source hygiene, historical AxiomAudit, Leanchecker & Pure 7-Bit ASCII
 # ---------------------------------------------------------------------------
 
 def suite_7_lean_and_ascii_audit() -> Dict[str, Any]:
     lean_dir = ROOT_DIR / "lean_proofs"
     toolchain = (lean_dir / "lean-toolchain").read_text(encoding="ascii").strip()
-    assert toolchain == "leanprover/lean4:v4.35.0", f"Wrong toolchain: {toolchain}"
+    assert toolchain == "leanprover/lean4:v4.37.1", f"Wrong toolchain: {toolchain}"
 
     lakefile = (lean_dir / "lakefile.toml").read_text(encoding="ascii")
     assert "autoImplicit = false" in lakefile
@@ -889,6 +889,7 @@ def suite_7_lean_and_ascii_audit() -> Dict[str, Any]:
     return {
         "passed": True,
         "lean_toolchain": toolchain,
+        "historical_receipt_toolchain": "leanprover/lean4:v4.35.0",
         "auto_implicit_false": True,
         "zero_mathlib": True,
         "lean_files": lean_file_list,
@@ -940,7 +941,7 @@ def main() -> int:
     s6 = suite_6_ast_clean_space_audit()
     print(f"  Suite 6 PASS ({len(s6['audited_functions'])} functions audited, 0 violations)")
 
-    print("[Stage N14-A] Running Suite 7: Lean 4.35.0, AxiomAudit, Leanchecker & Pure 7-Bit ASCII Audit...")
+    print("[Stage N14-A] Running Suite 7: Lean 4.37.1 sources, historical AxiomAudit and leanchecker receipts & Pure 7-Bit ASCII Audit...")
     s7 = suite_7_lean_and_ascii_audit()
     print(
         f"  Suite 7 PASS (29/29 axioms clean, 5/5 leaf leanchecker EXIT_CODE=0, "

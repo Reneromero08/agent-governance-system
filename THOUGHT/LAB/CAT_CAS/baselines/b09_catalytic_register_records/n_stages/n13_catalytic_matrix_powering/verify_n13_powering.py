@@ -16,7 +16,7 @@ Does NOT import simulate_n13_powering.py. Independently re-executes:
  10. Phase 0 arXiv:2610.24377v1 Thm 4.3 helper-reset audit
  11. Phase 2 IMM tensor flattening ranks & 1-call additivity barrier
  12. Evidence JSON structural integrity
- 13. Lean 4.35.0 hygiene (pinned toolchain, autoImplicit=false, 0 Mathlib,
+ 13. Lean 4.37.1 hygiene (pinned toolchain, autoImplicit=false, 0 Mathlib,
      0 sorry/admit/native_decide/custom axiom, 24/24 AxiomAudit clean,
      6/6 sequential leaf-only leanchecker receipt with NO bare package prefix)
  14. .gitignore hygiene & 100% pure 7-bit ASCII audit across ALL files.
@@ -431,7 +431,7 @@ def check_negative_controls_independent():
 def check_lean_hygiene_and_receipts():
     # 1. Toolchain
     tc = (LEAN_DIR / "lean-toolchain").read_text(encoding="ascii").strip()
-    assert tc == "leanprover/lean4:v4.35.0", f"Bad toolchain: {tc}"
+    assert tc == "leanprover/lean4:v4.37.1", f"Bad toolchain: {tc}"
 
     # 2. lakefile.toml: autoImplicit = false, no mathlib
     lf = (LEAN_DIR / "lakefile.toml").read_text(encoding="ascii")
