@@ -1,8 +1,30 @@
-# CatOS v4.11 -- Full-Stack EigenBuddyV4.5 GPU Turbo (61x-70x) + Wall-3 PTX 6.79B/s Kernel, GPU-Resident Polisher, & GL_3 Global Sweep
+# CatOS v4.12 -- Dream Team Closed-Loop (PTX 4.78B/s + Neon EBv4.5 4x-6x Win on Live t=12) + First PTX Strike on Open t=13
 
-Research-Gate: diagnostic local CatOS v4.2..v4.11 and EigenBuddyV3/V4 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.12 and EigenBuddyV3/V4 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2/v4 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0K. CatOS v4.12 Dream Team Closed-Loop (`t=12`) + First Open `t=13` PTX Strike (Verified `86.6s`, `15.72B` Evals, `--gear auto`)
+
+Combines CatOS v4.11's inline-PTX Wall-3 GPU engine & GPU-resident 4-matrix 2-pair joint leap kernel with Neon's unmodified Wave 74 `ReversibleSetPairScorerV4` (read-only from `EIGEN_HOLO/`, `use_triton_v410=True`, `0.0` `32x` OOD `Q16` restore) in `frontier/wall3_dreamteam_t12_t13_v412.py` (saved results `frontier/wall3_dreamteam_t12_t13_v412_results.json`):
+
+- **V412-G0 (All Positive Controls Exact):**
+  - GPU-resident 4-matrix (`2-pair`) Joint Leap kernel recovered **`7/7` exact `0/251` `S14` witnesses in `0.127 ms`** (`0` fails across all `33,554,432` matrices); `t=13` PTX kernel had `0` mismatches on both 21-bit and full-25-bit lone modes; Neon `ReversibleSetPairScorerV4` (`71,571` params) verified **`0.0` `GL_5 x GL_5` invariance**, **`0.0` `S_14` permutation equivariance**, and **`0.0` `32x` OOD `Q16` dirty-tape restore**.
+- **V412-G1 (Dream Team Head-to-Head A/B Race on `64` Unseen Deep `t=12` SAT-Valley Basins, `viol = 6..10`):**
+  - Exact GPU 4-matrix Oracle evaluated `7.62M` 4-matrix leaps in **`1.584 ms`** (`51,184` exact SAT hits, `15/64` strictly improving basins, `mean_drop = 0.2969`).
+  - **Neon `ReversibleSetPairScorerV4` (`0.576s` train, `0.0` `32x` OOD restore):** **`53.33%` Top-3 Recall (`8/15` improving basins, `mean_drop = 0.1875`)** vs **`1-Step Greedy`** (`13.33%`, `2/15`, `mean_drop = 0.0312`) and **`Random`** (`13.33%`, `2/15`, `mean_drop = 0.0469`) -- **`4.0x` higher recall and `4.0x - 6.0x` larger mean drop** on live open `C-Wall 3` basins!
+- **V412-G2 (Anti-Duplicate `t=12` Closed-Loop Strike -- `4.83B` Evals at `4.78B/s`):**
+  - Eliminated twin-pair collapse (`unique_matrices = 12/12`, `and_all = 0`, `or_all = 0x73ffff`, strictly non-bordered), reaching **`5/251`** (`v_deg1=0, v_deg2=0, v_deg3=3, v_deg4=2`) with **pure `{rank-4: 5, rank-5: 7}`** (`0` low-rank matrices) and `+8` single-bit/single-row cliffs.
+- **V412-G3 (First Full PTX Strike on Open `t=13` -- `~10B` Evals Across Structured & Full-25-Bit Arenas):**
+  - `C_7 + S_3` (`7+6`) conjugation yielded `8,192/8,192` `det_sum=1` templates (`best raw = 39/251`); `S14`-drop-1 rank-4 drops start at `24..110/251`.
+  - Both `6-pair + 1-lone` arenas (`7.40B` evals at `3.29B - 3.62B/s`) reached **`5/251`** (`13/13` unique, `and_all = 0`, `or_all = 0x73ffff`, strictly non-bordered), with Neon's `ReversibleSetPairScorerV4` firing **`26` zero-shot `N=13` strict 4-matrix downhill jumps** (never trained on `N=13`!), and the unlocked full-25-bit lone matrix spontaneously collapsing its `BR` bits to `0` (`0x0001000`, rank 1).
+  - Unrestricted full-25-bit free space (`2.42B` evals at `3.34B/s`, zero 21-bit constraint) reached `19/251` (`13/13` unique, `6` rank-4 + `7` rank-5).
+
+Run CatOS v4.12 under `--gear auto`:
+
+```bash
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/wall3_dreamteam_t12_t13_v412.py
+```
 
 ## 0J. CatOS v4.11 Full-Stack EigenBuddyV4.5 Turbo + Wall-3 PTX & GL_3 Sweep (Verified, Fail-Closed Under `-O`, `--gear auto`)
 
