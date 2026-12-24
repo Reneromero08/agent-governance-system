@@ -18,6 +18,8 @@ from .eigen_buddy_v3 import (
 from .eigen_buddy_v4 import (
     ContinuousShearSL4BlockV4,
     EigenBuddyV4,
+    PhaseQueryAttentionReadoutV4,
+    SpeculativeTapeSession,
     reversible_rollout_sl4,
     select_safe_device,
 )
@@ -51,6 +53,8 @@ __all__ = [
     'ste_quantize_q16',
     'EigenBuddyV4',
     'ContinuousShearSL4BlockV4',
+    'PhaseQueryAttentionReadoutV4',
+    'SpeculativeTapeSession',
     'reversible_rollout_sl4',
     'select_safe_device',
 ]

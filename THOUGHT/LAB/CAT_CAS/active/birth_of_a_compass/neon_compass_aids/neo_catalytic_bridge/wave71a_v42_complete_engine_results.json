@@ -1,0 +1,110 @@
+{
+  "wave": "wave71a_v42_complete_engine_bench",
+  "research_gate": "diagnostic EigenBuddyV4.2 multi-layer, PhaseAttn, O(1) Feistel autograd, and residual 0B-trace Feistel verification; no Wall-2 crossing claimed",
+  "device_meta": {
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "free_mib": 11052,
+    "total_mib": 11909,
+    "memory_fraction_cap": 0.6,
+    "reserve_vram_mib": 1536
+  },
+  "all_passed": true,
+  "part1_o1_feistel_and_multilayer_speculative": {
+    "passed": true,
+    "feistel_o1_grad_parity_T12": {
+      "fwd_max_diff": 0.0,
+      "grad_x_max_diff": 3.2526065174565133e-19,
+      "grad_param_max_diff": 2.220446049250313e-16
+    },
+    "feistel_o1_saved_memory": [
+      {
+        "depth_T": 8,
+        "std_kib": 884.7,
+        "rev_o1_kib": 18.51,
+        "reduction_x": 47.8
+      },
+      {
+        "depth_T": 32,
+        "std_kib": 3290.7,
+        "rev_o1_kib": 36.51,
+        "reduction_x": 90.1
+      },
+      {
+        "depth_T": 64,
+        "std_kib": 6498.7,
+        "rev_o1_kib": 60.51,
+        "reduction_x": 107.4
+      }
+    ],
+    "multilayer_3L_phase_attn_speculative_16_branches": {
+      "n_branches_speculated": 16,
+      "snapshot_bytes_saved": 2048,
+      "max_restore_err": 0.0,
+      "sha256_verified": true,
+      "post_exit_commit_rollback_err": 0.0
+    },
+    "elapsed_sec": 3.62
+  },
+  "part2_residual_0byte_feistel_adaptive_s5": {
+    "passed": true,
+    "memory_accounting": "twin SL(10) Q16 dirty tapes (2x10 floats) + 0 bytes reverse branch trace across any depth T (NOT single-tape S_clean=0 and NOT a C-Wall 2 crossing)",
+    "wave70a_baseline_l5_was": 0.2122,
+    "summary": {
+      "l5_exact_mean": 0.543,
+      "l5_exact_sd": 0.0553,
+      "l5_gain_vs_wave70a_pp": 33.08,
+      "l5_shuffle_kill_mean": 0.0026,
+      "l6_exact_mean": 0.2383,
+      "restore_max_err": 0.0,
+      "w0_leak_scale4_max": 0.004745,
+      "w0_leak_ood_scale16_max": 0.003708
+    },
+    "per_seed": [
+      {
+        "seed": 6901,
+        "params": 26668,
+        "l5_exact": 0.5859,
+        "l5_slot": 0.8102,
+        "l5_shuffle_kill": 0.0,
+        "l6_exact": 0.2812,
+        "restore_max_err": 0.0,
+        "sha256_restore": 1.0,
+        "w0_leak_scale4": 0.002319,
+        "w0_leak_ood_scale16": 0.003708,
+        "trace_bytes": 0,
+        "train_sec": 37.06
+      },
+      {
+        "seed": 6902,
+        "params": 26668,
+        "l5_exact": 0.4805,
+        "l5_slot": 0.7547,
+        "l5_shuffle_kill": 0.0078,
+        "l6_exact": 0.1367,
+        "restore_max_err": 0.0,
+        "sha256_restore": 1.0,
+        "w0_leak_scale4": 0.004745,
+        "w0_leak_ood_scale16": 0.002945,
+        "trace_bytes": 0,
+        "train_sec": 36.68
+      },
+      {
+        "seed": 6903,
+        "params": 26668,
+        "l5_exact": 0.5625,
+        "l5_slot": 0.7867,
+        "l5_shuffle_kill": 0.0,
+        "l6_exact": 0.2969,
+        "restore_max_err": 0.0,
+        "sha256_restore": 1.0,
+        "w0_leak_scale4": 0.002579,
+        "w0_leak_ood_scale16": 0.00174,
+        "trace_bytes": 0,
+        "train_sec": 37.11
+      }
+    ],
+    "elapsed_sec": 114.26
+  },
+  "total_elapsed_sec": 118.85
+}

@@ -203,3 +203,57 @@ def test_eigen_buddy_v4_prototype_and_tracefree_feistel_lockstep_exact_restore()
     assert float((rf1["delta"] - rf2["delta"]).abs().max().item()) < 1e-2
     fo_loss = float(m_f.feistel_orthogonality_loss(toks[:, 0], rf1["delta"]).item())
     assert fo_loss >= 0.0 and fo_loss < 10.0
+
+
+def test_eigen_buddy_v4_multilayer_phase_attn_o1_feistel_grad_and_speculative_session():
+    torch.manual_seed(6807)
+    q16 = 65536.0
+    # 1. Multi-layer n_layers=3 + PhaseQueryAttentionReadoutV4 -> exact 0.0 Q16 restore!
+    m_ml = EigenBuddyV4(
+        in_dim=6, d_half=6, c_clean=0, hid_dim=24, out_dim=5,
+        n_vocab=4, n_layers=3, use_phase_attn=True, shear_bound=1.5, quant_scale=q16, use_translation=True,
+    )
+    toks = torch.tensor([[0, 1, 2, 3], [3, 2, 1, 0]], dtype=torch.long)
+    w0 = torch.round(torch.randn(2, 12, dtype=torch.float64) * 4.0 * q16) / q16
+    r_ml = m_ml.catalytic_2pass(w0, toks, reversible_grad=True, run_uncompute=True)
+    s1, e1 = m_ml.exact_sha256_match(w0, r_ml["w_rec1"])
+    s2, e2 = m_ml.exact_sha256_match(w0, r_ml["w_rec2"])
+    assert e1 == 0.0 and e2 == 0.0 and s1 == 1.0 and s2 == 1.0
+    assert r_ml["logits"].shape == (2, 5)
+    assert float(m_ml.multi_layer_orthogonality_loss(r_ml["u_seq"][:, 0, :]).item()) >= 0.0
+
+    # 2. SpeculativeTapeSession: speculate 4 candidate branches + commit + exact rollback (0 copies!)
+    cands = [torch.tensor([[a, b, c, d]], dtype=torch.long) for a, b, c, d in ((0, 1, 2, 3), (1, 0, 2, 3), (2, 3, 0, 1), (3, 1, 0, 2))]
+    w0_s = w0[:1].clone()
+    with m_ml.borrow_tape(w0_s, verify_sha=True, restore_on_exit=True) as tape:
+        ranked = tape.speculate_branches(cands, score_fn=lambda o: o["logits"][:, 0])
+        assert len(ranked) == 4
+        assert tape.max_restore_err == 0.0
+        assert tape.n_branches_speculated == 4
+        assert tape.snapshot_bytes_saved == 4 * w0_s.numel() * w0_s.element_size()
+        best_idx = ranked[0][0]
+        tape.commit(cands[best_idx])
+    # After exiting context, committed branch is also rolled back to exact w0_s!
+    assert float((w0_s - tape.w_live).abs().max().item()) == 0.0
+
+    # 3. O(1) tape-activation reversible_grad=True parity on 0-byte-trace Feistel (quant_scale=0.0 float64)!
+    m_fg = EigenBuddyV4(
+        in_dim=4, d_half=4, c_clean=0, hid_dim=16, out_dim=4,
+        feistel_rounds=2, shear_bound=1.0, quant_scale=0.0, use_translation=False,
+    )
+    x_c = torch.randn(3, 6, 4, dtype=torch.float64)
+    w_c = torch.randn(3, 8, dtype=torch.float64)
+    x1 = x_c.clone().requires_grad_(True)
+    m_fg.zero_grad(set_to_none=True)
+    o_std = m_fg.catalytic_lockstep_feistel_tracefree(w_c, x1, run_uncompute=False, reversible_grad=False)
+    o_std["delta"].pow(2).mean().backward()
+    gx_std = x1.grad.detach().clone()
+    gp_std = [p.grad.detach().clone() for p in m_fg._feistel_active_params()]
+
+    x2 = x_c.clone().requires_grad_(True)
+    m_fg.zero_grad(set_to_none=True)
+    o_rev = m_fg.catalytic_lockstep_feistel_tracefree(w_c, x2, run_uncompute=False, reversible_grad=True)
+    o_rev["delta"].pow(2).mean().backward()
+    assert float((o_std["delta"].detach() - o_rev["delta"].detach()).abs().max().item()) < 1e-12
+    assert float((gx_std - x2.grad.detach()).abs().max().item()) < 1e-11
+    assert max(float((a - b.grad.detach()).abs().max().item()) for a, b in zip(gp_std, m_fg._feistel_active_params())) < 1e-11

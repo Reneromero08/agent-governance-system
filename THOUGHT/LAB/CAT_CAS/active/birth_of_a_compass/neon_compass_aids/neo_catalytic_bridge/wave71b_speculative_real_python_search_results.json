@@ -1,0 +1,78 @@
+{
+  "wave": "wave71b_speculative_real_python_search",
+  "research_gate": "diagnostic real Lab .py multi-step ordered refactor speculative tree search via SpeculativeTapeSession & CkrV2Runtime; no Wall-2 crossing claimed",
+  "device_meta": {
+    "device": "cpu",
+    "cuda_available": false
+  },
+  "all_passed": false,
+  "dataset": {
+    "n_dev_real_files": 10,
+    "n_unseen_test_real_files": 6,
+    "dev_files": [
+      "attention_v2.py",
+      "catalytic_core_v2.py",
+      "eigen_buddy_v3.py",
+      "engine_v2.py",
+      "forward_adapter_v2.py",
+      "attention.py",
+      "catalytic.py",
+      "catalytic_core.py",
+      "catalytic_inference.py",
+      "curvature.py"
+    ],
+    "unseen_test_files": [
+      "nonabelian_v3.py",
+      "test_core_v2.py",
+      "test_core_v3.py",
+      "engine.py",
+      "gpu_distill.py",
+      "hybrid.py"
+    ],
+    "n_dev_compiled_programs": 240,
+    "n_unseen_test_compiled_programs": 144,
+    "dev_compiler_outcomes": {
+      "pass": 50,
+      "syntax_err": 60,
+      "name_err": 130
+    },
+    "test_compiler_outcomes": {
+      "pass": 30,
+      "syntax_err": 36,
+      "name_err": 78
+    },
+    "static_op_bag_diff_within_file": 0.0
+  },
+  "eigen_buddy_v42": {
+    "params": 22034,
+    "n_layers": 2,
+    "use_phase_attn": true,
+    "unseen_chain_acc_144": 0.8542,
+    "live_unseen_files_resolved_top1": "6/6",
+    "live_top3_valid_rate": 0.8333,
+    "live_ckr_v2_mean_eg_bits": 0.8805,
+    "speculative_branches_evaluated": 144,
+    "snapshot_bytes_saved": 18432,
+    "speculative_rollback_max_err": 0.0,
+    "joint_exact_rollback_acc": 0.8542,
+    "train_sec": 13.46
+  },
+  "old_catalytic_core_v2": {
+    "params": 6147,
+    "unseen_chain_acc_144": 0.7361,
+    "feistel_restore_max_err": 1.23e-06
+  },
+  "param_matched_static_mlp": {
+    "params": 20353,
+    "unseen_chain_acc_144": 0.7917,
+    "unseen_files_top1": "0/6",
+    "joint_exact_rollback_acc": 0.0
+  },
+  "param_matched_irreversible_gru": {
+    "params": 22105,
+    "unseen_chain_raw_acc_144": 0.8056,
+    "unseen_files_top1": "6/6",
+    "joint_exact_rollback_acc": 0.0
+  },
+  "total_elapsed_sec": 29.25
+}
