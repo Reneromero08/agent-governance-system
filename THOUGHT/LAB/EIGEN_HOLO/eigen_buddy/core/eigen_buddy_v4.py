@@ -142,6 +142,9 @@ class ContinuousShearSL4BlockV4(nn.Module):
         use_translation: bool = True,
         shared_shear: bool = False,
         unitary_cayley: bool = False,
+        unitary_mode: str = "euler4",
+        layer_index: int = 0,
+        trans_scale: float = 1.0,
         dtype: torch.dtype = torch.float64,
     ) -> None:
         super().__init__()
@@ -153,14 +156,39 @@ class ContinuousShearSL4BlockV4(nn.Module):
         self.use_translation = bool(use_translation)
         self.shared_shear = bool(shared_shear)
         self.unitary_cayley = bool(unitary_cayley)
+        self.unitary_mode = str(unitary_mode)
+        self.layer_index = int(layer_index)
+        self.trans_scale = float(trans_scale)
 
         if self.shared_shear:
             self.shear_net: Optional[nn.Module] = None
             self.shared_m = nn.Parameter(torch.zeros(4, self.d_half, self.d_half, dtype=dtype))
             self.init_paeth_rotation()
+        elif self.unitary_cayley and self.unitary_mode == "analytic_2x2":
+            # Exact closed-form 2x2-block-conjugated Cayley-Paeth U(d_half) generator:
+            # det(I + M_2x2^2) = (1 + b^2 - a*c)^2 + (a + c)^2 >= 1 ALWAYS (zero bmm Euler loop,
+            # zero Gershgorin squashing, full [-pi, +pi] rotations, conjugated by fixed orthogonal Q_l!).
+            nb = self.d_half // 2
+            n_rem = self.d_half % 2
+            n_abc = 3 * nb + n_rem
+            self.shear_net = nn.Sequential(
+                nn.Linear(self.cond_dim, hid_dim, dtype=dtype),
+                nn.GELU(),
+                nn.Linear(hid_dim, n_abc, dtype=dtype),
+            )
+            nn.init.normal_(
+                self.shear_net[-1].weight,
+                std=0.18 / math.sqrt(max(1, hid_dim)),
+            )
+            nn.init.zeros_(self.shear_net[-1].bias)
+            self.shared_m = None
+            # Deterministic layer-distinct orthogonal basis Q_l (full cross-channel U(d_half) mixing)
+            gen = torch.Generator(device="cpu")
+            gen.manual_seed(76001 + 1009 * self.layer_index + 37 * self.d_half)
+            q_mat, _ = torch.linalg.qr(torch.randn(self.d_half, self.d_half, generator=gen, dtype=torch.float64))
+            self.register_buffer("cayley_q", q_mat.to(dtype=dtype))
         elif self.unitary_cayley:
-            # Exact U(d_half) subset SO(2*d_half) Cayley-Paeth 3-shear generator:
-            # 4x fewer shear_net outputs (d_half^2 vs 4*d_half^2) and exact ||R^T R - I|| < 1e-6!
+            # Exact U(d_half) subset SO(2*d_half) Cayley-Paeth 3-shear generator (4-bmm Euler product)
             n_sym_elems = self.d_half * self.d_half
             self.shear_net = nn.Sequential(
                 nn.Linear(self.cond_dim, hid_dim, dtype=dtype),
@@ -260,6 +288,62 @@ class ContinuousShearSL4BlockV4(nn.Module):
         z_mat = torch.zeros_like(m_mat)
         return torch.stack([-m_mat, s_mat, -m_mat, z_mat], dim=1)
 
+    def _cayley_analytic_2x2_4shears(self, raw_abc: torch.Tensor) -> torch.Tensor:
+        """Closed-form analytic 2x2-block-conjugated Cayley-Paeth U(d_half) 4-shear generator.
+
+        Maps `raw_abc` `(N, 3*(d_half//2) + d_half%2)` -> exact unitary 4-shears `(N, 4, d_half, d_half)`
+        via `M = Q^T M_2x2 Q`, `S = Q^T [2 M_2x2 (I + M_2x2^2)^{-1}] Q`, `M1=-M, M2=S, M3=-M, M4=0`.
+        Zero matrix-inversion loops, zero Gershgorin squashing, exact for all angles in [-pi, +pi]!
+        """
+        n_batch = raw_abc.shape[0]
+        dh = self.d_half
+        nb = dh // 2
+        n_rem = dh % 2
+        q_orth: torch.Tensor = self.cayley_q  # (dh, dh)
+        if q_orth.dtype != raw_abc.dtype or q_orth.device != raw_abc.device:
+            q_orth = q_orth.to(dtype=raw_abc.dtype, device=raw_abc.device)
+
+        max_rad = max(0.2, float(self.shear_bound))
+        abc_full = max_rad * torch.tanh(raw_abc)
+        mq_rows: List[torch.Tensor] = []
+        sq_rows: List[torch.Tensor] = []
+
+        if nb > 0:
+            abc = abc_full[:, : 3 * nb].view(n_batch, nb, 3)
+            a, b, c = abc[..., 0], abc[..., 1], abc[..., 2]
+            ac = a * c
+            b2 = b * b
+            det = (1.0 + b2 - ac).pow(2) + (a + c).pow(2)
+            inv_det = 2.0 / det
+            s00 = (a * (1.0 + c * c) - c * b2) * inv_det
+            s11 = (c * (1.0 + a * a) - a * b2) * inv_det
+            s01 = (b * (1.0 + b2 - ac)) * inv_det
+
+            qe = q_orth[0 : 2 * nb : 2, :]  # (nb, dh)
+            qo = q_orth[1 : 2 * nb : 2, :]  # (nb, dh)
+            mq0 = a.unsqueeze(-1) * qe.unsqueeze(0) + b.unsqueeze(-1) * qo.unsqueeze(0)
+            mq1 = b.unsqueeze(-1) * qe.unsqueeze(0) + c.unsqueeze(-1) * qo.unsqueeze(0)
+            mq_rows.append(torch.stack([mq0, mq1], dim=2).reshape(n_batch, 2 * nb, dh))
+
+            sq0 = s00.unsqueeze(-1) * qe.unsqueeze(0) + s01.unsqueeze(-1) * qo.unsqueeze(0)
+            sq1 = s01.unsqueeze(-1) * qe.unsqueeze(0) + s11.unsqueeze(-1) * qo.unsqueeze(0)
+            sq_rows.append(torch.stack([sq0, sq1], dim=2).reshape(n_batch, 2 * nb, dh))
+
+        if n_rem == 1:
+            m_last = abc_full[:, -1:].unsqueeze(-1)  # (N, 1, 1)
+            s_last = (2.0 * m_last) / (1.0 + m_last * m_last)
+            ql = q_orth[-1:, :].unsqueeze(0)  # (1, 1, dh)
+            mq_rows.append(m_last * ql)
+            sq_rows.append(s_last * ql)
+
+        mq = torch.cat(mq_rows, dim=1) if len(mq_rows) > 1 else mq_rows[0]
+        sq = torch.cat(sq_rows, dim=1) if len(sq_rows) > 1 else sq_rows[0]
+        qt = q_orth.T.unsqueeze(0)
+        m_full = torch.matmul(qt, mq)
+        s_full = torch.matmul(qt, sq)
+        z_mat = torch.zeros_like(m_full)
+        return torch.stack([-m_full, s_full, -m_full, z_mat], dim=1)
+
     def shear_blocks(self, u: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         """Return batched (M1, M2, M3, M4) each of shape (B, d_half, d_half) with zero Python loops."""
         bsz = u.shape[0]
@@ -267,6 +351,9 @@ class ContinuousShearSL4BlockV4(nn.Module):
             bounded = (self.shear_bound * torch.tanh(self.shared_m)).unsqueeze(0).expand(bsz, 4, self.d_half, self.d_half)
             return bounded[:, 0], bounded[:, 1], bounded[:, 2], bounded[:, 3]
         assert self.shear_net is not None
+        if self.unitary_cayley and self.unitary_mode == "analytic_2x2":
+            bounded = self._cayley_analytic_2x2_4shears(self.shear_net(u))
+            return bounded[:, 0], bounded[:, 1], bounded[:, 2], bounded[:, 3]
         if self.unitary_cayley:
             raw_g = self.shear_net(u).view(bsz, self.d_half, self.d_half)
             bounded = self._cayley_paeth_4shears(raw_g)
@@ -276,12 +363,16 @@ class ContinuousShearSL4BlockV4(nn.Module):
         return bounded[:, 0], bounded[:, 1], bounded[:, 2], bounded[:, 3]
 
     def precompute_sequence_ops(
-        self, u_seq: torch.Tensor, apply_translation: bool = True
+        self, u_seq: torch.Tensor, apply_translation: bool = True, extra_trans_scale: float = 1.0
     ) -> Tuple[torch.Tensor, Optional[torch.Tensor]]:
         """Precompute ALL T steps' shears & translations in ONE fused batched GEMM (4-6x faster on GPU!)."""
         bsz, t_steps, cdim = u_seq.shape
         if self.shared_shear and self.shared_m is not None:
             shears = (self.shear_bound * torch.tanh(self.shared_m)).unsqueeze(0).unsqueeze(0)
+        elif self.unitary_cayley and self.unitary_mode == "analytic_2x2":
+            assert self.shear_net is not None
+            raw_abc = self.shear_net(u_seq.reshape(bsz * t_steps, cdim))
+            shears = self._cayley_analytic_2x2_4shears(raw_abc).view(bsz, t_steps, 4, self.d_half, self.d_half)
         elif self.unitary_cayley:
             assert self.shear_net is not None
             raw_g = self.shear_net(u_seq.reshape(bsz * t_steps, cdim)).view(bsz * t_steps, self.d_half, self.d_half)
@@ -293,7 +384,11 @@ class ContinuousShearSL4BlockV4(nn.Module):
             )
         trans: Optional[torch.Tensor] = None
         if apply_translation and self.trans_net is not None:
-            trans = self._quant(self.trans_net(u_seq.reshape(bsz * t_steps, cdim)).view(bsz, t_steps, self.d_total))
+            tr_raw = self.trans_net(u_seq.reshape(bsz * t_steps, cdim)).view(bsz, t_steps, self.d_total)
+            t_sc = float(self.trans_scale) * float(extra_trans_scale)
+            if t_sc != 1.0:
+                tr_raw = tr_raw * t_sc
+            trans = self._quant(tr_raw)
         return shears, trans
 
     def step_forward_precomputed(
@@ -373,7 +468,10 @@ class ContinuousShearSL4BlockV4(nn.Module):
     ) -> torch.Tensor:
         cur = w
         if apply_translation and self.trans_net is not None:
-            cur = cur + self._quant(self.trans_net(u))
+            tr = self.trans_net(u)
+            if self.trans_scale != 1.0:
+                tr = tr * self.trans_scale
+            cur = cur + self._quant(tr)
         a, b = cur[:, : self.d_half], cur[:, self.d_half :]
         m1, m2, m3, m4 = self.shear_blocks(u)
         b1 = b + self._quant(torch.bmm(a.unsqueeze(1), m1).squeeze(1))
@@ -396,7 +494,10 @@ class ContinuousShearSL4BlockV4(nn.Module):
         b = b1 - self._quant(torch.bmm(a.unsqueeze(1), m1).squeeze(1))
         prev = torch.cat([a, b], dim=-1)
         if apply_translation and self.trans_net is not None:
-            prev = prev - self._quant(self.trans_net(u))
+            tr = self.trans_net(u)
+            if self.trans_scale != 1.0:
+                tr = tr * self.trans_scale
+            prev = prev - self._quant(tr)
         return prev
 
 
@@ -924,7 +1025,10 @@ class EigenBuddyV4(nn.Module):
         use_phase_attn: bool = False,
         use_triton_v410: bool = False,
         unitary_cayley: bool = False,
+        unitary_mode: str = "euler4",
         use_fused_ctrl: bool = False,
+        auto_trans_scale: bool = False,
+        trans_scale: float = 1.0,
         dtype: torch.dtype = torch.float64,
     ) -> None:
         super().__init__()
@@ -941,7 +1045,10 @@ class EigenBuddyV4(nn.Module):
         self.use_phase_attn = bool(use_phase_attn)
         self.use_triton_v410 = bool(use_triton_v410)
         self.unitary_cayley = bool(unitary_cayley)
+        self.unitary_mode = str(unitary_mode)
         self.use_fused_ctrl = bool(use_fused_ctrl)
+        self.auto_trans_scale = bool(auto_trans_scale)
+        self.trans_scale = float(trans_scale)
         self.dtype = dtype
 
         self.tok_emb: Optional[nn.Embedding] = (
@@ -988,9 +1095,12 @@ class EigenBuddyV4(nn.Module):
                 use_translation=use_translation,
                 shared_shear=shared_shear,
                 unitary_cayley=unitary_cayley,
+                unitary_mode=unitary_mode,
+                layer_index=l_idx,
+                trans_scale=trans_scale,
                 dtype=dtype,
             )
-            for _ in range(self.n_layers)
+            for l_idx in range(self.n_layers)
         ])
         # Backward-compatible alias for single-layer callers (`self.block is self.blocks[0]`)
         self.block: ContinuousShearSL4BlockV4 = self.blocks[0]
@@ -1104,17 +1214,25 @@ class EigenBuddyV4(nn.Module):
             c = self.ctrl_cell(x_emb[:, t, :], c)
         return torch.stack(u_steps, dim=1), c
 
+    def _seq_trans_scale(self, t_steps: int) -> float:
+        if not self.auto_trans_scale:
+            return 1.0
+        return 1.0 / math.sqrt(float(max(1, int(t_steps) * self.n_layers)))
+
     def _pack_multilayer_ops_for_triton(
         self, u_seq: torch.Tensor, apply_translation: bool
     ) -> Tuple[torch.Tensor, Optional[torch.Tensor], int]:
         """Pack step-interleaved multi-layer blocks[0..L-1] into one fused sequence for CatOS Triton v4.10."""
         bsz, t_steps, _ = u_seq.shape
         dh = self.d_half
+        extra_sc = self._seq_trans_scale(t_steps)
         sh_list: List[torch.Tensor] = []
         tr_list: List[torch.Tensor] = []
         any_trans = False
         for blk in self.blocks:
-            sh, tr = blk.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
+            sh, tr = blk.precompute_sequence_ops(
+                u_seq, apply_translation=apply_translation, extra_trans_scale=extra_sc
+            )
             if blk.shared_shear:
                 sh = sh.expand(bsz, t_steps, 4, dh, dh)
             sh_list.append(sh.to(torch.float32))
@@ -1138,18 +1256,23 @@ class EigenBuddyV4(nn.Module):
         reversible_grad: bool = False,
         apply_translation: bool = True,
     ) -> torch.Tensor:
+        extra_sc = self._seq_trans_scale(u_seq.shape[1])
         if self.use_triton_v410 and w0.is_cuda and self.quant_scale > 0.0:
             tv410 = _get_triton_v410()
             if tv410 is not None:
                 if self.n_layers == 1:
-                    shears, trans = self.block.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
+                    shears, trans = self.block.precompute_sequence_ops(
+                        u_seq, apply_translation=apply_translation, extra_trans_scale=extra_sc
+                    )
                     return tv410.fused_rollout_sl4_turbo_q16(w0, shears, trans, u_seq.shape[1], self.quant_scale)
                 shears_f32, trans_f32, t_eff = self._pack_multilayer_ops_for_triton(u_seq, apply_translation)
                 return tv410.fused_rollout_sl4_turbo_q16(w0, shears_f32, trans_f32, t_eff, self.quant_scale)
         if self.n_layers == 1:
-            if reversible_grad and torch.is_grad_enabled():
+            if reversible_grad and torch.is_grad_enabled() and not self.auto_trans_scale:
                 return reversible_rollout_sl4(w0, u_seq, self.block, apply_translation=apply_translation)
-            shears, trans = self.block.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
+            shears, trans = self.block.precompute_sequence_ops(
+                u_seq, apply_translation=apply_translation, extra_trans_scale=extra_sc
+            )
             shared = self.block.shared_shear
             cur = w0
             for t in range(u_seq.shape[1]):
@@ -1158,10 +1281,13 @@ class EigenBuddyV4(nn.Module):
                 cur = self.block.step_forward_precomputed(cur, m_t, tr_t)
             return cur
         # Step-interleaved multi-layer reversible stack: compose blocks[0..n_layers-1] at each step t!
-        if reversible_grad and torch.is_grad_enabled():
+        if reversible_grad and torch.is_grad_enabled() and not self.auto_trans_scale:
             params = tuple(p for blk in self.blocks for p in blk.parameters())
             return _ReversibleMultiLayerSL4FnV4.apply(w0, u_seq, tuple(self.blocks), bool(apply_translation), *params)
-        pre = [blk.precompute_sequence_ops(u_seq, apply_translation=apply_translation) for blk in self.blocks]
+        pre = [
+            blk.precompute_sequence_ops(u_seq, apply_translation=apply_translation, extra_trans_scale=extra_sc)
+            for blk in self.blocks
+        ]
         cur = w0
         for t in range(u_seq.shape[1]):
             for blk, (shears, trans) in zip(self.blocks, pre):
@@ -1176,16 +1302,21 @@ class EigenBuddyV4(nn.Module):
         u_seq: torch.Tensor,
         apply_translation: bool = True,
     ) -> torch.Tensor:
+        extra_sc = self._seq_trans_scale(u_seq.shape[1])
         if self.use_triton_v410 and w_end.is_cuda and self.quant_scale > 0.0:
             tv410 = _get_triton_v410()
             if tv410 is not None:
                 if self.n_layers == 1:
-                    shears, trans = self.block.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
+                    shears, trans = self.block.precompute_sequence_ops(
+                        u_seq, apply_translation=apply_translation, extra_trans_scale=extra_sc
+                    )
                     return tv410.fused_rollout_sl4_turbo_q16_inverse(w_end, shears, trans, u_seq.shape[1], self.quant_scale)
                 shears_f32, trans_f32, t_eff = self._pack_multilayer_ops_for_triton(u_seq, apply_translation)
                 return tv410.fused_rollout_sl4_turbo_q16_inverse(w_end, shears_f32, trans_f32, t_eff, self.quant_scale)
         if self.n_layers == 1:
-            shears, trans = self.block.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
+            shears, trans = self.block.precompute_sequence_ops(
+                u_seq, apply_translation=apply_translation, extra_trans_scale=extra_sc
+            )
             shared = self.block.shared_shear
             cur = w_end
             for t in range(u_seq.shape[1] - 1, -1, -1):
@@ -1193,7 +1324,10 @@ class EigenBuddyV4(nn.Module):
                 tr_t = trans[:, t] if trans is not None else None
                 cur = self.block.step_inverse_precomputed(cur, m_t, tr_t)
             return cur
-        pre = [blk.precompute_sequence_ops(u_seq, apply_translation=apply_translation) for blk in self.blocks]
+        pre = [
+            blk.precompute_sequence_ops(u_seq, apply_translation=apply_translation, extra_trans_scale=extra_sc)
+            for blk in self.blocks
+        ]
         cur = w_end
         for t in range(u_seq.shape[1] - 1, -1, -1):
             for l_idx in range(len(self.blocks) - 1, -1, -1):
@@ -1251,8 +1385,11 @@ class EigenBuddyV4(nn.Module):
         if self.use_triton_v410 and w0.is_cuda and self.quant_scale > 0.0:
             tv410 = _get_triton_v410()
             if tv410 is not None:
+                extra_sc = self._seq_trans_scale(u_seq.shape[1])
                 if self.n_layers == 1:
-                    shears, trans = self.block.precompute_sequence_ops(u_seq, apply_translation=True)
+                    shears, trans = self.block.precompute_sequence_ops(
+                        u_seq, apply_translation=True, extra_trans_scale=extra_sc
+                    )
                     t_eff = int(u_seq.shape[1])
                 else:
                     shears, trans, t_eff = self._pack_multilayer_ops_for_triton(u_seq, apply_translation=True)
@@ -1728,8 +1865,10 @@ class ReversibleSetPairScorerV4(nn.Module):
         n_mp_rounds: int = 1,
         complement_ctx: bool = False,
         unitary_cayley: bool = False,
+        unitary_mode: str = "euler4",
         use_triton_v410: bool = False,
         batch_2pass: bool = False,
+        exact_equiv_pool: bool = True,
         quant_scale: float = Q16_SCALE,
         dtype: torch.dtype = torch.float32,
     ) -> None:
@@ -1742,11 +1881,14 @@ class ReversibleSetPairScorerV4(nn.Module):
         self.n_mp_rounds = max(1, int(n_mp_rounds))
         self.complement_ctx = bool(complement_ctx)
         self.unitary_cayley = bool(unitary_cayley)
+        self.unitary_mode = str(unitary_mode)
         self.batch_2pass = bool(batch_2pass)
+        self.exact_equiv_pool = bool(exact_equiv_pool)
         self.dtype = dtype
 
         # Commutative node+edge context width: [x_i, mean(x), max(x), mean_j(e_ij), max_j(e_ij)]
         cond_dim = 3 * self.node_dim + (2 * self.pair_dim if self.pair_dim > 0 else 0)
+        sh_b = 1.8 if (unitary_cayley and unitary_mode == "analytic_2x2") else (0.95 if unitary_cayley else 1.2)
         self.core = EigenBuddyV4(
             in_dim=cond_dim,
             d_half=self.d_half,
@@ -1757,7 +1899,8 @@ class ReversibleSetPairScorerV4(nn.Module):
             use_phase_attn=True,
             use_triton_v410=use_triton_v410,
             unitary_cayley=unitary_cayley,
-            shear_bound=0.95 if unitary_cayley else 1.2,
+            unitary_mode=unitary_mode,
+            shear_bound=sh_b,
             quant_scale=quant_scale,
             use_translation=True,
             shared_shear=False,
@@ -1768,7 +1911,7 @@ class ReversibleSetPairScorerV4(nn.Module):
         self.mp_cores = nn.ModuleList()
         if self.n_mp_rounds > 1:
             mp_cond_dim = self.node_dim + 3 * self.d_total
-            for _ in range(self.n_mp_rounds - 1):
+            for r_idx in range(self.n_mp_rounds - 1):
                 if self.pair_dim > 0:
                     self.mp_edge_projs.append(
                         nn.Sequential(
@@ -1790,13 +1933,20 @@ class ReversibleSetPairScorerV4(nn.Module):
                         use_phase_attn=True,
                         use_triton_v410=use_triton_v410,
                         unitary_cayley=unitary_cayley,
-                        shear_bound=0.95 if unitary_cayley else 1.2,
+                        unitary_mode=unitary_mode,
+                        shear_bound=sh_b,
                         quant_scale=quant_scale,
                         use_translation=True,
                         shared_shear=False,
                         dtype=dtype,
                     )
                 )
+                if unitary_cayley and unitary_mode == "analytic_2x2":
+                    # Distinct orthogonal basis per MP round for full cross-round mixing
+                    gen = torch.Generator(device="cpu")
+                    gen.manual_seed(77001 + 1013 * (r_idx + 1) + 41 * self.d_half)
+                    q_mp, _ = torch.linalg.qr(torch.randn(self.d_half, self.d_half, generator=gen, dtype=torch.float64))
+                    self.mp_cores[-1].blocks[0].cayley_q.copy_(q_mp.to(dtype=dtype))
         # Strictly symmetric unordered pair scorer: [h_i + h_j, |h_i - h_j|, h_i * h_j, sr_ij, |si_ij|, (c_ij), pair_ij]
         pair_in = (4 if self.complement_ctx else 3) * self.d_total + 2 + self.pair_dim
         self.pair_mlp = nn.Sequential(
@@ -1824,7 +1974,10 @@ class ReversibleSetPairScorerV4(nn.Module):
         """Encode unordered set `x_set` (B, N, node_dim) reversibly through borrowed dirty tape `w0`."""
         bsz, n_nodes, _ = x_set.shape
         x = x_set.to(dtype=self.dtype)
-        g_mean = x.mean(dim=1, keepdim=True).expand(bsz, n_nodes, self.node_dim)
+        # Perform commutative set reductions in FP64 when exact_equiv_pool=True so FP32
+        # non-associativity never flips Q16 rounding ticks under S_N permutations!
+        r_dtype = torch.float64 if self.exact_equiv_pool else self.dtype
+        g_mean = x.to(r_dtype).mean(dim=1, keepdim=True).to(self.dtype).expand(bsz, n_nodes, self.node_dim)
         g_max = x.max(dim=1, keepdim=True).values.expand(bsz, n_nodes, self.node_dim)
         parts = [x, g_mean, g_max]
         pf_sym: Optional[torch.Tensor] = None
@@ -1835,7 +1988,7 @@ class ReversibleSetPairScorerV4(nn.Module):
             # Exclude self-diagonal when pooling incident edge invariants
             mask = (~torch.eye(n_nodes, dtype=torch.bool, device=x.device)).view(1, n_nodes, n_nodes, 1)
             denom = float(max(1, n_nodes - 1))
-            e_mean = (pf_sym * mask.to(dtype=self.dtype)).sum(dim=2) / denom
+            e_mean = ((pf_sym.to(r_dtype) * mask.to(dtype=r_dtype)).sum(dim=2) / denom).to(self.dtype)
             e_max = pf_sym.masked_fill(~mask, -1e9).max(dim=2).values
             parts.extend([e_mean, e_max])
         u_node = torch.cat(parts, dim=-1)  # (B, N, cond_dim)
@@ -1872,9 +2025,9 @@ class ReversibleSetPairScorerV4(nn.Module):
                 if self.pair_dim > 0 and pf_sym is not None:
                     sr_mat = sr_mat + self.mp_edge_projs[r_idx](pf_sym).squeeze(-1)
                 sr_mat = sr_mat.masked_fill(diag_mask, -1e9)
-                attn = F.softmax(sr_mat, dim=-1)
-                m_nodes = torch.bmm(attn, h_nodes)
-                g_h = h_nodes.mean(dim=1, keepdim=True).expand_as(h_nodes)
+                attn = F.softmax(sr_mat.to(r_dtype), dim=-1)
+                m_nodes = torch.bmm(attn, h_nodes.to(r_dtype)).to(self.dtype)
+                g_h = h_nodes.to(r_dtype).mean(dim=1, keepdim=True).to(self.dtype).expand_as(h_nodes)
                 u_mp = torch.cat([x, h_nodes, m_nodes, g_h], dim=-1)
                 u_mp_seq = u_mp.reshape(bsz * n_nodes, 1, -1).contiguous()
                 res_r = self.mp_cores[r_idx].catalytic_2pass(
@@ -1914,8 +2067,9 @@ class ReversibleSetPairScorerV4(nn.Module):
 
         feats = [hi + hj, (hi - hj).abs(), hi * hj, sr_ij, si_abs]
         if self.complement_ctx:
-            h_sum = h_nodes.sum(dim=1, keepdim=True)
-            c_ij = (h_sum - hi - hj) / float(max(1, n_nodes - 2))
+            r_dtype = torch.float64 if self.exact_equiv_pool else self.dtype
+            h_sum = h_nodes.to(r_dtype).sum(dim=1, keepdim=True)
+            c_ij = ((h_sum - hi.to(r_dtype) - hj.to(r_dtype)) / float(max(1, n_nodes - 2))).to(self.dtype)
             feats.append(c_ij)
         if self.pair_dim > 0:
             assert pair_feats is not None
@@ -1942,8 +2096,9 @@ class ReversibleSetPairScorerV4(nn.Module):
         s2 = (hi * hj + hj * hk + hk * hi) / 3.0
         feats = [s1, s2]
         if self.complement_ctx:
-            h_sum = h_nodes.sum(dim=1, keepdim=True)
-            c_ijk = (h_sum - hi - hj - hk) / float(max(1, n_nodes - 3))
+            r_dtype = torch.float64 if self.exact_equiv_pool else self.dtype
+            h_sum = h_nodes.to(r_dtype).sum(dim=1, keepdim=True)
+            c_ijk = ((h_sum - hi.to(r_dtype) - hj.to(r_dtype) - hk.to(r_dtype)) / float(max(1, n_nodes - 3))).to(self.dtype)
             feats.append(c_ijk)
         if self.pair_dim > 0:
             assert pair_feats is not None

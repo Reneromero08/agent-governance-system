@@ -530,3 +530,62 @@ def test_v46_unitary_cayley_fused_ctrl_and_multihop_set_scorer():
         o10_t = sc.forward_triples(w0_s[:1], x_s[:1, :10, :], pair_feats=pf_s[:1, :10, :10, :], run_uncompute=True)
         assert o10_t["triple_logits"].shape == (1, 120)
 
+
+def test_v47_analytic_2x2_cayley_auto_trans_scale_and_exact_equiv():
+    from EIGEN_HOLO.eigen_buddy.core import ReversibleSetPairScorerV4
+
+    torch.manual_seed(6812)
+    q16 = 65536.0
+    dev, _ = select_safe_device(prefer="auto", reserve_vram_mib=1536, max_vram_fraction=0.60)
+
+    # 1. Analytic 2x2-conjugated Cayley U(d) for BOTH even (d_half=16) and odd (d_half=5) dimensions!
+    for dh in (16, 5):
+        m = EigenBuddyV4(
+            in_dim=8, d_half=dh, c_clean=8, hid_dim=32, out_dim=4,
+            n_layers=2, use_phase_attn=True, use_triton_v410=True,
+            unitary_cayley=True, unitary_mode="analytic_2x2",
+            use_fused_ctrl=True, auto_trans_scale=True,
+            shear_bound=1.8, quant_scale=q16, dtype=torch.float32,
+        ).to(dev)
+        x = torch.randn(4, 32, 8, dtype=torch.float32, device=dev)
+        w0 = torch.round(torch.randn(4, 2 * dh, dtype=torch.float64, device=dev) * 32.0 * q16) / q16
+        u_seq, _ = m.build_conditioning_seq(x)
+        for blk in m.blocks:
+            mats = blk.batched_matrices(u_seq[:, 0, :])
+            eye_d = torch.eye(2 * dh, dtype=torch.float32, device=dev).unsqueeze(0)
+            orth = float((torch.bmm(mats.transpose(1, 2), mats) - eye_d).abs().max().item())
+            assert orth < 1e-5, f"analytic_2x2 orth violated for d_half={dh}: {orth}"
+        r = m.catalytic_2pass(w0, x, run_uncompute=True)
+        r["logits"].pow(2).mean().backward()
+        s1, e1 = m.exact_sha256_match(w0, r["w_rec1"])
+        s2, e2 = m.exact_sha256_match(w0, r["w_rec2"])
+        assert e1 == 0.0 and e2 == 0.0 and s1 == 1.0 and s2 == 1.0
+
+    # 2. ReversibleSetPairScorerV4 V4.7: analytic_2x2 + exact FP64 commutative pooling -> < 1e-5 S_12 equivariance!
+    sc = ReversibleSetPairScorerV4(
+        node_dim=12, pair_dim=8, d_half=16, hid_dim=48, n_steps=1, n_layers=1,
+        n_mp_rounds=2, complement_ctx=True, unitary_cayley=True, unitary_mode="analytic_2x2",
+        use_triton_v410=True, batch_2pass=True, exact_equiv_pool=True,
+        quant_scale=q16, dtype=torch.float32,
+    ).to(dev)
+    sc.eval()
+    x_s = torch.randn(1, 12, 12, dtype=torch.float32, device=dev)
+    pf_s = torch.randn(1, 12, 12, 8, dtype=torch.float32, device=dev)
+    pf_s = 0.5 * (pf_s + pf_s.transpose(1, 2))
+    w0_s = torch.round(torch.randn(1, 32, dtype=torch.float64, device=dev) * 16.0 * q16) / q16
+    with torch.no_grad():
+        oa = sc.forward_pairs(w0_s, x_s, pair_feats=pf_s, run_uncompute=True)
+        sa1, ea1 = sc.core.exact_sha256_match(oa["w0_bn"], oa["w_rec1"])
+        sa2, ea2 = sc.core.exact_sha256_match(oa["w0_bn"], oa["w_rec2"])
+        assert ea1 == 0.0 and ea2 == 0.0 and sa1 == 1.0 and sa2 == 1.0
+        perm = torch.tensor([9, 3, 11, 0, 6, 2, 10, 4, 8, 1, 7, 5], dtype=torch.long, device=dev)
+        ob = sc.forward_pairs(w0_s, x_s[:, perm, :], pair_feats=pf_s[:, perm][:, :, perm], run_uncompute=True)
+        ma = {p: float(oa["pair_logits"][0, k].item()) for k, p in enumerate(oa["pairs"])}
+        pl = perm.tolist()
+        max_eq = max(
+            abs(ma[tuple(sorted((pl[pi], pl[pj])))] - float(ob["pair_logits"][0, k].item()))
+            for k, (pi, pj) in enumerate(ob["pairs"])
+        )
+        assert max_eq < 1e-5, f"V4.7 exact_equiv_pool S_12 equivariance violated: {max_eq}"
+
+
