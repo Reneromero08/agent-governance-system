@@ -59,13 +59,20 @@ python -B -m EIGEN_HOLO.holo.container.cli verify path/to/file.holo
 # Scan a whole directory tree and classify all .holo species
 python -B -m EIGEN_HOLO.holo.container.cli scan THOUGHT/LAB
 
-# Pack a source repo, import v1.4.0 geometries, or losslessly upgrade an HFS4 drive
+# Pack a source repo, import v1.4.0 geometries, upgrade HFS4, or vacuum/compact dead blocks
 python -B -m EIGEN_HOLO.holo.container.cli pack-dir src_dir out_v5.holo
 python -B -m EIGEN_HOLO.holo.container.cli import-v14 knowability_reports/maple.holo out_v5.holo
 python -B -m EIGEN_HOLO.holo.container.cli import-hfs4 catos_v4.holo out_v5.holo
+python -B -m EIGEN_HOLO.holo.container.cli compact out_v5.holo --keep-gens 0 3
 
 # Diff any two generations inside an HFS5 container
 python -B -m EIGEN_HOLO.holo.container.cli diff out_v5.holo 0 3
 ```
 
-Verification suite: [test_holo_v5_container.py](../tests/test_holo_v5_container.py) (`8/8` passing, covering 11-section tamper rejection, 4K zero-copy `mmap`, O(delta) dedup + generation time-travel, real Lab v1.4.0 lossless import, HFS4→HFS5 migration, `EigenBuddyV4.7` `Q16` round-trip, and CLI).
+## 4. Unified Weight Codecs & Zero-AVX C11 Accelerator (`codecs_v5.py`, `hfs5_accel.c`)
+
+- **Zero-AVX C11 Accelerator ([hfs5_accel.c](hfs5_accel.c) · [accel_v5.py](accel_v5.py)):** Compiled lazily with `-O3 -std=c11 -march=x86-64 -mno-avx -mno-avx2 -mno-bmi -mno-bmi2 -Wall -Wextra -Werror` (`0` AVX/BMI instructions verified by `objdump`), accelerating FIPS-180-4 SHA-256, variable-dim `T^D` batch cosine similarity, and BF16 palette streaming decode / direct-product dot with automatic pure-Python/NumPy fallback.
+- **Canonical SVD (`HoloLinear`) & MERA Cassettes ([codecs_v5.py](codecs_v5.py)):** Stores `U(out, k)`, `SVh(k, in)`, optional bias, and MERA rotation chains (`L0.U`, `L1..Lk.R`, quantized residuals) as 4K zero-copy `mmap` tensors inside HFS5.
+- **`HOLO_ARITHMETIC` Lossless BF16 Palette Direct-Product Codec ([codecs_v5.py](codecs_v5.py)):** Implements the NEO `HOLO_ARITHMETIC.md` trust-boundary layout — pinning `source_raw_sha256` & `source_file_sha256`, splitting BF16 into `sf_bytes` + 14-entry palette 3-bit/escape exponent bitstreams in independent authenticated groups, and computing bit-for-bit exact FP32 direct products for normal in-range BF16 weights with explicitly counted IEEE-754 fallback (`fallback_reconstructed_weights`).
+
+Verification suites: [test_holo_v5_container.py](../tests/test_holo_v5_container.py) (`8/8`) and [test_holo_v5_codecs_and_accel.py](../tests/test_holo_v5_codecs_and_accel.py) (`5/5`). See [LAYOUT_MAP.md](../LAYOUT_MAP.md) for the full three-tier directory map.

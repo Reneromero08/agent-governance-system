@@ -1165,15 +1165,36 @@ class HoloDriveV5:
         inv_max_idf = 1.0 / max_idf
 
         q_phases: Dict[int, np.ndarray] = {}
+        # Optional zero-AVX C11 batch phase similarity accelerator
+        c11_sims: Dict[int, float] = {}
+        if mode != "idf":
+            from .accel_v5 import get_hfs5_accel
+            acc_c11 = get_hfs5_accel(optional=True)
+            if acc_c11 is not None:
+                by_dim: Dict[int, List[HoloPageV5]] = {}
+                for rec in valid_pages:
+                    if rec.phase_dtype == "int16":
+                        by_dim.setdefault(rec.phase_dim, []).append(rec)
+                for dim, recs in by_dim.items():
+                    qp = encode_text_phase_q15(query_text, torus_dim=dim)
+                    q_phases[dim] = qp
+                    mat = np.stack([self.read_page_phase(r.page_id) for r in recs], axis=0)
+                    sims = acc_c11.phase_batch_sim_q15(qp, mat)
+                    for r, sv in zip(recs, sims.tolist()):
+                        c11_sims[r.page_id] = float(sv)
+
         scored: List[Tuple[float, int, float, float, float]] = []
         for rec in valid_pages:
             t_sc = 0.0
             if mode != "idf" and rec.phase_dtype == "int16":
-                qp = q_phases.get(rec.phase_dim)
-                if qp is None:
-                    qp = encode_text_phase_q15(query_text, torus_dim=rec.phase_dim)
-                    q_phases[rec.phase_dim] = qp
-                t_sc = phase_similarity_q15(qp, self.read_page_phase(rec.page_id))
+                if rec.page_id in c11_sims:
+                    t_sc = c11_sims[rec.page_id]
+                else:
+                    qp = q_phases.get(rec.phase_dim)
+                    if qp is None:
+                        qp = encode_text_phase_q15(query_text, torus_dim=rec.phase_dim)
+                        q_phases[rec.phase_dim] = qp
+                    t_sc = phase_similarity_q15(qp, self.read_page_phase(rec.page_id))
             i_sc = idf_acc.get(rec.page_id, 0.0) * inv_max_idf if mode != "torus" else 0.0
             c_sc = rec.credit_score
             if mode == "torus":
@@ -1700,6 +1721,145 @@ class HoloDriveV5:
             "val_score": float(new_val_score),
             "bytes_appended": cinfo["bytes_appended"],
         }
+
+    @classmethod
+    def compact(
+        cls,
+        src_path: Path,
+        out_path: Optional[Path] = None,
+        keep_generations: Optional[Sequence[int]] = None,
+        master_nonce: Optional[bytes] = None,
+    ) -> Dict[str, Any]:
+        """Safe copy-on-write garbage collection / vacuum for an HFS5 container.
+
+        Replays ONLY the pinned generations (default: latest head generation) into a
+        fresh compacted file with full-tree Merkle re-sealing and mandatory `full_audit()`
+        before atomically replacing `out_path` (or `src_path` in-place).
+        """
+        t0 = time.perf_counter()
+        src = Path(src_path)
+        dst = src if out_path is None else Path(out_path)
+        orig_bytes = src.stat().st_size
+
+        head_drv, head_info = cls.mount(src, master_nonce=master_nonce, full_audit=True)
+        try:
+            all_gens = [int(h["generation"]) for h in head_drv.list_generations()]
+            if keep_generations is None:
+                selected_gens = [int(head_info["generation"])]
+            else:
+                selected_gens = sorted(set(int(g) for g in keep_generations))
+                missing = [g for g in selected_gens if g not in set(all_gens)]
+                if missing:
+                    raise HoloIntegrityError(
+                        f"Cannot compact: requested generations not found: {missing}",
+                        rc=HFS5_STALE_EPOCH_BLOCKED,
+                    )
+            tid = head_drv.tenant_id
+            nonce = head_drv.master_nonce
+        finally:
+            head_drv.close()
+
+        tmp_path = dst.with_suffix(dst.suffix + ".compact.tmp")
+        if tmp_path.exists():
+            tmp_path.unlink()
+
+        new_drv: Optional[HoloDriveV5] = None
+        try:
+            for idx, gen in enumerate(selected_gens):
+                src_g, _ = cls.mount(src, master_nonce=nonce, generation=gen, full_audit=False)
+                try:
+                    if new_drv is None:
+                        new_drv = cls(
+                            path=tmp_path,
+                            tenant_id=tid,
+                            created_unix_ns=src_g.created_unix_ns,
+                            drive_uuid=src_g.drive_uuid,
+                            master_nonce=nonce,
+                            generation=0,
+                            branch=src_g.branch,
+                            episodes=[],
+                        )
+                    # Replace live state with exact snapshot of generation `gen`
+                    new_drv.pages = []
+                    for p in src_g.pages:
+                        raw_txt = src_g._read_ref_bytes(p.text_ref).decode("utf-8", errors="ignore")
+                        ph_arr = src_g.read_page_phase(p.page_id)
+                        new_drv.add_page(
+                            rel_path=p.rel_path,
+                            text=raw_txt,
+                            line_start=p.line_start,
+                            line_end=p.line_end,
+                            torus_dim=p.phase_dim,
+                            phase_override=ph_arr,
+                            credit_re=p.credit_re,
+                            credit_im=p.credit_im,
+                            credit_score=p.credit_score,
+                            page_epoch=p.page_epoch,
+                            valid_epoch=p.valid_epoch,
+                        )
+                    new_drv.edges = []
+                    for e in src_g.edges:
+                        b_arr = np.frombuffer(src_g._read_ref_bytes(e.bound_ref), dtype=np.int16).copy()
+                        new_drv.add_edge(
+                            subj=e.subj,
+                            rel=e.rel,
+                            obj=e.obj,
+                            page_id=e.page_id,
+                            torus_dim=e.phase_dim,
+                            bound_override=b_arr,
+                            epoch=e.epoch,
+                        )
+                    new_drv.geometries = {}
+                    for gid, gd in sorted(src_g.geometries.items()):
+                        new_drv.add_geometry(gid, src_g.get_geometry(gid))
+                    new_drv.tensors = {}
+                    for tname, td in sorted(src_g.tensors.items()):
+                        t_arr = src_g.get_tensor_numpy(tname, verify=True, zero_copy=False)
+                        new_drv.put_tensor(
+                            name=tname,
+                            array=t_arr,
+                            group=td.group,
+                            compress=(td.block_ref.codec == BLOCK_CODEC_ZLIB),
+                            alignment=td.block_ref.alignment,
+                            meta=td.meta,
+                        )
+                    new_drv.slots = {}
+                    for (mid, kind), sd in sorted(src_g.slots.items()):
+                        s_raw = src_g._read_ref_bytes(sd.block_ref)
+                        new_drv.put_slot(
+                            mid, kind, s_raw, compress=(sd.block_ref.codec == BLOCK_CODEC_ZLIB)
+                        )
+                    new_drv.episodes = src_g.get_episodes()
+                    new_drv._episodes_loaded = True
+                    new_drv.commit(note=f"compacted from gen={gen}", branch=src_g.branch)
+                finally:
+                    src_g.close()
+
+            assert new_drv is not None
+            new_drv.close()
+
+            # Mandatory fail-closed full_audit on compacted file BEFORE atomic replace!
+            ver_drv, ver_info = cls.mount(tmp_path, master_nonce=nonce, full_audit=True)
+            ver_drv.close()
+            os.replace(tmp_path, dst)
+            new_bytes = dst.stat().st_size
+            return {
+                "source": str(src),
+                "target": str(dst),
+                "kept_source_generations": selected_gens,
+                "new_generations": len(selected_gens),
+                "orig_bytes": orig_bytes,
+                "compacted_bytes": new_bytes,
+                "bytes_reclaimed": orig_bytes - new_bytes,
+                "super_root_sha256": ver_info["super_root_sha256"],
+                "compact_ms": round((time.perf_counter() - t0) * 1000.0, 3),
+            }
+        except Exception:
+            if new_drv is not None:
+                new_drv.close()
+            if tmp_path.exists():
+                tmp_path.unlink()
+            raise
 
     @classmethod
     def diff_generations(cls, path: Path, gen_a: int, gen_b: int) -> Dict[str, Any]:

@@ -17,15 +17,19 @@ For model formats use the [weights guide](weights/README.md).
 - [EVIDENCE.md](EVIDENCE.md) — Current measurements, limits and reproduction links
 - [FILES.md](FILES.md) — File catalog
 - [HOLO_HISTORY.md](HOLO_HISTORY.md) — June 2026 design essay and historical terminology
+- [LAYOUT_MAP.md](LAYOUT_MAP.md) — Three-tier directory layout and resolution of legacy two-numbering folders
 - [PROJECT_CARD.json](PROJECT_CARD.json) — Graph routing and scope
 - [README.md](README.md) — Start here
 
 ## Unified `.holo` v5 (`HFS5`) container · `container`
 
 - [HOLO_SPEC_V5.md](container/HOLO_SPEC_V5.md) — Unified `.holo` v5 (`HFS5`) specification, format map and CLI guide
-- [__init__.py](container/__init__.py) — Public HFS5 and cross-format bridge exports
-- [cli.py](container/cli.py) — Unified `.holo` inspect, verify, scan, diff and migration CLI
-- [holo_v5.py](container/holo_v5.py) — Append-only, full-tree Merkle, zero-copy 4K mmap `HoloDriveV5` runtime
+- [__init__.py](container/__init__.py) — Public HFS5, codec, accelerator and cross-format bridge exports
+- [accel_v5.py](container/accel_v5.py) — Lazy zero-AVX C11 accelerator loader for HFS5
+- [cli.py](container/cli.py) — Unified `.holo` inspect, verify, scan, diff, compact and migration CLI
+- [codecs_v5.py](container/codecs_v5.py) — Unified HFS5 SVD (HoloLinear), MERA and NEO HOLO_ARITHMETIC BF16 palette codecs
+- [hfs5_accel.c](container/hfs5_accel.c) — Zero-AVX C11 SHA-256, variable-dim T^D batch cosine and exact BF16 palette kernels
+- [holo_v5.py](container/holo_v5.py) — Append-only, full-tree Merkle, zero-copy 4K mmap `HoloDriveV5` runtime with `compact()`
 - [spec_v5.py](container/spec_v5.py) — HFS5 binary headers, alignment, SHA-256 Merkle and HMAC capability primitives
 - [universal.py](container/universal.py) — Cross-format `.holo` detector, verifier and lossless `v1.4.0` / `HFS4` migrator
 
@@ -263,6 +267,7 @@ For model formats use the [weights guide](weights/README.md).
 - [test_gemma.py](tests/test_gemma.py) — Offline projection pairing, score and output checks
 - [test_gpt2_generation.py](tests/test_gpt2_generation.py) — Compare compressed GPT-2 generation against independent full-width attention
 - [test_holo_receipt.py](tests/test_holo_receipt.py) — Artifact receipts
+- [test_holo_v5_codecs_and_accel.py](tests/test_holo_v5_codecs_and_accel.py) — Zero-AVX C11 accelerator, SVD/MERA/BF16-palette direct-product and HFS5 compact checks
 - [test_holo_v5_container.py](tests/test_holo_v5_container.py) — Unified HFS5 container, 11-section tamper rejection, 4K zero-copy mmap, generation DAG and cross-format migration checks
 - [test_image_archive.py](tests/test_image_archive.py) — PCA path and round trip
 - [test_inference_benchmark.py](tests/test_inference_benchmark.py) — Benchmark modes

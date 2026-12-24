@@ -60,6 +60,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_h4.add_argument("in_hfs4", type=Path)
     p_h4.add_argument("out_v5", type=Path)
 
+    p_cmp = sub.add_parser("compact", help="Garbage-collect unreachable blocks in an HFS5 .holo drive")
+    p_cmp.add_argument("src", type=Path)
+    p_cmp.add_argument("--out", type=Path, default=None)
+    p_cmp.add_argument("--keep-gens", type=int, nargs="*", default=None)
+
     return p
 
 
@@ -86,6 +91,8 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
     elif args.cmd == "import-hfs4":
         drv, res = import_hfs4_into_v5(args.in_hfs4, args.out_v5)
         drv.close()
+    elif args.cmd == "compact":
+        res = HoloDriveV5.compact(args.src, out_path=args.out, keep_generations=args.keep_gens)
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

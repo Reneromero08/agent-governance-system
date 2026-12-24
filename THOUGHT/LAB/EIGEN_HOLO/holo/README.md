@@ -6,7 +6,7 @@ detects, verifies, and bridges all `.holo` formats across the Lab.
 
 | Task | Start here |
 | --- | --- |
-| Use the unified `.holo` v5 (`HFS5`) container, full-tree Merkle audit, zero-copy 4K tensors, generation DAG, or cross-format CLI | [Unified `.holo` v5 (`HFS5`) spec](container/HOLO_SPEC_V5.md) · [Runtime](container/holo_v5.py) · [Universal bridge](container/universal.py) · [Tests](tests/test_holo_v5_container.py) |
+| Use the unified `.holo` v5 (`HFS5`) container, full-tree Merkle audit, zero-copy 4K tensors, generation DAG, `SVD`/`MERA`/`BF16-palette` codecs, zero-AVX C11 accelerator, `compact()`, or cross-format CLI | [Unified `.holo` v5 (`HFS5`) spec](container/HOLO_SPEC_V5.md) · [Layout & tier map](LAYOUT_MAP.md) · [Runtime](container/holo_v5.py) · [Codecs](container/codecs_v5.py) · [Universal bridge](container/universal.py) |
 | Identify factors, phase summaries, rotations or residuals | [Weights and readers](weights/README.md) |
 | Run calibration, correction or inference | [Model experiments](pipeline/README.md) |
 | Project a local model with Eigen Buddy | [Adapter commands](weights/pipeline/03_adapter/README.md) and [codec](../eigen_buddy/_lib/alignment/eigen_compress.py) |
@@ -17,11 +17,11 @@ detects, verifies, and bridges all `.holo` formats across the Lab.
 
 ## Two numberings
 
-Use the full path. `weights/pipeline/03_adapter` adapts models.
-`pipeline/03_wormhole` contains correction experiments. The numbers are local
-to each folder. When changing a decoder, follow the artifact back to the
-writer in the weights guide. When changing an evaluation, keep the teacher
-and student independent and use the experiment guide.
+See [LAYOUT_MAP.md](LAYOUT_MAP.md) for the three-tier architecture (`container/`
+Tier-1 active infrastructure vs legacy `pipeline/` and `weights/pipeline/`
+Tier-2 experiments vs `compression/` Tier-3 history) and the exact side-by-side
+mapping of `pipeline/01..05` against `weights/pipeline/01..05`. Use full paths
+when referencing legacy scripts.
 
 ## Evidence
 
