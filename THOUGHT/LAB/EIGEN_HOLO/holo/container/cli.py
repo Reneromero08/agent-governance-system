@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 from typing import Optional, Sequence
 
+from .adelic_catalytic_v5 import run_two_place_catalytic_killchecks
 from .constellation_v5 import shard_drive_into_constellation
 from .git_weights_v5 import diff_weights, merge_drives
 from .holo_v5 import HoloDriveV5
@@ -169,6 +170,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_qr.add_argument("path", type=Path)
     p_qr.add_argument("commands", nargs="+", type=str)
 
+    p_ad = sub.add_parser("adelic-audit", help="Run abc_rh_437 CAT(0), Liouville, Primon Mobius-cube, and two-place catalytic kill-checks")
+    p_ad.add_argument("--seed", type=int, default=20261224)
+
     return p
 
 
@@ -302,6 +306,8 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
         res = verify_holo_proof_and_signature(args.path, args.pubkey_pem.read_bytes())
     elif args.cmd == "qemu-rpc":
         res = run_qemu_tape_rpc(args.path, args.commands)
+    elif args.cmd == "adelic-audit":
+        res = run_two_place_catalytic_killchecks(seed=args.seed)
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

@@ -27,10 +27,12 @@ For model formats use the [weights guide](weights/README.md).
 
 ## Unified `.holo` v5 (`HFS5`) container · `container`
 
+- [ABC_RH_CATALYTIC_BRIDGE.md](container/ABC_RH_CATALYTIC_BRIDGE.md) — Forensic audit of untouched `abc_rh_437` Lean 4.37.1 modules (`Lib.Circuit`, `Lib.CatZero`, `Lib.Entropy`, `New.Seed.Main`, `New.Model.Geodesic`, `New.Model.Adelic`) bridged to Compass, Primon, CatOS and `.holo` v5 catalysis
 - [HOLO_SPEC_V5.md](container/HOLO_SPEC_V5.md) — Unified `.holo` v5 (`HFS5`) specification, format map and CLI guide
-- [__init__.py](container/__init__.py) — Public HFS5, codec, accelerator, Git-for-weights, binary index, optics/Shannon, SPC conditional compression, sharded constellations, Ed25519 proof envelopes, QEMU hardware RPC, model packer and X-Ray exports
+- [__init__.py](container/__init__.py) — Public HFS5, codec, accelerator, Git-for-weights, binary index, optics/Shannon, SPC conditional compression, sharded constellations, Ed25519 proof envelopes, Primon/GRH & adelic catalytic bridge, QEMU hardware RPC, model packer and X-Ray exports
 - [accel_v5.py](container/accel_v5.py) — Lazy zero-AVX C11 accelerator loader for HFS5
-- [cli.py](container/cli.py) — Unified `.holo` inspect, verify, scan, diff, diff-weights, merge, compact, pack-safetensors, pack-gguf, xray, doctor, qemu-verify, qemu-rpc, shannon-audit, spc-pack, spc-resolve, cond-pack, cond-reconstruct, extents, shard, sign, verify-sig and migration CLI
+- [adelic_catalytic_v5.py](container/adelic_catalytic_v5.py) — Phase-9 GRH Dirichlet character-orthogonal diffused holographic adapter banks (`cos = 1.000`, `0` crosstalk), Primon Mobius hypercube isolation `D_J`, `abc_rh_437` CAT(0) tripod / Liouville / dual-metric auditors and coupled two-place adelic dirty-tape catalysis
+- [cli.py](container/cli.py) — Unified `.holo` inspect, verify, scan, diff, diff-weights, merge, compact, pack-safetensors, pack-gguf, xray, doctor, qemu-verify, qemu-rpc, shannon-audit, spc-pack, spc-resolve, cond-pack, cond-reconstruct, extents, shard, sign, verify-sig, adelic-audit and migration CLI
 - [codecs_v5.py](container/codecs_v5.py) — Unified HFS5 SVD (HoloLinear), MERA, PCA/Fourier image and NEO HOLO_ARITHMETIC BF16 palette codecs
 - [constellation_v5.py](container/constellation_v5.py) — Sharded O(1)-RAM `.holo` constellations (`HoloConstellation`) with local `pread`/`MADV_DONTNEED`, HTTP/1.1 Range streaming, `@H:<sha12>` cross-shard lookup and multi-file holographic erasure constellations
 - [git_weights_v5.py](container/git_weights_v5.py) — Sub-tensor paged O(changed_tiles) delta checkpoints, structural weight/manifold diffs and cryptographic two-parent DAG merges
@@ -263,6 +265,7 @@ For model formats use the [weights guide](weights/README.md).
 - [test_gemma.py](tests/test_gemma.py) — Offline projection pairing, score and output checks
 - [test_gpt2_generation.py](tests/test_gpt2_generation.py) — Compare compressed GPT-2 generation against independent full-width attention
 - [test_holo_receipt.py](tests/test_holo_receipt.py) — Artifact receipts
+- [test_holo_v5_adelic_catalytic.py](tests/test_holo_v5_adelic_catalytic.py) — Phase-9 GRH character-orthogonal zero-crosstalk holographic adapter banks, Primon Mobius hypercube isolation, `abc_rh_437` CAT(0)/Liouville/dual-metric auditors, coupled two-place dirty-tape catalysis and honest kill-checks
 - [test_holo_v5_codecs_and_accel.py](tests/test_holo_v5_codecs_and_accel.py) — Zero-AVX C11 accelerator, SVD/MERA/BF16-palette direct-product and HFS5 compact checks
 - [test_holo_v5_container.py](tests/test_holo_v5_container.py) — Unified HFS5 container, 11-section tamper rejection, 4K zero-copy mmap, generation DAG and cross-format migration checks
 - [test_holo_v5_infinity_pillars.py](tests/test_holo_v5_infinity_pillars.py) — Phase-8 Infinity HFS5 tests: NEO verified extent handoff, CatOS space-safe QEMU, O(1)-RAM local/HTTP-Range constellations, multi-file erasure shards, superposed holographic adapter banks, Merkle-diff SPC auto-sync, conditional KV-cache, Ed25519 proof-carrying envelopes and CR0.WP hardware-paged QEMU RPC tape machine
