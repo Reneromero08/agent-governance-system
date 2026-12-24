@@ -21,7 +21,7 @@
     "Savant Bridge 4 coherence chain: formula_kuramoto_threshold -> agents_lilq_context_rescue",
     "Savant Bridge 5 regime chain: formula_meaning_wave_speed -> agents_market_shift_regime",
     "shares _lib/spectral.py definitions of participation ratio and power-law alpha with EIGEN_HOLO and FORMULA",
-    "pins Lean toolchain leanprover/lean4:v4.35.0 from CAT_CAS/_lib/lean/lakefile.toml",
+    "matches FORMALGEN/lean-toolchain to CAT_CAS/_lib/lean/lean-toolchain and verifies the compiler version before certification",
     "keeps the arXiv:2611.41809v1 sunflower/bamboo coupling mechanics as an optional reference record"
   ],
   "path": "FORMALGEN"

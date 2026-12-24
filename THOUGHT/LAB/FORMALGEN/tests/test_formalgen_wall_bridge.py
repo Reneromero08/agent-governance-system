@@ -23,7 +23,7 @@ from formalgen.pipeline import FormalGenPipeline  # noqa: E402
 
 LIVE_LEAN = pytest.mark.skipif(
     find_lean_binary() is None,
-    reason="Lean 4.35.0 binary unavailable",
+    reason="Pinned Lean 4 binary unavailable",
 )
 
 CW_FILES = (

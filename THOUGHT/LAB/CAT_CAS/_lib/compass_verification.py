@@ -11,6 +11,7 @@ from FORMALGEN.formalgen import (
     certify_lean_source, find_lean_binary, generate_chain_reuse_lean,
     match_object_interfaces,
 )
+from FORMALGEN.formalgen.lean_certifier import pinned_lean_version
 from FORMALGEN.formalgen.loader import mechanism_from_json
 from FORMALGEN.formalgen.typing_and_feasibility import check_joint_feasibility
 
@@ -50,7 +51,7 @@ def proof(path, expected):
     lean = find_lean_binary()
     if not lean:
         raise ValueError("A live Lean kernel is required")
-    pin = Path(__file__).with_name("lean").joinpath("lean-toolchain").read_text().strip().split(":v")[-1]
+    pin = pinned_lean_version()
     version = subprocess.check_output([lean, "--version"], text=True).strip()
     if f"version {pin}," not in version:
         raise ValueError(f"Expected the Lab toolchain Lean {pin}")

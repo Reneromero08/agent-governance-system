@@ -81,8 +81,38 @@ def replay_compass(lane, verifier):
     )
 
 
+def check_current(lane=None):
+    """Check the pinned sources under today's compiler, without issuing new receipts."""
+    from FORMALGEN.formalgen.compass import _printed_axioms_qualified
+    from FORMALGEN.formalgen.lean_certifier import (
+        _parse_axiom_output, certify_lean_source, pinned_lean_version,
+    )
+    pins = json.loads(local_path(LAB, "FORMALGEN/formalgen/compass_pins.json").read_bytes())
+    checked = reports = 0
+    for name, pin in sorted(pins.items()):
+        if lane is not None and Path(name).parts[0] != lane:
+            continue
+        data = local_path(COMPASS, name).read_bytes()
+        if hashlib.sha256(data).hexdigest() != pin["lean_sha256"]:
+            raise ValueError(f"Changed proof source: {name}")
+        source = data.decode("utf-8")
+        result = certify_lean_source(source, timeout_seconds=180)
+        if not result.passed:
+            raise ValueError(f"{name}: {result.audit_errors} {result.compiler_output[:800]}")
+        seen, errors = _parse_axiom_output(result.compiler_output)
+        if errors or not seen or sorted(seen) != sorted(_printed_axioms_qualified(source)):
+            raise ValueError(f"Incomplete axiom reports: {name}")
+        reports += len(seen)
+        checked += 1
+    if not checked:
+        raise ValueError("Missing pinned proof source")
+    print(f"Lean {pinned_lean_version()} checked {checked} sources and {reports} axiom reports", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify-current", action="store_true",
+                        help="Check all pinned Compass proofs with the current FormalGen compiler")
     parser.add_argument("--replay", choices=[d for group in GROUPS for d in group] + list(COMPASS_PAIRS),
                         help="Additionally run the selected verifier's original callbacks and Lean")
     args = parser.parse_args()
@@ -103,6 +133,8 @@ def main():
         audit(lane)
     print(f"Checked {len(COMPASS_PAIRS)} verifier hashes, receipt pairs and typed chains (Compass policy)",
           flush=True)
+    if args.verify_current or args.replay:
+        check_current(None if args.verify_current else args.replay)
     if args.replay:
         folder = COMPASS / args.replay
         sys.path.insert(0, str(folder))
@@ -111,14 +143,18 @@ def main():
             raise ValueError("Unexpected verifier")
         import verify
         if args.replay in COMPASS_PAIRS:
-            replay_compass(args.replay, verify)
+            from FORMALGEN.formalgen.lean_certifier import historical_compass_replay
+            with historical_compass_replay():
+                replay_compass(args.replay, verify)
         else:
             # Older lanes import FormalGen as a top-level package and provide their own proof policy.
             from formalgen.paired import verify_pair
             if verify.HERE != folder:
                 raise ValueError("Unexpected verifier directory")
-            verify_pair(verify.HERE, verify.NAMES, verify.FILES, proof=verify.proof, bridge=verify.bridge,
-                        replay=verify.replay, seal=verify.seal, encode=verify.encode)
+            from formalgen.lean_certifier import historical_compass_replay
+            with historical_compass_replay():
+                verify_pair(verify.HERE, verify.NAMES, verify.FILES, proof=verify.proof, bridge=verify.bridge,
+                            replay=verify.replay, seal=verify.seal, encode=verify.encode)
         print("Exact replay passed", args.replay)
 
 

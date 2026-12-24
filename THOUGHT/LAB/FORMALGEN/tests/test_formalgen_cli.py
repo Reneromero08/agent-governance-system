@@ -10,7 +10,7 @@ Coverage:
   * canonical JSON for the declarative XOR tape example and fail-closed loading
     of invalid JSON, bad provenance, bad math types, malformed dimensions,
     non-finite bounds, unknown/duplicate keys and missing required fields;
-  * ``cli.py check --json`` end to end (real Lean 4.35 kernel when installed),
+  * ``cli.py check --json`` end to end (real Lean 4 kernel when installed),
     including discovery and certification of ``example_cat_cas_xor_tape_json``;
   * fail-closed negative control: ``cli.py check <bad.mechanism.json>`` exits 1;
   * ``cli.py graph --json`` and ``cli.py certify ... --json`` strict JSON output.

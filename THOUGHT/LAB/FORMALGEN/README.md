@@ -9,7 +9,7 @@ The design is an adaptation of Marom & Buehler, `arXiv:2611.41809v1` ("FormalGen
 applied to AGS/THOUGHT/LAB and chained to the Lab's
 `thought.catalytic_receipt.v1` custody primitive.
 
-- **Status:** frontier instrument, calibrated on a 12-mechanism Lab corpus + live `Lean 4.35.0` kernel auto-discovery.
+- **Status:** frontier instrument, calibrated on a 12-mechanism Lab corpus + live `Lean 4.37.1` kernel auto-discovery.
 - **Door:** `FORMALGEN/` (pillar `P2_FORMULA`, shared by CAT_CAS / EIGEN_HOLO /
   FORMULA / AGENTS).
 - **Quick Frontier Recipe (How to use FormalGen correctly in any theory directory):**
@@ -25,7 +25,7 @@ applied to AGS/THOUGHT/LAB and chained to the Lab's
          upstream_receipt_hash=prev_receipt_hash,  # optional
      )
      ```
-  3. Audit your theory directory before committing (strict mode checks connectivity, Lean locks and evidence seals; add `--verify-lean` to re-run Lean 4.35 live):
+  3. Audit your theory directory before committing (strict mode checks connectivity, Lean locks and evidence seals; add `--verify-lean` to re-run Lean 4.37.1 live):
      `python3 THOUGHT/LAB/FORMALGEN/cli.py audit <your_theory_dir> --strict --verify-lean`
      Cross-directory upstream links (`FG-REC-005`) are reported as advisories in single-directory `audit` and enforced strictly by `cli.py check` / `cli.py check --changed`.
 - **Pre-commit gate:** `CAT_CAS/tools/lab_gate.py --changed` runs `FORMALGEN/cli.py check --require-equations --changed` plus the fast adversarial gate `FORMALGEN/tests/test_formalgen_fast_gate.py` whenever FormalGen or its pinned dependencies are staged.
@@ -82,7 +82,7 @@ reports verified counts, any gaps, and separately lists drafts. With file
 arguments it checks just those files. `FormalGenPipeline.register_mechanism(...)` and `certify_chain(...)` default
 to `require_equations=True`, rejecting prose-only verified records and opaque
 chains unless `require_equations=False` is passed explicitly. Seals bind
-`lean_lock_sha256` directly to the executable Lean 4.35.0 equation proof
+`lean_lock_sha256` directly to the executable Lean 4.37.1 equation proof
 (`equation_lock_sha256`) for every verified mechanism.
 
 Use `computed_output` to consume a chain result. It is populated only after
@@ -475,8 +475,13 @@ From `THOUGHT/LAB`, run `python3 -B _refactor/paired_replay.py` to check
 the experiments. Add `--replay online_map` for one of the eight Compass
 adapter cases, or `--replay active_inquiry` or `--replay blind_geometry` for
 the two older families. Each live replay uses the experiment's own callbacks
-and compares both receipts byte for byte. It needs Lean 4.35.0 and managed
-disk-backed Scratch. The command has no publication mode. A match reproduces
+and compares both receipts byte for byte. Use `--verify-current` to check
+all pinned Compass source hashes and theorem reports on the active Lean release.
+For a historical `--replay`, the runner first checks the selected source on
+the active release. It then uses the original 4.35.0 compiler for the archived
+callbacks because the exact version string is part of the sealed bytes.
+This needs both toolchains and managed disk-backed Scratch.
+The command has no publication mode. A match reproduces
 the recorded outcome, including any failed experiment criteria.
 
 ## 1. Why this exists
@@ -603,7 +608,7 @@ The repair contract has three independent, fail-closed checks:
 | :--- | :--- |
 | **Lock guard** (`verify_repair_preserves_lock`) | Every proof body between `-- BEGIN_PROOF:<id>` and `-- END_PROOF:<id>` is blanked to `<PROOF_SLOT:<id>>` and the skeleton is SHA-256'd. A repair that changes **one character** of any definition, assumption or theorem statement yields `LOCK_VIOLATION`. |
 | **Axiom / unfinished-work audit** (`audit_lean_certificate`) | Rejects `sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `implemented_by`, and refuses a certificate missing `set_option autoImplicit false`. |
-| **Kernel execution** (`certify_lean_source`) | Requires a version-verified Lean 4.35.0 binary (`--version` checked against `CAT_CAS/_lib/lean/lean-toolchain`), compiles the certificate, enforces `#print axioms` allowlisting (`propext`, `Classical.choice`, `Quot.sound`), and rejects any unexpected compiler output (including `stop` / `sorry` warnings and `#eval`). If no verified Lean binary is available, verification **fails closed** (`passed=False`, `status="audited_no_lean_binary"`). |
+| **Kernel execution** (`certify_lean_source`) | Requires a version-verified Lean 4.37.1 binary (`--version` checked against `FORMALGEN/lean-toolchain`), compiles the certificate, enforces `#print axioms` allowlisting (`propext`, `Classical.choice`, `Quot.sound`), and rejects any unexpected compiler output (including `stop` / `sorry` warnings and `#eval`). If no verified Lean binary is available, verification **fails closed** (`passed=False`, `status="audited_no_lean_binary"`). |
 
 Tactic-only edits *inside* proof blocks are allowed, because the lock hash ignores
 them by construction; that is the only degree of freedom a repair agent gets.
@@ -616,7 +621,7 @@ and rebuild both receipts. Because v1 seals are unkeyed SHA-256 commitments,
 offline auditing detects accidental edits rather than deliberate resealing;
 pass `--verify-lean` (or run `check --changed`, which re-verifies staged
 evidence against live Lean automatically) to confirm the backing mechanism
-passes the live Lean 4.35.0 kernel, and pin Compass studies in
+passes the live Lean 4.37.1 kernel, and pin Compass studies in
 `formalgen/compass_pins.json`. Auditors reject decimal tokens that lose
 precision when read and written as JSON numbers, allow valid embedded root
 custody receipts (tape/holo/chat) inside the payload while verifying them
@@ -784,12 +789,21 @@ print(t.all_required_filled, f.feasible, f.reason, f.exact_rational_verified)
 
 ### Lean kernel for certification
 
+FormalGen requires its [Lean pin](lean-toolchain) to agree with the
+[shared library pin](../CAT_CAS/_lib/lean/lean-toolchain). Install that release
+with `elan toolchain install "$(cat FORMALGEN/lean-toolchain)"` from the Lab
+root if needed. This leaves the global default unchanged. A missing,
+malformed or mismatched pin disables certification. Explicit
+`THOUGHT_LEAN_BIN` and `LEAN_BIN` overrides must match the pin too.
+Keep the original compiler and dependency pins when replaying external
+Lean projects. Their compiled modules are specific to that toolchain.
+
 ```bash
-# Check the installed toolchain
-command -v lean
+# From THOUGHT/LAB, check the compiler selected by FormalGen
+PYTHONPATH=FORMALGEN python3 -B -c 'from formalgen import find_lean_binary; print(find_lean_binary())'
 
 # with Lean 4 installed, the same certificate is kernel-checked ("lean_kernel_verified")
-# pinned toolchain: leanprover/lean4:v4.35.0 (CAT_CAS/_lib/lean/lean-toolchain)
+# pinned toolchain: leanprover/lean4:v4.37.1 (FORMALGEN/lean-toolchain)
 ```
 
 ---

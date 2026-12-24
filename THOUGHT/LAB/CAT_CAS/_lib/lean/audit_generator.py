@@ -41,7 +41,7 @@ import CatCasLib
 /-!
 # Formal Axiom Audit (`AxiomAudit.lean`)
 
-Prints the exact Lean 4.35.0 kernel axiom dependencies of every audited theorem
+Prints the exact Lean 4 kernel axiom dependencies of every audited theorem
 in `CatCasLib`. Each theorem MUST depend only on subsets of
 `{propext, Classical.choice, Quot.sound}`: no unproved goals, no
 `Lean.ofReduceBool`, and no custom axioms.
@@ -96,7 +96,7 @@ def render(module: str, theorems: Sequence[str]) -> str:
     lines.append("/-!")
     lines.append("# Formal Axiom Audit (`AxiomAudit.lean`)")
     lines.append("")
-    lines.append("Prints the exact Lean 4.35.0 kernel axiom dependencies of every audited theorem")
+    lines.append("Prints the exact Lean 4 kernel axiom dependencies of every audited theorem")
     lines.append("in `" + module + "`. Each theorem MUST depend only on subsets of")
     lines.append("`{propext, Classical.choice, Quot.sound}`: no unproved goals, no")
     lines.append("`Lean.ofReduceBool`, and no custom axioms.")

@@ -1,4 +1,4 @@
-"""Lean 4.35 certificate generator, locked-statement repair guard, and axiom auditor.
+"""Lean 4 certificate generator, locked-statement repair guard, and axiom auditor.
 
 Implements FormalGen's core anti-cheating verification contract:
   1. Emits Lean 4 definitions, domain predicates, morphism signatures, and
@@ -20,6 +20,8 @@ import os
 import re
 import shutil
 import subprocess
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -87,7 +89,10 @@ _AXIOM_LINE_RE = re.compile(
 )
 _PRINT_AXIOMS_RE = re.compile(r"^\s*#print\s+axioms\s+(\S+)", re.MULTILINE)
 _LEAN_VERSION_RE = re.compile(r"Lean \(version (\d+\.\d+\.\d+),")
-_PINNED_VERSION_RE = re.compile(r":v?(\d+\.\d+\.\d+)$")
+_TOOLCHAIN_FILE = Path(__file__).resolve().parents[1] / "lean-toolchain"
+_CAT_CAS_ROOT = _TOOLCHAIN_FILE.parents[1] / "CAT_CAS"
+_HISTORICAL_REPLAY = ContextVar("formalgen_historical_replay", default=False)
+_PINNED_VERSION_RE = re.compile(r"leanprover/lean4:v(\d+\.\d+\.\d+)$")
 _VERSION_TUPLE_RE = re.compile(r"v?(\d+)\.(\d+)\.(\d+)")
 _DECL_THEOREM_RE = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)*(?:protected\s+)?(?:theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_'.]*)"
@@ -219,7 +224,7 @@ def extract_locked_skeleton(lean_source: str) -> Tuple[str, str]:
 
 
 def equation_lock_sha256(point_lean: str) -> str:
-    """Canonical SHA-256 of the executable Lean 4.35 equation proof (comments excluded)."""
+    """Canonical SHA-256 of the executable Lean 4 equation proof (comments excluded)."""
     lines = [
         ln.rstrip()
         for ln in point_lean.splitlines()
@@ -497,15 +502,27 @@ def _parse_axiom_output(out: str) -> Tuple[List[str], List[str]]:
     return seen, errors
 
 
+@contextmanager
+def historical_compass_replay():
+    """Only for the original 4.35.0 receipt comparison in paired_replay.py."""
+    token = _HISTORICAL_REPLAY.set(True)
+    try:
+        yield
+    finally:
+        _HISTORICAL_REPLAY.reset(token)
+
+
 def pinned_lean_version() -> Optional[str]:
-    """Return the Lab's pinned Lean version string (e.g. '4.35.0') when declared."""
-    lab_root = Path(__file__).resolve().parents[2]
-    tc_file = lab_root / "CAT_CAS" / "_lib" / "lean" / "lean-toolchain"
-    if not tc_file.is_file():
+    """Require the FormalGen and shared Lean projects to agree on a stable release."""
+    try:
+        raw = _TOOLCHAIN_FILE.read_text(encoding="utf-8").strip()
+        shared = (_CAT_CAS_ROOT / "_lib/lean/lean-toolchain").read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeError):
         return None
-    raw = tc_file.read_text(encoding="utf-8").strip()
-    m = _PINNED_VERSION_RE.search(raw)
-    return m.group(1) if m else None
+    match = _PINNED_VERSION_RE.fullmatch(raw)
+    if not match or raw != shared:
+        return None
+    return "4.35.0" if _HISTORICAL_REPLAY.get() else match.group(1)
 
 
 def _toolchain_sort_key(tc_dir: Path) -> Tuple[int, Tuple[int, ...], str]:
@@ -554,6 +571,8 @@ def _verify_lean_binary(candidate: str, expected_version: Optional[str]) -> bool
 def find_lean_binary() -> Optional[str]:
     """Locate and version-verify Lean 4 across env override, PATH, ELAN_HOME/bin, and toolchains."""
     expected = pinned_lean_version()
+    if expected is None:
+        return None
     for env_key in ("THOUGHT_LEAN_BIN", "LEAN_BIN"):
         override = os.environ.get(env_key)
         if override:
@@ -571,16 +590,9 @@ def find_lean_binary() -> Optional[str]:
 
     toolchains_dir = elan_home / "toolchains"
     if toolchains_dir.is_dir():
-        # Prefer the CAT_CAS pinned toolchain when present (e.g. leanprover/lean4:v4.35.0)
-        lab_root = Path(__file__).resolve().parents[2]
-        tc_file = lab_root / "CAT_CAS" / "_lib" / "lean" / "lean-toolchain"
-        if tc_file.is_file():
-            raw = tc_file.read_text(encoding="utf-8").strip()
-            if raw:
-                slug = raw.replace("/", "--").replace(":", "---")
-                cand = toolchains_dir / slug / "bin" / f"lean{exe_suffix}"
-                if cand.is_file() and _verify_lean_binary(str(cand), expected):
-                    return str(cand)
+        preferred = toolchains_dir / f"leanprover--lean4---v{expected}" / "bin" / f"lean{exe_suffix}"
+        if preferred.is_file() and _verify_lean_binary(str(preferred), expected):
+            return str(preferred)
         for tc in sorted(toolchains_dir.iterdir(), key=_toolchain_sort_key, reverse=True):
             cand = tc / "bin" / f"lean{exe_suffix}"
             if cand.is_file() and _verify_lean_binary(str(cand), expected):

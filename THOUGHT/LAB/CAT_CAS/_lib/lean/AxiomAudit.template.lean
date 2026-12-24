@@ -4,7 +4,7 @@ import CatalyticNC
 /-!
 # Formal Axiom Audit (`AxiomAudit.lean`)
 
-Prints the exact Lean 4.35.0 kernel axiom dependencies of EVERY main theorem in `CatalyticNC`.
+Prints the exact Lean 4 kernel axiom dependencies of EVERY main theorem in `CatalyticNC`.
 Every theorem MUST depend ONLY on subsets of `{propext, Classical.choice, Quot.sound}`
 (ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO custom axioms).
 -/

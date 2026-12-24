@@ -5,7 +5,7 @@ Subcommands
 -----------
 ``check``
     Register mechanisms through the full :class:`FormalGenPipeline`
-    (source review + Lean 4.35 kernel certificate + canonical
+    (source review + Lean 4 kernel certificate + canonical
     ``thought.catalytic_receipt.v1`` receipt) and fail closed on any rejection.
 
     * ``check [path ...]`` -- check exactly the listed ``*.mechanism.json`` files.
@@ -1458,7 +1458,7 @@ def _print_audit(payload: Dict[str, Any]) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="formalgen",
-        description="FormalGen category-theoretic verification CLI (Lean 4.35).",
+        description="FormalGen category-theoretic verification CLI (Lean 4).",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -1504,7 +1504,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     audit.add_argument("directory", help="theory directory containing *.mechanism.json files")
     audit.add_argument("--strict", action="store_true", help="fail closed on isolated islands or unchained receipts")
-    audit.add_argument("--verify-lean", action="store_true", help="re-verify each sealed mechanism with live Lean 4.35")
+    audit.add_argument("--verify-lean", action="store_true", help="re-verify each sealed mechanism with live Lean 4")
     audit.add_argument("--json", dest="json_output", action="store_true", help="strict JSON output")
 
     return parser

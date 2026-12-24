@@ -1,4 +1,8 @@
 -- SPDX-License-Identifier: Apache-2.0
+import CommRing
+import Ring
+import Mat
+
 /-!
 # CAT_CAS shared zero-Mathlib Lean 4 library
 
@@ -36,7 +40,3 @@ subsets of `{propext, Classical.choice, Quot.sound}`. Per-stage
 `AxiomAudit.lean` stubs are rendered with `audit_generator.py` instead of being
 hand-maintained.
 -/
-
-import CommRing
-import Ring
-import Mat

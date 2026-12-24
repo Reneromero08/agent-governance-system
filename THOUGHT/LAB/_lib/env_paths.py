@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import subprocess
 import shutil
 import sys
 from pathlib import Path, PureWindowsPath
@@ -170,46 +172,40 @@ def qgt_diffgeo_library() -> Path:
     return (outputs_dir("qgt") / "libdiffgeo.so").resolve()
 
 
-def _preferred_lean_toolchain_slug() -> Optional[str]:
-    tc_file = lab_root() / "CAT_CAS" / "_lib" / "lean" / "lean-toolchain"
-    if tc_file.is_file():
-        raw = tc_file.read_text(encoding="utf-8").strip()
-        if raw:
-            # elan stores "leanprover/lean4:v4.35.0" as "leanprover--lean4---v4.35.0"
-            return raw.replace("/", "--").replace(":", "---")
-    return None
-
-
 def _resolve_elan_tool(tool_name: str, env_keys: Tuple[str, ...]) -> Optional[str]:
+    """Accept only binaries reporting the stable release used by both Lab projects."""
+    try:
+        pin = (lab_root() / "CAT_CAS/_lib/lean/lean-toolchain").read_text(encoding="utf-8").strip()
+        other = (lab_root() / "FORMALGEN/lean-toolchain").read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeError):
+        return None
+    match = re.fullmatch(r"leanprover/lean4:v(\d+\.\d+\.\d+)", pin)
+    if not match or pin != other:
+        return None
+    version = re.escape(match.group(1))
+    pattern = (rf"^Lean \(version {version}," if tool_name == "lean"
+               else rf"^Lake version .*\(Lean version {version}\)")
+
+    def verified(candidate):
+        if not candidate or not Path(candidate).is_file():
+            return None
+        try:
+            proc = subprocess.run([candidate, "--version"], text=True, capture_output=True, timeout=10)
+        except (OSError, UnicodeError, subprocess.SubprocessError):
+            return None
+        return str(candidate) if proc.returncode == 0 and re.match(pattern, proc.stdout) else None
+
     for key in env_keys:
-        override = os.environ.get(key)
-        if override and Path(override).is_file():
-            return override
-    cfg_val = _load_env_cfg().get(f"{tool_name}_exe")
-    if cfg_val and Path(cfg_val).is_file():
-        return cfg_val
-    on_path = shutil.which(tool_name)
-    if on_path:
-        return on_path
-
-    elan_home = Path(os.environ.get("ELAN_HOME") or (Path.home() / ".elan"))
-    exe_suffix = ".exe" if os.name == "nt" else ""
-    direct = elan_home / "bin" / f"{tool_name}{exe_suffix}"
-    if direct.is_file():
-        return str(direct)
-
-    toolchains_dir = elan_home / "toolchains"
-    if toolchains_dir.is_dir():
-        preferred = _preferred_lean_toolchain_slug()
-        if preferred:
-            cand = toolchains_dir / preferred / "bin" / f"{tool_name}{exe_suffix}"
-            if cand.is_file():
-                return str(cand)
-        for tc in sorted(toolchains_dir.iterdir(), reverse=True):
-            cand = tc / "bin" / f"{tool_name}{exe_suffix}"
-            if cand.is_file():
-                return str(cand)
-    return None
+        if os.environ.get(key):
+            return verified(os.environ[key])
+    configured = _load_env_cfg().get(f"{tool_name}_exe")
+    if configured:
+        return verified(configured)
+    home = Path(os.environ.get("ELAN_HOME") or (Path.home() / ".elan"))
+    exe = tool_name + (".exe" if os.name == "nt" else "")
+    slug = pin.replace("/", "--").replace(":", "---")
+    return (verified(home / "toolchains" / slug / "bin" / exe)
+            or verified(shutil.which(tool_name)) or verified(home / "bin" / exe))
 
 
 def lean_exe() -> Optional[str]:

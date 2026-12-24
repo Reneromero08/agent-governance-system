@@ -689,7 +689,7 @@ def certify_mechanism_with_evidence(
 ) -> Dict[str, Any]:
     """One-call Frontier helper: Lean-certify a .mechanism.json and seal a chained evidence receipt.
 
-    Binds ``evidence_payload`` -> ``mechanism_receipt`` (Lean 4.35 kernel + numerical checks)
+    Binds ``evidence_payload`` -> ``mechanism_receipt`` (Lean 4 kernel + numerical checks)
     -> optional ``upstream_receipt_hash`` under ``thought.catalytic_receipt.v1`` so frontier
     scripts never emit unchained or mechanism-detached evidence receipts.
     """

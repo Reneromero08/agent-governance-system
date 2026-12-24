@@ -128,6 +128,51 @@ def test_fast_lean_bypasses_fail_closed():
     assert not rep_res.passed and rep_res.status == "failed"
 
 
+def test_formalgen_owns_its_stable_pin(monkeypatch, tmp_path):
+    from formalgen import lean_certifier as cert
+
+    assert cert.pinned_lean_version() == "4.37.1"
+    pin = tmp_path / "lean-toolchain"
+    monkeypatch.setattr(cert, "_TOOLCHAIN_FILE", pin)
+    assert cert.find_lean_binary() is None
+    for bad in ("", "leanprover/lean4:stable", "unrelated:v4.37.1", "leanprover/lean4:v4.37.1-rc1",
+                "leanprover/lean4:v4.36.0"):
+        pin.write_text(bad, encoding="utf-8")
+        assert cert.pinned_lean_version() is None
+        assert cert.find_lean_binary() is None
+
+
+def test_archived_pair_version_is_scoped():
+    from formalgen import lean_certifier as cert
+
+    assert cert.pinned_lean_version() == "4.37.1"
+    with pytest.raises(RuntimeError):
+        with cert.historical_compass_replay():
+            assert cert.pinned_lean_version() == "4.35.0"
+            raise RuntimeError("aborted replay")
+    assert cert.pinned_lean_version() == "4.37.1"
+
+
+def test_automatic_discovery_skips_a_different_path_version(monkeypatch, tmp_path):
+    from formalgen import lean_certifier as cert
+
+    monkeypatch.delenv("THOUGHT_LEAN_BIN", raising=False)
+    monkeypatch.delenv("LEAN_BIN", raising=False)
+    monkeypatch.setenv("ELAN_HOME", str(tmp_path))
+    version = cert.pinned_lean_version()
+    preferred = tmp_path / "toolchains" / f"leanprover--lean4---v{version}" / "bin" / "lean"
+    preferred.parent.mkdir(parents=True)
+    preferred.write_text("#!/bin/sh\necho 'Lean (version " + version + ", test, Release)'\n")
+    preferred.chmod(0o755)
+    old = tmp_path / "lean"
+    old.write_text("#!/bin/sh\necho 'Lean (version 4.35.0, test, Release)'\n")
+    old.chmod(0o755)
+    monkeypatch.setenv("PATH", str(tmp_path))
+    assert find_lean_binary() == str(preferred)
+    monkeypatch.setenv("LEAN_BIN", str(old))
+    assert find_lean_binary() is None
+
+
 def test_fast_lean_binary_pinning_and_no_lean_fail_closed(monkeypatch, tmp_path):
     monkeypatch.delenv("THOUGHT_LEAN_BIN", raising=False)
     monkeypatch.setenv("LEAN_BIN", "/bin/true")
