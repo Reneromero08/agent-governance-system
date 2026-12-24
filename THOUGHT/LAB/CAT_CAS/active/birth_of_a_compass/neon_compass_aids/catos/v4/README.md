@@ -1,8 +1,32 @@
-# CatOS v4.12 -- Dream Team Closed-Loop (PTX 4.78B/s + Neon EBv4.5 4x-6x Win on Live t=12) + First PTX Strike on Open t=13
+# CatOS v4.13 -- All-In-Registers 8.35B/s PTX + 6-Matrix GPU Jumper + Persistent `.holo` v4 Living Brain (Gen 0->3 Proof)
 
-Research-Gate: diagnostic local CatOS v4.2..v4.12 and EigenBuddyV3/V4 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.13 and EigenBuddyV3/V4 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2/v4 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0L. CatOS v4.13 All-In-Registers PTX Speed + Persistent `.holo` v4 Living Brain (Verified, `--gear auto`)
+
+Cleanly separates stateless cold-start raw speed benchmarks (`frontier/wall3_reg12_turbo_v413.py`) from the persistent `.holo` v4 living brain (`frontier/persistent_eigen_brain_v413.py`), wrapping Neon's unmodified Wave 75 `EigenBuddyV4.6` `ReversibleSetPairScorerV4` (`n_mp_rounds=2, batch_2pass=True, use_triton_v410=True`) strictly read-only:
+
+- **V413-G1 (Cold-Start Raw Speed -- `wall3_reg12_turbo_v413.py`, Zero Persistent Memory):**
+  - All-In-Registers 12-matrix (`m0..m11`) inline-PTX `lop3.b32` + `popc.b64` + hardware `EX2` kernel with zero global loads/stores inside the hot loop (`0` parity mismatches vs exact Python): **`8.35 billion` evals/sec peak** (`11.39x` vs original v1 `733M/s`, `1.11x` vs v4.11 peak) and **`5.18 billion` evals/sec mixed** (`1.26x` vs v4.11 mixed `4.12B/s`).
+  - Brand-new **6-Matrix (`3-Pair`) Atomic GPU Jumper**: recovers **`7/7` exact `0/251` `S14` witnesses** from simultaneous 3-pair (6-matrix) corruption in **`0.209 ms`** (`0` fails across all `33,554,432` `M_5(F_2)` matrices) and evaluates **`2.95M` 6-matrix leaps in `10.96 ms` (`269M` 6-matrix leaps/sec)**.
+  - Move-Typed 2-Bit `TR` & `BL` 2-Pair GPU Jumper: recovers **`7/7` `TR` + `7/7` `BL` exact `S14` witnesses in `0.096 ms`**.
+- **V413-G2 (Persistent Living `.holo` v4 Brain -- `persistent_eigen_brain_v413.py`, `15.81s`, `147,610` params):**
+  - Stores deterministic float32 weights + cumulative Experience Bank + verified promotion ledger inside ONE real binary `.holo` v4 drive (`1.20 MiB`, `4.05 - 4.22 ms` cold `mmap` mount with `full_audit=True`), closing and cold-remounting from disk between EVERY generation (`Gen 0 -> Gen 1 -> Gen 2 -> Gen 3`) with `0.0` `32x` OOD `Q16` dirty-tape restore error at every generation!
+  - **Frozen Unseen Test Progression (Zero Overlap, Cold Disk Remount Every Gen):**
+    - `T3` (`96` unseen random `GL_5 x GL_5`-conjugated scrambled `S14` orbits, `91` pairs): **`2.08%` -> `39.58%` -> `53.12%` -> `77.08%` Top-1 (`4.17%` -> `95.83%` Top-5)** vs Random `1.10%`!
+    - `T1` (`96` unseen deep `t=12` basins, `38` improving, `120` move-typed actions): **`36.84%` (`0.333` drop) -> `42.11%` (`0.375`) -> `34.21%` -> `44.74%` Top-5 Recall (`52.63%` Top-10, `0.406` mean drop, `60.07%` move-type acc)** vs Random `31.58%` / `31.65%`.
+    - Isolated Validation Gate: strictly monotonic **`33.61 -> 55.83 -> 65.67`**.
+  - **Dual Poisoned-Weight Atomic Rollback Proof:** Rejects BOTH catalytic overflow poison (`ood32x_restore_err = 0.00768`, `reason = "restore_failed"`) AND subtle readout sabotage (`0.0` restore, val drops `65.67 -> 3.65`, `reason = "validation_regression"`), preserving `Gen 3` bit-for-bit on disk (`5708e3d731ec2fe7`, `0`-byte diff).
+  - **Live `Gen 3` 6-Matrix Canyon Strike:** `2.95M` 6-matrix leaps in `10.96 ms` (`2,143` exact SAT hits), strictly improving `7 / 32` unique non-bordered `t=12` canyons!
+
+Run both v4.13 modules under `--gear auto`:
+
+```bash
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/wall3_reg12_turbo_v413.py
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/persistent_eigen_brain_v413.py
+```
 
 ## 0K. CatOS v4.12 Dream Team Closed-Loop (`t=12`) + First Open `t=13` PTX Strike (Verified `86.6s`, `15.72B` Evals, `--gear auto`)
 

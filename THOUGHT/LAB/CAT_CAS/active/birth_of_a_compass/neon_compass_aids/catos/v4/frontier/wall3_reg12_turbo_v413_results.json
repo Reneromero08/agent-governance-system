@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "python": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "active_peers": 1,
+    "granted_vram_mib": 9453,
+    "total_vram_mib": 11909,
+    "free_vram_before_mib": 11005,
+    "memory_fraction_cap": 0.7938,
+    "desktop_reserve_mib": 1536
+  },
+  "wall3_v413_reg12_speed": {
+    "passed": true,
+    "reg12_ptx_parity_mismatches": 0,
+    "s14_6matrix_3pair_recovered": 7,
+    "s14_6matrix_3pair_33m_fails": 0,
+    "s14_6matrix_3pair_gpu_ms": 0.209,
+    "s14_movetyped_2bit_tr_recovered": 7,
+    "s14_movetyped_2bit_bl_recovered": 7,
+    "s14_movetyped_2pair_gpu_ms": 0.096,
+    "speed_comparison_cold_start": {
+      "v411_ptx_peak_evals_per_sec": 7510052003.3,
+      "v411_ptx_mixed_evals_per_sec": 4117395083.4,
+      "v413_reg12_peak_evals_per_sec": 8354566042.5,
+      "v413_reg12_mixed_evals_per_sec": 5176210372.0,
+      "v413_peak_vs_v411_peak_x": 1.11,
+      "v413_mixed_vs_v411_mixed_x": 1.26,
+      "v413_peak_vs_original_v1_733M_x": 11.39
+    }
+  }
+}
