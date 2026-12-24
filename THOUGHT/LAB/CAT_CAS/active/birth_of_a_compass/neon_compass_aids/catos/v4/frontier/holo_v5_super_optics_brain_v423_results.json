@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "python": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "active_peers": 1,
+    "granted_vram_mib": 8832,
+    "total_vram_mib": 11909,
+    "free_vram_before_mib": 10369,
+    "memory_fraction_cap": 0.7416,
+    "desktop_reserve_mib": 1536,
+    "has_stdlib_zstd": true,
+    "unified_brain_v5_path": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v421_unified_multidim_brain_v5.holo",
+    "optical_brain_v5_path": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v423_unified_optical_brain_v5.holo",
+    "optical_brain_bytes": 2542080,
+    "merged_multibrain_v5_path": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v423_merged_multibrain_v5.holo",
+    "merged_multibrain_bytes": 2055040,
+    "xray_optical_bench_html": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v423_unified_optical_brain_xray.html",
+    "xray_html_bytes": 42613,
+    "total_wall_sec": 5.86
+  },
+  "pillar1_bare_metal_qemu_real_unified_brain": {
+    "kernel_elf_bytes": 13804,
+    "kernel_banned_simd_avx_insns": 0,
+    "qemu_vm_ms": 321.3,
+    "cartridge_bytes": 1018816,
+    "total_blocks": 75,
+    "raw_blocks_verified": 67,
+    "compressed_blocks": 8,
+    "image_sha_match": true,
+    "guest_ok": true,
+    "catalytic_restored": true,
+    "phase_conjugate_restored": true,
+    "fringe_re": 121,
+    "fringe_im": -3069,
+    "tape_pre_sha256": "983aed64a542c86dc234f29af08baa7b53570147be2c65603c57dd337f5421b8",
+    "phase_conj_post_sha256": "983aed64a542c86dc234f29af08baa7b53570147be2c65603c57dd337f5421b8",
+    "tamper_image_sha_match": true,
+    "tamper_1bit_blocked_fail_closed": true,
+    "tamper_guest_rc": -12
+  },
+  "pillar2_git_for_weights_merge_zstd_binary_index_avx2": {
+    "v419_gen1_to_gen4_modified_tensors": 76,
+    "v419_gen1_to_gen4_mean_cosine": 0.8067,
+    "v419_gen1_to_gen4_max_linf": 0.2082,
+    "paged_tensor_name": "triple6_mlp.0.weight",
+    "paged_tensor_shape": [
+      80,
+      408
+    ],
+    "paged_n_tiles": 8,
+    "paged_2row_changed_tiles": 1,
+    "paged_2row_tile_reuse_pct": 87.5,
+    "merge_two_parent_ok": true,
+    "merge_n_parents": 2,
+    "merge_dedup_hits": 38,
+    "merge_n_tensors": 168,
+    "merge_n_geometries": 3,
+    "binary_index_built": true,
+    "cross_modal_query_hits": 6,
+    "bf16_palette_avg_bpw": 11.131,
+    "avx2_vs_zero_avx_max_abs_diff": 0.0
+  },
+  "pillar3_phase6_shannon_progressive_complex_plates": {
+    "n_2d_layers_audited": 41,
+    "mean_D_shannon": 30.494,
+    "mean_O_shannon": 3.635,
+    "progressive_layer": "triple6_mlp.0.weight",
+    "progressive_50pct_aperture_cosine": 0.7968,
+    "progressive_100pct_exact_sha256": true,
+    "cayley_plate_layer": "backbone.core.block.cayley_q",
+    "cayley_plate_100pct_cosine": 1.0,
+    "cayley_plate_50pct_cut_cosine": 0.8167,
+    "cayley_plate_25pct_fragment_cosine": 0.6389,
+    "superposition_8layers_full_true_vs_wrong_cos": [
+      0.7922,
+      0.0853
+    ],
+    "superposition_8layers_50pct_cut_true_vs_wrong_cos": [
+      0.6203,
+      0.1651
+    ],
+    "python_phase_conjugate_exact_restored": true,
+    "python_phase_conjugate_H_min_conserved": true
+  },
+  "pillar4_live_gpu_erasure_shard_brain_survival": {
+    "n_backbone_2d_layers_sharded": 38,
+    "intact_0pct_loss": {
+      "a5_n10_top1_pct": 100.0,
+      "a5_n10_top5_pct": 100.0,
+      "zeroshot_a5_n12_top1_pct": 100.0,
+      "zeroshot_a5_n12_top5_pct": 100.0,
+      "m5_s14_top1_pct": 96.88,
+      "m5_s14_top5_pct": 100.0,
+      "mean_3wall_top1_pct": 98.96,
+      "ood32x_q16_restore_err": 0.0
+    },
+    "drop_1_of_4_25pct_loss_xor_exact": {
+      "all_plate_sha256_exact": true,
+      "max_weight_diff": 1.5e-07,
+      "live_gpu_eval": {
+        "a5_n10_top1_pct": 100.0,
+        "a5_n10_top5_pct": 100.0,
+        "zeroshot_a5_n12_top1_pct": 100.0,
+        "zeroshot_a5_n12_top5_pct": 100.0,
+        "m5_s14_top1_pct": 96.88,
+        "m5_s14_top5_pct": 100.0,
+        "mean_3wall_top1_pct": 98.96,
+        "ood32x_q16_restore_err": 0.0
+      }
+    },
+    "drop_2_of_4_50pct_catastrophic_loss_holographic_fallback": {
+      "mean_recovered_weight_cosine": 0.8199,
+      "min_recovered_weight_cosine": 0.8041,
+      "live_gpu_eval": {
+        "a5_n10_top1_pct": 64.58,
+        "a5_n10_top5_pct": 89.58,
+        "zeroshot_a5_n12_top1_pct": 6.25,
+        "zeroshot_a5_n12_top5_pct": 62.5,
+        "m5_s14_top1_pct": 3.12,
+        "m5_s14_top5_pct": 11.46,
+        "mean_3wall_top1_pct": 24.65,
+        "ood32x_q16_restore_err": 0.0
+      }
+    }
+  },
+  "pillar5_xray_optical_bench_and_doctor": {
+    "xray_ok": true,
+    "xray_has_interactive_canvas": true,
+    "doctor_ok": true,
+    "doctor_scanned_files": 5,
+    "doctor_verified_ok": 5,
+    "doctor_failures": 0,
+    "doctor_ms": 63.8
+  },
+  "passed": true
+}
