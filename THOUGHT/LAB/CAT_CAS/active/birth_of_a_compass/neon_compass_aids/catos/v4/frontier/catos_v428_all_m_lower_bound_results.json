@@ -1,0 +1,111 @@
+{
+  "research_gate": "diagnostic CatOS v4.28 pure Lean 4.37.1 verification of all-m F2 determinant-cancellation lower bounds",
+  "version": "catos_v428_all_m_det_lower_bound",
+  "passed": true,
+  "elapsed_s": 0.682,
+  "lean_version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "lean_file": "catos_v428_all_m_det_lower_bound.lean",
+  "returncode": 0,
+  "zero_sorry": true,
+  "zero_native_decide": true,
+  "zero_bv_decide_reflection": true,
+  "zero_mathlib": true,
+  "axiom_reports": [
+    "'CatOSv428AllMLowerBound.zero_col_kills_at_most_m' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CatOSv428AllMLowerBound.collision_basis_kills_m_plus_1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CatOSv428AllMLowerBound.xorSumVec_det2_diag' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CatOSv428AllMLowerBound.even_witness_length_even' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CatOSv428AllMLowerBound.all_m_even_det_cancellation_lb' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CatOSv428AllMLowerBound.all_m_odd_det_cancellation_lb' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "master_theorems": {
+    "covering_number_lb": "forall m >= 2: c(m; F_2) >= m + 2 (collision_basis_kills_m_plus_1)",
+    "exact_even_parity": "forall m >= 1: t_even % 2 = 0 (even_witness_length_even via xorSumVec_det2_diag)",
+    "even_witness_lb": "forall m >= 2: t_even*(m; F_2) >= m + 2 + (m % 2) (all_m_even_det_cancellation_lb)",
+    "odd_witness_lb": "forall m >= 2: t_odd*(m; F_2) >= m + 1 + (m % 2) (all_m_odd_det_cancellation_lb)"
+  },
+  "ladder": [
+    {
+      "m": 2,
+      "all_m_lean_lb_odd": 3,
+      "all_m_lean_lb_even": 4,
+      "tightest_known_lb_odd": 3,
+      "tightest_known_ub_odd": 3,
+      "tightest_known_ub_even": 4,
+      "all_m_lb_is_exact": true,
+      "status": "EXACT (sealed by all-m theorem alone!)"
+    },
+    {
+      "m": 3,
+      "all_m_lean_lb_odd": 5,
+      "all_m_lean_lb_even": 6,
+      "tightest_known_lb_odd": 5,
+      "tightest_known_ub_odd": 5,
+      "tightest_known_ub_even": 6,
+      "all_m_lb_is_exact": true,
+      "status": "EXACT (sealed by all-m theorem alone!)"
+    },
+    {
+      "m": 4,
+      "all_m_lean_lb_odd": 5,
+      "all_m_lean_lb_even": 6,
+      "tightest_known_lb_odd": 7,
+      "tightest_known_ub_odd": 7,
+      "tightest_known_ub_even": 8,
+      "all_m_lb_is_exact": false,
+      "status": "EXACT (v4.24 + v4.25 Lean 4)"
+    },
+    {
+      "m": 5,
+      "all_m_lean_lb_odd": 7,
+      "all_m_lean_lb_even": 8,
+      "tightest_known_lb_odd": 7,
+      "tightest_known_ub_odd": 13,
+      "tightest_known_ub_even": 14,
+      "all_m_lb_is_exact": false,
+      "status": "OPEN (first formal all-m lower bound!)"
+    },
+    {
+      "m": 6,
+      "all_m_lean_lb_odd": 7,
+      "all_m_lean_lb_even": 8,
+      "tightest_known_lb_odd": 7,
+      "tightest_known_ub_odd": 19,
+      "tightest_known_ub_even": 20,
+      "all_m_lb_is_exact": false,
+      "status": "OPEN (first formal all-m lower bound!)"
+    },
+    {
+      "m": 7,
+      "all_m_lean_lb_odd": 9,
+      "all_m_lean_lb_even": 10,
+      "tightest_known_lb_odd": 9,
+      "tightest_known_ub_odd": 29,
+      "tightest_known_ub_even": 30,
+      "all_m_lb_is_exact": false,
+      "status": "OPEN (first formal all-m lower bound!)"
+    },
+    {
+      "m": 8,
+      "all_m_lean_lb_odd": 9,
+      "all_m_lean_lb_even": 10,
+      "tightest_known_lb_odd": 9,
+      "tightest_known_ub_odd": 37,
+      "tightest_known_ub_even": 38,
+      "all_m_lb_is_exact": false,
+      "status": "OPEN (first formal all-m lower bound!)"
+    },
+    {
+      "m": 16,
+      "all_m_lean_lb_odd": 17,
+      "all_m_lean_lb_even": 18,
+      "tightest_known_lb_odd": 17,
+      "tightest_known_ub_odd": 547,
+      "tightest_known_ub_even": 548,
+      "all_m_lb_is_exact": false,
+      "status": "OPEN (first formal all-m lower bound!)"
+    }
+  ],
+  "honest_limits": "Proves a linear Omega(m) lower bound (m + 2 + m%2 even, m + 1 + m%2 odd) for ALL m >= 2 using purely elementary linear algebra and exact diagonal-sum parity. Closing the exponential gap between Omega(m) and Balanced-Schur O(2^{m/2}) remains honestly OPEN, as do C-Wall 0..4.",
+  "errors": []
+}
