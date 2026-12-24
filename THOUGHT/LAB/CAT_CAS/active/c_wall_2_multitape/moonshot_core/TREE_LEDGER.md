@@ -306,3 +306,6 @@ A logarithmic-space serial scan refutes a linear peak inference. [Finite replay]
 ### 2026-12-24 · KBQA · temporal_reuse · BRANCH_STATUS: PRUNED
 [Study](../catalytic_2026/TEMPORAL_REUSE.md) · Commuting cross-input changes with local stops and XOR-only output force c+d ≥ n for equality. Three interacting bits escape that model in polynomial visits. Indexed comparison matches the space.
 [Full S5](candidates/cand_s5_temporal.py) · 253 vs matched direct 207 bits at 128 and four times the transitions. The row survives. [KBQA-20261224083641](../../../../_refactor/handoffs/KBQA-20261224083641.md)
+### 2026-12-24 · KBQA · dirty_feedback · BRANCH_STATUS: PRUNED
+[Study](../catalytic_2026/DIRTY_FEEDBACK.md) · [Candidate](candidates/cand_s5_feedback.py) · Three dirty bits choose operations during row-free S5 regeneration. All 439,312 column returns exact. Four indistinguishable cleanup states require two extra bits at this interface.
+At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. Stop local dispatch tuning. [KBQA-20261224084920](../../../../_refactor/handoffs/KBQA-20261224084920.md)
