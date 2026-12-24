@@ -113,3 +113,12 @@ in interleaved order. **Active.** Close this access restriction.
 The bound survives discarding all products and returning a constant.
 Require the next mechanism to avoid charging unnecessary history,
 permit unlimited rereads and account for suspended generation.
+
+[Ninth test](GLOBAL_BRANCHING.md) gives an answer-only discovery
+algorithm using O((r+1) log² T) total bits for branching rank r.
+At w≥27 the last S5 write has exact rank w for every input under
+whole-sweep implications with separate head and overlapping adjacent
+tape predicates. An unrestricted joint truth table gives rank zero
+at exponential cost. **Active.** Require a compact joint relation
+with charged generation and implication tests. No general space
+lower bound follows from proof rank.

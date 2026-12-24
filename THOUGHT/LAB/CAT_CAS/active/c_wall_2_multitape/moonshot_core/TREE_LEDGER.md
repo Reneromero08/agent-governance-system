@@ -337,3 +337,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-24 · KBQA · global_crossings · BRANCH_STATUS: PRUNED
 [Study](../catalytic_2026/GLOBAL_CROSSINGS.md) · Even weak signed prediction with shared help can require many full trips. Direct small-space rereads escape. S5 embeds pair products but interleaves the two owners.
 [KBQA-20261224103023](../../../../_refactor/handoffs/KBQA-20261224103023.md) · Stop bounded-crossing prediction on these questions. The [active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) allows unlimited rereads.
+### 2026-12-24 · KBQA · global_branching · BRANCH_STATUS: OPEN
+[Study](../catalytic_2026/GLOBAL_BRANCHING.md) · General rank-r answer discovery costs O((r+1) log² T) bits. Prune separate head and adjacent tape assertions. The last balanced S5 write needs rank w at every w≥27.
+[KBQA-20261224104208](../../../../_refactor/handoffs/KBQA-20261224104208.md) · [Persistent goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) needs an efficiently generated joint interface. Full-state truth tables hide exponential cost.
