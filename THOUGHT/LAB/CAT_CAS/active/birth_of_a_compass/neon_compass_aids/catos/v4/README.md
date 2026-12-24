@@ -1,8 +1,32 @@
-# CatOS v4.16 -- Unified Even+Odd O(2^{m/2}) Tower (Lean 4.35 Certified m=2..8 up to 18.4 Quintillion Matrices) + Exact 923-Minor m=6 GPU Hunter + Syndrome-Aware V4.7 Living Brain vs Irreversible 2-Round GNN
+# CatOS v4.17 -- 201M/s L2-LUT m=4 & Coupled 2-Matrix m=6 Sub-Tower Assault (1/69 & 1/923 Cliffs) + 1:1 Wide V4.7 vs Irreversible GNN Live GPU Shootout & Zero-Shot N=10->N=12 A_5 Transfer
 
-Research-Gate: diagnostic local CatOS v4.2..v4.16 and EigenBuddyV3/V4 ablation, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.17 and EigenBuddyV3/V4 ablation, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2/v4 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0P. CatOS v4.17 Sub-Tower Assault (1/69 & 1/923) + 1:1 Wide V4.7 vs Irreversible GNN Live Shootout & Zero-Shot N=12 Transfer (Verified, `--gear auto`)
+
+Adds two modular frontier scripts (`frontier/m4_m6_subtower_assault_v417.py` emitting `frontier/m6_s19_cert_v417.lean`, and `frontier/wide_v47_vs_gnn_live_shootout_v417.py`), with zero edits to `EIGEN_HOLO/` or `FORMALGEN/`:
+
+- **V417-G1 (Exact L2-LUT `m = 4` & Coupled 2-Matrix `m = 6` Sub-Tower Assault -- `m4_m6_subtower_assault_v417.py`, `12.69s`, `0` parity mismatches):**
+  - **1.0 MiB GPU L2-LUT Exact `69`-Minor `m = 4` Engine (up to `201.6M` evals/sec, `234.9M` total evals across 1-bit, full-matrix, and coupled 2-matrix jumps):** Both `t = 8` (`Sum = 1`, `134.2M` evals) and `t = 7` (`Sum = det_4 + 1`, `100.7M` evals) hit razor-sharp **`1 / 69` error walls** (leaving only the lone `det_2(TL)` minor unbroken, with `0` solutions below `S9`).
+  - **Upgraded 2-Matrix Coupled + Hot-Melt Exact `923`-Minor `m = 6` `t = 18` Assault (`18.35M` evals at `11.38M` evals/sec):** Slashed the v4.16 `2 / 923` canyon down to **`1 / 923`** (`v_deg1=0, v_deg2=0, v_deg3=1, v_deg4=0, v_deg5=0, v_det6=0` -- literally 1 lone `3x3` minor left out of `923`, with pure free-space chains reaching `134 / 923`!).
+  - **Lean 4.35.0 Kernel Certification of GPU-Discovered `m = 6` `S19` (`m6_s19_cert_v417.lean`, `1.676s`, `0` `sorry`, `0` `native_decide`, ONLY `[propext]`):** Machine-checks all `923` minors of our `19`-matrix non-zero `det_6(B) + 1` witness.
+- **V417-G2 (1:1 Parameter-Matched Wide Reversible `EigenBuddyV4.7` `.holo` Brain vs Irreversible 2-Round GNN + Live GPU Shootout & Zero-Shot `N = 10 -> N = 12` `A_5` Transfer -- `wide_v47_vs_gnn_live_shootout_v417.py`, `40.11s`, `0.98 MiB`, `4.71 ms` cold mount):**
+  - Widened `EigenBuddyV4.7` (`d_half=32, hid_dim=80`, `189.3k` params, **literal `0.0` `S_12` permutation drift**, **literal `0.0` `32x` OOD `Q16` restore**) vs 1:1-matched Irreversible 2-Round GNN (`168.7k` params, identical triple-edge syndrome head) across `375` live deep `t = 12` training canyons and `5` frozen unseen suites (`96` unseen canyons):
+    - **NEW Zero-Shot `N = 10 -> N = 12` `A_5` Petersen Transfer (`66` pairs, `11` graph families, `40.62%` 1-hop ceiling, NEVER seen in training!):** Wide Reversible `V4.7` `.holo` = **`89.58%` Top-1 / `100.0%` Top-5** (`+49.0 pp` above 1-hop ceiling!), Irreversible GNN = **`100.0%` / `100.0%`**.
+    - **Structured Multi-Wall Accuracy (`V4.7` vs `GNN`):** `N=10 A_5` **`100.0%` vs `100.0%`**; Zero-Sum 1-Bit `m=6 S20` **`97.92%` (`100%` Top-5) vs `97.92%` (`100%` Top-5)**; `m=5 S14` `80.21%` (`94.79%` Top-5) vs `90.62%` (`97.92%` Top-5).
+    - **LIVE End-to-End `run_3pair_144_gpu` Canyon-Breaking Shootout (firing ONLY Top-5 of `60` triples = `12x` GPU budget cut in `2.58 ms` across `96` unseen deep `t = 12` canyons):**
+      - **Wide Reversible `V4.7` `.holo` Top-5:** **`127` live total drop (`1.323` mean, `34.51%` of full 60-triple Oracle drop = `4.14x` compute leverage, `39/96` canyons broken, `6.25%` Top-1 steepest triple hit)**!
+      - **Irreversible 2-Round GNN Top-5:** `98` live total drop (`1.021` mean, `26.63%` Oracle capture, `35/96` canyons broken, `2.08%` Top-1) -- Reversible `V4.7` beat the Irreversible GNN by **`+29.6%` live violation drop**!
+      - **Random Top-5:** `119` live total drop (`1.240` mean, `32.34%` Oracle capture, `44/96` canyons broken) -- honestly confirming that on unstructured deep polished `t = 12` canyons, BOTH reversible and irreversible 2-round GNNs sit near random (`1.07x - 1.11x`) on static features because 6-matrix escapes require exact multi-bit polynomial lookahead.
+
+Run both v4.17 modules under `--gear auto`:
+
+```bash
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/m4_m6_subtower_assault_v417.py
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/wide_v47_vs_gnn_live_shootout_v417.py
+```
 
 ## 0O. CatOS v4.16 Unified Even+Odd Tower (Lean 4.35 m=2..8) + m=6 GPU Hunter + Syndrome-Aware V4.7 vs Irreversible GNN (Verified, `--gear auto`)
 

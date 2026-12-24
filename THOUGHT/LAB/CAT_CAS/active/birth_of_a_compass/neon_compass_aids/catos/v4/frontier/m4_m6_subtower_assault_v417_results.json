@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "python": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "active_peers": 1,
+    "granted_vram_mib": 9411,
+    "total_vram_mib": 11909,
+    "free_vram_before_mib": 10950,
+    "memory_fraction_cap": 0.7902,
+    "desktop_reserve_mib": 1536,
+    "total_wall_sec": 12.69
+  },
+  "m4_l2_lut_assault": {
+    "t8_sum1": {
+      "m": 4,
+      "t_len": 8,
+      "identity": "1",
+      "n_chains": 16384,
+      "total_evals": 134217728,
+      "gpu_elapsed_ms": 4688.66,
+      "exact_69minor_evals_per_sec": 28626003.5,
+      "parity_mismatches_vs_python": 0,
+      "best_viol_out_of_69": 1,
+      "best_autopsy": {
+        "total_viol_69": 1,
+        "unique_matrices": 8,
+        "rank_histogram": {
+          "1": 1,
+          "2": 4,
+          "4": 3
+        }
+      },
+      "exhaustive_65536_fails": null,
+      "best_tuple_hex": [
+        "0x0032",
+        "0x974c",
+        "0xa5a5",
+        "0xa584",
+        "0xb6c8",
+        "0x0033",
+        "0xb6db",
+        "0x977e"
+      ]
+    },
+    "t7_det4_plus_1": {
+      "m": 4,
+      "t_len": 7,
+      "identity": "det_4(B)+1",
+      "n_chains": 16384,
+      "total_evals": 100663296,
+      "gpu_elapsed_ms": 499.21,
+      "exact_69minor_evals_per_sec": 201645096.2,
+      "parity_mismatches_vs_python": 0,
+      "best_viol_out_of_69": 1,
+      "best_autopsy": {
+        "total_viol_69": 1,
+        "unique_matrices": 7,
+        "rank_histogram": {
+          "0": 1,
+          "2": 3,
+          "4": 3
+        }
+      },
+      "exhaustive_65536_fails": null,
+      "best_tuple_hex": [
+        "0x0000",
+        "0xb6db",
+        "0xa584",
+        "0x977e",
+        "0xa5a5",
+        "0xb6c8",
+        "0x974c"
+      ]
+    }
+  },
+  "m6_t18_coupled_2mat_assault": {
+    "m": 6,
+    "t_len": 18,
+    "n_chains": 4096,
+    "total_evals": 18350080,
+    "gpu_elapsed_ms": 1612.7,
+    "exact_923minor_evals_per_sec": 11378507.7,
+    "parity_mismatches_vs_python": 0,
+    "best_viol_out_of_923": 1,
+    "pure_free_space_best_viol_923": 134,
+    "best_autopsy": {
+      "total_viol_923": 1,
+      "v_deg1": 0,
+      "v_deg2": 0,
+      "v_deg3": 1,
+      "v_deg4": 0,
+      "v_deg5": 0,
+      "v_det6": 0,
+      "unique_matrices": 18,
+      "rank_histogram": {
+        "2": 2,
+        "3": 9,
+        "6": 7
+      }
+    },
+    "best_tuple_hex": [
+      "0x8d4298810",
+      "0x9573a8e30",
+      "0x000002140",
+      "0x912260408",
+      "0x89135136f",
+      "0x9573abf32",
+      "0x0000021c2",
+      "0x993330620",
+      "0x8553cfbbb",
+      "0x000002103",
+      "0x000002181",
+      "0x8553c8a38",
+      "0x9d62f8c18",
+      "0x9933357e6",
+      "0x9d62fac5d",
+      "0x8d429e8d4",
+      "0x912264489",
+      "0x891350228"
+    ]
+  },
+  "lean4_certifications": {
+    "m6_S19_nonzero_form": {
+      "lean_file": "m6_s19_cert_v417.lean",
+      "sha256": "723edc8e74537313f61f696591a305669aaadf953c12612328a37215c80c3f92",
+      "verify_sec": 1.676,
+      "axioms": [
+        "'CatOSCert_m6_s19_cert_v417.witness_exact' depends on axioms: [propext]"
+      ]
+    }
+  },
+  "passed": true
+}
