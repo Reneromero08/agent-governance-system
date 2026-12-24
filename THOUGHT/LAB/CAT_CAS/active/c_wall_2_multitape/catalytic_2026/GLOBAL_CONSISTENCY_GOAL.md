@@ -70,3 +70,11 @@ The missing theorem is coverage of arbitrary machines below the target.
 The XOR example separates proof languages. The S5 rectangle excludes
 one static unary solve. **Active.** Next address the joint cost of
 promoting a derived relation and retaining its generator.
+
+[Fourth test](GLOBAL_PROMOTION.md) closes that sufficient budget for
+the fixed-field local tableau method. A fast multitape source requires
+Ω(n) total support across solves in any one field, while separate
+binary and ternary arithmetic gives a direct O(log² n) space escape.
+**Active.** A universal solver can change representation. It must
+discover those changes and pay for their interfaces. Avoid inferring
+a workspace lower bound from the cost of one proof procedure.

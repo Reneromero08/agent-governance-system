@@ -322,3 +322,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-24 · KBQA · global_tableau · BRANCH_STATUS: PRUNED
 [Study](../catalytic_2026/GLOBAL_TABLEAU.md) · XOR requires h+1 facts under all local product-pair rules and one per term under parity addition. A final S5 rectangle defeats static unary equations.
 [KBQA-20261224093108](../../../../_refactor/handoffs/KBQA-20261224093108.md) · Uniform rank discovery costs O(R k² log² T) space. General coverage at small R,k is open. [Persistent goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md).
+### 2026-12-24 · KBQA · global_promotion · BRANCH_STATUS: PRUNED
+[Study](../catalytic_2026/GLOBAL_PROMOTION.md) · A matched pair of additive layers forces Ω(n) summed support for every fixed-field local proof on one fast multitape encoding. Changing arithmetic escapes in O(log² n) space.
+[KBQA-20261224094417](../../../../_refactor/handoffs/KBQA-20261224094417.md) · Prune fixed-field coverage via the previous sufficient budget. The [persistent goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) stays active.
