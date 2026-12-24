@@ -257,3 +257,76 @@ def test_eigen_buddy_v4_multilayer_phase_attn_o1_feistel_grad_and_speculative_se
     assert float((o_std["delta"].detach() - o_rev["delta"].detach()).abs().max().item()) < 1e-12
     assert float((gx_std - x2.grad.detach()).abs().max().item()) < 1e-11
     assert max(float((a - b.grad.detach()).abs().max().item()) for a, b in zip(gp_std, m_fg._feistel_active_params())) < 1e-11
+
+
+def test_nested_speculative_tree_semigroup_parity_and_exception_rollback():
+    torch.manual_seed(6808)
+    q16 = 65536.0
+    # 1. Verify multi-layer n_layers=2 step-interleaved semigroup associativity AND exact nested branch() parity!
+    m = EigenBuddyV4(
+        in_dim=6, d_half=6, c_clean=0, hid_dim=20, out_dim=4,
+        n_vocab=4, n_layers=2, use_phase_attn=True, shear_bound=1.4, quant_scale=q16, use_translation=True,
+    )
+    w0 = torch.round(torch.randn(1, 12, dtype=torch.float64) * 8.0 * q16) / q16
+    s1 = torch.tensor([[0]], dtype=torch.long)
+    s2 = torch.tensor([[2, 1]], dtype=torch.long)
+    s3 = torch.tensor([[3]], dtype=torch.long)
+    full_seq = torch.cat([s1, s2, s3], dim=1)
+    ref = m.catalytic_2pass(w0, full_seq, reversible_grad=False, run_uncompute=True)
+
+    # 3-level nested speculative tree with sibling branches at depth 2 & depth 3
+    with m.borrow_tape(w0, verify_sha=True, restore_on_exit=True) as tape:
+        with tape.branch(s1) as o1:
+            assert o1["depth"] == 1
+            with tape.branch(torch.tensor([[1, 3]], dtype=torch.long)) as o_sib:
+                assert o_sib["depth"] == 2
+            with tape.branch(s2) as o2:
+                assert o2["depth"] == 2
+                with tape.branch(s3) as o3:
+                    assert o3["depth"] == 3
+                    # Must match flat full-sequence catalytic_2pass bit-for-bit!
+                    assert float((o3["delta"] - ref["delta"]).abs().max().item()) == 0.0
+                    assert float((o3["logits"] - ref["logits"]).abs().max().item()) == 0.0
+        tel = tape.telemetry()
+        assert tel["current_depth"] == 0
+        assert tel["max_depth_reached"] == 3
+        assert tel["n_nested_branches"] == 4
+        assert tel["max_restore_err"] == 0.0
+        assert float((w0 - tape.w_live).abs().max().item()) == 0.0
+
+    # 2. Transactional exception safety: raising inside depth-3 MUST unwind ALL 3 levels back to exact w0!
+    caught = False
+    with m.borrow_tape(w0, verify_sha=True, restore_on_exit=True) as tape2:
+        try:
+            with tape2.branch(s1):
+                with tape2.branch(s2):
+                    with tape2.branch(s3):
+                        raise RuntimeError("simulated branch failure")
+        except RuntimeError:
+            caught = True
+        assert caught
+        assert tape2.depth == 0
+        assert float((w0 - tape2.w_live).abs().max().item()) == 0.0
+
+    # 3. Multi-layer n_layers=2 reversible_grad=True machine-precision parity (quant_scale=0.0 float64)!
+    m_ml = EigenBuddyV4(
+        in_dim=4, d_half=4, c_clean=0, hid_dim=16, out_dim=3,
+        n_layers=2, shear_bound=1.2, quant_scale=0.0, use_translation=True,
+    )
+    xc = torch.randn(2, 6, 4, dtype=torch.float64)
+    wc = torch.randn(2, 8, dtype=torch.float64)
+    x_a = xc.clone().requires_grad_(True)
+    m_ml.zero_grad(set_to_none=True)
+    r_std = m_ml.catalytic_2pass(wc, x_a, reversible_grad=False, run_uncompute=False)
+    r_std["delta"].pow(2).mean().backward()
+    gxa = x_a.grad.detach().clone()
+    gpa = [p.grad.detach().clone() for blk in m_ml.blocks for p in blk.parameters()]
+
+    x_b = xc.clone().requires_grad_(True)
+    m_ml.zero_grad(set_to_none=True)
+    r_rev = m_ml.catalytic_2pass(wc, x_b, reversible_grad=True, run_uncompute=False)
+    r_rev["delta"].pow(2).mean().backward()
+    assert float((r_std["delta"].detach() - r_rev["delta"].detach()).abs().max().item()) < 1e-12
+    assert float((gxa - x_b.grad.detach()).abs().max().item()) < 1e-11
+    gpb = [p.grad.detach().clone() for blk in m_ml.blocks for p in blk.parameters()]
+    assert max(float((a - b).abs().max().item()) for a, b in zip(gpa, gpb)) < 1e-11

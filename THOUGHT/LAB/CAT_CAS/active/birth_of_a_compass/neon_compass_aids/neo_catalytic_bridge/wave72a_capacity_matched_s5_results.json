@@ -1,0 +1,221 @@
+{
+  "wave": "wave72a_capacity_matched_s5_bench",
+  "research_gate": "diagnostic capacity-matched (~26.7K) 3-seed L5/L6 adaptive S_5 comparison (0B-Feistel vs Lockstep-c8 vs Irreversible GRU); NOT single-tape S_clean=0 and NOT a Wall-2 crossing",
+  "device_meta": {
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "free_mib": 10926,
+    "total_mib": 11909,
+    "memory_fraction_cap": 0.6,
+    "reserve_vram_mib": 1536
+  },
+  "all_passed": false,
+  "chance_s5_exact": 0.008333,
+  "param_matching": {
+    "feistel_0b_params": 26668,
+    "lockstep_c8_params": 23192,
+    "irreversible_gru_params": 26451,
+    "ratio_feistel_to_gru": 1.0082,
+    "ratio_feistel_to_lockstep": 1.1499
+  },
+  "summary": {
+    "feistel_0b": {
+      "l5": {
+        "mean": 0.5469,
+        "sd": 0.0686,
+        "se": 0.0396
+      },
+      "l6": {
+        "mean": 0.2265,
+        "sd": 0.0784,
+        "se": 0.0453
+      },
+      "shuffle_kill": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "se": 0.0
+      },
+      "restore_max_err": 0.0,
+      "w0_leak_scale4_max": 0.003708,
+      "w0_leak_ood16_max": 0.006744,
+      "trace_bytes": 0,
+      "joint_l5_mean": 0.5469
+    },
+    "lockstep_c8": {
+      "l5": {
+        "mean": 0.6003,
+        "sd": 0.0274,
+        "se": 0.0158
+      },
+      "l6": {
+        "mean": 0.3294,
+        "sd": 0.0148,
+        "se": 0.0085
+      },
+      "restore_max_err": 0.0,
+      "w0_leak_scale4_max": 0.001129,
+      "trace_bytes_per_sample": 560
+    },
+    "irreversible_gru": {
+      "l5": {
+        "mean": 0.6679,
+        "sd": 0.0271,
+        "se": 0.0156
+      },
+      "l6": {
+        "mean": 0.5378,
+        "sd": 0.0469,
+        "se": 0.0271
+      },
+      "joint_l5_mean": 0.0
+    },
+    "paired_deltas_pp": {
+      "feistel_minus_gru_l5": {
+        "mean": -12.11,
+        "sd": 6.4538,
+        "se": 3.7261
+      },
+      "feistel_minus_gru_l6": {
+        "mean": -31.1167,
+        "sd": 9.4427,
+        "se": 5.4517
+      },
+      "feistel_minus_lockstep_l5": {
+        "mean": -5.34,
+        "sd": 7.6158,
+        "se": 4.397
+      },
+      "feistel_minus_lockstep_l6": {
+        "mean": -10.2867,
+        "sd": 6.3642,
+        "se": 3.6744
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 6901,
+      "feistel_0b": {
+        "params": 26668,
+        "l5_exact": 0.5977,
+        "l6_exact": 0.2617,
+        "l5_shuffle_kill": 0.0,
+        "restore_err": 0.0,
+        "sha256": 1.0,
+        "w0_leak_scale4": 0.00296,
+        "w0_leak_ood16": 0.002991,
+        "trace_bytes": 0,
+        "joint_l5": 0.5977,
+        "train_sec": 44.97
+      },
+      "lockstep_c8": {
+        "params": 23192,
+        "l5_exact": 0.5742,
+        "l6_exact": 0.3359,
+        "l5_shuffle_kill": 0.0078,
+        "restore_err": 0.0,
+        "sha256": 1.0,
+        "w0_leak_scale4": 0.000656,
+        "trace_bytes_per_sample": 560,
+        "joint_l5": 0.5742,
+        "train_sec": 19.98
+      },
+      "irreversible_gru": {
+        "params": 26451,
+        "l5_exact": 0.6523,
+        "l6_exact": 0.5859,
+        "joint_l5": 0.0,
+        "train_sec": 5.16
+      },
+      "paired_deltas_pp": {
+        "feistel_minus_gru_l5_pp": -5.47,
+        "feistel_minus_gru_l6_pp": -32.42,
+        "feistel_minus_lockstep_l5_pp": 2.34,
+        "feistel_minus_lockstep_l6_pp": -7.42
+      }
+    },
+    {
+      "seed": 6902,
+      "feistel_0b": {
+        "params": 26668,
+        "l5_exact": 0.4688,
+        "l6_exact": 0.1367,
+        "l5_shuffle_kill": 0.0,
+        "restore_err": 0.0,
+        "sha256": 1.0,
+        "w0_leak_scale4": 0.001846,
+        "w0_leak_ood16": 0.006744,
+        "trace_bytes": 0,
+        "joint_l5": 0.4688,
+        "train_sec": 45.26
+      },
+      "lockstep_c8": {
+        "params": 23192,
+        "l5_exact": 0.5977,
+        "l6_exact": 0.3125,
+        "l5_shuffle_kill": 0.0039,
+        "restore_err": 0.0,
+        "sha256": 1.0,
+        "w0_leak_scale4": 0.001129,
+        "trace_bytes_per_sample": 560,
+        "joint_l5": 0.5977,
+        "train_sec": 20.1
+      },
+      "irreversible_gru": {
+        "params": 26451,
+        "l5_exact": 0.6523,
+        "l6_exact": 0.5352,
+        "joint_l5": 0.0,
+        "train_sec": 5.03
+      },
+      "paired_deltas_pp": {
+        "feistel_minus_gru_l5_pp": -18.36,
+        "feistel_minus_gru_l6_pp": -39.84,
+        "feistel_minus_lockstep_l5_pp": -12.89,
+        "feistel_minus_lockstep_l6_pp": -17.58
+      }
+    },
+    {
+      "seed": 6903,
+      "feistel_0b": {
+        "params": 26668,
+        "l5_exact": 0.5742,
+        "l6_exact": 0.2812,
+        "l5_shuffle_kill": 0.0,
+        "restore_err": 0.0,
+        "sha256": 1.0,
+        "w0_leak_scale4": 0.003708,
+        "w0_leak_ood16": 0.002655,
+        "trace_bytes": 0,
+        "joint_l5": 0.5742,
+        "train_sec": 36.94
+      },
+      "lockstep_c8": {
+        "params": 23192,
+        "l5_exact": 0.6289,
+        "l6_exact": 0.3398,
+        "l5_shuffle_kill": 0.0078,
+        "restore_err": 0.0,
+        "sha256": 1.0,
+        "w0_leak_scale4": 0.001068,
+        "trace_bytes_per_sample": 560,
+        "joint_l5": 0.6289,
+        "train_sec": 20.0
+      },
+      "irreversible_gru": {
+        "params": 26451,
+        "l5_exact": 0.6992,
+        "l6_exact": 0.4922,
+        "joint_l5": 0.0,
+        "train_sec": 5.07
+      },
+      "paired_deltas_pp": {
+        "feistel_minus_gru_l5_pp": -12.5,
+        "feistel_minus_gru_l6_pp": -21.09,
+        "feistel_minus_lockstep_l5_pp": -5.47,
+        "feistel_minus_lockstep_l6_pp": -5.86
+      }
+    }
+  ],
+  "total_elapsed_sec": 208.38
+}

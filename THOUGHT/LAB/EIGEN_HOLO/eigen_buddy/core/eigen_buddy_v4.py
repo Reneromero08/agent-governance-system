@@ -26,8 +26,9 @@ from __future__ import annotations
 import hashlib
 import io
 import math
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
+from typing import Any, Dict, Iterator, List, Optional, Sequence, Tuple, Union
 
 import torch
 import torch.nn as nn
@@ -395,6 +396,91 @@ def reversible_rollout_sl4(
     return _ReversibleSequenceSL4FnV4.apply(w0, u_seq, block, bool(apply_translation), *params)
 
 
+class _ReversibleMultiLayerSL4FnV4(torch.autograd.Function):
+    """Step-interleaved O(1)-activation reversible autograd for multi-layer `blocks[0..L-1]`.
+
+    At each step t, applies blocks[0] -> blocks[1] -> ... -> blocks[L-1], making multi-layer
+    rollouts strictly semigroup-associative (`rollout([u1, u2]) == rollout(u2) o rollout(u1)`),
+    so nested speculative tree branching matches full-sequence rollout bit-for-bit!
+    """
+
+    @staticmethod
+    def forward(  # type: ignore[override]
+        ctx: Any,
+        w0: torch.Tensor,
+        u_seq: torch.Tensor,
+        blocks: Sequence[ContinuousShearSL4BlockV4],
+        apply_translation: bool,
+        *params: torch.Tensor,
+    ) -> torch.Tensor:
+        ctx.blocks = tuple(blocks)
+        ctx.apply_translation = bool(apply_translation)
+        t_steps = u_seq.shape[1]
+        with torch.no_grad():
+            pre = [blk.precompute_sequence_ops(u_seq.detach(), apply_translation=ctx.apply_translation) for blk in ctx.blocks]
+            cur = w0.detach()
+            for t in range(t_steps):
+                for blk, (shears, trans) in zip(ctx.blocks, pre):
+                    m_t = shears[0, 0] if blk.shared_shear else shears[:, t]
+                    tr_t = trans[:, t] if trans is not None else None
+                    cur = blk.step_forward_precomputed(cur, m_t, tr_t)
+        ctx.save_for_backward(cur.detach(), u_seq.detach())
+        return cur.clone()
+
+    @staticmethod
+    def backward(ctx: Any, grad_out: torch.Tensor) -> Tuple[Any, ...]:  # type: ignore[override]
+        w_cur, u_seq = ctx.saved_tensors
+        blocks: Tuple[ContinuousShearSL4BlockV4, ...] = ctx.blocks
+        apply_trans: bool = ctx.apply_translation
+        t_steps = u_seq.shape[1]
+
+        all_params: List[torch.Tensor] = []
+        param_slices: List[Tuple[int, int]] = []
+        for blk in blocks:
+            s0 = len(all_params)
+            all_params.extend(list(blk.parameters()))
+            param_slices.append((s0, len(all_params)))
+
+        g_w = grad_out.detach()
+        g_u_seq = torch.zeros_like(u_seq)
+        acc_grads = [torch.zeros_like(p) for p in all_params]
+
+        with torch.no_grad():
+            pre = [blk.precompute_sequence_ops(u_seq.detach(), apply_translation=apply_trans) for blk in blocks]
+
+        for t in range(t_steps - 1, -1, -1):
+            u_t = u_seq[:, t, :]
+            for l_idx in range(len(blocks) - 1, -1, -1):
+                blk = blocks[l_idx]
+                shears_d, trans_d = pre[l_idx]
+                s0, s1 = param_slices[l_idx]
+                blk_params = tuple(all_params[s0:s1])
+                with torch.no_grad():
+                    m_td = shears_d[0, 0] if blk.shared_shear else shears_d[:, t]
+                    tr_td = trans_d[:, t] if trans_d is not None else None
+                    w_prev = blk.step_inverse_precomputed(w_cur, m_td, tr_td)
+
+                with torch.enable_grad():
+                    w_var = w_prev.detach().requires_grad_(True)
+                    u_var = u_t.detach().requires_grad_(True)
+                    w_next = blk.step_forward(w_var, u_var, apply_translation=apply_trans)
+                    grads = torch.autograd.grad(
+                        w_next,
+                        (w_var, u_var) + blk_params,
+                        grad_outputs=g_w,
+                        allow_unused=True,
+                    )
+                g_w = grads[0].detach() if grads[0] is not None else torch.zeros_like(w_prev)
+                if grads[1] is not None:
+                    g_u_seq[:, t, :] = g_u_seq[:, t, :] + grads[1].detach()
+                for j, gp in enumerate(grads[2:]):
+                    if gp is not None:
+                        acc_grads[s0 + j] = acc_grads[s0 + j] + gp.detach()
+                w_cur = w_prev
+
+        return (g_w, g_u_seq, None, None, *acc_grads)
+
+
 class _ReversibleTraceFreeFeistelFnV4(torch.autograd.Function):
     """Native O(1)-tape-activation reversible autograd for 0-byte-trace alternating Feistel-Lockstep!
 
@@ -512,13 +598,17 @@ class PhaseQueryAttentionReadoutV4(nn.Module):
 class SpeculativeTapeSession:
     """First-class zero-copy speculative branching API over a live borrowed dirty tape `W_0`.
 
-    Example:
+    Supports BOTH flat depth-1 candidate evaluation (`speculate_branches`) AND arbitrary-depth
+    nested recursive tree search (`with tape.branch(x_prefix): with tape.branch(x_suffix):`)
+    with transactional exception-safe rollback and fail-closed SHA-256 verification at every depth!
+
+    Example (nested zero-copy tree search):
         with model.borrow_tape(w0, verify_sha=True) as tape:
-            ranked = tape.speculate_branches(candidates, score_fn=lambda out: out["logits"][:, 0])
-            best_idx, best_score, _ = ranked[0]
-            committed = tape.commit(candidates[best_idx])
-    Every rejected branch is algebraically uncomputed back to exact `W_0` (`0.0` Q16 error,
-    `100%` SHA-256 verified, zero deep-copied state snapshots stored in RAM!).
+            with tape.branch(x_step1) as out1:
+                with tape.branch(x_step2) as out2:
+                    score = out2["logits"][:, 0]
+                # automatically uncomputes x_step2 back to exact depth-1 state!
+            # automatically uncomputes x_step1 back to exact w0 (0.0 err, SHA-256 verified)!
     """
 
     def __init__(
@@ -531,11 +621,15 @@ class SpeculativeTapeSession:
     ) -> None:
         self.model = model
         self.w_live = w0
+        self._w_shadow = w0.clone()
         self._orig_sha_bytes = self._tape_digest(w0) if verify_sha else None
         self.verify_sha = bool(verify_sha)
         self.restore_on_exit = bool(restore_on_exit)
         self.inject_e_init = bool(inject_e_init)
+        self.depth: int = 0
+        self.max_depth_reached: int = 0
         self.n_branches_speculated: int = 0
+        self.n_nested_branches: int = 0
         self.snapshot_bytes_saved: int = 0
         self.max_restore_err: float = 0.0
         self.committed_seq: Optional[torch.Tensor] = None
@@ -553,12 +647,71 @@ class SpeculativeTapeSession:
         if self.restore_on_exit and self.committed_seq is not None:
             self.rollback_committed()
 
+    @contextmanager
+    def branch(self, x_seq: torch.Tensor) -> Iterator[Dict[str, Any]]:
+        """Nestable, zero-copy, exception-safe speculative branch context manager.
+
+        Advances the live twin tapes `(w_live, _w_shadow)` forward along `x_seq` (injecting
+        `e_init` once on transition from depth 0 -> 1 so arbitrary nested concatenations
+        `branch(x1) -> branch(x2)` match `catalytic_2pass(w0, cat([x1, x2]))` bit-for-bit for
+        `c_clean == 0`!), yields `{"depth", "delta", "logits", "w_live"}`, and ALWAYS unwinds
+        back to the exact parent tape state in `finally:` (verified via SHA-256 if enabled).
+        """
+        assert self.committed_seq is None, "Cannot open nested branch() while a commit() is active"
+        parent_depth = self.depth
+        parent_sha_w1 = self._tape_digest(self.w_live) if self.verify_sha else None
+        parent_sha_w2 = self._tape_digest(self._w_shadow) if self.verify_sha else None
+        tape_bytes = int(self.w_live.numel() * self.w_live.element_size())
+        with torch.no_grad():
+            u_seq, _ = self.model.build_conditioning_seq(x_seq)
+            e_q = (
+                self.model.block._quant(self.model.e_init)
+                if (parent_depth == 0 and self.inject_e_init)
+                else None
+            )
+            w1_in = (self.w_live + e_q) if e_q is not None else self.w_live
+            w2_in = self._w_shadow
+            self.w_live = self.model.rollout_forward(w1_in, u_seq, reversible_grad=False, apply_translation=True)
+            self._w_shadow = self.model.rollout_forward(w2_in, u_seq, reversible_grad=False, apply_translation=False)
+            self.depth = parent_depth + 1
+            self.max_depth_reached = max(self.max_depth_reached, self.depth)
+            self.n_branches_speculated += 1
+            self.n_nested_branches += 1
+            self.snapshot_bytes_saved += tape_bytes
+            delta = self.w_live - self._w_shadow
+            out = {
+                "depth": self.depth,
+                "delta": delta,
+                "logits": self.model.head(delta),
+                "w_live": self.w_live,
+            }
+        try:
+            yield out
+        finally:
+            with torch.no_grad():
+                rec1 = self.model.rollout_inverse(self.w_live, u_seq, apply_translation=True)
+                if e_q is not None:
+                    rec1 = rec1 - e_q
+                rec2 = self.model.rollout_inverse(self._w_shadow, u_seq, apply_translation=False)
+                self.w_live = rec1
+                self._w_shadow = rec2
+                self.depth = parent_depth
+                if parent_depth == 0:
+                    err = float((self.w_live - self._w_shadow).abs().max().item())
+                    self.max_restore_err = max(self.max_restore_err, err)
+                if self.verify_sha and parent_sha_w1 is not None and parent_sha_w2 is not None:
+                    if self._tape_digest(self.w_live) != parent_sha_w1 or self._tape_digest(self._w_shadow) != parent_sha_w2:
+                        raise RuntimeError(
+                            f"SpeculativeTapeSession nested branch() SHA-256 rollback mismatch at depth={parent_depth}"
+                        )
+
     def speculate_branch(
         self,
         x_seq: torch.Tensor,
         score_fn: Optional[Any] = None,
     ) -> Dict[str, Any]:
         """Speculatively roll `x_seq` on live `w_live`, score it, and uncompute back to exact `w_live`."""
+        assert self.depth == 0, "Use `with tape.branch(x_seq):` when inside an active nested branch"
         with torch.no_grad():
             w_before = self.w_live
             res = self.model.catalytic_2pass(
@@ -570,10 +723,12 @@ class SpeculativeTapeSession:
             )
             self.max_restore_err = max(self.max_restore_err, err)
             self.w_live = res["w_rec2"]
+            self._w_shadow = res["w_rec2"].clone()
             if self.verify_sha and self._orig_sha_bytes is not None:
                 if self._tape_digest(self.w_live) != self._orig_sha_bytes:
                     raise RuntimeError(f"SpeculativeTapeSession SHA-256 rollback mismatch (err={err})")
             self.n_branches_speculated += 1
+            self.max_depth_reached = max(self.max_depth_reached, 1)
             self.snapshot_bytes_saved += int(w_before.numel() * w_before.element_size())
             score = float(score_fn(res).mean().item()) if score_fn is not None else float(res["logits"].mean().item())
             return {"score": score, "restore_err": err, "logits": res["logits"], "delta": res["delta"]}
@@ -594,6 +749,7 @@ class SpeculativeTapeSession:
     def commit(self, x_seq: torch.Tensor) -> torch.Tensor:
         """Advance `w_live` forward along the winning branch `x_seq` (reversible via `rollback_committed`)."""
         assert self.committed_seq is None, "Call rollback_committed() before committing another branch"
+        assert self.depth == 0, "Exit all nested branch() blocks before calling commit()"
         with torch.no_grad():
             u_seq, _ = self.model.build_conditioning_seq(x_seq)
             e_q = self.model.block._quant(self.model.e_init) if self.inject_e_init else torch.zeros_like(self.model.e_init)
@@ -612,6 +768,7 @@ class SpeculativeTapeSession:
             if self._committed_e_q is not None:
                 rec = rec - self._committed_e_q
             self.w_live = rec
+            self._w_shadow = rec.clone()
             self.committed_seq = None
             self._committed_e_q = None
             if self.verify_sha and self._orig_sha_bytes is not None:
@@ -622,6 +779,9 @@ class SpeculativeTapeSession:
     def telemetry(self) -> Dict[str, Any]:
         return {
             "n_branches_speculated": self.n_branches_speculated,
+            "n_nested_branches": self.n_nested_branches,
+            "max_depth_reached": self.max_depth_reached,
+            "current_depth": self.depth,
             "snapshot_bytes_saved": self.snapshot_bytes_saved,
             "max_restore_err": self.max_restore_err,
             "sha256_verified": self.verify_sha,
@@ -825,18 +985,15 @@ class EigenBuddyV4(nn.Module):
                 tr_t = trans[:, t] if trans is not None else None
                 cur = self.block.step_forward_precomputed(cur, m_t, tr_t)
             return cur
-        # Multi-layer reversible stack: compose blocks[0..n_layers-1] at each step t!
+        # Step-interleaved multi-layer reversible stack: compose blocks[0..n_layers-1] at each step t!
         if reversible_grad and torch.is_grad_enabled():
-            cur = w0
-            for blk in self.blocks:
-                cur = reversible_rollout_sl4(cur, u_seq, blk, apply_translation=apply_translation)
-            return cur
+            params = tuple(p for blk in self.blocks for p in blk.parameters())
+            return _ReversibleMultiLayerSL4FnV4.apply(w0, u_seq, tuple(self.blocks), bool(apply_translation), *params)
         pre = [blk.precompute_sequence_ops(u_seq, apply_translation=apply_translation) for blk in self.blocks]
         cur = w0
-        for blk, (shears, trans) in zip(self.blocks, pre):
-            shared = blk.shared_shear
-            for t in range(u_seq.shape[1]):
-                m_t = shears[0, 0] if shared else shears[:, t]
+        for t in range(u_seq.shape[1]):
+            for blk, (shears, trans) in zip(self.blocks, pre):
+                m_t = shears[0, 0] if blk.shared_shear else shears[:, t]
                 tr_t = trans[:, t] if trans is not None else None
                 cur = blk.step_forward_precomputed(cur, m_t, tr_t)
         return cur
@@ -856,12 +1013,13 @@ class EigenBuddyV4(nn.Module):
                 tr_t = trans[:, t] if trans is not None else None
                 cur = self.block.step_inverse_precomputed(cur, m_t, tr_t)
             return cur
+        pre = [blk.precompute_sequence_ops(u_seq, apply_translation=apply_translation) for blk in self.blocks]
         cur = w_end
-        for blk in reversed(self.blocks):
-            shears, trans = blk.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
-            shared = blk.shared_shear
-            for t in range(u_seq.shape[1] - 1, -1, -1):
-                m_t = shears[0, 0] if shared else shears[:, t]
+        for t in range(u_seq.shape[1] - 1, -1, -1):
+            for l_idx in range(len(self.blocks) - 1, -1, -1):
+                blk = self.blocks[l_idx]
+                shears, trans = pre[l_idx]
+                m_t = shears[0, 0] if blk.shared_shear else shears[:, t]
                 tr_t = trans[:, t] if trans is not None else None
                 cur = blk.step_inverse_precomputed(cur, m_t, tr_t)
         return cur
