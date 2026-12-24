@@ -334,3 +334,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-24 · KBQA · global_correlation · BRANCH_STATUS: OPEN
 [Reduction](../catalytic_2026/GLOBAL_CORRELATION.md) · Weak coded prediction suffices with O(log² T) recovery overhead. Sparse access fails even for copy. Mixed S5 oracle confirms conditional recovery only.
 [KBQA-20261224102109](../../../../_refactor/handoffs/KBQA-20261224102109.md) · [Active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) requires independent signal generation. Stop supplied-history decoding studies.
+### 2026-12-24 · KBQA · global_crossings · BRANCH_STATUS: PRUNED
+[Study](../catalytic_2026/GLOBAL_CROSSINGS.md) · Even weak signed prediction with shared help can require many full trips. Direct small-space rereads escape. S5 embeds pair products but interleaves the two owners.
+[KBQA-20261224103023](../../../../_refactor/handoffs/KBQA-20261224103023.md) · Stop bounded-crossing prediction on these questions. The [active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) allows unlimited rereads.

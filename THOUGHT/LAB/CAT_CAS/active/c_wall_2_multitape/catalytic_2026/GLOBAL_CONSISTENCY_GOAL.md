@@ -103,3 +103,13 @@ queries fail even for an easy copying source. **Active.** Require a
 charged method for generating the signal with wide input access,
 or a certificate that need not distinguish every input. Stop tuning
 decoders supplied with known histories.
+
+[Eighth test](GLOBAL_CROSSINGS.md) allows each weak prediction to
+read the entire input. Even with input-specific help, a separated
+pair-product source forces repeated owner changes under the specified
+masked questions. Direct block scans still give perfect prediction
+with logarithmic space at short addresses. S5 realizes the products
+in interleaved order. **Active.** Close this access restriction.
+The bound survives discarding all products and returning a constant.
+Require the next mechanism to avoid charging unnecessary history,
+permit unlimited rereads and account for suspended generation.
