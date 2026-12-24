@@ -1,0 +1,227 @@
+{
+  "research_gate": "diagnostic exact finite-field determinant-cancellation witnesses and pure Lean 4.35.0 kernel verification for m=4 t=7/8 and m=8 t=37/38",
+  "exact_theorems_proved": {
+    "t_odd_star_m4_F2": 7,
+    "t_even_star_m4_F2": 8,
+    "t_odd_upper_m8_F2": 37,
+    "t_even_upper_m8_F2": 38,
+    "improvement_over_schur_S9_S10_S39_S40": -2
+  },
+  "m4_t8_symmetric_witness": {
+    "codes_hex": [
+      "0x0000",
+      "0x79be",
+      "0x4820",
+      "0xb49a",
+      "0x8516",
+      "0x135e",
+      "0xcf76",
+      "0xdc3a"
+    ],
+    "all_symmetric": true,
+    "zero_sum_4_subsets": 0,
+    "brute_force_65536_failures": 0,
+    "autopsy": {
+      "m": 4,
+      "t_len": 8,
+      "is_odd": false,
+      "total_viol": 0,
+      "unique_matrices": 8,
+      "rank_histogram": {
+        "0": 1,
+        "3": 2,
+        "4": 5
+      },
+      "v_deg1": 0,
+      "v_deg2": 0,
+      "v_deg3": 0,
+      "v_deg4": 0
+    },
+    "lean4_cert": {
+      "lean_file": "m4_t8_exact_v424.lean",
+      "sha256": "19628431ce5a368d1480d99c790dcb876b02603745bbfb3635a6677237218503",
+      "verify_sec": 0.312,
+      "axioms": [
+        "'CatOSCert_m4_t8_exact_v424.witness_exact' depends on axioms: [propext, Classical.choice]"
+      ]
+    }
+  },
+  "m4_t7_symmetric_witness": {
+    "codes_hex": [
+      "0x79be",
+      "0x4820",
+      "0xb49a",
+      "0x8516",
+      "0x135e",
+      "0xcf76",
+      "0xdc3a"
+    ],
+    "all_symmetric": true,
+    "brute_force_65536_failures": 0,
+    "autopsy": {
+      "m": 4,
+      "t_len": 7,
+      "is_odd": true,
+      "total_viol": 0,
+      "unique_matrices": 7,
+      "rank_histogram": {
+        "3": 2,
+        "4": 5
+      },
+      "v_deg1": 0,
+      "v_deg2": 0,
+      "v_deg3": 0,
+      "v_deg4": 0
+    },
+    "lean4_cert": {
+      "lean_file": "m4_t7_exact_v424.lean",
+      "sha256": "7d2d9f724ccde8c881f71b5097673bb1b8f1a239d7dabc2f8871cb07624d184d",
+      "verify_sec": 0.259,
+      "axioms": [
+        "'CatOSCert_m4_t7_exact_v424.witness_exact' depends on axioms: [propext, Classical.choice]"
+      ]
+    }
+  },
+  "m8_t37_exact_0_12869_witness": {
+    "codes_hex": [
+      "0x8844221180402010",
+      "0x8844221188442211",
+      "0x8348241230804020",
+      "0x8348241236834824",
+      "0x8643281460308040",
+      "0x864328146b3c8643",
+      "0x8c462318c0603080",
+      "0x8c462318ca653b8c",
+      "0x8b4c2613b0c06030",
+      "0x8b4c2613bec76a35",
+      "0x854b2c1650b0c060",
+      "0x854b2c165dbfce67",
+      "0x8a452b1ca050b0c0",
+      "0x8a452b1ca159bdcf",
+      "0x874a251b70a050b0",
+      "0x874a251b74a251b9",
+      "0x8e472a15e070a050",
+      "0x8e472a15e378a452",
+      "0x8f4e271af0e070a0",
+      "0x8f4e271afce673a8",
+      "0x8d4f2e17d0f0e070",
+      "0x8d4f2e17d5fbec76",
+      "0x894d2f1e90d0f0e0",
+      "0x894d2f1e97daf5eb",
+      "0x81492d1f1090d0f0",
+      "0x81492d1f1f9ed7fa",
+      "0x8241291d201090d0",
+      "0x8241291d291d9fde",
+      "0x8442211940201090",
+      "0x844221194221199d",
+      "0x0000000007090b0e",
+      "0x0000000004080200",
+      "0x000000000b04090a",
+      "0x0000000008050106",
+      "0x000000000103050e",
+      "0x000000000c0f0706",
+      "0x000000000d0c030a"
+    ],
+    "autopsy": {
+      "m": 8,
+      "t_len": 37,
+      "is_odd": true,
+      "total_viol": 0,
+      "unique_matrices": 37,
+      "rank_histogram": {
+        "3": 2,
+        "4": 20,
+        "8": 15
+      },
+      "v_deg1": 0,
+      "v_deg2": 0,
+      "v_deg3": 0,
+      "v_deg4": 0,
+      "v_deg5": 0,
+      "v_deg6": 0,
+      "v_deg7": 0,
+      "v_deg8": 0
+    },
+    "lean4_cert": {
+      "lean_file": "m8_t37_exact_v424.lean",
+      "sha256": "deca36af4ece6c09b11b96028fdf4598b1ea13a5d4632425b9b8b2868ace534e",
+      "verify_sec": 16.424,
+      "axioms": [
+        "'CatOSCert_m8_t37_exact_v424.witness_exact' depends on axioms: [propext, Classical.choice]"
+      ]
+    }
+  },
+  "m8_t38_exact_0_12869_witness": {
+    "codes_hex": [
+      "0x0000000000000000",
+      "0x8844221180402010",
+      "0x8844221188442211",
+      "0x8348241230804020",
+      "0x8348241236834824",
+      "0x8643281460308040",
+      "0x864328146b3c8643",
+      "0x8c462318c0603080",
+      "0x8c462318ca653b8c",
+      "0x8b4c2613b0c06030",
+      "0x8b4c2613bec76a35",
+      "0x854b2c1650b0c060",
+      "0x854b2c165dbfce67",
+      "0x8a452b1ca050b0c0",
+      "0x8a452b1ca159bdcf",
+      "0x874a251b70a050b0",
+      "0x874a251b74a251b9",
+      "0x8e472a15e070a050",
+      "0x8e472a15e378a452",
+      "0x8f4e271af0e070a0",
+      "0x8f4e271afce673a8",
+      "0x8d4f2e17d0f0e070",
+      "0x8d4f2e17d5fbec76",
+      "0x894d2f1e90d0f0e0",
+      "0x894d2f1e97daf5eb",
+      "0x81492d1f1090d0f0",
+      "0x81492d1f1f9ed7fa",
+      "0x8241291d201090d0",
+      "0x8241291d291d9fde",
+      "0x8442211940201090",
+      "0x844221194221199d",
+      "0x0000000007090b0e",
+      "0x0000000004080200",
+      "0x000000000b04090a",
+      "0x0000000008050106",
+      "0x000000000103050e",
+      "0x000000000c0f0706",
+      "0x000000000d0c030a"
+    ],
+    "autopsy": {
+      "m": 8,
+      "t_len": 38,
+      "is_odd": false,
+      "total_viol": 0,
+      "unique_matrices": 38,
+      "rank_histogram": {
+        "0": 1,
+        "3": 2,
+        "4": 20,
+        "8": 15
+      },
+      "v_deg1": 0,
+      "v_deg2": 0,
+      "v_deg3": 0,
+      "v_deg4": 0,
+      "v_deg5": 0,
+      "v_deg6": 0,
+      "v_deg7": 0,
+      "v_deg8": 0
+    },
+    "lean4_cert": {
+      "lean_file": "m8_t38_exact_v424.lean",
+      "sha256": "139739bce398d11fdb8b40e580fa3f6424c65664c5964b6711912d77bf8638ad",
+      "verify_sec": 16.894,
+      "axioms": [
+        "'CatOSCert_m8_t38_exact_v424.witness_exact' depends on axioms: [propext, Classical.choice]"
+      ]
+    }
+  },
+  "total_wall_sec": 45.65,
+  "passed": true
+}
