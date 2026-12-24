@@ -94,3 +94,12 @@ independent probe consistency. Their locations need not be supplied.
 The actual last S5 write forces every selector in this representation.
 **Active.** Stop enumerating raw forecasts. The proof does not exclude
 a short indexed generator or a weaker condition preserving the true run.
+
+[Seventh test](GLOBAL_CORRELATION.md) reduces exact simulation to
+inverse-polynomial correlation with an encoded history. Search,
+recovery and verification cost O(D+G+log² T) space for D description
+bits and G working bits. The reverse implication also holds. Sparse
+queries fail even for an easy copying source. **Active.** Require a
+charged method for generating the signal with wide input access,
+or a certificate that need not distinguish every input. Stop tuning
+decoders supplied with known histories.

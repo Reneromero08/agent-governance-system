@@ -331,3 +331,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-24 · KBQA · global_probe · BRANCH_STATUS: PRUNED
 [Study](../catalytic_2026/GLOBAL_PROBE.md) · Passing selector strings form one subcube. O(k+log² T) space to discover a point with k forced coordinates. The last balanced S5 write forces all w².
 [KBQA-20261224101128](../../../../_refactor/handoffs/KBQA-20261224101128.md) · Stop raw forecast enumeration. Indexed generation remains open under the [persistent goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md).
+### 2026-12-24 · KBQA · global_correlation · BRANCH_STATUS: OPEN
+[Reduction](../catalytic_2026/GLOBAL_CORRELATION.md) · Weak coded prediction suffices with O(log² T) recovery overhead. Sparse access fails even for copy. Mixed S5 oracle confirms conditional recovery only.
+[KBQA-20261224102109](../../../../_refactor/handoffs/KBQA-20261224102109.md) · [Active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) requires independent signal generation. Stop supplied-history decoding studies.
