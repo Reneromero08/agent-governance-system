@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "python": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "active_peers": 1,
+    "granted_vram_mib": 9475,
+    "total_vram_mib": 11909,
+    "free_vram_before_mib": 11011,
+    "memory_fraction_cap": 0.7956,
+    "desktop_reserve_mib": 1536,
+    "holo_v5_m6_path": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v420_m6_lookahead_brain_v5.holo",
+    "cold_mount_ms": 4.954,
+    "mounted_super_root_sha256": "3aac19500ab7807e044403267c96309cbefe63a0752bf91dea0a5df7ce4d88e0",
+    "m6_lookahead_v47_params": 127173,
+    "s18_perm_drift": 0.0,
+    "ood32x_q16_restore_err": 0.0,
+    "test_lookahead_gpu_ms": 1.0,
+    "lookahead_ms_per_m6_canyon": 0.0156,
+    "train_lookahead_sec": 8.44,
+    "train_nola_sec": 2.51,
+    "total_wall_sec": 16.37
+  },
+  "m6_canyon_harvest": {
+    "train": {
+      "candidates_scanned": 248,
+      "labeled_escaping_canyons": 160,
+      "mean_v0": 40.95,
+      "mean_oracle_max_drop": 26.79,
+      "jumper_label_ms": 338.96
+    },
+    "test_unseen": {
+      "candidates_scanned": 177,
+      "labeled_escaping_canyons": 96,
+      "mean_v0": 32.57,
+      "mean_oracle_max_drop": 23.15,
+      "jumper_label_ms": 235.73
+    }
+  },
+  "live_m6_top8_pair_shootout_19x_budget_cut": {
+    "random_top8": {
+      "n_unseen_canyons": 64,
+      "top_k_budget": 8,
+      "budget_cut_x": 19.12,
+      "gpu_elapsed_ms": 4.77,
+      "top1_steepest_hit_pct": 1.56,
+      "topk_steepest_hit_pct": 6.25,
+      "live_canyons_strictly_broken": 18,
+      "live_break_rate_pct": 28.12,
+      "live_total_viol_drop": 111,
+      "live_mean_viol_drop": 1.734,
+      "oracle_total_viol_drop": 958,
+      "oracle_drop_capture_pct": 11.59
+    },
+    "no_lookahead_reversible_v47_top8": {
+      "n_unseen_canyons": 64,
+      "top_k_budget": 8,
+      "budget_cut_x": 19.12,
+      "gpu_elapsed_ms": 5.29,
+      "top1_steepest_hit_pct": 60.94,
+      "topk_steepest_hit_pct": 98.44,
+      "live_canyons_strictly_broken": 63,
+      "live_break_rate_pct": 98.44,
+      "live_total_viol_drop": 923,
+      "live_mean_viol_drop": 14.422,
+      "oracle_total_viol_drop": 958,
+      "oracle_drop_capture_pct": 96.35
+    },
+    "lookahead_v47_zeroed_at_test_top8": {
+      "n_unseen_canyons": 64,
+      "top_k_budget": 8,
+      "budget_cut_x": 19.12,
+      "gpu_elapsed_ms": 4.93,
+      "top1_steepest_hit_pct": 39.06,
+      "topk_steepest_hit_pct": 62.5,
+      "live_canyons_strictly_broken": 54,
+      "live_break_rate_pct": 84.38,
+      "live_total_viol_drop": 675,
+      "live_mean_viol_drop": 10.547,
+      "oracle_total_viol_drop": 958,
+      "oracle_drop_capture_pct": 70.46
+    },
+    "lookahead_reversible_v47_holo_v5_top8": {
+      "n_unseen_canyons": 64,
+      "top_k_budget": 8,
+      "budget_cut_x": 19.12,
+      "gpu_elapsed_ms": 4.87,
+      "top1_steepest_hit_pct": 76.56,
+      "topk_steepest_hit_pct": 100.0,
+      "live_canyons_strictly_broken": 64,
+      "live_break_rate_pct": 100.0,
+      "live_total_viol_drop": 958,
+      "live_mean_viol_drop": 14.969,
+      "oracle_total_viol_drop": 958,
+      "oracle_drop_capture_pct": 100.0
+    },
+    "lookahead_vs_random_drop_ratio_x": 8.631,
+    "lookahead_vs_nola_drop_ratio_x": 1.038
+  },
+  "m6_t18_1_923_cliff_assault": {
+    "prong_a_153pair_666probe_2bit_on_1_923": {
+      "exact_2bit_evals": 101898,
+      "gpu_ms": 1.37,
+      "best_viol_923": 1
+    },
+    "prong_b_5_64M_4mat_zero_deg1_on_1_923": {
+      "n_anchors": 2048,
+      "exact_4mat_evals": 8847360,
+      "gpu_ms": 586.56,
+      "best_viol_923": 1,
+      "parity_mismatches_vs_python": 0
+    },
+    "prong_c_br_unlocked_ptsa_and_6hop_guided_beam": {
+      "n_chains": 4096,
+      "ptsa_total_evals": 14680064,
+      "ptsa_gpu_ms": 950.88,
+      "free_9pair_best_viol_923": 93,
+      "beam_start_mean_viol": 68.42,
+      "beam_final_mean_viol": 8.29,
+      "beam_total_viol_drop": 2886,
+      "beam_jumps_accepted": 124,
+      "beam_best_viol_923": 1
+    },
+    "overall_best_viol_923": 1,
+    "overall_best_autopsy": {
+      "total_viol_923": 1,
+      "v_deg1": 0,
+      "v_deg2": 0,
+      "v_deg3": 1,
+      "v_deg4": 0,
+      "v_deg5": 0,
+      "v_det6": 0,
+      "unique_matrices": 18,
+      "rank_histogram": {
+        "2": 2,
+        "3": 9,
+        "6": 7
+      }
+    },
+    "overall_best_tuple_hex": [
+      "0x8d4298810",
+      "0x9573a8e30",
+      "0x000002140",
+      "0x912260408",
+      "0x89135136f",
+      "0x9573abf32",
+      "0x0000021c2",
+      "0x993330620",
+      "0x8553cfbbb",
+      "0x000002103",
+      "0x000002181",
+      "0x8553c8a38",
+      "0x9d62f8c18",
+      "0x9933357e6",
+      "0x9d62fac5d",
+      "0x8d429e8d4",
+      "0x912264489",
+      "0x891350228"
+    ],
+    "lean4_breakthrough_certs": {},
+    "elapsed_sec": 2.55
+  },
+  "passed": true
+}

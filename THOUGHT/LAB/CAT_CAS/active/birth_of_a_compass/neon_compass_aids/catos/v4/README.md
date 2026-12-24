@@ -1,8 +1,35 @@
-# CatOS v4.19 -- GPU 1-Step Exact Jacobian Lookahead + Autonomous `.holo` v5 (`HFS5`) Self-Play Frontier Loop
+# CatOS v4.20 -- Multi-Step `.holo` v5 Guided `t=12` Beam Assault + `m=6` Exact 923-Minor Lookahead (`100%` Oracle at `19.1x` Budget Cut) & `1/923` Cliff Strike
 
-Research-Gate: diagnostic local CatOS v4.2..v4.19 and EigenBuddyV3/V4 / HFS5 integration, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.20 and EigenBuddyV3/V4 / HFS5 integration, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2/v4 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0S. CatOS v4.20 Multi-Step `.holo` v5 Guided `t=12` Beam + `m=6` Lookahead (`100%` Oracle at `19.1x` Cut) & `1/923` Cliff Assault (Verified, `--gear auto`)
+
+Adds two modular frontier assault scripts (`frontier/t12_guided_beam_assault_v420.py`, `4.15s` and `frontier/m6_lookahead_cliff_assault_v420.py`, `16.37s`, zero edits to `EIGEN_HOLO/` or `FORMALGEN/`):
+
+- **V420-G1 (Multi-Step `.holo` v5 Guided `t=12` Beam Assault -- `t12_guided_beam_assault_v420.py`, `4.15s`, `0` parity mismatches):**
+  - Cold-mounted sealed v4.19 `.holo` v5 Gen-4 Champion (`6.736 ms`, `full_audit=True`, `0.0` `S_6` drift, `0.0` `32x` OOD `Q16` restore) and harvested `224` strictly virgin deep polished `t=12` canyons (`5.44B` reg-PTX evals at `6.618 B/s`, `min_viol=8`, `0` canyons `<= 6`).
+  - **Controlled Equal-Compute 8-Hop Beam Race (`96` virgin canyons, `3,840` triple jobs = `33.3%` LESS jump compute than 1-hop 60-triple brute force!):**
+    - `1-Hop Brute-Force Full-60 Oracle` (`5,760` jobs): `93` total drop (`31/96` improved, `min=8`).
+    - `Random Top-5 8-Hop Beam` (`3,840` jobs): `119` total drop (`38/96` improved, `min=7`).
+    - **`Lookahead .holo v5 Champion Top-5 8-Hop Beam` (`3,840` jobs, `0.85 ms` total lookahead):** **`132` total drop (`1.42x` MORE drop than 1-hop brute force at `33.3%` LESS jump compute, `1.11x` Random, `39/96` improved, `66` accepted leaps, `min=7`)**; Lookahead-Zeroed V4.7 trunk scored `143` (honestly noting that on 96 unfiltered virgin canyons where `65/96` are dead-ends and 8 hops test `40/60 = 67%` of triples, both lookahead and static V4.7 trunks strongly beat Random and 1-hop brute force).
+  - **Full-Throttle 12-Wave Guided Assault + 8-Matrix 2-Hop Flat Tunnels (`192` deepest virgin canyons, `1.84s`):** Executed `93` guided 6-matrix leaps + `63` 8-matrix flat-tunnel escapes, driving virgin `7-8/251` valleys down to **`2` distinct strictly non-bordered `5/251` canyons** (`v_deg1=0, v_deg2=1, v_deg3=2, v_deg4=2`, `6` valleys `<= 6`, `16` valleys `<= 8`, `39` `<= 10`, `225` total drop, `0` parity mismatches; `0/251` remains open).
+- **V420-G2 (First Exact `923`-Minor `m=6` GPU 1-Step Lookahead + `100.0%` Oracle `.holo` v5 Shootout at `19.12x` Budget Cut + `8.85M`-Jump `1/923` Cliff Assault -- `m6_lookahead_cliff_assault_v420.py`, `16.37s`, `0` parity mismatches):**
+  - Built exact XOR-additive `923`-minor `m=6` 1-step lookahead kernels (`0.0156 ms/canyon`, `1.00 ms` for all `64` unseen canyons = **`394M` exact `923`-minor evals/sec** with zero 2-bit oracle peeking) feeding a dedicated `127.2k`-param Reversible `EigenBuddyV4.7` `.holo` v5 Brain (`4.95 ms` cold mount, **literal `0.0` `S_18` permutation drift**, **literal `0.0` `32x` OOD `Q16` restore**).
+  - **Live `m=6 t=18` Top-8 Pair Shootout (`64` strictly unseen canyons, Top-8 of `153` pairs = `19.12x` GPU budget cut in `4.87 ms`):**
+    - `Random Top-8`: `18/64` broken (`28.1%`), **`111` live drop (`11.59%` Oracle)**, `1.56%` Top-1, `6.25%` Top-8.
+    - `No-Lookahead Reversible V4.7`: `63/64` broken (`98.4%`), **`923` live drop (`96.35%` Oracle)**, `60.94%` Top-1, `98.44%` Top-8.
+    - `Lookahead V4.7 (Lookahead Zeroed at Test)`: collapsed **`958 -> 675` (`70.46%` Oracle)**, Top-1 collapsed **`76.56% -> 39.06%`** (`-37.5 pp`).
+    - **`Lookahead Reversible V4.7 .holo v5 Brain`:** **`64/64` broken (`100.0%`), `958 / 958` live drop = LITERAL `100.00%` of the full 153-pair brute-force Oracle at `19.12x` lower GPU compute (`8.63x` Random!), `76.56%` Top-1 (`+15.62 pp` over No-Lookahead, `49x` Random!), `100.0%` Top-8!**
+  - **Three-Pronged `1/923` Cliff Assault (`2.55s`, `0` parity mismatches):** Exhaustive `101,898` 2-bit shared zero-`deg1` leaps (`1.37 ms`) AND **`8,847,360` exact 4-matrix coupled zero-`deg1` jumps `(i,j,b1)+(k,l,b2)`** (`586.6 ms`) both confirmed **`1/923` (`det_3(TL)` lone minor) holds solid**; on `48` `BR`-unlocked valleys, our 6-hop `.holo` v5 guided beam slashed mean error **`68.42 -> 8.29 / 923` (`-87.9%`, `2,886` total drop across `124` leaps)** and cut the pure `9`-pair free-`BR` record from `134 -> 93 / 923`.
+
+Run both CatOS v4.20 modules under `--gear auto`:
+
+```bash
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/t12_guided_beam_assault_v420.py --gear auto
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/m6_lookahead_cliff_assault_v420.py --gear auto
+```
 
 ## 0R. CatOS v4.19 GPU 1-Step Exact Jacobian Lookahead + Autonomous `.holo` v5 Self-Play Frontier Loop (Verified, `--gear auto`)
 
