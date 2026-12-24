@@ -1,0 +1,390 @@
+{
+  "passed": true,
+  "research_gate": "diagnostic C-Wall 3 determinant-sum t*(5; F_2) exact algebraic + RTX 3060 GPU + closed-loop EBv4 frontier strike",
+  "wall3_branch_status": "OPEN",
+  "t5_world_record_broken": false,
+  "meta": {
+    "python": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "active_peers": 1,
+    "granted_vram_mib": 9556,
+    "total_vram_mib": 11909,
+    "free_vram_before_mib": 11092,
+    "memory_fraction_cap": 0.8024,
+    "desktop_reserve_mib": 1536
+  },
+  "exact_algebra_and_z3": {
+    "s14_compression_1001_subsets": {
+      "s14_verified": true,
+      "subsets_tested": 1001,
+      "deg12_consistent": 0,
+      "best_t12_viol": 999,
+      "found_s12_witness": false,
+      "best_t12_breakdown": null,
+      "elapsed_sec": 0.326
+    },
+    "gl5_divisor_orbit_z3": {
+      "max_t": 12,
+      "n_families": 9,
+      "found_s12_witness": false,
+      "witness": null,
+      "families": [
+        {
+          "family": "ord6_block_conj",
+          "order": 6,
+          "n_orbits": 307,
+          "size_histogram": {
+            "1": 3,
+            "2": 8,
+            "3": 19,
+            "6": 277
+          },
+          "status": "unsat_span",
+          "rank": 43,
+          "e0_in_span": false,
+          "found": false
+        },
+        {
+          "family": "ord6_block_sym",
+          "order": 6,
+          "n_orbits": 310,
+          "size_histogram": {
+            "1": 1,
+            "2": 4,
+            "3": 21,
+            "6": 284
+          },
+          "status": "unsat_span",
+          "rank": 45,
+          "e0_in_span": false,
+          "found": false
+        },
+        {
+          "family": "ord4_jordan_conj",
+          "order": 4,
+          "n_orbits": 317,
+          "size_histogram": {
+            "1": 1,
+            "2": 5,
+            "4": 311
+          },
+          "status": "unsat_span",
+          "rank": 62,
+          "e0_in_span": false,
+          "found": false
+        },
+        {
+          "family": "ord4_jordan_sym",
+          "order": 4,
+          "n_orbits": 316,
+          "size_histogram": {
+            "1": 3,
+            "2": 5,
+            "4": 308
+          },
+          "status": "unsat_span",
+          "rank": 61,
+          "e0_in_span": false,
+          "found": false
+        },
+        {
+          "family": "ord3_mixed23_conj",
+          "order": 3,
+          "n_orbits": 316,
+          "size_histogram": {
+            "1": 3,
+            "3": 313
+          },
+          "status": "timeout",
+          "rank": 87,
+          "e0_in_span": true,
+          "found": false,
+          "any_unbounded_sol_t": 147,
+          "z3_ms": 4003.74
+        },
+        {
+          "family": "ord3_mixed23_sym",
+          "order": 3,
+          "n_orbits": 317,
+          "size_histogram": {
+            "1": 1,
+            "3": 316
+          },
+          "status": "timeout",
+          "rank": 87,
+          "e0_in_span": true,
+          "found": false,
+          "any_unbounded_sol_t": 147,
+          "z3_ms": 4002.75
+        },
+        {
+          "family": "ord5_comp_conj",
+          "order": 5,
+          "n_orbits": 318,
+          "size_histogram": {
+            "1": 2,
+            "5": 316
+          },
+          "status": "timeout",
+          "rank": 51,
+          "e0_in_span": true,
+          "found": false,
+          "any_unbounded_sol_t": 136,
+          "z3_ms": 4002.82
+        },
+        {
+          "family": "ord5_comp_sym",
+          "order": 5,
+          "n_orbits": 316,
+          "size_histogram": {
+            "1": 1,
+            "5": 315
+          },
+          "status": "timeout",
+          "rank": 51,
+          "e0_in_span": true,
+          "found": false,
+          "any_unbounded_sol_t": 95,
+          "z3_ms": 4004.26
+        },
+        {
+          "family": "ord7_f8_sym",
+          "order": 7,
+          "n_orbits": 301,
+          "size_histogram": {
+            "7": 301
+          },
+          "status": "unsat_exact_z3",
+          "rank": 35,
+          "e0_in_span": true,
+          "found": false,
+          "any_unbounded_sol_t": 140,
+          "z3_ms": 34.88
+        }
+      ],
+      "elapsed_sec": 17.19
+    }
+  },
+  "stage1_positive_controls": {
+    "passed": true,
+    "minor252_parity": {
+      "passed": true,
+      "n_checked_triton": 1024,
+      "n_checked_gauss_ref": 128,
+      "gauss_ref_mismatches": 0,
+      "triton_mismatches": 0,
+      "elapsed_ms": 606.0
+    },
+    "s14_exhaustive_33m_gpu": {
+      "t": 14,
+      "checked_B_count": 33554432,
+      "fail_count": 0,
+      "exact_all_33m_passed": true,
+      "elapsed_ms": 22.1,
+      "matrices_per_sec": 21258496459.8
+    },
+    "s14_1bit_kill_33m_fail_count": 10321920,
+    "autonomous_s14_recovery": {
+      "start_sample_min_viol": 63,
+      "recovered_exact_0_viol": true,
+      "total_evals": 8388608,
+      "gpu_ms": 9815.66,
+      "evals_per_sec": 854614.8,
+      "exhaustive_33m_verified": true
+    },
+    "elapsed_sec": 21.06
+  },
+  "stage2_gpu_odd_orbit_mitm": {
+    "found_witness": false,
+    "witness": null,
+    "ord5_mitm_t10_and_t12": {
+      "n_orbits": 29896,
+      "n_fixed_all": 32,
+      "fixed_pair_targets": 497,
+      "effective_t12_candidates_checked": 14739032,
+      "found": false
+    },
+    "ord3_mixed23_mitm_t12": {
+      "n_orbits": 1134,
+      "orbit_pairs_indexed": 617089,
+      "effective_4orbit_combos_covered": 206345946460,
+      "found": false
+    },
+    "ord7_f8_mitm_t12": {
+      "n_orbits": 29656,
+      "n_fixed_all": 16,
+      "fixed_5subset_targets": 32,
+      "effective_t12_candidates_checked": 948992,
+      "found": false
+    },
+    "elapsed_sec": 5.25
+  },
+  "stage3_closed_loop_ebv4_hunt": {
+    "m5_t12_hunt": {
+      "hard_det1_invariant_enforced": true,
+      "total_evals_all_phases": 1344274432,
+      "total_gpu_kernel_ms": 33876.07,
+      "sustained_evals_per_sec": 39682124.6,
+      "prior_c99_best_viol_ref": 58,
+      "best_viol_found": 1,
+      "beat_prior_58_record": true,
+      "found_exact_s12_witness": false,
+      "best_breakdown": {
+        "det_sum": 1,
+        "v_deg1": 0,
+        "v_deg2": 0,
+        "v_deg3": 0,
+        "v_deg4": 1
+      },
+      "best_tuple_hex": [
+        "0x0041840",
+        "0x01444d5",
+        "0x0541036",
+        "0x0141040",
+        "0x0041410",
+        "0x0041425",
+        "0x0145cd2",
+        "0x0740e83",
+        "0x0540ea2",
+        "0x0240060",
+        "0x1240404",
+        "0x1640441"
+      ],
+      "best_tuple_int": [
+        268352,
+        1328341,
+        5509174,
+        1314880,
+        267280,
+        267301,
+        1334482,
+        7605891,
+        5508770,
+        2359392,
+        19137540,
+        23331905
+      ],
+      "exhaustive_33m_witness_check": null,
+      "round_logs": [
+        {
+          "phase": "global_pt_r0",
+          "best_viol_hard_det1": 17,
+          "mean_cur_viol": 76.56,
+          "cum_evals": 33554432,
+          "evals_per_sec": 3095424.1
+        },
+        {
+          "phase": "global_pt_r3",
+          "best_viol_hard_det1": 10,
+          "mean_cur_viol": 72.28,
+          "cum_evals": 134217728,
+          "evals_per_sec": 708387658.7
+        },
+        {
+          "phase": "global_pt_r7",
+          "best_viol_hard_det1": 10,
+          "mean_cur_viol": 70.67,
+          "cum_evals": 268435456,
+          "evals_per_sec": 740718162.5
+        },
+        {
+          "phase": "global_pt_r15",
+          "best_viol_hard_det1": 5,
+          "mean_cur_viol": 75.01,
+          "cum_evals": 536870912,
+          "evals_per_sec": 735319665.9
+        },
+        {
+          "phase": "global_pt_r23",
+          "best_viol_hard_det1": 4,
+          "mean_cur_viol": 74.59,
+          "cum_evals": 805306368,
+          "evals_per_sec": 737191998.3
+        },
+        {
+          "phase": "global_pt_r31",
+          "best_viol_hard_det1": 3,
+          "mean_cur_viol": 75.78,
+          "cum_evals": 1073741824,
+          "evals_per_sec": 743087403.6
+        }
+      ],
+      "deg12_polish_r0": {
+        "top_k_checked": 24,
+        "deg12_consistent_pairs_found": 1584,
+        "chains_strictly_improved": 0,
+        "best_viol_after": 3,
+        "improved_tuple": null,
+        "elapsed_sec": 0.66
+      },
+      "deg12_polish_final": {
+        "top_k_checked": 32,
+        "deg12_consistent_pairs_found": 2112,
+        "chains_strictly_improved": 0,
+        "best_viol_after": 1,
+        "improved_tuple": null,
+        "elapsed_sec": 0.9
+      }
+    },
+    "ebv4_closed_loop_ab_test": {
+      "ebv4_params": 5582,
+      "ebv4_train_sec": 0.8,
+      "ebv4_triton_q16_restore_err_ood4x": 0.0,
+      "ebv4_triton_q16_sha256_ood4x": 1.0,
+      "heldout_slot_top1_acc": 0.9688,
+      "heldout_slot_top3_acc": 1.0,
+      "slot_chance_top1": 0.0833,
+      "slot_chance_top3": 0.25,
+      "heldout_op_acc": 0.8984,
+      "live_resteer_mini_rounds": 16,
+      "steps_per_mini_round": 32,
+      "matched_evals_per_arm": 1048576,
+      "arm_a_unguided_mean_best_viol": 3.528,
+      "arm_b_ebv4_guided_mean_best_viol": 3.53,
+      "arm_a_unguided_min_viol": 1,
+      "arm_b_ebv4_guided_min_viol": 1,
+      "ebv4_mean_delta_viol": -0.002
+    },
+    "m5_t10_probe": {
+      "hard_det1_invariant_enforced": true,
+      "evals": 134217728,
+      "best_viol": 29,
+      "found_exact_s10_witness": false,
+      "best_breakdown": {
+        "det_sum": 1,
+        "v_deg1": 1,
+        "v_deg2": 11,
+        "v_deg3": 14,
+        "v_deg4": 3
+      },
+      "exhaustive_33m_witness_check": null
+    },
+    "elapsed_sec": 71.85
+  },
+  "independent_python_verification": {
+    "best_t12_viol": 1,
+    "det_sum": 1,
+    "v_deg1": 0,
+    "v_deg2": 0,
+    "v_deg3": 0,
+    "v_deg4": 1,
+    "is_exact_witness": false
+  },
+  "stage4_holo_formalgen_seal": {
+    "passed": true,
+    "formalgen_certified": true,
+    "formalgen_receipt": "a137c1a7adce4205",
+    "receipt_sha256": "b0a0bdd89ccc36da",
+    "cold_mount_sha_match": true,
+    "poison_rollback_verified": true,
+    "cross_tenant_rc": -11,
+    "tamper_1byte_rc": -12,
+    "elapsed_sec": 1.92
+  },
+  "leftover_leases": 0,
+  "total_elapsed_sec": 124.72
+}
