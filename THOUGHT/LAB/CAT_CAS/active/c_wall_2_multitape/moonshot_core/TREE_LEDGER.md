@@ -185,6 +185,10 @@ unrestricted harness crossing has been earned here.
 
 ## 3. Open Untested Branches in the Gap
 
+**Active KBQA goal · C-Wall 2 · 2026-12-24.** [Global consistency and the final answer](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md).
+Seek a uniform sub-square-root total-space construction with exact return for every seed. Individual mechanism failures leave this goal open.
+
+
 | Branch | Target Wall(s) | Untested Assumption Being Attacked | Entry Test | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Branch 1: Sub-Exponential DAG Evaluation (`T = 2^{o(H)}` without `2^H` unwinding)** | `C-Wall 2` + `C-Wall 3` | BCKLS14 proves `S_clean >= H` for ANY `2^H`-step tree unwinding, and `CW-03` pruned naive state quotienting. Open gap: (i) removing `log b` on `TreeEval(H, b)` (`C-Wall 3`, where `S_clean = O(H)` is legal in `L`; HPR `arXiv:2602.14320` gives `2^{O(log^eps n)}` catalytic space, not `TreeEval in L`, so this remains OPEN), or (ii) sub-exponential `2^{o(H)}`-step DAG folding (`C-Wall 2`). | `core_wall2_harness.py` (unrestricted `balanced_s5_pingpong`, `coupled_2tape_nonoblivious`, and honest non-wrapped `TreeEval`). | OPEN |
@@ -309,3 +313,6 @@ A logarithmic-space serial scan refutes a linear peak inference. [Finite replay]
 ### 2026-12-24 · KBQA · dirty_feedback · BRANCH_STATUS: PRUNED
 [Study](../catalytic_2026/DIRTY_FEEDBACK.md) · [Candidate](candidates/cand_s5_feedback.py) · Three dirty bits choose operations during row-free S5 regeneration. All 439,312 column returns exact. Four indistinguishable cleanup states require two extra bits at this interface.
 At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. Stop local dispatch tuning. [KBQA-20261224084920](../../../../_refactor/handoffs/KBQA-20261224084920.md)
+### 2026-12-24 · KBQA · global_consistency_moments · BRANCH_STATUS: PRUNED
+[First test](../catalytic_2026/GLOBAL_CONSISTENCY.md) · In a parity relaxation all proper tape marginals together can miss the final S5 bit. A block cap B and order k need B+k ≥ w at the last sweep for small B. One added global check repairs the bit given the expensive base.
+[KBQA-20261224090501](../../../../_refactor/handoffs/KBQA-20261224090501.md) · Stop raising local order. The [global objective](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) stays open. No unrestricted lower bound.

@@ -1,0 +1,196 @@
+{
+  "cycle_start": 4,
+  "orbit_hex": [
+    "555015575c35575c35575d75575d70",
+    "30d5ff8abfde8abfdeaaffdfa2ef9f",
+    "482bb9660e80660e800057f5b20a90",
+    "96ac2a2c4b7378496bfae883ab44bc",
+    "2f3bd90c58b03ed336ec20dcebfe92",
+    "5b572625b87ad33cb39d22de3f9204",
+    "856af98a391f32df1241d395dad5a6",
+    "33b78500f21f48c341f855a3841daa",
+    "6ac2931dfc6380b1c7022fe6591884",
+    "fc778551c4d71c51b485236dc19dc9",
+    "bbf9ad8ea1f21e74c9e8f6e68cf7ff",
+    "600679d95bc3498ec72c78ca464a0a",
+    "756af9ebceb97717815427828760b4",
+    "682ae0e929de0c6e9df5055be74632",
+    "7498e410c2caee99a5b59b202f0428",
+    "59ee20b90b4729e29e82e8c75dbb4c",
+    "e3959f46ae6ceaa48def6a93d915cc",
+    "d6b428ceb7f8d174ac29f55c6354da",
+    "deec99eadc3f0120c6982253a309f5",
+    "3aed1578a6dbd367e160c5a2d62053",
+    "b9c4bfa13865a3603a576dcdb58bea",
+    "e5c9ee02265c0e268241d2d9bb80ec",
+    "2f1e847027eadd66716c6ae656d87b",
+    "50b4b0c15f83b2463e1a78c60f86b5",
+    "3093b3fa6a6ac97570ba28b83586a2",
+    "cf0a439d5573c3039aed04e81949ff",
+    "4a0bb0145a27c2327e1cbe53792671",
+    "0a5fdc60a29b28af1856c5ae9fecec",
+    "fc3df5b09cb61d02cbb962f7076dfc",
+    "42e94d765af1c14b8559d36a458f21",
+    "118dd074bf07f1cdaac54f9500fa22",
+    "03054c18f65fb30bb8ce55afcdd115"
+  ],
+  "period": 28,
+  "sha256": {
+    "core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+    "global_consistency.py": "327444e76a92867f7aa13491cfebda882bf67ee9f44d7e51a12a1ac41bc1a54d"
+  },
+  "tests": [
+    {
+      "answer": 0,
+      "complement_terms_per_seed": 3,
+      "cut": "00",
+      "full_coordinates": 480,
+      "head": 57,
+      "heads_with_odd_parity": 46,
+      "input_number": 1,
+      "positive": {
+        "answer": 1,
+        "leaves": 4,
+        "products": 2
+      },
+      "proper_coordinates": 360,
+      "repaired": 0,
+      "source": "01",
+      "spurious": 1,
+      "w": 2
+    },
+    {
+      "answer": 1,
+      "complement_terms_per_seed": 15,
+      "cut": "0110",
+      "full_coordinates": 1920,
+      "head": 102,
+      "heads_with_odd_parity": 64,
+      "input_number": 0,
+      "positive": {
+        "answer": 0,
+        "leaves": 16,
+        "products": 10
+      },
+      "proper_coordinates": 1800,
+      "repaired": 1,
+      "source": "0000",
+      "spurious": 0,
+      "w": 4
+    },
+    {
+      "answer": 1,
+      "complement_terms_per_seed": 63,
+      "cut": "011010",
+      "full_coordinates": 7680,
+      "head": 40,
+      "heads_with_odd_parity": 62,
+      "input_number": 0,
+      "positive": {
+        "answer": 1,
+        "leaves": 40,
+        "products": 26
+      },
+      "proper_coordinates": 7560,
+      "repaired": 1,
+      "source": "000000",
+      "spurious": 0,
+      "w": 6
+    },
+    {
+      "answer": 0,
+      "complement_terms_per_seed": 255,
+      "cut": "01000011",
+      "full_coordinates": 30720,
+      "head": 71,
+      "heads_with_odd_parity": 54,
+      "input_number": 0,
+      "positive": {
+        "answer": 1,
+        "leaves": 64,
+        "products": 42
+      },
+      "proper_coordinates": 30600,
+      "repaired": 0,
+      "source": "00000000",
+      "spurious": 1,
+      "w": 8
+    },
+    {
+      "answer": 1,
+      "complement_terms_per_seed": 1023,
+      "cut": "0011100001",
+      "full_coordinates": 122880,
+      "head": 36,
+      "heads_with_odd_parity": 74,
+      "input_number": 2,
+      "positive": {
+        "answer": 0,
+        "leaves": 112,
+        "products": 74
+      },
+      "proper_coordinates": 122760,
+      "repaired": 1,
+      "source": "0000000010",
+      "spurious": 0,
+      "w": 10
+    },
+    {
+      "answer": 1,
+      "complement_terms_per_seed": 4095,
+      "cut": "100110111110",
+      "full_coordinates": 491520,
+      "head": 16,
+      "heads_with_odd_parity": 62,
+      "input_number": 1,
+      "positive": {
+        "answer": 1,
+        "leaves": 160,
+        "products": 106
+      },
+      "proper_coordinates": 491400,
+      "repaired": 1,
+      "source": "000000000001",
+      "spurious": 0,
+      "w": 12
+    },
+    {
+      "answer": 0,
+      "complement_terms_per_seed": 16383,
+      "cut": "11010001111100",
+      "full_coordinates": 1966080,
+      "head": 21,
+      "heads_with_odd_parity": 52,
+      "input_number": 0,
+      "positive": {
+        "answer": 1,
+        "leaves": 208,
+        "products": 138
+      },
+      "proper_coordinates": 1965960,
+      "repaired": 0,
+      "source": "00000000000000",
+      "spurious": 1,
+      "w": 14
+    },
+    {
+      "answer": 1,
+      "complement_terms_per_seed": 65535,
+      "cut": "1111100111001010",
+      "full_coordinates": 7864320,
+      "head": 3,
+      "heads_with_odd_parity": 66,
+      "input_number": 0,
+      "positive": {
+        "answer": 0,
+        "leaves": 256,
+        "products": 170
+      },
+      "proper_coordinates": 7864200,
+      "repaired": 1,
+      "source": "0000000000000000",
+      "spurious": 0,
+      "w": 16
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "deletions_per_encoding": 4,
+      "output_residual_rank": 8,
+      "scalar_odd_heads": 46,
+      "w": 2
+    },
+    {
+      "deletions_per_encoding": 32,
+      "output_residual_rank": 8,
+      "scalar_odd_heads": 64,
+      "w": 4
+    },
+    {
+      "deletions_per_encoding": 192,
+      "output_residual_rank": 8,
+      "scalar_odd_heads": 62,
+      "w": 6
+    },
+    {
+      "deletions_per_encoding": 1024,
+      "output_residual_rank": 8,
+      "scalar_odd_heads": 54,
+      "w": 8
+    },
+    {
+      "deletions_per_encoding": 5120,
+      "output_residual_rank": 8,
+      "scalar_odd_heads": 74,
+      "w": 10
+    },
+    {
+      "deletions_per_encoding": 24576,
+      "output_residual_rank": 8,
+      "scalar_odd_heads": 62,
+      "w": 12
+    },
+    {
+      "deletions_per_encoding": 114688,
+      "output_residual_rank": 8,
+      "scalar_odd_heads": 52,
+      "w": 14
+    },
+    {
+      "deletions_per_encoding": 524288,
+      "output_residual_rank": 8,
+      "scalar_odd_heads": 66,
+      "w": 16
+    }
+  ],
+  "source": "b8ad0be8644ffd9042f255edbd69c549990462147e7c1d2b009dbdfd192c1ae0"
+}

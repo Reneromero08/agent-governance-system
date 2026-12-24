@@ -1,0 +1,56 @@
+# C-Wall 2 · Global consistency and the final answer
+
+FRAME: bridge
+CARRIER: catalytic_tape
+MOONSHOT_BRANCH: global_consistency
+CORE_TARGET: general multitape DTIME(T) in DSPACE(T^(1/2-epsilon))
+BRANCH_STATUS: OPEN
+Research-Gate: diagnostic persistent research contract and scope
+REPRO: python3 -B global_consistency.py --check
+
+**ACTIVE · 2026-12-24 · Codex-KB151-Audit.** This is the persistent Lab
+goal for this lane. A failed mechanism closes only that mechanism.
+Keep this objective open across experiments. Record any status change
+with its reason. [Wall index](../../../THREE_WALLS_INDEX.md) ·
+[Research tree](../moonshot_core/TREE_LEDGER.md).
+
+Find out whether global consistency constraints can produce the requested
+final answer of an arbitrary deterministic T-step multitape computation
+in O(T^(1/2−ε)) total work space for a fixed ε>0. Seek a uniform construction
+and proof or a genuinely general obstruction. No assumed input distribution.
+Exact answer and exact restoration for every initial borrowed tape on
+both verdicts. Read-only input can be revisited without a prescribed
+limit. Report simulator work separately from source T.
+
+## What counts
+
+- A proof must explain how the simulator generates and uses the
+  constraints. Count all clean and dirty state, control, heads, stack,
+  precision, read/write information and any advice generation. A small
+  certificate with an expensive discovery algorithm is not enough.
+- Compare with the strongest direct algorithm on identical inputs,
+  including a clean implementation of the same schedule. A one-bit
+  decision is legitimate for a lower-bound test. A new solver also
+  faces the immutable [core](../moonshot_core/core_wall2_harness.py)
+  on its complete target. A finite score does not prove the inclusion.
+- At each new mechanism read the board, graph and research gate, freeze
+  one falsifiable prediction and a stopping budget. Record losses,
+  counterexamples and surviving assumptions. Reject optimizations
+  that leave a compulsory sqrt(T) term. Use direct source checks.
+  Work without delegation.
+- A failed proof system, a restricted lower bound and an empirical
+  fit cannot close this goal. Do not commission more runs on a failed
+  method without a changed mechanism, prediction and fresh cases.
+
+## Starting point
+
+The [ABC/RH audit](../../../../_refactor/abc_rh_437/Arithmetic_geometry_and_catalysis.md)
+motivates asking which local distinctions survive global constraints.
+Neither number-theory conclusion is an algorithm here. The [tensor bridge](TENSOR_WORKSPACE.md)
+charges cumulative traffic. [Temporal reuse](TEMPORAL_REUSE.md) escapes
+a restricted commuting bound. [Dirty feedback](DIRTY_FEEDBACK.md) still
+retains one head per sweep. Stop tuning that cursor. A vector determined
+by the input can still be expensive to regenerate on demand.
+
+[First test](GLOBAL_CONSISTENCY.md) asks whether an exact final question
+can be certified by reconciling lower-order observations across cuts.
