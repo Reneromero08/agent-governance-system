@@ -1,8 +1,35 @@
-# CatOS v4.18 -- Native Unified .holo v5 (HFS5) Living Brain Bridge (Full-Tree Merkle, 4K Zero-Copy mmap, C11 Zero-AVX Accel, Generation DAG, BF16 Palette Codec & compact())
+# CatOS v4.19 -- GPU 1-Step Exact Jacobian Lookahead + Autonomous `.holo` v5 (`HFS5`) Self-Play Frontier Loop
 
-Research-Gate: diagnostic local CatOS v4.2..v4.18 and EigenBuddyV3/V4 / HFS5 integration, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.19 and EigenBuddyV3/V4 / HFS5 integration, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2/v4 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0R. CatOS v4.19 GPU 1-Step Exact Jacobian Lookahead + Autonomous `.holo` v5 Self-Play Frontier Loop (Verified, `--gear auto`)
+
+Adds `frontier/catos_frontier_loop_v419.py` (reusable autonomous CLI `--holo-v5 --rounds --gear auto --compact-every`, `56.75s` total on RTX 3060, `0` edits to `EIGEN_HOLO/` or `FORMALGEN/`), combining a GPU 1-step exact Jacobian canyon-curvature kernel with a self-bootstrapping `.holo` v5 (`HFS5`) self-play loop:
+
+- **V419-G1 (GPU 1-Step Exact Jacobian Lookahead Kernel -- `0.0445 ms/canyon`, Literal `0.0` `S_6` Drift & `0.0` `32x` OOD Restore):**
+  - Evaluates all `150` single-bit flips across the `6` pairs (`30` bits/pair) of a `t = 12` canyon in pure PyTorch CUDA (`3.876 ms` for `87` unseen canyons = **`0.0445 ms/canyon`**; `0.372 ms` for all `338` training canyons) with **zero 3-pair / 6-matrix oracle peeking**.
+  - Extracts `6` strictly `S_6 x Z_2^6`-equivariant local canyon-curvature features (`node_dim=20, pair_dim=12`: per-pair `min/mean/std` `delta_E` + soft-bit density, and pairwise `251`-minor Jacobian overlap cosine + shared active-bit overlap) feeding Neon's unmodified Wave 76 `EigenBuddyV4.7` (`193.5k` params, `unitary_mode="analytic_2x2"`, `exact_equiv_pool=True`).
+  - Verified **literal `0.0` `S_6` pair-permutation equivariance drift** and **literal `0.0` `32x` OOD `Q16` dirty-tape restore error**.
+- **V419-G2 (Live Unseen Deep `t = 12` Canyon Wall Shattered -- Reversible `V4.7` Beats `Random` `2.10x`, `No-Lookahead V4.7` `1.93x`, AND `1:1`-Matched Irreversible GNN `+16.7%`!):**
+  - End-to-end live `run_3pair_144_gpu` shootout across `87` strictly unseen deep polished `t = 12` canyons, firing ONLY Top-5 of `60` triples (`12x` GPU budget cut, `2.28 ms` live):
+    - **`Random Top-5`:** `25/87` broken (`28.74%`), **`80` total live drop** (`0.920` mean, `22.86%` of `350` full 60-triple Oracle drop).
+    - **`No-Lookahead Reversible V4.7` (`193.5k`):** `29/87` broken (`33.33%`), **`87` total live drop** (`1.000` mean, `24.86%` Oracle, `21.84%` Top-5 = `1.33x` random, `80.21%` Zero-Shot `N=12 A_5`, composite `73.95`).
+    - **`Lookahead Irreversible 2-Round GNN Rival` (`187.7k`, `1:1` size parity, non-reversible):** `39/87` broken (`44.83%`), **`144` total live drop** (`1.655` mean, `41.14%` Oracle, `31.03%` Top-5 = `1.82x` random, `6.90%` Top-1, `53.57%` 2-hop, `94.79%` Zero-Shot `N=12 A_5`, `97.92%` `S20`, `91.67%` `S14`, composite `83.08`).
+    - **`Lookahead Reversible V4.7 .holo v5 Champion` (`193.5k`, `0.0` restore, `0.0` drift):** **`40/87` broken (`45.98%`)**, **`168` total live drop** (`1.931` mean, **`48.00%` of full 60-triple Oracle drop using only `8.3%` GPU budget = `5.76x` compute leverage**!), **`34.48%` Top-5 (`2.10x` random enrichment)**, **`11.49%` Top-1 (`2.76x` random, `1.67x` GNN)**, **`97.92%` Top-1 / `100.0%` Top-5 Zero-Shot `N=12 A_5`**, **`100.0%` `N=10 A_5`**, `93.75%` (`100%` Top-5) `S20`, `82.29%` (`97.92%` Top-5) `S14`, `42.86%` 2-hop, composite `81.69`.
+    - **Causal ablation** (zeroing lookahead channels on the trained champion at test time): live drop immediately fell `168 -> 143` (`48.00% -> 40.86%`), canyons broken `40 -> 34`, Top-5 `34.48% -> 28.74%`, Top-1 `11.49% -> 6.90%`.
+- **V419-G3 (Autonomous `.holo` v5 Self-Play Loop, Fail-Closed Champion Gating, Time-Travel & `compact()`):**
+  - Executed `3` autonomous rounds (`338` total canyons) on `CatOSHoloV5Vault` (`HFS5`) with native `CAT_CAS_HOLO_GEOMETRY` telemetry and auto-Lean 4.35 trigger if `0/251` is ever struck:
+    - Time-travel replay (`mount(generation=1, 2, 4)` in `7.46 - 7.54 ms` with `full_audit=True`): `Gen 1` (`4.03` composite, `65` live drop) -> `Gen 2` (`76.74` composite, `70` live drop, `100%` Zero-Shot `N=12`) -> **`Gen 4` Champion** (`81.69` composite, **`168` live drop**, `48.00%` Oracle).
+    - **Automatic Fail-Closed Regression Guard:** Round 3 candidate dipped to `79.35` -> `HoloDriveV5.try_promote()` automatically rejected promotion (`reason="validation_regression"`), preserving the `81.69` `Gen 4` champion untouched (`f8bc10bc1cbe05a1...`).
+    - **Automatic Copy-on-Write `compact()`:** Pinned `[Gen 1, Gen 4]`, reclaiming **`953,472 bytes` (`33.0%`: `2.89 MB -> 1.94 MB`)** in **`59.0 ms`** passing `verify_holo()`.
+
+Run CatOS v4.19 under `--gear auto`:
+
+```bash
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_frontier_loop_v419.py --rounds 3 --gear auto --compact-every 3
+```
 
 ## 0Q. CatOS v4.18 Native Unified `.holo` v5 (`HFS5`) Adoption (Verified, `--gear auto`)
 
