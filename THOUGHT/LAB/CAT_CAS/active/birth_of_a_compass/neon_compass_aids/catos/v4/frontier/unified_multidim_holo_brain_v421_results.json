@@ -1,0 +1,183 @@
+{
+  "meta": {
+    "python": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "active_peers": 1,
+    "granted_vram_mib": 9368,
+    "total_vram_mib": 11909,
+    "free_vram_before_mib": 10904,
+    "memory_fraction_cap": 0.7866,
+    "desktop_reserve_mib": 1536,
+    "holo_v5_unified_path": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v421_unified_multidim_brain_v5.holo",
+    "holo_v5_bytes": 1018816,
+    "cold_mount_ms": 2.919,
+    "mounted_super_root_sha256": "63ec21c4047cdf25bb9946360b77c08abdd080bd405a4771277b1cfcdb930a32",
+    "unified_v47_params": 193495,
+    "permutation_drifts_N12_N18_N28": {
+      "m5_N12": 0.0,
+      "m6_N18": 0.0,
+      "m7_N28": 0.0
+    },
+    "ood32x_q16_restore_err": 0.0,
+    "train_sec": 23.31,
+    "zeroshot_m7_lookahead_gpu_ms": 10.73,
+    "zeroshot_m7_lookahead_ms_per_canyon": 0.4473,
+    "total_wall_sec": 35.8
+  },
+  "wall_1_to_5_trained_and_zeroshot_a5_n12": {
+    "ood32x_q16_restore_err": 0.0,
+    "composite_5suite_score": 82.71,
+    "suite1_w3_m5_S14": {
+      "n_unseen": 96,
+      "n_pairs": 91,
+      "top1_pct": 92.71,
+      "top5_pct": 98.96
+    },
+    "suite2_t12_deep_60triples_2hop": {
+      "n_unseen_canyons": 96,
+      "triple6_top1_hit_pct": 4.17,
+      "triple6_random_top1_pct": 3.4,
+      "triple6_top5_hit_pct": 23.96,
+      "triple6_random_top5_pct": 15.61,
+      "triple6_top5_precision_pct": 6.25,
+      "triple6_enrichment_vs_random_x": 1.84,
+      "hop2_n_canyons": 25,
+      "hop2_top5_hit_pct": 72.0,
+      "hop2_random_top5_pct": 37.61
+    },
+    "suite3_zerosum_1bit_m6_S20": {
+      "n_unseen": 96,
+      "n_pairs": 190,
+      "top1_pct": 96.88,
+      "top5_pct": 97.92
+    },
+    "suite4_stealth_2hop_A5_N10": {
+      "n_unseen": 96,
+      "n_pairs": 45,
+      "top1_pct": 100.0,
+      "top5_pct": 100.0
+    },
+    "suite5_zeroshot_A5_N12_66pairs": {
+      "n_unseen": 96,
+      "n_pairs": 66,
+      "top1_pct": 100.0,
+      "top5_pct": 100.0
+    }
+  },
+  "live_shootout_m5_t12_12x_budget_cut": {
+    "random_top5": {
+      "n_unseen_canyons": 96,
+      "top_k_budget": 5,
+      "gpu_elapsed_ms": 2.43,
+      "live_canyons_strictly_broken": 24,
+      "live_canyon_break_rate_pct": 25.0,
+      "live_total_viol_drop": 80,
+      "live_mean_viol_drop": 0.833,
+      "oracle_total_viol_drop": 389,
+      "oracle_drop_capture_pct": 20.57
+    },
+    "unified_holo_v5_top5": {
+      "n_unseen_canyons": 96,
+      "top_k_budget": 5,
+      "gpu_elapsed_ms": 2.671,
+      "live_canyons_strictly_broken": 39,
+      "live_canyon_break_rate_pct": 40.62,
+      "live_total_viol_drop": 138,
+      "live_mean_viol_drop": 1.438,
+      "oracle_total_viol_drop": 389,
+      "oracle_drop_capture_pct": 35.48
+    },
+    "unified_vs_random_drop_ratio_x": 1.725
+  },
+  "live_shootout_m6_t18_19x_budget_cut": {
+    "random_top8": {
+      "n_unseen_canyons": 64,
+      "top_k_budget": 8,
+      "budget_cut_x": 19.12,
+      "gpu_elapsed_ms": 4.67,
+      "top1_steepest_hit_pct": 3.12,
+      "topk_steepest_hit_pct": 9.38,
+      "live_canyons_strictly_broken": 14,
+      "live_break_rate_pct": 21.88,
+      "live_total_viol_drop": 177,
+      "live_mean_viol_drop": 2.766,
+      "oracle_total_viol_drop": 824,
+      "oracle_drop_capture_pct": 21.48
+    },
+    "unified_holo_v5_top8": {
+      "n_unseen_canyons": 64,
+      "top_k_budget": 8,
+      "budget_cut_x": 19.12,
+      "gpu_elapsed_ms": 4.58,
+      "top1_steepest_hit_pct": 85.94,
+      "topk_steepest_hit_pct": 100.0,
+      "live_canyons_strictly_broken": 64,
+      "live_break_rate_pct": 100.0,
+      "live_total_viol_drop": 824,
+      "live_mean_viol_drop": 12.875,
+      "oracle_total_viol_drop": 824,
+      "oracle_drop_capture_pct": 100.0
+    },
+    "unified_vs_random_drop_ratio_x": 4.655
+  },
+  "zeroshot_live_shootout_m7_t28_31_5x_budget_cut": {
+    "m7_benchmark_stats": {
+      "candidates_scanned": 40,
+      "escaping_canyons": 24,
+      "mean_v0": 740.33,
+      "mean_oracle_max_drop": 157.04,
+      "oracle_label_gpu_ms": 713.21
+    },
+    "random_top12": {
+      "n_unseen_m7_canyons": 24,
+      "n_pairs_total": 378,
+      "top_k_budget": 12,
+      "budget_cut_x": 31.5,
+      "gpu_elapsed_ms": 14.73,
+      "top1_steepest_hit_pct": 0.0,
+      "topk_steepest_hit_pct": 8.33,
+      "live_canyons_strictly_broken": 18,
+      "live_break_rate_pct": 75.0,
+      "live_total_viol_drop": 1032,
+      "live_mean_viol_drop": 43.0,
+      "oracle_total_viol_drop": 3769,
+      "oracle_drop_capture_pct": 27.38
+    },
+    "unified_zeroshot_lookahead_zeroed_top12": {
+      "n_unseen_m7_canyons": 24,
+      "n_pairs_total": 378,
+      "top_k_budget": 12,
+      "budget_cut_x": 31.5,
+      "gpu_elapsed_ms": 14.87,
+      "top1_steepest_hit_pct": 0.0,
+      "topk_steepest_hit_pct": 0.0,
+      "live_canyons_strictly_broken": 10,
+      "live_break_rate_pct": 41.67,
+      "live_total_viol_drop": 478,
+      "live_mean_viol_drop": 19.92,
+      "oracle_total_viol_drop": 3769,
+      "oracle_drop_capture_pct": 12.68
+    },
+    "unified_holo_v5_zeroshot_top12": {
+      "n_unseen_m7_canyons": 24,
+      "n_pairs_total": 378,
+      "top_k_budget": 12,
+      "budget_cut_x": 31.5,
+      "gpu_elapsed_ms": 14.89,
+      "top1_steepest_hit_pct": 41.67,
+      "topk_steepest_hit_pct": 70.83,
+      "live_canyons_strictly_broken": 24,
+      "live_break_rate_pct": 100.0,
+      "live_total_viol_drop": 3346,
+      "live_mean_viol_drop": 139.42,
+      "oracle_total_viol_drop": 3769,
+      "oracle_drop_capture_pct": 88.78
+    },
+    "zeroshot_vs_random_drop_ratio_x": 3.242
+  },
+  "passed": true
+}

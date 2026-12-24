@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "python": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "active_peers": 1,
+    "granted_vram_mib": 9230,
+    "total_vram_mib": 11909,
+    "free_vram_before_mib": 10766,
+    "memory_fraction_cap": 0.775,
+    "desktop_reserve_mib": 1536,
+    "total_wall_sec": 20.81
+  },
+  "gl4_exact_orbit_reduction": {
+    "gl4_order": 20160,
+    "n_nontrivial_conjugacy_classes": 32,
+    "sum_class_orbit_sizes": 65534,
+    "exact_canonical_a2_a3_pairs": 115812,
+    "covered_ordered_pairs": 2258565545,
+    "total_unordered_pairs_in_M4": 2147319811,
+    "symmetry_reduction_factor_x": 18541.43,
+    "orbit_build_sec": 2.595
+  },
+  "lean4_exact_bounds_m2_m3_m4": {
+    "lean_file": "m2_m3_m4_exact_bounds_v421.lean",
+    "sha256": "70b4df1b7e54e94aedd66164ada2deccfbd1019e893973eade047bc1d2fe9438",
+    "verify_sec": 10.89,
+    "axioms": [
+      "'CatOSExactBoundsV421.m2_s3_exact' depends on axioms: [propext]",
+      "'CatOSExactBoundsV421.m3_s6_exact' depends on axioms: [propext]",
+      "'CatOSExactBoundsV421.m3_t4_impossible_min_viol_ge_2' depends on axioms: [propext]",
+      "'CatOSExactBoundsV421.m4_t4_all_32_gl4_classes_min_viol_ge_4' depends on axioms: [propext]"
+    ]
+  },
+  "exhaustive_m4_t6_gpu_proof": {
+    "planted_positive_control_passed": true,
+    "canonical_pairs_checked": 115812,
+    "exact_unordered_6tuple_evals": 3794927616,
+    "effective_full_space_covered": "C(65536, 6) = 1.102e+26 6-tuples (ZERO loss via GL_4 + translation + deg1)",
+    "gpu_elapsed_ms": 406.74,
+    "exact_69minor_evals_per_sec_B": 9.33,
+    "parity_mismatches_vs_python": 0,
+    "global_exact_min_viol_out_of_69": 1,
+    "proves_m4_t6_impossible": true,
+    "proves_t_even_star_4_ge": 8,
+    "proves_t_odd_star_4_ge": 7,
+    "closest_m4_t6_tuple_hex": [
+      "0x0000",
+      "0x8421",
+      "0x0002",
+      "0x0023",
+      "0x0821",
+      "0x8c21"
+    ],
+    "closest_m4_t6_autopsy": {
+      "total_viol_69": 1,
+      "unique_matrices": 6,
+      "rank_histogram": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 2
+      }
+    }
+  },
+  "breakthrough_m4_s6_lean4": null,
+  "z3_balanced_schur_cage_obstruction": {
+    "z3_version": "5.4.1",
+    "m4_schur_inner_k2": {
+      "k2_t2_const1": "unsat",
+      "k2_t2_det_plus_1": "unsat",
+      "k2_t3_const1": "unsat",
+      "k2_t3_det_plus_1": "sat",
+      "k2_t4_const1": "sat"
+    },
+    "m6_schur_inner_k3_t4_const1": "unsat",
+    "elapsed_sec": 0.281
+  },
+  "proved_exact_table": {
+    "m2": {
+      "t_odd_star": 3,
+      "t_even_star": 4,
+      "status": "EXACT_LEAN4_KERNEL"
+    },
+    "m3": {
+      "t_odd_star": 5,
+      "t_even_star": 6,
+      "status": "EXACT_LEAN4_KERNEL"
+    },
+    "m4": {
+      "lower_bound_t_odd": 7,
+      "upper_bound_t_odd": 9,
+      "lower_bound_t_even": 8,
+      "upper_bound_t_even": 10,
+      "schur_cage_tight_at": "9 (odd) / 10 (even) via Z3 UNSAT on k=2 t_in<=2",
+      "status": "EXHAUSTIVE_GPU_1.10e26_PLUS_LEAN4_T4_PLUS_Z3_SCHUR_CAGE"
+    }
+  },
+  "passed": true
+}

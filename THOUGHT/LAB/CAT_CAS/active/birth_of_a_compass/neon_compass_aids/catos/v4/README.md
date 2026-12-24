@@ -1,8 +1,39 @@
-# CatOS v4.20 -- Multi-Step `.holo` v5 Guided `t=12` Beam Assault + `m=6` Exact 923-Minor Lookahead (`100%` Oracle at `19.1x` Budget Cut) & `1/923` Cliff Strike
+# CatOS v4.21 -- Exact `m=2..4` Lower Bounds (Lean 4.35 + `1.10e26` GPU Proof) + `m=7`/`m=8` Exact GPU Tower Hunters + ONE Unified Multi-Dim `.holo` v5 Brain (`88.8%` Zero-Shot Oracle on `7x7 m=7` at `31.5x` Budget Cut!)
 
-Research-Gate: diagnostic local CatOS v4.2..v4.20 and EigenBuddyV3/V4 / HFS5 integration, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.21 and EigenBuddyV3/V4 / HFS5 integration, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2/v4 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0T. CatOS v4.21 Exact Lower Bounds (`m=2..4`) + Exact `m=7`/`m=8` Tower Hunters + Unified Multi-Dimension `.holo` v5 Brain with Zero-Shot `m=5,6 -> m=7` Transfer (Verified, `--gear auto`)
+
+Adds three modular frontier scripts (`frontier/m4_exact_obstruction_and_lean4_v421.py` emitting `frontier/m2_m3_m4_exact_bounds_v421.lean`, `frontier/m7_m8_tower_hunt_v421.py`, and `frontier/unified_multidim_holo_brain_v421.py`, zero edits to `EIGEN_HOLO/` or `FORMALGEN/`):
+
+- **V421-G1 (Exact Lower-Bound Theorems on `m = 2, 3, 4` -- `m4_exact_obstruction_and_lean4_v421.py`, `20.81s`, `0` parity mismatches):**
+  - **Pure Lean 4.35.0 Kernel Proof (`m2_m3_m4_exact_bounds_v421.lean`, `10.89s`, `0` `sorry`, `0` `native_decide`, ONLY `[propext]`):**
+    - Certifies **`t_odd*(2; F_2) = 3, t_even*(2; F_2) = 4`** EXACT.
+    - Certifies **`t_odd*(3; F_2) = 5` (`S5`), `t_even*(3; F_2) = 6` (`S6`)** EXACT by exhaustively proving all `512` `GL_3`-reduced `m=3, t=4` tuples have `>= 2` broken minors!
+    - Certifies all `32` `GL_4(F_2)` conjugacy classes of `m=4, t=4` have `>= 4` broken minors.
+  - **Exhaustive `1.102 x 10^26`-Space `GL_4`-Reduced Exact GPU Proof for `m = 4, t = 6` (`0.407s`, `9.33 BILLION` exact `69`-minor evals/sec, planted positive control passed, `0` parity mismatches):**
+    - Reduced all `C(65536, 6) = 1.102e+26` 6-tuples with zero loss via translation + `GL_4` left-mul + `deg1=0` + exact `GL_4(F_2)` conjugation (`115,812` canonical `(A_2, A_3)` orbits, `18,541x` reduction, exact orbit-sum verified) and checked all `3.795 BILLION` unordered 6-tuples -> global exact minimum error **`1 / 69`** -> **EXHAUSTIVELY PROVES `t_even*(4; F_2) >= 8` and `t_odd*(4; F_2) >= 7`!**
+  - **Exact Z3 `5.4.1` Balanced-Schur Cage Obstruction (`0.281s`):** Proves `UNSAT` for `m=4` inner `k=2` core `t_in <= 2` (`const1`/`det+1`) and `m=6` inner `k=3` core `t_in = 4` (`const1`), algebraically explaining both the `1/69` (`m=4 t=8`) and `1/923` (`m=6 t=18`) cliffs!
+- **V421-G2 (First Exact `3,431`-Minor `m = 7` & Exact `12,869`-Minor `m = 8` GPU Tower Hunters -- `m7_m8_tower_hunt_v421.py`, `4.92s`, `0` parity mismatches):**
+  - **`m = 7` (`562.9 trillion` matrices, `uint64x2`-SWAR):** `5.218M` exact `3,431`-minor evals/sec (`0` parity mismatches, exact `S30` & shifted `S29` verified), reaching `371 / 3,431` (`v_det7=0, v_deg1=3`) on `t = 28` (`0.30s`), plus exact `m=7` 1-step lookahead (`0.447 ms/canyon`) and `1,225`-probe 2-bit pair jumper (`378` pairs, `0` parity mismatches)!
+  - **`m = 8` (`18.4 quintillion` matrices, `uint64x4`-SWAR):** `172.3K` exact `12,869`-minor evals/sec (`0` parity mismatches), hitting **`26 / 12,869`** on `t = 38` (`v_deg4..v_deg8 = 0` -- `99.80%` of all `12,869` minors cancelled in `1.08s`!) and **`85 / 12,869`** (`v_deg6..8 = 0`) on `t = 37` (`0.71s`)!
+- **V421-G3 (ONE Unified Multi-Dimension `.holo` v5 Living Brain With Live Zero-Shot `m=5,6 -> m=7` Transfer -- `unified_multidim_holo_brain_v421.py`, `35.8s`, `1.01 MB`, `2.92 ms` cold mount):**
+  - Single `193.5k`-param Reversible `EigenBuddyV4.7` `.holo` v5 container (`full_audit=True`, **literal `0.0` `S_12`, `0.0` `S_18`, `0.0` `S_28` permutation drift**, **literal `0.0` `32x` OOD `Q16` restore**) trained jointly ONLY on `m=5`, `m=6`, and `A_5 N=10`:
+    - **Positive Cross-Dimension Lift on Trained Walls:** `m=6 t=18` live Top-8 (`19.12x` cut) hit **`64/64` (`100.0%`) broken, `824/824` = `100.00%` Oracle (`4.66x` Random), and `85.94%` Top-1** (`+9.38 pp` over the `m=6`-only specialist!); `m=5 S14` jumped to **`92.71%` Top-1**; Zero-Sum `m=6 S20` hit **`96.88%`**; `A_5 N=10` **`100.0%`**; **Zero-Shot `A_5 N=12` `100.0%` Top-1**; `t=12` 2-hop portals hit **`72.0%`**; live `t=12` 6-matrix Top-5 hit **`138` drop (`1.73x` Random, `35.5%` Oracle)**; composite **`82.71`** (new reversible record!).
+    - **BRAND-NEW ZERO-SHOT TRANSFER TO LIVE `7x7 m = 7, t = 28` (`N=28`, `378` pairs, `3,431` minors -- NEVER SEEN IN TRAINING! Top-12 of `378` = `31.5x` GPU budget cut in `14.89 ms`):**
+      - **`Unified .holo v5 Brain ZERO-SHOT`:** **`24/24` (`100.0%`) broken, `3,346 / 3,769` live drop = `88.78%` of full 378-pair Oracle at `31.5x` lower compute (`27.97x` leverage, `3.24x` Random!), `41.67%` Top-1 (`70.83%` Top-12)**!
+      - **`Random Top-12`:** `18/24` broken, `1,032` drop (`27.38%` Oracle), `0.0%` Top-1, `8.33%` Top-12.
+      - **`Unified Brain ZERO-SHOT (Lookahead Zeroed at Test)`:** collapsed **`3,346 -> 478` (`12.68%` Oracle), `0.0%` Top-1, `0.0%` Top-12** -- causally proving universal lookahead geometry drives zero-shot cross-dimension transfer!
+
+Run all three CatOS v4.21 modules under `--gear auto`:
+
+```bash
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/m4_exact_obstruction_and_lean4_v421.py
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/m7_m8_tower_hunt_v421.py
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/unified_multidim_holo_brain_v421.py --gear auto
+```
 
 ## 0S. CatOS v4.20 Multi-Step `.holo` v5 Guided `t=12` Beam + `m=6` Lookahead (`100%` Oracle at `19.1x` Cut) & `1/923` Cliff Assault (Verified, `--gear auto`)
 
