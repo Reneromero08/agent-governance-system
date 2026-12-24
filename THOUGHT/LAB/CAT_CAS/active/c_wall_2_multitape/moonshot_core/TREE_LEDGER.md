@@ -319,3 +319,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-24 · KBQA · global_access · BRANCH_STATUS: PRUNED
 [Study](../catalytic_2026/GLOBAL_ACCESS.md) · A bounded-degree predicate forces linear clean capacity or linear distinct revisits even under adaptive order with exact bank return. Logarithmic clean space suffices with rereads.
 [KBQA-20261224091916](../../../../_refactor/handoffs/KBQA-20261224091916.md) · Stop near-one-read generation. The [global objective](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) remains open with unrestricted rereads.
+### 2026-12-24 · KBQA · global_tableau · BRANCH_STATUS: PRUNED
+[Study](../catalytic_2026/GLOBAL_TABLEAU.md) · XOR requires h+1 facts under all local product-pair rules and one per term under parity addition. A final S5 rectangle defeats static unary equations.
+[KBQA-20261224093108](../../../../_refactor/handoffs/KBQA-20261224093108.md) · Uniform rank discovery costs O(R k² log² T) space. General coverage at small R,k is open. [Persistent goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md).

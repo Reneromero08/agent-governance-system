@@ -1,0 +1,151 @@
+{
+  "and": [
+    {
+      "n": 1,
+      "ones": [
+        1,
+        1
+      ],
+      "peak": 1
+    },
+    {
+      "n": 2,
+      "ones": [
+        2,
+        4
+      ],
+      "peak": 2
+    },
+    {
+      "n": 3,
+      "ones": [
+        3,
+        10
+      ],
+      "peak": 3
+    },
+    {
+      "n": 4,
+      "ones": [
+        4,
+        23
+      ],
+      "peak": 4
+    },
+    {
+      "n": 5,
+      "ones": [
+        5,
+        47
+      ],
+      "peak": 5
+    }
+  ],
+  "core": [
+    [
+      {
+        "images": [
+          [
+            39,
+            0
+          ],
+          [
+            26,
+            0
+          ],
+          [
+            33,
+            0
+          ],
+          [
+            24,
+            1
+          ]
+        ],
+        "incoming_head_forces_bit": 56,
+        "rows": [
+          2,
+          0
+        ]
+      },
+      {
+        "images": [
+          [
+            30,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            43,
+            0
+          ],
+          [
+            23,
+            1
+          ]
+        ],
+        "incoming_head_forces_bit": 82,
+        "rows": [
+          0,
+          5
+        ]
+      }
+    ],
+    126
+  ],
+  "erased": 62,
+  "large_and": [
+    [
+      8,
+      42409
+    ],
+    [
+      7,
+      213
+    ]
+  ],
+  "local_pairs": {
+    "and": 19,
+    "xor": 24
+  },
+  "seeded": 124,
+  "sha256": {
+    "core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+    "global_tableau.py": "dc8f7911aa0b562b3a87014e4247eda3c44645a770b5b9fbfd454defbf958182"
+  },
+  "xor_support": [
+    {
+      "excluded": 1,
+      "h": 1,
+      "reached_at_h_plus_one": true,
+      "states_at_h": 3
+    },
+    {
+      "excluded": 2,
+      "h": 2,
+      "reached_at_h_plus_one": true,
+      "states_at_h": 15
+    },
+    {
+      "excluded": 3,
+      "h": 3,
+      "reached_at_h_plus_one": true,
+      "states_at_h": 117
+    },
+    {
+      "excluded": 4,
+      "h": 4,
+      "reached_at_h_plus_one": true,
+      "states_at_h": 1295
+    },
+    {
+      "excluded": 5,
+      "h": 5,
+      "reached_at_h_plus_one": true,
+      "states_at_h": 18905
+    }
+  ]
+}

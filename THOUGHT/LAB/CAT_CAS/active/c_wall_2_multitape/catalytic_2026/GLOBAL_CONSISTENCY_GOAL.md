@@ -62,3 +62,11 @@ Logarithmic clean space suffices for that source with rereads. **Active.**
 The next mechanism must accommodate overlapping input use and pay for
 uniform navigation of the checks. A time penalty alone cannot refute
 the workspace target.
+
+[Third test](GLOBAL_TABLEAU.md) gives a uniform solver for the conditional
+case of R rounds of global linear consistency on products of at most k
+wire facts. Its space bound is O(R k² log² T) including suspended solves.
+The missing theorem is coverage of arbitrary machines below the target.
+The XOR example separates proof languages. The S5 rectangle excludes
+one static unary solve. **Active.** Next address the joint cost of
+promoting a derived relation and retaining its generator.
