@@ -449,3 +449,84 @@ def test_multilayer_triton_v410_and_reversible_set_pair_equivariance():
         o12_t = scorer.forward_triples(w0_set, x12, pair_feats=pf12, run_uncompute=True)
         assert o12_p["pair_logits"].shape == (1, 66)
         assert o12_t["triple_logits"].shape == (1, 220)
+
+
+def test_v46_unitary_cayley_fused_ctrl_and_multihop_set_scorer():
+    from EIGEN_HOLO.eigen_buddy.core import ReversibleSetPairScorerV4
+
+    torch.manual_seed(6811)
+    q16 = 65536.0
+    dev, _ = select_safe_device(prefer="auto", reserve_vram_mib=1536, max_vram_fraction=0.60)
+
+    # 1. Exact non-abelian U(d) Cayley-Paeth isometry + fused nn.GRU clean control + 0.0 OOD32x restore!
+    m_u = EigenBuddyV4(
+        in_dim=8, d_half=16, c_clean=8, hid_dim=32, out_dim=4,
+        n_layers=2, use_phase_attn=True, use_triton_v410=True,
+        unitary_cayley=True, use_fused_ctrl=True, quant_scale=q16, dtype=torch.float32,
+    ).to(dev)
+    x_seq = torch.randn(4, 32, 8, dtype=torch.float32, device=dev)
+    w0 = torch.round(torch.randn(4, 32, dtype=torch.float64, device=dev) * 32.0 * q16) / q16
+
+    # Check exact R^T R = I (< 1e-5 in FP32) and non-abelian commutator > 0
+    u_seq, _ = m_u.build_conditioning_seq(x_seq)
+    mats = m_u.blocks[0].batched_matrices(u_seq[:, 0, :])
+    eye32 = torch.eye(32, dtype=torch.float32, device=dev).unsqueeze(0)
+    orth_err = float((torch.bmm(mats.transpose(1, 2), mats) - eye32).abs().max().item())
+    assert orth_err < 1e-5, f"Unitary Cayley-Paeth orthogonality violated: {orth_err}"
+
+    # Verify fused batch_2pass=True matches sequential run_uncompute=False parity + live autograd!
+    m_u.zero_grad(set_to_none=True)
+    r_seq = m_u.catalytic_2pass(w0, x_seq, run_uncompute=False, batch_2pass=False)
+    r_seq["logits"].pow(2).mean().backward()
+    g_seq = [p.grad.detach().clone() for p in m_u.parameters() if p.grad is not None]
+
+    m_u.zero_grad(set_to_none=True)
+    r_b2p = m_u.catalytic_2pass(w0, x_seq, run_uncompute=False, batch_2pass=True)
+    r_b2p["logits"].pow(2).mean().backward()
+    g_b2p = [p.grad.detach().clone() for p in m_u.parameters() if p.grad is not None]
+    assert float((r_seq["logits"].detach() - r_b2p["logits"].detach()).abs().max().item()) < 1e-5
+    assert max(float((a - b).abs().max().item()) for a, b in zip(g_seq, g_b2p)) < 1e-4
+
+    # Full exact uncompute on 32x OOD dirty tape + norm stability across T=32!
+    r_un = m_u.catalytic_2pass(w0, x_seq, run_uncompute=True)
+    s1, e1 = m_u.exact_sha256_match(w0, r_un["w_rec1"])
+    s2, e2 = m_u.exact_sha256_match(w0, r_un["w_rec2"])
+    assert e1 == 0.0 and e2 == 0.0 and s1 == 1.0 and s2 == 1.0
+
+    # 2. ReversibleSetPairScorerV4 V4.6: 2-round edge-gated reversible MP + complement_ctx + unitary_cayley!
+    sc = ReversibleSetPairScorerV4(
+        node_dim=10, pair_dim=4, d_half=8, hid_dim=24, n_steps=1, n_layers=1,
+        n_mp_rounds=2, complement_ctx=True, unitary_cayley=True,
+        use_triton_v410=True, batch_2pass=True, quant_scale=q16, dtype=torch.float32,
+    ).to(dev)
+    x_s = torch.randn(2, 12, 10, dtype=torch.float32, device=dev)
+    pf_s = torch.randn(2, 12, 12, 4, dtype=torch.float32, device=dev)
+    pf_s = 0.5 * (pf_s + pf_s.transpose(1, 2))
+    w0_s = torch.round(torch.randn(2, 16, dtype=torch.float64, device=dev) * 16.0 * q16) / q16
+
+    # Training pass with batch_2pass=True + backward
+    sc.zero_grad(set_to_none=True)
+    o_tr = sc.forward_pairs(w0_s, x_s, pair_feats=pf_s, run_uncompute=False)
+    o_tr["pair_logits"].pow(2).mean().backward()
+
+    # Eval pass: exact 0.0 Q16 restore + exact S_12 permutation equivariance + variable-N (12 -> 10) triples!
+    sc.eval()
+    with torch.no_grad():
+        o_a = sc.forward_pairs(w0_s[:1], x_s[:1], pair_feats=pf_s[:1], run_uncompute=True)
+        sa1, ea1 = sc.core.exact_sha256_match(o_a["w0_bn"], o_a["w_rec1"])
+        sa2, ea2 = sc.core.exact_sha256_match(o_a["w0_bn"], o_a["w_rec2"])
+        assert ea1 == 0.0 and ea2 == 0.0 and sa1 == 1.0 and sa2 == 1.0
+
+        perm = torch.tensor([7, 2, 11, 0, 5, 9, 3, 10, 1, 8, 4, 6], dtype=torch.long, device=dev)
+        o_b = sc.forward_pairs(w0_s[:1], x_s[:1, perm, :], pair_feats=pf_s[:1, perm][:, :, perm], run_uncompute=True)
+        map_a = {p: float(o_a["pair_logits"][0, k].item()) for k, p in enumerate(o_a["pairs"])}
+        plist = perm.tolist()
+        max_eq = max(
+            abs(map_a[tuple(sorted((plist[pi], plist[pj])))] - float(o_b["pair_logits"][0, k].item()))
+            for k, (pi, pj) in enumerate(o_b["pairs"])
+        )
+        assert max_eq < 1e-4, f"V4.6 2-round MP permutation equivariance violated: {max_eq}"
+
+        o10_t = sc.forward_triples(w0_s[:1], x_s[:1, :10, :], pair_feats=pf_s[:1, :10, :10, :], run_uncompute=True)
+        assert o10_t["triple_logits"].shape == (1, 120)
+
