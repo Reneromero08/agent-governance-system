@@ -1,8 +1,28 @@
-# CatOS v4.17 -- 201M/s L2-LUT m=4 & Coupled 2-Matrix m=6 Sub-Tower Assault (1/69 & 1/923 Cliffs) + 1:1 Wide V4.7 vs Irreversible GNN Live GPU Shootout & Zero-Shot N=10->N=12 A_5 Transfer
+# CatOS v4.18 -- Native Unified .holo v5 (HFS5) Living Brain Bridge (Full-Tree Merkle, 4K Zero-Copy mmap, C11 Zero-AVX Accel, Generation DAG, BF16 Palette Codec & compact())
 
-Research-Gate: diagnostic local CatOS v4.2..v4.17 and EigenBuddyV3/V4 ablation, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.18 and EigenBuddyV3/V4 / HFS5 integration, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2/v4 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0Q. CatOS v4.18 Native Unified `.holo` v5 (`HFS5`) Adoption (Verified, `--gear auto`)
+
+Integrates Neon's unified `.holo` v5 (`HFS5`, Phases 1-3 in `EIGEN_HOLO/holo/container/`) cleanly into CatOS v4 via a new modular adapter (`python/holo_drive_v5_bridge.py` -> `CatOSHoloV5Vault`) and full live GPU verification suite (`frontier/holo_v5_living_brain_v418.py`, `12.59s` on RTX 3060, `0` edits to `EIGEN_HOLO/`):
+
+- **V418-G1 (Lossless `HFS4 -> HFS5` Migration of Both Real Saved Living Brains):**
+  - Migrated `catos_v415_hardened_brain.holo` (`Gen 7`, `72/72` 4K-aligned zero-copy read-only `mmap` tensors) AND `catos_v417_wide_v47_brain.holo` (`Wide V4.7 189k`, `84/84` 4K-aligned zero-copy tensors): **`0.0` max weight diff**, **`0.0` live logit diff**, **`0.0` `32x` OOD `Q16` restore**, `100.0%` live `A_5` Top-1, `8.52 - 9.75 ms` full-audit cold mounts.
+- **V418-G2 (Append-Only `O(delta)` Generation DAG, Time-Travel & Fail-Closed Security):**
+  - Native `HFS5` promotion (`Gen 2 -> Gen 3`, `62` changed tensors, `22` unchanged deduplicated by SHA-256, `613.7 KB` delta appended, `93.75%` 4-wall mean Top-1 incl. `100%` Zero-Sum `S20`, `100%` `A_5 N=10`, `93.75%` / `100%` Top-5 Zero-Shot `A_5 N=12`).
+  - Blocked both catalytic restore poison (`restore_failed`) and accuracy regression (`validation_regression`), verified exact time-travel checkout (`mount(generation=2)` vs `generation=3`), and caught 1-bit tampers in header, 4K tensor payload, and EOF footer fail-closed (`rc = -12`).
+- **V418-G3 (Zero-AVX C11 Accel, Canonical `holo_receipt` Borrow, `HOLO_ARITHMETIC` BF16 Codec, Native Geometry & `compact()`):**
+  - Canonical `borrow_tensor()` passed exact `pre_sha256 == post_sha256` receipt and blocked 1-bit dirty residue fail-closed.
+  - Real `EigenBuddyV4.7` Cayley `Q` (`32x32`) matrix packed via `HOLO_ARITHMETIC` BF16-palette codec at **`11.102 bits/weight`** (vs `16.0`), `c11_zero_avx` backend, `0` fallback reconstructions (`reconstruction_free = True`), **bit-exact FP32 matvec parity**.
+  - Stored Lean 4.35 `m=8 S39` tower record as native `CAT_CAS_HOLO_GEOMETRY` v1.4.0 + searchable page (`top1` hybrid query hit) and verified safe `compact()` (`627.8 KB` reclaimed in `86.3 ms`, `0.0` weight diff after `full_audit=True`).
+
+Run CatOS v4.18 under `--gear auto`:
+
+```bash
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/holo_v5_living_brain_v418.py
+```
 
 ## 0P. CatOS v4.17 Sub-Tower Assault (1/69 & 1/923) + 1:1 Wide V4.7 vs Irreversible GNN Live Shootout & Zero-Shot N=12 Transfer (Verified, `--gear auto`)
 

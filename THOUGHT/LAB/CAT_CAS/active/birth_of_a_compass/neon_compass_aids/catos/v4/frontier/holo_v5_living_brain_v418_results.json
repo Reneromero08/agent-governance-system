@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "python": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "active_peers": 1,
+    "granted_vram_mib": 9506,
+    "total_vram_mib": 11909,
+    "free_vram_before_mib": 11044,
+    "memory_fraction_cap": 0.7982,
+    "desktop_reserve_mib": 1536,
+    "hfs5_c11_zero_avx_accel_loaded": true,
+    "total_wall_sec": 12.59
+  },
+  "lossless_hfs4_to_hfs5_migrations": {
+    "gen7_v415_brain": {
+      "migration": {
+        "source_hfs4": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v415_hardened_brain.holo",
+        "target_hfs5": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v418_gen7_migrated_v5.holo",
+        "n_pages": 1,
+        "n_edges": 0,
+        "n_episodes": 8,
+        "n_slots": 3,
+        "unpacked_zero_copy_tensors": 72,
+        "super_root_sha256": "030315f185672249bdb2a1c1e519653d9c7e9a76e981e07fbbaeebc2304729ee",
+        "total_bytes": 1874816,
+        "hfs5_generation": 2
+      },
+      "mount_v5": {
+        "hfs5_generation": 2,
+        "super_root_sha256": "030315f185672249bdb2a1c1e519653d9c7e9a76e981e07fbbaeebc2304729ee",
+        "mount_ms": 9.748,
+        "n_tensors_loaded": 72,
+        "n_4k_aligned": 72,
+        "n_zero_copy_ro_views": 72,
+        "n_episodes": 8,
+        "brain_meta": {
+          "group": "eigen_brain_v413",
+          "hfs4_generation": 7,
+          "migrated_from_hfs4": "catos_v415_hardened_brain.holo",
+          "ood_restore_err": 0.0,
+          "val_score": 80.73,
+          "weights_sha256": "a3f68d9abeee11741e4cccf88665d0072a662f052db6be2992a799f51c7e4c4c"
+        },
+        "n_history_gens": 3
+      },
+      "max_weight_diff_hfs4_vs_hfs5_4k_mmap": 0.0,
+      "max_live_logit_diff": 0.0,
+      "ood32x_q16_restore_err": 0.0,
+      "live_A5_stealth_top1_pct": 100.0
+    },
+    "wide_v47_v417_brain": {
+      "migration": {
+        "source_hfs4": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v417_wide_v47_brain.holo",
+        "target_hfs5": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v418_wide_v47_v5.holo",
+        "n_pages": 1,
+        "n_edges": 0,
+        "n_episodes": 1,
+        "n_slots": 2,
+        "unpacked_zero_copy_tensors": 84,
+        "super_root_sha256": "8270941e1a2284231bb75551615d893e6d3ff55515eeba884301ea9efa0f18db",
+        "total_bytes": 1961920,
+        "hfs5_generation": 2
+      },
+      "mount_v5": {
+        "hfs5_generation": 2,
+        "super_root_sha256": "8270941e1a2284231bb75551615d893e6d3ff55515eeba884301ea9efa0f18db",
+        "mount_ms": 8.519,
+        "n_tensors_loaded": 84,
+        "n_4k_aligned": 84,
+        "n_zero_copy_ro_views": 84,
+        "n_episodes": 1,
+        "brain_meta": {
+          "group": "eigen_wide_v417",
+          "hfs4_generation": 1,
+          "migrated_from_hfs4": "catos_v417_wide_v47_brain.holo",
+          "ood_restore_err": 0.0,
+          "val_score": 78.13,
+          "weights_sha256": "de814b5b7248bbb207b458631def12ba661ff56e60a467d314c0ada840c193dd"
+        },
+        "n_history_gens": 3
+      },
+      "max_weight_diff_hfs4_vs_hfs5_4k_mmap": 0.0
+    }
+  },
+  "native_hfs5_append_only_living_brain": {
+    "train_sec": 8.576,
+    "before_promote_gen": 2,
+    "after_promote_gen": 3,
+    "eval_before_migrated": {
+      "ood32x_q16_restore_err": 0.0,
+      "mean_4wall_top1_pct": 93.75,
+      "w3_m5_S14": {
+        "n_unseen": 96,
+        "n_pairs": 91,
+        "top1_pct": 81.25,
+        "top5_pct": 91.67
+      },
+      "w3_zerosum_m6_S20": {
+        "n_unseen": 96,
+        "n_pairs": 190,
+        "top1_pct": 100.0,
+        "top5_pct": 100.0
+      },
+      "w2_A5_N10": {
+        "n_unseen": 96,
+        "n_pairs": 45,
+        "top1_pct": 100.0,
+        "top5_pct": 100.0
+      },
+      "w2_zeroshot_A5_N12": {
+        "n_unseen": 96,
+        "n_pairs": 66,
+        "top1_pct": 93.75,
+        "top5_pct": 100.0
+      }
+    },
+    "eval_after_hfs5_promoted": {
+      "ood32x_q16_restore_err": 0.0,
+      "mean_4wall_top1_pct": 93.75,
+      "w3_m5_S14": {
+        "n_unseen": 96,
+        "n_pairs": 91,
+        "top1_pct": 81.25,
+        "top5_pct": 93.75
+      },
+      "w3_zerosum_m6_S20": {
+        "n_unseen": 96,
+        "n_pairs": 190,
+        "top1_pct": 100.0,
+        "top5_pct": 100.0
+      },
+      "w2_A5_N10": {
+        "n_unseen": 96,
+        "n_pairs": 45,
+        "top1_pct": 100.0,
+        "top5_pct": 100.0
+      },
+      "w2_zeroshot_A5_N12": {
+        "n_unseen": 96,
+        "n_pairs": 66,
+        "top1_pct": 93.75,
+        "top5_pct": 100.0
+      }
+    },
+    "promote_info": {
+      "promoted": true,
+      "generation": 3,
+      "super_root_sha256": "05a1700d4cb93244723a4d5b0bba326036cf5ab52a53ea46ccd0b0958443b4aa",
+      "weights_sha256": "4df21d68e58f5339a1dfd3da65f39f8932c8de1f0598a28c5ee683687dfb95c1",
+      "val_score": 93.75,
+      "bytes_appended": 613696
+    },
+    "poison_restore_blocked": true,
+    "poison_regress_blocked": true,
+    "time_travel_checkout_exact": true,
+    "dag_diff_tensors_changed": 62,
+    "dag_diff_episodes_delta": 1
+  },
+  "full_tree_super_root_tamper_audit": {
+    "header_byte_16": {
+      "blocked_fail_closed": true,
+      "rc": -12
+    },
+    "tensor_4k_payload": {
+      "blocked_fail_closed": true,
+      "rc": -12
+    },
+    "eof_footer": {
+      "blocked_fail_closed": true,
+      "rc": -12
+    }
+  },
+  "canonical_catalytic_borrow_receipt": {
+    "tensor_name": "eigen_wide_v417::backbone.core.block.cayley_q",
+    "restored": true,
+    "pre_sha256_prefix": "983aed64a542c86d",
+    "post_sha256_prefix": "983aed64a542c86d",
+    "dirty_1bit_borrow_blocked_fail_closed": true
+  },
+  "holo_arithmetic_bf16_palette_codec": {
+    "tensor_name": "eigen_wide_v417::backbone.core.block.cayley_q",
+    "shape": [
+      32,
+      32
+    ],
+    "bits_per_weight": 11.102,
+    "bit_exact_fp32_matvec_parity": true,
+    "c11_direct_product_stats": {
+      "tensor_name": "bf16::eigen_wide_v417::backbone.core.block.cayley_q",
+      "shape": [
+        32,
+        32
+      ],
+      "backend": "c11_zero_avx",
+      "total_weights_consumed": 1024,
+      "fallback_reconstructed_weights": 0,
+      "reconstruction_free": true,
+      "avg_bits_per_weight": 11.10156,
+      "source_raw_sha256": "05ccec201caec0341963383c00e0bb05b97515135e97b737c50afe0df8af9e9e"
+    }
+  },
+  "native_geometry_and_hybrid_query": {
+    "stored_geometry_id": "lean4_unified_schur_m8_s39",
+    "top1_query_rel_path": "catos_v418/lean4_schur_tower_summary.md",
+    "top1_query_score": 1.07482
+  },
+  "safe_copy_on_write_compact": {
+    "source": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v418_wide_v47_v5.holo",
+    "target": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v418_wide_v47_v5_compacted.holo",
+    "kept_source_generations": [
+      4
+    ],
+    "new_generations": 1,
+    "orig_bytes": 2598016,
+    "compacted_bytes": 1970176,
+    "bytes_reclaimed": 627840,
+    "super_root_sha256": "4bb41549b59c252f5478d9d73de959d2bd2cf9b914989b9e3ad6eeead232d1df",
+    "compact_ms": 86.254,
+    "compacted_mount_ms": 8.082,
+    "compacted_weight_diff": 0.0
+  },
+  "inspect_holo_v5_integrity": "verified_full_tree",
+  "passed": true
+}
