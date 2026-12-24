@@ -1,0 +1,52 @@
+{
+  "core": [
+    {
+      "accepted": 2,
+      "rejected_with_right_baseline": 2,
+      "tested": 4,
+      "width": 1
+    },
+    {
+      "accepted": 4,
+      "rejected_with_right_baseline": 36,
+      "tested": 64,
+      "width": 2
+    },
+    {
+      "accepted": 8,
+      "rejected_with_right_baseline": 2004,
+      "tested": 4096,
+      "width": 3
+    },
+    {
+      "accepted": 16,
+      "rejected_with_right_baseline": 10,
+      "tested": 32,
+      "width": 4
+    },
+    {
+      "accepted": 32,
+      "rejected_with_right_baseline": 14,
+      "tested": 64,
+      "width": 5
+    },
+    {
+      "accepted": 64,
+      "rejected_with_right_baseline": 35,
+      "tested": 128,
+      "width": 6
+    }
+  ],
+  "scalar": {
+    "cancelled_first": 1,
+    "erased": 6912,
+    "free_cases": 1008,
+    "pass_strings": 2736,
+    "seeded": 13824,
+    "tied_wrong": 1
+  },
+  "source": {
+    "core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+    "global_probe.py": "5ba44e80bc76462a09036404be21c5fb33f5c508f602a57cfe3849a7b6d9bc46"
+  }
+}

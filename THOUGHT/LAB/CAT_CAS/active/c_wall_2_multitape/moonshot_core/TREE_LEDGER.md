@@ -328,3 +328,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-24 · KBQA · global_interface · BRANCH_STATUS: PRUNED
 [Study](../catalytic_2026/GLOBAL_INTERFACE.md) · Adaptive fields with bounded-order messages still miss a shared invariant. Table discovery succeeded on the fixture, direct digit evaluation used less space. S5 relative permutation has 18 fixed points at power three.
 [KBQA-20261224095613](../../../../_refactor/handoffs/KBQA-20261224095613.md) · Stop fixed-width message tuning. The [goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) remains active.
+### 2026-12-24 · KBQA · global_probe · BRANCH_STATUS: PRUNED
+[Study](../catalytic_2026/GLOBAL_PROBE.md) · Passing selector strings form one subcube. O(k+log² T) space to discover a point with k forced coordinates. The last balanced S5 write forces all w².
+[KBQA-20261224101128](../../../../_refactor/handoffs/KBQA-20261224101128.md) · Stop raw forecast enumeration. Indexed generation remains open under the [persistent goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md).

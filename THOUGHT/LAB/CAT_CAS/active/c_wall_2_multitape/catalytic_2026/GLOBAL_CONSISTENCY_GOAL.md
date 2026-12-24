@@ -87,3 +87,10 @@ has no common bijective affine chart on the 240 joint states even
 with separate input and output charts. **Active.** Seek a joint
 invariant for the required observable, and charge finding it without
 materializing the state space. No general workspace separation.
+
+[Sixth test](GLOBAL_PROBE.md) gives a deterministic O(k+log² T)-space
+search for one final answer when k binary selectors are forced by
+independent probe consistency. Their locations need not be supplied.
+The actual last S5 write forces every selector in this representation.
+**Active.** Stop enumerating raw forecasts. The proof does not exclude
+a short indexed generator or a weaker condition preserving the true run.
