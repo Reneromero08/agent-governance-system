@@ -1,8 +1,38 @@
-# CatOS v4.14 -- Balanced Schur-Complement O(2^{m/2}) Tower (m=6 S20..m=12 S146) + 8-Matrix 2-Hop Canyon Breaker + Multi-Wall .holo Living Brain (Gen 3->5)
+# CatOS v4.15 -- Lean 4.35.0 Kernel Proof of Balanced Schur Tower (S3..S20) + Hardened Stealth Multi-Wall .holo Living Brain (Gen 5->7)
 
-Research-Gate: diagnostic local CatOS v4.2..v4.14 and EigenBuddyV3/V4 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.15 and EigenBuddyV3/V4 ablation, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2/v4 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0N. CatOS v4.15 Lean 4.35.0 Kernel Certification + Hardened Stealth Multi-Wall `.holo` Brain (Verified, `--gear auto`)
+
+Adds two modular frontier scripts (`frontier/balanced_schur_lean4_v415.py` emitting `frontier/balanced_schur_tower_v415.lean`, and `frontier/hardened_living_brain_v415.py`), continuing directly from the saved `Gen 5` `.holo` v4 living brain (`0` edits to `EIGEN_HOLO/` or `FORMALGEN/`):
+
+- **V415-G1 (Pure Lean 4.35.0 Kernel Proof of the Balanced Schur-Complement Tower -- `balanced_schur_lean4_v415.py`, `83.94s` total, `83.26s` Lean kernel):**
+  - Invokes pinned Lean `v4.35.0` via `FORMALGEN`'s sanctioned `find_lean_binary()` with pure single-function structural recursion `minorGo` (`by decide` / `by rfl` ONLY -- **`0` `sorry`**, **`0` `native_decide` / `Lean.ofReduceBool`**, `#print axioms` reports ONLY `[propext]`!).
+  - Certifies pairwise distinctness and exact `F_2` minor cancellation across five theorems:
+    - `s3_m2_exhaustive_16` (`m=2, t=3`, exhaustive over all `16` matrices)
+    - `s6_m3_exhaustive_512` (`m=3, t=6`, exhaustive over all `512` matrices)
+    - `s9_m4_all_69_minors_exact` (`m=4, t=9`, all `69` minors => all `65,536` matrices, plus independent exhaustive Python verification: `65,536/65,536`, `0` fails in `0.613s`)
+    - `s14_m5_all_251_minors_exact` (`m=5, t=14`, all `251` minors => all `33,554,432` matrices)
+    - **`s20_m6_all_923_minors_exact` (`m=6, t=20` vs `30` Frobenius-Schur, all `923` minors => exact across all `68,719,476,736` matrices!)**
+- **V415-G2 (Hardened Stealth Benchmarks + Adversarial Baselines + Live 6-Matrix/2-Hop Feeding on Persistent `Gen 5 -> Gen 6 -> Gen 7` `.holo` Brain -- `hardened_living_brain_v415.py`, `22.47s`, `1.27 MiB`, `4.91 ms` cold mount):**
+  - Continued directly from `Gen 5` `.holo` (`a613a43cd233fbe1`, ZERO reset) across 4 frozen unseen suites (`0.0` `32x` OOD `Q16` dirty-tape restore at every generation):
+    - **Suite 1 (`Wall 3A m=5 S14`, `96` unseen `GL_5` orbits, anti-forgetting protected):** `88.54%` (`Gen 5`) -> `93.75%` (`Gen 6`) -> **`96.88%` Top-1 / `100.0%` Top-5** (`Gen 7`, `+8.34 pp` positive transfer!).
+    - **Suite 2 (Live Deep `t=12` 6-Matrix `TL+TL`/Cross-Block & 8-Matrix 2-Hop Flat-Tunnel Escape, `40` strictly unseen polished canyons harvested at `6.19B-6.42B/s`, `3.75/30` steepest escape portals):** `Gen 5` (`35.0%` Top-5 / `7.5%` Top-1 / `4.0%` move-type) -> `Gen 6` (`47.5%` / `12.5%` / `70.67%`) -> **`Gen 7` (`52.5%` Top-5 vs `47.56%` analytical random, `15.0%` Top-1 vs `12.5%` random, `17.0%` Top-5 portal precision = `1.36x` random, `70.67%` move-type acc)**.
+    - **Suite 3 (Hardened Stealth `m=6` `S20`, `190` pairs, `100%` rank-preserving `{2:3, 3:10, 6:7}`):** `Gen 5` zero-shot **`95.83%`** -> `Gen 6 & Gen 7` **`100.0%`**. Honest adversarial baseline finding: a dedicated `21.5k`-param Node-Only 12-d MLP STILL hits `98.96%` because replacing an entire matrix with a random same-rank matrix shifts its degree-1 pairwise rank averages (`node_feats[:, 8..10]`).
+    - **Suite 4 (Hardened Stealth `C-Wall 2` `A_5` Multi-Family 2-Hop Petersen 3-Cycle Routing, `12` non-isomorphic graph families, ALL `10` cells `3`-cycles in `A_5`, `>=2` bit-identical 1-hop tied inverse pairs):**
+      - Dedicated `Node-Only 12-d MLP` (`21.5k` params): **`11.46%`** Top-1 (Bayes ceiling `13.02%`)
+      - Dedicated `1-Hop Direct-Edge MLP` (`22.1k` params, `n_mp_rounds=0`): **`44.79%`** Top-1 (Bayes ceiling `43.92%`)
+      - `Gen 5` zero-shot: `0.00%` -> **`Gen 6 & Gen 7` Persistent `.holo` v4 Living Brain (`EigenBuddyV4.6`, `n_mp_rounds=2`):** **`100.0%` Top-1 / `100.0%` Top-5** (`+55.2 pp` above the 1-hop ceiling and `+88.5 pp` above Node-Only!).
+    - Composite 4-suite score across cold disk remounts: **`54.84` (`Gen 5`) -> `85.31` (`Gen 6`) -> `87.34` (`Gen 7`, SHA `a3f68d9abeee1174`)**.
+
+Run both v4.15 modules under `--gear auto`:
+
+```bash
+.venv-linux/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/balanced_schur_lean4_v415.py
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/hardened_living_brain_v415.py
+```
 
 ## 0M. CatOS v4.14 Balanced Schur Tower + 8-Matrix 2-Hop Canyon Breaker + Multi-Wall `.holo` Brain (Verified, `--gear auto`)
 

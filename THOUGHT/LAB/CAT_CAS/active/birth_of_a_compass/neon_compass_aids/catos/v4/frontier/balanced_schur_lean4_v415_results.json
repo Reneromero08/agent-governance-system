@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lean_file": "balanced_schur_tower_v415.lean",
+  "lean_file_sha256": "b3a57ebec1d75f9021b466f8d8af6d6788f895153e30777bd8e4c6873941b200",
+  "lean_kernel_verify_sec": 83.264,
+  "zero_sorry": true,
+  "zero_native_decide_axioms": true,
+  "axioms_output": [
+    "'CatOSBalancedSchur.s3_m2_exhaustive_16' depends on axioms: [propext]",
+    "'CatOSBalancedSchur.s6_m3_exhaustive_512' depends on axioms: [propext]",
+    "'CatOSBalancedSchur.s9_m4_all_69_minors_exact' depends on axioms: [propext]",
+    "'CatOSBalancedSchur.s14_m5_all_251_minors_exact' depends on axioms: [propext]",
+    "'CatOSBalancedSchur.s20_m6_all_923_minors_exact' depends on axioms: [propext]"
+  ],
+  "theorems_certified_in_lean4_kernel": [
+    "s3_m2_exhaustive_16 (m=2, t=3, all 16 matrices)",
+    "s6_m3_exhaustive_512 (m=3, t=6, all 512 matrices)",
+    "s9_m4_all_69_minors_exact (m=4, t=9, all 65,536 matrices)",
+    "s14_m5_all_251_minors_exact (m=5, t=14, all 33,554,432 matrices)",
+    "s20_m6_all_923_minors_exact (m=6, t=20 vs 30, all 68,719,476,736 matrices!)"
+  ],
+  "independent_exhaustive_s9_m4_65536": {
+    "checked": 65536,
+    "fails": 0,
+    "elapsed_sec": 0.613
+  },
+  "total_wall_sec": 83.94
+}
