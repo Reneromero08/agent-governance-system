@@ -300,3 +300,6 @@ balanced_s5_pingpong prior [projection](candidates/cand_s5_projection.py) rerun 
 ### 2026-12-23 · KBQA · selective_reprobe · BRANCH_STATUS: PRUNED
 [Study](../../riemann_holtz_2612/observer_minimum/REPROBE_RESULT.md) · [Candidate](candidates/cand_s5_reprobe.py) · One late address replaces two saved bits in a seven-bit cut for a single answer. Exact return removes all benefit of a bank alone at zero clean history.
 balanced_s5_pingpong pruned (0.0287 s). Four hypotheses cost more than two fixed probes and one row. [KBQA-20261223211706](../../../../_refactor/handoffs/KBQA-20261223211706.md).
+### 2026-12-24 · KBQA · tensor_price_as_peak_space · BRANCH_STATUS: PRUNED
+[Transfer](../catalytic_2026/TENSOR_WORKSPACE.md) · Arithmetic wire cost counts repeated handoffs. One physical cut with r fixed crossings to the opposite side gives log₂ rank ≤ rc+(r−1)d including control and exact return.
+A logarithmic-space serial scan refutes a linear peak inference. [Finite replay](../catalytic_2026/tensor_workspace.json) · [KBQA-20261224082251](../../../../_refactor/handoffs/KBQA-20261224082251.md) · Theory only. No general simulator or exponent gain.

@@ -1,0 +1,259 @@
+{
+  "core_sha256": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+  "final_bit": [
+    {
+      "T": 16,
+      "distinct_rows": 4,
+      "inputs": 16,
+      "matrix_sha256": "3daed4e989c63e4e560c86d510e935da2faa78dd64c215b1233120923e73363f",
+      "mod2_rank": 4,
+      "rank_bits": 2,
+      "w": 4
+    },
+    {
+      "T": 36,
+      "distinct_rows": 8,
+      "inputs": 64,
+      "matrix_sha256": "4d9a790ae1f8858df81ac483be4a7ed7198b7ac4970ab90bebf88762a88a9dd8",
+      "mod2_rank": 7,
+      "rank_bits": 3,
+      "w": 6
+    },
+    {
+      "T": 64,
+      "distinct_rows": 16,
+      "inputs": 256,
+      "matrix_sha256": "3d0f127a7079fc3eb656a7e56feaf68994bfcec11ffe07d025d8c12cab4eacb9",
+      "mod2_rank": 15,
+      "rank_bits": 4,
+      "w": 8
+    },
+    {
+      "T": 100,
+      "distinct_rows": 32,
+      "inputs": 1024,
+      "matrix_sha256": "1cc0a791a61213f263a87810290ea71888531808a289b8be3c0247de2f07eec4",
+      "mod2_rank": 31,
+      "rank_bits": 5,
+      "w": 10
+    },
+    {
+      "T": 144,
+      "distinct_rows": 64,
+      "inputs": 4096,
+      "matrix_sha256": "7532a1a644d23f22f7dae5d40992363091458257a07944001e90bfcfb52991a0",
+      "mod2_rank": 63,
+      "rank_bits": 6,
+      "w": 12
+    },
+    {
+      "T": 196,
+      "distinct_rows": 128,
+      "inputs": 16384,
+      "matrix_sha256": "b4be125f9d7ed562e55ac7a63f2c2f4bd8db62fbab9353f264a53be48516aefa",
+      "mod2_rank": 127,
+      "rank_bits": 7,
+      "w": 14
+    },
+    {
+      "T": 256,
+      "distinct_rows": 256,
+      "inputs": 65536,
+      "matrix_sha256": "b5d2b9110cc98d7a3685ba8a9e1cdb398dbd5f145a498f3e687f234702233c79",
+      "mod2_rank": 255,
+      "rank_bits": 8,
+      "w": 16
+    }
+  ],
+  "machines": [
+    {
+      "accepted_per_route": {
+        "010123": 2,
+        "0123": 2
+      },
+      "cut_messages": [
+        4,
+        4
+      ],
+      "d": 0,
+      "false_accepts_without_bit": 4,
+      "max_moves": 5,
+      "max_reads": 6,
+      "max_rereads": 2,
+      "max_switches": 5,
+      "n": 1,
+      "port_states": 128,
+      "relation_sha256": "4d86d1ca03f8dd115812ff85775a5748de9ce5797493a3d4959515c2df5fbdc1",
+      "runs": 16,
+      "wrong_returns_after_erase": 0
+    },
+    {
+      "accepted_per_route": {
+        "010123": 4,
+        "0123": 4
+      },
+      "cut_messages": [
+        8,
+        4
+      ],
+      "d": 1,
+      "false_accepts_without_bit": 8,
+      "max_moves": 5,
+      "max_reads": 6,
+      "max_rereads": 2,
+      "max_switches": 5,
+      "n": 1,
+      "port_states": 256,
+      "relation_sha256": "80fff288b27ca19f4854affa71f5033655a5cd8de7e949e749daa2ed1a08c986",
+      "runs": 32,
+      "wrong_returns_after_erase": 16
+    },
+    {
+      "accepted_per_route": {
+        "010123": 8,
+        "0123": 8
+      },
+      "cut_messages": [
+        16,
+        4
+      ],
+      "d": 2,
+      "false_accepts_without_bit": 16,
+      "max_moves": 5,
+      "max_reads": 6,
+      "max_rereads": 2,
+      "max_switches": 5,
+      "n": 1,
+      "port_states": 512,
+      "relation_sha256": "35322bfbd0375ea2890b55583ca597adbaa9058218656a4f4b76717e82294ea7",
+      "runs": 64,
+      "wrong_returns_after_erase": 32
+    },
+    {
+      "accepted_per_route": {
+        "010123210123": 8,
+        "0123210123": 8
+      },
+      "cut_messages": [
+        16,
+        16
+      ],
+      "d": 0,
+      "false_accepts_without_bit": 16,
+      "max_moves": 23,
+      "max_reads": 24,
+      "max_rereads": 16,
+      "max_switches": 11,
+      "n": 2,
+      "port_states": 512,
+      "relation_sha256": "aac674aa64d01fb989b7e79ef386f85b69dbfe5b561a02e87a991901409e2ede",
+      "runs": 256,
+      "wrong_returns_after_erase": 0
+    },
+    {
+      "accepted_per_route": {
+        "010123210123": 16,
+        "0123210123": 16
+      },
+      "cut_messages": [
+        32,
+        16
+      ],
+      "d": 1,
+      "false_accepts_without_bit": 32,
+      "max_moves": 23,
+      "max_reads": 24,
+      "max_rereads": 16,
+      "max_switches": 11,
+      "n": 2,
+      "port_states": 1024,
+      "relation_sha256": "973b0ebe7eb8a0edf6e4e47aabbcee27a5ca14be6993c1f8cb9ce0d1548a82fa",
+      "runs": 512,
+      "wrong_returns_after_erase": 256
+    },
+    {
+      "accepted_per_route": {
+        "010123210123": 32,
+        "0123210123": 32
+      },
+      "cut_messages": [
+        64,
+        16
+      ],
+      "d": 2,
+      "false_accepts_without_bit": 64,
+      "max_moves": 23,
+      "max_reads": 24,
+      "max_rereads": 16,
+      "max_switches": 11,
+      "n": 2,
+      "port_states": 2048,
+      "relation_sha256": "40d93d9342ce09112cccbdf6bac40e78f51abdbf6d6cc13486450d747d27013f",
+      "runs": 1024,
+      "wrong_returns_after_erase": 512
+    },
+    {
+      "accepted_per_route": {
+        "010123210123210123": 32,
+        "0123210123210123": 32
+      },
+      "cut_messages": [
+        64,
+        64
+      ],
+      "d": 0,
+      "false_accepts_without_bit": 64,
+      "max_moves": 57,
+      "max_reads": 58,
+      "max_rereads": 46,
+      "max_switches": 17,
+      "n": 3,
+      "port_states": 1152,
+      "relation_sha256": "7364c1c88c330b3a654102dbda2e2f11a8f33415e2f60b778d3067500ababb43",
+      "runs": 4096,
+      "wrong_returns_after_erase": 0
+    },
+    {
+      "accepted_per_route": {
+        "010123210123210123": 64,
+        "0123210123210123": 64
+      },
+      "cut_messages": [
+        128,
+        64
+      ],
+      "d": 1,
+      "false_accepts_without_bit": 128,
+      "max_moves": 57,
+      "max_reads": 58,
+      "max_rereads": 46,
+      "max_switches": 17,
+      "n": 3,
+      "port_states": 2304,
+      "relation_sha256": "1da996d987119c790a56e94066a753d2a0d29045c0c8b1ccc1dbccd66b0d23c6",
+      "runs": 8192,
+      "wrong_returns_after_erase": 4096
+    },
+    {
+      "accepted_per_route": {
+        "010123210123210123": 128,
+        "0123210123210123": 128
+      },
+      "cut_messages": [
+        256,
+        64
+      ],
+      "d": 2,
+      "false_accepts_without_bit": 256,
+      "max_moves": 57,
+      "max_reads": 58,
+      "max_rereads": 46,
+      "max_switches": 17,
+      "n": 3,
+      "port_states": 4608,
+      "relation_sha256": "9f443ca18fcb28d0ade0ce5fa781c4c1216b28e72b8d98f10434d8eaaf9705a2",
+      "runs": 16384,
+      "wrong_returns_after_erase": 8192
+    }
+  ]
+}
