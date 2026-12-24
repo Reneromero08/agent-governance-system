@@ -1,0 +1,6 @@
+{
+  "receipt": "eddbdfe32da5324f5ad98ba051dd603ef14841ecb1d06a62b07972b85d255e2d",
+  "original_runner": "244cd5d512077382aa11012e02e086484e0d1eef4b22888cad3875b9ca0281c0",
+  "replay_runner": "6a61d044bd442413a7e8a439c6b72c99d298b322f4d2fdbf5e47f24f336824c2",
+  "reason": "Run the local candidate as a checked script with the standard library. All results and solver and harness hashes must match the original census."
+}

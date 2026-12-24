@@ -303,3 +303,6 @@ balanced_s5_pingpong pruned (0.0287 s). Four hypotheses cost more than two fixed
 ### 2026-12-24 · KBQA · tensor_price_as_peak_space · BRANCH_STATUS: PRUNED
 [Transfer](../catalytic_2026/TENSOR_WORKSPACE.md) · Arithmetic wire cost counts repeated handoffs. One physical cut with r fixed crossings to the opposite side gives log₂ rank ≤ rc+(r−1)d including control and exact return.
 A logarithmic-space serial scan refutes a linear peak inference. [Finite replay](../catalytic_2026/tensor_workspace.json) · [KBQA-20261224082251](../../../../_refactor/handoffs/KBQA-20261224082251.md) · Theory only. No general simulator or exponent gain.
+### 2026-12-24 · KBQA · temporal_reuse · BRANCH_STATUS: PRUNED
+[Study](../catalytic_2026/TEMPORAL_REUSE.md) · Commuting cross-input changes with local stops and XOR-only output force c+d ≥ n for equality. Three interacting bits escape that model in polynomial visits. Indexed comparison matches the space.
+[Full S5](candidates/cand_s5_temporal.py) · 253 vs matched direct 207 bits at 128 and four times the transitions. The row survives. [KBQA-20261224083641](../../../../_refactor/handoffs/KBQA-20261224083641.md)

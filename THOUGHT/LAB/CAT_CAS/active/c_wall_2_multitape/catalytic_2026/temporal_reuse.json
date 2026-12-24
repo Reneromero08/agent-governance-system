@@ -1,0 +1,334 @@
+{
+  "core_direct": {
+    "alpha_top": 0.4479,
+    "marginal_vs_sqrtT": 1.0,
+    "ratios_vs_sqrtT": [
+      1.875,
+      1.4375,
+      1.2188,
+      1.1094,
+      1.0547
+    ],
+    "records": [
+      {
+        "T": 64,
+        "peak_bits": 15,
+        "ratio_vs_sqrtT": 1.875,
+        "t": 8,
+        "w": 8
+      },
+      {
+        "T": 256,
+        "peak_bits": 23,
+        "ratio_vs_sqrtT": 1.4375,
+        "t": 16,
+        "w": 16
+      },
+      {
+        "T": 1024,
+        "peak_bits": 39,
+        "ratio_vs_sqrtT": 1.2188,
+        "t": 32,
+        "w": 32
+      },
+      {
+        "T": 4096,
+        "peak_bits": 71,
+        "ratio_vs_sqrtT": 1.1094,
+        "t": 64,
+        "w": 64
+      },
+      {
+        "T": 16384,
+        "peak_bits": 135,
+        "ratio_vs_sqrtT": 1.0547,
+        "t": 128,
+        "w": 128
+      }
+    ],
+    "target": "balanced_s5_pingpong",
+    "verdict": "PRUNED_NO_SUB_SQRT_SCALING"
+  },
+  "dot": [
+    {
+      "bits": 2,
+      "broken_returns": 16,
+      "crossings": 3,
+      "d": 1,
+      "fresh": false,
+      "k": 1,
+      "runs": 32
+    },
+    {
+      "bits": 4,
+      "broken_returns": 256,
+      "crossings": 5,
+      "d": 1,
+      "fresh": false,
+      "k": 2,
+      "runs": 512
+    },
+    {
+      "bits": 6,
+      "broken_returns": 4096,
+      "crossings": 7,
+      "d": 1,
+      "fresh": false,
+      "k": 3,
+      "runs": 8192
+    },
+    {
+      "bits": 4,
+      "broken_returns": 768,
+      "crossings": 3,
+      "d": 2,
+      "fresh": false,
+      "k": 1,
+      "runs": 1024
+    },
+    {
+      "bits": 8,
+      "broken_returns": 196608,
+      "crossings": 5,
+      "d": 2,
+      "fresh": false,
+      "k": 2,
+      "runs": 262144
+    },
+    {
+      "bits": 18,
+      "broken_returns": 200,
+      "crossings": 7,
+      "d": 3,
+      "fresh": true,
+      "k": 3,
+      "runs": 256
+    }
+  ],
+  "matched_clean": {
+    "alpha_top": 0.266,
+    "marginal_vs_sqrtT": 1.0938,
+    "ratios_vs_sqrtT": [
+      7.875,
+      4.8125,
+      3.0938,
+      2.1406,
+      1.6172
+    ],
+    "records": [
+      {
+        "T": 64,
+        "peak_bits": 63,
+        "ratio_vs_sqrtT": 7.875,
+        "t": 8,
+        "w": 8
+      },
+      {
+        "T": 256,
+        "peak_bits": 77,
+        "ratio_vs_sqrtT": 4.8125,
+        "t": 16,
+        "w": 16
+      },
+      {
+        "T": 1024,
+        "peak_bits": 99,
+        "ratio_vs_sqrtT": 3.0938,
+        "t": 32,
+        "w": 32
+      },
+      {
+        "T": 4096,
+        "peak_bits": 137,
+        "ratio_vs_sqrtT": 2.1406,
+        "t": 64,
+        "w": 64
+      },
+      {
+        "T": 16384,
+        "peak_bits": 207,
+        "ratio_vs_sqrtT": 1.6172,
+        "t": 128,
+        "w": 128
+      }
+    ],
+    "target": "balanced_s5_pingpong",
+    "verdict": "PRUNED_NO_SUB_SQRT_SCALING"
+  },
+  "s5": [
+    {
+      "exact": 4,
+      "fresh": false,
+      "invalid_head": 0,
+      "omit_second_errors": 0,
+      "w": 1
+    },
+    {
+      "exact": 8,
+      "fresh": false,
+      "invalid_head": 0,
+      "omit_second_errors": 3,
+      "w": 2
+    },
+    {
+      "exact": 16,
+      "fresh": false,
+      "invalid_head": 0,
+      "omit_second_errors": 9,
+      "w": 3
+    },
+    {
+      "exact": 32,
+      "fresh": false,
+      "invalid_head": 2,
+      "omit_second_errors": 29,
+      "w": 4
+    },
+    {
+      "exact": 64,
+      "fresh": false,
+      "invalid_head": 3,
+      "omit_second_errors": 62,
+      "w": 5
+    },
+    {
+      "exact": 128,
+      "fresh": false,
+      "invalid_head": 20,
+      "omit_second_errors": 127,
+      "w": 6
+    },
+    {
+      "exact": 256,
+      "fresh": false,
+      "invalid_head": 40,
+      "omit_second_errors": 256,
+      "w": 7
+    },
+    {
+      "exact": 512,
+      "fresh": false,
+      "invalid_head": 131,
+      "omit_second_errors": 512,
+      "w": 8
+    },
+    {
+      "exact": 64,
+      "fresh": true,
+      "invalid_head": 27,
+      "omit_second_errors": 64,
+      "w": 11
+    },
+    {
+      "exact": 64,
+      "fresh": true,
+      "invalid_head": 43,
+      "omit_second_errors": 64,
+      "w": 17
+    },
+    {
+      "exact": 64,
+      "fresh": true,
+      "invalid_head": 63,
+      "omit_second_errors": 64,
+      "w": 33
+    }
+  ],
+  "sha256": {
+    "cand_s5_temporal.py": "826efa50a3f03bcb9cac38f2e4980eecba1dd3f48ee5fcedddc1ebebda48ebf5",
+    "core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+    "temporal_reuse.py": "244cd5d512077382aa11012e02e086484e0d1eef4b22888cad3875b9ca0281c0"
+  },
+  "shear": [
+    {
+      "broken_returns": 16,
+      "commuting_errors": 16,
+      "fresh": false,
+      "leaf_pairs": 4,
+      "n": 1,
+      "runs": 32
+    },
+    {
+      "broken_returns": 32,
+      "commuting_errors": 32,
+      "fresh": false,
+      "leaf_pairs": 16,
+      "n": 2,
+      "runs": 128
+    },
+    {
+      "broken_returns": 128,
+      "commuting_errors": 128,
+      "fresh": false,
+      "leaf_pairs": 64,
+      "n": 4,
+      "runs": 2048
+    },
+    {
+      "broken_returns": 264,
+      "commuting_errors": 264,
+      "fresh": true,
+      "leaf_pairs": 256,
+      "n": 8,
+      "runs": 768
+    },
+    {
+      "broken_returns": 256,
+      "commuting_errors": 256,
+      "fresh": true,
+      "leaf_pairs": 1024,
+      "n": 13,
+      "runs": 768
+    }
+  ],
+  "trial": {
+    "alpha_top": 0.2008,
+    "marginal_vs_sqrtT": 1.0938,
+    "ratios_vs_sqrtT": [
+      13.625,
+      7.6875,
+      4.5312,
+      2.8594,
+      1.9766
+    ],
+    "records": [
+      {
+        "T": 64,
+        "peak_bits": 109,
+        "ratio_vs_sqrtT": 13.625,
+        "t": 8,
+        "w": 8
+      },
+      {
+        "T": 256,
+        "peak_bits": 123,
+        "ratio_vs_sqrtT": 7.6875,
+        "t": 16,
+        "w": 16
+      },
+      {
+        "T": 1024,
+        "peak_bits": 145,
+        "ratio_vs_sqrtT": 4.5312,
+        "t": 32,
+        "w": 32
+      },
+      {
+        "T": 4096,
+        "peak_bits": 183,
+        "ratio_vs_sqrtT": 2.8594,
+        "t": 64,
+        "w": 64
+      },
+      {
+        "T": 16384,
+        "peak_bits": 253,
+        "ratio_vs_sqrtT": 1.9766,
+        "t": 128,
+        "w": 128
+      }
+    ],
+    "target": "balanced_s5_pingpong",
+    "verdict": "PRUNED_NO_SUB_SQRT_SCALING"
+  }
+}
