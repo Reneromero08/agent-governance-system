@@ -325,3 +325,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-24 · KBQA · global_promotion · BRANCH_STATUS: PRUNED
 [Study](../catalytic_2026/GLOBAL_PROMOTION.md) · A matched pair of additive layers forces Ω(n) summed support for every fixed-field local proof on one fast multitape encoding. Changing arithmetic escapes in O(log² n) space.
 [KBQA-20261224094417](../../../../_refactor/handoffs/KBQA-20261224094417.md) · Prune fixed-field coverage via the previous sufficient budget. The [persistent goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) stays active.
+### 2026-12-24 · KBQA · global_interface · BRANCH_STATUS: PRUNED
+[Study](../catalytic_2026/GLOBAL_INTERFACE.md) · Adaptive fields with bounded-order messages still miss a shared invariant. Table discovery succeeded on the fixture, direct digit evaluation used less space. S5 relative permutation has 18 fixed points at power three.
+[KBQA-20261224095613](../../../../_refactor/handoffs/KBQA-20261224095613.md) · Stop fixed-width message tuning. The [goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) remains active.

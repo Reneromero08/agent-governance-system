@@ -78,3 +78,12 @@ binary and ternary arithmetic gives a direct O(log² n) space escape.
 **Active.** A universal solver can change representation. It must
 discover those changes and pay for their interfaces. Avoid inferring
 a workspace lower bound from the cost of one proof procedure.
+
+[Fifth test](GLOBAL_INTERFACE.md) allows different fields in the same
+round. For any fixed b, a fast source still forces linear summed
+support when messages are sums of terms on at most b physical bits.
+A closed alphabet found directly in the tables can escape. Full S5
+has no common bijective affine chart on the 240 joint states even
+with separate input and output charts. **Active.** Seek a joint
+invariant for the required observable, and charge finding it without
+materializing the state space. No general workspace separation.

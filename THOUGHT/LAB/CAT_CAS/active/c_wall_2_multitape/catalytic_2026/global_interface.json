@@ -1,0 +1,99 @@
+{
+  "s5": {
+    "first_fixed_count_failures": [
+      [
+        2,
+        18
+      ],
+      [
+        17,
+        17
+      ],
+      [
+        3,
+        18
+      ]
+    ],
+    "full_runs": 126,
+    "heads": 120
+  },
+  "source": {
+    "core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+    "global_interface.py": "571e15711203d66077354b3ee3b29eace59b5149cc046ecb7d8bbe526d8da7f6"
+  },
+  "transfer": [
+    {
+      "answers": {
+        "1": 12,
+        "3": 12,
+        "6": 12
+      },
+      "changed": 36,
+      "erased": 36,
+      "fields": [
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 2,
+      "seeded": 72
+    },
+    {
+      "answers": {
+        "1": 72,
+        "3": 72,
+        "6": 72
+      },
+      "changed": 216,
+      "erased": 216,
+      "fields": [
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 3,
+      "seeded": 432
+    },
+    {
+      "answers": {
+        "1": 432,
+        "3": 432,
+        "6": 432
+      },
+      "changed": 1296,
+      "erased": 1296,
+      "fields": [
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "seeded": 2592
+    }
+  ],
+  "unary": [
+    {
+      "forced": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "laws": 0,
+      "p": 2
+    },
+    {
+      "forced": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "laws": 0,
+      "p": 3
+    }
+  ]
+}
