@@ -680,6 +680,8 @@ if HAS_TRITON:
         DISTINCT_MATS: tl.constexpr,
         BIAS_MOD: tl.constexpr,
         BLOCK: tl.constexpr,
+        ANTI_BORDER: tl.constexpr = False,
+        W_DEG4: tl.constexpr = 1,
     ):
         """Ultra-lean, zero-spill, L1-hot Coalesced SoA SWAR multilinear-delta M_5(F_2) PT-SA kernel."""
         offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
@@ -717,7 +719,11 @@ if HAS_TRITON:
         v_2 = _popc64_v2(s1) + _popc64_v2(s2)
         v_3 = _popc64_v2(s3) + _popc64_v2(s4)
         cur_raw = v_det + v_1 + v_2 + v_3 + v_4
-        cur_eng = v_det * 512 + v_1 * W_DEG1 + v_2 * W_DEG2 + v_3 + v_4
+        cur_eng = v_det * 512 + v_1 * W_DEG1 + v_2 * W_DEG2 + v_3 + v_4 * W_DEG4
+        if ANTI_BORDER:
+            # Repel pure linear 4x4-bordered traps (`1 + tr(R B)`: deg1=deg2=deg3=0, deg4>0)!
+            is_lin_trap = (v_det == 0) & (v_1 == 0) & (v_2 == 0) & (v_3 == 0) & (v_4 > 0)
+            cur_eng = cur_eng + tl.where(is_lin_trap, 64, 0)
 
         best_raw = tl.load(best_viol_ptr + offs, mask=m, other=255)
         if not REUSE_SYN:
@@ -725,6 +731,8 @@ if HAS_TRITON:
                 better_init = m & (v_det == 0) & (cur_raw < best_raw)
             else:
                 better_init = m & (cur_raw < best_raw)
+            if ANTI_BORDER:
+                better_init = better_init & (~((v_1 == 0) & (v_2 == 0) & (v_3 == 0) & (v_4 > 0)))
             best_raw = tl.where(better_init, cur_raw, best_raw)
             if tl.sum(better_init.to(tl.int32), axis=0) > 0:
                 for k in range(T_LEN):
@@ -801,7 +809,10 @@ if HAS_TRITON:
             nv_2 = _popc64_v2(ns1) + _popc64_v2(ns2)
             nv_3 = _popc64_v2(ns3) + _popc64_v2(ns4)
             new_raw = nv_det + nv_1 + nv_2 + nv_3 + nv_4
-            new_eng = nv_det * 512 + nv_1 * W_DEG1 + nv_2 * W_DEG2 + nv_3 + nv_4
+            new_eng = nv_det * 512 + nv_1 * W_DEG1 + nv_2 * W_DEG2 + nv_3 + nv_4 * W_DEG4
+            if ANTI_BORDER:
+                new_lin_trap = (nv_det == 0) & (nv_1 == 0) & (nv_2 == 0) & (nv_3 == 0) & (nv_4 > 0)
+                new_eng = new_eng + tl.where(new_lin_trap, 64, 0)
 
             d_eng = (new_eng - cur_eng).to(tl.float32)
             rng = _xorshift32_v2(rng)
@@ -842,6 +853,8 @@ if HAS_TRITON:
                 improved = accept & (v_det == 0) & (cur_raw < best_raw)
             else:
                 improved = accept & (cur_raw < best_raw)
+            if ANTI_BORDER:
+                improved = improved & (~((nv_1 == 0) & (nv_2 == 0) & (nv_3 == 0) & (nv_4 > 0)))
             best_raw = tl.where(improved, cur_raw, best_raw)
             if tl.sum(improved.to(tl.int32), axis=0) > 0:
                 for k in range(T_LEN):
@@ -1011,6 +1024,8 @@ def run_gpu_pt_sa_turbo_v2_round(
     op_schedule: Tuple[Tuple[int, float], ...] = ((0, 0.45), (1, 0.40), (3, 0.15)),
     cur_syn_t: Optional[torch.Tensor] = None,
     do_replica_exchange: bool = True,
+    anti_border: bool = False,
+    w_deg4: int = 1,
 ) -> Dict[str, Any]:
     """Run one zero-spill L1-hot SWAR multilinear-delta GPU PT-SA round + replica exchange."""
     t_len, n_chains = int(chains_soa_t.shape[0]), int(chains_soa_t.shape[1])
@@ -1054,6 +1069,8 @@ def run_gpu_pt_sa_turbo_v2_round(
             DISTINCT_MATS=bool(distinct_mats),
             BIAS_MOD=int(bias_mod),
             BLOCK=block_size,
+            ANTI_BORDER=bool(anti_border),
+            W_DEG4=int(w_deg4),
             num_warps=num_warps,
         )
     ev1.record()
