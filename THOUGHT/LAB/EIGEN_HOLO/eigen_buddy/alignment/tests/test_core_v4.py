@@ -376,3 +376,76 @@ def test_eigen_buddy_v4_triton_v410_turbo_and_cpu_fallback():
                     assert float((o2["delta"] - ref["delta"]).abs().max().item()) == 0.0
                     assert float((o2["logits"] - ref["logits"]).abs().max().item()) == 0.0
         assert float((w0_1 - tape.w_live).abs().max().item()) == 0.0
+
+
+def test_multilayer_triton_v410_and_reversible_set_pair_equivariance():
+    from EIGEN_HOLO.eigen_buddy.core import ReversibleSetPairScorerV4
+
+    torch.manual_seed(6810)
+    q16 = 65536.0
+    dev, _ = select_safe_device(prefer="auto", reserve_vram_mib=1536, max_vram_fraction=0.60)
+
+    # 1. Multi-layer n_layers=2 with use_triton_v410=True: exact 0.0 OOD32x restore + nested branch() parity!
+    m2 = EigenBuddyV4(
+        in_dim=8, d_half=16, c_clean=0, hid_dim=24, out_dim=4,
+        n_layers=2, use_phase_attn=True, use_triton_v410=True, shear_bound=1.1,
+        quant_scale=q16, use_translation=True, shared_shear=False, dtype=torch.float32,
+    ).to(dev)
+    w0_2 = torch.round(torch.randn(2, 32, dtype=torch.float64, device=dev) * 32.0 * q16) / q16
+    x_2 = torch.randn(2, 8, 8, dtype=torch.float32, device=dev)
+    r2 = m2.catalytic_2pass(w0_2, x_2, run_uncompute=True)
+    r2["logits"].pow(2).mean().backward()
+    s1, e1 = m2.exact_sha256_match(w0_2, r2["w_rec1"])
+    s2, e2 = m2.exact_sha256_match(w0_2, r2["w_rec2"])
+    assert e1 == 0.0 and e2 == 0.0 and s1 == 1.0 and s2 == 1.0
+
+    m2.eval()
+    ref2 = m2.catalytic_2pass(w0_2[:1], x_2[:1], run_uncompute=True)
+    with m2.borrow_tape(w0_2[:1].clone(), verify_sha=True, restore_on_exit=True) as tape:
+        with tape.branch(x_2[:1, :3, :]):
+            with tape.branch(x_2[:1, 3:, :]) as o_nest:
+                # FP32 hypernet GEMM across split vs full sequence can differ by <= 1 Q16 tick (1.53e-5)
+                assert float((o_nest["delta"] - ref2["delta"]).abs().max().item()) < 1e-4
+                assert float((o_nest["logits"] - ref2["logits"]).abs().max().item()) < 1e-4
+    assert float((w0_2[:1] - tape.w_live).abs().max().item()) == 0.0
+
+    # 2. ReversibleSetPairScorerV4: exact S_N permutation equivariance + variable-N (14 -> 12) + 0.0 restore!
+    scorer = ReversibleSetPairScorerV4(
+        node_dim=10, pair_dim=4, d_half=8, hid_dim=24, n_steps=2, n_layers=1,
+        use_triton_v410=True, quant_scale=q16, dtype=torch.float32,
+    ).to(dev)
+    scorer.eval()
+    n_nodes = 14
+    x_set = torch.randn(1, n_nodes, 10, dtype=torch.float32, device=dev)
+    pf_raw = torch.randn(1, n_nodes, n_nodes, 4, dtype=torch.float32, device=dev)
+    pf = 0.5 * (pf_raw + pf_raw.transpose(1, 2))
+    # Broadcast shared dirty tape across nodes so permutation equivariance holds identically!
+    w0_set = torch.round(torch.randn(1, 16, dtype=torch.float64, device=dev) * 16.0 * q16) / q16
+
+    with torch.no_grad():
+        out_a = scorer.forward_pairs(w0_set, x_set, pair_feats=pf, run_uncompute=True)
+        sa1, ea1 = scorer.core.exact_sha256_match(out_a["w0_bn"], out_a["w_rec1"])
+        sa2, ea2 = scorer.core.exact_sha256_match(out_a["w0_bn"], out_a["w_rec2"])
+        assert ea1 == 0.0 and ea2 == 0.0 and sa1 == 1.0 and sa2 == 1.0
+
+        # Apply a random permutation pi in S_14 -> every unordered pair score MUST match!
+        perm = torch.tensor([5, 11, 0, 13, 2, 9, 4, 1, 12, 7, 3, 10, 6, 8], dtype=torch.long, device=dev)
+        x_p = x_set[:, perm, :]
+        pf_p = pf[:, perm][:, :, perm]
+        out_b = scorer.forward_pairs(w0_set, x_p, pair_feats=pf_p, run_uncompute=True)
+        map_a = {p: float(out_a["pair_logits"][0, k].item()) for k, p in enumerate(out_a["pairs"])}
+        perm_list = perm.tolist()
+        max_eq_diff = 0.0
+        for k, (pi_i, pi_j) in enumerate(out_b["pairs"]):
+            orig_pair = tuple(sorted((perm_list[pi_i], perm_list[pi_j])))
+            max_eq_diff = max(max_eq_diff, abs(map_a[orig_pair] - float(out_b["pair_logits"][0, k].item())))
+        assert max_eq_diff < 1e-5, f"Permutation equivariance violated: {max_eq_diff}"
+
+        # Variable-N zero-shot execution: N=12 pairs (66) AND triples (220) with exact same weights!
+        x12 = torch.randn(1, 12, 10, dtype=torch.float32, device=dev)
+        pf12 = torch.randn(1, 12, 12, 4, dtype=torch.float32, device=dev)
+        pf12 = 0.5 * (pf12 + pf12.transpose(1, 2))
+        o12_p = scorer.forward_pairs(w0_set, x12, pair_feats=pf12, run_uncompute=True)
+        o12_t = scorer.forward_triples(w0_set, x12, pair_feats=pf12, run_uncompute=True)
+        assert o12_p["pair_logits"].shape == (1, 66)
+        assert o12_t["triple_logits"].shape == (1, 220)

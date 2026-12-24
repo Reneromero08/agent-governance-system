@@ -245,6 +245,10 @@ class ContinuousShearSL4BlockV4(nn.Module):
         m_step: torch.Tensor,
         tr_step: Optional[torch.Tensor],
     ) -> torch.Tensor:
+        if m_step.dtype != w.dtype:
+            m_step = m_step.to(dtype=w.dtype)
+        if tr_step is not None and tr_step.dtype != w.dtype:
+            tr_step = tr_step.to(dtype=w.dtype)
         cur = w + tr_step if tr_step is not None else w
         a, b = cur[:, : self.d_half], cur[:, self.d_half :]
         if m_step.dim() == 3:
@@ -265,6 +269,10 @@ class ContinuousShearSL4BlockV4(nn.Module):
         m_step: torch.Tensor,
         tr_step: Optional[torch.Tensor],
     ) -> torch.Tensor:
+        if m_step.dtype != w.dtype:
+            m_step = m_step.to(dtype=w.dtype)
+        if tr_step is not None and tr_step.dtype != w.dtype:
+            tr_step = tr_step.to(dtype=w.dtype)
         a2, b2 = w[:, : self.d_half], w[:, self.d_half :]
         if m_step.dim() == 3:
             a1 = a2 - self._quant(b2 @ m_step[3])
@@ -1010,6 +1018,33 @@ class EigenBuddyV4(nn.Module):
             c = self.ctrl_cell(x_emb[:, t, :], c)
         return torch.stack(u_steps, dim=1), c
 
+    def _pack_multilayer_ops_for_triton(
+        self, u_seq: torch.Tensor, apply_translation: bool
+    ) -> Tuple[torch.Tensor, Optional[torch.Tensor], int]:
+        """Pack step-interleaved multi-layer blocks[0..L-1] into one fused sequence for CatOS Triton v4.10."""
+        bsz, t_steps, _ = u_seq.shape
+        dh = self.d_half
+        sh_list: List[torch.Tensor] = []
+        tr_list: List[torch.Tensor] = []
+        any_trans = False
+        for blk in self.blocks:
+            sh, tr = blk.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
+            if blk.shared_shear:
+                sh = sh.expand(bsz, t_steps, 4, dh, dh)
+            sh_list.append(sh.to(torch.float32))
+            if tr is not None:
+                any_trans = True
+                tr_list.append(tr.to(torch.float32))
+            else:
+                tr_list.append(torch.zeros(bsz, t_steps, self.d_total, dtype=torch.float32, device=u_seq.device))
+        shears_f32 = torch.stack(sh_list, dim=2).reshape(bsz, t_steps * self.n_layers, 4, dh, dh).contiguous()
+        trans_f32 = (
+            torch.stack(tr_list, dim=2).reshape(bsz, t_steps * self.n_layers, self.d_total).contiguous()
+            if any_trans
+            else None
+        )
+        return shears_f32, trans_f32, t_steps * self.n_layers
+
     def rollout_forward(
         self,
         w0: torch.Tensor,
@@ -1017,12 +1052,15 @@ class EigenBuddyV4(nn.Module):
         reversible_grad: bool = False,
         apply_translation: bool = True,
     ) -> torch.Tensor:
-        if self.n_layers == 1:
-            if self.use_triton_v410 and w0.is_cuda and self.quant_scale > 0.0:
-                tv410 = _get_triton_v410()
-                if tv410 is not None:
+        if self.use_triton_v410 and w0.is_cuda and self.quant_scale > 0.0:
+            tv410 = _get_triton_v410()
+            if tv410 is not None:
+                if self.n_layers == 1:
                     shears, trans = self.block.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
                     return tv410.fused_rollout_sl4_turbo_q16(w0, shears, trans, u_seq.shape[1], self.quant_scale)
+                shears_f32, trans_f32, t_eff = self._pack_multilayer_ops_for_triton(u_seq, apply_translation)
+                return tv410.fused_rollout_sl4_turbo_q16(w0, shears_f32, trans_f32, t_eff, self.quant_scale)
+        if self.n_layers == 1:
             if reversible_grad and torch.is_grad_enabled():
                 return reversible_rollout_sl4(w0, u_seq, self.block, apply_translation=apply_translation)
             shears, trans = self.block.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
@@ -1052,12 +1090,15 @@ class EigenBuddyV4(nn.Module):
         u_seq: torch.Tensor,
         apply_translation: bool = True,
     ) -> torch.Tensor:
-        if self.n_layers == 1:
-            if self.use_triton_v410 and w_end.is_cuda and self.quant_scale > 0.0:
-                tv410 = _get_triton_v410()
-                if tv410 is not None:
+        if self.use_triton_v410 and w_end.is_cuda and self.quant_scale > 0.0:
+            tv410 = _get_triton_v410()
+            if tv410 is not None:
+                if self.n_layers == 1:
                     shears, trans = self.block.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
                     return tv410.fused_rollout_sl4_turbo_q16_inverse(w_end, shears, trans, u_seq.shape[1], self.quant_scale)
+                shears_f32, trans_f32, t_eff = self._pack_multilayer_ops_for_triton(u_seq, apply_translation)
+                return tv410.fused_rollout_sl4_turbo_q16_inverse(w_end, shears_f32, trans_f32, t_eff, self.quant_scale)
+        if self.n_layers == 1:
             shears, trans = self.block.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
             shared = self.block.shared_shear
             cur = w_end
@@ -1510,6 +1551,203 @@ class EigenBuddyV4(nn.Module):
         sd = torch.load(io.BytesIO(raw), map_location=map_location, weights_only=True)
         self.load_state_dict(sd)
         return actual
+
+    def count_params(self) -> int:
+        return sum(p.numel() for p in self.parameters())
+
+
+class ReversibleSetPairScorerV4(nn.Module):
+    """Permutation-Equivariant (`S_N`) & Variable-`N` Reversible Catalytic Set/Pair/Triple Scorer.
+
+    Eliminates fixed slot-index memorization on unordered sets (such as C-Wall 3 M_5(F_2) matrix
+    tuples of arbitrary size t = 10, 12, 14 or graph node sets) while preserving literal 0.0 Q16
+    exact dirty-tape restoration and CatOS Triton v4.10 multi-layer GPU acceleration!
+
+    Guarantees:
+      1. Exact S_N permutation equivariance: permuting input slots by any pi in S_N produces
+         identical unordered pair scores S(pi(i), pi(j)) == S(i, j) and triple scores
+         S(pi(i), pi(j), pi(k)) == S(i, j, k).
+      2. Variable-N transfer: train on N = 14, evaluate zero-shot on N = 12 (or any N >= 3).
+      3. Bit-exact 0.0 Q16 SHA-256 restoration of borrowed dirty tape W_0 across all nodes.
+    """
+
+    def __init__(
+        self,
+        node_dim: int,
+        pair_dim: int = 0,
+        d_half: int = 16,
+        hid_dim: int = 48,
+        n_steps: int = 2,
+        n_layers: int = 1,
+        use_triton_v410: bool = False,
+        quant_scale: float = Q16_SCALE,
+        dtype: torch.dtype = torch.float32,
+    ) -> None:
+        super().__init__()
+        self.node_dim = int(node_dim)
+        self.pair_dim = int(pair_dim)
+        self.d_half = int(d_half)
+        self.d_total = 2 * self.d_half
+        self.n_steps = max(1, int(n_steps))
+        self.dtype = dtype
+
+        # Commutative node+edge context width: [x_i, mean(x), max(x), mean_j(e_ij), max_j(e_ij)]
+        cond_dim = 3 * self.node_dim + (2 * self.pair_dim if self.pair_dim > 0 else 0)
+        self.core = EigenBuddyV4(
+            in_dim=cond_dim,
+            d_half=self.d_half,
+            c_clean=0,
+            hid_dim=hid_dim,
+            out_dim=self.d_total,
+            n_layers=n_layers,
+            use_phase_attn=True,
+            use_triton_v410=use_triton_v410,
+            shear_bound=1.2,
+            quant_scale=quant_scale,
+            use_translation=True,
+            shared_shear=False,
+            dtype=dtype,
+        )
+        # Strictly symmetric unordered pair scorer: [h_i + h_j, |h_i - h_j|, h_i * h_j, sr_ij, |si_ij|, pair_ij]
+        pair_in = 3 * self.d_total + 2 + self.pair_dim
+        self.pair_mlp = nn.Sequential(
+            nn.Linear(pair_in, hid_dim, dtype=dtype),
+            nn.GELU(),
+            nn.Linear(hid_dim, hid_dim, dtype=dtype),
+            nn.GELU(),
+            nn.Linear(hid_dim, 1, dtype=dtype),
+        )
+        # Strictly symmetric unordered triple scorer: [h_i+h_j+h_k, h_i*h_j+h_j*h_k+h_k*h_i, mean(pair_3), max(pair_3)]
+        triple_in = 2 * self.d_total + (2 * self.pair_dim if self.pair_dim > 0 else 0)
+        self.triple_mlp = nn.Sequential(
+            nn.Linear(triple_in, hid_dim, dtype=dtype),
+            nn.GELU(),
+            nn.Linear(hid_dim, 1, dtype=dtype),
+        )
+
+    def encode_set(
+        self,
+        w0: torch.Tensor,
+        x_set: torch.Tensor,
+        pair_feats: Optional[torch.Tensor] = None,
+        run_uncompute: bool = True,
+    ) -> Dict[str, torch.Tensor]:
+        """Encode unordered set `x_set` (B, N, node_dim) reversibly through borrowed dirty tape `w0`."""
+        bsz, n_nodes, _ = x_set.shape
+        x = x_set.to(dtype=self.dtype)
+        g_mean = x.mean(dim=1, keepdim=True).expand(bsz, n_nodes, self.node_dim)
+        g_max = x.max(dim=1, keepdim=True).values.expand(bsz, n_nodes, self.node_dim)
+        parts = [x, g_mean, g_max]
+        if self.pair_dim > 0:
+            assert pair_feats is not None and pair_feats.shape[-1] == self.pair_dim
+            pf = pair_feats.to(dtype=self.dtype)
+            # Exclude self-diagonal when pooling incident edge invariants
+            mask = (~torch.eye(n_nodes, dtype=torch.bool, device=x.device)).view(1, n_nodes, n_nodes, 1)
+            denom = float(max(1, n_nodes - 1))
+            e_mean = (pf * mask.to(dtype=self.dtype)).sum(dim=2) / denom
+            e_max = pf.masked_fill(~mask, -1e9).max(dim=2).values
+            parts.extend([e_mean, e_max])
+        u_node = torch.cat(parts, dim=-1)  # (B, N, cond_dim)
+        # Repeat across n_steps catalytic passes per node (strictly S_N equivariant!)
+        u_seq = u_node.reshape(bsz * n_nodes, 1, -1).expand(bsz * n_nodes, self.n_steps, -1).contiguous()
+
+        if w0.ndim == 2:
+            if w0.shape[0] == bsz:
+                w0_bn = w0.unsqueeze(1).expand(bsz, n_nodes, self.d_total).reshape(bsz * n_nodes, self.d_total).contiguous()
+            else:
+                assert w0.shape[0] == bsz * n_nodes
+                w0_bn = w0
+        else:
+            assert w0.shape == (bsz, n_nodes, self.d_total)
+            w0_bn = w0.reshape(bsz * n_nodes, self.d_total).contiguous()
+
+        res = self.core.catalytic_2pass(w0_bn, u_seq, reversible_grad=False, run_uncompute=run_uncompute)
+        h_nodes = res["logits"].view(bsz, n_nodes, self.d_total)
+        return {
+            "h_nodes": h_nodes,
+            "w0_bn": w0_bn,
+            "w_rec1": res["w_rec1"],
+            "w_rec2": res["w_rec2"],
+        }
+
+    def score_pairs(
+        self,
+        h_nodes: torch.Tensor,
+        pair_feats: Optional[torch.Tensor] = None,
+    ) -> Tuple[torch.Tensor, List[Tuple[int, int]]]:
+        """Score all C(N, 2) unordered pairs (i < j) with exact S_N symmetry S(i, j) == S(j, i)."""
+        bsz, n_nodes, _ = h_nodes.shape
+        pairs = [(i, j) for i in range(n_nodes) for j in range(i + 1, n_nodes)]
+        idx_i = torch.tensor([p[0] for p in pairs], dtype=torch.long, device=h_nodes.device)
+        idx_j = torch.tensor([p[1] for p in pairs], dtype=torch.long, device=h_nodes.device)
+        hi = h_nodes[:, idx_i, :]  # (B, P, D)
+        hj = h_nodes[:, idx_j, :]  # (B, P, D)
+
+        # Complex Hermitian phase interference between node phasors (re, im)
+        dh = self.d_half
+        ir, ii = hi[..., :dh], hi[..., dh:]
+        jr, ji = hj[..., :dh], hj[..., dh:]
+        scale = 1.0 / math.sqrt(max(1, dh))
+        sr_ij = ((ir * jr + ii * ji).sum(dim=-1, keepdim=True)) * scale
+        si_abs = ((ir * ji - ii * jr).sum(dim=-1, keepdim=True)).abs() * scale
+
+        feats = [hi + hj, (hi - hj).abs(), hi * hj, sr_ij, si_abs]
+        if self.pair_dim > 0:
+            assert pair_feats is not None
+            pf = pair_feats.to(dtype=self.dtype)
+            # Symmetrize pair_feats explicitly so S(i,j) == S(j,i) is guaranteed algebraically!
+            pf_ij = 0.5 * (pf[:, idx_i, idx_j, :] + pf[:, idx_j, idx_i, :])
+            feats.append(pf_ij)
+        logits = self.pair_mlp(torch.cat(feats, dim=-1)).squeeze(-1)  # (B, P)
+        return logits, pairs
+
+    def score_triples(
+        self,
+        h_nodes: torch.Tensor,
+        pair_feats: Optional[torch.Tensor] = None,
+    ) -> Tuple[torch.Tensor, List[Tuple[int, int, int]]]:
+        """Score all C(N, 3) unordered triples (i < j < k) with exact S_3 x S_N symmetry."""
+        _, n_nodes, _ = h_nodes.shape
+        triples = [(i, j, k) for i in range(n_nodes) for j in range(i + 1, n_nodes) for k in range(j + 1, n_nodes)]
+        ii = torch.tensor([t[0] for t in triples], dtype=torch.long, device=h_nodes.device)
+        jj = torch.tensor([t[1] for t in triples], dtype=torch.long, device=h_nodes.device)
+        kk = torch.tensor([t[2] for t in triples], dtype=torch.long, device=h_nodes.device)
+        hi, hj, hk = h_nodes[:, ii, :], h_nodes[:, jj, :], h_nodes[:, kk, :]
+        s1 = hi + hj + hk
+        s2 = (hi * hj + hj * hk + hk * hi) / 3.0
+        feats = [s1, s2]
+        if self.pair_dim > 0:
+            assert pair_feats is not None
+            pf = pair_feats.to(dtype=self.dtype)
+            p_ij = 0.5 * (pf[:, ii, jj, :] + pf[:, jj, ii, :])
+            p_jk = 0.5 * (pf[:, jj, kk, :] + pf[:, kk, jj, :])
+            p_ik = 0.5 * (pf[:, ii, kk, :] + pf[:, kk, ii, :])
+            p_stack = torch.stack([p_ij, p_jk, p_ik], dim=0)
+            feats.extend([p_stack.mean(dim=0), p_stack.max(dim=0).values])
+        logits = self.triple_mlp(torch.cat(feats, dim=-1)).squeeze(-1)
+        return logits, triples
+
+    def forward_pairs(
+        self,
+        w0: torch.Tensor,
+        x_set: torch.Tensor,
+        pair_feats: Optional[torch.Tensor] = None,
+        run_uncompute: bool = True,
+    ) -> Dict[str, Any]:
+        enc = self.encode_set(w0, x_set, pair_feats=pair_feats, run_uncompute=run_uncompute)
+        logits, pairs = self.score_pairs(enc["h_nodes"], pair_feats=pair_feats)
+        return {**enc, "pair_logits": logits, "pairs": pairs}
+
+    def forward_triples(
+        self,
+        w0: torch.Tensor,
+        x_set: torch.Tensor,
+        pair_feats: Optional[torch.Tensor] = None,
+        run_uncompute: bool = True,
+    ) -> Dict[str, Any]:
+        enc = self.encode_set(w0, x_set, pair_feats=pair_feats, run_uncompute=run_uncompute)
+        logits, triples = self.score_triples(enc["h_nodes"], pair_feats=pair_feats)
+        return {**enc, "triple_logits": logits, "triples": triples}
 
     def count_params(self) -> int:
         return sum(p.numel() for p in self.parameters())
