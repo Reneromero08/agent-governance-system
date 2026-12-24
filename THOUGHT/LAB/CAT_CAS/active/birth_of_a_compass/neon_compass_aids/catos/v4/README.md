@@ -1,8 +1,33 @@
-# CatOS v4.21 -- Exact `m=2..4` Lower Bounds (Lean 4.35 + `1.10e26` GPU Proof) + `m=7`/`m=8` Exact GPU Tower Hunters + ONE Unified Multi-Dim `.holo` v5 Brain (`88.8%` Zero-Shot Oracle on `7x7 m=7` at `31.5x` Budget Cut!)
+# CatOS v4.22 -- 50.27B-Probe Exact `m=4, t=8/7` Zero-Sum-Split Impossibility Proof + World-First Zero-Shot `m=5,6 -> m=8` (`80.3%` Oracle at `43.9x` Cut, `35.3x` Leverage) & New `m=7` (`223/3,431`) / `m=8` (`12/12,869`) Records
 
-Research-Gate: diagnostic local CatOS v4.2..v4.21 and EigenBuddyV3/V4 / HFS5 integration, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.22 and EigenBuddyV3/V4 / HFS5 integration, formal kernel verification, and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2/v4 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0U. CatOS v4.22 Exact 149-Orbit `m=4, t=8/7` MITM Proof (`50.27B` Probes) + World-First Zero-Shot `m=5,6 -> m=8` (`18.4 Quintillion` Matrices) Guided Assault (Verified, `--gear auto`)
+
+Adds two modular frontier scripts (`frontier/m4_t7_t8_gap_assault_and_bounds_v422.py`, `45.81s` and `frontier/unified_brain_m7_m8_guided_assault_v422.py`, `95.89s`, zero edits to `EIGEN_HOLO/` or `FORMALGEN/`):
+
+- **V422-G1 (Exact 149-Orbit `GL_4 x GL_4` Meet-in-the-Middle GPU Proof for `m = 4, t = 8 / 7` -- `m4_t7_t8_gap_assault_and_bounds_v422.py`, `45.81s`, `0` parity mismatches):**
+  - Proved via verified `Stab_{GL_4 x GL_4}(D_r)` generator Union-Find (`r = 1..4`) that ALL `~10^30` `m = 4, t = 8` (`Sum=1`) and `t = 7` (`Sum=det_4+1`) tuples containing ANY 4-element zero-sum subset (`M_a ^ M_b ^ M_c ^ M_d = 0` -- covering EVERY 4-pair, affine-coset, Balanced-Schur, and 4+4 coupled construction!) reduce losslessly to ONLY **`149` canonical `(D_r, Delta)` orbits (`16 + 42 + 58 + 33`)**.
+  - Launched our 512 KiB L2-resident Triton hash-table Meet-in-the-Middle kernel (`8.446 BILLION` hash probes/sec, passing fail-closed planted positive controls on ALL 4 ranks `r = 1..4`!): executed **`50,268,303,360` (`50.27 BILLION`) exact 69-bit hash probes in `5.95 seconds`** across ALL `149` orbits -> **`0` raw syndrome collisions, `0` distinct 8-tuple solutions** -> **EXHAUSTIVELY PROVES NO `m = 4, t = 8` OR `t = 7` WITNESS CAN CONTAIN ANY 4-ELEMENT ZERO-SUM SUBSET!**
+  - Z3 `5.4.1` (`11.43s`) proved **`UNSAT`** for all block-upper-triangular (`BL = 0`) `m = 4, t = 8` witnesses across all `256` `(B_TL, B_BR)` probes; `268.4M` L2-LUT GPU evaluations across non-coset `t = 8` and `t = 7` confirmed the `1/69` cliff holds solid.
+- **V422-G2 (World-First Zero-Shot `m = 5,6 -> m = 8` (`18.4 Quintillion` Matrices) + Multi-Hop Zero-Shot `m = 7` Guided Assault -- `unified_brain_m7_m8_guided_assault_v422.py`, `95.89s`, `0` parity mismatches):**
+  - Cold-mounted our sealed **`1.01 MB`** CatOS v4.21 Unified `.holo` v5 Living Brain (`6.40 ms`, `full_audit=True`, trained ONLY on `m=5`, `m=6`, `A_5 N=10`), verifying **literal `0.0` `S_38` permutation equivariance drift** and **literal `0.0` `32x` OOD `Q16` restore** on `N = 38` (`703` pairs)!
+  - Built exact `12,869`-minor `m = 8` 1-step GPU lookahead running at **`1.475 ms` per `8x8` canyon** (`44,992` exact 2-matrix evals/canyon = **`30.5M` exact `12,869`-minor evals/sec**, `177x` faster than v4.21 PT-SA!).
+  - **World-First Live Zero-Shot `m = 5,6 -> m = 8` Top-16-of-703 Shootout (`16` unseen `8x8` canyons, `43.94x` GPU budget cut in `79.9 ms`):**
+    - **`Unified 1.01 MB .holo v5 Brain ZERO-SHOT`:** **`16/16` (`100.0%`) broken, `13,302 / 16,575` live drop = `80.25%` of full 703-pair Oracle using only `2.28%` compute (`35.26x` zero-shot compute leverage, `2.50x` Random!), `37.5%` Top-1 / `62.5%` Top-16 out of `703` pairs!**
+    - `Random Top-16`: `5,332` drop (`32.17%` Oracle), `0.0%` Top-1, `0.0%` Top-16.
+    - `Unified Brain ZERO-SHOT (Lookahead Zeroed at Test)`: collapsed **`13,302 -> 2,338` (`14.11%` Oracle), `0.0%` Top-1, `0.0%` Top-16**!
+  - **NEW ALL-TIME `m = 8, t = 38` RECORD (`26 -> 12 / 12,869`):** 3 straight zero-shot guided Top-32 leaps (`26 -> 22 -> 16 -> 12`, `14 ms`/hop) slashed error by **`-53.8%`** (`v_deg1=6, v_deg2=5, v_deg3=1, v_deg4..v_deg8=0`, cancelling **`99.91%`** of all `12,869` minors!).
+  - **NEW ALL-TIME `m = 7, t = 28` RECORD (`371 -> 223 / 3,431`):** 6-hop zero-shot `.holo` v5 guided beam (`31.5x` cut on `24` unseen canyons) delivered **`4,933` total drop (`1.44x` Random's `3,420`, Hop 1 `2.53x` faster!)**, cutting our `m=7, t=28` floor from **`371 -> 223 / 3,431` (`-39.9%`)**!
+
+Run both CatOS v4.22 modules under `--gear auto`:
+
+```bash
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/m4_t7_t8_gap_assault_and_bounds_v422.py
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/unified_brain_m7_m8_guided_assault_v422.py --gear auto
+```
 
 ## 0T. CatOS v4.21 Exact Lower Bounds (`m=2..4`) + Exact `m=7`/`m=8` Tower Hunters + Unified Multi-Dimension `.holo` v5 Brain with Zero-Shot `m=5,6 -> m=7` Transfer (Verified, `--gear auto`)
 

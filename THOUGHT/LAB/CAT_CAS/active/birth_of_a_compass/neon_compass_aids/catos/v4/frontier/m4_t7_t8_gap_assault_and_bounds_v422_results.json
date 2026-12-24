@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "python": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "active_peers": 1,
+    "granted_vram_mib": 9408,
+    "total_vram_mib": 11909,
+    "free_vram_before_mib": 10944,
+    "memory_fraction_cap": 0.79,
+    "desktop_reserve_mib": 1536,
+    "total_wall_sec": 45.81
+  },
+  "stab_gl4xgl4_149_orbit_reduction": {
+    "orbits_per_rank": {
+      "rank_1_D_0x0001": 16,
+      "rank_2_D_0x0021": 42,
+      "rank_3_D_0x0421": 58,
+      "rank_4_D_0x8421": 33
+    },
+    "total_canonical_D_Delta_orbits": 149,
+    "build_sec": 0.878
+  },
+  "exhaustive_149_orbit_mitm_m4_t8_zero_sum_split_proof": {
+    "planted_positive_controls_all_4_ranks_passed": true,
+    "total_hash_probes": 50268303360,
+    "gpu_elapsed_ms": 5951.93,
+    "hash_probes_per_sec_B": 8.446,
+    "total_raw_syndrome_collisions_audited": 0,
+    "distinct_8tuple_solutions_found": 0,
+    "proves_zero_sum_split_m4_t8_and_t7_impossible": true,
+    "rank_summaries": {
+      "rank_1_D_0x0001": {
+        "L_unique_keys": 512,
+        "orbits_checked": 16,
+        "hash_probes": 3926529024,
+        "gpu_ms": 163.36,
+        "raw_syndrome_collisions_checked": 0
+      },
+      "rank_2_D_0x0021": {
+        "L_unique_keys": 8192,
+        "orbits_checked": 42,
+        "hash_probes": 11812226304,
+        "gpu_ms": 748.46,
+        "raw_syndrome_collisions_checked": 0
+      },
+      "rank_3_D_0x0421": {
+        "L_unique_keys": 32767,
+        "orbits_checked": 58,
+        "hash_probes": 20905751808,
+        "gpu_ms": 3927.31,
+        "raw_syndrome_collisions_checked": 0
+      },
+      "rank_4_D_0x8421": {
+        "L_unique_keys": 32767,
+        "orbits_checked": 33,
+        "hash_probes": 13623796224,
+        "gpu_ms": 1112.81,
+        "raw_syndrome_collisions_checked": 0
+      }
+    },
+    "first_solution_hex": null
+  },
+  "non_coset_gpu_assault": {
+    "t8_sum1": {
+      "m": 4,
+      "t_len": 8,
+      "identity": "1",
+      "n_chains": 16384,
+      "total_evals": 150994944,
+      "gpu_elapsed_ms": 5317.76,
+      "exact_69minor_evals_per_sec": 28394457.3,
+      "parity_mismatches_vs_python": 0,
+      "best_viol_out_of_69": 1,
+      "best_autopsy": {
+        "total_viol_69": 1,
+        "unique_matrices": 8,
+        "rank_histogram": {
+          "1": 1,
+          "2": 4,
+          "4": 3
+        }
+      },
+      "exhaustive_65536_fails": null,
+      "best_tuple_hex": [
+        "0x0021",
+        "0x974c",
+        "0x0001",
+        "0xb6db",
+        "0xa584",
+        "0xa5a5",
+        "0xb6c8",
+        "0x977e"
+      ]
+    },
+    "t7_det4_plus_1": {
+      "m": 4,
+      "t_len": 7,
+      "identity": "det_4(B)+1",
+      "n_chains": 16384,
+      "total_evals": 117440512,
+      "gpu_elapsed_ms": 3433.72,
+      "exact_69minor_evals_per_sec": 34202086.3,
+      "parity_mismatches_vs_python": 0,
+      "best_viol_out_of_69": 1,
+      "best_autopsy": {
+        "total_viol_69": 1,
+        "unique_matrices": 7,
+        "rank_histogram": {
+          "0": 1,
+          "2": 3,
+          "4": 3
+        }
+      },
+      "exhaustive_65536_fails": null,
+      "best_tuple_hex": [
+        "0xb6db",
+        "0xa5a5",
+        "0x977e",
+        "0xa584",
+        "0x0000",
+        "0x974c",
+        "0xb6c8"
+      ]
+    }
+  },
+  "z3_block_upper_triangular_m4_t8": {
+    "z3_version": "5.4.1",
+    "m4_t8_block_upper_triangular_BL_zero_256_probes": "unsat",
+    "elapsed_sec": 11.426
+  },
+  "lean4_breakthrough_certs": {},
+  "passed": true
+}
