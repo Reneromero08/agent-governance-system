@@ -1,0 +1,130 @@
+{
+  "wave": "wave70bc_phase_ckr_v2_and_real_repos",
+  "research_gate": "diagnostic phase-native CKR v2 arithmetic fix and real Lab .py defect-triage verification; no Wall-2 crossing claimed",
+  "device_meta": {
+    "device": "cpu",
+    "cuda_available": false
+  },
+  "all_passed": false,
+  "wave70b_phase_native_ckr_v2": {
+    "passed": false,
+    "wave69b_text_hashed_v4_was": {
+      "overall_top1": 0.6875,
+      "blind_arithmetic_top1": 0.1667
+    },
+    "mod4_mod3_hints_stripped": true,
+    "generic_bases_used": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19
+    ],
+    "multiples_of_12_omitted": true,
+    "n_real_records": 612,
+    "n_unseen_pools": 64,
+    "eigen_buddy_v4": {
+      "params": 17334,
+      "cold_top1": 0.5312,
+      "sleep_top1": 0.8281,
+      "ndcg_at_3": 0.9206,
+      "by_domain_top1": {
+        "blind_arithmetic": 0.75,
+        "blind_wave": 1.0,
+        "repo_debug": 0.7917
+      },
+      "rollback_max_err": 0.0,
+      "rollback_sha256": 1.0,
+      "joint_exact_rollback_top1": 0.8281,
+      "train_sec": 5.08
+    },
+    "baselines": {
+      "random_top1": 0.2969,
+      "torus_sim_top1": 0.5469,
+      "linear_ridge_top1": 0.8281,
+      "linear_ridge_by_domain": {
+        "blind_arithmetic": 0.9167,
+        "blind_wave": 0.9375,
+        "repo_debug": 0.6667
+      },
+      "matched_real_mlp_params": 20675,
+      "matched_real_mlp_raw_top1": 0.8281,
+      "matched_real_mlp_by_domain": {
+        "blind_arithmetic": 0.625,
+        "blind_wave": 1.0,
+        "repo_debug": 0.9167
+      },
+      "matched_real_mlp_joint_rollback_top1": 0.0
+    },
+    "arith_gain_vs_wave69b_pp": 58.33,
+    "arith_gain_vs_linear_ridge_pp": -16.67,
+    "elapsed_sec": 31.35
+  },
+  "wave70c_real_lab_repo_triage": {
+    "passed": false,
+    "n_dev_real_files": 10,
+    "n_unseen_test_real_files": 6,
+    "dev_file_names": [
+      "attention.py",
+      "attention_v2.py",
+      "catalytic.py",
+      "catalytic_core.py",
+      "catalytic_core_v2.py",
+      "catalytic_inference.py",
+      "eigen_buddy_v3.py",
+      "engine.py",
+      "engine_v2.py",
+      "forward_adapter_v2.py"
+    ],
+    "unseen_test_file_names": [
+      "gpu_distill.py",
+      "hybrid.py",
+      "nonabelian_v3.py",
+      "nvme_harness.py",
+      "phase_projection.py",
+      "test_core_v2.py"
+    ],
+    "n_real_records": 160,
+    "n_unseen_pools": 24,
+    "eigen_buddy_v4": {
+      "params": 17334,
+      "cold_top1": 0.25,
+      "sleep_top1": 0.7083,
+      "ndcg_at_3": 0.876,
+      "by_domain_top1": {
+        "real_lab_repo_triage": 0.7083
+      },
+      "rollback_max_err": 0.0,
+      "rollback_sha256": 1.0,
+      "joint_exact_rollback_top1": 0.7083,
+      "train_sec": 2.9
+    },
+    "baselines": {
+      "random_top1": 0.25,
+      "torus_sim_top1": 0.5,
+      "linear_ridge_top1": 0.25,
+      "linear_ridge_by_domain": {
+        "real_lab_repo_triage": 0.25
+      },
+      "matched_real_mlp_params": 20675,
+      "matched_real_mlp_raw_top1": 0.875,
+      "matched_real_mlp_by_domain": {
+        "real_lab_repo_triage": 0.875
+      },
+      "matched_real_mlp_joint_rollback_top1": 0.0
+    },
+    "elapsed_sec": 6.54
+  },
+  "total_elapsed_sec": 37.9
+}

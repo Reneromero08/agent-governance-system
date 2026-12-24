@@ -201,3 +201,5 @@ def test_eigen_buddy_v4_prototype_and_tracefree_feistel_lockstep_exact_restore()
     assert rf1["trace_bytes"] == 0
     assert fe1 == 0.0 and fe2 == 0.0 and fs1 == 1.0 and fs2 == 1.0
     assert float((rf1["delta"] - rf2["delta"]).abs().max().item()) < 1e-2
+    fo_loss = float(m_f.feistel_orthogonality_loss(toks[:, 0], rf1["delta"]).item())
+    assert fo_loss >= 0.0 and fo_loss < 10.0

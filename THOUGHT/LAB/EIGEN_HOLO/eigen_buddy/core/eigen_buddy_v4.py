@@ -873,6 +873,36 @@ class EigenBuddyV4(nn.Module):
             "trace_bytes": 0,
         }
 
+    def feistel_orthogonality_loss(self, x_step: torch.Tensor, delta_step: torch.Tensor) -> torch.Tensor:
+        """Keep alternating Feistel-lockstep 2-substep SL(2d) blocks near-orthogonal (R^T R = I).
+
+        Prevents Q16 rounding differences from amplifying across deep trace-free Feistel rollouts,
+        keeping W_0 shadow leakage below 1e-2 while preserving 0-byte trace and 0.0 exact restore.
+        """
+        assert self.feistel_rounds > 0 and self.feistel_a_nets is not None and self.feistel_b_nets is not None
+        if x_step.dtype in (torch.int64, torch.int32, torch.long):
+            assert self.tok_emb is not None
+            xt = self.tok_emb(x_step)
+        else:
+            xt = x_step.to(dtype=self.dtype)
+        bsz = xt.shape[0]
+        dh = self.d_half
+        sb = self.block.shear_bound
+        da, db = delta_step[:, :dh], delta_step[:, dh:]
+        eye_h = torch.eye(dh, dtype=xt.dtype, device=xt.device).unsqueeze(0).expand(bsz, dh, dh)
+        z_h = torch.zeros(bsz, dh, dh, dtype=xt.dtype, device=xt.device)
+        eye_t = torch.eye(self.d_total, dtype=xt.dtype, device=xt.device).unsqueeze(0)
+        tot = torch.tensor(0.0, dtype=xt.dtype, device=xt.device)
+        for r in range(self.feistel_rounds):
+            m_ab = sb * torch.tanh(self.feistel_a_nets[r](torch.cat([xt, da], dim=-1)).view(bsz, dh, dh))
+            m_ba = sb * torch.tanh(self.feistel_b_nets[r](torch.cat([xt, db], dim=-1)).view(bsz, dh, dh))
+            f_a = torch.cat([torch.cat([eye_h, m_ab], dim=2), torch.cat([z_h, eye_h], dim=2)], dim=1)
+            f_b = torch.cat([torch.cat([eye_h, z_h], dim=2), torch.cat([m_ba, eye_h], dim=2)], dim=1)
+            mat = torch.bmm(f_a, f_b)
+            gram = torch.bmm(mat.transpose(1, 2), mat)
+            tot = tot + ((gram - eye_t) ** 2).mean()
+        return tot / float(self.feistel_rounds)
+
     @staticmethod
     def exact_sha256_match(
         w0: torch.Tensor,

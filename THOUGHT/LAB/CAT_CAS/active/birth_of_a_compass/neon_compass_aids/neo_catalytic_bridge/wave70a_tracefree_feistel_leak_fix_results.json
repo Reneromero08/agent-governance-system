@@ -1,0 +1,70 @@
+{
+  "wave": "wave70a_tracefree_feistel_leak_fix",
+  "research_gate": "diagnostic orthogonality-regularized 0-byte-trace Feistel-lockstep verification; no Wall-2 crossing claimed",
+  "device_meta": {
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "free_mib": 11029,
+    "total_mib": 11909,
+    "memory_fraction_cap": 0.6,
+    "reserve_vram_mib": 1536
+  },
+  "all_passed": false,
+  "memory_accounting": "twin SL(10) Q16 dirty tapes (2x10 floats) + 0 bytes reverse branch trace across any depth T (NOT single-tape S_clean=0 and NOT a C-Wall 2 crossing)",
+  "summary": {
+    "l5_exact_mean": 0.2122,
+    "l5_exact_sd": 0.0354,
+    "l5_shuffle_kill_mean": 0.0013,
+    "l6_exact_mean": 0.0508,
+    "restore_max_err": 0.0,
+    "w0_leak_scale4_max": 0.004837,
+    "w0_leak_ood_scale16_max": 0.005096,
+    "wave69a_unregularized_leak_was": 0.091385,
+    "leak_reduction_x": 18.9
+  },
+  "per_seed": [
+    {
+      "seed": 6901,
+      "params": 6329,
+      "l5_exact": 0.207,
+      "l5_slot": 0.6305,
+      "l5_shuffle_kill": 0.0039,
+      "l6_exact": 0.043,
+      "restore_max_err": 0.0,
+      "sha256_restore": 1.0,
+      "w0_leak_scale4": 0.002426,
+      "w0_leak_ood_scale16": 0.002319,
+      "trace_bytes": 0,
+      "train_sec": 15.77
+    },
+    {
+      "seed": 6902,
+      "params": 6329,
+      "l5_exact": 0.25,
+      "l5_slot": 0.6906,
+      "l5_shuffle_kill": 0.0,
+      "l6_exact": 0.0508,
+      "restore_max_err": 0.0,
+      "sha256_restore": 1.0,
+      "w0_leak_scale4": 0.004089,
+      "w0_leak_ood_scale16": 0.004593,
+      "trace_bytes": 0,
+      "train_sec": 14.98
+    },
+    {
+      "seed": 6903,
+      "params": 6329,
+      "l5_exact": 0.1797,
+      "l5_slot": 0.6258,
+      "l5_shuffle_kill": 0.0,
+      "l6_exact": 0.0586,
+      "restore_max_err": 0.0,
+      "sha256_restore": 1.0,
+      "w0_leak_scale4": 0.004837,
+      "w0_leak_ood_scale16": 0.005096,
+      "trace_bytes": 0,
+      "train_sec": 14.76
+    }
+  ],
+  "total_elapsed_sec": 50.16
+}
