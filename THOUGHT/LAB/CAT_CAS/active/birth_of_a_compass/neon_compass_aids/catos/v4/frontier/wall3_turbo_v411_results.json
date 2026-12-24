@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "python": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "active_peers": 1,
+    "granted_vram_mib": 9416,
+    "total_vram_mib": 11909,
+    "free_vram_before_mib": 10952,
+    "memory_fraction_cap": 0.7907,
+    "desktop_reserve_mib": 1536
+  },
+  "wall3_v411_ptx": {
+    "passed": true,
+    "ptx_tl_delta_mismatches_all9": 0,
+    "speed_comparison": {
+      "strike4_paired_evals_per_sec": 3242580508.7,
+      "v411_ptx_mixed_evals_per_sec": 3810672335.3,
+      "v411_ptx_peak_tl_evals_per_sec": 6789745340.7,
+      "v411_mixed_vs_strike4_x": 1.18,
+      "v411_peak_vs_strike4_x": 2.09,
+      "v411_peak_vs_original_v1_733M_x": 9.26
+    },
+    "gpu_resident_polisher": {
+      "s14_7of7_recovered_on_gpu": true,
+      "polish_1024_chains_gpu_ms": 0.36,
+      "exact_tr_bl_hits_in_1k_batch": 2145765
+    },
+    "gl3_global_algebraic_sweep": {
+      "c7_positive_control_exact_s14_found": 20,
+      "t12_global_templates_evaluated": 49152,
+      "t12_det_sum1_templates": 20073,
+      "t12_best_raw_global_viol": 6,
+      "t12_found_exact_witness": false,
+      "elapsed_sec": 2.949
+    },
+    "anti_subdim_t12_hunt": {
+      "total_evals": 10737418240,
+      "elapsed_sec": 2.99,
+      "sustained_gpu_evals_per_sec": 4153044476.5,
+      "gpu_polisher_total_hits": 13895037,
+      "gpu_polisher_strict_injections": 62,
+      "found_exact_t12_witness": false,
+      "best_non_subdim_autopsy": {
+        "t": 12,
+        "total_viol": 4,
+        "det_sum": 1,
+        "breakdown": {
+          "v_deg1": 1,
+          "v_deg2": 0,
+          "v_deg3": 1,
+          "v_deg4": 2
+        },
+        "unique_matrices": 11,
+        "and_all_hex": "0x0",
+        "and_all_popc": 0,
+        "or_all_hex": "0x73ffff",
+        "or_all_popc": 21,
+        "min_row_or_popc": 3,
+        "min_col_or_popc": 3,
+        "is_strictly_non_bordered": true,
+        "rank_histogram": {
+          "2": 2,
+          "3": 2,
+          "4": 1,
+          "5": 7
+        },
+        "deg1_residual_rank": 1,
+        "deg4_residual_rank": 2,
+        "local_landscape": {
+          "single_bit_det1_moves": 196,
+          "single_bit_improving": 0,
+          "single_bit_flat": 0,
+          "single_bit_min_delta": 2,
+          "pair_bit_improving": 0,
+          "pair_bit_flat": 40,
+          "pair_bit_min_delta": 0,
+          "row_op_improving": 0,
+          "row_op_flat": 0,
+          "row_op_min_delta": 2
+        },
+        "tuple_hex": [
+          "0x0318983",
+          "0x0318981",
+          "0x070e1dc",
+          "0x070e1dc",
+          "0x030c19b",
+          "0x030c199",
+          "0x050d78c",
+          "0x050df8c",
+          "0x00210a0",
+          "0x0021020",
+          "0x051afdc",
+          "0x051a7dc"
+        ]
+      }
+    }
+  }
+}

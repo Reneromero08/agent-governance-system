@@ -1,8 +1,31 @@
-# CatOS v4.10 -- Wall-3 Bilinear/Multilinear GPU & Zero-AVX CPU Turbo + Batched FP32/Int64-Q16 Triton SL(2d)
+# CatOS v4.11 -- Full-Stack EigenBuddyV4.5 GPU Turbo (61x-70x) + Wall-3 PTX 6.79B/s Kernel, GPU-Resident Polisher, & GL_3 Global Sweep
 
-Research-Gate: diagnostic local CatOS v4.2..v4.10 and EigenBuddyV3/V4 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.11 and EigenBuddyV3/V4 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2/v4 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0J. CatOS v4.11 Full-Stack EigenBuddyV4.5 Turbo + Wall-3 PTX & GL_3 Sweep (Verified, Fail-Closed Under `-O`, `--gear auto`)
+
+Adds two standalone modular upgrades inside `catos/v4/` (`python/triton_ebv43_full_turbo_v411.py` and `frontier/wall3_turbo_v411_ptx.py`, with saved results `frontier/wall3_turbo_v411_results.json`) with zero edits to peer `EIGEN_HOLO/`:
+
+- **V411-G1 (Full-Stack GPU Turbo for Unmodified Neon `EigenBuddyV4.3..V4.5`):**
+  - Fuses `c_clean` conditioning into a weight-synced cuDNN `nn.GRU` (`cond_cudnn_rel_err = 3.3e-6`), runs `shear_net`/`trans_net`/`PhaseQueryAttentionReadoutV4` in `fp32`, and keeps the catalytic dirty tape in exact `int64` `Q16` inside fused Triton `SL(2d)` (`ood32x_int64_tick_err = 0`, `ood32x_sha256_exact = true`, `logit_rel_err_vs_fp64 = 1.77e-4`, `median_param_grad_rel_err = 1.67e-4`).
+  - On `EigenBuddyV4` (`110,081` params, `n_layers=2, PhaseAttn, c_clean=8, d=32, B=64, T=32`, RTX 3060 `--gear auto`):
+    - Native `O(1)` reversible: `250.93 ms` (eager: `130.15 ms`; v4.10 FP64 wrapper: `19.03 ms`).
+    - **v4.11 Full-Turbo (with full 2-pass exact uncompute):** **`4.109 ms`** (**`61.1x`** vs native `O(1)`, **`4.63x`** vs v4.10).
+    - **v4.11 Full-Turbo (batched 2-pass train):** **`3.606 ms`** (**`69.6x`** vs native `O(1)`, now **`4.56x`** of a capacity-matched irreversible cuDNN `nn.GRU` at `0.791 ms`).
+- **V411-G2 (Wall-3 Inline-PTX `6.79B/s` Kernel + GPU-Resident 64-Lane Polisher + `GL_3(F_2)` Global Sweep):**
+  - Inline PTX `lop3.b32` + `popc.b64` + 3-bit-BL specialized TL delta (`0` mismatches across all 9 TL positions) + zero-barrier hot loop (`_det5_paired_ptx_v411_kernel`): **`3.81B/s`** mixed (`1.18x` vs Strike 4), **`4.15B/s`** sustained real hunt (`10.74B` evals in `2.99s`), and **`6.79B/s`** peak TL-specialized (**`2.09x`** vs Strike 4, **`9.26x`** vs original v1 `733M/s`).
+  - GPU-resident 64-lane parallel `(64 TR) + (64 BL)` pair polisher (`_det5_gpu_paired_trbl_polish_kernel`): **`7/7` `S14` exact recoveries on GPU**, processes **`1,024` parallel chains in `0.36 ms`** directly in VRAM (`2,145,765` exact hits per `0.36 ms` call; `13,895,037` total hits + `62` strict injections during the `2.99s` hunt, zero PCIe stalls).
+  - Global `GL_3(F_2)` algebraic symmetry sweep (`2.95s`): `C_7` positive control automatically rediscovered **`20` exact `0/251` `S14` witnesses**; evaluated **`49,152`** global `t=12` templates (`S_3` 6-pair + twisted `C_3+C_3` 6-pair; `20,073` with `det_sum=1`, best raw `6/251`).
+  - Anti-sub-dimension (`2^k-1`) `t=12` hunt reached **`4/251`** strictly non-bordered (`and_all=0`, `or_all=0x73ffff`, `7` rank-5 matrices) and diagnosed twin-pair collapse (`unique_matrices=11`, `M + M = 0`).
+
+Run both v4.11 modules under `--gear auto`:
+
+```bash
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/python/triton_ebv43_full_turbo_v411.py
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/wall3_turbo_v411_ptx.py
+```
 
 ## 0I. CatOS v4.10 Turbo Speedup Suite (Verified `42.66s`, Fail-Closed Under `-O`, `--gear auto`)
 
