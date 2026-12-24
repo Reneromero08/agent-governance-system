@@ -1,0 +1,1114 @@
+{
+  "research_gate": "diagnostic abc-lean 649-module Lean 4.37.1 lab unlock catalog",
+  "frozen_module_count": 649,
+  "ported_patch_modules_437": 58,
+  "upstream_missing_src_count": 0,
+  "total_lean_lines": 144469,
+  "total_named_decls": 8883,
+  "top_families": {
+    "Definitions.Curve": {
+      "modules": 1,
+      "ported_437": 0,
+      "lines": 88,
+      "decls": 10
+    },
+    "Definitions.NumberField": {
+      "modules": 3,
+      "ported_437": 0,
+      "lines": 120,
+      "decls": 1
+    },
+    "Definitions.Shimura": {
+      "modules": 1,
+      "ported_437": 0,
+      "lines": 135,
+      "decls": 15
+    },
+    "Definitions.Size": {
+      "modules": 2,
+      "ported_437": 0,
+      "lines": 59,
+      "decls": 4
+    },
+    "Definitions.Variety": {
+      "modules": 3,
+      "ported_437": 0,
+      "lines": 161,
+      "decls": 13
+    },
+    "Lib.Analysis": {
+      "modules": 16,
+      "ported_437": 1,
+      "lines": 2912,
+      "decls": 176
+    },
+    "Lib.Arithmetic": {
+      "modules": 1,
+      "ported_437": 0,
+      "lines": 22,
+      "decls": 2
+    },
+    "Lib.AsymptoticSpectrum": {
+      "modules": 5,
+      "ported_437": 0,
+      "lines": 1010,
+      "decls": 78
+    },
+    "Lib.CatZero": {
+      "modules": 9,
+      "ported_437": 0,
+      "lines": 1739,
+      "decls": 161
+    },
+    "Lib.Circuit": {
+      "modules": 12,
+      "ported_437": 0,
+      "lines": 1778,
+      "decls": 96
+    },
+    "Lib.ClassField": {
+      "modules": 1,
+      "ported_437": 1,
+      "lines": 527,
+      "decls": 45
+    },
+    "Lib.Combinatorics": {
+      "modules": 13,
+      "ported_437": 2,
+      "lines": 3159,
+      "decls": 219
+    },
+    "Lib.CommAlg": {
+      "modules": 21,
+      "ported_437": 8,
+      "lines": 2730,
+      "decls": 212
+    },
+    "Lib.Complex": {
+      "modules": 3,
+      "ported_437": 0,
+      "lines": 474,
+      "decls": 26
+    },
+    "Lib.Convex": {
+      "modules": 3,
+      "ported_437": 0,
+      "lines": 367,
+      "decls": 16
+    },
+    "Lib.Curve": {
+      "modules": 4,
+      "ported_437": 0,
+      "lines": 853,
+      "decls": 107
+    },
+    "Lib.Derivation": {
+      "modules": 4,
+      "ported_437": 0,
+      "lines": 958,
+      "decls": 72
+    },
+    "Lib.Elimination": {
+      "modules": 13,
+      "ported_437": 2,
+      "lines": 3577,
+      "decls": 284
+    },
+    "Lib.Entropy": {
+      "modules": 3,
+      "ported_437": 1,
+      "lines": 434,
+      "decls": 29
+    },
+    "Lib.Field": {
+      "modules": 16,
+      "ported_437": 7,
+      "lines": 3026,
+      "decls": 216
+    },
+    "Lib.GeometryOfNumbers": {
+      "modules": 3,
+      "ported_437": 0,
+      "lines": 698,
+      "decls": 22
+    },
+    "Lib.Group": {
+      "modules": 4,
+      "ported_437": 0,
+      "lines": 280,
+      "decls": 18
+    },
+    "Lib.Growth": {
+      "modules": 5,
+      "ported_437": 0,
+      "lines": 1008,
+      "decls": 125
+    },
+    "Lib.Height": {
+      "modules": 5,
+      "ported_437": 1,
+      "lines": 1032,
+      "decls": 78
+    },
+    "Lib.LFunction": {
+      "modules": 15,
+      "ported_437": 0,
+      "lines": 2960,
+      "decls": 159
+    },
+    "Lib.LinearAlgebra": {
+      "modules": 40,
+      "ported_437": 6,
+      "lines": 5994,
+      "decls": 471
+    },
+    "Lib.NumberField": {
+      "modules": 32,
+      "ported_437": 3,
+      "lines": 5751,
+      "decls": 437
+    },
+    "Lib.Polynomial": {
+      "modules": 22,
+      "ported_437": 6,
+      "lines": 3025,
+      "decls": 217
+    },
+    "Lib.PowerSeries": {
+      "modules": 2,
+      "ported_437": 0,
+      "lines": 422,
+      "decls": 32
+    },
+    "Lib.Probability": {
+      "modules": 8,
+      "ported_437": 0,
+      "lines": 1691,
+      "decls": 197
+    },
+    "Lib.Representation": {
+      "modules": 1,
+      "ported_437": 1,
+      "lines": 365,
+      "decls": 30
+    },
+    "Lib.Topology": {
+      "modules": 3,
+      "ported_437": 0,
+      "lines": 304,
+      "decls": 11
+    },
+    "Lib.Valuation": {
+      "modules": 26,
+      "ported_437": 2,
+      "lines": 4574,
+      "decls": 356
+    },
+    "Lib.ValuedLattice": {
+      "modules": 13,
+      "ported_437": 0,
+      "lines": 3221,
+      "decls": 274
+    },
+    "Lib.WittJet": {
+      "modules": 13,
+      "ported_437": 4,
+      "lines": 2552,
+      "decls": 197
+    },
+    "Lib.WittVector": {
+      "modules": 1,
+      "ported_437": 0,
+      "lines": 119,
+      "decls": 5
+    },
+    "New.Foundations": {
+      "modules": 33,
+      "ported_437": 1,
+      "lines": 8254,
+      "decls": 543
+    },
+    "New.Lift": {
+      "modules": 35,
+      "ported_437": 1,
+      "lines": 9402,
+      "decls": 486
+    },
+    "New.ModP": {
+      "modules": 49,
+      "ported_437": 1,
+      "lines": 14350,
+      "decls": 922
+    },
+    "New.Model": {
+      "modules": 61,
+      "ported_437": 1,
+      "lines": 13756,
+      "decls": 676
+    },
+    "New.Seed": {
+      "modules": 33,
+      "ported_437": 0,
+      "lines": 9171,
+      "decls": 397
+    },
+    "New.Vojta": {
+      "modules": 12,
+      "ported_437": 1,
+      "lines": 3230,
+      "decls": 148
+    },
+    "New.WittVanishing": {
+      "modules": 58,
+      "ported_437": 8,
+      "lines": 16847,
+      "decls": 868
+    },
+    "New.Zeta": {
+      "modules": 38,
+      "ported_437": 0,
+      "lines": 11022,
+      "decls": 417
+    },
+    "Theorems.Abc": {
+      "modules": 1,
+      "ported_437": 0,
+      "lines": 89,
+      "decls": 4
+    },
+    "Theorems.Bridge": {
+      "modules": 1,
+      "ported_437": 0,
+      "lines": 151,
+      "decls": 6
+    },
+    "Theorems.Riemann": {
+      "modules": 1,
+      "ported_437": 0,
+      "lines": 72,
+      "decls": 5
+    }
+  },
+  "lab_bridges": [
+    {
+      "prefix": "Lib.AsymptoticSpectrum.Tensor",
+      "lab_target": "C-Wall 2 & C-Wall 3",
+      "role": "Strassen tensor class monoid (WeightedSamples, TensorClass, Kronecker product as +, wire metric, mass bounds).",
+      "module_count": 5,
+      "ported_in_437_count": 0,
+      "total_lines": 1010,
+      "total_decls": 78,
+      "key_modules": [
+        {
+          "module": "Lib.AsymptoticSpectrum.Tensor.Classes",
+          "lines": 379,
+          "sample_decls": [
+            "is",
+            "WeightedSamples",
+            "WeightedSamples.kron",
+            "TensorClass",
+            "classOf",
+            "TensorClass.exists_classOf_eq",
+            "classOf_congr",
+            "TensorClass.scalar"
+          ]
+        },
+        {
+          "module": "Lib.AsymptoticSpectrum.Tensor.Image",
+          "lines": 389,
+          "sample_decls": [
+            "Partitions",
+            "push",
+            "prod",
+            "pi",
+            "single",
+            "restrict",
+            "boxHull",
+            "IsBox"
+          ]
+        },
+        {
+          "module": "Lib.AsymptoticSpectrum.Tensor.Mass",
+          "lines": 97,
+          "sample_decls": [
+            "mass",
+            "mass_nonneg",
+            "mass_kron_le_exp",
+            "mass_one_le",
+            "mass_zero_le",
+            "mass_wire_le",
+            "mass_add_le_exp",
+            "mass_sum_le_exp"
+          ]
+        },
+        {
+          "module": "Lib.AsymptoticSpectrum.Tensor.RealPowers",
+          "lines": 78,
+          "sample_decls": [
+            "ValuedPoint",
+            "\u03a9",
+            "norm_eq_zero",
+            "realPower"
+          ]
+        },
+        {
+          "module": "Lib.AsymptoticSpectrum.Tensor.Scalars",
+          "lines": 67,
+          "sample_decls": [
+            "ValuedSeminormedRing",
+            "forall_abv_lt_exp_iff"
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "New.Seed.Tensor",
+      "lab_target": "C-Wall 2 & C-Wall 3",
+      "role": "Asymptotic restriction (<=_asymp), multiplicative monotone functionals (Tensor.Functional), duality, and GHZ rate bounds.",
+      "module_count": 5,
+      "ported_in_437_count": 0,
+      "total_lines": 1451,
+      "total_decls": 77,
+      "key_modules": [
+        {
+          "module": "New.Seed.Tensor.AsymptoticRestriction",
+          "lines": 324,
+          "sample_decls": [
+            "Set.Finite.nsmul",
+            "Set.exists_mem_add_of_mem_nsmul_union",
+            "Set.nsmul_add_nsmul_subset",
+            "IsAsympRestriction",
+            "exists_forall_imagesInHull",
+            "mono",
+            "exists_finite",
+            "of_forall_pos"
+          ]
+        },
+        {
+          "module": "New.Seed.Tensor.Duality",
+          "lines": 264,
+          "sample_decls": [
+            "Functional.logBounds",
+            "of",
+            "exists_rel_of_wire_le",
+            "exists_isSubfunctional",
+            "pow_succ_le",
+            "exists_isGLB_add_nsmul",
+            "exists_functional",
+            "exists_add_rel_of_forall_lt"
+          ]
+        },
+        {
+          "module": "New.Seed.Tensor.Functional",
+          "lines": 359,
+          "sample_decls": [
+            "IsAsympMonotone",
+            "IsAsympMonotone.le_mul_exp",
+            "IsAsympMonotone.monotone",
+            "IsAsympMonotone.of_lt",
+            "isClosed_setOf_isAsympMonotone",
+            "Functional",
+            "isAsympMonotone",
+            "le_one_of_rel"
+          ]
+        },
+        {
+          "module": "New.Seed.Tensor.Hull",
+          "lines": 306,
+          "sample_decls": [
+            "ImagesInHull",
+            "card_sigma_le_exp",
+            "of_le",
+            "trans",
+            "mono",
+            "mono_left",
+            "add_right",
+            "reposition"
+          ]
+        },
+        {
+          "module": "New.Seed.Tensor.Sums",
+          "lines": 198,
+          "sample_decls": [
+            "scalar_isAsympRestriction",
+            "isSimulatedBy_pow_ite_rearrangements",
+            "classOf_sum_isAsympRestriction",
+            "ghz_unit_le_two_pow",
+            "ghz_unit_isAsympRestriction_scalar_one",
+            "single_isAsympRestriction_scalar_one",
+            "TensorClass.exists_push_const_rel_scalar_one",
+            "TensorClass.push_const_isAsympRestriction_scalar_one"
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "New.Seed.Main",
+      "lab_target": "C-Wall 2 (Adaptive Catalytic Branching)",
+      "role": "Proves HasNonTreeFunctional via planar-graph vertex-reduction diagonalization (exact source of 4-party non-tree separation).",
+      "module_count": 1,
+      "ported_in_437_count": 0,
+      "total_lines": 121,
+      "total_decls": 2,
+      "key_modules": [
+        {
+          "module": "New.Seed.Main",
+          "lines": 121,
+          "sample_decls": [
+            "reducesVertices_of_not_hasNonTreeFunctional",
+            "hasNonTreeFunctional"
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "Lib.Analysis.TensorPowerTrick",
+      "lab_target": "C-Wall 3 (Asymptotic Scaling)",
+      "role": "Reusable Lean 4.37.1 tensor-power and superadditivity lemmas turning finite multiplicative bounds into exact asymptotic limits.",
+      "module_count": 1,
+      "ported_in_437_count": 0,
+      "total_lines": 170,
+      "total_decls": 13,
+      "key_modules": [
+        {
+          "module": "Lib.Analysis.TensorPowerTrick",
+          "lines": 170,
+          "sample_decls": [
+            "le_apply_zero",
+            "Real.le_of_forall_le_half",
+            "Real.eventually_mul_log_le_self",
+            "le_of_frequently_mul_le_add_of_isLittleO",
+            "le_of_frequently_mul_le_add",
+            "le_of_forall_nat_mul_le_add",
+            "le_of_frequently_nat_mul_le_add_log",
+            "mul_log_eq_mul_log_of_pow_le_pow"
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "Lib.LinearAlgebra.Determinant",
+      "lab_target": "C-Wall 3 (F2 Determinant Cancellation)",
+      "role": "Maximal minors, alternating maps, Cramer, pivoting, and determinant bounds reusable for general-m formal proofs.",
+      "module_count": 6,
+      "ported_in_437_count": 0,
+      "total_lines": 617,
+      "total_decls": 40,
+      "key_modules": [
+        {
+          "module": "Lib.LinearAlgebra.Determinant.AlternatingMap",
+          "lines": 91,
+          "sample_decls": [
+            "AlternatingMap.apply_eq_det_smul",
+            "AlternatingMap.map_sum_smul_eq_det_smul",
+            "Matrix.det_mul_eq_sum",
+            "AlternatingMap.exists_eq_sum_smul",
+            "LinearIndependent.\u03b9Multi_ne_zero",
+            "exteriorPower.isTorsionFree_of_projective"
+          ]
+        },
+        {
+          "module": "Lib.LinearAlgebra.Determinant.BestBasis",
+          "lines": 130,
+          "sample_decls": [
+            "det_smul_eq_sum",
+            "det_update",
+            "exists_coe_eq",
+            "maximalMinor",
+            "adjugate_submatrix_mul_apply_eq_maximalMinor",
+            "inv_submatrix_mul_apply",
+            "Module.Basis.exists_echelon_of_maximalMinor_ne_zero",
+            "Matrix.exists_abs_inv_mul_le_one"
+          ]
+        },
+        {
+          "module": "Lib.LinearAlgebra.Determinant.Bounds",
+          "lines": 136,
+          "sample_decls": [
+            "_root_.AbsoluteValue.apply_det_le",
+            "_root_.IsNonarchimedean.apply_det_le_prod",
+            "_root_.IsNonarchimedean.exists_apply_sub_mul_le",
+            "_root_.IsNonarchimedean.apply_det_le_of_sub_mul",
+            "det_mem_of_forall_mem",
+            "adjugate_apply_mem",
+            "det_mem_graded_sum_add_sum",
+            "det_mem_pow_of_sub_mul_mem"
+          ]
+        },
+        {
+          "module": "Lib.LinearAlgebra.Determinant.Cramer",
+          "lines": 98,
+          "sample_decls": [
+            "Submodule.exists_apply_ne_zero_of_mem_span",
+            "mem_of_sum_smul_mem",
+            "isSpannedBy_adjugate_col",
+            "exists_det_succAbove_eq"
+          ]
+        },
+        {
+          "module": "Lib.LinearAlgebra.Determinant.MaximalMinors",
+          "lines": 101,
+          "sample_decls": [
+            "maximalMinor_map",
+            "maximalMinor_smul",
+            "maximalMinor_ne_zero_iff",
+            "exists_maximalMinor_eq_smul",
+            "Matrix.wedge",
+            "Matrix.wedge_apply",
+            "Matrix.wedge_self",
+            "frameMinor"
+          ]
+        },
+        {
+          "module": "Lib.LinearAlgebra.Determinant.Pivoting",
+          "lines": 61,
+          "sample_decls": [
+            "Submodule.exists_ne_zero_apply_eq_zero",
+            "Matrix.BlockTriangular.det_congr",
+            "Matrix.det_eq_prod_diag_of_triangular"
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "New.ModP",
+      "lab_target": "C-Wall 3 & Finite-Field Entropy",
+      "role": "Mod-p entropy cones (EntropyCone, condProj, splits) and spectral measures over finite fields.",
+      "module_count": 49,
+      "ported_in_437_count": 1,
+      "total_lines": 14350,
+      "total_decls": 922,
+      "key_modules": [
+        {
+          "module": "New.ModP.Arc.ArcPart",
+          "lines": 281,
+          "sample_decls": [
+            "arcPart",
+            "arcPart_le_keepArc",
+            "arcPart_mono",
+            "restrict_arcPart_le",
+            "restrict_outerPart_le",
+            "disjoint_of_le_keepArc",
+            "exists_smul_family_eq_dilate",
+            "val_arcPart_le_val_arcPart_add"
+          ]
+        },
+        {
+          "module": "New.ModP.Arc.KeepArc",
+          "lines": 216,
+          "sample_decls": [
+            "rpow_pos",
+            "rpow_add_one",
+            "keepArc",
+            "leastSaturating_rpow_le",
+            "keepArc_le",
+            "keepArc_eq_self",
+            "keepArc_eq_bot",
+            "keepArc_add_one"
+          ]
+        },
+        {
+          "module": "New.ModP.CenteredPoint.Main",
+          "lines": 201,
+          "sample_decls": [
+            "inner_copy_zero_copy_one_eq_zero",
+            "DependsOnVar.mean_eq_zero",
+            "fibre_hnFiltration_copy_coneAdd",
+            "exists_isCenteredPath",
+            "isCenteredPath_dilate",
+            "dilate_apply",
+            "dilate_one",
+            "dilate_smul"
+          ]
+        },
+        {
+          "module": "New.ModP.CenteredPoint.SelfSimilar",
+          "lines": 479,
+          "sample_decls": [
+            "IsGeneratedPath.coneAdd",
+            "centeredPoints",
+            "fibre_hnFiltration_mem_centeredPoints_of_notMem",
+            "isSubcone_centeredPoints",
+            "IsSymmetryAction",
+            "IsGeneratedPath.map",
+            "IsGeneratedPath.eventually_smul_eq",
+            "IsSymmetryAction.smul_eq_copy"
+          ]
+        },
+        {
+          "module": "New.ModP.DigitProfile.Basic",
+          "lines": 210,
+          "sample_decls": [
+            "DigitProfile",
+            "antitone",
+            "onAllDigits",
+            "le_def",
+            "le_of_forall_ne_zero",
+            "_root_.ModP.exists_le_smul_one",
+            "excessOver",
+            "inf_add_excessOver"
+          ]
+        },
+        {
+          "module": "New.ModP.DigitProfile.DigitWeight",
+          "lines": 153,
+          "sample_decls": [
+            "band",
+            "band_apply",
+            "onLowDigits_band",
+            "integral_band_sq",
+            "DigitWeight",
+            "low",
+            "coe_low",
+            "low_le_smul"
+          ]
+        },
+        {
+          "module": "New.ModP.DigitProfile.Integral",
+          "lines": 322,
+          "sample_decls": [
+            "logInner",
+            "logMass",
+            "lebesgueWeight",
+            "logInner_comm",
+            "logInner_smul_right",
+            "logInner_eq_lebesgueWeight",
+            "IsSupportedIn.ramp_eq",
+            "logInner_onLowDigits"
+          ]
+        },
+        {
+          "module": "New.ModP.DigitProfile.Window",
+          "lines": 364,
+          "sample_decls": [
+            "window",
+            "IsSupportedIn",
+            "ofCount",
+            "window_apply",
+            "isSupportedIn_window_iff",
+            "IsSupportedIn.trans",
+            "IsSupportedIn.le_smul",
+            "IsSupportedIn.le_one"
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "Lib.Entropy",
+      "lab_target": "Compass & FormalGen",
+      "role": "Method of types, uniform distributions, and basic entropy inequalities already ported to Lean 4.37.1.",
+      "module_count": 3,
+      "ported_in_437_count": 1,
+      "total_lines": 434,
+      "total_decls": 29,
+      "key_modules": [
+        {
+          "module": "Lib.Entropy.Basic",
+          "lines": 168,
+          "sample_decls": [
+            "IsBalanced.expect_comp",
+            "IsBalanced.prob_comp",
+            "IsBalanced.entropy_comp",
+            "IsBalanced.entropy_eq",
+            "entropy_prodMap",
+            "entropy_le_of_expect_abs_le",
+            "entropy_le_of_expect_sq_le",
+            "Uniform.entropy_comp"
+          ]
+        },
+        {
+          "module": "Lib.Entropy.MethodOfTypes",
+          "lines": 107,
+          "sample_decls": [
+            "card_image_le_of_smul",
+            "rearrangements",
+            "prod_comp",
+            "sum_prod_eq_card_mul",
+            "card_mul_prod_le",
+            "sum_le_of_card_mul_prod_le"
+          ]
+        },
+        {
+          "module": "Lib.Entropy.Uniform",
+          "lines": 159,
+          "sample_decls": [
+            "surprisal_nonneg",
+            "surprisal_eq_log_sub",
+            "surprisal_id",
+            "surprisal_le_surprisal",
+            "entropy_le_of_factorsThrough",
+            "sum_prob_eq_one",
+            "gibbs_inequality",
+            "entropy_le_log_card"
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "New.Model.Geodesic",
+      "lab_target": "Geometry of Knowability (Compass)",
+      "role": "Normed plane construction and Liouville-obeying geodesic functionals on tensor values (not physical spacetime).",
+      "module_count": 12,
+      "ported_in_437_count": 0,
+      "total_lines": 2564,
+      "total_decls": 99,
+      "key_modules": [
+        {
+          "module": "New.Model.Geodesic.Basic",
+          "lines": 195,
+          "sample_decls": [
+            "Plane",
+            "HasSpeedAlong",
+            "HasSpeedAlong.isBetween",
+            "HasSpeedAlong.comap_add_smul",
+            "GeodesicFunctional",
+            "hasSpeedAlong",
+            "isBetween",
+            "comap_le_rpow_mul_rpow"
+          ]
+        },
+        {
+          "module": "New.Model.Geodesic.Compactness",
+          "lines": 81,
+          "sample_decls": [
+            "isClosedEmbedding_coe",
+            "exists_apply_le_of_dist_le",
+            "isCompact_of_dist_le"
+          ]
+        },
+        {
+          "module": "New.Model.Geodesic.Convexity",
+          "lines": 313,
+          "sample_decls": [
+            "wire_add_wire_le_fourLegs_one",
+            "comap_fourLegs_partialTranspose",
+            "comap_fourLegs_le",
+            "IsMeanExtension.dist_along_mul_log_two_le",
+            "uniform_convexity",
+            "comap_le_of_isBetween",
+            "ghzRate_le_of_isBetween",
+            "dist_le_of_isBetween"
+          ]
+        },
+        {
+          "module": "New.Model.Geodesic.Main",
+          "lines": 138,
+          "sample_decls": [
+            "GeodesicFunctional.ObeysLiouville",
+            "Functional.IsMinimal.obeysLiouville",
+            "exists_obeysLiouville"
+          ]
+        },
+        {
+          "module": "New.Model.Geodesic.NormedPlane.Existence",
+          "lines": 311,
+          "sample_decls": [
+            "nonempty_geodesicFunctional_of_axis",
+            "ruledStrips",
+            "isClosed_ruledStrips",
+            "magnify_mem_ruledStrips",
+            "nonempty_geodesicFunctional_of_strip",
+            "abs_dist_sub_dist_le",
+            "IsBetween.gromovProduct_le",
+            "exists_polarCoordinates"
+          ]
+        },
+        {
+          "module": "New.Model.Geodesic.NormedPlane.Minimal",
+          "lines": 110,
+          "sample_decls": [
+            "IsMinimal",
+            "exists_isMinimal",
+            "GeodesicFunctional.rpow_le_comap_smul",
+            "Functional.IsMinimal.isHomogeneous",
+            "HasNonTreeFunctional.exists_isCurved_isMinimal"
+          ]
+        },
+        {
+          "module": "New.Model.Geodesic.RandomPoint",
+          "lines": 275,
+          "sample_decls": [
+            "IsAsympRestriction.of_outcomes",
+            "RandomPoint",
+            "of",
+            "along_apply",
+            "integral_along",
+            "IsMeanExtension",
+            "_root_.Tensor.TensorClass.finite_range_push",
+            "meanLogBounds"
+          ]
+        },
+        {
+          "module": "New.Model.Geodesic.ValuedPoints.AdelicLogBounds",
+          "lines": 230,
+          "sample_decls": [
+            "WeightedValuedPoints",
+            "adelicLogBounds",
+            "add_massCoeff_mul_mem_adelicLogBounds",
+            "zero_mem_adelicLogBounds",
+            "add_mem_adelicLogBounds",
+            "push_mem_adelicLogBounds",
+            "exists_finite_of_isAsympRestriction",
+            "imagesInHull_of_forall_valuedPoint"
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "New.Model.Gaussian",
+      "lab_target": "Compass & Holographic Concentration",
+      "role": "Log-volume convexity, conditional projections, GHZ rate additivity, and spreading contractions.",
+      "module_count": 36,
+      "ported_in_437_count": 0,
+      "total_lines": 8440,
+      "total_decls": 462,
+      "key_modules": [
+        {
+          "module": "New.Model.Gaussian.Layout.Basic",
+          "lines": 397,
+          "sample_decls": [
+            "Layout",
+            "discreteOn",
+            "refineByFibres",
+            "prod",
+            "refineByFibres_le_ker",
+            "partitionAt_of_mem_imp",
+            "tensorOn",
+            "size"
+          ]
+        },
+        {
+          "module": "New.Model.Gaussian.Layout.Comparison",
+          "lines": 149,
+          "sample_decls": [
+            "rpow_le_size_of_smul_add",
+            "size_le_of_add",
+            "convexOn_size",
+            "size_ite_le_of_compl",
+            "size_le_of_types",
+            "size_ite_le_of_sum_nonneg"
+          ]
+        },
+        {
+          "module": "New.Model.Gaussian.Layout.GHZRate",
+          "lines": 168,
+          "sample_decls": [
+            "convexOn_ghzRate",
+            "exists_ghzRate_le",
+            "ghzRate_le_ghzRateOn",
+            "ghzRateOn_le_of_subset_convexHull",
+            "ghzRateOn_pair",
+            "exists_forall_diam_le",
+            "convexOn_ghzRateOn",
+            "ghzRate_smul"
+          ]
+        },
+        {
+          "module": "New.Model.Gaussian.Layout.RateAdditivity",
+          "lines": 91,
+          "sample_decls": [
+            "ghzRateOn_submodular",
+            "add_ghzRateOn_le_of_concave",
+            "ghzRateOn_add"
+          ]
+        },
+        {
+          "module": "New.Model.Gaussian.Layout.Sums",
+          "lines": 196,
+          "sample_decls": [
+            "two_mul_ghzRateOn_triangle_le",
+            "indexed",
+            "size_indexed",
+            "size_sum_le",
+            "rpow_sum_le_size_of_triangular"
+          ]
+        },
+        {
+          "module": "New.Model.Gaussian.Layout.TwistedProduct",
+          "lines": 243,
+          "sample_decls": [
+            "twistedProd",
+            "size_mul_size_le_twisted_of_shrunk",
+            "size_mul_size_le_twisted",
+            "size_refineByFibres_le_mul_exp_sub",
+            "exists_equiv_smul_eq",
+            "size_mul_exp_le_size_refineByFibres_of_smul"
+          ]
+        },
+        {
+          "module": "New.Model.Gaussian.LogVolume.Basic",
+          "lines": 158,
+          "sample_decls": [
+            "_root_.Matrix.bordered",
+            "_root_.Matrix.bordered_mulVec_surjective",
+            "_root_.ValuedModule.LogVolume.pairLogVolume",
+            "_root_.ValuedModule.LogVolume.HasOrderGE",
+            "ConvexLogVolume",
+            "ConvexLogVolume.raise",
+            "GaussianLogVolume"
+          ]
+        },
+        {
+          "module": "New.Model.Gaussian.LogVolume.Convexity",
+          "lines": 89,
+          "sample_decls": [
+            "sup_inf_sup_le_of_concaveOn_of_convexOn",
+            "sup_inf_sup_le_of_convexOn",
+            "inf_le_inf_sup_inf_of_concaveOn"
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "New.Model.Adelic",
+      "lab_target": "Number Theory Core (Abc & RH)",
+      "role": "AdelicModel.nonempty: shared existence theorem reached in 15 edges from abc and 6 edges from RH.",
+      "module_count": 13,
+      "ported_in_437_count": 1,
+      "total_lines": 2752,
+      "total_decls": 115,
+      "key_modules": [
+        {
+          "module": "New.Model.Adelic.Defs",
+          "lines": 93,
+          "sample_decls": [
+            "AdelicModel"
+          ]
+        },
+        {
+          "module": "New.Model.Adelic.Degree.Existence",
+          "lines": 104,
+          "sample_decls": [
+            "builds_right",
+            "exists_builds",
+            "isPriceList_builds",
+            "exists_invariant_height"
+          ]
+        },
+        {
+          "module": "New.Model.Adelic.Degree.SlopeInequality",
+          "lines": 453,
+          "sample_decls": [
+            "truncatedIndex_le",
+            "Presentation",
+            "kernel",
+            "index",
+            "deg",
+            "hasFiniteIndex",
+            "mul_index_nonneg",
+            "sum_mul_index_le"
+          ]
+        },
+        {
+          "module": "New.Model.Adelic.Lattices.BuiltFrom",
+          "lines": 206,
+          "sample_decls": [
+            "GaussianModel.Definable",
+            "zero",
+            "directSum",
+            "infKer",
+            "box",
+            "mk_congr",
+            "smul_directSum",
+            "smul_infKer"
+          ]
+        },
+        {
+          "module": "New.Model.Adelic.Lattices.Defs",
+          "lines": 129,
+          "sample_decls": [
+            "LocalLattices",
+            "LocalLattices.pow_smul_mem_reesHom",
+            "GlobalLattices",
+            "index",
+            "index_mono",
+            "truncatedIndex_app",
+            "index_app",
+            "pair"
+          ]
+        },
+        {
+          "module": "New.Model.Adelic.Lattices.Hadamard",
+          "lines": 218,
+          "sample_decls": [
+            "trivialLattices",
+            "trivialLattices_app_box",
+            "truncatedIndex_trivialLattices_le",
+            "IsHadamardConst",
+            "isHadamardConst_box",
+            "nonneg",
+            "map",
+            "infKer"
+          ]
+        },
+        {
+          "module": "New.Model.Adelic.Lattices.StepLattice",
+          "lines": 144,
+          "sample_decls": [
+            "countDefect",
+            "abs_countDefect_le",
+            "dim_span_step_eq",
+            "exists_integralStructure",
+            "localLattices",
+            "localLattices_step"
+          ]
+        },
+        {
+          "module": "New.Model.Adelic.LocalPairing",
+          "lines": 124,
+          "sample_decls": [
+            "pair_sub_height",
+            "sum_adelicDeg_step",
+            "slope_inequality_row",
+            "pairing",
+            "pair_eq_of_subset"
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "Theorems",
+      "lab_target": "Certified Number Theory Targets",
+      "role": "Theorems.Abc (explicit & asymptotic) and Theorems.Riemann (RH, GRH, ERH).",
+      "module_count": 3,
+      "ported_in_437_count": 0,
+      "total_lines": 312,
+      "total_decls": 15,
+      "key_modules": [
+        {
+          "module": "Theorems.Abc",
+          "lines": 89,
+          "sample_decls": [
+            "abc",
+            "abc_explicit",
+            "abc_finite",
+            "abc_int"
+          ]
+        },
+        {
+          "module": "Theorems.Bridge.CyclotomicZeta",
+          "lines": 151,
+          "sample_decls": [
+            "eqOn_of_eq_of_one_lt_re",
+            "re_eq_half_of_entireZeta_eq_zero",
+            "mem_primePowersOfNorm_prime_pow",
+            "vonMangoldt_prime_pow",
+            "exists_prod_LFunction_eq_dedekindZeta_mul",
+            "re_eq_half_of_LFunction_eq_zero"
+          ]
+        },
+        {
+          "module": "Theorems.Riemann",
+          "lines": 72,
+          "sample_decls": [
+            "riemannHypothesis",
+            "generalizedRiemannHypothesis",
+            "extendedRiemannHypothesis",
+            "extendedRiemannHypothesis_entire",
+            "exists_continuation_dedekindZeta"
+          ]
+        }
+      ]
+    }
+  ]
+}
