@@ -316,3 +316,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-24 · KBQA · global_consistency_moments · BRANCH_STATUS: PRUNED
 [First test](../catalytic_2026/GLOBAL_CONSISTENCY.md) · In a parity relaxation all proper tape marginals together can miss the final S5 bit. A block cap B and order k need B+k ≥ w at the last sweep for small B. One added global check repairs the bit given the expensive base.
 [KBQA-20261224090501](../../../../_refactor/handoffs/KBQA-20261224090501.md) · Stop raising local order. The [global objective](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) stays open. No unrestricted lower bound.
+### 2026-12-24 · KBQA · global_access · BRANCH_STATUS: PRUNED
+[Study](../catalytic_2026/GLOBAL_ACCESS.md) · A bounded-degree predicate forces linear clean capacity or linear distinct revisits even under adaptive order with exact bank return. Logarithmic clean space suffices with rereads.
+[KBQA-20261224091916](../../../../_refactor/handoffs/KBQA-20261224091916.md) · Stop near-one-read generation. The [global objective](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) remains open with unrestricted rereads.

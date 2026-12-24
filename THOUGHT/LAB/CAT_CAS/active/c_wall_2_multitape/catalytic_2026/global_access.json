@@ -1,0 +1,86 @@
+{
+  "cases": [
+    {
+      "edges": 4,
+      "erased": 32,
+      "history": {
+        "accepted_seeded": 12,
+        "classes": 12,
+        "multiple_sets": 0,
+        "n": 4,
+        "splices": 12,
+        "states": 12
+      },
+      "isolated_without_parity_at_zero": false,
+      "matrix": {
+        "cuts": 6,
+        "max_even_matching": 0,
+        "maximum": 3,
+        "minimum": 2
+      },
+      "n": 4,
+      "runs": 64,
+      "verdicts": 3
+    },
+    {
+      "edges": 12,
+      "erased": 512,
+      "history": {
+        "accepted_seeded": 76,
+        "classes": 40,
+        "multiple_sets": 4,
+        "n": 8,
+        "splices": 180,
+        "states": 36
+      },
+      "isolated_without_parity_at_zero": false,
+      "matrix": {
+        "cuts": 70,
+        "max_even_matching": 2,
+        "maximum": 8,
+        "minimum": 6
+      },
+      "n": 8,
+      "runs": 1024,
+      "verdicts": 19
+    },
+    {
+      "edges": 32,
+      "erased": 131072,
+      "history": null,
+      "isolated_without_parity_at_zero": false,
+      "matrix": {
+        "cuts": 1,
+        "max_even_matching": 4,
+        "maximum": 35,
+        "minimum": 35
+      },
+      "n": 16,
+      "runs": 262144,
+      "verdicts": 375
+    },
+    {
+      "edges": 0,
+      "erased": 512,
+      "history": {
+        "accepted_seeded": 512,
+        "classes": 16,
+        "multiple_sets": 8,
+        "n": 8,
+        "splices": 16384,
+        "states": 8
+      },
+      "isolated_without_parity_at_zero": false,
+      "matrix": {
+        "cuts": 70,
+        "max_even_matching": 0,
+        "maximum": 2,
+        "minimum": 2
+      },
+      "n": 8,
+      "runs": 1024,
+      "verdicts": 128
+    }
+  ],
+  "source": "449a5e4cd426837fdbebc4f21e7455b2e5342468d1b43dcbbedefff3d8fa3a14"
+}

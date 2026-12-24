@@ -54,3 +54,11 @@ by the input can still be expensive to regenerate on demand.
 
 [First test](GLOBAL_CONSISTENCY.md) asks whether an exact final question
 can be certified by reconciling lower-order observations across cuts.
+
+[Second test](GLOBAL_ACCESS.md) shows why the generator needs repeated
+access even with fully adaptive order. One near-linear-time source forces
+linear clean state or revisits to linearly many different input positions.
+Logarithmic clean space suffices for that source with rereads. **Active.**
+The next mechanism must accommodate overlapping input use and pay for
+uniform navigation of the checks. A time penalty alone cannot refute
+the workspace target.
