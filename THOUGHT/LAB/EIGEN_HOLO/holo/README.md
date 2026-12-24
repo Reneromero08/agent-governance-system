@@ -1,17 +1,19 @@
 # HOLO
 
-Identify the producer and stored fields before loading a file — or run the
-unified `.holo` v5 (`HFS5`) container & cross-format inspector CLI, which
-detects, verifies, and bridges all `.holo` formats across the Lab.
+Unified `.holo` v5 (`HFS5`) container, true complex holography & Dimensional
+Shannon engine, bare-metal QEMU hardware cartridge, and cross-format inspector
+CLI — plus the maintained legacy model/image experiment archives.
 
 | Task | Start here |
 | --- | --- |
-| Use the unified `.holo` v5 (`HFS5`) container, full-tree Merkle audit, zero-copy 4K tensors, generation DAG, `SVD`/`MERA`/`BF16-palette` codecs, zero-AVX C11 accelerator, `compact()`, or cross-format CLI | [Unified `.holo` v5 (`HFS5`) spec](container/HOLO_SPEC_V5.md) · [Layout & tier map](LAYOUT_MAP.md) · [Deep accounting & real-corpus benchmarks](ACCOUNTING_REPORT.md) · [Runtime](container/holo_v5.py) · [Codecs](container/codecs_v5.py) · [Universal bridge](container/universal.py) |
-| Identify factors, phase summaries, rotations or residuals | [Weights and readers](weights/README.md) |
-| Run calibration, correction or inference | [Model experiments](pipeline/README.md) |
+| Use the unified `.holo` v5 (`HFS5`) container, full-tree Merkle audit, Zstd/Zlib, 4K zero-copy tensors, Git-for-weights (`diff-weights`, `merge`), zero-JSON binary CSR+SimHash index, `.safetensors`/`.gguf` cartridges, glass-box `xray` / `doctor`, or cross-format CLI | [Unified `.holo` v5 (`HFS5`) spec](container/HOLO_SPEC_V5.md) · [Layout & tier map](LAYOUT_MAP.md) · [Deep accounting & benchmarks](ACCOUNTING_REPORT.md) · [Runtime](container/holo_v5.py) · [Git-for-weights](container/git_weights_v5.py) · [Binary index](container/index_v5.py) · [Model cartridges](container/model_cartridge_v5.py) · [X-Ray & doctor](container/xray_v5.py) |
+| Run true complex `(Re, Im)` holography (cut-in-half non-local plates, associative superposition, erasure shards, progressive 0-ULP Shannon aperture, `shannon-audit`, Dual-Regime entropy, & interactive optical bench) | [True holography & Shannon engine](container/optics_v5.py) · [Dimensional Shannon theory](compression/docs/HOLO_THEORY.md) · [Optics & Shannon tests](tests/test_holo_v5_optics_and_shannon.py) |
+| Boot a live `.holo` v5 file as a bare-metal QEMU dirty-tape hardware cartridge (freestanding zero-SIMD/AVX C11 + phase-conjugate quadrature catalysis) | [Freestanding guest header](container/hfs5_guest.h) · [QEMU cartridge runner](container/qemu_cartridge_v5.py) |
+| Identify legacy factors, phase summaries, rotations or residuals | [Weights and readers](weights/README.md) |
+| Run legacy calibration, correction or inference | [Model experiments](pipeline/README.md) |
 | Project a local model with Eigen Buddy | [Adapter commands](weights/pipeline/03_adapter/README.md) and [codec](../eigen_buddy/_lib/alignment/eigen_compress.py) |
 | Test whether phase helps KV compression | [GPT-2 generation, layer scores and commands](weights/pipeline/05_validate/phase/PHASE_REPORT.md#full-model-generation) |
-| Render an image | [PCA and sparse Fourier readers](compression/image/README.md) |
+| Render a legacy PCA or sparse Fourier image | [PCA and sparse Fourier readers](compression/image/README.md) |
 | Investigate older image, audio or language experiments | [Compression guide](compression/docs/README.md) |
 | Locate a former native copy | [Verified CAT_CAS pointers](weights/native/DEDUPE_REPORT.md) |
 

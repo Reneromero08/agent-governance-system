@@ -10,7 +10,7 @@ lead directly to the relevant sections.
 | --- | --- |
 | How do phase attention, the curriculum and Feral reasoning work? | [Eigen Buddy](eigen_buddy/README.md) |
 | Can two embedding models share a coordinate system? | [Alignment protocol](eigen_buddy/docs/ALIGNMENT_README.md) and [reported limits](eigen_buddy/KNOWN_LIMITATIONS.md#evidence-timeline) |
-| Which program can read a model or image artifact? | [HOLO](holo/README.md) · [Unified `.holo` v5 (`HFS5`) spec](holo/container/HOLO_SPEC_V5.md) |
+| How do unified `.holo` v5 (`HFS5`), true complex holography (`optics_v5`), Dimensional Shannon, Git-for-weights, `.safetensors`/`.gguf` cartridges, and bare-metal QEMU `.holo` boots work? | [HOLO](holo/README.md) · [Unified `.holo` v5 (`HFS5`) spec](holo/container/HOLO_SPEC_V5.md) · [Layout & tier map](holo/LAYOUT_MAP.md) · [Deep accounting](holo/ACCOUNTING_REPORT.md) |
 | What survived evaluation? | [Eigen Buddy evidence](eigen_buddy/KNOWN_LIMITATIONS.md#evidence-timeline) and [HOLO evidence](holo/EVIDENCE.md#dated-evidence) |
 
 ## Where changes belong

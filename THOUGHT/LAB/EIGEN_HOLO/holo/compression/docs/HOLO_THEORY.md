@@ -1,5 +1,7 @@
 # .holo Formalism: Dimensional Shannon Compression
 
+> **Live Tier-1 Implementation:** The Dimensional Shannon metrics (`D_pr`, `D_shannon`, `O_shannon`, `V(k)`, progressive essence-to-detail rendering with 0-ULP residual) and Dual-Regime entropy accounting are now implemented natively inside `HFS5` at [`container/optics_v5.py`](../../container/optics_v5.py) (`holo shannon-audit`, [HOLO_SPEC_V5.md](../../container/HOLO_SPEC_V5.md)). The historical June 2026 research note below is preserved verbatim.
+
 **Status:** Formal research note v0.1  
 **Scope:** Mathematical foundation for `.holo` as a dimensional information
 codec, distinct from symbolic recall, content addressing, CAT, CAS, or cassette

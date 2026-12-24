@@ -93,8 +93,8 @@
         "HOLO_WEIGHTS",
         "TINY_COMPRESS"
       ],
-      "one_line_purpose": "Weight compression, calibration and inference experiments, with separate image codecs and spectral benchmarks.",
-      "cat_cas_bridge": "uses the Eigen Buddy projection codec for model weights and activations; tracks retired native sources by SHA-256 in CAT_CAS"
+      "one_line_purpose": "Unified .holo v5 (HFS5) Merkle-sealed zero-copy container, true complex holography & Dimensional Shannon engine, bare-metal QEMU dirty-tape cartridge, Git-for-weights, and legacy compression archives.",
+      "cat_cas_bridge": "unifies CatOS HFS4, Compass/Primon v1.4.0 geometries, NEO HOLO_ARITHMETIC BF16 palettes, safetensors/GGUF cartridges, and bare-metal QEMU dirty-tape boots in container/; implements HOLO_THEORY.md Dimensional Shannon and CAT_CAS Dual-Regime entropy accounting in container/optics_v5.py; tracks retired native sources by SHA-256 in CAT_CAS"
     },
     {
       "name": "FORMULA",
