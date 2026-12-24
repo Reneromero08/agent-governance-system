@@ -17,6 +17,19 @@ as sorted, compact JSON. The first covers the historical manifest. The second
 covers the live graph snapshot with the reviewed Git revision as its source.
 The checker verifies the snapshot's files against that revision as well.
 
+The Lean 4.37.1 migration adds a second check at `f992d6467`. Every live
+file in each replay manifest must match the upgrade commit. The checker
+then reads the seven reviewed support paths from the earlier Git revision
+where present, and checks that prior snapshot against the original review.
+Those paths cover compiler selection and reporting, plus the two links
+added to the new measurements README in `fe50c2353`. An altered receipt,
+recorded script or proof cannot qualify for this translation.
+
+Run `python3 -B _refactor/paired_replay.py --verify-current` to check the
+pinned Compass proofs with the current compiler. Adding `--replay` with
+a lane name also reproduces the original receipt bytes on the historical
+compiler. Both checks leave the seals unchanged.
+
 Recorded Python inputs must match exactly. A changed evidence record must
 pass the byte comparison below. Changes in shared tooling, receipt hashes
 and reachable dependencies must match the reviewed snapshot. A new

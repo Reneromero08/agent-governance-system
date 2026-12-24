@@ -14,6 +14,18 @@ from . import replay_audit as replay
 
 
 REVIEW = Path(__file__).with_name("compass_compatibility_v1.json")
+LEAN_UPGRADE = "f992d6467b008fb8ef680e5b8ea3798f98aeb925"
+# Only these support inputs differ between the two reviewed revisions.
+# The README addition links the two later resource studies (fe50c2353).
+UPGRADE_PATHS = {
+    Path("CAT_CAS/_lib/lean/lean-toolchain"),
+    Path("CAT_CAS/active/birth_of_a_compass/new_measurements/README.md"),
+    Path("FORMALGEN/cli.py"),
+    Path("FORMALGEN/formalgen/pipeline.py"),
+    Path("FORMALGEN/formalgen/lean_certifier.py"),
+    Path("CAT_CAS/_lib/compass_verification.py"),
+    Path("_lib/env_paths.py"),
+}
 
 
 def fingerprint(manifest):
@@ -52,6 +64,29 @@ def check_case(case, original, current, review, revision, cache):
     return receipts
 
 
+def verify_upgrade(case, live, revision, cache):
+    """Check every live file against Git before reconstructing the prior review."""
+    replay.verify_history(replace(case, revision=LEAN_UPGRADE),
+                          dict(live, revision=LEAN_UPGRADE), cache)
+    # Reconstruct only tooling and documentation in the prior Git snapshot.
+    # No recorded scripts, results, proof sources or receipts may be translated.
+    paths = UPGRADE_PATHS.intersection(replay.frozen_files(live))
+    if not paths:
+        return live
+    if any(str(p) in live["recorded"] or str(p) in live["records"] for p in paths):
+        raise ValueError("Migration overlaps a recorded input or receipt")
+    blobs = replay.revision_blobs(revision, paths)
+    if set(blobs) != paths:
+        raise ValueError("Missing prior toolchain input")
+    cache.update(replay.blob_hashes(sorted(set(blobs.values()) - cache.keys())))
+    prior = dict(live, support=dict(live["support"]), supplemental=dict(live["supplemental"]))
+    for path, oid in blobs.items():
+        key = str(path)
+        section = "support" if key in live["support"] else "supplemental"
+        prior[section][key] = cache[oid]
+    return prior
+
+
 def main():
     try:
         if REVIEW.is_symlink():
@@ -64,10 +99,16 @@ def main():
             raise ValueError("invalid review cases")
         info = replay.live()
         cache = {}
+        pin = Path("FORMALGEN/lean-toolchain")
+        pinned = replay.revision_blobs(LEAN_UPGRADE, [pin])[pin]
+        if hashlib.sha256(REVIEW.parents[1].joinpath(pin).read_bytes()).hexdigest() != replay.blob_hashes([pinned])[pinned]:
+            raise ValueError("FormalGen release pin differs from the reviewed upgrade")
         receipts = 0
         for name, case in replay.CASES.items():
             try:
-                receipts += check_case(case, replay.read_manifest(name), replay.snapshot(info, case),
+                current = replay.snapshot(info, case)
+                prior = verify_upgrade(case, current, review["revision"], cache)
+                receipts += check_case(case, replay.read_manifest(name), prior,
                                        cases.get(name), review["revision"], cache)
             except (ValueError, KeyError) as exc:
                 raise ValueError(f"{name}: {exc}") from exc
@@ -76,7 +117,8 @@ def main():
         return 1
     print(f"Verified {len(replay.CASES)} historical manifests, "
           f"{len(replay.CASES) - len(cases)} unchanged and {len(cases)} reviewed "
-          f"at {review['revision'][:9]} ({receipts} receipt-only differences).")
+          f"at {review['revision'][:9]} ({receipts} receipt-only differences). "
+          f"Live files verified against Lean migration {LEAN_UPGRADE[:9]}.")
     return 0
 
 

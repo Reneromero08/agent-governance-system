@@ -21,6 +21,38 @@ def inputs():
     return case, original, current, review, revision, {}
 
 
+def test_upgrade_checks_live_bytes_before_using_any_old_pin():
+    case, _, live, _, rev, cache = inputs()
+    name = "CAT_CAS/_lib/lean/lean-toolchain"
+    live["support"][name] = "b" * 64
+    with pytest.raises(ValueError, match="Historical mismatch"):
+        compat.verify_upgrade(case, live, rev, cache)
+
+
+def test_recorded_inputs_are_never_toolchain_deltas():
+    case, _, live, _, rev, cache = inputs()
+    path = next(iter(live["recorded"]))
+    with patch.object(compat, "UPGRADE_PATHS", {compat.Path(path)}), patch.object(replay, "verify_history"):
+        with pytest.raises(ValueError, match="overlaps"):
+            compat.verify_upgrade(case, live, rev, cache)
+
+
+def test_apply_migration_preserves_evidence_and_live_snapshot():
+    case, _, live, _, rev, cache = inputs()
+    original = deepcopy(live)
+    name = "CAT_CAS/_lib/lean/lean-toolchain"
+    old_pin = "c" * 64
+    with patch.object(compat, "UPGRADE_PATHS", {compat.Path(name)}), \
+            patch.object(replay, "verify_history") as verify, \
+            patch.object(replay, "revision_blobs", return_value={compat.Path(name): "blob"}), \
+            patch.object(replay, "blob_hashes", return_value={"blob": old_pin}):
+        prior = compat.verify_upgrade(case, live, rev, cache)
+        assert verify.call_args.args[0].revision == compat.LEAN_UPGRADE
+    assert live == original
+    original["support"][name] = old_pin
+    assert prior == original
+
+
 def test_both_snapshots_require_git_verification():
     args = inputs()
     with patch.object(replay, "verify_history") as verify:
