@@ -74,6 +74,21 @@ def load_wall3_native_lib() -> ctypes.CDLL:
         ctypes.POINTER(ctypes.c_int32),
     ]
     lib.wall3_polish_chains_deg12_omp.restype = ctypes.c_int
+    lib.wall3_polish_chains_triple_leap_omp.argtypes = [
+        ctypes.POINTER(ctypes.c_uint32),
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_uint32,
+        ctypes.c_uint32,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.POINTER(ctypes.c_uint32),
+        ctypes.POINTER(ctypes.c_int32),
+        ctypes.POINTER(ctypes.c_int32),
+        ctypes.POINTER(ctypes.c_int32),
+    ]
+    lib.wall3_polish_chains_triple_leap_omp.restype = ctypes.c_int
     _LIB_CACHE = lib
     return lib
 
@@ -144,6 +159,59 @@ def polish_chains_deg12_native(
         "best_viols": out_viols,
         "elapsed_ms": round(dt_ms, 3),
         "pairs_per_sec": round(n_pairs / max(1e-9, dt_ms / 1000.0), 1),
+    }
+
+
+def polish_chains_triple_leap_native(
+    chains_u32: np.ndarray,
+    bit_mask: int = 0x73FFFF,
+    max_null_enum: int = 4096,
+    max_triple_probes: int = 64,
+    min_det1: int = 3,
+    n_threads: int = 12,
+) -> Dict[str, Any]:
+    """2-matrix masked exact linear polish + 3-matrix atomic leaps inside `bit_mask` (zero-AVX OpenMP C11)."""
+    lib = load_wall3_native_lib()
+    arr = np.ascontiguousarray(chains_u32, dtype=np.uint32)
+    _req(arr.ndim == 2, f"Expected 2D array, got shape {arr.shape}")
+    n_chains, t_len = int(arr.shape[0]), int(arr.shape[1])
+    out_chains = np.zeros_like(arr)
+    out_viols = np.zeros((n_chains,), dtype=np.int32)
+    out_cons = np.zeros((n_chains,), dtype=np.int32)
+    out_thits = np.zeros((n_chains,), dtype=np.int32)
+    t0 = time.perf_counter()
+    rc = int(
+        lib.wall3_polish_chains_triple_leap_omp(
+            arr.ctypes.data_as(ctypes.POINTER(ctypes.c_uint32)),
+            n_chains,
+            t_len,
+            int(bit_mask) & 0x1FFFFFF,
+            int(max_null_enum),
+            int(max_triple_probes),
+            int(min_det1),
+            max(1, int(n_threads)),
+            out_chains.ctypes.data_as(ctypes.POINTER(ctypes.c_uint32)),
+            out_viols.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)),
+            out_cons.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)),
+            out_thits.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)),
+        )
+    )
+    dt_ms = (time.perf_counter() - t0) * 1000.0
+    _req(rc == 0, f"wall3_polish_chains_triple_leap_omp failed with rc={rc}")
+    n_probes = n_chains * ((t_len * (t_len - 1) // 2) + int(max_triple_probes))
+    return {
+        "n_chains": n_chains,
+        "t_len": t_len,
+        "bit_mask_hex": hex(int(bit_mask) & 0x1FFFFFF),
+        "total_solves": n_probes,
+        "consistent_pairs_found": int(out_cons.sum()),
+        "triple_leap_improvements": int(out_thits.sum()),
+        "best_viol": int(out_viols.min()),
+        "best_idx": int(out_viols.argmin()),
+        "best_chains": out_chains,
+        "best_viols": out_viols,
+        "elapsed_ms": round(dt_ms, 3),
+        "solves_per_sec": round(n_probes / max(1e-9, dt_ms / 1000.0), 1),
     }
 
 

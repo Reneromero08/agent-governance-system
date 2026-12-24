@@ -682,8 +682,18 @@ if HAS_TRITON:
         BLOCK: tl.constexpr,
         ANTI_BORDER: tl.constexpr = False,
         W_DEG4: tl.constexpr = 1,
+        SUBSPACE_21: tl.constexpr = False,
+        MIN_DET1: tl.constexpr = 1,
     ):
-        """Ultra-lean, zero-spill, L1-hot Coalesced SoA SWAR multilinear-delta M_5(F_2) PT-SA kernel."""
+        """Ultra-lean, zero-spill, L1-hot Coalesced SoA SWAR multilinear-delta M_5(F_2) PT-SA kernel.
+
+        Optional upgrades (zero overhead when default False / 1):
+          - `SUBSPACE_21=True`: strictly locks all bit/row moves inside the 21-bit 2x2-zero-corner
+            subspace (`0x73ffff`, bottom-right 2x2 always 0 -- 16^t smaller search space!).
+          - `MIN_DET1 >= 3`: tracks exact rank-5 (`det_5 == 1`) count via a 1-register `det_bits`
+            bitmask (1 XOR + 1 popc per step!) to block Gravity Well #3 low-rank collapse.
+          - `ANTI_BORDER=True`: repels both Gravity Well #2 (`4x4` linear) & Gravity Well #3 (`3x3` det_2).
+        """
         offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
         m = offs < N_CHAINS
 
@@ -692,7 +702,8 @@ if HAS_TRITON:
         beta = tl.load(inv_temp_ptr + offs, mask=m, other=1.0)
         slot_bias = tl.load(slot_bias_ptr + offs, mask=m, other=-1)
 
-        if REUSE_SYN:
+        det_bits = tl.zeros((BLOCK,), dtype=tl.int32)
+        if REUSE_SYN and MIN_DET1 <= 1:
             s0 = tl.load(cur_syn_ptr + 0 * N_CHAINS + offs, mask=m, other=0)
             s1 = tl.load(cur_syn_ptr + 1 * N_CHAINS + offs, mask=m, other=0)
             s2 = tl.load(cur_syn_ptr + 2 * N_CHAINS + offs, mask=m, other=0)
@@ -712,6 +723,8 @@ if HAS_TRITON:
                 s2 = s2 ^ w2
                 s3 = s3 ^ w3
                 s4 = s4 ^ w4
+                if MIN_DET1 > 1:
+                    det_bits = det_bits | ((w0 & 1).to(tl.int32) << k)
 
         v_det = ((s0 & 1) ^ 1).to(tl.int32)
         v_1 = tl_libdevice.popc(((s0 >> 1) & 0x1FFFFFF).to(tl.int32))
@@ -720,10 +733,14 @@ if HAS_TRITON:
         v_3 = _popc64_v2(s3) + _popc64_v2(s4)
         cur_raw = v_det + v_1 + v_2 + v_3 + v_4
         cur_eng = v_det * 512 + v_1 * W_DEG1 + v_2 * W_DEG2 + v_3 + v_4 * W_DEG4
+        if MIN_DET1 > 1:
+            cur_n_det1 = tl_libdevice.popc(det_bits)
+            cur_eng = cur_eng + tl.where(cur_n_det1 < MIN_DET1, (MIN_DET1 - cur_n_det1) * 32, 0)
         if ANTI_BORDER:
-            # Repel pure linear 4x4-bordered traps (`1 + tr(R B)`: deg1=deg2=deg3=0, deg4>0)!
-            is_lin_trap = (v_det == 0) & (v_1 == 0) & (v_2 == 0) & (v_3 == 0) & (v_4 > 0)
-            cur_eng = cur_eng + tl.where(is_lin_trap, 64, 0)
+            # Repel Gravity Well #2 (deg1=deg2=deg3=0, deg4>0) AND Gravity Well #3 (deg1=deg2=0, deg3<=1, deg4<=3, low-rank)!
+            is_gw2 = (v_det == 0) & (v_1 == 0) & (v_2 == 0) & (v_3 == 0) & (v_4 > 0)
+            is_gw3 = (v_det == 0) & (v_1 == 0) & (v_2 == 0) & (v_3 == 1) & (v_4 <= 3)
+            cur_eng = cur_eng + tl.where(is_gw2, 64, 0) + tl.where(is_gw3, 48, 0)
 
         best_raw = tl.load(best_viol_ptr + offs, mask=m, other=255)
         if not REUSE_SYN:
@@ -731,8 +748,11 @@ if HAS_TRITON:
                 better_init = m & (v_det == 0) & (cur_raw < best_raw)
             else:
                 better_init = m & (cur_raw < best_raw)
+            if MIN_DET1 > 1:
+                better_init = better_init & (tl_libdevice.popc(det_bits) >= MIN_DET1)
             if ANTI_BORDER:
                 better_init = better_init & (~((v_1 == 0) & (v_2 == 0) & (v_3 == 0) & (v_4 > 0)))
+                better_init = better_init & (~((v_1 == 0) & (v_2 == 0) & (v_3 == 1) & (v_4 <= 3)))
             best_raw = tl.where(better_init, cur_raw, best_raw)
             if tl.sum(better_init.to(tl.int32), axis=0) > 0:
                 for k in range(T_LEN):
@@ -748,7 +768,12 @@ if HAS_TRITON:
             rng = _xorshift32_v2(rng)
             rp2 = rng & 0x7FFFFFFF
             r_idx = (rp2 >> 4) % 5
-            c_idx = (rp2 >> 8) % 5
+            if SUBSPACE_21:
+                # Strictly forbid bottom-right 2x2 corner (rows 3..4, cols 3..4)!
+                c_raw = (rp2 >> 8)
+                c_idx = tl.where(r_idx >= 3, c_raw % 3, c_raw % 5)
+            else:
+                c_idx = (rp2 >> 8) % 5
 
             a1 = tl.load(chains_soa_ptr + idx1 * N_CHAINS + offs, mask=m, other=0) & 0x1FFFFFF
 
@@ -758,6 +783,8 @@ if HAS_TRITON:
                 na2 = a1
                 idx2 = idx1
                 dw0, dw1, dw2, dw3, dw4 = _minor5_1bit_delta_swar(a1, r_idx, c_idx)
+                d1_flip = (dw0 & 1).to(tl.int32)
+                d2_flip = tl.zeros((BLOCK,), dtype=tl.int32)
             elif OP_MODE == 1:
                 # Pair 1-bit flip: preserves ALL 25 deg-1 minors!
                 idx2 = (idx1 + 1 + (rp2 % (T_LEN - 1))) % T_LEN
@@ -772,20 +799,32 @@ if HAS_TRITON:
                 dw2 = d12 ^ d22
                 dw3 = d13 ^ d23
                 dw4 = d14 ^ d24
+                d1_flip = (d10 & 1).to(tl.int32)
+                d2_flip = (d20 & 1).to(tl.int32)
             elif OP_MODE == 2:
                 # Single-matrix 1-row op: `row[r_idx] ^= row[r_src]`
                 r_src = (r_idx + 1 + ((rp2 >> 12) % 4)) % 5
                 dr_raw = (a1 >> (5 * r_src)) & 31
-                dr = tl.where(dr_raw != 0, dr_raw, 1 + ((rp2 >> 16) % 31))
+                if SUBSPACE_21:
+                    dr_raw = tl.where(r_idx >= 3, dr_raw & 7, dr_raw)
+                    fb = tl.where(r_idx >= 3, 1 + ((rp2 >> 16) % 7), 1 + ((rp2 >> 16) % 31))
+                    dr = tl.where(dr_raw != 0, dr_raw, fb)
+                else:
+                    dr = tl.where(dr_raw != 0, dr_raw, 1 + ((rp2 >> 16) % 31))
                 na1 = a1 ^ (dr << (5 * r_idx))
                 na2 = a1
                 idx2 = idx1
                 dw0, dw1, dw2, dw3, dw4 = _minor5_1row_delta_swar(a1, r_idx, dr)
+                d1_flip = (dw0 & 1).to(tl.int32)
+                d2_flip = tl.zeros((BLOCK,), dtype=tl.int32)
             else:
                 # Pair 1-row algebraic op: preserves ALL 25 deg-1 minors!
                 idx2 = (idx1 + 1 + (rp2 % (T_LEN - 1))) % T_LEN
                 a2 = tl.load(chains_soa_ptr + idx2 * N_CHAINS + offs, mask=m, other=0) & 0x1FFFFFF
-                dr = 1 + ((rp2 >> 12) % 31)
+                if SUBSPACE_21:
+                    dr = tl.where(r_idx >= 3, 1 + ((rp2 >> 12) % 7), 1 + ((rp2 >> 12) % 31))
+                else:
+                    dr = 1 + ((rp2 >> 12) % 31)
                 row_mask = dr << (5 * r_idx)
                 na1 = a1 ^ row_mask
                 na2 = a2 ^ row_mask
@@ -796,12 +835,23 @@ if HAS_TRITON:
                 dw2 = d12 ^ d22
                 dw3 = d13 ^ d23
                 dw4 = d14 ^ d24
+                d1_flip = (d10 & 1).to(tl.int32)
+                d2_flip = (d20 & 1).to(tl.int32)
 
             ns0 = s0 ^ dw0
             ns1 = s1 ^ dw1
             ns2 = s2 ^ dw2
             ns3 = s3 ^ dw3
             ns4 = s4 ^ dw4
+
+            if MIN_DET1 > 1:
+                new_det_bits = det_bits ^ (d1_flip << idx1)
+                if OP_MODE == 1 or OP_MODE == 3:
+                    new_det_bits = new_det_bits ^ (d2_flip << idx2)
+                new_n_det1 = tl_libdevice.popc(new_det_bits)
+            else:
+                new_det_bits = det_bits
+                new_n_det1 = tl.full((BLOCK,), MIN_DET1, dtype=tl.int32)
 
             nv_det = ((ns0 & 1) ^ 1).to(tl.int32)
             nv_1 = tl_libdevice.popc(((ns0 >> 1) & 0x1FFFFFF).to(tl.int32))
@@ -810,9 +860,12 @@ if HAS_TRITON:
             nv_3 = _popc64_v2(ns3) + _popc64_v2(ns4)
             new_raw = nv_det + nv_1 + nv_2 + nv_3 + nv_4
             new_eng = nv_det * 512 + nv_1 * W_DEG1 + nv_2 * W_DEG2 + nv_3 + nv_4 * W_DEG4
+            if MIN_DET1 > 1:
+                new_eng = new_eng + tl.where(new_n_det1 < MIN_DET1, (MIN_DET1 - new_n_det1) * 32, 0)
             if ANTI_BORDER:
-                new_lin_trap = (nv_det == 0) & (nv_1 == 0) & (nv_2 == 0) & (nv_3 == 0) & (nv_4 > 0)
-                new_eng = new_eng + tl.where(new_lin_trap, 64, 0)
+                new_gw2 = (nv_det == 0) & (nv_1 == 0) & (nv_2 == 0) & (nv_3 == 0) & (nv_4 > 0)
+                new_gw3 = (nv_det == 0) & (nv_1 == 0) & (nv_2 == 0) & (nv_3 == 1) & (nv_4 <= 3)
+                new_eng = new_eng + tl.where(new_gw2, 64, 0) + tl.where(new_gw3, 48, 0)
 
             d_eng = (new_eng - cur_eng).to(tl.float32)
             rng = _xorshift32_v2(rng)
@@ -824,7 +877,6 @@ if HAS_TRITON:
                 accept = m & ((d_eng <= 0.0) | (u_acc < tl.exp(-d_eng * beta)))
 
             if DISTINCT_MATS:
-                # Only scan L1-hot SoA if at least one thread in CTA accepted!
                 if tl.sum(accept.to(tl.int32), axis=0) > 0:
                     dup = tl.zeros((BLOCK,), dtype=tl.int32)
                     if OP_MODE == 1 or OP_MODE == 3:
@@ -844,6 +896,8 @@ if HAS_TRITON:
             v_det = tl.where(accept, nv_det, v_det)
             cur_raw = tl.where(accept, new_raw, cur_raw)
             cur_eng = tl.where(accept, new_eng, cur_eng)
+            if MIN_DET1 > 1:
+                det_bits = tl.where(accept, new_det_bits, det_bits)
 
             tl.store(chains_soa_ptr + idx1 * N_CHAINS + offs, na1, mask=accept)
             if OP_MODE == 1 or OP_MODE == 3:
@@ -853,8 +907,11 @@ if HAS_TRITON:
                 improved = accept & (v_det == 0) & (cur_raw < best_raw)
             else:
                 improved = accept & (cur_raw < best_raw)
+            if MIN_DET1 > 1:
+                improved = improved & ((new_n_det1 >= MIN_DET1) | (cur_raw == 0))
             if ANTI_BORDER:
                 improved = improved & (~((nv_1 == 0) & (nv_2 == 0) & (nv_3 == 0) & (nv_4 > 0)))
+                improved = improved & (~((nv_1 == 0) & (nv_2 == 0) & (nv_3 == 1) & (nv_4 <= 3)))
             best_raw = tl.where(improved, cur_raw, best_raw)
             if tl.sum(improved.to(tl.int32), axis=0) > 0:
                 for k in range(T_LEN):
@@ -1026,6 +1083,8 @@ def run_gpu_pt_sa_turbo_v2_round(
     do_replica_exchange: bool = True,
     anti_border: bool = False,
     w_deg4: int = 1,
+    subspace_21: bool = False,
+    min_det1: int = 1,
 ) -> Dict[str, Any]:
     """Run one zero-spill L1-hot SWAR multilinear-delta GPU PT-SA round + replica exchange."""
     t_len, n_chains = int(chains_soa_t.shape[0]), int(chains_soa_t.shape[1])
@@ -1071,6 +1130,8 @@ def run_gpu_pt_sa_turbo_v2_round(
             BLOCK=block_size,
             ANTI_BORDER=bool(anti_border),
             W_DEG4=int(w_deg4),
+            SUBSPACE_21=bool(subspace_21),
+            MIN_DET1=int(min_det1),
             num_warps=num_warps,
         )
     ev1.record()

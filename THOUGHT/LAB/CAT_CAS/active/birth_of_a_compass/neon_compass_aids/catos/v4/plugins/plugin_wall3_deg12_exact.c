@@ -371,6 +371,278 @@ int wall3_polish_chains_deg12_omp(
     return 0;
 }
 
+/* Masked exact deg-1+2 solver: solves ONLY over bits present in `bit_mask` (e.g. 0x73FFFF = 21-bit!). */
+static int solve_pair_deg12_masked(
+    const uint64_t syn[5],
+    uint32_t bit_mask,
+    uint32_t max_null_enum,
+    uint32_t *out_x,
+    uint32_t *out_y,
+    uint32_t *out_null_dim
+) {
+    uint32_t S = (uint32_t)((syn[0] >> 1) & 0x1FFFFFFU);
+    if ((S & ~bit_mask) != 0U) {
+        *out_null_dim = 0U;
+        return 999;
+    }
+    uint64_t sw[5];
+    minor5_words_c(S, sw);
+    uint64_t req_w1 = syn[1] ^ sw[1];
+    uint64_t req_w2 = syn[2] ^ sw[2];
+
+    uint32_t rows[100];
+    int ri = 0;
+    for (int rp = 0; rp < 10; rp++) {
+        uint32_t r1 = PAIRS_R[rp][0], r2 = PAIRS_R[rp][1];
+        for (int cp = 0; cp < 10; cp++) {
+            uint32_t c1 = PAIRS_R[cp][0], c2 = PAIRS_R[cp][1];
+            uint32_t b11 = 5U * r1 + c1;
+            uint32_t b12 = 5U * r1 + c2;
+            uint32_t b21 = 5U * r2 + c1;
+            uint32_t b22 = 5U * r2 + c2;
+            uint32_t eq = 0U;
+            if ((S >> b22) & 1U) eq ^= (1U << b11);
+            if ((S >> b11) & 1U) eq ^= (1U << b22);
+            if ((S >> b21) & 1U) eq ^= (1U << b12);
+            if ((S >> b12) & 1U) eq ^= (1U << b21);
+            /* Zero out forbidden variables outside bit_mask! */
+            eq &= bit_mask;
+            uint32_t rhs = (rp < 5)
+                ? (uint32_t)((req_w1 >> (10 * rp + cp)) & 1ULL)
+                : (uint32_t)((req_w2 >> (10 * (rp - 5) + cp)) & 1ULL);
+            if (rhs) eq |= (1U << 25);
+            rows[ri++] = eq;
+        }
+    }
+
+    int piv_cols[25];
+    uint32_t is_piv_mask = 0U;
+    int piv_row = 0;
+    for (int col = 0; col < 25; col++) {
+        uint32_t bit = 1U << col;
+        if ((bit_mask & bit) == 0U) continue;
+        int found = -1;
+        for (int r = piv_row; r < 100; r++) {
+            if (rows[r] & bit) { found = r; break; }
+        }
+        if (found < 0) continue;
+        uint32_t tmp = rows[piv_row];
+        rows[piv_row] = rows[found];
+        rows[found] = tmp;
+        uint32_t pv = rows[piv_row];
+        for (int r = 0; r < 100; r++) {
+            if (r != piv_row && (rows[r] & bit)) {
+                rows[r] ^= pv;
+            }
+        }
+        piv_cols[piv_row++] = col;
+        is_piv_mask |= bit;
+    }
+
+    for (int r = piv_row; r < 100; r++) {
+        if (rows[r] & (1U << 25)) {
+            *out_null_dim = 0U;
+            return 999;
+        }
+    }
+
+    uint32_t x0 = 0U;
+    for (int r = 0; r < piv_row; r++) {
+        if (rows[r] & (1U << 25)) x0 |= (1U << piv_cols[r]);
+    }
+
+    uint32_t basis[25];
+    int null_dim = 0;
+    for (int fc = 0; fc < 25; fc++) {
+        uint32_t fbit = 1U << fc;
+        if ((bit_mask & fbit) == 0U || (is_piv_mask & fbit) != 0U) continue;
+        uint32_t bv = fbit;
+        for (int r = 0; r < piv_row; r++) {
+            if (rows[r] & fbit) bv |= (1U << piv_cols[r]);
+        }
+        basis[null_dim++] = bv;
+    }
+    *out_null_dim = (uint32_t)null_dim;
+
+    uint32_t limit = (null_dim >= 20) ? max_null_enum : (1U << null_dim);
+    if (limit > max_null_enum) limit = max_null_enum;
+
+    uint32_t x = x0;
+    int best_viol = 999;
+    uint32_t best_x = x0;
+    uint64_t wx[5], wy[5];
+
+    for (uint32_t step = 0; step < limit; step++) {
+        if (step > 0) {
+            uint32_t diff = (step ^ (step >> 1)) ^ ((step - 1U) ^ ((step - 1U) >> 1));
+            int bi = 0;
+            while (((diff >> bi) & 1U) == 0U) bi++;
+            x ^= basis[bi];
+        }
+        uint32_t y = x ^ S;
+        minor5_words_c(x, wx);
+        minor5_words_c(y, wy);
+        uint64_t t0 = syn[0] ^ wx[0] ^ wy[0];
+        uint64_t t1 = syn[1] ^ wx[1] ^ wy[1];
+        uint64_t t2 = syn[2] ^ wx[2] ^ wy[2];
+        uint64_t t3 = syn[3] ^ wx[3] ^ wy[3];
+        uint64_t t4 = syn[4] ^ wx[4] ^ wy[4];
+        int v_det = (int)((t0 & 1ULL) ^ 1ULL);
+        int viol = v_det
+                 + (int)popc32((uint32_t)((t0 >> 1) & 0x1FFFFFFU))
+                 + (int)popc32((uint32_t)((t0 >> 26) & 0x1FFFFFFU))
+                 + (int)popc64(t1) + (int)popc64(t2)
+                 + (int)popc64(t3) + (int)popc64(t4);
+        if (viol < best_viol) {
+            best_viol = viol;
+            best_x = x;
+            if (viol == 0) break;
+        }
+    }
+
+    *out_x = best_x;
+    *out_y = best_x ^ S;
+    return best_viol;
+}
+
+/* Public C ABI: 2-matrix masked exact polisher + 3-matrix atomic leap polisher (OpenMP, zero-AVX)!
+ * For each chain, first tries all C(t_len, 2) masked exact pair solves; then tries 3-matrix atomic
+ * leaps: perturb slot k by 1 bit inside `bit_mask` AND solve pair (i, j) EXACTLY for all 125 deg1+2 eqs!
+ */
+int wall3_polish_chains_triple_leap_omp(
+    const uint32_t *chains,
+    int n_chains,
+    int t_len,
+    uint32_t bit_mask,
+    uint32_t max_null_enum,
+    int max_triple_probes,
+    int min_det1,
+    int n_threads,
+    uint32_t *out_best_chains,
+    int32_t *out_best_viols,
+    int32_t *out_consistent_cnt,
+    int32_t *out_triple_hits
+) {
+    if (n_chains <= 0 || t_len < 4 || t_len > 32) return -1;
+#ifdef _OPENMP
+    if (n_threads > 0) omp_set_num_threads(n_threads);
+#else
+    (void)n_threads;
+#endif
+    uint32_t active_bits[25];
+    int n_active = 0;
+    for (int b = 0; b < 25; b++) {
+        if ((bit_mask >> b) & 1U) active_bits[n_active++] = (uint32_t)b;
+    }
+    if (n_active == 0) return -2;
+
+    #pragma omp parallel for schedule(dynamic, 1)
+    for (int c = 0; c < n_chains; c++) {
+        const uint32_t *src = chains + (size_t)c * (size_t)t_len;
+        uint32_t *dst = out_best_chains + (size_t)c * (size_t)t_len;
+        uint64_t mw[32][5];
+        uint64_t tot[5] = {0, 0, 0, 0, 0};
+        int base_det1 = 0;
+
+        for (int i = 0; i < t_len; i++) {
+            dst[i] = src[i] & bit_mask;
+            minor5_words_c(dst[i], mw[i]);
+            for (int k = 0; k < 5; k++) tot[k] ^= mw[i][k];
+            base_det1 += (int)(mw[i][0] & 1ULL);
+        }
+
+        int cur_best = (int)((tot[0] & 1ULL) ^ 1ULL)
+                     + (int)popc32((uint32_t)((tot[0] >> 1) & 0x1FFFFFFU))
+                     + (int)popc32((uint32_t)((tot[0] >> 26) & 0x1FFFFFFU))
+                     + (int)popc64(tot[1]) + (int)popc64(tot[2])
+                     + (int)popc64(tot[3]) + (int)popc64(tot[4]);
+        int cons_cnt = 0;
+        int t_hits = 0;
+
+        /* Phase 1: All C(t_len, 2) masked exact pair solves */
+        for (int i = 0; i < t_len && cur_best > 0; i++) {
+            for (int j = i + 1; j < t_len && cur_best > 0; j++) {
+                uint64_t syn[5];
+                for (int q = 0; q < 5; q++) syn[q] = tot[q] ^ mw[i][q] ^ mw[j][q];
+                uint32_t bx = 0, by = 0, nd = 0;
+                int v = solve_pair_deg12_masked(syn, bit_mask, max_null_enum, &bx, &by, &nd);
+                if (v < 999) {
+                    cons_cnt++;
+                    if (v < cur_best) {
+                        uint64_t wx[5], wy[5];
+                        minor5_words_c(bx, wx);
+                        minor5_words_c(by, wy);
+                        int nd1 = base_det1 - (int)(mw[i][0] & 1ULL) - (int)(mw[j][0] & 1ULL)
+                                + (int)(wx[0] & 1ULL) + (int)(wy[0] & 1ULL);
+                        int dup = (bx == by);
+                        for (int q = 0; q < t_len && !dup; q++) {
+                            if (q != i && q != j && (dst[q] == bx || dst[q] == by)) dup = 1;
+                        }
+                        if (!dup && (v == 0 || nd1 >= min_det1)) {
+                            cur_best = v;
+                            for (int q = 0; q < t_len; q++) dst[q] = src[q] & bit_mask;
+                            dst[i] = bx;
+                            dst[j] = by;
+                        }
+                    }
+                }
+            }
+        }
+
+        /* Phase 2: 3-Matrix Atomic Leaps (flip 1 bit in slot k, then exact-solve pair (i,j)!) */
+        uint32_t prng = (uint32_t)(c * 2654435761U + 0x9E3779B9U);
+        for (int p = 0; p < max_triple_probes && cur_best > 0; p++) {
+            prng ^= prng << 13; prng ^= prng >> 17; prng ^= prng << 5;
+            int k_slot = (int)(prng % (uint32_t)t_len);
+            int i_slot = (k_slot + 1 + (int)((prng >> 8) % (uint32_t)(t_len - 1))) % t_len;
+            int j_slot = (k_slot + 1 + (int)((prng >> 16) % (uint32_t)(t_len - 1))) % t_len;
+            if (j_slot == i_slot) j_slot = (i_slot + 1) % t_len;
+            if (j_slot == k_slot) j_slot = (k_slot + 1) % t_len;
+            if (j_slot == i_slot) continue;
+            uint32_t b_flip = active_bits[(prng >> 22) % (uint32_t)n_active];
+            uint32_t new_ak = (src[k_slot] & bit_mask) ^ (1U << b_flip);
+            uint64_t wk_new[5];
+            minor5_words_c(new_ak, wk_new);
+            uint64_t syn[5];
+            for (int q = 0; q < 5; q++) {
+                syn[q] = tot[q] ^ mw[k_slot][q] ^ wk_new[q] ^ mw[i_slot][q] ^ mw[j_slot][q];
+            }
+            uint32_t bx = 0, by = 0, nd = 0;
+            int v = solve_pair_deg12_masked(syn, bit_mask, max_null_enum, &bx, &by, &nd);
+            if (v < 999) {
+                cons_cnt++;
+                if (v < cur_best) {
+                    uint64_t wx[5], wy[5];
+                    minor5_words_c(bx, wx);
+                    minor5_words_c(by, wy);
+                    int nd1 = base_det1 - (int)(mw[k_slot][0] & 1ULL) + (int)(wk_new[0] & 1ULL)
+                            - (int)(mw[i_slot][0] & 1ULL) - (int)(mw[j_slot][0] & 1ULL)
+                            + (int)(wx[0] & 1ULL) + (int)(wy[0] & 1ULL);
+                    int dup = (bx == by || bx == new_ak || by == new_ak);
+                    for (int q = 0; q < t_len && !dup; q++) {
+                        if (q != i_slot && q != j_slot && q != k_slot) {
+                            uint32_t aq = src[q] & bit_mask;
+                            if (aq == bx || aq == by || aq == new_ak) dup = 1;
+                        }
+                    }
+                    if (!dup && (v == 0 || nd1 >= min_det1)) {
+                        cur_best = v;
+                        t_hits++;
+                        for (int q = 0; q < t_len; q++) dst[q] = src[q] & bit_mask;
+                        dst[k_slot] = new_ak;
+                        dst[i_slot] = bx;
+                        dst[j_slot] = by;
+                    }
+                }
+            }
+        }
+        out_best_viols[c] = cur_best;
+        out_consistent_cnt[c] = cons_cnt;
+        out_triple_hits[c] = t_hits;
+    }
+    return 0;
+}
+
 /* Public C ABI: exact 33,554,432 Bilinear Row-(0,1) exhaustive verifier on CPU (Phenom-safe, OpenMP!). */
 uint32_t wall3_verify_all_33m_bilinear_cpu(
     const uint32_t *witness,

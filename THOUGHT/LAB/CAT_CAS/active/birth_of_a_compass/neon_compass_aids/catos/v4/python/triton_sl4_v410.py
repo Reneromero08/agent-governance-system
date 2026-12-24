@@ -693,6 +693,187 @@ def fused_rollout_sl4_turbo_q16_inverse(
     return dequantize_q16_i64(rec_i64, out_dtype=w_end.dtype, quant_scale=quant_scale)
 
 
+def _interleave_ebv43_blocks(
+    model: Any,
+    u_seq: torch.Tensor,
+    apply_translation: bool = True,
+) -> Tuple[torch.Tensor, Optional[torch.Tensor], int, float]:
+    """Pack Neon's step-interleaved multi-layer `EigenBuddyV4.3` (`blocks[0..L-1]`) into ONE fused sequence."""
+    bsz, t_steps, _ = u_seq.shape
+    blocks = list(model.blocks) if hasattr(model, "blocks") else [model.block]
+    n_layers = len(blocks)
+    dh = int(blocks[0].d_half)
+    q_scale = float(blocks[0].quant_scale) if float(blocks[0].quant_scale) > 0.0 else Q16_SCALE
+
+    sh_list = []
+    tr_list = []
+    any_trans = False
+    for blk in blocks:
+        sh, tr = blk.precompute_sequence_ops(u_seq, apply_translation=apply_translation)
+        if blk.shared_shear:
+            sh = sh.expand(bsz, t_steps, 4, dh, dh)
+        sh_list.append(sh.to(torch.float32))
+        if tr is not None:
+            any_trans = True
+            tr_list.append(tr.to(torch.float32))
+        else:
+            tr_list.append(torch.zeros(bsz, t_steps, 2 * dh, dtype=torch.float32, device=u_seq.device))
+
+    if n_layers == 1:
+        shears_f32 = sh_list[0]
+        trans_f32 = tr_list[0] if any_trans else None
+    else:
+        shears_f32 = torch.stack(sh_list, dim=2).reshape(bsz, t_steps * n_layers, 4, dh, dh).contiguous()
+        trans_f32 = torch.stack(tr_list, dim=2).reshape(bsz, t_steps * n_layers, 2 * dh).contiguous() if any_trans else None
+    return shears_f32, trans_f32, t_steps * n_layers, q_scale
+
+
+def fused_ebv43_multilayer_v410(
+    model: Any,
+    w0: torch.Tensor,
+    x_seq: torch.Tensor,
+    run_uncompute: bool = True,
+    inject_e_init: bool = True,
+) -> Dict[str, Any]:
+    """Zero-edit drop-in FP32/Int64-Q16 Triton accelerator for Neon's multi-layer `EigenBuddyV4.3`!"""
+    u_seq, c_final = model.build_conditioning_seq(x_seq)
+    shears_1, trans_1, t_eff, q_scale = _interleave_ebv43_blocks(model, u_seq, apply_translation=True)
+    e_q = model.block._quant(model.e_init) if inject_e_init else torch.zeros_like(model.e_init)
+    w0_f32 = w0.to(torch.float32)
+    e_f32 = e_q.to(torch.float32)
+
+    w1_in = w0_f32 + e_f32
+    w1_end = fused_rollout_sl4_turbo_q16(w1_in, shears_1, trans_1, t_steps=t_eff, quant_scale=q_scale)
+    w_rec1 = w0_f32
+    if run_uncompute:
+        with torch.no_grad():
+            w_rec1 = fused_rollout_sl4_turbo_q16_inverse(w1_end.detach(), shears_1.detach(), trans_1.detach() if trans_1 is not None else None, t_steps=t_eff, quant_scale=q_scale) - e_f32.detach()
+
+    w2_end = fused_rollout_sl4_turbo_q16(w_rec1, shears_1, None, t_steps=t_eff, quant_scale=q_scale)
+    w_rec2 = w_rec1
+    if run_uncompute:
+        with torch.no_grad():
+            w_rec2 = fused_rollout_sl4_turbo_q16_inverse(w2_end.detach(), shears_1.detach(), None, t_steps=t_eff, quant_scale=q_scale)
+
+    delta = (w1_end - w2_end).to(model.dtype)
+    logits = model.head(delta)
+    return {
+        "delta": delta,
+        "logits": logits,
+        "w1_dirty": w1_end,
+        "w_rec1": w_rec1,
+        "w_rec2": w_rec2,
+        "t_eff_steps": t_eff,
+        "c_final": c_final,
+    }
+
+
+def benchmark_ebv43_v410_bridge(device: torch.device) -> Dict[str, Any]:
+    """Benchmark Neon's unmodified Wave 72 `EigenBuddyV4.3` (n_layers=2, PhaseAttn) vs v4.10 Triton bridge!"""
+    lab_root = V4_DIR.parents[5]
+    if str(lab_root) not in sys.path:
+        sys.path.insert(0, str(lab_root))
+    from EIGEN_HOLO.eigen_buddy.core import EigenBuddyV4  # noqa: PLC0415
+
+    torch.manual_seed(4310)
+    bsz, t_steps, dh = 64, 32, 16
+    model = EigenBuddyV4(
+        in_dim=8,
+        d_half=dh,
+        c_clean=8,
+        hid_dim=48,
+        out_dim=16,
+        n_layers=2,
+        use_phase_attn=True,
+        quant_scale=Q16_SCALE,
+    ).to(device)
+    w0 = torch.round(torch.randn(bsz, 2 * dh, dtype=torch.float64, device=device) * 4.0 * Q16_SCALE) / Q16_SCALE
+    x_seq = torch.randn(bsz, t_steps, 8, dtype=torch.float64, device=device) * 0.2
+
+    # 1. Parity & exact 0-tick SHA-256 restore check (with 32x OOD dirty tape!)
+    model.zero_grad(set_to_none=True)
+    out_ref = model.catalytic_2pass(w0, x_seq, run_uncompute=True, reversible_grad=True)
+    out_ref["logits"].pow(2).mean().backward()
+    ref_grads = [p.grad.detach().clone() for p in model.parameters() if p.grad is not None]
+
+    model.zero_grad(set_to_none=True)
+    out_v410 = fused_ebv43_multilayer_v410(model, w0, x_seq, run_uncompute=True)
+    out_v410["logits"].pow(2).mean().backward()
+    v410_grads = [p.grad.detach().clone() for p in model.parameters() if p.grad is not None]
+
+    logit_rel_err = float(
+        (out_ref["logits"].float() - out_v410["logits"].float()).abs().max().item()
+        / max(1e-6, float(out_ref["logits"].abs().max().item()))
+    )
+    grad_rel_errs = [
+        float((a.float() - b.float()).abs().max().item() / max(1e-6, float(a.abs().max().item())))
+        for a, b in zip(ref_grads, v410_grads)
+    ]
+
+    # Exact 0-tick int64 restore on 32x OOD tape
+    w_ood = torch.round(torch.randn(bsz, 2 * dh, dtype=torch.float64, device=device) * 32.0 * Q16_SCALE) / Q16_SCALE
+    with torch.no_grad():
+        u_ood, _ = model.build_conditioning_seq(x_seq)
+        sh_ood, tr_ood, t_eff, qs = _interleave_ebv43_blocks(model, u_ood, apply_translation=True)
+        w_i64 = quantize_to_q16_i64(w_ood, qs)
+        tr_i64 = quantize_to_q16_i64(tr_ood, qs) if tr_ood is not None else None
+        e_i64 = triton_sl4_q16_raw_i64(w_i64, sh_ood, tr_i64, t_steps=t_eff, quant_scale=qs, is_inverse=False)
+        r_i64 = triton_sl4_q16_raw_i64(e_i64, sh_ood, tr_i64, t_steps=t_eff, quant_scale=qs, is_inverse=True)
+        ood32x_tick_err = int((w_i64 - r_i64).abs().max().item())
+        ood32x_sha_ok = bool(
+            hashlib.sha256(w_i64.cpu().numpy().tobytes()).hexdigest()
+            == hashlib.sha256(r_i64.cpu().numpy().tobytes()).hexdigest()
+        )
+
+    # 2. Head-to-head training step timing (forward + O(1) backward + exact uncompute!)
+    def _step_native_rev() -> None:
+        model.zero_grad(set_to_none=True)
+        o = model.catalytic_2pass(w0, x_seq, run_uncompute=True, reversible_grad=True)
+        o["logits"].pow(2).mean().backward()
+
+    def _step_native_eager() -> None:
+        model.zero_grad(set_to_none=True)
+        o = model.catalytic_2pass(w0, x_seq, run_uncompute=True, reversible_grad=False)
+        o["logits"].pow(2).mean().backward()
+
+    def _step_v410() -> None:
+        model.zero_grad(set_to_none=True)
+        o = fused_ebv43_multilayer_v410(model, w0, x_seq, run_uncompute=True)
+        o["logits"].pow(2).mean().backward()
+
+    def _time(fn, iters: int) -> float:
+        for _ in range(2):
+            fn()
+        torch.cuda.synchronize(device)
+        ev0 = torch.cuda.Event(enable_timing=True)
+        ev1 = torch.cuda.Event(enable_timing=True)
+        ev0.record()
+        for _ in range(iters):
+            fn()
+        ev1.record()
+        torch.cuda.synchronize(device)
+        return float(ev0.elapsed_time(ev1)) / iters
+
+    ms_native_rev = _time(_step_native_rev, iters=3)
+    ms_native_eager = _time(_step_native_eager, iters=4)
+    ms_v410 = _time(_step_v410, iters=12)
+
+    return {
+        "passed": bool(ood32x_tick_err == 0 and ood32x_sha_ok and logit_rel_err < 1e-3),
+        "model": "EigenBuddyV4.3 (n_layers=2, PhaseAttn, c_clean=8, d=32, B=64, T=32)",
+        "n_params": int(sum(p.numel() for p in model.parameters())),
+        "logit_rel_err_vs_fp64": round(logit_rel_err, 7),
+        "median_param_grad_rel_err": round(float(sorted(grad_rel_errs)[len(grad_rel_errs) // 2]), 7),
+        "ood32x_int64_tick_err": ood32x_tick_err,
+        "ood32x_sha256_exact": ood32x_sha_ok,
+        "native_ebv43_o1_rev_ms": round(ms_native_rev, 2),
+        "native_ebv43_eager_ms": round(ms_native_eager, 2),
+        "v410_triton_bridge_ms": round(ms_v410, 2),
+        "speedup_vs_native_o1_rev_x": round(ms_native_rev / max(1e-6, ms_v410), 2),
+        "speedup_vs_native_eager_x": round(ms_native_eager / max(1e-6, ms_v410), 2),
+    }
+
+
 # ---------------------------------------------------------------------------
 # 4. Standalone Reference & Head-to-Head Benchmark (Zero Dependency on EIGEN_HOLO!)
 # ---------------------------------------------------------------------------
