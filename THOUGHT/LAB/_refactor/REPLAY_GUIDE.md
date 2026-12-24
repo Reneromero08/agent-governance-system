@@ -331,6 +331,15 @@ Lean compilation and the named axiom reports. It does not certify an
 independent checker replay, the experimental claims or the external
 abc/RH development.
 
+### External abc and Riemann proofs
+
+The [external replay](abc_rh_437/README.md) builds both theorem modules
+and their project dependencies on Lean and Mathlib 4.37.1. It checks
+the [independently stated targets](abc_rh_437/Locked.lean), rejects two
+altered applications and rechecks the selected proofs with con-ron in
+verified mode. See the [research report](abc_rh_437/Arithmetic_geometry_and_catalysis.md)
+for what the shared proof paths establish and the limits for catalysis.
+
 ### Lab-wide path review
 
 Run `python -B -m _refactor.path_audit --detail` from the Lab. It reads

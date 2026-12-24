@@ -1,0 +1,660 @@
+{
+  "Lib.Analysis.Fourier.GaussianSum": [
+    [
+      "        rw [map_matrix_volume_pi_eq_smul_volume_pi det_ne, integral_smul_measure,",
+      "        rw [Matrix.toLin'_apply', map_matrix_volume_pi_eq_smul_volume_pi det_ne, integral_smul_measure,"
+    ]
+  ],
+  "Lib.ClassField.RayClass": [
+    [
+      "  rw [ofIdeal_apply, count_maximal, Finsupp.single_apply]",
+      "  rw [ofIdeal_apply, count_maximal, Finsupp.single_apply]\n  simp [eq_comm]"
+    ]
+  ],
+  "Lib.Combinatorics.Fermion": [
+    [
+      "grw [level,",
+      "have hx : 0 < x := Real.exp_pos _\n        grw [level,"
+    ],
+    [
+      "weights, sum_const]\n        simp [mul_add]",
+      "weights, sum_const]\n        simp [mul_add]\n        · intro i hi\n          exact Finset.sum_nonneg fun _ _ => pow_nonneg hx.le _\n        · exact Finset.prod_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => pow_nonneg hx.le _"
+    ]
+  ],
+  "Lib.Combinatorics.SurfaceMap.Division": [
+    [
+      "rw [MayJoin, size, counts",
+      "rw [MayJoin, size]\n  dsimp only\n  rw [counts"
+    ]
+  ],
+  "Lib.CommAlg.Affine.GenericPoint": [
+    [
+      "      adjoin k (range w) = ⊤ ∧ RingHom.ker (aeval w) = q := by",
+      "      adjoin k (range w) = ⊤ ∧ RingHom.ker (aeval (R := k) w).toRingHom = q := by"
+    ],
+    [
+      "  have ker_eq : RingHom.ker (aeval (π ∘ X)) = q := aeval_unique π ▸ q.ker_algebraMap_residueField",
+      "  have ker_eq : RingHom.ker (aeval (R := k) (π ∘ X)).toRingHom = q := aeval_unique π ▸ q.ker_algebraMap_residueField"
+    ],
+    [
+      "    ∃ z : ι → L, RingHom.ker (aeval z) = J ∧",
+      "    ∃ z : ι → L, RingHom.ker (aeval (R := k) z).toRingHom = J ∧"
+    ],
+    [
+      "    {y : ι → L} (zero : I ≤ RingHom.ker (aeval y)) :",
+      "    {y : ι → L} (zero : I ≤ RingHom.ker (aeval (R := k) y).toRingHom) :"
+    ],
+    [
+      "      RingHom.ker (aeval w) ∈ I.minimalPrimes ∧ SpecializesOver k w y := by",
+      "      RingHom.ker (aeval (R := k) w).toRingHom ∈ I.minimalPrimes ∧ SpecializesOver k w y := by"
+    ],
+    [
+      "  obtain ⟨q, minimal, le : q ≤ RingHom.ker (aeval y)⟩ := Ideal.exists_minimalPrimes_le zero",
+      "  obtain ⟨q, minimal, le : q ≤ RingHom.ker (aeval (R := k) y).toRingHom⟩ := Ideal.exists_minimalPrimes_le zero"
+    ],
+    [
+      "    (minimal : RingHom.ker (aeval u) ∈ (RingHom.ker (aeval w) ⊔ .span {f}).minimalPrimes) :",
+      "    (minimal : RingHom.ker (aeval (R := k) u).toRingHom ∈ (RingHom.ker (aeval (R := k) w).toRingHom ⊔ .span {f}).minimalPrimes) :"
+    ],
+    [
+      "  have special : RingHom.ker φ ≤ RingHom.ker (aeval u) := le_sup_left.trans minimal.le",
+      "  have special : RingHom.ker φ.toRingHom ≤ RingHom.ker (aeval (R := k) u).toRingHom := le_sup_left.trans minimal.le"
+    ],
+    [
+      "  have equations : ↑(RingHom.ker φ) ∪ {f} ⊆ (B : Set _) :=",
+      "  have equations : ↑(RingHom.ker φ.toRingHom) ∪ {f} ⊆ (B : Set _) :="
+    ],
+    [
+      "  rw [← (RingHom.ker (aeval w)).span_eq, ← Ideal.span_union] at minimal",
+      "  rw [← (RingHom.ker (aeval (R := k) w).toRingHom).span_eq, ← Ideal.span_union] at minimal"
+    ],
+    [
+      "    (minimal : RingHom.ker (aeval u) ∈ (Ideal.span F).minimalPrimes) {c : ℕ}",
+      "    (minimal : RingHom.ker (aeval (R := k) u).toRingHom ∈ (Ideal.span F).minimalPrimes) {c : ℕ}"
+    ],
+    [
+      "        .iteratedSection (l.map Subtype.val) ≤ RingHom.ker (aeval (R := k) z) from",
+      "        .iteratedSection (l.map Subtype.val) ≤ RingHom.ker (aeval (R := k) z).toRingHom from"
+    ],
+    [
+      "  have remains (n : ℕ) : J.colon {f ^ n} ≤ RingHom.ker (aeval z) := fun a mem ↦",
+      "  have remains (n : ℕ) : J.colon {f ^ n} ≤ RingHom.ker (aeval (R := k) z).toRingHom := fun a mem ↦"
+    ],
+    [
+      "  have zero : RingHom.ker (aeval z) ⊔ .span {f} ≤ RingHom.ker (aeval u) :=",
+      "  have zero : RingHom.ker (aeval (R := k) z).toRingHom ⊔ .span {f} ≤ RingHom.ker (aeval (R := k) u).toRingHom :="
+    ],
+    [
+      "  have := RingHom.ker_isPrime (aeval (R := k) y)",
+      "  have := RingHom.ker_isPrime (aeval (R := k) y).toRingHom"
+    ],
+    [
+      "  have prime := RingHom.ker_isPrime (aeval (R := k) z)",
+      "  have prime := RingHom.ker_isPrime (aeval (R := k) z).toRingHom"
+    ]
+  ],
+  "Lib.CommAlg.Affine.Nullstellensatz": [
+    [
+      "RingHom.ker φ ∧",
+      "RingHom.ker φ.toRingHom ∧"
+    ],
+    [
+      "RingHom.ker φ :=",
+      "RingHom.ker φ.toRingHom :="
+    ]
+  ],
+  "Lib.CommAlg.Augmentation": [
+    [
+      "LinearMap.ext (by simp)",
+      "LinearMap.ext (by intro x; change 1 ⊗ₜ[R] x = e 1 ⊗ₜ[R] x; rw [map_one])"
+    ],
+    [
+      "ker ε ^ (m",
+      "ker ε.toRingHom ^ (m"
+    ],
+    [
+      "ker ε := fun b",
+      "ker ε.toRingHom := fun b"
+    ]
+  ],
+  "Lib.CommAlg.Complete.Lifting": [
+    [
+      "⟨g, fun _ ↦ rfl⟩",
+      "{ toRingHom := g, commutes' := fun _ ↦ rfl }"
+    ],
+    [
+      "⟨g', fun r ↦ congr($base.symm r)⟩",
+      "{ toRingHom := g', commutes' := fun r ↦ congr($base.symm r) }"
+    ],
+    [
+      "⟨e.symm.toRingHom.comp x, fun r ↦ e.symm_apply_eq.2 congr($commutes r)⟩",
+      "{ toRingHom := e.symm.toRingHom.comp x, commutes' := fun r ↦ e.symm_apply_eq.2 congr($commutes r) }"
+    ],
+    [
+      "⟨τ, fun c ↦ ?_⟩",
+      "{ toRingHom := τ, commutes' := fun c ↦ ?_ }"
+    ]
+  ],
+  "Lib.CommAlg.Etale.Coordinates": [
+    [
+      "    RingHom.ker (includeRight : T →ₐ[S] B ⊗[S] T) =",
+      "    RingHom.ker (includeRight : T →ₐ[S] B ⊗[S] T).toRingHom ="
+    ],
+    [
+      "    (ker_eq : RingHom.ker ψ = (RingHom.ker π).map φ) :",
+      "    (ker_eq : RingHom.ker ψ.toRingHom = (RingHom.ker π.toRingHom).map φ.toRingHom) :"
+    ],
+    [
+      "  have ker_ν : RingHom.ker ν = RingHom.ker ψ := (ker_includeRight surjective).trans ker_eq.symm",
+      "  have ker_ν : RingHom.ker (ν : T →+* B ⊗[S] T) = RingHom.ker (ψ : T →+* C) := (ker_includeRight surjective).trans ker_eq.symm"
+    ],
+    [
+      "      RingHom.ker ψ = (RingHom.ker φ).map (algebraMap P _) :=",
+      "      RingHom.ker ψ.toRingHom = (RingHom.ker φ.toRingHom).map (algebraMap P _) :="
+    ],
+    [
+      "    RingHom.ker (killCompl (R := R) he) = Ideal.span (X '' (Set.range e)ᶜ) := by",
+      "    RingHom.ker (killCompl (R := R) he).toRingHom = Ideal.span (X '' (Set.range e)ᶜ) := by"
+    ],
+    [
+      "    (ker_eq : RingHom.ker π = Ideal.span (u '' (Set.range e)ᶜ)) :",
+      "    (ker_eq : RingHom.ker π.toRingHom = Ideal.span (u '' (Set.range e)ᶜ)) :"
+    ],
+    [
+      "theorem etale_of_surjective (ker_eq : RingHom.ker π = Ideal.span (Set.range u)) : Etale A T := by",
+      "theorem etale_of_surjective (ker_eq : RingHom.ker π.toRingHom = Ideal.span (Set.range u)) : Etale A T := by"
+    ],
+    [
+      "  have value (t) : e (ν t) = ψ t := by simp [e]",
+      "  have value (t) : e (ν t) = ψ t := by unfold e; rw [AlgEquiv.trans_apply, AlgEquiv.trans_apply]; simp"
+    ],
+    [
+      "    (by simp [ker_eq, ker_killCompl, Ideal.map_span, Set.image_image])",
+      "    (by rw [ker_eq, ker_killCompl]; simp [ Ideal.map_span, Set.image_image])"
+    ]
+  ],
+  "Lib.CommAlg.Etale.UnramifiedNormal": [
+    [
+      "(maximalIdeal O).comap φ",
+      "(maximalIdeal O).comap φ.toRingHom"
+    ]
+  ],
+  "Lib.CommAlg.IntegralExtension.DualBases": [
+    [
+      "RingHom.ker (μ y)",
+      "RingHom.ker (μ y).toRingHom"
+    ],
+    [
+      "let δ := lmul' (S := E) A",
+      "let δ := (lmul' (S := E) A).toRingHom"
+    ]
+  ],
+  "Lib.CommAlg.Localization.Specialization": [
+    [
+      "RingHom.ker (MvPolynomial.aeval x)",
+      "RingHom.ker (MvPolynomial.aeval (R := R) x).toRingHom"
+    ],
+    [
+      "⟨φ, fun r ↦ congr($commutes r)⟩",
+      "{ toRingHom := φ, commutes' := fun r ↦ congr($commutes r) }"
+    ],
+    [
+      "RingHom.ker (MvPolynomial.aeval (R := R) (f ∘ x))",
+      "RingHom.ker (MvPolynomial.aeval (R := R) (f ∘ x)).toRingHom"
+    ]
+  ],
+  "Lib.Elimination.Root.Basic": [
+    [
+      "    (minimal : RingHom.ker (aeval w) ∈ (Ideal.span F).minimalPrimes) [Finite τ] {e : τ → κ}",
+      "    (minimal : RingHom.ker (aeval (R := k) w).toRingHom ∈ (Ideal.span F).minimalPrimes) [Finite τ] {e : τ → κ}"
+    ]
+  ],
+  "Lib.Elimination.Variety.Noether": [
+    [
+      "    (related : (RingHom.ker (aeval (R := k) x)).ProjectsToDegree n D) {y : ν → A}",
+      "    (related : (RingHom.ker (aeval (R := k) x).toRingHom).ProjectsToDegree n D) {y : ν → A}"
+    ],
+    [
+      "  simpa [aeval_bind₁, Matrix.toMvPolynomial, aeval_monomial, ← Algebra.smul_def, eq] using",
+      "  simpa [comp_aeval_apply, Matrix.toMvPolynomial, aeval_monomial, ← Algebra.smul_def, eq] using"
+    ]
+  ],
+  "Lib.Entropy.Basic": [
+    [
+      "by grw [le, total, sum_const, card_univ, nsmul_eq_mul]",
+      "by\n        grw [le, total, sum_const, card_univ, nsmul_eq_mul]\n        exact Finset.sum_pos (fun _ _ => Real.exp_pos _) (by simp [t])"
+    ]
+  ],
+  "Lib.Field.Automorphism.Complex": [
+    [
+      "  refine congrArg _ (le_antisymm ?_ fun σ fixes ↦ ⟨.ofRingEquiv fun a ↦ fixes ⟨_, a, rfl⟩, rfl⟩)",
+      "  refine congrArg _ (le_antisymm ?_ fun σ fixes ↦ ⟨.ofCommutes σ fun a ↦ fixes ⟨_, a, rfl⟩, rfl⟩)"
+    ]
+  ],
+  "Lib.Field.Automorphism.Galois": [
+    [
+      "⟨ι', RingHom.congr_fun agree⟩",
+      "{ toRingHom := ι', commutes' := RingHom.congr_fun agree }"
+    ]
+  ],
+  "Lib.Field.Automorphism.Steinitz": [
+    [
+      "    (ker_eq : RingHom.ker ι = RingHom.ker ι'",
+      "    (ker_eq : RingHom.ker ι.toRingHom = RingHom.ker ι'.toRingHom"
+    ],
+    [
+      "    {ι ι' : R →ₐ[k] L} (ker_eq : RingHom.ker ι = RingHom.ker ι'",
+      "    {ι ι' : R →ₐ[k] L} (ker_eq : RingHom.ker ι.toRingHom = RingHom.ker ι'.toRingHom"
+    ],
+    [
+      "ℵ₀) {ι ι' : R →ₐ[k] L} (ker_eq : RingHom.ker ι = RingHom.ker ι'",
+      "ℵ₀) {ι ι' : R →ₐ[k] L} (ker_eq : RingHom.ker ι.toRingHom = RingHom.ker ι'.toRingHom"
+    ],
+    [
+      "RingHom.ker (aeval (R := F) a) = RingHom.ker (aeval (R := F) b)",
+      "RingHom.ker (aeval (R := F) a).toRingHom = RingHom.ker (aeval (R := F) b).toRingHom"
+    ],
+    [
+      "    rw [minpoly.ker_aeval_eq_span_minpoly",
+      "    rw [AlgHom.toRingHom_eq_coe, AlgHom.toRingHom_eq_coe, minpoly.ker_aeval_eq_span_minpoly"
+    ],
+    [
+      "\n/-!\n",
+      "\nset_option synthInstance.maxHeartbeats 100000\n\n/-!\n"
+    ],
+    [
+      "  exact ⟨.ofRingEquiv (f := σ) fun c ↦ by simpa using value (algebraMap k R c), value⟩",
+      "  exact ⟨.ofCommutes σ fun c ↦ by simpa using value (algebraMap k R c), value⟩"
+    ]
+  ],
+  "Lib.Field.Embedding": [
+    [
+      "  exact ⟨⟨j, fun c ↦ by simpa using value (C c)⟩, _root_.funext fun i ↦ by simpa using value (X i)⟩",
+      "  exact ⟨{ toRingHom := j, commutes' := fun c ↦ by simpa using value (C c) }, _root_.funext fun i ↦ by simpa using value (X i)⟩"
+    ]
+  ],
+  "Lib.Field.LinearDisjointness.Basic": [
+    [
+      "  exact (adjoin_image_of_adjoin_eq_top ⟨φ, h.commutes⟩ top).trans h.adjoin_eq_top",
+      "  exact (adjoin_image_of_adjoin_eq_top { toRingHom := φ, commutes' := h.commutes } top).trans h.adjoin_eq_top"
+    ],
+    [
+      "    hx.isAlgebraic_apply ⟨φ, h.commutes⟩ _ fun i ↦ Algebra.subset_adjoin ⟨i, rfl⟩",
+      "    hx.isAlgebraic_apply { toRingHom := φ, commutes' := h.commutes } _ fun i ↦ Algebra.subset_adjoin ⟨i, rfl⟩"
+    ],
+    [
+      "    Algebra.TensorProduct.productLeftAlgHom (Algebra.ofId F L) ⟨φ, h.commutes⟩",
+      "    Algebra.TensorProduct.productLeftAlgHom (Algebra.ofId F L) { toRingHom := φ, commutes' := h.commutes }"
+    ],
+    [
+      "  let j : L →ₐ[F] L' := (AlgHom.liftEquiv k F K L' ⟨ψ, h'.commutes⟩).comp e.symm",
+      "  let j : L →ₐ[F] L' := (AlgHom.liftEquiv k F K L' { toRingHom := ψ, commutes' := h'.commutes }).comp e.symm"
+    ]
+  ],
+  "Lib.Field.PointSpecialization": [
+    [
+      "    vanishingIdeal K {a : σ → L | SpecializesOver K x a} = RingHom.ker (aeval x) :=",
+      "    vanishingIdeal K {a : σ → L | SpecializesOver K x a} = RingHom.ker (aeval (R := K) x).toRingHom :="
+    ],
+    [
+      "  have := RingHom.ker_isPrime (aeval (R := K) x)",
+      "  have := RingHom.ker_isPrime (aeval (R := K) x).toRingHom"
+    ],
+    [
+      "  IsPrime.vanishingIdeal_zeroLocus (RingHom.ker (aeval x))",
+      "  IsPrime.vanishingIdeal_zeroLocus (RingHom.ker (aeval (R := K) x).toRingHom)"
+    ]
+  ],
+  "Lib.Field.Transcendence.Basis": [
+    [
+      "RingHom.ker π ↔ a ∈",
+      "RingHom.ker π.toRingHom ↔ a ∈"
+    ],
+    [
+      "RingHom.ker π ↔ S ⊆",
+      "RingHom.ker π.toRingHom ↔ S ⊆"
+    ]
+  ],
+  "Lib.Height.Roots": [
+    [
+      "    absLogHeight_eq_zero_of_eq_zero_or_one (by rintro ⟨_ | _, t⟩ <;> simp [A, em'])",
+      "    absLogHeight_eq_zero_of_eq_zero_or_one (by rintro ⟨_ | _, t⟩ <;> simp only [A] <;> split <;> simp)"
+    ]
+  ],
+  "Lib.LinearAlgebra.Aeval": [
+    [
+      "  exact (LinearMap.IsIdempotentElem.isProj_range _ (idem.map toLinAlgEquiv')).trace",
+      "  rw [← Matrix.finrank_range_mulVecLin]\n  exact (LinearMap.IsIdempotentElem.isProj_range _ (idem.map toLinAlgEquiv')).trace"
+    ]
+  ],
+  "Lib.LinearAlgebra.Nilpotent.MatrixExponential": [
+    [
+      "simpa [pow_add, ← toLin'_pow]",
+      "simpa [pow_add, ← Matrix.mulVecLin_pow, ← Matrix.mulVec_mulVec]"
+    ]
+  ],
+  "Lib.LinearAlgebra.Rank.Basic": [
+    [
+      "simp [← toLin'_apply', LinearMap.range_comp, Submodule.map_top]",
+      "rw [← toLin'_apply', Matrix.toLin'_toMatrix']\n  simp [LinearMap.range_comp, Submodule.map_top]"
+    ]
+  ],
+  "Lib.LinearAlgebra.Rank.Factorization": [
+    [
+      "exists_range_mulVecLin_eq_of_finrank_le (by simpa)",
+      "exists_range_mulVecLin_eq_of_finrank_le (by simpa [Matrix.finrank_range_mulVecLin] using hM)"
+    ]
+  ],
+  "Lib.LinearAlgebra.Small.Relations": [
+    [
+      "Finsupp.single_apply, Subtype.coe_eq_iff, hi]",
+      "Finsupp.single_apply, Subtype.coe_eq_iff, hi]\n    rw [Finset.sum_eq_single_of_mem ⟨i, hi⟩ (by simp)]\n    · simp\n    · intro b hb hne\n      exact if_neg fun h => hne (Subtype.ext h.symm)"
+    ]
+  ],
+  "Lib.LinearAlgebra.Spectrum.MinimalDegree": [
+    [
+      "/-- Conjugate matrices have minimal polynomials of the same degree. -/",
+      "set_option maxHeartbeats 800000 in\n/-- Conjugate matrices have minimal polynomials of the same degree. -/"
+    ],
+    [
+      "    exact Submodule.mem_span_range_pow_iff.2 ⟨P, form, by simp⟩",
+      "    exact Submodule.mem_span_range_pow_iff.2 ⟨P, form, MvPolynomial.aeval_X_left_apply P⟩"
+    ]
+  ],
+  "Lib.NumberField.Ideal.Count": [
+    [
+      "  have two_mul_le := (InfinitePlace",
+      "  unfold minkowskiNormBound at norm_le\n  have two_mul_le := (InfinitePlace"
+    ]
+  ],
+  "Lib.NumberField.Place.Average": [
+    [
+      "⟨φ.1, RingHom.congr_fun φ.2⟩",
+      "{ toRingHom := φ.1, commutes' := RingHom.congr_fun φ.2 }"
+    ],
+    [
+      "⟨φ, φ.comp_algebraMap⟩",
+      "⟨φ.toRingHom, φ.comp_algebraMap⟩"
+    ]
+  ],
+  "Lib.NumberField.Presentation.ShortPolynomial": [
+    [
+      "abbrev vanishingIdealAt : Ideal (MvPolynomial (𝓞 F) B) := RingHom.ker value",
+      "abbrev vanishingIdealAt : Ideal (MvPolynomial (𝓞 F) B) := RingHom.ker (value (F := F) (B := B)).toRingHom"
+    ]
+  ],
+  "Lib.Polynomial.Divisibility.Relations": [
+    [
+      "RingHom.ker (aeval x) :=",
+      "RingHom.ker (aeval (R := k) x).toRingHom :="
+    ],
+    [
+      "RingHom.ker_isPrime (aeval (R := R) x)",
+      "RingHom.ker_isPrime (aeval (R := R) x).toRingHom"
+    ]
+  ],
+  "Lib.Polynomial.Homogeneous.Homogenize": [
+    [
+      "aeval_homogenize hp (x := X)] <;> simp",
+      "aeval_homogenize hp (x := X)] <;> simp [aeval_X_left_apply]"
+    ],
+    [
+      "simp only [dehomogenize_monomial, coeff_monomial, same]",
+      "have same' : μ = a.some ↔ μ.optionElim (d - μ.degree) = a :=\n      eq_comm.trans (same.trans eq_comm)\n    simp only [dehomogenize_monomial, coeff_monomial, same']"
+    ]
+  ],
+  "Lib.Polynomial.Multivariate.Taylor": [
+    [
+      "congr(RingHom.ker $comp_eq)",
+      "congrArg (fun f => RingHom.ker (AlgHom.toRingHom f)) comp_eq"
+    ],
+    [
+      ".comap (aeval φ) =",
+      ".comap (aeval (R := R) φ).toRingHom ="
+    ]
+  ],
+  "Lib.Polynomial.ProjectiveLine.Expansion": [
+    [
+      "    (by simp [coeff_zero_onLine]) (onLine X v P) j k",
+      "    (by simp [coeff_zero_onLine, aeval_X_left_apply]) (onLine X v P) j k"
+    ],
+    [
+      "    simp [expansion, Matrix.toMvPolynomial, Matrix.mul_apply, ← MvPolynomial.C_mul_X_eq_monomial,",
+      "    simp [expansion, MvPolynomial.bind₁_X_right, Matrix.toMvPolynomial, Matrix.mul_apply, ← MvPolynomial.C_mul_X_eq_monomial,"
+    ],
+    [
+      "  hF.imp fun _ => .imp_right fun hF => by simpa using hF.aeval _ γ.toMvPolynomial_isHomogeneous",
+      "  hF.imp fun _ => .imp_right fun hF => by simpa [MvPolynomial.aeval_eq_bind₁] using hF.aeval _ γ.toMvPolynomial_isHomogeneous"
+    ]
+  ],
+  "Lib.Polynomial.ProjectiveLine.JetMatrix": [
+    [
+      "    simp [formRows, monomials]",
+      "    simp [formRows, monomials, MvPolynomial.bind₁_X_right]"
+    ]
+  ],
+  "Lib.Polynomial.ProjectiveLine.RationalMap": [
+    [
+      "open MvPolynomial (bind₁ isHomogeneous_X_pow isHomogeneous_C_mul_X)",
+      "open MvPolynomial (bind₁ isHomogeneous_X_pow isHomogeneous_C_mul_X)\nattribute [local simp] MvPolynomial.bind₁_X_right"
+    ]
+  ],
+  "Lib.Representation.Character": [
+    [
+      "MonoidAlgebra.basis, Finsupp.single_apply]",
+      "MonoidAlgebra.basis, Finsupp.single_apply, eq_comm]"
+    ]
+  ],
+  "Lib.Valuation.Gauss.Family": [
+    [
+      "simp [isGaussFamily_iff, ← aeval_def, Function.comp_def]",
+      "simp [isGaussFamily_iff, MvPolynomial.comp_aeval_apply, Function.comp_def]"
+    ]
+  ],
+  "Lib.Valuation.Inertia.Field": [
+    [
+      "  let S := (𝔪.comap j).primeCompl",
+      "  let S := (𝔪.comap j.toRingHom).primeCompl"
+    ]
+  ],
+  "Lib.WittJet.Ball": [
+    [
+      "omit [Fact p.Prime] in\ntheorem mono (hx : v.WittSizeLE K n c x) (le : c ≤ c') : v.WittSizeLE K n c' x :=",
+      "\ntheorem mono (hx : v.WittSizeLE K n c x) (le : c ≤ c') : v.WittSizeLE K n c' x :="
+    ],
+    [
+      "omit [Fact p.Prime] in\n/-- If `x` has size at most `c ≥ 0` in a positive depth, then `log |x₀| ≤ c`, where `log 0 = 0`. -/",
+      "\n/-- If `x` has size at most `c ≥ 0` in a positive depth, then `log |x₀| ≤ c`, where `log 0 = 0`. -/"
+    ],
+    [
+      "variable [v.IsTrivialOn K] {v' : Valuation T ℝ≥0} [v'.IsTrivialOn K] {c : ℝ}",
+      "variable [Fact p.Prime] [v.IsTrivialOn K] {v' : Valuation T ℝ≥0} [v'.IsTrivialOn K] {c : ℝ}"
+    ],
+    [
+      "variable [Fact p.Prime] {f : S →+* T} (extends_eq : ∀ a, v' (f a) = v a)",
+      "variable {f : S →+* T} (extends_eq : ∀ a, v' (f a) = v a)"
+    ]
+  ],
+  "Lib.WittJet.Basic": [
+    [
+      "variable [Fact p.Prime]",
+      "-- The prime instance is already needed by WittVector itself."
+    ],
+    [
+      "variable (p : ℕ) (K : Type*)",
+      "variable (p : ℕ) [Fact p.Prime] (K : Type*)"
+    ]
+  ],
+  "Lib.WittJet.Isobaric": [
+    [
+      "omit [Fact p.Prime] in\ntheorem IsIsobaricBelow.coeff_zero_mem",
+      "theorem IsIsobaricBelow.coeff_zero_mem"
+    ],
+    [
+      "omit [Fact p.Prime] in\ntheorem IsIsobaricBelow.mono",
+      "theorem IsIsobaricBelow.mono"
+    ]
+  ],
+  "Lib.WittJet.PolynomialMap": [
+    [
+      "variable {ι : Type*} {p : ℕ} {K : Type*} [Field K] {n : ℕ} {V V' : Type*}",
+      "variable {ι : Type*} {p : ℕ} [Fact p.Prime] {K : Type*} [Field K] {n : ℕ} {V V' : Type*}"
+    ],
+    [
+      "theorem const_mem_polynomialMaps [Fact p.Prime] (hf : f ∈ polynomialMaps p A) :",
+      "theorem const_mem_polynomialMaps (hf : f ∈ polynomialMaps p A) :"
+    ],
+    [
+      "theorem add_mem_polynomialMaps [Fact p.Prime] (hf : f ∈ polynomialMaps p A) (w) {A'}",
+      "theorem add_mem_polynomialMaps (hf : f ∈ polynomialMaps p A) (w) {A'}"
+    ],
+    [
+      "theorem coeff_mem_of_forall_polynomialMap_mem [Infinite K] [Fact p.Prime] {g : JetRing K ι n}",
+      "theorem coeff_mem_of_forall_polynomialMap_mem [Infinite K] {g : JetRing K ι n}"
+    ],
+    [
+      "theorem exists_ne_zero_forall_eval_ne_zero_iff [Fact p.Prime] [Fintype ι]",
+      "theorem exists_ne_zero_forall_eval_ne_zero_iff [Fintype ι]"
+    ]
+  ],
+  "New.Foundations.RankModule.Subquotient": [
+    [
+      "simpa using N.mul_mem (column",
+      "simpa [Algebra.algebraMap_eq_smul_one, Matrix.mul_smul, Matrix.smul_mul] using N.mul_mem (column"
+    ]
+  ],
+  "New.Lift.Residue.Supermodular": [
+    [
+      "  · exact shearedClass_eq_zero.2 ⟨mem_sup_left hx, hy⟩",
+      "  · exact shearedClass_eq_zero.2 ⟨Ideal.mem_sup_left hx, hy⟩"
+    ]
+  ],
+  "New.ModP.Plane.Polynomials": [
+    [
+      "  have zero (v) (P : MvPolynomial ι R) : polar v 0 P = P := by simp [polar, coeff_zero_onLine]",
+      "  have zero (v) (P : MvPolynomial ι R) : polar v 0 P = P := by simp [polar, coeff_zero_onLine, aeval_X_left_apply]"
+    ]
+  ],
+  "New.Model.Adelic.Lattices.BuiltFrom": [
+    [
+      "simpa [Sub.mem_mapSup, onTuples_fromCols, and_right_comm]\n      using fun _ _ _ _ _ _ => ⟨0, zero_mem _⟩",
+      "simp [Sub.mem_mapSup, onTuples_fromCols, and_right_comm]\n    exact fun _ _ _ _ => ⟨0, zero_mem _⟩"
+    ]
+  ],
+  "New.Vojta.AuxiliaryPolynomial.Level": [
+    [
+      "omit [Fact p.Prime] in\ntheorem isIsobaricWithPole_two : x.IsIsobaricWithPole 𝒜 2 c t ↔",
+      "\ntheorem isIsobaricWithPole_two : x.IsIsobaricWithPole 𝒜 2 c t ↔"
+    ],
+    [
+      "omit [Fact p.Prime] in\ntheorem IsIsobaricBelow.withPole (hx : x.IsIsobaricBelow 𝒜 n c) : x.IsIsobaricWithPole 𝒜 n c t :=",
+      "\ntheorem IsIsobaricBelow.withPole (hx : x.IsIsobaricBelow 𝒜 n c) : x.IsIsobaricWithPole 𝒜 n c t :="
+    ],
+    [
+      "variable {p : ℕ} {K : Type*} [CommRing K]",
+      "variable {p : ℕ} [Fact p.Prime] {K : Type*} [CommRing K]"
+    ],
+    [
+      "variable [Fact p.Prime] [CharP K p]",
+      "variable [CharP K p]"
+    ]
+  ],
+  "New.WittVanishing.CriticalValue.Defs": [
+    [
+      "    C x ∈ I.comap (value (F := F)) ^ n :=",
+      "    C x ∈ I.comap (value (F := F) (B := 𝓞 F)).toRingHom ^ n :="
+    ],
+    [
+      "    (hP : P ∈ v.asIdeal.comap value ^ criticalValueExponent (m + 1) v)",
+      "    (hP : P ∈ v.asIdeal.comap (value (F := F) (B := 𝓞 F)).toRingHom ^ criticalValueExponent (m + 1) v)"
+    ],
+    [
+      "  have taylor (I : Ideal (𝓞 F)) (j) : I.comap (value (F := F)) ^ (j + m) ≤ W (I ^ j) :=",
+      "  have taylor (I : Ideal (𝓞 F)) (j) : I.comap (value (F := F) (B := 𝓞 F)).toRingHom ^ (j + m) ≤ W (I ^ j) :="
+    ],
+    [
+      "      v.asIdeal.comap value ^ criticalValueExponent n v) :",
+      "      v.asIdeal.comap (value (F := F) (B := 𝓞 F)).toRingHom ^ criticalValueExponent n v) :"
+    ],
+    [
+      "  have error : C x - Q - c.1 ∈ 𝔭.comap value ^ e :=",
+      "  have error : C x - Q - c.1 ∈ 𝔭.comap (value (F := F) (B := 𝓞 F)).toRingHom ^ e :="
+    ],
+    [
+      "    sub_mem close (Ideal.le_comap_pow R.subtype (K := 𝔭.comap value) e hc)",
+      "    sub_mem close (Ideal.le_comap_pow R.subtype (K := 𝔭.comap (value (F := F) (B := 𝓞 F)).toRingHom) e hc)"
+    ]
+  ],
+  "New.WittVanishing.CriticalValue.ShortRelations": [
+    [
+      "        classical simp [M, coeff_monomial, ne_of_mem_of_not_mem hm (order α lt)]",
+      "        classical simp [M, coeff_monomial, (ne_of_mem_of_not_mem hm (order α lt)).symm]"
+    ]
+  ],
+  "New.WittVanishing.FiltrationLiouville.ModPrimes": [
+    [
+      "    ext ω (α | α) <;> simp [sheared, linearMap_toLin', Matrix.fromBlocks_map,",
+      "    ext ω (α | α) <;> simp [sheared, -Matrix.toLin'_apply', linearMap_toLin', Matrix.fromBlocks_map,"
+    ]
+  ],
+  "New.WittVanishing.Interpolant.Fractions": [
+    [
+      "          rw_mod_cast [← coeff_sub, ← eq, coeff_smul, smul_eq_mul, abs_mul, abs_of_pos N_pos]",
+      "          rw_mod_cast [← MvPolynomial.coeff_sub, ← eq, MvPolynomial.coeff_smul, smul_eq_mul, abs_mul, abs_of_pos N_pos]"
+    ]
+  ],
+  "New.WittVanishing.JetDuality.Pairing": [
+    [
+      "    simp [eval_zero, substitute, hom_bind₁, Function.update_apply, apply_ite]",
+      "    simp [eval_zero, substitute, aeval_eq_bind₁, hom_bind₁, Function.update_apply, apply_ite]"
+    ]
+  ],
+  "New.WittVanishing.JetElimination.Eliminant": [
+    [
+      "  simp [← hasseDeriv_eq_coeff_taylor, coeff_monomial, apply_ite C,",
+      "  simp [← hasseDeriv_eq_coeff_taylor, coeff_monomial, apply_ite C, eq_comm,"
+    ],
+    [
+      "    Matrix.ext fun k β ↦ by simp [rows, start, taylorRow, coeff_monomial, Matrix.one_apply]",
+      "    Matrix.ext fun k β ↦ by simp [rows, start, taylorRow, coeff_monomial, Matrix.one_apply, eq_comm]"
+    ]
+  ],
+  "New.WittVanishing.OneDenominator.ReductionToForms": [
+    [
+      "abbrev pointIdeal := Ideal.comap (padicEval 𝕜 n (S.solutionPoint Y.stage)) ⊥",
+      "abbrev pointIdeal := Ideal.comap (padicEval 𝕜 n (S.solutionPoint Y.stage)).toRingHom ⊥"
+    ],
+    [
+      "    ⟨mem.1, le_integralClosure (mem_sup_left (mul_mem_left _ _ mem.2))⟩",
+      "    ⟨mem.1, le_integralClosure (Ideal.mem_sup_left (mul_mem_left _ _ mem.2))⟩"
+    ],
+    [
+      "  have error : (ζ - (υ + δ)) ^ m ∈ J := mem_sup_right (pow_mem_pow Y.numeratorForm_sub_mem m)",
+      "  have error : (ζ - (υ + δ)) ^ m ∈ J := Ideal.mem_sup_right (pow_mem_pow Y.numeratorForm_sub_mem m)"
+    ],
+    [
+      "    (mem_sup_left (mem_span_singleton_self _)) denominator error",
+      "    (Ideal.mem_sup_left (mem_span_singleton_self _)) denominator error"
+    ],
+    [
+      "    use T̄ * δ ^ 4, mem_sup_right (mem_span_singleton_self _)",
+      "    use T̄ * δ ^ 4, Ideal.mem_sup_right (mem_span_singleton_self _)"
+    ],
+    [
+      "    use a, mem_sup_left ha",
+      "    use a, Ideal.mem_sup_left ha"
+    ]
+  ],
+  "New.WittVanishing.OneDenominator.Rounds": [
+    [
+      "    (pow_le_pow_right (by lia)).trans (Y.integralClosure_pow_le i hi _)",
+      "    (Ideal.pow_le_pow_right (by lia)).trans (Y.integralClosure_pow_le i hi _)"
+    ]
+  ],
+  "New.WittVanishing.OneDenominator.SolutionAtPrime": [
+    [
+      "    simpa using form.aeval_mem ℳ (x := X) fun v ↦ by",
+      "    simpa [MvPolynomial.aeval_X_left_apply] using form.aeval_mem ℳ (x := X) fun v ↦ by"
+    ]
+  ]
+}

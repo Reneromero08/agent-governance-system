@@ -1,0 +1,219 @@
+{
+  "compiler": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "formalgen": "4.37.1",
+  "roots": [
+    "Theorems.Abc",
+    "Theorems.Riemann"
+  ],
+  "files": 649,
+  "ported": 59,
+  "flags": [
+    "-j2",
+    "-DautoImplicit=false",
+    "-DmaxSynthPendingDepth=3",
+    "-Dlinter.concreteInstances=false"
+  ],
+  "axiom_reports": {
+    "Verify": [
+      "'certifiedABC' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'checkedABC' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'certifiedRH' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'AdelicModel.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'certifiedDirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'certifiedDedekind' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'lockedRH_matches' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Theorems.abc' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Theorems.abc_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Theorems.abc_finite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Theorems.abc_int' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Theorems.riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Theorems.generalizedRiemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Theorems.extendedRiemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Theorems.extendedRiemannHypothesis_entire' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Theorems.exists_continuation_dedekindZeta' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "Compass": [
+      "'aligned' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'residual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'loss' does not depend on any axioms",
+      "'repair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "controls": [
+    {
+      "test": "exponent",
+      "source_sha256": "15730d69096dd2d1e13f24b75bc829e4a82638397db1cee5d32b7052428b053b",
+      "rejection": [
+        "<stdin>:22:13: error: Type mismatch",
+        "  Theorems.abc h",
+        "has type",
+        "  ∃ K, ∀ (a b c : ℕ), 0 < a → 0 < b → a.Coprime b → a + b = c → ↑c ≤ K * ↑(radical (a * b * c)) ^ (1 + ε)",
+        "but is expected to have type",
+        "  ∃ K, ∀ (a b c : ℕ), 0 < a → 0 < b → a.Coprime b → a + b = c → ↑c ≤ K * ↑(radical (a * b * c)) ^ (1 - ε)"
+      ]
+    },
+    {
+      "test": "line",
+      "source_sha256": "182c90dbe2967fbc9cf1a815d8d5123375153fd5ab214bbda84e4b954e27799d",
+      "rejection": [
+        "<stdin>:13:21: error: Type mismatch",
+        "  Theorems.riemannHypothesis",
+        "has type",
+        "  RiemannHypothesis",
+        "but is expected to have type",
+        "  WrongRH"
+      ]
+    }
+  ],
+  "proof_paths": [
+    "Theorems.abc -> Abc.le_exp_mul_radical_rpow -> Abc.log_le_of_add_eq -> Abc.absLogHeight₁_le_logRadical_rat -> Abc.abc_inequality_slope_one -> Abc.SlopeOne.mul_absLogHeight₁_sub_logRadical_lt -> Abc.FormBounds.mul_absLogHeight₁_lt_mul_logRadical_add -> Abc.FormBounds.mul_absLogHeight₁_lt -> WittVanishing.Atlas.affineAbsLogHeight_lt -> WittVanishing.Atlas.exists_vanishingChain -> WittVanishing.Gluing.hasVanishingChain -> WittVanishing.Gluing.hasVanishing -> WittVanishing.InVanishingRange.exists_hasVanishing -> WittVanishing.InVanishingRange.exists_heightScales -> DigitHeight.exists_heightScales -> AdelicModel.nonempty",
+    "Theorems.riemannHypothesis -> Theorems.Bridge.re_eq_half_of_LFunction_eq_zero -> Theorems.Bridge.re_eq_half_of_entireZeta_eq_zero -> NumberField.riemannHypothesis -> ExplicitFormula.exists_hasLadderBound -> ExplicitFormula.exists_castelnuovoSeveri -> AdelicModel.nonempty"
+  ],
+  "effective_sha256": {
+    "Lib.Analysis.Fourier.GaussianSum": "a961dc0c935a913b7ff3642808a2c95f83935520e4ef871381b59bd0cf194756",
+    "Lib.ClassField.RayClass": "ed0ab5184aabd99179969d33f18ace1ad436d2d7f78ac1fcc6afcd0c3a230d03",
+    "Lib.Combinatorics.Fermion": "7bebe3d9a80e1ad1d0049388489014d839086fe90ab145fce87bb6163ca7024d",
+    "Lib.Combinatorics.SurfaceMap.Division": "0730ab5a443874691f6443a72bae8c49f138ed72b35e2ca3f31b8dcbf4f09fcc",
+    "Lib.CommAlg.Affine.GenericPoint": "b2a55b30a16c4f277c67d3340f2208b953186eb4c481efc098405619b8bfbdc5",
+    "Lib.CommAlg.Affine.Nullstellensatz": "2bff1d086942bfd4a0c8d4558b1a0f3b25f704663ac6040925a7ed0c2ae1c1ff",
+    "Lib.CommAlg.Augmentation": "3657d6f7bf7f710df1ef51fb61213578b42335f738b6c0263b9e912f81e38586",
+    "Lib.CommAlg.Complete.Lifting": "6a6f0f3d9e91d2976f627148b15cd2b82cc379ee900c94e421128461e4b2c724",
+    "Lib.CommAlg.Etale.Coordinates": "1ea6e717ce64f32078832fe06cf6640ddd0361c2dc7ae3919830fd4decde04f7",
+    "Lib.CommAlg.Etale.UnramifiedNormal": "1b03cc8b402b04e811e5749718d372383d546140dc35585416c89ed2193ffb4d",
+    "Lib.CommAlg.IntegralExtension.DualBases": "8b6a357215a5cfc3ed6f80c5f758caca414d22da0db4eb93d3b432267765159d",
+    "Lib.CommAlg.Localization.Specialization": "9a5b04eeb48d2b22301a771848b448e0c9da77238a22a51479734fc06f7a0611",
+    "Lib.Elimination.Root.Basic": "10c9122d3e9e74ee7547a1866152972da71846ac93f80f64bdfda6c488006746",
+    "Lib.Elimination.Variety.Noether": "eb22d51f4aa9866d4703e76ea8d34917c3cd806cef0d3daaf414f6287983e84a",
+    "Lib.Entropy.Basic": "771992d93354951baf0b521c15e2739285a343938976ae1d5c2b3eab2b75881c",
+    "Lib.Field.Automorphism.Complex": "f96a0ab44d76ce4ef02919488f9eed9a77dd05252fc9006ce88b132870743534",
+    "Lib.Field.Automorphism.Galois": "5fab73532c8a70f2943c429c89bdcf3d9b06903dc2ec0a2f4c31be3c1ea509d3",
+    "Lib.Field.Automorphism.Steinitz": "af9562eb5f179e1acbd5a5984b9014678a248c6cec34acd8847e54f8b04567e7",
+    "Lib.Field.Embedding": "547d243d82bfbab88462a5487c4f6a8d916a5594c36fd68f67c9e0072195c4b4",
+    "Lib.Field.LinearDisjointness.Basic": "04d72a0bd87fb6191acefa8857ce34cd928de8049e6cf3267fcc942881941a49",
+    "Lib.Field.PointSpecialization": "35bceb63b6c36fb8c115459a31aafa67a3297415f3c690ac0fc999e389d733bf",
+    "Lib.Field.Transcendence.Basis": "cc415abd98a65f1890dceb820c3cad11813df0b800df69d29cc3964b603b8682",
+    "Lib.Height.Roots": "7d3dd8f886d7ab8df0bd252f0854d6d7a613af26cc7059f5cf3d872904da5c43",
+    "Lib.LinearAlgebra.Aeval": "5e9ceb8e5968b927fc4d256e8cc26a46897a2d069d606501d469a142b291e193",
+    "Lib.LinearAlgebra.Nilpotent.MatrixExponential": "3029d9f51ab8c875e8f358e212f59fd72f9a60c01aa46871ff19bba659d71282",
+    "Lib.LinearAlgebra.Rank.Basic": "24973f3ce431971389ee784c8b0d18eeca5c51a2c7cdfeebc1f7a8ed3a2cc02f",
+    "Lib.LinearAlgebra.Rank.Factorization": "e2a37bd0f5bfe164fe6a0f759687d9fd61ca906f629f7ed3cebbde19f8d5fa0a",
+    "Lib.LinearAlgebra.Small.Relations": "89578a076e89b95a147eea4eadd50a162f8774c07626041d7bc0e797b8659ea2",
+    "Lib.LinearAlgebra.Spectrum.MinimalDegree": "e8bab44f70f1bf2f6c9b599ced4fc7053e1e9e1a633141334d6ca01914e9dc0e",
+    "Lib.NumberField.Ideal.Count": "017a4d8649f064ed2bc4acf72546dfd0b6eba1bd4d251e30e0fb92b0eb3248af",
+    "Lib.NumberField.Place.Average": "010d3327ce5fb792c50772d4dd721d98dd7c5ca2628e42d2e4baa1ee0cc44c56",
+    "Lib.NumberField.Presentation.ShortPolynomial": "407c90d496e64cfb7aa65bbdbf3f08454405fbc411f1ecae0fbca308a61b5042",
+    "Lib.Polynomial.Divisibility.Relations": "bdb34b504b1401d95fe0705baaa647720a105fe340a86d97f250d4bc91b7b3bd",
+    "Lib.Polynomial.Homogeneous.Homogenize": "a3476925a37ffbf2d6840c7d9e5c7283fcc44957dc0f2dafd1204c8c0214fc02",
+    "Lib.Polynomial.Multivariate.Taylor": "58e81bc04b9ae0e7fd8d8a8401f418f0d7bf9587264438a197605ac6bfad90fc",
+    "Lib.Polynomial.ProjectiveLine.Expansion": "9b8bdcd134fee6663bc37241fb3192a5e0931eb31e1854aa79ff1dd65301157f",
+    "Lib.Polynomial.ProjectiveLine.JetMatrix": "24442cfbeccbfeead1f64297b56fe8b8fad2e166d40353cb2522bc65afbd6559",
+    "Lib.Polynomial.ProjectiveLine.RationalMap": "04ec0093dcd5e7eaacc1ce6d060dc35d59b566ac721eaa160dbd4c03651f6200",
+    "Lib.Representation.Character": "132831cafd03cefdf24b9839c01eb7efa99c778bdacf0994f9d860f7edd47f82",
+    "Lib.Valuation.Gauss.Family": "db9af96c34df93e92a7f747b3e6835ca7e4d06d5cafc75195670d007c20ac83d",
+    "Lib.Valuation.Inertia.Field": "c5a5fa02cad94fabf889655dfe5c69b346f39281e8cdc9a8c4f0e69e88400a0c",
+    "Lib.WittJet.Ball": "52b0d876e2d795107b5d7298d152a3f0f93d768a1c135057542bf55f52339ef3",
+    "Lib.WittJet.Basic": "45e132a2624a6db9a114d18aa651d843f391063d5b65bd173cbc4afdda979735",
+    "Lib.WittJet.Isobaric": "8a1ec88e250dca6c0c34399ce3a9e0d551181df2af26b805ced308da59106905",
+    "Lib.WittJet.PolynomialMap": "e4d49850d84765efe323eed6ef731385a12ea3759dc933b60ddda68e06012be6",
+    "New.Foundations.RankModule.Subquotient": "87b5cd791e9da0f5de54d4a08ce7e9cf8a6759ae07947067fc1569618f54a1bc",
+    "New.Lift.Residue.Supermodular": "7e98fa20d28f60f11da58487833609f6b46cc2580697df79f3551052b4786cfc",
+    "New.ModP.Plane.Polynomials": "e7da3b44bdaf2f80e5869a080a35a40f8908c5547b6b8eda3ff940f6693a4988",
+    "New.Model.Adelic.Lattices.BuiltFrom": "f04036699df700cf5a05901a0f25fdee27fb77961dd07d16fc7286b7de2ae7c4",
+    "New.Vojta.AuxiliaryPolynomial.Level": "70c20a30a8ab5ef87386965180fce9f9f78b5dbec1ab33bbbfcf770d66dd43b4",
+    "New.WittVanishing.CriticalValue.Defs": "3457e7c4fcd686c6cdf528a25def019b4862521d7e9f455a24498e7f9f362af3",
+    "New.WittVanishing.CriticalValue.ShortRelations": "2658cf8591363e70793330406974f64d7f7f30912ae5457545b1d8f66961d631",
+    "New.WittVanishing.FiltrationLiouville.ModPrimes": "2e1e431d63357ef18fc611b8014d37258082f5b051c9e62f9b92a4802c09c958",
+    "New.WittVanishing.Interpolant.Fractions": "be9cd67155b5c4e7f5a27bd266c176f3babcdc2e476a6c2f7419a65ee57f57db",
+    "New.WittVanishing.JetDuality.Pairing": "23fafd1cc10ada3efcd7bbcbfa1f41bbe6176f90bc1cd5833318b3c6d91e9511",
+    "New.WittVanishing.JetElimination.Eliminant": "714814570d2c872c812cdd213471684e7b545695e7e14299fc63d317b082abe1",
+    "New.WittVanishing.OneDenominator.ReductionToForms": "e6a46efb7d06ab59acf17e5ed576b2881999dcc02687d03b54b1ef8b828cd3f9",
+    "New.WittVanishing.OneDenominator.Rounds": "4ef92288b1c4204f1fc5755b89f06a68a2ff12f29d9fc222cb64beeaec3bba48",
+    "New.WittVanishing.OneDenominator.SolutionAtPrime": "039f9c2a42ed319def6766dc9c71a976b143530df39b57a222c17fd307a8ff4e"
+  },
+  "graph_sha256": "31ffdbc9541a4600932537530c70eb503489947658409d3b9303e467f686fa1b",
+  "file_sha256": {
+    "Compass.lean": "0c3a5cd9aceaaa8d86530fb13808abb6c9ce26554cc2985c293595440339d6d7",
+    "Locked.lean": "a4f7385694a15eeb49c15d822af83d193ab6892f4f4a63f19645cc0e2ea3855d",
+    "Trace.lean": "2d8f70f0a74a5a00c30b0c1ad7cf38a42e247ef32ae6881bbfdf8fd010519686",
+    "Verify.lean": "dcafda40385e7840102ee2106ad88d42f362b4a0deaf727afd7db45ad3134976",
+    "archives.json": "f36c286d837e5dac0fa7d1c13c81fc07a284386afed2366a95f1751353720747",
+    "compare.py": "c4455d9cf770ce2ddca10282e44757c44967eacc00bbe28900772ee92c910820",
+    "dependencies.json": "e296603ec7950f5454dac7dd94189aaccfb85af5296cb7e4f5cab57fe6aee62c",
+    "inputs.json": "b9b2fe2310796416fd08887eb330cf3f63cc89260fe40745874d8be283d757f6",
+    "ports.json": "c8455219ca81b58bbc51635362737ebbc4539a9ae3f3682bf67e0dc7bc2edeb3",
+    "prepare.py": "76c62b5642f44cef8f7171acdeea9960e66dffe8a6fce0639f4515981bbfcbe2",
+    "rebuild.py": "90ea384037589bdf4be1634874859364357714f8d8a63334f1dc9e6dd185275d",
+    "stream_audit.py": "6962fe79de07175db49c9078ef213d0f0c947597f0387c2b3787ed40b99af631",
+    "verify.py": "f2000e23bef104096a614ef8325d6ebaf0fc2da2dc10c730b10231cdfe733ea1"
+  },
+  "binaries": {
+    "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+    "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+    "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de"
+  },
+  "formalgen_checker_sha256": "70b30cc6e62b75da948bc716033efeffef9b5d84493a6726f08b83940c4aedc8",
+  "independent": {
+    "roots": [
+      "certifiedABC",
+      "checkedABC",
+      "certifiedRH",
+      "AdelicModel.nonempty",
+      "certifiedDirichlet",
+      "certifiedDedekind",
+      "lockedRH_matches",
+      "Theorems.abc",
+      "Theorems.abc_explicit",
+      "Theorems.abc_finite",
+      "Theorems.abc_int",
+      "Theorems.riemannHypothesis",
+      "Theorems.generalizedRiemannHypothesis",
+      "Theorems.extendedRiemannHypothesis",
+      "Theorems.extendedRiemannHypothesis_entire",
+      "Theorems.exists_continuation_dedekindZeta"
+    ],
+    "stream": {
+      "meta": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+          "version": "4.37.1"
+        }
+      },
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "theorem_roots_present": [
+        "AdelicModel.nonempty",
+        "Theorems.abc",
+        "Theorems.abc_explicit",
+        "Theorems.abc_finite",
+        "Theorems.abc_int",
+        "Theorems.exists_continuation_dedekindZeta",
+        "Theorems.extendedRiemannHypothesis",
+        "Theorems.extendedRiemannHypothesis_entire",
+        "Theorems.generalizedRiemannHypothesis",
+        "Theorems.riemannHypothesis",
+        "certifiedABC",
+        "certifiedDedekind",
+        "certifiedDirichlet",
+        "certifiedRH",
+        "checkedABC",
+        "lockedRH_matches"
+      ]
+    },
+    "checker": "con-ron --verified",
+    "declarations": 124879,
+    "seconds": 96.98,
+    "bytes": 1394416770,
+    "sha256": "7e7c75c76680e7a97865a936fe027ca984a1c935d0cdb8f432cac2f3a307b346"
+  }
+}
