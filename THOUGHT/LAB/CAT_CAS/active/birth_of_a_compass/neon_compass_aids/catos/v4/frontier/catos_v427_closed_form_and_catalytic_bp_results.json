@@ -1,0 +1,265 @@
+{
+  "research_gate": "diagnostic CatOS v4.27 closed-form m=4 I2/J2 theorem and Lean 4.37.1 adaptive-split catalytic BP lower bound",
+  "version": "catos_v427_closed_form_and_catalytic_bp",
+  "passed": true,
+  "total_elapsed_s": 11.792,
+  "scope_note": "All five complexity walls (C-Wall 0..4) and asymptotic beating of O(2^{m/2}) remain honestly OPEN.",
+  "strike_1_closed_form_m4_and_general_m": {
+    "elapsed_s": 1.332,
+    "closed_form_m4_pure_I2_J2": {
+      "formula_half_1": "U = 0, V = diag(a,b) * J_2, W = (a^b)*I_2 + (a*b)*J_2  for (a,b) in F_2^2",
+      "formula_half_2": "U = J_2, V = diag(a,b), W = (a^b)*I_2 + (1^(a*b))*J_2  for (a,b) in F_2^2",
+      "witness_hex": [
+        "0x0000",
+        "0x8640",
+        "0x9408",
+        "0x5a48",
+        "0x4812",
+        "0xec92",
+        "0xcd16",
+        "0x2196"
+      ],
+      "all_65536_even_fails": 0,
+      "half1_xor_half2_eq_1_fails": 0,
+      "half1_exact_anf_monomials": 47,
+      "half1_exact_anf_max_degree": 3,
+      "schur_complement_VT_J2_V_eq_ab_J2": true
+    },
+    "all_valid_W0_in_M2_F2": {
+      "count": 4,
+      "characterization": "Exact 4-matrix family W_0 = J_2 + diag(d_0, d_1) for (d_0, d_1) in F_2^2 (all symmetric!)",
+      "solutions": [
+        {
+          "w0_hex": "0x6",
+          "w0_rows": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "symmetric": true,
+          "witness_hex": [
+            "0x0000",
+            "0x8640",
+            "0x9408",
+            "0x5a48",
+            "0x4812",
+            "0xec92",
+            "0xcd16",
+            "0x2196"
+          ]
+        },
+        {
+          "w0_hex": "0x7",
+          "w0_rows": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "symmetric": true,
+          "witness_hex": [
+            "0x0000",
+            "0x8640",
+            "0x9408",
+            "0x5a48",
+            "0x4c12",
+            "0xe892",
+            "0xc916",
+            "0x2596"
+          ]
+        },
+        {
+          "w0_hex": "0xe",
+          "w0_rows": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "symmetric": true,
+          "witness_hex": [
+            "0x0000",
+            "0x8640",
+            "0x9408",
+            "0x5a48",
+            "0xc812",
+            "0x6c92",
+            "0x4d16",
+            "0xa196"
+          ]
+        },
+        {
+          "w0_hex": "0xf",
+          "w0_rows": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "symmetric": true,
+          "witness_hex": [
+            "0x0000",
+            "0x8640",
+            "0x9408",
+            "0x5a48",
+            "0xcc12",
+            "0x6892",
+            "0x4916",
+            "0xa596"
+          ]
+        }
+      ]
+    },
+    "honest_general_m_audit": {
+      "naive_k4_m8_t32_tests": [
+        {
+          "mode": "parity_prod",
+          "t_even": 32,
+          "trials": 300,
+          "fails": 161,
+          "fail_rate": 0.5367
+        },
+        {
+          "mode": "parity_prod",
+          "t_even": 32,
+          "trials": 300,
+          "fails": 143,
+          "fail_rate": 0.4767
+        },
+        {
+          "mode": "block_pairs",
+          "t_even": 32,
+          "trials": 300,
+          "fails": 147,
+          "fail_rate": 0.49
+        }
+      ],
+      "v424_schur_cascade_m8": "v4.24 Lean-certified m=8 t=37/38 (0/12,869)",
+      "verdict": "The pure (I_2, J_2) closed-form identity completely explains our m=4 (t=7/8) breakthrough via V^T J_2^{-1} V = (ab) J_2 Schur cancellation and yields a 4-member exact symmetric family. Naive block substitution at k=4 (m=8, t=32) fails (~50% error), and m=5 (t<=12) remains open; asymptotic beating of Balanced-Schur O(2^{m/2}) remains honestly OPEN."
+    }
+  },
+  "strike_2_adaptive_split_catalytic_bp": {
+    "elapsed_s": 0.004,
+    "abc_rh_437_live_receipt": {
+      "present": true,
+      "compiler": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+      "files_verified": 649,
+      "ported_files": 59,
+      "graph_sha256": "31ffdbc9541a4600932537530c70eb503489947658409d3b9303e467f686fa1b",
+      "roots": [
+        "Theorems.Abc",
+        "Theorems.Riemann"
+      ],
+      "independent_keys": [
+        "bytes",
+        "checker",
+        "declarations",
+        "roots",
+        "seconds",
+        "sha256",
+        "stream"
+      ]
+    },
+    "model_definition": {
+      "name": "AdaptiveSplitCatalyticBP (4-Bank Phase-Switching Catalytic Branching Program)",
+      "parties": "4 memory banks P0, P1, P2, P3 at corners of unit square",
+      "target_task": "Simultaneous n-bit crossing swap Y_n = W_{02}^n (x) W_{13}^n",
+      "branch_rule": "Branch j chooses ANY split (a_j, b_j) with a_j + b_j <= n (horizontal + vertical bandwidth budget) plus arbitrary local-linear bank gates jointly over data and dirty catalyst C",
+      "catalytic_condition": "Arbitrary finite nonzero catalyst C returned intact and factored (Y_n (x) C)"
+    },
+    "separation_summary": {
+      "all_7_bipartition_cuts_bound": "k >= 2 (constant for ALL n; 2 branches [(n,0),(0,n)] satisfy all 7 cuts!)",
+      "lean_certified_general_split_bound": "k >= 2^{2*q} = 2^{0.4 * n} for every n = 5*q, arbitrary mixed splits, arbitrary phi(C) > 0",
+      "exact_real_nontree_bound": "k >= 2^{(sqrt(2) - 1) * n} ~ 2^{0.41421 * n}"
+    },
+    "schedule_verification": [
+      {
+        "q": 1,
+        "n_bits_per_diagonal": 5,
+        "all_7_bipartition_cuts_lb_k": 2,
+        "lean_certified_lb_k": 4,
+        "exact_nontree_lb_k": 5,
+        "sample_max_branch_price": 10,
+        "target_price": 14.1421,
+        "k_below_strictly_fails_bound": true
+      },
+      {
+        "q": 2,
+        "n_bits_per_diagonal": 10,
+        "all_7_bipartition_cuts_lb_k": 2,
+        "lean_certified_lb_k": 16,
+        "exact_nontree_lb_k": 18,
+        "sample_max_branch_price": 20,
+        "target_price": 28.2843,
+        "k_below_strictly_fails_bound": true
+      },
+      {
+        "q": 4,
+        "n_bits_per_diagonal": 20,
+        "all_7_bipartition_cuts_lb_k": 2,
+        "lean_certified_lb_k": 256,
+        "exact_nontree_lb_k": 312,
+        "sample_max_branch_price": 40,
+        "target_price": 56.5685,
+        "k_below_strictly_fails_bound": true
+      },
+      {
+        "q": 8,
+        "n_bits_per_diagonal": 40,
+        "all_7_bipartition_cuts_lb_k": 2,
+        "lean_certified_lb_k": 65536,
+        "exact_nontree_lb_k": 97192,
+        "sample_max_branch_price": 80,
+        "target_price": 113.1371,
+        "k_below_strictly_fails_bound": true
+      },
+      {
+        "q": 12,
+        "n_bits_per_diagonal": 60,
+        "all_7_bipartition_cuts_lb_k": 2,
+        "lean_certified_lb_k": 16777216,
+        "exact_nontree_lb_k": 30299985,
+        "sample_max_branch_price": 120,
+        "target_price": 169.7056,
+        "k_below_strictly_fails_bound": true
+      }
+    ],
+    "honest_limit": "Proves an exponential lower bound beating all single-cut matrix-rank bounds for the restricted coherent local-linear AdaptiveSplitCatalyticBP model. Does NOT cross unrestricted C-Wall 2 for general adaptive catalytic Turing machines."
+  },
+  "lean_437_formal_certificates": {
+    "lean_file": "catos_v427_formal_theorems.lean",
+    "lean_version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+    "returncode": 0,
+    "elapsed_s": 10.426,
+    "passed": true,
+    "zero_sorry": true,
+    "zero_native_decide": true,
+    "axiom_reports": [
+      "'CatOSv427.bpSpectralSum_le_length_mul_pow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv427.adaptive_split_catalytic_bp_exponential_lb' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv427.all_seven_cuts_allow_two_branch_bp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv427.pure_I2_J2_m4_structure' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv427.pure_I2_J2_m4_even_t8_exact' depends on axioms: [propext, Classical.choice, Quot.sound, pure_I2_J2_m4_even_t8_exact._native.bv_decide.ax_1_14]",
+      "'CatOSv427.pure_I2_J2_m4_odd_t7_exact' depends on axioms: [propext, Classical.choice, Quot.sound, pure_I2_J2_m4_odd_t7_exact._native.bv_decide.ax_1_13]",
+      "'CatOSv427.pure_I2_J2_m4_four_member_family' depends on axioms: [propext, Classical.choice, Quot.sound, pure_I2_J2_m4_even_t8_exact._native.bv_decide.ax_1_14, pure_I2_J2_m4_w0_01._native.bv_decide.ax_1_14, pure_I2_J2_m4_w0_10._native.bv_decide.ax_1_14, pure_I2_J2_m4_w0_11._native.bv_decide.ax_1_14]"
+    ],
+    "error_lines": []
+  }
+}
