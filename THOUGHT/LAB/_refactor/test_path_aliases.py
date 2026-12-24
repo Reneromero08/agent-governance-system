@@ -97,6 +97,23 @@ class RegisteredMoves(unittest.TestCase):
                     self.assertEqual(cat_paths.resolve_path(name), graph.ROOT / dest, name)
                 self.assertEqual(cli.query_path(db, "CAT_CAS/" + old), str(dest))
 
+    def test_holo_retired_directories_point_to_inventories(self):
+        retired = {
+            "archives": ("eigen_layer_mapping.py", "holographic_text_generator.py"),
+            "deprecated": ("_autotune.py", "superconducting_cavity.py"),
+        }
+        for prefix in ("", "THOUGHT/LAB/"):
+            for group, names in retired.items():
+                old = f"{prefix}EIGEN_HOLO/holo/{group}"
+                with self.subTest(old=old):
+                    index = env_paths.resolve_path(old + "/README.md", must_exist=True)
+                    self.assertEqual(index, env_paths.lab_root() / "EIGEN_HOLO/holo"
+                                     / "_archive" / group / "README.md")
+                    inventory = index.read_text(encoding="utf-8")
+                    for name in names:
+                        self.assertIn(f"`{name}`", inventory)
+                        self.assertFalse(env_paths.resolve_path(f"{old}/{name}").exists())
+
     def test_shared_reader_is_also_visible_to_dependency_scans(self):
         self.assertIs(cat_paths.PathAliases, env_paths.PathAliases)
         reader = graph.CAT / "_lib/paths.py"
