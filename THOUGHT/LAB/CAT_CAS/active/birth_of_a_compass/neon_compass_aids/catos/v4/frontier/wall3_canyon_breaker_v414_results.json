@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "python": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "active_peers": 1,
+    "granted_vram_mib": 9389,
+    "total_vram_mib": 11909,
+    "free_vram_before_mib": 10919,
+    "memory_fraction_cap": 0.7879,
+    "desktop_reserve_mib": 1536,
+    "mounted_brain_gen": 3,
+    "mounted_brain_sha256": "5708e3d731ec2fe7",
+    "total_wall_sec": 7.66
+  },
+  "positive_controls_144probe": {
+    "s14_144probe_cross_TR_BL_recovered": 7,
+    "s14_144probe_coupled_TL_TL_recovered": 7,
+    "s14_144probe_33m_fails": 0,
+    "gpu_ms_7jobs_cross_TR_BL": 0.374,
+    "gpu_ms_7jobs_coupled_TL_TL": 0.353
+  },
+  "t12_deep_canyon_breaker": {
+    "harvest": {
+      "ptx_evals": 4831838208,
+      "ptx_gpu_sec": 0.795,
+      "ptx_evals_per_sec": 6078132089.4,
+      "n_deep_canyons": 64,
+      "min_viol": 5,
+      "median_viol": 15.0
+    },
+    "strike": {
+      "n_canyons_attacked": 64,
+      "min_viol_before": 5,
+      "gen3_ood32x_restore_err": 0.0,
+      "probe144_6matrix_3pair": {
+        "total_6matrix_leaps_evaluated": 23592960,
+        "gpu_elapsed_ms": 1851.32,
+        "exact_sat_hits": 12779,
+        "canyons_strictly_improved": 17,
+        "winning_mode_breakdown": {
+          "TR+TR": 4,
+          "BL+BL": 4,
+          "TR+BL": 0,
+          "TL+TL_zero_deg1": 9
+        },
+        "best_viol": 5
+      },
+      "true_8matrix_2hop_flat_tunnels": {
+        "flat_bridges_discovered": 152,
+        "hop2_leaps_evaluated": 18094080,
+        "hop2_gpu_ms": 24.122,
+        "tunnel_escapes_found": 28,
+        "canyons_escaped_via_2hop": 8,
+        "best_viol": 5
+      },
+      "best_overall_viol": 5,
+      "exact_0_33m_verify": null,
+      "best_autopsy": {
+        "t": 12,
+        "total_viol": 5,
+        "det_sum": 1,
+        "breakdown": {
+          "v_deg1": 0,
+          "v_deg2": 0,
+          "v_deg3": 3,
+          "v_deg4": 2
+        },
+        "unique_matrices": 12,
+        "and_all_hex": "0x0",
+        "and_all_popc": 0,
+        "or_all_hex": "0x73ffff",
+        "or_all_popc": 21,
+        "min_row_or_popc": 3,
+        "min_col_or_popc": 3,
+        "is_strictly_non_bordered": true,
+        "rank_histogram": {
+          "4": 5,
+          "5": 7
+        },
+        "deg1_residual_rank": 0,
+        "deg4_residual_rank": 2,
+        "local_landscape": {
+          "single_bit_det1_moves": 174,
+          "single_bit_improving": 0,
+          "single_bit_flat": 0,
+          "single_bit_min_delta": 8,
+          "pair_bit_improving": 0,
+          "pair_bit_flat": 21,
+          "pair_bit_min_delta": 0,
+          "row_op_improving": 0,
+          "row_op_flat": 0,
+          "row_op_min_delta": 8
+        },
+        "tuple_hex": [
+          "0x053fd80",
+          "0x053f9a0",
+          "0x043af85",
+          "0x043b3c3",
+          "0x0412b13",
+          "0x0412f16",
+          "0x0113712",
+          "0x0113312",
+          "0x053bf63",
+          "0x053af42",
+          "0x062dc7e",
+          "0x062d43c"
+        ]
+      }
+    }
+  },
+  "t13_deep_canyon_breaker": {
+    "harvest": {
+      "ptx_evals": 2113929216,
+      "ptx_gpu_sec": 0.496,
+      "ptx_evals_per_sec": 4263616878.9,
+      "n_deep_canyons": 64,
+      "min_viol": 5,
+      "median_viol": 8.0
+    },
+    "strike": {
+      "n_canyons_attacked": 64,
+      "min_viol_before": 5,
+      "gen3_ood32x_restore_err": 0.0,
+      "probe144_6matrix_3pair": {
+        "total_6matrix_leaps_evaluated": 23592960,
+        "gpu_elapsed_ms": 1843.244,
+        "exact_sat_hits": 23419,
+        "canyons_strictly_improved": 1,
+        "winning_mode_breakdown": {
+          "TR+TR": 0,
+          "BL+BL": 0,
+          "TR+BL": 0,
+          "TL+TL_zero_deg1": 1
+        },
+        "best_viol": 5
+      },
+      "true_8matrix_2hop_flat_tunnels": {
+        "flat_bridges_discovered": 185,
+        "hop2_leaps_evaluated": 22022400,
+        "hop2_gpu_ms": 1360.36,
+        "tunnel_escapes_found": 37,
+        "canyons_escaped_via_2hop": 5,
+        "best_viol": 5
+      },
+      "best_overall_viol": 5,
+      "exact_0_33m_verify": null,
+      "best_autopsy": {
+        "t": 13,
+        "total_viol": 5,
+        "det_sum": 1,
+        "breakdown": {
+          "v_deg1": 1,
+          "v_deg2": 0,
+          "v_deg3": 2,
+          "v_deg4": 2
+        },
+        "unique_matrices": 13,
+        "and_all_hex": "0x0",
+        "and_all_popc": 0,
+        "or_all_hex": "0x73ffff",
+        "or_all_popc": 21,
+        "min_row_or_popc": 3,
+        "min_col_or_popc": 3,
+        "is_strictly_non_bordered": true,
+        "rank_histogram": {
+          "2": 1,
+          "3": 2,
+          "4": 5,
+          "5": 5
+        },
+        "deg1_residual_rank": 1,
+        "deg4_residual_rank": 2,
+        "local_landscape": {
+          "single_bit_det1_moves": 245,
+          "single_bit_improving": 0,
+          "single_bit_flat": 0,
+          "single_bit_min_delta": 1,
+          "pair_bit_improving": 0,
+          "pair_bit_flat": 11,
+          "pair_bit_min_delta": 0,
+          "row_op_improving": 0,
+          "row_op_flat": 0,
+          "row_op_min_delta": 2
+        },
+        "tuple_hex": [
+          "0x001b074",
+          "0x001bc35",
+          "0x011e056",
+          "0x011e8d7",
+          "0x021e231",
+          "0x021fe77",
+          "0x001ec33",
+          "0x001e075",
+          "0x063a62b",
+          "0x063a62f",
+          "0x041fe46",
+          "0x041e6e2",
+          "0x0000d60"
+        ]
+      }
+    }
+  },
+  "passed": true
+}

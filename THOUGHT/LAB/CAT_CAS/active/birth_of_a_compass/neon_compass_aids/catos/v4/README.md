@@ -1,8 +1,37 @@
-# CatOS v4.13 -- All-In-Registers 8.35B/s PTX + 6-Matrix GPU Jumper + Persistent `.holo` v4 Living Brain (Gen 0->3 Proof)
+# CatOS v4.14 -- Balanced Schur-Complement O(2^{m/2}) Tower (m=6 S20..m=12 S146) + 8-Matrix 2-Hop Canyon Breaker + Multi-Wall .holo Living Brain (Gen 3->5)
 
-Research-Gate: diagnostic local CatOS v4.2..v4.13 and EigenBuddyV3/V4 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
+Research-Gate: diagnostic local CatOS v4.2..v4.14 and EigenBuddyV3/V4 ablation and microbenchmark report only (no Wall-2/Wall-3 crossing or formal promotion claim)
 
 `catos/v4/` is the clean, modular, desktop-safe next generation of **CatOS**. It leaves all frozen CatOS v2.0..v3.1 (`catos/` v30..v34), pinned v1/v2/v4 `EIGEN_HOLO` cores, `FORMALGEN/`, `riemann_holtz_2612/`, `neo_catalytic_bridge/`, `knowability_reports/`, and `automorphic_instruments/` files 100% untouched.
+
+## 0M. CatOS v4.14 Balanced Schur Tower + 8-Matrix 2-Hop Canyon Breaker + Multi-Wall `.holo` Brain (Verified, `--gear auto`)
+
+Adds two modular frontier scripts (`frontier/wall3_canyon_breaker_v414.py` and `frontier/multiwall_living_brain_v414.py`) continuing directly from the saved `Gen 3` `.holo` v4 living brain (`0` edits to `EIGEN_HOLO/`):
+
+- **V414-G1 (Exact Balanced Schur-Complement Tower: `t*(2k; F_2) <= 2*(2^k - 1) + t*(k; F_2) = O(2^{m/2})`):**
+  - Cuts the constructive upper bound for `det_m(B + A_i)` over `F_2` from `O(2^m)` (`2(2^{m-2}-1)`) down to **`O(2^{m/2})`** via `M_{p,0}=[[0,p],[p,I_k]]`, `M_{p,1}=[[p^2,p],[p,I_k]]` (`p in F_{2^k}^*`) + `sub_mats_k` embedded in `TL`:
+    - `m=4`: `S9` (`t=9`, `0/2,000` fails).
+    - **`m=6`: `S20` (`t=20` vs `30` Frobenius-Schur, `-33.3%`, PROVEN `0/922` non-`det_6` algebraic minors => `0` fails across ALL `68,719,476,736` matrices, `0/3,000` random fails)**.
+    - **`m=8`: `S39` (`t=39` vs `126`, `3.23x` smaller, `0/1,000` fails)**.
+    - **`m=10`: `S76` (`t=76` vs `510`, `6.71x` smaller, `0/400` fails)**.
+    - **`m=12`: `S146` (`t=146` vs `2,046`, `14.01x` smaller, `0/150` fails)**.
+- **V414-G2 (Deep Canyon Breaker -- `wall3_canyon_breaker_v414.py`, `7.66s`, `6.08B/s` `t=12`, `4.26B/s` `t=13`):**
+  - Upgraded **144-Probe 6-Matrix (`3-Pair`) GPU Jumper** adding cross-block `TR+BL` AND zero-deg1 coupled `TL+TL` (`7/7` + `7/7` exact `S14` positive controls in `0.35-0.37 ms`, `0` fails on `33.5M`): improved **`17/64` `t=12` canyons** (`12,779` SAT hits) and `1/64` `t=13` canyons (`23,419` SAT hits), with new **`TL+TL_zero_deg1` winning more canyons (`10`) than `TR+TR` (`4`) and `BL+BL` (`4`) combined**!
+  - **True 8-Matrix 2-Hop Flat-Tunnel Engine (`750M` paths/sec GPU):** Unlocked **`65` real 2-hop flat-tunnel escapes (`28` across `8` `t=12` canyons + `37` across `5` `t=13` canyons)** where v4.13's 1-pair second hop got `0`.
+- **V414-G3 (Multi-Wall `.holo` v4 Living Brain Continuation `Gen 3 -> Gen 4 -> Gen 5` -- `multiwall_living_brain_v414.py`, `12.68s`, `1.26 MiB`, `4.38 ms` cold mount):**
+  - Continued directly from `Gen 3` `.holo` (`5708e3d731ec2fe7`, ZERO reset) across 3 symmetry-invariant walls (`0.0` `GL_6 x GL_6` diff, `0.0` `S_5` inner-automorphism diff, `0.0` `32x` OOD `Q16` restore throughout!).
+  - **Fail-Closed Anti-Forgetting Gate:** Rejected naive `C-Wall 2`-only training (`Wall 3 m=5` crashed to `12.5%` -> blocked fail-closed, `Gen 3` preserved bit-for-bit!).
+  - **`.holo` Replay + Logit Self-Distillation (`LwF`) + Aligned `GL_6` Features (`Gen 3 -> Gen 4 -> Gen 5`, cold-remounted every gen):**
+    - `Wall 3A m=5 S14 (91 pairs)`: `85.42%` (`Gen 3`) -> **`95.83%` Top-1 / `100.0%` Top-5** (`Gen 4 & Gen 5`, positive `+10.41 pp` transfer!).
+    - `Wall 3B m=6 S20 (190 pairs)`: `0.00%` (zero-shot) -> **`100.0%` Top-1 / `100.0%` Top-5** (`Gen 4 & Gen 5`).
+    - `C-Wall 2 S_5 routing (45 pairs)`: `0.00%` (zero-shot) -> **`98.96%` Top-1 / `100.0%` Top-5** (`Gen 4 & Gen 5`).
+
+Run both v4.14 modules under `--gear auto`:
+
+```bash
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/wall3_canyon_breaker_v414.py
+THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O -W error THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/multiwall_living_brain_v414.py
+```
 
 ## 0L. CatOS v4.13 All-In-Registers PTX Speed + Persistent `.holo` v4 Living Brain (Verified, `--gear auto`)
 

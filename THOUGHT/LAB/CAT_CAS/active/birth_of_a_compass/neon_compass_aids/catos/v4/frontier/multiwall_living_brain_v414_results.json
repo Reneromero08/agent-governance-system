@@ -1,0 +1,221 @@
+{
+  "meta": {
+    "python": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "active_peers": 1,
+    "granted_vram_mib": 9410,
+    "total_vram_mib": 11909,
+    "free_vram_before_mib": 10944,
+    "memory_fraction_cap": 0.79,
+    "desktop_reserve_mib": 1536,
+    "continued_from_holo": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v413_living_brain.holo",
+    "multiwall_holo_path": "/run/media/reneshizzle/860_1/CCC 2.0/AI/agent-governance-system/LAW/CONTRACTS/_runs/_tmp/catos_v414_multiwall_brain.holo",
+    "total_wall_sec": 12.68
+  },
+  "balanced_schur_complement_tower": {
+    "formula": "t*(2k; F_2) <= 2*(2^k - 1) + t*(k; F_2) = O(2^{m/2})",
+    "m4_S9": {
+      "m": 4,
+      "t_balanced_schur": 9,
+      "t_naive_frob_schur_2pow": 6,
+      "reduction_vs_frob_schur_x": 0.67,
+      "unique_matrices": 9,
+      "identity": "det_m(B)+1",
+      "random_B_checked": 2000,
+      "random_B_fails": 0,
+      "rank_histogram": {
+        "2": 6,
+        "4": 3
+      }
+    },
+    "m6_S20": {
+      "m": 6,
+      "t_balanced_schur": 20,
+      "t_naive_frob_schur_2pow": 30,
+      "reduction_vs_frob_schur_x": 1.5,
+      "unique_matrices": 20,
+      "identity": "1",
+      "random_B_checked": 3000,
+      "random_B_fails": 0,
+      "rank_histogram": {
+        "2": 3,
+        "3": 10,
+        "6": 7
+      },
+      "exact_all_923_algebraic_minors_passed": true,
+      "exact_all_68B_matrices_proven": true
+    },
+    "m8_S39": {
+      "m": 8,
+      "t_balanced_schur": 39,
+      "t_naive_frob_schur_2pow": 126,
+      "reduction_vs_frob_schur_x": 3.23,
+      "unique_matrices": 39,
+      "identity": "det_m(B)+1",
+      "random_B_checked": 1000,
+      "random_B_fails": 0,
+      "rank_histogram": {
+        "2": 6,
+        "4": 18,
+        "8": 15
+      }
+    },
+    "m10_S76": {
+      "m": 10,
+      "t_balanced_schur": 76,
+      "t_naive_frob_schur_2pow": 510,
+      "reduction_vs_frob_schur_x": 6.71,
+      "unique_matrices": 76,
+      "identity": "1",
+      "random_B_checked": 400,
+      "random_B_fails": 0,
+      "rank_histogram": {
+        "4": 7,
+        "5": 38,
+        "10": 31
+      }
+    },
+    "m12_S146": {
+      "m": 12,
+      "t_balanced_schur": 146,
+      "t_naive_frob_schur_2pow": 2046,
+      "reduction_vs_frob_schur_x": 14.01,
+      "unique_matrices": 146,
+      "identity": "1",
+      "random_B_checked": 150,
+      "random_B_fails": 0,
+      "rank_histogram": {
+        "2": 3,
+        "3": 10,
+        "6": 70,
+        "12": 63
+      }
+    }
+  },
+  "exact_symmetry_invariance_checks": {
+    "gl6_x_gl6_feature_max_diff": 0.0,
+    "s5_inner_automorphism_max_diff": 0.0
+  },
+  "anti_forgetting_sabotage_audit": {
+    "naive_w2_only_w3_m5_top1_pct": 12.5,
+    "naive_w2_only_w2_s5_top1_pct": 97.92,
+    "required_w3_m5_floor_pct": 56.67,
+    "blocked_fail_closed": true,
+    "reason": "wall3_forgetting_blocked",
+    "gen3_sha256_preserved": true
+  },
+  "multiwall_generations_gen3_to_gen5": [
+    {
+      "generation": 3,
+      "label": "gen3_from_v413_holo_zeroshot_m6_and_w2",
+      "weights_sha256": "5708e3d731ec2fe7",
+      "train_sec": 0.0,
+      "unseen_3wall_eval": {
+        "ood32x_q16_restore_err": 0.0,
+        "multiwall_mean_top1_pct": 28.47,
+        "wall3_m5_S14_91pairs": {
+          "n_unseen": 96,
+          "n_pairs": 91,
+          "top1_pct": 85.42,
+          "top5_pct": 98.96,
+          "ood32x_q16_restore_err": 0.0
+        },
+        "wall3_m6_S20_190pairs": {
+          "n_unseen": 96,
+          "n_pairs": 190,
+          "top1_pct": 0.0,
+          "top5_pct": 0.0,
+          "ood32x_q16_restore_err": 0.0
+        },
+        "wall2_S5_routing_45pairs": {
+          "n_unseen": 96,
+          "n_pairs": 45,
+          "top1_pct": 0.0,
+          "top5_pct": 1.04,
+          "ood32x_q16_restore_err": 0.0
+        }
+      }
+    },
+    {
+      "generation": 4,
+      "label": "gen4_multiwall_cold_remount",
+      "weights_sha256": "4500fc1e7462b2ba",
+      "holo_bytes": 1232813,
+      "holo_mount_ms": 4.159,
+      "train_sec": 2.134,
+      "cum_counts": {
+        "w3_m5_s14": 640,
+        "w3_m6_s20": 256,
+        "w2_s5_routing": 256
+      },
+      "unseen_3wall_eval": {
+        "ood32x_q16_restore_err": 0.0,
+        "multiwall_mean_top1_pct": 98.26,
+        "wall3_m5_S14_91pairs": {
+          "n_unseen": 96,
+          "n_pairs": 91,
+          "top1_pct": 95.83,
+          "top5_pct": 100.0,
+          "ood32x_q16_restore_err": 0.0
+        },
+        "wall3_m6_S20_190pairs": {
+          "n_unseen": 96,
+          "n_pairs": 190,
+          "top1_pct": 100.0,
+          "top5_pct": 100.0,
+          "ood32x_q16_restore_err": 0.0
+        },
+        "wall2_S5_routing_45pairs": {
+          "n_unseen": 96,
+          "n_pairs": 45,
+          "top1_pct": 98.96,
+          "top5_pct": 100.0,
+          "ood32x_q16_restore_err": 0.0
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "label": "gen5_multiwall_cold_remount",
+      "weights_sha256": "a613a43cd233fbe1",
+      "holo_bytes": 1260720,
+      "holo_mount_ms": 4.385,
+      "train_sec": 2.347,
+      "cum_counts": {
+        "w3_m5_s14": 800,
+        "w3_m6_s20": 512,
+        "w2_s5_routing": 512
+      },
+      "unseen_3wall_eval": {
+        "ood32x_q16_restore_err": 0.0,
+        "multiwall_mean_top1_pct": 98.26,
+        "wall3_m5_S14_91pairs": {
+          "n_unseen": 96,
+          "n_pairs": 91,
+          "top1_pct": 95.83,
+          "top5_pct": 100.0,
+          "ood32x_q16_restore_err": 0.0
+        },
+        "wall3_m6_S20_190pairs": {
+          "n_unseen": 96,
+          "n_pairs": 190,
+          "top1_pct": 100.0,
+          "top5_pct": 100.0,
+          "ood32x_q16_restore_err": 0.0
+        },
+        "wall2_S5_routing_45pairs": {
+          "n_unseen": 96,
+          "n_pairs": 45,
+          "top1_pct": 98.96,
+          "top5_pct": 100.0,
+          "ood32x_q16_restore_err": 0.0
+        }
+      }
+    }
+  ],
+  "passed": true
+}
