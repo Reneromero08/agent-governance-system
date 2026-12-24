@@ -755,3 +755,158 @@ def analyze_eh04_conditional_entropy(
         }
 
     return out
+
+
+# ---------------------------------------------------------------------------
+# 8. Phase 8 Pillar 2: Superposed Multi-Skill Holographic Adapter Banks
+# ---------------------------------------------------------------------------
+
+def _skill_phase_key(bank_name: str, skill_name: str, shape: Tuple[int, ...], seed: int) -> np.ndarray:
+    """Deterministic unitary complex phase key exp(i*phi) for a skill in a holographic adapter bank."""
+    digest = sha256_hex(f"holo_adapter_key::{bank_name}::{skill_name}::{seed}".encode("utf-8"))
+    kseed = int(digest[:16], 16) % (2**32 - 1)
+    rng = np.random.default_rng(kseed)
+    angles = rng.uniform(-np.pi, np.pi, size=shape).astype(np.float32)
+    return (np.cos(angles) + 1j * np.sin(angles)).astype(np.complex64)
+
+
+def put_holo_adapter_bank(
+    drv: HoloDriveV5,
+    name: str,
+    adapters: Dict[str, np.ndarray],
+    seed: int = 20261224,
+    store_exact_fallback: bool = True,
+) -> Dict[str, Any]:
+    """Superpose M skill/LoRA weight matrices into ONE shared diffused complex holographic plate.
+
+    Each skill `k` is modulated by a deterministic unitary phase key `K_k = exp(i*phi_k)`
+    and summed into a single complex Fourier plate `P = FFT(sum_k A_k * K_k)`.
+    Any single skill or continuous blend `sum_k alpha_k A_k` is illuminated in O(1) via
+    phase-key demodulation (`illuminate_adapter_skill`), survives 50% physical plate cuts,
+    and optionally supports automatic bit-exact 0-ULP fallback when crosstalk exceeds budget.
+    """
+    if not adapters:
+        raise ValueError("adapters dict must be non-empty")
+    skill_names = sorted(adapters.keys())
+    first_arr = np.asarray(adapters[skill_names[0]], dtype=np.float32)
+    if first_arr.ndim not in (1, 2):
+        raise ValueError("Adapter arrays must be 1D or 2D")
+    shape = tuple(int(x) for x in first_arr.shape)
+
+    spatial_sum = np.zeros(shape, dtype=np.complex64)
+    skill_meta: Dict[str, Dict[str, Any]] = {}
+    for sk in skill_names:
+        arr = np.ascontiguousarray(np.asarray(adapters[sk], dtype=np.float32))
+        if arr.shape != shape:
+            raise ValueError(f"Adapter '{sk}' shape {arr.shape} != expected {shape}")
+        key = _skill_phase_key(name, sk, shape, seed)
+        spatial_sum += arr.astype(np.complex64) * key
+        skill_meta[sk] = {
+            "sha256": sha256_hex(arr.tobytes(order="C")),
+            "l2_norm": round(float(np.linalg.norm(arr)), 6),
+        }
+
+    plate = (
+        np.fft.fft2(spatial_sum, norm="ortho") if len(shape) == 2 else np.fft.fft(spatial_sum, norm="ortho")
+    ).astype(np.complex64)
+
+    group = f"holo_adapter_bank::{name}"
+    pdesc = drv.put_tensor(f"{group}::plate", plate, group=group, compress=False, alignment=ALIGN_4K)
+
+    if store_exact_fallback:
+        for sk in skill_names:
+            arr = np.ascontiguousarray(np.asarray(adapters[sk], dtype=np.float32))
+            drv.put_tensor(f"{group}::exact::{sk}", arr, group=group, compress=True, alignment=ALIGN_64)
+
+    n_skills = len(skill_names)
+    expected_single_cos = 1.0 / math.sqrt(1.0 + max(0, n_skills - 1) * 0.5)
+    meta = {
+        "codec": "holo_adapter_bank_v8",
+        "name": str(name),
+        "shape": list(shape),
+        "seed": int(seed),
+        "n_skills": n_skills,
+        "skills": skill_names,
+        "skill_meta": skill_meta,
+        "has_exact_fallback": bool(store_exact_fallback),
+        "plate_bytes": int(pdesc.nbytes),
+        "raw_all_skills_bytes": int(n_skills * first_arr.nbytes),
+        "plate_compression_ratio": round((n_skills * first_arr.nbytes) / max(1, pdesc.nbytes), 4),
+        "theory_single_skill_cosine": round(expected_single_cos, 4),
+    }
+    drv.put_slot(group, "codec_meta", canonical_json_bytes(meta), compress=True)
+    return meta
+
+
+def illuminate_adapter_skill(
+    drv: HoloDriveV5,
+    name: str,
+    skill_weights: Dict[str, float],
+    aperture_fraction: float = 1.0,
+    exact_fallback: bool = False,
+    min_theory_cosine: Optional[float] = None,
+    verify: bool = True,
+) -> Tuple[np.ndarray, Dict[str, Any]]:
+    """Illuminate a single skill or continuous blend from ONE superposed holographic adapter bank."""
+    group = f"holo_adapter_bank::{name}"
+    raw_m = drv.get_slot(group, "codec_meta")
+    if raw_m is None:
+        raise KeyError(f"Holographic adapter bank '{name}' not found")
+    meta = json.loads(raw_m.decode("ascii"))
+    shape = tuple(int(x) for x in meta["shape"])
+    seed = int(meta["seed"])
+    valid_skills = set(meta["skills"])
+
+    active = {str(k): float(v) for k, v in skill_weights.items() if abs(float(v)) > 0.0}
+    if not active:
+        raise ValueError("skill_weights must contain at least one non-zero skill weight")
+    for sk in active:
+        if sk not in valid_skills:
+            raise KeyError(f"Skill '{sk}' not present in adapter bank '{name}'")
+
+    theory_cos = float(meta["theory_single_skill_cosine"])
+    auto_fallback = (
+        min_theory_cosine is not None
+        and theory_cos < float(min_theory_cosine)
+        and bool(meta.get("has_exact_fallback", False))
+    )
+    use_exact = bool(exact_fallback or auto_fallback)
+
+    if use_exact:
+        if not meta.get("has_exact_fallback", False):
+            raise ValueError(f"Adapter bank '{name}' was stored without exact_fallback tensors")
+        out = np.zeros(shape, dtype=np.float32)
+        for sk, w in sorted(active.items()):
+            arr = drv.get_tensor_numpy(f"{group}::exact::{sk}", verify=verify, zero_copy=False)
+            out += np.float32(w) * arr
+        return out, {
+            "name": name,
+            "mode": "exact_fallback",
+            "skills": active,
+            "aperture_fraction": 1.0,
+            "theory_single_skill_cosine": theory_cos,
+        }
+
+    plate = drv.get_tensor_numpy(f"{group}::plate", verify=verify, zero_copy=False).copy()
+    frac = float(max(0.05, min(1.0, aperture_fraction)))
+    if frac < 0.999999:
+        flat = plate.ravel()
+        keep = max(1, int(round(frac * flat.size)))
+        masked = np.zeros_like(flat)
+        masked[:keep] = flat[:keep] * np.complex64(float(flat.size) / float(keep))
+        plate = masked.reshape(shape)
+
+    # ONE single inverse FFT decodes the entire superposed field for ANY number of blended skills!
+    spatial = np.fft.ifft2(plate, norm="ortho") if len(shape) == 2 else np.fft.ifft(plate, norm="ortho")
+    blended = np.zeros(shape, dtype=np.float32)
+    for sk, w in sorted(active.items()):
+        key = _skill_phase_key(name, sk, shape, seed)
+        blended += np.float32(w) * np.real(spatial * np.conj(key)).astype(np.float32)
+
+    return blended, {
+        "name": name,
+        "mode": "holographic_wave_superposition",
+        "skills": active,
+        "aperture_fraction": round(frac, 4),
+        "theory_single_skill_cosine": theory_cos,
+    }

@@ -237,3 +237,65 @@ class HoloSlotDescV5:
             kind=str(d["kind"]),
             block_ref=BlockRef.from_dict(d["block_ref"]),
         )
+
+
+@dataclass(frozen=True)
+class HoloExtentV5:
+    """Public read-only verified byte-extent descriptor for external runtimes (e.g. NEO, CatOS, C/Rust)."""
+    name: str
+    group: str
+    path: str
+    file_offset: int
+    block_offset: int
+    raw_len: int
+    stored_len: int
+    codec: int
+    alignment: int
+    dtype: str
+    shape: Tuple[int, ...]
+    sha256: str
+    super_root_sha256: str
+    generation: int
+    verified: bool
+    zero_copy_raw: bool
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "name": self.name,
+            "group": self.group,
+            "path": self.path,
+            "file_offset": self.file_offset,
+            "block_offset": self.block_offset,
+            "raw_len": self.raw_len,
+            "stored_len": self.stored_len,
+            "codec": self.codec,
+            "alignment": self.alignment,
+            "dtype": self.dtype,
+            "shape": list(self.shape),
+            "sha256": self.sha256,
+            "super_root_sha256": self.super_root_sha256,
+            "generation": self.generation,
+            "verified": self.verified,
+            "zero_copy_raw": self.zero_copy_raw,
+        }
+
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "HoloExtentV5":
+        return cls(
+            name=str(d["name"]),
+            group=str(d["group"]),
+            path=str(d["path"]),
+            file_offset=int(d["file_offset"]),
+            block_offset=int(d["block_offset"]),
+            raw_len=int(d["raw_len"]),
+            stored_len=int(d["stored_len"]),
+            codec=int(d["codec"]),
+            alignment=int(d["alignment"]),
+            dtype=str(d["dtype"]),
+            shape=tuple(int(x) for x in d["shape"]),
+            sha256=str(d["sha256"]),
+            super_root_sha256=str(d["super_root_sha256"]),
+            generation=int(d["generation"]),
+            verified=bool(d["verified"]),
+            zero_copy_raw=bool(d["zero_copy_raw"]),
+        )

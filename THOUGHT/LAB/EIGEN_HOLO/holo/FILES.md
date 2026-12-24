@@ -28,10 +28,11 @@ For model formats use the [weights guide](weights/README.md).
 ## Unified `.holo` v5 (`HFS5`) container · `container`
 
 - [HOLO_SPEC_V5.md](container/HOLO_SPEC_V5.md) — Unified `.holo` v5 (`HFS5`) specification, format map and CLI guide
-- [__init__.py](container/__init__.py) — Public HFS5, codec, accelerator, Git-for-weights, binary index, optics/Shannon, SPC conditional compression, QEMU cartridge, model packer and X-Ray exports
+- [__init__.py](container/__init__.py) — Public HFS5, codec, accelerator, Git-for-weights, binary index, optics/Shannon, SPC conditional compression, sharded constellations, Ed25519 proof envelopes, QEMU hardware RPC, model packer and X-Ray exports
 - [accel_v5.py](container/accel_v5.py) — Lazy zero-AVX C11 accelerator loader for HFS5
-- [cli.py](container/cli.py) — Unified `.holo` inspect, verify, scan, diff, diff-weights, merge, compact, pack-safetensors, pack-gguf, xray, doctor, qemu-verify, shannon-audit, spc-pack, spc-resolve, cond-pack, cond-reconstruct and migration CLI
+- [cli.py](container/cli.py) — Unified `.holo` inspect, verify, scan, diff, diff-weights, merge, compact, pack-safetensors, pack-gguf, xray, doctor, qemu-verify, qemu-rpc, shannon-audit, spc-pack, spc-resolve, cond-pack, cond-reconstruct, extents, shard, sign, verify-sig and migration CLI
 - [codecs_v5.py](container/codecs_v5.py) — Unified HFS5 SVD (HoloLinear), MERA, PCA/Fourier image and NEO HOLO_ARITHMETIC BF16 palette codecs
+- [constellation_v5.py](container/constellation_v5.py) — Sharded O(1)-RAM `.holo` constellations (`HoloConstellation`) with local `pread`/`MADV_DONTNEED`, HTTP/1.1 Range streaming, `@H:<sha12>` cross-shard lookup and multi-file holographic erasure constellations
 - [git_weights_v5.py](container/git_weights_v5.py) — Sub-tensor paged O(changed_tiles) delta checkpoints, structural weight/manifold diffs and cryptographic two-parent DAG merges
 - [hfs5_accel.c](container/hfs5_accel.c) — Zero-AVX C11 SHA-256, variable-dim T^D batch cosine and exact BF16 palette kernels
 - [hfs5_guest.h](container/hfs5_guest.h) — Freestanding zero-libc, zero-heap, zero-SIMD/AVX C11 HFS5 reader and bare-metal catalytic dirty-tape verifier
@@ -39,11 +40,12 @@ For model formats use the [weights guide](weights/README.md).
 - [holo_v5.py](container/holo_v5.py) — Append-only, full-tree Merkle, zero-copy 4K mmap `HoloDriveV5` runtime with Zlib/Zstd codecs, `compact()` and canonical Lab receipts
 - [index_v5.py](container/index_v5.py) — Zero-JSON 4K-mmap binary CSR inverted index, SimHash multi-probe T^D phase pruning and cross-modal query engine
 - [model_cartridge_v5.py](container/model_cartridge_v5.py) — Pure-Python `.safetensors` and GGUF v2/v3 HFS5 cartridge packers, zero-copy PyTorch streaming and AVX2 oracle verification
-- [optics_v5.py](container/optics_v5.py) — True complex holography (diffused plates, cut-in-half non-local recovery, associative superposition, erasure shards, progressive Shannon aperture, phase-conjugate catalysis) and Dimensional Shannon / Three-Regime (EH-01 / EH-04) Entropy analyzer
+- [optics_v5.py](container/optics_v5.py) — True complex holography (diffused plates, cut-in-half non-local recovery, associative superposition, superposed multi-skill holographic adapter banks, erasure shards, progressive Shannon aperture, phase-conjugate catalysis) and Dimensional Shannon / Three-Regime (EH-01 / EH-04) Entropy analyzer
 - [phase_v5.py](container/phase_v5.py) — Deterministic pure-NumPy variable-dim T^D phase encoding, edge binding and text chunking primitives
-- [qemu_cartridge_v5.py](container/qemu_cartridge_v5.py) — Live bare-metal x86 Multiboot QEMU hardware-mounted `.holo` v5 cartridge builder and verifier
-- [records_v5.py](container/records_v5.py) — Typed HFS5 manifest descriptors and fail-closed integrity/capability exception classes
-- [spc_v5.py](container/spc_v5.py) — Native Semantic Pointer Compression (H(X) -> H(X|S)) synchronized `@H:<sha12>` codebook, fail-closed handshake, chained TokenReceipts, conditional weight delta cartridges and conditional holographic plates
+- [proof_v5.py](container/proof_v5.py) — Ed25519 asymmetric signing and proof-carrying `.holo` envelopes sealing Lean 4.37.1 axiom audits and negative controls into the Merkle lineage
+- [qemu_cartridge_v5.py](container/qemu_cartridge_v5.py) — Space-safe bare-metal x86 Multiboot QEMU `.holo` verifier and CR0.WP hardware-paged interactive serial RPC dirty-tape machine
+- [records_v5.py](container/records_v5.py) — Typed HFS5 manifest descriptors (`HoloExtentV5`, pages, edges, tensors, slots) and fail-closed integrity/capability exception classes
+- [spc_v5.py](container/spc_v5.py) — Native Semantic Pointer Compression (H(X) -> H(X|S)) synchronized `@H:<sha12>` codebook, fail-closed handshake, Merkle-diff auto-sync, conditional weight/plate deltas and conditional paged KV-cache checkpoints
 - [spec_v5.py](container/spec_v5.py) — HFS5 binary headers, alignment, Zlib/Zstd block codecs, SHA-256 Merkle and HMAC capability primitives
 - [universal.py](container/universal.py) — Cross-format `.holo` detector, verifier and lossless `v1.4.0` / `HFS4` / legacy-image migrator
 - [xray_v5.py](container/xray_v5.py) — Zero-CDN glass-box HTML X-Ray visual inspector and Lab-wide `.holo` doctor
@@ -263,6 +265,7 @@ For model formats use the [weights guide](weights/README.md).
 - [test_holo_receipt.py](tests/test_holo_receipt.py) — Artifact receipts
 - [test_holo_v5_codecs_and_accel.py](tests/test_holo_v5_codecs_and_accel.py) — Zero-AVX C11 accelerator, SVD/MERA/BF16-palette direct-product and HFS5 compact checks
 - [test_holo_v5_container.py](tests/test_holo_v5_container.py) — Unified HFS5 container, 11-section tamper rejection, 4K zero-copy mmap, generation DAG and cross-format migration checks
+- [test_holo_v5_infinity_pillars.py](tests/test_holo_v5_infinity_pillars.py) — Phase-8 Infinity HFS5 tests: NEO verified extent handoff, CatOS space-safe QEMU, O(1)-RAM local/HTTP-Range constellations, multi-file erasure shards, superposed holographic adapter banks, Merkle-diff SPC auto-sync, conditional KV-cache, Ed25519 proof-carrying envelopes and CR0.WP hardware-paged QEMU RPC tape machine
 - [test_holo_v5_optics_and_shannon.py](tests/test_holo_v5_optics_and_shannon.py) — Phase-6 true complex holography, cut-in-half reconstruction, odd quadrature sign, erasure shards, progressive bitwise-exact Shannon aperture, Dimensional Shannon / Dual-Regime entropy laws, QEMU phase-conjugate catalysis and optical bench checks
 - [test_holo_v5_spc_and_conditional.py](tests/test_holo_v5_spc_and_conditional.py) — Phase-7 native SPC H(X|S) codebook, fail-closed E_CODEBOOK_MISMATCH handshake, conditional weight delta cartridges (all 4 modes, ECR=1.0), conditional holographic plates, EH-04 three-regime conditional entropy and CLI end-to-end checks
 - [test_holo_v5_super_pillars.py](tests/test_holo_v5_super_pillars.py) — Phase-5 Super-HFS5 tests: paged delta weights, DAG merge, Zstd, zero-JSON binary CSR+SimHash index, live bare-metal QEMU cartridge, safetensors/GGUF packers, AVX2 oracle parity and X-Ray/doctor CLI

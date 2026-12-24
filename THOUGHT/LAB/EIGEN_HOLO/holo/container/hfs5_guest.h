@@ -325,12 +325,66 @@ static inline int hfs5_guest_catalytic_borrow(
 
 /*
  * Phase-conjugate complex quadrature catalytic interference on a 4K-aligned dirty tape
- * in bare-metal guest RAM (zero floats, zero AVX/SSE, exact reversible i / -i rotation).
- * Interprets `tape` as int32 (Re, Im) complex pairs, rotates by +pi/2 (x i), extracts
- * full (fringe_re, fringe_im) complex quadrature correlation against a deterministic
- * reference wave (resolving both even cos and odd sin channels!), uncomputes by exact
- * phase conjugate (-pi/2, x -i), and proves 32-byte pre_sha256 == post_sha256.
+ * in bare-metal guest RAM (zero floats, zero AVX/SSE, exact reversible i^k / (-i)^k rotation).
  */
+static inline int hfs5_guest_phase_conjugate_catalytic_k(
+    uint8_t *tape,
+    uint32_t len_bytes,
+    uint32_t quarter_turns,
+    int32_t *fringe_re_out,
+    int32_t *fringe_im_out,
+    uint8_t pre_sha[32],
+    uint8_t post_sha[32]
+) {
+    uint32_t n_pairs = len_bytes / 8u;
+    int32_t *pairs = (int32_t *)tape;
+    uint32_t k = quarter_turns & 3u;
+    hfs5_guest_sha256(tape, len_bytes, pre_sha);
+
+    int32_t acc_re = 0;
+    int32_t acc_im = 0;
+    /* 1. Forward unitary phase rotation U = i^k & complex quadrature fringe readout */
+    for (uint32_t i = 0; i < n_pairs; ++i) {
+        uint32_t u_re = (uint32_t)pairs[i * 2u];
+        uint32_t u_im = (uint32_t)pairs[i * 2u + 1u];
+        for (uint32_t r = 0; r < k; ++r) {
+            uint32_t next_re = (uint32_t)(0u - u_im);
+            uint32_t next_im = u_re;
+            u_re = next_re;
+            u_im = next_im;
+        }
+        pairs[i * 2u]      = (int32_t)u_re;
+        pairs[i * 2u + 1u] = (int32_t)u_im;
+
+        int32_t r_re = ((i & 1u) == 0u) ? 1 : -1;
+        int32_t r_im = ((i & 2u) == 0u) ? 1 : -1;
+        int32_t s_re = (int32_t)(u_re & 0xFFu) - 128;
+        int32_t s_im = (int32_t)(u_im & 0xFFu) - 128;
+        acc_re += (s_re * r_re) + (s_im * r_im);
+        acc_im += (s_im * r_re) - (s_re * r_im);
+    }
+    *fringe_re_out = acc_re;
+    *fringe_im_out = acc_im;
+
+    /* 2. Exact phase-conjugate inverse U^dagger = (-i)^k = i^((4-k)&3) */
+    uint32_t inv_k = (4u - k) & 3u;
+    for (uint32_t i = 0; i < n_pairs; ++i) {
+        uint32_t u_re = (uint32_t)pairs[i * 2u];
+        uint32_t u_im = (uint32_t)pairs[i * 2u + 1u];
+        for (uint32_t r = 0; r < inv_k; ++r) {
+            uint32_t next_re = (uint32_t)(0u - u_im);
+            uint32_t next_im = u_re;
+            u_re = next_re;
+            u_im = next_im;
+        }
+        pairs[i * 2u]      = (int32_t)u_re;
+        pairs[i * 2u + 1u] = (int32_t)u_im;
+    }
+
+    hfs5_guest_sha256(tape, len_bytes, post_sha);
+    return hfs5_guest_ct_eq32(pre_sha, post_sha) ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+}
+
 static inline int hfs5_guest_phase_conjugate_catalytic(
     uint8_t *tape,
     uint32_t len_bytes,
@@ -339,47 +393,79 @@ static inline int hfs5_guest_phase_conjugate_catalytic(
     uint8_t pre_sha[32],
     uint8_t post_sha[32]
 ) {
-    uint32_t n_pairs = len_bytes / 8u;
-    int32_t *pairs = (int32_t *)tape;
-    hfs5_guest_sha256(tape, len_bytes, pre_sha);
+    return hfs5_guest_phase_conjugate_catalytic_k(
+        tape, len_bytes, 1u, fringe_re_out, fringe_im_out, pre_sha, post_sha
+    );
+}
 
-    int32_t acc_re = 0;
-    int32_t acc_im = 0;
-    /* 1. Forward unitary phase rotation U = +i: (re, im) -> (-im, re) & complex fringe readout */
-    for (uint32_t i = 0; i < n_pairs; ++i) {
-        int32_t re0 = pairs[i * 2u];
-        int32_t im0 = pairs[i * 2u + 1u];
-        /* Avoid INT32_MIN negation UB by masking to symmetric Q15 range during rotation?
-           No: exact two's-complement negation via uint32_t wraparound is 100% bijective
-           and invertible on all 2^32 bit patterns! */
-        uint32_t u_re0 = (uint32_t)re0;
-        uint32_t u_im0 = (uint32_t)im0;
-        uint32_t u_re1 = (uint32_t)(0u - u_im0);
-        uint32_t u_im1 = u_re0;
-        pairs[i * 2u]      = (int32_t)u_re1;
-        pairs[i * 2u + 1u] = (int32_t)u_im1;
+typedef struct {
+    int32_t  found;
+    uint32_t block_off;
+    uint32_t payload_off;
+    uint32_t raw_len;
+    uint32_t stored_len;
+    uint16_t btype;
+    uint8_t  codec;
+    uint8_t  raw_sha256[32];
+} hfs5_guest_block_hit_t;
 
-        /* Deterministic reference quadrature wave (r_re, r_im) in {-1, +1} */
-        int32_t r_re = ((i & 1u) == 0u) ? 1 : -1;
-        int32_t r_im = ((i & 2u) == 0u) ? 1 : -1;
-        int32_t s_re = (int32_t)(u_re1 & 0xFFu) - 128;
-        int32_t s_im = (int32_t)(u_im1 & 0xFFu) - 128;
-        acc_re += (s_re * r_re) + (s_im * r_im);
-        acc_im += (s_im * r_re) - (s_re * r_im);
+/*
+ * Bare-metal @H:<sha12> SPC content-addressed block lookup across guest RAM.
+ * Matches the first 6 raw SHA-256 bytes (12 hex chars) against every HBLK header.
+ */
+static inline int hfs5_guest_spc_lookup_prefix(
+    const uint8_t *base,
+    uint32_t fsize,
+    const uint8_t prefix6[6],
+    hfs5_guest_block_hit_t *hit
+) {
+    hit->found = 0;
+    hit->block_off = 0u;
+    hit->payload_off = 0u;
+    hit->raw_len = 0u;
+    hit->stored_len = 0u;
+    hit->btype = 0u;
+    hit->codec = 0u;
+    for (uint32_t i = 0; i < 32u; ++i) hit->raw_sha256[i] = 0u;
+
+    if (fsize < (HFS5_FILE_HDR_SIZE + HFS5_FTR_SIZE)) return HFS5_GUEST_ERR_TRUNCATED;
+    uint32_t end_off = fsize - HFS5_FTR_SIZE;
+    uint32_t cur = HFS5_FILE_HDR_SIZE;
+    while (cur < end_off) {
+        while (cur < end_off && base[cur] == 0u) cur += 1u;
+        if (cur >= end_off) break;
+        if (cur + HFS5_FTR_SIZE <= end_off &&
+            base[cur] == 'H' && base[cur + 1u] == 'F' && base[cur + 2u] == 'T' && base[cur + 3u] == 'R') {
+            cur += HFS5_FTR_SIZE;
+            continue;
+        }
+        if (cur + HFS5_BLK_HDR_SIZE > end_off) return HFS5_GUEST_ERR_TAMPER;
+        const hfs5_blk_hdr_t *bh = (const hfs5_blk_hdr_t *)(base + cur);
+        if (bh->magic[0] != 'H' || bh->magic[1] != 'B' || bh->magic[2] != 'L' || bh->magic[3] != 'K') {
+            return HFS5_GUEST_ERR_TAMPER;
+        }
+        uint32_t pay_off = cur + HFS5_BLK_HDR_SIZE;
+        uint32_t stored_len = (uint32_t)bh->stored_len;
+        if (bh->stored_len > (uint64_t)(end_off - pay_off)) return HFS5_GUEST_ERR_TAMPER;
+
+        int eq = 1;
+        for (uint32_t i = 0; i < 6u; ++i) {
+            if (bh->raw_sha256[i] != prefix6[i]) { eq = 0; break; }
+        }
+        if (eq) {
+            hit->found = 1;
+            hit->block_off = cur;
+            hit->payload_off = pay_off;
+            hit->raw_len = (uint32_t)bh->raw_len;
+            hit->stored_len = stored_len;
+            hit->btype = bh->btype;
+            hit->codec = bh->codec;
+            for (uint32_t i = 0; i < 32u; ++i) hit->raw_sha256[i] = bh->raw_sha256[i];
+            return HFS5_GUEST_OK;
+        }
+        cur = pay_off + stored_len;
     }
-    *fringe_re_out = acc_re;
-    *fringe_im_out = acc_im;
-
-    /* 2. Exact phase-conjugate inverse U^dagger = -i: (re1, im1) -> (im1, -re1) */
-    for (uint32_t i = 0; i < n_pairs; ++i) {
-        uint32_t u_re1 = (uint32_t)pairs[i * 2u];
-        uint32_t u_im1 = (uint32_t)pairs[i * 2u + 1u];
-        pairs[i * 2u]      = (int32_t)u_im1;
-        pairs[i * 2u + 1u] = (int32_t)(0u - u_re1);
-    }
-
-    hfs5_guest_sha256(tape, len_bytes, post_sha);
-    return hfs5_guest_ct_eq32(pre_sha, post_sha) ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+    return HFS5_GUEST_OK;
 }
 
 #endif /* HFS5_GUEST_H */

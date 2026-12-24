@@ -737,3 +737,337 @@ def illuminate_conditional_holo_plate(
         "aperture_fraction": round(frac, 4),
         "exact_plate_sha_match": True,
     }
+
+
+# ---------------------------------------------------------------------------
+# 5. Phase 8 Pillar 3A: Live Multi-Agent Merkle-Diff SPC Auto-Sync
+# ---------------------------------------------------------------------------
+
+def spc_diff_codebooks(
+    src_codebook: Dict[str, Any],
+    dst_codebook: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Compare two SPC codebooks and compute the exact missing Merkle subset for auto-sync."""
+    src_set = {
+        (v["kind"], v["key"], v["sha256"]): sym
+        for sym, v in src_codebook.get("symbols", {}).items()
+    }
+    dst_set = {
+        (v["kind"], v["key"], v["sha256"]): sym
+        for sym, v in dst_codebook.get("symbols", {}).items()
+    }
+    missing_in_dst = [src_set[k] for k in sorted(src_set.keys()) if k not in dst_set]
+    missing_in_src = [dst_set[k] for k in sorted(dst_set.keys()) if k not in src_set]
+    shared = [src_set[k] for k in sorted(src_set.keys()) if k in dst_set]
+    return {
+        "in_sync": (len(missing_in_dst) == 0 and len(missing_in_src) == 0),
+        "src_codebook_sha256": src_codebook.get("codebook_sha256", ""),
+        "dst_codebook_sha256": dst_codebook.get("codebook_sha256", ""),
+        "n_shared": len(shared),
+        "n_missing_in_dst": len(missing_in_dst),
+        "n_missing_in_src": len(missing_in_src),
+        "missing_in_dst": missing_in_dst,
+        "missing_in_src": missing_in_src,
+    }
+
+
+def spc_build_sync_patch(
+    src_drv: HoloDriveV5,
+    dst_codebook: Dict[str, Any],
+    out_patch_holo: Path,
+    codec: str = "auto",
+) -> Dict[str, Any]:
+    """Pack ONLY the missing SPC symbols (src \\ dst) into a minimal Merkle-sealed Zstd sync patch."""
+    t0 = time.perf_counter()
+    src_cb = load_spc_codebook(src_drv)
+    diff = spc_diff_codebooks(src_cb, dst_codebook)
+
+    p_out = Path(out_patch_holo).resolve()
+    p_out.parent.mkdir(parents=True, exist_ok=True)
+    patch_drv = HoloDriveV5.create(
+        p_out,
+        tenant_id=src_drv.tenant_id,
+        branch="spc_sync_patch",
+        note="SPC Merkle-diff sync patch",
+        compress_codec=resolve_compress_codec(codec),
+    )
+    try:
+        items: List[Dict[str, Any]] = []
+        raw_patch_bytes = 0
+        for sym in diff["missing_in_dst"]:
+            entry = src_cb["symbols"][sym]
+            kind = entry["kind"]
+            key = entry["key"]
+            if kind == "page":
+                pid = int(key.split(":", 1)[0])
+                rec = src_drv.pages[pid]
+                txt = src_drv.read_page(pid)
+                raw_b = txt.encode("utf-8")
+                patch_drv.add_page(
+                    rec.rel_path,
+                    txt,
+                    line_start=rec.line_start,
+                    line_end=rec.line_end,
+                    torus_dim=rec.phase_dim,
+                    credit_re=rec.credit_re,
+                    credit_im=rec.credit_im,
+                )
+                raw_patch_bytes += len(raw_b)
+                items.append({"kind": "page", "rel_path": rec.rel_path, "sha256": entry["sha256"]})
+            elif kind == "geometry":
+                gdesc = src_drv.geometries[key]
+                raw_b = src_drv._read_ref_bytes(gdesc.block_ref)
+                patch_drv.add_geometry(key, json.loads(raw_b.decode("utf-8")), raw_bytes=raw_b)
+                raw_patch_bytes += len(raw_b)
+                items.append({"kind": "geometry", "geo_id": key, "sha256": entry["sha256"]})
+            elif kind == "tensor":
+                tdesc = src_drv.tensors[key]
+                arr = src_drv.get_tensor_numpy(key, verify=True, zero_copy=False)
+                patch_drv.put_tensor(
+                    key,
+                    arr,
+                    group=tdesc.group,
+                    compress=True,
+                    alignment=ALIGN_64,
+                    meta=dict(tdesc.meta),
+                )
+                raw_patch_bytes += int(tdesc.nbytes)
+                items.append({
+                    "kind": "tensor",
+                    "name": key,
+                    "group": tdesc.group,
+                    "orig_alignment": tdesc.block_ref.alignment,
+                    "orig_codec": tdesc.block_ref.codec,
+                    "sha256": entry["sha256"],
+                })
+            elif kind == "slot":
+                mid, skind = key.split("::", 1)
+                raw_b = src_drv.get_slot(mid, skind)
+                if raw_b is not None:
+                    patch_drv.put_slot(mid, skind, raw_b, compress=True)
+                    raw_patch_bytes += len(raw_b)
+                    items.append({"kind": "slot", "model_id": mid, "slot_kind": skind, "sha256": entry["sha256"]})
+
+        manifest = {
+            "schema": "hfs5.spc.sync_patch.v1",
+            "src_codebook_sha256": src_cb["codebook_sha256"],
+            "dst_base_codebook_sha256": dst_codebook.get("codebook_sha256", ""),
+            "n_items": len(items),
+            "items": items,
+        }
+        patch_drv.put_slot(SPC_SLOT_GROUP, "sync_patch_manifest", canonical_json_bytes(manifest), compress=True)
+        cinfo = patch_drv.commit(note=f"SPC sync patch ({len(items)} items)")
+    finally:
+        patch_drv.close()
+
+    return {
+        "ok": True,
+        "patch_path": str(p_out),
+        "patch_file_bytes": int(p_out.stat().st_size),
+        "raw_missing_bytes": raw_patch_bytes,
+        "n_items": len(items),
+        "n_shared_skipped": diff["n_shared"],
+        "patch_super_root_sha256": cinfo["super_root_sha256"],
+        "sync_build_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+
+
+def spc_apply_sync_patch(
+    dst_drv: HoloDriveV5,
+    patch_holo_path: Path,
+) -> Dict[str, Any]:
+    """Verify and apply an SPC Merkle-diff sync patch to `dst_drv`, then rebuild its codebook."""
+    t0 = time.perf_counter()
+    p_patch = Path(patch_holo_path).resolve()
+    pdrv, _ = HoloDriveV5.mount(p_patch, full_audit=True)
+    try:
+        m_raw = pdrv.get_slot(SPC_SLOT_GROUP, "sync_patch_manifest")
+        if m_raw is None:
+            raise SpcCodebookMismatchError("Patch drive missing sync_patch_manifest")
+        man = json.loads(m_raw.decode("ascii"))
+        applied = {"page": 0, "geometry": 0, "tensor": 0, "slot": 0}
+
+        # Map pages by (rel_path, sha256)
+        patch_pages = {(pg.rel_path, pg.text_ref.sha256): pg for pg in pdrv.pages}
+        for item in man["items"]:
+            kind = item["kind"]
+            exp_sha = item["sha256"]
+            if kind == "page":
+                pg = patch_pages[(item["rel_path"], exp_sha)]
+                txt = pdrv.read_page(pg.page_id)
+                if sha256_hex(txt.encode("utf-8")) != exp_sha:
+                    raise HoloIntegrityError("Sync patch page SHA mismatch", rc=HFS5_TAMPER_DETECTED)
+                dst_drv.add_page(
+                    pg.rel_path,
+                    txt,
+                    line_start=pg.line_start,
+                    line_end=pg.line_end,
+                    torus_dim=pg.phase_dim,
+                    credit_re=pg.credit_re,
+                    credit_im=pg.credit_im,
+                )
+                applied["page"] += 1
+            elif kind == "geometry":
+                gid = item["geo_id"]
+                raw_b = pdrv._read_ref_bytes(pdrv.geometries[gid].block_ref)
+                if sha256_hex(raw_b) != exp_sha:
+                    raise HoloIntegrityError("Sync patch geometry SHA mismatch", rc=HFS5_TAMPER_DETECTED)
+                dst_drv.add_geometry(gid, json.loads(raw_b.decode("utf-8")), raw_bytes=raw_b)
+                applied["geometry"] += 1
+            elif kind == "tensor":
+                tname = item["name"]
+                tdesc = pdrv.tensors[tname]
+                arr = pdrv.get_tensor_numpy(tname, verify=True, zero_copy=False)
+                if sha256_hex(np.ascontiguousarray(arr).tobytes(order="C")) != exp_sha:
+                    raise HoloIntegrityError("Sync patch tensor SHA mismatch", rc=HFS5_TAMPER_DETECTED)
+                dst_drv.put_tensor(
+                    tname,
+                    arr,
+                    group=item["group"],
+                    compress=(int(item.get("orig_codec", 0)) != 0),
+                    alignment=int(item.get("orig_alignment", ALIGN_4K)),
+                    meta=dict(tdesc.meta),
+                )
+                applied["tensor"] += 1
+            elif kind == "slot":
+                mid, skind = item["model_id"], item["slot_kind"]
+                raw_b = pdrv.get_slot(mid, skind)
+                if raw_b is None or sha256_hex(raw_b) != exp_sha:
+                    raise HoloIntegrityError("Sync patch slot SHA mismatch", rc=HFS5_TAMPER_DETECTED)
+                dst_drv.put_slot(mid, skind, raw_b, compress=True)
+                applied["slot"] += 1
+
+        new_cb = build_spc_codebook(dst_drv)
+        cinfo = dst_drv.commit(note=f"apply SPC sync patch ({man['n_items']} items)")
+        return {
+            "ok": True,
+            "applied": applied,
+            "new_codebook_sha256": new_cb["codebook_sha256"],
+            "new_super_root_sha256": cinfo["super_root_sha256"],
+            "n_symbols": new_cb["n_symbols"],
+            "apply_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+        }
+    finally:
+        pdrv.close()
+
+
+# ---------------------------------------------------------------------------
+# 6. Phase 8 Pillar 3B: Conditional Paged KV-Cache Checkpoints H(KV_t | KV_anchor)
+# ---------------------------------------------------------------------------
+
+def put_conditional_kv_page(
+    drv: HoloDriveV5,
+    session_id: str,
+    page_id: int,
+    k_cache: np.ndarray,
+    v_cache: np.ndarray,
+    anchor_page_id: Optional[int] = None,
+    sparse_threshold: float = 0.20,
+) -> Dict[str, Any]:
+    """Store an attention (K, V) cache page in HFS5 conditioned on an anchor KV page (ECR = 1.0)."""
+    k_arr = np.ascontiguousarray(k_cache)
+    v_arr = np.ascontiguousarray(v_cache)
+    group = f"kv_cache::{session_id}"
+    prefix = f"{group}::p{int(page_id)}"
+    k_sha = sha256_hex(k_arr.tobytes(order="C"))
+    v_sha = sha256_hex(v_arr.tobytes(order="C"))
+    raw_bytes = int(k_arr.nbytes + v_arr.nbytes)
+
+    def _store_one(tag: str, arr: np.ndarray, anchor_arr: Optional[np.ndarray]) -> Tuple[str, int]:
+        if anchor_arr is None or anchor_arr.shape != arr.shape or anchor_arr.dtype != arr.dtype:
+            td = drv.put_tensor(f"{prefix}::{tag}::full", arr, group=group, compress=True, alignment=ALIGN_64)
+            return "full", int(td.block_ref.stored_len)
+        a_u8 = np.frombuffer(arr.tobytes(order="C"), dtype=np.uint8)
+        b_u8 = np.frombuffer(np.ascontiguousarray(anchor_arr).tobytes(order="C"), dtype=np.uint8)
+        if np.array_equal(a_u8, b_u8):
+            return "spc_pointer", 0
+        itemsize = arr.dtype.itemsize
+        diff_mask = np.any(a_u8.reshape(-1, itemsize) != b_u8.reshape(-1, itemsize), axis=1)
+        idx = np.nonzero(diff_mask)[0].astype(np.uint32)
+        if float(idx.size) / float(max(1, arr.size)) <= float(sparse_threshold):
+            vals = np.ascontiguousarray(arr.ravel()[idx])
+            td_i = drv.put_tensor(f"{prefix}::{tag}::idx", idx, group=group, compress=True, alignment=ALIGN_64)
+            td_v = drv.put_tensor(f"{prefix}::{tag}::val", vals, group=group, compress=True, alignment=ALIGN_64)
+            return "sparse_delta", int(td_i.block_ref.stored_len + td_v.block_ref.stored_len)
+        xor_u8 = np.bitwise_xor(a_u8, b_u8)
+        td_x = drv.put_tensor(f"{prefix}::{tag}::xor", xor_u8, group=group, compress=True, alignment=ALIGN_64)
+        return "xor_delta", int(td_x.block_ref.stored_len)
+
+    anchor_k: Optional[np.ndarray] = None
+    anchor_v: Optional[np.ndarray] = None
+    if anchor_page_id is not None:
+        anchor_k, anchor_v, _ = get_conditional_kv_page(drv, session_id, int(anchor_page_id), verify=True)
+
+    k_mode, k_stored = _store_one("K", k_arr, anchor_k)
+    v_mode, v_stored = _store_one("V", v_arr, anchor_v)
+    stored_bytes = k_stored + v_stored
+
+    meta = {
+        "schema": "hfs5.kv_page.v1",
+        "session_id": str(session_id),
+        "page_id": int(page_id),
+        "anchor_page_id": int(anchor_page_id) if anchor_page_id is not None else None,
+        "K": {"mode": k_mode, "dtype": k_arr.dtype.str, "shape": list(k_arr.shape), "sha256": k_sha, "stored_bytes": k_stored},
+        "V": {"mode": v_mode, "dtype": v_arr.dtype.str, "shape": list(v_arr.shape), "sha256": v_sha, "stored_bytes": v_stored},
+        "raw_bytes": raw_bytes,
+        "stored_bytes": stored_bytes,
+        "conditional_ratio": round(float(raw_bytes) / float(max(1, stored_bytes)), 4),
+    }
+    drv.put_slot(group, f"p{int(page_id)}_meta", canonical_json_bytes(meta), compress=True)
+    return meta
+
+
+def get_conditional_kv_page(
+    drv: HoloDriveV5,
+    session_id: str,
+    page_id: int,
+    verify: bool = True,
+) -> Tuple[np.ndarray, np.ndarray, Dict[str, Any]]:
+    """Fault in and verify an exact (ECR=1.0) conditional KV-cache page from HFS5."""
+    group = f"kv_cache::{session_id}"
+    raw_m = drv.get_slot(group, f"p{int(page_id)}_meta")
+    if raw_m is None:
+        raise KeyError(f"KV-cache page {session_id}:{page_id} not found")
+    meta = json.loads(raw_m.decode("ascii"))
+    prefix = f"{group}::p{int(page_id)}"
+
+    anchor_k: Optional[np.ndarray] = None
+    anchor_v: Optional[np.ndarray] = None
+    if meta["anchor_page_id"] is not None:
+        anchor_k, anchor_v, _ = get_conditional_kv_page(drv, session_id, int(meta["anchor_page_id"]), verify=verify)
+
+    def _load_one(tag: str, info: Dict[str, Any], anchor_arr: Optional[np.ndarray]) -> np.ndarray:
+        mode = info["mode"]
+        dt = np.dtype(info["dtype"])
+        shape = tuple(int(x) for x in info["shape"])
+        if mode == "full":
+            arr = drv.get_tensor_numpy(f"{prefix}::{tag}::full", verify=verify, zero_copy=False)
+        elif mode == "spc_pointer":
+            if anchor_arr is None:
+                raise HoloIntegrityError(f"KV page {page_id} missing anchor for spc_pointer")
+            arr = anchor_arr.copy()
+        elif mode == "sparse_delta":
+            if anchor_arr is None:
+                raise HoloIntegrityError(f"KV page {page_id} missing anchor for sparse_delta")
+            flat = anchor_arr.copy().ravel()
+            idx = drv.get_tensor_numpy(f"{prefix}::{tag}::idx", verify=verify, zero_copy=False)
+            val = drv.get_tensor_numpy(f"{prefix}::{tag}::val", verify=verify, zero_copy=False)
+            flat[idx] = val
+            arr = flat.reshape(shape)
+        elif mode == "xor_delta":
+            if anchor_arr is None:
+                raise HoloIntegrityError(f"KV page {page_id} missing anchor for xor_delta")
+            b_u8 = np.frombuffer(np.ascontiguousarray(anchor_arr).tobytes(order="C"), dtype=np.uint8)
+            xor_u8 = drv.get_tensor_numpy(f"{prefix}::{tag}::xor", verify=verify, zero_copy=False)
+            rec_u8 = np.bitwise_xor(b_u8, xor_u8)
+            arr = np.frombuffer(rec_u8.tobytes(), dtype=dt).reshape(shape).copy()
+        else:
+            raise ValueError(f"Unknown KV page mode: {mode}")
+
+        if verify and sha256_hex(np.ascontiguousarray(arr).tobytes(order="C")) != info["sha256"]:
+            raise HoloIntegrityError(f"KV-cache page {session_id}:{page_id}:{tag} SHA mismatch", rc=HFS5_TAMPER_DETECTED)
+        return arr
+
+    k_rec = _load_one("K", meta["K"], anchor_k)
+    v_rec = _load_one("V", meta["V"], anchor_v)
+    return k_rec, v_rec, meta

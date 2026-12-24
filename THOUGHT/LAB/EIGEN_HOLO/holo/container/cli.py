@@ -17,11 +17,13 @@ import sys
 from pathlib import Path
 from typing import Optional, Sequence
 
+from .constellation_v5 import shard_drive_into_constellation
 from .git_weights_v5 import diff_weights, merge_drives
 from .holo_v5 import HoloDriveV5
 from .model_cartridge_v5 import pack_gguf_to_hfs5, pack_safetensors_to_hfs5
 from .optics_v5 import analyze_shannon_spectrum
-from .qemu_cartridge_v5 import run_qemu_cartridge_verify
+from .proof_v5 import sign_holo_drive, verify_holo_proof_and_signature
+from .qemu_cartridge_v5 import run_qemu_cartridge_verify, run_qemu_tape_rpc
 from .spc_v5 import (
     build_spc_codebook,
     pack_conditional_weight_delta,
@@ -144,6 +146,29 @@ def build_parser() -> argparse.ArgumentParser:
     p_cr.add_argument("out_target_holo", type=Path)
     p_cr.add_argument("--codec", choices=["zlib", "zstd", "auto"], default="auto")
 
+    p_ex = sub.add_parser("extents", help="Export public read-only verified byte-extent descriptors for external runtimes")
+    p_ex.add_argument("path", type=Path)
+    p_ex.add_argument("--raw-only", action="store_true")
+
+    p_shd = sub.add_parser("shard", help="Split an HFS5 drive into an O(1)-RAM sharded HoloConstellation")
+    p_shd.add_argument("src_holo", type=Path)
+    p_shd.add_argument("out_dir", type=Path)
+    p_shd.add_argument("--max-shard-bytes", type=int, default=262_144)
+
+    p_sg = sub.add_parser("sign", help="Sign an HFS5 drive with an Ed25519 private PEM key")
+    p_sg.add_argument("path", type=Path)
+    p_sg.add_argument("privkey_pem", type=Path)
+    p_sg.add_argument("--signer", type=str, required=True)
+    p_sg.add_argument("--note", type=str, default="")
+
+    p_vs = sub.add_parser("verify-sig", help="Verify an HFS5 drive Ed25519 signature and sealed proof bundle")
+    p_vs.add_argument("path", type=Path)
+    p_vs.add_argument("pubkey_pem", type=Path)
+
+    p_qr = sub.add_parser("qemu-rpc", help="Run live serial RPC commands on the hardware-paged bare-metal QEMU .holo tape machine")
+    p_qr.add_argument("path", type=Path)
+    p_qr.add_argument("commands", nargs="+", type=str)
+
     return p
 
 
@@ -262,6 +287,21 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
             args.out_target_holo,
             codec=args.codec,
         )
+    elif args.cmd == "extents":
+        drv, _ = HoloDriveV5.mount(args.path, full_audit=False)
+        try:
+            exts = drv.export_verified_extents(verify=True, raw_only=args.raw_only)
+            res = {"ok": True, "n_extents": len(exts), "extents": {k: v.to_dict() for k, v in exts.items()}}
+        finally:
+            drv.close()
+    elif args.cmd == "shard":
+        res = shard_drive_into_constellation(args.src_holo, args.out_dir, max_shard_bytes=args.max_shard_bytes)
+    elif args.cmd == "sign":
+        res = sign_holo_drive(args.path, args.privkey_pem.read_bytes(), signer_id=args.signer, note=args.note)
+    elif args.cmd == "verify-sig":
+        res = verify_holo_proof_and_signature(args.path, args.pubkey_pem.read_bytes())
+    elif args.cmd == "qemu-rpc":
+        res = run_qemu_tape_rpc(args.path, args.commands)
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

@@ -48,6 +48,7 @@ from .records_v5 import (
     BlockRef,
     HoloCapabilityError,
     HoloEdgeV5,
+    HoloExtentV5,
     HoloGeometryDescV5,
     HoloIntegrityError,
     HoloPageV5,
@@ -1102,6 +1103,101 @@ class HoloDriveV5:
 
         raw = self._read_ref_bytes(ref)
         return np.frombuffer(raw, dtype=dt).reshape(desc.shape).copy()
+
+    def export_extent(
+        self,
+        name: str,
+        verify: bool = True,
+        req_tid: Optional[int] = None,
+        cap_token: Optional[bytes] = None,
+    ) -> HoloExtentV5:
+        """Return a public read-only verified byte-extent descriptor for a committed tensor.
+
+        Allows external C/Rust/Python inference runtimes (e.g. NEO, CatOS) to stream
+        4K-aligned tensor payloads via `pread`/`mmap` directly from disk without touching
+        private `_fp` or `_mm` attributes.
+        """
+        self.check_capability(req_tid=req_tid, cap_token=cap_token)
+        desc = self.tensors[name]
+        ref = desc.block_ref
+        if ref.sha256 in self._staged_blocks or ref.payload_off <= 0:
+            raise HoloIntegrityError(
+                f"HFS5 tensor '{name}' is uncommitted; call commit() before exporting extents"
+            )
+        if self._mm is None:
+            raise HoloIntegrityError("HFS5 drive has no active mmap")
+
+        is_raw = (ref.codec == BLOCK_CODEC_RAW)
+        if is_raw and (ref.payload_off % ref.alignment) != 0:
+            raise HoloIntegrityError(f"HFS5 tensor {name} alignment broken at {ref.payload_off}")
+
+        if verify:
+            btype, codec, _al, raw_len, stored_len, raw_sha = unpack_block_header(
+                self._mm[ref.block_off : ref.block_off + BLK_HDR_SIZE]
+            )
+            if (
+                btype != BTYPE_TENSOR
+                or codec != ref.codec
+                or raw_len != ref.raw_len
+                or stored_len != ref.stored_len
+            ):
+                raise HoloIntegrityError(f"HFS5 tensor header mismatch for {name}")
+            if is_raw:
+                mv_full = memoryview(self._mm)
+                mv = mv_full[ref.payload_off : ref.payload_off + ref.raw_len]
+                mv_full.release()
+                try:
+                    actual_sha = hashlib.sha256(mv).digest()
+                finally:
+                    mv.release()
+            else:
+                raw_bytes = self._read_ref_bytes(ref)
+                actual_sha = hashlib.sha256(raw_bytes).digest()
+            if actual_sha != raw_sha or actual_sha.hex() != ref.sha256:
+                raise HoloIntegrityError(f"HFS5 tensor SHA-256 tamper detected for {name}")
+
+        return HoloExtentV5(
+            name=desc.name,
+            group=desc.group,
+            path=str(self.path.resolve()),
+            file_offset=int(ref.payload_off),
+            block_offset=int(ref.block_off),
+            raw_len=int(ref.raw_len),
+            stored_len=int(ref.stored_len),
+            codec=int(ref.codec),
+            alignment=int(ref.alignment),
+            dtype=desc.dtype,
+            shape=tuple(desc.shape),
+            sha256=ref.sha256,
+            super_root_sha256=self.super_root.hex(),
+            generation=int(self.generation),
+            verified=bool(verify),
+            zero_copy_raw=bool(is_raw),
+        )
+
+    def export_verified_extents(
+        self,
+        names: Optional[Sequence[str]] = None,
+        group: Optional[str] = None,
+        verify: bool = True,
+        raw_only: bool = False,
+        req_tid: Optional[int] = None,
+        cap_token: Optional[bytes] = None,
+    ) -> Dict[str, HoloExtentV5]:
+        """Export read-only verified byte-extent descriptors for committed tensors."""
+        self.check_capability(req_tid=req_tid, cap_token=cap_token)
+        target_names = list(names) if names is not None else sorted(self.tensors.keys())
+        out: Dict[str, HoloExtentV5] = {}
+        for tname in target_names:
+            desc = self.tensors[tname]
+            if group is not None and desc.group != group:
+                continue
+            if raw_only and desc.block_ref.codec != BLOCK_CODEC_RAW:
+                continue
+            out[tname] = self.export_extent(
+                tname, verify=verify, req_tid=req_tid, cap_token=cap_token
+            )
+        return out
 
     def put_state_dict(
         self,
