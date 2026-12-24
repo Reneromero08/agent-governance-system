@@ -684,6 +684,7 @@ if HAS_TRITON:
         W_DEG4: tl.constexpr = 1,
         SUBSPACE_21: tl.constexpr = False,
         MIN_DET1: tl.constexpr = 1,
+        NO_FREEZE_21: tl.constexpr = False,
     ):
         """Ultra-lean, zero-spill, L1-hot Coalesced SoA SWAR multilinear-delta M_5(F_2) PT-SA kernel.
 
@@ -881,12 +882,25 @@ if HAS_TRITON:
                     dup = tl.zeros((BLOCK,), dtype=tl.int32)
                     if OP_MODE == 1 or OP_MODE == 3:
                         dup = tl.where(na1 == na2, 1, 0)
+                    and_chk = tl.full((BLOCK,), 0x73FFFF, dtype=tl.int32)
+                    or_chk = tl.zeros((BLOCK,), dtype=tl.int32)
                     for k in range(T_LEN):
-                        ak = tl.load(chains_soa_ptr + k * N_CHAINS + offs, mask=accept, other=-1) & 0x1FFFFFF
+                        ak = tl.load(chains_soa_ptr + k * N_CHAINS + offs, mask=accept, other=0) & 0x1FFFFFF
                         dup = dup | tl.where((k != idx1) & (ak == na1), 1, 0)
                         if OP_MODE == 1 or OP_MODE == 3:
                             dup = dup | tl.where((k != idx2) & (ak == na2), 1, 0)
+                        if NO_FREEZE_21:
+                            if OP_MODE == 1 or OP_MODE == 3:
+                                ak_eff = tl.where(k == idx1, na1, tl.where(k == idx2, na2, ak))
+                            else:
+                                ak_eff = tl.where(k == idx1, na1, ak)
+                            and_chk = and_chk & ak_eff
+                            or_chk = or_chk | ak_eff
                     accept = accept & (dup == 0)
+                    if NO_FREEZE_21:
+                        # Kill Gravity Wells #2 & #4: forbid frozen-1 bits (and_all != 0) or missing active 21-bit positions when new_raw > 0!
+                        frozen_bad = (new_raw > 0) & (new_raw <= 14) & ((and_chk != 0) | ((0x73FFFF & (~or_chk)) != 0))
+                        accept = accept & (~frozen_bad)
 
             s0 = tl.where(accept, ns0, s0)
             s1 = tl.where(accept, ns1, s1)
@@ -916,6 +930,225 @@ if HAS_TRITON:
             if tl.sum(improved.to(tl.int32), axis=0) > 0:
                 for k in range(T_LEN):
                     ck = tl.load(chains_soa_ptr + k * N_CHAINS + offs, mask=improved, other=0) & 0x1FFFFFF
+                    tl.store(best_chains_soa_ptr + k * N_CHAINS + offs, ck, mask=improved)
+
+        tl.store(best_viol_ptr + offs, best_raw, mask=m)
+        tl.store(cur_viol_ptr + offs, cur_raw, mask=m)
+        tl.store(cur_syn_ptr + 0 * N_CHAINS + offs, s0, mask=m)
+        tl.store(cur_syn_ptr + 1 * N_CHAINS + offs, s1, mask=m)
+        tl.store(cur_syn_ptr + 2 * N_CHAINS + offs, s2, mask=m)
+        tl.store(cur_syn_ptr + 3 * N_CHAINS + offs, s3, mask=m)
+        tl.store(cur_syn_ptr + 4 * N_CHAINS + offs, s4, mask=m)
+        tl.store(rng_ptr + offs, rng, mask=m)
+
+    @triton.jit
+    def _det5_paired_pt_sa_kernel(
+        chains_soa_ptr,      # (T_LEN, N_CHAINS) int32 -- T_LEN = 2 * N_PAIRS, pairs (2p, 2p+1) share (TR, BL)!
+        best_chains_soa_ptr, # (T_LEN, N_CHAINS) int32
+        best_viol_ptr,       # (N_CHAINS,) int32
+        cur_viol_ptr,        # (N_CHAINS,) int32
+        cur_syn_ptr,         # (5, N_CHAINS) int64
+        inv_temp_ptr,        # (N_CHAINS,) float32
+        rng_ptr,             # (N_CHAINS,) int32
+        N_CHAINS,
+        N_STEPS,
+        W_DEG1,
+        W_DEG2,
+        W_DEG4,
+        T_LEN: tl.constexpr,
+        PAIRED_OP: tl.constexpr,  # 0=TL 1-bit single, 1=TL 1-bit cross-pair, 2=TR/BL shared 1-bit, 3=TR/BL shared 1-row
+        MIN_DET1: tl.constexpr,
+        NO_FREEZE_21: tl.constexpr,
+        BLOCK: tl.constexpr,
+    ):
+        """Native Paired-(TR, BL) 21-bit GPU PT-SA kernel: evolves WHOLE pairs preserving 125/250 exact zero minors!"""
+        offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
+        m = offs < N_CHAINS
+        N_PAIRS: tl.constexpr = T_LEN // 2
+
+        rng = tl.load(rng_ptr + offs, mask=m, other=1)
+        rng = tl.where(rng == 0, offs + 0x1E3779B9, rng)
+        beta = tl.load(inv_temp_ptr + offs, mask=m, other=1.0)
+
+        s0 = tl.zeros((BLOCK,), dtype=tl.int64)
+        s1 = tl.zeros((BLOCK,), dtype=tl.int64)
+        s2 = tl.zeros((BLOCK,), dtype=tl.int64)
+        s3 = tl.zeros((BLOCK,), dtype=tl.int64)
+        s4 = tl.zeros((BLOCK,), dtype=tl.int64)
+        det_bits = tl.zeros((BLOCK,), dtype=tl.int32)
+        and_init = tl.full((BLOCK,), 0x73FFFF, dtype=tl.int32)
+        or_init = tl.zeros((BLOCK,), dtype=tl.int32)
+        for k in range(T_LEN):
+            ak = tl.load(chains_soa_ptr + k * N_CHAINS + offs, mask=m, other=0) & 0x73FFFF
+            w0, w1, w2, w3, w4 = _minor5_words_swar(ak)
+            s0 = s0 ^ w0
+            s1 = s1 ^ w1
+            s2 = s2 ^ w2
+            s3 = s3 ^ w3
+            s4 = s4 ^ w4
+            det_bits = det_bits | ((w0 & 1).to(tl.int32) << k)
+            and_init = and_init & ak
+            or_init = or_init | ak
+
+        v_det = ((s0 & 1) ^ 1).to(tl.int32)
+        v_1 = tl_libdevice.popc(((s0 >> 1) & 0x1FFFFFF).to(tl.int32))
+        v_4 = tl_libdevice.popc(((s0 >> 26) & 0x1FFFFFF).to(tl.int32))
+        v_2 = _popc64_v2(s1) + _popc64_v2(s2)
+        v_3 = _popc64_v2(s3) + _popc64_v2(s4)
+        cur_raw = v_det + v_1 + v_2 + v_3 + v_4
+        cur_n_det1 = tl_libdevice.popc(det_bits)
+        cur_eng = v_det * 512 + v_1 * W_DEG1 + v_2 * W_DEG2 + v_3 + v_4 * W_DEG4
+        cur_eng = cur_eng + tl.where(cur_n_det1 < MIN_DET1, (MIN_DET1 - cur_n_det1) * 32, 0)
+
+        best_raw = tl.load(best_viol_ptr + offs, mask=m, other=255)
+        init_ok = m & (v_det == 0) & (cur_raw < best_raw) & ((cur_n_det1 >= MIN_DET1) | (cur_raw == 0))
+        if NO_FREEZE_21:
+            init_ok = init_ok & ((cur_raw == 0) | ((and_init == 0) & ((0x73FFFF & (~or_init)) == 0)))
+        best_raw = tl.where(init_ok, cur_raw, best_raw)
+        if tl.sum(init_ok.to(tl.int32), axis=0) > 0:
+            for k in range(T_LEN):
+                ck = tl.load(chains_soa_ptr + k * N_CHAINS + offs, mask=init_ok, other=0) & 0x73FFFF
+                tl.store(best_chains_soa_ptr + k * N_CHAINS + offs, ck, mask=init_ok)
+
+        for _ in range(N_STEPS):
+            rng = _xorshift32_v2(rng)
+            rp1 = rng & 0x7FFFFFFF
+            rng = _xorshift32_v2(rng)
+            rp2 = rng & 0x7FFFFFFF
+
+            if PAIRED_OP == 0:
+                # Single TL bit flip (r in 0..2, c in 0..2) on 1 matrix -> preserves (TR, BL) pairing!
+                idx1 = rp1 % T_LEN
+                idx2 = idx1
+                r_idx = (rp2 >> 4) % 3
+                c_idx = (rp2 >> 8) % 3
+                a1 = tl.load(chains_soa_ptr + idx1 * N_CHAINS + offs, mask=m, other=0) & 0x73FFFF
+                na1 = a1 ^ (1 << (5 * r_idx + c_idx))
+                na2 = a1
+                dw0, dw1, dw2, dw3, dw4 = _minor5_1bit_delta_swar(a1, r_idx, c_idx)
+                d1_flip = (dw0 & 1).to(tl.int32)
+                d2_flip = tl.zeros((BLOCK,), dtype=tl.int32)
+            elif PAIRED_OP == 1:
+                # Cross-pair TL bit flip (r in 0..2, c in 0..2) on 2 matrices -> preserves deg-1 & (TR, BL)!
+                idx1 = rp1 % T_LEN
+                idx2 = (idx1 + 1 + ((rp1 >> 10) % (T_LEN - 1))) % T_LEN
+                r_idx = (rp2 >> 4) % 3
+                c_idx = (rp2 >> 8) % 3
+                a1 = tl.load(chains_soa_ptr + idx1 * N_CHAINS + offs, mask=m, other=0) & 0x73FFFF
+                a2 = tl.load(chains_soa_ptr + idx2 * N_CHAINS + offs, mask=m, other=0) & 0x73FFFF
+                bm = 1 << (5 * r_idx + c_idx)
+                na1 = a1 ^ bm
+                na2 = a2 ^ bm
+                d10, d11, d12, d13, d14 = _minor5_1bit_delta_swar(a1, r_idx, c_idx)
+                d20, d21, d22, d23, d24 = _minor5_1bit_delta_swar(a2, r_idx, c_idx)
+                dw0, dw1, dw2, dw3, dw4 = d10 ^ d20, d11 ^ d21, d12 ^ d22, d13 ^ d23, d14 ^ d24
+                d1_flip = (d10 & 1).to(tl.int32)
+                d2_flip = (d20 & 1).to(tl.int32)
+            elif PAIRED_OP == 2:
+                # Shared TR (6 bits) or BL (6 bits) 1-bit flip in BOTH matrices of pair p!
+                p_idx = rp1 % N_PAIRS
+                idx1 = p_idx * 2
+                idx2 = idx1 + 1
+                is_bl = ((rp2 >> 2) & 1) == 1
+                r_idx = tl.where(is_bl, 3 + ((rp2 >> 4) & 1), (rp2 >> 4) % 3)
+                c_idx = tl.where(is_bl, (rp2 >> 8) % 3, 3 + ((rp2 >> 8) & 1))
+                a1 = tl.load(chains_soa_ptr + idx1 * N_CHAINS + offs, mask=m, other=0) & 0x73FFFF
+                a2 = tl.load(chains_soa_ptr + idx2 * N_CHAINS + offs, mask=m, other=0) & 0x73FFFF
+                bm = 1 << (5 * r_idx + c_idx)
+                na1 = a1 ^ bm
+                na2 = a2 ^ bm
+                d10, d11, d12, d13, d14 = _minor5_1bit_delta_swar(a1, r_idx, c_idx)
+                d20, d21, d22, d23, d24 = _minor5_1bit_delta_swar(a2, r_idx, c_idx)
+                dw0, dw1, dw2, dw3, dw4 = d10 ^ d20, d11 ^ d21, d12 ^ d22, d13 ^ d23, d14 ^ d24
+                d1_flip = (d10 & 1).to(tl.int32)
+                d2_flip = (d20 & 1).to(tl.int32)
+            else:
+                # Shared TR/BL 1-row mask on BOTH matrices of pair p (r=0..2 -> cols 3..4; r=3..4 -> cols 0..2)!
+                p_idx = rp1 % N_PAIRS
+                idx1 = p_idx * 2
+                idx2 = idx1 + 1
+                r_idx = (rp2 >> 4) % 5
+                dr = tl.where(r_idx >= 3, 1 + ((rp2 >> 8) % 7), (1 + ((rp2 >> 8) % 3)) << 3)
+                a1 = tl.load(chains_soa_ptr + idx1 * N_CHAINS + offs, mask=m, other=0) & 0x73FFFF
+                a2 = tl.load(chains_soa_ptr + idx2 * N_CHAINS + offs, mask=m, other=0) & 0x73FFFF
+                rm = dr << (5 * r_idx)
+                na1 = a1 ^ rm
+                na2 = a2 ^ rm
+                d10, d11, d12, d13, d14 = _minor5_1row_delta_swar(a1, r_idx, dr)
+                d20, d21, d22, d23, d24 = _minor5_1row_delta_swar(a2, r_idx, dr)
+                dw0, dw1, dw2, dw3, dw4 = d10 ^ d20, d11 ^ d21, d12 ^ d22, d13 ^ d23, d14 ^ d24
+                d1_flip = (d10 & 1).to(tl.int32)
+                d2_flip = (d20 & 1).to(tl.int32)
+
+            ns0 = s0 ^ dw0
+            ns1 = s1 ^ dw1
+            ns2 = s2 ^ dw2
+            ns3 = s3 ^ dw3
+            ns4 = s4 ^ dw4
+
+            new_det_bits = det_bits ^ (d1_flip << idx1)
+            if PAIRED_OP != 0:
+                new_det_bits = new_det_bits ^ (d2_flip << idx2)
+            new_n_det1 = tl_libdevice.popc(new_det_bits)
+
+            nv_det = ((ns0 & 1) ^ 1).to(tl.int32)
+            nv_1 = tl_libdevice.popc(((ns0 >> 1) & 0x1FFFFFF).to(tl.int32))
+            nv_4 = tl_libdevice.popc(((ns0 >> 26) & 0x1FFFFFF).to(tl.int32))
+            nv_2 = _popc64_v2(ns1) + _popc64_v2(ns2)
+            nv_3 = _popc64_v2(ns3) + _popc64_v2(ns4)
+            new_raw = nv_det + nv_1 + nv_2 + nv_3 + nv_4
+            new_eng = nv_det * 512 + nv_1 * W_DEG1 + nv_2 * W_DEG2 + nv_3 + nv_4 * W_DEG4
+            new_eng = new_eng + tl.where(new_n_det1 < MIN_DET1, (MIN_DET1 - new_n_det1) * 32, 0)
+
+            d_eng = (new_eng - cur_eng).to(tl.float32)
+            rng = _xorshift32_v2(rng)
+            u_acc = (((rng & 0xFFFF).to(tl.float32)) + 0.5) * (1.0 / 65536.0)
+            det_ok = (nv_det == 0) | (v_det == 1)
+            accept = m & det_ok & ((d_eng <= 0.0) | (u_acc < tl.exp(-d_eng * beta)))
+
+            if tl.sum(accept.to(tl.int32), axis=0) > 0:
+                dup = tl.zeros((BLOCK,), dtype=tl.int32)
+                if PAIRED_OP != 0:
+                    dup = tl.where(na1 == na2, 1, 0)
+                and_chk = tl.full((BLOCK,), 0x73FFFF, dtype=tl.int32)
+                or_chk = tl.zeros((BLOCK,), dtype=tl.int32)
+                for k in range(T_LEN):
+                    ak = tl.load(chains_soa_ptr + k * N_CHAINS + offs, mask=accept, other=0) & 0x73FFFF
+                    dup = dup | tl.where((k != idx1) & (ak == na1), 1, 0)
+                    if PAIRED_OP != 0:
+                        dup = dup | tl.where((k != idx2) & (ak == na2), 1, 0)
+                    if NO_FREEZE_21:
+                        if PAIRED_OP != 0:
+                            ak_eff = tl.where(k == idx1, na1, tl.where(k == idx2, na2, ak))
+                        else:
+                            ak_eff = tl.where(k == idx1, na1, ak)
+                        and_chk = and_chk & ak_eff
+                        or_chk = or_chk | ak_eff
+                accept = accept & (dup == 0)
+                if NO_FREEZE_21:
+                    # Strictly block Gravity Wells #2, #3, #4 (frozen-1 or missing-21 bit shortcuts) when new_raw > 0!
+                    frozen_bad = (new_raw > 0) & (new_raw <= 14) & ((and_chk != 0) | ((0x73FFFF & (~or_chk)) != 0))
+                    accept = accept & (~frozen_bad)
+
+            s0 = tl.where(accept, ns0, s0)
+            s1 = tl.where(accept, ns1, s1)
+            s2 = tl.where(accept, ns2, s2)
+            s3 = tl.where(accept, ns3, s3)
+            s4 = tl.where(accept, ns4, s4)
+            v_det = tl.where(accept, nv_det, v_det)
+            cur_raw = tl.where(accept, new_raw, cur_raw)
+            cur_eng = tl.where(accept, new_eng, cur_eng)
+            det_bits = tl.where(accept, new_det_bits, det_bits)
+
+            tl.store(chains_soa_ptr + idx1 * N_CHAINS + offs, na1, mask=accept)
+            if PAIRED_OP != 0:
+                tl.store(chains_soa_ptr + idx2 * N_CHAINS + offs, na2, mask=accept)
+
+            improved = accept & (v_det == 0) & (cur_raw < best_raw) & ((new_n_det1 >= MIN_DET1) | (cur_raw == 0))
+            best_raw = tl.where(improved, cur_raw, best_raw)
+            if tl.sum(improved.to(tl.int32), axis=0) > 0:
+                for k in range(T_LEN):
+                    ck = tl.load(chains_soa_ptr + k * N_CHAINS + offs, mask=improved, other=0) & 0x73FFFF
                     tl.store(best_chains_soa_ptr + k * N_CHAINS + offs, ck, mask=improved)
 
         tl.store(best_viol_ptr + offs, best_raw, mask=m)
@@ -1085,6 +1318,7 @@ def run_gpu_pt_sa_turbo_v2_round(
     w_deg4: int = 1,
     subspace_21: bool = False,
     min_det1: int = 1,
+    no_freeze_21: bool = False,
 ) -> Dict[str, Any]:
     """Run one zero-spill L1-hot SWAR multilinear-delta GPU PT-SA round + replica exchange."""
     t_len, n_chains = int(chains_soa_t.shape[0]), int(chains_soa_t.shape[1])
@@ -1132,6 +1366,7 @@ def run_gpu_pt_sa_turbo_v2_round(
             W_DEG4=int(w_deg4),
             SUBSPACE_21=bool(subspace_21),
             MIN_DET1=int(min_det1),
+            NO_FREEZE_21=bool(no_freeze_21),
             num_warps=num_warps,
         )
     ev1.record()
@@ -1158,6 +1393,82 @@ def run_gpu_pt_sa_turbo_v2_round(
                 cur_syn_t[:, idx_e] = cur_syn_t[:, idx_o]
                 cur_syn_t[:, idx_o] = tmp_s
 
+    total_evals = n_chains * int(n_steps)
+    best_v = int(best_viol_t.min().item())
+    best_idx = int(best_viol_t.argmin().item())
+    return {
+        "n_chains": n_chains,
+        "t_len": t_len,
+        "n_steps": int(n_steps),
+        "total_evals": total_evals,
+        "elapsed_ms": round(dt_ms, 3),
+        "evals_per_sec": round(total_evals / max(1e-9, dt_ms / 1000.0), 1),
+        "best_viol": best_v,
+        "best_idx": best_idx,
+        "cur_viol": cur_viol_t,
+        "cur_syn": cur_syn_t,
+    }
+
+
+def run_gpu_paired_pt_sa_round(
+    chains_soa_t: torch.Tensor,
+    best_chains_soa_t: torch.Tensor,
+    best_viol_t: torch.Tensor,
+    inv_temp_t: torch.Tensor,
+    rng_t: torch.Tensor,
+    n_steps: int = 4096,
+    w_deg1: int = 3,
+    w_deg2: int = 2,
+    w_deg4: int = 2,
+    min_det1: int = 5,
+    no_freeze_21: bool = True,
+    op_schedule: Tuple[Tuple[int, float], ...] = ((0, 0.20), (1, 0.30), (2, 0.35), (3, 0.15)),
+    block_size: int = 128,
+    num_warps: int = 4,
+) -> Dict[str, Any]:
+    """Run one Native Paired-(TR, BL) 21-bit GPU PT-SA round preserving 125/250 zero minors."""
+    t_len, n_chains = int(chains_soa_t.shape[0]), int(chains_soa_t.shape[1])
+    _req(t_len % 2 == 0, f"Paired kernel requires even t_len, got {t_len}")
+    cur_viol_t = torch.empty((n_chains,), dtype=torch.int32, device=chains_soa_t.device)
+    cur_syn_t = torch.empty((5, n_chains), dtype=torch.int64, device=chains_soa_t.device)
+
+    phases: List[Tuple[int, int]] = []
+    rem = int(n_steps)
+    for idx_p, (op_m, frac) in enumerate(op_schedule):
+        st = rem if idx_p == len(op_schedule) - 1 else max(1, int(round(n_steps * frac)))
+        st = min(st, rem)
+        if st > 0:
+            phases.append((int(op_m), st))
+            rem -= st
+
+    grid = ((n_chains + block_size - 1) // block_size,)
+    ev0 = torch.cuda.Event(enable_timing=True)
+    ev1 = torch.cuda.Event(enable_timing=True)
+    ev0.record()
+    for op_m, p_steps in phases:
+        _det5_paired_pt_sa_kernel[grid](
+            chains_soa_t,
+            best_chains_soa_t,
+            best_viol_t,
+            cur_viol_t,
+            cur_syn_t,
+            inv_temp_t,
+            rng_t,
+            n_chains,
+            int(p_steps),
+            int(w_deg1),
+            int(w_deg2),
+            int(w_deg4),
+            T_LEN=t_len,
+            PAIRED_OP=op_m,
+            MIN_DET1=int(min_det1),
+            NO_FREEZE_21=bool(no_freeze_21),
+            BLOCK=block_size,
+            num_warps=num_warps,
+        )
+    ev1.record()
+    torch.cuda.synchronize(chains_soa_t.device)
+    dt_ms = float(ev0.elapsed_time(ev1))
     total_evals = n_chains * int(n_steps)
     best_v = int(best_viol_t.min().item())
     best_idx = int(best_viol_t.argmin().item())

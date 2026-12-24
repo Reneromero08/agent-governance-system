@@ -643,6 +643,258 @@ int wall3_polish_chains_triple_leap_omp(
     return 0;
 }
 
+/* Factored 2,097,152-space Exact Paired-(TR, BL) Polisher (OpenMP, zero-AVX)!
+ * Given P-1 fixed pairs, drops pair p and solves ALL 64 TR x 64 BL x 512 TL_1 completions
+ * using the exact degree-2 decoupling:
+ *   - 18 (TL x TR) 2x2 minors depend ONLY on (TR, D) -> filter 64 TRs to top-K!
+ *   - 18 (TL x BL) 2x2 minors depend ONLY on (BL, D) -> filter 64 BLs to top-K!
+ *   - 9 pure-TL 2x2 minors depend ONLY on (TL_1, D) -> exact 9x9 F_2 linear system!
+ *   - Then exhaustively score top TRs x top BLs x TL_1 nullspace on ALL 251 minors!
+ */
+static inline uint32_t pack_tl9_to_25(uint32_t tl9) {
+    return (tl9 & 7U) | (((tl9 >> 3) & 7U) << 5) | (((tl9 >> 6) & 7U) << 10);
+}
+
+static inline uint32_t pack_tr6_to_25(uint32_t tr6) {
+    return ((tr6 & 3U) << 3) | (((tr6 >> 2) & 3U) << 8) | (((tr6 >> 4) & 3U) << 13);
+}
+
+static inline uint32_t pack_bl6_to_25(uint32_t bl6) {
+    return ((bl6 & 7U) << 15) | (((bl6 >> 3) & 7U) << 20);
+}
+
+static int solve_tl9_deg2(uint32_t d25, const uint64_t syn[5], uint32_t out_cands[512]) {
+    /* Pure-TL 2x2 minors: row pairs in {(0,1)=0, (0,2)=1, (1,2)=4} x col pairs in {(0,1)=0, (0,2)=1, (1,2)=4}. */
+    static const int RP3[3] = {0, 1, 4};
+    static const int R3[3][2] = {{0, 1}, {0, 2}, {1, 2}};
+    uint64_t dw[5];
+    minor5_words_c(d25, dw);
+    uint64_t req_w1 = syn[1] ^ dw[1];
+
+    uint32_t rows[9];
+    int ri = 0;
+    for (int i = 0; i < 3; i++) {
+        uint32_t r1 = (uint32_t)R3[i][0], r2 = (uint32_t)R3[i][1];
+        for (int j = 0; j < 3; j++) {
+            uint32_t c1 = (uint32_t)R3[j][0], c2 = (uint32_t)R3[j][1];
+            uint32_t v11 = 3U * r1 + c1, v12 = 3U * r1 + c2;
+            uint32_t v21 = 3U * r2 + c1, v22 = 3U * r2 + c2;
+            uint32_t b11 = 5U * r1 + c1, b12 = 5U * r1 + c2;
+            uint32_t b21 = 5U * r2 + c1, b22 = 5U * r2 + c2;
+            uint32_t eq = 0U;
+            if ((d25 >> b22) & 1U) eq ^= (1U << v11);
+            if ((d25 >> b11) & 1U) eq ^= (1U << v22);
+            if ((d25 >> b21) & 1U) eq ^= (1U << v12);
+            if ((d25 >> b12) & 1U) eq ^= (1U << v21);
+            uint32_t rhs = (uint32_t)((req_w1 >> (10 * RP3[i] + RP3[j])) & 1ULL);
+            if (rhs) eq |= (1U << 9);
+            rows[ri++] = eq;
+        }
+    }
+
+    int piv_cols[9];
+    uint32_t is_piv = 0U;
+    int pr = 0;
+    for (int col = 0; col < 9; col++) {
+        uint32_t bit = 1U << col;
+        int found = -1;
+        for (int r = pr; r < 9; r++) {
+            if (rows[r] & bit) { found = r; break; }
+        }
+        if (found < 0) continue;
+        uint32_t tmp = rows[pr]; rows[pr] = rows[found]; rows[found] = tmp;
+        uint32_t pv = rows[pr];
+        for (int r = 0; r < 9; r++) {
+            if (r != pr && (rows[r] & bit)) rows[r] ^= pv;
+        }
+        piv_cols[pr++] = col;
+        is_piv |= bit;
+    }
+    for (int r = pr; r < 9; r++) {
+        if (rows[r] & (1U << 9)) return 0; /* Inconsistent pure-TL deg-2! */
+    }
+    uint32_t x0 = 0U;
+    for (int r = 0; r < pr; r++) {
+        if (rows[r] & (1U << 9)) x0 |= (1U << piv_cols[r]);
+    }
+    uint32_t basis[9];
+    int nd = 0;
+    for (int fc = 0; fc < 9; fc++) {
+        if (is_piv & (1U << fc)) continue;
+        uint32_t bv = 1U << fc;
+        for (int r = 0; r < pr; r++) {
+            if (rows[r] & (1U << fc)) bv |= (1U << piv_cols[r]);
+        }
+        basis[nd++] = bv;
+    }
+    int n_out = 1 << nd;
+    for (int mask = 0; mask < n_out; mask++) {
+        uint32_t x = x0;
+        for (int b = 0; b < nd; b++) {
+            if ((mask >> b) & 1) x ^= basis[b];
+        }
+        out_cands[mask] = x;
+    }
+    return n_out;
+}
+
+int wall3_polish_paired_exhaustive_omp(
+    const uint32_t *chains,   /* [n_chains * t_len], pairs (2p, 2p+1) */
+    int n_chains,
+    int t_len,
+    int min_det1,
+    int no_freeze_21,
+    int n_threads,
+    uint32_t *out_best_chains,
+    int32_t *out_best_viols,
+    int32_t *out_exact_tr_bl_hits
+) {
+    if (n_chains <= 0 || t_len < 4 || (t_len & 1) != 0 || t_len > 32) return -1;
+#ifdef _OPENMP
+    if (n_threads > 0) omp_set_num_threads(n_threads);
+#else
+    (void)n_threads;
+#endif
+    int n_pairs = t_len / 2;
+    /* Bit masks for the 18 (TL x TR) 2x2 minors inside w1 and 18 (TL x BL) 2x2 minors inside (w1, w2).
+     * Row pairs (0,1)=0, (0,2)=1, (1,2)=4 in w1; col pairs TLxTR = (0,3)=2,(0,4)=3,(1,3)=5,(1,4)=6,(2,3)=7,(2,4)=8 -> 0x1EC.
+     */
+    const uint64_t TR_W1_MASK = (0x1ECULL << 0) | (0x1ECULL << 10) | (0x1ECULL << 40);
+    /* Row pairs TLxBL: (0,3)=2,(0,4)=3 in w1; (1,3)=5,(1,4)=6,(2,3)=7,(2,4)=8 in w2; col pairs pure-TL = (0,1)=0,(0,2)=1,(1,2)=4 -> 0x13. */
+    const uint64_t BL_W1_MASK = (0x13ULL << 20) | (0x13ULL << 30);
+    const uint64_t BL_W2_MASK = (0x13ULL << 0) | (0x13ULL << 10) | (0x13ULL << 20) | (0x13ULL << 30);
+
+    #pragma omp parallel for schedule(dynamic, 1)
+    for (int c = 0; c < n_chains; c++) {
+        const uint32_t *src = chains + (size_t)c * (size_t)t_len;
+        uint32_t *dst = out_best_chains + (size_t)c * (size_t)t_len;
+        uint64_t mw[32][5];
+        uint64_t tot[5] = {0, 0, 0, 0, 0};
+        int base_det1 = 0;
+        for (int i = 0; i < t_len; i++) {
+            dst[i] = src[i] & 0x73FFFFU;
+            minor5_words_c(dst[i], mw[i]);
+            for (int q = 0; q < 5; q++) tot[q] ^= mw[i][q];
+            base_det1 += (int)(mw[i][0] & 1ULL);
+        }
+
+        int cur_best = (int)((tot[0] & 1ULL) ^ 1ULL)
+                     + (int)popc32((uint32_t)((tot[0] >> 1) & 0x1FFFFFFU))
+                     + (int)popc32((uint32_t)((tot[0] >> 26) & 0x1FFFFFFU))
+                     + (int)popc64(tot[1]) + (int)popc64(tot[2])
+                     + (int)popc64(tot[3]) + (int)popc64(tot[4]);
+        int exact_hits = 0;
+
+        for (int p = 0; p < n_pairs && cur_best > 0; p++) {
+            int i1 = 2 * p, i2 = 2 * p + 1;
+            uint64_t syn[5];
+            for (int q = 0; q < 5; q++) syn[q] = tot[q] ^ mw[i1][q] ^ mw[i2][q];
+            uint32_t S = (uint32_t)((syn[0] >> 1) & 0x1FFFFFFU);
+            /* Must have deg-1 residual strictly inside 9-bit TL (0x0001CE7)! */
+            if ((S & ~0x0001CE7U) != 0U) continue;
+            uint32_t d25 = S;
+
+            /* 1. Exact 9x9 F_2 solve for TL_1 candidates (usually 2..16 candidates!) */
+            uint32_t tl_cands[512];
+            int n_tl = solve_tl9_deg2(d25, syn, tl_cands);
+            if (n_tl <= 0) continue;
+
+            /* 2. Exhaustive 64-entry TR exact filter on the 18 (TL x TR) 2x2 minors! */
+            uint32_t good_tr[64];
+            int n_tr = 0;
+            uint64_t req_tr_w1 = syn[1] & TR_W1_MASK;
+            uint64_t tmp_w[5];
+            for (uint32_t tr = 1U; tr < 64U; tr++) {
+                uint32_t tr25 = pack_tr6_to_25(tr);
+                /* M_1 = tr25, M_2 = tr25 | d25 -> XOR on TLxTR is just minor(d25 | tr25) & TR_W1_MASK! */
+                minor5_words_c(d25 | tr25, tmp_w);
+                if ((tmp_w[1] & TR_W1_MASK) == req_tr_w1) {
+                    good_tr[n_tr++] = tr25;
+                }
+            }
+            if (n_tr == 0) continue;
+
+            /* 3. Exhaustive 64-entry BL exact filter on the 18 (TL x BL) 2x2 minors! */
+            uint32_t good_bl[64];
+            int n_bl = 0;
+            uint64_t req_bl_w1 = syn[1] & BL_W1_MASK;
+            uint64_t req_bl_w2 = syn[2] & BL_W2_MASK;
+            for (uint32_t bl = 1U; bl < 64U; bl++) {
+                uint32_t bl25 = pack_bl6_to_25(bl);
+                minor5_words_c(d25 | bl25, tmp_w);
+                if ((tmp_w[1] & BL_W1_MASK) == req_bl_w1 && (tmp_w[2] & BL_W2_MASK) == req_bl_w2) {
+                    good_bl[n_bl++] = bl25;
+                }
+            }
+            if (n_bl == 0) continue;
+            exact_hits += n_tr * n_bl;
+
+            /* Compute remaining (P-1)-pair AND/OR masks once for instant O(1) anti-freeze check! */
+            uint32_t rem_and = 0x73FFFFU, rem_or = 0U;
+            for (int q = 0; q < t_len; q++) {
+                if (q != i1 && q != i2) {
+                    uint32_t aq = src[q] & 0x73FFFFU;
+                    rem_and &= aq;
+                    rem_or |= aq;
+                }
+            }
+            int rem_det1 = base_det1 - (int)(mw[i1][0] & 1ULL) - (int)(mw[i2][0] & 1ULL);
+
+            /* 4. Exhaustive sweep over ALL exact (TR, BL, TL_1) completions (100% deg-1 & deg-2 EXACT!) */
+            for (int ti = 0; ti < n_tr && cur_best > 0; ti++) {
+                uint32_t tr25 = good_tr[ti];
+                for (int bi = 0; bi < n_bl && cur_best > 0; bi++) {
+                    uint32_t side25 = tr25 | good_bl[bi];
+                    for (int li = 0; li < n_tl; li++) {
+                        uint32_t m1 = side25 | pack_tl9_to_25(tl_cands[li]);
+                        uint32_t m2 = m1 ^ d25;
+                        if (m1 == m2) continue;
+                        uint64_t w1[5], w2[5];
+                        minor5_words_c(m1, w1);
+                        minor5_words_c(m2, w2);
+                        uint64_t t0 = syn[0] ^ w1[0] ^ w2[0];
+                        int v_det = (int)((t0 & 1ULL) ^ 1ULL);
+                        if (v_det != 0) continue;
+                        uint64_t t1 = syn[1] ^ w1[1] ^ w2[1];
+                        uint64_t t2 = syn[2] ^ w1[2] ^ w2[2];
+                        uint64_t t3 = syn[3] ^ w1[3] ^ w2[3];
+                        uint64_t t4 = syn[4] ^ w1[4] ^ w2[4];
+                        int viol = (int)popc32((uint32_t)((t0 >> 1) & 0x1FFFFFFU))
+                                 + (int)popc32((uint32_t)((t0 >> 26) & 0x1FFFFFFU))
+                                 + (int)popc64(t1) + (int)popc64(t2)
+                                 + (int)popc64(t3) + (int)popc64(t4);
+                        if (viol < cur_best) {
+                            int nd1 = rem_det1 + (int)(w1[0] & 1ULL) + (int)(w2[0] & 1ULL);
+                            if (viol > 0 && nd1 < min_det1) continue;
+                            if (no_freeze_21 && viol > 0) {
+                                uint32_t aa = rem_and & m1 & m2;
+                                uint32_t oa = rem_or | m1 | m2;
+                                if (aa != 0U || (0x73FFFFU & ~oa) != 0U) continue;
+                            }
+                            int dup = 0;
+                            for (int q = 0; q < t_len; q++) {
+                                if (q != i1 && q != i2) {
+                                    uint32_t aq = src[q] & 0x73FFFFU;
+                                    if (aq == m1 || aq == m2) { dup = 1; break; }
+                                }
+                            }
+                            if (dup) continue;
+                            cur_best = viol;
+                            for (int q = 0; q < t_len; q++) dst[q] = src[q] & 0x73FFFFU;
+                            dst[i1] = m1;
+                            dst[i2] = m2;
+                            if (cur_best == 0) break;
+                        }
+                    }
+                }
+            }
+        }
+        out_best_viols[c] = cur_best;
+        out_exact_tr_bl_hits[c] = exact_hits;
+    }
+    return 0;
+}
+
 /* Public C ABI: exact 33,554,432 Bilinear Row-(0,1) exhaustive verifier on CPU (Phenom-safe, OpenMP!). */
 uint32_t wall3_verify_all_33m_bilinear_cpu(
     const uint32_t *witness,

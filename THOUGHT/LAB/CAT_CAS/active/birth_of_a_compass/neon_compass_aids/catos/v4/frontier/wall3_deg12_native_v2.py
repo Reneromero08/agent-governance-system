@@ -89,6 +89,18 @@ def load_wall3_native_lib() -> ctypes.CDLL:
         ctypes.POINTER(ctypes.c_int32),
     ]
     lib.wall3_polish_chains_triple_leap_omp.restype = ctypes.c_int
+    lib.wall3_polish_paired_exhaustive_omp.argtypes = [
+        ctypes.POINTER(ctypes.c_uint32),
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.POINTER(ctypes.c_uint32),
+        ctypes.POINTER(ctypes.c_int32),
+        ctypes.POINTER(ctypes.c_int32),
+    ]
+    lib.wall3_polish_paired_exhaustive_omp.restype = ctypes.c_int
     _LIB_CACHE = lib
     return lib
 
@@ -212,6 +224,48 @@ def polish_chains_triple_leap_native(
         "best_viols": out_viols,
         "elapsed_ms": round(dt_ms, 3),
         "solves_per_sec": round(n_probes / max(1e-9, dt_ms / 1000.0), 1),
+    }
+
+
+def polish_paired_exhaustive_native(
+    chains_u32: np.ndarray,
+    min_det1: int = 5,
+    no_freeze_21: bool = True,
+    n_threads: int = 12,
+) -> Dict[str, Any]:
+    """Factored 2,097,152-space exact paired-(TR, BL) polisher (64 TR x 64 BL x 512 TL_1 in ~10us/pair!)."""
+    lib = load_wall3_native_lib()
+    arr = np.ascontiguousarray(chains_u32, dtype=np.uint32)
+    _req(arr.ndim == 2 and (arr.shape[1] % 2 == 0), f"Expected 2D even-t array, got {arr.shape}")
+    n_chains, t_len = int(arr.shape[0]), int(arr.shape[1])
+    out_chains = np.zeros_like(arr)
+    out_viols = np.zeros((n_chains,), dtype=np.int32)
+    out_hits = np.zeros((n_chains,), dtype=np.int32)
+    t0 = time.perf_counter()
+    rc = int(
+        lib.wall3_polish_paired_exhaustive_omp(
+            arr.ctypes.data_as(ctypes.POINTER(ctypes.c_uint32)),
+            n_chains,
+            t_len,
+            int(min_det1),
+            1 if no_freeze_21 else 0,
+            max(1, int(n_threads)),
+            out_chains.ctypes.data_as(ctypes.POINTER(ctypes.c_uint32)),
+            out_viols.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)),
+            out_hits.ctypes.data_as(ctypes.POINTER(ctypes.c_int32)),
+        )
+    )
+    dt_ms = (time.perf_counter() - t0) * 1000.0
+    _req(rc == 0, f"wall3_polish_paired_exhaustive_omp failed with rc={rc}")
+    return {
+        "n_chains": n_chains,
+        "t_len": t_len,
+        "exact_tr_bl_hits": int(out_hits.sum()),
+        "best_viol": int(out_viols.min()),
+        "best_idx": int(out_viols.argmin()),
+        "best_chains": out_chains,
+        "best_viols": out_viols,
+        "elapsed_ms": round(dt_ms, 3),
     }
 
 
