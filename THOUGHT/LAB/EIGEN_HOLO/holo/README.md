@@ -1,10 +1,12 @@
 # HOLO
 
-Identify the producer and stored fields before loading a file. The `.holo`
-suffix appears on several incompatible formats.
+Identify the producer and stored fields before loading a file — or run the
+unified `.holo` v5 (`HFS5`) container & cross-format inspector CLI, which
+detects, verifies, and bridges all `.holo` formats across the Lab.
 
 | Task | Start here |
 | --- | --- |
+| Use the unified `.holo` v5 (`HFS5`) container, full-tree Merkle audit, zero-copy 4K tensors, generation DAG, or cross-format CLI | [Unified `.holo` v5 (`HFS5`) spec](container/HOLO_SPEC_V5.md) · [Runtime](container/holo_v5.py) · [Universal bridge](container/universal.py) · [Tests](tests/test_holo_v5_container.py) |
 | Identify factors, phase summaries, rotations or residuals | [Weights and readers](weights/README.md) |
 | Run calibration, correction or inference | [Model experiments](pipeline/README.md) |
 | Project a local model with Eigen Buddy | [Adapter commands](weights/pipeline/03_adapter/README.md) and [codec](../eigen_buddy/_lib/alignment/eigen_compress.py) |

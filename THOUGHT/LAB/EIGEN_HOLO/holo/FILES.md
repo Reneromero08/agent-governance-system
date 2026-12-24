@@ -20,6 +20,15 @@ For model formats use the [weights guide](weights/README.md).
 - [PROJECT_CARD.json](PROJECT_CARD.json) — Graph routing and scope
 - [README.md](README.md) — Start here
 
+## Unified `.holo` v5 (`HFS5`) container · `container`
+
+- [HOLO_SPEC_V5.md](container/HOLO_SPEC_V5.md) — Unified `.holo` v5 (`HFS5`) specification, format map and CLI guide
+- [__init__.py](container/__init__.py) — Public HFS5 and cross-format bridge exports
+- [cli.py](container/cli.py) — Unified `.holo` inspect, verify, scan, diff and migration CLI
+- [holo_v5.py](container/holo_v5.py) — Append-only, full-tree Merkle, zero-copy 4K mmap `HoloDriveV5` runtime
+- [spec_v5.py](container/spec_v5.py) — HFS5 binary headers, alignment, SHA-256 Merkle and HMAC capability primitives
+- [universal.py](container/universal.py) — Cross-format `.holo` detector, verifier and lossless `v1.4.0` / `HFS4` migrator
+
 ## History only · `_archive/archives`
 
 - [eigen_layer_mapping.py](_archive/archives/eigen_layer_mapping.py) — Earlier layer mapping
@@ -254,6 +263,7 @@ For model formats use the [weights guide](weights/README.md).
 - [test_gemma.py](tests/test_gemma.py) — Offline projection pairing, score and output checks
 - [test_gpt2_generation.py](tests/test_gpt2_generation.py) — Compare compressed GPT-2 generation against independent full-width attention
 - [test_holo_receipt.py](tests/test_holo_receipt.py) — Artifact receipts
+- [test_holo_v5_container.py](tests/test_holo_v5_container.py) — Unified HFS5 container, 11-section tamper rejection, 4K zero-copy mmap, generation DAG and cross-format migration checks
 - [test_image_archive.py](tests/test_image_archive.py) — PCA path and round trip
 - [test_inference_benchmark.py](tests/test_inference_benchmark.py) — Benchmark modes
 - [test_memory_hierarchy.py](tests/test_memory_hierarchy.py) — Memory hierarchy
