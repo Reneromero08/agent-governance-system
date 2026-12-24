@@ -166,6 +166,92 @@ def generate_xray_html(
                     + "</div>"
                 )
 
+        # Collect Dimensional Shannon + Interactive Optical Bench cards for any HOLO_PLATE or HOLO_PROG
+        optics_blocks_html = []
+        for (mid, kind) in sorted(drv.slots.keys()):
+            if kind == "codec_meta" and (mid.startswith("holo_plate::") or mid.startswith("holo_prog::")):
+                meta = json.loads(drv.get_slot(mid, kind).decode("ascii"))
+                sh = meta.get("shannon", {})
+                sh_html = (
+                    f"<div class='grid' style='margin-top:10px;'>"
+                    f"<div class='stat'><div class='k'>D_pr (Participation)</div><div class='v'>{sh.get('D_pr', 'n/a')}</div></div>"
+                    f"<div class='stat'><div class='k'>D_shannon (exp H)</div><div class='v'>{sh.get('D_shannon', 'n/a')}</div></div>"
+                    f"<div class='stat'><div class='k'>H_spec (bits)</div><div class='v'>{sh.get('H_spec_bits', 'n/a')}</div></div>"
+                    f"<div class='stat'><div class='k'>H_min (bits)</div><div class='v'>{sh.get('H_min_bits', 'n/a')}</div></div>"
+                    f"<div class='stat'><div class='k'>O_shannon (n / D)</div><div class='v'>{sh.get('O_shannon', 'n/a')}x</div></div>"
+                    f"</div>"
+                )
+                bench_html = ""
+                if mid.startswith("holo_plate::") and len(meta.get("shape", [])) == 2:
+                    # Embed up to 32x32 real-time interactive optical plate preview (zero external JS!)
+                    from .optics_v5 import illuminate_holo_plate
+                    pname = str(meta["name"])
+                    rec_full, _ = illuminate_holo_plate(drv, pname, aperture_fraction=1.0, verify=False)
+                    rec_50, _ = illuminate_holo_plate(drv, pname, aperture_fraction=0.5, aperture_mode="contiguous", verify=False)
+                    rec_25, _ = illuminate_holo_plate(drv, pname, aperture_fraction=0.25, aperture_mode="contiguous", verify=False)
+                    plate_arr = drv.get_tensor_numpy(f"{mid}::plate", verify=False, zero_copy=True)
+                    mag = (abs(plate_arr)).astype(float)
+                    # Downsample to <= 32x32 for compact self-contained HTML
+                    def _ds(mat):
+                        h0, w0 = mat.shape
+                        sy = max(1, h0 // 32)
+                        sx = max(1, w0 // 32)
+                        sub = mat[::sy, ::sx][:32, :32]
+                        lo, hi = float(sub.min()), float(sub.max())
+                        norm = ((sub - lo) / max(hi - lo, 1e-9) * 255.0).astype(int)
+                        return norm.tolist()
+                    payload_js = json.dumps({
+                        "plate_mag": _ds(mag),
+                        "rec_100": _ds(rec_full.real if hasattr(rec_full, "real") else rec_full),
+                        "rec_50": _ds(rec_50.real if hasattr(rec_50, "real") else rec_50),
+                        "rec_25": _ds(rec_25.real if hasattr(rec_25, "real") else rec_25),
+                    })
+                    cid = f"bench_{len(optics_blocks_html)}"
+                    bench_html = (
+                        f"<div style='margin-top:10px;'>"
+                        f"<label>Aperture / Plate Survival: <b id='{cid}_lbl'>100%</b> "
+                        f"<input id='{cid}_sl' type='range' min='0' max='2' step='1' value='2' style='vertical-align:middle;'/> "
+                        f"(25% / 50% cut-in-half / 100%)</label> &nbsp; "
+                        f"<label>Phase Shift: <b id='{cid}_phl'>0.00 rad</b> "
+                        f"<input id='{cid}_ph' type='range' min='0' max='628' step='10' value='0' style='vertical-align:middle;'/></label>"
+                        f"<div style='display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;'>"
+                        f"<div><div style='font-size:11px;color:#94a3b8;'>Complex Plate |Psi| (Dark = Cut Out)</div>"
+                        f"<canvas id='{cid}_p' width='192' height='192' style='border:1px solid #334155;border-radius:6px;'></canvas></div>"
+                        f"<div><div style='font-size:11px;color:#94a3b8;'>Illuminated Reconstruction</div>"
+                        f"<canvas id='{cid}_r' width='192' height='192' style='border:1px solid #334155;border-radius:6px;'></canvas></div>"
+                        f"</div></div>"
+                        f"<script>(function(){{"
+                        f"const D={payload_js};"
+                        f"const sl=document.getElementById('{cid}_sl'),ph=document.getElementById('{cid}_ph');"
+                        f"const lbl=document.getElementById('{cid}_lbl'),phl=document.getElementById('{cid}_phl');"
+                        f"const cp=document.getElementById('{cid}_p').getContext('2d'),cr=document.getElementById('{cid}_r').getContext('2d');"
+                        f"function draw(ctx,grid,cutRows,tint){{"
+                        f"  const H=grid.length,W=grid[0].length,cw=192/W,ch=192/H;"
+                        f"  for(let y=0;y<H;y++)for(let x=0;x<W;x++){{"
+                        f"    const v=(cutRows>=0 && y>=cutRows)?8:grid[y][x];"
+                        f"    const r=tint?Math.min(255,Math.floor(v*Math.abs(Math.cos(tint)))):v;"
+                        f"    const g=Math.floor(v*0.85); const b=Math.min(255,Math.floor(v*1.1));"
+                        f"    ctx.fillStyle='rgb('+r+','+g+','+b+')'; ctx.fillRect(x*cw,y*ch,Math.ceil(cw),Math.ceil(ch));"
+                        f"  }}"
+                        f"}}"
+                        f"function upd(){{"
+                        f"  const mode=parseInt(sl.value,10); const ang=parseInt(ph.value,10)/100.0;"
+                        f"  const keys=['rec_25','rec_50','rec_100']; const pcts=['25% (75% torn off)','50% (cut in half)','100% (full plate)'];"
+                        f"  const fracs=[0.25,0.5,1.0]; lbl.textContent=pcts[mode]; phl.textContent=ang.toFixed(2)+' rad';"
+                        f"  const H=D.plate_mag.length; const cut=mode===2?-1:Math.max(1,Math.round(H*fracs[mode]));"
+                        f"  draw(cp,D.plate_mag,cut,0); draw(cr,D[keys[mode]],-1,ang);"
+                        f"}}"
+                        f"sl.addEventListener('input',upd); ph.addEventListener('input',upd); upd();"
+                        f"}})();</script>"
+                    )
+                optics_blocks_html.append(
+                    f"<div class='card'><h3>Holographic Field &amp; Dimensional Shannon Bench: {html.escape(str(meta.get('name', mid)))}</h3>"
+                    f"<p>Codec: <code>{html.escape(str(meta.get('codec')))}</code> | Shape: <code>{meta.get('shape')}</code></p>"
+                    + sh_html
+                    + bench_html
+                    + "</div>"
+                )
+
         # Tensor directory rows (top 60)
         t_rows = []
         for tname in sorted(drv.tensors.keys())[:60]:
@@ -215,6 +301,7 @@ th {{ color: #94a3b8; font-weight: 600; }}
 
 <div class="card"><h2>Byte-Budget Breakdown</h2>{_svg_byte_bar(buckets)}</div>
 <div class="card"><h2>Generation DAG Lineage</h2>{_svg_gen_dag(gens)}</div>
+{''.join(optics_blocks_html)}
 {''.join(bf16_blocks_html)}
 <div class="card"><h2>Tensor Directory (showing {len(t_rows)} of {info['n_tensors']})</h2>
 <table><thead><tr><th>Name</th><th>Group</th><th>DType</th><th>Shape</th><th>Bytes</th><th>Codec</th><th>Align</th></tr></thead>

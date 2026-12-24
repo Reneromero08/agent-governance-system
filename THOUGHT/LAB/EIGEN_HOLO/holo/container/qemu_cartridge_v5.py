@@ -162,16 +162,28 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
 
     int cat_ran = 0;
     int cat_restored = 0;
+    int phase_conj_restored = 0;
     uint32_t extracted_ck = 0u;
+    int32_t fringe_re = 0;
+    int32_t fringe_im = 0;
     uint8_t pre_sha[32];
     uint8_t post_sha[32];
-    for (uint32_t i = 0; i < 32u; ++i) { pre_sha[i] = 0u; post_sha[i] = 0u; }
+    uint8_t pc_pre_sha[32];
+    uint8_t pc_post_sha[32];
+    for (uint32_t i = 0; i < 32u; ++i) {
+        pre_sha[i] = 0u; post_sha[i] = 0u;
+        pc_pre_sha[i] = 0u; pc_post_sha[i] = 0u;
+    }
 
     if (rc == HFS5_GUEST_OK && rep.first_4k_tensor_off != 0u && rep.first_4k_tensor_len > 0u) {
         cat_ran = 1;
         uint8_t *tape = img + rep.first_4k_tensor_off;
         int crc = hfs5_guest_catalytic_borrow(tape, rep.first_4k_tensor_len, 0xA5u, &extracted_ck, pre_sha, post_sha);
         cat_restored = (crc == HFS5_GUEST_OK) ? 1 : 0;
+        int pcrc = hfs5_guest_phase_conjugate_catalytic(
+            tape, rep.first_4k_tensor_len, &fringe_re, &fringe_im, pc_pre_sha, pc_post_sha
+        );
+        phase_conj_restored = (pcrc == HFS5_GUEST_OK) ? 1 : 0;
     }
 
     serial_puts("HFS5_QEMU_BEGIN\n{");
@@ -191,9 +203,13 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
     serial_puts(",\"image_sha256\":\""); serial_put_hex(rep.image_sha256, 32u); serial_puts("\"");
     serial_puts(",\"catalytic_ran\":"); serial_puts(cat_ran ? "true" : "false");
     serial_puts(",\"catalytic_restored\":"); serial_puts(cat_restored ? "true" : "false");
+    serial_puts(",\"phase_conjugate_restored\":"); serial_puts(phase_conj_restored ? "true" : "false");
+    serial_puts(",\"fringe_re\":"); serial_put_i32(fringe_re);
+    serial_puts(",\"fringe_im\":"); serial_put_i32(fringe_im);
     serial_puts(",\"extracted_checksum\":"); serial_put_u32(extracted_ck);
     serial_puts(",\"tape_pre_sha256\":\""); serial_put_hex(pre_sha, 32u); serial_puts("\"");
     serial_puts(",\"tape_post_sha256\":\""); serial_put_hex(post_sha, 32u); serial_puts("\"");
+    serial_puts(",\"phase_conj_post_sha256\":\""); serial_put_hex(pc_post_sha, 32u); serial_puts("\"");
     serial_puts("}\nHFS5_QEMU_END\n");
 
     qemu_exit(rc == HFS5_GUEST_OK ? 0 : 2);

@@ -323,4 +323,63 @@ static inline int hfs5_guest_catalytic_borrow(
     return hfs5_guest_ct_eq32(pre_sha, post_sha) ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
 }
 
+/*
+ * Phase-conjugate complex quadrature catalytic interference on a 4K-aligned dirty tape
+ * in bare-metal guest RAM (zero floats, zero AVX/SSE, exact reversible i / -i rotation).
+ * Interprets `tape` as int32 (Re, Im) complex pairs, rotates by +pi/2 (x i), extracts
+ * full (fringe_re, fringe_im) complex quadrature correlation against a deterministic
+ * reference wave (resolving both even cos and odd sin channels!), uncomputes by exact
+ * phase conjugate (-pi/2, x -i), and proves 32-byte pre_sha256 == post_sha256.
+ */
+static inline int hfs5_guest_phase_conjugate_catalytic(
+    uint8_t *tape,
+    uint32_t len_bytes,
+    int32_t *fringe_re_out,
+    int32_t *fringe_im_out,
+    uint8_t pre_sha[32],
+    uint8_t post_sha[32]
+) {
+    uint32_t n_pairs = len_bytes / 8u;
+    int32_t *pairs = (int32_t *)tape;
+    hfs5_guest_sha256(tape, len_bytes, pre_sha);
+
+    int32_t acc_re = 0;
+    int32_t acc_im = 0;
+    /* 1. Forward unitary phase rotation U = +i: (re, im) -> (-im, re) & complex fringe readout */
+    for (uint32_t i = 0; i < n_pairs; ++i) {
+        int32_t re0 = pairs[i * 2u];
+        int32_t im0 = pairs[i * 2u + 1u];
+        /* Avoid INT32_MIN negation UB by masking to symmetric Q15 range during rotation?
+           No: exact two's-complement negation via uint32_t wraparound is 100% bijective
+           and invertible on all 2^32 bit patterns! */
+        uint32_t u_re0 = (uint32_t)re0;
+        uint32_t u_im0 = (uint32_t)im0;
+        uint32_t u_re1 = (uint32_t)(0u - u_im0);
+        uint32_t u_im1 = u_re0;
+        pairs[i * 2u]      = (int32_t)u_re1;
+        pairs[i * 2u + 1u] = (int32_t)u_im1;
+
+        /* Deterministic reference quadrature wave (r_re, r_im) in {-1, +1} */
+        int32_t r_re = ((i & 1u) == 0u) ? 1 : -1;
+        int32_t r_im = ((i & 2u) == 0u) ? 1 : -1;
+        int32_t s_re = (int32_t)(u_re1 & 0xFFu) - 128;
+        int32_t s_im = (int32_t)(u_im1 & 0xFFu) - 128;
+        acc_re += (s_re * r_re) + (s_im * r_im);
+        acc_im += (s_im * r_re) - (s_re * r_im);
+    }
+    *fringe_re_out = acc_re;
+    *fringe_im_out = acc_im;
+
+    /* 2. Exact phase-conjugate inverse U^dagger = -i: (re1, im1) -> (im1, -re1) */
+    for (uint32_t i = 0; i < n_pairs; ++i) {
+        uint32_t u_re1 = (uint32_t)pairs[i * 2u];
+        uint32_t u_im1 = (uint32_t)pairs[i * 2u + 1u];
+        pairs[i * 2u]      = (int32_t)u_im1;
+        pairs[i * 2u + 1u] = (int32_t)(0u - u_re1);
+    }
+
+    hfs5_guest_sha256(tape, len_bytes, post_sha);
+    return hfs5_guest_ct_eq32(pre_sha, post_sha) ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+}
+
 #endif /* HFS5_GUEST_H */

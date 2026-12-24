@@ -20,6 +20,7 @@ from typing import Optional, Sequence
 from .git_weights_v5 import diff_weights, merge_drives
 from .holo_v5 import HoloDriveV5
 from .model_cartridge_v5 import pack_gguf_to_hfs5, pack_safetensors_to_hfs5
+from .optics_v5 import analyze_shannon_spectrum
 from .qemu_cartridge_v5 import run_qemu_cartridge_verify
 from .spec_v5 import resolve_compress_codec
 from .universal import (
@@ -114,6 +115,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_qm = sub.add_parser("qemu-verify", help="Boot live bare-metal QEMU with an HFS5 .holo hardware cartridge")
     p_qm.add_argument("path", type=Path)
 
+    p_sh = sub.add_parser("shannon-audit", help="Compute Dimensional Shannon metrics (D_pr, D_shannon, H_min, O_shannon) on HFS5 tensors")
+    p_sh.add_argument("path", type=Path)
+
     return p
 
 
@@ -175,6 +179,19 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
         res = run_holo_doctor(args.root, verify_files=not args.no_verify, limit=args.limit)
     elif args.cmd == "qemu-verify":
         res = run_qemu_cartridge_verify(args.path)
+    elif args.cmd == "shannon-audit":
+        drv, info = HoloDriveV5.mount(args.path, full_audit=False)
+        try:
+            reports = {}
+            for tname in sorted(drv.tensors.keys()):
+                if tname.startswith("__sys_index::") or "::g" in tname:
+                    continue
+                arr = drv.get_tensor_numpy(tname, verify=False, zero_copy=True)
+                if arr.ndim >= 2 and arr.size <= 4_194_304:
+                    reports[tname] = analyze_shannon_spectrum(arr.real if arr.dtype.kind == "c" else arr)
+            res = {"path": str(args.path), "super_root_sha256": info["super_root_sha256"], "tensors": reports}
+        finally:
+            drv.close()
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

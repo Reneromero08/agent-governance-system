@@ -223,6 +223,8 @@ class HoloDriveV5:
     ) -> "HoloDriveV5":
         """Create a fresh HFS5 .holo container with a sealed genesis commit."""
         target = Path(path)
+        if target.exists():
+            target.unlink()
         nonce = secrets.token_bytes(16) if master_nonce is None else bytes(master_nonce)
         drv = cls(
             path=target,

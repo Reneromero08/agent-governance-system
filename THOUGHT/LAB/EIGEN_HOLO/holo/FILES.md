@@ -37,6 +37,7 @@ For model formats use the [weights guide](weights/README.md).
 - [holo_v5.py](container/holo_v5.py) — Append-only, full-tree Merkle, zero-copy 4K mmap `HoloDriveV5` runtime with Zlib/Zstd codecs, `compact()` and canonical Lab receipts
 - [index_v5.py](container/index_v5.py) — Zero-JSON 4K-mmap binary CSR inverted index, SimHash multi-probe T^D phase pruning and cross-modal query engine
 - [model_cartridge_v5.py](container/model_cartridge_v5.py) — Pure-Python `.safetensors` and GGUF v2/v3 HFS5 cartridge packers, zero-copy PyTorch streaming and AVX2 oracle verification
+- [optics_v5.py](container/optics_v5.py) — True complex holography (diffused plates, cut-in-half non-local recovery, associative superposition, erasure shards, progressive Shannon aperture, phase-conjugate catalysis) and Dimensional Shannon / Dual-Regime Entropy analyzer
 - [phase_v5.py](container/phase_v5.py) — Deterministic pure-NumPy variable-dim T^D phase encoding, edge binding and text chunking primitives
 - [qemu_cartridge_v5.py](container/qemu_cartridge_v5.py) — Live bare-metal x86 Multiboot QEMU hardware-mounted `.holo` v5 cartridge builder and verifier
 - [records_v5.py](container/records_v5.py) — Typed HFS5 manifest descriptors and fail-closed integrity/capability exception classes
@@ -259,6 +260,7 @@ For model formats use the [weights guide](weights/README.md).
 - [test_holo_receipt.py](tests/test_holo_receipt.py) — Artifact receipts
 - [test_holo_v5_codecs_and_accel.py](tests/test_holo_v5_codecs_and_accel.py) — Zero-AVX C11 accelerator, SVD/MERA/BF16-palette direct-product and HFS5 compact checks
 - [test_holo_v5_container.py](tests/test_holo_v5_container.py) — Unified HFS5 container, 11-section tamper rejection, 4K zero-copy mmap, generation DAG and cross-format migration checks
+- [test_holo_v5_optics_and_shannon.py](tests/test_holo_v5_optics_and_shannon.py) — Phase-6 true complex holography, cut-in-half reconstruction, odd quadrature sign, erasure shards, progressive bitwise-exact Shannon aperture, Dimensional Shannon / Dual-Regime entropy laws, QEMU phase-conjugate catalysis and optical bench checks
 - [test_holo_v5_super_pillars.py](tests/test_holo_v5_super_pillars.py) — Phase-5 Super-HFS5 tests: paged delta weights, DAG merge, Zstd, zero-JSON binary CSR+SimHash index, live bare-metal QEMU cartridge, safetensors/GGUF packers, AVX2 oracle parity and X-Ray/doctor CLI
 - [test_image_archive.py](tests/test_image_archive.py) — PCA path and round trip
 - [test_inference_benchmark.py](tests/test_inference_benchmark.py) — Benchmark modes
