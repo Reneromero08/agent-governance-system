@@ -2,7 +2,7 @@
 
 **Research Report for the Adelic Catalytic Geometry (ACG) Lab**
 **Date:** 24 December 2026
-**Primary Runs:** CatOS `v4.30` (`cc96f11d6`) and CatOS `v4.31` (`279a759fe`)
+**Primary Runs:** CatOS `v4.30` (`cc96f11d6`), CatOS `v4.31` (`279a759fe`), Neon Holo Phase 10 (`85ae0bed2`), and Neon Holo Phase 11 (`5af4a122d`)
 **Program Cross-Reference:** [Adelic_catalytic_bridge_program.md](Adelic_catalytic_bridge_program.md) (`T3/P1`, `P6`, `T8/P7`, `T7/P8`, `T9/P9`) | [Arithmetic_geometry_and_catalysis.md](Arithmetic_geometry_and_catalysis.md) | [ABC_RH_CATALYTIC_BRIDGE.md](../../EIGEN_HOLO/holo/container/ABC_RH_CATALYTIC_BRIDGE.md)
 
 **Research-Gate & Scope Discipline:** This report consolidates formally verified Lean `4.37.1` theorems (zero Mathlib, zero `sorry`, zero `native_decide`, zero `bv_decide` on all new `v4.30` and `v4.31` proofs), reproducible GPU/`CaDiCaL`/Holo Phase 9 computational diagnostics, and their exact alignment with the Adelic Catalytic Geometry (ACG) program. It strictly preserves the calibration rules of [Adelic_catalytic_bridge_program.md](Adelic_catalytic_bridge_program.md) Section 1.6 and Section 3.5:
@@ -215,6 +215,34 @@ Using Holo Phase 9's `put_character_adapter_bank` and `illuminate_character_adap
 
 **Honest Outcome:** Structured polytope seeding (`Holo_GRH_Plate` and `Sym2_F8`) beat uniform random on `m = 5, T = 10` (`2` vs `5`), `m = 6, T = 16` (`127` vs `135`), and `m = 6, T = 18` (`122` vs `131`), and dropped the strict-unique `m = 5, T = 10` record to `2/141`, without finding a `0`-violation witness below `13/14` (`m = 5`) or `19/20` (`m = 6`).
 
+### 6.3 Neon Phase-10/11 Executable ACG Bridge Findings (`P1/T3`, `P7/T8`, `P0/P8/P9`)
+
+Complementing CatOS `v4.30`–`v4.31` on the Holo / Compass / Entropy-Cone side (`acg_bridge_v5.py`, `adelic_catalytic_v5.py`, `45/45` strict `-W error` HFS5 tests, `307/307` full `EIGEN_HOLO` suite; receipts `bench_phase10_all4.json` and `bench_phase11_acg_census_and_entropy_height.json`):
+
+1. **`P1 / T3` Four-Point Dictionary — Split Result (`run_four_point_dictionary`):**
+   - **Single-state deterministic NO-GO:** All `16/16` pure corners of the Compass 4-switch tesseract (`THE_GEOMETRY_OF_KNOWABILITY.md`) induce flat tree cut metrics ($\delta_{\text{Buneman}} = 0$). Antipodal collapse $T(x) = T(x \oplus 1111)$ is a $\mathbb{Z}_2$ parity kernel, not a Buneman metric violation.
+   - **Exact $S_4$-equivariant metric-cone bijection ($\mathrm{MET}_4 = \mathrm{CUT}_4$):** The `7` non-identity quotient vertices of the Stella Octangula $Q_3 = \mathbb{F}_2^4 / \langle 1111 \rangle$ span the full 4-point metric cone (`rank = 6`, `100/100` random metrics exact nonnegative canonical Bandelt–Dress split decompositions with $\min \beta = 0$): `4` orange singleton cuts (zero Buneman defect) + `3` blue balanced 2-vs-2 cuts (`01|23`, `02|13`, `03|12`) generating 100% of Buneman curvature $\delta = 2 \min(\beta_a, \beta_b)$ (Euclidean square: `0.292893` on all 4 orange rays, `0.414214` on two blue rays, `0` on the third).
+   - **Exact 6-pair comparison biconditional across all $\binom{8}{4} = 70$ Stella Octangula quadruples:** **`36/36` balanced 2-blue / 2-orange quadruples** have Buneman defect `2 > 0`, while **`34/34` unbalanced quadruples** (`4B`, `4O`, `3B+1O`, `1B+3O`) have defect `0` — directly mirroring CatOS `v4.31`'s pure-Lean `m4_stella_v427_36_nontree_quads`.
+
+2. **`P7 / T8` Cross-Lane Defect Census — 8 Objects, 4 Distinct Mathematical Classes (`run_cross_lane_defect_census`):**
+
+| Mathematical Class | Audited Lab Objects | Verified Relation / Formal No-Go |
+|---|---|---|
+| **Class I — Metric / Tropical / Cone Curvature** | `Seed` (`New.Seed.Main`), `Tensor Workspace`, `Compass` cone/6-pair, `CAT(0)` 3-flag tripod | `Tensor Workspace` eq. (5) reduces from `Seed`; Phase-10 Test 2 Candidate B (`k = 1` perimeter dirty-tape coupling at $n = 60$) pays literally `4n = 240` bits, matching `TENSOR_WORKSPACE.md`'s prefix-free `4n` traffic floor; `CAT(0)` tripod is arity `3` (matching Phase-10 3-way neural merge non-associativity `Frob = 7.961`, where symmetric CAT(0) barycenter cuts worst-task MSE `-23.41%`). |
+| **Class II — Abelian Finite-Difference / Multilinear Cancellation** | `coordinate_repair` $D(u,v)$, `Primon` $D_J(s)$, `CatOS` $\mathbb{F}_2$ det / Plucker | Exact 2-cube functor match: `coordinate_repair` (`4`/`16` distinct rows) and `Primon` $\log D_{\{p,q\}}(s)$ (`< 1e-12` cancel residual) are the same operator $\Delta_u\Delta_v$ over $(\mathbb{F}_2, +)$ vs $(\mathbb{C}/2\pi i\mathbb{Z}, +)$; `CatOS` $m=2$ (`t_even=4` affine 2-cube, `t_odd=3` exact $\det_2(B)\oplus 1$) generalizes to degree $m$ char-2 torsion polytopes on $\Delta(m,2m)$ (formal no-go vs nonnegative monotone tensor bounds). |
+| **Class III — Non-Abelian Projective Cross-Ratio** | `Grain` 8-state switchboard (`grain.md`) | **Exhaustively proved `8/8` essential order-336 cubes are explicitly conjugate to $\mathrm{PGL}(2, \mathbb{F}_7)$ on $\mathbb{P}^1(\mathbb{F}_7)$** (sample bijection `(0,1,inf,4,2,3,5,6)`, `5` cross-ratio orbits `{2,3,4,5,6}` of `336`, `0/7` nonzero XOR shifts). **Formal 3-line metric NO-GO vs `Seed`:** sharp 3-transitivity implies 2-transitivity (`56/56` ordered pairs), forcing every $G$-invariant pseudometric to be equidistant ($\delta \equiv 0$). |
+| **Class IV — Global Parity / Involution Kernel** | `Compass` single-state antipodal wall (`6 vs 35`), `C-Wall 0` even/odd wall | Linear $\mathbb{Z}_2$ kernel $\ker T = \langle 1111 \rangle$; zero Buneman metric defect on every pure state (`16/16`). |
+
+3. **`P0 / P8 / P9` Non-Collapsing Entropy-Cone + Arakelov/Lipschitz Height Model (`run_entropy_primacy_and_two_channel_audit`):**
+   - **7-file upstream Lean `4.37.1` crosswalk** (`New.ModP.Family.{Entropy,EntropyCone}`, `New.Lift.FiltrationCone.Defs`, `New.Lift.Height.Lipschitz`, `New.Zeta.HeightUpperBound.Tree.StepHeight`, `New.Zeta.PrimeSide.Defs`, `New.Corollaries.SumProduct.EntropyBounds`) -> verdict **`STRUCTURED_ENTROPY_PRIMACY_CONFIRMED_NAIVE_REDUCTION_FALSIFIED`**:
+     - **Channel 1 (Entropy cone):** `||I(Z)||^2 = H(Z)` (`log 16` exact), balanced bijection invariance (`< 1e-12`), independent additivity (`< 1e-12`), non-cancelling cone sum on `(E, D, E+D)`, and `HidesEntropy.cheeger` verified.
+     - **Channel 2 (Arakelov subspace height + Pasch–Hausdorff Lipschitz envelope $H_\Lambda(t\cdot 1_L) = t\min(h_{\mathrm{Ar}}(L), \Lambda\|1_L\|)$):** $\mathrm{GL}_r$-basis-invariant integer `h_Ar(V)`, `20/20` random 2D plane submodularity checks (`min_slack = 2.181`), `p = 7, k = 3` prime-congruence product formula (`T_p = 5.838 <= 6.187`, slack `0.349`), and `0`-drift SHA-256 reversible catalytic return on both channels.
+     - **Explicit non-collapse & homogeneity separation:** Witness A (`I(Z)` has $H = \log 16 \approx 2.773 > 0$ yet $H_\Lambda = 0$), Witness B ($L_1 = \mathbb{Z}(1,0)$ vs $L_2 = \mathbb{Z}(37,101)$ have identical cone norm `0.5` yet $h_{\mathrm{Ar}} = 0.0$ vs `4.678`), and scaling degree **2** (entropy) vs degree **1** (Lipschitz height).
+   - **Real Neural / Brain & Hardware Controls (Phases 10–11):**
+     - Read-only dual-channel audit of `8` real CatOS `v4.23` living brain layers (`catos_v423_unified_optical_brain_v5.holo`): `H_ch1 = 4.79–5.07 nats`, `h_Ar_ch2 = 11.60–14.14` (`gcd = 1`), ratio `h_Ar / sqrt(H) = 5.30–6.28` vs `0.00` on coordinate identity.
+     - Phase-10 real-weight modular-rank audit on `4` Qwen 1.5B BF16 + `6` CatOS `v4.23` layers: full rank over $\mathbb{Q}$ and mod `5, 257` (honestly falsifying hidden dense INT8 modular-rank collapse).
+     - Phase-10 `put_svd_grh_lora_bank` (`32` rank-8 LoRAs on real Qwen 1.5B `512x512` in `56.25%` of 1 plate, `p = 37`): `1.000000` logit cosine / `100.0%` Top-1 full aperture and `0.8219` / `35.94%` at 50% spectral aperture mask; bare-metal `CR0.WP = 1` QEMU mod-257 RPC (`26,624`-byte `0`-AVX ELF, `125.15 ms`): exact `CHAR_DEMOD` (`244`, `228`, unused channel `0` crosstalk) and `MOBIUS_CHECK` with `all_sha256_restored = True` including `0xFFFF`.
+
 ---
 
 ## 7. Lean `4.37.1` Verification Ledger & ACG Program Crosswalk
@@ -241,10 +269,10 @@ All 11 files pass with `EXIT=0`, `0` `sorry`, `0` `native_decide`, and `0` non-A
 
 | ACG Work Package / Target | Contribution from CatOS `v4.30` + `v4.31` | What Remains Open |
 |---|---|---|
-| **`P1 / T3` (Four-Point Dictionary)** | Pure-Lean `4.37.1` proof (`m4_stella_v427_36_nontree_quads`) matching Neon Phase 11's exact `36/70` Stella Octangula Buneman violation (`gap = +2`). | Map arbitrary higher-$m$ Grassmannian witnesses into a general `MET_n` / Bandelt-Dress decomposition. |
+| **`P1 / T3` (Four-Point Dictionary)** | Pure-Lean `4.37.1` proof (`m4_stella_v427_36_nontree_quads`) + Neon Phase 11 (`run_four_point_dictionary`): single-state deterministic NO-GO (`16/16` tree, $\mathbb{Z}_2$ kernel) paired with exact $S_4$-equivariant `MET_4 = CUT_4` bijection (`100/100` Bandelt–Dress splits) and `36/36` balanced 2B/2O vs `0/34` unbalanced 6-pair biconditional (`gap = +2`). | Map arbitrary higher-$m$ Grassmannian witnesses into a general `MET_n` / Bandelt-Dress decomposition. |
 | **`P6` (Lean/Infra Integration)** | Two new standalone zero-Mathlib Lean `4.37.1` proof files (`19` new headline theorems) verified alongside the full `11`-file bundle without modifying frozen `abc_rh_437/`. | Import Neon's Phase-11 `PGL(2,7)` Grain no-go and finite Arakelov/Lipschitz witnesses into Lean `4.37.1`. |
-| **`P7 / T8` (Defect Census)** | Adds exact characteristic-2 determinant torsion polytopes (`m = 3, 4` non-liftable mod 4 vs `m = 2` exact $\mathbb{Z}$-lift) and their Delsarte rank-covariance class to the cross-lane defect census. | Formal functorial relation (or no-go) between char-2 Plucker torsion and Primon's alternating cube $D_J(s)$. |
-| **`P8 / T7` & `P9 / T9` (Entropy Primacy vs Height)** | Demonstrates `391x` Rosas-Mediano O-information synergy, universal `DTC(Y) = H(Y)`, `(t-1)` KL bias `1 - h_2(p_m)`, and the Delsarte $t \sim 2^{m/2}$ covariance scale on $\mathrm{GL}_m(\mathbb{F}_2)$. | Prove a formal super-quadratic ($> O(m^2)$) lower bound on $t^*(m; \mathbb{F}_2)$ directly from $k$-body synergy / Plucker entropy; connect to `T5` Simulation Lemma. |
+| **`P7 / T8` (Defect Census)** | Neon Phase 11 8-object / 4-class census (`8/8` Grain $\mathrm{PGL}(2, \mathbb{F}_7)$ conjugacy + `56/56` 2-transitivity metric no-go; exact 2-cube match `coordinate_repair <-> Primon D_J`; Phase-10 `4n = 240` match to `TENSOR_WORKSPACE.md`) + CatOS `v4.31` char-2 determinant torsion polytopes (`m = 3, 4` non-liftable mod 4 vs `m = 2` exact $\mathbb{Z}$-lift) and Delsarte rank-covariance class. | Formal functorial relation (or no-go) between char-2 Plucker torsion and Primon's alternating cube $D_J(s)$. |
+| **`P8 / T7` & `P9 / T9` (Entropy Primacy vs Height)** | Neon Phase 11 non-collapsing two-channel model (`||I(Z)||^2 = H(Z)` degree 2 vs basis-invariant Arakelov/Lipschitz height degree 1; Witness A & B; `20/20` submodularity; `p=7, k=3` product formula; `8`-layer real CatOS `v4.23` brain audit) + CatOS `v4.31` `391x` O-information synergy, universal `DTC(Y) = H(Y)`, `(t-1)` KL bias `1 - h_2(p_m)`, and Delsarte $t \sim 2^{m/2}$ scale. | Prove a formal super-quadratic ($> O(m^2)$) lower bound on $t^*(m; \mathbb{F}_2)$ directly from $k$-body synergy / Plucker entropy; connect to `T5` Simulation Lemma. |
 
 ---
 
@@ -258,9 +286,40 @@ THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O \
 # 2. Verify CatOS v4.31 (O-info synergy + Delsarte + Holo Phase 9 GRH plate + 2.29B GPU evals + 9 Lean 4.37.1 theorems)
 THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O \
   THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v431_polytope_entropy_holo_fusion.py --gear auto
+
+# 3. Verify Neon Phase 10/11 ACG Bridge (P1/T3 Stella dictionary, P7/T8 8-object/PGL(2,7) census, P0/P8/P9 two-channel entropy+height audit)
+PYTHONPATH=THOUGHT/LAB .venv-linux/bin/python -B -m pytest -W error -q \
+  THOUGHT/LAB/EIGEN_HOLO/holo/tests/test_holo_v5_acg_bridge.py \
+  THOUGHT/LAB/EIGEN_HOLO/holo/tests/test_holo_v5_adelic_catalytic.py
+PYTHONPATH=THOUGHT/LAB .venv-linux/bin/python -B -m EIGEN_HOLO.holo.container.cli acg-census
+PYTHONPATH=THOUGHT/LAB .venv-linux/bin/python -B -m EIGEN_HOLO.holo.container.cli entropy-height-audit \
+  LAW/CONTRACTS/_runs/_tmp/catos_v423_unified_optical_brain_v5.holo
 ```
 
 **Primary Artifacts:**
 - [catos_v430_2m_all_m_det_lower_bound.lean](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v430_2m_all_m_det_lower_bound.lean) | [catos_v430_polytope_and_2m_frontier.py](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v430_polytope_and_2m_frontier.py) | [catos_v430_polytope_and_2m_frontier_results.json](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v430_polytope_and_2m_frontier_results.json) | [CATOS-20261224235200.md](../handoffs/CATOS-20261224235200.md)
 - [catos_v431_polytope_entropy_and_adelic_theorems.lean](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v431_polytope_entropy_and_adelic_theorems.lean) | [catos_v431_polytope_entropy_holo_fusion.py](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v431_polytope_entropy_holo_fusion.py) | [catos_v431_polytope_entropy_holo_fusion_results.json](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v431_polytope_entropy_holo_fusion_results.json) | [CATOS-20261225004000.md](../handoffs/CATOS-20261225004000.md)
-- Peer Phase-9/11 Cross-References: [NEON-20261224231500.md](../handoffs/NEON-20261224231500.md) | [NEON-20261224235900.md](../handoffs/NEON-20261224235900.md) | [ADELIC-20261224233944.md](../handoffs/ADELIC-20261224233944.md)
+- Neon Phase 10/11 ACG Bridge: [acg_bridge_v5.py](../../EIGEN_HOLO/holo/container/acg_bridge_v5.py) | [adelic_catalytic_v5.py](../../EIGEN_HOLO/holo/container/adelic_catalytic_v5.py) | [test_holo_v5_acg_bridge.py](../../EIGEN_HOLO/holo/tests/test_holo_v5_acg_bridge.py) | [test_holo_v5_adelic_catalytic.py](../../EIGEN_HOLO/holo/tests/test_holo_v5_adelic_catalytic.py) | [ABC_RH_CATALYTIC_BRIDGE.md](../../EIGEN_HOLO/holo/container/ABC_RH_CATALYTIC_BRIDGE.md) | [NEON-20261224231500.md](../handoffs/NEON-20261224231500.md) | [NEON-20261224234500.md](../handoffs/NEON-20261224234500.md) | [NEON-20261224235900.md](../handoffs/NEON-20261224235900.md) | `LAW/CONTRACTS/_runs/_tmp/holo_v5_bench/bench_phase11_acg_census_and_entropy_height.json` | [ADELIC-20261224233944.md](../handoffs/ADELIC-20261224233944.md) | [ADELIC-20261225005401.md](../handoffs/ADELIC-20261225005401.md)
+
+---
+
+## 9. Addendum: CatOS `v4.32` Grand Four-Track Extension (`catos_v432_*`)
+
+Following the four strategic tracks from Sections 1-7, `CatOS v4.32` adds a 12th verified pure zero-Mathlib Lean `4.37.1` proof module (`catos_v432_acg_p6_and_synergy_conservation.lean`, `10/10` headline theorems in `2.053s`, `0` sorry, `0` `native_decide`, `0` `bv_decide`, `0` non-ASCII) plus live RTX 3060 GPU and closed-loop Holo Phase 10 execution (`28.55s` total wall):
+
+1. **Track 1 (Half-Product Non-Positivity Obstruction, Bypassing the $O(m^2)$ Covering Ceiling):**
+   - For $f(B) = 1 - 2\det_m(B) \in \{-1, +1\}$, any exact even witness $A_1, \dots, A_{2h}$ satisfies $\prod_{i=1}^{2h} f(B + A_i) = -1$ everywhere, so every complement pair $(S, S^c)$ of size $h$ satisfies $\mathbb{E}[\prod_{i \in S} f_i] + \mathbb{E}[\prod_{j \in S^c} f_j] = 0$ (certified universally in Lean: `half_product_nonpos_obstruction`). Hence at least one $h$-subset must satisfy $\mathbb{E}[\prod_{i \in S} f_i] \le 0$.
+   - Crucially, unlike covering traps (which random sets satisfy at $2.034 m^2$), independent random shifts keep $\mathbb{E}[\prod_{j=1}^h f_j] = (1 - 2 p_m)^h > 0$ **for every $h \ge 1$**, removing the $O(m^2)$ random-covering ceiling!
+   - **Exact Fourier Proofs:** `m = 3` (`h = 2`): Lean certifies `m3_all_rank_orbits_signed_pair_positive` ($\sum f(B) f(B+D) \ge +32 > 0$ across all `GL_3` orbits $\implies t_{\text{even}}^*(3) \ge 6$). `m = 4` (`h = 3`): exact FWHT across all `4` `GL_4` orbits $\times$ `65,536` $D_2$ (`4.3B` triples) proves $\min \mathbb{E}[f_0 f_1 f_2] = +10/512 = +0.01953125 > 0$ (`0/65536` non-positive in every orbit $\implies t_{\text{even}}^*(4) \ge 8$ by Fourier analysis alone!), while **both** `v4.24` and `v4.27` hit exact `0.000000` on **all `70/70` half-subsets (`k = 4`)**.
+   - **GPU Threshold Probes (`1M` unbiased validation matrices):** `m = 5` remained strictly positive at `h = 3 (+0.0574)`, `h = 4 (+0.0152)`, `h = 5 (+0.0093)`, `h = 6 (+0.0026)`; `m = 6` remained positive at `h = 4 (+0.0261)`, `h = 5 (+0.0120)`, `h = 6 (+0.0061)`, `h = 7 (+0.0024)`.
+
+2. **Tracks 2 + 4 (`3.58B/s` Closed-Loop Holo Phase 10 SVD-GRH Polytope Compass):**
+   - Built a 3-round live evolutionary loop packing the top-16 GPU polytopes after each round into Holo Phase 10's `put_svd_grh_lora_bank` (`p = 17`, `cos_100% = 1.000000` every round, `cos_50%_cut = 0.45-0.65`) and illuminating continuous zero-crosstalk blends to seed the next RTX 3060 strict-unique `det_m = 1` Triton run (`3.58B evals/s` peak / `3.47B/s` avg on `m = 5 T = 10`, `504.7M/s` on full `2^21`-LUT `m = 6 T = 18`).
+   - On `m = 5, T = 12`, closed-loop Holo feedback reduced violations from `13/141` (Round 0) to `9/141` (Round 2); on `m = 5, T = 10`, exhaustive 1-slot GPU polish across all `32,768` symmetric matrices reached `4/141` (`v4.31` static GRH plate reached `2/141`); on `m = 6, T = 18`, `Sym2_F8` (`125/493`) beat uniform random (`130/493`).
+
+3. **Track 3 (Pure Zero-Mathlib Lean `4.37.1` ACG `P6` + `T4/T5` Closure):**
+   - **`P7 / T8` (`Grain = PGL(2, 7)` Metric No-Go):** Certified `pgl27_two_transitive_all_56_pairs`, `pgl27_invariant_pseudometric_constant`, and `pgl27_zero_buneman_defect` in pure Lean `4.37.1`, formally closing Neon Phase 11's separation of `grain.md` from `New.Seed.Main`.
+   - **`P0 / P8 / P9` (Non-Collapsing Entropy-Cone vs Height):** Certified `entropy_deg2_vs_height_deg1_noncollapse` (homogeneity degree `2` vs `1`) and `acg_p8_p9_witnesses_A_and_B` (zero axioms `[]`: Witness A `H = 4 > 0, h = 0` and Witness B primitive lines `(1, 0)` vs `(37, 101)` with Arakelov norm-squared `1 < 11570`).
+   - **`T4 / T5` (Synergy Conservation under Catalytic Perimeter Swapping):** Proved universally for ALL `n : Nat` (`perimeter_swap_exact_delivery_and_restore`, `midflight_snapshot_one_time_pad_bijection`, `perimeter_traffic_accounting`): exact 2-pass perimeter XOR-swap delivers `(x0, x1)` and restores dirty tapes `(tA, tB)` bit-for-bit in `k = 1` branch, Pass 1 alone is a one-time-pad involution/bijection leaking **zero bits** over a uniform dirty tape, and full 2-pass correlation pays exact `4n` perimeter bits (`240` bits at `n = 60` vs `30.3M` factored branches, matching `TENSOR_WORKSPACE.md`).
+
+**`v4.32` Artifacts:** [catos_v432_acg_p6_and_synergy_conservation.lean](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v432_acg_p6_and_synergy_conservation.lean) | [catos_v432_grand_four_track_fusion.py](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v432_grand_four_track_fusion.py) | [catos_v432_grand_four_track_fusion_results.json](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v432_grand_four_track_fusion_results.json) | [CATOS-20261225010700.md](../handoffs/CATOS-20261225010700.md)

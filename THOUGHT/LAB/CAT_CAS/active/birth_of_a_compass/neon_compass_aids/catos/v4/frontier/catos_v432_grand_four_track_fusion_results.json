@@ -1,0 +1,265 @@
+{
+  "research_gate": "diagnostic CatOS v4.32 grand four-track fusion: (1) Half-Product Non-Positivity Obstruction (all 4.3B m=4 triples exact FWHT + m=5, 6 GPU probes), (2+4) closed-loop Holo Phase 10 SVD-GRH Polytope Compass (cos=1.000) driving strict-unique RTX 3060 GPU strikes with exhaustive 1-slot polish, and (3) pure zero-Mathlib Lean 4.37.1 ACG P6 proofs (Grain PGL(2,7) metric no-go, Entropy-Cone vs Height non-collapse, and 4n catalytic perimeter-swap synergy conservation)",
+  "version": "catos_v432_grand_four_track_fusion",
+  "passed": true,
+  "total_wall_sec": 28.55,
+  "gpu_meta": {
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "free_vram_before_mib": 11083,
+    "total_vram_mib": 11909,
+    "granted_vram_mib": 9547,
+    "desktop_reserve_mib": 1536,
+    "memory_fraction_cap": 0.8
+  },
+  "track_1_half_product_obstruction": {
+    "m4_exact_fwht_4_3B_triples": [
+      {
+        "rk_D1": 1,
+        "min_E_f0_f1_f2": 0.10742188,
+        "exact_num_over_512": 55.0,
+        "nonpos_count_out_of_65536": 0
+      },
+      {
+        "rk_D1": 2,
+        "min_E_f0_f1_f2": 0.05664062,
+        "exact_num_over_512": 29.0,
+        "nonpos_count_out_of_65536": 0
+      },
+      {
+        "rk_D1": 3,
+        "min_E_f0_f1_f2": 0.0390625,
+        "exact_num_over_512": 20.0,
+        "nonpos_count_out_of_65536": 0
+      },
+      {
+        "rk_D1": 4,
+        "min_E_f0_f1_f2": 0.01953125,
+        "exact_num_over_512": 10.0,
+        "nonpos_count_out_of_65536": 0
+      }
+    ],
+    "m4_global_min_k3_exact": 0.01953125,
+    "m4_proves_t_even_ge_8_by_fourier_alone": true,
+    "m4_v424_all_70_half_subsets_balanced_zero": 70,
+    "m4_v427_all_70_half_subsets_balanced_zero": 70,
+    "m5_gpu_half_product_threshold_probe": [
+      {
+        "m": 5,
+        "h": 3,
+        "tests_t_even": 6,
+        "opt_min": 0.041595,
+        "unbiased_1M_val": 0.057379
+      },
+      {
+        "m": 5,
+        "h": 4,
+        "tests_t_even": 8,
+        "opt_min": 0.00296,
+        "unbiased_1M_val": 0.01516
+      },
+      {
+        "m": 5,
+        "h": 5,
+        "tests_t_even": 10,
+        "opt_min": -0.007599,
+        "unbiased_1M_val": 0.009279
+      },
+      {
+        "m": 5,
+        "h": 6,
+        "tests_t_even": 12,
+        "opt_min": -0.010193,
+        "unbiased_1M_val": 0.002565
+      }
+    ],
+    "m6_gpu_half_product_threshold_probe": [
+      {
+        "m": 6,
+        "h": 4,
+        "tests_t_even": 8,
+        "opt_min": 0.006104,
+        "unbiased_1M_val": 0.026085
+      },
+      {
+        "m": 6,
+        "h": 5,
+        "tests_t_even": 10,
+        "opt_min": -0.011414,
+        "unbiased_1M_val": 0.011955
+      },
+      {
+        "m": 6,
+        "h": 6,
+        "tests_t_even": 12,
+        "opt_min": -0.0224,
+        "unbiased_1M_val": 0.006145
+      },
+      {
+        "m": 6,
+        "h": 7,
+        "tests_t_even": 14,
+        "opt_min": -0.022888,
+        "unbiased_1M_val": 0.00243
+      }
+    ],
+    "no_O_m2_random_ceiling_note": "Random independent shifts keep E[prod_{j=1}^h f_j] = (1 - 2 p_m)^h > 0 forever, so the Half-Product Non-Positivity Obstruction does NOT suffer from the O(m^2) random-covering union-bound ceiling."
+  },
+  "tracks_2_and_4_closed_loop_holo_gpu": {
+    "m5_lut_build_sec": 0.394,
+    "m5_closed_loop_svd_grh_compass": {
+      "T_10": {
+        "rounds": [
+          {
+            "round": 0,
+            "round_min_viol_141": 4,
+            "median_viol_141": 30,
+            "holo_svd_grh_prime_p": 17,
+            "holo_svd_grh_cos_100pct": 1.0,
+            "holo_svd_grh_cos_50pct_cut": 0.502628,
+            "evals_per_sec_M": 3375.13
+          },
+          {
+            "round": 1,
+            "round_min_viol_141": 4,
+            "median_viol_141": 29,
+            "holo_svd_grh_prime_p": 17,
+            "holo_svd_grh_cos_100pct": 1.0,
+            "holo_svd_grh_cos_50pct_cut": 0.448181,
+            "evals_per_sec_M": 3514.25
+          },
+          {
+            "round": 2,
+            "round_min_viol_141": 4,
+            "median_viol_141": 29,
+            "holo_svd_grh_prime_p": 17,
+            "holo_svd_grh_cos_100pct": 1.0,
+            "holo_svd_grh_cos_50pct_cut": 0.588712,
+            "evals_per_sec_M": 3506.07
+          }
+        ],
+        "total_evals": 1474560000,
+        "avg_evals_per_sec_M": 3463.96,
+        "best_viol_141_after_exhaustive_1slot_polish": 4,
+        "strict_unique_det1_verified": true,
+        "best_codes15_hex": [
+          "0x0",
+          "0x60",
+          "0x10b",
+          "0x112b",
+          "0x746",
+          "0x1180",
+          "0x3c0",
+          "0x16e",
+          "0x50e",
+          "0x126"
+        ],
+        "best_pairwise_rank_hist": {
+          "2": 4,
+          "4": 24,
+          "5": 6,
+          "3": 11
+        }
+      },
+      "T_12": {
+        "rounds": [
+          {
+            "round": 0,
+            "round_min_viol_141": 13,
+            "median_viol_141": 30,
+            "holo_svd_grh_prime_p": 17,
+            "holo_svd_grh_cos_100pct": 1.0,
+            "holo_svd_grh_cos_50pct_cut": 0.537327,
+            "evals_per_sec_M": 2717.65
+          },
+          {
+            "round": 1,
+            "round_min_viol_141": 13,
+            "median_viol_141": 30,
+            "holo_svd_grh_prime_p": 17,
+            "holo_svd_grh_cos_100pct": 1.0,
+            "holo_svd_grh_cos_50pct_cut": 0.650836,
+            "evals_per_sec_M": 2697.84
+          },
+          {
+            "round": 2,
+            "round_min_viol_141": 9,
+            "median_viol_141": 29,
+            "holo_svd_grh_prime_p": 17,
+            "holo_svd_grh_cos_100pct": 1.0,
+            "holo_svd_grh_cos_50pct_cut": 0.582652,
+            "evals_per_sec_M": 2745.33
+          }
+        ],
+        "total_evals": 1474560000,
+        "avg_evals_per_sec_M": 2720.13,
+        "best_viol_141_after_exhaustive_1slot_polish": 9,
+        "strict_unique_det1_verified": true,
+        "best_codes15_hex": [
+          "0x0",
+          "0x2133",
+          "0x2533",
+          "0x74a7",
+          "0x464",
+          "0x5e99",
+          "0x6da3",
+          "0xa09",
+          "0x213",
+          "0x2b67",
+          "0x484",
+          "0x6000"
+        ],
+        "best_pairwise_rank_hist": {
+          "3": 13,
+          "5": 12,
+          "4": 31,
+          "2": 10
+        }
+      }
+    },
+    "m6_full_lut_T18_strike": {
+      "T": 18,
+      "lut_build_sec": 0.046,
+      "total_evals": 409600000,
+      "elapsed_sec": 0.497,
+      "evals_per_sec_M": 823.66,
+      "min_viol_493": 125,
+      "sym2_f8_min_viol_493": 125,
+      "uniform_rand_min_viol_493": 130
+    }
+  },
+  "track_3_acg_p6_lean_and_t4_conservation": {
+    "holo_phase10_four_party_escape_replay": {
+      "n60_factored_k_lb": 30299984.97,
+      "n60_coupled_branches": 1,
+      "n60_perimeter_bits": 240,
+      "n60_tape_restored": "32/32",
+      "c_wall_2_crossed": false
+    },
+    "lean_437_verification": {
+      "file": "catos_v432_acg_p6_and_synergy_conservation.lean",
+      "sha256": "56415044ccb0610b0eb612176740a48a36663f057e2756f38eb7312878878da7",
+      "returncode": 0,
+      "elapsed_sec": 2.053,
+      "non_ascii_bytes": 0,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "zero_bv_decide": true,
+      "stderr_lines": [],
+      "axiom_reports_count": 10,
+      "axiom_reports": [
+        "'CatOSv432GrandBridge.half_product_nonpos_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CatOSv432GrandBridge.m3_all_rank_orbits_signed_pair_positive' depends on axioms: [propext, Classical.choice]",
+        "'CatOSv432GrandBridge.pgl27_two_transitive_all_56_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CatOSv432GrandBridge.pgl27_invariant_pseudometric_constant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CatOSv432GrandBridge.pgl27_zero_buneman_defect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CatOSv432GrandBridge.entropy_deg2_vs_height_deg1_noncollapse' depends on axioms: [propext,",
+        "'CatOSv432GrandBridge.acg_p8_p9_witnesses_A_and_B' does not depend on any axioms",
+        "'CatOSv432GrandBridge.perimeter_swap_exact_delivery_and_restore' depends on axioms: [Quot.sound]",
+        "'CatOSv432GrandBridge.midflight_snapshot_one_time_pad_bijection' depends on axioms: [Quot.sound]",
+        "'CatOSv432GrandBridge.perimeter_traffic_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  },
+  "honest_limits": "The Half-Product Non-Positivity Obstruction eliminates the O(m^2) random-covering ceiling and proves m=3 (t>=6) and m=4 (t>=8) via Fourier analysis, while an analytical all-m proof for h*(m) > O(m^2) remains OPEN. Closed-loop Holo Phase 10 SVD-GRH steering reached 4/141 on m=5 (T=10) and 9/141 on m=5 (T=12) with exhaustive 1-slot polish (v4.31 reached 2/141 on T=10), while m=5 (t<=12), m=6 (t<=18), T5 unrestricted Simulation Lemma, and C-Wall 0..4 remain honestly OPEN."
+}
