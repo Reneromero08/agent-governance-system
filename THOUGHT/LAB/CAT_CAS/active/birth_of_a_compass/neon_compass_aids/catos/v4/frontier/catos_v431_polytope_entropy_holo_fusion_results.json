@@ -1,0 +1,454 @@
+{
+  "research_gate": "diagnostic CatOS v4.31 polytope entropy, Rosas-Mediano O-information synergy, Delsarte q-Krawtchouk Parseval rank-covariance spectrum, Holo Phase 9 CAT(0) & GRH character-orthogonal polytope plate (cos=1.000), adelic Z/mod-4 lift dichotomy, full 2^21 x 493-minor m=6 RTX 3060 GPU strike, and pure zero-Mathlib Lean 4.37.1 proofs",
+  "version": "catos_v431_polytope_entropy_holo_fusion",
+  "passed": true,
+  "total_wall_sec": 20.17,
+  "gpu_meta": {
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "free_vram_before_mib": 10988,
+    "total_vram_mib": 11909,
+    "granted_vram_mib": 9452,
+    "desktop_reserve_mib": 1536,
+    "memory_fraction_cap": 0.7937
+  },
+  "pillar_1_polytope_entropy_and_delsarte": {
+    "delsarte_q_krawtchouk_m2_to_m8": [
+      {
+        "m": 2,
+        "p_m": 0.375,
+        "h2_p_m_bits": 0.954434,
+        "partial_t_minus_1_kl_gap_bits": 0.045566,
+        "cov_r1": -0.015625,
+        "cov_rm_minus_1": -0.015625,
+        "cov_rm": -0.015625,
+        "scaled_2powm_cov_over_pm2": -0.444444,
+        "neg_ranks": [
+          1,
+          2
+        ],
+        "unique_neg_full_rank": true
+      },
+      {
+        "m": 3,
+        "p_m": 0.328125,
+        "h2_p_m_bits": 0.912999,
+        "partial_t_minus_1_kl_gap_bits": 0.087001,
+        "cov_r1": 0.03295898,
+        "cov_rm_minus_1": 0.00170898,
+        "cov_rm": -0.01391602,
+        "scaled_2powm_cov_over_pm2": -1.034014,
+        "neg_ranks": [
+          3
+        ],
+        "unique_neg_full_rank": true
+      },
+      {
+        "m": 4,
+        "p_m": 0.30761719,
+        "h2_p_m_bits": 0.890404,
+        "partial_t_minus_1_kl_gap_bits": 0.109596,
+        "cov_r1": 0.04892635,
+        "cov_rm_minus_1": 9.823e-05,
+        "cov_rm": -0.00576115,
+        "scaled_2powm_cov_over_pm2": -0.97411,
+        "neg_ranks": [
+          4
+        ],
+        "unique_neg_full_rank": true
+      },
+      {
+        "m": 5,
+        "p_m": 0.29800415,
+        "h2_p_m_bits": 0.878837,
+        "partial_t_minus_1_kl_gap_bits": 0.121163,
+        "cov_r1": 0.05538908,
+        "cov_rm_minus_1": 3.02e-05,
+        "cov_rm": -0.0027469,
+        "scaled_2powm_cov_over_pm2": -0.989802,
+        "neg_ranks": [
+          5
+        ],
+        "unique_neg_full_rank": true
+      },
+      {
+        "m": 6,
+        "p_m": 0.29334784,
+        "h2_p_m_bits": 0.873007,
+        "partial_t_minus_1_kl_gap_bits": 0.126993,
+        "cov_r1": 0.05829281,
+        "cov_rm_minus_1": 7.09e-06,
+        "cov_rm": -0.00133759,
+        "scaled_2powm_cov_over_pm2": -0.994803,
+        "neg_ranks": [
+          6
+        ],
+        "unique_neg_full_rank": true
+      },
+      {
+        "m": 7,
+        "p_m": 0.29105606,
+        "h2_p_m_bits": 0.870082,
+        "partial_t_minus_1_kl_gap_bits": 0.129918,
+        "cov_r1": 0.05966851,
+        "cov_rm_minus_1": 1.74e-06,
+        "cov_rm": -0.0006601,
+        "scaled_2powm_cov_over_pm2": -0.997393,
+        "neg_ranks": [
+          7
+        ],
+        "unique_neg_full_rank": true
+      },
+      {
+        "m": 8,
+        "p_m": 0.28991912,
+        "h2_p_m_bits": 0.868617,
+        "partial_t_minus_1_kl_gap_bits": 0.131383,
+        "cov_r1": 0.060338,
+        "cov_rm_minus_1": 4.3e-07,
+        "cov_rm": -0.00032791,
+        "scaled_2powm_cov_over_pm2": -0.998713,
+        "neg_ranks": [
+          8
+        ],
+        "unique_neg_full_rank": true
+      }
+    ],
+    "m4_v424_entropy_profile": {
+      "t": 8,
+      "odd_parity_frac": 1.0,
+      "zero_wt_frac": 0.0,
+      "H_Y_bits": 6.111855,
+      "sum_H_Yi_bits": 7.12323,
+      "TC_bits": 1.011375,
+      "DTC_bits": 6.111855,
+      "O_information_bits": -5.10048,
+      "min_cond_H_Yi_given_rest": -0.0,
+      "H_wt_bits": 1.30572,
+      "Var_wt": 1.475037,
+      "pairwise_rank_hist": {
+        "3": 8,
+        "4": 20
+      },
+      "k_body_TC": {
+        "2": {
+          "mean": 0.00038,
+          "max": 0.000531
+        },
+        "3": {
+          "mean": 0.001148,
+          "max": 0.001626
+        },
+        "4": {
+          "mean": 0.002387,
+          "max": 0.003329
+        },
+        "5": {
+          "mean": 0.005192,
+          "max": 0.005336
+        },
+        "6": {
+          "mean": 0.019725,
+          "max": 0.022663
+        },
+        "7": {
+          "mean": 0.120971,
+          "max": 0.120971
+        },
+        "8": {
+          "mean": 1.011375,
+          "max": 1.011375
+        }
+      }
+    },
+    "m4_v427_stella_entropy_profile": {
+      "t": 8,
+      "odd_parity_frac": 1.0,
+      "zero_wt_frac": 0.0,
+      "H_Y_bits": 6.11478,
+      "sum_H_Yi_bits": 7.12323,
+      "TC_bits": 1.00845,
+      "DTC_bits": 6.11478,
+      "O_information_bits": -5.10633,
+      "min_cond_H_Yi_given_rest": 0.0,
+      "H_wt_bits": 1.344063,
+      "Var_wt": 1.568787,
+      "pairwise_rank_hist": {
+        "3": 16,
+        "4": 12
+      },
+      "k_body_TC": {
+        "2": {
+          "mean": 0.000228,
+          "max": 0.000531
+        },
+        "3": {
+          "mean": 0.000705,
+          "max": 0.001731
+        },
+        "4": {
+          "mean": 0.00162,
+          "max": 0.004138
+        },
+        "5": {
+          "mean": 0.004348,
+          "max": 0.004475
+        },
+        "6": {
+          "mean": 0.019024,
+          "max": 0.020134
+        },
+        "7": {
+          "mean": 0.118046,
+          "max": 0.118046
+        },
+        "8": {
+          "mean": 1.00845,
+          "max": 1.00845
+        }
+      }
+    },
+    "m4_rand_sym_rk_ge_3_control": {
+      "t": 8,
+      "odd_parity_frac": 0.498047,
+      "zero_wt_frac": 0.046234,
+      "H_Y_bits": 7.112765,
+      "sum_H_Yi_bits": 7.12323,
+      "TC_bits": 0.010464,
+      "DTC_bits": 0.023515,
+      "O_information_bits": -0.013051,
+      "min_cond_H_Yi_given_rest": 0.885021,
+      "H_wt_bits": 2.36597,
+      "Var_wt": 1.592224,
+      "pairwise_rank_hist": {
+        "4": 10,
+        "3": 18
+      },
+      "k_body_TC": {
+        "2": {
+          "mean": 0.00019,
+          "max": 0.000531
+        },
+        "3": {
+          "mean": 0.000594,
+          "max": 0.001626
+        },
+        "4": {
+          "mean": 0.001254,
+          "max": 0.003314
+        },
+        "5": {
+          "mean": 0.002254,
+          "max": 0.004447
+        },
+        "6": {
+          "mean": 0.003777,
+          "max": 0.00514
+        },
+        "7": {
+          "mean": 0.006217,
+          "max": 0.007156
+        },
+        "8": {
+          "mean": 0.010464,
+          "max": 0.010464
+        }
+      }
+    },
+    "stella_vs_random_O_info_synergy_ratio": 391.26,
+    "pairwise_covariance_scale_note": "Since Cov_m(m) ~ -p_inf^2 / 2^m is the UNIQUE negative pairwise covariance for all m >= 3, the sum of all C(t, 2) negative covariances is O(t^2 / 2^m), reaching O(1) only at t ~ 2^(m/2). Below t ~ 2^(m/2), the entire >= 1.0-bit entropy drop and massive negative O-information must be carried by pure k>=3 topological synergy."
+  },
+  "pillar_2_cat0_nontree_and_adelic_lifts": {
+    "holo_phase9_cat0_tripod": {
+      "schema": "hfs5.abc_rh.cat0_tripod.v1",
+      "two_flag_flat_gap": 0.0,
+      "three_flag_non_associative": true,
+      "three_flag_assoc_dist": 2.0,
+      "inner_sum_two_terms": -2.0,
+      "inner_cone_sum": 0.0,
+      "strict_superadditivity_gap": 2.0,
+      "strictly_curved_cat0": true
+    },
+    "holo_phase9_adelic_dual_metric_n16": {
+      "schema": "hfs5.abc_rh.adelic_dual_metric.v1",
+      "diag_sum_d02_d13": 2.82842712,
+      "horiz_sum_d01_d23": 2.0,
+      "vert_sum_d03_d12": 2.0,
+      "non_tree_gap": 0.82842712,
+      "breaks_tree_4pt_condition": true,
+      "hull_half_perimeter_Delta_S": 2.0,
+      "n_copies": 16,
+      "factored_catalyst_log2_k_lb": 6.627417,
+      "factored_catalyst_k_lb": 98.867,
+      "bipartition_cut_k_lb": 2
+    },
+    "m4_v427_stella_nontree_quads": 36,
+    "m4_v427_stella_total_quads": 70,
+    "m4_v427_stella_max_4pt_gap": 2,
+    "m2_t4_exact_signed_Z_lift": true,
+    "m3_s6_signed_mod_lifts": {
+      "mod_2_exists": true,
+      "mod_4_exists": false,
+      "mod_8_exists": false,
+      "mod_16_exists": false
+    },
+    "m4_v427_stella_signed_mod_lifts": {
+      "mod_2_exists": true,
+      "mod_4_exists": false,
+      "mod_8_exists": false,
+      "mod_16_exists": false
+    },
+    "holo_phase9_liouville_stella_8x16": {
+      "schema": "hfs5.abc_rh.liouville_tensor.v1",
+      "shape": [
+        8,
+        16
+      ],
+      "prime_p": 2,
+      "k_power": 4,
+      "l1_mass": 40,
+      "archimedean_h": 3.688879,
+      "non_archimedean_k_log_p": 2.772589,
+      "liouville_regime_active": false,
+      "congruent_mod_pk": true,
+      "global_rank_R": 7,
+      "mod_p_rank": 6,
+      "base_rank_r": 6,
+      "liouville_rank_ceiling": 8.0,
+      "obeys_liouville": true,
+      "two_error_frob_norm": 0.0
+    }
+  },
+  "pillar_3_holo_phase9_plate_and_gpu_strike": {
+    "holo_phase9_grh_polytope_plate": {
+      "n_motifs": 8,
+      "grh_prime_p": 11,
+      "grh_primitive_root_g": 2,
+      "within_grh_bach_bound": true,
+      "mean_energy_retained": 1.0,
+      "four_motif_blend_cos_100pct": 1.0,
+      "four_motif_blend_cos_50pct_cut": 0.821329
+    },
+    "self_dual_field_luts_verified": {
+      "m5_F32_viol_141": 0,
+      "m6_F64_viol_493": 0,
+      "m6_full_2pow21_lut_build_sec": 2.992,
+      "m6_full_2pow21_lut_vram_mb": 128.0,
+      "m5_full_2pow15_lut_build_sec": 0.242
+    },
+    "self_dual_block_field_bounds_observed": {
+      "Sym1_F2powm_m2_to_m6": "exact 2^m even / 2^m - 1 odd",
+      "Sym2_F4_m4": {
+        "even": 10,
+        "odd": 9,
+        "note": "missing alternating J2 vs v4.27 8/7"
+      },
+      "Sym2_F8_m6": {
+        "even": 22,
+        "odd": 23,
+        "formula_match": "3*2^(m/2) - 2 = 22 (n=512 matrices)"
+      },
+      "Sym3_F4_m6": {
+        "even": 34,
+        "odd": 35,
+        "n_matrices": 4096
+      }
+    },
+    "gpu_m6_full_lut_strike": {
+      "T_16": {
+        "strict_unique_det1_enforced": true,
+        "total_evals": 327680000,
+        "elapsed_sec": 2.329,
+        "evals_per_sec_M": 140.69,
+        "min_viol_493": 127,
+        "min_by_seed": {
+          "Sym2_F8": 127,
+          "Holo_GRH_Plate": 127,
+          "Uniform_Rand": 135
+        },
+        "median_viol_493": 160,
+        "exact_witness_codes_if_zero": null
+      },
+      "T_18": {
+        "strict_unique_det1_enforced": true,
+        "total_evals": 327680000,
+        "elapsed_sec": 1.043,
+        "evals_per_sec_M": 314.12,
+        "min_viol_493": 122,
+        "min_by_seed": {
+          "Sym2_F8": 122,
+          "Holo_GRH_Plate": 127,
+          "Uniform_Rand": 131
+        },
+        "median_viol_493": 159,
+        "exact_witness_codes_if_zero": null
+      },
+      "T_20": {
+        "strict_unique_det1_enforced": true,
+        "total_evals": 327680000,
+        "elapsed_sec": 0.975,
+        "evals_per_sec_M": 336.09,
+        "min_viol_493": 128,
+        "min_by_seed": {
+          "Sym2_F8": 128,
+          "Holo_GRH_Plate": 131,
+          "Uniform_Rand": 130
+        },
+        "median_viol_493": 158,
+        "exact_witness_codes_if_zero": null
+      }
+    },
+    "gpu_m5_holo_plate_strike": {
+      "T_10": {
+        "strict_unique_det1_enforced": true,
+        "total_evals": 655360000,
+        "elapsed_sec": 0.372,
+        "evals_per_sec_M": 1760.27,
+        "min_viol_141": 2,
+        "min_by_seed": {
+          "Holo_GRH_Plate": 2,
+          "Uniform_Rand": 5
+        },
+        "median_viol_141": 29,
+        "exact_witness_codes_if_zero": null
+      },
+      "T_12": {
+        "strict_unique_det1_enforced": true,
+        "total_evals": 655360000,
+        "elapsed_sec": 0.404,
+        "evals_per_sec_M": 1622.7,
+        "min_viol_141": 7,
+        "min_by_seed": {
+          "Holo_GRH_Plate": 11,
+          "Uniform_Rand": 7
+        },
+        "median_viol_141": 29,
+        "exact_witness_codes_if_zero": null
+      }
+    }
+  },
+  "pillar_4_lean_437_verification": {
+    "file": "catos_v431_polytope_entropy_and_adelic_theorems.lean",
+    "sha256": "b05d0359ee78dec3ab65cf1353497e431fdff7d6a377ccfa8302c5455a2ce073",
+    "returncode": 0,
+    "elapsed_sec": 9.926,
+    "non_ascii_bytes": 0,
+    "zero_sorry": true,
+    "zero_native_decide": true,
+    "zero_bv_decide": true,
+    "stderr_lines": [],
+    "axiom_reports_count": 9,
+    "axiom_reports": [
+      "'CatOSv431PolytopeEntropy.topological_parity_synergy_exact' depends on axioms: [propext]",
+      "'CatOSv431PolytopeEntropy.m2_signed_Z_lift_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv431PolytopeEntropy.m3_s6_no_mod4_signed_lift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv431PolytopeEntropy.m4_stella_v427_no_mod4_signed_lift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv431PolytopeEntropy.m4_stella_v427_36_nontree_quads' depends on axioms: [propext, Classical.choice]",
+      "'CatOSv431PolytopeEntropy.exact_exhaustive_cov_m2_m3' depends on axioms: [propext, Classical.choice]",
+      "'CatOSv431PolytopeEntropy.delsarte_unique_neg_cov_full_rank_m3_to_m8' does not depend on any axioms",
+      "'CatOSv431PolytopeEntropy.self_dual_field_F4_exact' depends on axioms: [propext, Classical.choice]",
+      "'CatOSv431PolytopeEntropy.self_dual_field_F8_exact' depends on axioms: [propext, Classical.choice]"
+    ]
+  },
+  "honest_limits": "Pure Lean 4.37.1 proves topological parity synergy, exact m=2 Z-lift vs m=3/4 mod-4 char-2 torsion, m=4 Stella 36/70 4-point non-tree violations, Delsarte unique negative covariance at full rank (m=3..8), and F_4/F_8 self-dual field subspaces. However, m=5 (t<=12) and m=6 (t<=18) upper bounds, breaking O(m^2) lower bounds, beating O(2^{m/2}) asymptotically, and crossing C-Wall 0..4 remain honestly OPEN."
+}
