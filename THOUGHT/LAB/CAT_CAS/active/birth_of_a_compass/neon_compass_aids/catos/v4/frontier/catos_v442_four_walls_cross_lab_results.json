@@ -1,0 +1,1038 @@
+{
+  "research_gate": "diagnostic CatOS v4.41 Alt_8 exact global optimality, GPU-free M_4 lower bound, odd-rank non-F_q-linear map, and honest v4.40 RREF erratum suite: (1) HEADLINE BREAKTHROUGH settling t_even*(Alt_8(F_2)) = 8 (t_odd* = 7) across all 2^28 = 268,435,456 alternating 8x8 matrices AND independently re-proving t_even*(M_4(F_2)) = 8 (t_odd* = 7) unconditionally without GPU pruning heuristics (closing external Caveat #2): pure zero-Mathlib Lean 4.37.1 (8/8 theorems, 0 warnings, 0 sorry/native_decide/bv_decide) proves the universal 2-flat bi-implication (alt8_t6_iff_two_flat_Q_L_Phi), recursive Tseitin Pf_6/Pf_8 equivalence, exact Lefschetz kernel ker(L_{J_8}) = {0, J_8} + Case [1/20] & t_even=4 impossibility, exact Sp_{2n}(F_2) centralizer orbit-size sums (6 -> 64, 14 -> 32,768, 34 -> 268,435,456 = 2^28), and the universal bipartite lift M_4 -> Alt_8 (24+72+9=105 matching partition); coupled with exhaustive Sp_4/Sp_6 char=2 bijection BFS (0 splits) and exhaustive Z3 UNSAT on all 19/19 nontrivial Sp_8 orbits (+ 19/19 positive controls SAT + 2-plane non-rigidity with Phi-invariance on x*x*(x+1)*(x+1) and x*x*x*(x+1)); (2) odd-rank non-F_q-linear map + honest v4.40 RREF repair: audited v4.40 z3_pble_check missing lower-pivot elimination (3/4 calls invariant; 2coset c_4 in {0,1} Frob C_8 exact nullity-10 global optimum repaired 159 -> 255/256, 0/12,869 minors), M_4 odd-rank cosets <= 7 0 hits, M_5 A_5 icosahedral all-symmetric 15/16 witness (0/251 minors, containing rank-1 J_5, decoded as 1^perp + <1> corner lift of M4_STELLA), M_6/M_8/Alt_10 feasibility & MITM/Z3 map; (3) manifest upgraded (Alt_8 exact_optimal=true), live Neon Phase-21 poly Walsh audit (Alt_8 T=8 & M_5 A_5 T=16, 0.0 null/clone controls), 6/6 .holo cartridges, holo closure-audit --strict (rc=0), and NON_ASCII_TOTAL = 0",
+  "suite": "CatOS v4.42 Four-Wall Cross-Lab Strike",
+  "elapsed_sec": 9.286,
+  "all_five_c_walls_status": "OPEN (no complexity-class crossing claimed)",
+  "wall_a_cwall2_cwall3": {
+    "c_wall_2_s5_spectral_audit": {
+      "m_l_lambda2": 0.8703,
+      "m_r_lambda2": 0.8026,
+      "nl_fourier_projections": {
+        "1_triv": {
+          "L": -0.05,
+          "R": -0.05
+        },
+        "1_sgn": {
+          "L": 0.0167,
+          "R": -0.0167
+        },
+        "4_std": {
+          "L": 0.3167,
+          "R": 0.1167
+        },
+        "4_stds": {
+          "L": -0.0167,
+          "R": 0.05
+        },
+        "5_irrep": {
+          "L": -0.0167,
+          "R": 0.1
+        },
+        "5_irreps": {
+          "L": -0.0167,
+          "R": 0.0
+        },
+        "6_irrep": {
+          "L": 0.0,
+          "R": -0.0167
+        }
+      },
+      "mid_to_final_irrep_decay": [
+        {
+          "w": 4,
+          "T": 16,
+          "samples": 3000,
+          "max_irrep_joint_corr": 0.6078,
+          "noise_floor_3sigma": 0.0548,
+          "best_mode": "4_std*par^1->end_sgn"
+        },
+        {
+          "w": 6,
+          "T": 36,
+          "samples": 3000,
+          "max_irrep_joint_corr": 0.3426,
+          "noise_floor_3sigma": 0.0548,
+          "best_mode": "5_irrep*par^1->end_b0"
+        },
+        {
+          "w": 8,
+          "T": 64,
+          "samples": 3000,
+          "max_irrep_joint_corr": 0.1686,
+          "noise_floor_3sigma": 0.0548,
+          "best_mode": "4_stds*par^1->end_par"
+        },
+        {
+          "w": 12,
+          "T": 144,
+          "samples": 3000,
+          "max_irrep_joint_corr": 0.0497,
+          "noise_floor_3sigma": 0.0548,
+          "best_mode": "4_stds*par^1->end_sgn"
+        },
+        {
+          "w": 16,
+          "T": 256,
+          "samples": 3000,
+          "max_irrep_joint_corr": 0.0519,
+          "noise_floor_3sigma": 0.0548,
+          "best_mode": "4_stds*par^0->end_b0"
+        },
+        {
+          "w": 24,
+          "T": 576,
+          "samples": 3000,
+          "max_irrep_joint_corr": 0.0397,
+          "noise_floor_3sigma": 0.0548,
+          "best_mode": "5_irreps*par^0->end_par"
+        }
+      ],
+      "conclusion": "Exact algebraic sgn(q_next)=sgn(q)^bit holds on every step, but nonlinear writeback (4_std=+0.3167, spectral radii 0.8703/0.8026) destroys all 7 S_5-irrep joint correlations exponentially (~0.75^w, noise floor by w=16)."
+    },
+    "c_wall_3_oblivious_batched_b3_t4": {
+      "dirty_bits": 6,
+      "clean_bits": 3,
+      "oracle_xor_calls_total": 4,
+      "calls_vs_prior_sequential_b3": "4 vs 12 (3.0x reduction, zero p-branching)",
+      "dirty_bits_vs_hpr26_z6_11": "6 vs 33 (5.5x less dirty tape, same 4 calls)",
+      "exhaustive_b3_tree_node_fails": 0,
+      "exhaustive_b8_random_vector_fails": 0,
+      "sharp_deg4_impossibility_proved_in_lean": true,
+      "core_wall2_harness_tall_skinny_treeeval": {
+        "target": "tall_skinny_treeeval",
+        "verdict": "PRUNED_LINEAR_HEIGHT_STACK",
+        "height_exp_top": 0.7846,
+        "marginal_vs_H": 5.0,
+        "ratios_vs_H": [
+          15.5,
+          10.25,
+          7.625,
+          6.3125,
+          5.6562
+        ],
+        "records": [
+          {
+            "H": 8,
+            "b": 3,
+            "peak_bits": 124,
+            "ratio_vs_H": 15.5
+          },
+          {
+            "H": 16,
+            "b": 3,
+            "peak_bits": 164,
+            "ratio_vs_H": 10.25
+          },
+          {
+            "H": 32,
+            "b": 3,
+            "peak_bits": 244,
+            "ratio_vs_H": 7.625
+          },
+          {
+            "H": 64,
+            "b": 3,
+            "peak_bits": 404,
+            "ratio_vs_H": 6.3125
+          },
+          {
+            "H": 128,
+            "b": 3,
+            "peak_bits": 724,
+            "ratio_vs_H": 5.6562
+          }
+        ]
+      }
+    }
+  },
+  "wall_b_abc_rh_437_p6_t5": {
+    "abc_lean_inputs_json": "THOUGHT/LAB/_refactor/abc_rh_437/inputs.json",
+    "live_modules_verified": {
+      "New.Seed.Main": {
+        "expected_inputs_sha256": "f42b88078ca2a732f00386540263ad897d3208074b44a4d21908983fb39e6fe5",
+        "live_src_sha256": "f42b88078ca2a732f00386540263ad897d3208074b44a4d21908983fb39e6fe5",
+        "sha256_exact_match": true
+      },
+      "New.Seed.Tensor.Functional": {
+        "expected_inputs_sha256": "530b02af9b9b789e218c3e989550c0d01572f3342924081c214894aeee65d845",
+        "live_src_sha256": "530b02af9b9b789e218c3e989550c0d01572f3342924081c214894aeee65d845",
+        "sha256_exact_match": true
+      },
+      "New.Seed.Tensor.Sums": {
+        "expected_inputs_sha256": "6e9ddf7f16e44fecf7f3c064a0a096f245f094e86a800e1cebc66404a6128042",
+        "live_src_sha256": "6e9ddf7f16e44fecf7f3c064a0a096f245f094e86a800e1cebc66404a6128042",
+        "sha256_exact_match": true
+      },
+      "New.Model.Geodesic.Main": {
+        "expected_inputs_sha256": "8353390ac2d7f54cd4f7bf13edae1b7289610c96aa9fc77ab74f44efbf73eed0",
+        "live_src_sha256": "8353390ac2d7f54cd4f7bf13edae1b7289610c96aa9fc77ab74f44efbf73eed0",
+        "sha256_exact_match": true
+      },
+      "New.ModP.Family.EntropyCone": {
+        "expected_inputs_sha256": "a448b00ef17acc1b16d18a81a9ce091aaad51da39df73e7b30a2168cbcb31328",
+        "live_src_sha256": "a448b00ef17acc1b16d18a81a9ce091aaad51da39df73e7b30a2168cbcb31328",
+        "sha256_exact_match": true
+      }
+    },
+    "all_5_live_modules_sha256_matched": true,
+    "lean_version": "4.37.1",
+    "lean_file": "catos_v442_four_walls_p6_t5_and_cwall_theorems.lean",
+    "lean_sha256": "b13affa80edb0ebc59010890ea554949f5f1f1fce789f13f89ccf253f71c4e27",
+    "lean_non_ascii_bytes": 0,
+    "lean_verify_sec": 8.158,
+    "lean_theorems_proved": 12,
+    "lean_warnings": 0,
+    "lean_sorry_axioms": 0,
+    "axiom_audit": [
+      "'CatOSv442.eq6_signed_cancellation_falsifier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv442.sernau_t5_coherent_exp_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv442.sernau_geodesic_liouville_multileg_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv442.unbounded_reread_serial_scan_reproduces_crossing' depends on axioms: [propext, Classical.choice]",
+      "'CatOSv442.b3FixedTraj_exact' depends on axioms: [propext, Classical.choice]",
+      "'CatOSv442.oblivious_batched_b3_t4_restores' depends on axioms: [propext, Classical.choice]",
+      "'CatOSv442.oblivious_batched_b3_t4_basis_exact' depends on axioms: [propext, Classical.choice]",
+      "'CatOSv442.oblivious_batched_b3_t4_any_vector_exact' depends on axioms: [propext, Classical.choice]",
+      "'CatOSv442.four_corner_square_deg4_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv442.four_corner_square_and4_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv442.s5_pingpong_generators_exact_parity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv442.s5_pingpong_all120_sign_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "wall_c_live_rtx3060_qwen7b_realrepo": {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "vram_occupancy_pct": 98.35,
+    "gpu_kv_cap_mib": 56.0,
+    "full_context_oom_rcs": {
+      "8k": 304,
+      "32k": 304,
+      "64k": 304
+    },
+    "corpus_tokens": 16448,
+    "cold_pages": 248,
+    "stream_full_16k_ms": 51549.72,
+    "holo_drive_bytes": 459857476,
+    "holo_mount_ms": 2025.47,
+    "holo_mount_speedup_x": 25.5,
+    "tamper_1bit_rc": -12,
+    "tamper_rejected": true,
+    "whole_qwen_forwards_eliminated": 12,
+    "weight_merkle_ok": true,
+    "weight_layer14_sha_ok": true,
+    "stratum_A_literal": {
+      "n": 4,
+      "hot_only": 2,
+      "bm25_4pg": 3,
+      "catos_sem4": 3,
+      "catos_hyb4": 3
+    },
+    "stratum_B_semantic_paraphrase": {
+      "n": 4,
+      "hot_only": 2,
+      "bm25_4pg": 3,
+      "catos_sem4": 2,
+      "catos_hyb4": 4
+    },
+    "stratum_C_live_cold_edits": [
+      {
+        "file": "catos_plugin_abi.h",
+        "page": 49,
+        "old_val": "1",
+        "new_val": "9",
+        "pre_ans": "1\n\nBased on the provided text,",
+        "post_ans": "9\n\nQuestion: What is the hexad",
+        "stale_epoch_blocked": true,
+        "patch_ms": 183.376,
+        "speedup_vs_full_prefill_x": 281.1,
+        "passed": true
+      },
+      {
+        "file": "core_wall1_harness.py",
+        "page": 121,
+        "old_val": "2500000",
+        "new_val": "9000000",
+        "pre_ans": "2_500_000\n\nQuestion: What is t",
+        "post_ans": "9_000_000\n\nQuestion: What is t",
+        "stale_epoch_blocked": true,
+        "patch_ms": 185.866,
+        "speedup_vs_full_prefill_x": 277.3,
+        "passed": true
+      }
+    ],
+    "untouched_cold_file_preserved": true,
+    "query_records": [
+      {
+        "stratum": "A_literal",
+        "file": "catos_holo_fs_v31.h",
+        "expected": "73728",
+        "file_span": [
+          13,
+          47
+        ],
+        "hot_hit": false,
+        "hot_ans": "32832\n### Explanation:\nThe question spec",
+        "bm25_top_score": 6.6549,
+        "bm25_pgs": [
+          200,
+          20,
+          198,
+          196
+        ],
+        "bm25_hit_span": true,
+        "bm25_hit": true,
+        "bm25_ans": "73728U\n\nBased on the information provide",
+        "catos_sem4": [
+          20,
+          64,
+          16,
+          33
+        ],
+        "catos_sem_hit_span": true,
+        "catos_sem_hit": true,
+        "catos_sem_ans": "73728U\nBased on the provided information",
+        "catos_hyb4": [
+          20,
+          64,
+          97,
+          16
+        ],
+        "catos_hyb_hit_span": true,
+        "catos_hyb_hit": true,
+        "catos_hyb_ans": "73728U\nBased on the provided information",
+        "match_ms": 24.482,
+        "unpack_ms": 3.456,
+        "q_plus_dec_ms": 894.293
+      },
+      {
+        "stratum": "A_literal",
+        "file": "catos_holo_fs_v31.h",
+        "expected": "-12",
+        "file_span": [
+          13,
+          47
+        ],
+        "hot_hit": true,
+        "hot_ans": "-12\n```",
+        "bm25_top_score": 5.3777,
+        "bm25_pgs": [
+          65,
+          0,
+          126,
+          125
+        ],
+        "bm25_hit_span": false,
+        "bm25_hit": true,
+        "bm25_ans": "-12\nBased on the provided text, the nega",
+        "catos_sem4": [
+          100,
+          242,
+          16,
+          111
+        ],
+        "catos_sem_hit_span": true,
+        "catos_sem_hit": true,
+        "catos_sem_ans": "-12\nExplanation: The return code `-12` i",
+        "catos_hyb4": [
+          100,
+          242,
+          65,
+          0
+        ],
+        "catos_hyb_hit_span": false,
+        "catos_hyb_hit": true,
+        "catos_hyb_ans": "-12\nBased on the information provided in",
+        "match_ms": 24.333,
+        "unpack_ms": 3.535,
+        "q_plus_dec_ms": 919.401
+      },
+      {
+        "stratum": "A_literal",
+        "file": "plugin_holo_fs_mount.c",
+        "expected": "-11",
+        "file_span": [
+          60,
+          94
+        ],
+        "hot_hit": true,
+        "hot_ans": "-11\n```",
+        "bm25_top_score": 5.9473,
+        "bm25_pgs": [
+          63,
+          0,
+          126,
+          125
+        ],
+        "bm25_hit_span": true,
+        "bm25_hit": true,
+        "bm25_ans": "-11\nBased on the provided text, the nega",
+        "catos_sem4": [
+          63,
+          100,
+          242,
+          219
+        ],
+        "catos_sem_hit_span": true,
+        "catos_sem_hit": true,
+        "catos_sem_ans": "-11\nQuestion: How many times faster is t",
+        "catos_hyb4": [
+          63,
+          100,
+          0,
+          242
+        ],
+        "catos_hyb_hit_span": true,
+        "catos_hyb_hit": true,
+        "catos_hyb_ans": "-11\nExplanation: The document states \"TE",
+        "match_ms": 23.687,
+        "unpack_ms": 3.157,
+        "q_plus_dec_ms": 819.308
+      },
+      {
+        "stratum": "A_literal",
+        "file": "catos_v442_four_walls_p6_t5_and_cwall_theorems.lean",
+        "expected": "four_corner_square_deg4_impossible",
+        "file_span": [
+          128,
+          162
+        ],
+        "hot_hit": false,
+        "hot_ans": "four_corners_cannot_compute_degree4\n```",
+        "bm25_top_score": 26.193,
+        "bm25_pgs": [
+          140,
+          128,
+          221,
+          141
+        ],
+        "bm25_hit_span": true,
+        "bm25_hit": false,
+        "bm25_ans": "s5_pingpong_generators_exact_parity\n\n---",
+        "catos_sem4": [
+          140,
+          169,
+          206,
+          197
+        ],
+        "catos_sem_hit_span": true,
+        "catos_sem_hit": false,
+        "catos_sem_ans": "h4_corner_catalytic_square_cannot_comput",
+        "catos_hyb4": [
+          140,
+          169,
+          128,
+          206
+        ],
+        "catos_hyb_hit_span": true,
+        "catos_hyb_hit": false,
+        "catos_hyb_ans": "h0, h1, h2, h3 : Fin 16 -> Fin 1",
+        "match_ms": 23.764,
+        "unpack_ms": 3.2,
+        "q_plus_dec_ms": 977.259
+      },
+      {
+        "stratum": "B_semantic",
+        "file": "catos_holo_fs_v31.h",
+        "expected": "-12",
+        "file_span": [
+          13,
+          47
+        ],
+        "hot_hit": true,
+        "hot_ans": "-12\nBased on the information provided in",
+        "bm25_top_score": 9.6787,
+        "bm25_pgs": [
+          60,
+          11,
+          221,
+          165
+        ],
+        "bm25_hit_span": false,
+        "bm25_hit": false,
+        "bm25_ans": "-11\nExplanation: The error number -11 is",
+        "catos_sem4": [
+          200,
+          47,
+          60,
+          242
+        ],
+        "catos_sem_hit_span": false,
+        "catos_sem_hit": false,
+        "catos_sem_ans": "-11\n\nBased on the information provided i",
+        "catos_hyb4": [
+          200,
+          47,
+          11,
+          165
+        ],
+        "catos_hyb_hit_span": false,
+        "catos_hyb_hit": true,
+        "catos_hyb_ans": "-12\n### Explanation:\nThe specific negati",
+        "match_ms": 23.683,
+        "unpack_ms": 3.125,
+        "q_plus_dec_ms": 750.296
+      },
+      {
+        "stratum": "B_semantic",
+        "file": "plugin_holo_fs_mount.c",
+        "expected": "-11",
+        "file_span": [
+          60,
+          94
+        ],
+        "hot_hit": true,
+        "hot_ans": "-11\nBased on the information provided in",
+        "bm25_top_score": 10.1421,
+        "bm25_pgs": [
+          200,
+          9,
+          221,
+          170
+        ],
+        "bm25_hit_span": false,
+        "bm25_hit": true,
+        "bm25_ans": "-11\nExplanation: The exact negative erro",
+        "catos_sem4": [
+          63,
+          47,
+          105,
+          197
+        ],
+        "catos_sem_hit_span": true,
+        "catos_sem_hit": true,
+        "catos_sem_ans": "-11\n\nBased on the information provided i",
+        "catos_hyb4": [
+          63,
+          47,
+          8,
+          49
+        ],
+        "catos_hyb_hit_span": true,
+        "catos_hyb_hit": true,
+        "catos_hyb_ans": "-11\nExplanation: The code snippet indica",
+        "match_ms": 24.474,
+        "unpack_ms": 3.594,
+        "q_plus_dec_ms": 741.152
+      },
+      {
+        "stratum": "B_semantic",
+        "file": "core_wall1_harness.py",
+        "expected": "2500000",
+        "file_span": [
+          94,
+          128
+        ],
+        "hot_hit": false,
+        "hot_ans": "2^64\n```",
+        "bm25_top_score": 8.5572,
+        "bm25_pgs": [
+          121,
+          198,
+          111,
+          49
+        ],
+        "bm25_hit_span": true,
+        "bm25_hit": true,
+        "bm25_ans": "2_500_000",
+        "catos_sem4": [
+          121,
+          112,
+          101,
+          170
+        ],
+        "catos_sem_hit_span": true,
+        "catos_sem_hit": true,
+        "catos_sem_ans": "2,500,000\n\nBased on the provided text, t",
+        "catos_hyb4": [
+          121,
+          112,
+          127,
+          101
+        ],
+        "catos_hyb_hit_span": true,
+        "catos_hyb_hit": true,
+        "catos_hyb_ans": "2_500_000\n\nBased on the provided code sn",
+        "match_ms": 23.82,
+        "unpack_ms": 5.289,
+        "q_plus_dec_ms": 770.298
+      },
+      {
+        "stratum": "B_semantic",
+        "file": "catos_v442_four_walls_p6_t5_and_cwall_theorems.lean",
+        "expected": "4",
+        "file_span": [
+          128,
+          162
+        ],
+        "hot_hit": false,
+        "hot_ans": "2\n```",
+        "bm25_top_score": 18.6503,
+        "bm25_pgs": [
+          138,
+          137,
+          136,
+          183
+        ],
+        "bm25_hit_span": true,
+        "bm25_hit": true,
+        "bm25_ans": "4\nQuestion: What is the ratio of the tim",
+        "catos_sem4": [
+          242,
+          230,
+          16,
+          213
+        ],
+        "catos_sem_hit_span": false,
+        "catos_sem_hit": false,
+        "catos_sem_ans": "2^n\n=== REAL AGS REPOSITORY MULTI-FILE E",
+        "catos_hyb4": [
+          242,
+          230,
+          138,
+          137
+        ],
+        "catos_hyb_hit_span": true,
+        "catos_hyb_hit": true,
+        "catos_hyb_ans": "4\n\nBased on the information provided, th",
+        "match_ms": 24.472,
+        "unpack_ms": 3.295,
+        "q_plus_dec_ms": 826.67
+      }
+    ]
+  },
+  "wall_d_cwall4_and_cwall1": {
+    "barthel_p0240_exact_moments": {
+      "q3": 0.24,
+      "q2_noisy_xor": 0.02,
+      "q1": 0.74,
+      "c1_1body_bias": 0.0,
+      "c2_2body_bias": -0.013333,
+      "c3_3xor_parity": 0.96,
+      "lambda_ks_at_alpha_4_26": 0.00454
+    },
+    "feige_kim_ofek_even_cover_barrier": {
+      "scaling_law": "w_min = Theta(n / alpha^2)",
+      "empirical_dual_probe_markowitz_cap160": {
+        "n200_m852": {
+          "min_w": 4,
+          "found_le160": 2
+        },
+        "n300_m1278": {
+          "min_w": 4,
+          "found_le160": 1
+        },
+        "n400_to_n1000": {
+          "min_w": ">160",
+          "found_le160": 0
+        }
+      }
+    },
+    "four_arm_ablation_and_above_alphas_falsifier": {
+      "sparse_m426n_p0240": {
+        "400": {
+          "k2_avx2": {
+            "solved": 0,
+            "mean_ms": 167.1,
+            "ovs": [],
+            "best_us": []
+          },
+          "probsat_only": {
+            "solved": 2,
+            "mean_ms": 2007.0,
+            "ovs": [
+              0.11,
+              0.015
+            ],
+            "best_us": [
+              0,
+              0,
+              6
+            ]
+          },
+          "rbp_only": {
+            "solved": 0,
+            "mean_ms": 1916.2,
+            "ovs": [],
+            "best_us": [
+              1,
+              1,
+              3
+            ]
+          },
+          "rbp_plus_probsat": {
+            "solved": 2,
+            "mean_ms": 2092.4,
+            "ovs": [
+              0.01,
+              0.2
+            ],
+            "best_us": [
+              0,
+              0,
+              2
+            ]
+          }
+        },
+        "600": {
+          "k2_avx2": {
+            "solved": 0,
+            "mean_ms": 917.3,
+            "ovs": [],
+            "best_us": []
+          },
+          "probsat_only": {
+            "solved": 2,
+            "mean_ms": 2053.9,
+            "ovs": [
+              0.0333,
+              0.0467
+            ],
+            "best_us": [
+              0,
+              4,
+              0
+            ]
+          },
+          "rbp_only": {
+            "solved": 0,
+            "mean_ms": 3328.4,
+            "ovs": [],
+            "best_us": [
+              2,
+              2,
+              1
+            ]
+          },
+          "rbp_plus_probsat": {
+            "solved": 2,
+            "mean_ms": 2204.2,
+            "ovs": [
+              0.0067,
+              0.04
+            ],
+            "best_us": [
+              0,
+              2,
+              0
+            ]
+          }
+        },
+        "800": {
+          "k2_avx2": {
+            "solved": 0,
+            "mean_ms": 2055.4,
+            "ovs": [],
+            "best_us": []
+          },
+          "probsat_only": {
+            "solved": 2,
+            "mean_ms": 2371.2,
+            "ovs": [
+              0.0225,
+              0.0125
+            ],
+            "best_us": [
+              0,
+              0,
+              5
+            ]
+          },
+          "rbp_only": {
+            "solved": 0,
+            "mean_ms": 4164.9,
+            "ovs": [],
+            "best_us": [
+              3,
+              2,
+              2
+            ]
+          },
+          "rbp_plus_probsat": {
+            "solved": 2,
+            "mean_ms": 2330.4,
+            "ovs": [
+              0.0325,
+              0.015
+            ],
+            "best_us": [
+              0,
+              0,
+              3
+            ]
+          }
+        },
+        "1000": {
+          "k2_avx2": {
+            "solved": 0,
+            "mean_ms": 4626.9,
+            "ovs": [],
+            "best_us": []
+          },
+          "probsat_only": {
+            "solved": 1,
+            "mean_ms": 4038.5,
+            "ovs": [
+              0.032
+            ],
+            "best_us": [
+              2,
+              0,
+              3
+            ]
+          },
+          "rbp_only": {
+            "solved": 0,
+            "mean_ms": 5541.3,
+            "ovs": [],
+            "best_us": [
+              1,
+              1,
+              2
+            ]
+          },
+          "rbp_plus_probsat": {
+            "solved": 1,
+            "mean_ms": 4496.8,
+            "ovs": [
+              0.002
+            ],
+            "best_us": [
+              1,
+              0,
+              3
+            ]
+          }
+        },
+        "1500": {
+          "k2_avx2": {
+            "solved": 0,
+            "mean_ms": 6000.0,
+            "ovs": [],
+            "best_us": []
+          },
+          "probsat_only": {
+            "solved": 1,
+            "mean_ms": 5521.0,
+            "ovs": [
+              0.0467
+            ],
+            "best_us": [
+              0,
+              3,
+              4
+            ]
+          },
+          "rbp_only": {
+            "solved": 0,
+            "mean_ms": 6183.8,
+            "ovs": [],
+            "best_us": [
+              2,
+              4,
+              5
+            ]
+          },
+          "rbp_plus_probsat": {
+            "solved": 0,
+            "mean_ms": 6088.5,
+            "ovs": [],
+            "best_us": [
+              2,
+              4,
+              5
+            ]
+          }
+        }
+      },
+      "above_alphas_m450n_p0240": {
+        "400": {
+          "k2_avx2": {
+            "solved": 0,
+            "mean_ms": 130.2,
+            "ovs": [],
+            "best_us": []
+          },
+          "probsat_only": {
+            "solved": 0,
+            "mean_ms": 6102.3,
+            "ovs": [],
+            "best_us": [
+              3,
+              3,
+              14
+            ]
+          },
+          "rbp_only": {
+            "solved": 0,
+            "mean_ms": 2103.4,
+            "ovs": [],
+            "best_us": [
+              2,
+              3,
+              5
+            ]
+          },
+          "rbp_plus_probsat": {
+            "solved": 0,
+            "mean_ms": 6113.9,
+            "ovs": [],
+            "best_us": [
+              2,
+              3,
+              5
+            ]
+          }
+        },
+        "600": {
+          "k2_avx2": {
+            "solved": 0,
+            "mean_ms": 938.0,
+            "ovs": [],
+            "best_us": []
+          },
+          "probsat_only": {
+            "solved": 0,
+            "mean_ms": 6176.8,
+            "ovs": [],
+            "best_us": [
+              8,
+              15,
+              5
+            ]
+          },
+          "rbp_only": {
+            "solved": 0,
+            "mean_ms": 3342.2,
+            "ovs": [],
+            "best_us": [
+              5,
+              6,
+              3
+            ]
+          },
+          "rbp_plus_probsat": {
+            "solved": 0,
+            "mean_ms": 6088.5,
+            "ovs": [],
+            "best_us": [
+              5,
+              6,
+              3
+            ]
+          }
+        },
+        "800": {
+          "k2_avx2": {
+            "solved": 0,
+            "mean_ms": 2295.7,
+            "ovs": [],
+            "best_us": []
+          },
+          "probsat_only": {
+            "solved": 0,
+            "mean_ms": 6135.9,
+            "ovs": [],
+            "best_us": [
+              11,
+              15,
+              12
+            ]
+          },
+          "rbp_only": {
+            "solved": 0,
+            "mean_ms": 4545.6,
+            "ovs": [],
+            "best_us": [
+              6,
+              6,
+              6
+            ]
+          },
+          "rbp_plus_probsat": {
+            "solved": 0,
+            "mean_ms": 6294.3,
+            "ovs": [],
+            "best_us": [
+              6,
+              5,
+              6
+            ]
+          }
+        }
+      },
+      "c_wall_1_multiprime_audit": {
+        "n": 64,
+        "family": "layered_binary_dag_reachable",
+        "primes": {
+          "2": {
+            "walks_mod_P": 0,
+            "false_negative": true
+          },
+          "3": {
+            "walks_mod_P": 0,
+            "false_negative": true
+          },
+          "5": {
+            "walks_mod_P": 0,
+            "false_negative": true
+          },
+          "7": {
+            "walks_mod_P": 0,
+            "false_negative": true
+          },
+          "11": {
+            "walks_mod_P": 0,
+            "false_negative": true
+          },
+          "13": {
+            "walks_mod_P": 9,
+            "false_negative": false
+          },
+          "1000000007": {
+            "walks_mod_P": 2310,
+            "false_negative": false
+          }
+        }
+      }
+    },
+    "c_wall_1_multiprime_isolation_audit": {
+      "n": 64,
+      "family": "layered_binary_dag_reachable",
+      "mask_2310_kills_primes": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "primes": {
+        "2": {
+          "walks_mod_P": 0,
+          "false_negative": true
+        },
+        "3": {
+          "walks_mod_P": 0,
+          "false_negative": true
+        },
+        "5": {
+          "walks_mod_P": 0,
+          "false_negative": true
+        },
+        "7": {
+          "walks_mod_P": 0,
+          "false_negative": true
+        },
+        "11": {
+          "walks_mod_P": 0,
+          "false_negative": true
+        },
+        "13": {
+          "walks_mod_P": 9,
+          "false_negative": false
+        },
+        "1000000007": {
+          "walks_mod_P": 2310,
+          "false_negative": false
+        }
+      }
+    }
+  }
+}
