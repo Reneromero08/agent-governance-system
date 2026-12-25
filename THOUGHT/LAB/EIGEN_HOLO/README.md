@@ -8,6 +8,7 @@ lead directly to the relevant sections.
 
 | Question | Start here |
 | --- | --- |
+| **What are we searching for, and what is the Unified Boundary-Crossing Law (Track 3 — `18/18` Lean 4.37.1 proofs + Ed25519 `.holo` v5 seal)?** | [**North Star & Unified Boundary-Crossing Law**](holo/NORTH_STAR_BOUNDARY_LAW.md) · [Lean 4.37.1 core](holo/container/boundary_law_v5.lean) · [Verifier & sealer](holo/container/boundary_law_v5.py) |
 | How do phase attention, the curriculum and Feral reasoning work? | [Eigen Buddy](eigen_buddy/README.md) |
 | Can two embedding models share a coordinate system? | [Alignment protocol](eigen_buddy/docs/ALIGNMENT_README.md) and [reported limits](eigen_buddy/KNOWN_LIMITATIONS.md#evidence-timeline) |
 | How do unified `.holo` v5 (`HFS5`), true complex holography (`optics_v5`), Dimensional Shannon, Git-for-weights, `.safetensors`/`.gguf` cartridges, and bare-metal QEMU `.holo` boots work? | [HOLO](holo/README.md) · [Unified `.holo` v5 (`HFS5`) spec](holo/container/HOLO_SPEC_V5.md) · [Layout & tier map](holo/LAYOUT_MAP.md) · [Deep accounting](holo/ACCOUNTING_REPORT.md) |

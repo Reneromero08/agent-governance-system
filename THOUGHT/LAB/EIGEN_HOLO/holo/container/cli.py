@@ -56,6 +56,10 @@ from .atg_smith_plucker_v5 import (
     generate_board_brief,
     verify_atg_four_point_plucker_abc,
 )
+from .boundary_law_v5 import (
+    seal_boundary_law_proof_cartridge,
+    verify_unified_boundary_law,
+)
 from .spec_v5 import resolve_compress_codec
 from .universal import (
     import_hfs4_into_v5,
@@ -241,6 +245,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_bb.add_argument("--witness-pool", type=Path, default=None)
 
     p_atg = sub.add_parser("atg-audit", help="Run ATG Vol I Smith-Normal-Form height, Prop 11.48-11.50 Plucker-abc, and CatOS v4.35 kappa_3/autopsy checks")
+
+    p_bl = sub.add_parser("boundary-law", help="Verify all 5 Track-3 Unified Boundary-Crossing Laws (18/18 Lean 4.37.1 + falsifiers) and optionally seal Ed25519 proof cartridge")
+    p_bl.add_argument("--seal-out", type=Path, default=None)
+    p_bl.add_argument("--n-mc", type=int, default=50)
+    p_bl.add_argument("--no-lean", action="store_true")
 
     return p
 
@@ -441,6 +450,18 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
             "catos_v435_sym5_4of141_autopsy": score_sym5_principal_and_offdiag_minors(v434_4),
             "catos_v435_rank1_kappa3_dichotomy": audit_catos_v435_rank1_kappa3_dichotomy(),
         }
+    elif args.cmd == "boundary-law":
+        if args.seal_out is not None:
+            res = seal_boundary_law_proof_cartridge(
+                args.seal_out,
+                run_lean=not args.no_lean,
+                n_mc=args.n_mc,
+            )
+        else:
+            res = verify_unified_boundary_law(
+                run_lean=not args.no_lean,
+                n_mc=args.n_mc,
+            )
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

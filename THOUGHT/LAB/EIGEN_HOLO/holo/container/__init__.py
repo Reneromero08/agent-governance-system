@@ -183,6 +183,11 @@ from .atg_smith_plucker_v5 import (
     generate_board_brief,
     verify_atg_four_point_plucker_abc,
 )
+from .boundary_law_v5 import (
+    seal_boundary_law_proof_cartridge,
+    verify_boundary_law_lean,
+    verify_unified_boundary_law,
+)
 from .qemu_cartridge_v5 import (
     build_qemu_guest_kernel,
     build_qemu_rpc_kernel,
@@ -351,6 +356,7 @@ __all__ = [
     "scan_holo_directory",
     "score_sym5_principal_and_offdiag_minors",
     "score_witness_e3_compass",
+    "seal_boundary_law_proof_cartridge",
     "seal_witness_cartridge",
     "shard_drive_into_constellation",
     "sign_holo_drive",
@@ -364,9 +370,11 @@ __all__ = [
     "stream_cartridge_tensors_torch",
     "svd_layer_forward",
     "verify_atg_four_point_plucker_abc",
+    "verify_boundary_law_lean",
     "verify_grain_pgl2_7_isomorphism",
     "verify_holo",
     "verify_holo_proof_and_signature",
     "verify_spc_handshake",
     "verify_stella_parity_control_and_amari_decomposition",
+    "verify_unified_boundary_law",
 ]
