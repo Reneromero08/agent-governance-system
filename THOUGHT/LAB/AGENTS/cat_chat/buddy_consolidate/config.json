@@ -1,0 +1,49 @@
+{
+  "schema": "cat-chat-buddy-consolidate-config-v1",
+  "status": "neo3000-milestones-4-5",
+  "board_lane": "CAT_CHAT lane",
+  "board_prefix": "CATCHAT",
+  "zero_torch_required": true,
+  "dev_families": ["zlib", "expat", "bz2"],
+  "heldout_families": ["lzma", "png"],
+  "seeds": [9401, 9402, 9403],
+  "n_bits": 8,
+  "max_walsh_order": 4,
+  "channel": {
+    "j_space_dim": 32,
+    "dtype": "float64",
+    "cap_bytes": 256
+  },
+  "training": {
+    "adam_lr": 0.06,
+    "adam_steps": 240,
+    "adam_l2": 0.02,
+    "subsample_size": 128,
+    "peer_lr": 0.05,
+    "peer_steps": 260,
+    "peer_l2": 0.015,
+    "n_real_runtime_verifications_per_family": 8
+  },
+  "frozen_thresholds": {
+    "M4_require_zero_torch": true,
+    "M4_require_cartridge_ok": true,
+    "M4_require_neg_controls_rejected": true,
+    "M4_require_blind_gate_perfect_rate": 1.0,
+    "M4_min_consolidated_heldout_acc": 0.85,
+    "M4_min_gain_over_naive_uniform": 0.25,
+    "M4_max_bce_ratio_vs_naive": 0.15,
+    "M4_max_decoy_drift_vs_clean_oracle": 1e-12,
+    "M4_max_cold_reload_logit_diff": 0.0,
+    "M4_require_runtime_verified_rate": 1.0,
+    "M4_require_borrow_restore_exact": true,
+    "M4_max_shortcut_1factor_acc": 0.65,
+    "M4_max_shortcut_2factor_acc": 0.65,
+    "M5_min_aligned_heldout_acc": 0.85,
+    "M5_min_gain_over_unaligned": 0.15,
+    "M5_min_gain_over_random_rot": 0.15,
+    "M5_min_gain_over_no_transfer": 0.15,
+    "M5_min_erase_drop": 0.15,
+    "M5_min_swap_flip_rate": 0.70,
+    "M5_min_restore_agreement": 0.99
+  }
+}
