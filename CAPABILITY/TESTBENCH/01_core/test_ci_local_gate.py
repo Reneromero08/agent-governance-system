@@ -261,8 +261,13 @@ def test_science_and_suites_must_both_pass(monkeypatch, failure, serial):
 
 @pytest.mark.skipif(os.name != "posix", reason="POSIX directory modes")
 def test_private_disk_fallback_works_outside_codex_and_rejects_ramfs(tmp_path, monkeypatch):
+    # On private-mode filesystems pytest itself runs under the checkout; model sibling paths.
+    project = tmp_path / "project"
+    state = tmp_path / "state"
+    project.mkdir()
+    monkeypatch.setattr(ci_local_gate, "PROJECT_ROOT", project)
     monkeypatch.delenv("AGS_LAB_SCRATCH", raising=False)
-    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path))
+    monkeypatch.setenv("XDG_STATE_HOME", str(state))
     monkeypatch.setattr(
         ci_local_gate.ags_lab,
         "resolve_scratch",
@@ -272,8 +277,13 @@ def test_private_disk_fallback_works_outside_codex_and_rejects_ramfs(tmp_path, m
     monkeypatch.setattr(ci_local_gate, "_private_directory", lambda p: p.name == "ags-gate")
 
     resolved = ci_local_gate.resolve_private_disk_dir()
-    assert resolved == tmp_path / "ags-gate"
+    assert resolved == state / "ags-gate"
 
+    monkeypatch.setenv("XDG_STATE_HOME", str(project / "inside"))
+    with pytest.raises(RuntimeError, match="outside checkout"):
+        ci_local_gate.resolve_private_disk_dir()
+
+    monkeypatch.setenv("XDG_STATE_HOME", str(state))
     monkeypatch.setattr(ci_local_gate, "_filesystem_type", lambda p: "tmpfs")
     with pytest.raises(RuntimeError, match="RAM-backed"):
         ci_local_gate.resolve_private_disk_dir()
