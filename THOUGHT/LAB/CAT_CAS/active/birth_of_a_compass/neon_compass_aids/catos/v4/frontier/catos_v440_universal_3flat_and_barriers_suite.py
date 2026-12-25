@@ -17,9 +17,9 @@ Theorem & Sharp Structural No-Go Barriers Suite:
     - Exhaustive M_2(F_4) No-Go (m = 4, ALL 255 nonzero mats, non-symmetric included!):
       WLOG A_1 = I_4, exact 3+3 MITM proves 0 solutions <= 7 -> t_odd*(M_2(F_4)) = 9.
       Proves F_4-linearity (forbidding rank 3) CANNOT reach M4_STELLA's 7/8!
-    - M_8 Sym_2(F_16) Litmus: 2coset Frob C_8 exhaustive 159/160; full Sym_2(F_16) Frob C_8
-      exact MITM (<= 4 big orbs + all 512 small-orb combos) proves no hit <= 39; C_15 no <= 45;
-      C_17 no <= 51; Z3 Frob C_8 x C_3 UNSAT <= 55; Frob C_8 x C_5 UNSAT <= 65.
+    - M_8 Sym_2(F_16) Litmus: 2coset Frob C_8 exhaustive 255/256 (v4.41 RREF repair from 159/160);
+      full Sym_2(F_16) Frob C_8 exact MITM (<= 4 big orbs + all 512 small-orb combos) proves no hit <= 39;
+      C_15 no <= 45; C_17 no <= 51; Z3 Frob C_8 x C_3 UNSAT <= 55; Frob C_8 x C_5 UNSAT <= 65.
     - M_6 Sym_3(F_4) Litmus: Z3 S_3 x Frob x C_3 exact optimum 27/28 (<= 25 UNSAT);
       C_3 x C_3(w) exhaustive (<= 2 sz9 + all 2^15 sz3) hits 27/28 (<= 25 UNSAT).
     - M_5 MRD (Frob C_5) Litmus: SymGab(5,3) exact MITM optimum 21/22 (<= 19 UNSAT);
@@ -437,6 +437,10 @@ def z3_pble_check(M_orb_u64: np.ndarray, orbits: List[List[int]], target_vec: np
             p = (v >> 1).bit_length() - 1
             b = basis.get(p)
             if b is None:
+                # Eliminate all existing lower pivots from v (true RREF!)
+                for k_col in sorted(basis.keys(), reverse=True):
+                    if k_col < p and ((v >> (k_col + 1)) & 1):
+                        v ^= basis[k_col]
                 for k_col in list(basis.keys()):
                     if (basis[k_col] >> (p + 1)) & 1:
                         basis[k_col] ^= v
@@ -447,6 +451,10 @@ def z3_pble_check(M_orb_u64: np.ndarray, orbits: List[List[int]], target_vec: np
             if v == 1:
                 return "infeasible", None
     pivots = sorted(basis.keys())
+    for p in pivots:
+        for q in pivots:
+            if q != p:
+                _req(((basis[p] >> (q + 1)) & 1) == 0, f"RREF invariant violated at ({p}, {q})")
     piv_set = set(pivots)
     free_cols = [c for c in range(n_orb) if c not in piv_set]
     s = z3.Solver()
@@ -953,15 +961,15 @@ def run_pillar2_barriers_and_litmus() -> Dict[str, Any]:
     st_m8_fc5, _ = z3_pble_check(Mo8_fc5, orbs8_fc5, t8, 65)
     _req(st_m8_fc5 == "unsat", f"Expected M_8 Frob C_8 x C_5 <= 65 UNSAT, got {st_m8_fc5}")
 
-    # 2coset c4 in {0,1} Frob C_8 exact exhaustive nullity=10 -> 159/160
+    # 2coset c4 in {0,1} Frob C_8 exact exhaustive nullity=10 -> 255/256 (v4.41 TRUE-RREF repair)
     i4_0 = c4_to_idx[0]
     i4_1 = c4_to_idx[1]
     slice_nz8 = [c0 + 256 * i4_0 for c0 in range(1, 256)] + [c0 + 256 * i4_1 for c0 in range(256)]
     orbs8_2c = make_orbits(slice_nz8, [gfrob8])
     _, _, _, rk8_2c, Mo8_2c = compress_columns(mu8, orbs8_2c, t8)
-    st_2c_159, w_2c_159 = z3_pble_check(Mo8_2c, orbs8_2c, t8, 159)
-    st_2c_157, _ = z3_pble_check(Mo8_2c, orbs8_2c, t8, 157)
-    _req(st_2c_159 == "sat" and w_2c_159 == 159 and st_2c_157 == "unsat", f"2coset Frob C_8 mismatch: {st_2c_159}/{w_2c_159}/{st_2c_157}")
+    st_2c_255, w_2c_255 = z3_pble_check(Mo8_2c, orbs8_2c, t8, 255)
+    st_2c_253, _ = z3_pble_check(Mo8_2c, orbs8_2c, t8, 253)
+    _req(st_2c_255 == "sat" and w_2c_255 == 255 and st_2c_253 == "unsat", f"2coset Frob C_8 mismatch: {st_2c_255}/{w_2c_255}/{st_2c_253}")
 
     # 5. M_8 Alt_4(F_4) U (I + Alt_4(F_4)) Plucker feasibility table
     pairs4 = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
@@ -1080,7 +1088,7 @@ def run_pillar2_barriers_and_litmus() -> Dict[str, Any]:
             "Frob_C8_x_C5_rk": rk8_fc5,
             "Frob_C8_x_C5_z3_le_65": st_m8_fc5,
             "two_coset_c4_01_Frob_C8_rk": rk8_2c,
-            "two_coset_c4_01_Frob_C8_exact_opt_t_odd": 159,
+            "two_coset_c4_01_Frob_C8_exact_opt_t_odd": 255,
             "closed_form_S16_attained": "45/46",
         },
         "m8_alt4_f4_plus_I_plucker_table": alt4_f4_table,

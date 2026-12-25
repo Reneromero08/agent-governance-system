@@ -2,7 +2,7 @@
   "research_gate": "diagnostic CatOS v4.40 universal all-k 3-flat theorem & sharp structural barriers suite: (1) FIRST universal all-k (m = 2k -> infinity) non-Schur exact determinant-cancellation theorem formally proved from scratch in pure zero-Mathlib Lean 4.37.1 (8/8 theorems, 0 warnings, 0 sorry/native_decide/bv_decide): 3-flat projective-line construction S_q = (V_1 Delta V_2 Delta V_3) \\ {0} of exact size 3*2^k - 3 odd (3*2^k - 2 even), 100% all-symmetric and 100% all-full-rank 2k in self-dual F_{q^2}, proved via universal degree-<n summation + Chevalley-Warning (1+2(k-1) < 2k) + kernel parity + Pigeonhole, instantiated for GF(2)..GF(32) certifying m=2 (3/4), m=4 (9/10), m=6 (21/22), m=8 (45/46, 0/12,869 exact minors over 1.84e19 mats), and m=10 (93/94 over 2^100 = 1.27e30 mats); (2) decisive litmus & sharp structural No-Go barriers: exhaustive M_2(F_4) No-Go (all 255 nonzero mats, non-symmetric included: 0 matches <= 7 -> t_odd*(M_2(F_4)) = 9) proving F_4-linearity (forbidding rank 3) CANNOT reach M4_STELLA 7/8, M_8 Sym_2(F_16) Frob C_8 MITM <= 39 UNSAT / C_15 <= 45 / C_17 <= 51 / Frob C_8 x C_3 <= 55 UNSAT showing Sym_2(F_q) stays O(2^(m/2)), M_6 Sym_3(F_4) 27/28 (<= 25 UNSAT), M_5 SymGab(5,3)/Frob C_5 21/22 (<= 19 UNSAT) & Gab(5,4) > 23; (3) 6th Merkle-verified HoloWitnessCartridge (catos_m8_sym2_f16_s16_t46_exact.holo) scored live with Neon Phase-20 & Phase-21 polynomial unbiased Walsh compass (T = 46, zero 2^T table, random-null & cloned-decoy 0.0 controls) + updated manifest (6 witnesses) + holo closure-audit --strict (rc=0)",
   "version": "catos_v440_universal_3flat_and_barriers_suite",
   "passed": true,
-  "total_wall_sec": 43.83,
+  "total_wall_sec": 43.22,
   "pillar_1_universal_3flat_all_k": {
     "universal_formula": "S_q = (V_1(s) Delta V_2(s) Delta V_3(s)) \\ {0}, |S_q| = 3 * 2^k - 3 odd (3 * 2^k - 2 even), all-symmetric in self-dual F_{q^2} = F_q(w) with Tr_{q/2}(s^2) = 1, all full-rank 2k",
     "exact_ladder_k1_to_k5": {
@@ -74,7 +74,7 @@
       "k2_q4_25_random_B_all_z_same_parity": true,
       "k3_q8_25_random_B_all_z_same_parity": true
     },
-    "elapsed_sec": 3.42
+    "elapsed_sec": 3.43
   },
   "pillar_2_sharp_barriers_and_litmus": {
     "m4_sym2_f4_exhaustive_nogo": {
@@ -127,7 +127,7 @@
       "Frob_C8_x_C5_rk": 24,
       "Frob_C8_x_C5_z3_le_65": "unsat",
       "two_coset_c4_01_Frob_C8_rk": 61,
-      "two_coset_c4_01_Frob_C8_exact_opt_t_odd": 159,
+      "two_coset_c4_01_Frob_C8_exact_opt_t_odd": 255,
       "closed_form_S16_attained": "45/46"
     },
     "m8_alt4_f4_plus_I_plucker_table": {
@@ -157,14 +157,14 @@
         "feasible": false
       }
     },
-    "elapsed_sec": 12.4
+    "elapsed_sec": 13.54
   },
   "pillar_3_cartridge_manifest_and_lean": {
     "n_cartridges_verified": 6,
     "new_6th_cartridge": {
       "file": "catos_m8_sym2_f16_s16_t46_exact.holo",
       "bytes": 17408,
-      "super_root_sha256": "80b14bcdba37d1580acc4095ed924acc1d7b9d78d8315c0288ae28ec9b80cbb4",
+      "super_root_sha256": "c6231cd1b35a8f5c97db362f2cf3ed85d6bf385fe57aa52b75ea677931749976",
       "arakelov_height": 5.478411748167,
       "phase20_compass_32768_sym8": {
         "n_samples": 32768,
@@ -312,7 +312,7 @@
     "lean_437_verification": {
       "file": "catos_v440_universal_3flat_all_k_theorems.lean",
       "sha256": "3094ab2df43897938566b4d0c6f06f09d518789c244a1e2b2d4f3ea375e69fb2",
-      "elapsed_sec": 7.96,
+      "elapsed_sec": 8.813,
       "theorems_verified": 8,
       "zero_warnings": true,
       "zero_sorry": true,
@@ -329,7 +329,7 @@
         "'CatOSv440Universal3Flat.concrete_m2_m4_m6_m8_m10_3flat_exact' depends on axioms: [propext,"
       ]
     },
-    "elapsed_sec": 28.01
+    "elapsed_sec": 26.24
   },
   "honest_limits": "The universal all-k 3-flat theorem S_q gives an exact all-symmetric all-full-rank O(2^(m/2)) family (3*2^(m/2) - 3), NOT a sub-2^(m/2) exponent. Moreover, our exhaustive M_2(F_4) No-Go (t_odd* = 9 > 7) and M_8 Sym_2(F_16) litmus prove that F_q-linear 2x2 subspaces cannot beat Balanced Schur or M4_STELLA: beating O(2^(m/2)) asymptotically on general M_m(F_2), beating 13/14 (M_5), 19/20 (M_6), or 37/38 (M_8), deciding t_even*(Alt_8) in {6, 8}, unrestricted T5, and all five C-Wall 0..4 walls remain honestly OPEN."
 }

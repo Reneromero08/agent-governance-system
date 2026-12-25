@@ -1,7 +1,7 @@
 {
   "schema": "catos.witness_pool_manifest.v1",
-  "updated_by": "CatOS v4.40",
-  "rebuild_command": "THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v437_bipartite_treeeval_and_cartridge_suite.py && .venv-linux/bin/python -B -O THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v439_higher_dim_geometry_suite.py && .venv-linux/bin/python -B -O THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v440_universal_3flat_and_barriers_suite.py",
+  "updated_by": "CatOS v4.41",
+  "rebuild_command": "THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v437_bipartite_treeeval_and_cartridge_suite.py && .venv-linux/bin/python -B -O THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v439_higher_dim_geometry_suite.py && .venv-linux/bin/python -B -O THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v440_universal_3flat_and_barriers_suite.py && .venv-linux/bin/python -B -O THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v441_alt8_exact_optimality_suite.py",
   "holo_board_brief_command": "PYTHONPATH=THOUGHT/LAB/EIGEN_HOLO .venv-linux/bin/python -B -m holo.container.cli board-brief --witness-pool THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/witness_cartridges",
   "pool_dir_relative": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/witness_cartridges",
   "witnesses": [
@@ -44,8 +44,8 @@
       "domain": "Alt_8(F_2) subset Sym_8(F_2)",
       "t_even": 8,
       "t_odd": 7,
-      "exact_optimal": false,
-      "lower_bound_status": "t_even*(Alt_8) in {6, 8} (t_even >= 6 proved universally in v4.38 Lean)",
+      "exact_optimal": true,
+      "lower_bound_status": "GLOBALLY OPTIMAL t_even*(Alt_8) = 8 (t_odd* = 7) proved in CatOS v4.41: pure Lean 4.37.1 universal 2-flat theorem + Sp_8 orbit-size sum 2^28 + Case [1/20] + exhaustive Z3 UNSAT on all 19/19 nontrivial Sp_8 orbits",
       "codes_hex": [
         "0x0",
         "0x218800",
@@ -59,7 +59,7 @@
       "pigeonhole_amari_ceiling_k_max": 4,
       "observed_amari_truncation_order": 4,
       "sub_pigeonhole": false,
-      "lean_cert": "catos_v437_bipartite_spinor_and_cook_mertz_theorems.lean::alt8_bipartite_stella_t7_exact_all_127_even_minors",
+      "lean_cert": "catos_v441_alt8_exact_optimality_and_lift_theorems.lean::alt8_t6_iff_two_flat_Q_L_Phi + alt8_optimal_t8_and_m5_icosahedral_a5_t15_exact",
       "cartridge_live": {
         "witness_id": "catos_alt8_bipartite_stella_t8_exact",
         "lane": "catos",
@@ -109,7 +109,8 @@
         "closure_tightness": 1.0,
         "arakelov_height": 1.242453324894,
         "has_lean_cert": true
-      }
+      },
+      "lower_bound_status": "GLOBALLY OPTIMAL t_even*(M_4) = 8 (t_odd* = 7) independently re-proved GPU-free in CatOS v4.41 via Lean bipartite_lift_m4_to_alt8_exact + t_even*(Alt_8) = 8 (closing Caveat #2)"
     },
     {
       "witness_id": "catos_sym5_t6_exact",
@@ -257,7 +258,7 @@
         "witness_id": "catos_m8_sym2_f16_s16_t46_exact",
         "lane": "catos",
         "path": "catos_m8_sym2_f16_s16_t46_exact.holo",
-        "super_root_sha256": "80b14bcdba37d1580acc4095ed924acc1d7b9d78d8315c0288ae28ec9b80cbb4",
+        "super_root_sha256": "c6231cd1b35a8f5c97db362f2cf3ed85d6bf385fe57aa52b75ea677931749976",
         "T": 46,
         "compass_score": 14.347065,
         "G_geom_bits": null,
