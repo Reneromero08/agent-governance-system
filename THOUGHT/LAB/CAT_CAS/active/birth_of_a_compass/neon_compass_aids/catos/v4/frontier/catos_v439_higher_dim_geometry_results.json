@@ -1,0 +1,267 @@
+{
+  "research_gate": "diagnostic CatOS v4.39 higher-dimensional geometry suite: (1) decoded M4_STELLA as a 6D Veronese-avoiding Klein-coset split (TetA subset Alt_4 + TetB subset D+Alt_4), universal GL_m(F_2) diagonal-coset transitivity, 7D half-hypercube 3-plateaued semi-bent law (64/64 counts [4,12], 16-term flat Walsh +/-1/4 = vertices minus faces, all 70 cubic 4-sums balanced -> E_4=0), 4D 24-cell W(F_4) (1152) & 16-cell (32 faces) symmetries, and SYM5 5D symmetric MRD (d_rk=3) code; (2) new M_5 V_4 Klein-coset 15/16 all-symmetric exact witness (0/251 minors) and NEW ALL-SYMMETRIC ALL-FULL-RANK M_6(F_2) RECORD 21/22 inside Sym_2(F_8) (0/923 minors, 68.7B matrices, -16 below v4.35 37/38, Z3 <=20 UNSAT / 21 SAT under Frob C_6, 7D F_8^2 x F_2 span with ranks {0:1, 3:15, 6:112}); (3) 5th Merkle-verified HoloWitnessCartridge + updated tracked manifest (5 witnesses) + 8/8 pure zero-Mathlib Lean 4.37.1 theorems + holo closure-audit --strict (rc=0)",
+  "version": "catos_v439_higher_dim_geometry_suite",
+  "passed": true,
+  "total_wall_sec": 62.89,
+  "pillar_1_higher_dim_anatomy": {
+    "m4_stella_higher_dim": {
+      "exhaustive_65536_fails": 0,
+      "span_size": 64,
+      "span_rank_profile": {
+        "0": 1,
+        "2": 19,
+        "3": 16,
+        "4": 28
+      },
+      "veronese_rank1_avoided": true,
+      "max_abs_W4_P": 0.0,
+      "max_abs_W4_logP": 1.7763568394002505e-14,
+      "sym4_unique_counts": [
+        4,
+        12
+      ],
+      "aut_rank2_graph_order": 1152,
+      "aut_rank2_rank3_hypergraph_order": 144,
+      "polytope_group": "W(F_4) (4D 24-cell / D_4 triality)",
+      "sym4_3plateaued_law": "64 states at count 12 (odd-tetrahedron wt=1), 64 at count 4 (wt=3); exact flat 16-term Walsh (+1 on 8 vertices, -1 on 8 triangular faces, |w| = 1/4).",
+      "klein_coset_split": "TetA={0,3,4,7} subset Alt_4 (det_4=1, 28 lower minors) + TetB={1,2,5,6} subset diag(0011)+Alt_4 (det_4=0, cancels all 28 lower minors)."
+    },
+    "m4_v424_higher_dim": {
+      "exhaustive_65536_fails": 0,
+      "span_size": 64,
+      "span_rank_profile": {
+        "0": 1,
+        "2": 11,
+        "3": 24,
+        "4": 28
+      },
+      "veronese_rank1_avoided": true,
+      "max_abs_W4_P": 0.0,
+      "max_abs_W4_logP": 3.197442310920451e-14,
+      "sym4_unique_counts": [
+        2,
+        6,
+        10,
+        14
+      ],
+      "weight3_orbit_split": "8 + 16 + 32 (32 states = 32 triangular 2-faces of the 4D 16-cell beta_4)"
+    },
+    "m4_klein_coset_universality_rk1_rk2_rk4": {
+      "rk1_0001": {
+        "exhaustive_65536_fails": 0,
+        "span_size": 64,
+        "span_rank_profile": {
+          "0": 1,
+          "2": 19,
+          "3": 16,
+          "4": 28
+        },
+        "veronese_rank1_avoided": true,
+        "max_abs_W4_P": 0.0,
+        "max_abs_W4_logP": 1.4210854715202004e-14,
+        "sym4_unique_counts": [
+          4,
+          12
+        ]
+      },
+      "rk2_0011": {
+        "exhaustive_65536_fails": 0,
+        "span_size": 64,
+        "span_rank_profile": {
+          "0": 1,
+          "2": 19,
+          "3": 16,
+          "4": 28
+        },
+        "veronese_rank1_avoided": true,
+        "max_abs_W4_P": 0.0,
+        "max_abs_W4_logP": 1.4210854715202004e-14,
+        "sym4_unique_counts": [
+          4,
+          12
+        ]
+      },
+      "rk4_1111": {
+        "exhaustive_65536_fails": 0,
+        "span_size": 64,
+        "span_rank_profile": {
+          "0": 1,
+          "2": 19,
+          "3": 16,
+          "4": 28
+        },
+        "veronese_rank1_avoided": true,
+        "max_abs_W4_P": 0.0,
+        "max_abs_W4_logP": 1.4210854715202004e-14,
+        "sym4_unique_counts": [
+          4,
+          12
+        ]
+      },
+      "algebraic_reason": "Over F_2, diag(P M P^T) = P * diag(M) mod 2, so GL_m(F_2) acts transitively on all 2^m - 1 nonzero diagonal cosets D + Alt_m(F_2)."
+    },
+    "sym5_5d_symmetric_mrd_code": {
+      "span_size": 32,
+      "min_rank": 3,
+      "span_rank_profile": {
+        "0": 1,
+        "3": 5,
+        "4": 10,
+        "5": 16
+      }
+    },
+    "alt6_4d_span_profile": {
+      "span_size": 16,
+      "span_rank_profile": {
+        "0": 1,
+        "2": 1,
+        "4": 10,
+        "6": 4
+      }
+    },
+    "elapsed_sec": 0.07
+  },
+  "pillar_2_m5_m6_mrd_and_klein_records": {
+    "m5_v4_klein_coset_t15_exact": {
+      "t_odd": 15,
+      "t_even": 16,
+      "domain": "general M_5(F_2) (33,554,432 matrices)",
+      "all_251_minors_exact": true,
+      "all_symmetric": true,
+      "subspace": "Alt_5 U (e_4 + Alt_5) (2,048 mats -> 608 V_4 orbits, rk = 41)",
+      "ranks": {
+        "3": 5,
+        "4": 7,
+        "5": 3
+      },
+      "plucker_feasibility_m5_subspaces": {
+        "Gab(5,4)_1024_ranks_0_4_5": {
+          "feasible": true,
+          "plucker_rk": 121
+        },
+        "SymGab(5,3)_1024_ranks_0_3_4_5": {
+          "feasible": true,
+          "plucker_rk": 111
+        },
+        "Alt5_U_rk1_2048": {
+          "feasible": true,
+          "plucker_rk": 113
+        }
+      }
+    },
+    "m6_sym2_f8_t21_all_sym_full_rank_record": {
+      "t_odd": 21,
+      "t_even": 22,
+      "previous_sym2_f8_record_v435": "37/38 (-16 matrices improvement!)",
+      "domain": "general M_6(F_2) (68,719,476,736 matrices)",
+      "all_923_minors_exact": true,
+      "all_symmetric": true,
+      "all_full_rank_6": true,
+      "z3_frob_c6_100_orbs_rk27": {
+        "weight_le_20": [
+          "unsat",
+          0.287
+        ],
+        "weight_le_21": [
+          "sat",
+          0.557
+        ]
+      },
+      "span_7d_f8sq_x_f2": {
+        "span_size": 128,
+        "span_rank_profile": {
+          "0": 1,
+          "3": 15,
+          "6": 112
+        },
+        "pairwise_diff_ranks_t22": {
+          "3": 21,
+          "6": 210
+        }
+      },
+      "codes21_hex": [
+        "0x0",
+        "0x5eb80",
+        "0x98740",
+        "0xc6cc0",
+        "0x1ef780",
+        "0x129b40",
+        "0x1770c0",
+        "0xa420",
+        "0x18ec26",
+        "0x1d641c",
+        "0x1e943a",
+        "0x35406",
+        "0x6dc3c",
+        "0x52c1a",
+        "0x141d8d",
+        "0x172a31",
+        "0x1b816b",
+        "0x14b9ad",
+        "0x178e11",
+        "0x1b254b",
+        "0x18b6d7",
+        "0x1812f7"
+      ],
+      "neon_compass_32768_sym6": {
+        "n_samples": 32768,
+        "T": 22,
+        "pigeonhole_k_max": 11,
+        "odd_parity_frac": 1.0,
+        "mean_marginal_p": 0.423809,
+        "E_cum2_2body": 0.00145,
+        "E_cum3_3body": 0.00131444,
+        "mean_abs_cov2": 0.00200751,
+        "mean_abs_cum3": 0.00065225,
+        "max_abs_cum3": 0.0047121,
+        "e3_cumulant_share": 0.475481,
+        "support_nnz": null,
+        "closure_manifold_size": null,
+        "support_coverage_rho": null,
+        "support_hole_kl_floor_bits": null,
+        "G_geom_beyond_parity_bits": null,
+        "closure_tightness_DTC_over_H": null,
+        "O_info_bits": null,
+        "delsarte_split": {},
+        "exact_amari_on_odd_manifold": null,
+        "C_cum3_support_normalized": 0.01723864,
+        "compass_score": 4.387091
+      }
+    },
+    "elapsed_sec": 1.97
+  },
+  "pillar_3_cartridge_manifest_and_lean": {
+    "n_cartridges_verified": 5,
+    "new_5th_cartridge": {
+      "file": "catos_m6_sym2_f8_t22_exact.holo",
+      "bytes": 12352,
+      "super_root_sha256": "8fcc0c27185cf63d46be849c2794594e261497569983c8e37be9f4aed829b4e3",
+      "arakelov_height": 2.884160497897,
+      "compass_score": 4.387091
+    },
+    "board_brief_witness_pool_count": 5,
+    "holo_closure_audit_strict_rc": 0,
+    "lean_437_verification": {
+      "file": "catos_v439_higher_dim_mrd_and_sym2_f8_theorems.lean",
+      "sha256": "d76f94974abfd267734f579f6a7da3b72700c95a66a47368650e59a6e1504f06",
+      "elapsed_sec": 57.756,
+      "theorems_verified": 8,
+      "zero_warnings": true,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "zero_bv_decide": true,
+      "axiom_reports": [
+        "'CatOSv439HigherDimGeometry.sym_congruence_diag_is_linear_f2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CatOSv439HigherDimGeometry.m4_stella_tet_split_alt4_and_shifted_coset' depends on axioms: [propext, Classical.choice]",
+        "'CatOSv439HigherDimGeometry.m4_stella_v6_span_avoids_rank1_veronese' depends on axioms: [propext, Classical.choice]",
+        "'CatOSv439HigherDimGeometry.m4_stella_sym4_3plateaued_16_flat_walsh' depends on axioms: [propext,",
+        "'CatOSv439HigherDimGeometry.sym5_v5_span_is_rank3_mrd_code' depends on axioms: [propext, Classical.choice]",
+        "'CatOSv439HigherDimGeometry.m4_rk1_klein_coset_t7_exact_all_69_minors' depends on axioms: [propext, Classical.choice]",
+        "'CatOSv439HigherDimGeometry.m5_v4_klein_coset_t15_exact_all_251_minors' depends on axioms: [propext, Classical.choice]",
+        "'CatOSv439HigherDimGeometry.m6_sym2_f8_t21_all_sym_full_rank_exact_all_923_minors' depends on axioms: [propext,"
+      ]
+    },
+    "elapsed_sec": 60.86
+  },
+  "honest_limits": "While M_6 Sym_2(F_8) 21/22 slashes the all-symmetric general-M_6 record by -16 (37/38 -> 21/22) and sits only +2 above non-symmetric s20_m6 (19/20), beating non-symmetric 13/14 (M_5) or 19/20 (M_6), breaking O(2^(m/2)) asymptotically on general M_m(F_2), deciding t_even*(Alt_8) in {6, 8}, unrestricted T5, and all five C-Wall 0..4 complexity walls remain honestly OPEN."
+}
