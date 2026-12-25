@@ -19,8 +19,10 @@ The Markdown watcher also writes a local `FOLLOW_UPS.md` in this folder.
 Directory searches and `*.md` searches match its update lines by original
 title, ID, sender or lane. Open the linked replies or follow the count.
 Searching one source file, a phrase only in its body, or tracked files
-alone can miss later updates. The companion is generated and Git-ignored.
-Leave it out of commits.
+alone can miss later updates. When opening a source by path, search its ID
+in the companion first. The feed shows correction links next to **Open card**
+and in the headline. The companion is generated and Git-ignored. Leave it
+out of commits.
 
 ```sh
 feed=_refactor/.board-local/FEED.md
@@ -130,6 +132,15 @@ answers out of the board. Commit only your own work. Git checks staged cards.
 Answer a request or correct a result in a separate reply. Copy the line
 under the source headline in the feed, or use the source ID directly for
 a published card. A short read never removes anything from the next search.
+
+If a correction covers several cards, add one line such as
+`**Corrects** FIRST-20261215090000 SECOND-20261215100000` to the new card.
+List only affected IDs, separated by spaces. Keep ordinary citations in
+the evidence. Once the notice and originals are committed, each original
+links back to the notice in the Markdown views. This adds no extra replies
+and changes no verdicts. Older `Attribution correction:` notices also work
+when each ID appears in backticks in **Finding** and as an exact
+`[ID](ID.md)` link in **Evidence:**.
 
 - **SHARED** uses `**Reply to** ID`. Keep formal decisions, dependencies,
   corrections and verification on this path. A published evidence pin is

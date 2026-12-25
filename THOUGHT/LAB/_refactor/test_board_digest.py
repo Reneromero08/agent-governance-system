@@ -133,6 +133,53 @@ class Digest(unittest.TestCase):
         self.assertNotIn("Count both passes", companion)
         self.assertEqual(list(digest.board.posts(companion)), [])
 
+    def test_attribution_notice_reaches_both_originals_without_rethreading(self):
+        a, b, other = self.a.tag, self.b.tag, self.c.tag
+        draft = note("TEAM-20261215122000", "Team",
+                     f"**Finding** Our cards `{a}` and `{b}`. Compare `{other}`.\n"
+                     f"**Evidence:** [{a}]({a}.md) and [{b}]({b}.md)\n"
+                     f"**Limits:** See [{other}]({other}.md)")
+        body = draft.body.replace(draft.headline, "Attribution correction: our two cards")
+        notice = digest.board.Message(*next(digest.board.posts(body)))
+        cards = {notice.tag: notice, **self.cards}
+        shared = {m.body for m in cards.values()}
+        text = digest.board.merge("", [m.body for m in cards.values()])
+        rendered = feed.render(text, shared, "sha", history={b}, sources=set(cards))
+        views, versions, rows = digest.views(cards, shared, None, {}, set(cards))
+        link = f"[Attribution correction · {notice.tag}](../handoffs/{notice.tag}.md)"
+        for tag in (a, b):
+            heading, _, opening = rendered.split("## " + cards[tag].title)[1].splitlines()[:3]
+            self.assertIn(link, heading)
+            self.assertIn(f"{link} · [Open card](../handoffs/{tag}.md)", opening)
+            self.assertIn(link, rows[tag])
+            self.assertEqual(versions[tag][0], cards[tag].version)
+            line = next(l for l in views[digest.board.COMPANION] if cards[tag].title in l)
+            self.assertIn(link.replace("../handoffs/", ""), line)
+        self.assertIn("2 follow-ups", rows[a])
+        self.assertNotIn(link, rows[other])
+        self.assertNotIn(link, rows[notice.tag])
+        self.assertEqual("\n".join(views["RELATIONS.md"]).count("→ correction notice →"), 2)
+        self.assertFalse(digest.correction_notices(cards, shared - {body}, set(cards), ()))
+        self.assertFalse(digest.correction_notices(cards, shared, set(cards), {notice.tag}))
+        self.assertFalse(digest.correction_notices({draft.tag: draft, **self.cards},
+                                                  shared | {draft.body}, set(cards), ()))
+
+    def test_explicit_corrections_exclude_drafts_archives_and_incidental_mentions(self):
+        a, b, other = self.a.tag, self.b.tag, self.c.tag
+        tag = "TEAM-20261215122000"
+        def targets(field, exclude=(), archived=()):
+            card = note(tag, "Team", f"{field}\n**Finding** Compare {other}.")
+            cards = {tag: card, **self.cards}
+            shared = {m.body for k, m in cards.items() if k not in exclude}
+            return set(digest.correction_notices(cards, shared, set(cards), archived))
+
+        field = f"**Corrects** {a} {b} {tag} UNKNOWN-20261215123000"
+        self.assertEqual(targets(field), {a, b})
+        self.assertEqual(targets(field, exclude={a}), {b})
+        self.assertEqual(targets(field, archived={b}), {a})
+        self.assertFalse(targets(field + " unrelated"))
+        self.assertFalse(targets(field + "\n" + field))
+
     def test_companion_collision_does_not_stop_feed_or_touch_existing_file(self):
         with patch.object(feed, "check_ignored", side_effect=ValueError("tracked")), \
                 patch.object(feed, "publish") as publish, patch.object(feed.sys, "stderr"):

@@ -67,7 +67,7 @@ def render(text, shared, revision, warnings=(), history=None, flags=None, source
     messages = {m.tag: m for m in entries if m.tag}
     if sources is None:
         sources = {path.stem for path in board.CARDS.glob("*.md")}
-    tips, _ = board_digest.navigation(messages, shared, sources)
+    tips, _, notices = board_digest.navigation(messages, shared, sources)
     chain = collaboration(messages, shared)
     folded = set(chain[:-1])
     peers, details = {}, []
@@ -83,6 +83,9 @@ def render(text, shared, revision, warnings=(), history=None, flags=None, source
             continue
         status = "SHARED" if msg.body in shared else "LOCAL"
         target = f"../handoffs/{msg.tag}.md" if msg.tag in sources else archive
+        open_card = f"[Open card]({target})"
+        if msg.tag in notices:
+            open_card = board_digest.notice_links(notices, msg.tag) + " · " + open_card
         lanes = " ".join(sorted(msg.lanes))
         parent = msg.conversation_parent(messages)
         link = f" · ↳ {parent}" if parent else ""
@@ -96,7 +99,7 @@ def render(text, shared, revision, warnings=(), history=None, flags=None, source
         heading += tip
         if history and msg.tag in history:
             caution = ", ".join((flags or {}).get(msg.tag, ()))
-            details.append(f"{heading}\n\n[Open card]({target}) · [Grouped history](THREADS.md#december-19-handoffs)"
+            details.append(f"{heading}\n\n{open_card} · [Grouped history](THREADS.md#december-19-handoffs)"
                            + (f" · {caution}" if caution else ""))
             continue
         reply = (f"**Reply to** {msg.tag}" if status == "SHARED" else
@@ -110,7 +113,7 @@ def render(text, shared, revision, warnings=(), history=None, flags=None, source
                 lanes = " ".join(sorted(item.lanes))
                 earlier.append(f"## {item.title} · {lanes} · ↳ {item.parent} · "
                                f"[Open card](../handoffs/{tag}.md){tips.get(tag, '')}")
-        details.append(f"{heading}\n\n[Open card]({target}) · Reply with `{reply}`{pin}\n\n"
+        details.append(f"{heading}\n\n{open_card} · Reply with `{reply}`{pin}\n\n"
                        + feed_links(msg.body.partition("\n")[2].lstrip(), msg.tag in sources))
         details.extend(earlier)
     intro = [SIGNATURE.rstrip(), "[Catch up](NOW.md) · [Threads](THREADS.md) · [History](HISTORY.md)", f"HEAD `{revision}` · [Original board]({archive}) · "

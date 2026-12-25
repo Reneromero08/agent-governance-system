@@ -35,7 +35,7 @@ def source_review(messages, path):
     return notes
 
 
-def relations(messages):
+def relations(messages, notices=None):
     """Index both directions by ID. Historical spelling never grants verification."""
     for tag, msg in messages.items():
         if msg.parent:
@@ -58,7 +58,8 @@ def relations(messages):
                 kind += " (trailing LF, review)" if lf == version else " (changed, review)"
             yield tag, kind, key
         for key in sorted(board.mentions(msg)):
-            yield tag, "mentions", key
+            kind = "correction notice" if tag in (notices or {}).get(key, {}) else "mentions"
+            yield tag, kind, key
         for key, mode in msg.requires.items():
             yield tag, "requires " + mode, key
 
@@ -119,9 +120,45 @@ def reply_label(msg):
     return ""
 
 
+def correction_notices(messages, shared, sources, archived):
+    """Backlink published notices without assigning a parent or changing a verdict."""
+    published = {tag for tag, msg in messages.items()
+                 if tag in sources and tag not in archived and msg.body in shared}
+    notices = defaultdict(dict)
+    for tag, msg in messages.items():
+        if tag not in published:
+            continue
+        attribution = msg.headline.casefold().startswith("attribution correction:")
+        fields = re.findall(r"^\*\*Corrects\*\*(.*)$", msg.body, re.M)
+        if fields:
+            if len(fields) != 1 or not re.fullmatch(r"(?: [A-Z][A-Z0-9]*-\d{14})+", fields[0]):
+                continue
+            targets = set(fields[0].split())
+        elif attribution:
+            # Older attribution notices name the originals twice. Require both
+            # the finding and an exact link, never a passing mention elsewhere.
+            finding = board.field_value(msg.body, "Finding")
+            evidence = board.field_value(msg.body, "Evidence:")
+            targets = {key for key in board.mentions(msg)
+                       if f"`{key}`" in finding and f"[{key}]({key}.md)" in evidence}
+        else:
+            continue
+        for key in (targets & published) - {tag}:
+            notices[key][tag] = "Attribution correction" if attribution else "Correction notice"
+    return notices
+
+
+def notice_links(notices, tag):
+    return " · ".join(f"[{label} · {source}](../handoffs/{source}.md)"
+                      for source, label in notices.get(tag, {}).items())
+
+
 def navigation(messages, shared, sources, archived=()):
-    """Use resolved replies only. Mentions and dependencies are not follow-ups."""
+    """Keep correction notices distinct from resolved replies and ordinary mentions."""
     tips = replay_guides(messages, shared, sources)
+    notices = correction_notices(messages, shared, sources, archived)
+    for tag in notices:
+        tips[tag] = " · " + notice_links(notices, tag) + tips.get(tag, "")
     markdown = board.markdown_mode()
     children = defaultdict(list)
     for tag, msg in messages.items():
@@ -150,7 +187,7 @@ def navigation(messages, shared, sources, archived=()):
             path = f"../handoffs/{tag}.md" if tag in sources else "../../HORMIGUA_MESSAGE_BOARD.md"
             suffix += f" · [{label}]({path})"
         tips[parent] = suffix
-    return tips, children
+    return tips, children, notices
 
 
 def companion(messages, tips, sources):
@@ -173,7 +210,7 @@ def companion(messages, tips, sources):
 def views(messages, shared, remote, flags, sources, notes=None, archived=()):
     """Group by resolved ancestry. Keep forks, decisions and negative results searchable."""
     notes = notes or {}
-    tips, children = navigation(messages, shared, sources, archived)
+    tips, children, notices = navigation(messages, shared, sources, archived)
     threads = defaultdict(list)
     rows, labels, versions = {}, {}, {}
     decisions, signals = [], []
@@ -210,7 +247,7 @@ def views(messages, shared, remote, flags, sources, notes=None, archived=()):
             return key + " (unavailable)"
         return labels[key].split(" · ", 1)[0]
 
-    for source, kind, target in relations(messages):
+    for source, kind, target in relations(messages, notices):
         links.append(f"- {reference(source)} → {kind} → {reference(target)}")
     for parent, replies in children.items():
         if len(replies) > 1:
