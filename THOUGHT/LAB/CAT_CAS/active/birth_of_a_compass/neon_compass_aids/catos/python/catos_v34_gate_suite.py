@@ -517,7 +517,8 @@ def run_pillar2_64k_multihop_repo_and_cli(kern_exe: Path, plugins_dir: Path) -> 
         q1_full = "\nQuestion: " + q1_raw + " Reply with only one city name.\nAnswer:"
         h1, f1 = fault_q0(q1_h1, q1_full, [])
         d1_1hop = srv.cmd(f"LOAD_DECODE 1 8 {csv(f1['best'])}|{csv(tids(tok, q1_full))}")
-        d1_b = srv.cmd(f"LOAD_DECODE 1 6 {csv(f1['best'])}|{csv(tids(tok, '\nQuestion: ' + q1_h1 + ' Reply with ONLY the station name (1 to 3 words).\nAnswer:'))}")
+        q1_b_prompt = "\nQuestion: " + q1_h1 + " Reply with ONLY the station name (1 to 3 words).\nAnswer:"
+        d1_b = srv.cmd(f"LOAD_DECODE 1 6 {csv(f1['best'])}|{csv(tids(tok, q1_b_prompt))}")
         b1 = clean_bridge(tok, d1_b["gen"])
         q1_h2 = f"What underground treasury city does relay station {b1} hold the key for?"
         q1_h2_f = "\nQuestion: " + q1_h2 + " Reply with only one city name.\nAnswer:"
@@ -540,7 +541,8 @@ def run_pillar2_64k_multihop_repo_and_cli(kern_exe: Path, plugins_dir: Path) -> 
         q2_full = "\nQuestion: " + q2_raw + " Reply with only one word.\nAnswer:"
         h2, f2 = fault_q0(q2_h1, q2_full, [])
         d2_1hop = srv.cmd(f"LOAD_DECODE 1 8 {csv(f2['best'])}|{csv(tids(tok, q2_full))}")
-        d2_b = srv.cmd(f"LOAD_DECODE 1 6 {csv(f2['best'])}|{csv(tids(tok, '\nQuestion: ' + q2_h1 + ' Reply with ONLY the outpost name (1 to 3 words).\nAnswer:'))}")
+        q2_b_prompt = "\nQuestion: " + q2_h1 + " Reply with ONLY the outpost name (1 to 3 words).\nAnswer:"
+        d2_b = srv.cmd(f"LOAD_DECODE 1 6 {csv(f2['best'])}|{csv(tids(tok, q2_b_prompt))}")
         b2 = clean_bridge(tok, d2_b["gen"])
         q2_h2 = f"What specimen name is guarded by outpost {b2}?"
         q2_h2_f = "\nQuestion: " + q2_h2 + " Reply with only one word.\nAnswer:"
@@ -563,7 +565,8 @@ def run_pillar2_64k_multihop_repo_and_cli(kern_exe: Path, plugins_dir: Path) -> 
         q3_full = "\nQuestion: " + q3_raw + " Reply with only one city name.\nAnswer:"
         h3, f3 = fault_q0(q3_h1, q3_full, [])
         d3_1hop = srv.cmd(f"LOAD_DECODE 1 8 {csv(f3['best'])}|{csv(tids(tok, q3_full))}")
-        d3_b1 = srv.cmd(f"LOAD_DECODE 1 6 {csv(f3['best'])}|{csv(tids(tok, '\nQuestion: ' + q3_h1 + ' Reply with ONLY the depot name (1 to 3 words).\nAnswer:'))}")
+        q3_b1_prompt = "\nQuestion: " + q3_h1 + " Reply with ONLY the depot name (1 to 3 words).\nAnswer:"
+        d3_b1 = srv.cmd(f"LOAD_DECODE 1 6 {csv(f3['best'])}|{csv(tids(tok, q3_b1_prompt))}")
         b3_1 = clean_bridge(tok, d3_b1["gen"])
         q3_h2 = f"Where does {b3_1} ship its archived film crates next?"
         q3_h2_f = "\nQuestion: " + q3_h2 + " Reply with ONLY the bunker name (1 to 3 words).\nAnswer:"

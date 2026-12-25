@@ -623,6 +623,7 @@ def run_m6_t18_deep_assault(
 def certify_witness_in_lean4(name: str, n: int, mats: List[List[int]], is_odd: bool) -> Dict[str, Any]:
     lean_bin = _find_lean_via_formalgen()
     zm = [sum(1 << cm for cm in range(1 << n) if ((cm >> c) & 1) == 0) for c in range(n)]
+    witness_rows = ",\n  ".join("[" + ", ".join(str(int(r)) for r in m) + "]" for m in mats)
     src = f"""-- {name}.lean (Pure Lean 4.35.0 Kernel Proof -- ZERO sorry, ZERO native_decide!)
 namespace CatOSCert_{name}
 set_option maxRecDepth 65536
@@ -659,7 +660,7 @@ def allDistinct : List (List Nat) -> Bool
   | x :: xs => (!xs.any (fun y => y == x)) && allDistinct xs
 def zm : List Nat := [{", ".join(str(x) for x in zm)}]
 def witness : List (List Nat) := [
-  {",\n  ".join("[" + ", ".join(str(int(r)) for r in m) + "]" for m in mats)}
+  {witness_rows}
 ]
 def expected : List Nat :=
   {1 if is_odd else 0} :: (List.replicate {(1 << n) - 2} 0 ++ [1 <<< {(1 << n) - 1}])
