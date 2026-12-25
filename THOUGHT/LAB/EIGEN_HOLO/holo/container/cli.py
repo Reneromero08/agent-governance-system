@@ -40,6 +40,10 @@ from .synergy_t5_t10_v5 import (
     run_real_primon_lfunction_mobius_audit,
     run_t5_t10_catalytic_synergy_audit,
 )
+from .closure_geometry_v5 import (
+    audit_holo_drive_three_axis_acg,
+    run_phase13_closure_geometry_suite,
+)
 from .spec_v5 import resolve_compress_codec
 from .universal import (
     import_hfs4_into_v5,
@@ -203,6 +207,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_ma.add_argument("specialists", type=Path, nargs="+")
     p_ma.add_argument("--codec", choices=["zlib", "zstd", "auto"], default="auto")
 
+    p_ca = sub.add_parser("closure-audit", help="Run Phase 13 Closure-Max-Entropy Extremality, Amari IPF, Primon closure-null, and T5 leakage meter")
+    p_ca.add_argument("--n-mc", type=int, default=200)
+    p_ca.add_argument("--seed", type=int, default=20261225)
+
+    p_3a = sub.add_parser("acg-3axis", help="Run 3-Axis ACG telemetry (Closure Lock x Beyond-Closure Geometry x Arakelov Height) on an HFS5 drive")
+    p_3a.add_argument("path", type=Path)
+    p_3a.add_argument("--max-tensors", type=int, default=12)
+
     return p
 
 
@@ -361,6 +373,10 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
             args.out_holo,
             codec=args.codec,
         )
+    elif args.cmd == "closure-audit":
+        res = run_phase13_closure_geometry_suite(n_mc=args.n_mc, seed=args.seed)
+    elif args.cmd == "acg-3axis":
+        res = audit_holo_drive_three_axis_acg(args.path, max_tensors=args.max_tensors)
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

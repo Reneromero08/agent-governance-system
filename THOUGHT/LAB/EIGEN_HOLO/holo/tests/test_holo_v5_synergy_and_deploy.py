@@ -139,8 +139,8 @@ def test_front3_cat0_merge_adapters_xray_doctor_and_eigenbuddy_bank(tmp_path: Pa
     assert xres["ok"] is True
     assert xres["acg_dual_channel_layers"] == 1
     html_text = xray_html.read_text(encoding="utf-8")
-    assert "ACG Dual-Channel Audit" in html_text
-    assert "Ch2 Arakelov Height" in html_text
+    assert "3-Axis ACG Telemetry Audit" in html_text
+    assert "Axis 3: h_Ar" in html_text
 
     dres = run_holo_doctor(tmp_path, verify_files=True, audit_acg_channels=True)
     assert dres["ok"] is True

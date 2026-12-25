@@ -252,32 +252,44 @@ def generate_xray_html(
                     + "</div>"
                 )
 
-        # Collect ACG Dual-Channel (Channel-1 Shannon Entropy Norm vs Channel-2 Arakelov Subspace Height) gauges
-        from .acg_bridge_v5 import audit_holo_drive_entropy_and_height
-        acg_audit = audit_holo_drive_entropy_and_height(p, max_tensors=12)
+        # Collect 3-Axis ACG Telemetry (Axis 1 Closure Lock x Axis 2 Beyond-Closure Geometry x Axis 3 Arakelov Height)
+        from .closure_geometry_v5 import audit_holo_drive_three_axis_acg
+        acg_audit = audit_holo_drive_three_axis_acg(p, max_tensors=12)
         acg_rows = []
         for lname, linfo in sorted(acg_audit.get("layers", {}).items()):
             ratio_bar = min(100.0, float(linfo["height_to_norm_ratio"]) * 12.0)
+            tight_bar = min(100.0, max(0.0, float(linfo["axis1_closure_tightness"]) * 100.0))
+            g_bar = min(100.0, max(0.0, float(linfo["axis2_G_geom_bits"]) * 100.0))
             acg_rows.append(
                 f"<tr><td><code>{html.escape(lname)}</code></td>"
                 f"<td><code>{linfo['shape']}</code></td>"
-                f"<td>{linfo['channel1_shannon_entropy_nats']:.4f}</td>"
-                f"<td>{linfo['channel1_cone_norm']:.4f}</td>"
-                f"<td><b>{linfo['channel2_arakelov_subspace_height']:.4f}</b></td>"
-                f"<td>{linfo['channel2_minor_gcd']}</td>"
-                f"<td><div style='background:#0b1220;border-radius:4px;height:12px;width:110px;overflow:hidden;display:inline-block;vertical-align:middle;'>"
-                f"<div style='background:#38bdf8;height:12px;width:{ratio_bar:.1f}%;'></div></div> "
+                f"<td>{linfo['channel1_shannon_entropy_nats']:.4f} / {linfo['channel1_cone_norm']:.4f}</td>"
+                f"<td><div style='background:#0b1220;border-radius:4px;height:10px;width:64px;overflow:hidden;display:inline-block;vertical-align:middle;'>"
+                f"<div style='background:#22c55e;height:10px;width:{tight_bar:.1f}%;'></div></div> "
+                f"<code>{linfo['axis1_closure_tightness']:.3f}</code> "
+                f"<span style='color:#94a3b8;font-size:11px;'>(&Omega;={linfo['axis1_O_info_bits']:.3f})</span></td>"
+                f"<td><div style='background:#0b1220;border-radius:4px;height:10px;width:64px;overflow:hidden;display:inline-block;vertical-align:middle;'>"
+                f"<div style='background:#f59e0b;height:10px;width:{g_bar:.1f}%;'></div></div> "
+                f"<b>{linfo['axis2_G_geom_bits']:.4f}b</b> "
+                f"<span style='color:#94a3b8;font-size:11px;'>(E2={linfo['axis2_amari_E2_fraction']*100:.0f}%)</span></td>"
+                f"<td><b>{linfo['channel2_arakelov_subspace_height']:.4f}</b> "
+                f"<span style='color:#94a3b8;font-size:11px;'>(gcd={linfo['channel2_minor_gcd']})</span></td>"
+                f"<td><div style='background:#0b1220;border-radius:4px;height:10px;width:72px;overflow:hidden;display:inline-block;vertical-align:middle;'>"
+                f"<div style='background:#38bdf8;height:10px;width:{ratio_bar:.1f}%;'></div></div> "
                 f"<code>{linfo['height_to_norm_ratio']:.2f}x</code></td></tr>"
             )
         acg_card_html = ""
         if acg_rows:
             acg_card_html = (
-                "<div class='card'><h2>ACG Dual-Channel Audit (Channel-1 Entropy Norm vs Channel-2 Arakelov Height)</h2>"
-                "<p style='color:#94a3b8;font-size:12px;'>Separates local Shannon entropy cone norm "
-                "<code>sqrt(H)</code> (degree-2) from basis-invariant primitive Arakelov lattice height "
-                "<code>h_Ar</code> (degree-1; <code>0.00</code> on coordinate/definable flags).</p>"
-                "<table><thead><tr><th>Tensor</th><th>Shape</th><th>Ch1 H (nats)</th><th>Cone Norm</th>"
-                "<th>Ch2 Arakelov Height</th><th>Minor GCD</th><th>h_Ar / Norm</th></tr></thead>"
+                "<div class='card'><h2>3-Axis ACG Telemetry Audit (Closure Lock &times; Beyond-Closure Geometry &times; Arakelov Height)</h2>"
+                "<p style='color:#94a3b8;font-size:12px;'>Anti-shortcut Extremality Guard: on any exact closure manifold "
+                "<code>&Omega;(P) - &Omega;(Q1) = +2 D_KL(P || Q1) = +2 G_geom</code>. "
+                "Separates <b>Axis 1</b> closure lock (<code>DTC/H</code>, raw <code>&Omega;</code>), "
+                "<b>Axis 2</b> genuine beyond-closure geometry (<code>G_geom</code> + Amari 2-body <code>E2%</code>), and "
+                "<b>Axis 3</b> basis-invariant primitive Arakelov lattice height <code>h_Ar</code> (degree-1 vs degree-2 <code>sqrt(H)</code>).</p>"
+                "<table><thead><tr><th>Tensor</th><th>Shape</th><th>Ch1 H / Norm</th>"
+                "<th>Axis 1: Closure (DTC/H)</th><th>Axis 2: G_geom (Amari E2)</th>"
+                "<th>Axis 3: h_Ar</th><th>h_Ar / Norm</th></tr></thead>"
                 f"<tbody>{''.join(acg_rows)}</tbody></table></div>"
             )
 
@@ -350,6 +362,7 @@ th {{ color: #94a3b8; font-weight: 600; }}
             "super_root_sha256": info["super_root_sha256"],
             "checked_blocks": audit.get("checked_blocks", 0),
             "acg_dual_channel_layers": acg_audit.get("n_layers_audited", 0),
+            "acg_three_axis_layers": acg_audit.get("n_layers_audited", 0),
         }
     finally:
         drv.close()
@@ -398,14 +411,19 @@ def run_holo_doctor(
                 failures.append({"path": rel, "format": fmt, "reason": str(exc)})
         if audit_acg_channels and fmt == "hfs5":
             try:
-                from .acg_bridge_v5 import audit_holo_drive_entropy_and_height
-                da = audit_holo_drive_entropy_and_height(f, max_tensors=4)
+                from .closure_geometry_v5 import audit_holo_drive_three_axis_acg
+                da = audit_holo_drive_three_axis_acg(f, max_tensors=4)
                 if da["n_layers_audited"] > 0:
-                    hs = [v["channel1_shannon_entropy_nats"] for v in da["layers"].values()]
-                    ars = [v["channel2_arakelov_subspace_height"] for v in da["layers"].values()]
+                    vals = list(da["layers"].values())
+                    hs = [v["channel1_shannon_entropy_nats"] for v in vals]
+                    ars = [v["channel2_arakelov_subspace_height"] for v in vals]
+                    tights = [v["axis1_closure_tightness"] for v in vals]
+                    gs = [v["axis2_G_geom_bits"] for v in vals]
                     acg_summaries[rel] = {
                         "layers_audited": da["n_layers_audited"],
                         "mean_ch1_entropy_nats": round(sum(hs) / len(hs), 4),
+                        "mean_axis1_closure_tightness": round(sum(tights) / len(tights), 4),
+                        "mean_axis2_g_geom_bits": round(sum(gs) / len(gs), 4),
                         "mean_ch2_arakelov_height": round(sum(ars) / len(ars), 4),
                     }
             except Exception:
