@@ -45,9 +45,16 @@ from .closure_geometry_v5 import (
     run_phase13_closure_geometry_suite,
 )
 from .witness_compass_v5 import (
+    audit_catos_v435_rank1_kappa3_dichotomy,
     export_lean_rational_extremality_cert,
     index_witness_cartridges,
     run_cross_dimension_m2_to_m6_e3_probe,
+    score_sym5_principal_and_offdiag_minors,
+)
+from .atg_smith_plucker_v5 import (
+    compute_atg_adelic_matrix_height,
+    generate_board_brief,
+    verify_atg_four_point_plucker_abc,
 )
 from .spec_v5 import resolve_compress_codec
 from .universal import (
@@ -228,6 +235,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_wi.add_argument("root", type=Path)
 
     p_lc = sub.add_parser("lean-cert", help="Export exact zero-float rational witness certificates and Lean 4.37.1 extremality skeleton")
+
+    p_bb = sub.add_parser("board-brief", help="Fast live briefing of newest Lab handoff cards, open requests, drafts, and witness pool")
+    p_bb.add_argument("--limit", type=int, default=12)
+    p_bb.add_argument("--witness-pool", type=Path, default=None)
+
+    p_atg = sub.add_parser("atg-audit", help="Run ATG Vol I Smith-Normal-Form height, Prop 11.48-11.50 Plucker-abc, and CatOS v4.35 kappa_3/autopsy checks")
 
     return p
 
@@ -416,6 +429,18 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
         res = index_witness_cartridges(args.root)
     elif args.cmd == "lean-cert":
         res = export_lean_rational_extremality_cert()
+    elif args.cmd == "board-brief":
+        res = generate_board_brief(witness_pool_dir=args.witness_pool, limit=args.limit)
+    elif args.cmd == "atg-audit":
+        v434_4 = [0x0, 0x4021, 0x44, 0x820, 0x232, 0x264, 0x888, 0x8AB, 0xC0B, 0x4428, 0x4221, 0x4232]
+        sample_mat = [[6, 0, 12], [0, 10, 4], [18, 20, 26], [0, 0, 6]]
+        res = {
+            "schema": "hfs5.phase15.atg_and_v435_audit.v1",
+            "atg_smith_adelic_height": compute_atg_adelic_matrix_height(sample_mat),
+            "atg_four_point_plucker_abc": verify_atg_four_point_plucker_abc(),
+            "catos_v435_sym5_4of141_autopsy": score_sym5_principal_and_offdiag_minors(v434_4),
+            "catos_v435_rank1_kappa3_dichotomy": audit_catos_v435_rank1_kappa3_dichotomy(),
+        }
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

@@ -169,30 +169,31 @@ The [Platonic Idealism inventory](../../PLATONIC_IDEALISM/INVENTORY.tsv) tracks 
 - [test_procrustes.py](alignment/tests/test_procrustes.py) — Rotation fitting
 - [test_protocol.py](alignment/tests/test_protocol.py) — Protocol serialization
 
-## Complex vector engine and variants · `core`
+## Active v5 runtime and legacy core variants · `core`
 
 - [.gitignore](core/.gitignore) — Local exclusions
-- [__init__.py](core/__init__.py) — Core exports
-- [attention.py](core/attention.py) — Shared Hermitian scores, masks and head merging with core value rotation
-- [attention_v2.py](core/attention_v2.py) — Opt-in attention with corrected real value initialization
-- [catalytic.py](core/catalytic.py) — Feistel head layer
-- [catalytic_core.py](core/catalytic_core.py) — Feistel core variant
-- [catalytic_core_v2.py](core/catalytic_core_v2.py) — Opt-in catalytic core with revised query and key handling
-- [catalytic_inference.py](core/catalytic_inference.py) — Phase mapping experiment
-- [curvature.py](core/curvature.py) — Boundary modulation
-- [eigen_buddy_v3.py](core/eigen_buddy_v3.py) — Opt-in unified end-to-end reversible v3 engine with Q16 lattice, Cayley mixer, Df thermostat and DFA trainer
-- [eigen_buddy_v4.py](core/eigen_buddy_v4.py) — Opt-in GPU-ready unified v4 engine with continuous 4-shear SL(2d) Q16, native O(1)-RAM autograd, adaptive c_clean gate and verified checkpoints
-- [engine.py](core/engine.py) — NativeEigenCore
-- [engine_v2.py](core/engine_v2.py) — Opt-in NativeEigenCoreV2
-- [forward_adapter_v2.py](core/forward_adapter_v2.py) — Multi-token forward credit adapter
-- [holo_adapter_bank_v5.py](core/holo_adapter_bank_v5.py) — Production `.holo` v5 SVD-GRH zero-crosstalk multi-skill holographic LoRA adapter bank (`32` skills in 1 plate) and order-independent symmetric CAT(0) barycenter specialist consolidation
-- [gpu_distill.py](core/gpu_distill.py) — GPU distillation experiment
-- [hybrid.py](core/hybrid.py) — Bidirectional hybrid
-- [nonabelian_v3.py](core/nonabelian_v3.py) — Opt-in 4-shear universal SL(2d) Q16 reversible non-abelian catalytic group core
-- [nvme_harness.py](core/nvme_harness.py) — NVMe stencil experiment
-- [phase.py](core/phase.py) — Learned phase shifts, unit directions and circular order shared with HOLO
-- [phase_projection.py](core/phase_projection.py) — Teacher curvature experiment
-- [position.py](core/position.py) — Position encoding
+- [__init__.py](core/__init__.py) — Zero-PyTorch eager v5 exports (`EigenBuddyRuntimeV5`, `EigenBuddyHoloAdapterBankV5`) with PEP-562 lazy loading for legacy PyTorch v1–v4 symbols
+- [runtime_v5.py](core/runtime_v5.py) — Active unified zero-PyTorch `EigenBuddyRuntimeV5` façade wiring live board-brief, fail-closed `HoloWitnessCartridge` memory, `EigenBuddyHoloAdapterBankV5`, CAT(0) consolidation, 3-Axis ACG + Smith-Normal-Form height, and CatOS v4.35 off-diagonal minor targeting
+- [holo_adapter_bank_v5.py](core/holo_adapter_bank_v5.py) — Active production `.holo` v5 SVD-GRH zero-crosstalk multi-skill holographic LoRA adapter bank (`32` skills in 1 plate) and order-independent symmetric CAT(0) barycenter specialist consolidation
+- [eigen_buddy_v4.py](core/eigen_buddy_v4.py) — Active opt-in GPU PyTorch v4 engine with continuous 4-shear SL(2d) Q16, native O(1)-RAM autograd, adaptive c_clean gate and verified checkpoints
+- [attention.py](core/attention.py) — Legacy v1 shared Hermitian scores, masks and head merging with core value rotation
+- [attention_v2.py](core/attention_v2.py) — Legacy v2 opt-in attention with corrected real value initialization
+- [catalytic.py](core/catalytic.py) — Legacy v1 Feistel head layer
+- [catalytic_core.py](core/catalytic_core.py) — Legacy v1 Feistel core variant
+- [catalytic_core_v2.py](core/catalytic_core_v2.py) — Legacy v2 catalytic core with revised query and key handling
+- [catalytic_inference.py](core/catalytic_inference.py) — Legacy v1 phase mapping experiment
+- [curvature.py](core/curvature.py) — Legacy v1 boundary modulation
+- [eigen_buddy_v3.py](core/eigen_buddy_v3.py) — Legacy v3 opt-in end-to-end reversible engine with Q16 lattice, Cayley mixer, Df thermostat and DFA trainer
+- [engine.py](core/engine.py) — Legacy v1 NativeEigenCore
+- [engine_v2.py](core/engine_v2.py) — Legacy v2 NativeEigenCoreV2
+- [forward_adapter_v2.py](core/forward_adapter_v2.py) — Legacy v2 multi-token forward credit adapter
+- [gpu_distill.py](core/gpu_distill.py) — Legacy v1 GPU distillation experiment
+- [hybrid.py](core/hybrid.py) — Legacy v1 bidirectional hybrid
+- [nonabelian_v3.py](core/nonabelian_v3.py) — Legacy v3 opt-in 4-shear SL(2d) Q16 reversible non-abelian catalytic group core
+- [nvme_harness.py](core/nvme_harness.py) — Legacy v1 NVMe stencil experiment
+- [phase.py](core/phase.py) — Legacy v1 learned phase shifts, unit directions and circular order shared with HOLO
+- [phase_projection.py](core/phase_projection.py) — Legacy v1 teacher curvature experiment
+- [position.py](core/position.py) — Legacy v1 position encoding
 
 ## Native sweep interface · `core/rust_ffi`
 
