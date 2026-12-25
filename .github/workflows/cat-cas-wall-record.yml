@@ -42,8 +42,8 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
-      - name: Install critic dependency
-        run: python -m pip install --disable-pip-version-check jsonschema
+      - name: Install critic dependencies
+        run: python -m pip install --disable-pip-version-check jsonschema pyyaml
       - name: Frame lint
         run: python THOUGHT/LAB/CAT_CAS/tools/frame_lint.py
       - name: Canon carrier lint

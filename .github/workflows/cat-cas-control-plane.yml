@@ -1,26 +1,10 @@
 name: CAT_CAS Control Plane
 
+# Suspended historical protocol (see THOUGHT/LAB/CAT_CAS/HISTORICAL_PROTOCOL.md
+# and THOUGHT/LAB/CAT_CAS/AGENTS.md, separated in commit e9690ad62). Kept intact
+# for manual inspection via workflow_dispatch without auto-failing active Lab pushes.
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'THOUGHT/LAB/CAT_CAS/tools/phase_lock.py'
-      - 'THOUGHT/LAB/CAT_CAS/tools/validate_control_plane.py'
-      - 'THOUGHT/LAB/CAT_CAS/tools/generate_capability_graph.py'
-      - 'THOUGHT/LAB/CAT_CAS/control/**'
-      - 'THOUGHT/LAB/CAT_CAS/tests/control_plane/**'
-      - 'THOUGHT/LAB/CAT_CAS/CAPABILITY_GRAPH.md'
-      - '.github/workflows/cat-cas-control-plane.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'THOUGHT/LAB/CAT_CAS/tools/phase_lock.py'
-      - 'THOUGHT/LAB/CAT_CAS/tools/validate_control_plane.py'
-      - 'THOUGHT/LAB/CAT_CAS/tools/generate_capability_graph.py'
-      - 'THOUGHT/LAB/CAT_CAS/control/**'
-      - 'THOUGHT/LAB/CAT_CAS/tests/control_plane/**'
-      - 'THOUGHT/LAB/CAT_CAS/CAPABILITY_GRAPH.md'
-      - '.github/workflows/cat-cas-control-plane.yml'
+  workflow_dispatch:
 
 concurrency:
   group: cat-cas-control-plane-${{ github.workflow }}-${{ github.ref }}

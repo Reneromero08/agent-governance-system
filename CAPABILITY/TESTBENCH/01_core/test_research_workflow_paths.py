@@ -59,3 +59,30 @@ def test_qualification_subject_is_pinned_to_the_recorded_tree():
         pin = schema["properties"][f"snapshot_subject_{field}"]["const"]
         assert re.fullmatch("[0-9a-f]{40}", pin)
         assert pin in workflow
+
+
+def test_workflows_running_critic_install_critic_dependencies():
+    """Every workflow invoking critic.py must provision jsonschema and pyyaml."""
+    for workflow_path in sorted(WORKFLOWS.glob("*.yml")):
+        data = yaml.load(workflow_path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+        for job_name, job in (data.get("jobs") or {}).items():
+            steps = job.get("steps") or []
+            runs_critic = any(
+                "CAPABILITY/TOOLS/governance/critic.py" in (step.get("run") or "")
+                for step in steps
+            )
+            if not runs_critic:
+                continue
+            dep_blob = []
+            for step in steps:
+                script = step.get("run") or ""
+                if "pip install" not in script:
+                    continue
+                dep_blob.append(script.lower())
+                for req_match in re.findall(r"-r\s+([^\s]+)", script):
+                    req_file = ROOT / req_match
+                    if req_file.is_file():
+                        dep_blob.append(req_file.read_text(encoding="utf-8").lower())
+            combined = "\n".join(dep_blob)
+            assert "jsonschema" in combined, f"{workflow_path.name}:{job_name} runs critic.py without jsonschema"
+            assert "pyyaml" in combined, f"{workflow_path.name}:{job_name} runs critic.py without pyyaml"

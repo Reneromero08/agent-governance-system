@@ -12,6 +12,7 @@
 - Auto-prune superseded receipts in `LAW/CONTRACTS/_runs/snapshots/` when publishing a new verified snapshot receipt.
 - Upgrade GitHub Actions workflows to official Node 24 releases (`actions/checkout@v7.0.1`, `actions/setup-python@v7.1.0`, `actions/upload-artifact@v7.0.2`, SHA-pinned) to eliminate Node 20 deprecation warnings.
 - Declare `disable-model-invocation: true` in all 22 remaining opt-in `CAPABILITY/SKILLS/**/SKILL.md` frontmatter headers (`ARCH-006` advisories reduced to `0`).
+- Provision `pyyaml` alongside `jsonschema` in the 3 active `cat-cas-*` workflows that invoke `critic.py` (`cat-cas-jacobian-holonomy-bridge`, `cat-cas-wall-record`, `cat-cas-constraint-relational-trace`), add a permanent workflow dependency test in `test_research_workflow_paths.py`, and switch the suspended `cat-cas-control-plane.yml` protocol workflow (`HISTORICAL_PROTOCOL.md`) to manual `workflow_dispatch`.
 
 ## 2026-12-21 — FormalGen contract verification
 
