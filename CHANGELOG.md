@@ -6,6 +6,7 @@
 
 - Enforce Python 3.11 grammar and f-string compatibility inside `CAPABILITY/TOOLS/utilities/lab_checks.py` (via `ast.parse(..., feature_version=(3, 11))` plus stdlib `tokenize` checks for PEP 701 f-string constructs) so local hooks and push-readiness checks catch syntax incompatibilities before GitHub CI runs.
 - Add regression and workflow-version parity tests in `CAPABILITY/TESTBENCH/01_core/test_lab_scope.py`.
+- Sync the pinned Lean toolchain in `.github/workflows/contracts.yml` to `4.37.1` (matching `THOUGHT/LAB/CAT_CAS/_lib/lean/lean-toolchain` from commit `f992d6467`) with its verified SHA-256 digest.
 
 ## 2026-12-21 — FormalGen contract verification
 
