@@ -141,3 +141,86 @@ def test_raw_file_hash_survives_false_clean_status(monkeypatch, tmp_path):
     (tmp_path / "fixture.py").write_text("changed")
     with pytest.raises(ValueError, match="mismatch"):
         gate.verify_files(tmp_path, REF)
+
+
+def test_auto_snapshot_dir_runs_and_cleans_up_ephemeral_copy(tmp_path, monkeypatch):
+    run_dir = tmp_path / "run-test"
+    verify_dir = run_dir / "verify"
+    run_dir.mkdir(mode=0o700)
+    monkeypatch.setattr(gate, "endpoints", lambda pin: (REF, "url"))
+    monkeypatch.setattr(gate, "allocate_auto_verify_dir", lambda: (run_dir, verify_dir))
+    populated = []
+    monkeypatch.setattr(gate, "_populate_checkout", lambda folder, ref: populated.append((folder, ref)))
+    monkeypatch.setattr(gate, "run_prepared", Mock(return_value=0))
+
+    rc = cli.main(["--full", "--snapshot", PIN, "--auto-snapshot-dir"])
+    assert rc == 0
+    assert populated == [(verify_dir, REF)]
+    assert not run_dir.exists()
+
+
+def test_snapshot_rejects_both_explicit_and_auto_dir(tmp_path):
+    assert cli.main(["--full", "--snapshot", PIN, "--snapshot-dir", str(tmp_path), "--auto-snapshot-dir"]) == 1
+
+
+def test_push_main_cli_routes_lab_main_and_blocks_boundary(monkeypatch):
+    def fake_git(*args):
+        key = " ".join(args)
+        return {
+            "symbolic-ref HEAD": gate.snapshot_push.MAIN,
+            "rev-parse --verify refs/remotes/origin/main^{commit}": BASE,
+            "rev-parse --verify refs/heads/main^{commit}": TIP,
+            "ls-remote --exit-code origin refs/heads/main": f"{BASE}\t{gate.snapshot_push.MAIN}",
+            f"rev-list --count {TIP}..{BASE}": "0",
+            f"rev-list --reverse {PIN}": TIP,
+        }[key]
+
+    monkeypatch.setattr(gate.snapshot_push, "git", fake_git)
+    monkeypatch.setattr(gate, "endpoints", lambda pin: (REF, "url"))
+
+    # 1. LAB_PAYLOAD -> runs lab_checks and pushes snapshot
+    lab_scope_res = gate.lab_scope.ScopeResult(
+        route=gate.lab_scope.PathClass.LAB_PAYLOAD,
+        paths={
+            gate.lab_scope.PathClass.LAB_PAYLOAD: ("THOUGHT/LAB/x.py",),
+            gate.lab_scope.PathClass.LAB_BOUNDARY_CONTROL: (),
+            gate.lab_scope.PathClass.MAIN: (),
+        },
+    )
+    monkeypatch.setattr(gate.lab_scope, "classify_commits", lambda commits: lab_scope_res)
+    monkeypatch.setattr(gate.lab_checks, "main", lambda argv: 0)
+    pushed = []
+    monkeypatch.setattr(gate, "_push_snapshot_ref", lambda pin, tip: (pushed.append((pin, tip)), 0)[1])
+    assert gate.push_main_cli([]) == 0
+    assert pushed == [(PIN, TIP)]
+
+    # 2. MAIN (with separate Lab commit) -> checks Lab paths, runs auto-snapshot gate, pushes
+    main_scope_res = gate.lab_scope.ScopeResult(
+        route=gate.lab_scope.PathClass.MAIN,
+        paths={
+            gate.lab_scope.PathClass.LAB_PAYLOAD: ("THOUGHT/LAB/x.py",),
+            gate.lab_scope.PathClass.LAB_BOUNDARY_CONTROL: (),
+            gate.lab_scope.PathClass.MAIN: ("CAPABILITY/TOOLS/utilities/snapshot_gate.py",),
+        },
+    )
+    monkeypatch.setattr(gate.lab_scope, "classify_commits", lambda commits: main_scope_res)
+    monkeypatch.setattr(gate.lab_checks, "check", lambda paths, revision=None: ())
+    monkeypatch.setattr(gate, "_has_valid_main_receipt", lambda b, t: False)
+    gate_calls = []
+    monkeypatch.setattr(cli, "main", lambda argv: (gate_calls.append(argv), 0)[1])
+    pushed.clear()
+    assert gate.push_main_cli([]) == 0
+    assert gate_calls and "--auto-snapshot-dir" in gate_calls[0]
+    assert pushed == [(PIN, TIP)]
+
+    # 3. LAB_BOUNDARY_CONTROL -> refuses snapshot push
+    boundary_res = gate.lab_scope.ScopeResult(
+        route=gate.lab_scope.PathClass.LAB_BOUNDARY_CONTROL,
+        paths={
+            gate.lab_scope.PathClass.LAB_PAYLOAD: (),
+            gate.lab_scope.PathClass.LAB_BOUNDARY_CONTROL: ("THOUGHT/LAB/LAB_CONTRACT.md",),
+            gate.lab_scope.PathClass.MAIN: (),
+        },
+    )
+    monkeypatch.setattr(gate.lab_scope, "classify_commits", lambda commits: boundary_res)
+    assert gate.push_main_cli([]) == 1

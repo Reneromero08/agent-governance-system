@@ -1,14 +1,17 @@
 """Run the full gate on one approved, disk-backed snapshot with private Git state."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
+import uuid
 
-from CAPABILITY.TOOLS.utilities import ags_lab, pre_push_guard as guard, snapshot_push
+from CAPABILITY.TOOLS.utilities import ags_lab, lab_checks, lab_scope, pre_push_guard as guard, snapshot_push
 from CAPABILITY.TOOLS.utilities.push_test_plan import plan_payload
 
 ROOT = snapshot_push.ROOT
@@ -55,14 +58,35 @@ def git(folder, *args):
     return subprocess.check_output(["git", *args], cwd=folder, env=environment(folder))
 
 
-def prepare(folder, ref):
-    location(folder).mkdir(mode=0o700)
+def _populate_checkout(folder, ref):
     git(folder, "init", "--quiet", "--template=", "--object-format=sha1")
     objects = Path(snapshot_push.git("rev-parse", "--path-format=absolute", "--git-path", "objects"))
     (folder / ".git/objects/info/alternates").write_text(str(objects) + "\n")
     git(folder, "update-ref", "--no-deref", "HEAD", ref.local_sha)
     git(folder, "update-ref", snapshot_push.TRACKING, ref.remote_sha)
     git(folder, "read-tree", "--reset", "-u", ref.local_sha)
+
+
+def prepare(folder, ref):
+    location(folder).mkdir(mode=0o700)
+    _populate_checkout(folder, ref)
+
+
+def allocate_auto_verify_dir() -> tuple[Path, Path]:
+    """Create an isolated, private, disk-backed run directory for snapshot verification."""
+    from CAPABILITY.TOOLS.utilities import ci_local_gate
+
+    base = ci_local_gate.resolve_private_disk_dir()
+    if base.is_relative_to(ROOT.resolve()):
+        raise ValueError("Auto snapshot directory must stay outside the checkout")
+    runs_root = base / "snapshots"
+    runs_root.mkdir(mode=0o700, exist_ok=True)
+    if runs_root.is_symlink() or runs_root.resolve() != runs_root:
+        raise ValueError("Refusing linked auto snapshot parent directory")
+    run_dir = runs_root / f"run-{uuid.uuid4().hex}"
+    run_dir.mkdir(mode=0o700, exist_ok=False)
+    verify_dir = run_dir / "verify"
+    return run_dir, verify_dir
 
 
 def verify_files(folder, ref):
@@ -165,10 +189,168 @@ def run_prepared(folder, pin, ref, url, writer, *, workers, exhaustive, serial, 
 
 
 def run(args, writer):
-    if not (args.full or args.exhaustive) or args.base_ref or not args.snapshot or not args.snapshot_dir:
-        raise ValueError("Use --full --snapshot BASE..TIP --snapshot-dir /approved/payload/verify without --base-ref")
+    auto_dir = bool(getattr(args, "auto_snapshot_dir", False))
+    if not (args.full or args.exhaustive) or args.base_ref or not args.snapshot:
+        raise ValueError(
+            "Use --full --snapshot BASE..TIP with either --snapshot-dir /approved/payload/verify "
+            "or --auto-snapshot-dir, without --base-ref"
+        )
+    if bool(args.snapshot_dir) == auto_dir:
+        raise ValueError("Specify exactly one of --snapshot-dir or --auto-snapshot-dir")
     ref, url = endpoints(args.snapshot)
+    if auto_dir:
+        run_dir, verify_dir = allocate_auto_verify_dir()
+        try:
+            print(f"[snapshot] Checking {args.snapshot} in {verify_dir}", flush=True)
+            verify_dir.mkdir(mode=0o700, exist_ok=False)
+            _populate_checkout(verify_dir, ref)
+            return run_prepared(
+                verify_dir,
+                args.snapshot,
+                ref,
+                url,
+                writer,
+                workers=max(args.workers, 0),
+                exhaustive=args.exhaustive,
+                serial=args.serial,
+                no_token=args.no_token,
+            )
+        finally:
+            shutil.rmtree(run_dir, ignore_errors=True)
+
     print(f"[snapshot] Checking {args.snapshot} in {args.snapshot_dir}", flush=True)
     prepare(args.snapshot_dir, ref)
-    return run_prepared(args.snapshot_dir, args.snapshot, ref, url, writer, workers=max(args.workers, 0),
-                        exhaustive=args.exhaustive, serial=args.serial, no_token=args.no_token)
+    return run_prepared(
+        args.snapshot_dir,
+        args.snapshot,
+        ref,
+        url,
+        writer,
+        workers=max(args.workers, 0),
+        exhaustive=args.exhaustive,
+        serial=args.serial,
+        no_token=args.no_token,
+    )
+
+
+def _has_valid_main_receipt(base: str, tip: str) -> bool:
+    ref = guard.PushRef(tip, tip, snapshot_push.MAIN, base)
+    for token in (snapshot_push.receipt_path(f"{base}..{tip}"), ROOT / TOKEN):
+        if token.is_file():
+            receipt = guard.load_receipt(token)
+            if guard.validate_push((ref,), receipt).allowed:
+                return True
+    return False
+
+
+def _push_snapshot_ref(pin: str, tip: str) -> int:
+    env = os.environ.copy()
+    env["AGS_VERIFIED_SNAPSHOT"] = pin
+    cmd = [
+        "git",
+        "-c",
+        "push.followTags=false",
+        "push",
+        "--no-recurse-submodules",
+        "origin",
+        f"{tip}:{snapshot_push.MAIN}",
+    ]
+    return int(subprocess.run(cmd, cwd=ROOT, env=env, check=False).returncode)
+
+
+def push_main_cli(argv: list[str] | None = None) -> int:
+    """One-command safe snapshot push for local main (handles Lab and Main scopes)."""
+    parser = argparse.ArgumentParser(
+        prog="push_main",
+        description="Verify and push origin/main..HEAD via verified snapshot without touching staged files or live WIP.",
+    )
+    parser.add_argument("--dry-run", action="store_true", help="Inspect range, scope, and receipt state without verifying or pushing")
+    parser.add_argument("--check-only", action="store_true", help="Run verification (and mint snapshot receipt for MAIN) without pushing")
+    parser.add_argument("--workers", type=int, default=4, help="pytest-xdist workers for MAIN snapshot gate")
+    parser.add_argument("--exhaustive", action="store_true", help="Run exhaustive MAIN gate")
+    parser.add_argument("--serial", action="store_true", help="Run FormalGen science serially in MAIN gate")
+    args = parser.parse_args(argv)
+
+    try:
+        if snapshot_push.git("symbolic-ref", "HEAD") != snapshot_push.MAIN:
+            raise ValueError("Expected local main branch; checkout main first")
+        base = snapshot_push.git("rev-parse", "--verify", f"{snapshot_push.TRACKING}^{{commit}}")
+        tip = snapshot_push.git("rev-parse", "--verify", f"{snapshot_push.MAIN}^{{commit}}")
+        advertised = snapshot_push.git("ls-remote", "--exit-code", "origin", snapshot_push.MAIN).split()
+        if advertised != [base, snapshot_push.MAIN]:
+            raise ValueError(
+                f"Remote origin/main ({advertised[0][:12] if advertised else 'unknown'}) differs from local "
+                f"tracking ref ({base[:12]}). Run 'git fetch origin' and re-run."
+            )
+        if base == tip:
+            print("[push-main] Already up to date with origin/main.")
+            return 0
+        if snapshot_push.git("rev-list", "--count", f"{tip}..{base}") != "0":
+            raise ValueError("Local main is behind or diverged from origin/main; rebase first")
+        pin = f"{base}..{tip}"
+        endpoints(pin)
+        commits = snapshot_push.git("rev-list", "--reverse", pin).splitlines()
+        scope_result = lab_scope.classify_commits(commits)
+    except (ValueError, OSError, lab_scope.ScopeViolation, subprocess.CalledProcessError) as exc:
+        sys.stderr.write(f"[push-main] BLOCKED: {exc}\n")
+        return 1
+
+    route = scope_result.route
+    if route is None:
+        print("[push-main] No new commits to push.")
+        return 0
+
+    print(f"[push-main] Range: {base[:9]}..{tip[:9]} ({len(commits)} commits) | Scope: {route.value}", flush=True)
+
+    if route is lab_scope.PathClass.LAB_BOUNDARY_CONTROL:
+        sys.stderr.write(
+            "[push-main] BLOCKED: LAB_BOUNDARY_CONTROL changes cannot use snapshot push; "
+            "run lab_isolation_acceptance.py and the ordinary clean-index push route.\n"
+        )
+        return 1
+
+    if route is lab_scope.PathClass.LAB_PAYLOAD:
+        rc = lab_checks.main(["--base", base, "--head", tip])
+        if rc != 0:
+            return rc
+        if args.dry_run or args.check_only:
+            print("[push-main] Lab snapshot ready (not pushed).")
+            return 0
+        return _push_snapshot_ref(pin, tip)
+
+    # MAIN route (may also contain separate pure LAB_PAYLOAD commits).
+    lab_paths = scope_result.paths[lab_scope.PathClass.LAB_PAYLOAD]
+    if lab_paths:
+        errors = lab_checks.check(lab_paths, revision=tip)
+        if errors:
+            sys.stderr.write("[LAB] Focused Lab checks failed:\n")
+            for error in errors:
+                sys.stderr.write(f"  - {error}\n")
+            return 1
+
+    has_receipt = _has_valid_main_receipt(base, tip)
+    if args.dry_run:
+        state = "matching receipt present" if has_receipt else "needs snapshot verification gate"
+        print(f"[push-main] Dry run: MAIN snapshot ({state}).")
+        return 0
+
+    if not has_receipt:
+        from CAPABILITY.TOOLS.utilities import ci_local_gate
+
+        gate_argv = ["--full", "--snapshot", pin, "--auto-snapshot-dir", "--workers", str(max(args.workers, 0))]
+        if args.exhaustive:
+            gate_argv.append("--exhaustive")
+        if args.serial:
+            gate_argv.append("--serial")
+        rc = ci_local_gate.main(gate_argv)
+        if rc != 0:
+            return rc
+
+    if args.check_only:
+        print(f"[push-main] Verified MAIN snapshot receipt ready for {pin} (not pushed).")
+        return 0
+    return _push_snapshot_ref(pin, tip)
+
+
+if __name__ == "__main__":
+    raise SystemExit(push_main_cli())

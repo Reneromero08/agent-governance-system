@@ -184,25 +184,102 @@ def _private_directory(path: Path) -> bool:
             and info.st_mode & 0o777 == 0o700)
 
 
+_RAM_FS_TYPES = frozenset({"tmpfs", "ramfs", "devtmpfs"})
+
+
+def _filesystem_type(path: Path) -> str | None:
+    """Return the Linux mount filesystem type for ``path`` from /proc/mounts."""
+    mounts = Path("/proc/mounts")
+    if not mounts.is_file():
+        return None
+    resolved = str(path.resolve())
+    best_mount = ""
+    best_fstype: str | None = None
+    for line in mounts.read_text(encoding="utf-8", errors="replace").splitlines():
+        parts = line.split()
+        if len(parts) < 3:
+            continue
+        mountpoint = parts[1].replace("\\040", " ")
+        fstype = parts[2]
+        if resolved == mountpoint or (
+            mountpoint == "/" or resolved.startswith(mountpoint.rstrip("/") + "/")
+        ):
+            if len(mountpoint) >= len(best_mount):
+                best_mount = mountpoint
+                best_fstype = fstype
+    return best_fstype
+
+
+def _no_symlink_ancestors(path: Path) -> bool:
+    current = path
+    while True:
+        if current.is_symlink():
+            return False
+        if current.parent == current:
+            return True
+        current = current.parent
+
+
+def resolve_private_disk_dir() -> Path:
+    """Resolve a user-owned, mode-0700, non-RAM directory outside the checkout.
+
+    Priority:
+    1. Explicit ``AGS_LAB_SCRATCH`` (fail-closed if invalid).
+    2. Active Codex ``codex-scratch current-dir`` allocation.
+    3. Private disk-backed ``$XDG_STATE_HOME/ags-gate`` (default ``~/.local/state/ags-gate``),
+       strictly rejecting symlinks, checkout paths, non-0700 permissions, and RAM filesystems.
+    """
+    supplied = os.environ.get("AGS_LAB_SCRATCH")
+    if supplied:
+        return ags_lab.resolve_scratch(Path(supplied))
+    try:
+        return ags_lab.resolve_scratch(None)
+    except (OSError, RuntimeError, ValueError):
+        pass
+
+    xdg_state = os.environ.get("XDG_STATE_HOME")
+    state_base = Path(xdg_state) if xdg_state else (Path.home() / ".local" / "state")
+    candidate = state_base / "ags-gate"
+    if str(candidate).startswith(("/dev/shm/", "/run/shm/")):
+        raise RuntimeError("RAM-backed gate state directory is forbidden")
+    if not candidate.is_absolute():
+        raise RuntimeError(f"Expected absolute state directory, got: {candidate}")
+    state_base.mkdir(parents=True, exist_ok=True)
+    if not _no_symlink_ancestors(state_base):
+        raise RuntimeError(f"Refusing symlinked gate state ancestor: {state_base}")
+    if candidate.is_symlink():
+        raise RuntimeError(f"Refusing symlinked gate state directory: {candidate}")
+    candidate.mkdir(mode=0o700, exist_ok=True)
+    if candidate.resolve() != candidate:
+        raise RuntimeError(f"Gate state directory must be canonical: {candidate}")
+    if candidate.is_relative_to(PROJECT_ROOT.resolve()):
+        raise RuntimeError(f"Gate state directory must stay outside checkout: {candidate}")
+    fstype = _filesystem_type(candidate)
+    if fstype in _RAM_FS_TYPES:
+        raise RuntimeError(f"RAM-backed gate state filesystem ({fstype}) is forbidden: {candidate}")
+    if os.name == "posix" and not _private_directory(candidate):
+        raise RuntimeError(f"Gate state directory must be user-owned mode 0700: {candidate}")
+    return candidate
+
+
 def _test_environment() -> dict[str, str]:
     """Prefer the checkout when it honors private directory modes."""
     root = PROJECT_ROOT / "LAW/CONTRACTS/_runs/_tmp/pytest/private"
     writer.mkdir_auto(root, mode=0o700)
     if os.name == "posix" and not _private_directory(root):
-        supplied = os.environ.get("AGS_LAB_SCRATCH")
         try:
-            payload = ags_lab.resolve_scratch(Path(supplied) if supplied else None)
+            payload = resolve_private_disk_dir()
         except (OSError, RuntimeError, ValueError) as exc:
             raise RuntimeError(
                 f"Checkout cannot provide mode 0700. Set AGS_LAB_SCRATCH to a verified "
-                f"disk-backed codex-scratch payload ({exc})"
+                f"disk-backed codex-scratch payload or ensure ~/.local/state/ags-gate is private ({exc})"
             ) from exc
         root = payload / "ags-gate-pytest"
         scratch_writer = GuardedWriter.for_directory(payload)
         scratch_writer.mkdir_auto(root, mode=0o700)
         if not _private_directory(root):
-            raise RuntimeError("Managed Scratch cannot enforce private directory permissions")
-        print("[ci-local-gate] Checkout lacks private modes. Using managed Scratch for tests.")
+            raise RuntimeError("Private gate storage cannot enforce mode 0700 permissions")
+        print(f"[ci-local-gate] Checkout lacks private modes. Using private disk storage: {root}")
     return dict.fromkeys(("TMPDIR", "TMP", "TEMP", "PYTEST_DEBUG_TEMPROOT"), str(root)) | {
         "CUDA_VISIBLE_DEVICES": "",
     }
@@ -246,8 +323,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--no-token", action="store_true", help="Run verification without writing a local receipt")
     parser.add_argument("--snapshot", metavar="BASE..TIP", help="Verify an immutable origin/main range")
     parser.add_argument("--snapshot-dir", type=Path, help="Approved new disk-backed Scratch payload/verify")
+    parser.add_argument(
+        "--auto-snapshot-dir",
+        action="store_true",
+        help="Auto-create and clean up a private disk-backed verify directory for --snapshot",
+    )
     args = parser.parse_args(argv)
-    if args.snapshot is not None or args.snapshot_dir is not None:
+    if args.snapshot is not None or args.snapshot_dir is not None or args.auto_snapshot_dir:
         from CAPABILITY.TOOLS.utilities import snapshot_gate
         try:
             return snapshot_gate.run(args, writer)

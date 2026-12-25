@@ -7,6 +7,8 @@
 - Enforce Python 3.11 grammar and f-string compatibility inside `CAPABILITY/TOOLS/utilities/lab_checks.py` (via `ast.parse(..., feature_version=(3, 11))` plus stdlib `tokenize` checks for PEP 701 f-string constructs) so local hooks and push-readiness checks catch syntax incompatibilities before GitHub CI runs.
 - Add regression and workflow-version parity tests in `CAPABILITY/TESTBENCH/01_core/test_lab_scope.py`.
 - Sync the pinned Lean toolchain in `.github/workflows/contracts.yml` to `4.37.1` (matching `THOUGHT/LAB/CAT_CAS/_lib/lean/lean-toolchain` from commit `f992d6467`) with its verified SHA-256 digest.
+- Add a fail-closed private disk fallback (`~/.local/state/ags-gate`, mode `0700`, non-RAM, outside checkout) to `ci_local_gate.py` and `snapshot_gate.py` (`--auto-snapshot-dir`) when running outside Codex turns on non-0700 mounts, while preserving `codex-scratch` as priority 1.
+- Upgrade `CAPABILITY/TOOLS/utilities/push_main.sh` to a one-command verified snapshot push workflow (`--dry-run`, `--check-only`, or verify-and-push) covering both Lab and Main scopes without disturbing staged files or live Lab WIP.
 
 ## 2026-12-21 — FormalGen contract verification
 
