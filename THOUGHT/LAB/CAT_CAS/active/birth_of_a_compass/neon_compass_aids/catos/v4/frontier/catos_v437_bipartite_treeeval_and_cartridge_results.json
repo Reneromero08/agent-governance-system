@@ -1,0 +1,342 @@
+{
+  "research_gate": "diagnostic CatOS v4.37 tri-front execution: (1) Bipartite Spinor Embedding M_k -> Alt_{2k} halving the Sym_m(F_2) asymptotic exponent again from 1.4142^m -> 1.3480^m -> O(2^(m/4)) = 1.1892^m (new exact Sym_8=7/8, Sym_10=13/14, Sym_12=19/20, Sym_14=29/30, Sym_16=37/38, honest Alt_6->Alt_12 non-iterability control, Alt_8 Amari E_4 discovery, and binary Grassmann/Lagrangian coding-theory audit); (2) North Star Law III G_geom & Amari E_k measured on real nonlinear catalytic TreeEval (BCKLS AND + Cook-Mertz 2024 F_4 polynomial interpolation showing +0.2317 bits G_geom & 87.74% pure E_3 synergy vs 0.0000 bits linear F_4 control); (3) 4 Lean-certified exact witnesses sealed into standardized HoloWitnessCartridge (.holo v5) files indexed by holo board-brief + holo closure-audit --strict (rc=0) + pure zero-Mathlib Lean 4.37.1 8/8 theorems",
+  "version": "catos_v437_bipartite_treeeval_and_cartridge_suite",
+  "passed": true,
+  "total_wall_sec": 15.64,
+  "pillar_1_bipartite_spinor_and_literature": {
+    "asymptotic_exponent_progression_on_Sym_m": {
+      "naive_degree_bound": {
+        "base": 2.0,
+        "exponent_log2": 1.0
+      },
+      "v435_J2_block_bound": {
+        "base": 1.414214,
+        "exponent_log2": 0.5
+      },
+      "v436_Alt6_direct_sum": {
+        "base": 1.348006,
+        "exponent_log2": 0.430827
+      },
+      "v437_bipartite_spinor_Mk_to_Alt2k": {
+        "base": 1.189207,
+        "exponent_log2": 0.25
+      }
+    },
+    "verified_bipartite_tower_m4_to_m16": [
+      {
+        "lift": "M_2(4)->Alt_4(4)",
+        "m": 4,
+        "new_sym_t_even": 4,
+        "new_sym_t_odd": 3,
+        "v436_6pow_m_over_6": 4,
+        "old_2pow_m_over_2": 4,
+        "speedup_vs_old": 1.0,
+        "mc_trials": 1000,
+        "mc_fails": 0
+      },
+      {
+        "lift": "M_3(6)->Alt_6(6)",
+        "m": 6,
+        "new_sym_t_even": 6,
+        "new_sym_t_odd": 5,
+        "v436_6pow_m_over_6": 6,
+        "old_2pow_m_over_2": 8,
+        "speedup_vs_old": 1.3333,
+        "mc_trials": 2000,
+        "mc_fails": 0
+      },
+      {
+        "lift": "M_4(8)->Alt_8(8)",
+        "m": 8,
+        "new_sym_t_even": 8,
+        "new_sym_t_odd": 7,
+        "v436_6pow_m_over_6": 12,
+        "old_2pow_m_over_2": 16,
+        "speedup_vs_old": 2.0,
+        "mc_trials": 5000,
+        "mc_fails": 0
+      },
+      {
+        "lift": "M_5(14)->Alt_10(14)",
+        "m": 10,
+        "new_sym_t_even": 14,
+        "new_sym_t_odd": 13,
+        "v436_6pow_m_over_6": 24,
+        "old_2pow_m_over_2": 32,
+        "speedup_vs_old": 2.2857,
+        "mc_trials": 2000,
+        "mc_fails": 0
+      },
+      {
+        "lift": "M_6(20)->Alt_12(20)",
+        "m": 12,
+        "new_sym_t_even": 20,
+        "new_sym_t_odd": 19,
+        "v436_6pow_m_over_6": 36,
+        "old_2pow_m_over_2": 64,
+        "speedup_vs_old": 3.2,
+        "mc_trials": 1500,
+        "mc_fails": 0
+      },
+      {
+        "lift": "M_7(30)->Alt_14(30)",
+        "m": 14,
+        "new_sym_t_even": 30,
+        "new_sym_t_odd": 29,
+        "v436_6pow_m_over_6": 72,
+        "old_2pow_m_over_2": 128,
+        "speedup_vs_old": 4.2667,
+        "mc_trials": 800,
+        "mc_fails": 0
+      },
+      {
+        "lift": "M_8(38)->Alt_16(38)",
+        "m": 16,
+        "new_sym_t_even": 38,
+        "new_sym_t_odd": 37,
+        "v436_6pow_m_over_6": 144,
+        "old_2pow_m_over_2": 256,
+        "speedup_vs_old": 6.7368,
+        "mc_trials": 500,
+        "mc_fails": 0
+      }
+    ],
+    "alt8_stella_exact_7_of_8": {
+      "t_even": 8,
+      "t_odd": 7,
+      "codes28_hex": [
+        "0x0",
+        "0x218800",
+        "0x250040",
+        "0x168840",
+        "0x120210",
+        "0x3b1210",
+        "0x334230",
+        "0x85230"
+      ],
+      "exhaustive_127_even_minors_fails": 0,
+      "neon_amari_32768_Sym8": {
+        "n_samples": 32768,
+        "T": 8,
+        "odd_parity_frac": 1.0,
+        "mean_marginal_p": 0.420448,
+        "E_cum2_2body": 9.211e-05,
+        "E_cum3_3body": 2.191e-05,
+        "mean_abs_cov2": 0.00151793,
+        "mean_abs_cum3": 0.00052649,
+        "max_abs_cum3": 0.00140055,
+        "e3_cumulant_share": 0.192172,
+        "G_geom_beyond_parity_bits": 0.00327142,
+        "closure_tightness_DTC_over_H": 1.0,
+        "O_info_bits": -5.846509,
+        "delsarte_split": {},
+        "exact_amari_on_odd_manifold": {
+          "G_geom_bits": 0.0032714176,
+          "extremality_theorem_exact": true,
+          "extremality_residual": 6.531233887052679e-15,
+          "delta_kl_by_order_bits": {
+            "2": 0.0011211007,
+            "3": 0.0010783618,
+            "4": 0.0010719551,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0
+          },
+          "fraction_of_G_geom_by_order": {
+            "2": 0.342696,
+            "3": 0.329631,
+            "4": 0.327673,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0
+          },
+          "exact_amari_truncation_order": 4,
+          "exact_truncation_linf": 1.3463622577924994e-15
+        },
+        "compass_score": 2.237327
+      }
+    },
+    "honest_negative_control_naive_Alt6_to_Alt12": {
+      "t_even": 6,
+      "mc_trials": 500,
+      "mc_fails": 242,
+      "fail_rate": 0.484,
+      "explanation": "Proves bipartite lift cannot blindly iterate on Sym_m alone; requires full M_k off-diagonal cancellation."
+    },
+    "coding_theory_literature_audit": {
+      "general_M_m_problem_class": "Minimum-weight dual coset leader to top Plucker coordinate of binary affine Grassmann code C_aff(m, 2m)(F_2)^perp (primal distance 2^m by Ryan 1987 / Nogin 1996; dual minimum weights open in general).",
+      "sym_alt_m_problem_class": "Minimum-weight dual coset leader of binary affine Lagrangian/Spinor code LG(m, 2m)(F_2) (Carrillo-Pacheco & Zaldivar).",
+      "web_search_novelty_status": "No published source found for m=4 (7/8), m=8 (37/38), Sym_5 (5/6), Alt_6 (14-edge 5/6), or the O(2^(m/4)) Bipartite Spinor exponent halving; full arXiv/MathSciNet manual check still recommended prior to external submission."
+    },
+    "elapsed_sec": 11.97
+  },
+  "pillar_2_nonlinear_cook_mertz_treeeval_law3": {
+    "bckls_nonlinear_and_4share_closure": {
+      "exact_states": 16,
+      "P_H_bits": 2.548795,
+      "P_closure_tightness": 1.0,
+      "P_O_info_bits": -1.475034,
+      "G_geom_bits": 0.073761,
+      "extremality_residual": 8.881784197001252e-16,
+      "amari_fraction_by_order": {
+        "2": 1.0,
+        "3": 0.0
+      }
+    },
+    "cook_mertz_2024_f4_treeeval_full_closure": {
+      "exact_states": 256,
+      "exact_delivery_fails": 0,
+      "I_s1_xy_bits": 0.0,
+      "I_s1_s2_xy_bits": 0.502342,
+      "I_s1_s2_s3_xy_bits": 2.045779,
+      "H_output_xy_bits": 1.880241,
+      "P_H_bits": 5.303919,
+      "P_closure_tightness": 1.0,
+      "P_O_info_bits": -3.086875,
+      "G_geom_bits": 0.231657,
+      "extremality_residual": 1.4432899320127035e-15,
+      "amari_fraction_by_order": {
+        "2": 0.122623,
+        "3": 0.877377
+      },
+      "lsb_4bit_projection_G_geom_bits": 0.009516
+    },
+    "linear_f4_xor_secret_sharing_control": {
+      "exact_states": 256,
+      "P_H_bits": 6.0,
+      "P_closure_tightness": 1.0,
+      "P_O_info_bits": -4.0,
+      "G_geom_bits": 0.0,
+      "extremality_residual": 0.0
+    },
+    "elapsed_sec": 0.01
+  },
+  "pillar_3_holo_witness_cartridge_pool": {
+    "cartridge_pool_dir": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/witness_cartridges",
+    "n_cartridges_sealed_and_verified": 4,
+    "cartridges": [
+      {
+        "file": "catos_m4_stella_t8_exact.holo",
+        "witness_id": "catos_m4_stella_t8_exact",
+        "bytes": 11072,
+        "verified_merkle": true,
+        "super_root_sha256": "693c461768a624cd80339074df8e74f3d26c06afb850fe5f85dd1d2e84305399",
+        "compass_score": 2.210254,
+        "G_geom_bits": 0.00774887,
+        "arakelov_height": 1.242453324894
+      },
+      {
+        "file": "catos_sym5_t6_exact.holo",
+        "witness_id": "catos_sym5_t6_exact",
+        "bytes": 10944,
+        "verified_merkle": true,
+        "super_root_sha256": "f1538290523d423343ef207da628cf0cb5929dd658110fe004f2cde9972f3862",
+        "compass_score": 2.103469,
+        "G_geom_bits": 0.00180677,
+        "arakelov_height": 0.804718956217
+      },
+      {
+        "file": "catos_alt6_14edge_t6_exact.holo",
+        "witness_id": "catos_alt6_14edge_t6_exact",
+        "bytes": 11136,
+        "verified_merkle": true,
+        "super_root_sha256": "20f436b3cf31afb01f6021c4a5b6b88908d70721d27a1faf42a11a47dd400e44",
+        "compass_score": 2.267331,
+        "G_geom_bits": 0.00972746,
+        "arakelov_height": 0.804718956217
+      },
+      {
+        "file": "catos_alt8_bipartite_stella_t8_exact.holo",
+        "witness_id": "catos_alt8_bipartite_stella_t8_exact",
+        "bytes": 11456,
+        "verified_merkle": true,
+        "super_root_sha256": "ab75f233b77d0449629d38f4f0584a3ec09a8651b1cd5cec66e78bb001d9b504",
+        "compass_score": 2.237327,
+        "G_geom_bits": 0.00327142,
+        "arakelov_height": 1.242453324894
+      }
+    ],
+    "board_brief_witness_pool_leaderboard": [
+      {
+        "witness_id": "catos_alt6_14edge_t6_exact",
+        "lane": "catos",
+        "path": "catos_alt6_14edge_t6_exact.holo",
+        "super_root_sha256": "20f436b3cf31afb01f6021c4a5b6b88908d70721d27a1faf42a11a47dd400e44",
+        "T": 6,
+        "compass_score": 2.267331,
+        "G_geom_bits": 0.00972746,
+        "E_cum3_3body": 2.654e-05,
+        "e3_cumulant_share": 0.034303,
+        "closure_tightness": 1.0,
+        "arakelov_height": 0.804718956217,
+        "has_lean_cert": true
+      },
+      {
+        "witness_id": "catos_alt8_bipartite_stella_t8_exact",
+        "lane": "catos",
+        "path": "catos_alt8_bipartite_stella_t8_exact.holo",
+        "super_root_sha256": "ab75f233b77d0449629d38f4f0584a3ec09a8651b1cd5cec66e78bb001d9b504",
+        "T": 8,
+        "compass_score": 2.237327,
+        "G_geom_bits": 0.00327142,
+        "E_cum3_3body": 2.191e-05,
+        "e3_cumulant_share": 0.192172,
+        "closure_tightness": 1.0,
+        "arakelov_height": 1.242453324894,
+        "has_lean_cert": true
+      },
+      {
+        "witness_id": "catos_m4_stella_t8_exact",
+        "lane": "catos",
+        "path": "catos_m4_stella_t8_exact.holo",
+        "super_root_sha256": "693c461768a624cd80339074df8e74f3d26c06afb850fe5f85dd1d2e84305399",
+        "T": 8,
+        "compass_score": 2.210254,
+        "G_geom_bits": 0.00774887,
+        "E_cum3_3body": 1.64e-05,
+        "e3_cumulant_share": 0.039541,
+        "closure_tightness": 1.0,
+        "arakelov_height": 1.242453324894,
+        "has_lean_cert": true
+      },
+      {
+        "witness_id": "catos_sym5_t6_exact",
+        "lane": "catos",
+        "path": "catos_sym5_t6_exact.holo",
+        "super_root_sha256": "f1538290523d423343ef207da628cf0cb5929dd658110fe004f2cde9972f3862",
+        "T": 6,
+        "compass_score": 2.103469,
+        "G_geom_bits": 0.00180677,
+        "E_cum3_3body": 4.13e-06,
+        "e3_cumulant_share": 0.027388,
+        "closure_tightness": 1.0,
+        "arakelov_height": 0.804718956217,
+        "has_lean_cert": true
+      }
+    ],
+    "holo_closure_audit_strict_rc": 0,
+    "elapsed_sec": 2.14
+  },
+  "pillar_4_lean_437_verification": {
+    "file": "catos_v437_bipartite_spinor_and_cook_mertz_theorems.lean",
+    "sha256": "d893a8f1d47389a14619e7c531db42f3165f48a62f029b34a11d4f9213d9dccd",
+    "returncode": 0,
+    "elapsed_sec": 1.523,
+    "non_ascii_bytes": 0,
+    "zero_sorry": true,
+    "zero_native_decide": true,
+    "zero_bv_decide": true,
+    "axiom_reports_count": 8,
+    "axiom_reports": [
+      "'CatOSv437BipartiteAndCookMertz.bipartite_f2_det_square_idempotent' does not depend on any axioms",
+      "'CatOSv437BipartiteAndCookMertz.alt8_bipartite_stella_t7_exact_all_127_even_minors' depends on axioms: [propext,",
+      "'CatOSv437BipartiteAndCookMertz.schurEven_le_4_mul_pow2_half' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv437BipartiteAndCookMertz.all_m_bipartite_sym_exponent_halved_vs_sqrt2' depends on axioms: [propext,",
+      "'CatOSv437BipartiteAndCookMertz.all_m_bipartite_sym_beats_v436_6_pow_m_over_6' depends on axioms: [propext,",
+      "'CatOSv437BipartiteAndCookMertz.sym_bipartite_concrete_records' does not depend on any axioms",
+      "'CatOSv437BipartiteAndCookMertz.bckls_nonlinear_catalytic_and_exact_and_restore' does not depend on any axioms",
+      "'CatOSv437BipartiteAndCookMertz.cook_mertz_f4_exact_interpolation_zero_leakage_and_k2_barrier' depends on axioms: [propext,"
+    ]
+  },
+  "honest_limits": "The O(2^(m/4)) = 1.1892^m asymptotic exponent halving holds on symmetric inputs B in Sym_m(F_2) (via M_k -> Alt_{2k}); beating O(2^(m/2)) = 1.4142^m on general non-symmetric B in M_m(F_2), proving polynomial O(m^c) bounds on Sym_m, exact general witnesses below 13/14 (m=5) or 19/20 (m=6), unrestricted T5, and all five C-Wall 0..4 complexity walls remain honestly OPEN. Full arXiv/MathSciNet manual literature check on binary Grassmann/Lagrangian dual coset weights is still recommended before external submission."
+}
