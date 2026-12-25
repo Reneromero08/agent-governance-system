@@ -1,18 +1,19 @@
-"""EIGEN_HOLO.eigen_buddy.core - Unified v5 runtime & lazy legacy v1-v4 exports.
+"""EIGEN_HOLO.eigen_buddy.core - Unified lazy v5 runtime & legacy v1-v4 exports.
 
-Zero-PyTorch v5 modules (`EigenBuddyHoloAdapterBankV5`, `EigenBuddyRuntimeV5`) are exported
-eagerly so pure-NumPy `.holo` v5 callers incur zero `torch` startup cost. Legacy PyTorch
-v1/v2/v3/v4 symbols remain 100% importable via PEP-562 lazy `__getattr__`.
+All symbols (including zero-PyTorch v5 `EigenBuddyHoloAdapterBankV5` and `EigenBuddyRuntimeV5`
+as well as legacy PyTorch v1/v2/v3/v4 symbols) load via PEP-562 lazy `__getattr__`, ensuring:
+  1. Pure-NumPy `.holo` v5 callers incur zero `torch` startup cost, and
+  2. Bare `-IB` `eigen_buddy` imports (`from core.phase import PhaseAccumulator`) do not
+     require `THOUGHT/LAB` (`EIGEN_HOLO`) on `sys.path`.
 """
 from __future__ import annotations
 
 import importlib
 from typing import Any, Dict, Tuple
 
-from .holo_adapter_bank_v5 import EigenBuddyHoloAdapterBankV5
-from .runtime_v5 import EigenBuddyRuntimeV5
-
-_LAZY_TORCH_EXPORTS: Dict[str, Tuple[str, str]] = {
+_LAZY_EXPORTS: Dict[str, Tuple[str, str]] = {
+    "EigenBuddyHoloAdapterBankV5": (".holo_adapter_bank_v5", "EigenBuddyHoloAdapterBankV5"),
+    "EigenBuddyRuntimeV5": (".runtime_v5", "EigenBuddyRuntimeV5"),
     "MultiHeadComplexAttention": (".attention", "MultiHeadComplexAttention"),
     "MultiHeadComplexAttentionV2": (".attention_v2", "MultiHeadComplexAttentionV2"),
     "CatalyticCoreV2": (".catalytic_core_v2", "CatalyticCoreV2"),
@@ -44,7 +45,7 @@ _LAZY_TORCH_EXPORTS: Dict[str, Tuple[str, str]] = {
 
 
 def __getattr__(name: str) -> Any:
-    spec = _LAZY_TORCH_EXPORTS.get(name)
+    spec = _LAZY_EXPORTS.get(name)
     if spec is None:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
     mod_rel, attr = spec
@@ -54,8 +55,4 @@ def __getattr__(name: str) -> Any:
     return val
 
 
-__all__ = [
-    "EigenBuddyHoloAdapterBankV5",
-    "EigenBuddyRuntimeV5",
-    *_LAZY_TORCH_EXPORTS.keys(),
-]
+__all__ = list(_LAZY_EXPORTS.keys())

@@ -237,12 +237,24 @@ def score_witness_e3_compass(
     tightness: Optional[float] = None
     o_info_bits: Optional[float] = None
     amari_summary: Optional[Dict[str, Any]] = None
+    support_nnz: Optional[int] = None
+    closure_manifold_size: Optional[int] = None
+    support_coverage_rho: Optional[float] = None
+    support_hole_kl_floor_bits: Optional[float] = None
+    pigeonhole_k_max = t_len - ((t_len + 1) // 2)
 
     if t_len <= 12:
         bit_w = 1 << np.arange(t_len, dtype=np.int64)
         flat = arr @ bit_w
         counts = np.bincount(flat, minlength=1 << t_len)
         prob = counts.astype(np.float64) / float(n_samples)
+        support_nnz = int(np.sum(counts > 0))
+        closure_manifold_size = (1 << (t_len - 1)) if odd_frac > 0.999 else (1 << t_len)
+        support_coverage_rho = min(1.0, float(support_nnz) / float(max(closure_manifold_size, 1)))
+        support_hole_kl_floor_bits = max(
+            0.0,
+            math.log2(float(closure_manifold_size) / float(max(support_nnz, 1))),
+        )
         h_joint = _entropy_bits_from_prob(prob)
         h_margs = [_entropy_bits_from_prob(np.array([1.0 - p, p])) for p in means]
         h_loo = []
@@ -322,12 +334,16 @@ def score_witness_e3_compass(
     e3_scaled = math.sqrt(e_cum3) * 100.0
     if g_geom_bits is not None and tightness is not None:
         compass_score = float(g_geom_bits + 2.0 * tightness + 0.5 * e3_scaled)
+        rho_val = float(support_coverage_rho if support_coverage_rho is not None else 1.0)
+        c_cum3_supp = float(tightness * rho_val * math.sqrt(e_cum3) * e3_share)
     else:
         compass_score = float(e3_scaled + 20.0 * math.sqrt(e_cum2))
+        c_cum3_supp = float(math.sqrt(e_cum3) * e3_share)
 
     return {
         "n_samples": n_samples,
         "T": t_len,
+        "pigeonhole_k_max": int(pigeonhole_k_max),
         "odd_parity_frac": round(odd_frac, 6),
         "mean_marginal_p": round(float(np.mean(means)), 6),
         "E_cum2_2body": round(e_cum2, 8),
@@ -336,12 +352,71 @@ def score_witness_e3_compass(
         "mean_abs_cum3": round(mean_abs_k3, 8),
         "max_abs_cum3": round(max_abs_k3, 8),
         "e3_cumulant_share": round(e3_share, 6),
+        "support_nnz": support_nnz,
+        "closure_manifold_size": closure_manifold_size,
+        "support_coverage_rho": round(support_coverage_rho, 6) if support_coverage_rho is not None else None,
+        "support_hole_kl_floor_bits": round(support_hole_kl_floor_bits, 6) if support_hole_kl_floor_bits is not None else None,
         "G_geom_beyond_parity_bits": round(g_geom_bits, 8) if g_geom_bits is not None else None,
         "closure_tightness_DTC_over_H": round(tightness, 6) if tightness is not None else None,
         "O_info_bits": round(o_info_bits, 6) if o_info_bits is not None else None,
         "delsarte_split": delsarte_split,
         "exact_amari_on_odd_manifold": amari_summary,
+        "C_cum3_support_normalized": round(c_cum3_supp, 8),
         "compass_score": round(compass_score, 6),
+    }
+
+
+def compute_support_normalized_cat0_barycenter(
+    basin_matrices: Sequence[np.ndarray],
+    primary_scores: Sequence[float],
+    fallback_scores: Optional[Sequence[float]] = None,
+    eps: float = 1e-12,
+) -> Dict[str, Any]:
+    """Compute a proportional non-negative score-weighted CAT(0) barycenter over K >= 2
+    basin matrices (Lean-certified Theorems 53-54: `weighted_vector_barycenter_lagrange_and_optimality`
+    & `zero_weight_decoy_exact_zero_barycenter_drift`).
+
+    Unlike softmax weighting (which leaks positive weight `exp(-max/T) > 0` to rejected decoys),
+    proportional weighting assigns EXACT weight `0.0` and ZERO barycenter drift to every decoy
+    with `score <= 0` (factored support-hole traps, pure 2-body/LSB collapses, or parity noise).
+    Falls back to `fallback_scores` (e.g., `C_high` for sub-pigeonhole witnesses like `m4_stella`)
+    if all primary scores are zero, or uniform CAT(0) (flagged `weight_source="uniform_fallback"`)
+    if all scores vanish.
+    """
+    if len(basin_matrices) < 2 or len(basin_matrices) != len(primary_scores):
+        raise ValueError("Require K >= 2 basin_matrices matching primary_scores length")
+    mats = [np.asarray(m, dtype=np.float64) for m in basin_matrices]
+    p_sc = np.maximum(np.asarray(primary_scores, dtype=np.float64), 0.0)
+    weight_source = "primary_proportional"
+    if float(np.sum(p_sc)) > eps:
+        w = p_sc / float(np.sum(p_sc))
+    elif fallback_scores is not None and len(fallback_scores) == len(mats):
+        f_sc = np.maximum(np.asarray(fallback_scores, dtype=np.float64), 0.0)
+        if float(np.sum(f_sc)) > eps:
+            w = f_sc / float(np.sum(f_sc))
+            weight_source = "fallback_proportional"
+        else:
+            w = np.ones(len(mats), dtype=np.float64) / float(len(mats))
+            weight_source = "uniform_fallback"
+    else:
+        w = np.ones(len(mats), dtype=np.float64) / float(len(mats))
+        weight_source = "uniform_fallback"
+
+    bary = np.zeros_like(mats[0])
+    for wk, mk in zip(w, mats):
+        if float(wk) > 0.0:
+            bary += float(wk) * mk
+
+    n_zeroed = int(np.sum(w == 0.0))
+    active_idx = [i for i, wi in enumerate(w) if float(wi) > 0.0]
+    top_idx = int(np.argmax(w))
+    return {
+        "weight_source": weight_source,
+        "weights": [round(float(x), 8) for x in w],
+        "n_decoys_zeroed": n_zeroed,
+        "active_indices": active_idx,
+        "top_basin_index": top_idx,
+        "barycenter": bary,
     }
 
 

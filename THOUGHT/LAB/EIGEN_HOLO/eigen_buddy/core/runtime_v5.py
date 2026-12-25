@@ -33,6 +33,7 @@ from EIGEN_HOLO.holo.container.proof_v5 import generate_ed25519_keypair
 from EIGEN_HOLO.holo.container.witness_compass_v5 import (
     _codes15_to_incidence_matrix,
     compute_e3_weighted_cat0_barycenter,
+    compute_support_normalized_cat0_barycenter,
     index_witness_cartridges,
     load_witness_cartridge,
     score_sym5_principal_and_offdiag_minors,
@@ -353,15 +354,52 @@ class EigenBuddyRuntimeV5:
                     "n_lean_theorems": n_thm,
                     "reason": "Negative G_geom violates universal discrete Gibbs/KL non-negativity",
                 }
-            if telemetry.get("requires_higher_order_Ek", False) and telemetry.get("is_factored_monomial", False):
-                return {
-                    "allowed": False,
-                    "law": "LAW_III_FACTORIZATION_EK_LAW",
-                    "theorem": "mobius_cube_parity_exact_and_no_lower_order_model",
-                    "proof_id": proof_id,
-                    "n_lean_theorems": n_thm,
-                    "reason": "Factored monomial traps on a split sub-variety with 0% top-order E_{d+1} synergy",
-                }
+            if telemetry.get("requires_higher_order_Ek", False):
+                if telemetry.get("is_factored_monomial", False):
+                    return {
+                        "allowed": False,
+                        "law": "LAW_III_FACTORIZATION_EK_LAW",
+                        "theorem": "mobius_cube_parity_exact_and_no_lower_order_model",
+                        "proof_id": proof_id,
+                        "n_lean_theorems": n_thm,
+                        "reason": "Factored monomial traps on a split sub-variety with 0% top-order E_{d+1} synergy",
+                    }
+                rho_supp = telemetry.get("support_coverage_rho")
+                e_top_bits = telemetry.get("E_top_bits")
+                e2_frac = telemetry.get("E2_fraction")
+                c_top = telemetry.get("C_top")
+                if e2_frac is not None and float(e2_frac) >= 0.99:
+                    return {
+                        "allowed": False,
+                        "law": "LAW_III_THREE_LAYER_FILTER",
+                        "theorem": "three_layer_compass_exact_nullification_and_positivity",
+                        "proof_id": proof_id,
+                        "n_lean_theorems": n_thm,
+                        "reason": f"Pure 2-body/LSB collapse rejected (E2_fraction={float(e2_frac):.4f} >= 0.99)",
+                    }
+                if rho_supp is not None and float(rho_supp) < 0.6 and (
+                    e_top_bits is None or float(e_top_bits) <= 1e-9
+                ):
+                    return {
+                        "allowed": False,
+                        "law": "LAW_III_SUPPORT_HOLE_INFLATION",
+                        "theorem": "support_hole_strict_inflation_when_M_lt_C",
+                        "proof_id": proof_id,
+                        "n_lean_theorems": n_thm,
+                        "reason": (
+                            f"Support-hole G_geom spoofing rejected (rho_supp={float(rho_supp):.4f} < 0.6 "
+                            f"with zero top-shell synergy)"
+                        ),
+                    }
+                if c_top is not None and float(c_top) <= 1e-12:
+                    return {
+                        "allowed": False,
+                        "law": "LAW_III_THREE_LAYER_FILTER",
+                        "theorem": "three_layer_compass_exact_nullification_and_positivity",
+                        "proof_id": proof_id,
+                        "n_lean_theorems": n_thm,
+                        "reason": "Zero 3-layer support-normalized top-shell score (C_top <= 0) rejected",
+                    }
             return {"allowed": True, "law": "LAW_III_CLOSURE_EXTREMALITY", "proof_id": proof_id}
 
         if action_kind == "height_channel_check":
@@ -395,6 +433,46 @@ class EigenBuddyRuntimeV5:
             "law": "UNKNOWN_ACTION_KIND",
             "reason": f"Unsupported boundary-law gate action_kind: {action_kind!r}",
         }
+
+    def consolidate_cat0_top_shell_weighted(
+        self,
+        base_weight: np.ndarray,
+        specialist_weights: Sequence[np.ndarray],
+        top_shell_scores: Sequence[float],
+        fallback_scores: Optional[Sequence[float]] = None,
+        save_name: str = "consolidated_cat0_top_shell.holo",
+    ) -> Tuple[np.ndarray, Dict[str, Any]]:
+        """Enforce Law V + Theorems 53-54 (weighted CAT(0) optimality & exact zero-drift
+        decoy rejection) via proportional 3-layer top-shell score weighting.
+
+        Every decoy specialist with `C_top == 0` receives EXACT weight `0.0` (zero drift).
+        """
+        decision = self.gate_action_by_boundary_law(
+            "merge_consolidation_check",
+            {"k_specialists": len(specialist_weights), "merge_mode": "cat0_barycenter"},
+        )
+        if not decision["allowed"]:
+            raise ValueError(f"Certified top-shell CAT(0) consolidation blocked: {decision['reason']}")
+        b_res = compute_support_normalized_cat0_barycenter(
+            specialist_weights,
+            primary_scores=top_shell_scores,
+            fallback_scores=fallback_scores,
+        )
+        merged, meta = self.consolidate_cat0(
+            base_weight=base_weight,
+            specialist_weights=specialist_weights,
+            save_name=save_name,
+            weights=b_res["weights"],
+        )
+        meta["boundary_law_gate"] = decision
+        meta["top_shell_weighting"] = {
+            "weight_source": b_res["weight_source"],
+            "weights": b_res["weights"],
+            "n_decoys_zeroed": b_res["n_decoys_zeroed"],
+            "active_indices": b_res["active_indices"],
+            "theorem": "zero_weight_decoy_exact_zero_barycenter_drift",
+        }
+        return merged, meta
 
     def consolidate_cat0_certified(
         self,

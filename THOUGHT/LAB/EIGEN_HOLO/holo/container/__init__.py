@@ -168,6 +168,7 @@ from .closure_geometry_v5 import (
 from .witness_compass_v5 import (
     audit_catos_v435_rank1_kappa3_dichotomy,
     compute_e3_weighted_cat0_barycenter,
+    compute_support_normalized_cat0_barycenter,
     export_lean_rational_extremality_cert,
     index_witness_cartridges,
     load_witness_cartridge,
@@ -184,7 +185,10 @@ from .atg_smith_plucker_v5 import (
     verify_atg_four_point_plucker_abc,
 )
 from .boundary_law_v5 import (
+    compute_support_normalized_top_shell_compass,
     load_and_verify_boundary_law_cartridge,
+    pigeonhole_amari_ceiling,
+    run_three_layer_support_normalized_compass_benchmark,
     seal_boundary_law_proof_cartridge,
     verify_boundary_law_lean,
     verify_catos_v436_sym5_alt6_bridge,
@@ -270,6 +274,8 @@ __all__ = [
     "compute_e3_weighted_cat0_barycenter",
     "compute_oinfo_and_synergy_waterfall",
     "compute_smith_normal_form_exact",
+    "compute_support_normalized_cat0_barycenter",
+    "compute_support_normalized_top_shell_compass",
     "decode_bf16_palette_group",
     "decode_mera_layer_u",
     "decompose_closure_and_geometry",
@@ -318,6 +324,7 @@ __all__ = [
     "pack_safetensors_to_hfs5",
     "parse_spc_pointer",
     "patch_paged_tensor_rows",
+    "pigeonhole_amari_ceiling",
     "primon_mobius_cube_extract",
     "put_bf16_palette_tensor",
     "put_character_adapter_bank",
@@ -357,6 +364,7 @@ __all__ = [
     "run_real_primon_lfunction_mobius_audit",
     "run_t5_closure_geometry_decomposition",
     "run_t5_t10_catalytic_synergy_audit",
+    "run_three_layer_support_normalized_compass_benchmark",
     "run_two_place_catalytic_killchecks",
     "scan_holo_directory",
     "score_sym5_principal_and_offdiag_minors",

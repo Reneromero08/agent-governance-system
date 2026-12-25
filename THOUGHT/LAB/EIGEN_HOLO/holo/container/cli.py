@@ -57,6 +57,7 @@ from .atg_smith_plucker_v5 import (
     verify_atg_four_point_plucker_abc,
 )
 from .boundary_law_v5 import (
+    run_three_layer_support_normalized_compass_benchmark,
     seal_boundary_law_proof_cartridge,
     verify_unified_boundary_law,
 )
@@ -246,10 +247,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_atg = sub.add_parser("atg-audit", help="Run ATG Vol I Smith-Normal-Form height, Prop 11.48-11.50 Plucker-abc, and CatOS v4.35 kappa_3/autopsy checks")
 
-    p_bl = sub.add_parser("boundary-law", help="Verify all 5 Track-3 Unified Boundary-Crossing Laws (18/18 Lean 4.37.1 + falsifiers) and optionally seal Ed25519 proof cartridge")
+    p_bl = sub.add_parser("boundary-law", help="Verify all 5 Track-3 Unified Boundary-Crossing Laws (54/54 Lean 4.37.1 + falsifiers) and optionally seal Ed25519 proof cartridge")
     p_bl.add_argument("--seal-out", type=Path, default=None)
     p_bl.add_argument("--n-mc", type=int, default=50)
     p_bl.add_argument("--no-lean", action="store_true")
+
+    p_c3 = sub.add_parser("compass-3layer", help="Run Phase-20 3-Layer Support-Normalized Top-Shell Compass benchmark (Cook-Mertz, CatOS, & Track-2 CAT(0) decoy rejection)")
+    p_c3.add_argument("--seed", type=int, default=20261225)
+    p_c3.add_argument("--n-f7-samples", type=int, default=250_000)
+    p_c3.add_argument("--n-track2-seeds", type=int, default=50)
 
     return p
 
@@ -462,6 +468,12 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
                 run_lean=not args.no_lean,
                 n_mc=args.n_mc,
             )
+    elif args.cmd == "compass-3layer":
+        res = run_three_layer_support_normalized_compass_benchmark(
+            seed=args.seed,
+            n_f7_samples=args.n_f7_samples,
+            n_track2_seeds=args.n_track2_seeds,
+        )
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

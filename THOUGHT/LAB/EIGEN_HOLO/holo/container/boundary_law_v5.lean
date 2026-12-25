@@ -2,7 +2,7 @@
   boundary_law_v5.lean - Pure Zero-Mathlib Lean 4.37.1 Formal Core of the
   Unified Boundary-Crossing Law (Track 3: Geometry of Knowability Made Formal).
 
-  Certifies 48 universal and exact finite theorems spanning all 5 Laws:
+  Certifies 54 universal and exact finite theorems spanning all 5 Laws:
     Law I   (Parity / Quadrature Symmetry Obstruction, 5 theorems):
       1.  even_closed_add
       2.  even_closed_mul
@@ -20,7 +20,7 @@
       13. grain_all_8_cubes_conjugate_to_pgl2_f7
       14. grain_switchboard_invariant_pseudometric_zero_buneman
       15. grain_forbids_all_7_nonzero_xor_shifts
-    Law III (Closure Extremality, Universal Gibbs/KL, All-n Mobius Wall, & Cook-Mertz d=3/4, 16 theorems):
+    Law III (Closure Extremality, Universal Gibbs/KL, All-n Mobius Wall, Cook-Mertz d=3/4, Pigeonhole & Support-Hole Laws, 20 theorems):
       16. closure_extremality_exact_identity
       17. closure_extremality_monotone
       18. clean_vs_catalytic_exact_opposite_sign
@@ -37,25 +37,31 @@
       29. cook_mertz_f5_cubic_closure_and_shift_secrecy
       30. cook_mertz_f7_quartic_closure_universal
       31. cook_mertz_height2_tree_composition_closure
+      32. pigeonhole_amari_ceiling_shift_bound
+      33. support_hole_kl_lower_bound_exact
+      34. support_hole_strict_inflation_when_M_lt_C
+      35. three_layer_compass_exact_nullification_and_positivity
     Law IV  (Structured Entropy Primacy + Arbitrary-Dim SNF & Non-Collapsing Height, 8 theorems):
-      32. homogeneity_degree2_vs_degree1_noncollapse
-      33. witness_B_primitive_gram_det_gt_one
-      34. unimodular_2x2_preserves_row_gcd
-      35. snf_2x2_det_and_entry_divisibility
-      36. primitive_gram_height_scale_invariant
-      37. list_gcd_preserves_elem_row_ops
-      38. list_gcd_scale_exact
-      39. primitive_gram_height_scale_invariant_any_dim
-    Law V   (CAT(0) Non-Associativity & Universal Any-K Any-D Vector Barycenter Optimality, 9 theorems):
-      40. sequential_merge_nonassociative_exact
-      41. symmetric_barycenter_variance_lagrange
-      42. symmetric_barycenter_minimizes_variance_3way
-      43. symmetric_barycenter_variance_lagrange_general
-      44. symmetric_barycenter_minimizes_variance_any_K
-      45. symmetric_barycenter_strictly_unique_any_K
-      46. vector_barycenter_variance_lagrange_any_K_any_D
-      47. vector_barycenter_minimizes_variance_any_K_any_D
-      48. vector_barycenter_strictly_unique_any_K_any_D
+      36. homogeneity_degree2_vs_degree1_noncollapse
+      37. witness_B_primitive_gram_det_gt_one
+      38. unimodular_2x2_preserves_row_gcd
+      39. snf_2x2_det_and_entry_divisibility
+      40. primitive_gram_height_scale_invariant
+      41. list_gcd_preserves_elem_row_ops
+      42. list_gcd_scale_exact
+      43. primitive_gram_height_scale_invariant_any_dim
+    Law V   (CAT(0) Non-Associativity, Universal Any-K Any-D Vector & Weighted Barycenter + Zero-Drift Decoy Rejection, 11 theorems):
+      44. sequential_merge_nonassociative_exact
+      45. symmetric_barycenter_variance_lagrange
+      46. symmetric_barycenter_minimizes_variance_3way
+      47. symmetric_barycenter_variance_lagrange_general
+      48. symmetric_barycenter_minimizes_variance_any_K
+      49. symmetric_barycenter_strictly_unique_any_K
+      50. vector_barycenter_variance_lagrange_any_K_any_D
+      51. vector_barycenter_minimizes_variance_any_K_any_D
+      52. vector_barycenter_strictly_unique_any_K_any_D
+      53. weighted_vector_barycenter_lagrange_and_optimality
+      54. zero_weight_decoy_exact_zero_barycenter_drift
 
   Strictly zero Mathlib, zero sorry, zero native_decide, zero bv_decide, strict 7-bit ASCII.
   No C-Wall 0..4 crossing is claimed.
@@ -2221,7 +2227,471 @@ theorem vector_barycenter_strictly_unique_any_K_any_D
     Int.mul_pos hK hsum_pos
   omega
 
--- Axiom audits for all 48 certified theorems:
+-- =============================================================================
+-- PHASE 20: PIGEONHOLE AMARI CEILING, SUPPORT-HOLE KL FLOOR, 3-LAYER FILTER,
+--           WEIGHTED VECTOR CAT(0) BARYCENTER & ZERO-DRIFT DECOY REJECTION
+-- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- Universal Pigeonhole Amari Ceiling Law (CatOS v4.38 adopted into Law III):
+-- For EVERY T >= 1, q >= 1 and EVERY character vector a in {0..q-1}^T,
+-- shifting by some residue c < q yields Hamming weight <= T - ceil(T / q).
+-- -----------------------------------------------------------------------------
+
+def countEqMod (c : Nat) : List Nat -> Nat
+  | [] => 0
+  | x :: xs => (if x == c then 1 else 0) + countEqMod c xs
+
+def countNeMod (c : Nat) : List Nat -> Nat
+  | [] => 0
+  | x :: xs => (if x == c then 0 else 1) + countNeMod c xs
+
+def allModBound (q : Nat) : List Nat -> Prop
+  | [] => True
+  | x :: xs => x < q /\ allModBound q xs
+
+private def sumNat : Nat -> (Nat -> Nat) -> Nat
+  | 0, _ => 0
+  | k + 1, f => f k + sumNat k f
+
+private theorem countEqMod_add_countNeMod (c : Nat) (xs : List Nat) :
+    countEqMod c xs + countNeMod c xs = xs.length := by
+  induction xs with
+  | nil => simp [countEqMod, countNeMod]
+  | cons x xs ih =>
+    simp only [countEqMod, countNeMod, List.length_cons]
+    cases x == c <;> simp only [ite_true, Bool.false_eq_true, ite_false] <;> omega
+
+private theorem sumNat_zero_of_ge (q x : Nat) (hx : q <= x) :
+    sumNat q (fun c => if x == c then 1 else 0) = 0 := by
+  induction q with
+  | zero => rfl
+  | succ k ih =>
+    unfold sumNat
+    dsimp only
+    have hne : (x == k) = false := by
+      cases h : (x == k) with
+      | false => rfl
+      | true =>
+        have heq : x = k := Nat.eq_of_beq_eq_true h
+        omega
+    rw [hne]
+    simp only [Bool.false_eq_true, ite_false, ih (by omega)]
+
+private theorem sumNat_single_lt (q x : Nat) (hx : x < q) :
+    sumNat q (fun c => if x == c then 1 else 0) = 1 := by
+  induction q with
+  | zero => omega
+  | succ k ih =>
+    unfold sumNat
+    dsimp only
+    by_cases heq : x = k
+    case pos =>
+      subst heq
+      have ht : (x == x) = true := beq_self_eq_true x
+      rw [ht]
+      simp only [ite_true, sumNat_zero_of_ge x x (Nat.le_refl x)]
+    case neg =>
+      have hlt : x < k := by omega
+      have hf : (x == k) = false := by
+        cases h : (x == k) with
+        | false => rfl
+        | true => exact absurd (Nat.eq_of_beq_eq_true h) heq
+      rw [hf]
+      simp only [Bool.false_eq_true, ite_false, ih hlt]
+
+private theorem sumNat_add (q : Nat) (f g : Nat -> Nat) :
+    sumNat q (fun c => f c + g c) = sumNat q f + sumNat q g := by
+  induction q with
+  | zero => rfl
+  | succ k ih =>
+    unfold sumNat
+    dsimp only
+    rw [ih]
+    omega
+
+private theorem sumNat_countEqMod_eq_len (q : Nat) (xs : List Nat) (h : allModBound q xs) :
+    sumNat q (fun c => countEqMod c xs) = xs.length := by
+  induction xs with
+  | nil =>
+    have h0 : forall m : Nat, sumNat m (fun _ => 0) = 0 := by
+      intro m
+      induction m with
+      | zero => rfl
+      | succ k ihk => simp [sumNat, ihk]
+    exact h0 q
+  | cons x xs ih =>
+    have hx := h.1
+    have hxs := h.2
+    simp only [countEqMod, List.length_cons]
+    rw [sumNat_add, sumNat_single_lt q x hx, ih hxs]
+    omega
+
+private theorem nat_pigeonhole_exists_ge_avg (q : Nat) (f : Nat -> Nat) (hq : 0 < q) :
+    exists c : Nat, c < q /\ sumNat q f <= q * f c := by
+  induction q with
+  | zero => omega
+  | succ k ih =>
+    cases k with
+    | zero =>
+      refine Exists.intro 0 (And.intro (by omega) ?_)
+      simp [sumNat]
+    | succ m =>
+      have hih := ih (by omega)
+      cases hih with
+      | intro c0 hc0 =>
+        have hc0_lt : c0 < m + 1 := hc0.1
+        have hc0_le : sumNat (m + 1) f <= (m + 1) * f c0 := hc0.2
+        by_cases hcmp : f c0 <= f (m + 1)
+        case pos =>
+          refine Exists.intro (m + 1) (And.intro (by omega) ?_)
+          unfold sumNat
+          have h1 : (m + 1) * f c0 <= (m + 1) * f (m + 1) := Nat.mul_le_mul_left (m + 1) hcmp
+          have h2 : (m + 1 + 1) * f (m + 1) = f (m + 1) + (m + 1) * f (m + 1) := by
+            rw [Nat.add_mul, Nat.one_mul]; omega
+          omega
+        case neg =>
+          refine Exists.intro c0 (And.intro (by omega) ?_)
+          unfold sumNat
+          have hlt_cmp : f (m + 1) <= f c0 := by omega
+          have h2 : (m + 1 + 1) * f c0 = f c0 + (m + 1) * f c0 := by
+            rw [Nat.add_mul, Nat.one_mul]; omega
+          omega
+
+-- THEOREM 49: Universal Pigeonhole Amari Ceiling Law (ALL T >= 1, ALL q >= 1)!
+-- Any Fourier character a in Z_q^T has a constant-shift equivalent (a - c mod q)
+-- with Hamming weight <= T - ceil(T / q), bounding every Amari interaction order
+-- on the linear closure manifold s_1 + ... + s_T = 0 mod q.
+theorem pigeonhole_amari_ceiling_shift_bound (q : Nat) (a : List Nat)
+    (hq : 0 < q) (hlt : allModBound q a) :
+    exists c : Nat, c < q /\
+      (a.length + q - 1) / q <= countEqMod c a /\
+      countNeMod c a <= a.length - (a.length + q - 1) / q := by
+  have hsum : sumNat q (fun c => countEqMod c a) = a.length := sumNat_countEqMod_eq_len q a hlt
+  have hpig := nat_pigeonhole_exists_ge_avg q (fun c => countEqMod c a) hq
+  cases hpig with
+  | intro c hc =>
+    have hc_lt : c < q := hc.1
+    have hmul : a.length <= q * countEqMod c a := by
+      rw [<- hsum]
+      exact hc.2
+    have hceil : (a.length + q - 1) / q <= countEqMod c a := by
+      have hlt_num : a.length + q - 1 < q * (countEqMod c a + 1) := by
+        have hexp : q * (countEqMod c a + 1) = q * countEqMod c a + q := by
+          rw [Nat.mul_add, Nat.mul_one]
+        omega
+      have hdiv_lt : (a.length + q - 1) / q < countEqMod c a + 1 :=
+        Nat.div_lt_of_lt_mul hlt_num
+      omega
+    have hsplit : countEqMod c a + countNeMod c a = a.length := countEqMod_add_countNeMod c a
+    refine Exists.intro c (And.intro hc_lt (And.intro hceil ?_))
+    omega
+
+-- -----------------------------------------------------------------------------
+-- Universal Support-Hole KL Lower Bound & Strict Inflation Law!
+-- Proves D_KL(P || U_C) >= log_2(C / M) in exact cleared-denominator arithmetic
+-- for EVERY distribution P on M <= C active closure states (strict > 0 when M < C).
+-- -----------------------------------------------------------------------------
+
+private theorem nat_pow_lt_pow_left (k a b : Nat) (hk : 0 < k) (hab : a < b) :
+    a ^ k < b ^ k := by
+  induction k with
+  | zero => omega
+  | succ m ih =>
+    cases m with
+    | zero =>
+      simp [Nat.pow_one, hab]
+    | succ r =>
+      have hih : a ^ (r + 1) < b ^ (r + 1) := ih (by omega)
+      rw [Nat.pow_succ a (r + 1), Nat.pow_succ b (r + 1)]
+      have h1 : a ^ (r + 1) * a <= b ^ (r + 1) * a := Nat.mul_le_mul_right a (Nat.le_of_lt hih)
+      have hbpos : 0 < b ^ (r + 1) := Nat.pow_pos (by omega)
+      have h2 : b ^ (r + 1) * a < b ^ (r + 1) * b := Nat.mul_lt_mul_of_pos_left hab hbpos
+      exact Nat.lt_of_le_of_lt h1 h2
+
+private theorem nat_le_of_pow_le_pow (k a b : Nat) (hk : 0 < k) (h : a ^ k <= b ^ k) :
+    a <= b := by
+  by_cases hle : a <= b
+  case pos => exact hle
+  case neg =>
+    have hlt : b < a := by omega
+    have hpow := nat_pow_lt_pow_left k b a hk hlt
+    omega
+
+private theorem listSum_map_mul (M : Nat) (ps : List Nat) :
+    listSum (ps.map (fun p => M * p)) = M * listSum ps := by
+  induction ps with
+  | nil => simp [listSum]
+  | cons p ps ih =>
+    simp only [List.map_cons, listSum, ih, Nat.mul_add]
+
+private theorem allPos_map_mul (M : Nat) (hM : 0 < M) (ps : List Nat) (h : allPos ps) :
+    allPos (ps.map (fun p => M * p)) := by
+  induction ps with
+  | nil => trivial
+  | cons p ps ih =>
+    exact And.intro (Nat.mul_pos hM h.1) (ih h.2)
+
+private theorem weightedPowProd_scale_replicate (M N : Nat) (ps : List Nat) :
+    weightedPowProd (ps.map (fun p => M * p)) (List.replicate ps.length N) =
+      (N ^ listSum ps) ^ M := by
+  induction ps with
+  | nil => simp [weightedPowProd, listSum]
+  | cons p ps ih =>
+    simp only [List.map_cons, List.length_cons, List.replicate_succ, weightedPowProd, listSum, ih]
+    have h1 : N ^ (M * p) = (N ^ p) ^ M := by
+      rw [Nat.mul_comm M p, Nat.pow_mul]
+    rw [h1, <- Nat.mul_pow, <- Nat.pow_add]
+
+private theorem weightedPowProd_map_scale (M : Nat) (ps : List Nat) :
+    weightedPowProd (ps.map (fun p => M * p)) (ps.map (fun p => M * p)) =
+      (M ^ listSum ps * weightedPowProd ps ps) ^ M := by
+  induction ps with
+  | nil => simp [weightedPowProd, listSum]
+  | cons p ps ih =>
+    simp only [List.map_cons, weightedPowProd, listSum, ih]
+    have h1 : (M * p) ^ (M * p) = (M ^ p * p ^ p) ^ M := by
+      calc (M * p) ^ (M * p)
+          = (M * p) ^ (p * M) := by rw [Nat.mul_comm M p]
+        _ = ((M * p) ^ p) ^ M := Nat.pow_mul (M * p) p M
+        _ = (M ^ p * p ^ p) ^ M := by rw [Nat.mul_pow]
+    rw [h1, <- Nat.mul_pow]
+    congr 1
+    rw [Nat.pow_add]
+    grind
+
+private theorem uniform_entropy_ceiling_exact (ps : List Nat) (hpos : allPos ps) (hne : 0 < ps.length) :
+    (listSum ps) ^ (listSum ps) <= ps.length ^ (listSum ps) * weightedPowProd ps ps := by
+  let M : Nat := ps.length
+  let N : Nat := listSum ps
+  have hMpos : 0 < M := hne
+  let psS : List Nat := ps.map (fun p => M * p)
+  let qsS : List Nat := List.replicate M N
+  have hlen : psS.length = qsS.length := by
+    simp [psS, qsS, M]
+  have hposS : allPos psS := allPos_map_mul M hMpos ps hpos
+  have hsumS : listSum psS = listSum qsS := by
+    simp only [psS, qsS, listSum_map_mul, listSum_replicate, M, N]
+  have hgibbs := gibbs_kl_nonneg_exact psS qsS hlen hposS hsumS
+  have hlhs : weightedPowProd psS qsS = (N ^ N) ^ M :=
+    weightedPowProd_scale_replicate M N ps
+  have hrhs : weightedPowProd psS psS = (M ^ N * weightedPowProd ps ps) ^ M :=
+    weightedPowProd_map_scale M ps
+  rw [hlhs, hrhs] at hgibbs
+  exact nat_le_of_pow_le_pow M (N ^ N) (M ^ N * weightedPowProd ps ps) hMpos hgibbs
+
+-- THEOREM 50: Universal Exact Support-Hole KL Lower Bound!
+-- For ANY distribution P with positive integer counts `ps` of length M (total mass N)
+-- inside a closure manifold of size C >= M:
+--   C^N * N^N <= M^N * (C^N * prod_i p_i^{p_i}),
+-- i.e. 2^{N * D_KL(P || U_C)} >= (C / M)^N, proving D_KL(P || U_C) >= log_2(C / M)!
+theorem support_hole_kl_lower_bound_exact (ps : List Nat) (C : Nat)
+    (hpos : allPos ps) (hne : 0 < ps.length) :
+    let M : Nat := ps.length
+    let N : Nat := listSum ps
+    C ^ N * N ^ N <= M ^ N * (C ^ N * weightedPowProd ps ps) := by
+  dsimp only
+  have hbase := uniform_entropy_ceiling_exact ps hpos hne
+  have hmul := Nat.mul_le_mul_left (C ^ listSum ps) hbase
+  calc C ^ listSum ps * listSum ps ^ listSum ps
+      <= C ^ listSum ps * (ps.length ^ listSum ps * weightedPowProd ps ps) := hmul
+    _ = ps.length ^ listSum ps * (C ^ listSum ps * weightedPowProd ps ps) := by grind
+
+-- THEOREM 51: Universal Strict Support-Hole KL Inflation (M < C => D_KL(P || U_C) > 0)!
+-- Whenever ANY closure state has probability 0 (0 < M < C) and N > 0, raw KL against
+-- uniform closure is STRICTLY positive: N^N < C^N * prod_i p_i^{p_i}!
+theorem support_hole_strict_inflation_when_M_lt_C (ps : List Nat) (C : Nat)
+    (hpos : allPos ps) (hne : 0 < ps.length) (hlt : ps.length < C) :
+    let N : Nat := listSum ps
+    N ^ N < C ^ N * weightedPowProd ps ps := by
+  dsimp only
+  have hNpos : 0 < listSum ps := by
+    cases ps with
+    | nil => simp at hne
+    | cons p0 ps' =>
+      have hp0 := hpos.1
+      change 0 < p0 + listSum ps'
+      omega
+  have hMpos : 0 < ps.length := hne
+  have hMNpos : 0 < ps.length ^ listSum ps := Nat.pow_pos hMpos
+  have hNNpos : 0 < listSum ps ^ listSum ps := Nat.pow_pos hNpos
+  have hpow_lt : ps.length ^ listSum ps < C ^ listSum ps :=
+    nat_pow_lt_pow_left (listSum ps) ps.length C hNpos hlt
+  have hstrict : ps.length ^ listSum ps * listSum ps ^ listSum ps < C ^ listSum ps * listSum ps ^ listSum ps :=
+    Nat.mul_lt_mul_of_pos_right hpow_lt hNNpos
+  have hbound := support_hole_kl_lower_bound_exact ps C hpos hne
+  dsimp only at hbound
+  have htrans := Nat.lt_of_lt_of_le hstrict hbound
+  exact Nat.lt_of_mul_lt_mul_left htrans
+
+-- -----------------------------------------------------------------------------
+-- Exact Algebraic Characterization of the 3-Layer Support-Normalized Compass!
+-- -----------------------------------------------------------------------------
+
+def threeLayerScoreNum (L M G E2 Etop : Nat) : Nat :=
+  L * M * Etop * (G - E2)
+
+-- THEOREM 52: Exact Nullification on Traps & Positivity Biconditional of the 3-Layer Filter!
+-- Proves `threeLayerScoreNum` vanishes identically on pure closure noise (G = 0),
+-- pure 2-body/LSB collapse (E2 = G), factored support-hole traps (Etop = 0),
+-- and zero lock/support (L = 0 or M = 0), and is > 0 IFF all four gates pass!
+theorem three_layer_compass_exact_nullification_and_positivity (L M G E2 Etop : Nat) :
+    (G = 0 -> threeLayerScoreNum L M G E2 Etop = 0) /\
+    (E2 = G -> threeLayerScoreNum L M G E2 Etop = 0) /\
+    (Etop = 0 -> threeLayerScoreNum L M G E2 Etop = 0) /\
+    ((L = 0 \/ M = 0) -> threeLayerScoreNum L M G E2 Etop = 0) /\
+    (0 < threeLayerScoreNum L M G E2 Etop <-> (0 < L /\ 0 < M /\ 0 < Etop /\ E2 < G)) := by
+  refine And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_ ?_)))
+  case refine_1 =>
+    intro hG
+    simp [threeLayerScoreNum, hG]
+  case refine_2 =>
+    intro hE2
+    simp [threeLayerScoreNum, hE2]
+  case refine_3 =>
+    intro hEt
+    simp [threeLayerScoreNum, hEt]
+  case refine_4 =>
+    intro hLM
+    cases hLM with
+    | inl hL => simp [threeLayerScoreNum, hL]
+    | inr hM => simp [threeLayerScoreNum, hM]
+  case refine_5 =>
+    apply Iff.intro
+    case mp =>
+      intro hpos
+      unfold threeLayerScoreNum at hpos
+      have h1 : 0 < L * M * Etop := Nat.pos_of_mul_pos_right hpos
+      have h2 : 0 < G - E2 := Nat.pos_of_mul_pos_left hpos
+      have h3 : 0 < L * M := Nat.pos_of_mul_pos_right h1
+      have hEt : 0 < Etop := Nat.pos_of_mul_pos_left h1
+      have hL : 0 < L := Nat.pos_of_mul_pos_right h3
+      have hM : 0 < M := Nat.pos_of_mul_pos_left h3
+      exact And.intro hL (And.intro hM (And.intro hEt (by omega)))
+    case mpr =>
+      intro h
+      have hL := h.1
+      have hM := h.2.1
+      have hEt := h.2.2.1
+      have hGE := h.2.2.2
+      unfold threeLayerScoreNum
+      exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos hL hM) hEt) (by omega)
+
+-- -----------------------------------------------------------------------------
+-- Universal Weighted Any-K Any-D Vector CAT(0) Barycenter Optimality
+-- & Zero-Weight Decoy Exact Zero-Drift Theorem!
+-- -----------------------------------------------------------------------------
+
+def listWeightSum {A : Type} : List (Prod Nat A) -> Int
+  | [] => 0
+  | (w, _) :: xs => (w : Int) + listWeightSum xs
+
+def weightedSum1D : List (Prod Nat Int) -> Int
+  | [] => 0
+  | (w, x) :: xs => (w : Int) * x + weightedSum1D xs
+
+def weightedSqDist1D (W u : Int) : List (Prod Nat Int) -> Int
+  | [] => 0
+  | (w, x) :: xs => (w : Int) * ((u - W * x) * (u - W * x)) + weightedSqDist1D W u xs
+
+private theorem listWeightSum_nonneg {A : Type} (xs : List (Prod Nat A)) :
+    0 <= listWeightSum xs := by
+  induction xs with
+  | nil => simp [listWeightSum]
+  | cons p xs ih =>
+    cases p with
+    | mk w _ =>
+      simp only [listWeightSum]
+      have hw : 0 <= (w : Int) := Int.natCast_nonneg w
+      omega
+
+private theorem listWeightSum_map {A B : Type} (f : A -> B) (xs : List (Prod Nat A)) :
+    listWeightSum (xs.map (fun p => (p.1, f p.2))) = listWeightSum xs := by
+  induction xs with
+  | nil => rfl
+  | cons p xs ih =>
+    cases p with
+    | mk w a =>
+      simp only [List.map_cons, listWeightSum, ih]
+
+private theorem weightedSqDist1D_shift (W u S : Int) (xs : List (Prod Nat Int)) :
+    weightedSqDist1D W u xs =
+      weightedSqDist1D W S xs +
+      2 * (u - S) * (listWeightSum xs * S - W * weightedSum1D xs) +
+      listWeightSum xs * ((u - S) * (u - S)) := by
+  induction xs with
+  | nil => simp [weightedSqDist1D, listWeightSum, weightedSum1D]
+  | cons p xs ih =>
+    cases p with
+    | mk w x =>
+      simp only [weightedSqDist1D, listWeightSum, weightedSum1D]
+      rw [ih]
+      grind
+
+def vecWeightedSum (D : Nat) (wxs : List (Prod Nat (Fin D -> Int))) : Fin D -> Int :=
+  fun j => weightedSum1D (wxs.map (fun p => (p.1, p.2 j)))
+
+def vecWeightedSqDist (D : Nat) (W : Int) (u : Fin D -> Int)
+    (wxs : List (Prod Nat (Fin D -> Int))) : Int :=
+  finSum D (fun j => weightedSqDist1D W (u j) (wxs.map (fun p => (p.1, p.2 j))))
+
+-- THEOREM 53: Universal Weighted Any-K Any-D Vector CAT(0) Barycenter Optimality!
+-- For ANY non-negative score weights ws, ANY K vectors in Z^D, and ANY candidate y in Z^D,
+-- the score-weighted barycenter S_w / W satisfies the exact Lagrange variance identity
+-- and globally minimizes weighted squared distance!
+theorem weighted_vector_barycenter_lagrange_and_optimality
+    (D : Nat) (wxs : List (Prod Nat (Fin D -> Int))) (y : Fin D -> Int) :
+    let W : Int := listWeightSum wxs
+    let Sw : Fin D -> Int := vecWeightedSum D wxs
+    vecWeightedSqDist D W (fun j => W * y j) wxs =
+      vecWeightedSqDist D W Sw wxs +
+      W * finSum D (fun j => (W * y j - Sw j) * (W * y j - Sw j)) /\
+    vecWeightedSqDist D W Sw wxs <= vecWeightedSqDist D W (fun j => W * y j) wxs := by
+  intro W Sw
+  have hlag : vecWeightedSqDist D W (fun j => W * y j) wxs =
+      vecWeightedSqDist D W Sw wxs +
+      W * finSum D (fun j => (W * y j - Sw j) * (W * y j - Sw j)) := by
+    dsimp only [vecWeightedSqDist, vecWeightedSum]
+    rw [<- finSum_mul_left, <- finSum_add]
+    apply finSum_congr
+    intro j
+    have h1d := weightedSqDist1D_shift W (W * y j) (Sw j) (wxs.map (fun p => (p.1, p.2 j)))
+    have hwm : listWeightSum (wxs.map (fun p => (p.1, p.2 j))) = W :=
+      listWeightSum_map (fun v : Fin D -> Int => v j) wxs
+    have hcancel : W * Sw j - W * weightedSum1D (wxs.map (fun p => (p.1, p.2 j))) = 0 := by
+      dsimp only [Sw, vecWeightedSum]
+      omega
+    rw [hwm, hcancel] at h1d
+    grind
+  have hW : 0 <= W := listWeightSum_nonneg wxs
+  have hsum : 0 <= finSum D (fun j => (W * y j - Sw j) * (W * y j - Sw j)) :=
+    finSum_nonneg D _ (fun j => int_sq_nonneg _)
+  have hprod : 0 <= W * finSum D (fun j => (W * y j - Sw j) * (W * y j - Sw j)) :=
+    Int.mul_nonneg hW hsum
+  exact And.intro hlag (by omega)
+
+-- THEOREM 54: Zero-Weight Decoy Exact Zero-Drift Theorem!
+-- Prepending ANY adversarial decoy vector with 3-Layer Compass weight 0 leaves total
+-- weight, weighted barycenter sum, and weighted CAT(0) objective IDENTICALLY UNCHANGED!
+theorem zero_weight_decoy_exact_zero_barycenter_drift
+    (D : Nat) (decoy : Fin D -> Int) (wxs : List (Prod Nat (Fin D -> Int)))
+    (W : Int) (u : Fin D -> Int) :
+    listWeightSum ((0, decoy) :: wxs) = listWeightSum wxs /\
+    vecWeightedSum D ((0, decoy) :: wxs) = vecWeightedSum D wxs /\
+    vecWeightedSqDist D W u ((0, decoy) :: wxs) = vecWeightedSqDist D W u wxs := by
+  refine And.intro ?_ (And.intro ?_ ?_)
+  case refine_1 =>
+    simp [listWeightSum]
+  case refine_2 =>
+    funext j
+    simp [vecWeightedSum, weightedSum1D]
+  case refine_3 =>
+    unfold vecWeightedSqDist
+    apply finSum_congr
+    intro j
+    simp [weightedSqDist1D]
+
+-- Axiom audits for all 54 certified theorems:
 #print axioms even_closed_add
 #print axioms even_closed_mul
 #print axioms even_closed_postcomp
@@ -2270,5 +2740,11 @@ theorem vector_barycenter_strictly_unique_any_K_any_D
 #print axioms vector_barycenter_variance_lagrange_any_K_any_D
 #print axioms vector_barycenter_minimizes_variance_any_K_any_D
 #print axioms vector_barycenter_strictly_unique_any_K_any_D
+#print axioms pigeonhole_amari_ceiling_shift_bound
+#print axioms support_hole_kl_lower_bound_exact
+#print axioms support_hole_strict_inflation_when_M_lt_C
+#print axioms three_layer_compass_exact_nullification_and_positivity
+#print axioms weighted_vector_barycenter_lagrange_and_optimality
+#print axioms zero_weight_decoy_exact_zero_barycenter_drift
 
 end UnifiedBoundaryLawV5
