@@ -517,6 +517,16 @@ static inline int64_t hfs5g_q16_clamp01(int64_t v) {
     return v;
 }
 
+static inline int64_t hfs5g_q16_htanh(int64_t v) {
+    if (v < -65536LL) return -65536LL;
+    if (v > 65536LL) return 65536LL;
+    return v;
+}
+
+static inline int64_t hfs5g_q16_mul(int64_t a, int64_t b) {
+    return hfs5g_shr_floor64(a * b + 32768LL, 16u);
+}
+
 typedef struct {
     int32_t  rc;
     uint32_t n_steps;
@@ -563,7 +573,7 @@ static inline int hfs5_guest_rq16_run_and_rollback(
     if (blob_len < sizeof(hfs5_rq16_hdr_t)) return HFS5_GUEST_ERR_TRUNCATED;
     const hfs5_rq16_hdr_t *hdr = (const hfs5_rq16_hdr_t *)rq16_blob;
     if (hdr->magic[0] != 'R' || hdr->magic[1] != 'Q' || hdr->magic[2] != '1' || hdr->magic[3] != '6' ||
-        hdr->version != 1u || hdr->d_half == 0u || hdr->d_half > HFS5_RQ16_MAX_DHALF ||
+        (hdr->version != 1u && hdr->version != 2u) || hdr->d_half == 0u || hdr->d_half > HFS5_RQ16_MAX_DHALF ||
         hdr->hid == 0u || hdr->hid > HFS5_RQ16_MAX_HID ||
         hdr->n_classes == 0u || hdr->n_classes > HFS5_RQ16_MAX_CLASSES ||
         hdr->shift == 0u || hdr->shift > 4u) {
@@ -577,6 +587,191 @@ static inline int hfs5_guest_rq16_run_and_rollback(
     uint32_t C = hdr->n_classes;
     uint32_t sh = hdr->shift;
     uint32_t sh_mask = (1u << sh) - 1u;
+
+    /* Version 2: Bounded Convex Bilinear Q16-RevGRU (k in {0 (HOLD), 1 (0.5*x + 0.5*cand)}) */
+    if (hdr->version == 2u) {
+        uint32_t n_i32_v2 = H * dh + V * H + V * H + H + dh * H + dh + dh * H + dh +
+                            H * dh + V * H + V * H + H + dh * H + dh + dh * H + dh +
+                            C * dtot + C;
+        if (blob_len < sizeof(hfs5_rq16_hdr_t) + n_i32_v2 * 4u) return HFS5_GUEST_ERR_TRUNCATED;
+        const int32_t *q = (const int32_t *)(rq16_blob + sizeof(hfs5_rq16_hdr_t));
+        const int32_t *w11 = q;  q += H * dh;
+        const int32_t *e1  = q;  q += V * H;
+        const int32_t *e1m = q;  q += V * H;
+        const int32_t *hb1 = q;  q += H;
+        const int32_t *c1w = q;  q += dh * H;
+        const int32_t *c1b = q;  q += dh;
+        const int32_t *g1w = q;  q += dh * H;
+        const int32_t *g1b = q;  q += dh;
+        const int32_t *w21 = q;  q += H * dh;
+        const int32_t *e2  = q;  q += V * H;
+        const int32_t *e2m = q;  q += V * H;
+        const int32_t *hb2 = q;  q += H;
+        const int32_t *c2w = q;  q += dh * H;
+        const int32_t *c2b = q;  q += dh;
+        const int32_t *g2w = q;  q += dh * H;
+        const int32_t *g2b = q;  q += dh;
+        const int32_t *hw  = q;  q += C * dtot;
+        const int32_t *hb  = q;
+
+        hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->pre_sha256);
+        for (uint32_t i = 0; i < sink_cap_bytes; ++i) entropy_sink[i] = 0u;
+
+        int64_t a[HFS5_RQ16_MAX_DHALF];
+        int64_t b[HFS5_RQ16_MAX_DHALF];
+        int32_t orig_w[2u * HFS5_RQ16_MAX_DHALF];
+        const int32_t *tape_i32 = (const int32_t *)dirty_tape;
+        for (uint32_t j = 0; j < dh; ++j) {
+            if (mode == 0) {
+                orig_w[j] = 0;
+                orig_w[dh + j] = 0;
+                a[j] = 0;
+                b[j] = 0;
+            } else {
+                orig_w[j] = tape_i32[j];
+                orig_w[dh + j] = tape_i32[dh + j];
+                a[j] = (int64_t)orig_w[j];
+                b[j] = (int64_t)orig_w[dh + j];
+            }
+        }
+
+        uint32_t bit_pos = 0u;
+        uint32_t bit_cap = sink_cap_bytes * 8u;
+        int64_t h1[HFS5_RQ16_MAX_HID];
+        int64_t h2[HFS5_RQ16_MAX_HID];
+
+        for (uint32_t t = 0; t < n_steps; ++t) {
+            uint32_t ti = (uint32_t)toks[t];
+            if (ti >= V) ti = 0u;
+            for (uint32_t i = 0; i < H; ++i) {
+                int64_t wa = hfs5g_q16_dot(w11 + i * dh, a, dh);
+                int64_t em = hfs5g_q16_htanh((int64_t)e1m[ti * H + i]);
+                h1[i] = hfs5g_q16_htanh(wa + hfs5g_q16_mul(wa, em) + (int64_t)e1[ti * H + i] + (int64_t)hb1[i]);
+            }
+            for (uint32_t j = 0; j < dh; ++j) {
+                int64_t gl = hfs5g_q16_dot(g1w + j * H, h1, H) + (int64_t)g1b[j];
+                if (gl > 0) {
+                    int64_t cand = hfs5g_q16_htanh(hfs5g_q16_dot(c1w + j * H, h1, H) + (int64_t)c1b[j]);
+                    if (bit_pos >= bit_cap) return HFS5_GUEST_ERR_TRUNCATED;
+                    if (((uint64_t)b[j]) & 1ULL) {
+                        entropy_sink[bit_pos >> 3] |= (uint8_t)(1u << (bit_pos & 7u));
+                    }
+                    bit_pos += 1u;
+                    b[j] = hfs5g_shr_floor64(b[j], 1u) + hfs5g_shr_floor64(cand, 1u);
+                }
+            }
+            for (uint32_t i = 0; i < H; ++i) {
+                int64_t wb = hfs5g_q16_dot(w21 + i * dh, b, dh);
+                int64_t em = hfs5g_q16_htanh((int64_t)e2m[ti * H + i]);
+                h2[i] = hfs5g_q16_htanh(wb + hfs5g_q16_mul(wb, em) + (int64_t)e2[ti * H + i] + (int64_t)hb2[i]);
+            }
+            for (uint32_t j = 0; j < dh; ++j) {
+                int64_t gl = hfs5g_q16_dot(g2w + j * H, h2, H) + (int64_t)g2b[j];
+                if (gl > 0) {
+                    int64_t cand = hfs5g_q16_htanh(hfs5g_q16_dot(c2w + j * H, h2, H) + (int64_t)c2b[j]);
+                    if (bit_pos >= bit_cap) return HFS5_GUEST_ERR_TRUNCATED;
+                    if (((uint64_t)a[j]) & 1ULL) {
+                        entropy_sink[bit_pos >> 3] |= (uint8_t)(1u << (bit_pos & 7u));
+                    }
+                    bit_pos += 1u;
+                    a[j] = hfs5g_shr_floor64(a[j], 1u) + hfs5g_shr_floor64(cand, 1u);
+                }
+            }
+            if (mode == 1) {
+                int32_t *w_ptr = (int32_t *)dirty_tape;
+                for (uint32_t j = 0; j < dh; ++j) {
+                    w_ptr[j] = (int32_t)a[j];
+                    w_ptr[dh + j] = (int32_t)b[j];
+                }
+            }
+        }
+
+        int64_t w_fin[2u * HFS5_RQ16_MAX_DHALF];
+        for (uint32_t j = 0; j < dh; ++j) {
+            w_fin[j] = a[j];
+            w_fin[dh + j] = b[j];
+        }
+        int64_t best_v = 0;
+        uint32_t best_c = 0u;
+        for (uint32_t c = 0; c < C; ++c) {
+            int64_t lg64 = hfs5g_q16_dot(hw + c * dtot, w_fin, dtot) + (int64_t)hb[c];
+            int64_t sat = lg64;
+            if (sat > 2147483647LL) sat = 2147483647LL;
+            if (sat < -2147483647LL) sat = -2147483647LL;
+            out->final_logits[c] = (int32_t)sat;
+            if (c == 0u || lg64 > best_v) {
+                best_v = lg64;
+                best_c = c;
+            }
+        }
+        out->final_pred = best_c;
+        out->total_dumped_bits = bit_pos;
+        out->entropy_sink_bytes = (bit_pos + 7u) >> 3;
+
+        uint32_t rev_stop = (kill_skip_uncompute && n_steps > 0u) ? 1u : 0u;
+        for (uint32_t t = n_steps; t > rev_stop; --t) {
+            uint32_t ti = (uint32_t)toks[t - 1u];
+            if (ti >= V) ti = 0u;
+            for (uint32_t i = 0; i < H; ++i) {
+                int64_t wb = hfs5g_q16_dot(w21 + i * dh, b, dh);
+                int64_t em = hfs5g_q16_htanh((int64_t)e2m[ti * H + i]);
+                h2[i] = hfs5g_q16_htanh(wb + hfs5g_q16_mul(wb, em) + (int64_t)e2[ti * H + i] + (int64_t)hb2[i]);
+            }
+            for (uint32_t j = dh; j > 0u; --j) {
+                uint32_t jj = j - 1u;
+                int64_t gl = hfs5g_q16_dot(g2w + jj * H, h2, H) + (int64_t)g2b[jj];
+                if (gl > 0) {
+                    int64_t cand = hfs5g_q16_htanh(hfs5g_q16_dot(c2w + jj * H, h2, H) + (int64_t)c2b[jj]);
+                    bit_pos -= 1u;
+                    uint32_t bi = bit_pos >> 3;
+                    uint32_t bo = bit_pos & 7u;
+                    uint32_t bv = (uint32_t)((entropy_sink[bi] >> bo) & 1u);
+                    entropy_sink[bi] &= (uint8_t)(~(1u << bo));
+                    a[jj] = hfs5g_shl64(a[jj] - hfs5g_shr_floor64(cand, 1u), 1u) | (int64_t)bv;
+                }
+            }
+            for (uint32_t i = 0; i < H; ++i) {
+                int64_t wa = hfs5g_q16_dot(w11 + i * dh, a, dh);
+                int64_t em = hfs5g_q16_htanh((int64_t)e1m[ti * H + i]);
+                h1[i] = hfs5g_q16_htanh(wa + hfs5g_q16_mul(wa, em) + (int64_t)e1[ti * H + i] + (int64_t)hb1[i]);
+            }
+            for (uint32_t j = dh; j > 0u; --j) {
+                uint32_t jj = j - 1u;
+                int64_t gl = hfs5g_q16_dot(g1w + jj * H, h1, H) + (int64_t)g1b[jj];
+                if (gl > 0) {
+                    int64_t cand = hfs5g_q16_htanh(hfs5g_q16_dot(c1w + jj * H, h1, H) + (int64_t)c1b[jj]);
+                    bit_pos -= 1u;
+                    uint32_t bi = bit_pos >> 3;
+                    uint32_t bo = bit_pos & 7u;
+                    uint32_t bv = (uint32_t)((entropy_sink[bi] >> bo) & 1u);
+                    entropy_sink[bi] &= (uint8_t)(~(1u << bo));
+                    b[jj] = hfs5g_shl64(b[jj] - hfs5g_shr_floor64(cand, 1u), 1u) | (int64_t)bv;
+                }
+            }
+        }
+
+        uint32_t max_err = 0u;
+        if (mode == 1) {
+            int32_t *w_ptr = (int32_t *)dirty_tape;
+            for (uint32_t j = 0; j < dh; ++j) {
+                w_ptr[j] = (int32_t)a[j];
+                w_ptr[dh + j] = (int32_t)b[j];
+            }
+        }
+        for (uint32_t j = 0; j < dh; ++j) {
+            int64_t da = a[j] - (int64_t)orig_w[j];
+            int64_t db = b[j] - (int64_t)orig_w[dh + j];
+            uint32_t ea = (uint32_t)(da < 0 ? -da : da);
+            uint32_t eb = (uint32_t)(db < 0 ? -db : db);
+            if (ea > max_err) max_err = ea;
+            if (eb > max_err) max_err = eb;
+        }
+        out->max_state_err = max_err;
+        hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->post_sha256);
+        int ok = (max_err == 0u && bit_pos == 0u && hfs5_guest_ct_eq32(out->pre_sha256, out->post_sha256));
+        out->rc = ok ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+        return out->rc;
+    }
 
     uint32_t n_i32 = H * dh + V * H + dh * H + dh + dh * H + dh +
                      H * dh + V * H + dh * H + dh + dh * H + dh +
@@ -870,6 +1065,383 @@ static inline int hfs5_guest_s5_pingpong_catalytic(
     int q_id = (q[0] == 0u && q[1] == 1u && q[2] == 2u && q[3] == 3u && q[4] == 4u);
     hfs5_guest_sha256(dirty_tape, dirty_tape_len, post_sha);
     return (q_id && hfs5_guest_ct_eq32(pre_sha, post_sha)) ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+}
+
+/* =========================================================================
+ * 5. Phase-25 Vector 1: CatChat `tools/neo_bus/` v5 Dynamic Z/2^64Z Butterfly
+ *    Catalysis + CatOS v4.42 Oblivious Batched B_3 (t=4, 64-way SWAR) +
+ *    Exact Delta^3 Cubic Catalysis & Sharp Degree-4 Obstruction on Bare Metal!
+ * ========================================================================= */
+
+static inline uint64_t hfs5g_splitmix64(uint64_t x) {
+    x += 0x9E3779B97F4A7C15ULL;
+    x = (x ^ (x >> 30)) * 0xBF58476D1CE4E5B9ULL;
+    x = (x ^ (x >> 27)) * 0x94D049BB133111EBULL;
+    return x ^ (x >> 31);
+}
+
+typedef struct {
+    int32_t  rc;
+    uint32_t n_words;
+    uint32_t clean_acc_bytes;
+    uint32_t backup_bytes;
+    uint32_t max_diff_nonzero;
+    uint32_t out_lo32[4];
+    uint8_t  pre_sha256[32];
+    uint8_t  post_sha256[32];
+} hfs5_neobus_z64_report_t;
+
+/*
+ * Dynamic per-request Z/2^64Z butterfly-coupled catalytic projection over occupied
+ * 4K dirty RAM (`512 x uint64_t`), ZERO Owner-A backup bytes, 32-byte clean accumulator:
+ *   acc_base[c] = H_c @ F_B(K_A) mod 2^64
+ *   K_A[i] += e[i] mod 2^64  (in-place disturbance of occupied dirty page!)
+ *   acc_pert[c] = H_c @ F_B(K_A + e) mod 2^64
+ *   out[c] = acc_pert[c] - acc_base[c] mod 2^64 == H_c @ F_B(e) mod 2^64 (0-bit diff!)
+ *   K_A[i] -= e[i] mod 2^64  (exact in-place restoration, SHA-256 verified!)
+ */
+static inline int hfs5_guest_neobus_z64_catalytic(
+    uint8_t *dirty_tape,
+    uint32_t dirty_tape_len,
+    uint32_t incident_seed,
+    int kill_skip_uncompute,
+    hfs5_neobus_z64_report_t *out
+) {
+    out->rc = HFS5_GUEST_ERR_TAMPER;
+    out->n_words = dirty_tape_len >> 3;
+    out->clean_acc_bytes = 32u;
+    out->backup_bytes = 0u;
+    out->max_diff_nonzero = 1u;
+    for (uint32_t c = 0; c < 4u; ++c) out->out_lo32[c] = 0u;
+
+    if (out->n_words < 4u || (out->n_words & 1u) != 0u) return HFS5_GUEST_ERR_TRUNCATED;
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->pre_sha256);
+
+    uint64_t *ka = (uint64_t *)dirty_tape;
+    uint32_t N = out->n_words;
+    uint64_t s0 = (uint64_t)incident_seed ^ 0xA5A55A5A12345678ULL;
+    /* Dynamic per-request butterfly coefficients (c1(x), c2(x)) derived live from incident_seed */
+    uint64_t c1 = hfs5g_splitmix64(s0 + 1ULL) | 1ULL;
+    uint64_t c2 = hfs5g_splitmix64(s0 + 2ULL) | 1ULL;
+
+    uint64_t acc_base[4] = {0ULL, 0ULL, 0ULL, 0ULL};
+    uint64_t acc_pert[4] = {0ULL, 0ULL, 0ULL, 0ULL};
+    uint64_t acc_clean[4] = {0ULL, 0ULL, 0ULL, 0ULL};
+
+    /* Pass 1: baseline projection on unmodified occupied dirty tape K_A */
+    for (uint32_t i = 0; i < N; i += 2u) {
+        uint64_t u = ka[i];
+        uint64_t v = ka[i + 1u];
+        uint64_t y0 = c1 * u + c2 * v;
+        uint64_t y1 = c2 * u - c1 * v;
+        uint64_t h0 = hfs5g_splitmix64(0x10000ULL + (uint64_t)i);
+        uint64_t h1 = hfs5g_splitmix64(0x20000ULL + (uint64_t)i);
+        for (uint32_t c = 0; c < 4u; ++c) {
+            uint64_t hc = h0 + (uint64_t)(c + 1u) * 0x9E3779B97F4A7C15ULL;
+            uint64_t hd = h1 + (uint64_t)(c + 1u) * 0xBF58476D1CE4E5B9ULL;
+            acc_base[c] += hc * y0 + hd * y1;
+        }
+    }
+
+    /* Pass 2: disturb occupied dirty tape IN PLACE: K_A[i] += e[i] mod 2^64 */
+    for (uint32_t i = 0; i < N; ++i) {
+        uint64_t ei = hfs5g_splitmix64(s0 + 0x100ULL + (uint64_t)i);
+        ka[i] += ei;
+    }
+
+    /* Pass 3: perturbed projection on K_A + e AND independent clean reference on e */
+    for (uint32_t i = 0; i < N; i += 2u) {
+        uint64_t u = ka[i];
+        uint64_t v = ka[i + 1u];
+        uint64_t y0 = c1 * u + c2 * v;
+        uint64_t y1 = c2 * u - c1 * v;
+
+        uint64_t e0 = hfs5g_splitmix64(s0 + 0x100ULL + (uint64_t)i);
+        uint64_t e1 = hfs5g_splitmix64(s0 + 0x100ULL + (uint64_t)(i + 1u));
+        uint64_t cy0 = c1 * e0 + c2 * e1;
+        uint64_t cy1 = c2 * e0 - c1 * e1;
+
+        uint64_t h0 = hfs5g_splitmix64(0x10000ULL + (uint64_t)i);
+        uint64_t h1 = hfs5g_splitmix64(0x20000ULL + (uint64_t)i);
+        for (uint32_t c = 0; c < 4u; ++c) {
+            uint64_t hc = h0 + (uint64_t)(c + 1u) * 0x9E3779B97F4A7C15ULL;
+            uint64_t hd = h1 + (uint64_t)(c + 1u) * 0xBF58476D1CE4E5B9ULL;
+            acc_pert[c] += hc * y0 + hd * y1;
+            acc_clean[c] += hc * cy0 + hd * cy1;
+        }
+    }
+
+    /* Pass 4: exact in-place uncomputation K_A[i] -= e[i] mod 2^64 */
+    uint32_t uncomp_lim = kill_skip_uncompute ? (N - 1u) : N;
+    for (uint32_t i = 0; i < uncomp_lim; ++i) {
+        uint64_t ei = hfs5g_splitmix64(s0 + 0x100ULL + (uint64_t)i);
+        ka[i] -= ei;
+    }
+
+    uint32_t diff_nz = 0u;
+    for (uint32_t c = 0; c < 4u; ++c) {
+        uint64_t cat_out = acc_pert[c] - acc_base[c];
+        out->out_lo32[c] = (uint32_t)(cat_out & 0xFFFFFFFFULL);
+        if (cat_out != acc_clean[c]) diff_nz = 1u;
+    }
+    out->max_diff_nonzero = diff_nz;
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->post_sha256);
+
+    int ok = (diff_nz == 0u && hfs5_guest_ct_eq32(out->pre_sha256, out->post_sha256));
+    out->rc = ok ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+    return out->rc;
+}
+
+typedef struct {
+    int32_t  rc;
+    uint32_t exhaustive_restore_errs;
+    uint32_t exhaustive_monomial_errs;
+    uint32_t swar_groups;
+    uint32_t swar_evals;
+    uint32_t swar_cubic_errs;
+    uint8_t  pre_sha256[32];
+    uint8_t  post_sha256[32];
+} hfs5_catos_b3_report_t;
+
+static inline uint64_t hfs5g_b3_p3_u64(
+    uint64_t a0, uint64_t a1, uint64_t a2,
+    uint64_t b0, uint64_t b1, uint64_t b2
+) {
+    return (a0 & a1 & b2) ^ (a0 & b1 & a2) ^ (b0 & a1 & a2);
+}
+
+/*
+ * CatOS v4.42 Lean-certified Oblivious Batched B_3 (`b3FixedTraj`, t=4 calls, p=1 fixed):
+ *   1. Exhaustively tests all 4,096 tuples (r0, r1, x0, x1) in (Fin 8)^4 and all 8 basis
+ *      monomials (32,768 checks) on bare-metal x86!
+ *   2. Executes 64-way SWAR in-place across all 85 6-word groups (5,440 parallel evals) of
+ *      the occupied 4K dirty tape with ZERO backup bytes and verifies exact SHA-256 restore!
+ */
+static inline int hfs5_guest_catos_b3_swar_catalytic(
+    uint8_t *dirty_tape,
+    uint32_t dirty_tape_len,
+    uint32_t x0_3bit,
+    uint32_t x1_3bit,
+    int kill_skip_uncompute,
+    hfs5_catos_b3_report_t *out
+) {
+    out->rc = HFS5_GUEST_ERR_TAMPER;
+    out->exhaustive_restore_errs = 0u;
+    out->exhaustive_monomial_errs = 0u;
+    out->swar_groups = 0u;
+    out->swar_evals = 0u;
+    out->swar_cubic_errs = 0u;
+
+    if (dirty_tape_len < 48u) return HFS5_GUEST_ERR_TRUNCATED;
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->pre_sha256);
+
+    /* 1. Exhaustive 4,096-tuple / 32,768-monomial verification of CatOS v4.42 b3FixedTraj */
+    for (uint32_t r0 = 0; r0 < 8u; ++r0) {
+        for (uint32_t r1 = 0; r1 < 8u; ++r1) {
+            for (uint32_t x0 = 0; x0 < 8u; ++x0) {
+                for (uint32_t x1 = 0; x1 < 8u; ++x1) {
+                    /* Call 1 */
+                    uint32_t b0_1 = r0 ^ x0;
+                    uint32_t b1_1 = r1 ^ x1;
+                    uint32_t c0_1 = r1;
+                    uint32_t p1a = b0_1, p1b = c0_1;
+                    /* Call 2 */
+                    uint32_t c0_2 = b1_1 ^ c0_1;
+                    uint32_t b0_2 = c0_1 ^ x0;
+                    uint32_t b1_2 = b0_1 ^ x1;
+                    uint32_t u1_2 = b1_2 ^ c0_2;
+                    uint32_t p2a = u1_2, p2b = b0_2;
+                    /* Call 3 */
+                    uint32_t b0_3 = u1_2 ^ x0;
+                    uint32_t b1_3 = b0_2 ^ x1;
+                    uint32_t c0_3 = c0_2;
+                    uint32_t u1_3 = b1_3 ^ c0_3;
+                    uint32_t p3a = b0_3, p3b = u1_3;
+                    /* Call 4 + U4 */
+                    uint32_t b0_4 = u1_3 ^ x0;
+                    uint32_t b1_4 = (b0_3 ^ c0_3) ^ x1;
+                    uint32_t c0_4 = b0_3;
+                    uint32_t f0 = b1_4, f1 = b0_4, fc = c0_4 ^ b1_4;
+                    if (f0 != r0 || f1 != r1 || fc != 0u) out->exhaustive_restore_errs += 1u;
+
+                    uint32_t a1_0 = p1a & 1u, a1_1 = (p1a >> 1) & 1u, a1_2 = (p1a >> 2) & 1u;
+                    uint32_t b1_0 = p1b & 1u, b1_1b = (p1b >> 1) & 1u, b1_2b = (p1b >> 2) & 1u;
+                    uint32_t a2_0 = p2a & 1u, a2_1 = (p2a >> 1) & 1u, a2_2 = (p2a >> 2) & 1u;
+                    uint32_t b2_0 = p2b & 1u, b2_1b = (p2b >> 1) & 1u, b2_2b = (p2b >> 2) & 1u;
+                    uint32_t a3_0 = p3a & 1u, a3_1 = (p3a >> 1) & 1u, a3_2 = (p3a >> 2) & 1u;
+                    uint32_t b3_0 = p3b & 1u, b3_1b = (p3b >> 1) & 1u, b3_2b = (p3b >> 2) & 1u;
+                    uint32_t r0_0 = r0 & 1u, r0_1 = (r0 >> 1) & 1u, r0_2 = (r0 >> 2) & 1u;
+                    uint32_t r1_0 = r1 & 1u, r1_1 = (r1 >> 1) & 1u, r1_2 = (r1 >> 2) & 1u;
+                    uint32_t x0_0 = x0 & 1u, x0_1 = (x0 >> 1) & 1u, x0_2 = (x0 >> 2) & 1u;
+
+                    uint32_t mon[8];
+                    mon[0] = 1u;
+                    mon[1] = a1_0 ^ a3_0;
+                    mon[2] = a1_1 ^ a3_1;
+                    mon[4] = a1_2 ^ a3_2;
+                    mon[3] = (a1_0 & a1_1) ^ (a1_0 & b1_1b) ^ (b1_0 & a1_1) ^
+                             (a2_0 & b2_1b) ^ (b2_0 & a2_1) ^ (a3_0 & a3_1);
+                    mon[5] = (a1_0 & a1_2) ^ (a1_0 & b1_2b) ^ (b1_0 & a1_2) ^
+                             (a2_0 & b2_2b) ^ (b2_0 & a2_2) ^ (a3_0 & a3_2);
+                    mon[6] = (a1_1 & a1_2) ^ (a1_1 & b1_2b) ^ (b1_1b & a1_2) ^
+                             (a2_1 & b2_2b) ^ (b2_1b & a2_2) ^ (a3_1 & a3_2);
+                    uint32_t q0 = (r0_0 & r0_1 & r1_2) ^ (r0_0 & r1_1 & r0_2) ^ (r1_0 & r0_1 & r0_2);
+                    uint32_t q1 = (a1_0 & a1_1 & b1_2b) ^ (a1_0 & b1_1b & a1_2) ^ (b1_0 & a1_1 & a1_2);
+                    uint32_t q2 = (a2_0 & a2_1 & b2_2b) ^ (a2_0 & b2_1b & a2_2) ^ (b2_0 & a2_1 & a2_2);
+                    uint32_t q3 = (a3_0 & a3_1 & b3_2b) ^ (a3_0 & b3_1b & a3_2) ^ (b3_0 & a3_1 & a3_2);
+                    mon[7] = q0 ^ q1 ^ q2 ^ q3;
+
+                    uint32_t tgt[8] = {
+                        1u, x0_0, x0_1, x0_0 & x0_1, x0_2,
+                        x0_0 & x0_2, x0_1 & x0_2, x0_0 & x0_1 & x0_2
+                    };
+                    for (uint32_t m = 0; m < 8u; ++m) {
+                        if (mon[m] != tgt[m]) out->exhaustive_monomial_errs += 1u;
+                    }
+                }
+            }
+        }
+    }
+
+    /* 2. Live 64-way SWAR in-place evaluation across occupied 4K dirty tape (85 x 64 = 5,440 evals!) */
+    uint64_t *tape64 = (uint64_t *)dirty_tape;
+    uint32_t n_words = dirty_tape_len >> 3;
+    uint32_t n_groups = n_words / 6u;
+    out->swar_groups = n_groups;
+    out->swar_evals = n_groups * 64u;
+
+    uint64_t x0w[3] = {
+        (x0_3bit & 1u) ? ~0ULL : 0ULL,
+        (x0_3bit & 2u) ? ~0ULL : 0ULL,
+        (x0_3bit & 4u) ? ~0ULL : 0ULL
+    };
+    uint64_t x1w[3] = {
+        (x1_3bit & 1u) ? ~0ULL : 0ULL,
+        (x1_3bit & 2u) ? ~0ULL : 0ULL,
+        (x1_3bit & 4u) ? ~0ULL : 0ULL
+    };
+    uint64_t expected_cubic = x0w[0] & x0w[1] & x0w[2];
+
+    for (uint32_t g = 0; g < n_groups; ++g) {
+        uint64_t *r0 = tape64 + g * 6u;
+        uint64_t *r1 = tape64 + g * 6u + 3u;
+        uint64_t p0 = hfs5g_b3_p3_u64(r0[0], r0[1], r0[2], r1[0], r1[1], r1[2]);
+        /* Call 1 IN PLACE on r0, r1 */
+        uint64_t c0[3] = {r1[0], r1[1], r1[2]};
+        for (uint32_t k = 0; k < 3u; ++k) { r0[k] ^= x0w[k]; r1[k] ^= x1w[k]; }
+        uint64_t p1 = hfs5g_b3_p3_u64(r0[0], r0[1], r0[2], c0[0], c0[1], c0[2]);
+        /* Call 2 IN PLACE */
+        uint64_t b0_1[3] = {r0[0], r0[1], r0[2]};
+        for (uint32_t k = 0; k < 3u; ++k) {
+            uint64_t c0_2 = r1[k] ^ c0[k];
+            r0[k] = c0[k] ^ x0w[k];
+            r1[k] = (b0_1[k] ^ x1w[k]) ^ c0_2;
+            c0[k] = c0_2;
+        }
+        uint64_t p2 = hfs5g_b3_p3_u64(r1[0], r1[1], r1[2], r0[0], r0[1], r0[2]);
+        /* Call 3 IN PLACE */
+        for (uint32_t k = 0; k < 3u; ++k) {
+            uint64_t b0_3 = r1[k] ^ x0w[k];
+            uint64_t b1_3 = r0[k] ^ x1w[k];
+            r0[k] = b0_3;
+            r1[k] = b1_3 ^ c0[k];
+        }
+        uint64_t p3 = hfs5g_b3_p3_u64(r0[0], r0[1], r0[2], r1[0], r1[1], r1[2]);
+        uint64_t cubic = p0 ^ p1 ^ p2 ^ p3;
+        if (cubic != expected_cubic) out->swar_cubic_errs += 1u;
+
+        /* Call 4 + U4 IN PLACE restoration (skipped on final group if kill_skip_uncompute!) */
+        if (!(kill_skip_uncompute && g + 1u == n_groups)) {
+            for (uint32_t k = 0; k < 3u; ++k) {
+                uint64_t b0_4 = r1[k] ^ x0w[k];
+                uint64_t b1_4 = (r0[k] ^ c0[k]) ^ x1w[k];
+                r0[k] = b1_4;
+                r1[k] = b0_4;
+            }
+        }
+    }
+
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->post_sha256);
+    int ok = (out->exhaustive_restore_errs == 0u &&
+              out->exhaustive_monomial_errs == 0u &&
+              out->swar_cubic_errs == 0u &&
+              hfs5_guest_ct_eq32(out->pre_sha256, out->post_sha256));
+    out->rc = ok ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+    return out->rc;
+}
+
+typedef struct {
+    int32_t  rc;
+    uint32_t cubic_exact_words;
+    uint32_t total_words;
+    uint32_t deg4_leaked_words;
+    uint32_t sample_cubic_lo32;
+    uint32_t expected_cubic_lo32;
+    uint8_t  pre_sha256[32];
+    uint8_t  post_sha256[32];
+} hfs5_delta3_report_t;
+
+/*
+ * Exact Delta^3 degree-3 catalytic polynomial (6 * x^3 canceling K_A^3, K_A^2, K_A mod 2^64)
+ * across all 512 uint64_t words of occupied 4K dirty RAM + live degree-4 leak check!
+ */
+static inline int hfs5_guest_delta3_cubic_catalytic(
+    uint8_t *dirty_tape,
+    uint32_t dirty_tape_len,
+    uint32_t x_val,
+    int kill_skip_uncompute,
+    hfs5_delta3_report_t *out
+) {
+    out->rc = HFS5_GUEST_ERR_TAMPER;
+    out->cubic_exact_words = 0u;
+    out->total_words = dirty_tape_len >> 3;
+    out->deg4_leaked_words = 0u;
+    out->sample_cubic_lo32 = 0u;
+    out->expected_cubic_lo32 = 0u;
+    if (out->total_words == 0u) return HFS5_GUEST_ERR_TRUNCATED;
+
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->pre_sha256);
+    uint64_t *ka = (uint64_t *)dirty_tape;
+    uint64_t x = (uint64_t)x_val;
+    uint64_t exp_c3 = 6ULL * x * x * x;
+    uint64_t exp_c4_pure = 36ULL * x * x * x * x;
+    out->expected_cubic_lo32 = (uint32_t)(exp_c3 & 0xFFFFFFFFULL);
+
+    for (uint32_t i = 0; i < out->total_words; ++i) {
+        uint64_t u0 = ka[i];
+        uint64_t f3_0 = u0 * u0 * u0;
+        uint64_t f4_0 = f3_0 * u0;
+        ka[i] += x;
+        uint64_t u1 = ka[i];
+        uint64_t f3_1 = u1 * u1 * u1;
+        uint64_t f4_1 = f3_1 * u1;
+        ka[i] += x;
+        uint64_t u2 = ka[i];
+        uint64_t f3_2 = u2 * u2 * u2;
+        uint64_t f4_2 = f3_2 * u2;
+        ka[i] += x;
+        uint64_t u3 = ka[i];
+        uint64_t f3_3 = u3 * u3 * u3;
+        uint64_t f4_3 = f3_3 * u3;
+
+        /* Uncompute in-place: ka[i] -= 3*x (skip final word on kill control!) */
+        if (!(kill_skip_uncompute && i + 1u == out->total_words)) {
+            ka[i] -= 3ULL * x;
+        }
+
+        uint64_t d3_cub = f3_3 - 3ULL * f3_2 + 3ULL * f3_1 - f3_0;
+        uint64_t d3_q4  = f4_3 - 3ULL * f4_2 + 3ULL * f4_1 - f4_0;
+        if (i == 0u) out->sample_cubic_lo32 = (uint32_t)(d3_cub & 0xFFFFFFFFULL);
+        if (d3_cub == exp_c3) out->cubic_exact_words += 1u;
+        if (d3_q4 != exp_c4_pure) out->deg4_leaked_words += 1u;
+    }
+
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->post_sha256);
+    int ok = (out->cubic_exact_words == out->total_words &&
+              (x == 0ULL || out->deg4_leaked_words > 0u) &&
+              hfs5_guest_ct_eq32(out->pre_sha256, out->post_sha256));
+    out->rc = ok ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+    return out->rc;
 }
 
 #endif /* HFS5_APPLIANCE_GUEST_H */

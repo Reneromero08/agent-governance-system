@@ -88,7 +88,7 @@ A theory of knowability is only real if every claim names what would break it:
 ## 5. Reproduction (One Command)
 
 ```bash
-# Run all 68 Lean 4.37.1 proofs + all 5 falsifier/control suites + Phase 20/21/22/23/24 suites + Ed25519 seal:
+# Run all 72 Lean 4.37.1 proofs + all 5 falsifier/control suites + Phase 20–25 suites + Ed25519 seal:
 PYTHONPATH=THOUGHT/LAB .venv-linux/bin/python -B -m EIGEN_HOLO.holo.container.cli boundary-law
 
 # Run the standalone Phase-22 Track-1 Field-Lift & Linearized-Frobenius Obstruction Audit (< 2s):

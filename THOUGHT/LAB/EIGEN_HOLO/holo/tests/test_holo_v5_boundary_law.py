@@ -25,6 +25,7 @@ from EIGEN_HOLO.holo.container import (
     compute_support_normalized_cat0_barycenter,
     generate_ed25519_keypair,
     load_and_verify_boundary_law_cartridge,
+    pack_generic_rq16_ed25_cartridge,
     pigeonhole_amari_ceiling,
     qemu_toolchain_available,
     run_phase21_three_strike_suite,
@@ -32,6 +33,7 @@ from EIGEN_HOLO.holo.container import (
     run_three_layer_support_normalized_compass_benchmark,
     seal_boundary_law_proof_cartridge,
     verify_all_2n_exterior_phi_rigidity,
+    verify_all_2n_ge10_wedge_and_rank_rigidity,
     verify_boundary_law_lean,
     verify_catos_v436_sym5_alt6_bridge,
     verify_catos_v437_bipartite_and_cook_mertz_e4_bridge,
@@ -41,19 +43,19 @@ from EIGEN_HOLO.holo.container import (
 from EIGEN_HOLO.holo.container.cli import run_cli
 
 
-def test_boundary_law_lean_437_all_68_theorems_zero_warnings() -> None:
+def test_boundary_law_lean_437_all_72_theorems_zero_warnings() -> None:
     res = verify_boundary_law_lean(run_compiler=True)
     assert res["ok"] is True
     assert res["non_ascii_bytes"] == 0
     assert res["zero_sorry"] is True
     assert res["zero_native_decide"] is True
     assert res["zero_bv_decide"] is True
-    assert res["n_declared_theorems"] == 68
+    assert res["n_declared_theorems"] == 72
     if res["lean_executed"]:
         assert res["returncode"] == 0
         assert res["stderr_lines"] == []
         assert res["warning_count"] == 0
-        assert res["n_axiom_reports"] == 68
+        assert res["n_axiom_reports"] == 72
         assert res["zero_sorryAx"] is True
         assert res["zero_nonstandard_axioms"] is True
 
@@ -268,6 +270,19 @@ def test_phase22_track1_field_lift_m_m_obstruction_suite(capsys) -> None:
     assert a8p["exact_hits"] == a8p["total_tested"] and a8p["total_tested"] >= 99
     assert a8p["eliminates_all_19_z3_sp8_calls"] is True
 
+    # Phase-25 Vector-3 Universal All-(2n >= 10) Exterior Wedge-Q4 + Rank(*L_{2n-2}) Law
+    g10 = res["phase25_all2n_ge10_wedge_and_rank_rigidity"]
+    assert g10["ok"] is True
+    v8b = g10["v8_exhaustive_192_block_reduction"]
+    assert v8b["symp_rk4"]["v8_to_v10_block_exact"] == 64 and v8b["symp_rk4"]["phi1_starL6_ranks"] == [6, 8]
+    assert v8b["mix_rk2"]["v8_to_v10_block_exact"] == 64 and v8b["mix_rk2"]["phi1_starL6_ranks"] == [6]
+    assert v8b["iso_rk0"]["v8_to_v10_block_exact"] == 64 and v8b["iso_rk0"]["phi1_starL6_ranks"] == []
+    assert g10["alt10_sp10_all_162_rcf"]["exact_hits"] == 162
+    assert g10["alt10_sp10_all_162_rcf"]["r10_eq_c3A_xor_c2B_32_companions"] == 32
+    assert g10["alt10_general_and_singular"]["random_nonbipartite_exact"] == 30
+    assert g10["alt10_general_and_singular"]["adversarial_singular_exact"] == 16
+    assert g10["alt12_m6_and_general"]["exact_hits"] == g10["alt12_m6_and_general"]["total"]
+
     # CLI smoke test for `field-lift-audit`
     rc = run_cli(["field-lift-audit", "--n-m6-samples", "2048"])
     assert rc == 0
@@ -290,7 +305,7 @@ def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, cap
     assert sealed["ok"] is True
     assert sealed["signature_verified"] is True
     assert sealed["proof_bundle_verified"] is True
-    assert sealed["proof_bundle"]["proof_id"] == "UnifiedBoundaryLawV5.all_68_theorems"
+    assert sealed["proof_bundle"]["proof_id"] == "UnifiedBoundaryLawV5.all_72_theorems"
     assert out_holo.exists()
 
     laws = sealed["audit"]["laws"]
@@ -309,7 +324,7 @@ def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, cap
 
     # Fail-closed loader check: succeeds with right key, fails with wrong key
     loaded = load_and_verify_boundary_law_cartridge(out_holo, pub)
-    assert loaded["ok"] is True and loaded["n_lean_theorems"] == 68
+    assert loaded["ok"] is True and loaded["n_lean_theorems"] == 72
     assert loaded["n_controls_passed"] == 11
     assert "boundary_law.catos_v437_alt8_codes" in loaded["witness_tensor_shapes"]
     with pytest.raises(ValueError):
@@ -354,7 +369,7 @@ def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) 
     # 3. Seal & load verified Ed25519 cartridge into runtime (run_lean=False keeps test fast; 66/66 tested above)
     sealed_rt = rt.seal_boundary_law_cartridge(run_lean=False, n_mc=20, n_f7_samples=200_000)
     assert sealed_rt["ok"] is True
-    assert sealed_rt["cert"]["n_lean_theorems"] == 68
+    assert sealed_rt["cert"]["n_lean_theorems"] == 72
 
     # 4. Enforce all 5 certified Boundary-Crossing Laws + quantitative 3-layer support-hole gate
     assert rt.gate_action_by_boundary_law("readout_parity_check", {"requires_odd_phase": True, "channel_is_even_only": True})["allowed"] is False
@@ -396,7 +411,7 @@ def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) 
     merged, meta = rt.consolidate_cat0_certified(w0, specs)
     assert merged.shape == (16, 16)
     assert meta["boundary_law_gate"]["allowed"] is True
-    assert meta["boundary_law_gate"]["proof_id"] == "UnifiedBoundaryLawV5.all_68_theorems"
+    assert meta["boundary_law_gate"]["proof_id"] == "UnifiedBoundaryLawV5.all_72_theorems"
 
     # 6. Top-shell proportional & Gate-then-Barycenter CAT(0) zero huge adversarial decoy with EXACT zero drift!
     huge_decoy = w0 + 1000.0 * np.ones((16, 16), dtype=np.float32)
@@ -499,8 +514,14 @@ def test_phase24_qemu_appliance_mmu_pf_ed25519_q16_and_s5_zero_torch(tmp_path: P
             "BUDDY_Q16_RUN 0 0",
             "BUDDY_Q16_RUN 1 0",
             "S5_PINGPONG_CAT 32 32 0",
+            "NEOBUS_Z64_CAT 25001 0",
+            "CATOS_B3_SWAR 7 5 0",
+            "DELTA3_CUBIC_CAT 13 0",
             "BUDDY_Q16_RUN 1 1",
             "S5_PINGPONG_CAT 32 32 1",
+            "NEOBUS_Z64_CAT 25001 1",
+            "CATOS_B3_SWAR 7 5 1",
+            "DELTA3_CUBIC_CAT 13 1",
         ],
     )
     assert res["ok"] is True
@@ -510,7 +531,11 @@ def test_phase24_qemu_appliance_mmu_pf_ed25519_q16_and_s5_zero_torch(tmp_path: P
     assert boot["ed25519_checked"] is True and boot["ed25519_ok"] is True
     assert boot["ro_pages"] >= 3 and boot["rw_tape_pages"] == 1
 
-    r_pk_ok, r_pk_bad, r_pf_ro, r_s32, r_s33, _r_ld, r_b0, r_b1, r_s5, r_bkill, r_s5kill, _r_q = res["responses"]
+    (
+        r_pk_ok, r_pk_bad, r_pf_ro, r_s32, r_s33, _r_ld,
+        r_b0, r_b1, r_s5, r_z64, r_b3, r_d3,
+        r_bkill, r_s5kill, r_z64kill, r_b3kill, r_d3kill, _r_q,
+    ) = res["responses"]
     assert r_pk_ok["ok"] is True and r_pk_bad["ok"] is False and r_pk_bad["rc"] == -12
     assert r_pf_ro["hw_page_fault"] is True and r_pf_ro["err_code"] == 3 and r_pf_ro["cr2"] == r_pf_ro["target_addr"]
     assert r_s32["ok"] is True and r_s32["hw_page_fault"] is False
@@ -518,8 +543,29 @@ def test_phase24_qemu_appliance_mmu_pf_ed25519_q16_and_s5_zero_torch(tmp_path: P
     assert r_b0["ok"] is True and r_b0["max_state_err"] == 0 and r_b0["pre_sha256"] == r_b0["post_sha256"]
     assert r_b1["ok"] is True and r_b1["max_state_err"] == 0 and r_b1["pre_sha256"] == r_b1["post_sha256"]
     assert r_s5["ok"] is True and r_s5["pre_sha256"] == r_s5["post_sha256"]
+    assert r_z64["ok"] is True and r_z64["max_diff_nonzero"] == 0 and r_z64["backup_bytes"] == 0 and r_z64["pre_sha256"] == r_z64["post_sha256"]
+    assert r_b3["ok"] is True and r_b3["exhaustive_restore_errs"] == 0 and r_b3["exhaustive_monomial_errs"] == 0 and r_b3["swar_evals"] == 5440 and r_b3["swar_cubic_errs"] == 0 and r_b3["pre_sha256"] == r_b3["post_sha256"]
+    assert r_d3["ok"] is True and r_d3["cubic_exact_words"] == 512 and r_d3["deg4_leaked_words"] == 512 and r_d3["sample_cubic_lo32"] == 6 * (13 ** 3) and r_d3["pre_sha256"] == r_d3["post_sha256"]
     assert r_bkill["ok"] is False and r_bkill["rc"] == -12 and r_bkill["pre_sha256"] != r_bkill["post_sha256"]
     assert r_s5kill["ok"] is False and r_s5kill["rc"] == -12 and r_s5kill["pre_sha256"] != r_s5kill["post_sha256"]
+    assert r_z64kill["ok"] is False and r_z64kill["rc"] == -12 and r_z64kill["pre_sha256"] != r_z64kill["post_sha256"]
+    assert r_b3kill["ok"] is False and r_b3kill["rc"] == -12 and r_b3kill["pre_sha256"] != r_b3kill["post_sha256"]
+    assert r_d3kill["ok"] is False and r_d3kill["rc"] == -12 and r_d3kill["pre_sha256"] != r_d3kill["post_sha256"]
+
+    # Zero-PyTorch generic RQ16 v2 + ED25 cartridge adapter check (for CatChat tools/neo_bus!)
+    n_i32_v2 = (
+        hid * d_half + n_vocab * hid + n_vocab * hid + hid + d_half * hid + d_half + d_half * hid + d_half
+        + hid * d_half + n_vocab * hid + n_vocab * hid + hid + d_half * hid + d_half + d_half * hid + d_half
+        + n_classes * dtot + n_classes
+    )
+    w_v2 = rng.integers(-6000, 6000, size=(n_i32_v2,), dtype=np.int32)
+    rq16_v2 = struct.pack("<4sIIIIII", b"RQ16", 2, n_vocab, d_half, hid, n_classes, 1) + w_v2.astype("<i4").tobytes()
+    holo_v2 = tmp_path / "generic_rq16_v2_signed.holo"
+    ginfo = pack_generic_rq16_ed25_cartridge(rq16_v2, holo_v2, priv_pem, dirty_tape_bytes=dirty_tape.tobytes())
+    assert ginfo["ok"] is True
+    vres = run_qemu_appliance_rpc(holo_v2, commands=[f"LOAD_TOKENS {tok_str}", "BUDDY_Q16_RUN 0 0", "BUDDY_Q16_RUN 1 0"])
+    assert vres["ok"] is True and vres["boot"]["ed25519_ok"] is True
+    assert vres["responses"][1]["ok"] is True and vres["responses"][2]["ok"] is True and vres["responses"][2]["max_state_err"] == 0
 
     # Forged-SHA 1-bit signature tamper MUST be caught exclusively by bare-metal Ed25519!
     raw = bytearray(holo_p.read_bytes())

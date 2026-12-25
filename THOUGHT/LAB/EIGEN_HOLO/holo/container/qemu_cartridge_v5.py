@@ -1484,6 +1484,93 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
                 serial_puts("\",\"post_sha256\":\""); serial_put_hex(post, 32u);
                 serial_puts("\"}\n");
             }
+        } else if (str_startswith(line, "NEOBUS_Z64_CAT ")) {
+            const char *pp = line + 15;
+            uint32_t inc_seed = parse_u32_next(&pp);
+            uint32_t kill_skip = parse_u32_next(&pp);
+            if (rep.first_4k_tensor_off == 0u) {
+                serial_puts("{\"cmd\":\"NEOBUS_Z64_CAT\",\"ok\":false,\"rc\":-1}\n");
+            } else {
+                hfs5_neobus_z64_report_t zrep;
+                int zrc = hfs5_guest_neobus_z64_catalytic(
+                    img + rep.first_4k_tensor_off,
+                    rep.first_4k_tensor_len,
+                    inc_seed,
+                    (int)kill_skip,
+                    &zrep
+                );
+                serial_puts("{\"cmd\":\"NEOBUS_Z64_CAT\",\"ok\":");
+                serial_puts(zrc == HFS5_GUEST_OK ? "true" : "false");
+                serial_puts(",\"rc\":"); serial_put_i32(zrc);
+                serial_puts(",\"n_words\":"); serial_put_u32(zrep.n_words);
+                serial_puts(",\"clean_acc_bytes\":"); serial_put_u32(zrep.clean_acc_bytes);
+                serial_puts(",\"backup_bytes\":"); serial_put_u32(zrep.backup_bytes);
+                serial_puts(",\"max_diff_nonzero\":"); serial_put_u32(zrep.max_diff_nonzero);
+                serial_puts(",\"out_lo32\":[");
+                for (uint32_t c = 0; c < 4u; ++c) {
+                    if (c > 0u) serial_putc(',');
+                    serial_put_u32(zrep.out_lo32[c]);
+                }
+                serial_puts("],\"pre_sha256\":\""); serial_put_hex(zrep.pre_sha256, 32u);
+                serial_puts("\",\"post_sha256\":\""); serial_put_hex(zrep.post_sha256, 32u);
+                serial_puts("\"}\n");
+            }
+        } else if (str_startswith(line, "CATOS_B3_SWAR ")) {
+            const char *pp = line + 14;
+            uint32_t x0 = parse_u32_next(&pp) & 7u;
+            uint32_t x1 = parse_u32_next(&pp) & 7u;
+            uint32_t kill_skip = parse_u32_next(&pp);
+            if (rep.first_4k_tensor_off == 0u) {
+                serial_puts("{\"cmd\":\"CATOS_B3_SWAR\",\"ok\":false,\"rc\":-1}\n");
+            } else {
+                hfs5_catos_b3_report_t brep;
+                int brc = hfs5_guest_catos_b3_swar_catalytic(
+                    img + rep.first_4k_tensor_off,
+                    rep.first_4k_tensor_len,
+                    x0,
+                    x1,
+                    (int)kill_skip,
+                    &brep
+                );
+                serial_puts("{\"cmd\":\"CATOS_B3_SWAR\",\"ok\":");
+                serial_puts(brc == HFS5_GUEST_OK ? "true" : "false");
+                serial_puts(",\"rc\":"); serial_put_i32(brc);
+                serial_puts(",\"exhaustive_restore_errs\":"); serial_put_u32(brep.exhaustive_restore_errs);
+                serial_puts(",\"exhaustive_monomial_errs\":"); serial_put_u32(brep.exhaustive_monomial_errs);
+                serial_puts(",\"swar_groups\":"); serial_put_u32(brep.swar_groups);
+                serial_puts(",\"swar_evals\":"); serial_put_u32(brep.swar_evals);
+                serial_puts(",\"swar_cubic_errs\":"); serial_put_u32(brep.swar_cubic_errs);
+                serial_puts(",\"pre_sha256\":\""); serial_put_hex(brep.pre_sha256, 32u);
+                serial_puts("\",\"post_sha256\":\""); serial_put_hex(brep.post_sha256, 32u);
+                serial_puts("\"}\n");
+            }
+        } else if (str_startswith(line, "DELTA3_CUBIC_CAT ")) {
+            const char *pp = line + 17;
+            uint32_t xv = parse_u32_next(&pp);
+            uint32_t kill_skip = parse_u32_next(&pp);
+            if (rep.first_4k_tensor_off == 0u) {
+                serial_puts("{\"cmd\":\"DELTA3_CUBIC_CAT\",\"ok\":false,\"rc\":-1}\n");
+            } else {
+                hfs5_delta3_report_t drep;
+                int drc = hfs5_guest_delta3_cubic_catalytic(
+                    img + rep.first_4k_tensor_off,
+                    rep.first_4k_tensor_len,
+                    xv,
+                    (int)kill_skip,
+                    &drep
+                );
+                serial_puts("{\"cmd\":\"DELTA3_CUBIC_CAT\",\"ok\":");
+                serial_puts(drc == HFS5_GUEST_OK ? "true" : "false");
+                serial_puts(",\"rc\":"); serial_put_i32(drc);
+                serial_puts(",\"cubic_exact_words\":"); serial_put_u32(drep.cubic_exact_words);
+                serial_puts(",\"total_words\":"); serial_put_u32(drep.total_words);
+                serial_puts(",\"deg4_leaked_words\":"); serial_put_u32(drep.deg4_leaked_words);
+                serial_puts(",\"sample_cubic_lo32\":"); serial_put_u32(drep.sample_cubic_lo32);
+                serial_puts(",\"expected_cubic_lo32\":"); serial_put_u32(drep.expected_cubic_lo32);
+                serial_puts(",\"pre_sha256\":\""); serial_put_hex(drep.pre_sha256, 32u);
+                serial_puts("\",\"post_sha256\":\""); serial_put_hex(drep.post_sha256, 32u);
+                serial_puts("\"}\n");
+            }
         } else {
             serial_puts("{\"ok\":false,\"error\":\"unknown_cmd\"}\n");
         }
@@ -1667,4 +1754,78 @@ def run_qemu_appliance_rpc(
         "kernel_banned_simd_avx_insns": kinfo["banned_simd_avx_insns"],
         "boot": ready_info,
         "responses": responses,
+    }
+
+
+def pack_generic_rq16_ed25_cartridge(
+    rq16_blob: bytes,
+    out_path: Path,
+    private_key_pem: bytes,
+    dirty_tape_bytes: Optional[bytes] = None,
+    dirty_tape_seed: int = 25001,
+    signer_id: str = "hfs5_appliance_generic",
+    note: str = "Signed RQ16+ED25 bare-metal QEMU appliance cartridge",
+) -> Dict[str, Any]:
+    """Zero-PyTorch adapter packing ANY `RQ16` v1/v2 blob + 4K dirty tape + `ED25` Ed25519 envelope.
+
+    Enables CatChat `tools/neo_bus/` or any pure-NumPy/C99 producer to directly sign and boot
+    `.holo` v5 cartridges on `run_qemu_appliance_rpc()` without importing PyTorch.
+    """
+    import hashlib
+    import numpy as np
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    from .holo_v5 import HoloDriveV5
+    from .proof_v5 import sign_holo_drive
+    from .spec_v5 import ALIGN_4K
+
+    if len(rq16_blob) < 28 or rq16_blob[:4] != b"RQ16":
+        raise ValueError("rq16_blob must begin with 4-byte magic b'RQ16'")
+    priv = serialization.load_pem_private_key(private_key_pem, password=None)
+    if not isinstance(priv, Ed25519PrivateKey):
+        raise ValueError("private_key_pem must be an Ed25519 private key")
+    raw_pub32 = priv.public_key().public_bytes(
+        encoding=serialization.Encoding.Raw,
+        format=serialization.PublicFormat.Raw,
+    )
+    w_sha32 = hashlib.sha256(rq16_blob).digest()
+    raw_sig64 = priv.sign(w_sha32)
+    ed25_env = b"ED25" + raw_pub32 + raw_sig64 + w_sha32
+
+    if dirty_tape_bytes is None:
+        rng = np.random.default_rng(int(dirty_tape_seed))
+        dirty_arr = rng.integers(0, 256, size=(4096,), dtype=np.uint8)
+    else:
+        if len(dirty_tape_bytes) != 4096:
+            raise ValueError("dirty_tape_bytes must be exactly 4096 bytes")
+        dirty_arr = np.frombuffer(dirty_tape_bytes, dtype=np.uint8).copy()
+
+    p = Path(out_path).resolve()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    if p.exists():
+        p.unlink()
+
+    drv = HoloDriveV5.create(p, tenant_id=25, note=note)
+    try:
+        drv.put_tensor("dirty_tape_4k", dirty_arr, compress=False, alignment=ALIGN_4K)
+        drv.put_tensor("rq16_weights", np.frombuffer(rq16_blob, dtype=np.uint8).copy(), compress=False, alignment=ALIGN_4K)
+        drv.put_tensor("ed25519_env", np.frombuffer(ed25_env, dtype=np.uint8).copy(), compress=False, alignment=ALIGN_4K)
+        cinfo = drv.commit(note="pack generic RQ16 + 4K dirty tape + ED25")
+    finally:
+        drv.close()
+
+    sig_info = sign_holo_drive(p, private_key_pem, signer_id=signer_id, note=note)
+    return {
+        "ok": True,
+        "path": str(p),
+        "file_bytes": int(p.stat().st_size),
+        "rq16_blob_bytes": len(rq16_blob),
+        "rq16_weights_sha256": w_sha32.hex(),
+        "dirty_tape_sha256": hashlib.sha256(dirty_arr.tobytes()).hexdigest(),
+        "ed25519_pubkey_hex": raw_pub32.hex(),
+        "ed25519_sig_hex": raw_sig64.hex(),
+        "base_generation": int(cinfo["generation"]),
+        "signed_generation": int(sig_info["signature_commit_generation"]),
+        "super_root_sha256": str(sig_info["signature_commit_super_root_sha256"]),
     }

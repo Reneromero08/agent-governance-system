@@ -12,6 +12,7 @@ import torch.nn.functional as F
 from EIGEN_HOLO.eigen_buddy.core.stream_lexer_m1_v4 import (
     DEFAULT_TEST_FILES,
     DEFAULT_TRAIN_FILES,
+    Q16RevConvexBilinearBuddy,
     Q16RevGRUBuddy,
     extract_clean_boundary_windows,
     lex_real_source_file,
@@ -69,6 +70,69 @@ def test_mountain1_q16_revgru_trains_on_real_code_and_matches_bare_metal_qemu(tm
     ref_m1 = run_q16_revgru_int64_reference(rq16, stream, dtape, start_from_zero_state=False)
     assert ref_m0["sha256_restored"] is True and ref_m0["max_state_restore_err_q16"] == 0
     assert ref_m1["sha256_restored"] is True and ref_m1["max_state_restore_err_q16"] == 0
+
+    if not qemu_toolchain_available():
+        pytest.skip("QEMU bare-metal toolchain unavailable")
+
+    tok_str = "".join(str(t) for t in stream)
+    qres = run_qemu_appliance_rpc(
+        cart_path,
+        commands=[
+            f"LOAD_TOKENS {tok_str}",
+            "BUDDY_Q16_RUN 0 0",
+            "BUDDY_Q16_RUN 1 0",
+        ],
+    )
+    assert qres["ok"] is True and qres["boot"]["ed25519_ok"] is True
+    _r_ld, r_b0, r_b1, _r_q = qres["responses"]
+    assert r_b0["ok"] is True and r_b0["final_logits_q16"] == ref_m0["final_logits_q16"]
+    assert r_b0["total_dumped_bits"] == ref_m0["total_dumped_bits"]
+    assert r_b1["ok"] is True and r_b1["final_logits_q16"] == ref_m1["final_logits_q16"]
+    assert r_b1["pre_sha256"] == r_b1["post_sha256"]
+
+
+def test_phase25_q16_revgru_convex_v2_trains_and_matches_bare_metal_qemu(tmp_path: Path) -> None:
+    cdir = _container_dir()
+    x_tr, y_tr = extract_clean_boundary_windows([cdir / f for f in DEFAULT_TRAIN_FILES], win_len=24, stride=8, max_wins=160)
+    x_te, y_te = extract_clean_boundary_windows([cdir / f for f in DEFAULT_TEST_FILES], win_len=128, stride=32, max_wins=32)
+
+    torch.manual_seed(42)
+    model = Q16RevConvexBilinearBuddy(n_vocab=10, d_half=8, hid=16, n_classes=4)
+    opt = torch.optim.Adam(model.parameters(), lr=0.025)
+    for _ in range(80):
+        opt.zero_grad()
+        lg, _, gp, _ = model.forward_seq(x_tr)
+        loss = F.cross_entropy(lg.reshape(-1, 4), y_tr.reshape(-1)) + 0.05 * gp
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
+        opt.step()
+
+    with torch.no_grad():
+        lg_te, w_te, _, bps_te = model.forward_seq(x_te)
+        acc_128 = float((lg_te.argmax(-1) == y_te).to(torch.float64).mean().item())
+        max_state_abs = float(w_te.abs().max().item())
+    assert acc_128 >= 0.72
+    assert max_state_abs <= 1.0001
+    assert bps_te < 16.0
+
+    priv_pem, _pub_pem = generate_ed25519_keypair()
+    cart_path = tmp_path / "m1_q16_revgru_v2_test.holo"
+    cinfo = pack_q16_revgru_to_signed_holo_cartridge(model, cart_path, private_key_pem=priv_pem)
+    assert cinfo["ok"] is True
+
+    drv, _ = HoloDriveV5.mount(cart_path, full_audit=True)
+    try:
+        dtape = drv.get_tensor_numpy("dirty_tape_4k").tobytes()
+        rq16 = drv.get_tensor_numpy("rq16_weights").tobytes()
+    finally:
+        drv.close()
+
+    h_toks, _ = lex_real_source_file(cdir / "hfs5_guest.h")
+    stream = h_toks[:1024]
+    ref_m0 = run_q16_revgru_int64_reference(rq16, stream, dtape, start_from_zero_state=True)
+    ref_m1 = run_q16_revgru_int64_reference(rq16, stream, dtape, start_from_zero_state=False)
+    assert ref_m0["rq16_version"] == 2 and ref_m0["sha256_restored"] is True
+    assert ref_m1["rq16_version"] == 2 and ref_m1["sha256_restored"] is True
 
     if not qemu_toolchain_available():
         pytest.skip("QEMU bare-metal toolchain unavailable")
