@@ -1,0 +1,539 @@
+{
+  "aggregate": {
+    "buddy_action_acc_id": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "buddy_joint_action_id": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "buddy_joint_action_ood8x": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "buddy_joint_all_id": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "buddy_joint_all_ood8x": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "buddy_max_restore_err_ood8x": 0.0,
+    "buddy_probe_acc_id": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "buddy_sha256_restore_rate_ood8x": 1.0,
+    "causal_corrupt_drop": {
+      "max": 0.3789,
+      "mean": 0.3568,
+      "min": 0.3438,
+      "std": 0.0193
+    },
+    "causal_cut_drop": {
+      "max": 0.7656,
+      "mean": 0.7474,
+      "min": 0.7344,
+      "std": 0.0163
+    },
+    "causal_rescue_agree": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "causal_swap_twin_flip": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "causal_swap_unrel_hit": {
+      "max": 0.2422,
+      "mean": 0.2396,
+      "min": 0.2344,
+      "std": 0.0045
+    },
+    "gru_action_acc": {
+      "max": 0.2773,
+      "mean": 0.263,
+      "min": 0.2383,
+      "std": 0.0215
+    },
+    "gru_joint_action": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "std": 0.0
+    },
+    "gru_joint_all": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "std": 0.0
+    },
+    "gru_probe_acc": {
+      "max": 0.4141,
+      "mean": 0.3542,
+      "min": 0.2539,
+      "std": 0.0874
+    },
+    "mlp_action_acc": {
+      "max": 0.2656,
+      "mean": 0.2279,
+      "min": 0.1992,
+      "std": 0.0341
+    },
+    "mlp_joint_action": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "std": 0.0
+    },
+    "mlp_joint_all": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "std": 0.0
+    },
+    "mlp_probe_acc": {
+      "max": 0.3633,
+      "mean": 0.3438,
+      "min": 0.3281,
+      "std": 0.0179
+    }
+  },
+  "all_criteria_passed": true,
+  "claim_scope": "Wiring and invariance qualification on a procedural failed-build diagnosis task; NOT a reasoning-superiority claim over compact solvers.",
+  "clean_byte_budget": {
+    "accounting_note": "c_clean=0 clean recurrent scalars cross steps; shadow_rail (256B), read-only input stream (576B), and verify digest (32B) are explicitly accounted alongside HFS5 owned weights.",
+    "borrowed_dirty_tape_bytes": 256,
+    "clean_recurrent_bytes_crossing_steps": 0,
+    "owned_hfs5_container_bytes_seed0": 64960,
+    "owned_model_param_count": 5567,
+    "readonly_input_stream_bytes": 576,
+    "shadow_rail_bytes": 256,
+    "verify_sha256_digest_bytes": 32
+  },
+  "compact_solver": {
+    "action_acc": 1.0,
+    "joint_action": 1.0,
+    "note": "Deterministic reference solver over structured fields (tie expected; INTEGRATION QUALIFICATION only).",
+    "probe_acc": 1.0
+  },
+  "config": {
+    "device": "cpu",
+    "frozen_thresholds": {
+      "max_baseline_joint": 0.0,
+      "max_clean_recurrent_bytes": 0,
+      "max_param_match_ratio": 1.1,
+      "max_restore_err_exact": 0.0,
+      "min_buddy_action_acc": 0.85,
+      "min_buddy_joint_action": 0.85,
+      "min_buddy_joint_all": 0.8,
+      "min_buddy_probe_acc": 0.85,
+      "min_corrupt_acc_drop": 0.15,
+      "min_cut_acc_drop": 0.15,
+      "min_rescue_agreement": 0.99,
+      "min_sha256_restore_rate": 1.0,
+      "min_swap_flip_margin_over_unrelated": 0.3,
+      "min_swap_flip_rate": 0.7
+    },
+    "label": "INTEGRATION QUALIFICATION (not a reasoning-superiority claim)",
+    "model": {
+      "auto_trans_scale": false,
+      "batch_size": 64,
+      "c_clean": 0,
+      "d_half": 16,
+      "epochs": 45,
+      "hid_dim": 64,
+      "lr": 0.008,
+      "n_layers": 1,
+      "out_dim": 7,
+      "promote_extra_epochs": 15,
+      "promote_lr": 0.003,
+      "promote_min_margin": -0.005,
+      "quant_scale": 65536.0,
+      "shear_bound": 1.2,
+      "unitary_cayley": true,
+      "unitary_mode": "analytic_2x2"
+    },
+    "qwen_interface_ref": "Neo3000/tools/qwen35-small-probe/latent_build/",
+    "schema": "cat-chat-buddy-loop-config-v1",
+    "seeds": [
+      7801,
+      7802,
+      7803
+    ],
+    "status": "integration-qualification",
+    "task": {
+      "in_dim": 12,
+      "in_dist_tape_scale": 4.0,
+      "n_causes": 4,
+      "n_probes": 3,
+      "n_promote_train_pairs": 480,
+      "n_promote_val_pairs": 64,
+      "n_test_pairs": 128,
+      "n_train_pairs": 320,
+      "n_val_pairs": 64,
+      "ood_tape_scale": 32.0,
+      "t_brief": 5,
+      "t_late": 1
+    }
+  },
+  "criteria": {
+    "1_mount_hfs5_vault": true,
+    "2_write_zero_clean_state": true,
+    "3_read_no_replay": true,
+    "4_revise_choose_branch": true,
+    "5_return_exact_and_kill": true,
+    "6_learn_promote_restart": true,
+    "7_causal_matched_pairs": true,
+    "8_joint_scoring_vs_baselines": true
+  },
+  "criterion_5_6_details": {
+    "fresh_process_restart": {
+      "action_acc": 1.0,
+      "all_restored_sha256": true,
+      "brain_meta": {
+        "extra": {},
+        "group": "cat_chat_buddy_v4",
+        "n_tensors": 21,
+        "ood_restore_err": 0.0,
+        "total_bytes": 45532,
+        "val_score": 1.0,
+        "weights_sha256": "b4f86a16f6296c8877b16e5744a907f54e74e512857cf1163ee8fadf8d28ee7e"
+      },
+      "episodes_checked": 4,
+      "hfs5_generation": 3,
+      "max_restore_err": 0.0,
+      "n_4k_aligned": 21,
+      "n_tensors_loaded": 21,
+      "n_zero_copy_ro_views": 21,
+      "probe_acc": 1.0,
+      "super_root_match": true,
+      "super_root_sha256": "63f521db1e6e6c7446b58382c793587215a07d20f4368603b62b71443ba64597"
+    },
+    "hfs5_borrow_tensor": {
+      "borrow_bytes": 256,
+      "borrow_receipt_restored": true,
+      "post_sha256_prefix": "dd9df5d2300562fa",
+      "pre_sha256_prefix": "dd9df5d2300562fa",
+      "skip_uncompute_caught_fail_closed": true
+    },
+    "preserved_prev_gen_check": {
+      "diff_bytes_appended": 58624,
+      "new_gen": 3,
+      "new_super_root": "63f521db1e6e6c7446b58382c793587215a07d20f4368603b62b71443ba64597",
+      "prev_gen": 1,
+      "prev_super_root": "579cd23c95eae6a4dabdd2b36b8d9f2b27950f0ef807723c1f37678874e6cbda"
+    },
+    "promote_gen2": {
+      "bytes_appended": 58624,
+      "generation": 3,
+      "promoted": true,
+      "super_root_sha256": "63f521db1e6e6c7446b58382c793587215a07d20f4368603b62b71443ba64597",
+      "val_score": 1.0,
+      "weights_sha256": "b4f86a16f6296c8877b16e5744a907f54e74e512857cf1163ee8fadf8d28ee7e"
+    },
+    "promote_gen2_val_ood": {
+      "action_acc": 1.0,
+      "joint_action": 1.0,
+      "joint_all": 1.0,
+      "max_restore_err": 0.0,
+      "n_episodes": 128,
+      "probe_acc": 1.0,
+      "sha256_restore_rate": 1.0
+    },
+    "promote_poison_rejected": {
+      "cand_val_score": 1.0,
+      "preserved_generation": 2,
+      "preserved_super_root": "9139db2377f9e0c16e8874656b94b9bba520c98ebdb5617b85ffa1fbcf9dd69a",
+      "preserved_weights_sha256": "0b0dcaabe4d3f45f2dc895d61f53cda9077c3824939fdded54e080d2f11c1ae8",
+      "prev_val_score": 1.0,
+      "promoted": false,
+      "reason": "restore_failed"
+    },
+    "promote_regression_rejected": {
+      "cand_val_score": 0.5,
+      "preserved_generation": 2,
+      "preserved_super_root": "9139db2377f9e0c16e8874656b94b9bba520c98ebdb5617b85ffa1fbcf9dd69a",
+      "preserved_weights_sha256": "0b0dcaabe4d3f45f2dc895d61f53cda9077c3824939fdded54e080d2f11c1ae8",
+      "prev_val_score": 1.0,
+      "promoted": false,
+      "reason": "validation_regression"
+    }
+  },
+  "label": "INTEGRATION QUALIFICATION",
+  "neo_latent_build_manifest_sample_count": 4,
+  "params": {
+    "eigen_buddy_v4": 5567,
+    "gru_baseline": 5655,
+    "gru_hidden": 24,
+    "gru_param_ratio": 1.0158,
+    "mlp_baseline": 5495,
+    "mlp_hidden": 31,
+    "mlp_param_ratio": 1.0131
+  },
+  "per_seed": [
+    {
+      "buddy_in_dist": {
+        "action_acc": 1.0,
+        "joint_action": 1.0,
+        "joint_all": 1.0,
+        "max_restore_err": 0.0,
+        "n_episodes": 256,
+        "probe_acc": 1.0,
+        "sha256_restore_rate": 1.0
+      },
+      "buddy_ood_8x": {
+        "action_acc": 1.0,
+        "joint_action": 1.0,
+        "joint_all": 1.0,
+        "max_restore_err": 0.0,
+        "n_episodes": 256,
+        "probe_acc": 1.0,
+        "sha256_restore_rate": 1.0
+      },
+      "buddy_sample_telemetry": {
+        "current_depth": 0,
+        "max_depth_reached": 2,
+        "max_restore_err": 0.0,
+        "n_branches_speculated": 5,
+        "n_nested_branches": 5,
+        "sha256_verified": true,
+        "snapshot_bytes_saved": 1280
+      },
+      "buddy_train_loss_start_end": [
+        2.4679,
+        0.0002
+      ],
+      "causal_matched_pairs": {
+        "corrupt_acc": 0.65234375,
+        "cut_acc": 0.234375,
+        "intact_acc": 1.0,
+        "n_episodes": 256,
+        "n_pairs": 128,
+        "rescue_agreement": 1.0,
+        "twin_flip_to_donor_target_rate": 1.0,
+        "unrelated_donor_hit_other_target_rate": 0.2421875
+      },
+      "elapsed_s": 108.31,
+      "gru_baseline": {
+        "action_acc": 0.27734375,
+        "joint_action": 0.0,
+        "joint_all": 0.0,
+        "max_restore_err": 5.2488385058599345,
+        "n_episodes": 256,
+        "probe_acc": 0.25390625,
+        "sha256_restore_rate": 0.0
+      },
+      "hfs5_mount": {
+        "generation": 1,
+        "holo_bytes": 64960,
+        "holo_sha256": "67fa8c35f8d43d1a64ba3a49ecc605891efa9372434aa04480e6815df9e19d54",
+        "mount_ms": 1.034,
+        "n_4k_aligned": 21,
+        "n_tensors_loaded": 21,
+        "n_zero_copy_ro_views": 21,
+        "super_root_sha256": "579cd23c95eae6a4dabdd2b36b8d9f2b27950f0ef807723c1f37678874e6cbda"
+      },
+      "kill_skip_uncompute": {
+        "id": "test_0_a",
+        "kill_control": "skip_uncompute",
+        "post_sha256": "7ce1bf597a598694a542204bd815db22cdacba23bf967ecbbc57734a6a9e7960",
+        "pre_sha256": "4042b22b35aa54bef03cb7d7ae13a3762dbedb2b73b7711b79bdf7881fceae21",
+        "restore_err": 38.12457275390625,
+        "sha256_match": false
+      },
+      "mlp_baseline": {
+        "action_acc": 0.19921875,
+        "joint_action": 0.0,
+        "joint_all": 0.0,
+        "max_restore_err": 3.8497057485787414,
+        "n_episodes": 256,
+        "probe_acc": 0.328125,
+        "sha256_restore_rate": 0.0
+      },
+      "seed": 7801
+    },
+    {
+      "buddy_in_dist": {
+        "action_acc": 1.0,
+        "joint_action": 1.0,
+        "joint_all": 1.0,
+        "max_restore_err": 0.0,
+        "n_episodes": 256,
+        "probe_acc": 1.0,
+        "sha256_restore_rate": 1.0
+      },
+      "buddy_ood_8x": {
+        "action_acc": 1.0,
+        "joint_action": 1.0,
+        "joint_all": 1.0,
+        "max_restore_err": 0.0,
+        "n_episodes": 256,
+        "probe_acc": 1.0,
+        "sha256_restore_rate": 1.0
+      },
+      "buddy_sample_telemetry": {
+        "current_depth": 0,
+        "max_depth_reached": 2,
+        "max_restore_err": 0.0,
+        "n_branches_speculated": 5,
+        "n_nested_branches": 5,
+        "sha256_verified": true,
+        "snapshot_bytes_saved": 1280
+      },
+      "buddy_train_loss_start_end": [
+        2.5282,
+        0.0002
+      ],
+      "causal_matched_pairs": {
+        "corrupt_acc": 0.65625,
+        "cut_acc": 0.2578125,
+        "intact_acc": 1.0,
+        "n_episodes": 256,
+        "n_pairs": 128,
+        "rescue_agreement": 1.0,
+        "twin_flip_to_donor_target_rate": 1.0,
+        "unrelated_donor_hit_other_target_rate": 0.234375
+      },
+      "elapsed_s": 60.07,
+      "gru_baseline": {
+        "action_acc": 0.2734375,
+        "joint_action": 0.0,
+        "joint_all": 0.0,
+        "max_restore_err": 5.1654948814550705,
+        "n_episodes": 256,
+        "probe_acc": 0.39453125,
+        "sha256_restore_rate": 0.0
+      },
+      "hfs5_mount": {
+        "generation": 1,
+        "holo_bytes": 64960,
+        "holo_sha256": "7fef2b7a4450064adcf2d609df49de2bc050fb1fc24f6ab7f2211d0a1ae20fec",
+        "mount_ms": 1.017,
+        "n_4k_aligned": 21,
+        "n_tensors_loaded": 21,
+        "n_zero_copy_ro_views": 21,
+        "super_root_sha256": "37068e60df7d1bae591ae6b376878efb30914cde07af5b37868f884367f070e1"
+      },
+      "kill_skip_uncompute": {
+        "id": "test_0_a",
+        "kill_control": "skip_uncompute",
+        "post_sha256": "a1f43a64984f2d98d953959a1027ee8a4d9b565b4e2978efd26dc1c3f8ba4405",
+        "pre_sha256": "4042b22b35aa54bef03cb7d7ae13a3762dbedb2b73b7711b79bdf7881fceae21",
+        "restore_err": 49.412872314453125,
+        "sha256_match": false
+      },
+      "mlp_baseline": {
+        "action_acc": 0.265625,
+        "joint_action": 0.0,
+        "joint_all": 0.0,
+        "max_restore_err": 3.0502386467486353,
+        "n_episodes": 256,
+        "probe_acc": 0.36328125,
+        "sha256_restore_rate": 0.0
+      },
+      "seed": 7802
+    },
+    {
+      "buddy_in_dist": {
+        "action_acc": 1.0,
+        "joint_action": 1.0,
+        "joint_all": 1.0,
+        "max_restore_err": 0.0,
+        "n_episodes": 256,
+        "probe_acc": 1.0,
+        "sha256_restore_rate": 1.0
+      },
+      "buddy_ood_8x": {
+        "action_acc": 1.0,
+        "joint_action": 1.0,
+        "joint_all": 1.0,
+        "max_restore_err": 0.0,
+        "n_episodes": 256,
+        "probe_acc": 1.0,
+        "sha256_restore_rate": 1.0
+      },
+      "buddy_sample_telemetry": {
+        "current_depth": 0,
+        "max_depth_reached": 2,
+        "max_restore_err": 0.0,
+        "n_branches_speculated": 5,
+        "n_nested_branches": 5,
+        "sha256_verified": true,
+        "snapshot_bytes_saved": 1280
+      },
+      "buddy_train_loss_start_end": [
+        2.5455,
+        0.0001
+      ],
+      "causal_matched_pairs": {
+        "corrupt_acc": 0.62109375,
+        "cut_acc": 0.265625,
+        "intact_acc": 1.0,
+        "n_episodes": 256,
+        "n_pairs": 128,
+        "rescue_agreement": 1.0,
+        "twin_flip_to_donor_target_rate": 1.0,
+        "unrelated_donor_hit_other_target_rate": 0.2421875
+      },
+      "elapsed_s": 53.09,
+      "gru_baseline": {
+        "action_acc": 0.23828125,
+        "joint_action": 0.0,
+        "joint_all": 0.0,
+        "max_restore_err": 4.82871393324803,
+        "n_episodes": 256,
+        "probe_acc": 0.4140625,
+        "sha256_restore_rate": 0.0
+      },
+      "hfs5_mount": {
+        "generation": 1,
+        "holo_bytes": 64960,
+        "holo_sha256": "6b6a5a949325a4a8f75d86a2ec8e0bbe80f8d21285988311bf08696dc5ddcf03",
+        "mount_ms": 1.24,
+        "n_4k_aligned": 21,
+        "n_tensors_loaded": 21,
+        "n_zero_copy_ro_views": 21,
+        "super_root_sha256": "4fe7c92fd327fb5b2ffe5d43fcb929cea746f1c1631fbf9a1c879ae449a01625"
+      },
+      "kill_skip_uncompute": {
+        "id": "test_0_a",
+        "kill_control": "skip_uncompute",
+        "post_sha256": "0958f0a39f21ade05ec012a87ca55155908079b8fdfc363f6cdde585b308de8c",
+        "pre_sha256": "4042b22b35aa54bef03cb7d7ae13a3762dbedb2b73b7711b79bdf7881fceae21",
+        "restore_err": 73.00993347167969,
+        "sha256_match": false
+      },
+      "mlp_baseline": {
+        "action_acc": 0.21875,
+        "joint_action": 0.0,
+        "joint_all": 0.0,
+        "max_restore_err": 3.9259969993923276,
+        "n_episodes": 256,
+        "probe_acc": 0.33984375,
+        "sha256_restore_rate": 0.0
+      },
+      "seed": 7803
+    }
+  ],
+  "schema": "cat-chat-buddy-loop-results-v1",
+  "total_elapsed_s": 247.49
+}
