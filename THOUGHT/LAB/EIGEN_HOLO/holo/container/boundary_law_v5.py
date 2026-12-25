@@ -47,6 +47,7 @@ from .closure_geometry_v5 import (
     decompose_closure_and_geometry,
     run_phase13_closure_geometry_suite,
 )
+from .field_lift_m_m_v5 import verify_track1_field_lift_obstruction_suite
 from .holo_v5 import HoloDriveV5
 from .proof_v5 import (
     attach_proof_bundle,
@@ -1532,7 +1533,7 @@ def verify_boundary_law_lean(
             "zero_bv_decide": zero_bv_decide,
             "n_declared_theorems": len(declared_theorems),
             "lean_executed": False,
-            "ok": bool(non_ascii == 0 and zero_sorry and zero_native_decide and zero_bv_decide and len(declared_theorems) >= 58),
+            "ok": bool(non_ascii == 0 and zero_sorry and zero_native_decide and zero_bv_decide and len(declared_theorems) >= 62),
         }
 
     t0 = time.perf_counter()
@@ -1580,8 +1581,8 @@ def verify_boundary_law_lean(
         and zero_bv_decide
         and not has_sorry_ax
         and not has_nonstandard_ax
-        and len(declared_theorems) >= 58
-        and len(axiom_reports) >= 58
+        and len(declared_theorems) >= 62
+        and len(axiom_reports) >= 62
     )
     return {
         "lean_file": str(lp),
@@ -1650,6 +1651,11 @@ def verify_unified_boundary_law(
         n_track2_seeds=40,
     )
     phase21_strikes = run_phase21_three_strike_suite(seed=seed, n_arena_seeds=6)
+    track1_field_lift = verify_track1_field_lift_obstruction_suite(
+        n_m6_samples=4096,
+        seed=seed,
+        include_live_frob_ranks=True,
+    )
     law3_ok = bool(
         syn["experiment_1A_multipass_sign_flip"]["all_exact_opposite_sign_and_zero_leak"]
         and syn["experiment_1B_tensor_workspace_adaptive_routing"]["all_falsifiers_verified"]
@@ -1662,6 +1668,7 @@ def verify_unified_boundary_law(
         and f7_e5_h2["ok"]
         and compass_3layer["ok"]
         and phase21_strikes["ok"]
+        and track1_field_lift["ok"]
     )
 
     eh = run_entropy_primacy_and_two_channel_audit(seed=seed)
@@ -1687,7 +1694,7 @@ def verify_unified_boundary_law(
 
     all_ok = bool(lean_res["ok"] and law1_ok and law2_ok and law3_ok and law4_ok and law5_ok)
     return {
-        "schema": "hfs5.phase21.unified_boundary_law_audit.v6",
+        "schema": "hfs5.phase22.unified_boundary_law_audit.v7",
         "ok": all_ok,
         "c_wall_0_to_4_crossed": False,
         "elapsed_sec": round(time.perf_counter() - t0, 3),
@@ -1719,6 +1726,7 @@ def verify_unified_boundary_law(
                 "cook_mertz_f7_quartic_e5_and_height2": f7_e5_h2,
                 "three_layer_support_normalized_compass": compass_3layer,
                 "phase21_three_strike_suite": phase21_strikes,
+                "phase22_track1_field_lift_obstruction": track1_field_lift,
             },
             "law4_entropy_primacy_and_noncollapsing_height": {
                 "ok": law4_ok,
@@ -1764,7 +1772,7 @@ def seal_boundary_law_proof_cartridge(
     lean_core = audit["lean_437_formal_core"]
     drv = HoloDriveV5.create(
         out_p,
-        note="Track-3 Unified Boundary-Crossing Law v6 (58/58 Lean 4.37.1) Proof-Carrying Cartridge",
+        note="Track-3 Unified Boundary-Crossing Law v7 (62/62 Lean 4.37.1) Proof-Carrying Cartridge",
         compress_codec=resolve_compress_codec(codec),
     )
     try:
@@ -1783,14 +1791,15 @@ def seal_boundary_law_proof_cartridge(
         )
         attach_proof_bundle(
             drv,
-            proof_id="UnifiedBoundaryLawV5.all_58_theorems",
+            proof_id="UnifiedBoundaryLawV5.all_62_theorems",
             claim=(
                 "Five Unified Boundary-Crossing Laws (Parity/Quadrature, Universal MET_4=CUT_4 & "
                 "End-to-End Grain PGL(2,7) No-Go, Universal Gibbs/KL + Pigeonhole Amari Ceiling + "
                 "Support-Hole KL Floor + 3-Layer Top-Shell Compass + Unbiased U-Statistic Walsh "
-                "Engine up to T=22+ + All-n Mobius Wall + Cook-Mertz d=3/d=4/Height-2, Arbitrary-Dim "
-                "SNF & Scale Invariance, Weighted Vector CAT(0) + Cauchy-Schwarz Gate-then-Barycenter "
-                "& Native EigenBuddy Hybrid Fusion); C-Wall 0..4 remain OPEN."
+                "Engine up to T=22+ + F_4/M_2(F_4) 9/10 & M_2(F_8) 21/22 3(2^(m/2)-1) Obstruction + "
+                "All-n Mobius Wall + Cook-Mertz d=3/d=4/Height-2, Arbitrary-Dim SNF & Scale Invariance, "
+                "Weighted Vector CAT(0) + Cauchy-Schwarz Gate-then-Barycenter + Universal Q16 4-Shear "
+                "Multi-Layer Restoration); C-Wall 0..4 remain OPEN."
             ),
             lean_receipt={
                 "lean_toolchain": "4.37.1",
@@ -1809,6 +1818,7 @@ def seal_boundary_law_proof_cartridge(
                 {"name": "law3_cook_mertz_f7_quartic_e5_and_height2", "passed": bool(audit["laws"]["law3_closure_extremality_and_catalytic_duality"]["cook_mertz_f7_quartic_e5_and_height2"]["ok"])},
                 {"name": "law3_law5_three_layer_compass_and_decoy_rejection", "passed": bool(audit["laws"]["law3_closure_extremality_and_catalytic_duality"]["three_layer_support_normalized_compass"]["ok"])},
                 {"name": "phase21_three_strike_poly_walsh_and_hybrid_arena", "passed": bool(audit["laws"]["law3_closure_extremality_and_catalytic_duality"]["phase21_three_strike_suite"]["ok"])},
+                {"name": "phase22_track1_field_lift_m_m_obstruction", "passed": bool(audit["laws"]["law3_closure_extremality_and_catalytic_duality"]["phase22_track1_field_lift_obstruction"]["ok"])},
                 {"name": "law4_entropy_height_noncollapse", "passed": bool(audit["laws"]["law4_entropy_primacy_and_noncollapsing_height"]["ok"])},
                 {"name": "law5_cat0_barycenter", "passed": bool(audit["laws"]["law5_cat0_nonassociativity_and_barycenter"]["ok"])},
             ],
@@ -1827,9 +1837,10 @@ def seal_boundary_law_proof_cartridge(
                 "f7_e5_height2_ok": True,
                 "three_layer_compass_ok": True,
                 "phase21_three_strikes_ok": True,
+                "phase22_track1_field_lift_ok": True,
             }
         )
-        drv.commit(note="commit Unified Boundary-Crossing Law v6 (58/58 Lean) payload and proof bundle")
+        drv.commit(note="commit Unified Boundary-Crossing Law v7 (62/62 Lean) payload and proof bundle")
     finally:
         drv.close()
 
@@ -1837,13 +1848,13 @@ def seal_boundary_law_proof_cartridge(
         out_p,
         privkey_pem,
         signer_id=signer_id,
-        note="Signed Track-3 Unified Boundary-Crossing Law v6 (58/58 Lean) proof-carrying .holo v5 cartridge",
+        note="Signed Track-3 Unified Boundary-Crossing Law v7 (62/62 Lean) proof-carrying .holo v5 cartridge",
     )
     verify_res = verify_holo_proof_and_signature(out_p, pubkey_pem)
     pb = verify_res.get("proof_bundle") or {}
     return {
         "ok": bool(verify_res["ok"]),
-        "schema": "hfs5.phase21.boundary_law_proof_cartridge.v6",
+        "schema": "hfs5.phase22.boundary_law_proof_cartridge.v7",
         "out_holo": str(out_p),
         "bytes": out_p.stat().st_size,
         "signed_super_root_sha256": sign_res["signed_target_super_root_sha256"],

@@ -31,6 +31,7 @@ from EIGEN_HOLO.holo.container.boundary_law_v5 import (
     seal_boundary_law_proof_cartridge,
 )
 from EIGEN_HOLO.holo.container.closure_geometry_v5 import audit_holo_drive_three_axis_acg
+from EIGEN_HOLO.holo.container.field_lift_m_m_v5 import verify_track1_field_lift_obstruction_suite
 from EIGEN_HOLO.holo.container.proof_v5 import generate_ed25519_keypair
 from EIGEN_HOLO.holo.container.witness_compass_v5 import (
     _codes15_to_incidence_matrix,
@@ -508,6 +509,18 @@ class EigenBuddyRuntimeV5:
         """Table-free polynomial-time unbiased Walsh + F_2-rank + Renyi-2 compass for arbitrary T."""
         return score_polynomial_unbiased_walsh_compass(
             y_mat, max_order=max_order, exact_population=exact_population
+        )
+
+    @staticmethod
+    def audit_track1_field_lifts(
+        n_m6_samples: int = 4096,
+        seed: int = 20261225,
+    ) -> Dict[str, Any]:
+        """Zero-PyTorch Track-1 audit of M_2(F_4) 9/10, M_2(F_8) 21/22 dual, and Frob-linearized obstruction."""
+        return verify_track1_field_lift_obstruction_suite(
+            n_m6_samples=n_m6_samples,
+            seed=seed,
+            include_live_frob_ranks=True,
         )
 
     def consolidate_cat0_top_shell_weighted(

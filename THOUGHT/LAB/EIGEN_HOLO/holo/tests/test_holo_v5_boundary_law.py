@@ -31,23 +31,24 @@ from EIGEN_HOLO.holo.container import (
     verify_catos_v436_sym5_alt6_bridge,
     verify_catos_v437_bipartite_and_cook_mertz_e4_bridge,
     verify_cook_mertz_f7_quartic_e5_and_height2_law,
+    verify_track1_field_lift_obstruction_suite,
 )
 from EIGEN_HOLO.holo.container.cli import run_cli
 
 
-def test_boundary_law_lean_437_all_58_theorems_zero_warnings() -> None:
+def test_boundary_law_lean_437_all_62_theorems_zero_warnings() -> None:
     res = verify_boundary_law_lean(run_compiler=True)
     assert res["ok"] is True
     assert res["non_ascii_bytes"] == 0
     assert res["zero_sorry"] is True
     assert res["zero_native_decide"] is True
     assert res["zero_bv_decide"] is True
-    assert res["n_declared_theorems"] == 58
+    assert res["n_declared_theorems"] == 62
     if res["lean_executed"]:
         assert res["returncode"] == 0
         assert res["stderr_lines"] == []
         assert res["warning_count"] == 0
-        assert res["n_axiom_reports"] == 58
+        assert res["n_axiom_reports"] == 62
         assert res["zero_sorryAx"] is True
         assert res["zero_nonstandard_axioms"] is True
 
@@ -209,6 +210,41 @@ def test_phase21_three_strike_suite_poly_walsh_and_native_hybrid_arena(capsys) -
     assert cli_p21["ok"] is True
 
 
+def test_phase22_track1_field_lift_m_m_obstruction_suite(capsys) -> None:
+    res = verify_track1_field_lift_obstruction_suite(n_m6_samples=4096, seed=20261225)
+    assert res["ok"] is True
+    m4 = res["m4_M2F4"]
+    assert m4["full_space_feasible"] is True and m4["full_space_plucker_rank"] == 35
+    assert m4["exhaustive_mitm_proven_unsat_le"] == 8 and m4["exact_t_odd_star"] == 9
+    assert m4["nonsym_9_10_witness"]["exact_all_minors_ok"] is True
+    assert m4["nonsym_9_10_witness"]["is_non_symmetric"] is True
+    assert m4["sym_9_10_witness"]["exact_all_minors_ok"] is True
+    assert m4["sym_9_10_witness"]["n_symmetric_matrices"] == 9
+    assert m4["all_65536_M4_odd_parity"] == 1.0
+    assert m4["poly_compass"]["f2_affine_rank"] == 9
+
+    m6 = res["m6_M2F8_dual_21_22"]
+    assert m6["nonsym_dual_witness"]["exact_all_minors_ok"] is True
+    assert m6["nonsym_dual_witness"]["is_trace_self_adjoint_all"] is False
+    assert m6["sym_ref_witness"]["exact_all_minors_ok"] is True
+    assert m6["sym_ref_witness"]["is_trace_self_adjoint_all"] is True
+    assert m6["random_M6_odd_parity"] == 1.0
+    assert m6["poly_compass"]["f2_affine_rank"] == 21
+    assert m6["poly_compass"]["W4"] > 1.0
+
+    frob = res["frob_linearized_rank_and_unsat_census"]
+    assert frob["M6_M2F8_FULL_nonsym_FrobC6"]["plucker_rank"] == 39
+    assert frob["M6_Sym3F4_FULL_FrobC6"]["plucker_rank"] == 36
+    assert frob["M5_SymGab53_c1_FrobC5"]["plucker_rank"] == 23
+    assert res["scaling_law_3_q_minus_1"]["breaks_sqrt_barrier"] is False
+
+    # CLI smoke test for `field-lift-audit`
+    rc = run_cli(["field-lift-audit", "--n-m6-samples", "2048"])
+    assert rc == 0
+    cli_fl = json.loads(capsys.readouterr().out)
+    assert cli_fl["ok"] is True
+
+
 def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, capsys) -> None:
     priv, pub = generate_ed25519_keypair()
     _, wrong_pub = generate_ed25519_keypair()
@@ -224,7 +260,7 @@ def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, cap
     assert sealed["ok"] is True
     assert sealed["signature_verified"] is True
     assert sealed["proof_bundle_verified"] is True
-    assert sealed["proof_bundle"]["proof_id"] == "UnifiedBoundaryLawV5.all_58_theorems"
+    assert sealed["proof_bundle"]["proof_id"] == "UnifiedBoundaryLawV5.all_62_theorems"
     assert out_holo.exists()
 
     laws = sealed["audit"]["laws"]
@@ -236,14 +272,15 @@ def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, cap
     assert laws["law3_closure_extremality_and_catalytic_duality"]["cook_mertz_f7_quartic_e5_and_height2"]["ok"] is True
     assert laws["law3_closure_extremality_and_catalytic_duality"]["three_layer_support_normalized_compass"]["ok"] is True
     assert laws["law3_closure_extremality_and_catalytic_duality"]["phase21_three_strike_suite"]["ok"] is True
+    assert laws["law3_closure_extremality_and_catalytic_duality"]["phase22_track1_field_lift_obstruction"]["ok"] is True
     assert laws["law4_entropy_primacy_and_noncollapsing_height"]["ok"] is True
     assert laws["law5_cat0_nonassociativity_and_barycenter"]["ok"] is True
     assert sealed["audit"]["c_wall_0_to_4_crossed"] is False
 
     # Fail-closed loader check: succeeds with right key, fails with wrong key
     loaded = load_and_verify_boundary_law_cartridge(out_holo, pub)
-    assert loaded["ok"] is True and loaded["n_lean_theorems"] == 58
-    assert loaded["n_controls_passed"] == 10
+    assert loaded["ok"] is True and loaded["n_lean_theorems"] == 62
+    assert loaded["n_controls_passed"] == 11
     assert "boundary_law.catos_v437_alt8_codes" in loaded["witness_tensor_shapes"]
     with pytest.raises(ValueError):
         load_and_verify_boundary_law_cartridge(out_holo, wrong_pub)
@@ -284,10 +321,10 @@ def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) 
     with pytest.raises(ValueError):
         rt.consolidate_cat0_certified(np.zeros((8, 8), dtype=np.float32), [np.ones((8, 8), dtype=np.float32)] * 3)
 
-    # 3. Seal & load verified Ed25519 cartridge into runtime (run_lean=False keeps test fast; 58/58 tested above)
+    # 3. Seal & load verified Ed25519 cartridge into runtime (run_lean=False keeps test fast; 62/62 tested above)
     sealed_rt = rt.seal_boundary_law_cartridge(run_lean=False, n_mc=20, n_f7_samples=200_000)
     assert sealed_rt["ok"] is True
-    assert sealed_rt["cert"]["n_lean_theorems"] == 58
+    assert sealed_rt["cert"]["n_lean_theorems"] == 62
 
     # 4. Enforce all 5 certified Boundary-Crossing Laws + quantitative 3-layer support-hole gate
     assert rt.gate_action_by_boundary_law("readout_parity_check", {"requires_odd_phase": True, "channel_is_even_only": True})["allowed"] is False
@@ -329,7 +366,7 @@ def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) 
     merged, meta = rt.consolidate_cat0_certified(w0, specs)
     assert merged.shape == (16, 16)
     assert meta["boundary_law_gate"]["allowed"] is True
-    assert meta["boundary_law_gate"]["proof_id"] == "UnifiedBoundaryLawV5.all_58_theorems"
+    assert meta["boundary_law_gate"]["proof_id"] == "UnifiedBoundaryLawV5.all_62_theorems"
 
     # 6. Top-shell proportional & Gate-then-Barycenter CAT(0) zero huge adversarial decoy with EXACT zero drift!
     huge_decoy = w0 + 1000.0 * np.ones((16, 16), dtype=np.float32)
@@ -372,3 +409,5 @@ def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) 
         rank=2,
     )
     assert pack_res["n_skills"] == 4
+    fl_rt = rt.audit_track1_field_lifts(n_m6_samples=2048)
+    assert fl_rt["ok"] is True and fl_rt["m4_M2F4"]["exact_t_odd_star"] == 9

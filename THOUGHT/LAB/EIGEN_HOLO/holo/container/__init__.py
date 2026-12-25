@@ -186,6 +186,11 @@ from .atg_smith_plucker_v5 import (
     generate_board_brief,
     verify_atg_four_point_plucker_abc,
 )
+from .field_lift_m_m_v5 import (
+    embed_m2_f4_tuples,
+    verify_track1_field_lift_obstruction_suite,
+    verify_witness_all_minors_f2,
+)
 from .boundary_law_v5 import (
     audit_specialist_blind_two_channel,
     compile_literal_eigenbuddy_weights,
@@ -402,5 +407,8 @@ __all__ = [
     "verify_holo_proof_and_signature",
     "verify_spc_handshake",
     "verify_stella_parity_control_and_amari_decomposition",
+    "verify_track1_field_lift_obstruction_suite",
     "verify_unified_boundary_law",
+    "verify_witness_all_minors_f2",
+    "embed_m2_f4_tuples",
 ]
