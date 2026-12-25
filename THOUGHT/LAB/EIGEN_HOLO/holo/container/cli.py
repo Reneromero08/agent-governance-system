@@ -44,6 +44,11 @@ from .closure_geometry_v5 import (
     audit_holo_drive_three_axis_acg,
     run_phase13_closure_geometry_suite,
 )
+from .witness_compass_v5 import (
+    export_lean_rational_extremality_cert,
+    index_witness_cartridges,
+    run_cross_dimension_m2_to_m6_e3_probe,
+)
 from .spec_v5 import resolve_compress_codec
 from .universal import (
     import_hfs4_into_v5,
@@ -210,10 +215,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_ca = sub.add_parser("closure-audit", help="Run Phase 13 Closure-Max-Entropy Extremality, Amari IPF, Primon closure-null, and T5 leakage meter")
     p_ca.add_argument("--n-mc", type=int, default=200)
     p_ca.add_argument("--seed", type=int, default=20261225)
+    p_ca.add_argument("--strict", action="store_true", help="Fail-closed (exit 1) if any cross-lab anti-shortcut control fails")
 
     p_3a = sub.add_parser("acg-3axis", help="Run 3-Axis ACG telemetry (Closure Lock x Beyond-Closure Geometry x Arakelov Height) on an HFS5 drive")
     p_3a.add_argument("path", type=Path)
     p_3a.add_argument("--max-tensors", type=int, default=12)
+
+    p_wp = sub.add_parser("witness-probe", help="Run cross-dimension m=2..6 E_3 multi-body synergy & exact Amari truncation probe")
+    p_wp.add_argument("--seed", type=int, default=20261225)
+
+    p_wi = sub.add_parser("witness-index", help="Scan a directory of HoloWitnessCartridge .holo files into a ranked cross-lane leaderboard")
+    p_wi.add_argument("root", type=Path)
+
+    p_lc = sub.add_parser("lean-cert", help="Export exact zero-float rational witness certificates and Lean 4.37.1 extremality skeleton")
 
     return p
 
@@ -375,8 +389,33 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
         )
     elif args.cmd == "closure-audit":
         res = run_phase13_closure_geometry_suite(n_mc=args.n_mc, seed=args.seed)
+        if args.strict:
+            st = res["stella_m4_verification_and_amari"]
+            pr3 = res["primon_closure_conditioned_audit"]["by_M_bins"][3]["exact_discrete_mod_closure_amari"]
+            t5 = res["t5_closure_geometry_meter"]
+            m5 = res["catos_v433_m5_basin_geometry"]
+            strict_checks = {
+                "stella_parity_control_confirmed": bool(st["deepseek_adelic_20261225012106_confirmed"]),
+                "stella_extremality_exact": bool(st["extremality_theorem"]["exact"]),
+                "primon_m3_extremality_exact": bool(pr3["extremality_theorem_exact"]),
+                "primon_m3_significant_beyond_closure": bool(pr3["significant_beyond_closure_geometry"]),
+                "t5_all_extremality_checks_passed": bool(t5["all_t5_extremality_checks_passed"]),
+                "catos_m5_monotonic_or_skipped": bool(
+                    m5.get("skipped", False) or m5.get("strict_monotonic_G_geom_with_lower_violations", False)
+                ),
+            }
+            all_ok = all(strict_checks.values())
+            res["strict_anti_shortcut_gate"] = {"ok": all_ok, "checks": strict_checks}
+            print(json.dumps(res, indent=2, sort_keys=True))
+            return 0 if all_ok else 1
     elif args.cmd == "acg-3axis":
         res = audit_holo_drive_three_axis_acg(args.path, max_tensors=args.max_tensors)
+    elif args.cmd == "witness-probe":
+        res = run_cross_dimension_m2_to_m6_e3_probe(seed=args.seed)
+    elif args.cmd == "witness-index":
+        res = index_witness_cartridges(args.root)
+    elif args.cmd == "lean-cert":
+        res = export_lean_rational_extremality_cert()
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2
