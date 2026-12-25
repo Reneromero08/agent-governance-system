@@ -1,0 +1,609 @@
+{
+  "research_gate": "diagnostic CatOS v4.36 asymptotic Sym_m(F_2) exponent breakthrough (6^(m/6) = 1.3480^m vs 2^(m/2) = 1.4142^m for ALL m >= 5, certified in pure zero-Mathlib Lean 4.37.1 8/8), exact decisions t_odd*(Sym_5) = 5 / t_even*(Sym_5) = 6 (0/32,768 + exhaustive 1.15e18 LB) and t_odd*(Alt_6) = 5 / t_even*(Alt_6) = 6 (14-edge ultra-sparse witness, 0/2,097,152 + exhaustive 32,768^4 LB), live Sym_12 36-matrix direct-sum verification, general M_m rank/Cov_2/kappa_3 audit, anti-reward-hacking autopsies (Alt_8 1/127 shifted-Alt_6 & Non-Sym M_5 3/251 exact det_2 residual), and Neon Phase-14 E_3 compass + strict closure-audit verification",
+  "version": "catos_v436_sym_asymptotic_and_general_audit",
+  "passed": true,
+  "total_wall_sec": 10.73,
+  "gpu_meta": {
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "free_vram_before_mib": 11043,
+    "total_vram_mib": 11909,
+    "granted_vram_mib": 9507,
+    "desktop_reserve_mib": 1536,
+    "memory_fraction_cap": 0.7983
+  },
+  "part_1_general_witness_and_rank_audit": {
+    "known_exact_witness_profiles": [
+      {
+        "name": "s3_m2",
+        "m": 2,
+        "t": 3,
+        "symmetric_count": 3,
+        "rank_histogram": {
+          "2": 3
+        },
+        "diff_rank_histogram": {
+          "2": 3
+        }
+      },
+      {
+        "name": "s6_m3",
+        "m": 3,
+        "t": 6,
+        "symmetric_count": 6,
+        "rank_histogram": {
+          "2": 3,
+          "3": 3
+        },
+        "diff_rank_histogram": {
+          "2": 9,
+          "3": 6
+        }
+      },
+      {
+        "name": "s9_m4",
+        "m": 4,
+        "t": 9,
+        "symmetric_count": 9,
+        "rank_histogram": {
+          "2": 6,
+          "4": 3
+        },
+        "diff_rank_histogram": {
+          "2": 9,
+          "4": 27
+        }
+      },
+      {
+        "name": "m4_v424",
+        "m": 4,
+        "t": 8,
+        "symmetric_count": 8,
+        "rank_histogram": {
+          "0": 1,
+          "3": 2,
+          "4": 5
+        },
+        "diff_rank_histogram": {
+          "3": 8,
+          "4": 20
+        }
+      },
+      {
+        "name": "m4_stella",
+        "m": 4,
+        "t": 8,
+        "symmetric_count": 8,
+        "rank_histogram": {
+          "0": 1,
+          "3": 4,
+          "4": 3
+        },
+        "diff_rank_histogram": {
+          "3": 16,
+          "4": 12
+        }
+      },
+      {
+        "name": "s14_m5",
+        "m": 5,
+        "t": 14,
+        "symmetric_count": 2,
+        "rank_histogram": {
+          "4": 7,
+          "5": 7
+        },
+        "diff_rank_histogram": {
+          "3": 7,
+          "4": 42,
+          "5": 42
+        }
+      },
+      {
+        "name": "s20_m6",
+        "m": 6,
+        "t": 20,
+        "symmetric_count": 8,
+        "rank_histogram": {
+          "2": 3,
+          "3": 10,
+          "6": 7
+        },
+        "diff_rank_histogram": {
+          "2": 9,
+          "3": 13,
+          "4": 5,
+          "5": 45,
+          "6": 118
+        }
+      },
+      {
+        "name": "s30_m7",
+        "m": 7,
+        "t": 30,
+        "symmetric_count": 2,
+        "rank_histogram": {
+          "6": 15,
+          "7": 15
+        },
+        "diff_rank_histogram": {
+          "4": 15,
+          "6": 210,
+          "7": 210
+        }
+      },
+      {
+        "name": "s39_m8",
+        "m": 8,
+        "t": 39,
+        "symmetric_count": 11,
+        "rank_histogram": {
+          "2": 6,
+          "4": 18,
+          "8": 15
+        },
+        "diff_rank_histogram": {
+          "2": 9,
+          "4": 42,
+          "6": 108,
+          "7": 63,
+          "8": 519
+        }
+      },
+      {
+        "name": "m8_t37",
+        "m": 8,
+        "t": 37,
+        "symmetric_count": 9,
+        "rank_histogram": {
+          "3": 2,
+          "4": 20,
+          "8": 15
+        },
+        "diff_rank_histogram": {
+          "3": 6,
+          "4": 30,
+          "6": 16,
+          "7": 85,
+          "8": 529
+        }
+      }
+    ],
+    "all_10_exact_witnesses_have_zero_rank1_shifts_and_diffs": true,
+    "exact_m4_65536_cov2_by_rank": {
+      "rk1": 0.195705,
+      "rk2": 0.05508,
+      "rk3": 0.000393,
+      "rk4": -0.023045
+    },
+    "exact_m4_65536_kappa3_by_rank": {
+      "rk1_disjoint": {
+        "raw_E_g0g1g2": 0.197266,
+        "centered_kappa3": -0.031491
+      },
+      "rk2_disjoint": {
+        "raw_E_g0g1g2": 0.070312,
+        "centered_kappa3": -0.020169
+      },
+      "rk3_corank1": {
+        "raw_E_g0g1g2": 0.066406,
+        "centered_kappa3": -0.012052
+      },
+      "rk4_full": {
+        "raw_E_g0g1g2": 0.056641,
+        "centered_kappa3": -0.003781
+      },
+      "stella_triple": {
+        "raw_E_g0g1g2": 0.046875,
+        "centered_kappa3": -0.001523
+      }
+    },
+    "naive_f4_stella_m8_t32_negative_test": {
+      "general_M8_fails_of_200": 97,
+      "F4_block_M4_F4_fails_of_200": 98
+    },
+    "elapsed_sec": 0.44
+  },
+  "part_2_sym_asymptotic_exponent_breakthrough": {
+    "sym5_exact_decision": {
+      "t_odd_star": 5,
+      "t_even_star": 6,
+      "witness_codes_hex": [
+        "0x464",
+        "0x7d9e",
+        "0x3237",
+        "0x2a41",
+        "0x24ec"
+      ],
+      "exhaustive_32768_odd_fails": 0,
+      "exhaustive_32768_even_fails": 0,
+      "exhaustive_t4_lower_bound_hits_by_gl5_orbit": {
+        "rk1": 0,
+        "rk2_alt": 0,
+        "rk2_non": 0,
+        "rk3": 0,
+        "rk4_alt": 0,
+        "rk4_non": 0,
+        "rk5": 0
+      },
+      "exhaustive_t4_elapsed_sec": 1.63,
+      "neon_phase14_e3_compass": {
+        "n_samples": 32768,
+        "T": 6,
+        "odd_parity_frac": 1.0,
+        "mean_marginal_p": 0.423828,
+        "E_cum2_2body": 0.00014681,
+        "E_cum3_3body": 4.13e-06,
+        "mean_abs_cov2": 0.00299098,
+        "mean_abs_cum3": 0.00030975,
+        "max_abs_cum3": 0.00138964,
+        "e3_cumulant_share": 0.027388,
+        "G_geom_beyond_parity_bits": 0.00180677,
+        "closure_tightness_DTC_over_H": 1.0,
+        "O_info_bits": -3.895509,
+        "delsarte_split": {},
+        "exact_amari_on_odd_manifold": {
+          "G_geom_bits": 0.0018067728,
+          "extremality_theorem_exact": true,
+          "extremality_residual": 5.5485130379118175e-15,
+          "delta_kl_by_order_bits": {
+            "2": 0.001761824,
+            "3": 4.49488e-05,
+            "4": 0.0,
+            "5": 0.0
+          },
+          "fraction_of_G_geom_by_order": {
+            "2": 0.975122,
+            "3": 0.024878,
+            "4": 0.0,
+            "5": 0.0
+          },
+          "exact_amari_truncation_order": 3,
+          "exact_truncation_linf": 1.682681771697503e-16
+        },
+        "compass_score": 2.103469
+      }
+    },
+    "alt6_exact_decision": {
+      "t_odd_star_alt6": 5,
+      "t_even_star_alt6": 6,
+      "total_edges": 14,
+      "witness_codes_hex": [
+        "0xa00",
+        "0x4b00",
+        "0x4140",
+        "0x108000",
+        "0x108040"
+      ],
+      "witness_edges": [
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      ],
+      "exhaustive_2097152_sym6_odd_fails": 0,
+      "exhaustive_2097152_sym6_even_fails": 0,
+      "exhaustive_t4_lower_bound_hits_by_gl6_orbit": {
+        "rk2": 0,
+        "rk4": 0,
+        "rk6": 0
+      },
+      "exhaustive_t4_elapsed_sec": 0.03,
+      "neon_phase14_e3_compass_on_alt6_32768": {
+        "n_samples": 32768,
+        "T": 6,
+        "odd_parity_frac": 1.0,
+        "mean_marginal_p": 0.423828,
+        "E_cum2_2body": 0.00074727,
+        "E_cum3_3body": 2.654e-05,
+        "mean_abs_cov2": 0.00406316,
+        "mean_abs_cum3": 0.0009213,
+        "max_abs_cum3": 0.00175203,
+        "e3_cumulant_share": 0.034303,
+        "G_geom_beyond_parity_bits": 0.00972746,
+        "closure_tightness_DTC_over_H": 1.0,
+        "O_info_bits": -3.879668,
+        "delsarte_split": {},
+        "exact_amari_on_odd_manifold": {
+          "G_geom_bits": 0.0097274568,
+          "extremality_theorem_exact": true,
+          "extremality_residual": 2.8380076066980564e-15,
+          "delta_kl_by_order_bits": {
+            "2": 0.0094700467,
+            "3": 0.0002574101,
+            "4": 0.0,
+            "5": 0.0
+          },
+          "fraction_of_G_geom_by_order": {
+            "2": 0.973538,
+            "3": 0.026462,
+            "4": 0.0,
+            "5": 0.0
+          },
+          "exact_amari_truncation_order": 3,
+          "exact_truncation_linf": 5.221517662690189e-16
+        },
+        "compass_score": 2.267331
+      }
+    },
+    "asymptotic_sym_exponent_drop": {
+      "old_base_sqrt2": 1.414214,
+      "old_exponent_log2": 0.5,
+      "new_base_6_pow_1_6": 1.348006,
+      "new_exponent_log2": 0.430827,
+      "sym12_direct_sum_36_mats_mc_trials": 2000,
+      "sym12_direct_sum_36_mats_mc_fails": 0,
+      "record_ladder": [
+        {
+          "m": 2,
+          "new_sym_t_even_upper": 2,
+          "new_sym_t_odd_upper": 1,
+          "old_j2_block_upper": 2,
+          "ratio_old_over_new": 1.0
+        },
+        {
+          "m": 3,
+          "new_sym_t_even_upper": 4,
+          "new_sym_t_odd_upper": 3,
+          "old_j2_block_upper": 4,
+          "ratio_old_over_new": 1.0
+        },
+        {
+          "m": 4,
+          "new_sym_t_even_upper": 4,
+          "new_sym_t_odd_upper": 3,
+          "old_j2_block_upper": 4,
+          "ratio_old_over_new": 1.0
+        },
+        {
+          "m": 5,
+          "new_sym_t_even_upper": 6,
+          "new_sym_t_odd_upper": 5,
+          "old_j2_block_upper": 8,
+          "ratio_old_over_new": 1.3333
+        },
+        {
+          "m": 6,
+          "new_sym_t_even_upper": 6,
+          "new_sym_t_odd_upper": 5,
+          "old_j2_block_upper": 8,
+          "ratio_old_over_new": 1.3333
+        },
+        {
+          "m": 7,
+          "new_sym_t_even_upper": 12,
+          "new_sym_t_odd_upper": 11,
+          "old_j2_block_upper": 16,
+          "ratio_old_over_new": 1.3333
+        },
+        {
+          "m": 8,
+          "new_sym_t_even_upper": 12,
+          "new_sym_t_odd_upper": 11,
+          "old_j2_block_upper": 16,
+          "ratio_old_over_new": 1.3333
+        },
+        {
+          "m": 9,
+          "new_sym_t_even_upper": 24,
+          "new_sym_t_odd_upper": 23,
+          "old_j2_block_upper": 32,
+          "ratio_old_over_new": 1.3333
+        },
+        {
+          "m": 10,
+          "new_sym_t_even_upper": 24,
+          "new_sym_t_odd_upper": 23,
+          "old_j2_block_upper": 32,
+          "ratio_old_over_new": 1.3333
+        },
+        {
+          "m": 11,
+          "new_sym_t_even_upper": 36,
+          "new_sym_t_odd_upper": 35,
+          "old_j2_block_upper": 64,
+          "ratio_old_over_new": 1.7778
+        },
+        {
+          "m": 12,
+          "new_sym_t_even_upper": 36,
+          "new_sym_t_odd_upper": 35,
+          "old_j2_block_upper": 64,
+          "ratio_old_over_new": 1.7778
+        },
+        {
+          "m": 18,
+          "new_sym_t_even_upper": 216,
+          "new_sym_t_odd_upper": 215,
+          "old_j2_block_upper": 512,
+          "ratio_old_over_new": 2.3704
+        }
+      ]
+    },
+    "elapsed_sec": 4.99
+  },
+  "part_3_anti_reward_hacking_autopsies_and_neon_gate": {
+    "alt8_t7_1viol_autopsy": {
+      "codes_hex": [
+        "0x475ac07",
+        "0x67cc4bb",
+        "0x62c6a83",
+        "0x6b58ba4",
+        "0x80000",
+        "0x4a82a8a",
+        "0x630a311"
+      ],
+      "unique_count": 7,
+      "bad_edges": 0,
+      "bad_pf4": [],
+      "bad_pf6": [
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ]
+      ],
+      "pf8": 1,
+      "diagnosis": "Shifted Alt_6 witness (e_0^...^e_6) ^ (1 + e_3^e_7); NOT a T_even=8 solution; local tuning stopped honestly."
+    },
+    "nonsym_m5_t12_3viol_autopsy": {
+      "codes_hex": [
+        "0x0",
+        "0x888364",
+        "0x40100",
+        "0x890b82",
+        "0x890818",
+        "0x888060",
+        "0x8403a2",
+        "0x890b3b",
+        "0x8c8220",
+        "0x888346",
+        "0x8808e3",
+        "0x850082"
+      ],
+      "unique_count": 12,
+      "viol_251": 3,
+      "leftover_minors": [
+        {
+          "deg": 3,
+          "R": [
+            0,
+            1,
+            2
+          ],
+          "C": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "deg": 4,
+          "R": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "C": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "deg": 4,
+          "R": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "C": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "exact_residual_identity": "sum_{i=1}^{12} det_5(B + A_i) == det_2(B[3..4, 3..4] + J_2) for all B in M_5(F_2)",
+      "mc_20000_identity_mismatches": 0,
+      "mc_20000_odd_parity_frac": 0.3751,
+      "diagnosis": "Dropped Sym_5 8/251 -> Non-Sym M_5 3/251, froze over 491M evals; exact 0/251 general M_5 T=12 remains OPEN."
+    },
+    "neon_phase14_holo_closure_audit_strict": {
+      "returncode": 0,
+      "passed": true
+    },
+    "elapsed_sec": 4.0
+  },
+  "part_4_lean_437_verification": {
+    "file": "catos_v436_sym_asymptotic_exponent_theorems.lean",
+    "sha256": "641e020caa92e92a65e34502d22a4a19c6125c7c67b62ec219015c9f40113be0",
+    "returncode": 0,
+    "elapsed_sec": 1.046,
+    "non_ascii_bytes": 0,
+    "zero_sorry": true,
+    "zero_native_decide": true,
+    "zero_bv_decide": true,
+    "axiom_reports_count": 8,
+    "axiom_reports": [
+      "'CatOSv436SymAsymptotic.sym2_3_4_base_ladder_exact' depends on axioms: [propext, Classical.choice]",
+      "'CatOSv436SymAsymptotic.sym5_t5_exact_all_31_principal_minors' depends on axioms: [propext, Classical.choice]",
+      "'CatOSv436SymAsymptotic.alt6_t5_ultra_sparse_exact_all_63_principal_minors' depends on axioms: [propext,",
+      "'CatOSv436SymAsymptotic.alt6_bilinear_cross_term_cancellation' does not depend on any axioms",
+      "'CatOSv436SymAsymptotic.block_diag_product_sum_factorization' depends on axioms: [propext]",
+      "'CatOSv436SymAsymptotic.block_diag_sym_witness_lifting' depends on axioms: [propext]",
+      "'CatOSv436SymAsymptotic.all_m_sym_beats_sqrt2_exponentially' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv436SymAsymptotic.sym_concrete_record_ladder_verified' does not depend on any axioms"
+    ]
+  },
+  "honest_limits": "The strict exponential asymptotic improvement 6^(m/6) = 1.3480^m < 2^(m/2) = 1.4142^m holds for ALL symmetric inputs B in Sym_m(F_2) (m >= 5). On general non-symmetric B in M_m(F_2), beating O(2^(m/2)) asymptotically, finding exact 0-violation witnesses below 13/14 (m=5) or 19/20 (m=6), unrestricted T5, and all five C-Wall 0..4 complexity walls remain honestly OPEN."
+}
