@@ -3136,7 +3136,393 @@ theorem q16_multilayer_rollout_exact_inverse_universal (d : Nat)
     rw [(q16_four_shear_exact_inverse_universal d L (q16RolloutInv d rest st)).2]
     exact (ih st).2
 
--- Axiom audits for all 62 certified theorems:
+-- -----------------------------------------------------------------------------
+-- Phase 23 Track 1: Exact M_5(F_2) A_5-Invariant 15/16 Pentagon Witness Kernel
+-- Certification (All 250 Proper Minors = 0, Top 5x5 Det = 1, Exact A_5 Invariance)
+-- -----------------------------------------------------------------------------
+
+def mat5Bit (code : Nat) (r c : Fin 5) : Bool :=
+  ((code >>> (5 * r.val + c.val)) &&& 1) == 1
+
+def det2Sub5 (code : Nat) (r0 r1 c0 c1 : Fin 5) : Bool :=
+  xor (and (mat5Bit code r0 c0) (mat5Bit code r1 c1))
+      (and (mat5Bit code r0 c1) (mat5Bit code r1 c0))
+
+def det3Sub5 (code : Nat) (r0 r1 r2 c0 c1 c2 : Fin 5) : Bool :=
+  xor (and (mat5Bit code r0 c0) (det2Sub5 code r1 r2 c1 c2))
+      (xor (and (mat5Bit code r0 c1) (det2Sub5 code r1 r2 c0 c2))
+           (and (mat5Bit code r0 c2) (det2Sub5 code r1 r2 c0 c1)))
+
+def det4Sub5 (code : Nat) (r0 r1 r2 r3 c0 c1 c2 c3 : Fin 5) : Bool :=
+  xor (and (mat5Bit code r0 c0) (det3Sub5 code r1 r2 r3 c1 c2 c3))
+      (xor (and (mat5Bit code r0 c1) (det3Sub5 code r1 r2 r3 c0 c2 c3))
+           (xor (and (mat5Bit code r0 c2) (det3Sub5 code r1 r2 r3 c0 c1 c3))
+                (and (mat5Bit code r0 c3) (det3Sub5 code r1 r2 r3 c0 c1 c2))))
+
+def det5F2 (code : Nat) : Bool :=
+  let i0 : Fin 5 := Fin.mk 0 (by decide)
+  let i1 : Fin 5 := Fin.mk 1 (by decide)
+  let i2 : Fin 5 := Fin.mk 2 (by decide)
+  let i3 : Fin 5 := Fin.mk 3 (by decide)
+  let i4 : Fin 5 := Fin.mk 4 (by decide)
+  xor (and (mat5Bit code i0 i0) (det4Sub5 code i1 i2 i3 i4 i1 i2 i3 i4))
+      (xor (and (mat5Bit code i0 i1) (det4Sub5 code i1 i2 i3 i4 i0 i2 i3 i4))
+           (xor (and (mat5Bit code i0 i2) (det4Sub5 code i1 i2 i3 i4 i0 i1 i3 i4))
+                (xor (and (mat5Bit code i0 i3) (det4Sub5 code i1 i2 i3 i4 i0 i1 i2 i4))
+                     (and (mat5Bit code i0 i4) (det4Sub5 code i1 i2 i3 i4 i0 i1 i2 i3)))))
+
+def allFin5List : List (Fin 5) :=
+  [Fin.mk 0 (by decide), Fin.mk 1 (by decide), Fin.mk 2 (by decide),
+   Fin.mk 3 (by decide), Fin.mk 4 (by decide)]
+
+def pairsFin5 : List (Prod (Fin 5) (Fin 5)) :=
+  let f0 : Fin 5 := Fin.mk 0 (by decide)
+  let f1 : Fin 5 := Fin.mk 1 (by decide)
+  let f2 : Fin 5 := Fin.mk 2 (by decide)
+  let f3 : Fin 5 := Fin.mk 3 (by decide)
+  let f4 : Fin 5 := Fin.mk 4 (by decide)
+  [(f0, f1), (f0, f2), (f0, f3), (f0, f4), (f1, f2),
+   (f1, f3), (f1, f4), (f2, f3), (f2, f4), (f3, f4)]
+
+def triplesFin5 : List (Prod (Fin 5) (Prod (Fin 5) (Fin 5))) :=
+  let f0 : Fin 5 := Fin.mk 0 (by decide)
+  let f1 : Fin 5 := Fin.mk 1 (by decide)
+  let f2 : Fin 5 := Fin.mk 2 (by decide)
+  let f3 : Fin 5 := Fin.mk 3 (by decide)
+  let f4 : Fin 5 := Fin.mk 4 (by decide)
+  [(f0, (f1, f2)), (f0, (f1, f3)), (f0, (f1, f4)), (f0, (f2, f3)), (f0, (f2, f4)),
+   (f0, (f3, f4)), (f1, (f2, f3)), (f1, (f2, f4)), (f1, (f3, f4)), (f2, (f3, f4))]
+
+def quadsFin5 : List (Prod (Fin 5) (Prod (Fin 5) (Prod (Fin 5) (Fin 5)))) :=
+  let f0 : Fin 5 := Fin.mk 0 (by decide)
+  let f1 : Fin 5 := Fin.mk 1 (by decide)
+  let f2 : Fin 5 := Fin.mk 2 (by decide)
+  let f3 : Fin 5 := Fin.mk 3 (by decide)
+  let f4 : Fin 5 := Fin.mk 4 (by decide)
+  [(f0, (f1, (f2, f3))), (f0, (f1, (f2, f4))), (f0, (f1, (f3, f4))),
+   (f0, (f2, (f3, f4))), (f1, (f2, (f3, f4)))]
+
+def m5A5Pentagon15 : List Nat :=
+  [0x32aa98, 0x536132, 0x61c70c, 0x990d94, 0xaa2626, 0xc8c8aa, 0xfbefbe,
+   0x1041041, 0x136bad9, 0x1577173, 0x165d74d, 0x19d1dd5, 0x1ae3667, 0x1ccd8eb, 0x1ffffff]
+
+def permG5 (i : Fin 5) : Fin 5 :=
+  Fin.mk ((i.val + 1) % 5) (Nat.mod_lt _ (by decide))
+
+def permG3 (i : Fin 5) : Fin 5 :=
+  match i.val with
+  | 0 => Fin.mk 1 (by decide)
+  | 1 => Fin.mk 2 (by decide)
+  | 2 => Fin.mk 0 (by decide)
+  | 3 => Fin.mk 3 (by decide)
+  | _ => Fin.mk 4 (by decide)
+
+def conjCode5 (p : Fin 5 -> Fin 5) (code : Nat) : Nat :=
+  allFin5List.foldl (fun acc r =>
+    allFin5List.foldl (fun acc2 c =>
+      if mat5Bit code (p r) (p c) then acc2 + (1 <<< (5 * r.val + c.val)) else acc2) acc) 0
+
+def checkM5A5Pentagon15All251 : Bool :=
+  let okLen := m5A5Pentagon15.length == 15
+  let okDist := allDistinctList (0 :: m5A5Pentagon15)
+  let okG5 := m5A5Pentagon15.all (fun c => m5A5Pentagon15.any (fun x => x == conjCode5 permG5 c))
+  let okG3 := m5A5Pentagon15.all (fun c => m5A5Pentagon15.any (fun x => x == conjCode5 permG3 c))
+  let ok1 := allFin5List.all (fun r => allFin5List.all (fun c =>
+    not (xorBoolList (m5A5Pentagon15.map (fun code => mat5Bit code r c)))))
+  let ok2 := pairsFin5.all (fun rp => pairsFin5.all (fun cp =>
+    not (xorBoolList (m5A5Pentagon15.map (fun code => det2Sub5 code rp.1 rp.2 cp.1 cp.2)))))
+  let ok3 := triplesFin5.all (fun rt => triplesFin5.all (fun ct =>
+    not (xorBoolList (m5A5Pentagon15.map (fun code =>
+      det3Sub5 code rt.1 rt.2.1 rt.2.2 ct.1 ct.2.1 ct.2.2)))))
+  let ok4 := quadsFin5.all (fun rq => quadsFin5.all (fun cq =>
+    not (xorBoolList (m5A5Pentagon15.map (fun code =>
+      det4Sub5 code rq.1 rq.2.1 rq.2.2.1 rq.2.2.2 cq.1 cq.2.1 cq.2.2.1 cq.2.2.2)))))
+  let ok5 := xorBoolList (m5A5Pentagon15.map det5F2)
+  okLen && okDist && okG5 && okG3 && ok1 && ok2 && ok3 && ok4 && ok5
+
+-- THEOREM 63: Exact Kernel Certification of the A_5-Invariant 15/16 Pentagon Witness on
+-- FULL M_5(F_2): 15 distinct nonzero matrices, invariant under both A_5 generators <g5, g3>,
+-- exact 0/250 all proper minors (25+100+100+25), and top 5x5 det = 1 mod 2!
+theorem m5_a5_pentagon_15_exact_all_251_minors_and_a5_invariant :
+    checkM5A5Pentagon15All251 = true := by
+  decide
+
+-- -----------------------------------------------------------------------------
+-- Phase 23 Track 2: Universal U(1) Phase-Offset Gauge Aliasing Wall, Universal
+-- Z_2 Identity-Involution Extrapolation, and Universal Non-Abelian Q_8 Group
+-- Presentation Extrapolation & Contextual Commutator Separation (ALL lengths!)
+-- -----------------------------------------------------------------------------
+
+def sumSteps {Sigma : Type} (f : Sigma -> Int) : List Sigma -> Int
+  | [] => 0
+  | a :: rest => f a + sumSteps f rest
+
+private theorem sumSteps_shift {Sigma : Type} (phi : Sigma -> Int) (alpha : Int) :
+    forall w : List Sigma,
+      sumSteps (fun x => phi x + alpha) w = sumSteps phi w + Int.ofNat w.length * alpha := by
+  intro w
+  induction w with
+  | nil =>
+    change (0 : Int) = 0 + (0 : Int) * alpha
+    rw [Int.zero_mul, Int.add_zero]
+  | cons a rest ih =>
+    simp only [sumSteps, List.length_cons]
+    rw [ih]
+    have hstep : Int.ofNat (rest.length + 1) * alpha = Int.ofNat rest.length * alpha + alpha := by
+      have h1 : Int.ofNat (rest.length + 1) = Int.ofNat rest.length + (1 : Int) := rfl
+      rw [h1, Int.add_mul, Int.one_mul]
+    omega
+
+-- THEOREM 64: Universal U(1) Phase-Offset Gauge Aliasing & Extrapolation Wall!
+-- For ANY alphabet Sigma, ANY base additive phase map phi, and ANY nonzero twist alpha:
+--   (1) On EVERY word of fixed training length T, shifting the readout by -(T * alpha) makes
+--       the twisted model (phi + alpha) 100% indistinguishable from phi.
+--   (2) On EVERY out-of-length word of length T' != T, that same readout leaves exact nonzero
+--       phase-aliasing error (T' - T) * alpha != 0!
+theorem u1_phase_offset_gauge_aliasing_and_extrapolation_wall
+    {Sigma : Type} (phi : Sigma -> Int) (alpha : Int) (T T' : Nat) :
+    (forall w : List Sigma, w.length = T ->
+      sumSteps (fun x => phi x + alpha) w - Int.ofNat T * alpha = sumSteps phi w) /\
+    (forall w' : List Sigma, w'.length = T' ->
+      sumSteps (fun x => phi x + alpha) w' - Int.ofNat T * alpha =
+        sumSteps phi w' + (Int.ofNat T' - Int.ofNat T) * alpha) /\
+    (Not (alpha = 0) -> Not (T' = T) -> Not ((Int.ofNat T' - Int.ofNat T) * alpha = 0)) := by
+  refine And.intro ?_ (And.intro ?_ ?_)
+  intro w hw
+  rw [sumSteps_shift, hw]
+  omega
+  intro w' hw'
+  rw [sumSteps_shift, hw', Int.sub_mul]
+  omega
+  intro ha hne hmul
+  have ht : Not (Int.ofNat T' - Int.ofNat T = 0) := by
+    intro h
+    exact hne (Int.ofNat.inj (Int.sub_eq_zero.mp h))
+  cases Int.mul_eq_zero.mp hmul with
+  | inl h1 => exact ht h1
+  | inr h2 => exact ha h2
+
+def rolloutBool {X : Type} (u0 u1 : X -> X) : List Bool -> X -> X
+  | [], x => x
+  | false :: rest, x => rolloutBool u0 u1 rest (u0 x)
+  | true :: rest, x => rolloutBool u0 u1 rest (u1 x)
+
+def listParityBool : List Bool -> Bool
+  | [] => false
+  | b :: rest => xor b (listParityBool rest)
+
+-- THEOREM 65: Universal Z_2 Identity-Involution Gauge Extrapolation Theorem (ALL lengths T -> inf)!
+-- Whenever token 0 acts as identity (u0 = id) and token 1 is an involution (u1 o u1 = id) on
+-- ANY state space X, arbitrary-length rollouts depend ONLY on global parity for ALL words w!
+theorem identity_involution_gauge_universal_length_extrapolation
+    {X : Type} (u0 u1 : X -> X)
+    (h0 : forall x : X, u0 x = x)
+    (h1 : forall x : X, u1 (u1 x) = x) :
+    forall (w : List Bool) (x : X),
+      rolloutBool u0 u1 w x = if listParityBool w then u1 x else x := by
+  intro w
+  induction w with
+  | nil =>
+    intro x
+    rfl
+  | cons b rest ih =>
+    intro x
+    cases b with
+    | false =>
+      simp only [rolloutBool, listParityBool, Bool.false_xor]
+      rw [h0 x, ih x]
+    | true =>
+      simp only [rolloutBool, listParityBool, Bool.true_xor]
+      rw [ih (u1 x)]
+      cases listParityBool rest with
+      | false => rfl
+      | true =>
+        simp only [Bool.not_true, Bool.false_eq_true, ite_false, ite_true]
+        exact h1 x
+
+inductive Q8Elem where
+  | e1 | eNeg1 | eI | eNegI | eJ | eNegJ | eK | eNegK
+  deriving DecidableEq
+
+def q8Neg : Q8Elem -> Q8Elem
+  | .e1 => .eNeg1
+  | .eNeg1 => .e1
+  | .eI => .eNegI
+  | .eNegI => .eI
+  | .eJ => .eNegJ
+  | .eNegJ => .eJ
+  | .eK => .eNegK
+  | .eNegK => .eK
+
+-- Left multiplication by generators {0: id, 1: i, 2: j, 3: -1} matching hybrid_fusion_v4._Q8_LEFT_TABLE
+def q8MulGen (q : Q8Elem) (tok : Fin 4) : Q8Elem :=
+  match tok.val with
+  | 0 => q
+  | 1 =>
+    match q with
+    | .e1 => .eI | .eNeg1 => .eNegI | .eI => .eNeg1 | .eNegI => .e1
+    | .eJ => .eNegK | .eNegJ => .eK | .eK => .eJ | .eNegK => .eNegJ
+  | 2 =>
+    match q with
+    | .e1 => .eJ | .eNeg1 => .eNegJ | .eI => .eK | .eNegI => .eNegK
+    | .eJ => .eNeg1 | .eNegJ => .e1 | .eK => .eNegI | .eNegK => .eI
+  | _ => q8Neg q
+
+def q8EvalFrom (acc : Q8Elem) : List (Fin 4) -> Q8Elem
+  | [] => acc
+  | t :: rest => q8EvalFrom (q8MulGen acc t) rest
+
+def q8EvalWord (w : List (Fin 4)) : Q8Elem :=
+  q8EvalFrom Q8Elem.e1 w
+
+def q8Act {X : Type} (uI uJ uNeg : X -> X) (q : Q8Elem) (x : X) : X :=
+  match q with
+  | .e1 => x
+  | .eNeg1 => uNeg x
+  | .eI => uI x
+  | .eNegI => uNeg (uI x)
+  | .eJ => uJ x
+  | .eNegJ => uNeg (uJ x)
+  | .eK => uJ (uI x)
+  | .eNegK => uNeg (uJ (uI x))
+
+def q8Step {X : Type} (uId uI uJ uNeg : X -> X) (tok : Fin 4) (x : X) : X :=
+  match tok.val with
+  | 0 => uId x
+  | 1 => uI x
+  | 2 => uJ x
+  | _ => uNeg x
+
+def rolloutQ8 {X : Type} (uId uI uJ uNeg : X -> X) : List (Fin 4) -> X -> X
+  | [], x => x
+  | t :: rest, x => rolloutQ8 uId uI uJ uNeg rest (q8Step uId uI uJ uNeg t x)
+
+private theorem q8Act_neg {X : Type} (uI uJ uNeg : X -> X)
+    (hNeg2 : forall x, uNeg (uNeg x) = x) (q : Q8Elem) (x : X) :
+    q8Act uI uJ uNeg (q8Neg q) x = uNeg (q8Act uI uJ uNeg q x) := by
+  cases q <;> simp only [q8Neg, q8Act, hNeg2]
+
+private theorem q8Step_act {X : Type} (uId uI uJ uNeg : X -> X)
+    (hId : forall x, uId x = x)
+    (hNeg2 : forall x, uNeg (uNeg x) = x)
+    (hNegI : forall x, uNeg (uI x) = uI (uNeg x))
+    (hNegJ : forall x, uNeg (uJ x) = uJ (uNeg x))
+    (hI2 : forall x, uI (uI x) = uNeg x)
+    (hJ2 : forall x, uJ (uJ x) = uNeg x)
+    (hComm : forall x, uI (uJ x) = uNeg (uJ (uI x)))
+    (q : Q8Elem) (t : Fin 4) (x : X) :
+    q8Step uId uI uJ uNeg t (q8Act uI uJ uNeg q x) =
+      q8Act uI uJ uNeg (q8MulGen q t) x := by
+  cases t with
+  | mk tv htv =>
+    match tv with
+    | 0 =>
+      simp only [q8Step, q8MulGen]
+      exact hId _
+    | 1 =>
+      cases q with
+      | e1 => rfl
+      | eNeg1 => simp only [q8Step, q8MulGen, q8Act]; exact (hNegI x).symm
+      | eI => simp only [q8Step, q8MulGen, q8Act]; exact hI2 x
+      | eNegI => simp only [q8Step, q8MulGen, q8Act]; rw [<- hNegI, hI2, hNeg2]
+      | eJ => simp only [q8Step, q8MulGen, q8Act]; exact hComm x
+      | eNegJ => simp only [q8Step, q8MulGen, q8Act]; rw [<- hNegI, hComm, hNeg2]
+      | eK => simp only [q8Step, q8MulGen, q8Act]; rw [hComm (uI x), hI2 x, <- hNegJ x, hNeg2 (uJ x)]
+      | eNegK => simp only [q8Step, q8MulGen, q8Act]; rw [<- hNegI (uJ (uI x)), hComm (uI x), hI2 x, <- hNegJ x, hNeg2 (uJ x)]
+    | 2 =>
+      cases q with
+      | e1 => rfl
+      | eNeg1 => simp only [q8Step, q8MulGen, q8Act]; exact (hNegJ x).symm
+      | eI => rfl
+      | eNegI => simp only [q8Step, q8MulGen, q8Act]; exact (hNegJ (uI x)).symm
+      | eJ => simp only [q8Step, q8MulGen, q8Act]; exact hJ2 x
+      | eNegJ => simp only [q8Step, q8MulGen, q8Act]; rw [<- hNegJ, hJ2, hNeg2]
+      | eK => simp only [q8Step, q8MulGen, q8Act]; exact hJ2 (uI x)
+      | eNegK => simp only [q8Step, q8MulGen, q8Act]; rw [<- hNegJ, hJ2, hNeg2]
+    | 3 =>
+      simp only [q8Step, q8MulGen]
+      exact (q8Act_neg uI uJ uNeg hNeg2 q x).symm
+    | n + 4 =>
+      omega
+
+private theorem q8EvalFrom_rollout {X : Type} (uId uI uJ uNeg : X -> X)
+    (hId : forall x, uId x = x)
+    (hNeg2 : forall x, uNeg (uNeg x) = x)
+    (hNegI : forall x, uNeg (uI x) = uI (uNeg x))
+    (hNegJ : forall x, uNeg (uJ x) = uJ (uNeg x))
+    (hI2 : forall x, uI (uI x) = uNeg x)
+    (hJ2 : forall x, uJ (uJ x) = uNeg x)
+    (hComm : forall x, uI (uJ x) = uNeg (uJ (uI x))) :
+    forall (w : List (Fin 4)) (q : Q8Elem) (x : X),
+      rolloutQ8 uId uI uJ uNeg w (q8Act uI uJ uNeg q x) =
+        q8Act uI uJ uNeg (q8EvalFrom q w) x := by
+  intro w
+  induction w with
+  | nil =>
+    intro q x
+    rfl
+  | cons t rest ih =>
+    intro q x
+    simp only [rolloutQ8, q8EvalFrom]
+    rw [q8Step_act uId uI uJ uNeg hId hNeg2 hNegI hNegJ hI2 hJ2 hComm q t x]
+    exact ih (q8MulGen q t) x
+
+private theorem q8EvalFrom_append (q : Q8Elem) (u v : List (Fin 4)) :
+    q8EvalFrom q (u ++ v) = q8EvalFrom (q8EvalFrom q u) v := by
+  induction u generalizing q with
+  | nil => rfl
+  | cons t rest ih => exact ih (q8MulGen q t)
+
+private theorem q8MulGen_neg (q : Q8Elem) (t : Fin 4) :
+    q8MulGen (q8Neg q) t = q8Neg (q8MulGen q t) := by
+  cases q <;> revert t <;> decide
+
+private theorem q8EvalFrom_neg (q : Q8Elem) (w : List (Fin 4)) :
+    q8EvalFrom (q8Neg q) w = q8Neg (q8EvalFrom q w) := by
+  induction w generalizing q with
+  | nil => rfl
+  | cons t rest ih =>
+    simp only [q8EvalFrom, q8MulGen_neg]
+    exact ih (q8MulGen q t)
+
+private theorem q8CommSwap (q : Q8Elem) :
+    q8MulGen (q8MulGen q (Fin.mk 1 (by decide))) (Fin.mk 2 (by decide)) =
+      q8Neg (q8MulGen (q8MulGen q (Fin.mk 2 (by decide))) (Fin.mk 1 (by decide))) := by
+  cases q <;> decide
+
+-- THEOREM 66: Universal Non-Abelian Q_8 Group Presentation Extrapolation & Contextual
+-- Commutator Separation Theorem (ALL lengths T -> inf, ALL contexts pre/suf, ALL spaces X)!
+theorem q8_group_presentation_universal_word_extrapolation_and_commutator
+    {X : Type} (uId uI uJ uNeg : X -> X)
+    (hId : forall x, uId x = x)
+    (hNeg2 : forall x, uNeg (uNeg x) = x)
+    (hNegI : forall x, uNeg (uI x) = uI (uNeg x))
+    (hNegJ : forall x, uNeg (uJ x) = uJ (uNeg x))
+    (hI2 : forall x, uI (uI x) = uNeg x)
+    (hJ2 : forall x, uJ (uJ x) = uNeg x)
+    (hComm : forall x, uI (uJ x) = uNeg (uJ (uI x))) :
+    (forall (w : List (Fin 4)) (x : X),
+      rolloutQ8 uId uI uJ uNeg w x = q8Act uI uJ uNeg (q8EvalWord w) x) /\
+    (forall (pre suf : List (Fin 4)) (x : X),
+      let tI : Fin 4 := Fin.mk 1 (by decide)
+      let tJ : Fin 4 := Fin.mk 2 (by decide)
+      rolloutQ8 uId uI uJ uNeg (pre ++ (tI :: tJ :: suf)) x =
+        uNeg (rolloutQ8 uId uI uJ uNeg (pre ++ (tJ :: tI :: suf)) x)) := by
+  have hmain : forall (w : List (Fin 4)) (x : X),
+      rolloutQ8 uId uI uJ uNeg w x = q8Act uI uJ uNeg (q8EvalWord w) x := by
+    intro w x
+    exact q8EvalFrom_rollout uId uI uJ uNeg hId hNeg2 hNegI hNegJ hI2 hJ2 hComm w Q8Elem.e1 x
+  refine And.intro hmain ?_
+  intro pre suf x
+  dsimp only
+  rw [hmain, hmain]
+  unfold q8EvalWord
+  rw [q8EvalFrom_append, q8EvalFrom_append]
+  simp only [q8EvalFrom]
+  rw [q8CommSwap, q8EvalFrom_neg]
+  exact q8Act_neg uI uJ uNeg hNeg2 _ x
+
+-- Axiom audits for all 66 certified theorems:
 #print axioms even_closed_add
 #print axioms even_closed_mul
 #print axioms even_closed_postcomp
@@ -3199,5 +3585,9 @@ theorem q16_multilayer_rollout_exact_inverse_universal (d : Nat)
 #print axioms m2_f4_block_det_iff_f4_det_nonzero_and_9_witness_cert
 #print axioms q16_four_shear_exact_inverse_universal
 #print axioms q16_multilayer_rollout_exact_inverse_universal
+#print axioms m5_a5_pentagon_15_exact_all_251_minors_and_a5_invariant
+#print axioms u1_phase_offset_gauge_aliasing_and_extrapolation_wall
+#print axioms identity_involution_gauge_universal_length_extrapolation
+#print axioms q8_group_presentation_universal_word_extrapolation_and_commutator
 
 end UnifiedBoundaryLawV5

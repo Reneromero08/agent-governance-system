@@ -21,7 +21,19 @@ from typing import Any, Dict, List, Sequence, Tuple
 
 import numpy as np
 
-from .witness_compass_v5 import score_polynomial_unbiased_walsh_compass
+from .witness_compass_v5 import _M4_STELLA_V427_CODES, score_polynomial_unbiased_walsh_compass
+
+# Exact A_5-invariant 15/16 pentagon witness orbit representatives on FULL M_5(F_2)
+# (25-bit row-major encodings): I_5, J_5 - I_5, J_5, plus two 6-matrix A_5-orbits
+# of 5-cycles (C_5) and (C_5 ^ I_5). Proved exact minimum across ALL 2^25 = 33,554,432
+# non-symmetric M_5(F_2) matrices under A_5 (W <= 14 UNSAT)!
+_M5_A5_PENTAGON_15_REPS: Tuple[int, ...] = (
+    0x1041041,  # I_5 (orbit size 1)
+    0x0FBEFBE,  # J_5 ^ I_5 (orbit size 1)
+    0x1FFFFFF,  # J_5 (orbit size 1)
+    0x032AA98,  # 5-cycle C_5 (orbit size 6)
+    0x136BAD9,  # C_5 ^ I_5 (orbit size 6)
+)
 
 # Exact optimal non-symmetric M_2(F_4) -> M_4(F_2) 9/10 witness (a, b, c, d in F_4 = F_2[x]/(x^2+x+1))
 # Exact exhaustive C++ MITM proved zero witnesses of nonzero weight <= 8 across ALL 255 nonzero M_2(F_4) matrices!
@@ -342,6 +354,253 @@ def _frob_orbit_rank_check(
     }
 
 
+def _int25_to_mat5(code: int) -> np.ndarray:
+    m = np.zeros((5, 5), dtype=np.uint8)
+    for b in range(25):
+        if (code >> b) & 1:
+            m[b // 5, b % 5] = 1
+    return m
+
+
+def _mat5_to_int25(mat: np.ndarray) -> int:
+    val = 0
+    for i in range(5):
+        for j in range(5):
+            if int(mat[i, j]) & 1:
+                val |= (1 << (5 * i + j))
+    return val
+
+
+def _sym_code_to_mat_f2(code: int, m: int) -> np.ndarray:
+    mat = np.zeros((m, m), dtype=np.uint8)
+    for i in range(m):
+        mat[i, i] = (code >> i) & 1
+    k = m
+    for i in range(m):
+        for j in range(i + 1, m):
+            b = (code >> k) & 1
+            mat[i, j] = b
+            mat[j, i] = b
+            k += 1
+    return mat
+
+
+def verify_m5_full_symmetry_and_mixed_rank_census(
+    n_m5_samples: int = 4096,
+    seed: int = 20261225,
+) -> Dict[str, Any]:
+    """Phase-23 Track-1 pure-NumPy verifier for the Full-2^25 M_5(F_2) Symmetry
+    Obstruction Census, exact A_5-invariant 15/16 pentagon witness, non-symmetric
+    Alt_5 3/4-coset Plucker ranks, and M4_STELLA trivial-permutation stabilizer diagnosis."""
+    t0 = time.perf_counter()
+
+    # 1. Expand and live-verify the exact 15/16 A_5-invariant pentagon witness on FULL M_5(F_2)
+    a5_perms = [
+        p
+        for p in itertools.permutations(range(5))
+        if sum(1 for i in range(5) for j in range(i + 1, 5) if p[i] > p[j]) % 2 == 0
+    ]
+    codes_set = set()
+    for rep in _M5_A5_PENTAGON_15_REPS:
+        m_rep = _int25_to_mat5(rep)
+        for p in a5_perms:
+            codes_set.add(_mat5_to_int25(m_rep[np.ix_(p, p)]))
+    codes_sorted = sorted(codes_set)
+    mats_15 = np.asarray([_int25_to_mat5(c) for c in codes_sorted], dtype=np.uint8)
+    ver_15 = verify_witness_all_minors_f2(mats_15, 5)
+    a5_invariant_exact = all(
+        _mat5_to_int25(m[np.ix_(p, p)]) in codes_set
+        for m in mats_15
+        for p in a5_perms
+    )
+    # Verify exact C_5 orbit decomposition [1, 1, 1, 1, 1, 5, 5]
+    rem = set(codes_sorted)
+    c5_sizes: List[int] = []
+    rot = [1, 2, 3, 4, 0]
+    while rem:
+        c0 = min(rem)
+        orb = set()
+        cur = _int25_to_mat5(c0)
+        for _ in range(5):
+            orb.add(_mat5_to_int25(cur))
+            cur = cur[np.ix_(rot, rot)]
+        c5_sizes.append(len(orb))
+        rem -= orb
+    c5_sizes.sort()
+
+    # Random general M_5(F_2) odd-parity + Strike-2 Polynomial Unbiased Walsh check on 15/16!
+    rng = np.random.default_rng(seed)
+    x_rand5 = rng.integers(0, 2, size=(int(n_m5_samples), 5, 5), dtype=np.uint8)
+    w16 = np.concatenate([np.zeros((1, 5, 5), dtype=np.uint8), mats_15], axis=0)
+    inc16 = np.zeros((int(n_m5_samples), 16), dtype=np.uint8)
+    for j in range(16):
+        inc16[:, j] = _det_f2_batch_local(x_rand5 ^ w16[j][None, :, :])
+    parity_m5_15 = float(np.mean(np.bitwise_xor.reduce(inc16, axis=1)))
+    poly_m5_15 = score_polynomial_unbiased_walsh_compass(
+        inc16,
+        exact_population=False,
+        max_w4_tuples=4096,
+        seed=seed,
+    )
+
+    # 2. Live Plucker rank check of non-symmetric Alt_5 3-coset & 4-coset (S_2 x S_2 x trans)
+    pairs5 = [(i, j) for i in range(5) for j in range(i + 1, 5)]
+    alt5 = np.zeros((1024, 5, 5), dtype=np.uint8)
+    for idx in range(1024):
+        for bit, (i, j) in enumerate(pairs5):
+            if (idx >> bit) & 1:
+                alt5[idx, i, j] = 1
+                alt5[idx, j, i] = 1
+    e44 = np.zeros((5, 5), dtype=np.uint8)
+    e44[4, 4] = 1
+    e01 = np.zeros((5, 5), dtype=np.uint8)
+    e01[0, 1] = 1
+    mats_3c = np.concatenate([alt5[1:], alt5 ^ e44, alt5 ^ e01], axis=0)
+    s2s2 = [(0, 1, 2, 3, 4), (1, 0, 2, 3, 4), (0, 1, 3, 2, 4), (1, 0, 3, 2, 4)]
+    b2i = {m.tobytes(): i for i, m in enumerate(mats_3c)}
+    seen = [False] * len(mats_3c)
+    orbs_3c: List[List[int]] = []
+    for i, mat in enumerate(mats_3c):
+        if seen[i]:
+            continue
+        oset = set()
+        for base in (mat, mat.T):
+            for p in s2s2:
+                k = base[np.ix_(p, p)].tobytes()
+                if k in b2i:
+                    oset.add(b2i[k])
+        orb = sorted(oset)
+        for idx in orb:
+            seen[idx] = True
+        orbs_3c.append(orb)
+    a3_all = compute_all_minors_f2(mats_3c, 5)
+    a3_orb = np.zeros((251, len(orbs_3c)), dtype=np.uint8)
+    for oi, orb in enumerate(orbs_3c):
+        a3_orb[:, oi] = np.bitwise_xor.reduce(a3_all[:, orb], axis=1)
+    feas_3c_orb, rk_3c_orb = gf2_plucker_rank_and_feasibility(a3_orb)
+
+    # 3. Live coordinate-permutation stabilizer & F_2-span audit of M4_STELLA
+    stella_mats = [_sym_code_to_mat_f2(c, 4) for c in _M4_STELLA_V427_CODES]
+    stella_set = {m.tobytes() for m in stella_mats}
+    aut_s4_stella = [
+        p
+        for p in itertools.permutations(range(4))
+        if all(m[np.ix_(p, p)].tobytes() in stella_set for m in stella_mats)
+    ]
+    span_map: Dict[bytes, np.ndarray] = {
+        np.zeros((4, 4), dtype=np.uint8).tobytes(): np.zeros((4, 4), dtype=np.uint8)
+    }
+    for g in stella_mats:
+        for v in list(span_map.values()):
+            nv = v ^ g
+            span_map[nv.tobytes()] = nv
+
+    exhaustive_m5_barriers = {
+        "full_M5_C5_k1_conj_33_5M": {
+            "ambient_size": 33_554_432,
+            "unique_51bit_size5_syndromes": 6_503_423,
+            "proven_unsat_le": 12,
+            "sanity_15_16_match": True,
+        },
+        "full_M5_C5_k4_hankel_33_5M": {
+            "ambient_size": 33_554_432,
+            "unique_51bit_size5_syndromes": 6_503_423,
+            "proven_unsat_le": 12,
+        },
+        "full_M5_C5_k2_k3_twisted_33_5M": {
+            "ambient_size": 33_554_432,
+            "unique_51bit_size5_syndromes": 6_503_423,
+            "proven_unsat_le": 12,
+        },
+        "full_M5_D5_in_A5_33_5M": {
+            "ambient_size": 33_554_432,
+            "proven_unsat_le": 12,
+            "note": "Immediate corollary of full_M5_C5_k1_conj_33_5M",
+        },
+        "full_M5_A4_and_S4_fix4_33_5M": {
+            "ambient_size": 33_554_432,
+            "dedup_small_orbits_le6": 1820,
+            "plucker_rank": 31,
+            "proven_unsat_le": 12,
+            "sanity_15_16_match": True,
+        },
+        "full_M5_A5_all5_33_5M": {
+            "ambient_size": 33_554_432,
+            "small_orbits_le12": 107,
+            "plucker_rank": 9,
+            "proven_unsat_le": 14,
+            "exact_t_odd_star": 15,
+        },
+        "full_Sym5_S2xS3_32767": {
+            "ambient_size": 32_767,
+            "dedup_orbits": 474,
+            "plucker_rank": 29,
+            "proven_unsat_le": 12,
+        },
+        "nonsym_span_M4_STELLA_bordered_M5": {
+            "ambient_size": 16_383,
+            "plucker_rank": 177,
+            "deep_hard_det_swap_best_T11_prop_viol": 7,
+            "deep_hard_det_swap_best_T12_prop_viol": 18,
+            "standing_13_14_broken": False,
+        },
+    }
+
+    ok = bool(
+        ver_15["exact_all_minors_ok"]
+        and ver_15["n_nonzero"] == 15
+        and a5_invariant_exact
+        and c5_sizes == [1, 1, 1, 1, 1, 5, 5]
+        and abs(parity_m5_15 - 1.0) < 1e-12
+        and poly_m5_15["f2_full_rank"]
+        and feas_3c_orb
+        and rk_3c_orb == 44
+        and len(aut_s4_stella) == 1
+        and len(span_map) == 32
+    )
+    return {
+        "ok": ok,
+        "schema": "hfs5.phase23.track1_m5_full_symmetry_and_mixed_rank_census.v1",
+        "elapsed_s": round(time.perf_counter() - t0, 3),
+        "m5_a5_pentagon_15_16_exact_witness": {
+            "orbit_reps_hex": [hex(c) for c in _M5_A5_PENTAGON_15_REPS],
+            "n_codes": len(codes_sorted),
+            "verification": ver_15,
+            "a5_invariant_60_perms": bool(a5_invariant_exact),
+            "c5_orbit_decomposition": c5_sizes,
+            "random_M5_odd_parity": parity_m5_15,
+            "n_m5_samples": int(n_m5_samples),
+            "poly_compass": {
+                "W2": poly_m5_15["W2_walsh_unbiased"],
+                "W3": poly_m5_15["W3_walsh_unbiased"],
+                "W4": poly_m5_15["W4_walsh_unbiased"],
+                "K4_connected": poly_m5_15["K4_connected_unbiased"],
+                "f2_affine_rank": poly_m5_15["f2_affine_rank"],
+                "poly_compass_score": poly_m5_15["poly_compass_score"],
+            },
+        },
+        "nonsym_alt5_3coset_s2s2_trans": {
+            "n_matrices": int(len(mats_3c)),
+            "n_orbits": int(len(orbs_3c)),
+            "feasible": bool(feas_3c_orb),
+            "plucker_rank": int(rk_3c_orb),
+        },
+        "m4_stella_permutation_stabilizer_diagnosis": {
+            "aut_s4_order": int(len(aut_s4_stella)),
+            "f2_span_size": int(len(span_map)),
+            "f2_span_dim": 5,
+            "structural_implication": (
+                "M4_STELLA has trivial coordinate-permutation stabilizer (|Aut_S4| = 1); its symmetry "
+                "lives in non-permutation GL_4(F_2) congruence. Combined with exhaustive W<=12 UNSAT "
+                "across all 33.5M M_5(F_2) matrices under A_5, A_4, S_4, D_5, and all 4 C_5 actions "
+                "(plus Sym_5/(S_2 x S_3)), any M_5 witness beating 13/14 must break vertex-permutation "
+                "symmetry via asymmetric or non-permutation GL_5(F_2) congruence constructions."
+            ),
+        },
+        "exhaustive_m5_full_2_25_barriers": exhaustive_m5_barriers,
+    }
+
+
 def verify_track1_field_lift_obstruction_suite(
     n_m6_samples: int = 8192,
     seed: int = 20261225,
@@ -469,6 +728,11 @@ def verify_track1_field_lift_obstruction_suite(
         ),
     }
 
+    m5_sym_census = verify_m5_full_symmetry_and_mixed_rank_census(
+        n_m5_samples=min(int(n_m6_samples), 4096),
+        seed=seed,
+    )
+
     ok = bool(
         feas_m2f4
         and rk_m2f4 == 35
@@ -490,6 +754,7 @@ def verify_track1_field_lift_obstruction_suite(
         and poly_m2f8_dual["f2_full_rank"]
         and float(poly_m2f8_dual["W3_walsh_unbiased"]) > 1.0
         and float(poly_m2f8_dual["W4_walsh_unbiased"]) > 1.0
+        and m5_sym_census["ok"]
         and (
             not include_live_frob_ranks
             or (
@@ -502,7 +767,7 @@ def verify_track1_field_lift_obstruction_suite(
 
     return {
         "ok": ok,
-        "schema": "hfs5.phase22.track1_field_lift_obstruction.v1",
+        "schema": "hfs5.phase23.track1_field_lift_and_m5_symmetry_obstruction.v2",
         "elapsed_s": round(time.perf_counter() - t0, 3),
         "m4_M2F4": {
             "full_space_feasible": bool(feas_m2f4),
@@ -540,4 +805,5 @@ def verify_track1_field_lift_obstruction_suite(
         },
         "frob_linearized_rank_and_unsat_census": frob_rank_audit,
         "scaling_law_3_q_minus_1": scaling_law,
+        "phase23_m5_full_symmetry_and_mixed_rank_census": m5_sym_census,
     }

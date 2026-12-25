@@ -188,6 +188,7 @@ from .atg_smith_plucker_v5 import (
 )
 from .field_lift_m_m_v5 import (
     embed_m2_f4_tuples,
+    verify_m5_full_symmetry_and_mixed_rank_census,
     verify_track1_field_lift_obstruction_suite,
     verify_witness_all_minors_f2,
 )
@@ -405,6 +406,7 @@ __all__ = [
     "verify_grain_pgl2_7_isomorphism",
     "verify_holo",
     "verify_holo_proof_and_signature",
+    "verify_m5_full_symmetry_and_mixed_rank_census",
     "verify_spc_handshake",
     "verify_stella_parity_control_and_amari_decomposition",
     "verify_track1_field_lift_obstruction_suite",

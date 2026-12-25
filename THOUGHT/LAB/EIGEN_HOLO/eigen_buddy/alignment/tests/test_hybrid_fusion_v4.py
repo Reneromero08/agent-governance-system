@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from EIGEN_HOLO.eigen_buddy.core.hybrid_fusion_v4 import (
     compile_and_verify_nonabelian_q8_eigenbuddy_v4,
+    run_gauge_locked_extrapolation_and_q8_fusion_arena,
     run_multilayer_eigenbuddy_v4_fusion_arena,
 )
 
@@ -55,3 +56,30 @@ def test_multilayer_eigenbuddy_v4_blind_3ch_holo_cat0_fusion_arena() -> None:
     assert ms["max_gtb_vs_oracle_abs_diff"] < 1e-12
     assert ms["max_clean_pool_zero_tax_abs_diff"] < 1e-12
     assert ms["all_q16_ood8x_and_nested_speculative_exact"] is True
+
+
+def test_phase23_gauge_locked_extrapolation_t128_and_q8_fusion_retraction() -> None:
+    res = run_gauge_locked_extrapolation_and_q8_fusion_arena(
+        seeds=(20261225, 20261226),
+        prefer_device="cpu",
+    )
+    assert res["ok"] is True
+
+    pa = res["part_a_random_init_parity_t6_to_t128"]
+    assert pa["mean_virgin_T6_acc"] == 1.0
+    assert pa["mean_ood8x_T128_acc"] == 1.0
+    assert pa["all_q16_ood8x_exact"] is True
+
+    pb = res["part_b_nonabelian_q8_fusion_t5_to_t128"]
+    assert pb["blind_4ch_correct"] == pb["blind_4ch_total"] == 14
+    assert pb["blind_4ch_accuracy"] == 1.0
+    assert pb["all_broken_q16_caught_exclusively_by_ch3"] is True
+    assert pb["mean_init_miscalibrated_T12_acc"] < 0.30
+    assert pb["mean_gtb_retract_T12_acc"] == 1.0
+    assert pb["mean_gtb_retract_T64_acc"] == 1.0
+    assert pb["mean_gtb_retract_T128_acc"] == 1.0
+    assert pb["mean_gtb_retract_T12_acc"] > pb["mean_unfiltered_uniform_T12_acc"] + 0.70
+    assert pb["ce_reduction_factor_vs_uniform"] >= 20.0
+    assert pb["max_gtb_vs_oracle_abs_diff"] < 1e-12
+    assert pb["max_clean_pool_zero_tax_abs_diff"] < 1e-12
+    assert pb["all_q16_ood8x_and_nested_speculative_exact"] is True
