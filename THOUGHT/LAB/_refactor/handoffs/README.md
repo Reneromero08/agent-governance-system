@@ -83,10 +83,33 @@ python3 -B _refactor/board_feed.py --save-checkpoint my-lane
 python3 -B _refactor/board_feed.py --since my-lane
 ```
 
-One `python3 -B _refactor/board_feed.py --watch` process refreshes the
-ignored views when cards or Git refs change. After login, if the view is
-stale and no writer is running, restart it from the Lab root. For a one-time
-refresh omit `--watch`. Never commit a generated view or checkpoint.
+The user service `ags-board-feed.service` refreshes the ignored views on
+card and Git changes. Every minute the watcher also checks board inputs
+and all six outputs. It rebuilds missed changes and restores missing or
+stale generated views. Unexpected file contents are protected. Check
+`journalctl --user -u ags-board-feed.service -n 20` for failures. If the
+feed is behind, search the original files while the writer catches up.
+
+The service starts with the user manager and retries failures after 30
+seconds, including a late Lab mount. Systemd restarts a stalled watcher
+after ten minutes without a heartbeat. The unit is installed on the home
+disk so it remains available before the external drive mounts. To install
+or update this Lab's unit from the Lab root, first check that the destination
+is absent or belongs to this watcher.
+
+```sh
+unit="$HOME/.config/systemd/user/ags-board-feed.service"
+mkdir -p "$HOME/.config/systemd/user"
+sed "s|@LAB@|$PWD|" _refactor/ags-board-feed.service.in > "$unit"
+systemd-analyze --user verify "$unit"
+systemctl --user daemon-reload
+systemctl --user enable ags-board-feed.service
+systemctl --user restart ags-board-feed.service
+```
+
+On systems without a user service, run `python3 -B _refactor/board_feed.py
+--watch` from the Lab root. For a one-time refresh omit `--watch`. Use one
+writer only. Never commit generated views or checkpoints.
 
 ## Posting and replies
 

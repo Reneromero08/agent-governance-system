@@ -1,7 +1,7 @@
 """No writes to real cards, views or agent checkpoints."""
 import argparse
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 if __package__:
     from . import board_digest as digest, board_feed as feed
@@ -10,6 +10,79 @@ else:
     import board_digest as digest
     import board_feed as feed
     from test_board_markdown import note
+
+
+class Watcher(unittest.TestCase):
+    def test_card_edit_or_removal_changes_state_but_companion_is_not_input(self):
+        with patch.object(feed.board, "CARDS") as folder, patch.object(feed, "reference", return_value="rev"):
+            folder.is_symlink.return_value = False
+            card, companion = Mock(), Mock()
+            card.name, companion.name = "EXAMPLE-01.md", feed.board.COMPANION
+            folder.glob.return_value = [card, companion]
+            card.lstat.return_value.st_mtime_ns = 100
+            original = feed.source_state()
+            companion.lstat.assert_not_called()
+            card.lstat.return_value.st_mtime_ns = 101
+            self.assertNotEqual(original, feed.source_state())
+            folder.glob.return_value = []
+            self.assertNotEqual(original, feed.source_state())
+
+    def test_abandoned_pending_file_is_preserved(self):
+        with patch.object(feed, "TARGET") as target, patch.object(feed.os, "replace") as replace, \
+                patch.object(feed.os, "fsync"), patch.object(feed, "check_ignored") as guard:
+            target.is_symlink.return_value = target.exists.return_value = False
+            pending = target.with_name.return_value
+            pending.exists.return_value = True
+            alternate = pending.with_name.return_value
+            feed.publish(target, "new")
+            pending.open.assert_not_called()
+            guard.assert_called_once_with(alternate)
+            alternate.open.assert_called_once_with("x", encoding="utf-8")
+            replace.assert_called_once_with(alternate, target)
+
+    def test_quiet_watch_repairs_stale_output_then_recovers_missed_input(self):
+        files = {"FEED.md": "before", feed.board.COMPANION: "old"}
+        updated = {"FEED.md": "after", feed.board.COMPANION: "new"}
+        with patch.object(feed.board, "markdown_mode", return_value=True), \
+                patch.object(feed, "source_state", side_effect=[1, 1, 1, 2]), \
+                patch.object(feed, "digest", side_effect=[(files, {}, {}, []), (updated, {}, {}, [])]) as render, \
+                patch.object(feed, "stale_views", side_effect=[[], ["FEED.md"]]), \
+                patch.object(feed, "check_path"), patch.object(feed, "publish") as write, \
+                patch.object(feed, "publish_companion") as companion, \
+                patch.object(feed, "heartbeat") as pulse, patch.object(feed.sys, "stderr"):
+            feed.refresh([True, False, False, False], True)
+        self.assertEqual(render.call_count, 2)
+        self.assertEqual([c.args[1] for c in write.call_args_list], ["before", "before", "after"])
+        self.assertEqual([c.args[0] for c in companion.call_args_list], ["old", "old", "new"])
+        self.assertEqual(pulse.call_count, 4)
+
+    def test_output_check_catches_missing_and_changed_files(self):
+        files = {"FEED.md": "current", "NOW.md": "ok", feed.board.COMPANION: "expected"}
+        with patch.object(feed, "TARGET") as target, patch.object(feed.board, "CARDS") as cards:
+            current, missing, changed = Mock(), Mock(), Mock()
+            for path in (current, missing, changed):
+                path.is_symlink.return_value = False
+            missing.is_file.return_value = False
+            current.read_bytes.return_value = b"current"
+            changed.read_bytes.return_value = b"modified"
+            target.with_name.side_effect = [current, missing]
+            cards.__truediv__.return_value = changed
+            self.assertEqual(list(feed.stale_views(files)), ["NOW.md", feed.board.COMPANION])
+
+    def test_watcher_stops_on_mode_switch(self):
+        with patch.object(feed.board, "markdown_mode", return_value=False), \
+                patch.object(feed, "digest") as render:
+            feed.refresh([True], True)
+            render.assert_not_called()
+
+    def test_timeout_checks_even_without_events(self):
+        with patch.object(feed.ctypes, "CDLL") as libc, patch.object(feed.os, "close"), \
+                patch.object(feed.select, "select", return_value=([], [], [])):
+            libc.return_value.inotify_init1.return_value = 123
+            stream = feed.changes({})
+            self.assertTrue(next(stream))
+            self.assertFalse(next(stream))
+            stream.close()
 
 
 class Digest(unittest.TestCase):

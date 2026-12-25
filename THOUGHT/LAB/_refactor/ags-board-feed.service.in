@@ -1,0 +1,21 @@
+[Unit]
+Description=AGS Lab Markdown board refresh
+# The external Lab drive may mount after the user manager starts.
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=@LAB@
+ExecStartPre=/usr/bin/grep -Fxq ags-lab-root-v1 .agent-root
+ExecStart=/usr/bin/python3 -uB _refactor/board_feed.py --watch
+Environment=GIT_OPTIONAL_LOCKS=0 GIT_NO_LAZY_FETCH=1 LAB_BOARD_USAGE=0
+Restart=on-failure
+RestartSec=30s
+WatchdogSec=10min
+WatchdogSignal=SIGTERM
+NotifyAccess=main
+UMask=0077
+Nice=10
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

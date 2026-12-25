@@ -5,9 +5,12 @@ import fcntl
 import json
 import re
 import os
+import select
+import socket
 import struct
 import subprocess
 import sys
+import time
 
 if __package__:
     from . import board, board_digest, board_connections
@@ -22,6 +25,7 @@ TARGET = LAB / board.FEED
 SIGNATURE = "# Hormigua’s Lab feed · generated locally\n"
 CLOSED = 0x0008 | 0x0040 | 0x0080 | 0x0200  # close-write, moved from/to, deleted
 LOST = 0x0400 | 0x0800 | 0x8000  # delete/move self, ignored
+CHECK_INTERVAL = 60
 
 
 def collaboration(messages, shared):
@@ -226,6 +230,11 @@ def publish(path, text, signature=SIGNATURE, *, pending=None):
             return
     if pending is None:
         pending = path.with_name(f".{path.name}.next" if path.suffix == ".json" else ".feed-next")
+    # An interrupted write can leave the scratch name occupied after reboot.
+    # Leave that file intact and still require an exclusive create.
+    if pending.exists():
+        pending = pending.with_name(f"{pending.name}.{os.getpid()}")
+        check_ignored(pending)
     with pending.open("x", encoding="utf-8") as out:
         out.write(text)
         out.flush()
@@ -248,7 +257,7 @@ def publish_companion(text):
 
 
 def changes(directories):
-    """Arm before the first snapshot. Sleep until writes, renames or removals."""
+    """Yield True for startup/events and False for independent freshness checks."""
     libc = ctypes.CDLL(None, use_errno=True)
     fd = libc.inotify_init1(os.O_CLOEXEC)
     if fd < 0:
@@ -260,8 +269,14 @@ def changes(directories):
             if wd < 0:
                 raise OSError(ctypes.get_errno(), "Cannot watch board input directory", str(folder))
             watched[wd] = names
-        yield
+        yield True
+        deadline = time.monotonic() + CHECK_INTERVAL
         while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or not select.select([fd], [], [], remaining)[0]:
+                yield False
+                deadline = time.monotonic() + CHECK_INTERVAL
+                continue
             events = os.read(fd, 65536)
             offset = 0
             relevant = False
@@ -277,7 +292,7 @@ def changes(directories):
                 if flags & 0x4000 or (name.endswith(".md") if names is None else name in names):
                     relevant = True
             if relevant:
-                yield
+                yield True
     finally:
         os.close(fd)
 
@@ -299,6 +314,73 @@ def inputs():
     if remote.parent.is_dir():
         dirs.setdefault(remote.parent, set()).add(remote.name)
     return dirs
+
+
+def source_state():
+    """Catch missed Git events and local edits, including renames and removals."""
+    private = TARGET.parent
+    paths = [board.BOARD, board.MODE, board.CITATIONS, private / "source-review.json",
+             private / "artifact-attachments.tsv", private.parent / "board_pins_20261219.tsv"]
+    for folder in (board.CARDS, private.with_name(".board-archive")):
+        if folder.is_symlink():
+            raise ValueError(f"Unexpected board directory symlink at {folder}")
+        paths.extend(p for p in folder.glob("*.md") if p.name != board.COMPANION)
+    paths.extend((private.parent / "board_history").glob("*.json"))
+    stamps = {}
+    for path in paths:
+        try:
+            st = path.lstat()
+        except FileNotFoundError:
+            continue
+        stamps[path] = (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+    return reference("HEAD"), reference("refs/remotes/origin/main"), stamps
+
+
+def stale_views(files):
+    """Compare the six generated files with the last render, even on an idle board."""
+    for name, expected in files.items():
+        path = board.CARDS / name if name == board.COMPANION else TARGET.with_name(name)
+        try:
+            if path.is_symlink() or not path.is_file() or path.read_bytes() != expected.encode():
+                yield name
+        except OSError:
+            yield name
+
+
+def heartbeat():
+    """Only the writer loop can tell systemd that it is still making progress."""
+    address = os.environ.get("NOTIFY_SOCKET")
+    if address and os.environ.get("WATCHDOG_USEC"):
+        if address.startswith("@"):
+            address = "\0" + address[1:]
+        with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as sock:
+            sock.sendto(b"WATCHDOG=1", address)
+
+
+def refresh(events, watching):
+    previous, files = None, {}
+    for event in events:
+        if watching and not board.markdown_mode():
+            return
+        state = source_state() if watching else None
+        if not event and state == previous:
+            stale = list(stale_views(files))
+            if not stale:
+                heartbeat()
+                continue
+            print("Restoring stale Markdown views:", ", ".join(stale), file=sys.stderr)
+        else:
+            if not event:
+                print("Missed board input change. Refreshing Markdown.", file=sys.stderr)
+            files, _, _, _ = digest()
+            previous = state
+        check_path(name for name in files if name != board.COMPANION)
+        for name, text in files.items():
+            if name != board.COMPANION:
+                publish(TARGET.with_name(name), text, signature_for(name))
+        publish_companion(files[board.COMPANION])
+        if watching:
+            heartbeat()
 
 
 def checkpoint_name(value):
@@ -351,15 +433,7 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise SystemExit("A feed writer is already running")
-        for _ in changes(inputs()) if args.watch else [None]:
-            if args.watch and not board.markdown_mode():
-                return
-            files, versions, _, warnings = digest()
-            companion = files.pop(board.COMPANION)
-            check_path(files)
-            for name, text in files.items():
-                publish(TARGET.with_name(name), text, signature_for(name))
-            publish_companion(companion)
+        refresh(changes(inputs()) if args.watch else [True], args.watch)
 
 
 if __name__ == "__main__":
