@@ -1,0 +1,875 @@
+/*
+ * hfs5_appliance_guest.h - Freestanding Zero-Libc, Zero-Float, Zero-AVX Bare-Metal
+ * QEMU Appliance Extensions for HFS5 (.holo v5):
+ *   1. RFC-8032 Ed25519 Signature Verification (FIPS-180-4 SHA-512 + 16-limb GF(2^255-19))
+ *   2. Exact-Integer Q16-RevGRU (`RQ16`) Forward Inference + Exact Reverse Speculative Rollback
+ *   3. Exact Non-Abelian S_5 Bidirectional Ping-Pong Forward + Exact Reverse Catalytic Restore
+ *
+ * Strictly 7-bit ASCII, zero libc, zero heap, zero floats, zero 64-bit division,
+ * zero SSE/AVX/MMX (compiles cleanly under `clang --target=i386-elf -O2 -Werror`).
+ */
+#ifndef HFS5_APPLIANCE_GUEST_H
+#define HFS5_APPLIANCE_GUEST_H
+
+#include "hfs5_guest.h"
+
+/* Portable arithmetic right shift (exact floor(x / 2^s) for all signed int64, zero UB) */
+static inline int64_t hfs5g_shr_floor64(int64_t x, uint32_t s) {
+    if (s == 0u) return x;
+    if (x >= 0) return (int64_t)((uint64_t)x >> s);
+    uint64_t ux = ~((uint64_t)x);
+    return (int64_t)(~(ux >> s));
+}
+
+static inline int64_t hfs5g_shl64(int64_t x, uint32_t s) {
+    return (int64_t)((uint64_t)x << s);
+}
+
+/* =========================================================================
+ * 1. Freestanding FIPS-180-4 SHA-512 (stack-only, zero 64-bit division)
+ * ========================================================================= */
+
+static const uint64_t HFS5G_SHA512_K[80] = {
+    0x428a2f98d728ae22ULL, 0x7137449123ef65cdULL, 0xb5c0fbcfec4d3b2fULL, 0xe9b5dba58189dbbcULL,
+    0x3956c25bf348b538ULL, 0x59f111f1b605d019ULL, 0x923f82a4af194f9bULL, 0xab1c5ed5da6d8118ULL,
+    0xd807aa98a3030242ULL, 0x12835b0145706fbeULL, 0x243185be4ee4b28cULL, 0x550c7dc3d5ffb4e2ULL,
+    0x72be5d74f27b896fULL, 0x80deb1fe3b1696b1ULL, 0x9bdc06a725c71235ULL, 0xc19bf174cf692694ULL,
+    0xe49b69c19ef14ad2ULL, 0xefbe4786384f25e3ULL, 0x0fc19dc68b8cd5b5ULL, 0x240ca1cc77ac9c65ULL,
+    0x2de92c6f592b0275ULL, 0x4a7484aa6ea6e483ULL, 0x5cb0a9dcbd41fbd4ULL, 0x76f988da831153b5ULL,
+    0x983e5152ee66dfabULL, 0xa831c66d2db43210ULL, 0xb00327c898fb213fULL, 0xbf597fc7beef0ee4ULL,
+    0xc6e00bf33da88fc2ULL, 0xd5a79147930aa725ULL, 0x06ca6351e003826fULL, 0x142929670a0e6e70ULL,
+    0x27b70a8546d22ffcULL, 0x2e1b21385c26c926ULL, 0x4d2c6dfc5ac42aedULL, 0x53380d139d95b3dfULL,
+    0x650a73548baf63deULL, 0x766a0abb3c77b2a8ULL, 0x81c2c92e47edaee6ULL, 0x92722c851482353bULL,
+    0xa2bfe8a14cf10364ULL, 0xa81a664bbc423001ULL, 0xc24b8b70d0f89791ULL, 0xc76c51a30654be30ULL,
+    0xd192e819d6ef5218ULL, 0xd69906245565a910ULL, 0xf40e35855771202aULL, 0x106aa07032bbd1b8ULL,
+    0x19a4c116b8d2d0c8ULL, 0x1e376c085141ab53ULL, 0x2748774cdf8eeb99ULL, 0x34b0bcb5e19b48a8ULL,
+    0x391c0cb3c5c95a63ULL, 0x4ed8aa4ae3418acbULL, 0x5b9cca4f7763e373ULL, 0x682e6ff3d6b2b8a3ULL,
+    0x748f82ee5defb2fcULL, 0x78a5636f43172f60ULL, 0x84c87814a1f0ab72ULL, 0x8cc702081a6439ecULL,
+    0x90befffa23631e28ULL, 0xa4506cebde82bde9ULL, 0xbef9a3f7b2c67915ULL, 0xc67178f2e372532bULL,
+    0xca273eceea26619cULL, 0xd186b8c721c0c207ULL, 0xeada7dd6cde0eb1eULL, 0xf57d4f7fee6ed178ULL,
+    0x06f067aa72176fbaULL, 0x0a637dc5a2c898a6ULL, 0x113f9804bef90daeULL, 0x1b710b35131c471bULL,
+    0x28db77f523047d84ULL, 0x32caab7b40c72493ULL, 0x3c9ebe0a15c9bebcULL, 0x431d67c49c100d4cULL,
+    0x4cc5d4becb3e42b6ULL, 0x597f299cfc657e2aULL, 0x5fcb6fab3ad6faecULL, 0x6c44198c4a475817ULL
+};
+
+static inline uint64_t hfs5g_rotr64(uint64_t x, uint32_t n) {
+    return (x >> n) | (x << (64u - n));
+}
+
+static inline void hfs5g_sha512_block(uint64_t st[8], const uint8_t blk[128]) {
+    uint64_t w[80];
+    for (uint32_t i = 0; i < 16u; ++i) {
+        w[i] = ((uint64_t)blk[i * 8u] << 56) |
+               ((uint64_t)blk[i * 8u + 1u] << 48) |
+               ((uint64_t)blk[i * 8u + 2u] << 40) |
+               ((uint64_t)blk[i * 8u + 3u] << 32) |
+               ((uint64_t)blk[i * 8u + 4u] << 24) |
+               ((uint64_t)blk[i * 8u + 5u] << 16) |
+               ((uint64_t)blk[i * 8u + 6u] << 8) |
+               ((uint64_t)blk[i * 8u + 7u]);
+    }
+    for (uint32_t i = 16u; i < 80u; ++i) {
+        uint64_t s0 = hfs5g_rotr64(w[i - 15u], 1u) ^ hfs5g_rotr64(w[i - 15u], 8u) ^ (w[i - 15u] >> 7u);
+        uint64_t s1 = hfs5g_rotr64(w[i - 2u], 19u) ^ hfs5g_rotr64(w[i - 2u], 61u) ^ (w[i - 2u] >> 6u);
+        w[i] = w[i - 16u] + s0 + w[i - 7u] + s1;
+    }
+    uint64_t a = st[0], b = st[1], c = st[2], d = st[3];
+    uint64_t e = st[4], f = st[5], g = st[6], h = st[7];
+    for (uint32_t i = 0; i < 80u; ++i) {
+        uint64_t S1 = hfs5g_rotr64(e, 14u) ^ hfs5g_rotr64(e, 18u) ^ hfs5g_rotr64(e, 41u);
+        uint64_t ch = (e & f) ^ ((~e) & g);
+        uint64_t t1 = h + S1 + ch + HFS5G_SHA512_K[i] + w[i];
+        uint64_t S0 = hfs5g_rotr64(a, 28u) ^ hfs5g_rotr64(a, 34u) ^ hfs5g_rotr64(a, 39u);
+        uint64_t maj = (a & b) ^ (a & c) ^ (b & c);
+        uint64_t t2 = S0 + maj;
+        h = g; g = f; f = e; e = d + t1;
+        d = c; c = b; b = a; a = t1 + t2;
+    }
+    st[0] += a; st[1] += b; st[2] += c; st[3] += d;
+    st[4] += e; st[5] += f; st[6] += g; st[7] += h;
+}
+
+static inline void hfs5_guest_sha512(const uint8_t *data, uint32_t len, uint8_t out[64]) {
+    uint64_t st[8] = {
+        0x6a09e667f3bcc908ULL, 0xbb67ae8584caa73bULL, 0x3c6ef372fe94f82bULL, 0xa54ff53a5f1d36f1ULL,
+        0x510e527fade682d1ULL, 0x9b05688c2b3e6c1fULL, 0x1f83d9abfb41bd6bULL, 0x5be0cd19137e2179ULL
+    };
+    uint32_t full = len >> 7;
+    for (uint32_t i = 0; i < full; ++i) {
+        hfs5g_sha512_block(st, data + (i << 7));
+    }
+    uint8_t tail[256];
+    for (uint32_t i = 0; i < 256u; ++i) tail[i] = 0u;
+    uint32_t rem = len - (full << 7);
+    for (uint32_t i = 0; i < rem; ++i) tail[i] = data[(full << 7) + i];
+    tail[rem] = 0x80u;
+    uint32_t pad_blocks = (rem + 17u <= 128u) ? 1u : 2u;
+    uint64_t bit_len = ((uint64_t)len) << 3;
+    uint32_t len_off = (pad_blocks << 7) - 8u;
+    for (uint32_t i = 0; i < 8u; ++i) {
+        tail[len_off + i] = (uint8_t)((bit_len >> (56u - 8u * i)) & 0xFFu);
+    }
+    hfs5g_sha512_block(st, tail);
+    if (pad_blocks == 2u) {
+        hfs5g_sha512_block(st, tail + 128u);
+    }
+    for (uint32_t i = 0; i < 8u; ++i) {
+        out[i * 8u]      = (uint8_t)((st[i] >> 56) & 0xFFu);
+        out[i * 8u + 1u] = (uint8_t)((st[i] >> 48) & 0xFFu);
+        out[i * 8u + 2u] = (uint8_t)((st[i] >> 40) & 0xFFu);
+        out[i * 8u + 3u] = (uint8_t)((st[i] >> 32) & 0xFFu);
+        out[i * 8u + 4u] = (uint8_t)((st[i] >> 24) & 0xFFu);
+        out[i * 8u + 5u] = (uint8_t)((st[i] >> 16) & 0xFFu);
+        out[i * 8u + 6u] = (uint8_t)((st[i] >> 8) & 0xFFu);
+        out[i * 8u + 7u] = (uint8_t)(st[i] & 0xFFu);
+    }
+}
+
+/* =========================================================================
+ * 2. Freestanding RFC-8032 Ed25519 Signature Verification (TweetNaCl gf[16])
+ * ========================================================================= */
+
+typedef int64_t hfs5_gf[16];
+
+static const hfs5_gf HFS5_GF0 = {0};
+static const hfs5_gf HFS5_GF1 = {1};
+static const hfs5_gf HFS5_ED_D  = {
+    0x78a3, 0x1359, 0x4dca, 0x75eb, 0xd8ab, 0x4141, 0x0a4d, 0x0070,
+    0xe898, 0x7779, 0x4079, 0x8cc7, 0xfe73, 0x2b6f, 0x6cee, 0x5203
+};
+static const hfs5_gf HFS5_ED_D2 = {
+    0xf159, 0x26b2, 0x9b94, 0xebd6, 0xb156, 0x8283, 0x149a, 0x00e0,
+    0xd130, 0xeef3, 0x80f2, 0x198e, 0xfce7, 0x56df, 0xd9dc, 0x2406
+};
+static const hfs5_gf HFS5_ED_X  = {
+    0xd51a, 0x8f25, 0x2d60, 0xc956, 0xa7b2, 0x9525, 0xc760, 0x692c,
+    0xdc5c, 0xfdd6, 0xe231, 0xc0a4, 0x53fe, 0xcd6e, 0x36d3, 0x2169
+};
+static const hfs5_gf HFS5_ED_Y  = {
+    0x6658, 0x6666, 0x6666, 0x6666, 0x6666, 0x6666, 0x6666, 0x6666,
+    0x6666, 0x6666, 0x6666, 0x6666, 0x6666, 0x6666, 0x6666, 0x6666
+};
+static const hfs5_gf HFS5_ED_I  = {
+    0xa0b0, 0x4a0e, 0x1b27, 0xc4ee, 0xe478, 0xad2f, 0x1806, 0x2f43,
+    0xd7a7, 0x3dfb, 0x0099, 0x2b4d, 0xdf0b, 0x4fc1, 0x2480, 0x2b83
+};
+
+static const uint64_t HFS5_ED_L[32] = {
+    0xed, 0xd3, 0xf5, 0x5c, 0x1a, 0x63, 0x12, 0x58,
+    0xd6, 0x9c, 0xf7, 0xa2, 0xde, 0xf9, 0xde, 0x14,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10
+};
+
+static inline void hfs5_gf_set(hfs5_gf r, const hfs5_gf a) {
+    for (int i = 0; i < 16; ++i) r[i] = a[i];
+}
+
+static inline void hfs5_gf_car(hfs5_gf o) {
+    for (int i = 0; i < 16; ++i) {
+        o[i] += (1LL << 16);
+        int64_t c = hfs5g_shr_floor64(o[i], 16u);
+        o[(i + 1) * (i < 15)] += c - 1 + 37 * (c - 1) * (i == 15);
+        o[i] -= hfs5g_shl64(c, 16u);
+    }
+}
+
+static inline void hfs5_gf_sel(hfs5_gf p, hfs5_gf q, int b) {
+    int64_t c = ~(int64_t)(b - 1);
+    for (int i = 0; i < 16; ++i) {
+        int64_t t = c & (p[i] ^ q[i]);
+        p[i] ^= t;
+        q[i] ^= t;
+    }
+}
+
+static inline void hfs5_gf_pack(uint8_t o[32], const hfs5_gf n) {
+    hfs5_gf m, t;
+    for (int i = 0; i < 16; ++i) t[i] = n[i];
+    hfs5_gf_car(t);
+    hfs5_gf_car(t);
+    hfs5_gf_car(t);
+    for (int j = 0; j < 2; ++j) {
+        m[0] = t[0] - 0xffed;
+        for (int i = 1; i < 15; ++i) {
+            m[i] = t[i] - 0xffff - ((m[i - 1] >> 16) & 1);
+            m[i - 1] &= 0xffff;
+        }
+        m[15] = t[15] - 0x7fff - ((m[14] >> 16) & 1);
+        int b = (int)((m[15] >> 16) & 1);
+        m[14] &= 0xffff;
+        hfs5_gf_sel(t, m, 1 - b);
+    }
+    for (int i = 0; i < 16; ++i) {
+        o[2 * i]     = (uint8_t)(t[i] & 0xff);
+        o[2 * i + 1] = (uint8_t)((t[i] >> 8) & 0xff);
+    }
+}
+
+static inline int hfs5_gf_neq(const hfs5_gf a, const hfs5_gf b) {
+    uint8_t c[32], d[32];
+    hfs5_gf_pack(c, a);
+    hfs5_gf_pack(d, b);
+    return hfs5_guest_ct_eq32(c, d) ? 0 : 1;
+}
+
+static inline uint8_t hfs5_gf_par(const hfs5_gf a) {
+    uint8_t d[32];
+    hfs5_gf_pack(d, a);
+    return (uint8_t)(d[0] & 1u);
+}
+
+static inline void hfs5_gf_unpack(hfs5_gf o, const uint8_t n[32]) {
+    for (int i = 0; i < 16; ++i) {
+        o[i] = (int64_t)n[2 * i] + ((int64_t)n[2 * i + 1] << 8);
+    }
+    o[15] &= 0x7fff;
+}
+
+static inline void hfs5_gf_add(hfs5_gf o, const hfs5_gf a, const hfs5_gf b) {
+    for (int i = 0; i < 16; ++i) o[i] = a[i] + b[i];
+}
+
+static inline void hfs5_gf_sub(hfs5_gf o, const hfs5_gf a, const hfs5_gf b) {
+    for (int i = 0; i < 16; ++i) o[i] = a[i] - b[i];
+}
+
+static inline void hfs5_gf_mul(hfs5_gf o, const hfs5_gf a, const hfs5_gf b) {
+    int64_t t[31];
+    for (int i = 0; i < 31; ++i) t[i] = 0;
+    for (int i = 0; i < 16; ++i) {
+        for (int j = 0; j < 16; ++j) t[i + j] += a[i] * b[j];
+    }
+    for (int i = 0; i < 15; ++i) t[i] += 38 * t[i + 16];
+    for (int i = 0; i < 16; ++i) o[i] = t[i];
+    hfs5_gf_car(o);
+    hfs5_gf_car(o);
+}
+
+static inline void hfs5_gf_sq(hfs5_gf o, const hfs5_gf a) {
+    hfs5_gf_mul(o, a, a);
+}
+
+static inline void hfs5_gf_inv(hfs5_gf o, const hfs5_gf i) {
+    hfs5_gf c;
+    hfs5_gf_set(c, i);
+    for (int a = 253; a >= 0; --a) {
+        hfs5_gf_sq(c, c);
+        if (a != 2 && a != 4) hfs5_gf_mul(c, c, i);
+    }
+    hfs5_gf_set(o, c);
+}
+
+static inline void hfs5_gf_pow2523(hfs5_gf o, const hfs5_gf i) {
+    hfs5_gf c;
+    hfs5_gf_set(c, i);
+    for (int a = 250; a >= 0; --a) {
+        hfs5_gf_sq(c, c);
+        if (a != 1) hfs5_gf_mul(c, c, i);
+    }
+    hfs5_gf_set(o, c);
+}
+
+static inline void hfs5_ed_add(hfs5_gf p[4], hfs5_gf q[4]) {
+    hfs5_gf a, b, c, d, t, e, f, g, h;
+    hfs5_gf_sub(a, p[1], p[0]);
+    hfs5_gf_sub(t, q[1], q[0]);
+    hfs5_gf_mul(a, a, t);
+    hfs5_gf_add(b, p[0], p[1]);
+    hfs5_gf_add(t, q[0], q[1]);
+    hfs5_gf_mul(b, b, t);
+    hfs5_gf_mul(c, p[3], q[3]);
+    hfs5_gf_mul(c, c, HFS5_ED_D2);
+    hfs5_gf_mul(d, p[2], q[2]);
+    hfs5_gf_add(d, d, d);
+    hfs5_gf_sub(e, b, a);
+    hfs5_gf_sub(f, d, c);
+    hfs5_gf_add(g, d, c);
+    hfs5_gf_add(h, b, a);
+    hfs5_gf_mul(p[0], e, f);
+    hfs5_gf_mul(p[1], h, g);
+    hfs5_gf_mul(p[2], g, f);
+    hfs5_gf_mul(p[3], e, h);
+}
+
+static inline void hfs5_ed_cswap(hfs5_gf p[4], hfs5_gf q[4], uint8_t b) {
+    for (int i = 0; i < 4; ++i) hfs5_gf_sel(p[i], q[i], (int)b);
+}
+
+static inline void hfs5_ed_pack(uint8_t r[32], hfs5_gf p[4]) {
+    hfs5_gf tx, ty, zi;
+    hfs5_gf_inv(zi, p[2]);
+    hfs5_gf_mul(tx, p[0], zi);
+    hfs5_gf_mul(ty, p[1], zi);
+    hfs5_gf_pack(r, ty);
+    r[31] ^= (uint8_t)(hfs5_gf_par(tx) << 7);
+}
+
+static inline void hfs5_ed_scalarmult(hfs5_gf p[4], hfs5_gf q[4], const uint8_t s[32]) {
+    hfs5_gf_set(p[0], HFS5_GF0);
+    hfs5_gf_set(p[1], HFS5_GF1);
+    hfs5_gf_set(p[2], HFS5_GF1);
+    hfs5_gf_set(p[3], HFS5_GF0);
+    for (int i = 255; i >= 0; --i) {
+        uint8_t b = (uint8_t)((s[i >> 3] >> (i & 7)) & 1u);
+        hfs5_ed_cswap(p, q, b);
+        hfs5_ed_add(q, p);
+        hfs5_ed_add(p, p);
+        hfs5_ed_cswap(p, q, b);
+    }
+}
+
+static inline void hfs5_ed_scalarbase(hfs5_gf p[4], const uint8_t s[32]) {
+    hfs5_gf q[4];
+    hfs5_gf_set(q[0], HFS5_ED_X);
+    hfs5_gf_set(q[1], HFS5_ED_Y);
+    hfs5_gf_set(q[2], HFS5_GF1);
+    hfs5_gf_mul(q[3], HFS5_ED_X, HFS5_ED_Y);
+    hfs5_ed_scalarmult(p, q, s);
+}
+
+static inline void hfs5_ed_modL(uint8_t r[32], int64_t x[64]) {
+    for (int i = 63; i >= 32; --i) {
+        int64_t carry = 0;
+        int j;
+        for (j = i - 32; j < i - 12; ++j) {
+            x[j] += carry - 16 * x[i] * (int64_t)HFS5_ED_L[j - (i - 32)];
+            carry = hfs5g_shr_floor64(x[j] + 128, 8u);
+            x[j] -= hfs5g_shl64(carry, 8u);
+        }
+        x[j] += carry;
+        x[i] = 0;
+    }
+    int64_t carry = 0;
+    for (int j = 0; j < 32; ++j) {
+        x[j] += carry - (hfs5g_shr_floor64(x[31], 4u) * (int64_t)HFS5_ED_L[j]);
+        carry = hfs5g_shr_floor64(x[j], 8u);
+        x[j] &= 255;
+    }
+    for (int j = 0; j < 32; ++j) {
+        x[j] -= carry * (int64_t)HFS5_ED_L[j];
+    }
+    for (int i = 0; i < 32; ++i) {
+        x[i + 1] += hfs5g_shr_floor64(x[i], 8u);
+        r[i] = (uint8_t)(x[i] & 255);
+    }
+}
+
+static inline void hfs5_ed_reduce(uint8_t r[64]) {
+    int64_t x[64];
+    for (int i = 0; i < 64; ++i) x[i] = (int64_t)r[i];
+    for (int i = 0; i < 64; ++i) r[i] = 0u;
+    hfs5_ed_modL(r, x);
+}
+
+static inline int hfs5_ed_unpackneg(hfs5_gf r[4], const uint8_t p[32]) {
+    hfs5_gf t, chk, num, den, den2, den4, den6;
+    hfs5_gf_set(r[2], HFS5_GF1);
+    hfs5_gf_unpack(r[1], p);
+    hfs5_gf_sq(num, r[1]);
+    hfs5_gf_mul(den, num, HFS5_ED_D);
+    hfs5_gf_sub(num, num, r[2]);
+    hfs5_gf_add(den, r[2], den);
+
+    hfs5_gf_sq(den2, den);
+    hfs5_gf_sq(den4, den2);
+    hfs5_gf_mul(den6, den4, den2);
+    hfs5_gf_mul(t, den6, num);
+    hfs5_gf_mul(t, t, den);
+
+    hfs5_gf_pow2523(t, t);
+    hfs5_gf_mul(t, t, num);
+    hfs5_gf_mul(t, t, den);
+    hfs5_gf_mul(t, t, den);
+    hfs5_gf_mul(r[0], t, den);
+
+    hfs5_gf_sq(chk, r[0]);
+    hfs5_gf_mul(chk, chk, den);
+    if (hfs5_gf_neq(chk, num)) hfs5_gf_mul(r[0], r[0], HFS5_ED_I);
+
+    hfs5_gf_sq(chk, r[0]);
+    hfs5_gf_mul(chk, chk, den);
+    if (hfs5_gf_neq(chk, num)) return -1;
+
+    if (hfs5_gf_par(r[0]) == (uint8_t)(p[31] >> 7)) hfs5_gf_sub(r[0], HFS5_GF0, r[0]);
+
+    hfs5_gf_mul(r[3], r[0], r[1]);
+    return 0;
+}
+
+/* Verify RFC-8032 Ed25519 signature over a 32-byte message digest (e.g. SHA-256 of weights) */
+static inline int hfs5_guest_ed25519_verify_msg32(
+    const uint8_t sig[64],
+    const uint8_t msg32[32],
+    const uint8_t pk[32]
+) {
+    /* Reject non-canonical S >= L (check high nibble of sig[63] and strict compare vs L) */
+    if ((sig[63] & 0xE0u) != 0u) return HFS5_GUEST_ERR_TAMPER;
+    int lt = 0;
+    for (int i = 31; i >= 0; --i) {
+        if (sig[32 + i] < (uint8_t)HFS5_ED_L[i]) { lt = 1; break; }
+        if (sig[32 + i] > (uint8_t)HFS5_ED_L[i]) { return HFS5_GUEST_ERR_TAMPER; }
+    }
+    if (!lt) return HFS5_GUEST_ERR_TAMPER;
+
+    hfs5_gf p[4], q[4];
+    if (hfs5_ed_unpackneg(q, pk) != 0) return HFS5_GUEST_ERR_TAMPER;
+
+    uint8_t h_in[96];
+    for (uint32_t i = 0; i < 32u; ++i) h_in[i] = sig[i];
+    for (uint32_t i = 0; i < 32u; ++i) h_in[32u + i] = pk[i];
+    for (uint32_t i = 0; i < 32u; ++i) h_in[64u + i] = msg32[i];
+
+    uint8_t h[64];
+    hfs5_guest_sha512(h_in, 96u, h);
+    hfs5_ed_reduce(h);
+
+    hfs5_ed_scalarmult(p, q, h);
+    hfs5_ed_scalarbase(q, sig + 32);
+    hfs5_ed_add(p, q);
+
+    uint8_t t[32];
+    hfs5_ed_pack(t, p);
+    return hfs5_guest_ct_eq32(t, sig) ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+}
+
+/* =========================================================================
+ * 3. HFS5 RAW Magic Block Finder + Bare-Metal Q16-RevGRU Engine (`RQ16`)
+ * ========================================================================= */
+
+typedef struct {
+    int32_t  found;
+    uint32_t payload_off;
+    uint32_t raw_len;
+    uint8_t  raw_sha256[32];
+} hfs5_magic_blk_t;
+
+static inline int hfs5_guest_find_raw_magic_block(
+    const uint8_t *base,
+    uint32_t fsize,
+    const char magic4[4],
+    hfs5_magic_blk_t *out
+) {
+    out->found = 0;
+    out->payload_off = 0u;
+    out->raw_len = 0u;
+    for (uint32_t i = 0; i < 32u; ++i) out->raw_sha256[i] = 0u;
+
+    if (fsize < (HFS5_FILE_HDR_SIZE + HFS5_FTR_SIZE)) return HFS5_GUEST_ERR_TRUNCATED;
+    uint32_t end_off = fsize - HFS5_FTR_SIZE;
+    uint32_t cur = HFS5_FILE_HDR_SIZE;
+    while (cur < end_off) {
+        while (cur < end_off && base[cur] == 0u) cur += 1u;
+        if (cur >= end_off) break;
+        if (cur + HFS5_FTR_SIZE <= end_off &&
+            base[cur] == 'H' && base[cur + 1u] == 'F' && base[cur + 2u] == 'T' && base[cur + 3u] == 'R') {
+            cur += HFS5_FTR_SIZE;
+            continue;
+        }
+        if (cur + HFS5_BLK_HDR_SIZE > end_off) return HFS5_GUEST_ERR_TAMPER;
+        const hfs5_blk_hdr_t *bh = (const hfs5_blk_hdr_t *)(base + cur);
+        if (bh->magic[0] != 'H' || bh->magic[1] != 'B' || bh->magic[2] != 'L' || bh->magic[3] != 'K') {
+            return HFS5_GUEST_ERR_TAMPER;
+        }
+        uint32_t pay_off = cur + HFS5_BLK_HDR_SIZE;
+        uint32_t stored_len = (uint32_t)bh->stored_len;
+        if (bh->stored_len > (uint64_t)(end_off - pay_off)) return HFS5_GUEST_ERR_TAMPER;
+        if (bh->codec == HFS5_CODEC_RAW && stored_len >= 4u &&
+            base[pay_off] == (uint8_t)magic4[0] && base[pay_off + 1u] == (uint8_t)magic4[1] &&
+            base[pay_off + 2u] == (uint8_t)magic4[2] && base[pay_off + 3u] == (uint8_t)magic4[3]) {
+            out->found = 1;
+            out->payload_off = pay_off;
+            out->raw_len = stored_len;
+            for (uint32_t i = 0; i < 32u; ++i) out->raw_sha256[i] = bh->raw_sha256[i];
+            return HFS5_GUEST_OK;
+        }
+        cur = pay_off + stored_len;
+    }
+    return HFS5_GUEST_OK;
+}
+
+typedef struct __attribute__((packed)) {
+    uint8_t  magic[4];
+    uint32_t version;
+    uint32_t n_vocab;
+    uint32_t d_half;
+    uint32_t hid;
+    uint32_t n_classes;
+    uint32_t shift;
+} hfs5_rq16_hdr_t;
+
+_Static_assert(sizeof(hfs5_rq16_hdr_t) == 28U, "hfs5_rq16_hdr_t must be 28 bytes");
+
+#define HFS5_RQ16_MAX_DHALF   16U
+#define HFS5_RQ16_MAX_HID     32U
+#define HFS5_RQ16_MAX_CLASSES  8U
+
+static inline int64_t hfs5g_q16_dot(const int32_t *row, const int64_t *vec, uint32_t n) {
+    int64_t acc = 0;
+    for (uint32_t j = 0; j < n; ++j) {
+        acc += (int64_t)row[j] * vec[j];
+    }
+    return hfs5g_shr_floor64(acc + 32768LL, 16u);
+}
+
+static inline int64_t hfs5g_q16_clamp01(int64_t v) {
+    if (v < 0) return 0;
+    if (v > 65536LL) return 65536LL;
+    return v;
+}
+
+typedef struct {
+    int32_t  rc;
+    uint32_t n_steps;
+    uint32_t total_dumped_bits;
+    uint32_t entropy_sink_bytes;
+    int32_t  final_logits[HFS5_RQ16_MAX_CLASSES];
+    uint32_t final_pred;
+    uint32_t max_state_err;
+    uint8_t  pre_sha256[32];
+    uint8_t  post_sha256[32];
+} hfs5_rq16_run_report_t;
+
+/*
+ * Run exact integer Q16-RevGRU forward across `toks[0..n_steps-1]` and exact reverse
+ * rollback back to t=0.
+ *   - `dirty_tape` (len >= 4096): occupied dirty 4K page (pre/post SHA-256 verified!)
+ *   - `entropy_sink` (len = sink_cap_bytes): clean Landauer bit-sink buffer
+ *   - `mode == 0`: zero-init inference (for exact parity on unseen code streams; dirty_tape untouched)
+ *   - `mode == 1`: start directly from occupied arbitrary int32 values in `dirty_tape[0..4*2*d_half)`
+ *                  and restore every byte of `dirty_tape` back to `pre_sha256 == post_sha256`!
+ *   - `kill_skip_uncompute != 0`: skips final inverse step (negative kill control -> rc = -12)
+ */
+static inline int hfs5_guest_rq16_run_and_rollback(
+    const uint8_t *rq16_blob,
+    uint32_t blob_len,
+    const uint8_t *toks,
+    uint32_t n_steps,
+    uint8_t *dirty_tape,
+    uint32_t dirty_tape_len,
+    uint8_t *entropy_sink,
+    uint32_t sink_cap_bytes,
+    int mode,
+    int kill_skip_uncompute,
+    hfs5_rq16_run_report_t *out
+) {
+    out->rc = HFS5_GUEST_ERR_TAMPER;
+    out->n_steps = n_steps;
+    out->total_dumped_bits = 0u;
+    out->entropy_sink_bytes = 0u;
+    out->final_pred = 0u;
+    out->max_state_err = 0u;
+    for (uint32_t i = 0; i < HFS5_RQ16_MAX_CLASSES; ++i) out->final_logits[i] = 0;
+
+    if (blob_len < sizeof(hfs5_rq16_hdr_t)) return HFS5_GUEST_ERR_TRUNCATED;
+    const hfs5_rq16_hdr_t *hdr = (const hfs5_rq16_hdr_t *)rq16_blob;
+    if (hdr->magic[0] != 'R' || hdr->magic[1] != 'Q' || hdr->magic[2] != '1' || hdr->magic[3] != '6' ||
+        hdr->version != 1u || hdr->d_half == 0u || hdr->d_half > HFS5_RQ16_MAX_DHALF ||
+        hdr->hid == 0u || hdr->hid > HFS5_RQ16_MAX_HID ||
+        hdr->n_classes == 0u || hdr->n_classes > HFS5_RQ16_MAX_CLASSES ||
+        hdr->shift == 0u || hdr->shift > 4u) {
+        return HFS5_GUEST_ERR_TAMPER;
+    }
+
+    uint32_t V = hdr->n_vocab;
+    uint32_t dh = hdr->d_half;
+    uint32_t dtot = 2u * dh;
+    uint32_t H = hdr->hid;
+    uint32_t C = hdr->n_classes;
+    uint32_t sh = hdr->shift;
+    uint32_t sh_mask = (1u << sh) - 1u;
+
+    uint32_t n_i32 = H * dh + V * H + dh * H + dh + dh * H + dh +
+                     H * dh + V * H + dh * H + dh + dh * H + dh +
+                     C * dtot + C;
+    if (blob_len < sizeof(hfs5_rq16_hdr_t) + n_i32 * 4u) return HFS5_GUEST_ERR_TRUNCATED;
+
+    const int32_t *p = (const int32_t *)(rq16_blob + sizeof(hfs5_rq16_hdr_t));
+    const int32_t *w11 = p;  p += H * dh;
+    const int32_t *e1  = p;  p += V * H;
+    const int32_t *w12 = p;  p += dh * H;
+    const int32_t *b12 = p;  p += dh;
+    const int32_t *g12w = p; p += dh * H;
+    const int32_t *g12b = p; p += dh;
+    const int32_t *w21 = p;  p += H * dh;
+    const int32_t *e2  = p;  p += V * H;
+    const int32_t *w22 = p;  p += dh * H;
+    const int32_t *b22 = p;  p += dh;
+    const int32_t *g22w = p; p += dh * H;
+    const int32_t *g22b = p; p += dh;
+    const int32_t *hw  = p;  p += C * dtot;
+    const int32_t *hb  = p;
+
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->pre_sha256);
+    for (uint32_t i = 0; i < sink_cap_bytes; ++i) entropy_sink[i] = 0u;
+
+    int64_t a[HFS5_RQ16_MAX_DHALF];
+    int64_t b[HFS5_RQ16_MAX_DHALF];
+    int32_t orig_w[2u * HFS5_RQ16_MAX_DHALF];
+    const int32_t *tape_i32 = (const int32_t *)dirty_tape;
+    for (uint32_t j = 0; j < dh; ++j) {
+        if (mode == 0) {
+            orig_w[j] = 0;
+            orig_w[dh + j] = 0;
+            a[j] = 0;
+            b[j] = 0;
+        } else {
+            orig_w[j] = tape_i32[j];
+            orig_w[dh + j] = tape_i32[dh + j];
+            a[j] = (int64_t)orig_w[j];
+            b[j] = (int64_t)orig_w[dh + j];
+        }
+    }
+
+    uint32_t bit_pos = 0u;
+    uint32_t bit_cap = sink_cap_bytes * 8u;
+    int64_t h1[HFS5_RQ16_MAX_HID];
+    int64_t h2[HFS5_RQ16_MAX_HID];
+
+    /* 1. Forward pass across n_steps tokens */
+    for (uint32_t t = 0; t < n_steps; ++t) {
+        uint32_t ti = (uint32_t)toks[t];
+        if (ti >= V) ti = 0u;
+        for (uint32_t i = 0; i < H; ++i) {
+            h1[i] = hfs5g_q16_clamp01(hfs5g_q16_dot(w11 + i * dh, a, dh) + (int64_t)e1[ti * H + i]);
+        }
+        for (uint32_t j = 0; j < dh; ++j) {
+            int64_t gl = hfs5g_q16_dot(g12w + j * H, h1, H) + (int64_t)g12b[j];
+            int64_t db = hfs5g_q16_dot(w12 + j * H, h1, H) + (int64_t)b12[j];
+            if (gl > 0) {
+                uint32_t lsb = (uint32_t)((uint64_t)b[j] & (uint64_t)sh_mask);
+                for (uint32_t bit = 0; bit < sh; ++bit) {
+                    if (bit_pos >= bit_cap) return HFS5_GUEST_ERR_TRUNCATED;
+                    if ((lsb >> bit) & 1u) {
+                        entropy_sink[bit_pos >> 3] |= (uint8_t)(1u << (bit_pos & 7u));
+                    }
+                    bit_pos += 1u;
+                }
+                b[j] = hfs5g_shr_floor64(b[j], sh) + db;
+            } else {
+                b[j] = b[j] + db;
+            }
+        }
+        for (uint32_t i = 0; i < H; ++i) {
+            h2[i] = hfs5g_q16_clamp01(hfs5g_q16_dot(w21 + i * dh, b, dh) + (int64_t)e2[ti * H + i]);
+        }
+        for (uint32_t j = 0; j < dh; ++j) {
+            int64_t gl = hfs5g_q16_dot(g22w + j * H, h2, H) + (int64_t)g22b[j];
+            int64_t da = hfs5g_q16_dot(w22 + j * H, h2, H) + (int64_t)b22[j];
+            if (gl > 0) {
+                uint32_t lsb = (uint32_t)((uint64_t)a[j] & (uint64_t)sh_mask);
+                for (uint32_t bit = 0; bit < sh; ++bit) {
+                    if (bit_pos >= bit_cap) return HFS5_GUEST_ERR_TRUNCATED;
+                    if ((lsb >> bit) & 1u) {
+                        entropy_sink[bit_pos >> 3] |= (uint8_t)(1u << (bit_pos & 7u));
+                    }
+                    bit_pos += 1u;
+                }
+                a[j] = hfs5g_shr_floor64(a[j], sh) + da;
+            } else {
+                a[j] = a[j] + da;
+            }
+        }
+        /* Disturb dirty_tape in place when mode == 1 so SHA-256 actually proves restoration */
+        if (mode == 1) {
+            int32_t *w_ptr = (int32_t *)dirty_tape;
+            for (uint32_t j = 0; j < dh; ++j) {
+                w_ptr[j] = (int32_t)a[j];
+                w_ptr[dh + j] = (int32_t)b[j];
+            }
+        }
+    }
+
+    /* Extract terminal Q16 logits */
+    int64_t w_fin[2u * HFS5_RQ16_MAX_DHALF];
+    for (uint32_t j = 0; j < dh; ++j) {
+        w_fin[j] = a[j];
+        w_fin[dh + j] = b[j];
+    }
+    int32_t best_v = -2147483647;
+    uint32_t best_c = 0u;
+    for (uint32_t c = 0; c < C; ++c) {
+        int32_t lg = (int32_t)(hfs5g_q16_dot(hw + c * dtot, w_fin, dtot) + (int64_t)hb[c]);
+        out->final_logits[c] = lg;
+        if (c == 0u || lg > best_v) {
+            best_v = lg;
+            best_c = c;
+        }
+    }
+    out->final_pred = best_c;
+    out->total_dumped_bits = bit_pos;
+    out->entropy_sink_bytes = (bit_pos + 7u) >> 3;
+
+    /* 2. Exact reverse speculative rollback across all n_steps */
+    uint32_t rev_stop = (kill_skip_uncompute && n_steps > 0u) ? 1u : 0u;
+    for (uint32_t t = n_steps; t > rev_stop; --t) {
+        uint32_t ti = (uint32_t)toks[t - 1u];
+        if (ti >= V) ti = 0u;
+        for (uint32_t i = 0; i < H; ++i) {
+            h2[i] = hfs5g_q16_clamp01(hfs5g_q16_dot(w21 + i * dh, b, dh) + (int64_t)e2[ti * H + i]);
+        }
+        for (uint32_t j = dh; j > 0u; --j) {
+            uint32_t jj = j - 1u;
+            int64_t gl = hfs5g_q16_dot(g22w + jj * H, h2, H) + (int64_t)g22b[jj];
+            int64_t da = hfs5g_q16_dot(w22 + jj * H, h2, H) + (int64_t)b22[jj];
+            if (gl > 0) {
+                uint32_t lsb = 0u;
+                for (uint32_t bit = sh; bit > 0u; --bit) {
+                    bit_pos -= 1u;
+                    uint32_t bi = bit_pos >> 3;
+                    uint32_t bo = bit_pos & 7u;
+                    uint32_t bv = (uint32_t)((entropy_sink[bi] >> bo) & 1u);
+                    entropy_sink[bi] &= (uint8_t)(~(1u << bo));
+                    lsb |= (bv << (bit - 1u));
+                }
+                a[jj] = hfs5g_shl64(a[jj] - da, sh) | (int64_t)lsb;
+            } else {
+                a[jj] = a[jj] - da;
+            }
+        }
+        for (uint32_t i = 0; i < H; ++i) {
+            h1[i] = hfs5g_q16_clamp01(hfs5g_q16_dot(w11 + i * dh, a, dh) + (int64_t)e1[ti * H + i]);
+        }
+        for (uint32_t j = dh; j > 0u; --j) {
+            uint32_t jj = j - 1u;
+            int64_t gl = hfs5g_q16_dot(g12w + jj * H, h1, H) + (int64_t)g12b[jj];
+            int64_t db = hfs5g_q16_dot(w12 + jj * H, h1, H) + (int64_t)b12[jj];
+            if (gl > 0) {
+                uint32_t lsb = 0u;
+                for (uint32_t bit = sh; bit > 0u; --bit) {
+                    bit_pos -= 1u;
+                    uint32_t bi = bit_pos >> 3;
+                    uint32_t bo = bit_pos & 7u;
+                    uint32_t bv = (uint32_t)((entropy_sink[bi] >> bo) & 1u);
+                    entropy_sink[bi] &= (uint8_t)(~(1u << bo));
+                    lsb |= (bv << (bit - 1u));
+                }
+                b[jj] = hfs5g_shl64(b[jj] - db, sh) | (int64_t)lsb;
+            } else {
+                b[jj] = b[jj] - db;
+            }
+        }
+    }
+
+    uint32_t max_err = 0u;
+    if (mode == 1) {
+        int32_t *w_ptr = (int32_t *)dirty_tape;
+        for (uint32_t j = 0; j < dh; ++j) {
+            w_ptr[j] = (int32_t)a[j];
+            w_ptr[dh + j] = (int32_t)b[j];
+        }
+    }
+    for (uint32_t j = 0; j < dh; ++j) {
+        int64_t da = a[j] - (int64_t)orig_w[j];
+        int64_t db = b[j] - (int64_t)orig_w[dh + j];
+        uint32_t ea = (uint32_t)(da < 0 ? -da : da);
+        uint32_t eb = (uint32_t)(db < 0 ? -db : db);
+        if (ea > max_err) max_err = ea;
+        if (eb > max_err) max_err = eb;
+    }
+    out->max_state_err = max_err;
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->post_sha256);
+
+    int ok = (max_err == 0u && bit_pos == 0u && hfs5_guest_ct_eq32(out->pre_sha256, out->post_sha256));
+    out->rc = ok ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+    return out->rc;
+}
+
+/* =========================================================================
+ * 4. Mountain 2 Bare-Metal Exact Non-Abelian S_5 Bidirectional Ping-Pong
+ *    (Matches `core_wall2_harness.py` oracle_balanced_s5_pingpong bit-exact!)
+ * ========================================================================= */
+
+static inline void hfs5g_s5_mul(uint8_t out[5], const uint8_t p[5], const uint8_t q[5]) {
+    uint8_t tmp[5];
+    for (uint32_t k = 0; k < 5u; ++k) tmp[k] = p[q[k]];
+    for (uint32_t k = 0; k < 5u; ++k) out[k] = tmp[k];
+}
+
+static inline uint8_t hfs5g_s5_nlL(const uint8_t p[5]) {
+    return (uint8_t)(((p[0] > p[1] && p[2] != 2u) || (p[3] == 0u)) ? 1u : 0u);
+}
+
+static inline uint8_t hfs5g_s5_nlR(const uint8_t p[5]) {
+    return (uint8_t)(((p[4] > p[3] && p[1] != 1u) || (p[2] == 4u)) ? 1u : 0u);
+}
+
+static inline int hfs5_guest_s5_pingpong_catalytic(
+    uint8_t *dirty_tape,
+    uint32_t dirty_tape_len,
+    uint32_t width,
+    uint32_t t_sweeps,
+    int kill_skip_uncompute,
+    uint8_t final_perm[5],
+    uint32_t *final_tape_crc_out,
+    uint8_t pre_sha[32],
+    uint8_t post_sha[32]
+) {
+    if (width == 0u || width > dirty_tape_len) return HFS5_GUEST_ERR_TRUNCATED;
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, pre_sha);
+
+    static const uint8_t gL0[5]     = {1, 2, 3, 4, 0};
+    static const uint8_t gL0_inv[5] = {4, 0, 1, 2, 3};
+    static const uint8_t gL1[5]     = {1, 0, 2, 3, 4};
+    static const uint8_t gL1_inv[5] = {1, 0, 2, 3, 4};
+    static const uint8_t gR0[5]     = {1, 2, 0, 3, 4};
+    static const uint8_t gR0_inv[5] = {2, 0, 1, 3, 4};
+    static const uint8_t gR1[5]     = {0, 2, 3, 4, 1};
+    static const uint8_t gR1_inv[5] = {0, 4, 1, 2, 3};
+
+    uint8_t q[5] = {0, 1, 2, 3, 4};
+    /* 1. Forward t_sweeps in-place on LSBs of occupied dirty_tape[0..width-1] */
+    for (uint32_t r = 0; r < t_sweeps; ++r) {
+        if ((r & 1u) == 0u) {
+            for (uint32_t c = 0; c < width; ++c) {
+                uint8_t bit = (uint8_t)(dirty_tape[c] & 1u);
+                hfs5g_s5_mul(q, q, bit ? gL1 : gL0);
+                uint8_t out_b = (uint8_t)(bit ^ hfs5g_s5_nlL(q));
+                dirty_tape[c] = (uint8_t)((dirty_tape[c] & 0xFEu) | out_b);
+            }
+        } else {
+            for (uint32_t c = width; c > 0u; --c) {
+                uint32_t cc = c - 1u;
+                uint8_t bit = (uint8_t)(dirty_tape[cc] & 1u);
+                hfs5g_s5_mul(q, q, bit ? gR1 : gR0);
+                uint8_t out_b = (uint8_t)(bit ^ hfs5g_s5_nlR(q));
+                dirty_tape[cc] = (uint8_t)((dirty_tape[cc] & 0xFEu) | out_b);
+            }
+        }
+    }
+
+    for (uint32_t k = 0; k < 5u; ++k) final_perm[k] = q[k];
+    uint32_t acc = 0x811c9dc5u;
+    for (uint32_t c = 0; c < width; ++c) {
+        acc ^= (uint32_t)(dirty_tape[c] & 1u);
+        acc *= 0x01000193u;
+    }
+    *final_tape_crc_out = acc;
+
+    /* 2. Exact reverse uncomputation in-place back to t=0 */
+    uint32_t rev_stop = (kill_skip_uncompute && t_sweeps > 0u) ? 1u : 0u;
+    for (uint32_t r = t_sweeps; r > rev_stop; --r) {
+        uint32_t rr = r - 1u;
+        if ((rr & 1u) == 0u) {
+            for (uint32_t c = width; c > 0u; --c) {
+                uint32_t cc = c - 1u;
+                uint8_t out_b = (uint8_t)(dirty_tape[cc] & 1u);
+                uint8_t bit = (uint8_t)(out_b ^ hfs5g_s5_nlL(q));
+                hfs5g_s5_mul(q, q, bit ? gL1_inv : gL0_inv);
+                dirty_tape[cc] = (uint8_t)((dirty_tape[cc] & 0xFEu) | bit);
+            }
+        } else {
+            for (uint32_t c = 0; c < width; ++c) {
+                uint8_t out_b = (uint8_t)(dirty_tape[c] & 1u);
+                uint8_t bit = (uint8_t)(out_b ^ hfs5g_s5_nlR(q));
+                hfs5g_s5_mul(q, q, bit ? gR1_inv : gR0_inv);
+                dirty_tape[c] = (uint8_t)((dirty_tape[c] & 0xFEu) | bit);
+            }
+        }
+    }
+
+    int q_id = (q[0] == 0u && q[1] == 1u && q[2] == 2u && q[3] == 3u && q[4] == 4u);
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, post_sha);
+    return (q_id && hfs5_guest_ct_eq32(pre_sha, post_sha)) ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+}
+
+#endif /* HFS5_APPLIANCE_GUEST_H */

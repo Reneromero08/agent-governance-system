@@ -188,6 +188,7 @@ from .atg_smith_plucker_v5 import (
 )
 from .field_lift_m_m_v5 import (
     embed_m2_f4_tuples,
+    verify_all_2n_exterior_phi_rigidity,
     verify_m5_full_symmetry_and_mixed_rank_census,
     verify_track1_field_lift_obstruction_suite,
     verify_witness_all_minors_f2,
@@ -208,9 +209,11 @@ from .boundary_law_v5 import (
     verify_unified_boundary_law,
 )
 from .qemu_cartridge_v5 import (
+    build_qemu_appliance_kernel,
     build_qemu_guest_kernel,
     build_qemu_rpc_kernel,
     qemu_toolchain_available,
+    run_qemu_appliance_rpc,
     run_qemu_cartridge_verify,
     run_qemu_tape_rpc,
 )
@@ -275,6 +278,7 @@ __all__ = [
     "build_constellation_from_shards",
     "build_erasure_constellation",
     "build_hfs5_accel",
+    "build_qemu_appliance_kernel",
     "build_qemu_guest_kernel",
     "build_qemu_rpc_kernel",
     "build_spc_codebook",
@@ -374,6 +378,7 @@ __all__ = [
     "run_phase13_closure_geometry_suite",
     "run_phase21_three_strike_suite",
     "run_primon_closure_conditioned_audit",
+    "run_qemu_appliance_rpc",
     "run_qemu_cartridge_verify",
     "run_qemu_tape_rpc",
     "run_real_primon_lfunction_mobius_audit",
@@ -398,6 +403,7 @@ __all__ = [
     "stella_octangula_split_decompose",
     "stream_cartridge_tensors_torch",
     "svd_layer_forward",
+    "verify_all_2n_exterior_phi_rigidity",
     "verify_atg_four_point_plucker_abc",
     "verify_boundary_law_lean",
     "verify_catos_v436_sym5_alt6_bridge",

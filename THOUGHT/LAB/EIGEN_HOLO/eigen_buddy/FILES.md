@@ -169,6 +169,7 @@ The [Platonic Idealism inventory](../../PLATONIC_IDEALISM/INVENTORY.tsv) tracks 
 - [test_nonabelian_v3.py](alignment/tests/test_nonabelian_v3.py) — Opt-in 4-shear SL(2d) Q16 non-abelian group-action and shadow-cancellation checks
 - [test_procrustes.py](alignment/tests/test_procrustes.py) — Rotation fitting
 - [test_protocol.py](alignment/tests/test_protocol.py) — Protocol serialization
+- [test_stream_lexer_m1_v4.py](alignment/tests/test_stream_lexer_m1_v4.py) — Opt-in Phase-24 Mountain-1+3 test (`-W error`): trains `Q16RevGRUBuddy` on real repo Python code (zero hand-coded group relations), packs Ed25519-signed `.holo` v5 cartridge, and verifies bit-exact (`0`-diff) logits & SHA-256 dirty-tape rollback against live bare-metal QEMU on unseen `hfs5_guest.h` C code
 
 ## Active v5 runtime and legacy core variants · `core`
 
@@ -178,6 +179,7 @@ The [Platonic Idealism inventory](../../PLATONIC_IDEALISM/INVENTORY.tsv) tracks 
 - [holo_adapter_bank_v5.py](core/holo_adapter_bank_v5.py) — Active production `.holo` v5 SVD-GRH zero-crosstalk multi-skill holographic LoRA adapter bank (`32` skills in 1 plate) and order-independent symmetric CAT(0) barycenter specialist consolidation
 - [eigen_buddy_v4.py](core/eigen_buddy_v4.py) — Active opt-in GPU PyTorch v4 engine with continuous 4-shear SL(2d) Q16, native O(1)-RAM autograd, adaptive c_clean gate and verified checkpoints
 - [hybrid_fusion_v4.py](core/hybrid_fusion_v4.py) — Active opt-in Phase-22/23 Track-2 multi-layer reversible `EigenBuddyV4` hybrid fusion suite: `0`-grad compiled non-abelian quaternion $Q_8$ & global parity, real-Adam `reversible_grad=True` specialists packed in Merkle `.holo` v5, blind 3-/4-channel gating, Strike-1 Gate-then-Barycenter CAT(0), exact algebraic gauge lock & Zero-Label Riemannian Gauge Retraction onto $\mathcal{M}_G$ (`100.0%` zero-shot length extrapolation to `T = 128` = `21.3x` parity / `25.6x` non-abelian $Q_8$), and nested `SpeculativeTapeSession` rollback
+- [stream_lexer_m1_v4.py](core/stream_lexer_m1_v4.py) — Active opt-in Phase-24 Mountain-1 real-code non-group stateful lexer benchmark (`spec_v5`/`records_v5`/`holo_v5` -> unseen `hfs5_guest.h`/`proof_v5`/`optics_v5`, zero hand-coded group relations): empirical Landauer rate-extrapolation curve across `Q16PaethReLU1Buddy` (`0` bits/step), `Q16RevGRUBuddy` (selective 1-bit exact-inverse integer forget gate, zero floats in inference), matched `PyTorch_GRU`, and `Causal_Transformer`, plus signed `.holo` v5 `RQ16`+`ED25` cartridge packer for bare-metal QEMU boot
 - [attention.py](core/attention.py) — Legacy v1 shared Hermitian scores, masks and head merging with core value rotation
 - [attention_v2.py](core/attention_v2.py) — Legacy v2 opt-in attention with corrected real value initialization
 - [catalytic.py](core/catalytic.py) — Legacy v1 Feistel head layer

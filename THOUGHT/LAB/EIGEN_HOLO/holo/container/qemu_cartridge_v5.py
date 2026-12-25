@@ -939,3 +939,732 @@ def run_qemu_tape_rpc(
         "boot": ready_info,
         "responses": responses,
     }
+
+
+# ---------------------------------------------------------------------------
+# Phase 24 Mountain 3+1+2: Bare-Metal MMU #PF + RFC-8032 Ed25519 + Q16-RevGRU
+#                          + Non-Abelian S_5 Dirty-Tape QEMU Appliance
+# ---------------------------------------------------------------------------
+
+_APPLIANCE_BOOT_S = """.section .multiboot,"a"
+.align 4
+.long 0x1BADB002
+.long 0x00000003
+.long -(0x1BADB002 + 0x00000003)
+
+.section .bss
+.align 16
+stack_bottom:
+.skip 65536
+stack_top:
+
+.section .text
+.global _start
+.global isr_pf_stub
+.global hw_try_write_u8
+.extern hfs5_kmain
+.extern g_pf_caught
+.extern g_pf_cr2
+.extern g_pf_err
+.extern g_pf_recover_eip
+
+_start:
+    cli
+    movl $stack_top, %esp
+    pushl %ebx
+    pushl %eax
+    call hfs5_kmain
+1:
+    hlt
+    jmp 1b
+
+/* Real x86 hardware #PF (Interrupt 14) trap handler with clean recovery */
+isr_pf_stub:
+    pushl %eax
+    movl 4(%esp), %eax
+    movl %eax, g_pf_err
+    movl %cr2, %eax
+    movl %eax, g_pf_cr2
+    movl $1, g_pf_caught
+    movl g_pf_recover_eip, %eax
+    movl %eax, 8(%esp)
+    popl %eax
+    addl $4, %esp
+    iret
+
+/* int hw_try_write_u8(volatile uint8_t *addr, uint8_t val) -> 0 if OK, 1 if #PF caught */
+hw_try_write_u8:
+    movl $0, g_pf_caught
+    movl $0, g_pf_cr2
+    movl $0, g_pf_err
+    movl $.Lpf_recover, g_pf_recover_eip
+    movl 4(%esp), %ecx
+    movb 8(%esp), %dl
+    movb %dl, (%ecx)
+    movl $0, %eax
+    ret
+.Lpf_recover:
+    movl $1, %eax
+    ret
+"""
+
+_GUEST_APPLIANCE_C = r"""#include <stdint.h>
+#include "hfs5_appliance_guest.h"
+
+typedef struct __attribute__((packed)) {
+    uint32_t flags;
+    uint32_t mem_lower;
+    uint32_t mem_upper;
+    uint32_t boot_device;
+    uint32_t cmdline;
+    uint32_t mods_count;
+    uint32_t mods_addr;
+} mb_info_t;
+
+typedef struct __attribute__((packed)) {
+    uint32_t mod_start;
+    uint32_t mod_end;
+    uint32_t string;
+    uint32_t reserved;
+} mb_mod_t;
+
+typedef struct __attribute__((packed)) {
+    uint16_t off_lo;
+    uint16_t selector;
+    uint8_t  zero;
+    uint8_t  type_attr;
+    uint16_t off_hi;
+} idt_entry_t;
+
+typedef struct __attribute__((packed)) {
+    uint16_t limit;
+    uint32_t base;
+} idtr_t;
+
+/* 64 MiB 1:1 identity-mapped hardware paging tables */
+static uint32_t g_pg_dir[1024] __attribute__((aligned(4096)));
+static uint32_t g_pg_tables[16][1024] __attribute__((aligned(4096)));
+/* Clean-RAM cliff arena: Page 0 (4096 B) RW clean budget, Page 1 (4096 B) UNMAPPED GUARD PAGE! */
+static uint8_t g_snap_arena[8192] __attribute__((aligned(4096)));
+/* Token stream buffer (up to 4096 tokens) */
+static uint8_t g_tok_buf[4096];
+static idt_entry_t g_idt[256] __attribute__((aligned(16)));
+
+extern uint8_t _kernel_end[];
+extern void isr_pf_stub(void);
+extern int hw_try_write_u8(volatile uint8_t *addr, uint8_t val);
+
+volatile uint32_t g_pf_caught = 0u;
+volatile uint32_t g_pf_cr2 = 0u;
+volatile uint32_t g_pf_err = 0u;
+volatile uint32_t g_pf_recover_eip = 0u;
+
+static inline void outb(uint16_t port, uint8_t val) {
+    __asm__ __volatile__("outb %0, %1" : : "a"(val), "Nd"(port));
+}
+
+static inline uint8_t inb(uint16_t port) {
+    uint8_t ret;
+    __asm__ __volatile__("inb %1, %0" : "=a"(ret) : "Nd"(port));
+    return ret;
+}
+
+static void serial_init(void) {
+    outb(0x3F8 + 1, 0x00);
+    outb(0x3F8 + 3, 0x80);
+    outb(0x3F8 + 0, 0x03);
+    outb(0x3F8 + 1, 0x00);
+    outb(0x3F8 + 3, 0x03);
+    outb(0x3F8 + 2, 0xC7);
+    outb(0x3F8 + 4, 0x0B);
+}
+
+static void serial_putc(char c) {
+    while ((inb(0x3F8 + 5) & 0x20) == 0) {}
+    outb(0x3F8, (uint8_t)c);
+}
+
+static char serial_getc(void) {
+    while ((inb(0x3F8 + 5) & 0x01) == 0) {}
+    return (char)inb(0x3F8);
+}
+
+static void serial_puts(const char *s) {
+    while (*s) serial_putc(*s++);
+}
+
+static void serial_put_u32(uint32_t v) {
+    char buf[16];
+    int n = 0;
+    if (v == 0) { serial_putc('0'); return; }
+    while (v > 0) {
+        buf[n++] = (char)('0' + (v % 10u));
+        v /= 10u;
+    }
+    while (n > 0) serial_putc(buf[--n]);
+}
+
+static void serial_put_i32(int32_t v) {
+    if (v < 0) {
+        serial_putc('-');
+        serial_put_u32((uint32_t)(-(v + 1)) + 1u);
+    } else {
+        serial_put_u32((uint32_t)v);
+    }
+}
+
+static void serial_put_hex(const uint8_t *buf, uint32_t len) {
+    static const char H[17] = "0123456789abcdef";
+    for (uint32_t i = 0; i < len; ++i) {
+        serial_putc(H[(buf[i] >> 4) & 0xFu]);
+        serial_putc(H[buf[i] & 0xFu]);
+    }
+}
+
+static void qemu_exit(uint8_t code) {
+    outb(0xF4, code);
+    for (;;) { __asm__ __volatile__("hlt"); }
+}
+
+static uint32_t read_cr0(void) {
+    uint32_t val;
+    __asm__ __volatile__("movl %%cr0, %0" : "=r"(val));
+    return val;
+}
+
+static void install_idt_pf(void) {
+    uint16_t cs_sel = 0x0008u;
+    __asm__ __volatile__("movw %%cs, %0" : "=r"(cs_sel));
+    for (uint32_t i = 0; i < 256u; ++i) {
+        g_idt[i].off_lo = 0u;
+        g_idt[i].selector = 0u;
+        g_idt[i].zero = 0u;
+        g_idt[i].type_attr = 0u;
+        g_idt[i].off_hi = 0u;
+    }
+    uint32_t handler = (uint32_t)(uintptr_t)&isr_pf_stub;
+    g_idt[14].off_lo = (uint16_t)(handler & 0xFFFFu);
+    g_idt[14].selector = cs_sel;
+    g_idt[14].zero = 0u;
+    g_idt[14].type_attr = 0x8Eu; /* Present, DPL=0, 32-bit interrupt gate */
+    g_idt[14].off_hi = (uint16_t)((handler >> 16) & 0xFFFFu);
+
+    idtr_t idtr;
+    idtr.limit = (uint16_t)(sizeof(g_idt) - 1u);
+    idtr.base = (uint32_t)(uintptr_t)&g_idt[0];
+    __asm__ __volatile__("lidt %0" : : "m"(idtr));
+}
+
+static void enable_appliance_mmu(
+    uint32_t mod_start,
+    uint32_t mod_end,
+    uint32_t tape_start,
+    uint32_t tape_end,
+    uint32_t guard_page_addr,
+    uint32_t *ro_pages_out,
+    uint32_t *rw_tape_pages_out
+) {
+    uint32_t ro_cnt = 0u;
+    uint32_t rw_cnt = 0u;
+    uint32_t k_end_pg = ((uint32_t)(uintptr_t)_kernel_end + 4095u) >> 12;
+    uint32_t ro_pg0 = mod_start >> 12;
+    uint32_t ro_pg1 = (mod_end + 4095u) >> 12;
+    uint32_t rw_pg0 = (tape_end > tape_start) ? (tape_start >> 12) : 0u;
+    uint32_t rw_pg1 = (tape_end > tape_start) ? ((tape_end + 4095u) >> 12) : 0u;
+    uint32_t guard_pg = guard_page_addr >> 12;
+
+    for (uint32_t d = 0; d < 1024u; ++d) g_pg_dir[d] = 0u;
+    for (uint32_t t = 0; t < 16u; ++t) {
+        for (uint32_t p = 0; p < 1024u; ++p) {
+            uint32_t pg = (t << 10) | p;
+            uint32_t addr = pg << 12;
+            uint32_t flags = 0x03u; /* Present + RW */
+            if (pg == guard_pg) {
+                flags = 0x00u; /* UNMAPPED HARDWARE GUARD PAGE! */
+            } else if (pg >= ro_pg0 && pg < ro_pg1 && pg >= k_end_pg) {
+                if (tape_end > tape_start && pg >= rw_pg0 && pg < rw_pg1) {
+                    flags = 0x03u; /* Designated 4K catalytic dirty-tape window: RW */
+                    rw_cnt += 1u;
+                } else {
+                    flags = 0x01u; /* Immutable .holo headers/weights/sig: Hardware RO! */
+                    ro_cnt += 1u;
+                }
+            }
+            g_pg_tables[t][p] = (flags == 0x00u) ? 0u : (addr | flags);
+        }
+        g_pg_dir[t] = ((uint32_t)(uintptr_t)&g_pg_tables[t][0]) | 0x03u;
+    }
+    *ro_pages_out = ro_cnt;
+    *rw_tape_pages_out = rw_cnt;
+
+    uint32_t pd_addr = (uint32_t)(uintptr_t)&g_pg_dir[0];
+    __asm__ __volatile__(
+        "movl %0, %%cr3\n\t"
+        "movl %%cr0, %%eax\n\t"
+        "orl $0x80010000, %%eax\n\t"
+        "movl %%eax, %%cr0\n\t"
+        : : "r"(pd_addr) : "eax", "memory"
+    );
+}
+
+static int str_eq(const char *a, const char *b) {
+    while (*a && *b) {
+        if (*a != *b) return 0;
+        ++a; ++b;
+    }
+    return (*a == 0 && *b == 0);
+}
+
+static int str_startswith(const char *s, const char *pfx) {
+    while (*pfx) {
+        if (*s != *pfx) return 0;
+        ++s; ++pfx;
+    }
+    return 1;
+}
+
+static int hex_nibble(char c) {
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'a' && c <= 'f') return 10 + (c - 'a');
+    if (c >= 'A' && c <= 'F') return 10 + (c - 'A');
+    return -1;
+}
+
+static uint32_t parse_u32_next(const char **pp) {
+    const char *s = *pp;
+    while (*s == ' ') ++s;
+    uint32_t v = 0u;
+    while (*s >= '0' && *s <= '9') {
+        v = v * 10u + (uint32_t)(*s - '0');
+        ++s;
+    }
+    *pp = s;
+    return v;
+}
+
+static uint32_t serial_readline(char *buf, uint32_t cap) {
+    uint32_t n = 0u;
+    for (;;) {
+        char c = serial_getc();
+        if (c == '\r') continue;
+        if (c == '\n') {
+            buf[n] = 0;
+            return n;
+        }
+        if (n + 1u < cap) buf[n++] = c;
+    }
+}
+
+void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
+    serial_init();
+    int mb_ok = (magic == 0x2BADB002u);
+    const mb_info_t *mbi = (const mb_info_t *)(uintptr_t)mbi_addr;
+    if (!mb_ok || (mbi->flags & 8u) == 0u || mbi->mods_count == 0u) {
+        serial_puts("{\"ok\":false,\"error\":\"no_initrd\"}\n");
+        qemu_exit(1);
+    }
+
+    const mb_mod_t *mod = (const mb_mod_t *)(uintptr_t)mbi->mods_addr;
+    uint8_t *img = (uint8_t *)(uintptr_t)mod->mod_start;
+    uint32_t img_len = mod->mod_end - mod->mod_start;
+
+    hfs5_guest_report_t rep;
+    int init_rc = hfs5_guest_verify_image(img, img_len, &rep);
+
+    hfs5_magic_blk_t rq_blk, ed_blk;
+    (void)hfs5_guest_find_raw_magic_block(img, img_len, "RQ16", &rq_blk);
+    (void)hfs5_guest_find_raw_magic_block(img, img_len, "ED25", &ed_blk);
+
+    /* Bare-metal RFC-8032 Ed25519 verification BEFORE mounting model execution! */
+    int ed25519_checked = 0;
+    int ed25519_ok = 0;
+    if (init_rc == HFS5_GUEST_OK && rq_blk.found && ed_blk.found && ed_blk.raw_len >= 132u) {
+        ed25519_checked = 1;
+        const uint8_t *ed = img + ed_blk.payload_off;
+        const uint8_t *pk32 = ed + 4u;
+        const uint8_t *sig64 = ed + 36u;
+        const uint8_t *env_sha32 = ed + 100u;
+        uint8_t actual_w_sha32[32];
+        hfs5_guest_sha256(img + rq_blk.payload_off, rq_blk.raw_len, actual_w_sha32);
+        if (hfs5_guest_ct_eq32(actual_w_sha32, env_sha32) &&
+            hfs5_guest_ed25519_verify_msg32(sig64, actual_w_sha32, pk32) == HFS5_GUEST_OK) {
+            ed25519_ok = 1;
+        } else {
+            ed25519_ok = 0;
+            init_rc = HFS5_GUEST_ERR_TAMPER;
+        }
+    }
+
+    install_idt_pf();
+    uint32_t ro_pages = 0u, rw_tape_pages = 0u;
+    uint32_t tape_start = (rep.first_4k_tensor_off != 0u)
+        ? (mod->mod_start + rep.first_4k_tensor_off) : 0u;
+    uint32_t tape_end = (tape_start != 0u) ? (tape_start + rep.first_4k_tensor_len) : 0u;
+    uint32_t guard_addr = (uint32_t)(uintptr_t)&g_snap_arena[4096];
+    enable_appliance_mmu(
+        mod->mod_start, mod->mod_end, tape_start, tape_end, guard_addr, &ro_pages, &rw_tape_pages
+    );
+    uint32_t cr0 = read_cr0();
+    int cr0_pg = ((cr0 & 0x80000000u) != 0u) ? 1 : 0;
+    int cr0_wp = ((cr0 & 0x00010000u) != 0u) ? 1 : 0;
+
+    serial_puts("HFS5_APPLIANCE_READY {\"ok\":");
+    serial_puts(init_rc == HFS5_GUEST_OK ? "true" : "false");
+    serial_puts(",\"rc\":"); serial_put_i32(init_rc);
+    serial_puts(",\"cr0_pg\":"); serial_put_u32((uint32_t)cr0_pg);
+    serial_puts(",\"cr0_wp\":"); serial_put_u32((uint32_t)cr0_wp);
+    serial_puts(",\"ro_pages\":"); serial_put_u32(ro_pages);
+    serial_puts(",\"rw_tape_pages\":"); serial_put_u32(rw_tape_pages);
+    serial_puts(",\"guard_addr\":"); serial_put_u32(guard_addr);
+    serial_puts(",\"rq16_found\":"); serial_puts(rq_blk.found ? "true" : "false");
+    serial_puts(",\"ed25519_checked\":"); serial_puts(ed25519_checked ? "true" : "false");
+    serial_puts(",\"ed25519_ok\":"); serial_puts(ed25519_ok ? "true" : "false");
+    serial_puts("}\n");
+
+    uint32_t tok_len = 0u;
+    static char line[4352];
+    for (;;) {
+        (void)serial_readline(line, sizeof(line));
+        if (str_eq(line, "QUIT")) {
+            serial_puts("{\"cmd\":\"QUIT\",\"ok\":true}\n");
+            qemu_exit(0);
+        } else if (str_startswith(line, "VERIFY_ED25519_PK ")) {
+            /* Verify ED25 block against an externally supplied trusted 64-hex public key */
+            const char *hx = line + 18;
+            uint8_t trusted_pk[32];
+            int ok_hex = 1;
+            for (uint32_t i = 0; i < 32u; ++i) {
+                int hi = hex_nibble(hx[i * 2u]);
+                int lo = hex_nibble(hx[i * 2u + 1u]);
+                if (hi < 0 || lo < 0) { ok_hex = 0; break; }
+                trusted_pk[i] = (uint8_t)((hi << 4) | lo);
+            }
+            int v_ok = 0;
+            if (ok_hex && rq_blk.found && ed_blk.found && ed_blk.raw_len >= 132u) {
+                const uint8_t *ed = img + ed_blk.payload_off;
+                const uint8_t *sig64 = ed + 36u;
+                uint8_t w_sha32[32];
+                hfs5_guest_sha256(img + rq_blk.payload_off, rq_blk.raw_len, w_sha32);
+                if (hfs5_guest_ed25519_verify_msg32(sig64, w_sha32, trusted_pk) == HFS5_GUEST_OK) {
+                    v_ok = 1;
+                }
+            }
+            serial_puts("{\"cmd\":\"VERIFY_ED25519_PK\",\"ok\":");
+            serial_puts(v_ok ? "true" : "false");
+            serial_puts(",\"rc\":"); serial_put_i32(v_ok ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER);
+            serial_puts("}\n");
+        } else if (str_eq(line, "FAULT_WRITE_RO")) {
+            volatile uint8_t *target = rq_blk.found
+                ? (volatile uint8_t *)(img + rq_blk.payload_off)
+                : (volatile uint8_t *)img;
+            int faulted = hw_try_write_u8(target, 0xFFu);
+            serial_puts("{\"cmd\":\"FAULT_WRITE_RO\",\"ok\":");
+            serial_puts(faulted ? "true" : "false");
+            serial_puts(",\"hw_page_fault\":"); serial_puts(faulted ? "true" : "false");
+            serial_puts(",\"vector\":14,\"err_code\":"); serial_put_u32(g_pf_err);
+            serial_puts(",\"cr2\":"); serial_put_u32(g_pf_cr2);
+            serial_puts(",\"target_addr\":"); serial_put_u32((uint32_t)(uintptr_t)target);
+            serial_puts("}\n");
+        } else if (str_startswith(line, "BASELINE_SNAP_CLIFF ")) {
+            const char *pp = line + 20;
+            uint32_t t_steps = parse_u32_next(&pp);
+            uint32_t b_per_step = parse_u32_next(&pp);
+            if (b_per_step == 0u) b_per_step = 128u;
+            int faulted = 0;
+            uint32_t completed = 0u;
+            for (uint32_t step = 0; step < t_steps; ++step) {
+                uint32_t off = step * b_per_step;
+                uint32_t end_off = off + b_per_step;
+                /* Touch start & end byte of each step's snapshot record inside g_snap_arena */
+                if (hw_try_write_u8(&g_snap_arena[off], (uint8_t)(step & 0xFFu))) {
+                    faulted = 1;
+                    break;
+                }
+                if (hw_try_write_u8(&g_snap_arena[end_off - 1u], (uint8_t)(step & 0xFFu))) {
+                    faulted = 1;
+                    break;
+                }
+                completed = step + 1u;
+            }
+            serial_puts("{\"cmd\":\"BASELINE_SNAP_CLIFF\",\"ok\":");
+            serial_puts(!faulted ? "true" : "false");
+            serial_puts(",\"t_requested\":"); serial_put_u32(t_steps);
+            serial_puts(",\"bytes_per_step\":"); serial_put_u32(b_per_step);
+            serial_puts(",\"steps_completed\":"); serial_put_u32(completed);
+            serial_puts(",\"hw_page_fault\":"); serial_puts(faulted ? "true" : "false");
+            serial_puts(",\"err_code\":"); serial_put_u32(g_pf_err);
+            serial_puts(",\"cr2\":"); serial_put_u32(g_pf_cr2);
+            serial_puts(",\"guard_addr\":"); serial_put_u32(guard_addr);
+            serial_puts("}\n");
+        } else if (str_startswith(line, "LOAD_TOKENS ")) {
+            const char *s = line + 12;
+            tok_len = 0u;
+            while (*s && tok_len < 4096u) {
+                if (*s >= '0' && *s <= '9') {
+                    g_tok_buf[tok_len++] = (uint8_t)(*s - '0');
+                }
+                ++s;
+            }
+            serial_puts("{\"cmd\":\"LOAD_TOKENS\",\"ok\":true,\"tok_len\":");
+            serial_put_u32(tok_len);
+            serial_puts("}\n");
+        } else if (str_startswith(line, "BUDDY_Q16_RUN ")) {
+            const char *pp = line + 14;
+            uint32_t mode = parse_u32_next(&pp);
+            uint32_t kill_skip = parse_u32_next(&pp);
+            if (!rq_blk.found || !ed25519_ok || rep.first_4k_tensor_off == 0u || tok_len == 0u) {
+                serial_puts("{\"cmd\":\"BUDDY_Q16_RUN\",\"ok\":false,\"rc\":-12,\"error\":\"unverified_or_empty\"}\n");
+            } else {
+                hfs5_rq16_run_report_t rrep;
+                int brc = hfs5_guest_rq16_run_and_rollback(
+                    img + rq_blk.payload_off,
+                    rq_blk.raw_len,
+                    g_tok_buf,
+                    tok_len,
+                    img + rep.first_4k_tensor_off,
+                    rep.first_4k_tensor_len,
+                    &g_snap_arena[0],
+                    4096u,
+                    (int)mode,
+                    (int)kill_skip,
+                    &rrep
+                );
+                serial_puts("{\"cmd\":\"BUDDY_Q16_RUN\",\"ok\":");
+                serial_puts(brc == HFS5_GUEST_OK ? "true" : "false");
+                serial_puts(",\"rc\":"); serial_put_i32(brc);
+                serial_puts(",\"mode\":"); serial_put_u32(mode);
+                serial_puts(",\"n_steps\":"); serial_put_u32(rrep.n_steps);
+                serial_puts(",\"total_dumped_bits\":"); serial_put_u32(rrep.total_dumped_bits);
+                serial_puts(",\"entropy_sink_bytes\":"); serial_put_u32(rrep.entropy_sink_bytes);
+                serial_puts(",\"final_pred\":"); serial_put_u32(rrep.final_pred);
+                serial_puts(",\"final_logits_q16\":[");
+                for (uint32_t c = 0; c < 4u; ++c) {
+                    if (c > 0u) serial_putc(',');
+                    serial_put_i32(rrep.final_logits[c]);
+                }
+                serial_puts("],\"max_state_err\":"); serial_put_u32(rrep.max_state_err);
+                serial_puts(",\"pre_sha256\":\""); serial_put_hex(rrep.pre_sha256, 32u);
+                serial_puts("\",\"post_sha256\":\""); serial_put_hex(rrep.post_sha256, 32u);
+                serial_puts("\"}\n");
+            }
+        } else if (str_startswith(line, "S5_PINGPONG_CAT ")) {
+            const char *pp = line + 16;
+            uint32_t width = parse_u32_next(&pp);
+            uint32_t sweeps = parse_u32_next(&pp);
+            uint32_t kill_skip = parse_u32_next(&pp);
+            if (rep.first_4k_tensor_off == 0u || width == 0u || width > rep.first_4k_tensor_len) {
+                serial_puts("{\"cmd\":\"S5_PINGPONG_CAT\",\"ok\":false,\"rc\":-1}\n");
+            } else {
+                uint8_t fperm[5];
+                uint32_t fcrc = 0u;
+                uint8_t pre[32], post[32];
+                int src = hfs5_guest_s5_pingpong_catalytic(
+                    img + rep.first_4k_tensor_off,
+                    rep.first_4k_tensor_len,
+                    width,
+                    sweeps,
+                    (int)kill_skip,
+                    fperm,
+                    &fcrc,
+                    pre,
+                    post
+                );
+                serial_puts("{\"cmd\":\"S5_PINGPONG_CAT\",\"ok\":");
+                serial_puts(src == HFS5_GUEST_OK ? "true" : "false");
+                serial_puts(",\"rc\":"); serial_put_i32(src);
+                serial_puts(",\"width\":"); serial_put_u32(width);
+                serial_puts(",\"sweeps\":"); serial_put_u32(sweeps);
+                serial_puts(",\"final_perm\":[");
+                for (uint32_t k = 0; k < 5u; ++k) {
+                    if (k > 0u) serial_putc(',');
+                    serial_put_u32((uint32_t)fperm[k]);
+                }
+                serial_puts("],\"final_tape_crc\":"); serial_put_u32(fcrc);
+                serial_puts(",\"pre_sha256\":\""); serial_put_hex(pre, 32u);
+                serial_puts("\",\"post_sha256\":\""); serial_put_hex(post, 32u);
+                serial_puts("\"}\n");
+            }
+        } else {
+            serial_puts("{\"ok\":false,\"error\":\"unknown_cmd\"}\n");
+        }
+    }
+}
+"""
+
+
+def build_qemu_appliance_kernel(build_dir: Optional[Path] = None) -> Dict[str, Any]:
+    """Compile the Phase-24 MMU-#PF + RFC-8032 Ed25519 + Q16-RevGRU + S_5 bare-metal ELF."""
+    bdir = _QEMU_BUILD_DIR if build_dir is None else Path(build_dir)
+    bdir.mkdir(parents=True, exist_ok=True)
+    hdr_app = _THIS_DIR / "hfs5_appliance_guest.h"
+    elf_path = bdir / "hfs5_appliance.elf"
+    boot_s = bdir / "boot_appliance.S"
+    main_c = bdir / "guest_appliance.c"
+    lds = bdir / "linker_appliance.ld"
+    boot_o = bdir / "boot_appliance.o"
+    main_o = bdir / "guest_appliance.o"
+
+    boot_s.write_text(_APPLIANCE_BOOT_S, encoding="ascii")
+    main_c.write_text(_GUEST_APPLIANCE_C, encoding="ascii")
+    lds.write_text(_LINKER_LDS, encoding="ascii")
+
+    subprocess.run(
+        ["clang", "--target=i386-elf", "-c", str(boot_s), "-o", str(boot_o)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    subprocess.run(
+        [
+            "clang",
+            "--target=i386-elf",
+            "-ffreestanding",
+            "-nostdlib",
+            "-fno-pic",
+            "-fno-pie",
+            "-fno-stack-protector",
+            "-O2",
+            "-std=c11",
+            "-mno-sse",
+            "-mno-sse2",
+            "-mno-avx",
+            "-mno-avx2",
+            "-mno-mmx",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-I",
+            str(_THIS_DIR),
+            "-c",
+            str(main_c),
+            "-o",
+            str(main_o),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    subprocess.run(
+        ["ld", "-m", "elf_i386", "-T", str(lds), "-nostdlib", str(boot_o), str(main_o), "-o", str(elf_path)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+    banned_hits = 0
+    if shutil.which("objdump"):
+        dis = subprocess.run(["objdump", "-d", str(elf_path)], check=True, capture_output=True, text=True).stdout
+        banned_hits = len(_BANNED_INSN_RE.findall(dis))
+        if banned_hits != 0:
+            raise RuntimeError(f"Banned SIMD/AVX instruction detected in freestanding appliance ELF: {banned_hits}")
+
+    return {
+        "elf_path": str(elf_path),
+        "elf_bytes": elf_path.stat().st_size,
+        "appliance_header_sha256": sha256_hex(hdr_app.read_bytes()),
+        "banned_simd_avx_insns": banned_hits,
+    }
+
+
+def run_qemu_appliance_rpc(
+    holo_path: Path,
+    commands: Sequence[str],
+    timeout_s: float = 20.0,
+    build_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Boot the MMU-#PF + Ed25519 + Q16-RevGRU + S_5 QEMU appliance and execute RPC commands."""
+    p = Path(holo_path).resolve()
+    if not p.exists():
+        raise FileNotFoundError(f"Cartridge .holo file not found: {p}")
+    if not qemu_toolchain_available():
+        raise RuntimeError("QEMU bare-metal toolchain requires qemu-system-x86_64, clang, and ld")
+
+    bdir = _QEMU_BUILD_DIR if build_dir is None else Path(build_dir)
+    kinfo = build_qemu_appliance_kernel(build_dir=bdir)
+    run_cwd, initrd_arg, tmp_copy = _prepare_space_safe_initrd(p, bdir)
+    mem_mb = max(64, int((p.stat().st_size // (1024 * 1024)) + 48))
+
+    cmd = [
+        "qemu-system-x86_64",
+        "-m",
+        f"{mem_mb}M",
+        "-kernel",
+        kinfo["elf_path"],
+        "-initrd",
+        initrd_arg,
+        "-display",
+        "none",
+        "-serial",
+        "stdio",
+        "-monitor",
+        "none",
+        "-no-reboot",
+        "-device",
+        "isa-debug-exit,iobase=0xf4,iosize=0x04",
+    ]
+    script_lines = [str(c).strip() for c in commands if str(c).strip()]
+    if not script_lines or script_lines[-1] != "QUIT":
+        script_lines.append("QUIT")
+
+    t0 = time.perf_counter()
+    ready_info: Optional[Dict[str, Any]] = None
+    responses: List[Dict[str, Any]] = []
+    proc = subprocess.Popen(
+        cmd,
+        cwd=run_cwd,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        assert proc.stdin is not None and proc.stdout is not None
+        while True:
+            line = proc.stdout.readline()
+            if not line:
+                break
+            s = line.strip()
+            if s.startswith("HFS5_APPLIANCE_READY "):
+                ready_info = json.loads(s[len("HFS5_APPLIANCE_READY ") :])
+                break
+        if ready_info is not None:
+            for c_line in script_lines:
+                proc.stdin.write(c_line + "\n")
+                proc.stdin.flush()
+                rline = proc.stdout.readline()
+                if not rline:
+                    break
+                rs = rline.strip()
+                if rs.startswith("{") and rs.endswith("}"):
+                    responses.append(json.loads(rs))
+        proc.stdin.close()
+        proc.wait(timeout=timeout_s)
+        vm_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+    except Exception:
+        proc.kill()
+        proc.wait(timeout=5.0)
+        raise
+    finally:
+        if proc.stdout is not None:
+            proc.stdout.close()
+        if proc.stderr is not None:
+            stderr_txt = proc.stderr.read()
+            proc.stderr.close()
+        else:
+            stderr_txt = ""
+        if tmp_copy is not None and tmp_copy.exists():
+            tmp_copy.unlink()
+
+    if ready_info is None:
+        raise RuntimeError(
+            f"QEMU appliance did not emit HFS5_APPLIANCE_READY (rc={proc.returncode}): stderr={stderr_txt[:300]!r}"
+        )
+
+    return {
+        "ok": bool(ready_info.get("ok", False)),
+        "qemu_vm_ms": vm_ms,
+        "kernel_elf_bytes": kinfo["elf_bytes"],
+        "kernel_banned_simd_avx_insns": kinfo["banned_simd_avx_insns"],
+        "boot": ready_info,
+        "responses": responses,
+    }
