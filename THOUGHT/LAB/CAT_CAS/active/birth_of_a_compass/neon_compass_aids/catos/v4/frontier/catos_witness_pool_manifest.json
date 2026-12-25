@@ -1,0 +1,148 @@
+{
+  "schema": "catos.witness_pool_manifest.v1",
+  "updated_by": "CatOS v4.38",
+  "rebuild_command": "THOUGHT/LAB/CAT_CAS/storage/venv_gpu/bin/python -B -O THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v437_bipartite_treeeval_and_cartridge_suite.py",
+  "holo_board_brief_command": "PYTHONPATH=THOUGHT/LAB/EIGEN_HOLO .venv-linux/bin/python -B -m holo.container.cli board-brief --witness-pool THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/witness_cartridges",
+  "pool_dir_relative": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/witness_cartridges",
+  "witnesses": [
+    {
+      "witness_id": "catos_alt6_14edge_t6_exact",
+      "domain": "Alt_6(F_2) subset Sym_6(F_2)",
+      "t_even": 6,
+      "t_odd": 5,
+      "exact_optimal": true,
+      "codes_hex": [
+        "0x0",
+        "0xa00",
+        "0x4b00",
+        "0x4140",
+        "0x108000",
+        "0x108040"
+      ],
+      "pigeonhole_amari_ceiling_k_max": 3,
+      "observed_amari_truncation_order": 3,
+      "sub_pigeonhole": false,
+      "lean_cert": "catos_v436_sym_asymptotic_exponent_theorems.lean::alt6_t5_ultra_sparse_exact_all_63_principal_minors",
+      "neon_independent_lean_cert": "boundary_law_v5.lean::catos_v436_alt6_pfaffian_and_sym5_cross_cert",
+      "cartridge_live": {
+        "witness_id": "catos_alt6_14edge_t6_exact",
+        "lane": "catos",
+        "path": "catos_alt6_14edge_t6_exact.holo",
+        "super_root_sha256": "20f436b3cf31afb01f6021c4a5b6b88908d70721d27a1faf42a11a47dd400e44",
+        "T": 6,
+        "compass_score": 2.267331,
+        "G_geom_bits": 0.00972746,
+        "E_cum3_3body": 2.654e-05,
+        "e3_cumulant_share": 0.034303,
+        "closure_tightness": 1.0,
+        "arakelov_height": 0.804718956217,
+        "has_lean_cert": true
+      }
+    },
+    {
+      "witness_id": "catos_alt8_bipartite_stella_t8_exact",
+      "domain": "Alt_8(F_2) subset Sym_8(F_2)",
+      "t_even": 8,
+      "t_odd": 7,
+      "exact_optimal": false,
+      "lower_bound_status": "t_even*(Alt_8) in {6, 8} (t_even >= 6 proved universally in v4.38 Lean)",
+      "codes_hex": [
+        "0x0",
+        "0x218800",
+        "0x250040",
+        "0x168840",
+        "0x120210",
+        "0x3b1210",
+        "0x334230",
+        "0x85230"
+      ],
+      "pigeonhole_amari_ceiling_k_max": 4,
+      "observed_amari_truncation_order": 4,
+      "sub_pigeonhole": false,
+      "lean_cert": "catos_v437_bipartite_spinor_and_cook_mertz_theorems.lean::alt8_bipartite_stella_t7_exact_all_127_even_minors",
+      "cartridge_live": {
+        "witness_id": "catos_alt8_bipartite_stella_t8_exact",
+        "lane": "catos",
+        "path": "catos_alt8_bipartite_stella_t8_exact.holo",
+        "super_root_sha256": "ab75f233b77d0449629d38f4f0584a3ec09a8651b1cd5cec66e78bb001d9b504",
+        "T": 8,
+        "compass_score": 2.237327,
+        "G_geom_bits": 0.00327142,
+        "E_cum3_3body": 2.191e-05,
+        "e3_cumulant_share": 0.192172,
+        "closure_tightness": 1.0,
+        "arakelov_height": 1.242453324894,
+        "has_lean_cert": true
+      }
+    },
+    {
+      "witness_id": "catos_m4_stella_t8_exact",
+      "domain": "M_4(F_2)",
+      "t_even": 8,
+      "t_odd": 7,
+      "exact_optimal": true,
+      "codes_hex": [
+        "0x0",
+        "0x8640",
+        "0x9408",
+        "0x5a48",
+        "0x4812",
+        "0xec92",
+        "0xcd16",
+        "0x2196"
+      ],
+      "pigeonhole_amari_ceiling_k_max": 4,
+      "observed_amari_truncation_order": 3,
+      "sub_pigeonhole": true,
+      "sub_pigeonhole_note": "Strictly beats Pigeonhole ceiling k_max(8, 2) = 4 (truncates at E_3 with 0.0% E_4!)",
+      "lean_cert": "catos_v427_formal_theorems.lean::closed_form_m4_stella_exact",
+      "cartridge_live": {
+        "witness_id": "catos_m4_stella_t8_exact",
+        "lane": "catos",
+        "path": "catos_m4_stella_t8_exact.holo",
+        "super_root_sha256": "693c461768a624cd80339074df8e74f3d26c06afb850fe5f85dd1d2e84305399",
+        "T": 8,
+        "compass_score": 2.210254,
+        "G_geom_bits": 0.00774887,
+        "E_cum3_3body": 1.64e-05,
+        "e3_cumulant_share": 0.039541,
+        "closure_tightness": 1.0,
+        "arakelov_height": 1.242453324894,
+        "has_lean_cert": true
+      }
+    },
+    {
+      "witness_id": "catos_sym5_t6_exact",
+      "domain": "Sym_5(F_2)",
+      "t_even": 6,
+      "t_odd": 5,
+      "exact_optimal": true,
+      "codes_hex": [
+        "0x0",
+        "0x464",
+        "0x7d9e",
+        "0x3237",
+        "0x2a41",
+        "0x24ec"
+      ],
+      "pigeonhole_amari_ceiling_k_max": 3,
+      "observed_amari_truncation_order": 3,
+      "sub_pigeonhole": false,
+      "lean_cert": "catos_v436_sym_asymptotic_exponent_theorems.lean::sym5_t5_exact_all_31_principal_minors",
+      "cartridge_live": {
+        "witness_id": "catos_sym5_t6_exact",
+        "lane": "catos",
+        "path": "catos_sym5_t6_exact.holo",
+        "super_root_sha256": "f1538290523d423343ef207da628cf0cb5929dd658110fe004f2cde9972f3862",
+        "T": 6,
+        "compass_score": 2.103469,
+        "G_geom_bits": 0.00180677,
+        "E_cum3_3body": 4.13e-06,
+        "e3_cumulant_share": 0.027388,
+        "closure_tightness": 1.0,
+        "arakelov_height": 0.804718956217,
+        "has_lean_cert": true
+      }
+    }
+  ]
+}
