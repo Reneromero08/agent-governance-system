@@ -1,35 +1,45 @@
-"""test_holo_v5_boundary_law.py - Strict -W error tests for Track 3 (Phases 16-18):
-Unified Boundary-Crossing Law (40/40 pure zero-Mathlib Lean 4.37.1 theorems +
-all 5 empirical falsifier/negative-control suites + live pure-NumPy CatOS v4.36/v4.37
-& F_5 cubic Cook-Mertz E_4 emergence bridge + Ed25519 proof-carrying seal).
+"""test_holo_v5_boundary_law.py - Strict -W error tests for Track 3 + Track 2 (Phases 16-19):
+Unified Boundary-Crossing Law (48/48 pure zero-Mathlib Lean 4.37.1 theorems +
+all 5 empirical falsifier/negative-control suites + CatOS v4.36/v4.37 +
+Factorization-vs-E_k Ladder at F_5 (d=3 -> E_4) & F_7 (d=4 -> E_5) + Height-2 F_4 +
+Ed25519 proof-carrying seal/load/tamper check + live EigenBuddyRuntimeV5 policy gate).
 """
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
+import numpy as np
+import pytest
+
+from EIGEN_HOLO.eigen_buddy.core import EigenBuddyRuntimeV5
 from EIGEN_HOLO.holo.container import (
+    generate_ed25519_keypair,
+    load_and_verify_boundary_law_cartridge,
     seal_boundary_law_proof_cartridge,
     verify_boundary_law_lean,
     verify_catos_v436_sym5_alt6_bridge,
     verify_catos_v437_bipartite_and_cook_mertz_e4_bridge,
+    verify_cook_mertz_f7_quartic_e5_and_height2_law,
 )
 from EIGEN_HOLO.holo.container.cli import run_cli
 
 
-def test_boundary_law_lean_437_all_40_theorems_zero_warnings() -> None:
+def test_boundary_law_lean_437_all_48_theorems_zero_warnings() -> None:
     res = verify_boundary_law_lean(run_compiler=True)
     assert res["ok"] is True
     assert res["non_ascii_bytes"] == 0
     assert res["zero_sorry"] is True
     assert res["zero_native_decide"] is True
     assert res["zero_bv_decide"] is True
-    assert res["n_declared_theorems"] == 40
+    assert res["n_declared_theorems"] == 48
     if res["lean_executed"]:
         assert res["returncode"] == 0
         assert res["stderr_lines"] == []
         assert res["warning_count"] == 0
-        assert res["n_axiom_reports"] == 40
+        assert res["n_axiom_reports"] == 48
         assert res["zero_sorryAx"] is True
         assert res["zero_nonstandard_axioms"] is True
 
@@ -68,13 +78,36 @@ def test_catos_v437_alt8_and_cook_mertz_f5_cubic_e4_emergence() -> None:
     assert br["catos_v437_witness_cartridge_pool"]["ok"] is True
 
 
+def test_cook_mertz_f7_quartic_e5_and_height2_law() -> None:
+    br = verify_cook_mertz_f7_quartic_e5_and_height2_law(n_samples=250_000, seed=20261225)
+    assert br["ok"] is True
+    fac = br["f7_d4_factored_monomial_x1x2x3x4"]
+    nf = br["f7_d4_nonfactored_sym_x1x2x3x4_plus_e3"]
+    assert fac["closure_fails"] == 0 and fac["support_nnz"] < 2500 and fac["E5_fraction"] <= 1e-6
+    assert nf["closure_fails"] == 0 and nf["support_nnz"] > 16500 and nf["E5_fraction"] >= 0.45
+    assert nf["E2_fraction"] <= 0.01
+    assert br["f7_d4_e5_signal_to_null_ratio"] >= 100.0
+    h2 = br["height2_f4_treeeval"]
+    assert h2["affine_conjugacy_invariant"] is True
+    assert h2["factored"]["closure_fails"] == 0
+
+
 def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, capsys) -> None:
+    priv, pub = generate_ed25519_keypair()
+    _, wrong_pub = generate_ed25519_keypair()
     out_holo = tmp_path / "unified_boundary_law_v5_signed.holo"
-    sealed = seal_boundary_law_proof_cartridge(out_holo, run_lean=True, n_mc=30)
+    sealed = seal_boundary_law_proof_cartridge(
+        out_holo,
+        privkey_pem=priv,
+        pubkey_pem=pub,
+        run_lean=True,
+        n_mc=30,
+        n_f7_samples=200_000,
+    )
     assert sealed["ok"] is True
     assert sealed["signature_verified"] is True
     assert sealed["proof_bundle_verified"] is True
-    assert sealed["proof_bundle"]["proof_id"] == "UnifiedBoundaryLawV5.all_40_theorems"
+    assert sealed["proof_bundle"]["proof_id"] == "UnifiedBoundaryLawV5.all_48_theorems"
     assert out_holo.exists()
 
     laws = sealed["audit"]["laws"]
@@ -83,10 +116,20 @@ def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, cap
     assert laws["law3_closure_extremality_and_catalytic_duality"]["ok"] is True
     assert laws["law3_closure_extremality_and_catalytic_duality"]["catos_v436_sym5_alt6_bridge"]["ok"] is True
     assert laws["law3_closure_extremality_and_catalytic_duality"]["catos_v437_bipartite_and_cook_mertz_e4_bridge"]["ok"] is True
+    assert laws["law3_closure_extremality_and_catalytic_duality"]["cook_mertz_f7_quartic_e5_and_height2"]["ok"] is True
     assert laws["law4_entropy_primacy_and_noncollapsing_height"]["ok"] is True
     assert laws["law5_cat0_nonassociativity_and_barycenter"]["ok"] is True
     assert sealed["audit"]["c_wall_0_to_4_crossed"] is False
 
+    # Fail-closed loader check: succeeds with right key, fails with wrong key
+    loaded = load_and_verify_boundary_law_cartridge(out_holo, pub)
+    assert loaded["ok"] is True and loaded["n_lean_theorems"] == 48
+    assert loaded["n_controls_passed"] == 8
+    assert "boundary_law.catos_v437_alt8_codes" in loaded["witness_tensor_shapes"]
+    with pytest.raises(ValueError):
+        load_and_verify_boundary_law_cartridge(out_holo, wrong_pub)
+
+    # CLI smoke test (`--no-lean` keeps CLI smoke fast while exercising full JSON/seal path)
     cli_out = tmp_path / "cli_boundary_law_signed.holo"
     rc = run_cli(["boundary-law", "--no-lean", "--n-mc", "25", "--seal-out", str(cli_out)])
     assert rc == 0
@@ -94,3 +137,62 @@ def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, cap
     assert payload["ok"] is True
     assert payload["signature_verified"] is True
     assert payload["proof_bundle_verified"] is True
+
+
+def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) -> None:
+    # 1. Verify EigenBuddyRuntimeV5 imports zero PyTorch in a clean subprocess
+    lab_root = Path(__file__).resolve().parents[3]
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            "-c",
+            "import sys; from EIGEN_HOLO.eigen_buddy.core import EigenBuddyRuntimeV5; "
+            "assert 'torch' not in sys.modules, 'torch leaked!'; print('ZERO_TORCH_OK')",
+        ],
+        env={"PYTHONPATH": str(lab_root)},
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30.0,
+    )
+    assert proc.returncode == 0 and "ZERO_TORCH_OK" in proc.stdout
+
+    # 2. Runtime must fail closed before a verified Track-3 cartridge is loaded
+    rt = EigenBuddyRuntimeV5(tmp_path / "rt_ws")
+    pre = rt.gate_action_by_boundary_law("merge_consolidation_check", {"k_specialists": 3, "merge_mode": "cat0_barycenter"})
+    assert pre["allowed"] is False and pre["law"] == "PRECONDITION"
+    with pytest.raises(ValueError):
+        rt.consolidate_cat0_certified(np.zeros((8, 8), dtype=np.float32), [np.ones((8, 8), dtype=np.float32)] * 3)
+
+    # 3. Seal & load verified Ed25519 cartridge into runtime (run_lean=False keeps test fast; 48/48 tested above)
+    sealed_rt = rt.seal_boundary_law_cartridge(run_lean=False, n_mc=20, n_f7_samples=200_000)
+    assert sealed_rt["ok"] is True
+    assert sealed_rt["cert"]["n_lean_theorems"] == 48
+
+    # 4. Enforce all 5 certified Boundary-Crossing Laws (block violations, allow compliant actions)
+    assert rt.gate_action_by_boundary_law("readout_parity_check", {"requires_odd_phase": True, "channel_is_even_only": True})["allowed"] is False
+    assert rt.gate_action_by_boundary_law("readout_parity_check", {"requires_odd_phase": True, "channel_is_even_only": False})["allowed"] is True
+
+    assert rt.gate_action_by_boundary_law("symmetry_metric_check", {"is_2_transitive": True, "witness_is_metric_only": True})["allowed"] is False
+    assert rt.gate_action_by_boundary_law("symmetry_metric_check", {"is_2_transitive": True, "witness_is_metric_only": False})["allowed"] is True
+
+    assert rt.gate_action_by_boundary_law("closure_synergy_check", {"parity_matched_Q1_checked": False})["allowed"] is False
+    assert rt.gate_action_by_boundary_law("closure_synergy_check", {"parity_matched_Q1_checked": True, "G_geom_bits": -0.05})["allowed"] is False
+    assert rt.gate_action_by_boundary_law("closure_synergy_check", {"parity_matched_Q1_checked": True, "G_geom_bits": 0.5, "requires_higher_order_Ek": True, "is_factored_monomial": True})["allowed"] is False
+    assert rt.gate_action_by_boundary_law("closure_synergy_check", {"parity_matched_Q1_checked": True, "G_geom_bits": 0.388, "requires_higher_order_Ek": True, "is_factored_monomial": False})["allowed"] is True
+
+    assert rt.gate_action_by_boundary_law("height_channel_check", {"has_entropy_channel": True, "has_height_channel": False})["allowed"] is False
+    assert rt.gate_action_by_boundary_law("height_channel_check", {"has_entropy_channel": True, "has_height_channel": True})["allowed"] is True
+
+    assert rt.gate_action_by_boundary_law("merge_consolidation_check", {"k_specialists": 3, "merge_mode": "sequential"})["allowed"] is False
+    assert rt.gate_action_by_boundary_law("merge_consolidation_check", {"k_specialists": 3, "merge_mode": "cat0_barycenter"})["allowed"] is True
+
+    # 5. Live certified 3-way CAT(0) specialist consolidation passes end-to-end
+    rng = np.random.default_rng(20261225)
+    w0 = rng.normal(0.0, 0.2, size=(16, 16)).astype(np.float32)
+    specs = [w0 + rng.normal(0.0, 0.1, size=(16, 16)).astype(np.float32) for _ in range(3)]
+    merged, meta = rt.consolidate_cat0_certified(w0, specs)
+    assert merged.shape == (16, 16)
+    assert meta["boundary_law_gate"]["allowed"] is True
+    assert meta["boundary_law_gate"]["proof_id"] == "UnifiedBoundaryLawV5.all_48_theorems"

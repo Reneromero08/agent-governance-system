@@ -1,13 +1,14 @@
 """boundary_law_v5.py - Track 3 (Unified Theory of Knowability): Executable
-Verifier and Ed25519 Proof-Carrying `.holo` v5 Sealer for the Five Unified
-Boundary-Crossing Laws (`boundary_law_v5.lean` 40/40 + All 5 Falsifier/Control Suites
-+ Live Pure-NumPy CatOS v4.36/v4.37 & Cook-Mertz F_5 Cubic E_4 Bridge).
+Verifier, Ed25519 Proof-Carrying `.holo` v5 Sealer & Fail-Closed Loader for the
+Five Unified Boundary-Crossing Laws (`boundary_law_v5.lean` 48/48 + All 5
+Falsifier/Control Suites + Live Pure-NumPy CatOS v4.36/v4.37, Cook-Mertz
+F_5 (d=3 -> E_4), F_7 (d=4 -> E_5), & Height-2 TreeEval Bridge).
 
 FRAME: calibration
 CARRIER: catalytic_tape
 REPRO: PYTHONPATH=THOUGHT/LAB .venv-linux/bin/python -B -m pytest -W error -q THOUGHT/LAB/EIGEN_HOLO/holo/tests/test_holo_v5_boundary_law.py
 MOONSHOT_BRANCH: holo_v5_unified_boundary_law
-CORE_TARGET: Lean 4.37.1 (40/40 zero-Mathlib) + executable falsifier verification and Ed25519 proof-carrying seal of the 5 Boundary-Crossing Laws
+CORE_TARGET: Lean 4.37.1 (48/48 zero-Mathlib) + executable falsifier verification and Ed25519 proof-carrying seal of the 5 Boundary-Crossing Laws
 BRANCH_STATUS: OPEN
 OFF_MOONSHOT: unified finite + algebraic boundary-crossing theory and cryptographic proof sealing; no C-Wall 0..4 crossing claimed
 
@@ -116,15 +117,9 @@ def _entropy_bits(codes: np.ndarray) -> float:
 
 def verify_catos_v436_sym5_alt6_bridge() -> Dict[str, Any]:
     """Live pure-NumPy (< 0.1s, zero PyTorch) cross-verification of CatOS v4.36's
-    exact Sym_5(F_2) (5/6) and ultra-sparse 14-edge Alt_6(F_2) (5/6) witnesses:
-      - Exhaustive 32,768 Sym_5(F_2) GF(2) determinant cancellation (0/32,768 failures)
-      - Exhaustive 32,768 Alt_6(F_2) independent 15-matching Pfaffian cancellation (0/32,768 failures)
-      - Exact Amari E_3 truncation & Closure-Max-Entropy Extremality via `score_witness_e3_compass`
-      - Exact arbitrary-precision integer Gibbs strict inequality check matching Lean `gibbs_kl_strict_if_ne`
-    """
+    exact Sym_5(F_2) (5/6) and ultra-sparse 14-edge Alt_6(F_2) (5/6) witnesses."""
     t0 = time.perf_counter()
 
-    # 1. Exhaustive 32,768 Sym_5(F_2) verification
     codes5 = np.arange(32768, dtype=np.int32)
     m5 = np.zeros((32768, 5, 5), dtype=np.uint8)
     for i in range(5):
@@ -142,7 +137,6 @@ def verify_catos_v436_sym5_alt6_bridge() -> Dict[str, Any]:
     c5 = score_witness_e3_compass(y5, compute_exact_amari_max_t=6)
     a5 = c5["exact_amari_on_odd_manifold"]
 
-    # 2. Exhaustive 32,768 Alt_6(F_2) independent 15-matching Pfaffian verification
     codes6_edge = np.arange(32768, dtype=np.int32)
     e: Dict[tuple[int, int], np.ndarray] = {}
     bit_k = 0
@@ -166,7 +160,6 @@ def verify_catos_v436_sym5_alt6_bridge() -> Dict[str, Any]:
     c6 = score_witness_e3_compass(y6, compute_exact_amari_max_t=6)
     a6 = c6["exact_amari_on_odd_manifold"]
 
-    # 3. Exact arbitrary-precision integer Gibbs strict check matching Lean `gibbs_kl_strict_if_ne`
     ps_ex = [3, 5, 2, 6]
     qs_ex = [4, 4, 4, 4]
     lhs_gibbs = 1
@@ -222,22 +215,9 @@ def verify_catos_v437_bipartite_and_cook_mertz_e4_bridge(
     cartridge_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """Live pure-NumPy (< 0.3s, zero PyTorch) cross-verification of CatOS v4.37
-    (`CATOS-20261225052434`) plus exact discovery of the Factorization-vs-E_4 Law on
-    degree-3 Cook-Mertz F_5 TreeEval:
-      1. Alt_8 Bipartite Stella witness (7/8) on seeded Sym_8(F_2) matrices: 0 failures,
-         exact Amari truncation order k = 4 (E_2 + E_3 + E_4, E_5..E_7 == 0 to < 1e-13).
-      2. Cook-Mertz degree-3 F_5 TreeEval (all 15,625 states exact, 0 closure failures,
-         I(s_1; x) = 0.000000 bits exact 1-probe zero leakage):
-           - Factored monomial x1*x2*x3: degenerate 225/625 support, truncates at E_3 (0.0% E_4!)
-           - Non-factored symmetric cubic x1*x2*x3 + e2(x): FULL 625/625 closure support,
-             ignites 50.25% pure E_4 (+0.1950 bits) while collapsing E_2 to 0.004%!
-           - Non-factored cubic x1*x2*x3 + x1^3: 465/625 support, 38.76% pure E_4!
-      3. Graceful read-only verification of CatOS v4.37's 4 sealed HoloWitnessCartridges
-         when present on disk (gitignored on fresh CI clones).
-    """
+    plus exact Factorization-vs-E_4 Law on degree-3 Cook-Mertz F_5 TreeEval."""
     t0 = time.perf_counter()
 
-    # 1. Pure-NumPy Alt_8 Bipartite Stella verification on seeded Sym_8(F_2)
     rng = np.random.default_rng(seed)
     upper = rng.integers(0, 2, size=(n_alt8_samples, 28), dtype=np.uint8)
     diag = rng.integers(0, 2, size=(n_alt8_samples, 8), dtype=np.uint8)
@@ -267,7 +247,6 @@ def verify_catos_v437_bipartite_and_cook_mertz_e4_bridge(
     c8 = score_witness_e3_compass(y8, compute_exact_amari_max_t=8)
     a8 = c8["exact_amari_on_odd_manifold"]
 
-    # 2. Exact F_5 degree-3 Cook-Mertz TreeEval (all 5^6 = 15,625 states, zero sampling noise)
     grid = np.indices((5, 5, 5, 5, 5, 5), dtype=np.int32).reshape(6, -1)
     x1, x2, x3, tx1, tx2, tx3 = grid
     x_code = (x1 * 5 + x2) * 5 + x3
@@ -334,7 +313,6 @@ def verify_catos_v437_bipartite_and_cook_mertz_e4_bridge(
     ]
     f5_x1cube = _audit_f5_cubic(s_x1cube, (x1 * x2 * x3 + x1 ** 3) % 5)
 
-    # 3. Graceful read-only integrity check of CatOS v4.37's 4 sealed HoloWitnessCartridges
     cdir = Path(cartridge_dir) if cartridge_dir is not None else _CATOS_V437_CARTRIDGE_DIR
     cart_info: Dict[str, Any] = {"cartridge_dir": str(cdir), "cartridges_present": False, "ok": True}
     if cdir.exists() and any(cdir.glob("*.holo")):
@@ -398,6 +376,162 @@ def verify_catos_v437_bipartite_and_cook_mertz_e4_bridge(
     }
 
 
+def verify_cook_mertz_f7_quartic_e5_and_height2_law(
+    n_samples: int = 300_000,
+    seed: int = 20261225,
+) -> Dict[str, Any]:
+    """Verify the Factorization-vs-E_k Law at degree d = 4 over F_7 (6-variable closure ->
+    E_5 emergence vs matched-N uniform finite-sample bias null!) plus exact Height-2 F_4
+    Cook-Mertz TreeEval (4,096 exact states: affine-conjugacy invariance & zero-absorption).
+    """
+    t0 = time.perf_counter()
+    pts = [1, 2, 3, 4, 5]
+    lams = [5, 1, 2, 1, 5]
+    idx6 = np.indices((7, 7, 7, 7, 7, 7))
+    sup6 = ((idx6[0] + idx6[1] + idx6[2] + idx6[3] + idx6[4] + idx6[5]) % 7) == 0
+
+    rng = np.random.default_rng(seed)
+
+    # 1. Matched-N uniform closure null (finite-sample bias control on 16,807 cells)
+    u5_null = rng.integers(0, 7, size=(5, n_samples), dtype=np.int32)
+    y0_null = (-np.sum(u5_null, axis=0)) % 7
+    j_null = np.zeros((7, 7, 7, 7, 7, 7), dtype=np.float64)
+    np.add.at(j_null, (u5_null[0], u5_null[1], u5_null[2], u5_null[3], u5_null[4], y0_null), 1.0)
+    j_null /= j_null.sum()
+    r_null = decompose_closure_and_geometry(j_null, support_mask=sup6, max_amari_order=5, max_iters=150, tol=1e-11)
+
+    # 2. Shared F_7^8 samples for factored vs non-factored degree-4 quartics
+    x_mat = rng.integers(0, 7, size=(4, n_samples), dtype=np.int32)
+    t_mat = rng.integers(0, 7, size=(4, n_samples), dtype=np.int32)
+    u = [((t_mat[j][None, :] + np.array(pts, dtype=np.int32)[:, None] * x_mat[j][None, :]) % 7) for j in range(4)]
+
+    def _audit_f7(s_list: List[np.ndarray], y_arr: np.ndarray) -> Dict[str, Any]:
+        c_fails = int(np.sum((sum(s_list) - y_arr) % 7 != 0))
+        yn = (-y_arr) % 7
+        joint = np.zeros((7, 7, 7, 7, 7, 7), dtype=np.float64)
+        np.add.at(joint, (s_list[0], s_list[1], s_list[2], s_list[3], s_list[4], yn), 1.0)
+        joint /= joint.sum()
+        res = decompose_closure_and_geometry(joint, support_mask=sup6, max_amari_order=5, max_iters=180, tol=1e-11)
+        return {
+            "n_samples": int(n_samples),
+            "closure_fails": c_fails,
+            "support_nnz": int(np.sum(joint > 0)),
+            "support_total": 16807,
+            "G_geom_bits": float(res["G_geom_bits"]),
+            "E2_fraction": float(res["amari_fraction_of_G_geom_by_order"][2]),
+            "E3_fraction": float(res["amari_fraction_of_G_geom_by_order"][3]),
+            "E4_fraction": float(res["amari_fraction_of_G_geom_by_order"][4]),
+            "E5_fraction": float(res["amari_fraction_of_G_geom_by_order"][5]),
+            "E5_bits": float(res["amari_delta_kl_by_order_bits"][5]),
+            "ipf_k4_converged": bool(res["ipf_fit_meta"][4]["converged"]),
+        }
+
+    s_fac = [(lams[i] * u[0][i] * u[1][i] * u[2][i] * u[3][i]) % 7 for i in range(5)]
+    y_fac = (x_mat[0] * x_mat[1] * x_mat[2] * x_mat[3]) % 7
+    f7_fac = _audit_f7(s_fac, y_fac)
+
+    s_nf = [
+        (
+            lams[i]
+            * (
+                u[0][i] * u[1][i] * u[2][i] * u[3][i]
+                + pts[i]
+                * (
+                    u[0][i] * u[1][i] * u[2][i]
+                    + u[0][i] * u[1][i] * u[3][i]
+                    + u[0][i] * u[2][i] * u[3][i]
+                    + u[1][i] * u[2][i] * u[3][i]
+                )
+            )
+        )
+        % 7
+        for i in range(5)
+    ]
+    y_nf = (
+        x_mat[0] * x_mat[1] * x_mat[2] * x_mat[3]
+        + x_mat[0] * x_mat[1] * x_mat[2]
+        + x_mat[0] * x_mat[1] * x_mat[3]
+        + x_mat[0] * x_mat[2] * x_mat[3]
+        + x_mat[1] * x_mat[2] * x_mat[3]
+    ) % 7
+    f7_nf = _audit_f7(s_nf, y_nf)
+    null_e5_bits = float(r_null["amari_delta_kl_by_order_bits"][5])
+    e5_signal_to_null = float(f7_nf["E5_bits"] / max(null_e5_bits, 1e-12))
+
+    # 3. Exact Height-2 Cook-Mertz TreeEval over F_4 (all 4^6 = 4,096 states, zero sampling noise)
+    mul4 = np.array([[0, 0, 0, 0], [0, 1, 2, 3], [0, 2, 3, 1], [0, 3, 1, 2]], dtype=np.int32)
+    g6_4 = np.indices((4, 4, 4, 4, 4, 4), dtype=np.int32).reshape(6, -1)
+    x1, x2, x3, x4, t_l, t_r = g6_4
+    idx4_4 = np.indices((4, 4, 4, 4))
+    sup4_4 = ((idx4_4[0] ^ idx4_4[1] ^ idx4_4[2] ^ idx4_4[3]) == 0)
+
+    def _audit_h2(s_list: List[np.ndarray], y_arr: np.ndarray) -> Dict[str, Any]:
+        c_fails = int(np.sum((s_list[0] ^ s_list[1] ^ s_list[2] ^ y_arr) != 0))
+        jj = np.zeros((4, 4, 4, 4), dtype=np.float64)
+        np.add.at(jj, (s_list[0], s_list[1], s_list[2], y_arr), 1.0)
+        jj /= jj.sum()
+        rr = decompose_closure_and_geometry(jj, support_mask=sup4_4, max_amari_order=3, max_iters=600, tol=1e-13)
+        return {
+            "exact_states": 4096,
+            "closure_fails": c_fails,
+            "support_nnz": int(np.sum(jj > 0)),
+            "G_geom_bits": float(rr["G_geom_bits"]),
+            "E2_fraction": float(rr["amari_fraction_of_G_geom_by_order"][2]),
+            "E3_fraction": float(rr["amari_fraction_of_G_geom_by_order"][3]),
+        }
+
+    l_fac = mul4[x1, x2]
+    r_fac = mul4[x3, x4]
+    h2_fac = _audit_h2(
+        [mul4[t, mul4[t_l ^ mul4[t, l_fac], t_r ^ mul4[t, r_fac]]] for t in (1, 2, 3)],
+        mul4[l_fac, r_fac],
+    )
+    l_aff = mul4[x1, x2] ^ x1 ^ x2
+    r_aff = mul4[x3, x4] ^ x3 ^ x4
+    h2_aff = _audit_h2(
+        [
+            mul4[t, mul4[t_l ^ mul4[t, l_aff], t_r ^ mul4[t, r_aff]] ^ mul4[t, (t_l ^ mul4[t, l_aff]) ^ (t_r ^ mul4[t, r_aff])]]
+            for t in (1, 2, 3)
+        ],
+        mul4[l_aff, r_aff] ^ l_aff ^ r_aff,
+    )
+    affine_invariant = abs(h2_fac["G_geom_bits"] - h2_aff["G_geom_bits"]) <= 1e-12
+
+    ok = bool(
+        f7_fac["closure_fails"] == 0
+        and f7_fac["support_nnz"] < 2500
+        and f7_fac["E5_fraction"] <= 1e-6
+        and f7_fac["ipf_k4_converged"]
+        and f7_nf["closure_fails"] == 0
+        and f7_nf["support_nnz"] > 16500
+        and f7_nf["E5_fraction"] >= 0.45
+        and f7_nf["E2_fraction"] <= 0.01
+        and f7_nf["ipf_k4_converged"]
+        and e5_signal_to_null >= 100.0
+        and h2_fac["closure_fails"] == 0
+        and h2_aff["closure_fails"] == 0
+        and affine_invariant
+    )
+    return {
+        "ok": ok,
+        "elapsed_sec": round(time.perf_counter() - t0, 3),
+        "f7_d4_uniform_null": {
+            "n_samples": int(n_samples),
+            "G_geom_bits": float(r_null["G_geom_bits"]),
+            "E5_bits": null_e5_bits,
+            "E5_fraction": float(r_null["amari_fraction_of_G_geom_by_order"][5]),
+        },
+        "f7_d4_factored_monomial_x1x2x3x4": f7_fac,
+        "f7_d4_nonfactored_sym_x1x2x3x4_plus_e3": f7_nf,
+        "f7_d4_e5_signal_to_null_ratio": round(e5_signal_to_null, 2),
+        "height2_f4_treeeval": {
+            "factored": h2_fac,
+            "affine_conjugate_shift": h2_aff,
+            "affine_conjugacy_invariant": affine_invariant,
+        },
+    }
+
+
 def verify_boundary_law_lean(
     lean_path: Optional[Path] = None,
     lean_bin: Optional[Path] = None,
@@ -430,7 +564,7 @@ def verify_boundary_law_lean(
             "zero_bv_decide": zero_bv_decide,
             "n_declared_theorems": len(declared_theorems),
             "lean_executed": False,
-            "ok": bool(non_ascii == 0 and zero_sorry and zero_native_decide and zero_bv_decide and len(declared_theorems) >= 40),
+            "ok": bool(non_ascii == 0 and zero_sorry and zero_native_decide and zero_bv_decide and len(declared_theorems) >= 48),
         }
 
     t0 = time.perf_counter()
@@ -478,8 +612,8 @@ def verify_boundary_law_lean(
         and zero_bv_decide
         and not has_sorry_ax
         and not has_nonstandard_ax
-        and len(declared_theorems) >= 40
-        and len(axiom_reports) >= 40
+        and len(declared_theorems) >= 48
+        and len(axiom_reports) >= 48
     )
     return {
         "lean_file": str(lp),
@@ -507,23 +641,20 @@ def verify_unified_boundary_law(
     run_lean: bool = True,
     n_mc: int = 50,
     seed: int = 20261225,
+    n_f7_samples: int = 300_000,
 ) -> Dict[str, Any]:
     """Execute the complete Track-3 Unified Boundary-Crossing Law audit across:
-      - Pure zero-Mathlib Lean 4.37.1 formal core (40/40 theorems: Parity, universal MET_4=CUT_4,
-        Grain PGL(2,7) end-to-end, universal AM-GM & rational Gibbs/KL >= 0 + strictness,
-        universal all-n Mobius parity wall, F_5 cubic Cook-Mertz closure & secrecy, universal
-        GL_2(Z) SNF & scale invariance, universal arbitrary-K CAT(0) barycenter optimality)
-      - Law I:   Parity / Quadrature symmetry obstruction (16/16 tesseract + 1/21 vs 21/21 Primon)
-      - Law II:  Four-point taxonomy (8 objects / 4 classes, Grain PGL(2,7) no-go, 36/70 Stella, Plucker-abc)
-      - Law III: Closure-Max-Entropy Extremality, catalytic opposite-sign duality, live CatOS v4.36
-                 Sym_5/Alt_6 bridge, & live CatOS v4.37 Alt_8 E_4 + F_5 cubic Cook-Mertz E_4 emergence
-      - Law IV:  Structured entropy primacy + non-collapsing global Arakelov/SNF height (degree 2 vs 1)
-      - Law V:   Three-way CAT(0) non-associativity & symmetric Frechet barycenter optimality
+      - Pure zero-Mathlib Lean 4.37.1 formal core (48/48 theorems)
+      - Law I:   Parity / Quadrature symmetry obstruction
+      - Law II:  Four-point taxonomy, universal MET_4=CUT_4, & end-to-end Grain PGL(2,7)
+      - Law III: Closure Extremality, universal Gibbs/KL & all-n Mobius wall, CatOS v4.36/v4.37,
+                 and Factorization-vs-E_k Ladder (F_5 d=3 -> E_4 & F_7 d=4 -> E_5 + Height-2 F_4)
+      - Law IV:  Structured entropy primacy + arbitrary-dim SNF & scale-invariant height
+      - Law V:   Any-K, any-D vector CAT(0) barycenter global optimality & strict uniqueness
     """
     t0 = time.perf_counter()
     lean_res = verify_boundary_law_lean(run_compiler=run_lean)
 
-    # Law I & II: Four-point dictionary, 8-object census, real Primon phase vs magnitude, Plucker-abc
     fp = run_four_point_dictionary(n_random_metrics=40, seed=seed)
     census = run_cross_lane_defect_census(seed=seed)
     prim = run_real_primon_lfunction_mobius_audit(run_qemu=False, seed=seed)
@@ -540,11 +671,11 @@ def verify_unified_boundary_law(
         and plucker["all_thm_11_50_exact_and_sl2_verified"]
     )
 
-    # Law III: Opposite-sign catalytic duality + Extremality + CatOS v4.36 & v4.37 bridges
     syn = run_t5_t10_catalytic_synergy_audit(seed=seed)
     clos = run_phase13_closure_geometry_suite(n_mc=n_mc, seed=seed)
     catos_v436 = verify_catos_v436_sym5_alt6_bridge()
     catos_v437 = verify_catos_v437_bipartite_and_cook_mertz_e4_bridge(seed=seed)
+    f7_e5_h2 = verify_cook_mertz_f7_quartic_e5_and_height2_law(n_samples=n_f7_samples, seed=seed)
     law3_ok = bool(
         syn["experiment_1A_multipass_sign_flip"]["all_exact_opposite_sign_and_zero_leak"]
         and syn["experiment_1B_tensor_workspace_adaptive_routing"]["all_falsifiers_verified"]
@@ -554,9 +685,9 @@ def verify_unified_boundary_law(
         and clos["t5_closure_geometry_meter"]["all_t5_extremality_checks_passed"]
         and catos_v436["ok"]
         and catos_v437["ok"]
+        and f7_e5_h2["ok"]
     )
 
-    # Law IV: Entropy primacy + non-collapsing Arakelov/SNF height
     eh = run_entropy_primacy_and_two_channel_audit(seed=seed)
     snf_mat = [[6, 0, 12], [0, 10, 4], [18, 20, 26], [0, 0, 6]]
     snf_h = compute_atg_adelic_matrix_height(snf_mat)
@@ -566,7 +697,6 @@ def verify_unified_boundary_law(
         and snf_h["matches_bruteforce_arakelov_exact"]
     )
 
-    # Law V: Three-way CAT(0) non-associativity & symmetric barycenter optimality
     rng = np.random.default_rng(seed)
     w0 = rng.normal(0.0, 0.25, size=(64, 64)).astype(np.float32)
     da = rng.normal(0.0, 0.15, size=(64, 64)).astype(np.float32)
@@ -581,7 +711,7 @@ def verify_unified_boundary_law(
 
     all_ok = bool(lean_res["ok"] and law1_ok and law2_ok and law3_ok and law4_ok and law5_ok)
     return {
-        "schema": "hfs5.phase18.unified_boundary_law_audit.v3",
+        "schema": "hfs5.phase19.unified_boundary_law_audit.v4",
         "ok": all_ok,
         "c_wall_0_to_4_crossed": False,
         "elapsed_sec": round(time.perf_counter() - t0, 3),
@@ -610,6 +740,7 @@ def verify_unified_boundary_law(
                 "t5_hidden_leakage_meter_ok": clos["t5_closure_geometry_meter"]["all_t5_extremality_checks_passed"],
                 "catos_v436_sym5_alt6_bridge": catos_v436,
                 "catos_v437_bipartite_and_cook_mertz_e4_bridge": catos_v437,
+                "cook_mertz_f7_quartic_e5_and_height2": f7_e5_h2,
             },
             "law4_entropy_primacy_and_noncollapsing_height": {
                 "ok": law4_ok,
@@ -634,11 +765,17 @@ def seal_boundary_law_proof_cartridge(
     n_mc: int = 50,
     seed: int = 20261225,
     codec: str = "auto",
+    n_f7_samples: int = 300_000,
 ) -> Dict[str, Any]:
-    """Verify all 5 Boundary-Crossing Laws (40/40 Lean 4.37.1 + empirical falsifiers +
-    CatOS v4.36/v4.37 & F_5 cubic E_4 bridge) and seal them into an Ed25519-signed
+    """Verify all 5 Boundary-Crossing Laws (48/48 Lean 4.37.1 + empirical falsifiers +
+    CatOS v4.36/v4.37 & F_5/F_7 E_4/E_5 ladder) and seal them into an Ed25519-signed
     Proof-Carrying `.holo` v5 Envelope verified end-to-end."""
-    audit = verify_unified_boundary_law(run_lean=run_lean, n_mc=n_mc, seed=seed)
+    audit = verify_unified_boundary_law(
+        run_lean=run_lean,
+        n_mc=n_mc,
+        seed=seed,
+        n_f7_samples=n_f7_samples,
+    )
     if not audit["ok"]:
         raise RuntimeError("Refusing to seal proof cartridge: unified boundary law verification failed")
 
@@ -649,7 +786,7 @@ def seal_boundary_law_proof_cartridge(
     lean_core = audit["lean_437_formal_core"]
     drv = HoloDriveV5.create(
         out_p,
-        note="Track-3 Unified Boundary-Crossing Law v3 (40/40 Lean 4.37.1) Proof-Carrying Cartridge",
+        note="Track-3 Unified Boundary-Crossing Law v4 (48/48 Lean 4.37.1) Proof-Carrying Cartridge",
         compress_codec=resolve_compress_codec(codec),
     )
     try:
@@ -668,12 +805,12 @@ def seal_boundary_law_proof_cartridge(
         )
         attach_proof_bundle(
             drv,
-            proof_id="UnifiedBoundaryLawV5.all_40_theorems",
+            proof_id="UnifiedBoundaryLawV5.all_48_theorems",
             claim=(
                 "Five Unified Boundary-Crossing Laws (Parity/Quadrature, Universal MET_4=CUT_4 & "
-                "End-to-End Grain PGL(2,7) No-Go, Universal Gibbs/KL + All-n Mobius Parity Wall + "
-                "CatOS v4.36/v4.37 & F_5 Cubic E_4 Bridge, Universal GL_2(Z) SNF & Scale Invariance, "
-                "Universal Arbitrary-K CAT(0) Barycenter Optimality); C-Wall 0..4 remain OPEN."
+                "End-to-End Grain PGL(2,7) No-Go, Universal Gibbs/KL + All-n Mobius Wall + "
+                "Cook-Mertz d=3/d=4 Factorization-vs-E_k Ladder + Height-2, Arbitrary-Dim SNF & "
+                "Scale Invariance, Any-K Any-D Vector CAT(0) Barycenter); C-Wall 0..4 remain OPEN."
             ),
             lean_receipt={
                 "lean_toolchain": "4.37.1",
@@ -689,6 +826,7 @@ def seal_boundary_law_proof_cartridge(
                 {"name": "law3_closure_extremality", "passed": bool(audit["laws"]["law3_closure_extremality_and_catalytic_duality"]["ok"])},
                 {"name": "law3_catos_v436_sym5_alt6_bridge", "passed": bool(audit["laws"]["law3_closure_extremality_and_catalytic_duality"]["catos_v436_sym5_alt6_bridge"]["ok"])},
                 {"name": "law3_catos_v437_bipartite_and_cook_mertz_e4", "passed": bool(audit["laws"]["law3_closure_extremality_and_catalytic_duality"]["catos_v437_bipartite_and_cook_mertz_e4_bridge"]["ok"])},
+                {"name": "law3_cook_mertz_f7_quartic_e5_and_height2", "passed": bool(audit["laws"]["law3_closure_extremality_and_catalytic_duality"]["cook_mertz_f7_quartic_e5_and_height2"]["ok"])},
                 {"name": "law4_entropy_height_noncollapse", "passed": bool(audit["laws"]["law4_entropy_primacy_and_noncollapsing_height"]["ok"])},
                 {"name": "law5_cat0_barycenter", "passed": bool(audit["laws"]["law5_cat0_nonassociativity_and_barycenter"]["ok"])},
             ],
@@ -704,9 +842,10 @@ def seal_boundary_law_proof_cartridge(
                 "all_5_laws_ok": True,
                 "catos_v436_bridge_ok": True,
                 "catos_v437_bridge_ok": True,
+                "f7_e5_height2_ok": True,
             }
         )
-        drv.commit(note="commit Unified Boundary-Crossing Law v3 (40/40 Lean) payload and proof bundle")
+        drv.commit(note="commit Unified Boundary-Crossing Law v4 (48/48 Lean) payload and proof bundle")
     finally:
         drv.close()
 
@@ -714,13 +853,13 @@ def seal_boundary_law_proof_cartridge(
         out_p,
         privkey_pem,
         signer_id=signer_id,
-        note="Signed Track-3 Unified Boundary-Crossing Law v3 (40/40 Lean) proof-carrying .holo v5 cartridge",
+        note="Signed Track-3 Unified Boundary-Crossing Law v4 (48/48 Lean) proof-carrying .holo v5 cartridge",
     )
     verify_res = verify_holo_proof_and_signature(out_p, pubkey_pem)
     pb = verify_res.get("proof_bundle") or {}
     return {
         "ok": bool(verify_res["ok"]),
-        "schema": "hfs5.phase18.boundary_law_proof_cartridge.v3",
+        "schema": "hfs5.phase19.boundary_law_proof_cartridge.v4",
         "out_holo": str(out_p),
         "bytes": out_p.stat().st_size,
         "signed_super_root_sha256": sign_res["signed_target_super_root_sha256"],
@@ -729,3 +868,67 @@ def seal_boundary_law_proof_cartridge(
         "proof_bundle": pb,
         "audit": audit,
     }
+
+
+def load_and_verify_boundary_law_cartridge(
+    holo_path: Path,
+    pubkey_pem: bytes,
+) -> Dict[str, Any]:
+    """Fail-closed loader for an Ed25519-signed Track-3 Proof-Carrying `.holo` v5 Cartridge.
+
+    Verifies:
+      1. Ed25519 asymmetric signature over the Merkle super-root (`verify_holo_proof_and_signature`)
+      2. Lean 4.37.1 proof-bundle axiom audit (0 forbidden axioms, all negative controls passed)
+      3. Full HFS5 Merkle integrity (`full_audit()`) and embedded `audit_json` + witness tensors.
+    Raises `ValueError` on any cryptographic, Merkle, or proof-bundle failure.
+    """
+    p = Path(holo_path)
+    vres = verify_holo_proof_and_signature(p, pubkey_pem)
+    pb = vres.get("proof_bundle") or {}
+    pb_ok = bool(pb.get("controls_all_passed") and len(pb.get("forbidden_axioms", [])) == 0)
+    if not (vres.get("ok") and vres.get("signature_valid") and pb_ok):
+        raise ValueError(
+            f"Boundary-law cartridge failed cryptographic/proof verification: "
+            f"ok={vres.get('ok')} sig={vres.get('signature_valid')} proof={pb_ok}"
+        )
+
+    drv, _mount_info = HoloDriveV5.mount(p, full_audit=True)
+    try:
+        full_audit = drv.full_audit()
+        if not full_audit.get("ok"):
+            raise ValueError("Boundary-law cartridge failed HFS5 Merkle full_audit()")
+        raw_audit = drv.get_slot("boundary_law", "audit_json")
+        if raw_audit is None:
+            raise ValueError("Boundary-law cartridge missing required boundary_law/audit_json slot")
+        audit = json.loads(raw_audit.decode("utf-8"))
+        if not audit.get("ok"):
+            raise ValueError("Embedded boundary-law audit reports ok=False")
+        witness_tensors: Dict[str, List[int]] = {}
+        for tname in (
+            "boundary_law.witness_B_lattice",
+            "boundary_law.snf_reference_mat",
+            "boundary_law.catos_v436_sym5_alt6_codes",
+            "boundary_law.catos_v437_alt8_codes",
+        ):
+            try:
+                arr = drv.get_tensor_numpy(tname)
+                witness_tensors[tname] = list(arr.shape)
+            except KeyError:
+                pass
+        lean_core = audit.get("lean_437_formal_core") or {}
+        return {
+            "ok": True,
+            "path": str(p),
+            "signature_verified": True,
+            "proof_bundle_verified": True,
+            "proof_id": pb.get("proof_id", ""),
+            "n_lean_theorems": int(lean_core.get("n_declared_theorems", 0)),
+            "lean_sha256": str(lean_core.get("sha256", "")),
+            "n_controls_passed": int(pb.get("n_negative_controls", 0)),
+            "c_wall_0_to_4_crossed": bool(audit.get("c_wall_0_to_4_crossed", False)),
+            "witness_tensor_shapes": witness_tensors,
+            "proof_bundle": pb,
+            "audit": audit,
+        }
+    finally:
+        drv.close()

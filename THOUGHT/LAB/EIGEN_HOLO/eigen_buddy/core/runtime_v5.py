@@ -24,7 +24,12 @@ from EIGEN_HOLO.holo.container.atg_smith_plucker_v5 import (
     generate_board_brief,
     verify_atg_four_point_plucker_abc,
 )
+from EIGEN_HOLO.holo.container.boundary_law_v5 import (
+    load_and_verify_boundary_law_cartridge,
+    seal_boundary_law_proof_cartridge,
+)
 from EIGEN_HOLO.holo.container.closure_geometry_v5 import audit_holo_drive_three_axis_acg
+from EIGEN_HOLO.holo.container.proof_v5 import generate_ed25519_keypair
 from EIGEN_HOLO.holo.container.witness_compass_v5 import (
     _codes15_to_incidence_matrix,
     compute_e3_weighted_cat0_barycenter,
@@ -54,6 +59,8 @@ class EigenBuddyRuntimeV5:
         self.witness_dir.mkdir(parents=True, exist_ok=True)
         self.bank_path = self.workspace_dir / f"{bank_name}.holo"
         self.bank = EigenBuddyHoloAdapterBankV5(self.bank_path, bank_name=bank_name)
+        self._boundary_law_cert: Optional[Dict[str, Any]] = None
+        self._boundary_law_pubkey_pem: Optional[bytes] = None
 
     def brief_board(self, limit: int = 10) -> Dict[str, Any]:
         """Return a fast (< 0.2s) machine-readable briefing of newest Lab handoffs + local witness pool."""
@@ -232,3 +239,183 @@ class EigenBuddyRuntimeV5:
     @staticmethod
     def verify_atg_plucker_abc(four_rows: Optional[Sequence[Tuple[int, int]]] = None) -> Dict[str, Any]:
         return verify_atg_four_point_plucker_abc(four_rows=four_rows)
+
+    def seal_boundary_law_cartridge(
+        self,
+        filename: str = "boundary_law_v5_signed.holo",
+        privkey_pem: Optional[bytes] = None,
+        pubkey_pem: Optional[bytes] = None,
+        run_lean: bool = True,
+        n_mc: int = 30,
+        n_f7_samples: int = 300_000,
+    ) -> Dict[str, Any]:
+        """Verify all 5 Track-3 Boundary-Crossing Laws (48/48 Lean 4.37.1 + falsifiers),
+        seal an Ed25519-signed Proof-Carrying `.holo` v5 Cartridge in this workspace,
+        and load it fail-closed into the active EigenBuddy runtime."""
+        if privkey_pem is None or pubkey_pem is None:
+            privkey_pem, pubkey_pem = generate_ed25519_keypair()
+        out_p = self.workspace_dir / filename
+        sealed = seal_boundary_law_proof_cartridge(
+            out_holo=out_p,
+            privkey_pem=privkey_pem,
+            pubkey_pem=pubkey_pem,
+            run_lean=run_lean,
+            n_mc=n_mc,
+            n_f7_samples=n_f7_samples,
+        )
+        cert = self.load_boundary_law_cartridge(out_p, pubkey_pem)
+        return {
+            "ok": bool(sealed["ok"] and cert["ok"]),
+            "cartridge_path": str(out_p),
+            "pubkey_pem": pubkey_pem,
+            "sealed": sealed,
+            "cert": cert,
+        }
+
+    def load_boundary_law_cartridge(
+        self,
+        holo_path: Path,
+        pubkey_pem: bytes,
+    ) -> Dict[str, Any]:
+        """Fail-closed load & Ed25519 + Merkle + Lean proof-bundle verification of a
+        Track-3 Boundary-Crossing Law `.holo` v5 cartridge into this runtime."""
+        cert = load_and_verify_boundary_law_cartridge(Path(holo_path), pubkey_pem)
+        self._boundary_law_cert = cert
+        self._boundary_law_pubkey_pem = pubkey_pem
+        return cert
+
+    def gate_action_by_boundary_law(
+        self,
+        action_kind: str,
+        telemetry: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        """Fail-closed Track-3 -> Track-2 runtime policy gate enforcing all 5 certified
+        Boundary-Crossing Laws on live EigenBuddy actions.
+
+        Requires a verified Ed25519 Boundary-Law cartridge to be loaded first.
+        Supported `action_kind` values:
+          - `readout_parity_check` (Law I): blocks even/magnitude-only readouts when odd phase is required
+          - `symmetry_metric_check` (Law II): blocks metric witnesses on 2-transitive groups (e.g. Grain)
+          - `closure_synergy_check` (Law III): enforces parity-matched Q1 control & flags factored E_k traps
+          - `height_channel_check` (Law IV): requires both entropy & Arakelov/SNF height channels
+          - `merge_consolidation_check` (Law V): blocks sequential pairwise merges for K >= 3
+        """
+        cert = self._boundary_law_cert
+        if cert is None or not cert.get("ok"):
+            return {
+                "allowed": False,
+                "law": "PRECONDITION",
+                "reason": "No verified Ed25519 Track-3 boundary-law cartridge loaded in runtime",
+            }
+        proof_id = str(cert.get("proof_id", ""))
+        n_thm = int(cert.get("n_lean_theorems", 0))
+
+        if action_kind == "readout_parity_check":
+            if telemetry.get("requires_odd_phase", False) and telemetry.get("channel_is_even_only", False):
+                return {
+                    "allowed": False,
+                    "law": "LAW_I_PARITY_OBSTRUCTION",
+                    "theorem": "even_cannot_separate_antipodal",
+                    "proof_id": proof_id,
+                    "n_lean_theorems": n_thm,
+                    "reason": "Even/magnitude-only readout cannot separate antipodal odd phase",
+                }
+            return {"allowed": True, "law": "LAW_I_PARITY_OBSTRUCTION", "proof_id": proof_id}
+
+        if action_kind == "symmetry_metric_check":
+            if telemetry.get("is_2_transitive", False) and telemetry.get("witness_is_metric_only", False):
+                return {
+                    "allowed": False,
+                    "law": "LAW_II_FOUR_POINT_TAXONOMY",
+                    "theorem": "grain_switchboard_invariant_pseudometric_zero_buneman",
+                    "proof_id": proof_id,
+                    "n_lean_theorems": n_thm,
+                    "reason": "2-transitive invariant pseudometrics have identically zero Buneman defect",
+                }
+            return {"allowed": True, "law": "LAW_II_FOUR_POINT_TAXONOMY", "proof_id": proof_id}
+
+        if action_kind == "closure_synergy_check":
+            if not telemetry.get("parity_matched_Q1_checked", False):
+                return {
+                    "allowed": False,
+                    "law": "LAW_III_CLOSURE_EXTREMALITY",
+                    "theorem": "gibbs_kl_nonneg_exact",
+                    "proof_id": proof_id,
+                    "n_lean_theorems": n_thm,
+                    "reason": "Unconditioned Omega comparison rejected; parity-matched Q1 control is mandatory",
+                }
+            if float(telemetry.get("G_geom_bits", 0.0)) < -1e-12:
+                return {
+                    "allowed": False,
+                    "law": "LAW_III_CLOSURE_EXTREMALITY",
+                    "theorem": "gibbs_kl_nonneg_exact",
+                    "proof_id": proof_id,
+                    "n_lean_theorems": n_thm,
+                    "reason": "Negative G_geom violates universal discrete Gibbs/KL non-negativity",
+                }
+            if telemetry.get("requires_higher_order_Ek", False) and telemetry.get("is_factored_monomial", False):
+                return {
+                    "allowed": False,
+                    "law": "LAW_III_FACTORIZATION_EK_LAW",
+                    "theorem": "mobius_cube_parity_exact_and_no_lower_order_model",
+                    "proof_id": proof_id,
+                    "n_lean_theorems": n_thm,
+                    "reason": "Factored monomial traps on a split sub-variety with 0% top-order E_{d+1} synergy",
+                }
+            return {"allowed": True, "law": "LAW_III_CLOSURE_EXTREMALITY", "proof_id": proof_id}
+
+        if action_kind == "height_channel_check":
+            if not (telemetry.get("has_entropy_channel", False) and telemetry.get("has_height_channel", False)):
+                return {
+                    "allowed": False,
+                    "law": "LAW_IV_ENTROPY_HEIGHT_NONCOLLAPSE",
+                    "theorem": "homogeneity_degree2_vs_degree1_noncollapse",
+                    "proof_id": proof_id,
+                    "n_lean_theorems": n_thm,
+                    "reason": "Single-channel entropy collapse rejected; both entropy (deg 2) and SNF/Arakelov height (scale-invariant) required",
+                }
+            return {"allowed": True, "law": "LAW_IV_ENTROPY_HEIGHT_NONCOLLAPSE", "proof_id": proof_id}
+
+        if action_kind == "merge_consolidation_check":
+            k_spec = int(telemetry.get("k_specialists", 0))
+            mode = str(telemetry.get("merge_mode", ""))
+            if k_spec >= 3 and mode != "cat0_barycenter":
+                return {
+                    "allowed": False,
+                    "law": "LAW_V_CAT0_BARYCENTER",
+                    "theorem": "vector_barycenter_strictly_unique_any_K_any_D",
+                    "proof_id": proof_id,
+                    "n_lean_theorems": n_thm,
+                    "reason": f"Non-associative {mode!r} merge rejected for K={k_spec} >= 3; symmetric CAT(0) barycenter required",
+                }
+            return {"allowed": True, "law": "LAW_V_CAT0_BARYCENTER", "proof_id": proof_id}
+
+        return {
+            "allowed": False,
+            "law": "UNKNOWN_ACTION_KIND",
+            "reason": f"Unsupported boundary-law gate action_kind: {action_kind!r}",
+        }
+
+    def consolidate_cat0_certified(
+        self,
+        base_weight: np.ndarray,
+        specialist_weights: Sequence[np.ndarray],
+        save_name: str = "consolidated_cat0_certified.holo",
+        weights: Optional[Sequence[float]] = None,
+    ) -> Tuple[np.ndarray, Dict[str, Any]]:
+        """Enforce Law V via the loaded Ed25519 Boundary-Law cartridge before executing
+        symmetric CAT(0) specialist consolidation."""
+        decision = self.gate_action_by_boundary_law(
+            "merge_consolidation_check",
+            {"k_specialists": len(specialist_weights), "merge_mode": "cat0_barycenter"},
+        )
+        if not decision["allowed"]:
+            raise ValueError(f"Certified CAT(0) consolidation blocked: {decision['reason']}")
+        merged, meta = self.consolidate_cat0(
+            base_weight=base_weight,
+            specialist_weights=specialist_weights,
+            save_name=save_name,
+            weights=weights,
+        )
+        meta["boundary_law_gate"] = decision
+        return merged, meta

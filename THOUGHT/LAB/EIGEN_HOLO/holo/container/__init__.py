@@ -184,10 +184,12 @@ from .atg_smith_plucker_v5 import (
     verify_atg_four_point_plucker_abc,
 )
 from .boundary_law_v5 import (
+    load_and_verify_boundary_law_cartridge,
     seal_boundary_law_proof_cartridge,
     verify_boundary_law_lean,
     verify_catos_v436_sym5_alt6_bridge,
     verify_catos_v437_bipartite_and_cook_mertz_e4_bridge,
+    verify_cook_mertz_f7_quartic_e5_and_height2_law,
     verify_unified_boundary_law,
 )
 from .qemu_cartridge_v5 import (
@@ -304,6 +306,7 @@ __all__ = [
     "iter_bf16_palette_groups",
     "lipschitz_height_envelope",
     "load_spc_codebook",
+    "load_and_verify_boundary_law_cartridge",
     "load_svd_layer",
     "load_witness_cartridge",
     "merge_drives",
@@ -375,6 +378,7 @@ __all__ = [
     "verify_boundary_law_lean",
     "verify_catos_v436_sym5_alt6_bridge",
     "verify_catos_v437_bipartite_and_cook_mertz_e4_bridge",
+    "verify_cook_mertz_f7_quartic_e5_and_height2_law",
     "verify_grain_pgl2_7_isomorphism",
     "verify_holo",
     "verify_holo_proof_and_signature",
