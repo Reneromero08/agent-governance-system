@@ -1,0 +1,414 @@
+{
+  "research_gate": "diagnostic CatOS v4.35 unified four-pillar synthesis: (P1) exact m=5 4/141 autopsy, 59B-pair 2-slot MITM, non-symmetric M_5 3-bit-ball test, and exact 0/32,768 Sym_5(F_2) 11/12 theorem vs general M_5(F_2); (P2) Sym_2(F_4)/Sym_3(F_4)/Sym_2(F_8) block-field feasibility & rank-1 overhead audit, full-rank vs rank-1 kappa_3 dichotomy (m=2..6), and exact m=3 Amari E_k spectrum (answering Neon Phase 13); (P3) exhaustive C_5 Sym_5 T<=14 proof, weighted Stern ISD across D_4/C_4/S_3/V_4, and Neon G_geom pre-screen on m=6 T=18 (113/493); (P4) arbitrary-order (d+1)-share catalytic secret sharing (d=1..4) + Neon T5 meter + pure zero-Mathlib Lean 4.37.1 proofs (8/8 theorems)",
+  "version": "catos_v435_four_pillar_synthesis",
+  "passed": true,
+  "total_wall_sec": 10.58,
+  "gpu_meta": {
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "gear": "auto",
+    "free_vram_before_mib": 10985,
+    "total_vram_mib": 11909,
+    "granted_vram_mib": 9449,
+    "desktop_reserve_mib": 1536,
+    "memory_fraction_cap": 0.7934
+  },
+  "pillar_1_m5_autopsy_and_nonsym": {
+    "autopsy_v434_m5_T12_4viol": {
+      "T": 12,
+      "total_viol_141": 4,
+      "principal_viol_31": 0,
+      "offdiag_viol_110": 4,
+      "leftover_minors": [
+        {
+          "bit": 83,
+          "deg": 3,
+          "R": [
+            0,
+            1,
+            3
+          ],
+          "C": [
+            0,
+            2,
+            4
+          ],
+          "principal": false
+        },
+        {
+          "bit": 90,
+          "deg": 3,
+          "R": [
+            0,
+            1,
+            4
+          ],
+          "C": [
+            0,
+            2,
+            3
+          ],
+          "principal": false
+        },
+        {
+          "bit": 126,
+          "deg": 4,
+          "R": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "C": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "principal": false
+        },
+        {
+          "bit": 135,
+          "deg": 4,
+          "R": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "C": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "principal": false
+        }
+      ],
+      "exact_2slot_mitm_slot_pairs": 55,
+      "exact_2slot_mitm_replacements_B": 29.53,
+      "exact_2slot_mitm_zero_hits": 0
+    },
+    "autopsy_v433_m5_T10_3viol": {
+      "T": 10,
+      "total_viol_141": 3,
+      "principal_viol_31": 1,
+      "offdiag_viol_110": 2,
+      "leftover_minors": [
+        {
+          "bit": 100,
+          "deg": 3,
+          "R": [
+            0,
+            2,
+            3
+          ],
+          "C": [
+            1,
+            2,
+            3
+          ],
+          "principal": false
+        },
+        {
+          "bit": 125,
+          "deg": 4,
+          "R": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "C": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "principal": true
+        },
+        {
+          "bit": 138,
+          "deg": 4,
+          "R": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "C": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "principal": false
+        }
+      ],
+      "exact_2slot_mitm_slot_pairs": 36,
+      "exact_2slot_mitm_replacements_B": 19.33,
+      "exact_2slot_mitm_zero_hits": 0
+    },
+    "sym5_exact_32768_and_g_geom": {
+      "v433_T12_8viol": {
+        "sym5_even_failures_of_32768": 16384,
+        "sym5_odd_failures_of_32768": 16384,
+        "sym5_odd_parity_prob": 0.5,
+        "P_H_bits": 10.479904,
+        "P_DTC_bits": 3.693987,
+        "P_O_info_bits": -2.375574,
+        "P_closure_tightness": 0.352483,
+        "G_geom_bits": 1.318414
+      },
+      "v434_T12_4viol": {
+        "sym5_even_failures_of_32768": 0,
+        "sym5_odd_failures_of_32768": 0,
+        "sym5_odd_parity_prob": 1.0,
+        "P_H_bits": 10.528878,
+        "P_DTC_bits": 10.528878,
+        "P_O_info_bits": -9.259439,
+        "P_closure_tightness": 1.0,
+        "G_geom_bits": 1.26944
+      }
+    },
+    "nonsym_M5_test_on_4viol": {
+      "initial_viol_251": 8,
+      "neighbors_checked_3bit_ball": 28875,
+      "best_viol_251_after_3bit_ball": 8,
+      "general_M5_4_19M_odd_parity": 0.484421
+    },
+    "elapsed_sec": 0.67
+  },
+  "pillar_2_asymptotic_and_amari": {
+    "block_field_rank_overhead": {
+      "Sym_2_F4_m4": {
+        "m": 4,
+        "n_matrices": 64,
+        "n_minors_plus_parity": 43,
+        "plucker_rank": 25,
+        "feasible_even": true,
+        "feasible_odd": true,
+        "stern_best_even": 10,
+        "stern_best_odd": 9,
+        "verified_even": true,
+        "verified_odd": true
+      },
+      "Sym_3_F4_m6": {
+        "m": 6,
+        "n_matrices": 4096,
+        "n_minors_plus_parity": 494,
+        "plucker_rank": 196,
+        "feasible_even": true,
+        "feasible_odd": true,
+        "stern_best_even": 66,
+        "stern_best_odd": 65,
+        "verified_even": true,
+        "verified_odd": true
+      },
+      "Sym_2_F8_m6": {
+        "m": 6,
+        "n_matrices": 512,
+        "n_minors_plus_parity": 494,
+        "plucker_rank": 125,
+        "feasible_even": true,
+        "feasible_odd": true,
+        "stern_best_even": 38,
+        "stern_best_odd": 37,
+        "verified_even": true,
+        "verified_odd": true
+      }
+    },
+    "kappa3_exact_fwht_m2_to_m4": [
+      {
+        "m": 2,
+        "global_min_kappa3": -0.21875,
+        "global_max_kappa3": 0.28125,
+        "full_rank_min_kappa3": -0.21875,
+        "rk1_E00_E11_kappa3": -0.21875
+      },
+      {
+        "m": 3,
+        "global_min_kappa3": -0.078918,
+        "global_max_kappa3": 0.253113,
+        "full_rank_min_kappa3": -0.037903,
+        "rk1_E00_E11_kappa3": -0.039856
+      },
+      {
+        "m": 4,
+        "global_min_kappa3": -0.031491,
+        "global_max_kappa3": 0.210116,
+        "full_rank_min_kappa3": -0.020169,
+        "rk1_E00_E11_kappa3": -0.031491
+      }
+    ],
+    "kappa3_gpu_dichotomy_m5_m6": [
+      {
+        "m": 5,
+        "full_rank_field_kappa3": -0.000569,
+        "rk1_E00_E11_kappa3": -0.037322,
+        "abs_ratio_rk1_over_full": 65.6
+      },
+      {
+        "m": 6,
+        "full_rank_field_kappa3": 0.000414,
+        "rk1_E00_E11_kappa3": -0.040764,
+        "abs_ratio_rk1_over_full": 98.5
+      }
+    ],
+    "m3_t6_exact_amari_spectrum": {
+      "P_H_bits": 4.423671,
+      "P_O_info_bits": -3.369346,
+      "G_geom_bits": 0.051848,
+      "extremality_residual": 5.079270337660091e-15,
+      "amari_fraction_by_order": {
+        "2": 0.735568,
+        "3": 0.262682,
+        "4": 0.00023,
+        "5": 0.0
+      },
+      "amari_pythagorean_residual": 7.877596547747195e-05
+    },
+    "elapsed_sec": 1.37
+  },
+  "pillar_3_structured_templates_and_m6": {
+    "exhaustive_C5_sym5_T_le_14": {
+      "fixed_points": 8,
+      "size5_orbs": 6552,
+      "solutions_found_T_le_14": 0
+    },
+    "weighted_stern_symmetry_groups_sym5": [
+      {
+        "group": "D_4",
+        "plucker_rank": 34,
+        "n_unique_orbit_cols": 516,
+        "best_even": 24,
+        "best_odd": 23,
+        "verified_even": true,
+        "verified_odd": true
+      },
+      {
+        "group": "C_4",
+        "plucker_rank": 40,
+        "n_unique_orbit_cols": 5870,
+        "best_even": 20,
+        "best_odd": 19,
+        "verified_even": true,
+        "verified_odd": true
+      },
+      {
+        "group": "S_3",
+        "plucker_rank": 42,
+        "n_unique_orbit_cols": 2104,
+        "best_even": 20,
+        "best_odd": 19,
+        "verified_even": true,
+        "verified_odd": true
+      },
+      {
+        "group": "V_4",
+        "plucker_rank": 48,
+        "n_unique_orbit_cols": 4372,
+        "best_even": 16,
+        "best_odd": 15,
+        "verified_even": true,
+        "verified_odd": true
+      }
+    ],
+    "m6_T18_neon_g_geom_prescreen": {
+      "v434_m6_T18_113viol": {
+        "full_18var_odd_parity": 0.49851,
+        "prefix_10var_G_geom_bits": 0.007452,
+        "prefix_10var_DTC_over_H": 0.001904,
+        "prefix_10var_O_info_bits": -0.009157
+      },
+      "random_m6_T18_control": {
+        "full_18var_odd_parity": 0.49916,
+        "prefix_10var_G_geom_bits": 0.004516,
+        "prefix_10var_DTC_over_H": 0.001585,
+        "prefix_10var_O_info_bits": -0.009308
+      }
+    },
+    "elapsed_sec": 7.56
+  },
+  "pillar_4_catalytic_synergy_and_t5": {
+    "d_wise_catalytic_secret_share_replay": [
+      {
+        "d_zero_leakage_order": 1,
+        "synergy_order_k": 2,
+        "word_bits_n": 4,
+        "mode": "exhaustive",
+        "n_dirty_tape_states": 16,
+        "exact_delivery": true,
+        "exact_dirty_tape_restore": true,
+        "max_d_subset_tv_from_uniform": 0.0,
+        "exact_boundary_traffic_bits": 16
+      },
+      {
+        "d_zero_leakage_order": 2,
+        "synergy_order_k": 3,
+        "word_bits_n": 4,
+        "mode": "exhaustive",
+        "n_dirty_tape_states": 256,
+        "exact_delivery": true,
+        "exact_dirty_tape_restore": true,
+        "max_d_subset_tv_from_uniform": 0.0,
+        "exact_boundary_traffic_bits": 24
+      },
+      {
+        "d_zero_leakage_order": 3,
+        "synergy_order_k": 4,
+        "word_bits_n": 4,
+        "mode": "exhaustive",
+        "n_dirty_tape_states": 4096,
+        "exact_delivery": true,
+        "exact_dirty_tape_restore": true,
+        "max_d_subset_tv_from_uniform": 0.0,
+        "exact_boundary_traffic_bits": 32
+      },
+      {
+        "d_zero_leakage_order": 4,
+        "synergy_order_k": 5,
+        "word_bits_n": 4,
+        "mode": "65536_mc",
+        "n_dirty_tape_states": 65536,
+        "exact_delivery": true,
+        "exact_dirty_tape_restore": true,
+        "max_d_subset_tv_from_uniform": 0.00669861,
+        "exact_boundary_traffic_bits": 40
+      }
+    ],
+    "neon_phase13_t5_cross_check": {
+      "schema": "hfs5.phase13.t5_closure_geometry_meter.v1",
+      "passed": true,
+      "cases": {
+        "nonlinear_treeeval_catalytic_register": {
+          "G_geom_bits": 0.0,
+          "P_O_info_bits": -1.748999
+        }
+      }
+    },
+    "elapsed_sec": 0.01
+  },
+  "lean_437_verification": {
+    "file": "catos_v435_catalytic_multibody_synergy_theorems.lean",
+    "sha256": "28ddc4f6e114429c041e83999eb508f602e7d81953d325374d0943b9450f10c6",
+    "returncode": 0,
+    "elapsed_sec": 0.873,
+    "non_ascii_bytes": 0,
+    "zero_sorry": true,
+    "zero_native_decide": true,
+    "zero_bv_decide": true,
+    "stderr_lines": [],
+    "axiom_reports_count": 8,
+    "axiom_reports": [
+      "'CatOSv435CatalyticSynergy.universal_catalytic_half_split_conservation' depends on axioms: [propext,",
+      "'CatOSv435CatalyticSynergy.catalytic_2body_bounded_interaction_lower_bound' depends on axioms: [propext,",
+      "'CatOSv435CatalyticSynergy.d_wise_catalytic_delivery_and_restore' depends on axioms: [Quot.sound]",
+      "'CatOSv435CatalyticSynergy.d_wise_catalytic_zero_leakage_bijection' depends on axioms: [propext,",
+      "'CatOSv435CatalyticSynergy.d_wise_catalytic_synergy_traffic_law' depends on axioms: [propext,",
+      "'CatOSv435CatalyticSynergy.closure_max_entropy_extremality_identity' depends on axioms: [propext,",
+      "'CatOSv435CatalyticSynergy.symmetric_offdiag_pair_cancels_mod2' does not depend on any axioms",
+      "'CatOSv435CatalyticSynergy.v434_sym5_t12_exact_principal_cancellation' depends on axioms: [propext, Classical.choice]"
+    ]
+  },
+  "honest_limits": "v4.34's 12-matrix witness is now certified exact (0/32,768 failures, Lean 4.37.1 verified) on symmetric inputs B in Sym_5(F_2), while on general non-symmetric B in M_5(F_2) its 4 off-diagonal degree-3/4 minors remain nonzero (odd_parity = 0.4841). Exact general-M_m witnesses below 13/14 (m=5) or 19/20 (m=6), an all-m sub-quadratic o(m^2) construction or super-linear omega(m) lower bound, unrestricted T5, and C-Wall 0..4 remain honestly OPEN."
+}
