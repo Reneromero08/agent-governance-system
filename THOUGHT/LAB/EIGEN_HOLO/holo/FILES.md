@@ -29,11 +29,11 @@ For model formats use the [weights guide](weights/README.md).
 
 - [ABC_RH_CATALYTIC_BRIDGE.md](container/ABC_RH_CATALYTIC_BRIDGE.md) — Forensic audit of untouched `abc_rh_437` Lean 4.37.1 modules (`Lib.Circuit`, `Lib.CatZero`, `Lib.Entropy`, `New.Seed.Main`, `New.Model.Geodesic`, `New.Model.Adelic`) bridged to Compass, Primon, CatOS and `.holo` v5 catalysis
 - [HOLO_SPEC_V5.md](container/HOLO_SPEC_V5.md) — Unified `.holo` v5 (`HFS5`) specification, format map and CLI guide
-- [__init__.py](container/__init__.py) — Public HFS5, codec, accelerator, Git-for-weights, binary index, optics/Shannon, SPC conditional compression, sharded constellations, Ed25519 proof envelopes, Primon/GRH & adelic catalytic bridge, ACG defect census & entropy-height auditors, QEMU hardware RPC, model packer and X-Ray exports
+- [__init__.py](container/__init__.py) — Public HFS5, codec, accelerator, Git-for-weights, binary index, optics/Shannon, SPC conditional compression, sharded constellations, Ed25519 proof envelopes, Primon/GRH & adelic catalytic bridge, ACG defect census, entropy-height & T5+T10 O-information synergy auditors, CAT(0) adapter merger, QEMU hardware RPC, model packer and X-Ray exports
 - [accel_v5.py](container/accel_v5.py) — Lazy zero-AVX C11 accelerator loader for HFS5
 - [acg_bridge_v5.py](container/acg_bridge_v5.py) — Phase-11 Adelic Catalytic Geometry (ACG) bridge: `P1/T3` exhaustive four-point dictionary (`MET_4 = CUT_4` Stella Octangula bijection + single-state no-go), `P7/T8` 8-object cross-lane defect census (`8/8` Grain `PGL(2,7)` isomorphism + metric no-go), and `P0/P8/P9` non-collapsing entropy-cone + Arakelov/Lipschitz height model & HFS5 drive auditor
 - [adelic_catalytic_v5.py](container/adelic_catalytic_v5.py) — Phase 9–10 GRH Dirichlet character-orthogonal holographic adapter & SVD-LoRA banks (`32` LoRAs in 1 plate, `cos = 1.000`, `0` crosstalk), Primon Mobius hypercube `D_J`, `abc_rh_437` CAT(0)/Liouville/dual-metric auditors, 4-party escape-hatch tournament, real-weight modular-rank & CAT(0) 3-way merge checks and coupled two-place dirty-tape catalysis
-- [cli.py](container/cli.py) — Unified `.holo` inspect, verify, scan, diff, diff-weights, merge, compact, pack-safetensors, pack-gguf, xray, doctor, qemu-verify, qemu-rpc, shannon-audit, spc-pack, spc-resolve, cond-pack, cond-reconstruct, extents, shard, sign, verify-sig, adelic-audit, acg-census, entropy-height-audit and migration CLI
+- [cli.py](container/cli.py) — Unified `.holo` inspect, verify, scan, diff, diff-weights, merge, merge-adapters, compact, pack-safetensors, pack-gguf, xray, doctor, qemu-verify, qemu-rpc, shannon-audit, spc-pack, spc-resolve, cond-pack, cond-reconstruct, extents, shard, sign, verify-sig, adelic-audit, acg-census, entropy-height-audit, synergy-audit, primon-audit and migration CLI
 - [codecs_v5.py](container/codecs_v5.py) — Unified HFS5 SVD (HoloLinear), MERA, PCA/Fourier image and NEO HOLO_ARITHMETIC BF16 palette codecs
 - [constellation_v5.py](container/constellation_v5.py) — Sharded O(1)-RAM `.holo` constellations (`HoloConstellation`) with local `pread`/`MADV_DONTNEED`, HTTP/1.1 Range streaming, `@H:<sha12>` cross-shard lookup and multi-file holographic erasure constellations
 - [git_weights_v5.py](container/git_weights_v5.py) — Sub-tensor paged O(changed_tiles) delta checkpoints, structural weight/manifold diffs and cryptographic two-parent DAG merges
@@ -50,8 +50,9 @@ For model formats use the [weights guide](weights/README.md).
 - [records_v5.py](container/records_v5.py) — Typed HFS5 manifest descriptors (`HoloExtentV5`, pages, edges, tensors, slots) and fail-closed integrity/capability exception classes
 - [spc_v5.py](container/spc_v5.py) — Native Semantic Pointer Compression (H(X) -> H(X|S)) synchronized `@H:<sha12>` codebook, fail-closed handshake, Merkle-diff auto-sync, conditional weight/plate deltas and conditional paged KV-cache checkpoints
 - [spec_v5.py](container/spec_v5.py) — HFS5 binary headers, alignment, Zlib/Zstd block codecs, SHA-256 Merkle and HMAC capability primitives
+- [synergy_t5_t10_v5.py](container/synergy_t5_t10_v5.py) — Phase-12 `T5+T10` multi-body O-information catalytic secret-sharing synergy engine (exact `+(r-1)b` vs `-(r-1)b` duality, `TENSOR_WORKSPACE` adaptive control falsifier, `S_5` & `TreeEval`), real archived Primon L-function Mobius cube (`21/21` exact + `-13.08 sigma` synergy + bare-metal QEMU mod-257), and first-class CAT(0) barycenter `merge_holo_adapters_cat0`
 - [universal.py](container/universal.py) — Cross-format `.holo` detector, verifier and lossless `v1.4.0` / `HFS4` / legacy-image migrator
-- [xray_v5.py](container/xray_v5.py) — Zero-CDN glass-box HTML X-Ray visual inspector and Lab-wide `.holo` doctor
+- [xray_v5.py](container/xray_v5.py) — Zero-CDN glass-box HTML X-Ray visual inspector with live ACG dual-channel Entropy/Arakelov-Height gauges and Lab-wide `.holo` doctor (`--acg`)
 
 ## Model comparisons · `analysis`
 
@@ -274,6 +275,7 @@ For model formats use the [weights guide](weights/README.md).
 - [test_holo_v5_optics_and_shannon.py](tests/test_holo_v5_optics_and_shannon.py) — Phase-6 true complex holography, cut-in-half reconstruction, odd quadrature sign, erasure shards, progressive bitwise-exact Shannon aperture, Dimensional Shannon / Dual-Regime entropy laws, QEMU phase-conjugate catalysis and optical bench checks
 - [test_holo_v5_spc_and_conditional.py](tests/test_holo_v5_spc_and_conditional.py) — Phase-7 native SPC H(X|S) codebook, fail-closed E_CODEBOOK_MISMATCH handshake, conditional weight delta cartridges (all 4 modes, ECR=1.0), conditional holographic plates, EH-04 three-regime conditional entropy and CLI end-to-end checks
 - [test_holo_v5_super_pillars.py](tests/test_holo_v5_super_pillars.py) — Phase-5 Super-HFS5 tests: paged delta weights, DAG merge, Zstd, zero-JSON binary CSR+SimHash index, live bare-metal QEMU cartridge, safetensors/GGUF packers, AVX2 oracle parity and X-Ray/doctor CLI
+- [test_holo_v5_synergy_and_deploy.py](tests/test_holo_v5_synergy_and_deploy.py) — Phase-12 `T5+T10` catalytic secret-sharing O-information duality & adaptive falsifier, `21/21` real archived Primon L-function Mobius cube + bare-metal QEMU mod-257, CAT(0) `merge-adapters`, X-Ray/doctor ACG gauges and `EigenBuddyHoloAdapterBankV5` checks
 - [test_image_archive.py](tests/test_image_archive.py) — PCA path and round trip
 - [test_inference_benchmark.py](tests/test_inference_benchmark.py) — Benchmark modes
 - [test_memory_hierarchy.py](tests/test_memory_hierarchy.py) — Memory hierarchy

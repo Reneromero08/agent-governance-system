@@ -185,6 +185,7 @@ The [Platonic Idealism inventory](../../PLATONIC_IDEALISM/INVENTORY.tsv) tracks 
 - [engine.py](core/engine.py) — NativeEigenCore
 - [engine_v2.py](core/engine_v2.py) — Opt-in NativeEigenCoreV2
 - [forward_adapter_v2.py](core/forward_adapter_v2.py) — Multi-token forward credit adapter
+- [holo_adapter_bank_v5.py](core/holo_adapter_bank_v5.py) — Production `.holo` v5 SVD-GRH zero-crosstalk multi-skill holographic LoRA adapter bank (`32` skills in 1 plate) and order-independent symmetric CAT(0) barycenter specialist consolidation
 - [gpu_distill.py](core/gpu_distill.py) — GPU distillation experiment
 - [hybrid.py](core/hybrid.py) — Bidirectional hybrid
 - [nonabelian_v3.py](core/nonabelian_v3.py) — Opt-in 4-shear universal SL(2d) Q16 reversible non-abelian catalytic group core

@@ -252,6 +252,35 @@ def generate_xray_html(
                     + "</div>"
                 )
 
+        # Collect ACG Dual-Channel (Channel-1 Shannon Entropy Norm vs Channel-2 Arakelov Subspace Height) gauges
+        from .acg_bridge_v5 import audit_holo_drive_entropy_and_height
+        acg_audit = audit_holo_drive_entropy_and_height(p, max_tensors=12)
+        acg_rows = []
+        for lname, linfo in sorted(acg_audit.get("layers", {}).items()):
+            ratio_bar = min(100.0, float(linfo["height_to_norm_ratio"]) * 12.0)
+            acg_rows.append(
+                f"<tr><td><code>{html.escape(lname)}</code></td>"
+                f"<td><code>{linfo['shape']}</code></td>"
+                f"<td>{linfo['channel1_shannon_entropy_nats']:.4f}</td>"
+                f"<td>{linfo['channel1_cone_norm']:.4f}</td>"
+                f"<td><b>{linfo['channel2_arakelov_subspace_height']:.4f}</b></td>"
+                f"<td>{linfo['channel2_minor_gcd']}</td>"
+                f"<td><div style='background:#0b1220;border-radius:4px;height:12px;width:110px;overflow:hidden;display:inline-block;vertical-align:middle;'>"
+                f"<div style='background:#38bdf8;height:12px;width:{ratio_bar:.1f}%;'></div></div> "
+                f"<code>{linfo['height_to_norm_ratio']:.2f}x</code></td></tr>"
+            )
+        acg_card_html = ""
+        if acg_rows:
+            acg_card_html = (
+                "<div class='card'><h2>ACG Dual-Channel Audit (Channel-1 Entropy Norm vs Channel-2 Arakelov Height)</h2>"
+                "<p style='color:#94a3b8;font-size:12px;'>Separates local Shannon entropy cone norm "
+                "<code>sqrt(H)</code> (degree-2) from basis-invariant primitive Arakelov lattice height "
+                "<code>h_Ar</code> (degree-1; <code>0.00</code> on coordinate/definable flags).</p>"
+                "<table><thead><tr><th>Tensor</th><th>Shape</th><th>Ch1 H (nats)</th><th>Cone Norm</th>"
+                "<th>Ch2 Arakelov Height</th><th>Minor GCD</th><th>h_Ar / Norm</th></tr></thead>"
+                f"<tbody>{''.join(acg_rows)}</tbody></table></div>"
+            )
+
         # Tensor directory rows (top 60)
         t_rows = []
         for tname in sorted(drv.tensors.keys())[:60]:
@@ -301,6 +330,7 @@ th {{ color: #94a3b8; font-weight: 600; }}
 
 <div class="card"><h2>Byte-Budget Breakdown</h2>{_svg_byte_bar(buckets)}</div>
 <div class="card"><h2>Generation DAG Lineage</h2>{_svg_gen_dag(gens)}</div>
+{acg_card_html}
 {''.join(optics_blocks_html)}
 {''.join(bf16_blocks_html)}
 <div class="card"><h2>Tensor Directory (showing {len(t_rows)} of {info['n_tensors']})</h2>
@@ -319,6 +349,7 @@ th {{ color: #94a3b8; font-weight: 600; }}
             "html_bytes": out.stat().st_size,
             "super_root_sha256": info["super_root_sha256"],
             "checked_blocks": audit.get("checked_blocks", 0),
+            "acg_dual_channel_layers": acg_audit.get("n_layers_audited", 0),
         }
     finally:
         drv.close()
@@ -329,6 +360,7 @@ def run_holo_doctor(
     verify_files: bool = True,
     check_duplicates: bool = True,
     limit: Optional[int] = None,
+    audit_acg_channels: bool = False,
 ) -> Dict[str, Any]:
     """Lab-wide `.holo` health, integrity, duplicate-SHA, and migration-savings doctor."""
     t0 = time.perf_counter()
@@ -344,6 +376,7 @@ def run_holo_doctor(
     warnings: List[str] = []
     sha_map: Dict[str, List[str]] = collections.defaultdict(list)
     total_bytes = 0
+    acg_summaries: Dict[str, Dict[str, Any]] = {}
 
     for f in files:
         sz = f.stat().st_size
@@ -363,6 +396,20 @@ def run_holo_doctor(
                     failures.append({"path": rel, "format": fmt, "reason": str(res.get("reason", "failed"))})
             except Exception as exc:
                 failures.append({"path": rel, "format": fmt, "reason": str(exc)})
+        if audit_acg_channels and fmt == "hfs5":
+            try:
+                from .acg_bridge_v5 import audit_holo_drive_entropy_and_height
+                da = audit_holo_drive_entropy_and_height(f, max_tensors=4)
+                if da["n_layers_audited"] > 0:
+                    hs = [v["channel1_shannon_entropy_nats"] for v in da["layers"].values()]
+                    ars = [v["channel2_arakelov_subspace_height"] for v in da["layers"].values()]
+                    acg_summaries[rel] = {
+                        "layers_audited": da["n_layers_audited"],
+                        "mean_ch1_entropy_nats": round(sum(hs) / len(hs), 4),
+                        "mean_ch2_arakelov_height": round(sum(ars) / len(ars), 4),
+                    }
+            except Exception:
+                pass
 
     dup_groups = [paths for paths in sha_map.values() if len(paths) > 1]
     dup_reclaim_bytes = 0
@@ -393,5 +440,6 @@ def run_holo_doctor(
         "duplicate_groups": len(dup_groups),
         "duplicate_reclaim_bytes": dup_reclaim_bytes,
         "warnings": warnings,
+        "acg_dual_channel_summaries": acg_summaries if audit_acg_channels else {},
         "doctor_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }

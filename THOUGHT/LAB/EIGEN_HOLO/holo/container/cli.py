@@ -35,6 +35,11 @@ from .spc_v5 import (
     reconstruct_conditional_weight_delta,
     spc_resolve_symbol,
 )
+from .synergy_t5_t10_v5 import (
+    merge_holo_adapters_cat0,
+    run_real_primon_lfunction_mobius_audit,
+    run_t5_t10_catalytic_synergy_audit,
+)
 from .spec_v5 import resolve_compress_codec
 from .universal import (
     import_hfs4_into_v5,
@@ -124,6 +129,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_doc.add_argument("root", type=Path)
     p_doc.add_argument("--no-verify", action="store_true")
     p_doc.add_argument("--limit", type=int, default=None)
+    p_doc.add_argument("--acg", action="store_true", help="Include ACG dual-channel Entropy/Arakelov-Height summaries")
 
     p_qm = sub.add_parser("qemu-verify", help="Boot live bare-metal QEMU with an HFS5 .holo hardware cartridge")
     p_qm.add_argument("path", type=Path)
@@ -184,6 +190,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_eh.add_argument("path", type=Path, nargs="?", default=None)
     p_eh.add_argument("--seed", type=int, default=20261224)
 
+    p_syn = sub.add_parser("synergy-audit", help="Run T5+T10 catalytic secret-sharing O-information synergy & adaptive routing audit")
+    p_syn.add_argument("--seed", type=int, default=20261224)
+
+    p_prm = sub.add_parser("primon-audit", help="Run real archived Primon L-function Mobius cube extraction, O-info synergy & QEMU mod-257 audit")
+    p_prm.add_argument("--blind-period-dir", type=Path, default=None)
+    p_prm.add_argument("--no-qemu", action="store_true")
+
+    p_ma = sub.add_parser("merge-adapters", help="Order-independent CAT(0) symmetric barycenter merge of K>=2 specialist .holo v5 drives")
+    p_ma.add_argument("base_holo", type=Path)
+    p_ma.add_argument("out_holo", type=Path)
+    p_ma.add_argument("specialists", type=Path, nargs="+")
+    p_ma.add_argument("--codec", choices=["zlib", "zstd", "auto"], default="auto")
+
     return p
 
 
@@ -242,7 +261,12 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
     elif args.cmd == "xray":
         res = generate_xray_html(args.path, args.out_html, full_audit=not args.no_full_audit)
     elif args.cmd == "doctor":
-        res = run_holo_doctor(args.root, verify_files=not args.no_verify, limit=args.limit)
+        res = run_holo_doctor(
+            args.root,
+            verify_files=not args.no_verify,
+            limit=args.limit,
+            audit_acg_channels=args.acg,
+        )
     elif args.cmd == "qemu-verify":
         res = run_qemu_cartridge_verify(args.path)
     elif args.cmd == "shannon-audit":
@@ -323,6 +347,20 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
         res = run_cross_lane_defect_census(seed=args.seed)
     elif args.cmd == "entropy-height-audit":
         res = run_entropy_primacy_and_two_channel_audit(holo_drive_path=args.path, seed=args.seed)
+    elif args.cmd == "synergy-audit":
+        res = run_t5_t10_catalytic_synergy_audit(seed=args.seed)
+    elif args.cmd == "primon-audit":
+        res = run_real_primon_lfunction_mobius_audit(
+            blind_period_dir=args.blind_period_dir,
+            run_qemu=not args.no_qemu,
+        )
+    elif args.cmd == "merge-adapters":
+        res = merge_holo_adapters_cat0(
+            args.base_holo,
+            args.specialists,
+            args.out_holo,
+            codec=args.codec,
+        )
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

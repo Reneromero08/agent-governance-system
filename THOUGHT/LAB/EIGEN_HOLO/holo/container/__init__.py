@@ -149,6 +149,12 @@ from .spc_v5 import (
     spc_resolve_symbol,
     verify_spc_handshake,
 )
+from .synergy_t5_t10_v5 import (
+    compute_oinfo_and_synergy_waterfall,
+    merge_holo_adapters_cat0,
+    run_real_primon_lfunction_mobius_audit,
+    run_t5_t10_catalytic_synergy_audit,
+)
 from .qemu_cartridge_v5 import (
     build_qemu_guest_kernel,
     build_qemu_rpc_kernel,
@@ -220,6 +226,7 @@ __all__ = [
     "catalytic_phase_conjugate_op",
     "compare_three_way_cat0_merges",
     "compute_arakelov_subspace_height",
+    "compute_oinfo_and_synergy_waterfall",
     "decode_bf16_palette_group",
     "decode_mera_layer_u",
     "detect_holo_format",
@@ -253,6 +260,7 @@ __all__ = [
     "load_spc_codebook",
     "load_svd_layer",
     "merge_drives",
+    "merge_holo_adapters_cat0",
     "mint_token_receipt",
     "pack_conditional_holo_plate",
     "pack_conditional_weight_delta",
@@ -292,6 +300,8 @@ __all__ = [
     "run_holo_doctor",
     "run_qemu_cartridge_verify",
     "run_qemu_tape_rpc",
+    "run_real_primon_lfunction_mobius_audit",
+    "run_t5_t10_catalytic_synergy_audit",
     "run_two_place_catalytic_killchecks",
     "scan_holo_directory",
     "shard_drive_into_constellation",

@@ -27,6 +27,7 @@ from .eigen_buddy_v4 import (
 from .engine import NativeEigenCore
 from .engine_v2 import NativeEigenCoreV2
 from .forward_adapter_v2 import CatalyticForwardAdapterV2
+from .holo_adapter_bank_v5 import EigenBuddyHoloAdapterBankV5
 from .nonabelian_v3 import NonAbelianGroupFeistelV3, ste_quantize_q16
 from .phase import PhaseAccumulator
 from .position import ComplexPositionEncoding
@@ -38,6 +39,7 @@ __all__ = [
     'CatalyticFeistelV2',
     'SiCoupledCurvatureV2',
     'CatalyticForwardAdapterV2',
+    'EigenBuddyHoloAdapterBankV5',
     'CurvatureModulator',
     'PhaseAccumulator',
     'ComplexPositionEncoding',
