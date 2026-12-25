@@ -1,0 +1,335 @@
+{
+  "research_gate": "diagnostic CatOS v4.40 universal all-k 3-flat theorem & sharp structural barriers suite: (1) FIRST universal all-k (m = 2k -> infinity) non-Schur exact determinant-cancellation theorem formally proved from scratch in pure zero-Mathlib Lean 4.37.1 (8/8 theorems, 0 warnings, 0 sorry/native_decide/bv_decide): 3-flat projective-line construction S_q = (V_1 Delta V_2 Delta V_3) \\ {0} of exact size 3*2^k - 3 odd (3*2^k - 2 even), 100% all-symmetric and 100% all-full-rank 2k in self-dual F_{q^2}, proved via universal degree-<n summation + Chevalley-Warning (1+2(k-1) < 2k) + kernel parity + Pigeonhole, instantiated for GF(2)..GF(32) certifying m=2 (3/4), m=4 (9/10), m=6 (21/22), m=8 (45/46, 0/12,869 exact minors over 1.84e19 mats), and m=10 (93/94 over 2^100 = 1.27e30 mats); (2) decisive litmus & sharp structural No-Go barriers: exhaustive M_2(F_4) No-Go (all 255 nonzero mats, non-symmetric included: 0 matches <= 7 -> t_odd*(M_2(F_4)) = 9) proving F_4-linearity (forbidding rank 3) CANNOT reach M4_STELLA 7/8, M_8 Sym_2(F_16) Frob C_8 MITM <= 39 UNSAT / C_15 <= 45 / C_17 <= 51 / Frob C_8 x C_3 <= 55 UNSAT showing Sym_2(F_q) stays O(2^(m/2)), M_6 Sym_3(F_4) 27/28 (<= 25 UNSAT), M_5 SymGab(5,3)/Frob C_5 21/22 (<= 19 UNSAT) & Gab(5,4) > 23; (3) 6th Merkle-verified HoloWitnessCartridge (catos_m8_sym2_f16_s16_t46_exact.holo) scored live with Neon Phase-20 & Phase-21 polynomial unbiased Walsh compass (T = 46, zero 2^T table, random-null & cloned-decoy 0.0 controls) + updated manifest (6 witnesses) + holo closure-audit --strict (rc=0)",
+  "version": "catos_v440_universal_3flat_and_barriers_suite",
+  "passed": true,
+  "total_wall_sec": 43.83,
+  "pillar_1_universal_3flat_all_k": {
+    "universal_formula": "S_q = (V_1(s) Delta V_2(s) Delta V_3(s)) \\ {0}, |S_q| = 3 * 2^k - 3 odd (3 * 2^k - 2 even), all-symmetric in self-dual F_{q^2} = F_q(w) with Tr_{q/2}(s^2) = 1, all full-rank 2k",
+    "exact_ladder_k1_to_k5": {
+      "k1_m2_q2": {
+        "t_odd": 3,
+        "t_even": 4,
+        "all_symmetric": true,
+        "all_full_rank_2k": true,
+        "exact_minor_fails": 0,
+        "total_minors_checked": 5,
+        "span_dim": 2,
+        "span_rank_profile": {
+          "0": 1,
+          "2": 3
+        }
+      },
+      "k2_m4_q4": {
+        "t_odd": 9,
+        "t_even": 10,
+        "all_symmetric": true,
+        "all_full_rank_2k": true,
+        "exact_minor_fails": 0,
+        "total_minors_checked": 69,
+        "span_dim": 5,
+        "span_rank_profile": {
+          "0": 1,
+          "2": 7,
+          "4": 24
+        }
+      },
+      "k3_m6_q8": {
+        "t_odd": 21,
+        "t_even": 22,
+        "all_symmetric": true,
+        "all_full_rank_2k": true,
+        "exact_minor_fails": 0,
+        "total_minors_checked": 923,
+        "span_dim": 7,
+        "span_rank_profile": {
+          "0": 1,
+          "3": 15,
+          "6": 112
+        }
+      },
+      "k4_m8_q16": {
+        "t_odd": 45,
+        "t_even": 46,
+        "all_symmetric": true,
+        "all_full_rank_2k": true,
+        "exact_minor_fails": 0,
+        "total_minors_checked": 12869,
+        "span_dim": 9,
+        "span_rank_profile": {
+          "0": 1,
+          "4": 31,
+          "8": 480
+        }
+      },
+      "k5_m10_q32": {
+        "t_odd": 93,
+        "t_even": 94,
+        "all_symmetric": true,
+        "all_full_rank_2k": true,
+        "mc_20000_fails": 0,
+        "formal_lean_certified_all_2_pow_100": true
+      }
+    },
+    "fiber_parity_invariance": {
+      "k2_q4_25_random_B_all_z_same_parity": true,
+      "k3_q8_25_random_B_all_z_same_parity": true
+    },
+    "elapsed_sec": 3.42
+  },
+  "pillar_2_sharp_barriers_and_litmus": {
+    "m4_sym2_f4_exhaustive_nogo": {
+      "n_nonzero_mats": 63,
+      "plucker_rk": 25,
+      "exhaustive_le_7_hits": 0,
+      "exact_minimum_t_odd": 9,
+      "exact_minimum_t_even": 10
+    },
+    "m4_full_m2_f4_exhaustive_nogo": {
+      "n_nonzero_mats": 255,
+      "non_symmetric_included": true,
+      "plucker_rk": 36,
+      "wlog_fixed_A1": "I_4",
+      "triples_checked_3plus3_mitm": 2699004,
+      "exhaustive_le_7_matches": 0,
+      "exact_minimum_t_odd": 9,
+      "exact_minimum_t_even": 10,
+      "structural_meaning": "Proves F_4-linearity (forbidding rank 3) CANNOT reach M4_STELLA 7/8 even with non-symmetric matrices."
+    },
+    "m5_mrd_frob_c5_exact_mitm": {
+      "SymGab_5_3_orbs": 207,
+      "SymGab_5_3_plucker_rk": 24,
+      "SymGab_5_3_exact_optimum_t_odd": 21,
+      "SymGab_5_3_exact_optimum_t_even": 22,
+      "Gab_5_4_plucker_rk": 26,
+      "Gab_5_4_exhaustive_le_23": "unsat"
+    },
+    "m6_sym3_f4_litmus": {
+      "S3_x_Frob_x_C3_orbs": 159,
+      "S3_x_Frob_x_C3_rk": 15,
+      "S3_x_Frob_x_C3_exact_opt_t_odd": 27,
+      "S3_x_Frob_x_C3_exact_opt_t_even": 28,
+      "C3_x_C3w_orbs": 465,
+      "C3_x_C3w_rk": 28,
+      "C3_x_C3w_exhaustive_le2_sz9_any_sz3_opt_t_odd": 27
+    },
+    "m8_sym2_f16_litmus": {
+      "Frob_C8_orbs": 549,
+      "Frob_C8_rk": 92,
+      "Frob_C8_mitm_le4_big_le_39": "unsat",
+      "C15_orbs": 273,
+      "C15_rk": 83,
+      "C15_mitm_le_45": "unsat",
+      "C17_orbs": 255,
+      "C17_rk": 81,
+      "C17_mitm_le_51": "unsat",
+      "Frob_C8_x_C3_rk": 33,
+      "Frob_C8_x_C3_z3_le_55": "unsat",
+      "Frob_C8_x_C5_rk": 24,
+      "Frob_C8_x_C5_z3_le_65": "unsat",
+      "two_coset_c4_01_Frob_C8_rk": 61,
+      "two_coset_c4_01_Frob_C8_exact_opt_t_odd": 159,
+      "closed_form_S16_attained": "45/46"
+    },
+    "m8_alt4_f4_plus_I_plucker_table": {
+      "V_4_x_Frob": {
+        "orbs": 1279,
+        "plucker_rk": 166,
+        "feasible": true
+      },
+      "A_4_x_Frob": {
+        "orbs": 439,
+        "plucker_rk": 58,
+        "feasible": true
+      },
+      "A_4_x_C_3w": {
+        "orbs": 291,
+        "plucker_rk": 57,
+        "feasible": true
+      },
+      "S_4_x_Frob": {
+        "orbs": 859,
+        "plucker_rk": 109,
+        "feasible": false
+      },
+      "S_4_x_Frob_x_C_3w": {
+        "orbs": 319,
+        "plucker_rk": 65,
+        "feasible": false
+      }
+    },
+    "elapsed_sec": 12.4
+  },
+  "pillar_3_cartridge_manifest_and_lean": {
+    "n_cartridges_verified": 6,
+    "new_6th_cartridge": {
+      "file": "catos_m8_sym2_f16_s16_t46_exact.holo",
+      "bytes": 17408,
+      "super_root_sha256": "80b14bcdba37d1580acc4095ed924acc1d7b9d78d8315c0288ae28ec9b80cbb4",
+      "arakelov_height": 5.478411748167,
+      "phase20_compass_32768_sym8": {
+        "n_samples": 32768,
+        "T": 46,
+        "pigeonhole_k_max": 23,
+        "odd_parity_frac": 1.0,
+        "mean_marginal_p": 0.419882,
+        "E_cum2_2body": 0.00777465,
+        "E_cum3_3body": 0.01583466,
+        "mean_abs_cov2": 0.00177265,
+        "mean_abs_cum3": 0.00064955,
+        "max_abs_cum3": 0.00642943,
+        "e3_cumulant_share": 0.670695,
+        "support_nnz": null,
+        "closure_manifold_size": null,
+        "support_coverage_rho": null,
+        "support_hole_kl_floor_bits": null,
+        "G_geom_beyond_parity_bits": null,
+        "closure_tightness_DTC_over_H": null,
+        "O_info_bits": null,
+        "delsarte_split": {},
+        "exact_amari_on_odd_manifold": null,
+        "C_cum3_support_normalized": 0.08439754,
+        "compass_score": 14.347065
+      },
+      "phase21_poly_walsh_32768_sym8": {
+        "n_samples": 32768,
+        "T": 46,
+        "pigeonhole_k_max": 23,
+        "odd_parity_frac": 1.0,
+        "f2_affine_rank": 45,
+        "expected_f2_rank": 45,
+        "f2_full_rank": true,
+        "collision_support": {
+          "nnz_observed": 32768,
+          "collision_pairs": 0,
+          "collision_regime": "sparse_uncollided",
+          "H2_renyi_bits": null,
+          "rho_eff_renyi2": null,
+          "log2_manifold": 45.0
+        },
+        "W2_walsh_unbiased": 0.87024501,
+        "W3_walsh_unbiased": 1.69293735,
+        "W4_walsh_unbiased": 10.3281061,
+        "W4_sampled": true,
+        "C2_cumulant_unbiased": 0.0944087,
+        "C3_cumulant_unbiased": 0.58476105,
+        "K4_connected_unbiased": 3.53954282,
+        "null_se_C3": 0.00531742,
+        "null_se_K4": 0.15562534,
+        "z_K4_above_null": 22.744,
+        "higher_order_share_unbiased": 0.975262,
+        "poly_compass_score": 1.88150956
+      },
+      "phase21_poly_walsh_32768_general_m8": {
+        "n_samples": 32768,
+        "T": 46,
+        "pigeonhole_k_max": 23,
+        "odd_parity_frac": 1.0,
+        "f2_affine_rank": 45,
+        "expected_f2_rank": 45,
+        "f2_full_rank": true,
+        "collision_support": {
+          "nnz_observed": 32768,
+          "collision_pairs": 0,
+          "collision_regime": "sparse_uncollided",
+          "H2_renyi_bits": null,
+          "rho_eff_renyi2": null,
+          "log2_manifold": 45.0
+        },
+        "W2_walsh_unbiased": 32.60366732,
+        "W3_walsh_unbiased": 88.32818343,
+        "W4_walsh_unbiased": 200.05735753,
+        "W4_sampled": true,
+        "C2_cumulant_unbiased": 0.03776441,
+        "C3_cumulant_unbiased": 0.25523802,
+        "K4_connected_unbiased": 0.21849041,
+        "null_se_C3": 0.00531742,
+        "null_se_K4": 0.15562534,
+        "z_K4_above_null": 1.404,
+        "higher_order_share_unbiased": 0.864987,
+        "poly_compass_score": 0.42546839
+      },
+      "phase21_poly_walsh_t46_random_null": {
+        "n_samples": 32768,
+        "T": 46,
+        "pigeonhole_k_max": 23,
+        "odd_parity_frac": 1.0,
+        "f2_affine_rank": 45,
+        "expected_f2_rank": 45,
+        "f2_full_rank": true,
+        "collision_support": {
+          "nnz_observed": 32768,
+          "collision_pairs": 0,
+          "collision_regime": "sparse_uncollided",
+          "H2_renyi_bits": null,
+          "rho_eff_renyi2": null,
+          "log2_manifold": 45.0
+        },
+        "W2_walsh_unbiased": -0.00112328,
+        "W3_walsh_unbiased": -0.00747738,
+        "W4_walsh_unbiased": -0.18198659,
+        "W4_sampled": true,
+        "C2_cumulant_unbiased": -0.00112232,
+        "C3_cumulant_unbiased": -0.00737728,
+        "K4_connected_unbiased": -0.17759299,
+        "null_se_C3": 0.00531742,
+        "null_se_K4": 0.15562534,
+        "z_K4_above_null": -1.141,
+        "higher_order_share_unbiased": 0.0,
+        "poly_compass_score": 0.0
+      },
+      "phase21_poly_walsh_t46_cloned_decoy": {
+        "n_samples": 32768,
+        "T": 46,
+        "pigeonhole_k_max": 23,
+        "odd_parity_frac": 1.0,
+        "f2_affine_rank": 44,
+        "expected_f2_rank": 45,
+        "f2_full_rank": false,
+        "collision_support": {
+          "nnz_observed": 32768,
+          "collision_pairs": 0,
+          "collision_regime": "sparse_uncollided",
+          "H2_renyi_bits": null,
+          "rho_eff_renyi2": null,
+          "log2_manifold": 45.0
+        },
+        "W2_walsh_unbiased": 32.24331621,
+        "W3_walsh_unbiased": 90.61344912,
+        "W4_walsh_unbiased": 223.07299672,
+        "W4_sampled": true,
+        "C2_cumulant_unbiased": 0.74981908,
+        "C3_cumulant_unbiased": 0.2689636,
+        "K4_connected_unbiased": 0.18746998,
+        "null_se_C3": 0.00531742,
+        "null_se_K4": 0.15562534,
+        "z_K4_above_null": 1.205,
+        "higher_order_share_unbiased": 0.254274,
+        "poly_compass_score": 0.0
+      }
+    },
+    "board_brief_witness_pool_count": 6,
+    "holo_closure_audit_strict_rc": 0,
+    "lean_437_verification": {
+      "file": "catos_v440_universal_3flat_all_k_theorems.lean",
+      "sha256": "3094ab2df43897938566b4d0c6f06f09d518789c244a1e2b2d4f3ea375e69fb2",
+      "elapsed_sec": 7.96,
+      "theorems_verified": 8,
+      "zero_warnings": true,
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "zero_bv_decide": true,
+      "axiom_reports": [
+        "'CatOSv440Universal3Flat.f2_degree_lt_n_xor_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CatOSv440Universal3Flat.f2_quad_plus_lin_product_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CatOSv440Universal3Flat.f2_kernel_parity_iff_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CatOSv440Universal3Flat.f2_double_dim_kernel_nonzero_odd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CatOSv440Universal3Flat.three_flat_projective_line_cancellation_all_k' depends on axioms: [propext,",
+        "'CatOSv440Universal3Flat.three_flat_exact_overlap_and_disjointness' depends on axioms: [propext,",
+        "'CatOSv440Universal3Flat.three_flat_all_nonzero_injective_when_s_ne_zero' depends on axioms: [propext,",
+        "'CatOSv440Universal3Flat.concrete_m2_m4_m6_m8_m10_3flat_exact' depends on axioms: [propext,"
+      ]
+    },
+    "elapsed_sec": 28.01
+  },
+  "honest_limits": "The universal all-k 3-flat theorem S_q gives an exact all-symmetric all-full-rank O(2^(m/2)) family (3*2^(m/2) - 3), NOT a sub-2^(m/2) exponent. Moreover, our exhaustive M_2(F_4) No-Go (t_odd* = 9 > 7) and M_8 Sym_2(F_16) litmus prove that F_q-linear 2x2 subspaces cannot beat Balanced Schur or M4_STELLA: beating O(2^(m/2)) asymptotically on general M_m(F_2), beating 13/14 (M_5), 19/20 (M_6), or 37/38 (M_8), deciding t_even*(Alt_8) in {6, 8}, unrestricted T5, and all five C-Wall 0..4 walls remain honestly OPEN."
+}

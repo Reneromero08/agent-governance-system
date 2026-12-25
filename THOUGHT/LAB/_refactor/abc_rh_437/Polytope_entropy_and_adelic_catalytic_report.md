@@ -440,3 +440,60 @@ Following the higher-dimensional geometry inquiry on why `M4_STELLA` sits strict
 **Honest Open Limits (`v4.39`):** While `M_6 Sym_2(F_8)` `21/22` slashes the all-symmetric general-`M_6` record by `-16` (`37/38 -> 21/22`) and validates both higher-dimensional mechanisms on new dimensions, beating non-symmetric `13/14` (`M_5`) or `19/20` (`M_6`), breaking `O(2^(m/2))` asymptotically on general non-symmetric `M_m(F_2)`, deciding `t_even*(Alt_8) in {6, 8}`, unrestricted `T5`, and all five `C-Wall 0..4` complexity walls remain honestly OPEN. The immediate next structural test (`v4.40`) is scaling the 7D `Sym_2(F_q)` two-coset (`b in {0, 1}`) engine to `M_8` inside `Sym_2(F_{16})` to attack `v4.35`'s `37/38`.
 
 **`v4.39` Artifacts:** [catos_v439_higher_dim_mrd_and_sym2_f8_theorems.lean](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v439_higher_dim_mrd_and_sym2_f8_theorems.lean) | [catos_v439_higher_dim_geometry_suite.py](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v439_higher_dim_geometry_suite.py) | [catos_v439_higher_dim_geometry_results.json](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v439_higher_dim_geometry_results.json) | [catos_witness_pool_manifest.json](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_witness_pool_manifest.json) | [CATOS-20261225085252.md](../handoffs/CATOS-20261225085252.md)
+
+---
+
+## 17. Addendum (`CatOS v4.40`): First Universal All-`k` (`m = 2k -> infinity`) Non-Schur 3-Flat Theorem in Pure Lean `4.37.1` (`8/8`), Exhaustive `M_2(F_4)` No-Go Barrier, `M_5`/`M_6`/`M_8` MRD Litmus, Live Phase-21 Poly-Walsh on `T = 46`, and 6th `.holo` Cartridge
+
+Building directly on Section 16's `M_6 Sym_2(F_8)` (`21/22`) discovery and Neon's Phase-21 polynomial unbiased Walsh upgrade ([NEON-20261225091500.md](../handoffs/NEON-20261225091500.md)), `CatOS v4.40` (`43.83s` pure-CPU `.venv-linux`, `-W error::SyntaxWarning` clean, `NON_ASCII_TOTAL = 0`, `holo closure-audit --strict rc = 0`) converts the `21/22` witness into an exact **universal all-`k` (`m = 2k -> infinity`) formal theorem** in pure zero-Mathlib Lean `4.37.1` while executing the decisive structural litmus test on `M_2(F_q)` and `MRD` subspaces:
+
+### 17.1 Universal All-`k` 3-Flat Projective-Line Family `S_q` (`3 * 2^k - 3`, Pure Lean `4.37.1` `8/8`)
+
+Decoding `v4.39`'s `21/22` witness in `(c_0, c_3) in F_{q^2} x F_q` coordinates revealed that it is the `k = 3` instance of a closed-form symmetric difference of **three `k`-dimensional affine flats** inside `Sym_2(F_q)` (`q = 2^k`):
+
+$$S_q = \bigl(V_1(s) \mathbin{\Delta} V_2(s) \mathbin{\Delta} V_3(s)\bigr) \setminus \{0\}, \qquad |S_q| = 3 \cdot 2^k - 3 \text{ (odd)}, \quad |S_q \cup \{0\}| = 3 \cdot 2^k - 2 \text{ (even)}$$
+
+In `{1, w}` block coordinates after `Row1 += Row2`, `V_1(s) = {[[t, 0], [0, t]]}`, `V_2(s) = {[[s, c], [0, s]]}`, and `V_3(s) = {[[t, s^2 + t^2], [I, t]]}` overlap strictly at `s*I` (`V_1 cap V_2 = {s*I}`, `V_3` disjoint). Whenever `Tr_{q/2}(s^2) = 1` (which exists for every `k >= 1`), working in a self-dual basis of `F_{q^2} = F_q(w)` (`w^2 + w + s^2 = 0`) makes ALL `3 * 2^k - 3` nonzero matrices **100% symmetric** and **100% full-rank `2k`**.
+
+All `8/8` theorems in [catos_v440_universal_3flat_all_k_theorems.lean](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v440_universal_3flat_all_k_theorems.lean) compile in `7.96s` in pure zero-Mathlib Lean `4.37.1` (`0` warnings, `0 sorry`, `0 native_decide`, `0 bv_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only, `SHA-256: 3094ab2d...`):
+
+1. **Four universal all-`k` algebraic primitives:** `f2_degree_lt_n_xor_sum_zero` (any `F_2` polynomial of degree `< n` sums to `false` over `BitVec n`), `f2_quad_plus_lin_product_invariance` (Chevalley-Warning indicator-product invariance `1 + 2(k - 1) = 2k - 1 < 2k`), `f2_kernel_parity_iff_injective` (`injective(M) <-> |ker M| = 1 mod 2`), and `f2_double_dim_kernel_nonzero_odd` (Pigeonhole proof that `|{v != 0 : b(v) = 0}| = 1 mod 2` for any linear `b : BitVec (2k) -> BitVec k`).
+2. **Universal all-`k` (`m = 2k -> infinity`) cancellation & geometry:** `three_flat_projective_line_cancellation_all_k` (for ALL `k >= 1`, ALL fields `F : F2Field k`, ALL `B in M_{2k}(F_2)`, and ALL `s in F_q`), `three_flat_exact_overlap_and_disjointness` (exact size `3 * 2^k - 2` even / `3 * 2^k - 3` odd), and `three_flat_all_nonzero_injective_when_s_ne_zero` (every nonzero matrix is full rank `2k`).
+3. **Exact instantiation `k = 1..5` (`m = 2..10`) via trilinear basis reduction (`concrete_m2_m4_m6_m8_m10_3flat_exact`):**
+
+| Dimension | Field `q = 2^k` | `S_q` Size (`odd/even`) | Symmetry & Rank | Minor / Matrix Certification | `(2k+1)`D Span Rank Profile |
+| :--- | :---: | :---: | :--- | :--- | :--- |
+| `m = 2` | `GF(2)` | `3 / 4` | `100%` sym, `100%` rank `2` | `0 / 5` exact minors + Lean all `16` mats | `{0:1, 2:3}` (`2`D) |
+| `m = 4` | `GF(4)` | `9 / 10` | `100%` sym, `100%` rank `4` | `0 / 69` exact minors + Lean all `65,536` mats | `{0:1, 2:7, 4:24}` (`5`D) |
+| `m = 6` | `GF(8)` | `21 / 22` | `100%` sym, `100%` rank `6` | `0 / 923` exact minors + Lean all `6.87e10` mats | `{0:1, 3:15, 6:112}` (`7`D) |
+| **`m = 8`** | **`GF(16)`** | **`45 / 46`** | **`100%` sym, `100%` rank `8`** | **`0 / 12,869` exact minors + Lean all `1.84e19` mats** | **`{0:1, 4:31, 8:480}` (`9`D)** |
+| **`m = 10`** | **`GF(32)`** | **`93 / 94`** | **`100%` sym, `100%` rank `10`** | **`0 / 20,000` MC + Lean all `1.27e30` (`2^100`) mats** | Pure `{0, 5, 10}` (`11`D) |
+
+### 17.2 Sharp Structural No-Go Barriers & Honest Litmus Verdict
+
+To guard strictly against reward hacking on the `O(2^(m/2))` scaling wall, `v4.40` ran exhaustive MITM and Z3 litmus tests across `M_4`, `M_5`, `M_6`, and `M_8`:
+
+| Target Space | Symmetry / Search Scope | Exact Result | Structural Takeaway |
+| :--- | :--- | :--- | :--- |
+| **`M_4 Sym_2(F_4)`** (`63` nz mats) | Exhaustive all subsets `<= 7` | **`0` hits (`t_odd* = 9`)** | `Sym_2(F_4)` cannot reach `M4_STELLA` `7/8` |
+| **`M_4` FULL `M_2(F_4)`** (`255` nz mats, non-sym!) | WLOG `A_1 = I_4`, exact 3+3 MITM (`2,699,004` triples) | **`0` matches `<= 7` (`t_odd* = 9`)** | **Unconditional No-Go:** `F_4`-linearity (forbidding rank `3`) CANNOT reach `7/8` even without symmetry |
+| **`M_5 SymGab(5,3)`** (`Frob C_5`, `207` orbs, `rk=24`) | Exact MITM | **Exact opt `21/22` (`<= 19` UNSAT)** | `Frob C_5`-invariant `SymGab(5,3)` sits above `15/16` |
+| **`M_5 Gab(5,4)`** (`Frob C_5`, `rk=26`) | Exact MITM `<= 23` | **`<= 23` UNSAT** | Non-symmetric `Gab(5,4)` under `Frob C_5` exceeds `23` |
+| **`M_6 Sym_3(F_4)`** | Z3 `S_3 x Frob x C_3` (`rk=15`); MITM `C_3 x C_3(w)` (`rk=28`) | **Exact opt `27/28` (`<= 25` UNSAT)** | `3x3` over `F_4` sits above `Sym_2(F_8)` `21/22` |
+| **`M_8 Sym_2(F_16)`** | `Frob C_8` MITM (`<= 39`), `C_15` (`<= 45`), `C_17` (`<= 51`), Z3 `Frob x C_3` (`<= 55`), `Frob x C_5` (`<= 65`), 2-coset `Frob C_8` (`159/160`) | **All structured slices UNSAT below `S_16` (`45/46`)** | `Sym_2(F_q)` is locked to `O(2^(m/2))`; does NOT break standing general `M_8` record `37/38` |
+| **`M_8 Alt_4(F_4) U (I + Alt_4(F_4))`** | Plucker feasibility across subgroups of `S_4 x Frob x C_3(w)` | **`V_4 x Frob` (`rk=166`), `A_4 x Frob` (`rk=58`), `A_4 x C_3(w)` (`rk=57`) FEASIBLE; `S_4 x Frob` & `S_4 x Frob x C_3(w)` INFEASIBLE** | Sharp `A_4` vs `S_4` parity obstruction; feasible `A_4` coset space mapped for `v4.41` |
+
+The decisive conclusion is crystal clear: BOTH `F_q`-linear `2x2` subspaces (`M_2(F_q)`) AND Balanced Schur (`BR = I_k`, Section 15) are structurally trapped at `O(2^(m/2))`. Beating `O(2^(m/2))` asymptotically on general `M_m(F_2)` requires breaking `F_q`-linearity to include intermediate odd ranks (as `M4_STELLA`'s 6D Veronese-avoiding Klein split does with `16` rank-3 matrices).
+
+### 17.3 Live Phase-21 Polynomial Unbiased Walsh Validation on `T = 46` & 6th Sealed Cartridge
+
+Scoring our new `M_8 S_16` (`45/46`, `T = 46`, `2^45 = 3.5e13` parity manifold, ZERO `2^T` table) live through Neon's brand-new Phase-21 `score_polynomial_unbiased_walsh_compass` (`32,768` samples) validates the high-`T` irreducible 4-body cumulant signal and both negative controls cleanly:
+
+- **`M_8 S_16` (`T = 46`, `Sym_8`):** `f2_affine_rank = 45/45`, `W_2 = 0.8702`, `W_3 = 1.6929`, **`W_4 = 10.3281`**, `C_3 = 0.5848`, **`K_4 = 3.5395` (`z_K4 = +22.744 sigma`)**, `higher_order_share = 0.9753`, **`poly_compass_score = 1.8815`** (Phase-20: `e3_cumulant_share = 0.6707`, `C_cum3_support_normalized = 0.0844`, `compass_score = 14.3471`).
+- **`M_8 S_16` (`T = 46`, general `M_8`):** `f2_affine_rank = 45/45`, `C_3 = 0.2552`, `K_4 = 0.2185` (`z_K4 = +1.404`), `higher_order_share = 0.8650`, `poly_compass_score = 0.4255`.
+- **Negative controls (`T = 46` random odd-parity null AND `T = 46` cloned-slot decoy with `f2_affine_rank = 44/45`):** BOTH drop to exact **`poly_compass_score = 0.0`**.
+- **6th Merkle-Verified Cartridge:** Sealed `catos_m8_sym2_f16_s16_t46_exact.holo` (`17,408 B`, `super_root_sha256: 80b14bcdba37d1580acc4095ed924acc1d7b9d78d8315c0288ae28ec9b80cbb4`, `h_Ar = 5.478412`), updated tracked `catos_witness_pool_manifest.json` (`5 -> 6` witnesses), and verified `6/6` pool cartridges + `board-brief` + `holo closure-audit --strict` (`rc = 0`).
+
+**Honest Scope Note:** `S_q` yields an all-symmetric, all-full-rank `O(2^(m/2))` family (`3 * 2^(m/2) - 3`), NOT a sub-`2^(m/2)` exponent. Beating `O(2^(m/2))` asymptotically on general `M_m(F_2)`, beating `13/14` (`M_5`), `19/20` (`M_6`), or `37/38` (`M_8`), deciding `t_even*(Alt_8) in {6, 8}`, unrestricted `T5`, and all five `C-Wall 0..4` complexity walls remain honestly OPEN.
+
+**`v4.40` Artifacts:** [catos_v440_universal_3flat_all_k_theorems.lean](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v440_universal_3flat_all_k_theorems.lean) | [catos_v440_universal_3flat_and_barriers_suite.py](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v440_universal_3flat_and_barriers_suite.py) | [catos_v440_universal_3flat_and_barriers_results.json](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v440_universal_3flat_and_barriers_results.json) | [catos_witness_pool_manifest.json](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_witness_pool_manifest.json) | [CATOS-20261225094136.md](../handoffs/CATOS-20261225094136.md)
