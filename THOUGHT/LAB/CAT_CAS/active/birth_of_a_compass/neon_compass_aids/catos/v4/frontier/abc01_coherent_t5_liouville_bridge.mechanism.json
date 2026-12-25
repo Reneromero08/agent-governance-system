@@ -1,0 +1,261 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "abc_bridge_audit_input",
+  "exit_object": "abc_coherent_t5_liouville_state",
+  "mechanism_id": "cat_cas_abc01_coherent_t5_liouville_bridge",
+  "morphisms": [
+    {
+      "assumptions": [
+        "All 5 pinned Sernau abc-lean modules (New.Seed.Main, New.Seed.Tensor.Functional, New.Seed.Tensor.Sums, New.Model.Geodesic.Main, New.ModP.Family.EntropyCone) match THOUGHT/LAB/_refactor/abc_rh_437/inputs.json and receipt.json SHA-256 digests",
+        "Explicit signed sum A1 + A2 = I2 (A1 rank-1 all-ones, A2 = I2 - A1) has sum |A1| + sum |A2| = 6 > 2 = sum |I2|, breaking TENSOR_WORKSPACE.md Eq. 6 positive 0/1 disjoint-support monotonicity",
+        "Sernau HasNonTreeFunctional + Method-of-Types apply_sum_le forces n * (diagVal - sideMax) <= ghzRate * logK even under arbitrary signed/coherent cancellations over Int",
+        "Sernau ObeysLiouville (New.Model.Geodesic.Main lines 79-90) bounds 3+-leg tensors T = A + p^k B where bipartition matrix minors do not exist, strictly improving on rho + lb whenever h < k * lp and la < lb",
+        "Negative control: a 1-bit-carry serial reread scan reproduces the exact 2n-wire crossing operator W_02^{otimes n} otimes W_13^{otimes n}, so one-shot wire-metric functionals do NOT cross C-Wall 2 (unbounded_reread_cwall2_crossed == 0)"
+      ],
+      "description": "Pins the verified abc_rh_437 Mathlib 4.37.1 replay receipt into FormalGen as a zero-Mathlib Std bridge: establishes signed-cancellation T5-COHERENT and 3+-leg ObeysLiouville bounds while enforcing the unbounded-reread C-Wall 2 negative control.",
+      "domain_proof_id": "proof_abc01_coherent_t5_liouville_and_reread_boundary",
+      "dst": "abc_coherent_t5_liouville_state",
+      "law_expr": "eq6_signed_excess_ratio == 6/2 == 3; coherent_t5_logk_lower_bound == n*(D-M)/g == 4; liouville_multileg_improvement == (lb-la)*(1 - h/(k*lp)) == 5; unbounded_reread_cwall2_crossed == 0",
+      "morphism_id": "bridge_abc_rh_437_to_catalytic_bounds",
+      "nonzero_guards": [
+        "ghz_rate > 0",
+        "liouville_k_lp > 0"
+      ],
+      "parameters": [
+        [
+          "t5_sample_n",
+          8.0
+        ],
+        [
+          "t5_diag_val",
+          3.0
+        ],
+        [
+          "t5_side_max",
+          2.0
+        ],
+        [
+          "ghz_rate",
+          2.0
+        ],
+        [
+          "liouville_k_lp",
+          20.0
+        ],
+        [
+          "liouville_h",
+          10.0
+        ],
+        [
+          "liouville_la",
+          2.0
+        ],
+        [
+          "liouville_lb",
+          12.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "abc_bridge_audit_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Verified CW-03 C-Wall 2 quotient saturation state entering the abc_rh_437 P6 + T5 coherent tensor and Liouville bridge audit.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "s5_pingpong_saturation_ratio",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "s5_pingpong_saturation_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "treeeval_image_saturation_ratio",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "treeeval_image_saturation_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "abc_bridge_audit_input",
+      "witness": {
+        "s5_pingpong_saturation_ratio": 1.0,
+        "treeeval_image_saturation_ratio": 1.0
+      }
+    },
+    {
+      "description": "Certified abc_rh_437 signed-cancellation T5-COHERENT bound, 3+-leg ObeysLiouville improvement, and hard negative control blocking false C-Wall 2 crossing claims.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "abc_live_modules_verified",
+          "lower": 5,
+          "math_type": "integer",
+          "name": "abc_live_modules_verified",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 5
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "eq6_signed_excess_ratio",
+          "lower": 3.0,
+          "math_type": "scalar",
+          "name": "eq6_signed_excess_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 3.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "coherent_t5_logk_lower_bound",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "coherent_t5_logk_lower_bound",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1000.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "liouville_multileg_improvement",
+          "lower": 0.01,
+          "math_type": "scalar",
+          "name": "liouville_multileg_improvement",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1000.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "unbounded_reread_cwall2_crossed",
+          "lower": 0.0,
+          "math_type": "boolean",
+          "name": "unbounded_reread_cwall2_crossed",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "coherent_t5_logk_lower_bound",
+              1.0
+            ],
+            [
+              "unbounded_reread_cwall2_crossed",
+              -1000.0
+            ]
+          ],
+          "description": "One-shot signed wire bound holds strictly without crossing unbounded-reread C-Wall 2",
+          "rhs": 1.0,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "abc_coherent_t5_liouville_state",
+      "witness": {
+        "abc_live_modules_verified": 5,
+        "coherent_t5_logk_lower_bound": 4.0,
+        "eq6_signed_excess_ratio": 3.0,
+        "liouville_multileg_improvement": 5.0,
+        "unbounded_reread_cwall2_crossed": 0.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_cw03_wall2_quotient_killcheck"
+  ],
+  "predeclared_test_criteria": [
+    "SHA-256 digests of THOUGHT/LAB/_refactor/abc_rh_437/receipt.json and inputs.json match pinned values",
+    "Signed decomposition A1 + A2 = I2 yields sum |A1| + sum |A2| = 6 > 2 = sum |I2| (ratio 3.0)",
+    "Sernau T5-COHERENT bound forces logK >= n*(D-M)/g and ObeysLiouville yields strict positive improvement on 3+-leg T = A + p^k B",
+    "Negative control: 1-bit-carry serial reread reproduces W_02^{otimes n} otimes W_13^{otimes n} across all 64 3+3 bit pairs, locking unbounded_reread_cwall2_crossed == 0"
+  ],
+  "source_ref": "THOUGHT/LAB/_refactor/abc_rh_437/receipt.json + THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v442_four_walls_p6_t5_and_cwall_theorems.lean",
+  "title": "ABC-01 Verified abc_rh_437 Coherent T5 & Multi-Leg Liouville Bridge (With C-Wall 2 Reread Negative Control)"
+}

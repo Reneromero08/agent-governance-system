@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from pathlib import Path
 
+from .abc_bridge import abc01_coherent_liouville, cw08_batched_b3
 from .boundaries import clock_projection, first_law, observer, planck_area, readout
 from .bridges import cavity, regime, rescue, screen, select_axis, wave
 from .cache_points import thickness, timing
@@ -406,6 +407,26 @@ _FINITE_MODELS = {
             "cw07Adversary", cw07_adversary, declared_input_only=False,
             assumptions=(
                 "The Eisenstein D_2([0,0,7]) = D_2([0,3,8]) = 98 shift-invariant masking identity is kernel-verified; CRT (1.98) and randomized exponents are finite-sweep CW-07 empirical fits.",
+            ),
+        )},
+    ),
+    "cat_cas_cw08_oblivious_batched_b3_t4": _FiniteModel(
+        "fd160533062a0cd223812ff4da29ec7edb2248f46063a4c0b35c90e55f46bda5",
+        "AbcBridgePoints.lean",
+        {"verify_oblivious_batched_b3_and_deg4_ceiling": _FiniteLaw(
+            "cw08BatchedB3", cw08_batched_b3, declared_input_only=False,
+            assumptions=(
+                "The single fixed f-oblivious (p=1) 4-call B_3 restoration + 8-monomial basis across all 4,096 tuples and the 16-point involution proving degree-4 impossibility are kernel-verified in Lean 4.37.1.",
+            ),
+        )},
+    ),
+    "cat_cas_abc01_coherent_t5_liouville_bridge": _FiniteModel(
+        "a998082079f6a17ea5e0cf902bff968641ea4f498ff5ad050b2d1f979fc1c9ad",
+        "AbcBridgePoints.lean",
+        {"bridge_abc_rh_437_to_catalytic_bounds": _FiniteLaw(
+            "abc01CoherentLiouville", abc01_coherent_liouville, declared_input_only=False,
+            assumptions=(
+                "Upstream 649-module abc_rh_437 Mathlib 4.37.1 replay is SHA-256 pinned via receipt.json and inputs.json; signed A1+A2=I2 Eq. 6 falsifier, rational T5-COHERENT & ObeysLiouville bounds, and 1-bit serial reread C-Wall 2 negative control are kernel-verified in Lean 4.37.1.",
             ),
         )},
     ),

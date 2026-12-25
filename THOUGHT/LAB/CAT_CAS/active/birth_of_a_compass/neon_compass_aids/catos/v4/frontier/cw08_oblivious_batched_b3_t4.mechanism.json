@@ -1,0 +1,283 @@
+{
+  "commutativity_claims": [],
+  "door": "CAT_CAS",
+  "entry_object": "b3_batched_upgrade_input",
+  "exit_object": "oblivious_batched_b3_state",
+  "mechanism_id": "cat_cas_cw08_oblivious_batched_b3_t4",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Single fixed f-independent (p=1) 4-call catalytic trajectory on 6 dirty + 3 clean bits visits the 4-corner Boolean square {(r0,r1), (r0^x0,r1), (r0^x0,r1^x0), (r0,r1^x0)} independent of x1 and restores (r0, r1, 0) bit-exact across all 4,096 states",
+        "All 8 F_2^3 basis monomials (including degree-3 x0_0*x0_1*x0_2) are recovered on that fixed trajectory, so ANY vector-valued f: F_2^6 -> F_2^b evaluates in t=4 total oracle XOR calls (ratio 12/4 = 3 against sequential B_3, and 6 dirty bits against 33 in HPR26 Z_6^11)",
+        "Closed-form 16-point bit-flip involution (a=s&6, b=s&12, x=s) proves unconditionally over all 2^1024 readouts (h0..h3: Fin 16 -> Fin 16 -> Bool) that NO 4-corner catalytic square computes any degree-4 Boolean function on F_2^4"
+      ],
+      "description": "Upgrades CW-06 universal t=3 catalysis into the Lean 4.37.1 kernel-proved oblivious batched B_3 (t=4 total calls for arbitrary output width b) and proves the sharp degree-4 impossibility ceiling on the 4-corner catalytic square.",
+      "domain_proof_id": "proof_cw08_oblivious_batched_b3_t4_and_deg4_ceiling",
+      "dst": "oblivious_batched_b3_state",
+      "law_expr": "batched_b3_total_calls == universal_t3_calls + 1 == 4; b3_call_speedup_vs_seq == 12 / 4 == 3; four_corner_deg4_solutions == 0; dirty_bits == 6; clean_bits == 3",
+      "morphism_id": "verify_oblivious_batched_b3_and_deg4_ceiling",
+      "nonzero_guards": [
+        "batched_b3_total_calls > 0"
+      ],
+      "parameters": [
+        [
+          "sequential_b3_calls",
+          12.0
+        ],
+        [
+          "hpr26_z6_11_dirty_bits",
+          33.0
+        ],
+        [
+          "exhaustive_tuples_verified",
+          4096.0
+        ],
+        [
+          "involution_slice_points",
+          16.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "b3_batched_upgrade_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Verified CW-06 universal t=3 sharpness state entering the oblivious batched B_3 (t=4) upgrade.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "universal_t3_calls",
+          "lower": 3,
+          "math_type": "integer",
+          "name": "universal_t3_calls",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 3
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "s3_t3_3d1c_solutions",
+          "lower": 0,
+          "math_type": "integer",
+          "name": "s3_t3_3d1c_solutions",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0
+        }
+      ],
+      "linear_constraints": [],
+      "nonlinear_constraints": [],
+      "object_id": "b3_batched_upgrade_input",
+      "witness": {
+        "restoration_fidelity": 1.0,
+        "s3_t3_3d1c_solutions": 0,
+        "universal_t3_calls": 3
+      }
+    },
+    {
+      "description": "Certified oblivious batched B_3 (6d+3c, t=4 total calls for any output width b) and unconditional degree-4 impossibility on the 4-corner catalytic square.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "batched_b3_total_calls",
+          "lower": 4,
+          "math_type": "integer",
+          "name": "batched_b3_total_calls",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "batched_b3_dirty_bits",
+          "lower": 6,
+          "math_type": "integer",
+          "name": "batched_b3_dirty_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 6
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "batched_b3_clean_bits",
+          "lower": 3,
+          "math_type": "integer",
+          "name": "batched_b3_clean_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 3
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "four_corner_deg4_solutions",
+          "lower": 0,
+          "math_type": "integer",
+          "name": "four_corner_deg4_solutions",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "b3_call_speedup_vs_seq",
+          "lower": 3.0,
+          "math_type": "scalar",
+          "name": "b3_call_speedup_vs_seq",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 3.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "batched_b3_dirty_bits",
+              1.0
+            ],
+            [
+              "batched_b3_clean_bits",
+              -2.0
+            ]
+          ],
+          "description": "Exact 2:1 dirty-to-clean ratio (6 dirty bits, 3 clean bits) on the 4-corner square",
+          "rhs": 0.0,
+          "sense": "=="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "oblivious_batched_b3_state",
+      "witness": {
+        "b3_call_speedup_vs_seq": 3.0,
+        "batched_b3_clean_bits": 3,
+        "batched_b3_dirty_bits": 6,
+        "batched_b3_total_calls": 4,
+        "four_corner_deg4_solutions": 0,
+        "restoration_fidelity": 1.0
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "cat_cas_cw06_universal_t3_f2_sharpness"
+  ],
+  "predeclared_test_criteria": [
+    "Single fixed p=1 4-call trajectory restores (r0, r1, 0) and computes all 8 F_2^3 basis monomials across all 4,096 tuples (r0, r1, x0, x1) in Lean 4.37.1",
+    "Evaluates core_wall2_harness _tree_node_fn (b=3) and random b=8 vector functions with 0/4,096 failures in t=4 total oracle calls",
+    "Closed-form 16-point involution proves four_corner_deg4_solutions == 0 unconditionally over all 2^1024 readouts"
+  ],
+  "source_ref": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v442_four_walls_p6_t5_and_cwall_theorems.lean",
+  "title": "CW-08 Oblivious Batched B_3 (t=4 for Arbitrary Width b) & Sharp Degree-4 Involution Ceiling"
+}
