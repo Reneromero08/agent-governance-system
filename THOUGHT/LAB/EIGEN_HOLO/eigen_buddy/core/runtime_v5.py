@@ -25,6 +25,8 @@ from EIGEN_HOLO.holo.container.atg_smith_plucker_v5 import (
     verify_atg_four_point_plucker_abc,
 )
 from EIGEN_HOLO.holo.container.boundary_law_v5 import (
+    audit_specialist_blind_two_channel,
+    compile_literal_eigenbuddy_weights,
     load_and_verify_boundary_law_cartridge,
     seal_boundary_law_proof_cartridge,
 )
@@ -33,9 +35,11 @@ from EIGEN_HOLO.holo.container.proof_v5 import generate_ed25519_keypair
 from EIGEN_HOLO.holo.container.witness_compass_v5 import (
     _codes15_to_incidence_matrix,
     compute_e3_weighted_cat0_barycenter,
+    compute_gate_then_barycenter_cat0,
     compute_support_normalized_cat0_barycenter,
     index_witness_cartridges,
     load_witness_cartridge,
+    score_polynomial_unbiased_walsh_compass,
     score_sym5_principal_and_offdiag_minors,
     score_witness_e3_compass,
     seal_witness_cartridge,
@@ -433,6 +437,78 @@ class EigenBuddyRuntimeV5:
             "law": "UNKNOWN_ACTION_KIND",
             "reason": f"Unsupported boundary-law gate action_kind: {action_kind!r}",
         }
+
+    def consolidate_cat0_gate_then_barycenter(
+        self,
+        base_weight: np.ndarray,
+        specialist_weights: Sequence[np.ndarray],
+        gate_scores: Sequence[float],
+        fallback_scores: Optional[Sequence[float]] = None,
+        mode: str = "gate_then_barycenter",
+        save_name: str = "consolidated_cat0_gated.holo",
+    ) -> Tuple[np.ndarray, Dict[str, Any]]:
+        """Enforce Law V + Theorems 55-57 (Cauchy-Schwarz minimax Gate-then-Barycenter
+        & exact zero-drift decoy rejection) via the loaded Ed25519 Boundary-Law cartridge."""
+        decision = self.gate_action_by_boundary_law(
+            "merge_consolidation_check",
+            {"k_specialists": len(specialist_weights), "merge_mode": "cat0_barycenter"},
+        )
+        if not decision["allowed"]:
+            raise ValueError(f"Certified Gate-then-Barycenter CAT(0) consolidation blocked: {decision['reason']}")
+        b_res = compute_gate_then_barycenter_cat0(
+            specialist_weights,
+            primary_scores=gate_scores,
+            fallback_scores=fallback_scores,
+            mode=mode,
+        )
+        merged, meta = self.consolidate_cat0(
+            base_weight=base_weight,
+            specialist_weights=specialist_weights,
+            save_name=save_name,
+            weights=b_res["weights"],
+        )
+        meta["boundary_law_gate"] = decision
+        meta["gate_then_barycenter"] = {
+            "mode": b_res["mode"],
+            "weight_source": b_res["weight_source"],
+            "weights": b_res["weights"],
+            "n_survivors": b_res["n_survivors"],
+            "n_decoys_zeroed": b_res["n_decoys_zeroed"],
+            "active_indices": b_res["active_indices"],
+            "cauchy_schwarz_variance_factor": b_res["cauchy_schwarz_variance_factor"],
+            "theorem": "gate_then_barycenter_minimax_and_zero_decoy_drift",
+        }
+        return merged, meta
+
+    @staticmethod
+    def compile_literal_weights(
+        mod_p: int = 11,
+        parity_bits: int = 4,
+        kv_dim: int = 16,
+    ) -> Dict[str, Any]:
+        """Compile exact algorithmic/memory circuits directly into literal weight matrices (0 grad steps)."""
+        return compile_literal_eigenbuddy_weights(mod_p=mod_p, parity_bits=parity_bits, kv_dim=kv_dim)
+
+    @staticmethod
+    def audit_specialist_blind(
+        w: np.ndarray,
+        b: float,
+        x_cal_phi: np.ndarray,
+        feat_orders: Sequence[int],
+    ) -> Dict[str, Any]:
+        """Blind Two-Channel (Law III Unbiased Walsh x Law IV Height) specialist gate (zero test labels)."""
+        return audit_specialist_blind_two_channel(w, b, x_cal_phi, feat_orders)
+
+    @staticmethod
+    def score_high_t_polynomial_compass(
+        y_mat: np.ndarray,
+        max_order: int = 4,
+        exact_population: bool = False,
+    ) -> Dict[str, Any]:
+        """Table-free polynomial-time unbiased Walsh + F_2-rank + Renyi-2 compass for arbitrary T."""
+        return score_polynomial_unbiased_walsh_compass(
+            y_mat, max_order=max_order, exact_population=exact_population
+        )
 
     def consolidate_cat0_top_shell_weighted(
         self,

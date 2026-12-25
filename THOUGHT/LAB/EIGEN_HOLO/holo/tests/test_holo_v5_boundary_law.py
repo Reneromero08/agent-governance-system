@@ -1,8 +1,9 @@
-"""test_holo_v5_boundary_law.py - Strict -W error tests for Track 3 + Track 2 (Phases 16-20):
-Unified Boundary-Crossing Law (54/54 pure zero-Mathlib Lean 4.37.1 theorems +
-all 5 empirical falsifier/negative-control suites + CatOS v4.36/v4.37/v4.38 +
-Factorization-vs-E_k Ladder at F_5 (d=3 -> E_4) & F_7 (d=4 -> E_5) + Height-2 F_4/F_7 +
-3-Layer Support-Normalized Top-Shell Synergy Compass & Zero-Drift CAT(0) Decoy Rejection +
+"""test_holo_v5_boundary_law.py - Strict -W error tests for Track 3 + Track 2 (Phases 16-21):
+Unified Boundary-Crossing Law (58/58 pure zero-Mathlib Lean 4.37.1 theorems +
+all 5 empirical falsifier/negative-control suites + CatOS v4.36/v4.37/v4.38/v4.39 +
+Factorization-vs-E_k Ladder + 3-Layer Top-Shell Compass + Phase-21 Three-Strike Suite:
+Gate-then-Barycenter minimax optimality, Polynomial Unbiased Walsh up to T=22+,
+Native EigenBuddy Literal Weight Compiler & From-Scratch Trained Hybrid Arena +
 Ed25519 proof-carrying seal/load/tamper check + live EigenBuddyRuntimeV5 policy gate).
 """
 from __future__ import annotations
@@ -17,10 +18,13 @@ import pytest
 
 from EIGEN_HOLO.eigen_buddy.core import EigenBuddyRuntimeV5
 from EIGEN_HOLO.holo.container import (
+    compile_literal_eigenbuddy_weights,
+    compute_gate_then_barycenter_cat0,
     compute_support_normalized_cat0_barycenter,
     generate_ed25519_keypair,
     load_and_verify_boundary_law_cartridge,
     pigeonhole_amari_ceiling,
+    run_phase21_three_strike_suite,
     run_three_layer_support_normalized_compass_benchmark,
     seal_boundary_law_proof_cartridge,
     verify_boundary_law_lean,
@@ -31,19 +35,19 @@ from EIGEN_HOLO.holo.container import (
 from EIGEN_HOLO.holo.container.cli import run_cli
 
 
-def test_boundary_law_lean_437_all_54_theorems_zero_warnings() -> None:
+def test_boundary_law_lean_437_all_58_theorems_zero_warnings() -> None:
     res = verify_boundary_law_lean(run_compiler=True)
     assert res["ok"] is True
     assert res["non_ascii_bytes"] == 0
     assert res["zero_sorry"] is True
     assert res["zero_native_decide"] is True
     assert res["zero_bv_decide"] is True
-    assert res["n_declared_theorems"] == 54
+    assert res["n_declared_theorems"] == 58
     if res["lean_executed"]:
         assert res["returncode"] == 0
         assert res["stderr_lines"] == []
         assert res["warning_count"] == 0
-        assert res["n_axiom_reports"] == 54
+        assert res["n_axiom_reports"] == 58
         assert res["zero_sorryAx"] is True
         assert res["zero_nonstandard_axioms"] is True
 
@@ -129,7 +133,10 @@ def test_three_layer_support_normalized_compass_benchmark_and_decoy_rejection(ca
 
     d3 = res["domain3_track2_eigenbuddy_cat0_consolidation"]
     assert d3["ctop_proportional_max_decoy_drift"] <= 1e-12
+    assert d3["gate_then_barycenter_max_decoy_drift"] <= 1e-12
     assert d3["mse_improvement_factor_vs_raw_Ggeom"] >= 15.0
+    assert d3["gate_then_barycenter_gain_vs_raw_Ggeom"] >= 25.0
+    assert abs(d3["clean_no_decoy_control_mse"]["gate_then_barycenter"] - d3["clean_no_decoy_control_mse"]["uniform"]) <= 1e-6
     assert d3["adversarial_decoy_heldout_mse"]["ctop_proportional"] < d3["adversarial_decoy_heldout_mse"]["ctop_softmax"]
 
     # Direct sub-pigeonhole fallback check on compute_support_normalized_cat0_barycenter
@@ -152,6 +159,56 @@ def test_three_layer_support_normalized_compass_benchmark_and_decoy_rejection(ca
     assert cli_payload["ok"] is True
 
 
+def test_phase21_three_strike_suite_poly_walsh_and_native_hybrid_arena(capsys) -> None:
+    # Strike 1: Gate-then-Barycenter attains exact Cauchy-Schwarz factor 1.0 and 0 decoy drift
+    m1 = np.ones((4, 4), dtype=np.float64)
+    m2 = 5.0 * np.ones((4, 4), dtype=np.float64)
+    m_bad = -9999.0 * np.ones((4, 4), dtype=np.float64)
+    gtb = compute_gate_then_barycenter_cat0([m1, m2, m_bad], primary_scores=[0.05, 0.95, 0.0])
+    assert gtb["n_survivors"] == 2 and gtb["n_decoys_zeroed"] == 1
+    assert gtb["cauchy_schwarz_variance_factor"] == 1.0
+    assert np.allclose(gtb["barycenter"], 3.0 * np.ones((4, 4)))
+
+    # Strike 3A: Direct literal weight compilation (0 grad steps, 100% exact)
+    lit = compile_literal_eigenbuddy_weights(mod_p=11, parity_bits=4, kv_dim=16)
+    assert lit["ok"] is True and lit["grad_steps"] == 0
+    assert lit["mod_add_complex_phase"]["exact_accuracy"] == 1.0
+    assert lit["parity_relu_mlp"]["exact_accuracy"] == 1.0
+    assert lit["hadamard_kv_associative"]["max_abs_err"] <= 1e-12
+
+    # Full Phase-21 Three-Strike Suite (Strike 2 T=4..22+ unbiased Walsh + Strike 3B native hybrid arena)
+    suite = run_phase21_three_strike_suite(seed=20261225, n_arena_seeds=6)
+    assert suite["ok"] is True
+    s2 = suite["strike2_polynomial_unbiased_walsh"]
+    assert s2["ok"] is True
+    assert s2["m4_stella_exact"]["W4_walsh_unbiased"] == 0.0
+    assert s2["t6_uniform_odd_null"]["poly_compass_score"] <= 1e-4
+    assert s2["t6_cloned_decoy"]["f2_full_rank"] is False
+    assert s2["t6_cloned_decoy"]["poly_compass_score"] == 0.0
+    assert s2["alt8_t8_8k"]["W4_walsh_unbiased"] > 0.0002
+    if s2["catos_v439_m6_t22_audit"]["present"]:
+        t22 = s2["catos_v439_m6_t22_audit"]
+        assert t22["ok"] is True
+        assert t22["catos_m6_sym2_f8_t22_exact"]["f2_affine_rank"] == 21
+        assert t22["W4_signal_to_random_ratio"] > 15.0
+        assert t22["cloned_slot_t22_decoy"]["poly_compass_score"] == 0.0
+
+    s3 = suite["strike3b_native_eigenbuddy_hybrid_arena"]
+    assert s3["ok"] is True
+    assert s3["blind_two_channel_perfect_7of7_seeds"] == "6/6"
+    assert s3["gate_then_barycenter_max_decoy_drift"] <= 1e-12
+    assert s3["poisoned_pool_virgin_eval"]["gate_then_barycenter"]["mean_virgin_acc"] >= 0.85
+    assert s3["poisoned_pool_virgin_eval"]["gate_then_barycenter"]["mean_virgin_acc"] == (
+        s3["clean_pool_virgin_eval"]["uniform_clean"]["mean_virgin_acc"]
+    )
+
+    # CLI smoke test for `phase21-strikes`
+    rc = run_cli(["phase21-strikes", "--n-arena-seeds", "3"])
+    assert rc == 0
+    cli_p21 = json.loads(capsys.readouterr().out)
+    assert cli_p21["ok"] is True
+
+
 def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, capsys) -> None:
     priv, pub = generate_ed25519_keypair()
     _, wrong_pub = generate_ed25519_keypair()
@@ -167,7 +224,7 @@ def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, cap
     assert sealed["ok"] is True
     assert sealed["signature_verified"] is True
     assert sealed["proof_bundle_verified"] is True
-    assert sealed["proof_bundle"]["proof_id"] == "UnifiedBoundaryLawV5.all_54_theorems"
+    assert sealed["proof_bundle"]["proof_id"] == "UnifiedBoundaryLawV5.all_58_theorems"
     assert out_holo.exists()
 
     laws = sealed["audit"]["laws"]
@@ -178,14 +235,15 @@ def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, cap
     assert laws["law3_closure_extremality_and_catalytic_duality"]["catos_v437_bipartite_and_cook_mertz_e4_bridge"]["ok"] is True
     assert laws["law3_closure_extremality_and_catalytic_duality"]["cook_mertz_f7_quartic_e5_and_height2"]["ok"] is True
     assert laws["law3_closure_extremality_and_catalytic_duality"]["three_layer_support_normalized_compass"]["ok"] is True
+    assert laws["law3_closure_extremality_and_catalytic_duality"]["phase21_three_strike_suite"]["ok"] is True
     assert laws["law4_entropy_primacy_and_noncollapsing_height"]["ok"] is True
     assert laws["law5_cat0_nonassociativity_and_barycenter"]["ok"] is True
     assert sealed["audit"]["c_wall_0_to_4_crossed"] is False
 
     # Fail-closed loader check: succeeds with right key, fails with wrong key
     loaded = load_and_verify_boundary_law_cartridge(out_holo, pub)
-    assert loaded["ok"] is True and loaded["n_lean_theorems"] == 54
-    assert loaded["n_controls_passed"] == 9
+    assert loaded["ok"] is True and loaded["n_lean_theorems"] == 58
+    assert loaded["n_controls_passed"] == 10
     assert "boundary_law.catos_v437_alt8_codes" in loaded["witness_tensor_shapes"]
     with pytest.raises(ValueError):
         load_and_verify_boundary_law_cartridge(out_holo, wrong_pub)
@@ -226,10 +284,10 @@ def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) 
     with pytest.raises(ValueError):
         rt.consolidate_cat0_certified(np.zeros((8, 8), dtype=np.float32), [np.ones((8, 8), dtype=np.float32)] * 3)
 
-    # 3. Seal & load verified Ed25519 cartridge into runtime (run_lean=False keeps test fast; 54/54 tested above)
+    # 3. Seal & load verified Ed25519 cartridge into runtime (run_lean=False keeps test fast; 58/58 tested above)
     sealed_rt = rt.seal_boundary_law_cartridge(run_lean=False, n_mc=20, n_f7_samples=200_000)
     assert sealed_rt["ok"] is True
-    assert sealed_rt["cert"]["n_lean_theorems"] == 54
+    assert sealed_rt["cert"]["n_lean_theorems"] == 58
 
     # 4. Enforce all 5 certified Boundary-Crossing Laws + quantitative 3-layer support-hole gate
     assert rt.gate_action_by_boundary_law("readout_parity_check", {"requires_odd_phase": True, "channel_is_even_only": True})["allowed"] is False
@@ -271,9 +329,9 @@ def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) 
     merged, meta = rt.consolidate_cat0_certified(w0, specs)
     assert merged.shape == (16, 16)
     assert meta["boundary_law_gate"]["allowed"] is True
-    assert meta["boundary_law_gate"]["proof_id"] == "UnifiedBoundaryLawV5.all_54_theorems"
+    assert meta["boundary_law_gate"]["proof_id"] == "UnifiedBoundaryLawV5.all_58_theorems"
 
-    # 6. Top-shell proportional CAT(0) consolidation zeroes huge adversarial decoy with EXACT zero drift!
+    # 6. Top-shell proportional & Gate-then-Barycenter CAT(0) zero huge adversarial decoy with EXACT zero drift!
     huge_decoy = w0 + 1000.0 * np.ones((16, 16), dtype=np.float32)
     merged_clean, _ = rt.consolidate_cat0_top_shell_weighted(
         w0, specs, top_shell_scores=[0.195, 0.299, 0.051], save_name="clean_top_shell.holo"
@@ -287,3 +345,30 @@ def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) 
     assert meta_dec["top_shell_weighting"]["n_decoys_zeroed"] == 1
     assert meta_dec["top_shell_weighting"]["weights"][3] == 0.0
     assert float(np.max(np.abs(merged_with_decoy - merged_clean))) <= 1e-6
+
+    # 7. Gate-then-Barycenter achieves BOTH exact 0 decoy drift AND exact 1.0 Cauchy-Schwarz factor (= clean uniform!)
+    gtb_merged, meta_gtb = rt.consolidate_cat0_gate_then_barycenter(
+        w0,
+        specs + [huge_decoy],
+        gate_scores=[0.051, 0.299, 0.195, 0.0],
+        save_name="decoy_gtb.holo",
+    )
+    assert meta_gtb["gate_then_barycenter"]["n_survivors"] == 3
+    assert meta_gtb["gate_then_barycenter"]["n_decoys_zeroed"] == 1
+    assert meta_gtb["gate_then_barycenter"]["cauchy_schwarz_variance_factor"] == 1.0
+    assert float(np.max(np.abs(gtb_merged - merged))) <= 1e-5
+
+    # 8. Runtime literal weight compilation & .holo v5 adapter-bank packing work with zero PyTorch!
+    lit_rt = rt.compile_literal_weights(mod_p=7, parity_bits=4, kv_dim=16)
+    assert lit_rt["ok"] is True and lit_rt["grad_steps"] == 0
+    pack_res = rt.pack_specialists(
+        {
+            f"spec_{i}": (
+                rng.normal(0.0, 0.2, size=(16, 2)).astype(np.float32),
+                rng.normal(0.0, 0.2, size=(2, 16)).astype(np.float32),
+            )
+            for i in range(4)
+        },
+        rank=2,
+    )
+    assert pack_res["n_skills"] == 4

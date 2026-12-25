@@ -420,6 +420,335 @@ def compute_support_normalized_cat0_barycenter(
     }
 
 
+def compute_gate_then_barycenter_cat0(
+    basin_matrices: Sequence[np.ndarray],
+    primary_scores: Sequence[float],
+    fallback_scores: Optional[Sequence[float]] = None,
+    gate_threshold: float = 1e-12,
+    mode: str = "gate_then_barycenter",
+) -> Dict[str, Any]:
+    """Strike-1 Minimax Gate-then-Barycenter CAT(0) Consolidation (Lean Theorems 55-57:
+    `cauchy_schwarz_sum_sq_nat`, `cauchy_schwarz_strict_if_nonuniform`,
+    `gate_then_barycenter_minimax_and_zero_decoy_drift`).
+
+    Separates admissibility from aggregation:
+      1. Hard 3-Layer Gate assigns EXACT weight `0.0` (zero drift) to every trap/decoy
+         (`score <= gate_threshold`), with fallback to `fallback_scores` if all primary
+         scores vanish (e.g. sub-pigeonhole witnesses like `m4_stella`).
+      2. On the surviving admissible set `S`:
+         - `mode="gate_then_barycenter"` (default): exact uniform `1 / |S|` CAT(0)
+           barycenter (attains the exact Cauchy-Schwarz variance lower bound on clean
+           equal-noise pools: ZERO clean-pool variance tax!).
+         - `mode="proportional"`: score-proportional `s_k / sum_{j in S} s_j` weighting.
+    """
+    if len(basin_matrices) < 2 or len(basin_matrices) != len(primary_scores):
+        raise ValueError("Require K >= 2 basin_matrices matching primary_scores length")
+    if mode not in ("gate_then_barycenter", "proportional"):
+        raise ValueError(f"Unsupported mode: {mode!r}")
+
+    mats = [np.asarray(m, dtype=np.float64) for m in basin_matrices]
+    p_sc = np.asarray(primary_scores, dtype=np.float64)
+    thr = float(gate_threshold)
+    mask = p_sc > thr
+    weight_source = "primary_gated_uniform" if mode == "gate_then_barycenter" else "primary_proportional"
+    active_scores = p_sc
+
+    if not bool(np.any(mask)):
+        if fallback_scores is not None and len(fallback_scores) == len(mats):
+            f_sc = np.asarray(fallback_scores, dtype=np.float64)
+            f_mask = f_sc > thr
+            if bool(np.any(f_mask)):
+                mask = f_mask
+                active_scores = f_sc
+                weight_source = "fallback_gated_uniform" if mode == "gate_then_barycenter" else "fallback_proportional"
+            else:
+                mask = np.ones(len(mats), dtype=bool)
+                weight_source = "uniform_fallback"
+        else:
+            mask = np.ones(len(mats), dtype=bool)
+            weight_source = "uniform_fallback"
+
+    if mode == "gate_then_barycenter" or weight_source == "uniform_fallback":
+        w = mask.astype(np.float64) / float(np.sum(mask))
+    else:
+        pos = np.where(mask, np.maximum(active_scores, 0.0), 0.0)
+        w = pos / float(np.sum(pos))
+
+    bary = np.zeros_like(mats[0])
+    for wk, mk in zip(w, mats):
+        if float(wk) > 0.0:
+            bary += float(wk) * mk
+
+    n_zeroed = int(np.sum(w == 0.0))
+    active_idx = [i for i, wi in enumerate(w) if float(wi) > 0.0]
+    n_surv = len(active_idx)
+    # Cauchy-Schwarz variance factor K_surv * sum(w_i^2) >= 1.0 (exact 1.0 for equal survivors!)
+    cs_var_factor = float(n_surv) * float(np.sum(w ** 2)) if n_surv > 0 else 1.0
+    return {
+        "mode": mode,
+        "weight_source": weight_source,
+        "weights": [round(float(x), 8) for x in w],
+        "n_survivors": n_surv,
+        "n_decoys_zeroed": n_zeroed,
+        "active_indices": active_idx,
+        "cauchy_schwarz_variance_factor": round(cs_var_factor, 8),
+        "barycenter": bary,
+    }
+
+
+def _f2_affine_rank(y_bits: np.ndarray, max_rows: int = 8192) -> int:
+    """Exact F_2 affine rank of binary (N, T) rows in O(min(N, max_rows) * T^2) time,
+    zero 2^T table allocation. Detects cloned bits and linear-subspace holes at ANY T."""
+    arr = np.asarray(y_bits, dtype=np.uint8) & 1
+    if arr.ndim != 2 or arr.shape[0] <= 1:
+        return 0
+    t_len = int(arr.shape[1])
+    shifted = arr[1:] ^ arr[0:1]
+    step = max(1, shifted.shape[0] // max(int(max_rows), 1))
+    rows = shifted[::step]
+    basis: Dict[int, np.ndarray] = {}
+    for r in rows:
+        v = r.copy()
+        while True:
+            nz = np.flatnonzero(v)
+            if nz.size == 0:
+                break
+            piv = int(nz[0])
+            if piv in basis:
+                v ^= basis[piv]
+            else:
+                basis[piv] = v
+                if len(basis) == t_len:
+                    return t_len
+                break
+    return len(basis)
+
+
+def _renyi2_collision_support(y_bits: np.ndarray, odd_parity_exact: bool) -> Dict[str, Any]:
+    """Table-free O(N log N) unbiased Renyi-2 collision entropy & effective support coverage
+    working at arbitrary T (via packed byte keys; zero q^T allocation)."""
+    arr = np.asarray(y_bits, dtype=np.uint8) & 1
+    n_samples, t_len = int(arr.shape[0]), int(arr.shape[1])
+    packed = np.packbits(arr, axis=1)
+    view = np.ascontiguousarray(packed).view(np.dtype((np.void, packed.shape[1]))).ravel()
+    _, counts = np.unique(view, return_counts=True)
+    c64 = counts.astype(np.float64)
+    pairs = float(np.sum(c64 * (c64 - 1.0)))
+    tot_pairs = float(n_samples) * float(max(n_samples - 1, 1))
+    log2_c = float(t_len - 1) if odd_parity_exact else float(t_len)
+    if pairs <= 0.0:
+        return {
+            "nnz_observed": int(counts.size),
+            "collision_pairs": 0,
+            "collision_regime": "sparse_uncollided",
+            "H2_renyi_bits": None,
+            "rho_eff_renyi2": None,
+            "log2_manifold": log2_c,
+        }
+    p_coll = pairs / tot_pairs
+    h2 = -math.log2(p_coll)
+    rho_eff = min(1.0, 2.0 ** (h2 - log2_c))
+    return {
+        "nnz_observed": int(counts.size),
+        "collision_pairs": int(pairs // 2),
+        "collision_regime": "colliding",
+        "H2_renyi_bits": round(h2, 6),
+        "rho_eff_renyi2": round(rho_eff, 6),
+        "log2_manifold": log2_c,
+    }
+
+
+def score_polynomial_unbiased_walsh_compass(
+    y_mat: np.ndarray,
+    max_order: int = 4,
+    exact_population: bool = False,
+    max_w4_tuples: int = 2048,
+    seed: int = 20261225,
+) -> Dict[str, Any]:
+    """Strike-2 Polynomial-Time Unbiased U-Statistic Walsh-Fourier + F_2-Rank + Renyi-2
+    Support-Hole Compass (Lean Theorem 58: `unbiased_ustat_sq_sum_identity`).
+
+    Breaks the exponential O(q^T) Amari IPF wall cleanly (scales to T = 12, 18, 22, 38+
+    with ZERO 2^T state table!) AND kills finite-sample Miller-Madow bias via exact
+    U-statistics `((sum u)^2 - sum u^2) / (N (N - 1))`:
+      - Expected unbiased energy on uniform parity noise is IDENTICALLY 0.0 at every N >= 2;
+      - Respects CatOS v4.38 Pigeonhole complement duality on odd parity (`k_max = floor(T/2)`);
+      - Computes Wick-subtracted connected 4th-order cumulant energy `K4_connected_unbiased`
+        (separating genuine 4-body synergy like CatOS v4.39 T=22 from disconnected 2-body pairs);
+      - Catches cloned/linear-subspace support holes at ANY T via exact F_2 affine rank.
+    """
+    arr = np.asarray(y_mat, dtype=np.uint8) & 1
+    if arr.ndim != 2 or arr.shape[1] < 3:
+        raise ValueError("y_mat must have shape (N, T) with T >= 3")
+    n_samples, t_len = int(arr.shape[0]), int(arr.shape[1])
+    w_row = np.sum(arr, axis=1)
+    odd_frac = float(np.mean((w_row & 1) == 1))
+    odd_exact = abs(odd_frac - 1.0) <= 1e-12
+    k_max = t_len - ((t_len + 1) // 2)
+    eff_max_k = min(int(max_order), k_max)
+
+    z = (2.0 * arr.astype(np.float64)) - 1.0
+    mu = np.mean(z, axis=0)
+    zc = z - mu[None, :]
+    zc2 = zc ** 2
+
+    def _ustat_spin_sq(means_arr: np.ndarray) -> np.ndarray:
+        sq = means_arr ** 2
+        if exact_population:
+            return sq
+        return (float(n_samples) * sq - 1.0) / float(max(n_samples - 1, 1))
+
+    def _ustat_general_sq(sum_u: np.ndarray, sum_u2: np.ndarray) -> np.ndarray:
+        if exact_population:
+            return (sum_u / float(n_samples)) ** 2
+        return (sum_u ** 2 - sum_u2) / (float(n_samples) * float(max(n_samples - 1, 1)))
+
+    # Order 2 (exact O(N T^2)) + covariance matrix for Wick subtraction
+    cov_mat = (zc.T @ zc) / float(n_samples)
+    iu2 = np.triu_indices(t_len, k=1)
+    s2_raw = (z.T @ z)[iu2]
+    w2_unb = float(np.sum(_ustat_spin_sq(s2_raw / float(n_samples))))
+    s2_c = (zc.T @ zc)[iu2]
+    s2_c2 = (zc2.T @ zc2)[iu2]
+    c2_unb = float(np.sum(_ustat_general_sq(s2_c, s2_c2)))
+
+    # Order 3 (exact O(N T^3))
+    w3_unb = 0.0
+    c3_unb = 0.0
+    if eff_max_k >= 3:
+        for i in range(t_len - 2):
+            zi = z[:, i : i + 1]
+            zr = z[:, i + 1 :]
+            iu = np.triu_indices(t_len - 1 - i, k=1)
+            w3_unb += float(np.sum(_ustat_spin_sq(((zi * zr).T @ zr)[iu] / float(n_samples))))
+
+            zci = zc[:, i : i + 1]
+            zcr = zc[:, i + 1 :]
+            pc = zci * zcr
+            mc = (pc.T @ zcr)[iu]
+            mc2 = ((pc ** 2).T @ (zcr ** 2))[iu]
+            c3_unb += float(np.sum(_ustat_general_sq(mc, mc2)))
+        if odd_exact and t_len == 6:
+            w3_unb *= 0.5
+            c3_unb *= 0.5
+
+    # Order 4 (exact if C(T,4) <= max_w4_tuples, else deterministic uniform sample scaled)
+    w4_unb = 0.0
+    k4_conn_unb = 0.0
+    w4_sampled = False
+    n_k4_terms = 0
+    k4_scale = 1.0
+    if eff_max_k >= 4:
+        n_comb4 = math.comb(t_len, 4)
+        if n_comb4 <= max_w4_tuples:
+            n_k4_terms = n_comb4
+            for i in range(t_len - 3):
+                for j in range(i + 1, t_len - 2):
+                    zij = (z[:, i] * z[:, j])[:, None]
+                    zr = z[:, j + 1 :]
+                    iu = np.triu_indices(t_len - 1 - j, k=1)
+                    w4_unb += float(np.sum(_ustat_spin_sq(((zij * zr).T @ zr)[iu] / float(n_samples))))
+
+                    # Connected 4th cumulant: subtract disconnected 2-body Wick pairs per quadruple
+                    zcij = (zc[:, i] * zc[:, j])[:, None]
+                    zcr = zc[:, j + 1 :]
+                    pc = zcij * zcr
+                    mc = (pc.T @ zcr)[iu]
+                    mc2 = ((pc ** 2).T @ (zcr ** 2))[iu]
+                    # Wick matrix for fixed (i, j) over pairs (a, b) with j < a < b
+                    idx_a = j + 1 + iu[0]
+                    idx_b = j + 1 + iu[1]
+                    wick = (
+                        cov_mat[i, j] * cov_mat[idx_a, idx_b]
+                        + cov_mat[i, idx_a] * cov_mat[j, idx_b]
+                        + cov_mat[i, idx_b] * cov_mat[j, idx_a]
+                    )
+                    # Subtract Wick from centered raw product u_a = zc_i*zc_j*zc_a*zc_b - wick
+                    sum_u_conn = mc - float(n_samples) * wick
+                    sum_u2_conn = mc2 - 2.0 * wick * mc + float(n_samples) * (wick ** 2)
+                    k4_conn_unb += float(np.sum(_ustat_general_sq(sum_u_conn, sum_u2_conn)))
+            if odd_exact and t_len == 8:
+                w4_unb *= 0.5
+                k4_conn_unb *= 0.5
+                n_k4_terms = n_comb4 // 2
+        else:
+            w4_sampled = True
+            rng = np.random.default_rng(seed)
+            seen = set()
+            tuples = []
+            while len(tuples) < max_w4_tuples:
+                idx4 = tuple(sorted(rng.choice(t_len, size=4, replace=False).tolist()))
+                if idx4 not in seen:
+                    seen.add(idx4)
+                    tuples.append(idx4)
+            idx_arr = np.array(tuples, dtype=np.int64)
+            acc_w4 = 0.0
+            acc_k4 = 0.0
+            for st in range(0, len(tuples), 256):
+                ch = idx_arr[st : st + 256]
+                i0, i1, i2, i3 = ch[:, 0], ch[:, 1], ch[:, 2], ch[:, 3]
+                pz = z[:, i0] * z[:, i1] * z[:, i2] * z[:, i3]
+                acc_w4 += float(np.sum(_ustat_spin_sq(np.mean(pz, axis=0))))
+                wick = (
+                    cov_mat[i0, i1] * cov_mat[i2, i3]
+                    + cov_mat[i0, i2] * cov_mat[i1, i3]
+                    + cov_mat[i0, i3] * cov_mat[i1, i2]
+                )
+                pzc = (zc[:, i0] * zc[:, i1] * zc[:, i2] * zc[:, i3]) - wick[None, :]
+                acc_k4 += float(np.sum(_ustat_general_sq(np.sum(pzc, axis=0), np.sum(pzc ** 2, axis=0))))
+            k4_scale = float(n_comb4) / float(len(tuples))
+            n_k4_terms = len(tuples)
+            w4_unb = acc_w4 * k4_scale
+            k4_conn_unb = acc_k4 * k4_scale
+
+    f2_rk = _f2_affine_rank(arr)
+    exp_rk = (t_len - 1) if odd_exact else t_len
+    f2_full = bool(f2_rk >= exp_rk)
+    col = _renyi2_collision_support(arr, odd_exact)
+    rho_proxy = float(col["rho_eff_renyi2"]) if col["rho_eff_renyi2"] is not None else (float(f2_rk) / float(max(exp_rk, 1)))
+
+    # Analytic null standard error of unbiased U-statistic energy sum: SE_0 = scale * sqrt(2 * M) / N
+    if exact_population:
+        se_c3 = 0.0
+        se_k4 = 0.0
+    else:
+        n_k3_terms = (math.comb(t_len, 3) // 2) if (odd_exact and t_len == 6) else (math.comb(t_len, 3) if eff_max_k >= 3 else 0)
+        se_c3 = math.sqrt(2.0 * float(n_k3_terms)) / float(max(n_samples, 1)) if n_k3_terms > 0 else 0.0
+        se_k4 = k4_scale * math.sqrt(2.0 * float(n_k4_terms)) / float(max(n_samples, 1)) if n_k4_terms > 0 else 0.0
+
+    c2_pos = max(0.0, c2_unb)
+    c3_sig = max(0.0, c3_unb - 2.5 * se_c3)
+    k4_sig = max(0.0, k4_conn_unb - 2.5 * se_k4)
+    high_sig = c3_sig + k4_sig
+    share_high = high_sig / max(c2_pos + high_sig, 1e-18)
+    rank_gate = 1.0 if f2_full else 0.0
+    poly_score = rank_gate * rho_proxy * math.sqrt(high_sig) * share_high
+    z_k4 = float(k4_conn_unb / se_k4) if se_k4 > 0.0 else (float("inf") if k4_conn_unb > 0.0 else 0.0)
+
+    return {
+        "n_samples": n_samples,
+        "T": t_len,
+        "pigeonhole_k_max": int(k_max),
+        "odd_parity_frac": round(odd_frac, 6),
+        "f2_affine_rank": int(f2_rk),
+        "expected_f2_rank": int(exp_rk),
+        "f2_full_rank": f2_full,
+        "collision_support": col,
+        "W2_walsh_unbiased": round(w2_unb, 8),
+        "W3_walsh_unbiased": round(w3_unb, 8),
+        "W4_walsh_unbiased": round(w4_unb, 8),
+        "W4_sampled": w4_sampled,
+        "C2_cumulant_unbiased": round(c2_unb, 8),
+        "C3_cumulant_unbiased": round(c3_unb, 8),
+        "K4_connected_unbiased": round(k4_conn_unb, 8),
+        "null_se_C3": round(se_c3, 8),
+        "null_se_K4": round(se_k4, 8),
+        "z_K4_above_null": round(z_k4, 3) if math.isfinite(z_k4) else None,
+        "higher_order_share_unbiased": round(share_high, 6),
+        "poly_compass_score": round(poly_score, 8),
+    }
+
+
 def compute_e3_weighted_cat0_barycenter(
     basin_matrices: Sequence[np.ndarray],
     compass_scores: Sequence[float],

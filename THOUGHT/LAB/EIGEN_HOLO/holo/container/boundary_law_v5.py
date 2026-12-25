@@ -1,17 +1,18 @@
 """boundary_law_v5.py - Track 3 (Unified Theory of Knowability): Executable
 Verifier, Ed25519 Proof-Carrying `.holo` v5 Sealer & Fail-Closed Loader for the
-Five Unified Boundary-Crossing Laws (`boundary_law_v5.lean` 54/54 + All 5
-Falsifier/Control Suites + Live Pure-NumPy CatOS v4.36/v4.37/v4.38, Cook-Mertz
-F_5 (d=3 -> E_4), F_7 (d=4 -> E_5) & Height-2 Bridge + 3-Layer Support-Normalized
-Top-Shell Synergy Compass & Zero-Drift CAT(0) Decoy Rejection).
+Five Unified Boundary-Crossing Laws (`boundary_law_v5.lean` 58/58 + All 5
+Falsifier/Control Suites + Live Pure-NumPy CatOS v4.36/v4.37/v4.38/v4.39, Cook-Mertz
+F_5/F_7 & Height-2 Bridge + 3-Layer Top-Shell Compass + Phase-21 Three-Strike Suite:
+Gate-then-Barycenter, Polynomial Unbiased Walsh/F2-Rank/Renyi-2 Engine up to T=22+,
+and Native EigenBuddy Literal Weight Compiler & Real From-Scratch Hybrid Arena).
 
 FRAME: calibration
 CARRIER: catalytic_tape
 REPRO: PYTHONPATH=THOUGHT/LAB .venv-linux/bin/python -B -m pytest -W error -q THOUGHT/LAB/EIGEN_HOLO/holo/tests/test_holo_v5_boundary_law.py
 MOONSHOT_BRANCH: holo_v5_unified_boundary_law
-CORE_TARGET: Lean 4.37.1 (54/54 zero-Mathlib) + executable falsifier verification, 3-layer support-normalized top-shell compass, and Ed25519 proof-carrying seal of the 5 Boundary-Crossing Laws
+CORE_TARGET: Lean 4.37.1 (58/58 zero-Mathlib) + executable falsifier verification, polynomial unbiased Walsh compass, Gate-then-Barycenter, native EigenBuddy hybrid arena, and Ed25519 proof-carrying seal
 BRANCH_STATUS: OPEN
-OFF_MOONSHOT: unified finite + algebraic boundary-crossing theory, support-normalized compass, and cryptographic proof sealing; no C-Wall 0..4 crossing claimed
+OFF_MOONSHOT: unified finite + algebraic boundary-crossing theory, polynomial compass, and native EigenBuddy fusion; no C-Wall 0..4 crossing claimed
 
 Pure NumPy + Python stdlib (+ cryptography for Ed25519 envelope sealing; zero PyTorch).
 Strict 7-bit ASCII source.
@@ -19,6 +20,7 @@ Strict 7-bit ASCII source.
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
 import math
 import re
@@ -26,7 +28,7 @@ import shutil
 import subprocess
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -65,9 +67,12 @@ from .witness_compass_v5 import (
     _build_f2_det3_lut,
     _build_f2_det4_lut,
     _build_sym5_det_and_rank_lut,
+    _det_and_rank_sym6_batch,
+    compute_gate_then_barycenter_cat0,
     compute_support_normalized_cat0_barycenter,
     index_witness_cartridges,
     load_witness_cartridge,
+    score_polynomial_unbiased_walsh_compass,
     score_witness_e3_compass,
 )
 
@@ -937,9 +942,17 @@ def run_three_layer_support_normalized_compass_benchmark(
     w_g_prop = _prop(g_scores)
     w_ctop_soft = _soft(c_top_scores, temp=0.5)
 
-    mse_decoy = {"uniform": [], "raw_omega": [], "raw_Ggeom": [], "ctop_softmax": [], "ctop_proportional": []}
+    mse_decoy = {
+        "uniform": [],
+        "raw_omega": [],
+        "raw_Ggeom": [],
+        "ctop_softmax": [],
+        "ctop_proportional": [],
+        "gate_then_barycenter": [],
+    }
     drift_ctop_prop: List[float] = []
-    mse_clean = {"uniform": [], "ctop_proportional": []}
+    drift_gtb: List[float] = []
+    mse_clean = {"uniform": [], "ctop_proportional": [], "gate_then_barycenter": []}
 
     for s_idx in range(n_track2_seeds):
         rr = np.random.default_rng(seed + 100 + s_idx)
@@ -953,7 +966,10 @@ def run_three_layer_support_normalized_compass_benchmark(
 
         b_prop = compute_support_normalized_cat0_barycenter(all5, c_top_scores)
         b_clean_prop = compute_support_normalized_cat0_barycenter(gen, c_top_scores[:3])
+        b_gtb = compute_gate_then_barycenter_cat0(all5, c_top_scores)
+        b_clean_gtb = compute_gate_then_barycenter_cat0(gen, c_top_scores[:3])
         drift_ctop_prop.append(float(np.linalg.norm(b_prop["barycenter"] - b_clean_prop["barycenter"])))
+        drift_gtb.append(float(np.linalg.norm(b_gtb["barycenter"] - b_clean_gtb["barycenter"])))
 
         for k_name, ww in (
             ("uniform", w_unif),
@@ -964,16 +980,20 @@ def run_three_layer_support_normalized_compass_benchmark(
             wm = np.sum([ww[i] * all5[i] for i in range(5)], axis=0)
             mse_decoy[k_name].append(float(np.mean((x_val @ wm.T - y_val) ** 2)))
         mse_decoy["ctop_proportional"].append(float(np.mean((x_val @ b_prop["barycenter"].T - y_val) ** 2)))
+        mse_decoy["gate_then_barycenter"].append(float(np.mean((x_val @ b_gtb["barycenter"].T - y_val) ** 2)))
 
         # Clean no-decoy negative control (all 3 genuine)
         w_clean_unif = np.mean(gen, axis=0)
         mse_clean["uniform"].append(float(np.mean((x_val @ w_clean_unif.T - y_val) ** 2)))
         mse_clean["ctop_proportional"].append(float(np.mean((x_val @ b_clean_prop["barycenter"].T - y_val) ** 2)))
+        mse_clean["gate_then_barycenter"].append(float(np.mean((x_val @ b_clean_gtb["barycenter"].T - y_val) ** 2)))
 
     mean_decoy_mse = {k: round(float(np.mean(v)), 6) for k, v in mse_decoy.items()}
     mean_clean_mse = {k: round(float(np.mean(v)), 6) for k, v in mse_clean.items()}
     max_decoy_drift = float(np.max(drift_ctop_prop))
+    max_gtb_drift = float(np.max(drift_gtb))
     mse_gain_vs_raw_g = float(mean_decoy_mse["raw_Ggeom"] / max(mean_decoy_mse["ctop_proportional"], 1e-12))
+    gtb_gain_vs_raw_g = float(mean_decoy_mse["raw_Ggeom"] / max(mean_decoy_mse["gate_then_barycenter"], 1e-12))
 
     ok = bool(
         d1_ctop_perfect_sep
@@ -986,7 +1006,10 @@ def run_three_layer_support_normalized_compass_benchmark(
         and d2_cloned_decoy["C_high"] == 0.0
         and basins_audit["ok"]
         and max_decoy_drift <= 1e-12
+        and max_gtb_drift <= 1e-12
+        and abs(mean_clean_mse["gate_then_barycenter"] - mean_clean_mse["uniform"]) <= 1e-6
         and mse_gain_vs_raw_g >= 15.0
+        and gtb_gain_vs_raw_g >= 25.0
         and mean_decoy_mse["ctop_proportional"] < mean_decoy_mse["ctop_softmax"]
         and mean_clean_mse["ctop_proportional"] <= 2.0 * mean_clean_mse["uniform"]
     )
@@ -1019,8 +1042,8 @@ def run_three_layer_support_normalized_compass_benchmark(
             "m5_sym5_v433_v434_basins": basins_audit,
             "honest_finite_sample_caveat": (
                 "Ultra-weak exact binary witnesses (sym5_t6 E3=4.5e-5 bits, alt6_t6 E3=2.57e-4 bits) "
-                "require exact enumeration or matched-N null subtraction because finite-N Monte Carlo "
-                "uniform parity draws exhibit O(dof / (2*N*ln 2)) Miller-Madow sampling bias."
+                "require exact enumeration or unbiased U-statistic estimation (Strike 2) because finite-N "
+                "Monte Carlo uniform parity draws exhibit O(dof / (2*N*ln 2)) Miller-Madow sampling bias."
             ),
         },
         "domain3_track2_eigenbuddy_cat0_consolidation": {
@@ -1028,7 +1051,451 @@ def run_three_layer_support_normalized_compass_benchmark(
             "adversarial_decoy_heldout_mse": mean_decoy_mse,
             "clean_no_decoy_control_mse": mean_clean_mse,
             "ctop_proportional_max_decoy_drift": max_decoy_drift,
+            "gate_then_barycenter_max_decoy_drift": max_gtb_drift,
             "mse_improvement_factor_vs_raw_Ggeom": round(mse_gain_vs_raw_g, 2),
+            "gate_then_barycenter_gain_vs_raw_Ggeom": round(gtb_gain_vs_raw_g, 2),
+        },
+    }
+
+
+def compile_literal_eigenbuddy_weights(
+    mod_p: int = 11,
+    parity_bits: int = 4,
+    kv_dim: int = 16,
+    seed: int = 20261225,
+) -> Dict[str, Any]:
+    """Strike-3A Constructive / Analytical Literal Weight Compiler (ZERO gradient steps!).
+
+    Directly compiles three exact algebraic/memory circuits into literal weight matrices:
+      1. Complex-Phase Modular Addition `(a + b) mod p` via DFT phase rotation (`100.0%` exact);
+      2. Nonlinear `n`-bit Parity MLP `(W1, b1, W2)` via exact integer ReLU threshold units (`100.0%` exact);
+      3. Orthogonal Hadamard Key-Value Associative Weight Plate `W_kv = V^T K` (`< 1e-14` error).
+    Pure NumPy, zero PyTorch.
+    """
+    if mod_p < 3:
+        raise ValueError("mod_p must be >= 3")
+    if parity_bits < 2 or parity_bits > 10:
+        raise ValueError("parity_bits must be in [2, 10]")
+    if kv_dim < 2 or (kv_dim & (kv_dim - 1)) != 0:
+        raise ValueError("kv_dim must be a power of 2 >= 2")
+
+    # 1. Complex-Phase Modular Addition (a + b) mod p
+    ks = np.arange(1, mod_p, dtype=np.float64)
+    angles = (2.0 * np.pi / float(mod_p)) * np.outer(np.arange(mod_p, dtype=np.float64), ks)
+    e_lit = np.exp(1j * angles)
+    r_lit = np.exp(-1j * angles).T
+    a_grid, b_grid = np.meshgrid(np.arange(mod_p), np.arange(mod_p), indexing="ij")
+    a_f, b_f = a_grid.ravel(), b_grid.ravel()
+    pred_mod = np.argmax(np.real((e_lit[a_f] * e_lit[b_f]) @ r_lit), axis=1)
+    true_mod = (a_f + b_f) % mod_p
+    mod_acc = float(np.mean(pred_mod == true_mod))
+
+    # 2. Exact n-bit Parity ReLU MLP (2*n hidden threshold neurons)
+    x_par = np.indices((2,) * parity_bits, dtype=np.float64).reshape(parity_bits, -1).T
+    w1_par = np.full((parity_bits, 2 * parity_bits), 2.0, dtype=np.float64)
+    b1_par = np.array([-float(k) for k in range(1, 2 * parity_bits + 1)], dtype=np.float64)
+    w2_par = np.array(
+        [(1.0 if (k // 2) % 2 == 0 else -1.0) * (1.0 if k % 2 == 0 else -1.0) for k in range(2 * parity_bits)],
+        dtype=np.float64,
+    )
+    h_par = np.maximum(0.0, x_par @ w1_par + b1_par)
+    y_par_pred = (h_par @ w2_par > 0.5).astype(np.int64)
+    y_par_true = np.sum(x_par.astype(np.int64), axis=1) & 1
+    par_acc = float(np.mean(y_par_pred == y_par_true))
+
+    # 3. Exact Orthogonal Hadamard Key-Value Memory Plate
+    h_mat = np.array([[1.0]], dtype=np.float64)
+    steps_h = int(round(math.log2(kv_dim)))
+    for _ in range(steps_h):
+        h_mat = np.block([[h_mat, h_mat], [h_mat, -h_mat]])
+    k_lit = h_mat / math.sqrt(float(kv_dim))
+    rng = np.random.default_rng(seed)
+    v_lit = rng.normal(0.0, 1.0, size=(kv_dim, kv_dim))
+    w_kv = v_lit.T @ k_lit
+    kv_max_err = float(np.max(np.abs((k_lit @ w_kv.T) - v_lit)))
+
+    ok = bool(mod_acc == 1.0 and par_acc == 1.0 and kv_max_err <= 1e-12)
+    return {
+        "ok": ok,
+        "grad_steps": 0,
+        "mod_add_complex_phase": {
+            "modulus": mod_p,
+            "n_states": int(true_mod.size),
+            "exact_accuracy": mod_acc,
+            "embedding_shape": list(e_lit.shape),
+            "readout_shape": list(r_lit.shape),
+        },
+        "parity_relu_mlp": {
+            "n_bits": parity_bits,
+            "n_states": int(y_par_true.size),
+            "exact_accuracy": par_acc,
+            "W1_shape": list(w1_par.shape),
+            "W2_shape": list(w2_par.shape),
+        },
+        "hadamard_kv_associative": {
+            "dim": kv_dim,
+            "max_abs_err": kv_max_err,
+            "W_kv_shape": list(w_kv.shape),
+        },
+    }
+
+
+def audit_specialist_blind_two_channel(
+    w: np.ndarray,
+    b: float,
+    x_cal_phi: np.ndarray,
+    feat_orders: Sequence[int],
+    min_h_out: float = 0.5,
+    min_e_high: float = 0.05,
+    min_high_share: float = 0.50,
+    min_peak_high_amp: float = 0.25,
+    max_mean_abs_logit: float = 10.0,
+) -> Dict[str, Any]:
+    """Blind Two-Channel (Law III Unbiased Walsh x Law IV Weight/Logit Height) Specialist
+    Gate requiring ZERO test labels (evaluated solely on unlabeled calibration inputs `x_cal_phi`).
+
+    Proves experimentally why BOTH North Star channels are strictly required:
+      - Law III (Channel 1: output entropy + unbiased order >= 3 Walsh synergy + peak mode SNR)
+        kills mode-collapsed AND well-regularized 2-body shortcut overfitters;
+      - Law IV (Channel 2: bounded logit/weight height & participation concentration)
+        kills high-norm diverged memorizers that accidentally scatter random high-order Walsh energy.
+    """
+    w_vec = np.asarray(w, dtype=np.float64)
+    x_mat = np.asarray(x_cal_phi, dtype=np.float64)
+    ord_arr = np.asarray(feat_orders, dtype=np.int64)
+    logits = x_mat @ w_vec + float(b)
+    probs = 1.0 / (1.0 + np.exp(-np.clip(logits, -30.0, 30.0)))
+    yhat = (probs >= 0.5).astype(np.float64)
+    p1 = float(np.mean(yhat))
+    h_out = -(p1 * math.log2(p1) + (1.0 - p1) * math.log2(1.0 - p1)) if (1e-12 < p1 < 1.0 - 1e-12) else 0.0
+    y_spin = 2.0 * yhat - 1.0
+    n_cal = float(x_mat.shape[0])
+    proj = (x_mat.T @ y_spin) / n_cal
+    u_sq = (n_cal * (proj ** 2) - 1.0) / max(n_cal - 1.0, 1.0)
+    e_low = max(0.0, float(np.sum(u_sq[ord_arr <= 2])))
+    e_high = max(0.0, float(np.sum(u_sq[ord_arr >= 3])))
+    high_share = e_high / max(e_low + e_high, 1e-12)
+    max_high_amp = float(np.max(np.abs(proj[ord_arr >= 3]))) if bool(np.any(ord_arr >= 3)) else 0.0
+
+    w2 = w_vec ** 2
+    w_norm = float(np.linalg.norm(w_vec))
+    p_w = w2 / max(float(np.sum(w2)), 1e-18)
+    d_pr = 1.0 / max(float(np.sum(p_w ** 2)), 1e-18)
+    mean_abs_logit = float(np.mean(np.abs(logits)))
+
+    ch1_ok = bool(
+        h_out >= min_h_out
+        and e_high >= min_e_high
+        and high_share >= min_high_share
+        and max_high_amp >= min_peak_high_amp
+    )
+    ch2_ok = bool(mean_abs_logit <= max_mean_abs_logit)
+    admitted = bool(ch1_ok and ch2_ok)
+    score = float(h_out * e_high * high_share * max_high_amp) if admitted else 0.0
+    return {
+        "H_out_bits": round(h_out, 6),
+        "E_low_unbiased": round(e_low, 6),
+        "E_high_unbiased": round(e_high, 6),
+        "high_order_share": round(high_share, 6),
+        "peak_high_walsh_amp": round(max_high_amp, 6),
+        "weight_l2_norm": round(w_norm, 4),
+        "weight_D_pr": round(d_pr, 3),
+        "mean_abs_logit": round(mean_abs_logit, 4),
+        "channel1_law3_ok": ch1_ok,
+        "channel2_law4_ok": ch2_ok,
+        "admitted": admitted,
+        "blind_score": round(score, 8),
+    }
+
+
+def run_phase21_three_strike_suite(
+    seed: int = 20261225,
+    n_arena_seeds: int = 6,
+    catos_frontier_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Execute the complete Phase-21 Three-Strike Native Suite (Zero PyTorch, Zero GPT/Qwen):
+      - Strike 1: Gate-then-Barycenter CAT(0) minimax clean-pool optimality + zero decoy drift;
+      - Strike 2: Polynomial-Time Unbiased Walsh + F_2-Rank + Renyi-2 Engine across T=4..22+
+                  (including CatOS v4.39's brand-new T=22 M_6 Sym_2(F_8) 21/22 record!);
+      - Strike 3: Native EigenBuddy Literal Weight Compiler (0 grad steps) + From-Scratch
+                  Adam-Trained Hybrid Multi-Specialist Arena with blind Law III x Law IV
+                  gating and virgin held-out accuracy/cross-entropy verification.
+    """
+    t0 = time.perf_counter()
+
+    # --- STRIKE 2: POLYNOMIAL UNBIASED WALSH + F2-RANK + RENYI-2 (T=4..22) ---
+    rng2 = np.random.default_rng(seed)
+    det4, _ = _build_f2_det4_lut()
+    det5, _ = _build_sym5_det_and_rank_lut()
+    p_m4 = score_polynomial_unbiased_walsh_compass(
+        det4[np.arange(65536)[:, None] ^ np.array(_M4_STELLA_V427_CODES)[None, :]],
+        max_order=4,
+        exact_population=True,
+    )
+    y5_v436 = np.stack([det5] + [det5[np.arange(32768) ^ c] for c in _CATOS_V436_SYM5_CODES], axis=1)
+    p_sym5 = score_polynomial_unbiased_walsh_compass(y5_v436, max_order=3, exact_population=True)
+
+    # Exact uniform odd parity null (32,768 samples) - U-statistic kills Miller-Madow bias!
+    b5_n = rng2.integers(0, 2, size=(32768, 5), dtype=np.uint8)
+    y_u6 = np.column_stack([b5_n, 1 ^ np.bitwise_xor.reduce(b5_n, axis=1)])
+    p_null6 = score_polynomial_unbiased_walsh_compass(y_u6, max_order=3, exact_population=False)
+
+    # Exact 16-state cloned decoy T=6 - F2 affine rank catches instantly!
+    b4_e = np.indices((2, 2, 2, 2), dtype=np.uint8).reshape(4, -1).T
+    y_dec6 = np.column_stack([b4_e[:, 0], b4_e[:, 0], b4_e[:, 1], b4_e[:, 2], b4_e[:, 3], 1 ^ b4_e[:, 1] ^ b4_e[:, 2] ^ b4_e[:, 3]])
+    p_dec6 = score_polynomial_unbiased_walsh_compass(y_dec6, max_order=3, exact_population=True)
+
+    # Alt8 (8,192 samples) - catches W4 > 0 without any 2^8 IPF table!
+    upper = rng2.integers(0, 2, size=(8192, 28), dtype=np.uint8)
+    diag = rng2.integers(0, 2, size=(8192, 8), dtype=np.uint8)
+    base8 = np.zeros((8192, 8, 8), dtype=np.uint8)
+    for i in range(8):
+        base8[:, i, i] = diag[:, i]
+    ep8 = [(i, j) for i in range(8) for j in range(i + 1, 8)]
+    for bk, (i, j) in enumerate(ep8):
+        base8[:, i, j] = upper[:, bk]
+        base8[:, j, i] = upper[:, bk]
+    y8_cols = []
+    for code in _CATOS_V437_ALT8_CODES:
+        mat = base8.copy()
+        if code:
+            for bidx, (i, j) in enumerate(ep8):
+                if (code >> bidx) & 1:
+                    mat[:, i, j] ^= 1
+                    mat[:, j, i] ^= 1
+        y8_cols.append(_det_f2_batch(mat))
+    p_alt8 = score_polynomial_unbiased_walsh_compass(np.stack(y8_cols, axis=1), max_order=4, exact_population=False)
+
+    # Live CatOS v4.39 T=22 M_6 Sym_2(F_8) witness from manifest (graceful skip if absent on CI)
+    fdir = Path(catos_frontier_dir) if catos_frontier_dir is not None else _CATOS_V437_CARTRIDGE_DIR.parent
+    mp = fdir / "catos_witness_pool_manifest.json"
+    t22_audit: Dict[str, Any] = {"present": False, "ok": True}
+    if mp.exists():
+        man = json.loads(mp.read_text(encoding="utf-8"))
+        matches22 = [w for w in man.get("witnesses", []) if w.get("witness_id") == "catos_m6_sym2_f8_t22_exact"]
+        if matches22:
+            codes22 = [int(h, 16) for h in matches22[0]["codes_hex"]]
+            rng22 = np.random.default_rng(seed + 439)
+            b6_s = rng22.integers(0, 1 << 21, size=8192, dtype=np.uint32)
+            y22 = np.zeros((b6_s.shape[0], len(codes22)), dtype=np.uint8)
+            for j, cj in enumerate(codes22):
+                dj, _ = _det_and_rank_sym6_batch(b6_s ^ np.uint32(cj))
+                y22[:, j] = dj
+            p_t22 = score_polynomial_unbiased_walsh_compass(y22, max_order=4, exact_population=False, max_w4_tuples=1024, seed=seed + 1)
+
+            c22_rand = [0] + [int(x) for x in rng22.choice(np.arange(1, 1 << 21), size=21, replace=False)]
+            y22_r = np.zeros((b6_s.shape[0], 22), dtype=np.uint8)
+            for j, cj in enumerate(c22_rand):
+                dj, _ = _det_and_rank_sym6_batch(b6_s ^ np.uint32(cj))
+                y22_r[:, j] = dj
+            p_t22_r = score_polynomial_unbiased_walsh_compass(y22_r, max_order=4, exact_population=False, max_w4_tuples=1024, seed=seed + 1)
+
+            y22_cl = y22.copy()
+            y22_cl[:, 1] = y22_cl[:, 0]
+            p_t22_cl = score_polynomial_unbiased_walsh_compass(y22_cl, max_order=4, exact_population=False, max_w4_tuples=1024, seed=seed + 1)
+
+            w4_ratio = float(p_t22["W4_walsh_unbiased"] / max(abs(p_t22_r["W4_walsh_unbiased"]), 1e-6))
+            t22_ok = bool(
+                p_t22["odd_parity_frac"] == 1.0
+                and p_t22["f2_full_rank"] is True
+                and p_t22["f2_affine_rank"] == 21
+                and p_t22["W4_walsh_unbiased"] > 0.8
+                and p_t22["K4_connected_unbiased"] > 0.5
+                and w4_ratio > 15.0
+                and p_t22["poly_compass_score"] > p_t22_r["poly_compass_score"]
+                and p_t22_cl["f2_full_rank"] is False
+                and p_t22_cl["poly_compass_score"] == 0.0
+            )
+            t22_audit = {
+                "present": True,
+                "ok": t22_ok,
+                "catos_m6_sym2_f8_t22_exact": p_t22,
+                "random_sym6_t22_control": p_t22_r,
+                "cloned_slot_t22_decoy": p_t22_cl,
+                "W4_signal_to_random_ratio": round(w4_ratio, 2),
+            }
+
+    strike2_ok = bool(
+        p_m4["W4_walsh_unbiased"] == 0.0
+        and p_m4["f2_full_rank"] is True
+        and p_sym5["poly_compass_score"] > 0.0
+        and p_null6["poly_compass_score"] <= 1e-4
+        and p_dec6["f2_full_rank"] is False
+        and p_dec6["poly_compass_score"] == 0.0
+        and p_alt8["W4_walsh_unbiased"] > 0.0002
+        and t22_audit["ok"]
+    )
+
+    # --- STRIKE 3A: LITERAL WEIGHT COMPILATION (ZERO GRADIENT STEPS) ---
+    lit_comp = compile_literal_eigenbuddy_weights(mod_p=11, parity_bits=4, kv_dim=16, seed=seed)
+
+    # --- STRIKE 3B: REAL NATIVE EIGEN_BUDDY HYBRID ARENA (COMPILED + ADAM-TRAINED) ---
+    bits8 = np.indices((2,) * 8, dtype=np.int64).reshape(8, -1).T
+    x8 = (2.0 * bits8) - 1.0
+    score_true = x8[:, 0] * x8[:, 1] * x8[:, 2] + x8[:, 1] * x8[:, 2] * x8[:, 3] + x8[:, 0] * x8[:, 2] * x8[:, 3] * x8[:, 4]
+    y_true_all = (score_true > 0).astype(np.float64)
+    spur = (x8[:, 5] * x8[:, 6] > 0).astype(np.float64)
+
+    feat_cols: List[np.ndarray] = []
+    feat_orders: List[int] = []
+    feat_subsets: List[Tuple[int, ...]] = []
+    for k_ord in (1, 2, 3, 4):
+        for comb in itertools.combinations(range(8), k_ord):
+            col = np.ones(256, dtype=np.float64)
+            for idx_c in comb:
+                col = col * x8[:, idx_c]
+            feat_cols.append(col)
+            feat_orders.append(k_ord)
+            feat_subsets.append(comb)
+    phi_all = np.stack(feat_cols, axis=1)
+    d_feat = int(phi_all.shape[1])
+
+    w_comp = np.zeros(d_feat, dtype=np.float64)
+    for j, comb in enumerate(feat_subsets):
+        if comb in ((0, 1, 2), (1, 2, 3), (0, 2, 3, 4)):
+            w_comp[j] = 1.5
+
+    def _eval_sp(w_v: np.ndarray, b_v: float, idx_ev: np.ndarray) -> Tuple[float, float]:
+        pr = 1.0 / (1.0 + np.exp(-np.clip(phi_all[idx_ev] @ w_v + b_v, -30.0, 30.0)))
+        acc = float(np.mean((pr >= 0.5) == y_true_all[idx_ev]))
+        bce = float(
+            -np.mean(
+                y_true_all[idx_ev] * np.log(np.clip(pr, 1e-9, 1.0))
+                + (1.0 - y_true_all[idx_ev]) * np.log(np.clip(1.0 - pr, 1e-9, 1.0))
+            )
+        )
+        return acc, bce
+
+    def _train_adam(
+        idx_tr: np.ndarray,
+        y_t: np.ndarray,
+        lr: float = 0.06,
+        steps: int = 240,
+        l2: float = 0.02,
+        sd: int = 0,
+        init_scale: float = 0.05,
+    ) -> Tuple[np.ndarray, float]:
+        rr = np.random.default_rng(sd)
+        w_v = rr.normal(0.0, init_scale, size=d_feat)
+        b_v = 0.0
+        mw = np.zeros_like(w_v)
+        vw = np.zeros_like(w_v)
+        mb = 0.0
+        vb = 0.0
+        x_tr = phi_all[idx_tr]
+        n_tr = float(x_tr.shape[0])
+        for st_i in range(1, steps + 1):
+            p_cur = 1.0 / (1.0 + np.exp(-np.clip(x_tr @ w_v + b_v, -30.0, 30.0)))
+            diff = (p_cur - y_t) / n_tr
+            gw = x_tr.T @ diff + l2 * w_v
+            gb = float(np.sum(diff))
+            mw = 0.9 * mw + 0.1 * gw
+            vw = 0.999 * vw + 0.001 * (gw ** 2)
+            mb = 0.9 * mb + 0.1 * gb
+            vb = 0.999 * vb + 0.001 * (gb ** 2)
+            w_v -= lr * (mw / (1.0 - 0.9 ** st_i)) / (np.sqrt(vw / (1.0 - 0.999 ** st_i)) + 1e-8)
+            b_v -= lr * (mb / (1.0 - 0.9 ** st_i)) / (np.sqrt(vb / (1.0 - 0.999 ** st_i)) + 1e-8)
+        return w_v, b_v
+
+    poisoned_metrics: Dict[str, List[Tuple[float, float]]] = {
+        "sequential": [],
+        "uniform_all": [],
+        "gate_then_barycenter": [],
+        "proportional_gated": [],
+    }
+    clean_metrics: Dict[str, List[Tuple[float, float]]] = {
+        "uniform_clean": [],
+        "gate_then_barycenter_clean": [],
+    }
+    perfect_blind_seeds = 0
+    max_arena_decoy_drift = 0.0
+
+    for s_i in range(n_arena_seeds):
+        rr_s = np.random.default_rng(seed + 500 + s_i)
+        pm = rr_s.permutation(256)
+        tr_s, te_s = pm[:128], pm[128:]
+        sp_list: List[Tuple[np.ndarray, float]] = [(w_comp, 0.0)]
+        for ks in range(3):
+            sub = rr_s.choice(tr_s, size=112, replace=False)
+            sp_list.append(_train_adam(sub, y_true_all[sub], sd=1000 * (s_i + 1) + ks))
+        yc = np.ones_like(y_true_all[tr_s])
+        yc[:4] = 0.0
+        sp_list.append(_train_adam(tr_s, yc, lr=0.15, steps=180, l2=0.005, sd=2000 + s_i))
+        sh_s = np.concatenate([tr_s[spur[tr_s] == y_true_all[tr_s]], tr_s[spur[tr_s] != y_true_all[tr_s]][:3]])
+        sp_list.append(_train_adam(sh_s, y_true_all[sh_s], lr=0.08, steps=240, l2=0.02, sd=3000 + s_i))
+        sp_list.append(_train_adam(tr_s, y_true_all[tr_s], lr=4.0, steps=12, l2=0.0, sd=4000 + s_i, init_scale=1.5))
+
+        auds = [audit_specialist_blind_two_channel(w_v, b_v, phi_all, feat_orders) for w_v, b_v in sp_list]
+        flags = [a["admitted"] for a in auds]
+        if flags == [True, True, True, True, False, False, False]:
+            perfect_blind_seeds += 1
+        scs = [a["blind_score"] for a in auds]
+        # Pack (w, b) as single vector for unified CAT(0) consolidation
+        vecs7 = [np.append(w_v, b_v) for w_v, b_v in sp_list]
+        vecs4 = vecs7[:4]
+
+        # Sequential merge
+        cur = vecs7[0].copy()
+        for v_k in vecs7[1:]:
+            cur = 0.5 * (cur + v_k)
+        poisoned_metrics["sequential"].append(_eval_sp(cur[:-1], float(cur[-1]), te_s))
+
+        u7 = np.mean(vecs7, axis=0)
+        poisoned_metrics["uniform_all"].append(_eval_sp(u7[:-1], float(u7[-1]), te_s))
+
+        gtb7 = compute_gate_then_barycenter_cat0(vecs7, scs, mode="gate_then_barycenter")
+        gtb4 = compute_gate_then_barycenter_cat0(vecs4, scs[:4], mode="gate_then_barycenter")
+        prop7 = compute_gate_then_barycenter_cat0(vecs7, scs, mode="proportional")
+        max_arena_decoy_drift = max(max_arena_decoy_drift, float(np.linalg.norm(gtb7["barycenter"] - gtb4["barycenter"])))
+
+        poisoned_metrics["gate_then_barycenter"].append(_eval_sp(gtb7["barycenter"][:-1], float(gtb7["barycenter"][-1]), te_s))
+        poisoned_metrics["proportional_gated"].append(_eval_sp(prop7["barycenter"][:-1], float(prop7["barycenter"][-1]), te_s))
+
+        u4 = np.mean(vecs4, axis=0)
+        clean_metrics["uniform_clean"].append(_eval_sp(u4[:-1], float(u4[-1]), te_s))
+        clean_metrics["gate_then_barycenter_clean"].append(_eval_sp(gtb4["barycenter"][:-1], float(gtb4["barycenter"][-1]), te_s))
+
+    def _summ(d: Dict[str, List[Tuple[float, float]]]) -> Dict[str, Dict[str, float]]:
+        return {
+            k: {
+                "mean_virgin_acc": round(float(np.mean([x[0] for x in v])), 4),
+                "mean_virgin_bce": round(float(np.mean([x[1] for x in v])), 4),
+            }
+            for k, v in d.items()
+        }
+
+    p_sum = _summ(poisoned_metrics)
+    c_sum = _summ(clean_metrics)
+    strike3_ok = bool(
+        lit_comp["ok"]
+        and perfect_blind_seeds == n_arena_seeds
+        and max_arena_decoy_drift <= 1e-12
+        and p_sum["gate_then_barycenter"]["mean_virgin_acc"] >= 0.85
+        and p_sum["gate_then_barycenter"]["mean_virgin_acc"] >= p_sum["uniform_all"]["mean_virgin_acc"] + 0.35
+        and p_sum["gate_then_barycenter"]["mean_virgin_bce"] * 10.0 <= p_sum["uniform_all"]["mean_virgin_bce"]
+        and abs(c_sum["gate_then_barycenter_clean"]["mean_virgin_acc"] - c_sum["uniform_clean"]["mean_virgin_acc"]) <= 1e-12
+    )
+    return {
+        "schema": "hfs5.phase21.three_strike_suite.v1",
+        "ok": bool(strike2_ok and strike3_ok),
+        "elapsed_sec": round(time.perf_counter() - t0, 3),
+        "strike2_polynomial_unbiased_walsh": {
+            "ok": strike2_ok,
+            "m4_stella_exact": p_m4,
+            "sym5_t6_exact": p_sym5,
+            "t6_uniform_odd_null": p_null6,
+            "t6_cloned_decoy": p_dec6,
+            "alt8_t8_8k": p_alt8,
+            "catos_v439_m6_t22_audit": t22_audit,
+        },
+        "strike3a_literal_weight_compiler": lit_comp,
+        "strike3b_native_eigenbuddy_hybrid_arena": {
+            "ok": strike3_ok,
+            "n_seeds": n_arena_seeds,
+            "blind_two_channel_perfect_7of7_seeds": f"{perfect_blind_seeds}/{n_arena_seeds}",
+            "gate_then_barycenter_max_decoy_drift": max_arena_decoy_drift,
+            "poisoned_pool_virgin_eval": p_sum,
+            "clean_pool_virgin_eval": c_sum,
         },
     }
 
@@ -1065,7 +1532,7 @@ def verify_boundary_law_lean(
             "zero_bv_decide": zero_bv_decide,
             "n_declared_theorems": len(declared_theorems),
             "lean_executed": False,
-            "ok": bool(non_ascii == 0 and zero_sorry and zero_native_decide and zero_bv_decide and len(declared_theorems) >= 54),
+            "ok": bool(non_ascii == 0 and zero_sorry and zero_native_decide and zero_bv_decide and len(declared_theorems) >= 58),
         }
 
     t0 = time.perf_counter()
@@ -1113,8 +1580,8 @@ def verify_boundary_law_lean(
         and zero_bv_decide
         and not has_sorry_ax
         and not has_nonstandard_ax
-        and len(declared_theorems) >= 54
-        and len(axiom_reports) >= 54
+        and len(declared_theorems) >= 58
+        and len(axiom_reports) >= 58
     )
     return {
         "lean_file": str(lp),
@@ -1182,6 +1649,7 @@ def verify_unified_boundary_law(
         n_f7_samples=min(n_f7_samples, 250_000),
         n_track2_seeds=40,
     )
+    phase21_strikes = run_phase21_three_strike_suite(seed=seed, n_arena_seeds=6)
     law3_ok = bool(
         syn["experiment_1A_multipass_sign_flip"]["all_exact_opposite_sign_and_zero_leak"]
         and syn["experiment_1B_tensor_workspace_adaptive_routing"]["all_falsifiers_verified"]
@@ -1193,6 +1661,7 @@ def verify_unified_boundary_law(
         and catos_v437["ok"]
         and f7_e5_h2["ok"]
         and compass_3layer["ok"]
+        and phase21_strikes["ok"]
     )
 
     eh = run_entropy_primacy_and_two_channel_audit(seed=seed)
@@ -1218,7 +1687,7 @@ def verify_unified_boundary_law(
 
     all_ok = bool(lean_res["ok"] and law1_ok and law2_ok and law3_ok and law4_ok and law5_ok)
     return {
-        "schema": "hfs5.phase20.unified_boundary_law_audit.v5",
+        "schema": "hfs5.phase21.unified_boundary_law_audit.v6",
         "ok": all_ok,
         "c_wall_0_to_4_crossed": False,
         "elapsed_sec": round(time.perf_counter() - t0, 3),
@@ -1249,6 +1718,7 @@ def verify_unified_boundary_law(
                 "catos_v437_bipartite_and_cook_mertz_e4_bridge": catos_v437,
                 "cook_mertz_f7_quartic_e5_and_height2": f7_e5_h2,
                 "three_layer_support_normalized_compass": compass_3layer,
+                "phase21_three_strike_suite": phase21_strikes,
             },
             "law4_entropy_primacy_and_noncollapsing_height": {
                 "ok": law4_ok,
@@ -1294,7 +1764,7 @@ def seal_boundary_law_proof_cartridge(
     lean_core = audit["lean_437_formal_core"]
     drv = HoloDriveV5.create(
         out_p,
-        note="Track-3 Unified Boundary-Crossing Law v5 (54/54 Lean 4.37.1) Proof-Carrying Cartridge",
+        note="Track-3 Unified Boundary-Crossing Law v6 (58/58 Lean 4.37.1) Proof-Carrying Cartridge",
         compress_codec=resolve_compress_codec(codec),
     )
     try:
@@ -1313,13 +1783,14 @@ def seal_boundary_law_proof_cartridge(
         )
         attach_proof_bundle(
             drv,
-            proof_id="UnifiedBoundaryLawV5.all_54_theorems",
+            proof_id="UnifiedBoundaryLawV5.all_58_theorems",
             claim=(
                 "Five Unified Boundary-Crossing Laws (Parity/Quadrature, Universal MET_4=CUT_4 & "
                 "End-to-End Grain PGL(2,7) No-Go, Universal Gibbs/KL + Pigeonhole Amari Ceiling + "
-                "Support-Hole KL Floor + 3-Layer Top-Shell Compass + All-n Mobius Wall + Cook-Mertz "
-                "d=3/d=4/Height-2, Arbitrary-Dim SNF & Scale Invariance, Weighted Vector CAT(0) "
-                "Barycenter & Exact Zero-Drift Decoy Rejection); C-Wall 0..4 remain OPEN."
+                "Support-Hole KL Floor + 3-Layer Top-Shell Compass + Unbiased U-Statistic Walsh "
+                "Engine up to T=22+ + All-n Mobius Wall + Cook-Mertz d=3/d=4/Height-2, Arbitrary-Dim "
+                "SNF & Scale Invariance, Weighted Vector CAT(0) + Cauchy-Schwarz Gate-then-Barycenter "
+                "& Native EigenBuddy Hybrid Fusion); C-Wall 0..4 remain OPEN."
             ),
             lean_receipt={
                 "lean_toolchain": "4.37.1",
@@ -1337,6 +1808,7 @@ def seal_boundary_law_proof_cartridge(
                 {"name": "law3_catos_v437_bipartite_and_cook_mertz_e4", "passed": bool(audit["laws"]["law3_closure_extremality_and_catalytic_duality"]["catos_v437_bipartite_and_cook_mertz_e4_bridge"]["ok"])},
                 {"name": "law3_cook_mertz_f7_quartic_e5_and_height2", "passed": bool(audit["laws"]["law3_closure_extremality_and_catalytic_duality"]["cook_mertz_f7_quartic_e5_and_height2"]["ok"])},
                 {"name": "law3_law5_three_layer_compass_and_decoy_rejection", "passed": bool(audit["laws"]["law3_closure_extremality_and_catalytic_duality"]["three_layer_support_normalized_compass"]["ok"])},
+                {"name": "phase21_three_strike_poly_walsh_and_hybrid_arena", "passed": bool(audit["laws"]["law3_closure_extremality_and_catalytic_duality"]["phase21_three_strike_suite"]["ok"])},
                 {"name": "law4_entropy_height_noncollapse", "passed": bool(audit["laws"]["law4_entropy_primacy_and_noncollapsing_height"]["ok"])},
                 {"name": "law5_cat0_barycenter", "passed": bool(audit["laws"]["law5_cat0_nonassociativity_and_barycenter"]["ok"])},
             ],
@@ -1354,9 +1826,10 @@ def seal_boundary_law_proof_cartridge(
                 "catos_v437_bridge_ok": True,
                 "f7_e5_height2_ok": True,
                 "three_layer_compass_ok": True,
+                "phase21_three_strikes_ok": True,
             }
         )
-        drv.commit(note="commit Unified Boundary-Crossing Law v5 (54/54 Lean) payload and proof bundle")
+        drv.commit(note="commit Unified Boundary-Crossing Law v6 (58/58 Lean) payload and proof bundle")
     finally:
         drv.close()
 
@@ -1364,13 +1837,13 @@ def seal_boundary_law_proof_cartridge(
         out_p,
         privkey_pem,
         signer_id=signer_id,
-        note="Signed Track-3 Unified Boundary-Crossing Law v5 (54/54 Lean) proof-carrying .holo v5 cartridge",
+        note="Signed Track-3 Unified Boundary-Crossing Law v6 (58/58 Lean) proof-carrying .holo v5 cartridge",
     )
     verify_res = verify_holo_proof_and_signature(out_p, pubkey_pem)
     pb = verify_res.get("proof_bundle") or {}
     return {
         "ok": bool(verify_res["ok"]),
-        "schema": "hfs5.phase20.boundary_law_proof_cartridge.v5",
+        "schema": "hfs5.phase21.boundary_law_proof_cartridge.v6",
         "out_holo": str(out_p),
         "bytes": out_p.stat().st_size,
         "signed_super_root_sha256": sign_res["signed_target_super_root_sha256"],

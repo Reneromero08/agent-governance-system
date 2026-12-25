@@ -57,6 +57,7 @@ from .atg_smith_plucker_v5 import (
     verify_atg_four_point_plucker_abc,
 )
 from .boundary_law_v5 import (
+    run_phase21_three_strike_suite,
     run_three_layer_support_normalized_compass_benchmark,
     seal_boundary_law_proof_cartridge,
     verify_unified_boundary_law,
@@ -247,7 +248,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_atg = sub.add_parser("atg-audit", help="Run ATG Vol I Smith-Normal-Form height, Prop 11.48-11.50 Plucker-abc, and CatOS v4.35 kappa_3/autopsy checks")
 
-    p_bl = sub.add_parser("boundary-law", help="Verify all 5 Track-3 Unified Boundary-Crossing Laws (54/54 Lean 4.37.1 + falsifiers) and optionally seal Ed25519 proof cartridge")
+    p_bl = sub.add_parser("boundary-law", help="Verify all 5 Track-3 Unified Boundary-Crossing Laws (58/58 Lean 4.37.1 + falsifiers) and optionally seal Ed25519 proof cartridge")
     p_bl.add_argument("--seal-out", type=Path, default=None)
     p_bl.add_argument("--n-mc", type=int, default=50)
     p_bl.add_argument("--no-lean", action="store_true")
@@ -256,6 +257,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_c3.add_argument("--seed", type=int, default=20261225)
     p_c3.add_argument("--n-f7-samples", type=int, default=250_000)
     p_c3.add_argument("--n-track2-seeds", type=int, default=50)
+
+    p_s21 = sub.add_parser("phase21-strikes", help="Run Phase-21 Three-Strike Native Suite (Gate-then-Barycenter, Polynomial Unbiased Walsh up to T=22+, & Native EigenBuddy Compiled+Trained Hybrid Arena)")
+    p_s21.add_argument("--seed", type=int, default=20261225)
+    p_s21.add_argument("--n-arena-seeds", type=int, default=6)
 
     return p
 
@@ -473,6 +478,11 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
             seed=args.seed,
             n_f7_samples=args.n_f7_samples,
             n_track2_seeds=args.n_track2_seeds,
+        )
+    elif args.cmd == "phase21-strikes":
+        res = run_phase21_three_strike_suite(
+            seed=args.seed,
+            n_arena_seeds=args.n_arena_seeds,
         )
     else:
         parser.error(f"Unknown command: {args.cmd}")
