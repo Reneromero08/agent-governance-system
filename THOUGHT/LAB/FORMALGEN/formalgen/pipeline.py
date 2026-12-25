@@ -13,6 +13,7 @@ Run the miniature end-to-end check with:
 """
 from __future__ import annotations
 
+import copy
 import importlib.util
 import math
 import re
@@ -35,6 +36,7 @@ if __package__:
         equation_lock_sha256,
         generate_chain_reuse_lean,
         generate_mechanism_lean,
+        map_parallel,
     )
     from .schema import (
         DIM_DIMENSIONLESS,
@@ -63,6 +65,7 @@ else:  # executed directly as a script
         equation_lock_sha256,
         generate_chain_reuse_lean,
         generate_mechanism_lean,
+        map_parallel,
     )
     from formalgen.schema import (  # type: ignore[no-redef]
         DIM_DIMENSIONLESS,
@@ -316,6 +319,97 @@ def registration_receipt(mech, review, lean_info, numerical_results, parent_hash
 
 
 # ------------------------------------------------------------------- pipeline
+def _is_mutated_mechanism(mech: MechanismRecord) -> bool:
+    return bool(mech.mutation_operator or any(m.retained_from for m in mech.morphisms))
+
+
+def _certify_mechanism_lean(
+    mech: MechanismRecord,
+    review: SourceReviewVerdict,
+    record_sha256: str,
+) -> Dict[str, Any]:
+    """Run skeleton and equation-witness Lean checks for one mechanism."""
+    lean_code, _lock_sha = generate_mechanism_lean(mech)
+    lean_result = certify_lean_source(lean_code)
+    lean_info = _lean_result_dict(lean_result)
+    lean_info.update(
+        scope="structural",
+        skeleton_status=lean_result.status,
+        skeleton_lock_sha256=lean_result.lock_sha256,
+        evaluated_laws=[],
+        point_status="not_run",
+        equation_witness_verified=False,
+        combined_assumptions=[],
+        opaque_laws=[],
+        unresolved_conditions=[],
+        observations=[],
+    )
+    if not review.passed:
+        lean_info.update(passed=False, status="failed", audit_errors=list(review.issues))
+    else:
+        proof = record_obligations(mech)
+        assumptions = [a for law in mech.morphisms for a in law.assumptions]
+        lean_info["combined_assumptions"] = list(dict.fromkeys(assumptions + proof.model_assumptions))
+        lean_info.update(evaluated_laws=proof.evaluated_laws, opaque_laws=proof.opaque_laws,
+                         unresolved_conditions=proof.unresolved, observations=proof.observations)
+        if proof.evaluated_laws:
+            # Embedded experiment proofs use the original verifier's limit.
+            point_source = proof.lean(record_sha256)
+            point = certify_point(point_source, timeout_seconds=180 if proof.observations else 30)
+            lean_info.update(
+                point_status=point.status,
+                point_sha256=point.certificate_sha256,
+                lock_sha256=equation_lock_sha256(point_source),
+            )
+            if point.status == "lean_kernel_verified":
+                lean_info["scope"] = ("partial_equation_witness" if proof.opaque_laws or proof.unresolved
+                                      else "equation_witness")
+                lean_info["equation_witness_verified"] = lean_info["scope"] == "equation_witness"
+            if not point.passed:
+                lean_info.update(
+                    passed=False,
+                    status="audited_no_lean_binary" if point.status == "audited_no_lean_binary" else "failed",
+                    audit_errors=list(point.audit_errors),
+                    compiler_output=point.compiler_output,
+                )
+    return lean_info
+
+
+def precertify_mechanisms(
+    mechanisms: Sequence[MechanismRecord],
+    *,
+    workers: Optional[int] = None,
+) -> Dict[str, Tuple[SourceReviewVerdict, Dict[str, Any]]]:
+    """Run independent Lean certifications in parallel keyed by canonical record_sha256.
+
+    Mutated mechanisms (which depend on previously registered parent records) are skipped
+    so register_mechanism evaluates them sequentially against live registry state.
+    """
+    unique: Dict[str, MechanismRecord] = {}
+    for mech in mechanisms:
+        if _is_mutated_mechanism(mech):
+            continue
+        digest = mech.sha256()
+        if digest not in unique:
+            unique[digest] = mech
+    if not unique:
+        return {}
+
+    def _certify_one(item: Tuple[str, MechanismRecord]) -> Tuple[str, Optional[Tuple[SourceReviewVerdict, Dict[str, Any]]]]:
+        digest, mech = item
+        try:
+            review = source_review(mech)
+            lean_info = _certify_mechanism_lean(mech, review, digest)
+        except (KeyError, ValueError):
+            # Defer validation errors to sequential register_mechanism so error
+            # handling and reporting remain identical to serial execution.
+            return digest, None
+        return digest, (review, lean_info)
+
+    results = map_parallel(_certify_one, list(unique.items()), workers=workers)
+    return {digest: payload for digest, payload in results if payload is not None}
+
+
 class FormalGenPipeline:
     """Corpus -> Compose -> Discover -> Test & Verify, with custody at each step."""
 
@@ -353,63 +447,26 @@ class FormalGenPipeline:
         parent_receipt_hash: Optional[str] = None,
         *,
         require_equations: bool = True,
+        _precertified: Optional[Mapping[str, Tuple[SourceReviewVerdict, Dict[str, Any]]]] = None,
     ) -> PipelineAcceptanceRecord:
         """Run source review, Lean certification, and numerical tests; emit a receipt."""
         if mech.mechanism_id in self._records:
             raise ValueError(f"Mechanism {mech.mechanism_id!r} is already registered")
         parent_hash = _checked_parent_hash(parent_receipt_hash)
-
-        review = source_review(mech)
-        if mech.mutation_operator or any(m.retained_from for m in mech.morphisms):
-            parents = {k: m for k, m in self._mechanisms.items() if self._records[k].accepted}
-            issues = fault_check_mutation(mech, parents)
-            if issues:
-                review = SourceReviewVerdict(False, review.issues + tuple(issues))
         record_sha256 = mech.sha256()
+        mutated = _is_mutated_mechanism(mech)
 
-        lean_code, _lock_sha = generate_mechanism_lean(mech)
-        lean_result = certify_lean_source(lean_code)
-        lean_info = _lean_result_dict(lean_result)
-        lean_info.update(
-            scope="structural",
-            skeleton_status=lean_result.status,
-            skeleton_lock_sha256=lean_result.lock_sha256,
-            evaluated_laws=[],
-            point_status="not_run",
-            equation_witness_verified=False,
-            combined_assumptions=[],
-            opaque_laws=[],
-            unresolved_conditions=[],
-            observations=[],
-        )
-        if not review.passed:
-            lean_info.update(passed=False, status="failed", audit_errors=list(review.issues))
+        if _precertified is not None and not mutated and record_sha256 in _precertified:
+            review, cached_lean = _precertified[record_sha256]
+            lean_info = copy.deepcopy(cached_lean)
         else:
-            proof = record_obligations(mech)
-            assumptions = [a for law in mech.morphisms for a in law.assumptions]
-            lean_info["combined_assumptions"] = list(dict.fromkeys(assumptions + proof.model_assumptions))
-            lean_info.update(evaluated_laws=proof.evaluated_laws, opaque_laws=proof.opaque_laws,
-                             unresolved_conditions=proof.unresolved, observations=proof.observations)
-            if proof.evaluated_laws:
-                # Embedded experiment proofs use the original verifier's limit.
-                point_source = proof.lean(record_sha256)
-                point = certify_point(point_source, timeout_seconds=180 if proof.observations else 30)
-                lean_info.update(
-                    point_status=point.status,
-                    point_sha256=point.certificate_sha256,
-                    lock_sha256=equation_lock_sha256(point_source),
-                )
-                if point.status == "lean_kernel_verified":
-                    lean_info["scope"] = ("partial_equation_witness" if proof.opaque_laws or proof.unresolved
-                                          else "equation_witness")
-                    lean_info["equation_witness_verified"] = lean_info["scope"] == "equation_witness"
-                if not point.passed:
-                    lean_info.update(
-                        passed=False,
-                        status="audited_no_lean_binary" if point.status == "audited_no_lean_binary" else "failed",
-                        audit_errors=list(point.audit_errors),
-                        compiler_output=point.compiler_output,
-                    )
+            review = source_review(mech)
+            if mutated:
+                parents = {k: m for k, m in self._mechanisms.items() if self._records[k].accepted}
+                issues = fault_check_mutation(mech, parents)
+                if issues:
+                    review = SourceReviewVerdict(False, review.issues + tuple(issues))
+            lean_info = _certify_mechanism_lean(mech, review, record_sha256)
 
         numerical_results = tuple(run_numerical_test(spec) for spec in numerical_tests)
         numerics_ok = all(result["passed"] for result in numerical_results)
@@ -448,16 +505,15 @@ class FormalGenPipeline:
         return record
 
     # ---------------------------------------------------- stage 2+3: chain
-    def certify_chain(
+    def _compute_chain_result(
         self,
-        mechanism_ids: Sequence[str],
+        ids: Tuple[str, ...],
         parent_receipt_hash: Optional[str] = None,
         *,
         initial_state: Optional[Mapping[str, str | int | float]] = None,
         require_equations: bool = True,
     ) -> Dict[str, Any]:
-        """Check a path at a supplied or declared point and receipt the proof scope."""
-        ids = tuple(mechanism_ids)
+        """Pure chain certification over registered mechanisms (no self mutation)."""
         result: Dict[str, Any] = {
             "chain_id": " -> ".join(ids),
             "mechanisms": list(ids),
@@ -472,7 +528,6 @@ class FormalGenPipeline:
 
         def _fail(reason: str) -> Dict[str, Any]:
             result["reason"] = reason
-            self._chain_results.append(dict(result))
             return result
 
         if len(ids) < 2:
@@ -606,9 +661,48 @@ class FormalGenPipeline:
                 "receipt_errors": receipt_errors,
             }
         )
-        self._last_receipt_hash = receipt["receipt_hash"]
+        return result
+
+    def _record_chain_result(self, result: Dict[str, Any]) -> Dict[str, Any]:
+        receipt = result.get("canonical_receipt")
+        if receipt and receipt.get("receipt_hash"):
+            self._last_receipt_hash = receipt["receipt_hash"]
         self._chain_results.append(dict(result))
         return result
+
+    def certify_chain(
+        self,
+        mechanism_ids: Sequence[str],
+        parent_receipt_hash: Optional[str] = None,
+        *,
+        initial_state: Optional[Mapping[str, str | int | float]] = None,
+        require_equations: bool = True,
+    ) -> Dict[str, Any]:
+        """Check a path at a supplied or declared point and receipt the proof scope."""
+        result = self._compute_chain_result(
+            tuple(mechanism_ids),
+            parent_receipt_hash,
+            initial_state=initial_state,
+            require_equations=require_equations,
+        )
+        return self._record_chain_result(result)
+
+    def certify_chains_parallel(
+        self,
+        chain_paths: Sequence[Sequence[str]],
+        *,
+        require_equations: bool = True,
+        workers: Optional[int] = None,
+    ) -> List[Dict[str, Any]]:
+        """Certify multiple independent chains concurrently in deterministic input order."""
+        results = map_parallel(
+            lambda path: self._compute_chain_result(
+                tuple(path), require_equations=require_equations
+            ),
+            list(chain_paths),
+            workers=workers,
+        )
+        return [self._record_chain_result(result) for result in results]
 
     # -------------------------------------------------------------- reporting
     def summary(self) -> Dict[str, Any]:

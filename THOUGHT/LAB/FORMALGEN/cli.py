@@ -69,8 +69,10 @@ from formalgen.diagnostics import (  # noqa: E402
 )
 from formalgen.equations import record_obligations  # noqa: E402
 from formalgen.lean_certifier import (  # noqa: E402
+    default_lean_workers,
     find_lean_binary,
     generate_mechanism_lean,
+    map_parallel,
 )
 from formalgen.loader import (  # noqa: E402
     SKIP_DIR_NAMES,
@@ -79,7 +81,7 @@ from formalgen.loader import (  # noqa: E402
     mechanism_from_json,
     mechanism_from_text,
 )
-from formalgen.pipeline import FormalGenPipeline  # noqa: E402
+from formalgen.pipeline import FormalGenPipeline, precertify_mechanisms  # noqa: E402
 from formalgen.schema import (  # noqa: E402
     MechanismRecord,
     effective_verification_tier,
@@ -202,7 +204,7 @@ def _manifest_failures(
 
 
 GRAPH_MAX_LENGTH = 3
-GRAPH_MAX_CHAINS = 500
+GRAPH_MAX_CHAINS = 2000
 CHANGED_SKIP_MESSAGE = "[formalgen] SKIP (no staged science/mechanism changes)"
 
 
@@ -392,6 +394,7 @@ def _register(
     parent_receipt_hash: Optional[str],
     *,
     require_equations: bool = False,
+    precertified: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Register one mechanism, converting any pipeline error into a report row."""
     try:
@@ -399,6 +402,7 @@ def _register(
             mech,
             parent_receipt_hash=parent_receipt_hash,
             require_equations=require_equations,
+            _precertified=precertified,
         )
     except (KeyError, ValueError) as exc:
         return {
@@ -464,11 +468,13 @@ def _chain_row(pipeline: FormalGenPipeline) -> Dict[str, Any]:
 
 
 def _verify_graph(
-    mechanisms: Sequence[MechanismRecord], chains: Dict[str, Any], require_equations: bool
+    mechanisms: Sequence[MechanismRecord], chains: Dict[str, Any], require_equations: bool,
+    *, workers: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Check all screened paths in one registry, independently of the display sample."""
     pipeline = FormalGenPipeline()
-    registrations = [_register(pipeline, mech, None) for mech in mechanisms]
+    precertified = precertify_mechanisms(mechanisms, workers=workers)
+    registrations = [_register(pipeline, mech, None, precertified=precertified) for mech in mechanisms]
     failures = _failure_rows(registrations)
     for row in registrations:
         if row["accepted"] and not row["lean_kernel_verified"]:
@@ -484,8 +490,12 @@ def _verify_graph(
     affected = Counter()
     only_gap = Counter()
     scopes = Counter()
-    for path in paths:
-        result = pipeline.certify_chain(path["mechanisms"], require_equations=False)
+    chain_results = pipeline.certify_chains_parallel(
+        [path["mechanisms"] for path in paths],
+        require_equations=False,
+        workers=workers,
+    )
+    for path, result in zip(paths, chain_results):
         chain_id = result["chain_id"]
         digest = result.get("bound_certificate_sha256")
         reason = result["reason"]
@@ -582,14 +592,18 @@ def _reference_controls(
 def _graph_payload(
     mechanisms: Sequence[MechanismRecord], *, verify: bool = False,
     require_equations: bool = False, all_lengths: bool = False,
+    max_chains: Optional[int] = None, workers: Optional[int] = None,
 ) -> Dict[str, Any]:
+    limit = GRAPH_MAX_CHAINS if max_chains is None else max_chains
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+        raise ValueError(f"max_chains must be a positive integer, got {limit!r}")
     graph = CompositionalGraph(mechanisms)
     benchmark = graph.benchmark_pruning()
     verify = verify or require_equations
     has_controls = set(MECHANISM_IDS).issubset(m.mechanism_id for m in mechanisms)
     chains = graph.enumerate_certified_chains(
         max_length=max(2, len(mechanisms)) if all_lengths else GRAPH_MAX_LENGTH,
-        max_chains=GRAPH_MAX_CHAINS, include_paths=verify or has_controls,
+        max_chains=limit, include_paths=verify or has_controls,
     )
     payload = {
         "mechanisms": [mech.mechanism_id for mech in mechanisms],
@@ -608,7 +622,7 @@ def _graph_payload(
         "sample_chains": list(chains["sample_chains"]),
     }
     if verify:
-        payload["verification"] = _verify_graph(mechanisms, chains, require_equations)
+        payload["verification"] = _verify_graph(mechanisms, chains, require_equations, workers=workers)
     if has_controls:
         benchmark["reference_controls"] = _reference_controls(graph, chains, payload.get("verification"))
     return payload
@@ -648,32 +662,35 @@ def _collect_mechanisms() -> Tuple[List[MechanismRecord], List[Dict[str, str]], 
 # --------------------------------------------------------------------------- #
 # check: explicit mechanism files
 # --------------------------------------------------------------------------- #
-def _check_paths(paths: Sequence[str]) -> Tuple[int, Dict[str, Any]]:
+def _check_paths(paths: Sequence[str], *, workers: Optional[int] = None) -> Tuple[int, Dict[str, Any]]:
     pipeline = FormalGenPipeline()
     rows: List[Dict[str, Any]] = []
     parent: Optional[str] = None
+    loaded: List[Tuple[str, Optional[MechanismRecord], Optional[str]]] = []
 
     for raw in paths:
         path = Path(raw).expanduser()
         if not path.is_absolute():
             path = (Path.cwd() / path).resolve()
         if not path.is_file():
-            rows.append(
-                {
-                    "path": str(path),
-                    "loaded": False,
-                    "accepted": False,
-                    "error": "file does not exist",
-                }
-            )
+            loaded.append((str(path), None, "file does not exist"))
             continue
         try:
             mech = mechanism_from_json(path)
         except ValueError as exc:
-            rows.append({"path": str(path), "loaded": False, "accepted": False, "error": str(exc)})
+            loaded.append((str(path), None, str(exc)))
             continue
-        row = _register(pipeline, mech, parent)
-        row["path"] = str(path)
+        loaded.append((str(path), mech, None))
+
+    precertified = precertify_mechanisms(
+        [mech for _, mech, _ in loaded if mech is not None], workers=workers
+    )
+    for path_str, mech, err in loaded:
+        if mech is None:
+            rows.append({"path": path_str, "loaded": False, "accepted": False, "error": err})
+            continue
+        row = _register(pipeline, mech, parent, precertified=precertified)
+        row["path"] = path_str
         row["loaded"] = True
         if row.get("receipt_hash"):
             parent = row["receipt_hash"]
@@ -699,7 +716,7 @@ def _check_paths(paths: Sequence[str]) -> Tuple[int, Dict[str, Any]]:
 # --------------------------------------------------------------------------- #
 def _validate_staged_mechanisms(
     pipeline: FormalGenPipeline, staged: Sequence[str], root: Path, read,
-    files: Optional[Collection[Path]] = None,
+    files: Optional[Collection[Path]] = None, *, workers: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
     seen = _registered_sha256(pipeline)
@@ -711,18 +728,43 @@ def _validate_staged_mechanisms(
     active = _indexed_lab_mechanisms(root, files) if files is not None and selected else set()
     unchanged = set() if active.isdisjoint(selected) else active.difference(selected)
     peers: Dict[str, Dict[str, str]] = {}
+    parsed_selected: List[Tuple[str, Path, Optional[MechanismRecord], Optional[str]]] = []
     for path in [*sorted(unchanged), *selected]:
         rel = path.relative_to(root).as_posix()
         try:
             mech = mechanism_from_text(read(path), path)
         except (ValueError, OSError) as exc:
-            rows.append({"path": rel, "loaded": False, "accepted": False, "error": str(exc)})
+            if path in unchanged:
+                rows.append({"path": rel, "loaded": False, "accepted": False, "error": str(exc)})
+            else:
+                parsed_selected.append((rel, path, None, str(exc)))
             continue
         mid, digest = mech.mechanism_id, mech.sha256()
         if path in unchanged:
             peers.setdefault(mid, {})[digest] = rel
             continue
+        parsed_selected.append((rel, path, mech, None))
 
+    to_precertify: List[MechanismRecord] = []
+    sim_seen = dict(seen)
+    for rel, path, mech, err in parsed_selected:
+        if mech is None:
+            continue
+        mid, digest = mech.mechanism_id, mech.sha256()
+        others = peers.get(mid, {}) if path in active else {}
+        if any(sha != digest for sha in others):
+            continue
+        if mid in sim_seen:
+            continue
+        sim_seen[mid] = digest
+        to_precertify.append(mech)
+    precertified = precertify_mechanisms(to_precertify, workers=workers)
+
+    for rel, path, mech, err in parsed_selected:
+        if mech is None:
+            rows.append({"path": rel, "loaded": False, "accepted": False, "error": err})
+            continue
+        mid, digest = mech.mechanism_id, mech.sha256()
         identity = {"path": rel, "loaded": True, "mechanism_id": mid, "record_sha256": digest}
         others = peers.get(mid, {}) if path in active else {}
         conflict = next((name for sha, name in others.items() if sha != digest), None)
@@ -739,7 +781,7 @@ def _validate_staged_mechanisms(
                     "error": f"mechanism_id {mid!r} collides with a registered mechanism carrying different content",
                 })
             continue
-        row = _register(pipeline, mech, parent)
+        row = _register(pipeline, mech, parent, precertified=precertified)
         row["path"] = rel
         row["loaded"] = True
         if row.get("receipt_hash"):
@@ -750,11 +792,15 @@ def _validate_staged_mechanisms(
 
 
 def _register_corpus(
-    pipeline: FormalGenPipeline, parent: Optional[str]
+    pipeline: FormalGenPipeline, parent: Optional[str], *, workers: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
     seen = _registered_sha256(pipeline)
-    for mech in build_lab_mechanism_corpus():
+    corpus = build_lab_mechanism_corpus()
+    precertified = precertify_mechanisms(
+        [mech for mech in corpus if mech.mechanism_id not in seen], workers=workers
+    )
+    for mech in corpus:
         if mech.mechanism_id in seen:
             if seen[mech.mechanism_id] == mech.sha256():
                 rows.append(
@@ -780,14 +826,14 @@ def _register_corpus(
                     }
                 )
             continue
-        row = _register(pipeline, mech, parent)
+        row = _register(pipeline, mech, parent, precertified=precertified)
         if row.get("receipt_hash"):
             parent = row["receipt_hash"]
         rows.append(row)
     return rows
 
 
-def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
+def _check_changed(skip_corpus: bool, *, workers: Optional[int] = None) -> Tuple[int, Dict[str, Any]]:
     root = repo_root()
     staged = staged_paths(root)
     files = None
@@ -873,7 +919,7 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
 
     remaining = [rel for rel in records if files is None or root / rel in files]
     with use_index_reader(index_bytes_reader if files is not None else None, pins=pins):
-        staged_rows = _validate_staged_mechanisms(pipeline, remaining, root, read, files)
+        staged_rows = _validate_staged_mechanisms(pipeline, remaining, root, read, files, workers=workers)
         payload["staged_mechanisms"] = staged_rows
         failures.extend(_failure_rows(staged_rows))
         if pins is None and (COMPASS_MANIFEST in staged or pinned_dirs):
@@ -894,10 +940,18 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
             payload["evidence_custody"] = custody
             unresolved = {Path(p).relative_to(root).as_posix() for p in custody["external_upstream"]}
 
+        targets = sorted(affected | unresolved)
+        checked_evidence = map_parallel(
+            lambda rel: (
+                rel,
+                audit_evidence_file(root / rel, read=read, study_dir=owner_for(root / rel),
+                                    verify_lean=(rel in affected)),
+            ),
+            targets,
+            workers=workers,
+        )
         evidence_rows: List[Dict[str, Any]] = []
-        for rel in sorted(affected | unresolved):
-            ev_errs = audit_evidence_file(root / rel, read=read, study_dir=owner_for(root / rel),
-                                          verify_lean=(rel in affected))
+        for rel, ev_errs in checked_evidence:
             if rel in unresolved:
                 ev_errs.append(f"FG-REC-005: {rel}: unresolved upstream receipt in Git index")
             evidence_rows.append({"path": rel, "passed": not ev_errs, "errors": ev_errs})
@@ -908,7 +962,7 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
         payload["corpus_skipped"] = True
         payload["savant_chain_skipped"] = True
     else:
-        corpus_rows = _register_corpus(pipeline, None)
+        corpus_rows = _register_corpus(pipeline, None, workers=workers)
         payload["corpus"] = {
             "registered": len(corpus_rows),
             "accepted": sum(1 for row in corpus_rows if row.get("accepted")),
@@ -926,7 +980,7 @@ def _check_changed(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     return (0 if payload["passed"] else 1), payload
 
 
-def _check_full(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
+def _check_full(skip_corpus: bool, *, workers: Optional[int] = None) -> Tuple[int, Dict[str, Any]]:
     pipeline = FormalGenPipeline()
     failures: List[str] = []
     payload: Dict[str, Any] = {
@@ -940,7 +994,7 @@ def _check_full(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     if skip_corpus:
         payload["corpus"] = {"registered": 0, "accepted": 0, "mechanisms": []}
     else:
-        corpus_rows = _register_corpus(pipeline, None)
+        corpus_rows = _register_corpus(pipeline, None, workers=workers)
         payload["corpus"] = {
             "registered": len(corpus_rows),
             "accepted": sum(1 for row in corpus_rows if row.get("accepted")),
@@ -952,14 +1006,30 @@ def _check_full(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
     discovered_by_dir: Dict[Path, List[MechanismRecord]] = {}
     seen = _registered_sha256(pipeline)
     parent: Optional[str] = None
+    parsed_discovered: List[Tuple[Path, Optional[MechanismRecord], Optional[str]]] = []
     for path in discover_mechanism_files(LAB_ROOT):
-        row: Dict[str, Any] = {"path": _relative(path)}
         try:
             mech = mechanism_from_json(path)
         except ValueError as exc:
-            row.update({"loaded": False, "accepted": False, "error": str(exc)})
+            parsed_discovered.append((path, None, str(exc)))
+            continue
+        parsed_discovered.append((path, mech, None))
+
+    to_precertify: List[MechanismRecord] = []
+    sim_seen = dict(seen)
+    for _, mech, _ in parsed_discovered:
+        if mech is None or mech.mechanism_id in sim_seen:
+            continue
+        sim_seen[mech.mechanism_id] = mech.sha256()
+        to_precertify.append(mech)
+    precertified = precertify_mechanisms(to_precertify, workers=workers)
+
+    for path, mech, err in parsed_discovered:
+        row: Dict[str, Any] = {"path": _relative(path)}
+        if mech is None:
+            row.update({"loaded": False, "accepted": False, "error": err})
             discovered_rows.append(row)
-            failures.append(f"{row['path']}: {exc}")
+            failures.append(f"{row['path']}: {err}")
             continue
         row.update({"loaded": True, "mechanism_id": mech.mechanism_id})
         if mech.mechanism_id in seen:
@@ -980,7 +1050,7 @@ def _check_full(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
                 failures.append(f"{row['path']}: {row['error']}")
             discovered_rows.append(row)
             continue
-        registered = _register(pipeline, mech, parent)
+        registered = _register(pipeline, mech, parent, precertified=precertified)
         row.update(registered)
         row["path"] = _relative(path)
         seen[mech.mechanism_id] = mech.sha256()
@@ -1037,13 +1107,15 @@ def _check_full(skip_corpus: bool) -> Tuple[int, Dict[str, Any]]:
 # --------------------------------------------------------------------------- #
 def run_check(
     paths: Sequence[str], changed: bool, skip_corpus: bool, *, require_equations: bool = False,
+    workers: Optional[int] = None,
 ) -> Tuple[int, Dict[str, Any]]:
+    default_lean_workers(workers)
     if paths:
-        code, payload = _check_paths(paths)
+        code, payload = _check_paths(paths, workers=workers)
     elif changed:
-        code, payload = _check_changed(skip_corpus)
+        code, payload = _check_changed(skip_corpus, workers=workers)
     else:
-        code, payload = _check_full(skip_corpus)
+        code, payload = _check_full(skip_corpus, workers=workers)
     if payload.get("skipped"):
         return code, payload
 
@@ -1078,11 +1150,13 @@ def run_check(
 
 
 def run_graph(
-    *, verify: bool = False, require_equations: bool = False, all_lengths: bool = False
+    *, verify: bool = False, require_equations: bool = False, all_lengths: bool = False,
+    max_chains: Optional[int] = None, workers: Optional[int] = None,
 ) -> Tuple[int, Dict[str, Any]]:
+    default_lean_workers(workers)
     mechanisms, discovered, failures = _collect_mechanisms()
     graph = _graph_payload(mechanisms, verify=verify, require_equations=require_equations,
-                           all_lengths=all_lengths)
+                           all_lengths=all_lengths, max_chains=max_chains, workers=workers)
     benchmark = graph["benchmark"]
     passed = (
         not failures
@@ -1477,6 +1551,10 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument(
         "--skip-corpus", action="store_true", help="skip the built-in corpus and custody chain"
     )
+    check.add_argument(
+        "--workers", type=int, default=None,
+        help="max parallel Lean workers (default: min(cpu_count, 12), or FORMALGEN_WORKERS)",
+    )
 
     graph = subparsers.add_parser("graph", help="Fig. 5 pruning metrics and screened candidates")
     graph.add_argument("--verify", action="store_true", help="kernel-check every screened chain")
@@ -1484,6 +1562,10 @@ def build_parser() -> argparse.ArgumentParser:
                        help="verify all screened chains and fail if any selected law is opaque")
     graph.add_argument("--all-lengths", action="store_true",
                        help="traverse paths of distinct mechanisms beyond pairs and triples")
+    graph.add_argument("--max-chains", type=int, default=None,
+                       help=f"maximum screened chains before truncation (default: {GRAPH_MAX_CHAINS})")
+    graph.add_argument("--workers", type=int, default=None,
+                       help="max parallel Lean workers (default: min(cpu_count, 12), or FORMALGEN_WORKERS)")
     graph.add_argument("--json", dest="json_output", action="store_true", help="strict JSON output")
 
     chain = subparsers.add_parser("chain", help="check an ordered path at an exact witness")
@@ -1515,7 +1597,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     try:
         if args.command == "check":
             code, payload = run_check(args.paths, args.changed, args.skip_corpus,
-                                      require_equations=args.require_equations)
+                                      require_equations=args.require_equations,
+                                      workers=args.workers)
             if args.json_output:
                 emit_json(payload)
             else:
@@ -1523,7 +1606,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return code
         if args.command == "graph":
             code, payload = run_graph(verify=args.verify, require_equations=args.require_equations,
-                                      all_lengths=args.all_lengths)
+                                      all_lengths=args.all_lengths, max_chains=args.max_chains,
+                                      workers=args.workers)
             if args.json_output:
                 emit_json(payload)
             else:

@@ -15,16 +15,19 @@ Implements FormalGen's core anti-cheating verification contract:
 """
 from __future__ import annotations
 
+import contextvars
 import hashlib
 import os
 import re
 import shutil
 import subprocess
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Callable, Dict, List, Optional, Sequence, Tuple, TypeVar
 
 from .composer import CertifiedChainProof
 from .schema import MechanismRecord, MorphismSpec, ObjectSpec
@@ -101,6 +104,10 @@ _NAMESPACE_RE = re.compile(r"^\s*namespace\s+([A-Za-z_][A-Za-z0-9_'.]*)")
 _SECTION_RE = re.compile(r"^\s*section(?:\s+([A-Za-z_][A-Za-z0-9_'.]*))?\b")
 _END_RE = re.compile(r"^\s*end(?:\s+([A-Za-z_][A-Za-z0-9_'.]*))?\s*$")
 _VERIFIED_LEAN_CACHE: Dict[Tuple[str, int, int, Optional[str]], bool] = {}
+_VERIFIED_LEAN_LOCK = threading.Lock()
+_DEFAULT_MAX_WORKERS = 12
+_T = TypeVar("_T")
+_R = TypeVar("_R")
 
 
 def _lean_ident(raw: str) -> str:
@@ -543,7 +550,8 @@ def _verify_lean_binary(candidate: str, expected_version: Optional[str]) -> bool
     except OSError:
         return False
     key = (resolved, st.st_mtime_ns, st.st_size, expected_version)
-    cached = _VERIFIED_LEAN_CACHE.get(key)
+    with _VERIFIED_LEAN_LOCK:
+        cached = _VERIFIED_LEAN_CACHE.get(key)
     if cached is not None:
         return cached
     try:
@@ -556,7 +564,8 @@ def _verify_lean_binary(candidate: str, expected_version: Optional[str]) -> bool
             timeout=10,
         )
     except (OSError, subprocess.SubprocessError):
-        _VERIFIED_LEAN_CACHE[key] = False
+        with _VERIFIED_LEAN_LOCK:
+            _VERIFIED_LEAN_CACHE[key] = False
         return False
     m = _LEAN_VERSION_RE.search(proc.stdout or "")
     ok = (
@@ -564,8 +573,48 @@ def _verify_lean_binary(candidate: str, expected_version: Optional[str]) -> bool
         and m is not None
         and (expected_version is None or m.group(1) == expected_version)
     )
-    _VERIFIED_LEAN_CACHE[key] = ok
+    with _VERIFIED_LEAN_LOCK:
+        _VERIFIED_LEAN_CACHE[key] = ok
     return ok
+
+
+def default_lean_workers(workers: Optional[int] = None) -> int:
+    """Resolve bounded worker count for concurrent Lean subprocess checks."""
+    if workers is not None:
+        if isinstance(workers, bool) or not isinstance(workers, int) or workers < 1:
+            raise ValueError(f"workers must be a positive integer, got {workers!r}")
+        return workers
+    raw = os.environ.get("FORMALGEN_WORKERS", "").strip()
+    if raw:
+        try:
+            parsed = int(raw)
+        except ValueError as exc:
+            raise ValueError(f"FORMALGEN_WORKERS must be a positive integer, got {raw!r}") from exc
+        if parsed < 1:
+            raise ValueError(f"FORMALGEN_WORKERS must be a positive integer, got {raw!r}")
+        return parsed
+    return max(1, min(os.cpu_count() or 1, _DEFAULT_MAX_WORKERS))
+
+
+def map_parallel(
+    fn: Callable[[_T], _R],
+    items: Sequence[_T],
+    *,
+    workers: Optional[int] = None,
+) -> List[_R]:
+    """Execute ``fn`` over ``items`` concurrently while preserving order and ContextVars."""
+    worker_count = default_lean_workers(workers)
+    if worker_count <= 1 or len(items) <= 1:
+        return [fn(item) for item in items]
+    # Pre-warm the pinned Lean binary check once on the calling thread.
+    find_lean_binary()
+    pool_size = min(worker_count, len(items))
+    with ThreadPoolExecutor(max_workers=pool_size) as pool:
+        futures = [
+            pool.submit(contextvars.copy_context().run, fn, item)
+            for item in items
+        ]
+        return [fut.result() for fut in futures]
 
 
 def find_lean_binary() -> Optional[str]:
