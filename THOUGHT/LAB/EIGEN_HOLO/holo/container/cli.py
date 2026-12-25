@@ -17,6 +17,10 @@ import sys
 from pathlib import Path
 from typing import Optional, Sequence
 
+from .acg_bridge_v5 import (
+    run_cross_lane_defect_census,
+    run_entropy_primacy_and_two_channel_audit,
+)
 from .adelic_catalytic_v5 import run_two_place_catalytic_killchecks
 from .constellation_v5 import shard_drive_into_constellation
 from .git_weights_v5 import diff_weights, merge_drives
@@ -173,6 +177,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_ad = sub.add_parser("adelic-audit", help="Run abc_rh_437 CAT(0), Liouville, Primon Mobius-cube, and two-place catalytic kill-checks")
     p_ad.add_argument("--seed", type=int, default=20261224)
 
+    p_acg = sub.add_parser("acg-census", help="Run P1/T3 Four-Point Dictionary and P7/T8 Cross-Lane Defect Census")
+    p_acg.add_argument("--seed", type=int, default=20261224)
+
+    p_eh = sub.add_parser("entropy-height-audit", help="Run P0/P8/P9 Entropy-Primacy Crosswalk and Two-Channel Entropy+Height Audit")
+    p_eh.add_argument("path", type=Path, nargs="?", default=None)
+    p_eh.add_argument("--seed", type=int, default=20261224)
+
     return p
 
 
@@ -308,6 +319,10 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
         res = run_qemu_tape_rpc(args.path, args.commands)
     elif args.cmd == "adelic-audit":
         res = run_two_place_catalytic_killchecks(seed=args.seed)
+    elif args.cmd == "acg-census":
+        res = run_cross_lane_defect_census(seed=args.seed)
+    elif args.cmd == "entropy-height-audit":
+        res = run_entropy_primacy_and_two_channel_audit(holo_drive_path=args.path, seed=args.seed)
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2
