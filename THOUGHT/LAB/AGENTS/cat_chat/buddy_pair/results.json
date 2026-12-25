@@ -1,0 +1,1426 @@
+{
+  "aggregate": {
+    "centralized_capped_msg_pair_acc": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "disconnected_pair_acc": {
+      "max": 0.7727,
+      "mean": 0.7651,
+      "min": 0.75,
+      "std": 0.0131
+    },
+    "irreversible_pair_gru_joint": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "std": 0.0
+    },
+    "irreversible_pair_gru_pair_acc": {
+      "max": 0.5909,
+      "mean": 0.4773,
+      "min": 0.3182,
+      "std": 0.1419
+    },
+    "m2_erase_drop": {
+      "max": 0.5,
+      "mean": 0.5,
+      "min": 0.5,
+      "std": 0.0
+    },
+    "m2_restore_agreement": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "m2_swap_flip_rate": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "m3_msg_edit_flip_rate": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "m3_msg_restore_agreement": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "paired_joint_pair_ood8x": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "paired_joint_plan_ood8x": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "paired_max_restore_err_ood8x": 0.0,
+    "paired_pair_acc_ood8x": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "paired_plan_exact_ood8x": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "paired_revision_acc": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "paired_sha256_restore_rate_ood8x": 1.0,
+    "paired_stability_acc": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "std": 0.0
+    },
+    "raw_forward_256B_pair_acc": {
+      "max": 0.8636,
+      "mean": 0.8636,
+      "min": 0.8636,
+      "std": 0.0
+    },
+    "single_A_pair_acc": {
+      "max": 0.8409,
+      "mean": 0.8409,
+      "min": 0.8409,
+      "std": 0.0
+    },
+    "single_B_pair_acc": {
+      "max": 0.75,
+      "mean": 0.75,
+      "min": 0.75,
+      "std": 0.0
+    }
+  },
+  "all_milestones_passed": true,
+  "board_lane": "CAT_CHAT lane",
+  "centralized_uncapped_ceiling": {
+    "note": "Information ceiling with ALL raw nm symbols + archive headers (expected to tie; NOT a failure).",
+    "pair_acc": 1.0,
+    "plan_exact_acc": 1.0
+  },
+  "channel_cap_bytes": 256,
+  "compact_summary_forwarding_2bit": {
+    "bytes_per_pair": 1,
+    "note": "Honest sufficiency control: if Buddy A already computes the 2-bit overlap statistic and forwards 1 byte (<=256B), an ordinary rule suffices completely.",
+    "pair_acc": 1.0,
+    "plan_exact_acc": 1.0
+  },
+  "config": {
+    "board_lane": "CAT_CHAT lane",
+    "board_prefix": "CATCHAT",
+    "channel": {
+      "cap_bytes_per_round": 256,
+      "j_space_dim": 32,
+      "j_space_dtype": "float64",
+      "max_rounds": 1
+    },
+    "cross_family_readonly": "Neo3000/tools/eigen222/evidence",
+    "dev_families": [
+      "zlib",
+      "expat",
+      "bz2",
+      "brotli"
+    ],
+    "device": "cpu",
+    "frozen_thresholds": {
+      "M1_min_heldout_pair_acc": 0.9,
+      "M1_min_heldout_plan_exact": 0.85,
+      "M1_min_verified_runtime_builds": 1.0,
+      "M2_max_restore_err_ood8x": 0.0,
+      "M2_min_erase_drop": 0.15,
+      "M2_min_restore_agreement": 0.99,
+      "M2_min_revision_acc": 0.9,
+      "M2_min_sha256_restore_rate": 1.0,
+      "M2_min_stability_acc": 0.9,
+      "M2_min_swap_flip_rate": 0.8,
+      "M3_min_gain_over_disconnected": 0.15,
+      "M3_min_gain_over_raw_forward_256B": 0.1,
+      "M3_min_gain_over_single_A": 0.15,
+      "M3_min_gain_over_single_B": 0.15,
+      "M3_min_msg_edit_flip_rate": 0.5,
+      "M3_min_msg_restore_agreement": 0.99,
+      "max_param_match_ratio": 1.15
+    },
+    "heldout_families": [
+      "lzma",
+      "png"
+    ],
+    "model": {
+      "auto_trans_scale": false,
+      "batch_size": 32,
+      "c_clean": 0,
+      "d_half": 8,
+      "epochs": 60,
+      "hid_dim": 32,
+      "in_dist_tape_scale": 4.0,
+      "lr": 0.008,
+      "n_layers": 1,
+      "ood_tape_scale": 32.0,
+      "quant_scale": 65536.0,
+      "shear_bound": 1.2,
+      "unitary_cayley": true,
+      "unitary_mode": "analytic_2x2"
+    },
+    "schema": "cat-chat-buddy-pair-config-v1",
+    "seeds": [
+      8101,
+      8102,
+      8103
+    ],
+    "status": "neo3000-poc-milestones-1-3"
+  },
+  "corpus_summary": {
+    "cross_family_op222_cmake": {
+      "available": true,
+      "n_faults": 4,
+      "note": "Cross-family read-only OP222 CMake check: linker-trained Buddies have no CMake flag-cover semantics and cannot zero-shot switch names; reported honestly as out-of-domain boundary.",
+      "probes": {
+        "omit2": {
+          "lines": [
+            222
+          ],
+          "lost": false,
+          "off": [
+            "LLAMA_BUILD_EXAMPLES",
+            "LLAMA_BUILD_TESTS"
+          ],
+          "status": 1
+        },
+        "omit4": {
+          "lines": [
+            213,
+            214
+          ],
+          "lost": false,
+          "off": [
+            "LLAMA_BUILD_APP",
+            "LLAMA_BUILD_TESTS"
+          ],
+          "status": 1
+        },
+        "omit5": {
+          "lines": [
+            209
+          ],
+          "lost": false,
+          "off": [
+            "LLAMA_BUILD_APP",
+            "LLAMA_BUILD_EXAMPLES"
+          ],
+          "status": 1
+        },
+        "probe0": {
+          "lines": [
+            209,
+            213,
+            214,
+            222
+          ],
+          "lost": false,
+          "off": [],
+          "status": 1
+        },
+        "probe1": {
+          "lines": [],
+          "lost": true,
+          "off": [
+            "LLAMA_BUILD_APP",
+            "LLAMA_BUILD_COMMON"
+          ],
+          "status": 0
+        },
+        "probe2": {
+          "lines": [
+            222
+          ],
+          "lost": true,
+          "off": [
+            "LLAMA_BUILD_COMMON"
+          ],
+          "status": 1
+        },
+        "probe3": {
+          "lines": [],
+          "lost": false,
+          "off": [
+            "LLAMA_BUILD_APP",
+            "LLAMA_BUILD_EXAMPLES",
+            "LLAMA_BUILD_TESTS"
+          ],
+          "status": 0
+        }
+      },
+      "protected_targets": [
+        "llama-common-base",
+        "llama-gguf-split"
+      ],
+      "source_dir": "/run/media/reneshizzle/860_1/CCC 2.0/AI/Neo3000/tools/eigen222/evidence"
+    },
+    "dev_families": [
+      "zlib",
+      "expat",
+      "bz2",
+      "brotli"
+    ],
+    "heldout_families": [
+      "lzma",
+      "png"
+    ],
+    "heldout_raw_nm_bytes_range": [
+      5833,
+      28502
+    ],
+    "k3_pairwise_rule_check": [
+      {
+        "exact_matches": 6,
+        "family": "png",
+        "scene_id": "ho_png_aaa",
+        "total": 6
+      },
+      {
+        "exact_matches": 6,
+        "family": "png",
+        "scene_id": "ho_png_faa",
+        "total": 6
+      },
+      {
+        "exact_matches": 6,
+        "family": "png",
+        "scene_id": "ho_png_afa",
+        "total": 6
+      },
+      {
+        "exact_matches": 6,
+        "family": "png",
+        "scene_id": "ho_png_ffa",
+        "total": 6
+      },
+      {
+        "exact_matches": 6,
+        "family": "png",
+        "scene_id": "ho_png_arc",
+        "total": 6
+      },
+      {
+        "exact_matches": 6,
+        "family": "brotli",
+        "scene_id": "dev_br_oaa",
+        "total": 6
+      },
+      {
+        "exact_matches": 6,
+        "family": "brotli",
+        "scene_id": "dev_br_ofa",
+        "total": 6
+      },
+      {
+        "exact_matches": 6,
+        "family": "brotli",
+        "scene_id": "dev_br_oaf",
+        "total": 6
+      },
+      {
+        "exact_matches": 6,
+        "family": "brotli",
+        "scene_id": "dev_br_off",
+        "total": 6
+      },
+      {
+        "exact_matches": 6,
+        "family": "brotli",
+        "scene_id": "dev_br_aaa",
+        "total": 6
+      }
+    ],
+    "n_dev_pairs": 56,
+    "n_heldout_pairs": 44,
+    "n_heldout_scenes": 12,
+    "n_matched_cf_pairs": 10
+  },
+  "fixed_dispatch": {
+    "always_archives_last": {
+      "pair_acc": 0.7955,
+      "pair_sign_acc": 0.75,
+      "plan_exact_acc": 0.6667
+    },
+    "always_keep_offered": {
+      "pair_acc": 0.7727,
+      "pair_sign_acc": 0.5455,
+      "plan_exact_acc": 0.5833
+    },
+    "always_reverse": {
+      "pair_acc": 0.2273,
+      "pair_sign_acc": 0.4545,
+      "plan_exact_acc": 0.0
+    }
+  },
+  "j_space_dim": 32,
+  "milestones": {
+    "M1_competence": true,
+    "M2_persistence": true,
+    "M3_cooperation_vs_isolated": true
+  },
+  "params": {
+    "centralized_capped_msg": 3241,
+    "disconnected_ref": 3308,
+    "irreversible_pair_gru": 3198,
+    "paired_buddies_total": 3292,
+    "raw_forwarding_256B": 3395,
+    "single_A_only": 3312,
+    "single_B_only": 3308
+  },
+  "per_seed": [
+    {
+      "centralized_capped_msg": {
+        "pair_acc": 1.0,
+        "pair_sign_acc": 1.0,
+        "plan_exact_acc": 1.0
+      },
+      "disconnected_peers": {
+        "pair_acc": 0.7727,
+        "plan_exact_acc": 0.5833
+      },
+      "hfs5_mount": {
+        "buddy_a_gen": 2,
+        "buddy_b_gen": 2,
+        "holo_bytes": 101952,
+        "super_root_sha256": "18139726f103dc330bb36b603389181414d0fea935487731ee05f8fb3a4d7663",
+        "tensors_loaded": 42
+      },
+      "irreversible_pair_gru": {
+        "joint_pair_acc": 0.0,
+        "pair_acc": 0.3182,
+        "pair_sign_acc": 0.3864,
+        "plan_exact_acc": 0.1667,
+        "restore_err": 4.8237
+      },
+      "paired_id": {
+        "disconnected_pair_acc": 0.7727272727272727,
+        "disconnected_plan_exact_acc": 0.5833333333333334,
+        "joint_pair_acc": 1.0,
+        "joint_plan_acc": 1.0,
+        "kill_skip_uncompute_err_a": 5.5107879638671875,
+        "kill_skip_uncompute_sha_match": false,
+        "m2_erase_acc": 0.5,
+        "m2_restore_agreement": 1.0,
+        "m2_swap_flip_rate": 1.0,
+        "m3_msg_edit_count": 10,
+        "m3_msg_edit_flip_rate": 1.0,
+        "m3_msg_restore_agreement": 1.0,
+        "pair_acc": 1.0,
+        "pair_sign_acc": 1.0,
+        "per_scene": [
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_oa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_aa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_of"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_af"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_oa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_aa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_of"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_aaa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_faa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_afa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_ffa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_arc"
+          }
+        ],
+        "plan_exact_acc": 1.0,
+        "restore_err": 0.0,
+        "revision_acc": 1.0,
+        "runtime_ok": 0,
+        "runtime_total": 0,
+        "runtime_verified_rate": null,
+        "sha256_restore_rate": 1.0,
+        "stability_acc": 1.0
+      },
+      "paired_ood8x": {
+        "disconnected_pair_acc": 0.7727272727272727,
+        "disconnected_plan_exact_acc": 0.5833333333333334,
+        "joint_pair_acc": 1.0,
+        "joint_plan_acc": 1.0,
+        "kill_skip_uncompute_err_a": 40.07133483886719,
+        "kill_skip_uncompute_sha_match": false,
+        "m2_erase_acc": 0.5,
+        "m2_restore_agreement": 1.0,
+        "m2_swap_flip_rate": 1.0,
+        "m3_msg_edit_count": 10,
+        "m3_msg_edit_flip_rate": 1.0,
+        "m3_msg_restore_agreement": 1.0,
+        "pair_acc": 1.0,
+        "pair_sign_acc": 1.0,
+        "per_scene": [
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": true,
+            "scene_id": "ho_lzma_c_oa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": true,
+            "scene_id": "ho_lzma_c_aa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": true,
+            "scene_id": "ho_lzma_c_of"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": true,
+            "scene_id": "ho_lzma_c_af"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": true,
+            "scene_id": "ho_lzma_d_oa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": true,
+            "scene_id": "ho_lzma_d_aa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": true,
+            "scene_id": "ho_lzma_d_of"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": true,
+            "scene_id": "ho_png_aaa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": true,
+            "scene_id": "ho_png_faa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": true,
+            "scene_id": "ho_png_afa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": true,
+            "scene_id": "ho_png_ffa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": true,
+            "scene_id": "ho_png_arc"
+          }
+        ],
+        "plan_exact_acc": 1.0,
+        "restore_err": 0.0,
+        "revision_acc": 1.0,
+        "runtime_ok": 12,
+        "runtime_total": 12,
+        "runtime_verified_rate": 1.0,
+        "sha256_restore_rate": 1.0,
+        "stability_acc": 1.0
+      },
+      "plain_raw_forwarding_256B": {
+        "pair_acc": 0.8636,
+        "pair_sign_acc": 0.9091,
+        "plan_exact_acc": 0.8333
+      },
+      "seed": 8101,
+      "single_A_only": {
+        "pair_acc": 0.8409,
+        "pair_sign_acc": 0.7273,
+        "plan_exact_acc": 1.0
+      },
+      "single_B_only": {
+        "pair_acc": 0.75,
+        "pair_sign_acc": 0.8409,
+        "plan_exact_acc": 0.6667
+      }
+    },
+    {
+      "centralized_capped_msg": {
+        "pair_acc": 1.0,
+        "pair_sign_acc": 1.0,
+        "plan_exact_acc": 1.0
+      },
+      "disconnected_peers": {
+        "pair_acc": 0.75,
+        "plan_exact_acc": 0.6667
+      },
+      "hfs5_mount": {
+        "buddy_a_gen": 2,
+        "buddy_b_gen": 2,
+        "holo_bytes": 101952,
+        "super_root_sha256": "d39838bc2b1cda0660d70301435651038b6b0f0c8e748a4ef5cafa6fdda56090",
+        "tensors_loaded": 42
+      },
+      "irreversible_pair_gru": {
+        "joint_pair_acc": 0.0,
+        "pair_acc": 0.5227,
+        "pair_sign_acc": 0.5682,
+        "plan_exact_acc": 0.5833,
+        "restore_err": 5.0744
+      },
+      "paired_id": {
+        "disconnected_pair_acc": 0.75,
+        "disconnected_plan_exact_acc": 0.6666666666666666,
+        "joint_pair_acc": 1.0,
+        "joint_plan_acc": 1.0,
+        "kill_skip_uncompute_err_a": 4.81793212890625,
+        "kill_skip_uncompute_sha_match": false,
+        "m2_erase_acc": 0.5,
+        "m2_restore_agreement": 1.0,
+        "m2_swap_flip_rate": 1.0,
+        "m3_msg_edit_count": 10,
+        "m3_msg_edit_flip_rate": 1.0,
+        "m3_msg_restore_agreement": 1.0,
+        "pair_acc": 1.0,
+        "pair_sign_acc": 1.0,
+        "per_scene": [
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_oa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_aa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_of"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_af"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_oa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_aa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_of"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_aaa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_faa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_afa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_ffa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_arc"
+          }
+        ],
+        "plan_exact_acc": 1.0,
+        "restore_err": 0.0,
+        "revision_acc": 1.0,
+        "runtime_ok": 0,
+        "runtime_total": 0,
+        "runtime_verified_rate": null,
+        "sha256_restore_rate": 1.0,
+        "stability_acc": 1.0
+      },
+      "paired_ood8x": {
+        "disconnected_pair_acc": 0.75,
+        "disconnected_plan_exact_acc": 0.6666666666666666,
+        "joint_pair_acc": 1.0,
+        "joint_plan_acc": 1.0,
+        "kill_skip_uncompute_err_a": 24.532135009765625,
+        "kill_skip_uncompute_sha_match": false,
+        "m2_erase_acc": 0.5,
+        "m2_restore_agreement": 1.0,
+        "m2_swap_flip_rate": 1.0,
+        "m3_msg_edit_count": 10,
+        "m3_msg_edit_flip_rate": 1.0,
+        "m3_msg_restore_agreement": 1.0,
+        "pair_acc": 1.0,
+        "pair_sign_acc": 1.0,
+        "per_scene": [
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_oa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_aa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_of"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_af"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_oa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_aa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_of"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_aaa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_faa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_afa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_ffa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_arc"
+          }
+        ],
+        "plan_exact_acc": 1.0,
+        "restore_err": 0.0,
+        "revision_acc": 1.0,
+        "runtime_ok": 0,
+        "runtime_total": 0,
+        "runtime_verified_rate": null,
+        "sha256_restore_rate": 1.0,
+        "stability_acc": 1.0
+      },
+      "plain_raw_forwarding_256B": {
+        "pair_acc": 0.8636,
+        "pair_sign_acc": 0.9091,
+        "plan_exact_acc": 0.8333
+      },
+      "seed": 8102,
+      "single_A_only": {
+        "pair_acc": 0.8409,
+        "pair_sign_acc": 0.7273,
+        "plan_exact_acc": 1.0
+      },
+      "single_B_only": {
+        "pair_acc": 0.75,
+        "pair_sign_acc": 0.8409,
+        "plan_exact_acc": 0.6667
+      }
+    },
+    {
+      "centralized_capped_msg": {
+        "pair_acc": 1.0,
+        "pair_sign_acc": 1.0,
+        "plan_exact_acc": 1.0
+      },
+      "disconnected_peers": {
+        "pair_acc": 0.7727,
+        "plan_exact_acc": 0.5833
+      },
+      "hfs5_mount": {
+        "buddy_a_gen": 2,
+        "buddy_b_gen": 2,
+        "holo_bytes": 101952,
+        "super_root_sha256": "9b67fec5385c562567a183822371b072e894a2982b3ceb3c69a107545a62fc0a",
+        "tensors_loaded": 42
+      },
+      "irreversible_pair_gru": {
+        "joint_pair_acc": 0.0,
+        "pair_acc": 0.5909,
+        "pair_sign_acc": 0.5909,
+        "plan_exact_acc": 0.5833,
+        "restore_err": 5.1925
+      },
+      "paired_id": {
+        "disconnected_pair_acc": 0.7727272727272727,
+        "disconnected_plan_exact_acc": 0.5833333333333334,
+        "joint_pair_acc": 1.0,
+        "joint_plan_acc": 1.0,
+        "kill_skip_uncompute_err_a": 8.778488159179688,
+        "kill_skip_uncompute_sha_match": false,
+        "m2_erase_acc": 0.5,
+        "m2_restore_agreement": 1.0,
+        "m2_swap_flip_rate": 1.0,
+        "m3_msg_edit_count": 10,
+        "m3_msg_edit_flip_rate": 1.0,
+        "m3_msg_restore_agreement": 1.0,
+        "pair_acc": 1.0,
+        "pair_sign_acc": 1.0,
+        "per_scene": [
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_oa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_aa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_of"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_af"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_oa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_aa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_of"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_aaa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_faa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_afa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_ffa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_arc"
+          }
+        ],
+        "plan_exact_acc": 1.0,
+        "restore_err": 0.0,
+        "revision_acc": 1.0,
+        "runtime_ok": 0,
+        "runtime_total": 0,
+        "runtime_verified_rate": null,
+        "sha256_restore_rate": 1.0,
+        "stability_acc": 1.0
+      },
+      "paired_ood8x": {
+        "disconnected_pair_acc": 0.7727272727272727,
+        "disconnected_plan_exact_acc": 0.5833333333333334,
+        "joint_pair_acc": 1.0,
+        "joint_plan_acc": 1.0,
+        "kill_skip_uncompute_err_a": 59.41429138183594,
+        "kill_skip_uncompute_sha_match": false,
+        "m2_erase_acc": 0.5,
+        "m2_restore_agreement": 1.0,
+        "m2_swap_flip_rate": 1.0,
+        "m3_msg_edit_count": 10,
+        "m3_msg_edit_flip_rate": 1.0,
+        "m3_msg_restore_agreement": 1.0,
+        "pair_acc": 1.0,
+        "pair_sign_acc": 1.0,
+        "per_scene": [
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_oa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_aa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_of"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_c_af"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_oa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_aa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1
+            ],
+            "family": "lzma",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_lzma_d_of"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_aaa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_faa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_afa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_ffa"
+          },
+          {
+            "chosen_plan": [
+              0,
+              1,
+              2
+            ],
+            "family": "png",
+            "gcc_ok": true,
+            "runtime_exact": null,
+            "scene_id": "ho_png_arc"
+          }
+        ],
+        "plan_exact_acc": 1.0,
+        "restore_err": 0.0,
+        "revision_acc": 1.0,
+        "runtime_ok": 0,
+        "runtime_total": 0,
+        "runtime_verified_rate": null,
+        "sha256_restore_rate": 1.0,
+        "stability_acc": 1.0
+      },
+      "plain_raw_forwarding_256B": {
+        "pair_acc": 0.8636,
+        "pair_sign_acc": 0.9091,
+        "plan_exact_acc": 0.8333
+      },
+      "seed": 8103,
+      "single_A_only": {
+        "pair_acc": 0.8409,
+        "pair_sign_acc": 0.7273,
+        "plan_exact_acc": 1.0
+      },
+      "single_B_only": {
+        "pair_acc": 0.75,
+        "pair_sign_acc": 0.8409,
+        "plan_exact_acc": 0.6667
+      }
+    }
+  ],
+  "schema": "cat-chat-buddy-pair-results-v1",
+  "seed0_runtime_verified_rate": 1.0,
+  "total_elapsed_s": 20.3
+}

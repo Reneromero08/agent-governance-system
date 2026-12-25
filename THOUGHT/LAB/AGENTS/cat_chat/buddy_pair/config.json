@@ -1,0 +1,52 @@
+{
+  "schema": "cat-chat-buddy-pair-config-v1",
+  "status": "neo3000-poc-milestones-1-3",
+  "board_lane": "CAT_CHAT lane",
+  "board_prefix": "CATCHAT",
+  "dev_families": ["zlib", "expat", "bz2", "brotli"],
+  "heldout_families": ["lzma", "png"],
+  "cross_family_readonly": "Neo3000/tools/eigen222/evidence",
+  "channel": {
+    "cap_bytes_per_round": 256,
+    "j_space_dim": 32,
+    "j_space_dtype": "float64",
+    "max_rounds": 1
+  },
+  "seeds": [8101, 8102, 8103],
+  "device": "cpu",
+  "model": {
+    "d_half": 8,
+    "c_clean": 0,
+    "hid_dim": 32,
+    "n_layers": 1,
+    "unitary_cayley": true,
+    "unitary_mode": "analytic_2x2",
+    "quant_scale": 65536.0,
+    "shear_bound": 1.2,
+    "auto_trans_scale": false,
+    "in_dist_tape_scale": 4.0,
+    "ood_tape_scale": 32.0,
+    "epochs": 60,
+    "batch_size": 32,
+    "lr": 0.008
+  },
+  "frozen_thresholds": {
+    "M1_min_heldout_plan_exact": 0.85,
+    "M1_min_heldout_pair_acc": 0.90,
+    "M1_min_verified_runtime_builds": 1.0,
+    "M2_min_revision_acc": 0.90,
+    "M2_min_stability_acc": 0.90,
+    "M2_min_erase_drop": 0.15,
+    "M2_min_swap_flip_rate": 0.80,
+    "M2_min_restore_agreement": 0.99,
+    "M2_max_restore_err_ood8x": 0.0,
+    "M2_min_sha256_restore_rate": 1.0,
+    "M3_min_gain_over_single_A": 0.15,
+    "M3_min_gain_over_single_B": 0.15,
+    "M3_min_gain_over_disconnected": 0.15,
+    "M3_min_gain_over_raw_forward_256B": 0.10,
+    "M3_min_msg_edit_flip_rate": 0.50,
+    "M3_min_msg_restore_agreement": 0.99,
+    "max_param_match_ratio": 1.15
+  }
+}
