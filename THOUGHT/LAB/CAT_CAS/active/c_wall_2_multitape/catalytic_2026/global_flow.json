@@ -1,0 +1,223 @@
+{
+  "bins_sha256": "0a1e997efc1e0132921bbe4aba94f5147906f6afa4698ca2f865d1d85867187e",
+  "controls": {
+    "distinct_seeds": 4,
+    "dummy_cost": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "merged_edges": 1,
+    "minority": 1
+  },
+  "flow": [
+    {
+      "cuts": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "n": 1,
+      "rare": 2,
+      "runs": 16,
+      "seeds": 4,
+      "steps": 2
+    },
+    {
+      "cuts": [
+        [
+          16,
+          16
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "n": 2,
+      "rare": 4,
+      "runs": 64,
+      "seeds": 16,
+      "steps": 6
+    },
+    {
+      "cuts": [
+        [
+          64,
+          64
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "n": 3,
+      "rare": 8,
+      "runs": 256,
+      "seeds": 64,
+      "steps": 14
+    },
+    {
+      "cuts": [
+        [
+          256,
+          256
+        ],
+        [
+          32,
+          32
+        ]
+      ],
+      "n": 4,
+      "rare": 16,
+      "runs": 1024,
+      "seeds": 256,
+      "steps": 26
+    },
+    {
+      "cuts": [
+        [
+          1024,
+          1024
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "n": 5,
+      "rare": 32,
+      "runs": 4096,
+      "seeds": 1024,
+      "steps": 42
+    },
+    {
+      "cuts": [
+        [
+          4096,
+          4096
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "n": 6,
+      "rare": 64,
+      "runs": 16384,
+      "seeds": 4096,
+      "steps": 62
+    },
+    {
+      "cuts": [
+        [
+          16384,
+          16384
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "n": 7,
+      "rare": 128,
+      "runs": 65536,
+      "seeds": 16384,
+      "steps": 86
+    },
+    {
+      "cuts": [
+        [
+          65536,
+          65536
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "n": 8,
+      "rare": 256,
+      "runs": 262144,
+      "seeds": 65536,
+      "steps": 114
+    }
+  ],
+  "full": [
+    {
+      "errors": [
+        32762,
+        32443,
+        31184
+      ],
+      "max_corr": 0.00951121942299948,
+      "mode": "5_irreps*par^0->end_sgn",
+      "target": "end_sgn"
+    },
+    {
+      "errors": [
+        32714,
+        32366,
+        31235
+      ],
+      "max_corr": 0.007933934587440173,
+      "mode": "5_irreps*par^0->end_b0",
+      "target": "end_b0"
+    },
+    {
+      "errors": [
+        32648,
+        32363,
+        31246
+      ],
+      "max_corr": 0.0063109863286847515,
+      "mode": "4_std*par^0->end_par",
+      "target": "end_par"
+    }
+  ],
+  "sample": [
+    {
+      "errors": [
+        1485,
+        1414,
+        1162
+      ],
+      "max_corr": 0.03851228276700265,
+      "mode": "6_irrep*par^1->end_sgn",
+      "target": "end_sgn"
+    },
+    {
+      "errors": [
+        1489,
+        1399,
+        1158
+      ],
+      "max_corr": 0.05193465296644967,
+      "mode": "4_stds*par^0->end_b0",
+      "target": "end_b0"
+    },
+    {
+      "errors": [
+        1453,
+        1420,
+        1157
+      ],
+      "max_corr": 0.0358563578146619,
+      "mode": "6_irrep*par^1->end_par",
+      "target": "end_par"
+    }
+  ],
+  "source": {
+    "catos_v442_four_walls_cross_lab_results.json": "cc73f31f6d4e276e3b43d52fbe8038f059b2eadbf4a1b92826db85debc5d4725",
+    "core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+    "global_flow.py": "94641dc04eae53c80e2b253edce76aa4b0c4c059b20c0912ac6ab8ea5f68069b"
+  }
+}

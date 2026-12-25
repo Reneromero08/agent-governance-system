@@ -131,3 +131,13 @@ global parity gives a rank-zero chain and O(log n) direct space.
 **Active.** Whole-row predicates with s-bit scanners and only local
 side claims admit O((r+1)s log T) search. Require a uniform small
 scanner and a charged implication test across nonlinear dynamics.
+
+[Eleventh test](GLOBAL_FLOW.md) uses restoration to count time-indexed
+exits. A common answer is certified if fewer implications fail than
+there are distinct legal starting tapes. Upward-rounded search costs
+O(s log T) bits and always succeeds below half the budget. Sparse
+nonlinear exceptions admit a one-bit flag proof where zero losses
+force a linear scanner. Dense inner products resist that saving.
+**Active.** The open step is a uniform encoding with distinct paths,
+one answer and cheap low-loss tests. An untouched bank alone cannot
+improve the ratio. No general simulation follows.

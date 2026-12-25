@@ -343,3 +343,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-24 · KBQA · global_joint · BRANCH_STATUS: PRUNED
 [Study](../catalytic_2026/GLOBAL_JOINT.md) · Joint S5 head and pair conditions expire after three single-premise sweeps. Adaptive half-row facts need rank n on a fast source that a broad weighted scan solves in logarithmic space.
 [KBQA-20261224105342](../../../../_refactor/handoffs/KBQA-20261224105342.md) · Stop small projections. The [persistent goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) needs compact whole-row relations across nonlinear transitions.
+### 2026-12-25 · KBQA · global_flow · BRANCH_STATUS: OPEN
+[Study](../catalytic_2026/GLOBAL_FLOW.md) · Exact return keeps seed histories disjoint. A strict loss budget lets simple scans certify an exact answer across sparse nonlinear errors. Dense parity products still force communication at fixed margin.
+[KBQA-20261225234202](../../../../_refactor/handoffs/KBQA-20261225234202.md) · The [active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) needs a uniform low-loss construction. S5 input averages cannot replace a per-input argument.
