@@ -1,0 +1,410 @@
+{
+  "suite": "catos_v443_spacetime_entropy_cone",
+  "research_gate": "diagnostic spacetime CAT(0) entropy-cone and unconditional r=2 catalytic rank collapse audit; no C-Wall 2 crossing claimed",
+  "c_wall_2_status": "OPEN",
+  "part1_sernau_cat0_absorption": {
+    "subgroup_coset_rigidity": [
+      {
+        "group": "xor",
+        "order": 4,
+        "total_boolean_funcs": 16,
+        "zero_defect_count": 8,
+        "subgroup_coset_count": 8,
+        "mismatches": 0
+      },
+      {
+        "group": "add",
+        "order": 4,
+        "total_boolean_funcs": 16,
+        "zero_defect_count": 4,
+        "subgroup_coset_count": 4,
+        "mismatches": 0
+      },
+      {
+        "group": "xor",
+        "order": 8,
+        "total_boolean_funcs": 256,
+        "zero_defect_count": 16,
+        "subgroup_coset_count": 16,
+        "mismatches": 0
+      },
+      {
+        "group": "add",
+        "order": 8,
+        "total_boolean_funcs": 256,
+        "zero_defect_count": 4,
+        "subgroup_coset_count": 4,
+        "mismatches": 0
+      }
+    ],
+    "p1_f5_multi_query_spectrum": {
+      "linear_deg1": [
+        {
+          "k": 1,
+          "delta_no_D": 2.321928,
+          "delta_with_D": 0.0
+        },
+        {
+          "k": 2,
+          "delta_no_D": 0.0,
+          "delta_with_D": 0.0
+        },
+        {
+          "k": 3,
+          "delta_no_D": 0.0,
+          "delta_with_D": 0.0
+        },
+        {
+          "k": 4,
+          "delta_no_D": 0.0,
+          "delta_with_D": 0.0
+        }
+      ],
+      "prod_deg2": [
+        {
+          "k": 1,
+          "delta_no_D": 2.222683,
+          "delta_with_D": 1.663723
+        },
+        {
+          "k": 2,
+          "delta_no_D": 1.790953,
+          "delta_with_D": 0.0
+        },
+        {
+          "k": 3,
+          "delta_no_D": 0.0,
+          "delta_with_D": 0.0
+        },
+        {
+          "k": 4,
+          "delta_no_D": 0.0,
+          "delta_with_D": 0.0
+        }
+      ],
+      "cubic_deg3": [
+        {
+          "k": 1,
+          "delta_no_D": 2.222683,
+          "delta_with_D": 1.599472
+        },
+        {
+          "k": 2,
+          "delta_no_D": 1.886577,
+          "delta_with_D": 0.44825
+        },
+        {
+          "k": 3,
+          "delta_no_D": 0.672375,
+          "delta_with_D": 0.0
+        },
+        {
+          "k": 4,
+          "delta_no_D": 0.0,
+          "delta_with_D": 0.0
+        }
+      ],
+      "eq_zero_indicator": [
+        {
+          "k": 1,
+          "delta_no_D": 0.242292,
+          "delta_with_D": 0.230292
+        },
+        {
+          "k": 2,
+          "delta_no_D": 0.230292,
+          "delta_with_D": 0.227882
+        },
+        {
+          "k": 3,
+          "delta_no_D": 0.227882,
+          "delta_with_D": 0.225363
+        },
+        {
+          "k": 4,
+          "delta_no_D": 0.225363,
+          "delta_with_D": 0.222724
+        }
+      ]
+    }
+  },
+  "part2_s5_nonlinear_and_midpoint_ranks": {
+    "s5_sweep_anf_and_defect": {
+      "w4": {
+        "anf_deg_tape0_by_sweep": [
+          1,
+          1,
+          4,
+          4,
+          4
+        ],
+        "anf_deg_qbit_by_sweep": [
+          0,
+          3,
+          4,
+          3,
+          4
+        ]
+      },
+      "w6": {
+        "anf_deg_tape0_by_sweep": [
+          1,
+          1,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "anf_deg_qbit_by_sweep": [
+          0,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "delta_full_tape0_w6_by_sweep": [
+          {
+            "sweep": 0,
+            "H": 1.0,
+            "delta_full": 0.0
+          },
+          {
+            "sweep": 1,
+            "H": 1.0,
+            "delta_full": 0.0
+          },
+          {
+            "sweep": 2,
+            "H": 0.999295,
+            "delta_full": 0.943153
+          },
+          {
+            "sweep": 3,
+            "H": 0.965202,
+            "delta_full": 0.922435
+          },
+          {
+            "sweep": 4,
+            "H": 0.993651,
+            "delta_full": 0.955331
+          },
+          {
+            "sweep": 5,
+            "H": 0.999295,
+            "delta_full": 0.970185
+          },
+          {
+            "sweep": 6,
+            "H": 0.999295,
+            "delta_full": 0.953932
+          }
+        ]
+      },
+      "w8": {
+        "anf_deg_tape0_by_sweep": [
+          1,
+          1,
+          7,
+          7,
+          7,
+          7,
+          8,
+          7,
+          8
+        ],
+        "anf_deg_qbit_by_sweep": [
+          0,
+          8,
+          8,
+          7,
+          7,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "w10": {
+        "anf_deg_tape0_by_sweep": [
+          1,
+          1,
+          10,
+          10,
+          9,
+          9,
+          9,
+          9,
+          10,
+          10,
+          9
+        ],
+        "anf_deg_qbit_by_sweep": [
+          0,
+          9,
+          10,
+          10,
+          10,
+          9,
+          10,
+          9,
+          10,
+          9,
+          9
+        ]
+      }
+    },
+    "midpoint_cut_ranks": [
+      {
+        "width": 4,
+        "cut_dim": 4,
+        "s5_2sw_rank_R": 3,
+        "s5_2sw_rank_F2": 3,
+        "s5_full_rank_R": 4,
+        "s5_full_rank_F2": 4,
+        "xor_full_rank_R": 1,
+        "xor_full_rank_F2": 1,
+        "r2_clean_bits_lower_bound_all_d": 1
+      },
+      {
+        "width": 6,
+        "cut_dim": 8,
+        "s5_2sw_rank_R": 8,
+        "s5_2sw_rank_F2": 7,
+        "s5_full_rank_R": 8,
+        "s5_full_rank_F2": 7,
+        "xor_full_rank_R": 2,
+        "xor_full_rank_F2": 2,
+        "r2_clean_bits_lower_bound_all_d": 2
+      },
+      {
+        "width": 8,
+        "cut_dim": 16,
+        "s5_2sw_rank_R": 16,
+        "s5_2sw_rank_F2": 15,
+        "s5_full_rank_R": 16,
+        "s5_full_rank_F2": 15,
+        "xor_full_rank_R": 1,
+        "xor_full_rank_F2": 1,
+        "r2_clean_bits_lower_bound_all_d": 2
+      },
+      {
+        "width": 10,
+        "cut_dim": 32,
+        "s5_2sw_rank_R": 32,
+        "s5_2sw_rank_F2": 31,
+        "s5_full_rank_R": 32,
+        "s5_full_rank_F2": 31,
+        "xor_full_rank_R": 1,
+        "xor_full_rank_F2": 1,
+        "r2_clean_bits_lower_bound_all_d": 3
+      }
+    ]
+  },
+  "part3_r2_vs_r3_phase_transition_and_controls": {
+    "r3_c1_ip_n_exact": [
+      {
+        "n": 1,
+        "c": 1,
+        "d": 1,
+        "rank_R": 2,
+        "checked": 8,
+        "errors": 0
+      },
+      {
+        "n": 2,
+        "c": 1,
+        "d": 2,
+        "rank_R": 4,
+        "checked": 64,
+        "errors": 0
+      },
+      {
+        "n": 3,
+        "c": 1,
+        "d": 3,
+        "rank_R": 8,
+        "checked": 512,
+        "errors": 0
+      },
+      {
+        "n": 4,
+        "c": 1,
+        "d": 4,
+        "rank_R": 16,
+        "checked": 4096,
+        "errors": 0
+      },
+      {
+        "n": 5,
+        "c": 1,
+        "d": 5,
+        "rank_R": 32,
+        "checked": 32768,
+        "errors": 0
+      }
+    ],
+    "r2_c2_d1_ip3_cauchy_schwarz_audit": {
+      "C": 4,
+      "D": 2,
+      "C_sq_rank_cap": 16,
+      "ip3_rank_R": 8,
+      "fanout_k_m1": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2,
+        4
+      ],
+      "max_x_sum_k": 8,
+      "CD_bound": 8
+    },
+    "serial_reread_control": [
+      {
+        "n": 2,
+        "input_bits": 8,
+        "crossings": 4,
+        "max_slice_entropy_bits": 2.0,
+        "joint_cut_entropy_bits": 5.75,
+        "escapes_r2_collapse_via": "r = 2n > 2 crossings"
+      },
+      {
+        "n": 3,
+        "input_bits": 12,
+        "crossings": 6,
+        "max_slice_entropy_bits": 2.0,
+        "joint_cut_entropy_bits": 7.9375,
+        "escapes_r2_collapse_via": "r = 2n > 2 crossings"
+      }
+    ]
+  },
+  "part4_lean_4371_verification": {
+    "lean_file": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v443_spacetime_entropy_cone_theorems.lean",
+    "lean_sha256": "45fddfd9037c27ac02e22542304501202db6f3fec3e6a5624784cc1840ed43db",
+    "bytes": 89693,
+    "non_ascii_bytes": 0,
+    "exit_code": 0,
+    "compile_seconds": 3.275,
+    "theorem_count": 10,
+    "has_sorryAx": false,
+    "has_warnings_or_errors": false,
+    "axioms": [
+      "'CatOSv443.sernau_zero_defect_iff_subgroup_cosets' does not depend on any axioms",
+      "'CatOSv443.sernau_z4_top_bit_carry_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv443.sernau_p1_parabolic_saturation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv443.catalytic_c0_any_r_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv443.catalytic_r2_c1_exact_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv443.catalytic_r2_general_row_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv443.catalytic_r2_rank_collapse_over_any_field' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv443.catalytic_r3_c1_ip_general_exact' depends on axioms: [Quot.sound]",
+      "'CatOSv443.catalytic_r2_c1_impossible_for_ip2_eq2_s5w4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv443.catalytic_r3_c1_d1_eq2_s5w4_and_ip3_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "elapsed_seconds": 3.345
+}

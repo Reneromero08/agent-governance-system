@@ -571,3 +571,39 @@ To avoid small-basin finite-orbit reward hacking, `CatOS v4.42` zoomed out acros
 | **Wall D2: `C-Wall 1` `core_wall1_harness.py` Multi-Prime Audit** | Family 2 (`layered_binary_dag`, `n = 64`) `mask = 2310` produces `0 mod p` false negatives on all 5 small primes `{2, 3, 5, 7, 11}` (`p = 13, 10^9+7` nonzero); with prior `cand_stconn_edenhofer_catalytic.py` (`PRUNED_SUPERPOLY_TIME` at `n = 64`), `C-Wall 1` remains `OPEN`. |
 
 **`v4.42` Artifacts:** [catos_v442_four_walls_p6_t5_and_cwall_theorems.lean](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v442_four_walls_p6_t5_and_cwall_theorems.lean) | [catos_v442_four_walls_cross_lab_suite.py](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v442_four_walls_cross_lab_suite.py) | [catos_v442_four_walls_cross_lab_results.json](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v442_four_walls_cross_lab_results.json) | [CATOS-20261225112310.md](../handoffs/CATOS-20261225112310.md)
+
+---
+
+## 20. `CatOS v4.43` Frontier #1: Spacetime CAT(0) Entropy Cone & Unconditional `r = 2` Catalytic Rank Collapse (Lean `4.37.1`, Zero Mathlib)
+
+Lifting Sernau's CAT(0) Entropy Cone (`New.ModP.Family.{EntropyCone,Order,SubtractInfo}` + `New.ModP.Saturation.{Basic,Least,PencilFibre}`) directly onto catalytic spacetime cuts (`TENSOR_WORKSPACE.md` Eq. 1) establishes an unconditional, field-universal catalytic cut collapse theorem at `r = 2` crossings (`rank_F(A) <= 2^(2c)` for EVERY field `F` and EVERY dirty tape size `d >= 0`), an exact `r = 2 -> r = 3` phase transition where Sernau's CAT(0) non-cancellation tripod activates, and a sharp 2-sweep nonlinear saturation audit on immutable `balanced_s5_pingpong`.
+
+### 20.1 Ten Zero-Mathlib Lean `4.37.1` Theorems (`3.28s`, `0` Warnings, `0` `sorryAx`, `NON_ASCII = 0`)
+
+File: [catos_v443_spacetime_entropy_cone_theorems.lean](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v443_spacetime_entropy_cone_theorems.lean)
+
+| Theorem | Exact Statement & Proof Method | Significance |
+| :--- | :--- | :--- |
+| `sernau_zero_defect_iff_subgroup_cosets` | On ANY abelian group `G`, `ZeroAbsorptionDefect kappa` iff fibres of `kappa` are cosets of a subgroup `H <= G` (`0` axioms!) | Proves why 1-call shift-catalytic compression is rigidly limited to linear/subgroup quotients (`0/544` mismatches across `F_2^2, Z/4, F_2^3, Z/8`) |
+| `sernau_z4_top_bit_carry_obstruction` | `topBit4` fails `ZeroAbsorptionDefect` on `(Z/4, +)` (`Delta_full = 0.500`) yet passes on `(F_2^2, XOR)` (`Delta_full = 0.000`) | Formalizes Sernau `Order.lean` line 48 carry obstruction as a catalytic defect |
+| `sernau_p1_parabolic_saturation_iff` | For ALL `p >= 1, t, q, w : Nat`: `p * min t q + min w q = p * t + q <-> t <= q /\ q <= w` | Exact `P^1` Harder-Narasimhan parabolic degree saturation law (`Saturation/Least.lean`) |
+| `catalytic_c0_any_r_collapse` | With `c = 0` clean bits (`C = 1`) and ANY dirty capacity `D >= 1`, every row of `A` is constant (`rank <= 1`) for ANY crossing count `r` | Exact restoration exhausts `Fin D` bijectively at the final message |
+| `catalytic_r2_c1_exact_collapse` | At `r = 2`, `c = 1` (`C = 2`), and ANY `D >= 1`, at most `2` pairwise non-equal, non-complementary non-constant rows exist (`rank_R <= 3`) | Eliminates arbitrarily large dirty tape (`d = 2^(2^n)`) at `r = 2, c = 1` |
+| `catalytic_r2_general_row_collapse` | At `r = 2`, clean capacity `C >= 1`, and ANY `D >= 1`, distinct rows `X <= C^2 * 2^C` | Zero `D`-dependence for arbitrary nonlinear/non-abelian protocols |
+| **`catalytic_r2_rank_collapse_over_any_field`** | First-principles zero-Mathlib **Steinitz Exchange Lemma** + **exact integer Cauchy-Schwarz double counting**: over EVERY field `F` (`R, Q, C, F_2, F_p`) and EVERY `D >= 1`, **`rank_F(A) <= C^2 = 2^(2c)`** | **Sharpens `TENSOR_WORKSPACE.md` Eq. 1 at `r = 2` from `O(c + d)` to `2c + 0 * d` (exact match to clean `r = 2`!)** |
+| `catalytic_r3_c1_ip_general_exact` | Explicit `r = 3, c = 1, d = n` catalytic protocol computes `IP_n` (`2^n` rows, `rank_R = 2^n`) restoring ALL `2^n` seeds for ALL `n >= 0` | Proves infinite separation at `c = 1` between `r = 2` (`rank <= 3` for all `d`) and `r = 3` (`rank = 2^d`!) |
+| `catalytic_r2_c1_impossible_for_ip2_eq2_s5w4` | Direct corollary of Theorem 5: NO `r = 2, c = 1` protocol computes `IP_2`, `EQ_2`, or immutable `S5 w = 4` for ANY `D >= 1` | Universal impossibility across all dirty capacities `D >= 1` |
+| `catalytic_r3_c1_d1_eq2_s5w4_and_ip3_witnesses` | Certifies exact nonlinear `r = 3, c = 1, d = 1` witnesses for `EQ_2` and immutable `S5 w = 4`, plus exact `r = 2, c = 2, d = 1` witness for `IP_3` (`rank = 8 <= C^2 = 16`) | Pins the exact `r = 2 -> r = 3` nonlinear unlock where Sernau's CAT(0) tripod activates |
+
+### 20.2 Empirical `balanced_s5_pingpong` 2-Sweep Saturation & Honest `C-Wall 2` Boundary
+
+| Width `w` | `ANF_deg(tape_r[0])` (`r = 0..2`) | Midpoint `S5_2sw` `rank_R / rank_F2` | Midpoint `S5_full` `rank_R / rank_F2` | `XOR` Control `rank_R` | Unconditional `r = 2` Clean Lower Bound (`ALL d >= 0`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `w = 4` (`4x4`) | `1 -> 1 -> 4` | `3 / 3` | `4 / 4` | `1` | `c >= 1` (and `c = 1` ruled out by Thm 5 => `c >= 2`) |
+| `w = 6` (`8x8`) | `1 -> 1 -> 6` (`Delta_full: 0.000 -> 0.943`) | `8 / 7` | `8 / 7` | `2` | `c >= 2` |
+| `w = 8` (`16x16`) | `1 -> 1 -> 7` (`tape_mid: 8`) | `16 / 15` | `16 / 15` | `1` | `c >= 2` |
+| `w = 10` (`32x32`) | `1 -> 1 -> 10` | `32 / 31` | `32 / 31` | `1` | `c >= 3` (scaling `c >= w / 4 = sqrt(T) / 4`!) |
+
+- **Honest `C-Wall 2` Status (`OPEN`):** Our `r = 2` Catalytic Rank Collapse Theorem (`rank_F(A) <= 2^(2c)` for ALL `d >= 0`) proves that 1-round-trip (`r = 2`) catalytic simulators get ZERO asymptotic rank advantage from arbitrary dirty space `d` and must pay `c >= w / 4 = sqrt(T) / 4` clean bits on full-rank width-`w` cuts. However, dirty space unlocks immediately at `r = 3` (`c = 1, d = n` computes `IP_n` of rank `2^n`, and `c = 1, d = 1` computes `EQ_2` and `S5 w = 4`), and the `1`-bit serial reread control `W_02^n x W_13^n` escapes `r <= 2` by making `r = 2n` crossings with `max_t H(Z_t) = 2.0` bits. Closing `C-Wall 2` therefore requires a multi-crossing (`r >= 3`) spacetime bound for bounded-time schedules rather than an `r <= 2` or timeless cut bound.
+
+**`v4.43` Artifacts:** [catos_v443_spacetime_entropy_cone_theorems.lean](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v443_spacetime_entropy_cone_theorems.lean) | [catos_v443_spacetime_entropy_cone_suite.py](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v443_spacetime_entropy_cone_suite.py) | [catos_v443_spacetime_entropy_cone_results.json](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v443_spacetime_entropy_cone_results.json) | [CATOS-20261225235722.md](../handoffs/CATOS-20261225235722.md)
