@@ -1,9 +1,10 @@
+import re
 from pathlib import Path
 
 import pytest
 
 from CAPABILITY.TOOLS.utilities.ags_lab import opencode_inline_policy
-from CAPABILITY.TOOLS.utilities import lab_scope
+from CAPABILITY.TOOLS.utilities import lab_checks, lab_scope
 from CAPABILITY.TOOLS.utilities.lab_scope import (
     ZERO_SHA,
     PathClass,
@@ -203,3 +204,74 @@ def test_classify_commits_still_rejects_single_mixed_commit_fail_closed(monkeypa
 
     with pytest.raises(ScopeViolation, match=f"offending_commit: {c_mixed}"):
         lab_scope.classify_commits((c_clean, c_mixed))
+
+
+def test_lab_checks_target_python_version_matches_contracts_workflow():
+    repo_root = Path(__file__).resolve().parents[3]
+    workflow = (repo_root / ".github" / "workflows" / "contracts.yml").read_text(encoding="utf-8")
+    match = re.search(r"python-version:\s*['\"]?(\d+)\.(\d+)['\"]?", workflow)
+    assert match is not None, "contracts.yml must declare python-version"
+    assert (int(match.group(1)), int(match.group(2))) == lab_checks.TARGET_PYTHON_VERSION
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        # PEP 701 backslashes in f-string expressions (rejected in Python 3.11)
+        "x = f'{\"a\\nb\"}'\n",
+        'x = f"""{",\\n  ".join(["a", "b"])}"""\n',
+        'x = rf"{\'\\n\'}"\n',
+        "x = f\"{1 + \\\n 2}\"\n",
+        'x = f"{f\'a\\nb\'}"\n',
+        'x = f"{x:{\'\\n\'}}"\n',
+        # PEP 701 reused outer quote delimiters
+        'x = f"{ "a" }"\n',
+        'x = f"{f"a"}"\n',
+        'x = f"""{"""a"""}"""\n',
+        'x = f"{f\'{ "a" }\'}"\n',
+        # PEP 701 comments and single-quoted multiline expressions
+        'x = f"{1 # comment\n}"\n',
+        'x = f"""{(1 # comment\n)}"""\n',
+        'x = f"{(1\n)}"\n',
+        # PEP 695 (Python 3.12+)
+        "type Alias = int\n",
+        "def ident[T](x: T) -> T:\n    return x\n",
+    ],
+)
+def test_lab_checks_rejects_post_311_python_constructs(source: str):
+    with pytest.raises(SyntaxError):
+        lab_checks.check_python_syntax(source, filename="THOUGHT/LAB/sample.py")
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "x = f\"{'a'}\"\n",
+        'x = f\'{"a"}\'\n',
+        'x = f"""{"a"}"""\n',
+        'x = f"""{f"a"}"""\n',
+        'x = f"{1:\\n}"\n',
+        "x = f\"{d['a:b']:>10}\"\n",
+        'x = f"{(lambda v: v)(1)}"\n',
+        'x = f"{a[1:2]}"\n',
+        'x = rf"\\n{1}"\n',
+        'x = f"""{(\n1 + 2\n)}"""\n',
+        'x = f"{a = :.2f}"\n',
+        'x = f"{a!r:>10}"\n',
+        'x = f"{x:{w}}"\n',
+        "x = f\"{ {'a': 1} }\"\n",
+        'x = f"{(y := 1):>3}"\n',
+        'x = f"{{\'\\n\'}}"\n',
+    ],
+)
+def test_lab_checks_accepts_valid_python_311_fstrings(source: str):
+    lab_checks.check_python_syntax(source, filename="THOUGHT/LAB/sample.py")
+
+
+def test_lab_checks_reports_python_311_fstring_error(monkeypatch):
+    bad = b'x = f"""{",\\n".join(["a"])}"""\n'
+    monkeypatch.setattr(lab_checks, "git_blob", lambda path, rev=None: bad)
+    errors = lab_checks.check(("THOUGHT/LAB/example.py",))
+    assert len(errors) == 1
+    assert "THOUGHT/LAB/example.py" in errors[0]
+    assert "backslash" in errors[0]

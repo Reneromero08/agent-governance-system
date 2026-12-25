@@ -2,6 +2,11 @@
 
 # Changelog
 
+## 2026-12-24 — Lab Python 3.11 CI syntax parity
+
+- Enforce Python 3.11 grammar and f-string compatibility inside `CAPABILITY/TOOLS/utilities/lab_checks.py` (via `ast.parse(..., feature_version=(3, 11))` plus stdlib `tokenize` checks for PEP 701 f-string constructs) so local hooks and push-readiness checks catch syntax incompatibilities before GitHub CI runs.
+- Add regression and workflow-version parity tests in `CAPABILITY/TESTBENCH/01_core/test_lab_scope.py`.
+
 ## 2026-12-21 — FormalGen contract verification
 
 - Install SciPy and checksum-verified Lean 4.35.0 for hosted contracts. Check the workflow prerequisites in the local core suite, require kernel evidence for certification and report CLI failures.
