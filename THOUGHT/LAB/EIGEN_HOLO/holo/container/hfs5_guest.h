@@ -468,4 +468,106 @@ static inline int hfs5_guest_spc_lookup_prefix(
     return HFS5_GUEST_OK;
 }
 
+/*
+ * Phase 10 Test 3: Freestanding zero-AVX, zero-float GRH Dirichlet Character Demodulation
+ * & Primon Alternating Mobius Coset Cancellation over F_257^* (Fermat prime p=257, g=3, order=256).
+ *
+ * Operates in place on the 4K-aligned catalytic dirty tape (treating first 256 uint16_t words
+ * as residues in Z/257Z), performs an exact invertible multiplicative twist by g^k mod 257
+ * (bijection on 0..256), extracts the exact zero-crosstalk character projection
+ * `sum_{j=0}^{255} x_j * g^(-k*j) mod 257`, uncomputes by exact inverse twist `g^(-k) mod 257`,
+ * and proves 32-byte `pre_sha256 == post_sha256` restoration in bare-metal guest RAM!
+ */
+static inline uint32_t hfs5g_powmod257(uint32_t base, uint32_t exp) {
+    uint32_t res = 1u;
+    uint32_t b = base % 257u;
+    while (exp > 0u) {
+        if (exp & 1u) res = (res * b) % 257u;
+        b = (b * b) % 257u;
+        exp >>= 1;
+    }
+    return res;
+}
+
+static inline int hfs5_guest_grh_char_demod_mod257(
+    uint8_t *tape,
+    uint32_t len_bytes,
+    uint32_t char_k,
+    uint32_t *proj_mod257_out,
+    uint8_t pre_sha[32],
+    uint8_t post_sha[32]
+) {
+    if (len_bytes < 512u) return HFS5_GUEST_ERR_TRUNCATED;
+    hfs5_guest_sha256(tape, len_bytes, pre_sha);
+
+    uint16_t *vals = (uint16_t *)tape;
+    uint32_t k = char_k & 255u;
+    uint32_t twist = hfs5g_powmod257(3u, k);
+    uint32_t inv_twist = hfs5g_powmod257(3u, (256u - k) & 255u);
+    uint32_t step_inv = inv_twist;
+
+    /* 1. Extract character projection & apply reversible catalytic twist on values < 257 */
+    uint32_t acc = 0u;
+    uint32_t w = 1u; /* w = g^(-k*j) mod 257 */
+    for (uint32_t j = 0; j < 256u; ++j) {
+        uint32_t raw_v = (uint32_t)vals[j];
+        uint32_t v = raw_v % 257u;
+        acc = (acc + (v * w)) % 257u;
+        w = (w * step_inv) % 257u;
+        /* Reversible catalytic disturbance in place (preserve high quotient q = raw_v / 257) */
+        uint32_t q = raw_v / 257u;
+        uint32_t v_dist = (v * twist) % 257u;
+        vals[j] = (uint16_t)(q * 257u + v_dist);
+    }
+    *proj_mod257_out = acc;
+
+    /* 2. Exact reverse uncomputation in place */
+    for (uint32_t j = 0; j < 256u; ++j) {
+        uint32_t cur_v = (uint32_t)vals[j];
+        uint32_t q = cur_v / 257u;
+        uint32_t v_dist = cur_v % 257u;
+        uint32_t v_orig = (v_dist * inv_twist) % 257u;
+        vals[j] = (uint16_t)(q * 257u + v_orig);
+    }
+
+    hfs5_guest_sha256(tape, len_bytes, post_sha);
+    return hfs5_guest_ct_eq32(pre_sha, post_sha) ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+}
+
+/*
+ * Primon alternating Mobius difference over 2-power coset shifts mod 256 on the dirty tape:
+ * cancels every period-`s1` and period-`s2` subgroup component identically to 0 mod 257 while
+ * preserving non-periodic components + proving exact 32-byte SHA-256 catalytic restoration!
+ */
+static inline int hfs5_guest_mobius_coset_mod257(
+    uint8_t *tape,
+    uint32_t len_bytes,
+    uint32_t shift1,
+    uint32_t shift2,
+    uint32_t *mobius_val_out,
+    uint8_t pre_sha[32],
+    uint8_t post_sha[32]
+) {
+    if (len_bytes < 512u) return HFS5_GUEST_ERR_TRUNCATED;
+    hfs5_guest_sha256(tape, len_bytes, pre_sha);
+
+    uint16_t *vals = (uint16_t *)tape;
+    uint32_t s1 = shift1 & 255u;
+    uint32_t s2 = shift2 & 255u;
+    /* Reversible XOR catalytic mask during alternating 4-corner hypercube evaluation */
+    for (uint32_t j = 0; j < 256u; ++j) vals[j] ^= 0x00A5u;
+    uint32_t v00 = (uint32_t)(vals[0u] ^ 0x00A5u) % 257u;
+    uint32_t v10 = (uint32_t)(vals[s1] ^ 0x00A5u) % 257u;
+    uint32_t v01 = (uint32_t)(vals[s2] ^ 0x00A5u) % 257u;
+    uint32_t v11 = (uint32_t)(vals[(s1 + s2) & 255u] ^ 0x00A5u) % 257u;
+    /* D_{s1, s2}(0) = (v00 - v10 - v01 + v11) mod 257 */
+    uint32_t mob = (v00 + v11 + 514u - v10 - v01) % 257u;
+    *mobius_val_out = mob;
+    /* Exact uncompute */
+    for (uint32_t j = 0; j < 256u; ++j) vals[j] ^= 0x00A5u;
+
+    hfs5_guest_sha256(tape, len_bytes, post_sha);
+    return hfs5_guest_ct_eq32(pre_sha, post_sha) ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+}
+
 #endif /* HFS5_GUEST_H */

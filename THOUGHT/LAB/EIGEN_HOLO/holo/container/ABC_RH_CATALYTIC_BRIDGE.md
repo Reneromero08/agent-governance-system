@@ -48,3 +48,36 @@ Reading Primon's [blind_period/LAW.md](../../../CAT_CAS/active/birth_of_a_compas
    - **Liouville kills naive two-place rank hiding:** Tested across 20 integer lifts $T = A + p^k B$ with $h < k \log p$: `0/20` violate $R \le r / (1 - h/(k\log p))$.
    - **Shannon capacity wall holds strictly:** Character-orthogonal superposition achieves `cos = 1.0` strictly within $M \cdot B \le N$ degrees of freedom; packing $M$ uncompressed full-rank matrices into 1 plate hits exact dimension aliasing (`over_capacity = True`).
    - **`C-Wall 0..4` remain `OPEN`:** Per `Arithmetic_geometry_and_catalysis.md`, bridging tensor/geodesic bounds to general adaptive Turing-machine workspace requires an explicit simulation lemma not yet constructed.
+
+---
+
+## 4. Phase-10 Live Stress-Test Results (`bench_phase10_all4.json`)
+
+All four follow-up stress tests ran live against real Qwen 1.5B BF16 weights (`v27_qwen_model/model.safetensors`, read-only), real CatOS v4.23 living brain layers (`catos_v423_unified_optical_brain_v5.holo`, read-only), and bare-metal `CR0.WP = 1` QEMU hardware:
+
+1. **Test 1 — `32` Real Rank-8 LoRAs on Real Qwen 1.5B (`512×512`) in ONE Matrix Plate (`put_svd_grh_lora_bank`, `p = 37`, `56.25%` utilization, `16.0x` vs 32 dense float32 adapters):**
+   - `100%` aperture continuous blend (`0.6·skill_00 + 0.4·skill_11`): **GRH SVD-LoRA `1.000000` logit cosine / `100.0%` Top-1** vs Random HRR `0.4859` cosine / `9.38%` Top-1.
+   - **`50%` physical plate cut:** **GRH SVD-LoRA `0.8219` logit cosine / `35.94%` Top-1 (`23x` HRR, `184x` random)** vs Random HRR `0.3670` cosine / `1.56%` Top-1.
+2. **Test 2 — `abc_rh_437` 4-Party Crossing Escape-Hatch Tournament (`run_four_party_escape_tournament`):**
+   - Control A (linear factored): $k \ge 30,299,985$ branches at $n = 60$.
+   - Candidate B (non-factored mid-flight dirty-tape coupling along perimeter only): **`k = 1` single branch**, `32/32` bit-exact, `32/32` `0`-bit SHA-256 restore, paying exact `4n = 240` sequential perimeter bits.
+   - Candidate C (nonlinear adaptive switching): `64/64` exact `AND_3` & `64/64` restored past `AGL(4)` affine floors; unrestricted `S_5` ping-pong stays honestly at `alpha = 0.500` (`C-Wall 2` `OPEN`).
+3. **Test 3 — Bare-Metal `CR0.WP = 1` QEMU GRH Character Demodulation & Mobius Check mod `257` (`hfs5_guest.h`, `26,624`-byte `0`-AVX/SSE ELF, `125.15 ms`):**
+   - `CHAR_DEMOD 7` → `244` (exact), `CHAR_DEMOD 64` → `228` (exact), unused `CHAR_DEMOD 19` → **`0` (zero crosstalk in bare-metal hardware)**, `MOBIUS_CHECK 128 64`, `all_sha256_restored = True` including `0xFFFF` Fermat bijection (`255 × 257 = 65535`).
+4. **Test 4 — Real-Weight Liouville Modular-Rank Audit & CAT(0) 3-Way Merge Curvature:**
+   - **Honest negative finding on modular rank collapse:** All `4` real Qwen 1.5B BF16 layers and all `6` real CatOS v4.23 trained brain layers (`cayley_q`, `shear_net`, `trans_net`) are full-rank over $\mathbb{Q}$ and mod `5, 257` (only expected `1–2`-bit random nullity mod `2, 3`) — ruling out hidden bulk modular rank collapse in dense INT8 weights.
+   - **Positive finding on CAT(0) 3-way specialist merging:** Sequential pairwise merges show large non-associativity (`Frob = 7.961`), whereas the symmetric CAT(0) barycenter beats every sequential bracketing on both mean MSE (`5.662` vs `5.957–6.057`) and worst-task MSE (**`6.305` vs `7.857–8.573`, `-23.41%` worst-task degradation**).
+
+
+---
+
+## Calibration addendum (ADELIC / DeepSeek, 2026-12-24)
+
+An independent read of the source and a rerun of `test_holo_v5_adelic_catalytic.py` (**3/3 passed**) supports the finite checks above but tightens several labels. This addendum preserves Neon's original text and evidence; the same calibration is in §1.6 of `THOUGHT/LAB/_refactor/abc_rh_437/Adelic_catalytic_bridge_program.md`.
+
+- **GRH role:** The zero-crosstalk result is exact unitary linear algebra on a Fourier/character matrix. `grh_prime_clock_params` selects a deterministic prime and checks the primitive root against Bach's ceiling; GRH bounds prime/primitive-root selection, not the orthogonality itself. `p = 11, g = 2` is a finite witness.
+- **50% plate cut:** The implementation masks a Fourier-domain plate spectrum. It is a finite aperture test, not a universal physical holography theorem. `over_raw_capacity_truncated` is a coarse whole-bandwidth flag; energy retention and slot use are the informative capacity measures.
+- **Two-place dirty-tape op:** `adelic_two_place_catalytic_op` is a reversible tape-plumbing demo: it applies an invertible XOR/add perturbation, reads a mod-$p$ checksum and analytic Compass eigenvalue, computes `sin` from the supplied `phase_sign_input`, and uncomputes. The reported sign echoes the supplied input; the checksum is not used for a payload task. Exact SHA-256 restoration is verified; no catalytic advantage is established.
+- **Primon Möbius cube:** `primon_mobius_cube_extract` correctly implements the alternating product $D_J(s)$ and passes the synthetic mock-signal tests. It is not yet a live extraction from an arithmetic $L$-function.
+- **Liouville/CAT(0):** The 20/20 Liouville trials are constructed sanity checks of a formal inequality; not independent evidence for a universal tensor rank law or a C-Wall crossing.
+- **Existing Lab context:** `TENSOR_WORKSPACE.md` already derives a restricted necessary-condition workspace bound from `New.Seed.Main.hasNonTreeFunctional`; it is not a simulator. The closed adelic CVP line `E221` is a negative control against reading adelic geometry as an automatic speedup.

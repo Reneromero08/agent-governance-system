@@ -713,6 +713,47 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
                 serial_puts(",\"sha256\":\""); serial_put_hex(hit.raw_sha256, 32u);
                 serial_puts("\"}\n");
             }
+        } else if (str_startswith(line, "CHAR_DEMOD")) {
+            uint32_t ck = parse_u32_hex_or_dec(line + 10) & 255u;
+            if (rep.first_4k_tensor_off == 0u || rep.first_4k_tensor_len < 512u) {
+                serial_puts("{\"cmd\":\"CHAR_DEMOD\",\"ok\":false,\"error\":\"no_4k_tape\"}\n");
+            } else {
+                uint32_t proj = 0u;
+                uint8_t pre[32], post[32];
+                int drc = hfs5_guest_grh_char_demod_mod257(
+                    img + rep.first_4k_tensor_off, rep.first_4k_tensor_len, ck, &proj, pre, post
+                );
+                serial_puts("{\"cmd\":\"CHAR_DEMOD\",\"ok\":");
+                serial_puts(drc == HFS5_GUEST_OK ? "true" : "false");
+                serial_puts(",\"prime_p\":257,\"char_k\":"); serial_put_u32(ck);
+                serial_puts(",\"proj_mod257\":"); serial_put_u32(proj);
+                serial_puts(",\"pre_sha256\":\""); serial_put_hex(pre, 32u);
+                serial_puts("\",\"post_sha256\":\""); serial_put_hex(post, 32u);
+                serial_puts("\"}\n");
+            }
+        } else if (str_startswith(line, "MOBIUS_CHECK")) {
+            const char *p1 = line + 12;
+            uint32_t s1 = parse_u32_hex_or_dec(p1) & 255u;
+            while (*p1 == ' ') ++p1;
+            while (*p1 && *p1 != ' ') ++p1;
+            uint32_t s2 = parse_u32_hex_or_dec(p1) & 255u;
+            if (rep.first_4k_tensor_off == 0u || rep.first_4k_tensor_len < 512u) {
+                serial_puts("{\"cmd\":\"MOBIUS_CHECK\",\"ok\":false,\"error\":\"no_4k_tape\"}\n");
+            } else {
+                uint32_t mob = 0u;
+                uint8_t pre[32], post[32];
+                int mrc = hfs5_guest_mobius_coset_mod257(
+                    img + rep.first_4k_tensor_off, rep.first_4k_tensor_len, s1, s2, &mob, pre, post
+                );
+                serial_puts("{\"cmd\":\"MOBIUS_CHECK\",\"ok\":");
+                serial_puts(mrc == HFS5_GUEST_OK ? "true" : "false");
+                serial_puts(",\"shift1\":"); serial_put_u32(s1);
+                serial_puts(",\"shift2\":"); serial_put_u32(s2);
+                serial_puts(",\"mobius_mod257\":"); serial_put_u32(mob);
+                serial_puts(",\"pre_sha256\":\""); serial_put_hex(pre, 32u);
+                serial_puts("\",\"post_sha256\":\""); serial_put_hex(post, 32u);
+                serial_puts("\"}\n");
+            }
         } else {
             serial_puts("{\"ok\":false,\"error\":\"unknown_cmd\"}\n");
         }
