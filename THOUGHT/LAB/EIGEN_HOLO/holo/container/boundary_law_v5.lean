@@ -2,36 +2,77 @@
   boundary_law_v5.lean - Pure Zero-Mathlib Lean 4.37.1 Formal Core of the
   Unified Boundary-Crossing Law (Track 3: Geometry of Knowability Made Formal).
 
-  Certifies 18 universal and exact finite theorems spanning all 5 Laws:
-    Law I   (Parity / Quadrature Symmetry Obstruction):
-      1. even_closed_add
-      2. even_closed_mul
-      3. even_closed_postcomp
-      4. even_cannot_separate_antipodal
-      5. tesseract_16_corners_zero_buneman
-    Law II  (Four-Point Curvature vs Projective Obstruction Taxonomy):
-      6. two_transitive_pseudometric_zero_buneman
-      7. plucker_four_point_identity
-      8. plucker_max_eq_half_sum
-      9. stella_2B_2O_exact_36_of_70_buneman
-    Law III (Closure-Max-Entropy Extremality & Catalytic Opposite-Sign Duality):
-      10. closure_extremality_exact_identity
-      11. closure_extremality_monotone
-      12. clean_vs_catalytic_exact_opposite_sign
-      13. amari_pythagorean_telescoping
-    Law IV  (Structured Entropy Primacy + Non-Collapsing Global Height):
-      14. homogeneity_degree2_vs_degree1_noncollapse
-      15. witness_B_primitive_gram_det_gt_one
-    Law V   (Three-Way CAT(0) Non-Associativity & Symmetric Barycenter Optimality):
-      16. sequential_merge_nonassociative_exact
-      17. symmetric_barycenter_variance_lagrange
-      18. symmetric_barycenter_minimizes_variance_3way
+  Certifies 30 universal and exact finite theorems spanning all 5 Laws:
+    Law I   (Parity / Quadrature Symmetry Obstruction, 5 theorems):
+      1.  even_closed_add
+      2.  even_closed_mul
+      3.  even_closed_postcomp
+      4.  even_cannot_separate_antipodal
+      5.  tesseract_16_corners_zero_buneman
+    Law II  (Four-Point Curvature vs Projective Obstruction Taxonomy, 10 theorems):
+      6.  two_transitive_pseudometric_zero_buneman
+      7.  plucker_four_point_identity
+      8.  plucker_max_eq_half_sum
+      9.  stella_2B_2O_exact_36_of_70_buneman
+      10. met4_subset_cut4_universal
+      11. cut4_subset_met4_universal
+      12. tree_metric_iff_at_most_one_blue_ray
+      13. grain_all_8_cubes_conjugate_to_pgl2_f7
+      14. grain_switchboard_invariant_pseudometric_zero_buneman
+      15. grain_forbids_all_7_nonzero_xor_shifts
+    Law III (Closure Extremality, Universal Discrete Gibbs/KL, & CatOS v4.36 Cross-Check, 10 theorems):
+      16. closure_extremality_exact_identity
+      17. closure_extremality_monotone
+      18. clean_vs_catalytic_exact_opposite_sign
+      19. amari_pythagorean_telescoping
+      20. pow_sub_linear_bound
+      21. am_gm_list_nat
+      22. gibbs_kl_nonneg_exact
+      23. gibbs_kl_strict_if_ne
+      24. synergy_k2_impossibility_k3_necessity
+      25. catos_v436_alt6_pfaffian_and_sym5_cross_cert
+    Law IV  (Structured Entropy Primacy + Non-Collapsing Global Height, 2 theorems):
+      26. homogeneity_degree2_vs_degree1_noncollapse
+      27. witness_B_primitive_gram_det_gt_one
+    Law V   (Three-Way CAT(0) Non-Associativity & Symmetric Barycenter Optimality, 3 theorems):
+      28. sequential_merge_nonassociative_exact
+      29. symmetric_barycenter_variance_lagrange
+      30. symmetric_barycenter_minimizes_variance_3way
 
   Strictly zero Mathlib, zero sorry, zero native_decide, zero bv_decide, strict 7-bit ASCII.
   No C-Wall 0..4 crossing is claimed.
 -/
 
 namespace UnifiedBoundaryLawV5
+
+-- =============================================================================
+-- SHARED ELEMENTARY HELPERS
+-- =============================================================================
+
+private theorem int_sq_nonneg (d : Int) : 0 <= d * d := by
+  cases d with
+  | ofNat n =>
+    exact Int.natCast_nonneg (n * n)
+  | negSucc n =>
+    have h : Int.negSucc n * Int.negSucc n = Int.ofNat ((n + 1) * (n + 1)) := rfl
+    rw [h]
+    exact Int.natCast_nonneg ((n + 1) * (n + 1))
+
+private theorem int_sq_pos_of_ne_zero (d : Int) (hd : Not (d = 0)) : 0 < d * d := by
+  cases d with
+  | ofNat n =>
+    cases n with
+    | zero => exact absurd rfl hd
+    | succ k =>
+      have h : Int.ofNat (k + 1) * Int.ofNat (k + 1) = ((k + 1) * (k + 1) : Nat) := rfl
+      rw [h]
+      have hpos : 0 < (k + 1) * (k + 1) := Nat.mul_pos (Nat.succ_pos k) (Nat.succ_pos k)
+      exact Int.natCast_pos.mpr hpos
+  | negSucc n =>
+    have h : Int.negSucc n * Int.negSucc n = ((n + 1) * (n + 1) : Nat) := rfl
+    rw [h]
+    have hpos : 0 < (n + 1) * (n + 1) := Nat.mul_pos (Nat.succ_pos n) (Nat.succ_pos n)
+    exact Int.natCast_pos.mpr hpos
 
 -- =============================================================================
 -- LAW I: PARITY / QUADRATURE SYMMETRY OBSTRUCTION
@@ -63,8 +104,6 @@ theorem even_cannot_separate_antipodal (f : Int -> Int) (hf : IsEvenInt f) (x : 
   rw [hf x]
   omega
 
--- Single-state deterministic tesseract no-go: all 16 pure corners of F_2^4 yield tree cut
--- metrics with Buneman four-point defect 0.
 def bitAt (x k : Nat) : Nat :=
   (x >>> k) &&& 1
 
@@ -78,7 +117,6 @@ def bunemanDefectNat (d01 d02 d03 d12 d13 d23 : Nat) : Int :=
   let m12 := max s1 s2
   let m13 := max s1 s3
   let m23 := max s2 s3
-  -- Maximum excess of any pairing over the larger of the other two pairings
   max (s1 - m23) (max (s2 - m13) (s3 - m12))
 
 def checkTesseract16ZeroBuneman : Bool :=
@@ -95,8 +133,6 @@ theorem tesseract_16_corners_zero_buneman :
 -- LAW II: FOUR-POINT CURVATURE VS PROJECTIVE OBSTRUCTION TAXONOMY
 -- =============================================================================
 
--- Universal metric no-go for any 2-transitive group action (covers Grain PGL(2, F_7)):
--- every invariant pseudometric is constant on distinct pairs, so Buneman defect is 0.
 theorem two_transitive_pseudometric_zero_buneman
     {alpha : Type} (d : alpha -> alpha -> Int)
     (h2 : forall a b c e : alpha, Not (a = b) -> Not (c = e) -> d a b = d c e)
@@ -112,31 +148,23 @@ theorem two_transitive_pseudometric_zero_buneman
   rw [e02, e13, e23, e03, e12]
   omega
 
--- Universal Grassmann-Plucker identity over Z (ATG Vol I Prop 11.48):
--- D_12 * D_34 - D_13 * D_24 + D_14 * D_23 = 0 for all 4 rows in Z^2.
 theorem plucker_four_point_identity (x1 y1 x2 y2 x3 y3 x4 y4 : Int) :
     (x1 * y2 - y1 * x2) * (x3 * y4 - y3 * x4)
     - (x1 * y3 - y1 * x3) * (x2 * y4 - y2 * x4)
     + (x1 * y4 - y1 * x4) * (x2 * y3 - y2 * x3) = 0 := by
   grind
 
--- Universal ATG Vol I Prop 11.48 half-sum = max identity from Plucker u - v + w = 0:
 theorem plucker_max_eq_half_sum (u v w : Int) (h : u - v + w = 0) :
     Int.natAbs u + Int.natAbs v + Int.natAbs w =
       2 * max (Int.natAbs u) (max (Int.natAbs v) (Int.natAbs w)) := by
   omega
 
--- Exact 6-pair comparison metric biconditional on all C(8,4) = 70 Stella Octangula quadruples:
--- 8 vertices of Q_3 = F_2^4 / <1111>, represented by representatives with bit 3 = 0 (0..7).
--- Blue (even Hamming weight on 3 bits -> 0, 3, 5, 6) vs Orange (odd weight -> 1, 2, 4, 7).
 def popcount3 (v : Nat) : Nat :=
   (v &&& 1) + ((v >>> 1) &&& 1) + ((v >>> 2) &&& 1)
 
 def isBlue (v : Nat) : Bool :=
   (popcount3 v) % 2 == 0
 
--- 6-pair comparison vector y(v) in F_2^6 has entries (v_i ^ v_j) for the 6 pairs of {0,1,2,3}
--- with v_3 = 0. Hamming distance between y(u) and y(v):
 def pairVecDist (u v : Nat) : Nat :=
   let b (x k : Nat) : Nat := if k == 3 then 0 else ((x >>> k) &&& 1)
   let p (x i j : Nat) : Nat := (b x i) ^^^ (b x j)
@@ -175,8 +203,405 @@ theorem stella_2B_2O_exact_36_of_70_buneman :
     checkStella70Quads = true := by
   decide
 
+-- -----------------------------------------------------------------------------
+-- Universal MET_4 = CUT_4 Bandelt-Dress Characterization onto the 7 Stella Rays
+-- -----------------------------------------------------------------------------
+
+def IsMet4 (d01 d02 d03 d12 d13 d23 : Int) : Prop :=
+  d01 <= d02 + d12 /\ d02 <= d01 + d12 /\ d12 <= d01 + d02 /\
+  d01 <= d03 + d13 /\ d03 <= d01 + d13 /\ d13 <= d01 + d03 /\
+  d02 <= d03 + d23 /\ d03 <= d02 + d23 /\ d23 <= d02 + d03 /\
+  d12 <= d13 + d23 /\ d13 <= d12 + d23 /\ d23 <= d12 + d13
+
+def bunemanDefectInt (d01 d02 d03 d12 d13 d23 : Int) : Int :=
+  max ((d01 + d23) - max (d02 + d13) (d03 + d12))
+    (max ((d02 + d13) - max (d01 + d23) (d03 + d12))
+         ((d03 + d12) - max (d01 + d23) (d02 + d13)))
+
+-- Reconstruct doubled pairwise distances (2*d_ij) from the 7 doubled Stella cut weights:
+--   o0, o1, o2, o3 = 4 orange singleton star cuts ({i}|rest)
+--   b1 = blue cut 01|23, b2 = blue cut 02|13, b3 = blue cut 03|12
+def StellaCutReconstruct (d01 d02 d03 d12 d13 d23 o0 o1 o2 o3 b1 b2 b3 : Int) : Prop :=
+  0 <= o0 /\ 0 <= o1 /\ 0 <= o2 /\ 0 <= o3 /\
+  0 <= b1 /\ 0 <= b2 /\ 0 <= b3 /\
+  2 * d01 = o0 + o1 + b2 + b3 /\
+  2 * d23 = o2 + o3 + b2 + b3 /\
+  2 * d02 = o0 + o2 + b1 + b3 /\
+  2 * d13 = o1 + o3 + b1 + b3 /\
+  2 * d03 = o0 + o3 + b1 + b2 /\
+  2 * d12 = o1 + o2 + b1 + b2
+
+-- THEOREM 10: Universal MET_4 subset CUT_4 (Bandelt-Dress canonical Stella decomposition)
+theorem met4_subset_cut4_universal (d01 d02 d03 d12 d13 d23 : Int)
+    (hmet : IsMet4 d01 d02 d03 d12 d13 d23) :
+    exists o0 o1 o2 o3 b1 b2 b3 : Int,
+      StellaCutReconstruct d01 d02 d03 d12 d13 d23 o0 o1 o2 o3 b1 b2 b3 /\
+      ((b1 = 0 /\ bunemanDefectInt d01 d02 d03 d12 d13 d23 = min b2 b3) \/
+       (b2 = 0 /\ bunemanDefectInt d01 d02 d03 d12 d13 d23 = min b1 b3) \/
+       (b3 = 0 /\ bunemanDefectInt d01 d02 d03 d12 d13 d23 = min b1 b2)) := by
+  unfold IsMet4 at hmet
+  unfold StellaCutReconstruct bunemanDefectInt
+  by_cases h12 : d02 + d13 <= d01 + d23
+  case pos =>
+    by_cases h13 : d03 + d12 <= d01 + d23
+    case pos =>
+      refine Exists.intro (d02 + d03 - d23) (Exists.intro (d12 + d13 - d23)
+        (Exists.intro (d02 + d12 - d01) (Exists.intro (d03 + d13 - d01)
+        (Exists.intro 0 (Exists.intro ((d01 + d23) - (d02 + d13))
+        (Exists.intro ((d01 + d23) - (d03 + d12)) ?_))))))
+      exact And.intro (by omega) (Or.inl (by omega))
+    case neg =>
+      refine Exists.intro (d01 + d02 - d12) (Exists.intro (d01 + d13 - d03)
+        (Exists.intro (d02 + d23 - d03) (Exists.intro (d13 + d23 - d12)
+        (Exists.intro ((d03 + d12) - (d01 + d23)) (Exists.intro ((d03 + d12) - (d02 + d13))
+        (Exists.intro 0 ?_))))))
+      exact And.intro (by omega) (Or.inr (Or.inr (by omega)))
+  case neg =>
+    by_cases h23 : d03 + d12 <= d02 + d13
+    case pos =>
+      refine Exists.intro (d01 + d03 - d13) (Exists.intro (d01 + d12 - d02)
+        (Exists.intro (d12 + d23 - d13) (Exists.intro (d03 + d23 - d02)
+        (Exists.intro ((d02 + d13) - (d01 + d23)) (Exists.intro 0
+        (Exists.intro ((d02 + d13) - (d03 + d12)) ?_))))))
+      exact And.intro (by omega) (Or.inr (Or.inl (by omega)))
+    case neg =>
+      refine Exists.intro (d01 + d02 - d12) (Exists.intro (d01 + d13 - d03)
+        (Exists.intro (d02 + d23 - d03) (Exists.intro (d13 + d23 - d12)
+        (Exists.intro ((d03 + d12) - (d01 + d23)) (Exists.intro ((d03 + d12) - (d02 + d13))
+        (Exists.intro 0 ?_))))))
+      exact And.intro (by omega) (Or.inr (Or.inr (by omega)))
+
+-- THEOREM 11: Universal CUT_4 subset MET_4 (every nonnegative Stella ray mixture is a 4-point metric)
+theorem cut4_subset_met4_universal (o0 o1 o2 o3 b1 b2 b3 : Int)
+    (ho0 : 0 <= o0) (ho1 : 0 <= o1) (ho2 : 0 <= o2) (ho3 : 0 <= o3)
+    (hb1 : 0 <= b1) (hb2 : 0 <= b2) (hb3 : 0 <= b3) :
+    IsMet4
+      (o0 + o1 + b2 + b3)
+      (o0 + o2 + b1 + b3)
+      (o0 + o3 + b1 + b2)
+      (o1 + o2 + b1 + b2)
+      (o1 + o3 + b1 + b3)
+      (o2 + o3 + b2 + b3) := by
+  unfold IsMet4
+  omega
+
+-- THEOREM 12: Universal Buneman Tree Characterization (defect = 0 iff at most 1 nonzero blue ray)
+theorem tree_metric_iff_at_most_one_blue_ray
+    (d01 d02 d03 d12 d13 d23 o0 o1 o2 o3 b1 b2 b3 : Int)
+    (hrec : StellaCutReconstruct d01 d02 d03 d12 d13 d23 o0 o1 o2 o3 b1 b2 b3)
+    (hzero : b1 = 0 \/ b2 = 0 \/ b3 = 0) :
+    bunemanDefectInt d01 d02 d03 d12 d13 d23 = 0 <->
+      ((b1 = 0 /\ b2 = 0) \/ (b1 = 0 /\ b3 = 0) \/ (b2 = 0 /\ b3 = 0)) := by
+  unfold StellaCutReconstruct bunemanDefectInt at *
+  rcases hzero with h1 | h2 | h3
+  case inl =>
+    constructor <;> intro h <;> omega
+  case inr.inl =>
+    constructor <;> intro h <;> omega
+  case inr.inr =>
+    constructor <;> intro h <;> omega
+
+-- -----------------------------------------------------------------------------
+-- Grain 3-Bit Switchboard = PGL(2, F_7): All 8 Cubes, Constructive 2-Transitivity,
+-- End-to-End Metric No-Go, and 7/7 Nonzero XOR Shift Exclusion
+-- -----------------------------------------------------------------------------
+
+private def invF7 (x : Nat) : Nat :=
+  match x % 7 with
+  | 1 => 1
+  | 2 => 4
+  | 3 => 5
+  | 4 => 2
+  | 5 => 3
+  | 6 => 6
+  | _ => 0
+
+def mobiusF7 (a b c d x : Nat) : Nat :=
+  if x == 7 then
+    if c % 7 == 0 then 7 else (a * invF7 c) % 7
+  else
+    let den := (c * x + d) % 7
+    if den == 0 then 7 else ((a * x + b) * invF7 den) % 7
+
+def detNonzeroF7 (a b c d : Nat) : Bool :=
+  ((a * d + 7 * 7 - (b * c) % 7) % 7) != 0
+
+def applyMissingEdge (ax e0 e1 x : Nat) : Nat :=
+  if x == e0 || x == e1 then x else x ^^^ (1 <<< ax)
+
+def isBijection8 (phi : List Nat) : Bool :=
+  (phi.length == 8) && (List.range 8).all (fun v => phi.any (fun p => p == v))
+
+def lookup8 (xs : List Nat) (i : Nat) : Nat :=
+  xs.getD i 0
+
+-- All 8 essential disjoint 3-bit Grain switchboard cubes with explicit bijections to P^1(F_7)
+-- and explicit nonsingular GL_2(F_7) Mobius matrices for all 3 generators.
+abbrev EdgePair := Prod Nat Nat
+abbrev EdgeTriple := Prod EdgePair (Prod EdgePair EdgePair)
+abbrev Mat2 := Prod Nat (Prod Nat (Prod Nat Nat))
+abbrev MatTriple := Prod Mat2 (Prod Mat2 Mat2)
+abbrev CubeCert := Prod EdgeTriple (Prod (List Nat) MatTriple)
+
+def grain8CubeCerts : List CubeCert :=
+  [ (((0, 1), (4, 6), (3, 7)), [0, 1, 7, 4, 2, 3, 5, 6], ((1, 0, 2, 6), (0, 1, 2, 0), (1, 5, 3, 6))),
+    (((0, 1), (5, 7), (2, 6)), [0, 1, 7, 4, 6, 5, 3, 2], ((1, 0, 2, 6), (0, 1, 2, 0), (1, 1, 0, 6))),
+    (((2, 3), (4, 6), (1, 5)), [0, 1, 7, 4, 5, 3, 2, 6], ((1, 6, 0, 6), (0, 1, 2, 0), (1, 2, 4, 6))),
+    (((2, 3), (5, 7), (0, 4)), [0, 1, 7, 4, 6, 2, 3, 5], ((1, 6, 0, 6), (0, 1, 2, 0), (1, 0, 5, 6))),
+    (((4, 5), (0, 2), (3, 7)), [0, 1, 7, 6, 2, 3, 5, 4], ((1, 6, 6, 6), (1, 0, 0, 6), (1, 5, 3, 6))),
+    (((4, 5), (1, 3), (2, 6)), [0, 1, 7, 6, 3, 2, 5, 4], ((1, 6, 6, 6), (0, 1, 1, 0), (1, 4, 0, 6))),
+    (((6, 7), (0, 2), (1, 5)), [0, 1, 7, 6, 4, 5, 3, 2], ((1, 6, 6, 6), (1, 0, 0, 6), (1, 3, 5, 6))),
+    (((6, 7), (1, 3), (0, 4)), [0, 1, 7, 6, 4, 5, 2, 3], ((1, 6, 6, 6), (0, 1, 1, 0), (1, 0, 4, 6))) ]
+
+def checkDisjointCube (e0 e1 e2 : EdgePair) : Bool :=
+  let (a0, b0) := e0
+  let (a1, b1) := e1
+  let (a2, b2) := e2
+  let pts := [a0, b0, a1, b1, a2, b2]
+  let distinct6 := (List.range 6).all fun i =>
+    (List.range 6).all fun j =>
+      if i == j then true else lookup8 pts i != lookup8 pts j
+  (b0 == (a0 ^^^ 1)) && (b1 == (a1 ^^^ 2)) && (b2 == (a2 ^^^ 4)) && distinct6
+
+def checkAll8GrainCubes : Bool :=
+  let nCubes := grain8CubeCerts.length
+  let edges := grain8CubeCerts.map (fun c => c.1)
+  let allDistinctCubes := (List.range nCubes).all fun i =>
+    (List.range nCubes).all fun j =>
+      if i == j then true else edges.getD i ((0,0),(0,0),(0,0)) != edges.getD j ((0,0),(0,0),(0,0))
+  let allConj := grain8CubeCerts.all fun ((e0, e1, e2), phi, (m0, m1, m2)) =>
+    let (a0, b0, c0, d0) := m0
+    let (a1, b1, c1, d1) := m1
+    let (a2, b2, c2, d2) := m2
+    let conjGen (ax : Nat) (e : EdgePair) (a b c d : Nat) : Bool :=
+      detNonzeroF7 a b c d &&
+      (List.range 8).all fun x =>
+        let y := applyMissingEdge ax e.1 e.2 x
+        lookup8 phi y == mobiusF7 a b c d (lookup8 phi x)
+    checkDisjointCube e0 e1 e2 &&
+    isBijection8 phi &&
+    conjGen 0 e0 a0 b0 c0 d0 &&
+    conjGen 1 e1 a1 b1 c1 d1 &&
+    conjGen 2 e2 a2 b2 c2 d2
+  (nCubes == 8) && allDistinctCubes && allConj
+
+-- THEOREM 13: All 8/8 essential disjoint 3-bit Grain cubes are explicitly conjugate into PGL(2, F_7).
+theorem grain_all_8_cubes_conjugate_to_pgl2_f7 :
+    checkAll8GrainCubes = true := by
+  decide
+
+-- Canonical Cube 0 generators g0, g1, g2 acting on Fin 8 (missing edges (0,1), (4,6), (3,7))
+def grainStepNat (i x : Nat) : Nat :=
+  match i with
+  | 0 => applyMissingEdge 0 0 1 x
+  | 1 => applyMissingEdge 1 4 6 x
+  | _ => applyMissingEdge 2 3 7 x
+
+def grainStep (i : Fin 3) (x : Fin 8) : Fin 8 :=
+  Fin.mk (grainStepNat i.val x.val % 8) (Nat.mod_lt _ (by decide))
+
+def applyGrainWord (w : List (Fin 3)) (x : Fin 8) : Fin 8 :=
+  w.foldl (fun acc i => grainStep i acc) x
+
+private theorem invariant_under_grainWord
+    (d : Fin 8 -> Fin 8 -> Int)
+    (hinv : forall (i : Fin 3) (x y : Fin 8), d (grainStep i x) (grainStep i y) = d x y)
+    (w : List (Fin 3)) :
+    forall x y : Fin 8, d (applyGrainWord w x) (applyGrainWord w y) = d x y := by
+  induction w with
+  | nil =>
+    intro x y
+    rfl
+  | cons i ws ih =>
+    intro x y
+    change d (applyGrainWord ws (grainStep i x)) (applyGrainWord ws (grainStep i y)) = d x y
+    rw [ih (grainStep i x) (grainStep i y), hinv i x y]
+
+-- Explicit short generator words for T (x -> x+1), S (x -> 3x), J (x -> -1/x) in Cube 0:
+def wordT : List (Fin 3) :=
+  [Fin.mk 1 (by decide), Fin.mk 2 (by decide), Fin.mk 1 (by decide),
+   Fin.mk 2 (by decide), Fin.mk 0 (by decide), Fin.mk 1 (by decide)]
+
+def wordS : List (Fin 3) :=
+  [Fin.mk 2 (by decide), Fin.mk 0 (by decide), Fin.mk 1 (by decide),
+   Fin.mk 0 (by decide), Fin.mk 1 (by decide), Fin.mk 2 (by decide), Fin.mk 1 (by decide)]
+
+def wordJ : List (Fin 3) :=
+  [Fin.mk 2 (by decide), Fin.mk 0 (by decide), Fin.mk 1 (by decide),
+   Fin.mk 0 (by decide), Fin.mk 1 (by decide), Fin.mk 2 (by decide)]
+
+-- Precomputed 1-step action of T, S, J on Cube-0 coordinates (proved equal to applyGrainWord below!)
+def phi0Nat : Nat -> Nat
+  | 0 => 0
+  | 1 => 1
+  | 2 => 7
+  | 3 => 4
+  | 4 => 2
+  | 5 => 3
+  | 6 => 5
+  | _ => 6
+
+def invPhi0Nat : Nat -> Nat
+  | 0 => 0
+  | 1 => 1
+  | 2 => 4
+  | 3 => 5
+  | 4 => 3
+  | 5 => 6
+  | 6 => 7
+  | _ => 2
+
+def actT (x : Fin 8) : Fin 8 :=
+  Fin.mk (invPhi0Nat (mobiusF7 1 1 0 1 (phi0Nat x.val)) % 8) (Nat.mod_lt _ (by decide))
+
+def actS (x : Fin 8) : Fin 8 :=
+  Fin.mk (invPhi0Nat (mobiusF7 3 0 0 1 (phi0Nat x.val)) % 8) (Nat.mod_lt _ (by decide))
+
+def actJ (x : Fin 8) : Fin 8 :=
+  Fin.mk (invPhi0Nat (mobiusF7 0 6 1 0 (phi0Nat x.val)) % 8) (Nat.mod_lt _ (by decide))
+
+private theorem actT_eq_wordT : forall x : Fin 8, actT x = applyGrainWord wordT x := by decide
+private theorem actS_eq_wordS : forall x : Fin 8, actS x = applyGrainWord wordS x := by decide
+private theorem actJ_eq_wordJ : forall x : Fin 8, actJ x = applyGrainWord wordJ x := by decide
+
+def iterFn (f : Fin 8 -> Fin 8) : Nat -> Fin 8 -> Fin 8
+  | 0, x => x
+  | k + 1, x => iterFn f k (f x)
+
+private theorem invariant_iterFn
+    (d : Fin 8 -> Fin 8 -> Int) (f : Fin 8 -> Fin 8)
+    (hf : forall x y : Fin 8, d (f x) (f y) = d x y) (k : Nat) :
+    forall x y : Fin 8, d (iterFn f k x) (iterFn f k y) = d x y := by
+  induction k with
+  | zero =>
+    intro x y
+    rfl
+  | succ k ih =>
+    intro x y
+    exact Eq.trans (ih (f x) (f y)) (hf x y)
+
+def dlog3F7 : Nat -> Nat
+  | 1 => 0
+  | 3 => 1
+  | 2 => 2
+  | 6 => 3
+  | 4 => 4
+  | 5 => 5
+  | _ => 0
+
+-- Constructive Bruhat action in <T, S, J> mapping (0, 2) (i.e. (0, inf)) to ANY distinct pair (a, b):
+def bruhatAct (a b x : Fin 8) : Fin 8 :=
+  let u := phi0Nat a.val
+  let v := phi0Nat b.val
+  if v == 7 then
+    iterFn actT u x
+  else if u == 7 then
+    iterFn actT v (actJ x)
+  else
+    let diff := (v + 7 - u) % 7
+    iterFn actT v (iterFn actS (dlog3F7 diff) (actJ (actT x)))
+
+private theorem bruhatAct_2transitive_all_56 :
+    forall a b : Fin 8, Not (a = b) ->
+      bruhatAct a b (Fin.mk 0 (by decide)) = a /\
+      bruhatAct a b (Fin.mk 2 (by decide)) = b := by
+  decide
+
+private theorem invariant_under_bruhatAct
+    (d : Fin 8 -> Fin 8 -> Int)
+    (hinv : forall (i : Fin 3) (x y : Fin 8), d (grainStep i x) (grainStep i y) = d x y)
+    (a b x y : Fin 8) :
+    d (bruhatAct a b x) (bruhatAct a b y) = d x y := by
+  have hT : forall p q : Fin 8, d (actT p) (actT q) = d p q := by
+    intro p q
+    rw [actT_eq_wordT p, actT_eq_wordT q]
+    exact invariant_under_grainWord d hinv wordT p q
+  have hS : forall p q : Fin 8, d (actS p) (actS q) = d p q := by
+    intro p q
+    rw [actS_eq_wordS p, actS_eq_wordS q]
+    exact invariant_under_grainWord d hinv wordS p q
+  have hJ : forall p q : Fin 8, d (actJ p) (actJ q) = d p q := by
+    intro p q
+    rw [actJ_eq_wordJ p, actJ_eq_wordJ q]
+    exact invariant_under_grainWord d hinv wordJ p q
+  dsimp only [bruhatAct]
+  cases h1 : (phi0Nat b.val == 7)
+  case true =>
+    simp only [ite_true]
+    exact invariant_iterFn d actT hT _ x y
+  case false =>
+    simp only [Bool.false_eq_true, ite_false]
+    cases h2 : (phi0Nat a.val == 7)
+    case true =>
+      simp only [ite_true]
+      rw [invariant_iterFn d actT hT _ (actJ x) (actJ y), hJ x y]
+    case false =>
+      simp only [Bool.false_eq_true, ite_false]
+      rw [invariant_iterFn d actT hT, invariant_iterFn d actS hS, hJ, hT]
+
+-- THEOREM 14: End-to-End Universal Grain Switchboard Metric No-Go!
+-- Any pseudometric on Fin 8 invariant under ONLY the 3 literal Grain switchboard operations
+-- has identically zero Buneman four-point defect on every distinct quadruple.
+theorem grain_switchboard_invariant_pseudometric_zero_buneman
+    (d : Fin 8 -> Fin 8 -> Int)
+    (hinv : forall (i : Fin 3) (x y : Fin 8), d (grainStep i x) (grainStep i y) = d x y)
+    (x0 x1 x2 x3 : Fin 8)
+    (h01 : Not (x0 = x1)) (h02 : Not (x0 = x2)) (h03 : Not (x0 = x3))
+    (h12 : Not (x1 = x2)) (h13 : Not (x1 = x3)) (h23 : Not (x2 = x3)) :
+    (d x0 x2 + d x1 x3) - max (d x0 x1 + d x2 x3) (d x0 x3 + d x1 x2) = 0 := by
+  have h2 : forall a b c e : Fin 8, Not (a = b) -> Not (c = e) -> d a b = d c e := by
+    intro a b c e hab hce
+    have hw1 := bruhatAct_2transitive_all_56 a b hab
+    have hw2 := bruhatAct_2transitive_all_56 c e hce
+    have h1 := invariant_under_bruhatAct d hinv a b (Fin.mk 0 (by decide)) (Fin.mk 2 (by decide))
+    rw [hw1.1, hw1.2] at h1
+    have h2' := invariant_under_bruhatAct d hinv c e (Fin.mk 0 (by decide)) (Fin.mk 2 (by decide))
+    rw [hw2.1, hw2.2] at h2'
+    rw [h1, h2']
+  exact two_transitive_pseudometric_zero_buneman d h2 x0 x1 x2 x3 h01 h02 h03 h12 h13 h23
+
+def crossRatioF7 (a b c d : Nat) : Nat :=
+  let sub7 (u v : Nat) : Nat := (u + 7 - v % 7) % 7
+  if a == 7 then (sub7 b d * invF7 (sub7 b c)) % 7
+  else if b == 7 then (sub7 a c * invF7 (sub7 a d)) % 7
+  else if c == 7 then (sub7 b d * invF7 (sub7 a d)) % 7
+  else if d == 7 then (sub7 a c * invF7 (sub7 b c)) % 7
+  else
+    let num := (sub7 a c * sub7 b d) % 7
+    let den := (sub7 a d * sub7 b c) % 7
+    (num * invF7 den) % 7
+
+def checkGrainGeneratorsPreserveCRAndForbidAll7Xor : Bool :=
+  let testQuads := [(0, 1, 2, 4), (0, 1, 2, 3), (0, 3, 5, 7), (1, 4, 6, 7)]
+  let gensOk := (List.range 3).all fun i =>
+    testQuads.all fun (a, b, c, d) =>
+      let cr1 := crossRatioF7 (phi0Nat a) (phi0Nat b) (phi0Nat c) (phi0Nat d)
+      let cr2 := crossRatioF7
+        (phi0Nat (grainStepNat i a)) (phi0Nat (grainStepNat i b))
+        (phi0Nat (grainStepNat i c)) (phi0Nat (grainStepNat i d))
+      cr1 == cr2
+  let xorWitnesses := [(1, 0, 1, 2, 4), (2, 0, 1, 2, 4), (3, 0, 1, 2, 4),
+                       (4, 0, 1, 2, 3), (5, 0, 1, 2, 3), (6, 0, 1, 2, 3), (7, 0, 1, 2, 3)]
+  let xorBroken := xorWitnesses.all fun (delta, a, b, c, d) =>
+    let cr1 := crossRatioF7 (phi0Nat a) (phi0Nat b) (phi0Nat c) (phi0Nat d)
+    let cr2 := crossRatioF7
+      (phi0Nat (a ^^^ delta)) (phi0Nat (b ^^^ delta))
+      (phi0Nat (c ^^^ delta)) (phi0Nat (d ^^^ delta))
+    cr1 != cr2
+  let wordsOk := (List.range 8).all fun x =>
+    let fx : Fin 8 := Fin.mk (x % 8) (Nat.mod_lt _ (by decide))
+    (phi0Nat (applyGrainWord wordT fx).val == mobiusF7 1 1 0 1 (phi0Nat x)) &&
+    (phi0Nat (applyGrainWord wordS fx).val == mobiusF7 3 0 0 1 (phi0Nat x)) &&
+    (phi0Nat (applyGrainWord wordJ fx).val == mobiusF7 0 6 1 0 (phi0Nat x))
+  gensOk && xorBroken && wordsOk
+
+-- THEOREM 15: Cube-0 words realize PGL(2, F_7) = <T, S, J>, preserve cross-ratio, and forbid all 7 nonzero XOR shifts.
+theorem grain_forbids_all_7_nonzero_xor_shifts :
+    checkGrainGeneratorsPreserveCRAndForbidAll7Xor = true := by
+  decide
+
 -- =============================================================================
--- LAW III: CLOSURE-MAX-ENTROPY EXTREMALITY & CATALYTIC OPPOSITE-SIGN DUALITY
+-- LAW III: CLOSURE EXTREMALITY, UNIVERSAL DISCRETE GIBBS/KL, & CATOS v4.36 CROSS-CHECK
 -- =============================================================================
 
 theorem closure_extremality_exact_identity (sumH hP hQ1 : Int) :
@@ -195,12 +620,722 @@ theorem amari_pythagorean_telescoping (h1 h2 h3 h4 hP : Int) :
     (h1 - hP) = (h1 - h2) + (h2 - h3) + (h3 - h4) + (h4 - hP) := by
   omega
 
+-- -----------------------------------------------------------------------------
+-- Universal Discrete Convexity, Integer AM-GM, and Exact Rational Gibbs / KL >= 0
+-- -----------------------------------------------------------------------------
+
+private theorem int_pow_nonneg (x : Int) (hx : 0 <= x) (k : Nat) : 0 <= x ^ k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Int.pow_succ]
+    exact Int.mul_nonneg ih hx
+
+private theorem int_pow_pos (x : Int) (hx : 0 < x) (k : Nat) : 0 < x ^ k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Int.pow_succ]
+    exact Int.mul_pos ih hx
+
+-- THEOREM 20: Universal discrete convexity of t -> t^(k+1) on Z_{>= 0} (Bernoulli/tangent bound)
+theorem pow_sub_linear_bound (k : Nat) (x y : Int) (hx : 0 <= x) (hy : 0 <= y) :
+    x ^ k * (((k + 1 : Nat) : Int) * y - (k : Int) * x) <= y ^ (k + 1) := by
+  induction k with
+  | zero =>
+    simp [Int.pow_one]
+  | succ k ih =>
+    have hmul : y * (x ^ k * (((k + 1 : Nat) : Int) * y - (k : Int) * x)) <= y * y ^ (k + 1) :=
+      Int.mul_le_mul_of_nonneg_left ih hy
+    have hpow : y * y ^ (k + 1) = y ^ (k + 2) := by
+      rw [Int.pow_succ y (k + 1), Int.mul_comm]
+    have hdiff :
+        y * (x ^ k * (((k + 1 : Nat) : Int) * y - (k : Int) * x))
+        - x ^ (k + 1) * (((k + 2 : Nat) : Int) * y - ((k + 1 : Nat) : Int) * x)
+        = ((k + 1 : Nat) : Int) * x ^ k * ((y - x) * (y - x)) := by
+      have hxpow : x ^ (k + 1) = x ^ k * x := Int.pow_succ x k
+      have hk1 : ((k + 1 : Nat) : Int) = (k : Int) + 1 := Int.natCast_succ k
+      have hk2 : ((k + 2 : Nat) : Int) = (k : Int) + 2 := by omega
+      rw [hxpow, hk1, hk2]
+      grind
+    have hsq : 0 <= ((k + 1 : Nat) : Int) * x ^ k * ((y - x) * (y - x)) := by
+      apply Int.mul_nonneg
+      case ha =>
+        apply Int.mul_nonneg
+        case ha => exact Int.natCast_nonneg (k + 1)
+        case hb => exact int_pow_nonneg x hx k
+      case hb => exact int_sq_nonneg (y - x)
+    have hgoal : x ^ (k + 1) * (((k + 2 : Nat) : Int) * y - ((k + 1 : Nat) : Int) * x) <= y ^ (k + 2) := by
+      omega
+    exact hgoal
+
+private theorem pow_sub_linear_bound_strict (k : Nat) (hk : 1 <= k) (x y : Int)
+    (hx : 0 < x) (hy : 0 <= y) (hne : Not (y = x)) :
+    x ^ k * (((k + 1 : Nat) : Int) * y - (k : Int) * x) < y ^ (k + 1) := by
+  cases k with
+  | zero => omega
+  | succ k' =>
+    have hx0 : 0 <= x := by omega
+    have ih := pow_sub_linear_bound k' x y hx0 hy
+    have hmul : y * (x ^ k' * (((k' + 1 : Nat) : Int) * y - (k' : Int) * x)) <= y * y ^ (k' + 1) :=
+      Int.mul_le_mul_of_nonneg_left ih hy
+    have hpow : y * y ^ (k' + 1) = y ^ (k' + 2) := by
+      rw [Int.pow_succ y (k' + 1), Int.mul_comm]
+    have hdiff :
+        y * (x ^ k' * (((k' + 1 : Nat) : Int) * y - (k' : Int) * x))
+        - x ^ (k' + 1) * (((k' + 2 : Nat) : Int) * y - ((k' + 1 : Nat) : Int) * x)
+        = ((k' + 1 : Nat) : Int) * x ^ k' * ((y - x) * (y - x)) := by
+      have hxpow : x ^ (k' + 1) = x ^ k' * x := Int.pow_succ x k'
+      have hk1 : ((k' + 1 : Nat) : Int) = (k' : Int) + 1 := Int.natCast_succ k'
+      have hk2 : ((k' + 2 : Nat) : Int) = (k' : Int) + 2 := by omega
+      rw [hxpow, hk1, hk2]
+      grind
+    have hdx : Not (y - x = 0) := by
+      intro heq
+      exact hne (by omega)
+    have hpos : 0 < ((k' + 1 : Nat) : Int) * x ^ k' * ((y - x) * (y - x)) := by
+      apply Int.mul_pos
+      case ha =>
+        apply Int.mul_pos
+        case ha => exact Int.natCast_pos.mpr (Nat.succ_pos k')
+        case hb => exact int_pow_pos x hx k'
+      case hb => exact int_sq_pos_of_ne_zero (y - x) hdx
+    have hgoal : x ^ (k' + 1) * (((k' + 2 : Nat) : Int) * y - ((k' + 1 : Nat) : Int) * x) < y ^ (k' + 2) := by
+      omega
+    exact hgoal
+
+private theorem am_gm_step_nat (n S b : Nat) (hn : 1 <= n) :
+    (n + 1) ^ (n + 1) * b * S ^ n <= n ^ n * (S + b) ^ (n + 1) := by
+  have hx : (0 : Int) <= (((n + 1) * S : Nat) : Int) := Int.natCast_nonneg _
+  have hy : (0 : Int) <= ((n * (S + b) : Nat) : Int) := Int.natCast_nonneg _
+  have hb := pow_sub_linear_bound n (((n + 1) * S : Nat) : Int) ((n * (S + b) : Nat) : Int) hx hy
+  have hlin :
+      ((n + 1 : Nat) : Int) * ((n * (S + b) : Nat) : Int) - (n : Int) * (((n + 1) * S : Nat) : Int)
+      = ((n * (n + 1) * b : Nat) : Int) := by
+    simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one]
+    grind
+  rw [hlin] at hb
+  have hlhs :
+      (((n + 1) * S : Nat) : Int) ^ n * ((n * (n + 1) * b : Nat) : Int)
+      = ((n * ((n + 1) ^ (n + 1) * b * S ^ n) : Nat) : Int) := by
+    have h1 : ((n + 1) * S) ^ n = (n + 1) ^ n * S ^ n := Nat.mul_pow (n + 1) S n
+    have h2 : (n + 1) ^ (n + 1) = (n + 1) ^ n * (n + 1) := Nat.pow_succ (n + 1) n
+    rw [<- Int.natCast_pow, <- Int.natCast_mul]
+    congr 1
+    rw [h1, h2]
+    grind
+  have hrhs :
+      ((n * (S + b) : Nat) : Int) ^ (n + 1)
+      = ((n * (n ^ n * (S + b) ^ (n + 1)) : Nat) : Int) := by
+    have h1 : (n * (S + b)) ^ (n + 1) = n ^ (n + 1) * (S + b) ^ (n + 1) := Nat.mul_pow n (S + b) (n + 1)
+    have h2 : n ^ (n + 1) = n ^ n * n := Nat.pow_succ n n
+    rw [<- Int.natCast_pow]
+    congr 1
+    rw [h1, h2]
+    grind
+  rw [hlhs, hrhs] at hb
+  have hnat : n * ((n + 1) ^ (n + 1) * b * S ^ n) <= n * (n ^ n * (S + b) ^ (n + 1)) :=
+    Int.ofNat_le.mp hb
+  exact Nat.le_of_mul_le_mul_left hnat (by omega)
+
+private theorem am_gm_step_nat_strict (n S b : Nat) (hn : 1 <= n) (hS : 0 < S) (hne : Not (n * b = S)) :
+    (n + 1) ^ (n + 1) * b * S ^ n < n ^ n * (S + b) ^ (n + 1) := by
+  have hx : (0 : Int) < (((n + 1) * S : Nat) : Int) :=
+    Int.natCast_pos.mpr (Nat.mul_pos (Nat.succ_pos n) hS)
+  have hy : (0 : Int) <= ((n * (S + b) : Nat) : Int) := Int.natCast_nonneg _
+  have hxy : Not (((n * (S + b) : Nat) : Int) = (((n + 1) * S : Nat) : Int)) := by
+    intro heq
+    have h1 : n * (S + b) = (n + 1) * S := Int.ofNat.inj heq
+    have h2 : n * S + n * b = n * S + S := by
+      calc n * S + n * b = n * (S + b) := (Nat.mul_add n S b).symm
+        _ = (n + 1) * S := h1
+        _ = n * S + S := by rw [Nat.add_mul, Nat.one_mul]
+    exact hne (by omega)
+  have hb := pow_sub_linear_bound_strict n hn (((n + 1) * S : Nat) : Int) ((n * (S + b) : Nat) : Int) hx hy hxy
+  have hlin :
+      ((n + 1 : Nat) : Int) * ((n * (S + b) : Nat) : Int) - (n : Int) * (((n + 1) * S : Nat) : Int)
+      = ((n * (n + 1) * b : Nat) : Int) := by
+    simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one]
+    grind
+  rw [hlin] at hb
+  have hlhs :
+      (((n + 1) * S : Nat) : Int) ^ n * ((n * (n + 1) * b : Nat) : Int)
+      = ((n * ((n + 1) ^ (n + 1) * b * S ^ n) : Nat) : Int) := by
+    have h1 : ((n + 1) * S) ^ n = (n + 1) ^ n * S ^ n := Nat.mul_pow (n + 1) S n
+    have h2 : (n + 1) ^ (n + 1) = (n + 1) ^ n * (n + 1) := Nat.pow_succ (n + 1) n
+    rw [<- Int.natCast_pow, <- Int.natCast_mul]
+    congr 1
+    rw [h1, h2]
+    grind
+  have hrhs :
+      ((n * (S + b) : Nat) : Int) ^ (n + 1)
+      = ((n * (n ^ n * (S + b) ^ (n + 1)) : Nat) : Int) := by
+    have h1 : (n * (S + b)) ^ (n + 1) = n ^ (n + 1) * (S + b) ^ (n + 1) := Nat.mul_pow n (S + b) (n + 1)
+    have h2 : n ^ (n + 1) = n ^ n * n := Nat.pow_succ n n
+    rw [<- Int.natCast_pow]
+    congr 1
+    rw [h1, h2]
+    grind
+  rw [hlhs, hrhs] at hb
+  have hnat : n * ((n + 1) ^ (n + 1) * b * S ^ n) < n * (n ^ n * (S + b) ^ (n + 1)) :=
+    Int.ofNat_lt.mp hb
+  exact Nat.lt_of_mul_lt_mul_left hnat
+
+def listSum : List Nat -> Nat
+  | [] => 0
+  | x :: xs => x + listSum xs
+
+def listProd : List Nat -> Nat
+  | [] => 1
+  | x :: xs => x * listProd xs
+
+-- THEOREM 21: Universal Integer AM-GM Inequality for ALL finite lists of natural numbers!
+theorem am_gm_list_nat (xs : List Nat) :
+    xs.length ^ xs.length * listProd xs <= (listSum xs) ^ xs.length := by
+  induction xs with
+  | nil => decide
+  | cons b rest ih =>
+    cases rest with
+    | nil =>
+      simp [listProd, listSum]
+    | cons r rs =>
+      let tail : List Nat := r :: rs
+      let n : Nat := tail.length
+      have hn : 1 <= n := by simp [n, tail]
+      have hstep := am_gm_step_nat n (listSum tail) b hn
+      have hmul :
+          (n + 1) ^ (n + 1) * b * (n ^ n * listProd tail)
+          <= (n + 1) ^ (n + 1) * b * (listSum tail) ^ n :=
+        Nat.mul_le_mul_left ((n + 1) ^ (n + 1) * b) ih
+      have htrans := Nat.le_trans hmul hstep
+      have hrearr :
+          n ^ n * ((n + 1) ^ (n + 1) * (b * listProd tail))
+          = (n + 1) ^ (n + 1) * b * (n ^ n * listProd tail) := by
+        grind
+      have hsum : b + listSum tail = listSum tail + b := Nat.add_comm b (listSum tail)
+      have hnn_pos : 0 < n ^ n := Nat.pow_pos (by omega)
+      have hlen : (b :: tail).length = n + 1 := rfl
+      change (b :: tail).length ^ (b :: tail).length * (b * listProd tail) <= (b + listSum tail) ^ (b :: tail).length
+      rw [hlen, hsum]
+      have htrans2 : n ^ n * ((n + 1) ^ (n + 1) * (b * listProd tail)) <= n ^ n * (listSum tail + b) ^ (n + 1) := by
+        rw [hrearr]
+        exact htrans
+      exact Nat.le_of_mul_le_mul_left htrans2 hnn_pos
+
+private def allEqVal (c : Nat) : List Nat -> Prop
+  | [] => True
+  | x :: xs => x = c /\ allEqVal c xs
+
+private theorem listSum_of_allEq (c : Nat) (xs : List Nat) (h : allEqVal c xs) :
+    listSum xs = xs.length * c := by
+  induction xs with
+  | nil => simp [listSum]
+  | cons x xs ih =>
+    have hx := h.1
+    have hxs := h.2
+    simp only [listSum, List.length_cons, ih hxs, hx]
+    rw [Nat.add_mul, Nat.one_mul, Nat.add_comm]
+
+private theorem am_gm_list_nat_strict (xs : List Nat)
+    (hnotconst : Not (exists c : Nat, allEqVal c xs)) :
+    xs.length ^ xs.length * listProd xs < (listSum xs) ^ xs.length := by
+  induction xs with
+  | nil =>
+    exfalso
+    exact hnotconst (Exists.intro 0 trivial)
+  | cons b rest ih =>
+    cases rest with
+    | nil =>
+      exfalso
+      exact hnotconst (Exists.intro b (And.intro rfl trivial))
+    | cons r rs =>
+      let tail : List Nat := r :: rs
+      let n : Nat := tail.length
+      have hn : 1 <= n := by simp [n, tail]
+      have hlen : (b :: tail).length = n + 1 := rfl
+      have hsum : b + listSum tail = listSum tail + b := Nat.add_comm b (listSum tail)
+      change (b :: tail).length ^ (b :: tail).length * (b * listProd tail) < (b + listSum tail) ^ (b :: tail).length
+      rw [hlen, hsum]
+      by_cases hconst : exists c : Nat, allEqVal c tail
+      case pos =>
+        cases hconst with
+        | intro c hc =>
+          have hbne : Not (b = c) := by
+            intro hbc
+            exact hnotconst (Exists.intro c (And.intro hbc hc))
+          have hStail : listSum tail = n * c := listSum_of_allEq c tail hc
+          by_cases hc0 : c = 0
+          case pos =>
+            have hbpos : 0 < b := by
+              cases b with
+              | zero => exact absurd hc0.symm hbne
+              | succ k => exact Nat.succ_pos k
+            have hpr0 : listProd tail = 0 := by
+              have hr := hc.1
+              simp [tail, listProd, hr, hc0]
+            rw [hpr0, Nat.mul_zero, Nat.mul_zero, hStail, hc0, Nat.mul_zero, Nat.zero_add]
+            exact Nat.pow_pos hbpos
+          case neg =>
+            have hcpos : 0 < c := Nat.pos_of_ne_zero hc0
+            have hSpos : 0 < listSum tail := by
+              rw [hStail]
+              exact Nat.mul_pos (by omega) hcpos
+            by_cases hb0 : b = 0
+            case pos =>
+              rw [hb0, Nat.zero_mul, Nat.mul_zero, Nat.add_zero]
+              exact Nat.pow_pos hSpos
+            case neg =>
+              have hnbne : Not (n * b = listSum tail) := by
+                rw [hStail]
+                intro h1
+                exact hbne (Nat.eq_of_mul_eq_mul_left (by omega) h1)
+              have hstep := am_gm_step_nat_strict n (listSum tail) b hn hSpos hnbne
+              have hweak := am_gm_list_nat tail
+              have hmul :
+                  (n + 1) ^ (n + 1) * b * (n ^ n * listProd tail)
+                  <= (n + 1) ^ (n + 1) * b * (listSum tail) ^ n :=
+                Nat.mul_le_mul_left ((n + 1) ^ (n + 1) * b) hweak
+              have htrans := Nat.lt_of_le_of_lt hmul hstep
+              have hrearr :
+                  n ^ n * ((n + 1) ^ (n + 1) * (b * listProd tail))
+                  = (n + 1) ^ (n + 1) * b * (n ^ n * listProd tail) := by
+                grind
+              have htrans2 : n ^ n * ((n + 1) ^ (n + 1) * (b * listProd tail)) < n ^ n * (listSum tail + b) ^ (n + 1) := by
+                rw [hrearr]
+                exact htrans
+              exact Nat.lt_of_mul_lt_mul_left htrans2
+      case neg =>
+        have hih := ih hconst
+        have hSpos : 0 < listSum tail := by
+          cases hst : listSum tail with
+          | zero =>
+            rw [hst] at hih
+            have h0 : 0 ^ n = 0 := Nat.zero_pow (by omega)
+            rw [h0] at hih
+            omega
+          | succ k => exact Nat.succ_pos k
+        by_cases hb0 : b = 0
+        case pos =>
+          rw [hb0, Nat.zero_mul, Nat.mul_zero, Nat.add_zero]
+          exact Nat.pow_pos hSpos
+        case neg =>
+          have hbpos : 0 < b := Nat.pos_of_ne_zero hb0
+          have hstep := am_gm_step_nat n (listSum tail) b hn
+          have hfacpos : 0 < (n + 1) ^ (n + 1) * b :=
+            Nat.mul_pos (Nat.pow_pos (Nat.succ_pos n)) hbpos
+          have hmul :
+              (n + 1) ^ (n + 1) * b * (n ^ n * listProd tail)
+              < (n + 1) ^ (n + 1) * b * (listSum tail) ^ n :=
+            Nat.mul_lt_mul_of_pos_left hih hfacpos
+          have htrans := Nat.lt_of_lt_of_le hmul hstep
+          have hrearr :
+              n ^ n * ((n + 1) ^ (n + 1) * (b * listProd tail))
+              = (n + 1) ^ (n + 1) * b * (n ^ n * listProd tail) := by
+            grind
+          have htrans2 : n ^ n * ((n + 1) ^ (n + 1) * (b * listProd tail)) < n ^ n * (listSum tail + b) ^ (n + 1) := by
+            rw [hrearr]
+            exact htrans
+          exact Nat.lt_of_mul_lt_mul_left htrans2
+
+def weightedPowProd : List Nat -> List Nat -> Nat
+  | [], _ => 1
+  | _, [] => 1
+  | p :: ps, q :: qs => (q ^ p) * weightedPowProd ps qs
+
+def allPos : List Nat -> Prop
+  | [] => True
+  | x :: xs => 0 < x /\ allPos xs
+
+def allDivide (M : Nat) : List Nat -> Prop
+  | [] => True
+  | x :: xs => Dvd.dvd x M /\ allDivide M xs
+
+private theorem listProd_pos_of_allPos (ps : List Nat) (h : allPos ps) : 0 < listProd ps := by
+  induction ps with
+  | nil => decide
+  | cons p ps ih =>
+    exact Nat.mul_pos h.1 (ih h.2)
+
+private theorem weightedPowProd_self_pos (ps : List Nat) (h : allPos ps) :
+    0 < weightedPowProd ps ps := by
+  induction ps with
+  | nil => decide
+  | cons p ps ih =>
+    exact Nat.mul_pos (Nat.pow_pos h.1) (ih h.2)
+
+private theorem allDivide_mul_right (M k : Nat) (ps : List Nat) (h : allDivide M ps) :
+    allDivide (k * M) ps := by
+  induction ps with
+  | nil => trivial
+  | cons p ps ih =>
+    exact And.intro (Nat.dvd_trans h.1 (Nat.dvd_mul_left M k)) (ih h.2)
+
+private theorem allDivide_listProd (ps : List Nat) : allDivide (listProd ps) ps := by
+  induction ps with
+  | nil => trivial
+  | cons p ps ih =>
+    exact And.intro (Nat.dvd_mul_right p (listProd ps)) (allDivide_mul_right (listProd ps) p ps ih)
+
+private def expandedList (M : Nat) : List Nat -> List Nat -> List Nat
+  | p :: ps, q :: qs => List.replicate p (q * (M / p)) ++ expandedList M ps qs
+  | _, _ => []
+
+private theorem listSum_append (xs ys : List Nat) : listSum (xs ++ ys) = listSum xs + listSum ys := by
+  induction xs with
+  | nil => simp [listSum]
+  | cons x xs ih =>
+    simp only [List.cons_append, listSum, ih]
+    omega
+
+private theorem listProd_append (xs ys : List Nat) : listProd (xs ++ ys) = listProd xs * listProd ys := by
+  induction xs with
+  | nil => simp [listProd]
+  | cons x xs ih =>
+    simp only [List.cons_append, listProd, ih, Nat.mul_assoc]
+
+private theorem listSum_replicate (p v : Nat) : listSum (List.replicate p v) = p * v := by
+  induction p with
+  | zero => simp [listSum]
+  | succ k ih =>
+    simp only [List.replicate_succ, listSum, ih]
+    rw [Nat.add_mul, Nat.one_mul, Nat.add_comm]
+
+private theorem listProd_replicate (p v : Nat) : listProd (List.replicate p v) = v ^ p := by
+  induction p with
+  | zero => rfl
+  | succ k ih =>
+    simp only [List.replicate_succ, listProd, ih, Nat.pow_succ, Nat.mul_comm]
+
+private theorem expanded_len (M : Nat) (ps qs : List Nat) (hlen : ps.length = qs.length) :
+    (expandedList M ps qs).length = listSum ps := by
+  induction ps generalizing qs with
+  | nil =>
+    cases qs with
+    | nil => rfl
+    | cons _ _ => simp at hlen
+  | cons p ps ih =>
+    cases qs with
+    | nil => simp at hlen
+    | cons q qs =>
+      simp only [List.length_cons] at hlen
+      simp only [expandedList, List.length_append, List.length_replicate, listSum, ih qs (by omega)]
+
+private theorem expanded_sum (M : Nat) (ps qs : List Nat)
+    (hlen : ps.length = qs.length) (hdvd : allDivide M ps) :
+    listSum (expandedList M ps qs) = M * listSum qs := by
+  induction ps generalizing qs with
+  | nil =>
+    cases qs with
+    | nil => simp [expandedList, listSum]
+    | cons _ _ => simp at hlen
+  | cons p ps ih =>
+    cases qs with
+    | nil => simp at hlen
+    | cons q qs =>
+      simp only [List.length_cons] at hlen
+      have hp := hdvd.1
+      have hps := hdvd.2
+      simp only [expandedList, listSum_append, listSum_replicate, listSum, ih qs (by omega) hps]
+      have hpm : p * (M / p) = M := Nat.mul_div_cancel' hp
+      have hterm : p * (q * (M / p)) = M * q := by
+        calc p * (q * (M / p)) = q * (p * (M / p)) := by grind
+          _ = q * M := by rw [hpm]
+          _ = M * q := Nat.mul_comm q M
+      rw [hterm, Nat.mul_add]
+
+private theorem expanded_prod_identity (M : Nat) (ps qs : List Nat)
+    (hlen : ps.length = qs.length) (hdvd : allDivide M ps) :
+    listProd (expandedList M ps qs) * weightedPowProd ps ps =
+      M ^ (listSum ps) * weightedPowProd ps qs := by
+  induction ps generalizing qs with
+  | nil =>
+    cases qs with
+    | nil => rfl
+    | cons _ _ => simp at hlen
+  | cons p ps ih =>
+    cases qs with
+    | nil => simp at hlen
+    | cons q qs =>
+      simp only [List.length_cons] at hlen
+      have hp := hdvd.1
+      have hps := hdvd.2
+      have hpm : p * (M / p) = M := Nat.mul_div_cancel' hp
+      have hblk : (q * (M / p)) ^ p * p ^ p = M ^ p * q ^ p := by
+        rw [<- Nat.mul_pow]
+        have hinner : q * (M / p) * p = M * q := by
+          calc q * (M / p) * p = q * (p * (M / p)) := by grind
+            _ = q * M := by rw [hpm]
+            _ = M * q := Nat.mul_comm q M
+        rw [hinner, Nat.mul_pow]
+      have hrec := ih qs (by omega) hps
+      simp only [expandedList, listProd_append, listProd_replicate, weightedPowProd, listSum, Nat.pow_add]
+      calc ((q * (M / p)) ^ p * listProd (expandedList M ps qs)) * (p ^ p * weightedPowProd ps ps)
+          = ((q * (M / p)) ^ p * p ^ p) * (listProd (expandedList M ps qs) * weightedPowProd ps ps) := by grind
+        _ = (M ^ p * q ^ p) * (M ^ listSum ps * weightedPowProd ps qs) := by rw [hblk, hrec]
+        _ = M ^ p * M ^ listSum ps * (q ^ p * weightedPowProd ps qs) := by grind
+
+-- THEOREM 22: Universal Discrete Rational Gibbs / KL Divergence Non-Negativity!
+-- For ALL finite distributions P = (p_i/N), Q = (q_i/N) with p_i > 0 and sum p_i = sum q_i:
+--   prod_i q_i^{p_i} <= prod_i p_i^{p_i}   <==>   D_KL(P || Q) >= 0.
+theorem gibbs_kl_nonneg_exact (ps qs : List Nat)
+    (hlen : ps.length = qs.length)
+    (hpos : allPos ps)
+    (hsum : listSum ps = listSum qs) :
+    weightedPowProd ps qs <= weightedPowProd ps ps := by
+  cases ps with
+  | nil =>
+    cases qs with
+    | nil => decide
+    | cons _ _ => simp at hlen
+  | cons p0 ps' =>
+    let psAll : List Nat := p0 :: ps'
+    let M : Nat := listProd psAll
+    let N : Nat := listSum psAll
+    have hMpos : 0 < M := listProd_pos_of_allPos psAll hpos
+    have hNpos : 0 < N := by
+      have hp0 := hpos.1
+      change 0 < p0 + listSum ps'
+      omega
+    have hdvd : allDivide M psAll := allDivide_listProd psAll
+    let xs : List Nat := expandedList M psAll qs
+    have hxs_len : xs.length = N := expanded_len M psAll qs hlen
+    have hxs_sum : listSum xs = M * N := by
+      rw [expanded_sum M psAll qs hlen hdvd, <- hsum]
+    have hxs_prod := expanded_prod_identity M psAll qs hlen hdvd
+    have hamgm := am_gm_list_nat xs
+    rw [hxs_len, hxs_sum, Nat.mul_pow] at hamgm
+    have hmul := Nat.mul_le_mul_right (weightedPowProd psAll psAll) hamgm
+    have hscale :
+        N ^ N * M ^ N * weightedPowProd psAll qs
+        <= N ^ N * M ^ N * weightedPowProd psAll psAll := by
+      calc N ^ N * M ^ N * weightedPowProd psAll qs
+          = N ^ N * (M ^ N * weightedPowProd psAll qs) := by grind
+        _ = N ^ N * (listProd xs * weightedPowProd psAll psAll) := by rw [<- hxs_prod]
+        _ = N ^ N * listProd xs * weightedPowProd psAll psAll := by grind
+        _ <= M ^ N * N ^ N * weightedPowProd psAll psAll := hmul
+        _ = N ^ N * M ^ N * weightedPowProd psAll psAll := by grind
+    have hfac_pos : 0 < N ^ N * M ^ N := Nat.mul_pos (Nat.pow_pos hNpos) (Nat.pow_pos hMpos)
+    exact Nat.le_of_mul_le_mul_left hscale hfac_pos
+
+private theorem allEqVal_append_left (c : Nat) (xs ys : List Nat) (h : allEqVal c (xs ++ ys)) :
+    allEqVal c xs /\ allEqVal c ys := by
+  induction xs with
+  | nil => exact And.intro trivial h
+  | cons x xs ih =>
+    have hrec := ih h.2
+    exact And.intro (And.intro h.1 hrec.1) hrec.2
+
+private theorem eq_of_allEq_expanded (M : Nat) (hMpos : 0 < M) (ps qs : List Nat)
+    (hlen : ps.length = qs.length) (hpos : allPos ps) (hdvd : allDivide M ps)
+    (hconst : allEqVal M (expandedList M ps qs)) :
+    ps = qs := by
+  induction ps generalizing qs with
+  | nil =>
+    cases qs with
+    | nil => rfl
+    | cons _ _ => simp at hlen
+  | cons p ps ih =>
+    cases qs with
+    | nil => simp at hlen
+    | cons q qs =>
+      simp only [List.length_cons] at hlen
+      have hp := hpos.1
+      have hps := hpos.2
+      have hd := hdvd.1
+      have hds := hdvd.2
+      simp only [expandedList] at hconst
+      have hsplit := allEqVal_append_left M (List.replicate p (q * (M / p))) (expandedList M ps qs) hconst
+      have hblk := hsplit.1
+      have htail := hsplit.2
+      have hhead : q * (M / p) = M := by
+        cases p with
+        | zero => omega
+        | succ k =>
+          simp only [List.replicate_succ, allEqVal] at hblk
+          exact hblk.1
+      have hpm : p * (M / p) = M := Nat.mul_div_cancel' hd
+      have hqm : q * M = p * M := by
+        calc q * M = q * (p * (M / p)) := by rw [hpm]
+          _ = p * (q * (M / p)) := by grind
+          _ = p * M := by rw [hhead]
+      have hqp : p = q := (Nat.eq_of_mul_eq_mul_right hMpos hqm).symm
+      rw [hqp, ih qs (by omega) hps hds htail]
+
+-- THEOREM 23: Universal Strict Gibbs / KL Uniqueness (P != Q => D_KL(P || Q) > 0 strictly!)
+-- Certifies Q_1 is the UNIQUE max-entropy / min-Omega extremal on any closure manifold.
+theorem gibbs_kl_strict_if_ne (ps qs : List Nat)
+    (hlen : ps.length = qs.length)
+    (hpos : allPos ps)
+    (hsum : listSum ps = listSum qs)
+    (hne : Not (ps = qs)) :
+    weightedPowProd ps qs < weightedPowProd ps ps := by
+  cases ps with
+  | nil =>
+    cases qs with
+    | nil => exact absurd rfl hne
+    | cons _ _ => simp at hlen
+  | cons p0 ps' =>
+    let psAll : List Nat := p0 :: ps'
+    let M : Nat := listProd psAll
+    let N : Nat := listSum psAll
+    have hMpos : 0 < M := listProd_pos_of_allPos psAll hpos
+    have hNpos : 0 < N := by
+      have hp0 := hpos.1
+      change 0 < p0 + listSum ps'
+      omega
+    have hdvd : allDivide M psAll := allDivide_listProd psAll
+    let xs : List Nat := expandedList M psAll qs
+    have hxs_len : xs.length = N := expanded_len M psAll qs hlen
+    have hxs_sum : listSum xs = M * N := by
+      rw [expanded_sum M psAll qs hlen hdvd, <- hsum]
+    have hxs_prod := expanded_prod_identity M psAll qs hlen hdvd
+    have hnotconst : Not (exists c : Nat, allEqVal c xs) := by
+      intro hEx
+      cases hEx with
+      | intro c hc =>
+        have hs1 : listSum xs = N * c := by
+          rw [listSum_of_allEq c xs hc, hxs_len]
+        have hcM : c = M := by
+          have h1 : N * c = N * M := by
+            calc N * c = listSum xs := hs1.symm
+              _ = M * N := hxs_sum
+              _ = N * M := Nat.mul_comm M N
+          exact Nat.eq_of_mul_eq_mul_left hNpos h1
+        rw [hcM] at hc
+        exact hne (eq_of_allEq_expanded M hMpos psAll qs hlen hpos hdvd hc)
+    have hamgm := am_gm_list_nat_strict xs hnotconst
+    rw [hxs_len, hxs_sum, Nat.mul_pow] at hamgm
+    have hwpos : 0 < weightedPowProd psAll psAll := weightedPowProd_self_pos psAll hpos
+    have hmul := Nat.mul_lt_mul_of_pos_right hamgm hwpos
+    have hscale :
+        N ^ N * M ^ N * weightedPowProd psAll qs
+        < N ^ N * M ^ N * weightedPowProd psAll psAll := by
+      calc N ^ N * M ^ N * weightedPowProd psAll qs
+          = N ^ N * (M ^ N * weightedPowProd psAll qs) := by grind
+        _ = N ^ N * (listProd xs * weightedPowProd psAll psAll) := by rw [<- hxs_prod]
+        _ = N ^ N * listProd xs * weightedPowProd psAll psAll := by grind
+        _ < M ^ N * N ^ N * weightedPowProd psAll psAll := hmul
+        _ = N ^ N * M ^ N * weightedPowProd psAll psAll := by grind
+    exact Nat.lt_of_mul_lt_mul_left hscale
+
+-- -----------------------------------------------------------------------------
+-- Universal k=2 Pairwise Impossibility vs k=3 Triadic Synergy Necessity (E_3 Wall)
+-- -----------------------------------------------------------------------------
+
+def cube3AltSum (f : Bool -> Bool -> Bool -> Int) : Int :=
+  f false false false
+  - f false false true
+  - f false true false
+  + f false true true
+  - f true false false
+  + f true false true
+  + f true true false
+  - f true true true
+
+-- THEOREM 24: Universal k=2 Impossibility / k=3 Necessity (No 1-body + 2-body model can
+-- realize 3-bit XOR parity closure; alternating 3-cube sum is 0 for EVERY 2-body model
+-- and nonzero (+4) for the 3-body parity closure indicator!)
+theorem synergy_k2_impossibility_k3_necessity
+    (c : Int)
+    (f0 f1 f2 : Bool -> Int)
+    (g01 g02 g12 : Bool -> Bool -> Int) :
+    let pairModel (a b d : Bool) : Int :=
+      c + f0 a + f1 b + f2 d + g01 a b + g02 a d + g12 b d
+    let parityIndicator (a b d : Bool) : Int :=
+      if xor (xor a b) d == false then 1 else 0
+    cube3AltSum pairModel = 0 /\
+    cube3AltSum parityIndicator = 4 /\
+    Not (forall a b d : Bool, pairModel a b d = parityIndicator a b d) := by
+  intro pairModel parityIndicator
+  have h0 : cube3AltSum pairModel = 0 := by
+    unfold cube3AltSum pairModel
+    omega
+  have h4 : cube3AltSum parityIndicator = 4 := by
+    decide
+  refine And.intro h0 (And.intro h4 ?_)
+  intro heq
+  have hsame : cube3AltSum pairModel = cube3AltSum parityIndicator := by
+    unfold cube3AltSum
+    rw [heq false false false, heq false false true, heq false true false, heq false true true,
+        heq true false false, heq true false true, heq true true false, heq true true true]
+  omega
+
+-- -----------------------------------------------------------------------------
+-- Independent Pfaffian Matching-Sum Cross-Verification of CatOS v4.36 Witnesses
+-- -----------------------------------------------------------------------------
+
+def upperIdx6 (r c : Nat) : Nat :=
+  let rec go : Nat -> Nat -> Nat -> Nat
+    | 0, _, acc => acc
+    | i + 1, cur, acc =>
+      if cur == r then acc + (c - r - 1)
+      else go i (cur + 1) (acc + (5 - cur))
+  go 6 0 0
+
+def alt6Entry (code r c : Nat) : Bool :=
+  if r == c then ((code >>> r) &&& 1) == 1
+  else
+    let lo := if r < c then r else c
+    let hi := if r < c then c else r
+    ((code >>> (6 + upperIdx6 lo hi)) &&& 1) == 1
+
+def pfaffian2 (code a b : Nat) : Bool :=
+  alt6Entry code a b
+
+def pfaffian4 (code a b c d : Nat) : Bool :=
+  xor (xor (alt6Entry code a b && alt6Entry code c d)
+           (alt6Entry code a c && alt6Entry code b d))
+      (alt6Entry code a d && alt6Entry code b c)
+
+-- Exact 15-matching Pfaffian of a 6x6 skew-symmetric matrix over F_2
+def pfaffian6 (code : Nat) : Bool :=
+  let e := alt6Entry code
+  let p4 := pfaffian4 code
+  xor (xor (xor (xor (e 0 1 && p4 2 3 4 5) (e 0 2 && p4 1 3 4 5))
+                (e 0 3 && p4 1 2 4 5))
+           (e 0 4 && p4 1 2 3 5))
+      (e 0 5 && p4 1 2 3 4)
+
+-- CatOS v4.36 14-edge Alt_6(F_2) (t_odd = 5, t_even = 6) and Sym_5(F_2) (t_odd = 5, t_even = 6)
+def catosV436Alt6 : List Nat := [0x000a00, 0x004b00, 0x004140, 0x108000, 0x108040]
+def catosV436Sym5 : List Nat := [0x464, 0x7d9e, 0x3237, 0x2a41, 0x24ec]
+
+def edgeCountAlt6 (code : Nat) : Nat :=
+  (List.range 6).foldl (fun acc i =>
+    acc + (List.range 6).foldl (fun acc2 j =>
+      if i < j && alt6Entry code i j then acc2 + 1 else acc2) 0) 0
+
+def allDistinctList : List Nat -> Bool
+  | [] => true
+  | x :: xs => (!xs.any (fun y => y == x)) && allDistinctList xs
+
+def checkCatOSv436PfaffianAndSym5 : Bool :=
+  let zeroDiag := catosV436Alt6.all (fun c => (c &&& 0x3f) == 0)
+  let totalEdges := catosV436Alt6.foldl (fun acc c => acc + edgeCountAlt6 c) 0
+  let all6 := List.range 6
+  let pf2Zero := all6.all fun a =>
+    (all6.filter (fun b => b > a)).all fun b =>
+      !(catosV436Alt6.foldl (fun acc c => xor acc (pfaffian2 c a b)) false)
+  let pf4Zero := all6.all fun a =>
+    (all6.filter (fun b => b > a)).all fun b =>
+      (all6.filter (fun c => c > b)).all fun c =>
+        (all6.filter (fun d => d > c)).all fun d =>
+          !(catosV436Alt6.foldl (fun acc code => xor acc (pfaffian4 code a b c d)) false)
+  let pf6One := catosV436Alt6.foldl (fun acc code => xor acc (pfaffian6 code)) false
+  let sym5Distinct := (catosV436Sym5.length == 5) && allDistinctList (0 :: catosV436Sym5)
+  let alt6Distinct := (catosV436Alt6.length == 5) && allDistinctList (0 :: catosV436Alt6)
+  zeroDiag && (totalEdges == 14) && pf2Zero && pf4Zero && pf6One && sym5Distinct && alt6Distinct
+
+-- THEOREM 25: Independent Pfaffian matching-sum cross-verification of CatOS v4.36 Alt_6 (14 edges,
+-- 15/15 2-Pfaffians = 0, 15/15 4-Pfaffians = 0, 6-Pfaffian = 1) + Sym_5 distinctness.
+theorem catos_v436_alt6_pfaffian_and_sym5_cross_cert :
+    checkCatOSv436PfaffianAndSym5 = true := by
+  decide
+
 -- =============================================================================
 -- LAW IV: STRUCTURED ENTROPY PRIMACY + NON-COLLAPSING GLOBAL HEIGHT
 -- =============================================================================
 
--- Universal degree-2 vs degree-1 non-collapse theorem:
--- for any a > 0 and ANY b, c : Int, no scalar c can equate degree-2 (t^2 * a) with degree-1 (c * t * b) for all t >= 1.
 theorem homogeneity_degree2_vs_degree1_noncollapse
     (a b c : Int) (ha : 0 < a) :
     Not (forall t : Int, 1 <= t -> t * t * a = c * (t * b)) := by
@@ -209,8 +1344,6 @@ theorem homogeneity_degree2_vs_degree1_noncollapse
   have h2 := hAll 2 (by omega)
   grind
 
--- Exact integer verification of Witness B: L_2 = Z(37, 101) is primitive (gcd = 1) with
--- Gram determinant 37^2 + 101^2 = 11570 > 1 (separating h_Ar > 0 from coordinate L_1 with det = 1).
 theorem witness_B_primitive_gram_det_gt_one :
     (37 * 37 + 101 * 101 = 11570) /\ (Nat.gcd 37 101 = 1) /\ (1 < 11570) := by
   decide
@@ -219,13 +1352,10 @@ theorem witness_B_primitive_gram_det_gt_one :
 -- LAW V: THREE-WAY CAT(0) NON-ASSOCIATIVITY & SYMMETRIC BARYCENTER OPTIMALITY
 -- =============================================================================
 
--- Cleared-denominator exact form of 4 * (((a+b)/2 + c)/2 - (a + (b+c)/2)/2) = c - a:
 theorem sequential_merge_nonassociative_exact (a b c : Int) :
     ((a + b) + 2 * c) - (2 * a + (b + c)) = c - a := by
   omega
 
--- Exact 3-way Lagrange variance identity (cleared denominator 9):
--- sum_{i in {a,b,c}} (3y - 3x_i)^2 = sum (S - 3x_i)^2 + 3 * ((3y - S)^2) where S = a+b+c.
 theorem symmetric_barycenter_variance_lagrange (a b c y : Int) :
     (3 * y - 3 * a) * (3 * y - 3 * a)
     + (3 * y - 3 * b) * (3 * y - 3 * b)
@@ -237,17 +1367,6 @@ theorem symmetric_barycenter_variance_lagrange (a b c y : Int) :
     + 3 * ((3 * y - (a + b + c)) * (3 * y - (a + b + c))) := by
   grind
 
-private theorem int_sq_nonneg (d : Int) : 0 <= d * d := by
-  cases d with
-  | ofNat n =>
-    exact Int.natCast_nonneg (n * n)
-  | negSucc n =>
-    have h : Int.negSucc n * Int.negSucc n = Int.ofNat ((n + 1) * (n + 1)) := by
-      rfl
-    rw [h]
-    exact Int.natCast_nonneg ((n + 1) * (n + 1))
-
--- Universal 3-way symmetric barycenter optimality over all a, b, c, y in Z:
 theorem symmetric_barycenter_minimizes_variance_3way (a b c y : Int) :
     ((a + b + c) - 3 * a) * ((a + b + c) - 3 * a)
     + ((a + b + c) - 3 * b) * ((a + b + c) - 3 * b)
@@ -260,7 +1379,7 @@ theorem symmetric_barycenter_minimizes_variance_3way (a b c y : Int) :
   have hsq : 0 <= (3 * y - (a + b + c)) * (3 * y - (a + b + c)) := int_sq_nonneg _
   omega
 
--- Axiom audits for all 18 certified theorems:
+-- Axiom audits for all 30 certified theorems:
 #print axioms even_closed_add
 #print axioms even_closed_mul
 #print axioms even_closed_postcomp
@@ -270,10 +1389,22 @@ theorem symmetric_barycenter_minimizes_variance_3way (a b c y : Int) :
 #print axioms plucker_four_point_identity
 #print axioms plucker_max_eq_half_sum
 #print axioms stella_2B_2O_exact_36_of_70_buneman
+#print axioms met4_subset_cut4_universal
+#print axioms cut4_subset_met4_universal
+#print axioms tree_metric_iff_at_most_one_blue_ray
+#print axioms grain_all_8_cubes_conjugate_to_pgl2_f7
+#print axioms grain_switchboard_invariant_pseudometric_zero_buneman
+#print axioms grain_forbids_all_7_nonzero_xor_shifts
 #print axioms closure_extremality_exact_identity
 #print axioms closure_extremality_monotone
 #print axioms clean_vs_catalytic_exact_opposite_sign
 #print axioms amari_pythagorean_telescoping
+#print axioms pow_sub_linear_bound
+#print axioms am_gm_list_nat
+#print axioms gibbs_kl_nonneg_exact
+#print axioms gibbs_kl_strict_if_ne
+#print axioms synergy_k2_impossibility_k3_necessity
+#print axioms catos_v436_alt6_pfaffian_and_sym5_cross_cert
 #print axioms homogeneity_degree2_vs_degree1_noncollapse
 #print axioms witness_B_primitive_gram_det_gt_one
 #print axioms sequential_merge_nonassociative_exact

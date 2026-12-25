@@ -186,6 +186,7 @@ from .atg_smith_plucker_v5 import (
 from .boundary_law_v5 import (
     seal_boundary_law_proof_cartridge,
     verify_boundary_law_lean,
+    verify_catos_v436_sym5_alt6_bridge,
     verify_unified_boundary_law,
 )
 from .qemu_cartridge_v5 import (
@@ -371,6 +372,7 @@ __all__ = [
     "svd_layer_forward",
     "verify_atg_four_point_plucker_abc",
     "verify_boundary_law_lean",
+    "verify_catos_v436_sym5_alt6_bridge",
     "verify_grain_pgl2_7_isomorphism",
     "verify_holo",
     "verify_holo_proof_and_signature",
