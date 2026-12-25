@@ -1,6 +1,7 @@
 ---
 name: birdseye
 description: Use for /birdseye, $birdseye, or requests to package project knowledge for Savant, query it across sessions, or check Birdseye cache reuse. Answer project questions by default. Use optional GodMode refactor mode for evidence-backed restructuring plans.
+disable-model-invocation: true
 ---
 
 # /birdseye

@@ -4,6 +4,7 @@ description: Use when downloading, converting, or fetching an arXiv paper as mar
 version: 1.0.0
 status: Active
 required_canon_version: ">=1.0.0"
+disable-model-invocation: true
 ---
 
 # Skill: arxiv-to-md

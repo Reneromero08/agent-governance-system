@@ -1,6 +1,7 @@
 ---
 name: pdf-to-markdown
 description: "Use when converting PDF documents to Markdown format for documentation or content processing."
+disable-model-invocation: true
 ---
 
 <!-- CONTENT_HASH: 2b4fd0437abe6625573793f6be3f8d3622d524d62269d9e4300a4aa454496389 -->

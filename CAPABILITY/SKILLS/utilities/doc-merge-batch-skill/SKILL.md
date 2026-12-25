@@ -3,6 +3,7 @@ name: doc-merge-batch-skill
 version: "1.0.0"
 description: Deterministic document merge utility (verify/apply) with JSON-in/JSON-out skill wrapper
 compatibility: all
+disable-model-invocation: true
 ---
 
 <!-- CONTENT_HASH: GENERATED -->

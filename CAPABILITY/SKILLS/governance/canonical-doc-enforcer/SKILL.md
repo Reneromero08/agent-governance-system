@@ -4,6 +4,7 @@ description: "Enforce canonical filename and metadata standards for ALL markdown
 version: "0.1.0"
 status: "Active"
 required_canon_version: ">=0.1.0"
+disable-model-invocation: true
 ---
 
 # Canonical Document Enforcer Skill

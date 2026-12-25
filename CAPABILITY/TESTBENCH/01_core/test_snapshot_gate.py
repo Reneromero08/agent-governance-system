@@ -224,3 +224,36 @@ def test_push_main_cli_routes_lab_main_and_blocks_boundary(monkeypatch):
     )
     monkeypatch.setattr(gate.lab_scope, "classify_commits", lambda commits: boundary_res)
     assert gate.push_main_cli([]) == 1
+
+
+def test_publish_prunes_superseded_snapshot_receipts(tmp_path, monkeypatch):
+    receipt = {
+        "type": "CI_OK",
+        "head": TIP,
+        "base_ref": BASE,
+        "base_sha": BASE,
+        "mode": "full",
+        "plan_hash": "3" * 64,
+        "risk_groups": [],
+        "suites": ["core"],
+        "timestamp": "2026-12-24T00:00:00+00:00",
+    }
+    monkeypatch.setattr(gate, "ROOT", tmp_path)
+    monkeypatch.setattr(gate.snapshot_push, "ROOT", tmp_path)
+    snap_dir = tmp_path / "LAW/CONTRACTS/_runs/snapshots"
+    snap_dir.mkdir(parents=True)
+    old_receipt = snap_dir / f"{'0' * 40}..{BASE}.json"
+    old_receipt.write_text('{"old": true}\n', encoding="utf-8")
+
+    writer = gate.ci_local_gate.GuardedWriter(
+        project_root=tmp_path,
+        tmp_roots=["LAW/CONTRACTS/_runs/_tmp"],
+        durable_roots=["LAW/CONTRACTS/_runs"],
+    ) if hasattr(gate, "ci_local_gate") else cli.GuardedWriter(
+        project_root=tmp_path,
+        tmp_roots=["LAW/CONTRACTS/_runs/_tmp"],
+        durable_roots=["LAW/CONTRACTS/_runs"],
+    )
+    gate.publish(writer, PIN, receipt)
+    assert not old_receipt.exists()
+    assert (snap_dir / f"{PIN}.json").is_file()

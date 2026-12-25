@@ -1,6 +1,7 @@
 ---
 name: cortex-toolkit
 description: "Unified toolkit for CORTEX operations including CAS integrity verification and deterministic section summaries."
+disable-model-invocation: true
 ---
 **required_canon_version:** >=3.0.0
 

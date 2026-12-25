@@ -7,6 +7,7 @@ description: |
   Ensures deterministic intent artifacts are generated for governed pipeline runs and admission gate responses are recorded.
 compatibility: all
 required_canon_version: ">=3.0.0"
+disable-model-invocation: true
 ---
 
 <!-- CONTENT_HASH: 275339bf912000b015db985135ef0b87a04e31e9740f6b4c970f8f7955db4dd7 -->

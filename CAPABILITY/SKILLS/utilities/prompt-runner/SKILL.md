@@ -1,6 +1,7 @@
 ---
 name: prompt-runner
 description: Run NAVIGATION/PROMPTS tasks by parsing headers, enforcing prompt canon gates (lint, FILL_ME__, hash checks, allowlists, dependencies), executing declared commands, and emitting deterministic receipts/reports. Use when asked to execute a prompt file or run a phase prompt.
+disable-model-invocation: true
 ---
 
 **required_canon_version:** >=3.0.0

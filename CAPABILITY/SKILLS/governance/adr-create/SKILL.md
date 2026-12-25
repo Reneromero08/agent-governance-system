@@ -4,6 +4,7 @@ version: "0.1.0"
 description: Create a new Architecture Decision Record with auto-numbering and template
 compatibility: all
 governed: true
+disable-model-invocation: true
 ---
 
 **required_canon_version:** >=3.0.0

@@ -1,6 +1,7 @@
 ---
 name: catalytic-wormhole
 description: "Integrated catalytic wormhole compression pipeline using the full lab stack (boundary stress, graph isomorphism, phase cavity sieve, KV cache compression, orthogonal multimodel). Compresses LLM eigenbasis rotation chains by cavity-sieving signal from noise."
+disable-model-invocation: true
 ---
 <!-- CONTENT_HASH: PLACEHOLDER -->
 

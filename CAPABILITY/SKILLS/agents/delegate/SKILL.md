@@ -3,6 +3,7 @@ name: delegate
 description: Use for /delegate, $delegate, or an explicit request to delegate through OpenCode Go. Regular directed delegation by default, with optional managed sessions, independent evidence and feedback-driven improvement.
 metadata:
   opencode/autoinvoke: false
+disable-model-invocation: true
 ---
 
 # /delegate

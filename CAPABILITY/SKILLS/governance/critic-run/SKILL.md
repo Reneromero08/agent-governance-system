@@ -3,6 +3,7 @@ name: critic-run
 version: "0.1.0"
 description: Run TOOLS/governance/critic.py to verify governance compliance before making changes
 compatibility: all
+disable-model-invocation: true
 ---
 
 **required_canon_version:** >=3.0.0

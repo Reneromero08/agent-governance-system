@@ -9,6 +9,9 @@
 - Sync the pinned Lean toolchain in `.github/workflows/contracts.yml` to `4.37.1` (matching `THOUGHT/LAB/CAT_CAS/_lib/lean/lean-toolchain` from commit `f992d6467`) with its verified SHA-256 digest.
 - Add a fail-closed private disk fallback (`~/.local/state/ags-gate`, mode `0700`, non-RAM, outside checkout) to `ci_local_gate.py` and `snapshot_gate.py` (`--auto-snapshot-dir`) when running outside Codex turns on non-0700 mounts, while preserving `codex-scratch` as priority 1.
 - Upgrade `CAPABILITY/TOOLS/utilities/push_main.sh` to a one-command verified snapshot push workflow (`--dry-run`, `--check-only`, or verify-and-push) covering both Lab and Main scopes without disturbing staged files or live Lab WIP.
+- Auto-prune superseded receipts in `LAW/CONTRACTS/_runs/snapshots/` when publishing a new verified snapshot receipt.
+- Upgrade GitHub Actions workflows to official Node 24 releases (`actions/checkout@v7.0.1`, `actions/setup-python@v7.1.0`, `actions/upload-artifact@v7.0.2`, SHA-pinned) to eliminate Node 20 deprecation warnings.
+- Declare `disable-model-invocation: true` in all 22 remaining opt-in `CAPABILITY/SKILLS/**/SKILL.md` frontmatter headers (`ARCH-006` advisories reduced to `0`).
 
 ## 2026-12-21 — FormalGen contract verification
 

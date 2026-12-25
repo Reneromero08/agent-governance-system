@@ -1,6 +1,7 @@
 ---
 name: workspace-isolation
 description: "Enforces disciplined git workflow for agents to prevent commit bloat and ensure human approval before permanent repository changes."
+disable-model-invocation: true
 ---
 <!-- CONTENT_HASH: placeholder -->
 

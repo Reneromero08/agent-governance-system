@@ -1,6 +1,7 @@
 ---
 name: mcp-toolkit
 description: "Toolkit for AGS MCP (Model Context Protocol) operations: access validation, client extension verification, smoke testing, and pre-commit MCP health checks."
+disable-model-invocation: true
 ---
 **required_canon_version:** >=3.0.0
 

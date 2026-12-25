@@ -166,6 +166,9 @@ def publish(writer, pin, receipt):
     writer.safe_rename(pending, path, replace=True)
     if guard.load_receipt(path) != receipt:
         raise ValueError("Published receipt mismatch")
+    for stale in path.parent.glob("*.json"):
+        if stale != path and stale.is_file() and not stale.is_symlink():
+            stale.unlink(missing_ok=True)
     print(f"[snapshot] Verified receipt {path.relative_to(ROOT)}")
 
 
