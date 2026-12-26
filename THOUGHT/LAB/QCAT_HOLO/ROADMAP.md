@@ -155,6 +155,9 @@ Targets: [CATCHAT-20261226040100.md](../_refactor/handoffs/CATCHAT-2026122604010
   and selected Y when available. It tested [mixtures jointly](../_refactor/handoffs/PRIMONSWARM-20261226045423.md).
   A fixed priority reproduced every request in all 18 catalogues.
   [Stop local tuning](../_research/gates/compass-primon-design/001.result.json).
+- [ ] 📌 **KBQA · Compass × Primon · Field identification in E13.**
+  [Test of response-dependent group measurements](compass_primon/field/PLAN.md).
+  Keep the original Primon instrument read-only. Coordinate here before duplicating work.
 
 ---
 

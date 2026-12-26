@@ -1,0 +1,34 @@
+{
+  "scope": "QCAT_HOLO/compass_primon",
+  "replaces": "compass-primon-design/001",
+  "change": "Move from known deterministic response tables to the native Primon E13 open mixture problem. A nonzero reply excludes every inert single-field explanation. Use positive readings as fallible leads to test groups of principal representations together while retaining a separate full-band certificate. The earlier closed tables admit a fixed priority on every tested input.",
+  "objective": "Identify the single supporting field or certify a mixture on demand with fewer exact ordinary prime queries to the Lab E13 source. A guessed name never suffices.",
+  "metric": "Distinct paid ordinary prime queries summed across 96 anonymous signals per panel, zero decision errors. Report setup, independent calibration, request and response bytes, timing, memory and break-even separately.",
+  "direction": "min",
+  "mechanism": "Positive-reply routing by pooled principal incidences. Restrict a temporary shortlist and buy its largest joint test using transposed prime bit masks. Separately maintain hard single-field and support exclusions for all 2490 fields.",
+  "baseline": "Cheapest total per panel among the original E13 reader on both banks, a fixed global cover with action skips, the same cover with direct completion, live single-field greedy cover, and first-positive sequential witness checking.",
+  "baseline_reason": "Comparators include cheap direct native implementations and adaptive alternatives with the same hard exclusions and same menu. Response-dependent skips and immediate confirmation when one candidate remains are explicitly allowed.",
+  "prediction": "Save four or more requests per packet on average in each of the five full-band panels even against the best alternative in that panel. Four calls exceed half the shortest original named certificate.",
+  "falsifier": "No public priority conflict, invalid transcript or mask, unsupported or missing verdict, failed knockout, any panel below threshold, leaked key, or resource overrun ends this mechanism. No tuning after opening.",
+  "intervention": "Remove positive-reply routing while keeping the hard exclusions, common cover and direct certificate completion. Count the additional paid requests.",
+  "negative_control": "Count incorrect verdicts after disabling routing, gate violations, or disagreement between tiny substitutions and their pure sources when rounded on the entire allowed menu to 53 fractional bits. Require zero.",
+  "uncertainty_method": "Exact paired counts on all registered packets with deterministic readings. No extrapolation. Report per-packet wins, losses, ties and sensitivity to individual packets. Single host timings are descriptive.",
+  "min_effect": 384,
+  "min_signal": 384,
+  "max_noise": 0,
+  "caps": {
+    "max queries per signal": 21100,
+    "highest prime": 262144,
+    "max reply denominator bits": 385,
+    "charged wall seconds": 360,
+    "peak process MiB": 768
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "e13-single-02",
+    "e13-within-02",
+    "e13-half-02",
+    "e13-tiny-02",
+    "e13-four-02"
+  ]
+}
