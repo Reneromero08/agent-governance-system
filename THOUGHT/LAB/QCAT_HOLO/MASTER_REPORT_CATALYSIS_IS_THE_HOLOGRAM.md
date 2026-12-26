@@ -282,10 +282,11 @@ Every theorem and numerical claim in this report is pinned to immutable local co
 | `QCAT_HOLO` Wave 3 | `d2f4522f5` | [qcat_v3_magic_doped_holo_and_curved_bulk.lean](wave3/qcat_v3_magic_doped_holo_and_curved_bulk.lean) | `10 / 10` | `435` | `0.625s` | `67a14f3feed49ff50288b9d5d5d1903a48edd18a6775bd323fd0aa83dbaa6590` |
 | `QCAT_HOLO` Wave 4 | `e26a94441` | [qcat_v4_haar_holography_qcspace_obstruction_and_harmonics.lean](wave4/qcat_v4_haar_holography_qcspace_obstruction_and_harmonics.lean) | `10 / 10` | `499` | `0.864s` | `88ef83a504ed1c1bc84222c3e69b5f576b36d7664ca8b40fcd5ffd6e8c528f58` |
 | `QCAT_HOLO` Wave 5 | `ebc5ac62c` | [qcat_v5_hyperbolic_holo_stack_and_wormhole.lean](wave5/qcat_v5_hyperbolic_holo_stack_and_wormhole.lean) | `10 / 10` | `861` | `5.155s` | `cdba9f0972ae1d6067aefca855770907edd1486917ab5e5a9900f3777b2f61fa` |
-| `QCAT_HOLO` Wave 6 | `HEAD (Wave 6)` | [qcat_v6_mera_and_holo_bridge.lean](wave6/qcat_v6_mera_and_holo_bridge.lean) | `10 / 10` | `419` | `0.877s` | `1821ef46f3b2b7209f6a1978657c83320d9dc9e6da7e2725d2b76fddb515b623` |
-| **Total** | **9 milestones** | **9 pure zero-Mathlib Lean `4.37.1` files** | **`90 / 90`** | **`8,249`** | **`27.143s`** | **All `0` warnings, `0` `sorryAx`, `NON_ASCII = 0`** |
+| `QCAT_HOLO` Wave 6 | `efdc0870a` | [qcat_v6_mera_and_holo_bridge.lean](wave6/qcat_v6_mera_and_holo_bridge.lean) | `10 / 10` | `419` | `0.877s` | `1821ef46f3b2b7209f6a1978657c83320d9dc9e6da7e2725d2b76fddb515b623` |
+| `QCAT_HOLO` Wave 7 (`GR_DERIVATION` vNext) | `HEAD (Wave 7)` | [qcat_v7_holographic_gr_derivation.lean](wave7_gr/qcat_v7_holographic_gr_derivation.lean) | `10 / 10` | `341` | `0.291s` | `738547b2a0d2e88ff6fccb2a5dd1067f6bb5bccd5369bb980c25209d2f1461e0` |
+| **Total** | **10 milestones** | **10 pure zero-Mathlib Lean `4.37.1` files** | **`100 / 100`** | **`8,590`** | **`27.434s`** | **All `0` warnings, `0` `sorryAx`, `NON_ASCII = 0`** |
 
-### Independent Full Replay Command (From Repository Root, `< 90s`)
+### Independent Full Replay Command (From Repository Root, `< 105s`)
 
 ```bash
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v444_all_r_catalytic_suite.py && \
@@ -296,12 +297,18 @@ Every theorem and numerical claim in this report is pinned to immutable local co
 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave3/qcat_v3_magic_doped_holo_suite.py && \
 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave4/qcat_v4_haar_qcspace_harmonics_suite.py && \
 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave5/qcat_v5_hyperbolic_holo_stack_suite.py && \
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave6/qcat_v6_mera_and_holo_bridge_suite.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave6/qcat_v6_mera_and_holo_bridge_suite.py && \
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave7_gr/qcat_v7_holographic_gr_suite.py
 ```
 
 ---
 
-## 6. Next Frontier (`QCAT_HOLO` Wave 7 / Full LLM Checkpoint Stress Test)
+## 6. Arc X (`QCAT_HOLO` Wave 7 -- `GR_DERIVATION` vNext & `100 / 100` Lean Milestone)
 
-1. **Full Multi-Layer LLM Checkpoint `.holo` v5 Erasure Stress Test:** Apply Wave 6's verified 3-depth Hyperbolic Multi-Scale `.holo` v5 shard layout to every weight tensor of a real GPT-2 / Qwen2.5-0.5B checkpoint, literally deleting `50%` of the `.holo` shard files from disk and benchmarking surviving end-to-end perplexity / next-token accuracy against standard `.holo` v5.
-2. **White-Box Non-Abelian `QFT` / `HSP` Catalysis on `UNI_HELIX` `U_R` (`C-Wall 2`):** Test whether non-abelian subgroup-coset / Fourier interference over `D_4` or `S_5` bypasses Wave 4's black-box `QCSPACE` eigenvalue barrier.
+Full report: [GR_DERIVATION_VNEXT_REPORT.md](wave7_gr/GR_DERIVATION_VNEXT_REPORT.md). Re-grounded [GR_DERIVATION.md](../FORMULA/baselines/v4/FORMALIZATION/GR_DERIVATION.md) on real discrete quantum-gravity geometry with ruthless adversarial null controls (`10.959s`, `10/10` pure zero-Mathlib Lean `4.37.1` theorems in `0.291s`, reaching **`100 / 100` cumulative**):
+- **Live `17q` `2D` Hyperbolic MERA Linearized Bulk Einstein Equations:** Exact `FGHMV` First Law of Entanglement `dS / dK = 0.999141`, quadratic Hollands-Wald relative-entropy stability `0.9994` (`D_rel / eps^2 = 0.3019 > 0`), exact Catalytic Horizon Gauss Law (`delta S(A^c) = 0.0`), and `10.331x` UV vs `2.693x` IR spatial locality vs `48x` suppressed flat Haar scrambler (`0.000235`).
+- **Live `10`-Majorana `SYK-4` Jacobson Clausius Horizon Law & GSL:** `delta E_R = T_H * delta S_R` verified to `0.999973`..`0.999882` across `beta = 0.5..4.0` (`T_H = 2.0..0.25`), exact GSL identity error `2.91e-16`..`2.33e-15`, unitary shockwave free-energy stationarity `1.11e-16`..`5.89e-14`, `12.7x` chaotic `SYK-4` vs integrable `SYK-2` teleportation amplitude, exact `beta = 0` symmetry `1.000000`.
+- **Forensic Null-Sphere Audit of May 2026's Semantic Ollivier-Ricci Test (Exact LP `W_1` on `N = 28, d = 384`):** Raw Einstein trace `-R = kappa * T` **survives** matched random Gaussian sphere `S^383` (`r = -0.8966` vs `-0.2146`, certified under Primon interval `e = 0.05`; `10.26x` Ricci spread, `6.11x` Gram purity), while exposing a genuine collinearity artifact in high-D sphere linear partial correlation (`-0.9510` on pure noise!) and logging `frac_neg_ric = 0.0` honestly on dense complete graphs.
+- **Strict Out-of-Sample `.holo` v5 `G_eff(D_f)` Depth Screening (Zero Leakage):** Trained strictly on `D_f = {1, 2, 3}`, tested strictly on held-out `D_f = {4, 5, 6}` under physical `50%` `os.unlink()` shard deletion -> **`holdout_R2 = 0.9915`** (`kappa = 0.2083`, strictly monotone) vs adversarial white-noise control `holdout_R2 = 0.6180` (`kappa = 0.0786`, `2.65x` weaker).
+
+See [ROADMAP.md](ROADMAP.md) for the priority-phased `P0`..`P4` execution queue (`Waves 7..13`).

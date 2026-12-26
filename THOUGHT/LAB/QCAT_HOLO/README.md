@@ -5,7 +5,7 @@ Founding sub-lab investigating the mathematical bridge between **Computational Q
 ## Layout
 
 - [ROADMAP.md](ROADMAP.md) - Unified priority-tiered roadmap (`P0`..`P4`) covering active frontier unlocks (`EIGEN_HOLO`/`NEO`, `CAT_CHAT`, `KBQA`, `PRIMONSWARM`/`Compass`), legacy `FORMULA v2_3` & `GR_DERIVATION` re-ignition, classic `CAT_CAS` upgrades (`Exp 07..33`, `25b`, `dormant_gold`), `feral_resident`/`turbo_swarm`, `PLATONIC_IDEALISM`, `ORACLE`, `ADELIC_GEOMETRY`, and `FORMALGEN`.
-- [MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md](MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md) - Full hypothesis-to-proof master report (`90/90` zero-Mathlib Lean `4.37.1` theorems across `v4.44`..`v4.46` + `QCAT_HOLO` Waves 1..6, cryptographic SHA-256 ledger, and one-command replay).
+- [MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md](MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md) - Full hypothesis-to-proof master report (`100/100` zero-Mathlib Lean `4.37.1` theorems across `v4.44`..`v4.46` + `QCAT_HOLO` Waves 1..7, cryptographic SHA-256 ledger, and one-command replay).
 - [EIGEN_HOLO_QUBIT_HARMONICS_BRIEF.md](EIGEN_HOLO_QUBIT_HARMONICS_BRIEF.md) - Architecture brief on virtual qubits (`n = log2(d)`), Weyl-Heisenberg `Z_q` catalytic harmonics, and Haar-random Polar multiplexing bounds (`1 - beta/4`) for `.holo` v5 and `eigen_buddy` v4.7.
 - [CHARTER.md](CHARTER.md) - Founding hypothesis, 3-regime taxonomy, lineage from `CatOS v4.44`..`v4.46`, and explicit falsification gates.
 - `wave1/` - Wave 1 verified Lean `4.37.1` kernel proofs (`10/10` zero-Mathlib theorems), exact qubit statevector + purification simulator, and JSON receipts:
@@ -32,6 +32,11 @@ Founding sub-lab investigating the mathematical bridge between **Computational Q
   - [qcat_v6_mera_and_holo_bridge.lean](wave6/qcat_v6_mera_and_holo_bridge.lean)
   - [qcat_v6_mera_and_holo_bridge_suite.py](wave6/qcat_v6_mera_and_holo_bridge_suite.py)
   - [qcat_v6_mera_and_holo_bridge_results.json](wave6/qcat_v6_mera_and_holo_bridge_results.json)
+- `wave7_gr/` - Wave 7 `GR_DERIVATION` vNext: discrete holographic First Law of Entanglement (`0.99914`) & catalytic horizon Gauss law (`0.0`) on `17q` `2D` MERA, exact Jacobson Clausius law (`0.999973`..`0.999882`) & GSL (`1e-15`) on `10`-Majorana `SYK-4` (`12.7x` vs integrable `SYK-2`), exact LP Ollivier-Ricci matched null-sphere forensic audit (`-0.8966` vs `-0.2146` certified, `10.26x` spread, partial-`r` sphere trap exposed), strict out-of-sample `.holo` v5 `G_eff` holdout (`R^2 = 0.9915` neural vs `0.6180` white noise), and `10/10` pure zero-Mathlib Lean `4.37.1` theorems reaching **`100/100` cumulative**:
+  - [GR_DERIVATION_VNEXT_REPORT.md](wave7_gr/GR_DERIVATION_VNEXT_REPORT.md)
+  - [qcat_v7_holographic_gr_derivation.lean](wave7_gr/qcat_v7_holographic_gr_derivation.lean)
+  - [qcat_v7_holographic_gr_suite.py](wave7_gr/qcat_v7_holographic_gr_suite.py)
+  - [qcat_v7_holographic_gr_results.json](wave7_gr/qcat_v7_holographic_gr_results.json)
 
 ## Honest Complexity Status
 
