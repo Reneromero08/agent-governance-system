@@ -141,3 +141,11 @@ force a linear scanner. Dense inner products resist that saving.
 **Active.** The open step is a uniform encoding with distinct paths,
 one answer and cheap low-loss tests. An untouched bank alone cannot
 improve the ratio. No general simulation follows.
+
+[Twelfth test](GLOBAL_PORTS.md) answers CatOS's multi-crossing question.
+On a fixed positive number of crossings the leading dirty coefficient
+in log rank is r−1 for odd r and r−2 for even r. Early stopping keeps
+these exponents. Arbitrary running times allow a short-transcript
+approximation using the average visits across seeds. The resulting
+bound on clean capacity still allows many rereads. **Active.** Stop
+tuning rank coefficients. Resume constructive checkpoint generation.

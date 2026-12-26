@@ -346,3 +346,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-25 · KBQA · global_flow · BRANCH_STATUS: OPEN
 [Study](../catalytic_2026/GLOBAL_FLOW.md) · Exact return keeps seed histories disjoint. A strict loss budget lets simple scans certify an exact answer across sparse nonlinear errors. Dense parity products still force communication at fixed margin.
 [KBQA-20261225234202](../../../../_refactor/handoffs/KBQA-20261225234202.md) · The [active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) needs a uniform low-loss construction. S5 input averages cannot replace a per-input argument.
+### 2026-12-26 · KBQA · global_ports · BRANCH_STATUS: OPEN
+[Study](../catalytic_2026/GLOBAL_PORTS.md) · Two dirty factors disappear from even-crossing rank, one from odd. The fixed-r exponents are sharp. Width-16 S5 needs at least five crossings with W=4 and D=2.
+[KBQA-20261226001525](../../../../_refactor/handoffs/KBQA-20261226001525.md) · Stop coefficient tuning. The [goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) allows arbitrarily many rereads.

@@ -1,0 +1,179 @@
+{
+  "erased": {
+    "clean_bound": 256,
+    "rank": 108,
+    "restored_bound": 64,
+    "wrong_returns": 11664
+  },
+  "grid": [
+    {
+      "rank": 4,
+      "sha256": "3daed4e989c63e4e560c86d510e935da2faa78dd64c215b1233120923e73363f",
+      "w": 4
+    },
+    {
+      "rank": 7,
+      "sha256": "4d9a790ae1f8858df81ac483be4a7ed7198b7ac4970ab90bebf88762a88a9dd8",
+      "w": 6
+    },
+    {
+      "rank": 15,
+      "sha256": "3d0f127a7079fc3eb656a7e56feaf68994bfcec11ffe07d025d8c12cab4eacb9",
+      "w": 8
+    },
+    {
+      "rank": 31,
+      "sha256": "1cc0a791a61213f263a87810290ea71888531808a289b8be3c0247de2f07eec4",
+      "w": 10
+    },
+    {
+      "rank": 63,
+      "sha256": "7532a1a644d23f22f7dae5d40992363091458257a07944001e90bfcfb52991a0",
+      "w": 12
+    },
+    {
+      "head_sign_rank": 127,
+      "rank": 127,
+      "sha256": "b4be125f9d7ed562e55ac7a63f2c2f4bd8db62fbab9353f264a53be48516aefa",
+      "w": 14
+    },
+    {
+      "head_sign_rank": 254,
+      "rank": 255,
+      "sha256": "b5d2b9110cc98d7a3685ba8a9e1cdb398dbd5f145a498f3e687f234702233c79",
+      "w": 16
+    }
+  ],
+  "shift": [
+    {
+      "D": 2,
+      "W": 4,
+      "paths": {
+        "3": 32
+      },
+      "r": 3,
+      "rank_mod3": 4
+    },
+    {
+      "D": 4,
+      "W": 8,
+      "paths": {
+        "3": 1024
+      },
+      "r": 3,
+      "rank_mod3": 16
+    },
+    {
+      "D": 4,
+      "W": 8,
+      "final_fibres": {
+        "1": 4,
+        "2": 60
+      },
+      "inverse_sum": "34",
+      "paths": {
+        "4": 1024
+      },
+      "r": 4,
+      "rank_mod3": 16,
+      "used_blocks": 301,
+      "weighted_rows": 16
+    },
+    {
+      "D": 2,
+      "W": 4,
+      "paths": {
+        "5": 512
+      },
+      "r": 5,
+      "rank_mod3": 16
+    },
+    {
+      "D": 2,
+      "W": 4,
+      "final_fibres": {
+        "1": 2,
+        "2": 30
+      },
+      "inverse_sum": "17",
+      "paths": {
+        "6": 512
+      },
+      "r": 6,
+      "rank_mod3": 16,
+      "used_blocks": 207,
+      "weighted_rows": 16
+    },
+    {
+      "D": 2,
+      "W": 4,
+      "paths": {
+        "7": 8192
+      },
+      "r": 7,
+      "rank_mod3": 64
+    },
+    {
+      "D": 2,
+      "W": 4,
+      "final_fibres": {
+        "1": 2,
+        "2": 126
+      },
+      "inverse_sum": "65",
+      "paths": {
+        "8": 8192
+      },
+      "r": 8,
+      "rank_mod3": 64,
+      "used_blocks": 1971,
+      "weighted_rows": 64
+    },
+    {
+      "D": 8,
+      "W": 16,
+      "paths": {
+        "3": 32768
+      },
+      "r": 3,
+      "rank_mod3": 64
+    }
+  ],
+  "stops": {
+    "D": 2,
+    "W": 8,
+    "final_fibres": {
+      "2": 16,
+      "3": 16
+    },
+    "inverse_sum": "40/3",
+    "paths": {
+      "0": 32,
+      "1": 128,
+      "2": 192,
+      "3": 96,
+      "4": 96
+    },
+    "r": 4,
+    "rank_mod3": 16,
+    "used_blocks": 16,
+    "weighted_rows": 16
+  },
+  "uneven": {
+    "D": 4,
+    "W": 9,
+    "final_fibres": {
+      "1": 3,
+      "2": 47,
+      "3": 14
+    },
+    "inverse_sum": "187/6",
+    "paths": {
+      "4": 1024
+    },
+    "r": 4,
+    "rank_mod3": 16,
+    "used_blocks": 301,
+    "weighted_rows": 16
+  }
+}
