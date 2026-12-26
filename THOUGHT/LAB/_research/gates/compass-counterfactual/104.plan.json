@@ -1,0 +1,34 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/103",
+  "change": "Remove the menu of geometric models, directed grouping and engineered decision map from the learner. Synthesize reusable arithmetic expressions from anonymous bits. Keep 103 frozen on the evaluator side. Draw new actions only after synthesis.",
+  "objective": "Predict every affected input of a previously unexecuted intervention on real archived CatOS handoffs. Test the independent value of a discovered shared program against the existing engineered forecast.",
+  "metric": "Number of exactly correct full masks out of 1536 in each panel. No partial credit. Track broken repairs missed, wrong bits, symbol use and damage after deleting reuse separately.",
+  "direction": "max",
+  "mechanism": "Induce arithmetic programs by growing product terms, extracting repeated signed subexpressions from how the programs actually use them, rewriting the graph and paying for its size. No bank of geometric templates or predetermined correspondences.",
+  "baseline": "Panel maximum of the frozen 103 election and all its unperturbed component methods including the shared sparse predictor, and an equally trained private program with reuse disabled.",
+  "baseline_reason": "103 earned review with shared sparse projections. The same observations and native interventions are available to both sides. Private arithmetic induction can already benefit from a different estimator.",
+  "prediction": "An induced program improves exact counts by at least 31 on each panel while shared subexpressions make a measurable causal contribution on both types of interventions.",
+  "falsifier": "Any panel fails margin, replay, isolation, induced structure, control or cost. No tuning on results, no substitute trial.",
+  "intervention": "Net exact masks over the best of a private resynthesis, deleting the induced multi-output registers at inference and cyclically rotating the test input names, clipped at zero.",
+  "negative_control": "A constant reply must stay constant. Count errors. Also require action disjointness, native controls and inverses, and strictly worse scores after shuffling training correspondence.",
+  "uncertainty_method": "Exact paired counts on fixed finite streams, conditional on these twelve senders. Four panels protected individually. Show all sender results and discordant predictions. No inference treating actions as iid.",
+  "min_effect": 31,
+  "min_signal": 16,
+  "max_noise": 0,
+  "caps": {
+    "models": 6,
+    "training batches": 19000,
+    "challenge batches": 3072,
+    "control batches": 12,
+    "wall seconds": 3600,
+    "peak MiB": 6144
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "ordinary-new-104",
+    "ordinary-splice-104",
+    "analytic-new-104",
+    "analytic-splice-104"
+  ]
+}
