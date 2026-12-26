@@ -1,0 +1,33 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/094",
+  "change": "Move the obstruction from hidden-original space to known inverse errors of three rejected attempts. Build an exact separating observable before seeing truth. Synthesize reversible local quantization interventions and derive further observables only after admitting new instruments.",
+  "objective": "Return additional interrupted EigenBuddy loans exactly after the strongest 094 prefix fails. Use a controller's own observable contradictions to generate successful experiments.",
+  "metric": "Exact fourth-call recoveries per complete panel after the three shared tests. Score both all-tape coverage and dependence on a newly derived observable separately.",
+  "direction": "max",
+  "mechanism": "Online polynomial inconsistency certificates over stacked inverse responses cause data-dependent sparse reversible shear edits. Append each selected map, recompute the contradiction and revise the instrument.",
+  "baseline": "Best of direct L1 descent over the same intervention set, rotated observable, no recomputation, linear features, one step, canonical only, nearest fresh model, one tick and 36 extra independent siblings.",
+  "baseline_reason": "Simple residual minimization could already suffice. A wider sample might match the observed answers without constructing a contradiction at all.",
+  "prediction": "Per panel at least four verified recoveries beyond every starting inverse, two verified repairs dependent on a second contradiction, four net over the best alternative and two over causal controls.",
+  "falsifier": "Any false acceptance, broken witness, failed replay, missing novel or dependent effect, smaller competitive gain or overrun closes this mechanism. No tuning on these cases.",
+  "intervention": "Minimum gain over removal of the observable, rotating its coordinates, freezing the initial observable and truncating after one edit. Floor at zero.",
+  "negative_control": "Any acceptance of a wrong original or one-tick edit, failed undo, corrupted frame, failed witness identity, nonreproducible V5 program or header counts as a fault.",
+  "uncertainty_method": "Complete paired enumeration on eight independent archived captures. Exact on these draws only. Report per-capture results and no population claims.",
+  "min_effect": 4,
+  "min_signal": 2,
+  "max_noise": 0,
+  "caps": {
+    "target tapes": 4096,
+    "live forward rows": 16384,
+    "initial sibling maps": 12,
+    "additional maps per unresolved row": 36,
+    "program bytes per unresolved row": 256,
+    "wall seconds": 1800,
+    "peak RSS MiB": 4096
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "euler-chisel-211095",
+    "analytic-chisel-215095"
+  ]
+}
