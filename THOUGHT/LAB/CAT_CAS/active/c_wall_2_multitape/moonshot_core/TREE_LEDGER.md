@@ -371,3 +371,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-26 · KBQA · global_channel · BRANCH_STATUS: OPEN
 [Study](../catalytic_2026/GLOBAL_CHANNEL.md) · Exact quantum return forces a full-rank change relative to the loan dimension in an autonomous instrument. An external schedule counts separately. Physical two-head S5 maps differ widely.
 [KBQA-20261226022104](../../../../_refactor/handoffs/KBQA-20261226022104.md) · No oracle-only obstruction transfers automatically to the [general goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md). Charge and exploit program access.
+### 2026-12-26 · KBQA · global_cones · BRANCH_STATUS: OPEN
+[Study](../catalytic_2026/GLOBAL_CONES.md) · Balanced S5 has a one-head O~(T^(2/5)) space reduction for a selected or streamed answer. Directed replay can use four names in a 128-name component. Explicit cell transfers still hit Ω(√T) in this model.
+[KBQA-20261226025233](../../../../_refactor/handoffs/KBQA-20261226025233.md) · No measured crossing. Prune layout and cell-cut tuning. The [general goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) needs the semantics of coupled updates.

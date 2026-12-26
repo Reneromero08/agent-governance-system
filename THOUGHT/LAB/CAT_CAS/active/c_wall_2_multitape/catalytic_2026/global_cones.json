@@ -1,0 +1,312 @@
+{
+  "balanced": {
+    "exhaustive": {
+      "alternating_source_ticks": 63002,
+      "outputs_sha256": "c653cc7826d193ac742f78747e032e3d660876db36632676311601a04109d522",
+      "projections_per_schedule": 1538,
+      "rows": 254,
+      "wrong_turn_detected": 252
+    },
+    "registered": {
+      "alternating_source_ticks": 4793344,
+      "outputs_sha256": "96622651785ee76d5cffabd3172622d7fc01fbd26f78528ac9781b6efa692777",
+      "projections_per_schedule": 496,
+      "rows": 10,
+      "wrong_turn_detected": 10
+    },
+    "reserved": {
+      "alternating_source_ticks": 58843,
+      "outputs_sha256": "abbb08c480d167e19ad694ca89c88ec84f6560f2344792ee6f852df477a8fd52",
+      "projections_per_schedule": 67,
+      "rows": 3,
+      "wrong_turn_detected": 3
+    }
+  },
+  "carrier": "catalytic_tape",
+  "core_sha256": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+  "coupled": {
+    "drop_detected": 586,
+    "epochs": 113,
+    "events": 743,
+    "full_cones": 689,
+    "registered": [
+      {
+        "block": 9,
+        "drop_detected": 7,
+        "epochs": 1,
+        "events": 8,
+        "full_cones": 8,
+        "max_K": 2,
+        "output_sha256": "d8306aca87b4452917332d07231390e9e1ee8d0b5da27e7cc4b49e66bb670b5c",
+        "total_blocks": 2,
+        "w": 8
+      },
+      {
+        "block": 9,
+        "drop_detected": 6,
+        "epochs": 1,
+        "events": 8,
+        "full_cones": 8,
+        "max_K": 2,
+        "output_sha256": "c71af628154dced311307e2c79620afcdf924221fa651e7d446162c6f5f97f8e",
+        "total_blocks": 2,
+        "w": 8
+      },
+      {
+        "block": 16,
+        "drop_detected": 14,
+        "epochs": 1,
+        "events": 16,
+        "full_cones": 16,
+        "max_K": 2,
+        "output_sha256": "384db36a76ad11ddf69dc04798e70c3bdcade1e3f0a1fb1ccd15ec6817210349",
+        "total_blocks": 2,
+        "w": 16
+      },
+      {
+        "block": 16,
+        "drop_detected": 15,
+        "epochs": 1,
+        "events": 16,
+        "full_cones": 16,
+        "max_K": 2,
+        "output_sha256": "50dafc084d07aa3b9ba486e7e69426e91b7ca56357094dc32ff662db6345e2fb",
+        "total_blocks": 2,
+        "w": 16
+      },
+      {
+        "block": 16,
+        "drop_detected": 56,
+        "epochs": 4,
+        "events": 64,
+        "full_cones": 52,
+        "max_K": 4,
+        "output_sha256": "c9defc45284bdfbd620a37ee52dd83141fe98df55a19c4f4ee68bafa397cc1a3",
+        "total_blocks": 4,
+        "w": 32
+      },
+      {
+        "block": 16,
+        "drop_detected": 57,
+        "epochs": 4,
+        "events": 64,
+        "full_cones": 54,
+        "max_K": 4,
+        "output_sha256": "b3c94fd98f1a78edbadebc97a7f69224be926213ae9779ece783ab490d51aa8c",
+        "total_blocks": 4,
+        "w": 32
+      },
+      {
+        "block": 36,
+        "drop_detected": 109,
+        "epochs": 4,
+        "events": 114,
+        "full_cones": 107,
+        "max_K": 4,
+        "output_sha256": "ac3ab2bc8afeaf8a3454a9405434bba50afc5d4d5955769bfa02f66a605a33f9",
+        "total_blocks": 4,
+        "w": 64
+      },
+      {
+        "block": 36,
+        "drop_detected": 107,
+        "epochs": 4,
+        "events": 114,
+        "full_cones": 103,
+        "max_K": 4,
+        "output_sha256": "8cfb2fb0583128c5bc49669d91d1c2fc9ac6cdc92ede690f4a816e35a10b8018",
+        "total_blocks": 4,
+        "w": 64
+      }
+    ],
+    "reserved": [
+      {
+        "block": 9,
+        "drop_detected": 14,
+        "epochs": 3,
+        "events": 19,
+        "full_cones": 15,
+        "max_K": 4,
+        "output_sha256": "02fad916d8839e0295e2c3c97492c899db4cd389fcc9514c7e96f11ba87ae3fc",
+        "total_blocks": 4,
+        "w": 13
+      },
+      {
+        "block": 16,
+        "drop_detected": 30,
+        "epochs": 3,
+        "events": 34,
+        "full_cones": 29,
+        "max_K": 4,
+        "output_sha256": "5cda280d1b64252e4ce8d4de8baa2c0bc541a1e97e536b38d76ac6518031b243",
+        "total_blocks": 4,
+        "w": 23
+      },
+      {
+        "block": 25,
+        "drop_detected": 70,
+        "epochs": 3,
+        "events": 74,
+        "full_cones": 69,
+        "max_K": 4,
+        "output_sha256": "cf04eca44ccc68a1fa7f227a4db6210913af17778649ef3be7af0355b9b29d5d",
+        "total_blocks": 4,
+        "w": 43
+      }
+    ],
+    "small": 84
+  },
+  "cuts": {
+    "chunks": 18249,
+    "cuts": 52637,
+    "full_runs": 72,
+    "p_gap_subsets_minimum": [
+      [
+        4,
+        0,
+        16,
+        4
+      ],
+      [
+        5,
+        0,
+        32,
+        5
+      ],
+      [
+        5,
+        1,
+        64,
+        5
+      ],
+      [
+        5,
+        2,
+        128,
+        5
+      ],
+      [
+        6,
+        0,
+        64,
+        6
+      ],
+      [
+        6,
+        1,
+        128,
+        6
+      ],
+      [
+        6,
+        2,
+        256,
+        6
+      ],
+      [
+        7,
+        0,
+        128,
+        7
+      ],
+      [
+        7,
+        1,
+        256,
+        7
+      ],
+      [
+        7,
+        2,
+        512,
+        7
+      ],
+      [
+        8,
+        0,
+        256,
+        8
+      ],
+      [
+        8,
+        1,
+        512,
+        8
+      ],
+      [
+        8,
+        2,
+        1024,
+        8
+      ]
+    ],
+    "subsets": 3376
+  },
+  "enumeration": {
+    "capacities": [
+      2,
+      3,
+      4
+    ],
+    "fail_closed": 20,
+    "histories": 16384,
+    "same_ends_bad_ranges": 240,
+    "same_ranges_bad_ends": 400,
+    "unique": 28
+  },
+  "extra_plan_sha256": "e2a5b6b91c321846fbf25bbab915797759b48aaee4e94002b821505796dd9d35",
+  "field": {
+    "bad_constant_per_nontarget_case": 32768,
+    "field": 4,
+    "inputs": 8,
+    "pool_assignments_per_input": 65536,
+    "translations_and_reversals": 524288
+  },
+  "frame": "bridge",
+  "geometry": [
+    {
+      "backward": 4,
+      "chain": 4,
+      "connected": 6,
+      "m": 3
+    },
+    {
+      "backward": 4,
+      "chain": 9,
+      "connected": 16,
+      "m": 8
+    },
+    {
+      "backward": 4,
+      "chain": 17,
+      "connected": 32,
+      "m": 16
+    },
+    {
+      "backward": 4,
+      "chain": 33,
+      "connected": 64,
+      "m": 32
+    },
+    {
+      "backward": 4,
+      "chain": 65,
+      "connected": 128,
+      "m": 64
+    }
+  ],
+  "plan_sha256": "056d71a3a2ada288f4e33fea9a89d747494675a7fb1f7324741121477747f090",
+  "scope": "theory checks only",
+  "tree": [
+    1,
+    1,
+    4,
+    3,
+    5,
+    0,
+    4,
+    0,
+    1,
+    0
+  ]
+}

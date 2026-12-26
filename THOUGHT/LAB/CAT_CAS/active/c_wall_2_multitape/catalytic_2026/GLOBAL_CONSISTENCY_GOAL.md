@@ -224,3 +224,16 @@ It escapes by inspecting the program. Physical S5 differs broadly
 at two heads. **Active.** A construction must exploit the uniform
 transition code. A useful obstruction must survive real input access,
 rather than requiring the machine to treat that code as an oracle.
+
+[Twentieth test](GLOBAL_CONES.md) corrects the balanced S5 baseline.
+The one-writable-head theorem already gives O~(T^(2/5)) space for
+its permutation, any selected row bit, or a streamed answer. The
+same holds for the forward seam at zero on square bands. Computing
+the whole tuple into retained memory costs at least w bits. For
+several heads, directed replay works with input-dependent support
+discovered jointly with the verified transcript. Even uneven epochs
+and individually selected cell messages still cost Ω(√T) in this
+accounting on two sweeping tapes. **Active.** Stop varying these
+cuts. Require a joint action that depends on what the program does
+with the symbols. A useful test must survive independent feedback,
+charge the generation of the action, and compare to direct simulation.
