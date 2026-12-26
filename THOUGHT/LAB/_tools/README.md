@@ -25,6 +25,7 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 | Find consumers of a file | [Graph commands](../_refactor/GRAPH_USAGE.md) · `ags-graph trace PATH` |
 | Check service health | [Graph operations](../_refactor/GRAPH_OPERATIONS.md) · `ags-graph status` |
 | Find an old location | [Recorded moves](../_refactor/path_aliases.json) · `ags-graph find OLD_PATH` |
+| Resolve a CAT_CAS input | `python -B -m _tools.lab cat-input control/path_aliases.json` accepts an optional `--sha256` pin. New Lab modules can import [resolve_input](../_lib/runtime/cat_cas.py) without editing `sys.path`. Use `CAT_CAS._lib.paths` for the existing root helpers. Keep writer destinations independent. |
 
 ## Lab launcher
 

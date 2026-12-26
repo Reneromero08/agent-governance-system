@@ -11,9 +11,13 @@ GUEST = "_lib/runtime/guest.py"
 D07 = "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1"
 REVIEW = "_lib/verification/preflight.py"
 HASH = "_lib/evidence/files.py"
+CAT_INPUT = "_lib/runtime/cat_cas.py"
 
 # Frozen examples define the syntax on the current interpreter. Names alone are insufficient.
 EXAMPLES = {
+    "CAT_CAS/active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E39_qpe.py": (
+        "b76002f020c98d72d6af2936791f91500c684801c57095e7d8646ad69d8118f9",
+        {"_cat_cas_paths": (CAT_INPUT, "resolve_input (readers only)")}),
     "CAT_CAS/archive/a03_retired_frontiers/phase_qemu_v14/apply_to_qemu.py": (
         "df93a06375a877ff1c459db3c1028a8eb54382e2418414c366305f0793f484dc",
         {"sha256_file": (HASH, "sha256_file")}),

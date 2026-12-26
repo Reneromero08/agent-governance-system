@@ -57,6 +57,9 @@ TARGETS = {
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     actions = parser.add_subparsers(dest="action", required=True)
+    cat = actions.add_parser("cat-input", allow_abbrev=False, help="resolve a CAT_CAS input without running a driver")
+    cat.add_argument("path")
+    cat.add_argument("--sha256")
     seals = actions.add_parser("seals", help="check local ledger paths before editing a shared input")
     seals.add_argument("paths", nargs="+", help="Lab-relative file names to check")
     starter = actions.add_parser("scaffold", allow_abbrev=False, help="preview a shared Lab starter")
@@ -72,6 +75,13 @@ def main(argv=None):
     run.add_argument("name", choices=TARGETS)
     run.add_argument("--build-dir", type=Path, help="disk-backed Scratch for build targets")
     args = parser.parse_args(argv)
+    if args.action == "cat-input":
+        from _lib.runtime.cat_cas import resolve_input
+        try:
+            print(resolve_input(args.path, expected=args.sha256).relative_to(lab_root()))
+        except (OSError, ValueError, RuntimeError) as exc:
+            parser.error(str(exc))
+        return 0
     if args.action == "seals":
         from _tools.lab_drift import ledger_check
         try:
