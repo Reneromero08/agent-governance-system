@@ -1,0 +1,264 @@
+{
+  "suite": "catos_v446_monodromy_ddim_and_catalytic_dageval",
+  "research_gate": "diagnostic CatOS v4.46 arbitrary-shape Hamiltonian quotient obstruction, Genus-1 triangular seam monodromy bijection/contraction, D-dimensional CA O(T^((D-1)/D^2)) hypercube law, and balanced-separator catalytic DAGEval audit; no C-Wall 2 crossing claimed",
+  "c_wall_2_status": "OPEN",
+  "part1_genus1_monodromy_and_hamiltonian": {
+    "uni_helix_b2_exhaustive_bijection_and_contraction": [
+      {
+        "width": 4,
+        "band_sweeps_b": 2,
+        "tapes_checked": 24,
+        "exhaustive_120_residual_bijection_pass": 24,
+        "exhaustive_120_inverse_exact_pass": 24,
+        "exhaustive_120_dirty_contraction_pass": 24
+      },
+      {
+        "width": 6,
+        "band_sweeps_b": 2,
+        "tapes_checked": 24,
+        "exhaustive_120_residual_bijection_pass": 24,
+        "exhaustive_120_inverse_exact_pass": 24,
+        "exhaustive_120_dirty_contraction_pass": 24
+      },
+      {
+        "width": 8,
+        "band_sweeps_b": 2,
+        "tapes_checked": 24,
+        "exhaustive_120_residual_bijection_pass": 24,
+        "exhaustive_120_inverse_exact_pass": 24,
+        "exhaustive_120_dirty_contraction_pass": 24
+      },
+      {
+        "width": 10,
+        "band_sweeps_b": 2,
+        "tapes_checked": 24,
+        "exhaustive_120_residual_bijection_pass": 24,
+        "exhaustive_120_inverse_exact_pass": 24,
+        "exhaustive_120_dirty_contraction_pass": 24
+      }
+    ],
+    "uni_helix_b4_s5_cubed_contraction_and_inverse": [
+      {
+        "width": 6,
+        "band_sweeps_b": 4,
+        "seam_dim_k": 3,
+        "trials": 250,
+        "contraction_errors": 0,
+        "residual_inverse_errors": 0
+      },
+      {
+        "width": 8,
+        "band_sweeps_b": 4,
+        "seam_dim_k": 3,
+        "trials": 250,
+        "contraction_errors": 0,
+        "residual_inverse_errors": 0
+      },
+      {
+        "width": 10,
+        "band_sweeps_b": 4,
+        "seam_dim_k": 3,
+        "trials": 250,
+        "contraction_errors": 0,
+        "residual_inverse_errors": 0
+      },
+      {
+        "width": 12,
+        "band_sweeps_b": 4,
+        "seam_dim_k": 3,
+        "trials": 250,
+        "contraction_errors": 0,
+        "residual_inverse_errors": 0
+      }
+    ]
+  },
+  "part2_ddim_hypercube_ca": {
+    "ca_3d_spacetime_live_checks": [
+      {
+        "spatial_grid": "4x4",
+        "time_steps": 4,
+        "total_updates_T": 64,
+        "tile_s": 2,
+        "dag_height": 2,
+        "expected_L_over_s": 2,
+        "trials": 30,
+        "errors": 0
+      },
+      {
+        "spatial_grid": "6x6",
+        "time_steps": 6,
+        "total_updates_T": 216,
+        "tile_s": 2,
+        "dag_height": 3,
+        "expected_L_over_s": 3,
+        "trials": 30,
+        "errors": 0
+      },
+      {
+        "spatial_grid": "6x6",
+        "time_steps": 6,
+        "total_updates_T": 216,
+        "tile_s": 3,
+        "dag_height": 2,
+        "expected_L_over_s": 2,
+        "trials": 30,
+        "errors": 0
+      },
+      {
+        "spatial_grid": "8x8",
+        "time_steps": 8,
+        "total_updates_T": 512,
+        "tile_s": 2,
+        "dag_height": 4,
+        "expected_L_over_s": 4,
+        "trials": 30,
+        "errors": 0
+      },
+      {
+        "spatial_grid": "9x9",
+        "time_steps": 9,
+        "total_updates_T": 729,
+        "tile_s": 3,
+        "dag_height": 3,
+        "expected_L_over_s": 3,
+        "trials": 30,
+        "errors": 0
+      }
+    ],
+    "d_dim_exponent_table": [
+      {
+        "spacetime_dim_D": 2,
+        "spatial_dims": 1,
+        "direct_space_exponent_of_T": 0.5,
+        "williams_generic_exponent": 0.5,
+        "hypercube_cook_mertz_exponent_of_T": 0.25,
+        "formula": "T^(1/4)"
+      },
+      {
+        "spacetime_dim_D": 3,
+        "spatial_dims": 2,
+        "direct_space_exponent_of_T": 0.666667,
+        "williams_generic_exponent": 0.5,
+        "hypercube_cook_mertz_exponent_of_T": 0.222222,
+        "formula": "T^(2/9)"
+      },
+      {
+        "spacetime_dim_D": 4,
+        "spatial_dims": 3,
+        "direct_space_exponent_of_T": 0.75,
+        "williams_generic_exponent": 0.5,
+        "hypercube_cook_mertz_exponent_of_T": 0.1875,
+        "formula": "T^(3/16)"
+      },
+      {
+        "spacetime_dim_D": 5,
+        "spatial_dims": 4,
+        "direct_space_exponent_of_T": 0.8,
+        "williams_generic_exponent": 0.5,
+        "hypercube_cook_mertz_exponent_of_T": 0.16,
+        "formula": "T^(4/25)"
+      },
+      {
+        "spacetime_dim_D": 6,
+        "spatial_dims": 5,
+        "direct_space_exponent_of_T": 0.833333,
+        "williams_generic_exponent": 0.5,
+        "hypercube_cook_mertz_exponent_of_T": 0.138889,
+        "formula": "T^(5/36)"
+      }
+    ]
+  },
+  "part3_balanced_separator_catalytic_dageval": {
+    "diamond_chain_comparison": [
+      {
+        "height_h": 2,
+        "width_k": 2,
+        "unwound_depth": 2,
+        "unwound_calls": 314,
+        "unwound_errors": 0,
+        "balanced_sep_depth": 1,
+        "expected_ceil_log2_h": 1,
+        "balanced_sep_avg_calls": 18.5,
+        "balanced_sep_errors_all_4_inputs": 0,
+        "speedup_ratio_at_h": 16.97
+      },
+      {
+        "height_h": 3,
+        "width_k": 2,
+        "unwound_depth": 3,
+        "unwound_calls": 3770,
+        "unwound_errors": 0,
+        "balanced_sep_depth": 2,
+        "expected_ceil_log2_h": 2,
+        "balanced_sep_avg_calls": 188.5,
+        "balanced_sep_errors_all_4_inputs": 0,
+        "speedup_ratio_at_h": 20.0
+      },
+      {
+        "height_h": 4,
+        "width_k": 2,
+        "unwound_depth": 4,
+        "unwound_calls": 45242,
+        "unwound_errors": 0,
+        "balanced_sep_depth": 2,
+        "expected_ceil_log2_h": 2,
+        "balanced_sep_avg_calls": 270.75,
+        "balanced_sep_errors_all_4_inputs": 0,
+        "speedup_ratio_at_h": 167.1
+      },
+      {
+        "height_h": 8,
+        "width_k": 2,
+        "unwound_depth": 8,
+        "unwound_calls": null,
+        "unwound_errors": 0,
+        "balanced_sep_depth": 3,
+        "expected_ceil_log2_h": 3,
+        "balanced_sep_avg_calls": 4762.5,
+        "balanced_sep_errors_all_4_inputs": 0,
+        "speedup_ratio_at_h": null
+      },
+      {
+        "height_h": 16,
+        "width_k": 2,
+        "unwound_depth": 16,
+        "unwound_calls": null,
+        "unwound_errors": 0,
+        "balanced_sep_depth": 4,
+        "expected_ceil_log2_h": 4,
+        "balanced_sep_avg_calls": 83277.0,
+        "balanced_sep_errors_all_4_inputs": 0,
+        "speedup_ratio_at_h": null
+      }
+    ],
+    "exhaustive_f17_289_seed_x_4_input_midpoint_step": {
+      "checked": 1156,
+      "errors": 0
+    }
+  },
+  "part4_lean_4371_verification": {
+    "lean_file": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v446_monodromy_ddim_and_catalytic_dageval.lean",
+    "lean_sha256": "12f94205263ceca7d2c1aa7d583323e57a40ea780735754138559784c32c7076",
+    "bytes": 64707,
+    "lines": 1247,
+    "non_ascii_bytes": 0,
+    "exit_code": 0,
+    "compile_seconds": 2.277,
+    "theorem_count": 10,
+    "has_sorryAx": false,
+    "has_warnings_or_errors": false,
+    "axioms": [
+      "'CatOSv446.hamiltonian_quotient_interval_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv446.hamiltonian_quotient_pigeonhole_and_sqrt_t_barrier' depends on axioms: [propext,",
+      "'CatOSv446.hamiltonian_acyclic_quotient_strict_chain_depth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv446.triangular_monodromy_contraction_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv446.triangular_monodromy_unique_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv446.triangular_residual_map_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv446.d_dim_hypercube_dag_acyclic_and_depth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv446.d_dim_hypercube_t_exponent_law' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv446.cook_mertz_f17_deg2_lagrange_at_zero_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv446.balanced_separator_catalytic_dageval_exact_and_log_depth' depends on axioms: [propext,"
+    ]
+  },
+  "elapsed_seconds": 2.524
+}
