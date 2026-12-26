@@ -238,6 +238,19 @@ match. Scalar `source`, `parent` and `origin` hashes identify content only.
 A matching `SHA256SUMS` entry binds a specific local filename. It cannot
 identify the producer. An HFS4 or HFS5 header requires native verification.
 The graph does not mount cartridges or certify their contents.
+Use `python -B -m _tools.lab run native-holo --build-dir "$TMPDIR"` for
+the [pin-matched native checks](../_lib/README.md) with disk-backed Scratch.
+
+For Compass schools 58 through 61 the [prediction index](prediction_inputs.json)
+stores the input fields common to each set of eight predictions. In those
+writers, `source` names the reader digest and `school` names the school digest.
+Every nested occurrence keeps its field path. A digest is bound to its
+reviewed path even if a copy later appears elsewhere. The background scan
+checks the index and file hashes. Unrecognized oversized records stay
+metadata-only. Run `python -B -m _tools.lab run prediction-inputs` for the
+independent check. It reads each complete record in turn, validates its
+canonical seal, compares the extracted fields and checks every input file.
+This checks provenance only. It does not rerun the predictions.
 
 - **Inspect** means the graph found a warning or could not resolve a pin.
   A label such as `parent` may be a logical name. Inspect the writer before

@@ -31,6 +31,7 @@ TARGETS = {
     "measurements": Target("_tools.measurement_replay", "observer and Picard measurement bytes"),
     "guests": Target("_tools.guest_replay", "pinned observer sources and offline serial checks"),
     "native-holo": Target("_tools.holo_native", "HFS4 and HFS5 full native audits", packages=("numpy",), build=True),
+    "prediction-inputs": Target("_tools.prediction_replay", "Compass schools 58-61 full seal and input check"),
     "compass-files": Target("_tools.compass_files", "one_digit input locks and JSON byte parity"),
     "cw08": Target("_tools.cw08", "CW08 compound citation and v442 proof queries", lean=True),
     "eigen-history": Target(PROOFS, "pinned Boundary Law proofs from Git only", ("eigen-history",), lean=True),

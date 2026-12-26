@@ -251,6 +251,46 @@ SCHOOLS = {
     67: EXPANDING / "learning_from_equivalent_worlds",
     68: EXPANDING / "learning_to_escape",
 }
+# The 32 reviewed predictions share a small projection per school. Their full
+# canonical seals and every input can be rechecked with _tools.prediction_replay.
+PREDICTION_INDEX = LAB / "_refactor/prediction_inputs.json"
+PREDICTION_PIN = "91f9690881b49ac1de6b139ec4381b02c313b6a2b07f385a10d7a8a9938d348e"
+PREDICTIONS = {SCHOOLS[n] / f"predict{n}_{i}.holo": str(n)
+               for n in range(58, 62) for i in range(8)}
+
+
+def prediction_catalog(root):
+    path = root / PREDICTION_INDEX
+    if path.resolve() != path or not path.is_file() or path.stat().st_size > 256 * 1024:
+        raise ValueError("Missing or redirected Compass prediction index")
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != PREDICTION_PIN:
+        raise ValueError("Changed Compass prediction index")
+    return json.loads(data, object_pairs_hook=unique)
+
+
+def prediction_fields(node, trail=()):
+    if isinstance(node, (dict, list)):
+        items = node.items() if isinstance(node, dict) else enumerate(node)
+        for key, item in items:
+            yield from prediction_fields(item, (*trail, str(key)))
+    elif isinstance(node, str) and SHA.fullmatch(node):
+        yield "/".join(trail), node
+    else:
+        raise ValueError("Invalid prediction input")
+
+
+def prediction(graph, src, sha, catalog):
+    if not catalog or catalog["files"].get(src.name) != sha:
+        graph.gap(src, 0, "unverified prediction index" if not catalog else "prediction bytes changed")
+        return False
+    subset = catalog["inputs"][PREDICTIONS[src]]
+    rows = [(str(src), str(LAB / catalog["targets"][pin]), field, pin)
+            for field, pin in prediction_fields(subset)]
+    graph.db.executemany("INSERT INTO holo_pins VALUES(?,?,?,?)", rows)
+    return True
+
+
 SOURCE_RECORDS = {
     SCHOOLS[52] / "audit52.holo": "d655e5ea75f2eeea7e1f447c0d0bf06a837fdd6f9d999e6af5e9020205ef1398",
     SCHOOLS[52] / "results52.holo": "f90e1198b277e6f4273030520df5cc1f7cad5dc514a4cbdda9c933785112f213",

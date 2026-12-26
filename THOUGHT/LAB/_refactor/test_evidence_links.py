@@ -23,6 +23,27 @@ def seal(coords):
 
 
 class SchoolInputs(unittest.TestCase):
+    def test_all_projection_paths_and_seal_controls(self):
+        from _tools.prediction_replay import projection
+        index = links.prediction_catalog(live.ROOT)
+        self.assertEqual(set(index["files"]), {p.name for p in links.PREDICTIONS})
+        self.assertEqual(len(index["files"]), 32)
+        pins = [pin for school in links.PREDICTIONS.values()
+                for field, pin in links.prediction_fields(index["inputs"][school])]
+        self.assertEqual((len(pins), len(set(pins))), (6752, 213))
+        self.assertEqual(set(pins), set(index["targets"]))
+        for path in index["targets"].values():
+            self.assertTrue(links.member(path, 0))
+        subset = index["inputs"]["58"]
+        sealed = seal(dict(subset, archive=[42]))
+        self.assertEqual(projection(sealed), subset)
+        with self.assertRaisesRegex(ValueError, "digest"):
+            projection(sealed.replace(b"[42]", b"[43]"))
+        with self.assertRaisesRegex(ValueError, "Unrecognized"):
+            projection(seal(dict(subset, archive=[], extra="unreviewed")))
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            projection(b'{"a":0,"a":0}')
+
     def test_original_sources_and_generator_invalidation(self):
         from _tools import compass_inventory
 
@@ -122,6 +143,55 @@ class EvidenceTests(unittest.TestCase):
     def edges(self, kind):
         return {(Path(a), Path(b)) for a, b in self.db.execute(
             "SELECT src,dst FROM edges WHERE kind=?", (kind,))}
+
+    def test_prediction_index_migration_tampering_and_fresh_build_parity(self):
+        src = next(iter(links.PREDICTIONS))
+        pin = digest(self.data[self.driver])
+        body = {"inputs": {"nested": [pin, pin]}, "source": pin, "school": pin}
+        payload = seal(dict(body, archive=[0] * 8))
+        index = json.dumps(dict(files={src.name: digest(payload)},
+                                inputs={links.PREDICTIONS[src]: body},
+                                targets={pin: str(self.driver.relative_to(links.LAB))})).encode()
+        self.data.update({src: payload, links.PREDICTION_INDEX: index})
+        self.data[self.home / "copy.py"] = self.data[self.driver]
+        self.enterContext(patch.object(links, "PREDICTION_PIN", digest(index)))
+        self.enterContext(patch.object(links, "MAX_BYTES", 100))
+        read = Path.read_bytes
+
+        def small_only(path):
+            if path == live.ROOT / src:
+                raise AssertionError("Background scan materialized a large prediction")
+            return read(path)
+
+        self.enterContext(patch.object(Path, "read_bytes", small_only))
+        with patch.object(links, "PREDICTIONS", {}), patch.object(live, "VERSION", "16"):
+            self.index()
+        self.assertFalse(self.edges("holo_input"))
+        self.database_upgrade()
+        original = list(self.db.execute("SELECT * FROM holo_pins ORDER BY field"))
+        self.assertEqual(len(original), 4)
+        self.assertEqual(self.edges("holo_input"), {(src, self.driver)})
+        # A new projection, a changed target and a resealed archive all invalidate links.
+        for path, value in [(links.PREDICTION_INDEX, index + b" "), (self.driver, b"pass"),
+                            (src, seal(dict(body, archive=[1] * 8)))]:
+            saved = self.data[path]
+            self.data[path] = value
+            if path == links.PREDICTION_INDEX:
+                with self.assertRaisesRegex(ValueError, "Stale Compass"):
+                    list(live.graph.trace(self.db, str(src), True, 1, ["holo_input"], 10))
+            self.index()
+            self.assertFalse(self.edges("holo_input"))
+            self.assertTrue(self.db.execute("SELECT 1 FROM gaps WHERE src=?", (str(src),)).fetchone())
+            self.data[path] = saved
+            self.index()
+            self.assertEqual(self.edges("holo_input"), {(src, self.driver)})
+        self.assertEqual(original, list(self.db.execute("SELECT * FROM holo_pins ORDER BY field")))
+        fresh = sqlite3.connect(":memory:")
+        self.addCleanup(fresh.close)
+        live.index(fresh, ("abc", {}, self.old))
+        for table in ("edges", "holo_pins", "gaps"):
+            self.assertEqual(sorted(self.db.execute("SELECT * FROM " + table)),
+                             sorted(fresh.execute("SELECT * FROM " + table)))
 
     def test_screen_and_controller_resolve_only_matching_package_members(self):
         screen = links.PMU / "screens/family10h_relation_demo_v1"

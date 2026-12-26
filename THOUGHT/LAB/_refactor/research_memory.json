@@ -790,6 +790,15 @@
       "paragraph": "df8e2a00ad2f96fbf1e914c54a4132012d341cd7f8a199e8cd436212d6db9979",
       "finding": "Run native-holo with --build-dir in disk-backed Scratch for pinned Compass artifacts. The graph links matching reader and file digests to this check. Run it to verify actual cartridge contents.",
       "reuse": "_lib/verification/holo.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "oversized Compass predictions schools 58 59 60 61 seals provenance shared inputs",
+      "source": "_tools/prediction_replay.py",
+      "paragraph": "7c761df53aef46a611601a35f4c582c37945aeb94d35e4b8fd5ea7d130d5274d",
+      "finding": "Run prediction-inputs to check all 32 prediction seals, their extracted input fields and the exact paths of their dependencies. Use ags-graph audit holo --json for per-field status.",
+      "reuse": "_tools/prediction_replay.py"
     }
   ]
 }

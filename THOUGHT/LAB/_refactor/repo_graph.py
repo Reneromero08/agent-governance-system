@@ -624,6 +624,7 @@ class Graph:
                 self.gap(XERJ_LINKS, number, "unverified XERJ link", str(exc)[:120])
 
     def scan(self, tracked, *, only=None):
+        catalog = None
         for src in sorted(self.paths if only is None else only):
             if not regular(src):
                 self.gap(src, 0, "not regular or missing")
@@ -636,14 +637,28 @@ class Graph:
             if size > 4 * 1024 * 1024 and read:
                 self.gap(src, 0, "metadata only over 4 MiB")
                 read = False
-            if holo and size > evidence_links.MAX_BYTES:
-                self.gap(src, 0, "metadata only over 16 MiB")
-            elif holo:
-                read = True
+            if holo:
+                read = size <= evidence_links.MAX_BYTES
             data = path.read_bytes() if read or src.name in ("Makefile", "pre-commit", "pre-push") else None
             sha = hashlib.sha256(data).hexdigest() if data is not None else digest(src)
             self.db.execute("INSERT INTO files(path,sha,bytes,tracked) VALUES(?,?,?,?)",
                             (str(src), sha, size, src in tracked))
+            if src == evidence_links.PREDICTION_INDEX:
+                continue  # A derived index cannot itself witness a research input.
+            projected = False
+            if src in evidence_links.PREDICTIONS and src in tracked:
+                if catalog is None:
+                    catalog = {}
+                    if evidence_links.PREDICTION_INDEX in tracked:
+                        try:
+                            catalog = evidence_links.prediction_catalog(ROOT)
+                        except (OSError, ValueError) as exc:
+                            self.gap(evidence_links.PREDICTION_INDEX, 0, "invalid prediction index", str(exc))
+                projected = evidence_links.prediction(self, src, sha, catalog)
+            if holo and size > evidence_links.MAX_BYTES:
+                if not projected:
+                    self.gap(src, 0, "metadata only over 16 MiB")
+                continue
             if data is None or src == evidence_links.REGISTRY:
                 continue
             if holo:
@@ -839,6 +854,11 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
                 raise ValueError(f"Stale link at {path}. Rebuild before tracing.")
             if basis == "xerj_review" and not current(str(XERJ_LINKS)):
                 raise ValueError("Reviewed links changed since indexing. Refresh before tracing.")
+            if kind == "holo_input":
+                source = Path(item if outward else path)
+                if source in evidence_links.PREDICTIONS and not current(
+                        str(evidence_links.PREDICTION_INDEX), evidence_links.PREDICTION_PIN):
+                    raise ValueError("Stale Compass prediction index. Refresh before tracing.")
             if kind == "holo_generated":
                 src, dst = (item, path) if outward else (path, item)
                 pin = db.execute("SELECT sha FROM holo_pins WHERE src=? AND dst=? AND field=?",

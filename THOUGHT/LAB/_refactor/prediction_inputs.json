@@ -1,0 +1,1609 @@
+{
+  "files": {
+    "predict58_0.holo": "d0c7df3a16ed56ed9a9b0caa4b77c26b73ad072fe75d6cf732bfe84be689f9d3",
+    "predict58_1.holo": "e422f956065088990fac12a277bd6a64d2682d7a2a746a789bf3b79d55a3004e",
+    "predict58_2.holo": "edbff4ad2de2248f774cd9e35c0826caed6bb800eeeb26ca83115ef52c80e8b9",
+    "predict58_3.holo": "081c1b15ff3da7eae6f7a72447810c79a581f190c6d4b3001c7d6ac4ee7260f6",
+    "predict58_4.holo": "868809ca3cd3dfa54c25fe7916ba1ef50225b986af22b6f2d9f7d06a54c8434b",
+    "predict58_5.holo": "4c6baf9973f2298860d5e563c825c0d91d651b792da864e9bbf2025565550e10",
+    "predict58_6.holo": "4d8abc57ca5f01561edab3a2298efc52b78f0e73c98c8964b83a22fc86dca28c",
+    "predict58_7.holo": "3240d2c1fc0636d239535b1833fc2f2419199042e98849ec7f1cdb174268d855",
+    "predict59_0.holo": "42653b78df0db8d1d62e5858f6deae60e2649266bdf942c6e26a44f538abb718",
+    "predict59_1.holo": "9117e4e5e748aa887c04c45af97b92621ee69b79623b2ce32ad7e728e146d4fe",
+    "predict59_2.holo": "191ff1f9b42ecfd1f50f72421ef6a43c180430c88d980a0f0e551a02f0da84c0",
+    "predict59_3.holo": "189196ad9731e08a803f95b9925d611368562e37ced221f9ca0959ad03eb9c89",
+    "predict59_4.holo": "79e95a7bca0aee3104b42f51f18f35454bcefe40323a4625d8fd4114fa782fe8",
+    "predict59_5.holo": "c458d88e5171769d24369348ddd4678a66c097bc1f64babed8ee2e7d63e39be3",
+    "predict59_6.holo": "2ef8e664f36a4ce7ae04b2c865fa7820d49c5153d5a074f105d1f08d352d3b2a",
+    "predict59_7.holo": "34837b1ab57b027f8ff52c237619cb5b43269180c946146ae8ed76f05717ede7",
+    "predict60_0.holo": "f4239c0a84be63f868c0b48b0e8394761c0ac955e4a9299be721fa6ef60ee61e",
+    "predict60_1.holo": "866b05199a965736417ed7f76fa76f9accd0e04f8731108d4466103ba6d7a48f",
+    "predict60_2.holo": "bc5b361f3c1d496ea2f6228f9e48c07bb205c557f6a999160574cc143125731c",
+    "predict60_3.holo": "bbc8348b4b69493fa09211e3ff94f1f9d84b5c4d8af9b7dc2233e437ca2d30e4",
+    "predict60_4.holo": "d5576567f5647cd223c246a38981cba41be3820ca81d70ba6d69a06ec3fe1aa2",
+    "predict60_5.holo": "dc2c0c1d90e6112175f5f13ef4895568a2f9d8bd8188e8674669a74a7a239753",
+    "predict60_6.holo": "ca059042447dd531676a9b2b16034fa4b7486dbe37188519e7e617ce38d80c4b",
+    "predict60_7.holo": "c9f34a317b7b5d04a965b428a72703f57da361920409a3bf913ba0d66e77471b",
+    "predict61_0.holo": "0314ed4c746409663f9fb81d6152d2b447bf9f66c04bed8ed56717786349c03d",
+    "predict61_1.holo": "9c42dc80097735927c1a96e682d0073e6abdcfa6c68dce69db519cc8d131e7d0",
+    "predict61_2.holo": "30d3a19791fce4c11dfbbb62b2aeab4df2adbceee54f31d726810225fa21845f",
+    "predict61_3.holo": "32932282a251716e5e427d84e84ceb85038ba86e96bca4562311d0081a83738e",
+    "predict61_4.holo": "5dd27efcc51195ee861d2bfe89758fcb9508f0ed572566e75a839cde3d8d5e81",
+    "predict61_5.holo": "9afe4aab1ee2d87fb170f98b4d514235df5cdbcb7a1ffef843f4f671b512c9aa",
+    "predict61_6.holo": "aa4d4923199a767dceb19dd4296ea04e61112878585eba019d02ed8f276d662e",
+    "predict61_7.holo": "a3dd87c205b87285e37bd0aa5db3f2b019cf258da239aa5503d87df92a308963"
+  },
+  "inputs": {
+    "58": {
+      "inputs": {
+        "source": {
+          "earlier": {
+            "source": {
+              "earlier": {
+                "source": {
+                  "earlier": {
+                    "source": {
+                      "earlier": {
+                        "source": {
+                          "earlier": {
+                            "source": {
+                              "earlier": {
+                                "source": {
+                                  "history": "aee4b56b54e8d1a2cdd5cb5b40d06ba34069df8d19855be9aa5feefcd89d9c6a",
+                                  "parent": {
+                                    "code": {
+                                      "archive51.py": "1933944ce82fe91afa7db6f12547113d9bee1611416b5c62cfcb57defc0454c8",
+                                      "frame51.py": "71b60514796e811e852dfd2c34ec8758bd5d2e98128547d35dafaeb4f91fbd1d",
+                                      "grade51.py": "18bea23445a9ec0bb833ece0188f15eaf32170ccdfd3330978f0eb725d2b47a7",
+                                      "identify51.py": "97c90c082e2c26c893cac90b303a0c42c1c406e0c3fa6c617c47d2bf5f2628cc",
+                                      "protocol.md": "ba05b7d8b3d1ffeefecd9c0233c0eab53cff9dee6b6905e6940a56b2563995b9",
+                                      "quotient51.py": "c3762d261199a4676c77201ba0f5566f8f84753f80cd677e7d181cc856cc761f",
+                                      "reference51.py": "1d705b7213b1d5387ad9e3b2875f5436835c44591941ab64010d0bcd0b921b44",
+                                      "run51.py": "a4a837d35c5fdbb3644fa05bf8b1a348141a2b2d991c17ac056e79cf52ecb0d7"
+                                    },
+                                    "history": "aee4b56b54e8d1a2cdd5cb5b40d06ba34069df8d19855be9aa5feefcd89d9c6a",
+                                    "prior": {
+                                      "source": {
+                                        "current": {
+                                          "blind50.py": "5f71b9e98115179e87475cecd92ad97a3fadcf8701b93cbe7f5242095961ac01",
+                                          "distances50.py": "8ca148393b5a015600bd14ee2cda051b03e235c294121da08ea1c0233d492f9b",
+                                          "fit50.py": "526e397800cfa709880cd4d611b94c2f026d92a70a4da23e750cb924002ed3a0",
+                                          "induct50.py": "c11eb0649ed6e5dac2435378e22369955b91d5e367c959fda86c7964043761d6"
+                                        },
+                                        "parent": {
+                                          "learning": {
+                                            "bridge": "eacd609b9a224c90b3d47d977658edc46fd7332ff7700dab4a33855c1eafbf1b",
+                                            "direct": {
+                                              "apprentice49.py": "86fb0c2429520b37080b40b379e35015b1e63902ddddef3c219ed78c79fa9a61",
+                                              "bridge49.py": "4e0bfdebdb418e4035b6ddff2a1af56c42334adf4b6cd26b787a9e9711347f22",
+                                              "contrast49.py": "7a1138998cc0f60582bcf52cdc09590128277823c2a2abf0262a3696da0aa35b",
+                                              "fit49.py": "d5e5b5f277c2f5df7ca88d2b54a62a618f6bb44bbbf34f0c2a0bea9e69f4d34f"
+                                            },
+                                            "previous": {
+                                              "current": {
+                                                "adversary48.py": "ab3618d5609d36e3cb0e0657d8b8b031af173e177241b4b47974a198b8f721e4",
+                                                "buyer48.py": "0f3bc39d12de17b77116fa915e38365ac5b38efdbe7b9bbbdd633517458f0e15",
+                                                "course48.py": "be8d1afa66a825e5c6e94292728fa9ad17a02bc863fe3eae96420a1db5724484",
+                                                "fit48.py": "263c4a67a0ee3fdefbd7e8f3df52f2d2474bfbba65628679603f16e09ef92fe7",
+                                                "sensor48.py": "8577e7aece262f7b3cb411811a9944e2caa7cd934a53e4d26334a7bca425abd5",
+                                                "transfer48.py": "2646cedcdc8e7a711406f793c2510143c7011466fd175bb787369f487c04c1f3"
+                                              },
+                                              "inherited": {
+                                                "eighth47.py": "5deec8dfcedb32ba3d109ca3c2425570fbe7613674afc4e0159010cbcd078979",
+                                                "links47.py": "02275b550889b1ec8b5062a0dee09b0a52e34498e267346fe0e0aa3d48ccad0a",
+                                                "rivals47.py": "621ad3f36869c2d2f4bd279440890ee72216b2823f243b6cc741aec5e2a7ffd1"
+                                              },
+                                              "prior": "e12bdd54da738adae2fe0bedb81a56c14970729222b5aaaa307d185410ff400d"
+                                            }
+                                          },
+                                          "peer": "8dcbf98861e8fefd479a987c4f5c2632dede380f80d16f675893ae96e2edb4b8",
+                                          "previous": {
+                                            "previous": {
+                                              "current": {
+                                                "acquire47.py": "c14c6b729e2099d214501ae5c184bab0b329c0474a6f4a16696b2f664ab27cc0",
+                                                "eighth47.py": "5deec8dfcedb32ba3d109ca3c2425570fbe7613674afc4e0159010cbcd078979",
+                                                "grade47.py": "22be7c15e4113d71a9803ecaf206f2d9875238b8c589e00adde33e71d49a78f4",
+                                                "links47.py": "02275b550889b1ec8b5062a0dee09b0a52e34498e267346fe0e0aa3d48ccad0a",
+                                                "protocol.md": "798581e00cc0965f92748d8bb4ae0a6e12ed6c7d07427443be953ec4b69e942d",
+                                                "rivals47.py": "621ad3f36869c2d2f4bd279440890ee72216b2823f243b6cc741aec5e2a7ffd1",
+                                                "run47.py": "90770c80c4f8a3eb7a454ac58326f2af57d079378e8cd19167b223aad7ed7fd9"
+                                              },
+                                              "previous": {
+                                                "ancestor": {
+                                                  "buyer45.py": "54d99d94984ca24a7c3e364263f19e0f6deb8e387fba26b7518cb2b36e6f5d8b",
+                                                  "fork45.py": "653fd13f61693a752e2b67fddb426a27d01052192b23c93a13d3b3f2b6fca0e4",
+                                                  "pair45.py": "8cf30cfb17c9f5b8b754dd95629f1584434e9becffedafa53a703343decd8e53",
+                                                  "pair_protocol.md": "b233abc59f9519ccdf4e9c012ec56472e0035b20c2a92ce222b34e98612a982d",
+                                                  "peer45.py": "255dfabfa2dd33030b261b01090d427bccac697e604a94b0f52d158d6402a21a",
+                                                  "trial45.py": "296f2075ec7ef93be5b0caa041caebe8caa151e17f2226a998cceeaf8916ee14"
+                                                },
+                                                "buyer": "c663329474f382e391811993aef4e6bfa002124ae409040f5d5a71db0cf7c413",
+                                                "induction": {
+                                                  "fit46.py": "ab05e2ca64971b09239547fd4e622a7ec340602bc86cc33d011505820b6b27b5",
+                                                  "fork45.py": "653fd13f61693a752e2b67fddb426a27d01052192b23c93a13d3b3f2b6fca0e4",
+                                                  "link45.py": "a0717b30f1a26b4f0454134d36b8b8680123741769c8944c1e67c6542f156790",
+                                                  "link46.py": "a913fb2e9e7cc41fe569093cde22de5228f105dfc0272d366575ffbb70a3c5e1",
+                                                  "memory45.py": "e68d9e9fd2e2beb6098781d93b3ae7be9061f8dfd827f3b7f1f3c3608e3a1dee",
+                                                  "rivals46.py": "fd88c1bbb323cc38a449f9bce31d0d12164faf87d8bc8a561102091051df90b2",
+                                                  "synthesize45.py": "8dc18e98a9d4e6bcfa00c3442081067dbc34135f17e64ea0c676aee1a5a7256c",
+                                                  "worlds46.py": "e12bdd54da738adae2fe0bedb81a56c14970729222b5aaaa307d185410ff400d"
+                                                },
+                                                "protocol": "d6815120d48cb565c5864135be8d69d9ec81d1b1e658ea4b1e100e727792453e",
+                                                "run": "875d3261e0da0552b74cc5051e205a71f2f12fedb9b7c59bde2a3e0aa1c3b69d"
+                                              }
+                                            },
+                                            "test": {
+                                              "grade48.py": "989c631d54158418937d40a21121d49ee54eb26d26e891c296b6e0a628b7e10b",
+                                              "instrument48.py": "51a5c9ce4b994b4506b58eac929d68914c61b251d8d081f9e1e35cc2fa869df8",
+                                              "ninth48.py": "eacd609b9a224c90b3d47d977658edc46fd7332ff7700dab4a33855c1eafbf1b",
+                                              "protocol.md": "415d59949cb1f56dfd7c48c9460c9ef139c0a4b6626fc28fb434413162ea3f36",
+                                              "run48.py": "d85ad5ddd610d246c3684c57314d09e0ec3825c15ee5c4d991abcc32481c0a21"
+                                            },
+                                            "training": {
+                                              "current": {
+                                                "adversary48.py": "ab3618d5609d36e3cb0e0657d8b8b031af173e177241b4b47974a198b8f721e4",
+                                                "buyer48.py": "0f3bc39d12de17b77116fa915e38365ac5b38efdbe7b9bbbdd633517458f0e15",
+                                                "course48.py": "be8d1afa66a825e5c6e94292728fa9ad17a02bc863fe3eae96420a1db5724484",
+                                                "fit48.py": "263c4a67a0ee3fdefbd7e8f3df52f2d2474bfbba65628679603f16e09ef92fe7",
+                                                "sensor48.py": "8577e7aece262f7b3cb411811a9944e2caa7cd934a53e4d26334a7bca425abd5",
+                                                "transfer48.py": "2646cedcdc8e7a711406f793c2510143c7011466fd175bb787369f487c04c1f3"
+                                              },
+                                              "inherited": {
+                                                "eighth47.py": "5deec8dfcedb32ba3d109ca3c2425570fbe7613674afc4e0159010cbcd078979",
+                                                "links47.py": "02275b550889b1ec8b5062a0dee09b0a52e34498e267346fe0e0aa3d48ccad0a",
+                                                "rivals47.py": "621ad3f36869c2d2f4bd279440890ee72216b2823f243b6cc741aec5e2a7ffd1"
+                                              },
+                                              "prior": "e12bdd54da738adae2fe0bedb81a56c14970729222b5aaaa307d185410ff400d"
+                                            }
+                                          },
+                                          "trial": {
+                                            "grade49.py": "e0c9437f1b4d192cac9dd932228e6d79a4d25e3205e743c28b8025c64aff3efb",
+                                            "meter49.py": "189e7f6dab6a48b57ea6efad37736dc197b3dd9b022a8b27b578f2f7ef47f8cd",
+                                            "protocol.md": "c6740b7efd137ba696f8d7a2b2cb17f8e63a31268c588611767fb73029b24f5c",
+                                            "run49.py": "b8edceea6b9e4c6f5b4411f04006e6f749d5e567677fb5feb3573a742121317a",
+                                            "tenth49.py": "ebdc562c4111622d0c3e5a3ccd8f51c86d8805e88ea28539dd8e2bc8953257ed"
+                                          }
+                                        }
+                                      },
+                                      "trial": {
+                                        "eleventh50.py": "1099cc3e0a8b69441e6c7709429c01b998bc25d8b3b6187ec4d81ba78d1028b7",
+                                        "grade50.py": "ad4d3a9cd77e172fec14ba44a271e6699548aa28fedf2bde103c15b2943a8669",
+                                        "grow50.py": "20fde84ec5c48bfeab8047c2f091e1edf23d4d5c93754761a793fbfc44966bbc",
+                                        "meter50.py": "086369be6ea1c6d9d07860ec1e124748136864c18aff41e4a71fb3ce0e24823f",
+                                        "protocol.md": "56096afce44d411b9b17cb7ee1b3b45a7f5e1ffc7d4ea776838c7bcee14c8b74",
+                                        "run50.py": "cd523f896255703773b4e683bf6fa3802f4caf065abae7be3789467296e0a854"
+                                      }
+                                    },
+                                    "sensor": "f075d5f822aab1a9e0b166b1f023dfd4a61b2d9c51c474f73e3cd0e3b2477c05",
+                                    "tape": "e25317f7580c41d72736bce8455abe6596fc59ec4fcbca860c00d3deffad5f86"
+                                  },
+                                  "reader": "7849e7bfa961dfc0bc1409513a5157ec1b9206decfbd8bd701b396e82abdc76d",
+                                  "teacher": {
+                                    "family52.py": "97d19b689341d5f292b32ef07602ab094c189c5f1a9a7610120fccca22c47037",
+                                    "induct52.py": "8bd12e1a44a9b033f63b73a8d42a574ff3edad59e3c8a2e130e3995857c57904",
+                                    "lesson52.py": "54a15cd2b5084f610a30e533af4ec3e54b234d3d46332edd9823d77760afdf8a"
+                                  }
+                                },
+                                "trial": {
+                                  "grade52.py": "f5b69133db858c61854ef9c443dad5c98958d5782b1a78d5a6b4dbccfb26a3d3",
+                                  "meter52.py": "a8560c4b5b8861165311b3dea79c96627279e6677266eeb7e717e44055881589",
+                                  "protocol.md": "84066054d5b12f3b6ab5bc54d72ed32f3a4892e06b91b410efb7fce194e09fe8",
+                                  "run52.py": "e3a8b6babd7cc65b679a4071dc0b8bc6560bbef435add36475c34bb5f344115c",
+                                  "target52.py": "3c2ba41273de1f8eb92a9567b23bcfd6ff54bda75173efb3a2eb7ed3581891a1",
+                                  "twelfth52.py": "870f70fdeb022303d5ad908c0a6ff75eed8ca4c775826629afd9b14ac639d89d",
+                                  "twins52.py": "dbab8521c7b50d6c7974974c6ddd766bb4f4eb380384c4c0b5ada0316f3a66cc"
+                                }
+                              },
+                              "history": [
+                                "99e7d068b446b2bccd37b8252febe6d8f81db71f1c133e813e3b2d9724c98b17",
+                                "738f3bd5229d2cc165d80aec3d0a0b9d1ada8f91abce029207c1abb0037f20d5",
+                                "77b508a058d7afe03adfde3fea32b3cbb7b72891697b1ad4f39e89b48403b628",
+                                "5390ae2fc6b42b1b5e4d50078f787b2e9ed21911f5fbd0b696c536a7590f92a6"
+                              ],
+                              "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                              "teacher": {
+                                "clock53.py": "fad2648c24ffa1a8a9ad1e1895775c1498cf6926b0740d8a53b9a7e9be69dadf",
+                                "induct53.py": "efc1991fc260551b2c286483164fce20b72341f6a96df5256774bb57e301028d",
+                                "source53.py": "09cbb2e5927e730cc2f0231fc84f4017375176c595ec7f1440ba3233d3efe5f8"
+                              }
+                            },
+                            "trial": {
+                              "buyer53.py": "533cd20b935a49d9cf9f6af989f9d783226388f040dbae03b1efedfeebe59603",
+                              "grade53.py": "aa77af560f964d28c5fde0a7e814325ca3748d31ed9c040e22a932c7c71116be",
+                              "meter53.py": "c56a8292da3359836b25f3c600829c266c19199bb72735a4ff8a647dcd3d3b15",
+                              "pairs53.py": "ad1986e2246079062d128c9254f2a8ec87dfcc55a06417f4e403d2c5172d5ee7",
+                              "protocol.md": "53cb940c047aac9f6522bbcdc47849770fb9e75abdb65d2fc18e1bb1180baadf",
+                              "run53.py": "af57eed6bf76a879cc2b5b11a0242351e945826ab8a9bbe2adcd3e7e18aab8a2",
+                              "space53.py": "43e391e4a680ec2d598e1f36c3c5d6d16f3ed2ca0f65e58e14228c17bffd555b",
+                              "thirteenth53.py": "dac461505eba94209fa13f379a8f093da6f593f3b5eaaadc38a0320b9219a75b"
+                            }
+                          },
+                          "history": [
+                            "67fa4f1bad1261116b7dabe136496e37c9f2d42f25819987e003a0f1d06a2ce3",
+                            "fa23b5e60fa9452cb6510323657ce49dd4203065af512544c52c8ff8f584a584",
+                            "26b4dc24470b94af04ceaec0c58f4a1b82139eb452b75fa797a5bcf0356fbf72",
+                            "9d0e087542a339bf95750b6a9b7fe0091b36593d64d25d31643669592ed3990c"
+                          ],
+                          "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                          "teacher": {
+                            "family54.py": "11e5d9c17a35a9df67bf46a50ae2a02282a8bb3045c81ea0deeaadb5c7cf2b9a",
+                            "invent54.py": "238d989d1c8d62203d84f4e14b61fb369dfe22be2e411263bef72162023af707",
+                            "source54.py": "331f1b66307c7843d1b929a021222f23e0a09aadbf4194c5fa37ddc7a4f60971",
+                            "timing54.py": "c2186d7fe9e3c270ef4b289da8a2c64bd3e6a535347cfca22c03b1913567b9c2"
+                          }
+                        },
+                        "trial": {
+                          "buyer54.py": "c3137c0360ed130e1c67c53c18a7a69e2ab03a3b041ea447039fafc71215ee1a",
+                          "fourteenth54.py": "36cf2059c90a9224b062a265b575db28acde3563ce2ace65492d7c5f4c86e827",
+                          "grade54.py": "872877db64e9abc2cd5169f54159913287eded62bb79254e6f4c604ea00d8db6",
+                          "lags54.py": "f99e24a390287966797f6aab729d6f16abbbc1795babecf8511566bfeca4d816",
+                          "meter54.py": "3767252ead18936fd7da5225201940019ed3bb00691b75e984f4381130c02e7a",
+                          "protocol.md": "60f2ce211cc63e9746f01913a8380f124d0a3b3fc7033da259036d198bcb121f",
+                          "run54.py": "dc83a9ff7a4b99a5b408683c3c9693b47174b4182225532b73d1a65e8aab2f33"
+                        }
+                      },
+                      "history": [
+                        "d3755ca8634502c9b03d11493e10732914bae0363ef87fe96aeced22c9b57bff",
+                        "2d898adaa54a200de5ac8b75587c876c85428f2b1cb69349f2c2b812ec1f0312",
+                        "4104bc892e96f23a2d4b381d1d2ef058682eb80a8c2b6e7b132556aadfae06d9",
+                        "6fbc2b73bb6f40e430f90feeb95289b282c11e433e4eac28ba4c95b92511d20c",
+                        "5514befc6a7c70284fa4862646a41ad23780e8d1ceb4fe777238d3b798eec789",
+                        "61b4671917b85959187be094d6f2ad341c933fca1d622cd32c5d4627e1c9dea0",
+                        "3738513b8e61da1de8810f7d6382a3d3710761894e8a33f002cacc28f54ad35e",
+                        "cfa80724686be853ffd3c285e3e5ad081b2d860e7032be1b3136e0be6887b631"
+                      ],
+                      "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                      "teacher": {
+                        "induct55.py": "ce9bd6a485a932a10d7c8600b285bd5c515644faf229db7a5a0950159bf4fba0",
+                        "laws55.py": "faf913fe98efedcb5d166d317f6f573c25edf2566232ef275637bf32e79d4728",
+                        "source55.py": "c893b346833e8050786d074f97be8d064ac8e90f13b19aec17d2c381279e15f5",
+                        "sparse55.py": "790e281700601aed128f80904c0ccd572abfeb56fa8864c15d958f0c062596f9"
+                      }
+                    },
+                    "trial": {
+                      "buyer55.py": "fc864c683ec5d054740852044a7e65b5c9c4ae24fc3d92398441472ea8233f54",
+                      "fifteenth55.py": "4799435f9084b6400533c38f9cd1c9e65052621ee06f42bce183a3eba23d3abd",
+                      "grade55.py": "24f8cde6e87eb6fb87c834a8c7092ef5608505de955b85cce566408ee0be7fdf",
+                      "meter55.py": "dcaffd4229413c68c9fbe0503277b5901f4df77b4e4eba93820ec1ce7aac3c65",
+                      "protocol.md": "27eeaf927ac4c6674eabc3271cc6b49497a3208886e8e7b7caca9dfe3a5dceca",
+                      "run55.py": "02a1426f4bc8ba51492d67fd52bebdb775c66173bbb305e4a5d71379f22abc4d"
+                    }
+                  },
+                  "history": [
+                    "70c35ee015cbe13e7bc56fea8a20f0117d94f98e3f09b041b83acf657d0da1f0",
+                    "1d63e235a4b0d01ef8baacabaff9a13db7a44e4f475967b18b7c24e837255705",
+                    "4eaf14293a041546e43587d8a4a48c0126ec377b03cddefc910cca68344aaefe",
+                    "356bac4bab62d48a929b84faf26341a797efc9b252eea7274552673448680ae9",
+                    "4fc950b49e9b8b31a6fc59be80823590a62ce63091aa3b0094fc55a759fdc5ba",
+                    "491ef52a92eff8a9aad11cb9edee15055eb854ac194bcdc70a07fcc7665821df",
+                    "b8c6830a08709a8c6d68e0604d67bc8ae75a00279c67bdf8d45d58645b8fac84",
+                    "a5993d2b906d380f20b442dcb5efb2c98351730a5c01311279487b181793a955"
+                  ],
+                  "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                  "teacher": {
+                    "cost56.py": "f60a9264e26c2fd6ce719165abb75379d346487a89ceeb882ca3ed663f802725",
+                    "induct56.py": "853719edba58a090cbac5173a4aeae935cc4a014fab15dc121beabe4066994b8",
+                    "source56.py": "4fa0eec58059c0c9199a32099f6115c2921876b260c15efceb63b58af230cb19"
+                  }
+                },
+                "trial": {
+                  "buyer56.py": "6b0e0b4b80dbd4043b576a854e48be873d3ecfc087ebed3a4ac7f8bb3ec0ed9e",
+                  "grade56.py": "f2aa385cc7bb96f1e90b5a64a501071affda3c459d7acd160aa381fa150ee780",
+                  "meter56.py": "8cbdf0e85da2e417db80c639684ce3b481c6d609fc343a929f67576479f37bc7",
+                  "protocol.md": "e95abd01513ae46208cbee876848601f3c2db12943b2862b6f9a8d79029c85ce",
+                  "run56.py": "5c82455228aa3146076f3183374f0c1d0a5ce27a71665e33091b6110098d3935",
+                  "sixteenth56.py": "f5adc6b372faf1c4c074f712728d572867531d6bbb8d5e373a017a17c2bf715a",
+                  "union56.py": "4e588dfe9fa117bef1fe5bc1631b0d120e8bb7c9940b86e832cd5c6d5d31f781"
+                }
+              },
+              "history": [
+                "98d43cdd45f204c451c2f5a021177e44068fd982456fd2a45b2d9ddc42c4c50c",
+                "34c77cf0496ebad48288ee70fce0586643245d51b8c7a22ab044c41342322fc8",
+                "fb196e544352dbfe719822b283eda3f91355effc598119ef5a147e87c6f1a898",
+                "0994abc64822e3a92eaba7038270b965f52510abfac766bd280e5126e38521ea",
+                "670dd1fd85b866aa90902df9b52b090050e7ce3dc1826b3111fdadcb34212ec7",
+                "20c8a20be4cfee77aa630c054c77a5f8d9498f4c8260eebee64268b128c4f257",
+                "b9ed801da7321f75118d87f0f4fc128f3490fadd9b290ff4b57d67170a428817",
+                "c717a576eaf41b326ff529e6e247ad663ea233bc12d58fa52034d95e476bfe56"
+              ],
+              "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+              "teacher": {
+                "engine57.py": "7553ff738832c585f8d4bc697602932d484836153335df2b32a40fd43924afbb",
+                "game57.py": "2fa429a55211fcd452419e7a0e513c53deb9e95a89f4a6ebc5e95ac4779a8c75",
+                "induct57.py": "47f64e7c09c6a0c3d59d25f697d286c090ff354f43dc0911a22ba22acf08bac5",
+                "source57.py": "60153ea9220c89202f0dd700ea7e0374ebcc5a3c2bb807e092bfaf2662e5f1c4"
+              }
+            },
+            "trial": {
+              "buyer57.py": "78865ecf5b89bef9d40376d2f5cb0f931ba9a60a909a1eb7df9cfa039c218fcf",
+              "grade57.py": "a11956102c7aa2ad4c71127a751956a71367b729e5c60079e0892592840fc7ef",
+              "meter57.py": "e7837bc28561e7621526e11ba181d12bf9ea390f129b08c3e4944cb74fc41839",
+              "protocol.md": "525b47112a3a75524381b564194e142ac0739bd391bdcad1a46a4b0547af68ed",
+              "run57.py": "ec9c0f08d9279dfef29eb22685a93b28ad4d71ed53d456f30921b812fd4c33d1",
+              "seventeenth57.py": "c8c859f7f91ed4c7ed8dcbe0595e0c903f5edb3b1e3d187faf224f2717a8e702"
+            }
+          },
+          "teacher": {
+            "calendar58.py": "102747a9f9d84c7160c8b0d82b9ec8f0005f90018a4b80b4b323fa4b6d2ea3da",
+            "induct58.py": "fa19c999b630ac00b494bcb67f6bff9f07497c3b3f026316f683b71caf354cd2",
+            "returns58.py": "df31b445545b1db9723e693d97556c3013a407643a7a5aeb0fe04ba9f79c3dd6",
+            "source58.py": "bd4dec2410a108ca02c21676ca5c2ffc0d6a49e9be3c98f0e630cd20b204b821"
+          }
+        },
+        "trial": {
+          "buyer58.py": "9a0aaf4c6bd8af67b6410e74563884af882c92f17b90da0f323e267442538c75",
+          "eighteenth58.py": "c2105d277deb715fbdfc469a8f4c083a1f32980344467fe0615a33ec0e94a474",
+          "grade58.py": "36066e76c3a4d2329f1abf9f54577a8342dac7b3f6faaca615d47e97e1403c11",
+          "meter58.py": "b1ff5c7c8df8905252cc99ae2bc25d83169474720e4cb153f02b5f359c7c881b",
+          "protocol.md": "dd36bc08801b2f545d999aef2bccab233009feb85c79c022e616fd7ab634bd9f",
+          "run58.py": "8c0a133ec828039b6a6848a3bf40ba633a15cdc378bc08596a5bc433bbb6da47"
+        }
+      },
+      "school": "671f8c056186c379b62291166d15491da055140d052a3945b354139b3dd5c6de",
+      "source": "abb09bbfff1ab9541d1e87af0f9a3ad70ebe0db256512f1b90c2a95574dd3595"
+    },
+    "59": {
+      "inputs": {
+        "source": {
+          "earlier": {
+            "source": {
+              "earlier": {
+                "source": {
+                  "earlier": {
+                    "source": {
+                      "earlier": {
+                        "source": {
+                          "earlier": {
+                            "source": {
+                              "earlier": {
+                                "source": {
+                                  "earlier": {
+                                    "source": {
+                                      "history": "aee4b56b54e8d1a2cdd5cb5b40d06ba34069df8d19855be9aa5feefcd89d9c6a",
+                                      "parent": {
+                                        "code": {
+                                          "archive51.py": "1933944ce82fe91afa7db6f12547113d9bee1611416b5c62cfcb57defc0454c8",
+                                          "frame51.py": "71b60514796e811e852dfd2c34ec8758bd5d2e98128547d35dafaeb4f91fbd1d",
+                                          "grade51.py": "18bea23445a9ec0bb833ece0188f15eaf32170ccdfd3330978f0eb725d2b47a7",
+                                          "identify51.py": "97c90c082e2c26c893cac90b303a0c42c1c406e0c3fa6c617c47d2bf5f2628cc",
+                                          "protocol.md": "ba05b7d8b3d1ffeefecd9c0233c0eab53cff9dee6b6905e6940a56b2563995b9",
+                                          "quotient51.py": "c3762d261199a4676c77201ba0f5566f8f84753f80cd677e7d181cc856cc761f",
+                                          "reference51.py": "1d705b7213b1d5387ad9e3b2875f5436835c44591941ab64010d0bcd0b921b44",
+                                          "run51.py": "a4a837d35c5fdbb3644fa05bf8b1a348141a2b2d991c17ac056e79cf52ecb0d7"
+                                        },
+                                        "history": "aee4b56b54e8d1a2cdd5cb5b40d06ba34069df8d19855be9aa5feefcd89d9c6a",
+                                        "prior": {
+                                          "source": {
+                                            "current": {
+                                              "blind50.py": "5f71b9e98115179e87475cecd92ad97a3fadcf8701b93cbe7f5242095961ac01",
+                                              "distances50.py": "8ca148393b5a015600bd14ee2cda051b03e235c294121da08ea1c0233d492f9b",
+                                              "fit50.py": "526e397800cfa709880cd4d611b94c2f026d92a70a4da23e750cb924002ed3a0",
+                                              "induct50.py": "c11eb0649ed6e5dac2435378e22369955b91d5e367c959fda86c7964043761d6"
+                                            },
+                                            "parent": {
+                                              "learning": {
+                                                "bridge": "eacd609b9a224c90b3d47d977658edc46fd7332ff7700dab4a33855c1eafbf1b",
+                                                "direct": {
+                                                  "apprentice49.py": "86fb0c2429520b37080b40b379e35015b1e63902ddddef3c219ed78c79fa9a61",
+                                                  "bridge49.py": "4e0bfdebdb418e4035b6ddff2a1af56c42334adf4b6cd26b787a9e9711347f22",
+                                                  "contrast49.py": "7a1138998cc0f60582bcf52cdc09590128277823c2a2abf0262a3696da0aa35b",
+                                                  "fit49.py": "d5e5b5f277c2f5df7ca88d2b54a62a618f6bb44bbbf34f0c2a0bea9e69f4d34f"
+                                                },
+                                                "previous": {
+                                                  "current": {
+                                                    "adversary48.py": "ab3618d5609d36e3cb0e0657d8b8b031af173e177241b4b47974a198b8f721e4",
+                                                    "buyer48.py": "0f3bc39d12de17b77116fa915e38365ac5b38efdbe7b9bbbdd633517458f0e15",
+                                                    "course48.py": "be8d1afa66a825e5c6e94292728fa9ad17a02bc863fe3eae96420a1db5724484",
+                                                    "fit48.py": "263c4a67a0ee3fdefbd7e8f3df52f2d2474bfbba65628679603f16e09ef92fe7",
+                                                    "sensor48.py": "8577e7aece262f7b3cb411811a9944e2caa7cd934a53e4d26334a7bca425abd5",
+                                                    "transfer48.py": "2646cedcdc8e7a711406f793c2510143c7011466fd175bb787369f487c04c1f3"
+                                                  },
+                                                  "inherited": {
+                                                    "eighth47.py": "5deec8dfcedb32ba3d109ca3c2425570fbe7613674afc4e0159010cbcd078979",
+                                                    "links47.py": "02275b550889b1ec8b5062a0dee09b0a52e34498e267346fe0e0aa3d48ccad0a",
+                                                    "rivals47.py": "621ad3f36869c2d2f4bd279440890ee72216b2823f243b6cc741aec5e2a7ffd1"
+                                                  },
+                                                  "prior": "e12bdd54da738adae2fe0bedb81a56c14970729222b5aaaa307d185410ff400d"
+                                                }
+                                              },
+                                              "peer": "8dcbf98861e8fefd479a987c4f5c2632dede380f80d16f675893ae96e2edb4b8",
+                                              "previous": {
+                                                "previous": {
+                                                  "current": {
+                                                    "acquire47.py": "c14c6b729e2099d214501ae5c184bab0b329c0474a6f4a16696b2f664ab27cc0",
+                                                    "eighth47.py": "5deec8dfcedb32ba3d109ca3c2425570fbe7613674afc4e0159010cbcd078979",
+                                                    "grade47.py": "22be7c15e4113d71a9803ecaf206f2d9875238b8c589e00adde33e71d49a78f4",
+                                                    "links47.py": "02275b550889b1ec8b5062a0dee09b0a52e34498e267346fe0e0aa3d48ccad0a",
+                                                    "protocol.md": "798581e00cc0965f92748d8bb4ae0a6e12ed6c7d07427443be953ec4b69e942d",
+                                                    "rivals47.py": "621ad3f36869c2d2f4bd279440890ee72216b2823f243b6cc741aec5e2a7ffd1",
+                                                    "run47.py": "90770c80c4f8a3eb7a454ac58326f2af57d079378e8cd19167b223aad7ed7fd9"
+                                                  },
+                                                  "previous": {
+                                                    "ancestor": {
+                                                      "buyer45.py": "54d99d94984ca24a7c3e364263f19e0f6deb8e387fba26b7518cb2b36e6f5d8b",
+                                                      "fork45.py": "653fd13f61693a752e2b67fddb426a27d01052192b23c93a13d3b3f2b6fca0e4",
+                                                      "pair45.py": "8cf30cfb17c9f5b8b754dd95629f1584434e9becffedafa53a703343decd8e53",
+                                                      "pair_protocol.md": "b233abc59f9519ccdf4e9c012ec56472e0035b20c2a92ce222b34e98612a982d",
+                                                      "peer45.py": "255dfabfa2dd33030b261b01090d427bccac697e604a94b0f52d158d6402a21a",
+                                                      "trial45.py": "296f2075ec7ef93be5b0caa041caebe8caa151e17f2226a998cceeaf8916ee14"
+                                                    },
+                                                    "buyer": "c663329474f382e391811993aef4e6bfa002124ae409040f5d5a71db0cf7c413",
+                                                    "induction": {
+                                                      "fit46.py": "ab05e2ca64971b09239547fd4e622a7ec340602bc86cc33d011505820b6b27b5",
+                                                      "fork45.py": "653fd13f61693a752e2b67fddb426a27d01052192b23c93a13d3b3f2b6fca0e4",
+                                                      "link45.py": "a0717b30f1a26b4f0454134d36b8b8680123741769c8944c1e67c6542f156790",
+                                                      "link46.py": "a913fb2e9e7cc41fe569093cde22de5228f105dfc0272d366575ffbb70a3c5e1",
+                                                      "memory45.py": "e68d9e9fd2e2beb6098781d93b3ae7be9061f8dfd827f3b7f1f3c3608e3a1dee",
+                                                      "rivals46.py": "fd88c1bbb323cc38a449f9bce31d0d12164faf87d8bc8a561102091051df90b2",
+                                                      "synthesize45.py": "8dc18e98a9d4e6bcfa00c3442081067dbc34135f17e64ea0c676aee1a5a7256c",
+                                                      "worlds46.py": "e12bdd54da738adae2fe0bedb81a56c14970729222b5aaaa307d185410ff400d"
+                                                    },
+                                                    "protocol": "d6815120d48cb565c5864135be8d69d9ec81d1b1e658ea4b1e100e727792453e",
+                                                    "run": "875d3261e0da0552b74cc5051e205a71f2f12fedb9b7c59bde2a3e0aa1c3b69d"
+                                                  }
+                                                },
+                                                "test": {
+                                                  "grade48.py": "989c631d54158418937d40a21121d49ee54eb26d26e891c296b6e0a628b7e10b",
+                                                  "instrument48.py": "51a5c9ce4b994b4506b58eac929d68914c61b251d8d081f9e1e35cc2fa869df8",
+                                                  "ninth48.py": "eacd609b9a224c90b3d47d977658edc46fd7332ff7700dab4a33855c1eafbf1b",
+                                                  "protocol.md": "415d59949cb1f56dfd7c48c9460c9ef139c0a4b6626fc28fb434413162ea3f36",
+                                                  "run48.py": "d85ad5ddd610d246c3684c57314d09e0ec3825c15ee5c4d991abcc32481c0a21"
+                                                },
+                                                "training": {
+                                                  "current": {
+                                                    "adversary48.py": "ab3618d5609d36e3cb0e0657d8b8b031af173e177241b4b47974a198b8f721e4",
+                                                    "buyer48.py": "0f3bc39d12de17b77116fa915e38365ac5b38efdbe7b9bbbdd633517458f0e15",
+                                                    "course48.py": "be8d1afa66a825e5c6e94292728fa9ad17a02bc863fe3eae96420a1db5724484",
+                                                    "fit48.py": "263c4a67a0ee3fdefbd7e8f3df52f2d2474bfbba65628679603f16e09ef92fe7",
+                                                    "sensor48.py": "8577e7aece262f7b3cb411811a9944e2caa7cd934a53e4d26334a7bca425abd5",
+                                                    "transfer48.py": "2646cedcdc8e7a711406f793c2510143c7011466fd175bb787369f487c04c1f3"
+                                                  },
+                                                  "inherited": {
+                                                    "eighth47.py": "5deec8dfcedb32ba3d109ca3c2425570fbe7613674afc4e0159010cbcd078979",
+                                                    "links47.py": "02275b550889b1ec8b5062a0dee09b0a52e34498e267346fe0e0aa3d48ccad0a",
+                                                    "rivals47.py": "621ad3f36869c2d2f4bd279440890ee72216b2823f243b6cc741aec5e2a7ffd1"
+                                                  },
+                                                  "prior": "e12bdd54da738adae2fe0bedb81a56c14970729222b5aaaa307d185410ff400d"
+                                                }
+                                              },
+                                              "trial": {
+                                                "grade49.py": "e0c9437f1b4d192cac9dd932228e6d79a4d25e3205e743c28b8025c64aff3efb",
+                                                "meter49.py": "189e7f6dab6a48b57ea6efad37736dc197b3dd9b022a8b27b578f2f7ef47f8cd",
+                                                "protocol.md": "c6740b7efd137ba696f8d7a2b2cb17f8e63a31268c588611767fb73029b24f5c",
+                                                "run49.py": "b8edceea6b9e4c6f5b4411f04006e6f749d5e567677fb5feb3573a742121317a",
+                                                "tenth49.py": "ebdc562c4111622d0c3e5a3ccd8f51c86d8805e88ea28539dd8e2bc8953257ed"
+                                              }
+                                            }
+                                          },
+                                          "trial": {
+                                            "eleventh50.py": "1099cc3e0a8b69441e6c7709429c01b998bc25d8b3b6187ec4d81ba78d1028b7",
+                                            "grade50.py": "ad4d3a9cd77e172fec14ba44a271e6699548aa28fedf2bde103c15b2943a8669",
+                                            "grow50.py": "20fde84ec5c48bfeab8047c2f091e1edf23d4d5c93754761a793fbfc44966bbc",
+                                            "meter50.py": "086369be6ea1c6d9d07860ec1e124748136864c18aff41e4a71fb3ce0e24823f",
+                                            "protocol.md": "56096afce44d411b9b17cb7ee1b3b45a7f5e1ffc7d4ea776838c7bcee14c8b74",
+                                            "run50.py": "cd523f896255703773b4e683bf6fa3802f4caf065abae7be3789467296e0a854"
+                                          }
+                                        },
+                                        "sensor": "f075d5f822aab1a9e0b166b1f023dfd4a61b2d9c51c474f73e3cd0e3b2477c05",
+                                        "tape": "e25317f7580c41d72736bce8455abe6596fc59ec4fcbca860c00d3deffad5f86"
+                                      },
+                                      "reader": "7849e7bfa961dfc0bc1409513a5157ec1b9206decfbd8bd701b396e82abdc76d",
+                                      "teacher": {
+                                        "family52.py": "97d19b689341d5f292b32ef07602ab094c189c5f1a9a7610120fccca22c47037",
+                                        "induct52.py": "8bd12e1a44a9b033f63b73a8d42a574ff3edad59e3c8a2e130e3995857c57904",
+                                        "lesson52.py": "54a15cd2b5084f610a30e533af4ec3e54b234d3d46332edd9823d77760afdf8a"
+                                      }
+                                    },
+                                    "trial": {
+                                      "grade52.py": "f5b69133db858c61854ef9c443dad5c98958d5782b1a78d5a6b4dbccfb26a3d3",
+                                      "meter52.py": "a8560c4b5b8861165311b3dea79c96627279e6677266eeb7e717e44055881589",
+                                      "protocol.md": "84066054d5b12f3b6ab5bc54d72ed32f3a4892e06b91b410efb7fce194e09fe8",
+                                      "run52.py": "e3a8b6babd7cc65b679a4071dc0b8bc6560bbef435add36475c34bb5f344115c",
+                                      "target52.py": "3c2ba41273de1f8eb92a9567b23bcfd6ff54bda75173efb3a2eb7ed3581891a1",
+                                      "twelfth52.py": "870f70fdeb022303d5ad908c0a6ff75eed8ca4c775826629afd9b14ac639d89d",
+                                      "twins52.py": "dbab8521c7b50d6c7974974c6ddd766bb4f4eb380384c4c0b5ada0316f3a66cc"
+                                    }
+                                  },
+                                  "history": [
+                                    "99e7d068b446b2bccd37b8252febe6d8f81db71f1c133e813e3b2d9724c98b17",
+                                    "738f3bd5229d2cc165d80aec3d0a0b9d1ada8f91abce029207c1abb0037f20d5",
+                                    "77b508a058d7afe03adfde3fea32b3cbb7b72891697b1ad4f39e89b48403b628",
+                                    "5390ae2fc6b42b1b5e4d50078f787b2e9ed21911f5fbd0b696c536a7590f92a6"
+                                  ],
+                                  "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                                  "teacher": {
+                                    "clock53.py": "fad2648c24ffa1a8a9ad1e1895775c1498cf6926b0740d8a53b9a7e9be69dadf",
+                                    "induct53.py": "efc1991fc260551b2c286483164fce20b72341f6a96df5256774bb57e301028d",
+                                    "source53.py": "09cbb2e5927e730cc2f0231fc84f4017375176c595ec7f1440ba3233d3efe5f8"
+                                  }
+                                },
+                                "trial": {
+                                  "buyer53.py": "533cd20b935a49d9cf9f6af989f9d783226388f040dbae03b1efedfeebe59603",
+                                  "grade53.py": "aa77af560f964d28c5fde0a7e814325ca3748d31ed9c040e22a932c7c71116be",
+                                  "meter53.py": "c56a8292da3359836b25f3c600829c266c19199bb72735a4ff8a647dcd3d3b15",
+                                  "pairs53.py": "ad1986e2246079062d128c9254f2a8ec87dfcc55a06417f4e403d2c5172d5ee7",
+                                  "protocol.md": "53cb940c047aac9f6522bbcdc47849770fb9e75abdb65d2fc18e1bb1180baadf",
+                                  "run53.py": "af57eed6bf76a879cc2b5b11a0242351e945826ab8a9bbe2adcd3e7e18aab8a2",
+                                  "space53.py": "43e391e4a680ec2d598e1f36c3c5d6d16f3ed2ca0f65e58e14228c17bffd555b",
+                                  "thirteenth53.py": "dac461505eba94209fa13f379a8f093da6f593f3b5eaaadc38a0320b9219a75b"
+                                }
+                              },
+                              "history": [
+                                "67fa4f1bad1261116b7dabe136496e37c9f2d42f25819987e003a0f1d06a2ce3",
+                                "fa23b5e60fa9452cb6510323657ce49dd4203065af512544c52c8ff8f584a584",
+                                "26b4dc24470b94af04ceaec0c58f4a1b82139eb452b75fa797a5bcf0356fbf72",
+                                "9d0e087542a339bf95750b6a9b7fe0091b36593d64d25d31643669592ed3990c"
+                              ],
+                              "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                              "teacher": {
+                                "family54.py": "11e5d9c17a35a9df67bf46a50ae2a02282a8bb3045c81ea0deeaadb5c7cf2b9a",
+                                "invent54.py": "238d989d1c8d62203d84f4e14b61fb369dfe22be2e411263bef72162023af707",
+                                "source54.py": "331f1b66307c7843d1b929a021222f23e0a09aadbf4194c5fa37ddc7a4f60971",
+                                "timing54.py": "c2186d7fe9e3c270ef4b289da8a2c64bd3e6a535347cfca22c03b1913567b9c2"
+                              }
+                            },
+                            "trial": {
+                              "buyer54.py": "c3137c0360ed130e1c67c53c18a7a69e2ab03a3b041ea447039fafc71215ee1a",
+                              "fourteenth54.py": "36cf2059c90a9224b062a265b575db28acde3563ce2ace65492d7c5f4c86e827",
+                              "grade54.py": "872877db64e9abc2cd5169f54159913287eded62bb79254e6f4c604ea00d8db6",
+                              "lags54.py": "f99e24a390287966797f6aab729d6f16abbbc1795babecf8511566bfeca4d816",
+                              "meter54.py": "3767252ead18936fd7da5225201940019ed3bb00691b75e984f4381130c02e7a",
+                              "protocol.md": "60f2ce211cc63e9746f01913a8380f124d0a3b3fc7033da259036d198bcb121f",
+                              "run54.py": "dc83a9ff7a4b99a5b408683c3c9693b47174b4182225532b73d1a65e8aab2f33"
+                            }
+                          },
+                          "history": [
+                            "d3755ca8634502c9b03d11493e10732914bae0363ef87fe96aeced22c9b57bff",
+                            "2d898adaa54a200de5ac8b75587c876c85428f2b1cb69349f2c2b812ec1f0312",
+                            "4104bc892e96f23a2d4b381d1d2ef058682eb80a8c2b6e7b132556aadfae06d9",
+                            "6fbc2b73bb6f40e430f90feeb95289b282c11e433e4eac28ba4c95b92511d20c",
+                            "5514befc6a7c70284fa4862646a41ad23780e8d1ceb4fe777238d3b798eec789",
+                            "61b4671917b85959187be094d6f2ad341c933fca1d622cd32c5d4627e1c9dea0",
+                            "3738513b8e61da1de8810f7d6382a3d3710761894e8a33f002cacc28f54ad35e",
+                            "cfa80724686be853ffd3c285e3e5ad081b2d860e7032be1b3136e0be6887b631"
+                          ],
+                          "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                          "teacher": {
+                            "induct55.py": "ce9bd6a485a932a10d7c8600b285bd5c515644faf229db7a5a0950159bf4fba0",
+                            "laws55.py": "faf913fe98efedcb5d166d317f6f573c25edf2566232ef275637bf32e79d4728",
+                            "source55.py": "c893b346833e8050786d074f97be8d064ac8e90f13b19aec17d2c381279e15f5",
+                            "sparse55.py": "790e281700601aed128f80904c0ccd572abfeb56fa8864c15d958f0c062596f9"
+                          }
+                        },
+                        "trial": {
+                          "buyer55.py": "fc864c683ec5d054740852044a7e65b5c9c4ae24fc3d92398441472ea8233f54",
+                          "fifteenth55.py": "4799435f9084b6400533c38f9cd1c9e65052621ee06f42bce183a3eba23d3abd",
+                          "grade55.py": "24f8cde6e87eb6fb87c834a8c7092ef5608505de955b85cce566408ee0be7fdf",
+                          "meter55.py": "dcaffd4229413c68c9fbe0503277b5901f4df77b4e4eba93820ec1ce7aac3c65",
+                          "protocol.md": "27eeaf927ac4c6674eabc3271cc6b49497a3208886e8e7b7caca9dfe3a5dceca",
+                          "run55.py": "02a1426f4bc8ba51492d67fd52bebdb775c66173bbb305e4a5d71379f22abc4d"
+                        }
+                      },
+                      "history": [
+                        "70c35ee015cbe13e7bc56fea8a20f0117d94f98e3f09b041b83acf657d0da1f0",
+                        "1d63e235a4b0d01ef8baacabaff9a13db7a44e4f475967b18b7c24e837255705",
+                        "4eaf14293a041546e43587d8a4a48c0126ec377b03cddefc910cca68344aaefe",
+                        "356bac4bab62d48a929b84faf26341a797efc9b252eea7274552673448680ae9",
+                        "4fc950b49e9b8b31a6fc59be80823590a62ce63091aa3b0094fc55a759fdc5ba",
+                        "491ef52a92eff8a9aad11cb9edee15055eb854ac194bcdc70a07fcc7665821df",
+                        "b8c6830a08709a8c6d68e0604d67bc8ae75a00279c67bdf8d45d58645b8fac84",
+                        "a5993d2b906d380f20b442dcb5efb2c98351730a5c01311279487b181793a955"
+                      ],
+                      "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                      "teacher": {
+                        "cost56.py": "f60a9264e26c2fd6ce719165abb75379d346487a89ceeb882ca3ed663f802725",
+                        "induct56.py": "853719edba58a090cbac5173a4aeae935cc4a014fab15dc121beabe4066994b8",
+                        "source56.py": "4fa0eec58059c0c9199a32099f6115c2921876b260c15efceb63b58af230cb19"
+                      }
+                    },
+                    "trial": {
+                      "buyer56.py": "6b0e0b4b80dbd4043b576a854e48be873d3ecfc087ebed3a4ac7f8bb3ec0ed9e",
+                      "grade56.py": "f2aa385cc7bb96f1e90b5a64a501071affda3c459d7acd160aa381fa150ee780",
+                      "meter56.py": "8cbdf0e85da2e417db80c639684ce3b481c6d609fc343a929f67576479f37bc7",
+                      "protocol.md": "e95abd01513ae46208cbee876848601f3c2db12943b2862b6f9a8d79029c85ce",
+                      "run56.py": "5c82455228aa3146076f3183374f0c1d0a5ce27a71665e33091b6110098d3935",
+                      "sixteenth56.py": "f5adc6b372faf1c4c074f712728d572867531d6bbb8d5e373a017a17c2bf715a",
+                      "union56.py": "4e588dfe9fa117bef1fe5bc1631b0d120e8bb7c9940b86e832cd5c6d5d31f781"
+                    }
+                  },
+                  "history": [
+                    "98d43cdd45f204c451c2f5a021177e44068fd982456fd2a45b2d9ddc42c4c50c",
+                    "34c77cf0496ebad48288ee70fce0586643245d51b8c7a22ab044c41342322fc8",
+                    "fb196e544352dbfe719822b283eda3f91355effc598119ef5a147e87c6f1a898",
+                    "0994abc64822e3a92eaba7038270b965f52510abfac766bd280e5126e38521ea",
+                    "670dd1fd85b866aa90902df9b52b090050e7ce3dc1826b3111fdadcb34212ec7",
+                    "20c8a20be4cfee77aa630c054c77a5f8d9498f4c8260eebee64268b128c4f257",
+                    "b9ed801da7321f75118d87f0f4fc128f3490fadd9b290ff4b57d67170a428817",
+                    "c717a576eaf41b326ff529e6e247ad663ea233bc12d58fa52034d95e476bfe56"
+                  ],
+                  "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                  "teacher": {
+                    "engine57.py": "7553ff738832c585f8d4bc697602932d484836153335df2b32a40fd43924afbb",
+                    "game57.py": "2fa429a55211fcd452419e7a0e513c53deb9e95a89f4a6ebc5e95ac4779a8c75",
+                    "induct57.py": "47f64e7c09c6a0c3d59d25f697d286c090ff354f43dc0911a22ba22acf08bac5",
+                    "source57.py": "60153ea9220c89202f0dd700ea7e0374ebcc5a3c2bb807e092bfaf2662e5f1c4"
+                  }
+                },
+                "trial": {
+                  "buyer57.py": "78865ecf5b89bef9d40376d2f5cb0f931ba9a60a909a1eb7df9cfa039c218fcf",
+                  "grade57.py": "a11956102c7aa2ad4c71127a751956a71367b729e5c60079e0892592840fc7ef",
+                  "meter57.py": "e7837bc28561e7621526e11ba181d12bf9ea390f129b08c3e4944cb74fc41839",
+                  "protocol.md": "525b47112a3a75524381b564194e142ac0739bd391bdcad1a46a4b0547af68ed",
+                  "run57.py": "ec9c0f08d9279dfef29eb22685a93b28ad4d71ed53d456f30921b812fd4c33d1",
+                  "seventeenth57.py": "c8c859f7f91ed4c7ed8dcbe0595e0c903f5edb3b1e3d187faf224f2717a8e702"
+                }
+              },
+              "teacher": {
+                "calendar58.py": "102747a9f9d84c7160c8b0d82b9ec8f0005f90018a4b80b4b323fa4b6d2ea3da",
+                "induct58.py": "fa19c999b630ac00b494bcb67f6bff9f07497c3b3f026316f683b71caf354cd2",
+                "returns58.py": "df31b445545b1db9723e693d97556c3013a407643a7a5aeb0fe04ba9f79c3dd6",
+                "source58.py": "bd4dec2410a108ca02c21676ca5c2ffc0d6a49e9be3c98f0e630cd20b204b821"
+              }
+            },
+            "trial": {
+              "buyer58.py": "9a0aaf4c6bd8af67b6410e74563884af882c92f17b90da0f323e267442538c75",
+              "eighteenth58.py": "c2105d277deb715fbdfc469a8f4c083a1f32980344467fe0615a33ec0e94a474",
+              "grade58.py": "36066e76c3a4d2329f1abf9f54577a8342dac7b3f6faaca615d47e97e1403c11",
+              "meter58.py": "b1ff5c7c8df8905252cc99ae2bc25d83169474720e4cb153f02b5f359c7c881b",
+              "protocol.md": "dd36bc08801b2f545d999aef2bccab233009feb85c79c022e616fd7ab634bd9f",
+              "run58.py": "8c0a133ec828039b6a6848a3bf40ba633a15cdc378bc08596a5bc433bbb6da47"
+            }
+          },
+          "teacher": {
+            "grammar59.py": "c20cd15e70e67b0ee9aa50c6b86fb8c281a55096f0767261c2967f64b8dc0568",
+            "induct59.py": "25acd4672237bab0498507f74234c87b307a660b8035fef71910494a0eeac549",
+            "source59.py": "84d5b2520e0a6c4a5ddb5350dee2fc26404522b3cf09409ccebaef1528fa4f49"
+          }
+        },
+        "trial": {
+          "ask59.py": "94569c99bcf7983c48727761607420f4039247c0c64554203ad5ddc70e85b801",
+          "buyer59.py": "4a6b39fc359ccbec5d8e3e3ccbaceb500a9fa41f9ebbacb8a541e3120e688cf9",
+          "grade59.py": "fadf84e1c71abdba69e506db6c038d12575fde7b312f0a569e52543eff2f7efa",
+          "meter59.py": "91336dd2c1a465a00a258e511cba143ccf609706e33ff4b2b13499d0afc2fcbe",
+          "network59.py": "4001827a2d26a53eaedc19b42cdcfa372c38ab5c17f66d22a9d0c7116621e90b",
+          "nineteenth59.py": "51f449bebe8b1fb80f0040adee9bc47af108781c1fd89230a9ba777a89867412",
+          "protocol.md": "e3e5bfcc0b576cc7b106d6ccbe0cf3c73a6c953a0e2886178fca5f2c637f80a9",
+          "run59.py": "868423ec961896fc739fee4a3d9ce1d04af5aa85385d8e2619a153b56920f71d"
+        }
+      },
+      "school": "9fc3409237560c5dc2c8ce7d2dce948658a3ee0a44598c81ade0cf14d2989815",
+      "source": "a3f665f9cdb287fc218107ff70d10068886082cf0c611a3b22d4faa975f07f10"
+    },
+    "60": {
+      "inputs": {
+        "previous": {
+          "parent": {
+            "source": {
+              "earlier": {
+                "source": {
+                  "earlier": {
+                    "source": {
+                      "earlier": {
+                        "source": {
+                          "earlier": {
+                            "source": {
+                              "earlier": {
+                                "source": {
+                                  "earlier": {
+                                    "source": {
+                                      "earlier": {
+                                        "source": {
+                                          "history": "aee4b56b54e8d1a2cdd5cb5b40d06ba34069df8d19855be9aa5feefcd89d9c6a",
+                                          "parent": {
+                                            "code": {
+                                              "archive51.py": "1933944ce82fe91afa7db6f12547113d9bee1611416b5c62cfcb57defc0454c8",
+                                              "frame51.py": "71b60514796e811e852dfd2c34ec8758bd5d2e98128547d35dafaeb4f91fbd1d",
+                                              "grade51.py": "18bea23445a9ec0bb833ece0188f15eaf32170ccdfd3330978f0eb725d2b47a7",
+                                              "identify51.py": "97c90c082e2c26c893cac90b303a0c42c1c406e0c3fa6c617c47d2bf5f2628cc",
+                                              "protocol.md": "ba05b7d8b3d1ffeefecd9c0233c0eab53cff9dee6b6905e6940a56b2563995b9",
+                                              "quotient51.py": "c3762d261199a4676c77201ba0f5566f8f84753f80cd677e7d181cc856cc761f",
+                                              "reference51.py": "1d705b7213b1d5387ad9e3b2875f5436835c44591941ab64010d0bcd0b921b44",
+                                              "run51.py": "a4a837d35c5fdbb3644fa05bf8b1a348141a2b2d991c17ac056e79cf52ecb0d7"
+                                            },
+                                            "history": "aee4b56b54e8d1a2cdd5cb5b40d06ba34069df8d19855be9aa5feefcd89d9c6a",
+                                            "prior": {
+                                              "source": {
+                                                "current": {
+                                                  "blind50.py": "5f71b9e98115179e87475cecd92ad97a3fadcf8701b93cbe7f5242095961ac01",
+                                                  "distances50.py": "8ca148393b5a015600bd14ee2cda051b03e235c294121da08ea1c0233d492f9b",
+                                                  "fit50.py": "526e397800cfa709880cd4d611b94c2f026d92a70a4da23e750cb924002ed3a0",
+                                                  "induct50.py": "c11eb0649ed6e5dac2435378e22369955b91d5e367c959fda86c7964043761d6"
+                                                },
+                                                "parent": {
+                                                  "learning": {
+                                                    "bridge": "eacd609b9a224c90b3d47d977658edc46fd7332ff7700dab4a33855c1eafbf1b",
+                                                    "direct": {
+                                                      "apprentice49.py": "86fb0c2429520b37080b40b379e35015b1e63902ddddef3c219ed78c79fa9a61",
+                                                      "bridge49.py": "4e0bfdebdb418e4035b6ddff2a1af56c42334adf4b6cd26b787a9e9711347f22",
+                                                      "contrast49.py": "7a1138998cc0f60582bcf52cdc09590128277823c2a2abf0262a3696da0aa35b",
+                                                      "fit49.py": "d5e5b5f277c2f5df7ca88d2b54a62a618f6bb44bbbf34f0c2a0bea9e69f4d34f"
+                                                    },
+                                                    "previous": {
+                                                      "current": {
+                                                        "adversary48.py": "ab3618d5609d36e3cb0e0657d8b8b031af173e177241b4b47974a198b8f721e4",
+                                                        "buyer48.py": "0f3bc39d12de17b77116fa915e38365ac5b38efdbe7b9bbbdd633517458f0e15",
+                                                        "course48.py": "be8d1afa66a825e5c6e94292728fa9ad17a02bc863fe3eae96420a1db5724484",
+                                                        "fit48.py": "263c4a67a0ee3fdefbd7e8f3df52f2d2474bfbba65628679603f16e09ef92fe7",
+                                                        "sensor48.py": "8577e7aece262f7b3cb411811a9944e2caa7cd934a53e4d26334a7bca425abd5",
+                                                        "transfer48.py": "2646cedcdc8e7a711406f793c2510143c7011466fd175bb787369f487c04c1f3"
+                                                      },
+                                                      "inherited": {
+                                                        "eighth47.py": "5deec8dfcedb32ba3d109ca3c2425570fbe7613674afc4e0159010cbcd078979",
+                                                        "links47.py": "02275b550889b1ec8b5062a0dee09b0a52e34498e267346fe0e0aa3d48ccad0a",
+                                                        "rivals47.py": "621ad3f36869c2d2f4bd279440890ee72216b2823f243b6cc741aec5e2a7ffd1"
+                                                      },
+                                                      "prior": "e12bdd54da738adae2fe0bedb81a56c14970729222b5aaaa307d185410ff400d"
+                                                    }
+                                                  },
+                                                  "peer": "8dcbf98861e8fefd479a987c4f5c2632dede380f80d16f675893ae96e2edb4b8",
+                                                  "previous": {
+                                                    "previous": {
+                                                      "current": {
+                                                        "acquire47.py": "c14c6b729e2099d214501ae5c184bab0b329c0474a6f4a16696b2f664ab27cc0",
+                                                        "eighth47.py": "5deec8dfcedb32ba3d109ca3c2425570fbe7613674afc4e0159010cbcd078979",
+                                                        "grade47.py": "22be7c15e4113d71a9803ecaf206f2d9875238b8c589e00adde33e71d49a78f4",
+                                                        "links47.py": "02275b550889b1ec8b5062a0dee09b0a52e34498e267346fe0e0aa3d48ccad0a",
+                                                        "protocol.md": "798581e00cc0965f92748d8bb4ae0a6e12ed6c7d07427443be953ec4b69e942d",
+                                                        "rivals47.py": "621ad3f36869c2d2f4bd279440890ee72216b2823f243b6cc741aec5e2a7ffd1",
+                                                        "run47.py": "90770c80c4f8a3eb7a454ac58326f2af57d079378e8cd19167b223aad7ed7fd9"
+                                                      },
+                                                      "previous": {
+                                                        "ancestor": {
+                                                          "buyer45.py": "54d99d94984ca24a7c3e364263f19e0f6deb8e387fba26b7518cb2b36e6f5d8b",
+                                                          "fork45.py": "653fd13f61693a752e2b67fddb426a27d01052192b23c93a13d3b3f2b6fca0e4",
+                                                          "pair45.py": "8cf30cfb17c9f5b8b754dd95629f1584434e9becffedafa53a703343decd8e53",
+                                                          "pair_protocol.md": "b233abc59f9519ccdf4e9c012ec56472e0035b20c2a92ce222b34e98612a982d",
+                                                          "peer45.py": "255dfabfa2dd33030b261b01090d427bccac697e604a94b0f52d158d6402a21a",
+                                                          "trial45.py": "296f2075ec7ef93be5b0caa041caebe8caa151e17f2226a998cceeaf8916ee14"
+                                                        },
+                                                        "buyer": "c663329474f382e391811993aef4e6bfa002124ae409040f5d5a71db0cf7c413",
+                                                        "induction": {
+                                                          "fit46.py": "ab05e2ca64971b09239547fd4e622a7ec340602bc86cc33d011505820b6b27b5",
+                                                          "fork45.py": "653fd13f61693a752e2b67fddb426a27d01052192b23c93a13d3b3f2b6fca0e4",
+                                                          "link45.py": "a0717b30f1a26b4f0454134d36b8b8680123741769c8944c1e67c6542f156790",
+                                                          "link46.py": "a913fb2e9e7cc41fe569093cde22de5228f105dfc0272d366575ffbb70a3c5e1",
+                                                          "memory45.py": "e68d9e9fd2e2beb6098781d93b3ae7be9061f8dfd827f3b7f1f3c3608e3a1dee",
+                                                          "rivals46.py": "fd88c1bbb323cc38a449f9bce31d0d12164faf87d8bc8a561102091051df90b2",
+                                                          "synthesize45.py": "8dc18e98a9d4e6bcfa00c3442081067dbc34135f17e64ea0c676aee1a5a7256c",
+                                                          "worlds46.py": "e12bdd54da738adae2fe0bedb81a56c14970729222b5aaaa307d185410ff400d"
+                                                        },
+                                                        "protocol": "d6815120d48cb565c5864135be8d69d9ec81d1b1e658ea4b1e100e727792453e",
+                                                        "run": "875d3261e0da0552b74cc5051e205a71f2f12fedb9b7c59bde2a3e0aa1c3b69d"
+                                                      }
+                                                    },
+                                                    "test": {
+                                                      "grade48.py": "989c631d54158418937d40a21121d49ee54eb26d26e891c296b6e0a628b7e10b",
+                                                      "instrument48.py": "51a5c9ce4b994b4506b58eac929d68914c61b251d8d081f9e1e35cc2fa869df8",
+                                                      "ninth48.py": "eacd609b9a224c90b3d47d977658edc46fd7332ff7700dab4a33855c1eafbf1b",
+                                                      "protocol.md": "415d59949cb1f56dfd7c48c9460c9ef139c0a4b6626fc28fb434413162ea3f36",
+                                                      "run48.py": "d85ad5ddd610d246c3684c57314d09e0ec3825c15ee5c4d991abcc32481c0a21"
+                                                    },
+                                                    "training": {
+                                                      "current": {
+                                                        "adversary48.py": "ab3618d5609d36e3cb0e0657d8b8b031af173e177241b4b47974a198b8f721e4",
+                                                        "buyer48.py": "0f3bc39d12de17b77116fa915e38365ac5b38efdbe7b9bbbdd633517458f0e15",
+                                                        "course48.py": "be8d1afa66a825e5c6e94292728fa9ad17a02bc863fe3eae96420a1db5724484",
+                                                        "fit48.py": "263c4a67a0ee3fdefbd7e8f3df52f2d2474bfbba65628679603f16e09ef92fe7",
+                                                        "sensor48.py": "8577e7aece262f7b3cb411811a9944e2caa7cd934a53e4d26334a7bca425abd5",
+                                                        "transfer48.py": "2646cedcdc8e7a711406f793c2510143c7011466fd175bb787369f487c04c1f3"
+                                                      },
+                                                      "inherited": {
+                                                        "eighth47.py": "5deec8dfcedb32ba3d109ca3c2425570fbe7613674afc4e0159010cbcd078979",
+                                                        "links47.py": "02275b550889b1ec8b5062a0dee09b0a52e34498e267346fe0e0aa3d48ccad0a",
+                                                        "rivals47.py": "621ad3f36869c2d2f4bd279440890ee72216b2823f243b6cc741aec5e2a7ffd1"
+                                                      },
+                                                      "prior": "e12bdd54da738adae2fe0bedb81a56c14970729222b5aaaa307d185410ff400d"
+                                                    }
+                                                  },
+                                                  "trial": {
+                                                    "grade49.py": "e0c9437f1b4d192cac9dd932228e6d79a4d25e3205e743c28b8025c64aff3efb",
+                                                    "meter49.py": "189e7f6dab6a48b57ea6efad37736dc197b3dd9b022a8b27b578f2f7ef47f8cd",
+                                                    "protocol.md": "c6740b7efd137ba696f8d7a2b2cb17f8e63a31268c588611767fb73029b24f5c",
+                                                    "run49.py": "b8edceea6b9e4c6f5b4411f04006e6f749d5e567677fb5feb3573a742121317a",
+                                                    "tenth49.py": "ebdc562c4111622d0c3e5a3ccd8f51c86d8805e88ea28539dd8e2bc8953257ed"
+                                                  }
+                                                }
+                                              },
+                                              "trial": {
+                                                "eleventh50.py": "1099cc3e0a8b69441e6c7709429c01b998bc25d8b3b6187ec4d81ba78d1028b7",
+                                                "grade50.py": "ad4d3a9cd77e172fec14ba44a271e6699548aa28fedf2bde103c15b2943a8669",
+                                                "grow50.py": "20fde84ec5c48bfeab8047c2f091e1edf23d4d5c93754761a793fbfc44966bbc",
+                                                "meter50.py": "086369be6ea1c6d9d07860ec1e124748136864c18aff41e4a71fb3ce0e24823f",
+                                                "protocol.md": "56096afce44d411b9b17cb7ee1b3b45a7f5e1ffc7d4ea776838c7bcee14c8b74",
+                                                "run50.py": "cd523f896255703773b4e683bf6fa3802f4caf065abae7be3789467296e0a854"
+                                              }
+                                            },
+                                            "sensor": "f075d5f822aab1a9e0b166b1f023dfd4a61b2d9c51c474f73e3cd0e3b2477c05",
+                                            "tape": "e25317f7580c41d72736bce8455abe6596fc59ec4fcbca860c00d3deffad5f86"
+                                          },
+                                          "reader": "7849e7bfa961dfc0bc1409513a5157ec1b9206decfbd8bd701b396e82abdc76d",
+                                          "teacher": {
+                                            "family52.py": "97d19b689341d5f292b32ef07602ab094c189c5f1a9a7610120fccca22c47037",
+                                            "induct52.py": "8bd12e1a44a9b033f63b73a8d42a574ff3edad59e3c8a2e130e3995857c57904",
+                                            "lesson52.py": "54a15cd2b5084f610a30e533af4ec3e54b234d3d46332edd9823d77760afdf8a"
+                                          }
+                                        },
+                                        "trial": {
+                                          "grade52.py": "f5b69133db858c61854ef9c443dad5c98958d5782b1a78d5a6b4dbccfb26a3d3",
+                                          "meter52.py": "a8560c4b5b8861165311b3dea79c96627279e6677266eeb7e717e44055881589",
+                                          "protocol.md": "84066054d5b12f3b6ab5bc54d72ed32f3a4892e06b91b410efb7fce194e09fe8",
+                                          "run52.py": "e3a8b6babd7cc65b679a4071dc0b8bc6560bbef435add36475c34bb5f344115c",
+                                          "target52.py": "3c2ba41273de1f8eb92a9567b23bcfd6ff54bda75173efb3a2eb7ed3581891a1",
+                                          "twelfth52.py": "870f70fdeb022303d5ad908c0a6ff75eed8ca4c775826629afd9b14ac639d89d",
+                                          "twins52.py": "dbab8521c7b50d6c7974974c6ddd766bb4f4eb380384c4c0b5ada0316f3a66cc"
+                                        }
+                                      },
+                                      "history": [
+                                        "99e7d068b446b2bccd37b8252febe6d8f81db71f1c133e813e3b2d9724c98b17",
+                                        "738f3bd5229d2cc165d80aec3d0a0b9d1ada8f91abce029207c1abb0037f20d5",
+                                        "77b508a058d7afe03adfde3fea32b3cbb7b72891697b1ad4f39e89b48403b628",
+                                        "5390ae2fc6b42b1b5e4d50078f787b2e9ed21911f5fbd0b696c536a7590f92a6"
+                                      ],
+                                      "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                                      "teacher": {
+                                        "clock53.py": "fad2648c24ffa1a8a9ad1e1895775c1498cf6926b0740d8a53b9a7e9be69dadf",
+                                        "induct53.py": "efc1991fc260551b2c286483164fce20b72341f6a96df5256774bb57e301028d",
+                                        "source53.py": "09cbb2e5927e730cc2f0231fc84f4017375176c595ec7f1440ba3233d3efe5f8"
+                                      }
+                                    },
+                                    "trial": {
+                                      "buyer53.py": "533cd20b935a49d9cf9f6af989f9d783226388f040dbae03b1efedfeebe59603",
+                                      "grade53.py": "aa77af560f964d28c5fde0a7e814325ca3748d31ed9c040e22a932c7c71116be",
+                                      "meter53.py": "c56a8292da3359836b25f3c600829c266c19199bb72735a4ff8a647dcd3d3b15",
+                                      "pairs53.py": "ad1986e2246079062d128c9254f2a8ec87dfcc55a06417f4e403d2c5172d5ee7",
+                                      "protocol.md": "53cb940c047aac9f6522bbcdc47849770fb9e75abdb65d2fc18e1bb1180baadf",
+                                      "run53.py": "af57eed6bf76a879cc2b5b11a0242351e945826ab8a9bbe2adcd3e7e18aab8a2",
+                                      "space53.py": "43e391e4a680ec2d598e1f36c3c5d6d16f3ed2ca0f65e58e14228c17bffd555b",
+                                      "thirteenth53.py": "dac461505eba94209fa13f379a8f093da6f593f3b5eaaadc38a0320b9219a75b"
+                                    }
+                                  },
+                                  "history": [
+                                    "67fa4f1bad1261116b7dabe136496e37c9f2d42f25819987e003a0f1d06a2ce3",
+                                    "fa23b5e60fa9452cb6510323657ce49dd4203065af512544c52c8ff8f584a584",
+                                    "26b4dc24470b94af04ceaec0c58f4a1b82139eb452b75fa797a5bcf0356fbf72",
+                                    "9d0e087542a339bf95750b6a9b7fe0091b36593d64d25d31643669592ed3990c"
+                                  ],
+                                  "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                                  "teacher": {
+                                    "family54.py": "11e5d9c17a35a9df67bf46a50ae2a02282a8bb3045c81ea0deeaadb5c7cf2b9a",
+                                    "invent54.py": "238d989d1c8d62203d84f4e14b61fb369dfe22be2e411263bef72162023af707",
+                                    "source54.py": "331f1b66307c7843d1b929a021222f23e0a09aadbf4194c5fa37ddc7a4f60971",
+                                    "timing54.py": "c2186d7fe9e3c270ef4b289da8a2c64bd3e6a535347cfca22c03b1913567b9c2"
+                                  }
+                                },
+                                "trial": {
+                                  "buyer54.py": "c3137c0360ed130e1c67c53c18a7a69e2ab03a3b041ea447039fafc71215ee1a",
+                                  "fourteenth54.py": "36cf2059c90a9224b062a265b575db28acde3563ce2ace65492d7c5f4c86e827",
+                                  "grade54.py": "872877db64e9abc2cd5169f54159913287eded62bb79254e6f4c604ea00d8db6",
+                                  "lags54.py": "f99e24a390287966797f6aab729d6f16abbbc1795babecf8511566bfeca4d816",
+                                  "meter54.py": "3767252ead18936fd7da5225201940019ed3bb00691b75e984f4381130c02e7a",
+                                  "protocol.md": "60f2ce211cc63e9746f01913a8380f124d0a3b3fc7033da259036d198bcb121f",
+                                  "run54.py": "dc83a9ff7a4b99a5b408683c3c9693b47174b4182225532b73d1a65e8aab2f33"
+                                }
+                              },
+                              "history": [
+                                "d3755ca8634502c9b03d11493e10732914bae0363ef87fe96aeced22c9b57bff",
+                                "2d898adaa54a200de5ac8b75587c876c85428f2b1cb69349f2c2b812ec1f0312",
+                                "4104bc892e96f23a2d4b381d1d2ef058682eb80a8c2b6e7b132556aadfae06d9",
+                                "6fbc2b73bb6f40e430f90feeb95289b282c11e433e4eac28ba4c95b92511d20c",
+                                "5514befc6a7c70284fa4862646a41ad23780e8d1ceb4fe777238d3b798eec789",
+                                "61b4671917b85959187be094d6f2ad341c933fca1d622cd32c5d4627e1c9dea0",
+                                "3738513b8e61da1de8810f7d6382a3d3710761894e8a33f002cacc28f54ad35e",
+                                "cfa80724686be853ffd3c285e3e5ad081b2d860e7032be1b3136e0be6887b631"
+                              ],
+                              "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                              "teacher": {
+                                "induct55.py": "ce9bd6a485a932a10d7c8600b285bd5c515644faf229db7a5a0950159bf4fba0",
+                                "laws55.py": "faf913fe98efedcb5d166d317f6f573c25edf2566232ef275637bf32e79d4728",
+                                "source55.py": "c893b346833e8050786d074f97be8d064ac8e90f13b19aec17d2c381279e15f5",
+                                "sparse55.py": "790e281700601aed128f80904c0ccd572abfeb56fa8864c15d958f0c062596f9"
+                              }
+                            },
+                            "trial": {
+                              "buyer55.py": "fc864c683ec5d054740852044a7e65b5c9c4ae24fc3d92398441472ea8233f54",
+                              "fifteenth55.py": "4799435f9084b6400533c38f9cd1c9e65052621ee06f42bce183a3eba23d3abd",
+                              "grade55.py": "24f8cde6e87eb6fb87c834a8c7092ef5608505de955b85cce566408ee0be7fdf",
+                              "meter55.py": "dcaffd4229413c68c9fbe0503277b5901f4df77b4e4eba93820ec1ce7aac3c65",
+                              "protocol.md": "27eeaf927ac4c6674eabc3271cc6b49497a3208886e8e7b7caca9dfe3a5dceca",
+                              "run55.py": "02a1426f4bc8ba51492d67fd52bebdb775c66173bbb305e4a5d71379f22abc4d"
+                            }
+                          },
+                          "history": [
+                            "70c35ee015cbe13e7bc56fea8a20f0117d94f98e3f09b041b83acf657d0da1f0",
+                            "1d63e235a4b0d01ef8baacabaff9a13db7a44e4f475967b18b7c24e837255705",
+                            "4eaf14293a041546e43587d8a4a48c0126ec377b03cddefc910cca68344aaefe",
+                            "356bac4bab62d48a929b84faf26341a797efc9b252eea7274552673448680ae9",
+                            "4fc950b49e9b8b31a6fc59be80823590a62ce63091aa3b0094fc55a759fdc5ba",
+                            "491ef52a92eff8a9aad11cb9edee15055eb854ac194bcdc70a07fcc7665821df",
+                            "b8c6830a08709a8c6d68e0604d67bc8ae75a00279c67bdf8d45d58645b8fac84",
+                            "a5993d2b906d380f20b442dcb5efb2c98351730a5c01311279487b181793a955"
+                          ],
+                          "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                          "teacher": {
+                            "cost56.py": "f60a9264e26c2fd6ce719165abb75379d346487a89ceeb882ca3ed663f802725",
+                            "induct56.py": "853719edba58a090cbac5173a4aeae935cc4a014fab15dc121beabe4066994b8",
+                            "source56.py": "4fa0eec58059c0c9199a32099f6115c2921876b260c15efceb63b58af230cb19"
+                          }
+                        },
+                        "trial": {
+                          "buyer56.py": "6b0e0b4b80dbd4043b576a854e48be873d3ecfc087ebed3a4ac7f8bb3ec0ed9e",
+                          "grade56.py": "f2aa385cc7bb96f1e90b5a64a501071affda3c459d7acd160aa381fa150ee780",
+                          "meter56.py": "8cbdf0e85da2e417db80c639684ce3b481c6d609fc343a929f67576479f37bc7",
+                          "protocol.md": "e95abd01513ae46208cbee876848601f3c2db12943b2862b6f9a8d79029c85ce",
+                          "run56.py": "5c82455228aa3146076f3183374f0c1d0a5ce27a71665e33091b6110098d3935",
+                          "sixteenth56.py": "f5adc6b372faf1c4c074f712728d572867531d6bbb8d5e373a017a17c2bf715a",
+                          "union56.py": "4e588dfe9fa117bef1fe5bc1631b0d120e8bb7c9940b86e832cd5c6d5d31f781"
+                        }
+                      },
+                      "history": [
+                        "98d43cdd45f204c451c2f5a021177e44068fd982456fd2a45b2d9ddc42c4c50c",
+                        "34c77cf0496ebad48288ee70fce0586643245d51b8c7a22ab044c41342322fc8",
+                        "fb196e544352dbfe719822b283eda3f91355effc598119ef5a147e87c6f1a898",
+                        "0994abc64822e3a92eaba7038270b965f52510abfac766bd280e5126e38521ea",
+                        "670dd1fd85b866aa90902df9b52b090050e7ce3dc1826b3111fdadcb34212ec7",
+                        "20c8a20be4cfee77aa630c054c77a5f8d9498f4c8260eebee64268b128c4f257",
+                        "b9ed801da7321f75118d87f0f4fc128f3490fadd9b290ff4b57d67170a428817",
+                        "c717a576eaf41b326ff529e6e247ad663ea233bc12d58fa52034d95e476bfe56"
+                      ],
+                      "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                      "teacher": {
+                        "engine57.py": "7553ff738832c585f8d4bc697602932d484836153335df2b32a40fd43924afbb",
+                        "game57.py": "2fa429a55211fcd452419e7a0e513c53deb9e95a89f4a6ebc5e95ac4779a8c75",
+                        "induct57.py": "47f64e7c09c6a0c3d59d25f697d286c090ff354f43dc0911a22ba22acf08bac5",
+                        "source57.py": "60153ea9220c89202f0dd700ea7e0374ebcc5a3c2bb807e092bfaf2662e5f1c4"
+                      }
+                    },
+                    "trial": {
+                      "buyer57.py": "78865ecf5b89bef9d40376d2f5cb0f931ba9a60a909a1eb7df9cfa039c218fcf",
+                      "grade57.py": "a11956102c7aa2ad4c71127a751956a71367b729e5c60079e0892592840fc7ef",
+                      "meter57.py": "e7837bc28561e7621526e11ba181d12bf9ea390f129b08c3e4944cb74fc41839",
+                      "protocol.md": "525b47112a3a75524381b564194e142ac0739bd391bdcad1a46a4b0547af68ed",
+                      "run57.py": "ec9c0f08d9279dfef29eb22685a93b28ad4d71ed53d456f30921b812fd4c33d1",
+                      "seventeenth57.py": "c8c859f7f91ed4c7ed8dcbe0595e0c903f5edb3b1e3d187faf224f2717a8e702"
+                    }
+                  },
+                  "teacher": {
+                    "calendar58.py": "102747a9f9d84c7160c8b0d82b9ec8f0005f90018a4b80b4b323fa4b6d2ea3da",
+                    "induct58.py": "fa19c999b630ac00b494bcb67f6bff9f07497c3b3f026316f683b71caf354cd2",
+                    "returns58.py": "df31b445545b1db9723e693d97556c3013a407643a7a5aeb0fe04ba9f79c3dd6",
+                    "source58.py": "bd4dec2410a108ca02c21676ca5c2ffc0d6a49e9be3c98f0e630cd20b204b821"
+                  }
+                },
+                "trial": {
+                  "buyer58.py": "9a0aaf4c6bd8af67b6410e74563884af882c92f17b90da0f323e267442538c75",
+                  "eighteenth58.py": "c2105d277deb715fbdfc469a8f4c083a1f32980344467fe0615a33ec0e94a474",
+                  "grade58.py": "36066e76c3a4d2329f1abf9f54577a8342dac7b3f6faaca615d47e97e1403c11",
+                  "meter58.py": "b1ff5c7c8df8905252cc99ae2bc25d83169474720e4cb153f02b5f359c7c881b",
+                  "protocol.md": "dd36bc08801b2f545d999aef2bccab233009feb85c79c022e616fd7ab634bd9f",
+                  "run58.py": "8c0a133ec828039b6a6848a3bf40ba633a15cdc378bc08596a5bc433bbb6da47"
+                }
+              },
+              "teacher": {
+                "grammar59.py": "c20cd15e70e67b0ee9aa50c6b86fb8c281a55096f0767261c2967f64b8dc0568",
+                "induct59.py": "25acd4672237bab0498507f74234c87b307a660b8035fef71910494a0eeac549",
+                "source59.py": "84d5b2520e0a6c4a5ddb5350dee2fc26404522b3cf09409ccebaef1528fa4f49"
+              }
+            },
+            "trial": {
+              "ask59.py": "94569c99bcf7983c48727761607420f4039247c0c64554203ad5ddc70e85b801",
+              "buyer59.py": "4a6b39fc359ccbec5d8e3e3ccbaceb500a9fa41f9ebbacb8a541e3120e688cf9",
+              "grade59.py": "fadf84e1c71abdba69e506db6c038d12575fde7b312f0a569e52543eff2f7efa",
+              "meter59.py": "91336dd2c1a465a00a258e511cba143ccf609706e33ff4b2b13499d0afc2fcbe",
+              "network59.py": "4001827a2d26a53eaedc19b42cdcfa372c38ab5c17f66d22a9d0c7116621e90b",
+              "nineteenth59.py": "51f449bebe8b1fb80f0040adee9bc47af108781c1fd89230a9ba777a89867412",
+              "protocol.md": "e3e5bfcc0b576cc7b106d6ccbe0cf3c73a6c953a0e2886178fca5f2c637f80a9",
+              "run59.py": "868423ec961896fc739fee4a3d9ce1d04af5aa85385d8e2619a153b56920f71d"
+            }
+          },
+          "school": {
+            "schedule60.py": "0180d821bebd285e0c4f78743f0ebebffda404598988f2cdf69dbea24c72ec57",
+            "source60.py": "1efd74b7c2175474bfac2f51c776a5fb9e703e778a9a5b1213aae6baa0ef8f76",
+            "train60.py": "e1733fd4e3367f60b1ca34999a6a6da36016962da17610e4865b43a2707a7374"
+          },
+          "writer": {
+            "anonymous60.py": "a04a8e5afeb027bdccae75d3b7d20ef2780e92cd744e257c8499e909c99e8fd6",
+            "backend60.py": "48ae3093bf92b97e6d738c5a236dab1acea63bc6d589812d8cad23d3457eafcf",
+            "writer60.py": "a6a2aa18286a578637e80fcd1410bacfeaefc5396555a5349e938a822e728f63"
+          }
+        },
+        "trial": {
+          "buyer60.py": "a9b8be01da9c24c5a40f081a2dc2ebc6c1e74939c9ae44cba623105afd3926e2",
+          "grade60.py": "230d4ef43b7f7ab4a78906a79c65a79324d432097ccb4b79f5837bf4ee7c77d8",
+          "meter60.py": "75bee6fb5a6261d7dd31d1eda242550ddde5b888173a6521c1cdf6ab75de67f0",
+          "protocol.md": "eac883d25e51d1249761634e079855a848942d9b47afe7b59edf5722108f84f9",
+          "run60.py": "9d1fc031c78208c9b1e04a528dc71be74e11ecce84716b863933283ee8be83d7",
+          "transfer60.py": "4782872731e05a56ace50be05ee2915541cf5a16c9b0887d8e2cf6c280e991ca"
+        }
+      },
+      "school": "78492f64f7100df901249ead9b919071b3b304bcf52f495cce8aeb80f588d37d",
+      "source": "e32310c2a74c5d25f092ba95230b2ca89abe006557e86ec193e89c84aad1a7e6"
+    },
+    "61": {
+      "inputs": {
+        "previous": {
+          "source": {
+            "source": {
+              "previous": {
+                "parent": {
+                  "source": {
+                    "earlier": {
+                      "source": {
+                        "earlier": {
+                          "source": {
+                            "earlier": {
+                              "source": {
+                                "earlier": {
+                                  "source": {
+                                    "earlier": {
+                                      "source": {
+                                        "earlier": {
+                                          "source": {
+                                            "earlier": {
+                                              "source": {
+                                                "history": "aee4b56b54e8d1a2cdd5cb5b40d06ba34069df8d19855be9aa5feefcd89d9c6a",
+                                                "parent": {
+                                                  "code": {
+                                                    "archive51.py": "1933944ce82fe91afa7db6f12547113d9bee1611416b5c62cfcb57defc0454c8",
+                                                    "frame51.py": "71b60514796e811e852dfd2c34ec8758bd5d2e98128547d35dafaeb4f91fbd1d",
+                                                    "grade51.py": "18bea23445a9ec0bb833ece0188f15eaf32170ccdfd3330978f0eb725d2b47a7",
+                                                    "identify51.py": "97c90c082e2c26c893cac90b303a0c42c1c406e0c3fa6c617c47d2bf5f2628cc",
+                                                    "protocol.md": "ba05b7d8b3d1ffeefecd9c0233c0eab53cff9dee6b6905e6940a56b2563995b9",
+                                                    "quotient51.py": "c3762d261199a4676c77201ba0f5566f8f84753f80cd677e7d181cc856cc761f",
+                                                    "reference51.py": "1d705b7213b1d5387ad9e3b2875f5436835c44591941ab64010d0bcd0b921b44",
+                                                    "run51.py": "a4a837d35c5fdbb3644fa05bf8b1a348141a2b2d991c17ac056e79cf52ecb0d7"
+                                                  },
+                                                  "history": "aee4b56b54e8d1a2cdd5cb5b40d06ba34069df8d19855be9aa5feefcd89d9c6a",
+                                                  "prior": {
+                                                    "source": {
+                                                      "current": {
+                                                        "blind50.py": "5f71b9e98115179e87475cecd92ad97a3fadcf8701b93cbe7f5242095961ac01",
+                                                        "distances50.py": "8ca148393b5a015600bd14ee2cda051b03e235c294121da08ea1c0233d492f9b",
+                                                        "fit50.py": "526e397800cfa709880cd4d611b94c2f026d92a70a4da23e750cb924002ed3a0",
+                                                        "induct50.py": "c11eb0649ed6e5dac2435378e22369955b91d5e367c959fda86c7964043761d6"
+                                                      },
+                                                      "parent": {
+                                                        "learning": {
+                                                          "bridge": "eacd609b9a224c90b3d47d977658edc46fd7332ff7700dab4a33855c1eafbf1b",
+                                                          "direct": {
+                                                            "apprentice49.py": "86fb0c2429520b37080b40b379e35015b1e63902ddddef3c219ed78c79fa9a61",
+                                                            "bridge49.py": "4e0bfdebdb418e4035b6ddff2a1af56c42334adf4b6cd26b787a9e9711347f22",
+                                                            "contrast49.py": "7a1138998cc0f60582bcf52cdc09590128277823c2a2abf0262a3696da0aa35b",
+                                                            "fit49.py": "d5e5b5f277c2f5df7ca88d2b54a62a618f6bb44bbbf34f0c2a0bea9e69f4d34f"
+                                                          },
+                                                          "previous": {
+                                                            "current": {
+                                                              "adversary48.py": "ab3618d5609d36e3cb0e0657d8b8b031af173e177241b4b47974a198b8f721e4",
+                                                              "buyer48.py": "0f3bc39d12de17b77116fa915e38365ac5b38efdbe7b9bbbdd633517458f0e15",
+                                                              "course48.py": "be8d1afa66a825e5c6e94292728fa9ad17a02bc863fe3eae96420a1db5724484",
+                                                              "fit48.py": "263c4a67a0ee3fdefbd7e8f3df52f2d2474bfbba65628679603f16e09ef92fe7",
+                                                              "sensor48.py": "8577e7aece262f7b3cb411811a9944e2caa7cd934a53e4d26334a7bca425abd5",
+                                                              "transfer48.py": "2646cedcdc8e7a711406f793c2510143c7011466fd175bb787369f487c04c1f3"
+                                                            },
+                                                            "inherited": {
+                                                              "eighth47.py": "5deec8dfcedb32ba3d109ca3c2425570fbe7613674afc4e0159010cbcd078979",
+                                                              "links47.py": "02275b550889b1ec8b5062a0dee09b0a52e34498e267346fe0e0aa3d48ccad0a",
+                                                              "rivals47.py": "621ad3f36869c2d2f4bd279440890ee72216b2823f243b6cc741aec5e2a7ffd1"
+                                                            },
+                                                            "prior": "e12bdd54da738adae2fe0bedb81a56c14970729222b5aaaa307d185410ff400d"
+                                                          }
+                                                        },
+                                                        "peer": "8dcbf98861e8fefd479a987c4f5c2632dede380f80d16f675893ae96e2edb4b8",
+                                                        "previous": {
+                                                          "previous": {
+                                                            "current": {
+                                                              "acquire47.py": "c14c6b729e2099d214501ae5c184bab0b329c0474a6f4a16696b2f664ab27cc0",
+                                                              "eighth47.py": "5deec8dfcedb32ba3d109ca3c2425570fbe7613674afc4e0159010cbcd078979",
+                                                              "grade47.py": "22be7c15e4113d71a9803ecaf206f2d9875238b8c589e00adde33e71d49a78f4",
+                                                              "links47.py": "02275b550889b1ec8b5062a0dee09b0a52e34498e267346fe0e0aa3d48ccad0a",
+                                                              "protocol.md": "798581e00cc0965f92748d8bb4ae0a6e12ed6c7d07427443be953ec4b69e942d",
+                                                              "rivals47.py": "621ad3f36869c2d2f4bd279440890ee72216b2823f243b6cc741aec5e2a7ffd1",
+                                                              "run47.py": "90770c80c4f8a3eb7a454ac58326f2af57d079378e8cd19167b223aad7ed7fd9"
+                                                            },
+                                                            "previous": {
+                                                              "ancestor": {
+                                                                "buyer45.py": "54d99d94984ca24a7c3e364263f19e0f6deb8e387fba26b7518cb2b36e6f5d8b",
+                                                                "fork45.py": "653fd13f61693a752e2b67fddb426a27d01052192b23c93a13d3b3f2b6fca0e4",
+                                                                "pair45.py": "8cf30cfb17c9f5b8b754dd95629f1584434e9becffedafa53a703343decd8e53",
+                                                                "pair_protocol.md": "b233abc59f9519ccdf4e9c012ec56472e0035b20c2a92ce222b34e98612a982d",
+                                                                "peer45.py": "255dfabfa2dd33030b261b01090d427bccac697e604a94b0f52d158d6402a21a",
+                                                                "trial45.py": "296f2075ec7ef93be5b0caa041caebe8caa151e17f2226a998cceeaf8916ee14"
+                                                              },
+                                                              "buyer": "c663329474f382e391811993aef4e6bfa002124ae409040f5d5a71db0cf7c413",
+                                                              "induction": {
+                                                                "fit46.py": "ab05e2ca64971b09239547fd4e622a7ec340602bc86cc33d011505820b6b27b5",
+                                                                "fork45.py": "653fd13f61693a752e2b67fddb426a27d01052192b23c93a13d3b3f2b6fca0e4",
+                                                                "link45.py": "a0717b30f1a26b4f0454134d36b8b8680123741769c8944c1e67c6542f156790",
+                                                                "link46.py": "a913fb2e9e7cc41fe569093cde22de5228f105dfc0272d366575ffbb70a3c5e1",
+                                                                "memory45.py": "e68d9e9fd2e2beb6098781d93b3ae7be9061f8dfd827f3b7f1f3c3608e3a1dee",
+                                                                "rivals46.py": "fd88c1bbb323cc38a449f9bce31d0d12164faf87d8bc8a561102091051df90b2",
+                                                                "synthesize45.py": "8dc18e98a9d4e6bcfa00c3442081067dbc34135f17e64ea0c676aee1a5a7256c",
+                                                                "worlds46.py": "e12bdd54da738adae2fe0bedb81a56c14970729222b5aaaa307d185410ff400d"
+                                                              },
+                                                              "protocol": "d6815120d48cb565c5864135be8d69d9ec81d1b1e658ea4b1e100e727792453e",
+                                                              "run": "875d3261e0da0552b74cc5051e205a71f2f12fedb9b7c59bde2a3e0aa1c3b69d"
+                                                            }
+                                                          },
+                                                          "test": {
+                                                            "grade48.py": "989c631d54158418937d40a21121d49ee54eb26d26e891c296b6e0a628b7e10b",
+                                                            "instrument48.py": "51a5c9ce4b994b4506b58eac929d68914c61b251d8d081f9e1e35cc2fa869df8",
+                                                            "ninth48.py": "eacd609b9a224c90b3d47d977658edc46fd7332ff7700dab4a33855c1eafbf1b",
+                                                            "protocol.md": "415d59949cb1f56dfd7c48c9460c9ef139c0a4b6626fc28fb434413162ea3f36",
+                                                            "run48.py": "d85ad5ddd610d246c3684c57314d09e0ec3825c15ee5c4d991abcc32481c0a21"
+                                                          },
+                                                          "training": {
+                                                            "current": {
+                                                              "adversary48.py": "ab3618d5609d36e3cb0e0657d8b8b031af173e177241b4b47974a198b8f721e4",
+                                                              "buyer48.py": "0f3bc39d12de17b77116fa915e38365ac5b38efdbe7b9bbbdd633517458f0e15",
+                                                              "course48.py": "be8d1afa66a825e5c6e94292728fa9ad17a02bc863fe3eae96420a1db5724484",
+                                                              "fit48.py": "263c4a67a0ee3fdefbd7e8f3df52f2d2474bfbba65628679603f16e09ef92fe7",
+                                                              "sensor48.py": "8577e7aece262f7b3cb411811a9944e2caa7cd934a53e4d26334a7bca425abd5",
+                                                              "transfer48.py": "2646cedcdc8e7a711406f793c2510143c7011466fd175bb787369f487c04c1f3"
+                                                            },
+                                                            "inherited": {
+                                                              "eighth47.py": "5deec8dfcedb32ba3d109ca3c2425570fbe7613674afc4e0159010cbcd078979",
+                                                              "links47.py": "02275b550889b1ec8b5062a0dee09b0a52e34498e267346fe0e0aa3d48ccad0a",
+                                                              "rivals47.py": "621ad3f36869c2d2f4bd279440890ee72216b2823f243b6cc741aec5e2a7ffd1"
+                                                            },
+                                                            "prior": "e12bdd54da738adae2fe0bedb81a56c14970729222b5aaaa307d185410ff400d"
+                                                          }
+                                                        },
+                                                        "trial": {
+                                                          "grade49.py": "e0c9437f1b4d192cac9dd932228e6d79a4d25e3205e743c28b8025c64aff3efb",
+                                                          "meter49.py": "189e7f6dab6a48b57ea6efad37736dc197b3dd9b022a8b27b578f2f7ef47f8cd",
+                                                          "protocol.md": "c6740b7efd137ba696f8d7a2b2cb17f8e63a31268c588611767fb73029b24f5c",
+                                                          "run49.py": "b8edceea6b9e4c6f5b4411f04006e6f749d5e567677fb5feb3573a742121317a",
+                                                          "tenth49.py": "ebdc562c4111622d0c3e5a3ccd8f51c86d8805e88ea28539dd8e2bc8953257ed"
+                                                        }
+                                                      }
+                                                    },
+                                                    "trial": {
+                                                      "eleventh50.py": "1099cc3e0a8b69441e6c7709429c01b998bc25d8b3b6187ec4d81ba78d1028b7",
+                                                      "grade50.py": "ad4d3a9cd77e172fec14ba44a271e6699548aa28fedf2bde103c15b2943a8669",
+                                                      "grow50.py": "20fde84ec5c48bfeab8047c2f091e1edf23d4d5c93754761a793fbfc44966bbc",
+                                                      "meter50.py": "086369be6ea1c6d9d07860ec1e124748136864c18aff41e4a71fb3ce0e24823f",
+                                                      "protocol.md": "56096afce44d411b9b17cb7ee1b3b45a7f5e1ffc7d4ea776838c7bcee14c8b74",
+                                                      "run50.py": "cd523f896255703773b4e683bf6fa3802f4caf065abae7be3789467296e0a854"
+                                                    }
+                                                  },
+                                                  "sensor": "f075d5f822aab1a9e0b166b1f023dfd4a61b2d9c51c474f73e3cd0e3b2477c05",
+                                                  "tape": "e25317f7580c41d72736bce8455abe6596fc59ec4fcbca860c00d3deffad5f86"
+                                                },
+                                                "reader": "7849e7bfa961dfc0bc1409513a5157ec1b9206decfbd8bd701b396e82abdc76d",
+                                                "teacher": {
+                                                  "family52.py": "97d19b689341d5f292b32ef07602ab094c189c5f1a9a7610120fccca22c47037",
+                                                  "induct52.py": "8bd12e1a44a9b033f63b73a8d42a574ff3edad59e3c8a2e130e3995857c57904",
+                                                  "lesson52.py": "54a15cd2b5084f610a30e533af4ec3e54b234d3d46332edd9823d77760afdf8a"
+                                                }
+                                              },
+                                              "trial": {
+                                                "grade52.py": "f5b69133db858c61854ef9c443dad5c98958d5782b1a78d5a6b4dbccfb26a3d3",
+                                                "meter52.py": "a8560c4b5b8861165311b3dea79c96627279e6677266eeb7e717e44055881589",
+                                                "protocol.md": "84066054d5b12f3b6ab5bc54d72ed32f3a4892e06b91b410efb7fce194e09fe8",
+                                                "run52.py": "e3a8b6babd7cc65b679a4071dc0b8bc6560bbef435add36475c34bb5f344115c",
+                                                "target52.py": "3c2ba41273de1f8eb92a9567b23bcfd6ff54bda75173efb3a2eb7ed3581891a1",
+                                                "twelfth52.py": "870f70fdeb022303d5ad908c0a6ff75eed8ca4c775826629afd9b14ac639d89d",
+                                                "twins52.py": "dbab8521c7b50d6c7974974c6ddd766bb4f4eb380384c4c0b5ada0316f3a66cc"
+                                              }
+                                            },
+                                            "history": [
+                                              "99e7d068b446b2bccd37b8252febe6d8f81db71f1c133e813e3b2d9724c98b17",
+                                              "738f3bd5229d2cc165d80aec3d0a0b9d1ada8f91abce029207c1abb0037f20d5",
+                                              "77b508a058d7afe03adfde3fea32b3cbb7b72891697b1ad4f39e89b48403b628",
+                                              "5390ae2fc6b42b1b5e4d50078f787b2e9ed21911f5fbd0b696c536a7590f92a6"
+                                            ],
+                                            "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                                            "teacher": {
+                                              "clock53.py": "fad2648c24ffa1a8a9ad1e1895775c1498cf6926b0740d8a53b9a7e9be69dadf",
+                                              "induct53.py": "efc1991fc260551b2c286483164fce20b72341f6a96df5256774bb57e301028d",
+                                              "source53.py": "09cbb2e5927e730cc2f0231fc84f4017375176c595ec7f1440ba3233d3efe5f8"
+                                            }
+                                          },
+                                          "trial": {
+                                            "buyer53.py": "533cd20b935a49d9cf9f6af989f9d783226388f040dbae03b1efedfeebe59603",
+                                            "grade53.py": "aa77af560f964d28c5fde0a7e814325ca3748d31ed9c040e22a932c7c71116be",
+                                            "meter53.py": "c56a8292da3359836b25f3c600829c266c19199bb72735a4ff8a647dcd3d3b15",
+                                            "pairs53.py": "ad1986e2246079062d128c9254f2a8ec87dfcc55a06417f4e403d2c5172d5ee7",
+                                            "protocol.md": "53cb940c047aac9f6522bbcdc47849770fb9e75abdb65d2fc18e1bb1180baadf",
+                                            "run53.py": "af57eed6bf76a879cc2b5b11a0242351e945826ab8a9bbe2adcd3e7e18aab8a2",
+                                            "space53.py": "43e391e4a680ec2d598e1f36c3c5d6d16f3ed2ca0f65e58e14228c17bffd555b",
+                                            "thirteenth53.py": "dac461505eba94209fa13f379a8f093da6f593f3b5eaaadc38a0320b9219a75b"
+                                          }
+                                        },
+                                        "history": [
+                                          "67fa4f1bad1261116b7dabe136496e37c9f2d42f25819987e003a0f1d06a2ce3",
+                                          "fa23b5e60fa9452cb6510323657ce49dd4203065af512544c52c8ff8f584a584",
+                                          "26b4dc24470b94af04ceaec0c58f4a1b82139eb452b75fa797a5bcf0356fbf72",
+                                          "9d0e087542a339bf95750b6a9b7fe0091b36593d64d25d31643669592ed3990c"
+                                        ],
+                                        "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                                        "teacher": {
+                                          "family54.py": "11e5d9c17a35a9df67bf46a50ae2a02282a8bb3045c81ea0deeaadb5c7cf2b9a",
+                                          "invent54.py": "238d989d1c8d62203d84f4e14b61fb369dfe22be2e411263bef72162023af707",
+                                          "source54.py": "331f1b66307c7843d1b929a021222f23e0a09aadbf4194c5fa37ddc7a4f60971",
+                                          "timing54.py": "c2186d7fe9e3c270ef4b289da8a2c64bd3e6a535347cfca22c03b1913567b9c2"
+                                        }
+                                      },
+                                      "trial": {
+                                        "buyer54.py": "c3137c0360ed130e1c67c53c18a7a69e2ab03a3b041ea447039fafc71215ee1a",
+                                        "fourteenth54.py": "36cf2059c90a9224b062a265b575db28acde3563ce2ace65492d7c5f4c86e827",
+                                        "grade54.py": "872877db64e9abc2cd5169f54159913287eded62bb79254e6f4c604ea00d8db6",
+                                        "lags54.py": "f99e24a390287966797f6aab729d6f16abbbc1795babecf8511566bfeca4d816",
+                                        "meter54.py": "3767252ead18936fd7da5225201940019ed3bb00691b75e984f4381130c02e7a",
+                                        "protocol.md": "60f2ce211cc63e9746f01913a8380f124d0a3b3fc7033da259036d198bcb121f",
+                                        "run54.py": "dc83a9ff7a4b99a5b408683c3c9693b47174b4182225532b73d1a65e8aab2f33"
+                                      }
+                                    },
+                                    "history": [
+                                      "d3755ca8634502c9b03d11493e10732914bae0363ef87fe96aeced22c9b57bff",
+                                      "2d898adaa54a200de5ac8b75587c876c85428f2b1cb69349f2c2b812ec1f0312",
+                                      "4104bc892e96f23a2d4b381d1d2ef058682eb80a8c2b6e7b132556aadfae06d9",
+                                      "6fbc2b73bb6f40e430f90feeb95289b282c11e433e4eac28ba4c95b92511d20c",
+                                      "5514befc6a7c70284fa4862646a41ad23780e8d1ceb4fe777238d3b798eec789",
+                                      "61b4671917b85959187be094d6f2ad341c933fca1d622cd32c5d4627e1c9dea0",
+                                      "3738513b8e61da1de8810f7d6382a3d3710761894e8a33f002cacc28f54ad35e",
+                                      "cfa80724686be853ffd3c285e3e5ad081b2d860e7032be1b3136e0be6887b631"
+                                    ],
+                                    "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                                    "teacher": {
+                                      "induct55.py": "ce9bd6a485a932a10d7c8600b285bd5c515644faf229db7a5a0950159bf4fba0",
+                                      "laws55.py": "faf913fe98efedcb5d166d317f6f573c25edf2566232ef275637bf32e79d4728",
+                                      "source55.py": "c893b346833e8050786d074f97be8d064ac8e90f13b19aec17d2c381279e15f5",
+                                      "sparse55.py": "790e281700601aed128f80904c0ccd572abfeb56fa8864c15d958f0c062596f9"
+                                    }
+                                  },
+                                  "trial": {
+                                    "buyer55.py": "fc864c683ec5d054740852044a7e65b5c9c4ae24fc3d92398441472ea8233f54",
+                                    "fifteenth55.py": "4799435f9084b6400533c38f9cd1c9e65052621ee06f42bce183a3eba23d3abd",
+                                    "grade55.py": "24f8cde6e87eb6fb87c834a8c7092ef5608505de955b85cce566408ee0be7fdf",
+                                    "meter55.py": "dcaffd4229413c68c9fbe0503277b5901f4df77b4e4eba93820ec1ce7aac3c65",
+                                    "protocol.md": "27eeaf927ac4c6674eabc3271cc6b49497a3208886e8e7b7caca9dfe3a5dceca",
+                                    "run55.py": "02a1426f4bc8ba51492d67fd52bebdb775c66173bbb305e4a5d71379f22abc4d"
+                                  }
+                                },
+                                "history": [
+                                  "70c35ee015cbe13e7bc56fea8a20f0117d94f98e3f09b041b83acf657d0da1f0",
+                                  "1d63e235a4b0d01ef8baacabaff9a13db7a44e4f475967b18b7c24e837255705",
+                                  "4eaf14293a041546e43587d8a4a48c0126ec377b03cddefc910cca68344aaefe",
+                                  "356bac4bab62d48a929b84faf26341a797efc9b252eea7274552673448680ae9",
+                                  "4fc950b49e9b8b31a6fc59be80823590a62ce63091aa3b0094fc55a759fdc5ba",
+                                  "491ef52a92eff8a9aad11cb9edee15055eb854ac194bcdc70a07fcc7665821df",
+                                  "b8c6830a08709a8c6d68e0604d67bc8ae75a00279c67bdf8d45d58645b8fac84",
+                                  "a5993d2b906d380f20b442dcb5efb2c98351730a5c01311279487b181793a955"
+                                ],
+                                "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                                "teacher": {
+                                  "cost56.py": "f60a9264e26c2fd6ce719165abb75379d346487a89ceeb882ca3ed663f802725",
+                                  "induct56.py": "853719edba58a090cbac5173a4aeae935cc4a014fab15dc121beabe4066994b8",
+                                  "source56.py": "4fa0eec58059c0c9199a32099f6115c2921876b260c15efceb63b58af230cb19"
+                                }
+                              },
+                              "trial": {
+                                "buyer56.py": "6b0e0b4b80dbd4043b576a854e48be873d3ecfc087ebed3a4ac7f8bb3ec0ed9e",
+                                "grade56.py": "f2aa385cc7bb96f1e90b5a64a501071affda3c459d7acd160aa381fa150ee780",
+                                "meter56.py": "8cbdf0e85da2e417db80c639684ce3b481c6d609fc343a929f67576479f37bc7",
+                                "protocol.md": "e95abd01513ae46208cbee876848601f3c2db12943b2862b6f9a8d79029c85ce",
+                                "run56.py": "5c82455228aa3146076f3183374f0c1d0a5ce27a71665e33091b6110098d3935",
+                                "sixteenth56.py": "f5adc6b372faf1c4c074f712728d572867531d6bbb8d5e373a017a17c2bf715a",
+                                "union56.py": "4e588dfe9fa117bef1fe5bc1631b0d120e8bb7c9940b86e832cd5c6d5d31f781"
+                              }
+                            },
+                            "history": [
+                              "98d43cdd45f204c451c2f5a021177e44068fd982456fd2a45b2d9ddc42c4c50c",
+                              "34c77cf0496ebad48288ee70fce0586643245d51b8c7a22ab044c41342322fc8",
+                              "fb196e544352dbfe719822b283eda3f91355effc598119ef5a147e87c6f1a898",
+                              "0994abc64822e3a92eaba7038270b965f52510abfac766bd280e5126e38521ea",
+                              "670dd1fd85b866aa90902df9b52b090050e7ce3dc1826b3111fdadcb34212ec7",
+                              "20c8a20be4cfee77aa630c054c77a5f8d9498f4c8260eebee64268b128c4f257",
+                              "b9ed801da7321f75118d87f0f4fc128f3490fadd9b290ff4b57d67170a428817",
+                              "c717a576eaf41b326ff529e6e247ad663ea233bc12d58fa52034d95e476bfe56"
+                            ],
+                            "projection": "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a",
+                            "teacher": {
+                              "engine57.py": "7553ff738832c585f8d4bc697602932d484836153335df2b32a40fd43924afbb",
+                              "game57.py": "2fa429a55211fcd452419e7a0e513c53deb9e95a89f4a6ebc5e95ac4779a8c75",
+                              "induct57.py": "47f64e7c09c6a0c3d59d25f697d286c090ff354f43dc0911a22ba22acf08bac5",
+                              "source57.py": "60153ea9220c89202f0dd700ea7e0374ebcc5a3c2bb807e092bfaf2662e5f1c4"
+                            }
+                          },
+                          "trial": {
+                            "buyer57.py": "78865ecf5b89bef9d40376d2f5cb0f931ba9a60a909a1eb7df9cfa039c218fcf",
+                            "grade57.py": "a11956102c7aa2ad4c71127a751956a71367b729e5c60079e0892592840fc7ef",
+                            "meter57.py": "e7837bc28561e7621526e11ba181d12bf9ea390f129b08c3e4944cb74fc41839",
+                            "protocol.md": "525b47112a3a75524381b564194e142ac0739bd391bdcad1a46a4b0547af68ed",
+                            "run57.py": "ec9c0f08d9279dfef29eb22685a93b28ad4d71ed53d456f30921b812fd4c33d1",
+                            "seventeenth57.py": "c8c859f7f91ed4c7ed8dcbe0595e0c903f5edb3b1e3d187faf224f2717a8e702"
+                          }
+                        },
+                        "teacher": {
+                          "calendar58.py": "102747a9f9d84c7160c8b0d82b9ec8f0005f90018a4b80b4b323fa4b6d2ea3da",
+                          "induct58.py": "fa19c999b630ac00b494bcb67f6bff9f07497c3b3f026316f683b71caf354cd2",
+                          "returns58.py": "df31b445545b1db9723e693d97556c3013a407643a7a5aeb0fe04ba9f79c3dd6",
+                          "source58.py": "bd4dec2410a108ca02c21676ca5c2ffc0d6a49e9be3c98f0e630cd20b204b821"
+                        }
+                      },
+                      "trial": {
+                        "buyer58.py": "9a0aaf4c6bd8af67b6410e74563884af882c92f17b90da0f323e267442538c75",
+                        "eighteenth58.py": "c2105d277deb715fbdfc469a8f4c083a1f32980344467fe0615a33ec0e94a474",
+                        "grade58.py": "36066e76c3a4d2329f1abf9f54577a8342dac7b3f6faaca615d47e97e1403c11",
+                        "meter58.py": "b1ff5c7c8df8905252cc99ae2bc25d83169474720e4cb153f02b5f359c7c881b",
+                        "protocol.md": "dd36bc08801b2f545d999aef2bccab233009feb85c79c022e616fd7ab634bd9f",
+                        "run58.py": "8c0a133ec828039b6a6848a3bf40ba633a15cdc378bc08596a5bc433bbb6da47"
+                      }
+                    },
+                    "teacher": {
+                      "grammar59.py": "c20cd15e70e67b0ee9aa50c6b86fb8c281a55096f0767261c2967f64b8dc0568",
+                      "induct59.py": "25acd4672237bab0498507f74234c87b307a660b8035fef71910494a0eeac549",
+                      "source59.py": "84d5b2520e0a6c4a5ddb5350dee2fc26404522b3cf09409ccebaef1528fa4f49"
+                    }
+                  },
+                  "trial": {
+                    "ask59.py": "94569c99bcf7983c48727761607420f4039247c0c64554203ad5ddc70e85b801",
+                    "buyer59.py": "4a6b39fc359ccbec5d8e3e3ccbaceb500a9fa41f9ebbacb8a541e3120e688cf9",
+                    "grade59.py": "fadf84e1c71abdba69e506db6c038d12575fde7b312f0a569e52543eff2f7efa",
+                    "meter59.py": "91336dd2c1a465a00a258e511cba143ccf609706e33ff4b2b13499d0afc2fcbe",
+                    "network59.py": "4001827a2d26a53eaedc19b42cdcfa372c38ab5c17f66d22a9d0c7116621e90b",
+                    "nineteenth59.py": "51f449bebe8b1fb80f0040adee9bc47af108781c1fd89230a9ba777a89867412",
+                    "protocol.md": "e3e5bfcc0b576cc7b106d6ccbe0cf3c73a6c953a0e2886178fca5f2c637f80a9",
+                    "run59.py": "868423ec961896fc739fee4a3d9ce1d04af5aa85385d8e2619a153b56920f71d"
+                  }
+                },
+                "school": {
+                  "schedule60.py": "0180d821bebd285e0c4f78743f0ebebffda404598988f2cdf69dbea24c72ec57",
+                  "source60.py": "1efd74b7c2175474bfac2f51c776a5fb9e703e778a9a5b1213aae6baa0ef8f76",
+                  "train60.py": "e1733fd4e3367f60b1ca34999a6a6da36016962da17610e4865b43a2707a7374"
+                },
+                "writer": {
+                  "anonymous60.py": "a04a8e5afeb027bdccae75d3b7d20ef2780e92cd744e257c8499e909c99e8fd6",
+                  "backend60.py": "48ae3093bf92b97e6d738c5a236dab1acea63bc6d589812d8cad23d3457eafcf",
+                  "writer60.py": "a6a2aa18286a578637e80fcd1410bacfeaefc5396555a5349e938a822e728f63"
+                }
+              },
+              "trial": {
+                "buyer60.py": "a9b8be01da9c24c5a40f081a2dc2ebc6c1e74939c9ae44cba623105afd3926e2",
+                "grade60.py": "230d4ef43b7f7ab4a78906a79c65a79324d432097ccb4b79f5837bf4ee7c77d8",
+                "meter60.py": "75bee6fb5a6261d7dd31d1eda242550ddde5b888173a6521c1cdf6ab75de67f0",
+                "protocol.md": "eac883d25e51d1249761634e079855a848942d9b47afe7b59edf5722108f84f9",
+                "run60.py": "9d1fc031c78208c9b1e04a528dc71be74e11ecce84716b863933283ee8be83d7",
+                "transfer60.py": "4782872731e05a56ace50be05ee2915541cf5a16c9b0887d8e2cf6c280e991ca"
+              }
+            },
+            "training": {
+              "induct61.py": "4eda6df5b029df89223837992b492b1069f457c195aa8a554a05a47db51e409e",
+              "search61.py": "9c92d10e43bc6ec8dba9554c2f93de8de6775ec32e470c4ab80afab965f1c2d9",
+              "source61.py": "4f11aa135af6105af056db684964da8d92103430ceed5c3c78d5d41d82914176"
+            }
+          },
+          "writer": {
+            "stack61.py": "d23848ebc94261610d38e2c777ca311e1d2468fffbdd82997840951a2f12b71f",
+            "writer61.py": "a5108ef3bee2fa147722007215b55f50f826288bb133318bd29db8778448b588"
+          }
+        },
+        "trial": {
+          "buyer61.py": "603db08eb240dff8f879c191717650cec6ca0b703fee8ebd931cd7b0cb01b2a5",
+          "grade61.py": "1851df99025a7ab2ec6e527ce35b9517b2998ce77d609292775c180d331873b3",
+          "meter61.py": "dfed826c8fdfbcad9b17c4b8c02e9c1096f9cc22fdf75a40b19d037bd2a7f2cd",
+          "protocol.md": "4f034a1861e88825d23eab16c1ce6c071e963636bb9a8df95beecc71ea5b0556",
+          "run61.py": "44594d3c97d79d939f2d80bcca3c9757cf882ffb394af352b8943728f191e914",
+          "transfer61.py": "bc52c7a5d699487e87785e3cfc5ec735cb7f8d388da91beda327b36807903890"
+        }
+      },
+      "school": "bdc20d37bd564d3d4eb76dbbfbc800eb2a9bc9b7eab5fe5919282dd111e90225",
+      "source": "e27af7743f63ae8dff672c03c51f09cd96c29d71eef8899252ec291a44791e75"
+    }
+  },
+  "targets": {
+    "0180d821bebd285e0c4f78743f0ebebffda404598988f2cdf69dbea24c72ec57": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/inventing_a_reference/schedule60.py",
+    "02275b550889b1ec8b5062a0dee09b0a52e34498e267346fe0e0aa3d48ccad0a": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_refutations/links47.py",
+    "02a1426f4bc8ba51492d67fd52bebdb775c66173bbb305e4a5d71379f22abc4d": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/run55.py",
+    "086369be6ea1c6d9d07860ec1e124748136864c18aff41e4a71fb3ce0e24823f": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/challenging_consensus/meter50.py",
+    "0994abc64822e3a92eaba7038270b965f52510abfac766bd280e5126e38521ea": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/predict56_3.holo",
+    "09cbb2e5927e730cc2f0231fc84f4017375176c595ec7f1440ba3233d3efe5f8": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/source53.py",
+    "0f3bc39d12de17b77116fa915e38365ac5b38efdbe7b9bbbdd633517458f0e15": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/acquiring_from_zero/buyer48.py",
+    "102747a9f9d84c7160c8b0d82b9ec8f0005f90018a4b80b4b323fa4b6d2ea3da": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_test_its_clock/calendar58.py",
+    "1099cc3e0a8b69441e6c7709429c01b998bc25d8b3b6187ec4d81ba78d1028b7": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/challenging_consensus/eleventh50.py",
+    "11e5d9c17a35a9df67bf46a50ae2a02282a8bb3045c81ea0deeaadb5c7cf2b9a": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/family54.py",
+    "1851df99025a7ab2ec6e527ce35b9517b2998ce77d609292775c180d331873b3": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_must_be_known/grade61.py",
+    "189e7f6dab6a48b57ea6efad37736dc197b3dd9b022a8b27b578f2f7ef47f8cd": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_compare_handles/meter49.py",
+    "18bea23445a9ec0bb833ece0188f15eaf32170ccdfd3330978f0eb725d2b47a7": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_the_horizon/grade51.py",
+    "1933944ce82fe91afa7db6f12547113d9bee1611416b5c62cfcb57defc0454c8": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_the_horizon/archive51.py",
+    "1d63e235a4b0d01ef8baacabaff9a13db7a44e4f475967b18b7c24e837255705": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/predict55_1.holo",
+    "1d705b7213b1d5387ad9e3b2875f5436835c44591941ab64010d0bcd0b921b44": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_the_horizon/reference51.py",
+    "1efd74b7c2175474bfac2f51c776a5fb9e703e778a9a5b1213aae6baa0ef8f76": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/inventing_a_reference/source60.py",
+    "20c8a20be4cfee77aa630c054c77a5f8d9498f4c8260eebee64268b128c4f257": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/predict56_5.holo",
+    "20fde84ec5c48bfeab8047c2f091e1edf23d4d5c93754761a793fbfc44966bbc": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/challenging_consensus/grow50.py",
+    "22be7c15e4113d71a9803ecaf206f2d9875238b8c589e00adde33e71d49a78f4": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_refutations/grade47.py",
+    "230d4ef43b7f7ab4a78906a79c65a79324d432097ccb4b79f5837bf4ee7c77d8": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/inventing_a_reference/grade60.py",
+    "238d989d1c8d62203d84f4e14b61fb369dfe22be2e411263bef72162023af707": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/invent54.py",
+    "24f8cde6e87eb6fb87c834a8c7092ef5608505de955b85cce566408ee0be7fdf": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/grade55.py",
+    "255dfabfa2dd33030b261b01090d427bccac697e604a94b0f52d158d6402a21a": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_memory/peer45.py",
+    "25acd4672237bab0498507f74234c87b307a660b8035fef71910494a0eeac549": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_agreement/induct59.py",
+    "263c4a67a0ee3fdefbd7e8f3df52f2d2474bfbba65628679603f16e09ef92fe7": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/acquiring_from_zero/fit48.py",
+    "2646cedcdc8e7a711406f793c2510143c7011466fd175bb787369f487c04c1f3": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/acquiring_from_zero/transfer48.py",
+    "26b4dc24470b94af04ceaec0c58f4a1b82139eb452b75fa797a5bcf0356fbf72": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/predict53_2.holo",
+    "27eeaf927ac4c6674eabc3271cc6b49497a3208886e8e7b7caca9dfe3a5dceca": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/protocol.md",
+    "296f2075ec7ef93be5b0caa041caebe8caa151e17f2226a998cceeaf8916ee14": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_memory/trial45.py",
+    "2d898adaa54a200de5ac8b75587c876c85428f2b1cb69349f2c2b812ec1f0312": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/predict54_1.holo",
+    "2fa429a55211fcd452419e7a0e513c53deb9e95a89f4a6ebc5e95ac4779a8c75": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_its_own_tests/game57.py",
+    "331f1b66307c7843d1b929a021222f23e0a09aadbf4194c5fa37ddc7a4f60971": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/source54.py",
+    "34c77cf0496ebad48288ee70fce0586643245d51b8c7a22ab044c41342322fc8": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/predict56_1.holo",
+    "356bac4bab62d48a929b84faf26341a797efc9b252eea7274552673448680ae9": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/predict55_3.holo",
+    "36066e76c3a4d2329f1abf9f54577a8342dac7b3f6faaca615d47e97e1403c11": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_test_its_clock/grade58.py",
+    "36cf2059c90a9224b062a265b575db28acde3563ce2ace65492d7c5f4c86e827": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/fourteenth54.py",
+    "3738513b8e61da1de8810f7d6382a3d3710761894e8a33f002cacc28f54ad35e": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/predict54_6.holo",
+    "3767252ead18936fd7da5225201940019ed3bb00691b75e984f4381130c02e7a": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/meter54.py",
+    "3c2ba41273de1f8eb92a9567b23bcfd6ff54bda75173efb3a2eb7ed3581891a1": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/target52.py",
+    "4001827a2d26a53eaedc19b42cdcfa372c38ab5c17f66d22a9d0c7116621e90b": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_agreement/network59.py",
+    "4104bc892e96f23a2d4b381d1d2ef058682eb80a8c2b6e7b132556aadfae06d9": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/predict54_2.holo",
+    "415d59949cb1f56dfd7c48c9460c9ef139c0a4b6626fc28fb434413162ea3f36": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/acquiring_from_zero/protocol.md",
+    "43e391e4a680ec2d598e1f36c3c5d6d16f3ed2ca0f65e58e14228c17bffd555b": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/space53.py",
+    "44594d3c97d79d939f2d80bcca3c9757cf882ffb394af352b8943728f191e914": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_must_be_known/run61.py",
+    "4782872731e05a56ace50be05ee2915541cf5a16c9b0887d8e2cf6c280e991ca": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/inventing_a_reference/transfer60.py",
+    "4799435f9084b6400533c38f9cd1c9e65052621ee06f42bce183a3eba23d3abd": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/fifteenth55.py",
+    "47f64e7c09c6a0c3d59d25f697d286c090ff354f43dc0911a22ba22acf08bac5": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_its_own_tests/induct57.py",
+    "48ae3093bf92b97e6d738c5a236dab1acea63bc6d589812d8cad23d3457eafcf": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/inventing_a_reference/backend60.py",
+    "491ef52a92eff8a9aad11cb9edee15055eb854ac194bcdc70a07fcc7665821df": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/predict55_5.holo",
+    "4a6b39fc359ccbec5d8e3e3ccbaceb500a9fa41f9ebbacb8a541e3120e688cf9": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_agreement/buyer59.py",
+    "4e0bfdebdb418e4035b6ddff2a1af56c42334adf4b6cd26b787a9e9711347f22": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_compare_handles/bridge49.py",
+    "4e588dfe9fa117bef1fe5bc1631b0d120e8bb7c9940b86e832cd5c6d5d31f781": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/union56.py",
+    "4eaf14293a041546e43587d8a4a48c0126ec377b03cddefc910cca68344aaefe": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/predict55_2.holo",
+    "4eda6df5b029df89223837992b492b1069f457c195aa8a554a05a47db51e409e": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_must_be_known/induct61.py",
+    "4f034a1861e88825d23eab16c1ce6c071e963636bb9a8df95beecc71ea5b0556": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_must_be_known/protocol.md",
+    "4f11aa135af6105af056db684964da8d92103430ceed5c3c78d5d41d82914176": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_must_be_known/source61.py",
+    "4fa0eec58059c0c9199a32099f6115c2921876b260c15efceb63b58af230cb19": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/source56.py",
+    "4fc950b49e9b8b31a6fc59be80823590a62ce63091aa3b0094fc55a759fdc5ba": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/predict55_4.holo",
+    "51a5c9ce4b994b4506b58eac929d68914c61b251d8d081f9e1e35cc2fa869df8": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/acquiring_from_zero/instrument48.py",
+    "51f449bebe8b1fb80f0040adee9bc47af108781c1fd89230a9ba777a89867412": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_agreement/nineteenth59.py",
+    "525b47112a3a75524381b564194e142ac0739bd391bdcad1a46a4b0547af68ed": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_its_own_tests/protocol.md",
+    "526e397800cfa709880cd4d611b94c2f026d92a70a4da23e750cb924002ed3a0": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/challenging_consensus/fit50.py",
+    "533cd20b935a49d9cf9f6af989f9d783226388f040dbae03b1efedfeebe59603": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/buyer53.py",
+    "5390ae2fc6b42b1b5e4d50078f787b2e9ed21911f5fbd0b696c536a7590f92a6": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/predict52_3.holo",
+    "53cb940c047aac9f6522bbcdc47849770fb9e75abdb65d2fc18e1bb1180baadf": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/protocol.md",
+    "54a15cd2b5084f610a30e533af4ec3e54b234d3d46332edd9823d77760afdf8a": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/lesson52.py",
+    "54d99d94984ca24a7c3e364263f19e0f6deb8e387fba26b7518cb2b36e6f5d8b": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_memory/buyer45.py",
+    "5514befc6a7c70284fa4862646a41ad23780e8d1ceb4fe777238d3b798eec789": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/predict54_4.holo",
+    "56096afce44d411b9b17cb7ee1b3b45a7f5e1ffc7d4ea776838c7bcee14c8b74": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/challenging_consensus/protocol.md",
+    "5c82455228aa3146076f3183374f0c1d0a5ce27a71665e33091b6110098d3935": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/run56.py",
+    "5deec8dfcedb32ba3d109ca3c2425570fbe7613674afc4e0159010cbcd078979": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_refutations/eighth47.py",
+    "5f71b9e98115179e87475cecd92ad97a3fadcf8701b93cbe7f5242095961ac01": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/challenging_consensus/blind50.py",
+    "60153ea9220c89202f0dd700ea7e0374ebcc5a3c2bb807e092bfaf2662e5f1c4": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_its_own_tests/source57.py",
+    "603db08eb240dff8f879c191717650cec6ca0b703fee8ebd931cd7b0cb01b2a5": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_must_be_known/buyer61.py",
+    "60f2ce211cc63e9746f01913a8380f124d0a3b3fc7033da259036d198bcb121f": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/protocol.md",
+    "61b4671917b85959187be094d6f2ad341c933fca1d622cd32c5d4627e1c9dea0": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/predict54_5.holo",
+    "621ad3f36869c2d2f4bd279440890ee72216b2823f243b6cc741aec5e2a7ffd1": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_refutations/rivals47.py",
+    "653fd13f61693a752e2b67fddb426a27d01052192b23c93a13d3b3f2b6fca0e4": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_memory/fork45.py",
+    "670dd1fd85b866aa90902df9b52b090050e7ce3dc1826b3111fdadcb34212ec7": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/predict56_4.holo",
+    "671f8c056186c379b62291166d15491da055140d052a3945b354139b3dd5c6de": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_test_its_clock/school58.holo",
+    "67fa4f1bad1261116b7dabe136496e37c9f2d42f25819987e003a0f1d06a2ce3": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/predict53_0.holo",
+    "6b0e0b4b80dbd4043b576a854e48be873d3ecfc087ebed3a4ac7f8bb3ec0ed9e": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/buyer56.py",
+    "6fbc2b73bb6f40e430f90feeb95289b282c11e433e4eac28ba4c95b92511d20c": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/predict54_3.holo",
+    "70c35ee015cbe13e7bc56fea8a20f0117d94f98e3f09b041b83acf657d0da1f0": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/predict55_0.holo",
+    "71b60514796e811e852dfd2c34ec8758bd5d2e98128547d35dafaeb4f91fbd1d": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_the_horizon/frame51.py",
+    "738f3bd5229d2cc165d80aec3d0a0b9d1ada8f91abce029207c1abb0037f20d5": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/predict52_1.holo",
+    "7553ff738832c585f8d4bc697602932d484836153335df2b32a40fd43924afbb": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_its_own_tests/engine57.py",
+    "75bee6fb5a6261d7dd31d1eda242550ddde5b888173a6521c1cdf6ab75de67f0": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/inventing_a_reference/meter60.py",
+    "77b508a058d7afe03adfde3fea32b3cbb7b72891697b1ad4f39e89b48403b628": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/predict52_2.holo",
+    "78492f64f7100df901249ead9b919071b3b304bcf52f495cce8aeb80f588d37d": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/inventing_a_reference/school60.holo",
+    "7849e7bfa961dfc0bc1409513a5157ec1b9206decfbd8bd701b396e82abdc76d": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/challenging_consensus/reader50.holo",
+    "78865ecf5b89bef9d40376d2f5cb0f931ba9a60a909a1eb7df9cfa039c218fcf": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_its_own_tests/buyer57.py",
+    "790e281700601aed128f80904c0ccd572abfeb56fa8864c15d958f0c062596f9": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/sparse55.py",
+    "798581e00cc0965f92748d8bb4ae0a6e12ed6c7d07427443be953ec4b69e942d": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_refutations/protocol.md",
+    "7a1138998cc0f60582bcf52cdc09590128277823c2a2abf0262a3696da0aa35b": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_compare_handles/contrast49.py",
+    "84066054d5b12f3b6ab5bc54d72ed32f3a4892e06b91b410efb7fce194e09fe8": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/protocol.md",
+    "84d5b2520e0a6c4a5ddb5350dee2fc26404522b3cf09409ccebaef1528fa4f49": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_agreement/source59.py",
+    "853719edba58a090cbac5173a4aeae935cc4a014fab15dc121beabe4066994b8": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/induct56.py",
+    "8577e7aece262f7b3cb411811a9944e2caa7cd934a53e4d26334a7bca425abd5": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/acquiring_from_zero/sensor48.py",
+    "868423ec961896fc739fee4a3d9ce1d04af5aa85385d8e2619a153b56920f71d": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_agreement/run59.py",
+    "86fb0c2429520b37080b40b379e35015b1e63902ddddef3c219ed78c79fa9a61": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_compare_handles/apprentice49.py",
+    "870f70fdeb022303d5ad908c0a6ff75eed8ca4c775826629afd9b14ac639d89d": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/twelfth52.py",
+    "872877db64e9abc2cd5169f54159913287eded62bb79254e6f4c604ea00d8db6": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/grade54.py",
+    "875d3261e0da0552b74cc5051e205a71f2f12fedb9b7c59bde2a3e0aa1c3b69d": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_counterexamples/run46.py",
+    "8bd12e1a44a9b033f63b73a8d42a574ff3edad59e3c8a2e130e3995857c57904": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/induct52.py",
+    "8c0a133ec828039b6a6848a3bf40ba633a15cdc378bc08596a5bc433bbb6da47": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_test_its_clock/run58.py",
+    "8ca148393b5a015600bd14ee2cda051b03e235c294121da08ea1c0233d492f9b": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/challenging_consensus/distances50.py",
+    "8cbdf0e85da2e417db80c639684ce3b481c6d609fc343a929f67576479f37bc7": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/meter56.py",
+    "8cf30cfb17c9f5b8b754dd95629f1584434e9becffedafa53a703343decd8e53": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_memory/pair45.py",
+    "8dc18e98a9d4e6bcfa00c3442081067dbc34135f17e64ea0c676aee1a5a7256c": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_memory/synthesize45.py",
+    "8dcbf98861e8fefd479a987c4f5c2632dede380f80d16f675893ae96e2edb4b8": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/compass_reader48_zero_warmup_minimax_calendar.py",
+    "90770c80c4f8a3eb7a454ac58326f2af57d079378e8cd19167b223aad7ed7fd9": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_refutations/run47.py",
+    "91336dd2c1a465a00a258e511cba143ccf609706e33ff4b2b13499d0afc2fcbe": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_agreement/meter59.py",
+    "94569c99bcf7983c48727761607420f4039247c0c64554203ad5ddc70e85b801": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_agreement/ask59.py",
+    "97c90c082e2c26c893cac90b303a0c42c1c406e0c3fa6c617c47d2bf5f2628cc": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_the_horizon/identify51.py",
+    "97d19b689341d5f292b32ef07602ab094c189c5f1a9a7610120fccca22c47037": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/family52.py",
+    "989c631d54158418937d40a21121d49ee54eb26d26e891c296b6e0a628b7e10b": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/acquiring_from_zero/grade48.py",
+    "98d43cdd45f204c451c2f5a021177e44068fd982456fd2a45b2d9ddc42c4c50c": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/predict56_0.holo",
+    "99e7d068b446b2bccd37b8252febe6d8f81db71f1c133e813e3b2d9724c98b17": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/predict52_0.holo",
+    "9a0aaf4c6bd8af67b6410e74563884af882c92f17b90da0f323e267442538c75": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_test_its_clock/buyer58.py",
+    "9c92d10e43bc6ec8dba9554c2f93de8de6775ec32e470c4ab80afab965f1c2d9": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_must_be_known/search61.py",
+    "9d0e087542a339bf95750b6a9b7fe0091b36593d64d25d31643669592ed3990c": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/predict53_3.holo",
+    "9d1fc031c78208c9b1e04a528dc71be74e11ecce84716b863933283ee8be83d7": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/inventing_a_reference/run60.py",
+    "9fc3409237560c5dc2c8ce7d2dce948658a3ee0a44598c81ade0cf14d2989815": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_agreement/school59.holo",
+    "a04a8e5afeb027bdccae75d3b7d20ef2780e92cd744e257c8499e909c99e8fd6": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/inventing_a_reference/anonymous60.py",
+    "a0717b30f1a26b4f0454134d36b8b8680123741769c8944c1e67c6542f156790": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_memory/link45.py",
+    "a11956102c7aa2ad4c71127a751956a71367b729e5c60079e0892592840fc7ef": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_its_own_tests/grade57.py",
+    "a3f665f9cdb287fc218107ff70d10068886082cf0c611a3b22d4faa975f07f10": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_agreement/reader59.holo",
+    "a4a837d35c5fdbb3644fa05bf8b1a348141a2b2d991c17ac056e79cf52ecb0d7": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_the_horizon/run51.py",
+    "a5108ef3bee2fa147722007215b55f50f826288bb133318bd29db8778448b588": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_must_be_known/writer61.py",
+    "a5993d2b906d380f20b442dcb5efb2c98351730a5c01311279487b181793a955": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/predict55_7.holo",
+    "a6a2aa18286a578637e80fcd1410bacfeaefc5396555a5349e938a822e728f63": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/inventing_a_reference/writer60.py",
+    "a8560c4b5b8861165311b3dea79c96627279e6677266eeb7e717e44055881589": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/meter52.py",
+    "a913fb2e9e7cc41fe569093cde22de5228f105dfc0272d366575ffbb70a3c5e1": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_counterexamples/link46.py",
+    "a9b8be01da9c24c5a40f081a2dc2ebc6c1e74939c9ae44cba623105afd3926e2": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/inventing_a_reference/buyer60.py",
+    "aa77af560f964d28c5fde0a7e814325ca3748d31ed9c040e22a932c7c71116be": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/grade53.py",
+    "ab05e2ca64971b09239547fd4e622a7ec340602bc86cc33d011505820b6b27b5": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_counterexamples/fit46.py",
+    "ab3618d5609d36e3cb0e0657d8b8b031af173e177241b4b47974a198b8f721e4": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/acquiring_from_zero/adversary48.py",
+    "abb09bbfff1ab9541d1e87af0f9a3ad70ebe0db256512f1b90c2a95574dd3595": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_test_its_clock/reader58.holo",
+    "ad1986e2246079062d128c9254f2a8ec87dfcc55a06417f4e403d2c5172d5ee7": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/pairs53.py",
+    "ad4d3a9cd77e172fec14ba44a271e6699548aa28fedf2bde103c15b2943a8669": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/challenging_consensus/grade50.py",
+    "aee4b56b54e8d1a2cdd5cb5b40d06ba34069df8d19855be9aa5feefcd89d9c6a": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/challenging_consensus/predict50.holo",
+    "af57eed6bf76a879cc2b5b11a0242351e945826ab8a9bbe2adcd3e7e18aab8a2": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/run53.py",
+    "b1ff5c7c8df8905252cc99ae2bc25d83169474720e4cb153f02b5f359c7c881b": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_test_its_clock/meter58.py",
+    "b233abc59f9519ccdf4e9c012ec56472e0035b20c2a92ce222b34e98612a982d": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_memory/pair_protocol.md",
+    "b8c6830a08709a8c6d68e0604d67bc8ae75a00279c67bdf8d45d58645b8fac84": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/predict55_6.holo",
+    "b8edceea6b9e4c6f5b4411f04006e6f749d5e567677fb5feb3573a742121317a": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_compare_handles/run49.py",
+    "b9ed801da7321f75118d87f0f4fc128f3490fadd9b290ff4b57d67170a428817": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/predict56_6.holo",
+    "ba05b7d8b3d1ffeefecd9c0233c0eab53cff9dee6b6905e6940a56b2563995b9": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_the_horizon/protocol.md",
+    "bc52c7a5d699487e87785e3cfc5ec735cb7f8d388da91beda327b36807903890": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_must_be_known/transfer61.py",
+    "bd4dec2410a108ca02c21676ca5c2ffc0d6a49e9be3c98f0e630cd20b204b821": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_test_its_clock/source58.py",
+    "bdc20d37bd564d3d4eb76dbbfbc800eb2a9bc9b7eab5fe5919282dd111e90225": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_must_be_known/school61.holo",
+    "be8d1afa66a825e5c6e94292728fa9ad17a02bc863fe3eae96420a1db5724484": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/acquiring_from_zero/course48.py",
+    "c11eb0649ed6e5dac2435378e22369955b91d5e367c959fda86c7964043761d6": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/challenging_consensus/induct50.py",
+    "c14c6b729e2099d214501ae5c184bab0b329c0474a6f4a16696b2f664ab27cc0": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_refutations/acquire47.py",
+    "c20cd15e70e67b0ee9aa50c6b86fb8c281a55096f0767261c2967f64b8dc0568": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_agreement/grammar59.py",
+    "c2105d277deb715fbdfc469a8f4c083a1f32980344467fe0615a33ec0e94a474": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_test_its_clock/eighteenth58.py",
+    "c2186d7fe9e3c270ef4b289da8a2c64bd3e6a535347cfca22c03b1913567b9c2": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/timing54.py",
+    "c3137c0360ed130e1c67c53c18a7a69e2ab03a3b041ea447039fafc71215ee1a": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/buyer54.py",
+    "c3762d261199a4676c77201ba0f5566f8f84753f80cd677e7d181cc856cc761f": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_the_horizon/quotient51.py",
+    "c56a8292da3359836b25f3c600829c266c19199bb72735a4ff8a647dcd3d3b15": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/meter53.py",
+    "c663329474f382e391811993aef4e6bfa002124ae409040f5d5a71db0cf7c413": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_counterexamples/measure46.py",
+    "c6740b7efd137ba696f8d7a2b2cb17f8e63a31268c588611767fb73029b24f5c": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_compare_handles/protocol.md",
+    "c717a576eaf41b326ff529e6e247ad663ea233bc12d58fa52034d95e476bfe56": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/predict56_7.holo",
+    "c893b346833e8050786d074f97be8d064ac8e90f13b19aec17d2c381279e15f5": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/source55.py",
+    "c8c859f7f91ed4c7ed8dcbe0595e0c903f5edb3b1e3d187faf224f2717a8e702": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_its_own_tests/seventeenth57.py",
+    "cd523f896255703773b4e683bf6fa3802f4caf065abae7be3789467296e0a854": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/challenging_consensus/run50.py",
+    "ce9bd6a485a932a10d7c8600b285bd5c515644faf229db7a5a0950159bf4fba0": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/induct55.py",
+    "cfa80724686be853ffd3c285e3e5ad081b2d860e7032be1b3136e0be6887b631": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/predict54_7.holo",
+    "d23848ebc94261610d38e2c777ca311e1d2468fffbdd82997840951a2f12b71f": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_must_be_known/stack61.py",
+    "d3755ca8634502c9b03d11493e10732914bae0363ef87fe96aeced22c9b57bff": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/predict54_0.holo",
+    "d5e5b5f277c2f5df7ca88d2b54a62a618f6bb44bbbf34f0c2a0bea9e69f4d34f": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_compare_handles/fit49.py",
+    "d6815120d48cb565c5864135be8d69d9ec81d1b1e658ea4b1e100e727792453e": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_counterexamples/protocol.md",
+    "d85ad5ddd610d246c3684c57314d09e0ec3825c15ee5c4d991abcc32481c0a21": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/acquiring_from_zero/run48.py",
+    "dac461505eba94209fa13f379a8f093da6f593f3b5eaaadc38a0320b9219a75b": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/thirteenth53.py",
+    "dbab8521c7b50d6c7974974c6ddd766bb4f4eb380384c4c0b5ada0316f3a66cc": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/twins52.py",
+    "dc83a9ff7a4b99a5b408683c3c9693b47174b4182225532b73d1a65e8aab2f33": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/run54.py",
+    "dcaffd4229413c68c9fbe0503277b5901f4df77b4e4eba93820ec1ce7aac3c65": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/meter55.py",
+    "dd36bc08801b2f545d999aef2bccab233009feb85c79c022e616fd7ab634bd9f": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_test_its_clock/protocol.md",
+    "df31b445545b1db9723e693d97556c3013a407643a7a5aeb0fe04ba9f79c3dd6": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_test_its_clock/returns58.py",
+    "dfed826c8fdfbcad9b17c4b8c02e9c1096f9cc22fdf75a40b19d037bd2a7f2cd": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_must_be_known/meter61.py",
+    "e0c9437f1b4d192cac9dd932228e6d79a4d25e3205e743c28b8025c64aff3efb": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_compare_handles/grade49.py",
+    "e12bdd54da738adae2fe0bedb81a56c14970729222b5aaaa307d185410ff400d": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_counterexamples/worlds46.py",
+    "e1733fd4e3367f60b1ca34999a6a6da36016962da17610e4865b43a2707a7374": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/inventing_a_reference/train60.py",
+    "e25317f7580c41d72736bce8455abe6596fc59ec4fcbca860c00d3deffad5f86": "CAT_CAS/active/birth_of_a_distinction/world.py",
+    "e27af7743f63ae8dff672c03c51f09cd96c29d71eef8899252ec291a44791e75": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_must_be_known/reader61.holo",
+    "e32310c2a74c5d25f092ba95230b2ca89abe006557e86ec193e89c84aad1a7e6": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/inventing_a_reference/reader60.holo",
+    "e3a8b6babd7cc65b679a4071dc0b8bc6560bbef435add36475c34bb5f344115c": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/run52.py",
+    "e3e5bfcc0b576cc7b106d6ccbe0cf3c73a6c953a0e2886178fca5f2c637f80a9": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_agreement/protocol.md",
+    "e68d9e9fd2e2beb6098781d93b3ae7be9061f8dfd827f3b7f1f3c3608e3a1dee": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_memory/memory45.py",
+    "e7837bc28561e7621526e11ba181d12bf9ea390f129b08c3e4944cb74fc41839": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_its_own_tests/meter57.py",
+    "e95abd01513ae46208cbee876848601f3c2db12943b2862b6f9a8d79029c85ce": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/protocol.md",
+    "eac883d25e51d1249761634e079855a848942d9b47afe7b59edf5722108f84f9": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/inventing_a_reference/protocol.md",
+    "eacd609b9a224c90b3d47d977658edc46fd7332ff7700dab4a33855c1eafbf1b": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/acquiring_from_zero/ninth48.py",
+    "ebdc562c4111622d0c3e5a3ccd8f51c86d8805e88ea28539dd8e2bc8953257ed": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_compare_handles/tenth49.py",
+    "ec9c0f08d9279dfef29eb22685a93b28ad4d71ed53d456f30921b812fd4c33d1": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_its_own_tests/run57.py",
+    "efc1991fc260551b2c286483164fce20b72341f6a96df5256774bb57e301028d": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/induct53.py",
+    "f075d5f822aab1a9e0b166b1f023dfd4a61b2d9c51c474f73e3cd0e3b2477c05": "CAT_CAS/active/birth_of_a_compass/compass_world.py",
+    "f2aa385cc7bb96f1e90b5a64a501071affda3c459d7acd160aa381fa150ee780": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/grade56.py",
+    "f5adc6b372faf1c4c074f712728d572867531d6bbb8d5e373a017a17c2bf715a": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/sixteenth56.py",
+    "f5b69133db858c61854ef9c443dad5c98958d5782b1a78d5a6b4dbccfb26a3d3": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/grade52.py",
+    "f60a9264e26c2fd6ce719165abb75379d346487a89ceeb882ca3ed663f802725": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/cost56.py",
+    "f99e24a390287966797f6aab729d6f16abbbc1795babecf8511566bfeca4d816": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_when_to_look/lags54.py",
+    "fa19c999b630ac00b494bcb67f6bff9f07497c3b3f026316f683b71caf354cd2": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_test_its_clock/induct58.py",
+    "fa23b5e60fa9452cb6510323657ce49dd4203065af512544c52c8ff8f584a584": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/predict53_1.holo",
+    "fad2648c24ffa1a8a9ad1e1895775c1498cf6926b0740d8a53b9a7e9be69dadf": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_challengers/clock53.py",
+    "fadf84e1c71abdba69e506db6c038d12575fde7b312f0a569e52543eff2f7efa": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_to_question_agreement/grade59.py",
+    "faf913fe98efedcb5d166d317f6f573c25edf2566232ef275637bf32e79d4728": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/laws55.py",
+    "fafe9286661ab96f48b23b6d391980ebf3e95dec0d4ec196f2a46ac32133961a": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/receipt52.py",
+    "fb196e544352dbfe719822b283eda3f91355effc598119ef5a147e87c6f1a898": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/combining_contradictions/predict56_2.holo",
+    "fc864c683ec5d054740852044a7e65b5c9c4ae24fc3d92398441472ea8233f54": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/questioning_the_clock/buyer55.py",
+    "fd88c1bbb323cc38a449f9bce31d0d12164faf87d8bc8a561102091051df90b2": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/generating_counterexamples/rivals46.py"
+  }
+}
