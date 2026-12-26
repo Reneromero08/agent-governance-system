@@ -1,0 +1,12 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "7dbfa02df26dd588b9198323fd6c485078ebab7ab36686f0daaa868009fc67ce",
+  "pin": "624b2f9030de25afb65a53dc6a6321a1c77abb514740a32c020c4c7327962609",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Boundary.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Boundary.odd_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Boundary.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Boundary.shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

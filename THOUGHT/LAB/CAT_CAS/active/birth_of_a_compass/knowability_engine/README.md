@@ -45,3 +45,11 @@ For a split prime 2, aligning the two interfering modes lets one complex reading
 A sparse rule selected on the E3 arithmetic bounds, the sign of $Y-X^2$, also separates rotational diffusion from a specified Poisson turn process. The phase constructor returned π/8. The simpler pair of opposite heat readings tied 182/182 and cost fewer spatial evaluations. A proposed equality of the limiting signals failed at harmonic 10. Two Lean statements checked the common error and sign implications.
 
 **The next question is which representation can become available without supplying it.** In both experiments we provided the competing mechanisms and the spectral rates. A stronger test would withhold the local intervention and ask for a rival that predicts an unmeasured disagreement, including a test in which the proposed intervention is absent. Compare against enumerating local changes and against direct reuse of the previous rule. Keep the cost of discovering the representation separate from the cost of using it.
+
+### E5 · What can be known before a disagreement?
+
+[Conductors and controls](conductor/REPORT.md) · [Information bound](conductor/LAW.md) · [Sealed trees](conductor/forecast.json) · [Results](conductor/results.json) · [Figure](conductor/fork.png)
+
+The Engine constructed 51 rival sums from anonymous prime columns and identified the active order on 50/50 paths by asking for square parity. The first separating prime-power baseline tied at 78 bits. Calibration alone can give identical evidence for conductors 5 and 7. For a fixed field and all squarefree subsets of $N$ admissible primes through a growing cutoff, this complete anonymous incidence record leaves $N-o(N)$ binary questions necessary in the worst case. Four Lean statements check parts of the argument.
+
+**Open.** The frozen engine kept the class ratio and missed the visible count of self-inverse descendants. Can it discover what information a representation throws away and choose an observation that changes the limit? Require fresh cases and compare to the proven two-statistic description.
