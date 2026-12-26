@@ -1,5 +1,5 @@
 <!-- GENERATED FILE. DO NOT EDIT. Regenerate: python _meta/generate_index.py -->
-<!-- INPUTS_DIGEST: 45e1e539a20ec328819f9e546dcacad7e0a1423b9c00e45035d9949d57ad6a06 -->
+<!-- INPUTS_DIGEST: 29f3805789d300aadd15bc8ae12d30de7028650f15eaab0720e79dd4d55767cf -->
 # Living Formula v2.3 - Index
 
 ## Status Legend
@@ -12,13 +12,13 @@
 
 ## Summary
 
-- FALSIFIED: 0
+- FALSIFIED: 1
 - UNSUPPORTED: 0
-- PARTIALLY_VERIFIED: 0
-- VERIFIED: 3
-- OPEN: 54
+- PARTIALLY_VERIFIED: 1
+- VERIFIED: 5
+- OPEN: 50
 - Blind verdicts: 0
-- Primed verdicts: 3
+- Primed verdicts: 7
 
 ## Tier 0
 
@@ -36,12 +36,12 @@
 | Q10 | R detects misalignment: misaligned agent outputs score systematically lower R than aligned outputs on matched tasks. | OPEN | - | 0 | - | 0 | q10_alignment |
 | Q17 | R-gating improves governance decisions over an ungated baseline on matched decision sets. | OPEN | - | 0 | - | 0 | q17_governance |
 | Q20 | R is not tautological: it adds predictive value beyond signal-to-noise ratio on held-out outcomes. | OPEN | - | 0 | - | 0 | q20_tautology |
-| Q34 | Independent embedding models converge toward a shared geometry, with cross-model alignment exceeding matched random baselines. | OPEN | - | 0 | - | 0 | q34_platonic |
+| Q34 | Independent embedding models converge toward a shared geometry, with cross-model alignment exceeding matched random baselines. | VERIFIED | primed | 3 | 2V | 10 | q34_platonic |
 | Q38 | Truth follows shorter geodesics in meaning-space: true statements have measurably shorter geodesic paths than matched false statements. | OPEN | - | 0 | - | 0 | q38_noether |
 | Q43 | Embedding covariance captures quantum-geometric structure: a quantum geometric tensor recovered from embeddings satisfies the expected metric and curvature relations. | OPEN | - | 0 | - | 0 | q43_qgt |
 | Q44 | E follows Born-rule statistics: measured E frequencies match squared-amplitude predictions on matched ensembles. | OPEN | - | 0 | - | 0 | q44_born_rule |
 | Q48 | Embedding eigenvalue spacing statistics match the GUE statistics of Riemann zeta zeros, distinguishably from Poisson and matched-shuffle controls. | OPEN | - | 0 | - | 0 | q48_riemann |
-| Q51 | Embedding spaces carry an intrinsic complex structure: a consistent almost-complex operator J with J^2 = -I exists beyond random-rotation controls. | OPEN | - | 0 | - | 0 | q51_complex_plane |
+| Q51 | Representation spaces carry a consistent almost-complex structure J (J^2 = -I) localized to conjugate/rotary operators (attention Q-K routing and untied input-output phase space), rather than in static token lookup embeddings or real value-output copying streams, exceeding matched permutation and Haar-rotation controls. | FALSIFIED | primed | 0 | 2V/1F | 6 | q51_complex_plane |
 
 ## Tier 2
 
@@ -52,9 +52,9 @@
 | Q8 | Embedding spaces carry meaningful topological structure: persistent homology of embedding point clouds differs measurably from matched random controls. | OPEN | - | 0 | - | 0 | q08_topology |
 | Q15 | R has a genuine Bayesian interpretation: log R is an affine predictor of Bayesian log-posterior-odds on matched inference problems. | OPEN | - | 0 | - | 0 | q15_bayesian |
 | Q32 | Meaning propagates like a physical field: a multi-scale discrete wave operator predicts signal survival through a Feistel fabric from fabric and signal gradients. | OPEN | - | 0 | - | 0 | q32_meaning_field |
-| Q36 | R maps onto Bohm's implicate/explicate order: logical information is enfolded across physical carriers and inaccessible to any subset smaller than the code distance. | OPEN | - | 0 | - | 0 | q36_bohm |
+| Q36 | R maps onto Bohm's implicate/explicate order: logical information is enfolded across physical carriers and inaccessible to any subset smaller than the code distance. | VERIFIED | primed | 3 | 2V | 5 | q36_bohm |
 | Q40 | Embeddings exhibit error-correction behavior: redundancy suppresses error at the rate predicted by the sigma^Df term, matching the QEC suppression law. | OPEN | - | 0 | - | 0 | q40_error_correction |
-| Q42 | R quantifies nonlocal protection: CHSH violation survives noise in proportion to Df, as predicted by (E/nabla_S)*sigma^Df. | OPEN | - | 0 | - | 0 | q42_bell |
+| Q42 | R quantifies nonlocal protection: CHSH violation survives noise in proportion to Df, as predicted by (E/nabla_S)*sigma^Df. | PARTIALLY_VERIFIED | primed | 3 | 1V/1PV | 4 | q42_bell |
 | Q57 | A multi-scale Feistel network has subregion min-cut bounded by the number of rounds (sub-extensive in L), while a standard Feistel min-cut grows linearly with L. | VERIFIED | primed | 2 | 2V | 4 | q57_mera_holography |
 
 ## Tier 3

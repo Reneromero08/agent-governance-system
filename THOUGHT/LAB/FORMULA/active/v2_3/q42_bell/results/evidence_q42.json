@@ -1,0 +1,745 @@
+{
+  "c1_fixed_p05_code_513": {
+    "S_canon": 2.744208437381401,
+    "S_max": 2.744208437381401,
+    "max_dm_vs_enum_diff": 3.2959746043559335e-17,
+    "p_ent_err": 0.022331851851851846,
+    "two_sided_S_max": 2.6624974290157954
+  },
+  "c1_fixed_p05_code_913": {
+    "S_canon": 2.7314213736690327,
+    "S_max": 2.7317450949683657,
+    "max_dm_vs_fact_diff": 1.3322676295501878e-15,
+    "p_ent_err": 0.033401515056851086,
+    "two_sided_S_max": 2.6396178319475676
+  },
+  "c1_fixed_p05_css": {
+    "0": {
+      "CHSH_S_canon": 2.639865316429778,
+      "CHSH_S_max": 2.6398653164297774,
+      "F_ent": 0.9344444444444444,
+      "F_marg": 0.9666666666666667,
+      "R_QEC_02_nines": 1.4771212547196626,
+      "SIGMA_QEC_01": null,
+      "S_from_F_ent": 2.457588901723912,
+      "p_L": 0.03333333333333333,
+      "p_L_total": 0.06555555555555559
+    },
+    "1": {
+      "CHSH_S_canon": 2.809989970155252,
+      "CHSH_S_max": 2.809989970155252,
+      "F_ent": 0.9934921042524005,
+      "F_marg": 0.9967407407407407,
+      "R_QEC_02_nines": 2.4868810920088187,
+      "SIGMA_QEC_01": 0.09777777777777778,
+      "S_from_F_ent": 2.7916129070311286,
+      "p_L": 0.0032592592592592595,
+      "p_L_total": 0.006507895747599468
+    },
+    "2": {
+      "CHSH_S_canon": 2.8264353533487148,
+      "CHSH_S_max": 2.8264353533487148,
+      "F_ent": 0.9992959264426765,
+      "F_marg": 0.9996479012345679,
+      "R_QEC_02_nines": 3.4533354976988218,
+      "SIGMA_QEC_01": 0.10277627626530825,
+      "S_from_F_ent": 2.8244442832514896,
+      "p_L": 0.00035209876543209874,
+      "p_L_total": 0.0007040735573234924
+    },
+    "3": {
+      "CHSH_S_canon": 2.828201709321346,
+      "CHSH_S_max": 2.828201709321346,
+      "F_ent": 0.9999203052001328,
+      "F_marg": 0.9999601518061271,
+      "R_QEC_02_nines": 4.399591358303393,
+      "SIGMA_QEC_01": 0.10613125476091803,
+      "S_from_F_ent": 2.827976302878899,
+      "p_L": 3.984819387288523e-05,
+      "p_L_total": 7.969479986724703e-05
+    }
+  },
+  "c1_p_crit": {
+    "code_513": 0.18409015858975183,
+    "code_913_shor": 0.17824568755117065,
+    "css_majority": {
+      "0": 0.2196699141112185,
+      "1": 0.36177143234534015,
+      "2": 0.4306601966211019,
+      "3": 0.47264368236959853
+    },
+    "ratio_df3_over_df0": 2.151608627343933,
+    "ratio_ge_1p5": true,
+    "real_code_1side_pcrit_extends_over_df0": false,
+    "steane_713_diag": 0.1618718352947326,
+    "strictly_monotonic": true,
+    "two_sided_diagnostic": {
+      "code_513": 0.12643157830803836,
+      "code_913_shor": 0.1220934264014795,
+      "css_df0": 0.11932768856226178,
+      "steane_713": 0.10975123925527441
+    }
+  },
+  "c1_per_df_ols": {
+    "0": {
+      "R2": 1.0,
+      "intercept": -0.4054651081081646,
+      "normalized_slope": 1.0000000000000002,
+      "passed": true,
+      "rel_err_vs_target": 2.220446049250313e-16,
+      "slope": 1.0000000000000002,
+      "target_slope": 1.0
+    },
+    "1": {
+      "R2": 0.9999982375951386,
+      "intercept": 0.24409436552764596,
+      "normalized_slope": 0.9958471892310503,
+      "passed": true,
+      "rel_err_vs_target": -0.0041528107689496885,
+      "slope": 1.9916943784621006,
+      "target_slope": 2.0
+    },
+    "2": {
+      "R2": 0.9999960101572224,
+      "intercept": 0.9880689100177094,
+      "normalized_slope": 0.9937674394335211,
+      "passed": true,
+      "rel_err_vs_target": -0.006232560566478955,
+      "slope": 2.981302318300563,
+      "target_slope": 3.0
+    },
+    "3": {
+      "R2": 0.9999942286658886,
+      "intercept": 1.7764157524242812,
+      "normalized_slope": 0.9925168677934539,
+      "passed": true,
+      "rel_err_vs_target": -0.0074831322065460615,
+      "slope": 3.9700674711738158,
+      "target_slope": 4.0
+    }
+  },
+  "c1_pooled_adj_ols": {
+    "R2": 0.999987892826965,
+    "intercept": -0.003014251043408578,
+    "intercept_se": 0.006518425004165285,
+    "n": 40,
+    "passed": true,
+    "slope": 1.001220371989877,
+    "slope_se": 0.0005651475941150688,
+    "ss_res": 0.01240260366712627
+  },
+  "c1_pooled_adj_variance_decomp": {
+    "between_df_x_frac": 0.8414683211361508,
+    "fixed_p05_only_pooled_ols": {
+      "R2": 0.9999996437373448,
+      "intercept": 0.029259577941776804,
+      "intercept_se": 0.003493946703352776,
+      "n": 4,
+      "slope": 1.0090493722641383,
+      "slope_se": 0.00042587548984070596,
+      "ss_res": 1.6276884762547218e-05
+    },
+    "simpsons_paradox_present": true,
+    "within_df_x_frac": 0.15853167886384928
+  },
+  "c1_pooled_raw_ols_diagnostic": {
+    "R2": 0.9939095701274165,
+    "intercept": -0.9216363678828223,
+    "intercept_se": 0.12341882526646403,
+    "n": 40,
+    "slope": 0.8426396276058421,
+    "slope_se": 0.01070041491975131,
+    "ss_res": 4.446213735733785
+  },
+  "c2_controls_summary": {
+    "direct_dm_p05_checks": {
+      "code_513_product": {
+        "S_canon": 1.3721042186907006,
+        "S_max": 1.9404483950617282,
+        "max_dm_diff": 1.1102230246251565e-16
+      },
+      "code_513_separable": {
+        "S_canon": 1.3721042186907006,
+        "S_max": 1.9404483950617282,
+        "max_dm_diff": 5.551115123125783e-17
+      },
+      "code_913_product": {
+        "S_canon": 1.3446836604892356,
+        "S_max": 1.9016698697653753,
+        "max_dm_diff": 2.886579864025407e-15
+      },
+      "code_913_separable": {
+        "S_canon": 1.3446836604892356,
+        "S_max": 1.9016698697653753,
+        "max_dm_diff": 1.4432899320127035e-15
+      }
+    },
+    "extended_grid_max_S_canon": 1.4142135623730951,
+    "extended_grid_max_S_max": 2.0,
+    "max_dm_p05_diff": 2.886579864025407e-15,
+    "passed": true,
+    "pinned_grid_count": 72,
+    "pinned_grid_max_S_canon": 1.4142135623730951,
+    "pinned_grid_max_S_max": 2.0
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "5e953f7934217cedc313a7754cff53c8437071dc14301f5df4febb5480e61e91",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "q42_bell.mechanism.json",
+    "mechanism_id": "q42_bell",
+    "mechanism_receipt_hash": "efb02df660cc0e15d7ca4602a308a0459ace9b19d9886968014861d07e8032b0",
+    "numerical_results": [
+      {
+        "actual": 1.0000000000000002,
+        "description": "Per-Df=0 log(p_L) vs log(p) OLS slope within 5% of Df+1=1",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.05,
+        "relative_error": 2.220446049250313e-16,
+        "test_id": "c1_per_df0_slope"
+      },
+      {
+        "actual": 1.0,
+        "description": "Per-Df=0 log(p_L) vs log(p) OLS R2 >= 0.999",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.001,
+        "relative_error": 0.0,
+        "test_id": "c1_per_df0_r2"
+      },
+      {
+        "actual": 1.9916943784621006,
+        "description": "Per-Df=1 log(p_L) vs log(p) OLS slope within 5% of Df+1=2",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.05,
+        "relative_error": 0.0041528107689496885,
+        "test_id": "c1_per_df1_slope"
+      },
+      {
+        "actual": 0.9999982375951386,
+        "description": "Per-Df=1 log(p_L) vs log(p) OLS R2 >= 0.999",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.001,
+        "relative_error": 1.7624048613829046e-06,
+        "test_id": "c1_per_df1_r2"
+      },
+      {
+        "actual": 2.981302318300563,
+        "description": "Per-Df=2 log(p_L) vs log(p) OLS slope within 5% of Df+1=3",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.05,
+        "relative_error": 0.006232560566478955,
+        "test_id": "c1_per_df2_slope"
+      },
+      {
+        "actual": 0.9999960101572224,
+        "description": "Per-Df=2 log(p_L) vs log(p) OLS R2 >= 0.999",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.001,
+        "relative_error": 3.9898427776075e-06,
+        "test_id": "c1_per_df2_r2"
+      },
+      {
+        "actual": 3.9700674711738158,
+        "description": "Per-Df=3 log(p_L) vs log(p) OLS slope within 5% of Df+1=4",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.05,
+        "relative_error": 0.0074831322065460615,
+        "test_id": "c1_per_df3_slope"
+      },
+      {
+        "actual": 0.9999942286658886,
+        "description": "Per-Df=3 log(p_L) vs log(p) OLS R2 >= 0.999",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.001,
+        "relative_error": 5.771334111392967e-06,
+        "test_id": "c1_per_df3_r2"
+      },
+      {
+        "actual": 1.001220371989877,
+        "description": "Combinatoric-offset-adjusted pooled OLS slope in [0.98, 1.02]",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.02,
+        "relative_error": 0.0012203719898769005,
+        "test_id": "c1_pooled_adj_slope"
+      },
+      {
+        "actual": 0.999987892826965,
+        "description": "Combinatoric-offset-adjusted pooled OLS R2 >= 0.999",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.001,
+        "relative_error": 1.2107173035014185e-05,
+        "test_id": "c1_pooled_adj_r2"
+      },
+      {
+        "actual": 0.2196699141112185,
+        "description": "Surrogate CSS Df=0 bisected p_crit matches analytic root",
+        "error": null,
+        "passed": true,
+        "predicted": 0.2196699141100894,
+        "rel_tol": 1e-06,
+        "relative_error": 5.139970216758623e-12,
+        "test_id": "c1_p_crit_css_df0"
+      },
+      {
+        "actual": 0.36177143234534015,
+        "description": "Surrogate CSS Df=1 bisected p_crit matches analytic root",
+        "error": null,
+        "passed": true,
+        "predicted": 0.3617714317,
+        "rel_tol": 1e-06,
+        "relative_error": 1.7838339726235858e-09,
+        "test_id": "c1_p_crit_css_df1"
+      },
+      {
+        "actual": 0.4306601966211019,
+        "description": "Surrogate CSS Df=2 bisected p_crit matches analytic root",
+        "error": null,
+        "passed": true,
+        "predicted": 0.4306601972,
+        "rel_tol": 1e-06,
+        "relative_error": 1.3442108183902616e-09,
+        "test_id": "c1_p_crit_css_df2"
+      },
+      {
+        "actual": 0.47264368236959853,
+        "description": "Surrogate CSS Df=3 bisected p_crit matches analytic root",
+        "error": null,
+        "passed": true,
+        "predicted": 0.4726436816,
+        "rel_tol": 1e-06,
+        "relative_error": 1.6282848613314246e-09,
+        "test_id": "c1_p_crit_css_df3"
+      },
+      {
+        "actual": 2.151608627343933,
+        "description": "Surrogate CSS ratio p_crit(3) / p_crit(0) >= 1.5 (exact 2.151609)",
+        "error": null,
+        "passed": true,
+        "predicted": 2.151608568,
+        "rel_tol": 1e-06,
+        "relative_error": 2.7581193998556318e-08,
+        "test_id": "c1_p_crit_ratio_df3_over_df0"
+      },
+      {
+        "actual": 0.04198348574849664,
+        "description": "Minimum positive step p_crit(Df+1) - p_crit(Df) across Df=0..3",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0419834844,
+        "rel_tol": 1e-05,
+        "relative_error": 3.211969325587134e-08,
+        "test_id": "c1_p_crit_min_monotonic_step"
+      },
+      {
+        "actual": 0.18409015858975183,
+        "description": "Real [[5,1,3]] 1-sided p_crit (inverted below unprotected 0.219670)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.1840901592,
+        "rel_tol": 1e-06,
+        "relative_error": 3.3149417666539477e-09,
+        "test_id": "c1_p_crit_code513_1side"
+      },
+      {
+        "actual": 0.17824568755117065,
+        "description": "Real [[9,1,3]] Shor 1-sided p_crit (inverted below unprotected 0.219670)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.1782456883,
+        "rel_tol": 1e-06,
+        "relative_error": 4.201107845992068e-09,
+        "test_id": "c1_p_crit_code913_1side"
+      },
+      {
+        "actual": 2.6398653164297774,
+        "description": "CSS Df=0 Horodecki S_max at p=0.05 matches exact rational value",
+        "error": null,
+        "passed": true,
+        "predicted": 2.639865316429778,
+        "rel_tol": 1e-12,
+        "relative_error": 1.6822419200183302e-16,
+        "test_id": "c1_p05_css_df0_smax"
+      },
+      {
+        "actual": 2.809989970155252,
+        "description": "CSS Df=1 Horodecki S_max at p=0.05 matches exact rational value",
+        "error": null,
+        "passed": true,
+        "predicted": 2.809989970155252,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "c1_p05_css_df1_smax"
+      },
+      {
+        "actual": 2.8264353533487148,
+        "description": "CSS Df=2 Horodecki S_max at p=0.05 matches exact rational value",
+        "error": null,
+        "passed": true,
+        "predicted": 2.8264353533487148,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "c1_p05_css_df2_smax"
+      },
+      {
+        "actual": 2.828201709321346,
+        "description": "CSS Df=3 Horodecki S_max at p=0.05 matches exact rational value",
+        "error": null,
+        "passed": true,
+        "predicted": 2.8282017093213456,
+        "rel_tol": 1e-12,
+        "relative_error": 1.5702175993544186e-16,
+        "test_id": "c1_p05_css_df3_smax"
+      },
+      {
+        "actual": 0.9996479012345679,
+        "description": "Exact CSS Df=2 marginal fidelity F_marg = 1 - p_L(0.05, 2) = 2024287/2025000",
+        "error": null,
+        "passed": true,
+        "predicted": 0.9996479012345679,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "c1_p05_css_df2_f_marg"
+      },
+      {
+        "actual": 0.9992959264426765,
+        "description": "Exact CSS Df=2 Bell entanglement fidelity F_ent = (2024287/2025000)^2",
+        "error": null,
+        "passed": true,
+        "predicted": 0.9992959264426764,
+        "rel_tol": 1e-12,
+        "relative_error": 1.1110052540465784e-16,
+        "test_id": "c1_p05_css_df2_f_ent"
+      },
+      {
+        "actual": 7.988736806659474,
+        "description": "Exact CSS Df=2 Horodecki squared CHSH = 8*(2*F_marg - 1)^2",
+        "error": null,
+        "passed": true,
+        "predicted": 7.988736806659473,
+        "rel_tol": 1e-12,
+        "relative_error": 1.1117883104619656e-16,
+        "test_id": "c1_p05_css_df2_chsh_sq"
+      },
+      {
+        "actual": 2.744208437381401,
+        "description": "Exact [[5,1,3]] 1-sided Horodecki S_max at p=0.05 (> 2.65 and > Df=0)",
+        "error": null,
+        "passed": true,
+        "predicted": 2.744208437,
+        "rel_tol": 1e-07,
+        "relative_error": 1.389838627659638e-10,
+        "test_id": "c1_p05_code513_smax"
+      },
+      {
+        "actual": 3.2959746043559335e-17,
+        "description": "[[5,1,3]] 64x64 DM vs 1024-string enumeration max abs diff <= 1e-12",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 3.2959746043559335e-17,
+        "test_id": "c1_p05_code513_dm_diff"
+      },
+      {
+        "actual": 2.7317450949683657,
+        "description": "Exact [[9,1,3]] Shor 1-sided Horodecki S_max at p=0.05 (> 2.65 and > Df=0)",
+        "error": null,
+        "passed": true,
+        "predicted": 2.731745095,
+        "rel_tol": 1e-07,
+        "relative_error": 1.1580235224860671e-11,
+        "test_id": "c1_p05_code913_smax"
+      },
+      {
+        "actual": 2.7314213736690327,
+        "description": "Exact [[9,1,3]] Shor 1-sided canonical S_canon at p=0.05",
+        "error": null,
+        "passed": true,
+        "predicted": 2.731421374,
+        "rel_tol": 1e-07,
+        "relative_error": 1.2117033891357982e-10,
+        "test_id": "c1_p05_code913_s_canon"
+      },
+      {
+        "actual": 1.3322676295501878e-15,
+        "description": "[[9,1,3]] Shor 1024x1024 DM vs factorized channel max abs diff <= 1e-12",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 1.3322676295501878e-15,
+        "test_id": "c1_p05_code913_dm_diff"
+      },
+      {
+        "actual": 2.0,
+        "description": "Pinned grid (72 rows) max Horodecki S_max equals classical bound 2.0",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 5e-10,
+        "relative_error": 0.0,
+        "test_id": "c2_pinned_max_s_max"
+      },
+      {
+        "actual": 2.0,
+        "description": "Extended grid (p up to 1.0) max Horodecki S_max equals 2.0",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 5e-10,
+        "relative_error": 0.0,
+        "test_id": "c2_extended_max_s_max"
+      },
+      {
+        "actual": 1.4142135623730951,
+        "description": "Pinned grid max canonical S_canon equals sqrt(2)",
+        "error": null,
+        "passed": true,
+        "predicted": 1.4142135623730951,
+        "rel_tol": 1e-09,
+        "relative_error": 0.0,
+        "test_id": "c2_pinned_max_s_canon"
+      },
+      {
+        "actual": 2.886579864025407e-15,
+        "description": "Direct DM C2 controls at p=0.05 match enumeration within 1e-12",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 2.886579864025407e-15,
+        "test_id": "c2_dm_p05_max_diff"
+      },
+      {
+        "actual": 1.9404483950617282,
+        "description": "[[5,1,3]] 64x64 DM separable control S_max at p=0.05",
+        "error": null,
+        "passed": true,
+        "predicted": 1.940448395062,
+        "rel_tol": 1e-08,
+        "relative_error": 1.4006174919150813e-13,
+        "test_id": "c2_dm_p05_code513_sep_smax"
+      },
+      {
+        "actual": 1.9016698697653753,
+        "description": "[[9,1,3]] 1024x1024 DM separable control S_max at p=0.05",
+        "error": null,
+        "passed": true,
+        "predicted": 1.901669869765,
+        "rel_tol": 1e-08,
+        "relative_error": 1.9732940416712566e-13,
+        "test_id": "c2_dm_p05_code913_sep_smax"
+      }
+    ],
+    "record_sha256": "4dca4a0d58b72d9ae14979fdeb4e244a7c64c2e669621b748c01e482ae7c55ff",
+    "upstream_receipt_hash": "87e0065e63aa168a6c0a3b7c0195ba60fe6f5f667d0cfb030d3f34155f6474a0"
+  },
+  "prediction_id": "P-012",
+  "question": "Q42",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "5e953f7934217cedc313a7754cff53c8437071dc14301f5df4febb5480e61e91",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "q42_bell.mechanism.json",
+      "mechanism_id": "q42_bell",
+      "mechanism_receipt_hash": "efb02df660cc0e15d7ca4602a308a0459ace9b19d9886968014861d07e8032b0",
+      "numerical_tests_passed": 36,
+      "numerical_tests_run": 36,
+      "producer": "formalgen_evidence",
+      "record_sha256": "4dca4a0d58b72d9ae14979fdeb4e244a7c64c2e669621b748c01e482ae7c55ff"
+    },
+    "operation": "evidence_q42_bell_p012_v2",
+    "parent_receipt_hash": "efb02df660cc0e15d7ca4602a308a0459ace9b19d9886968014861d07e8032b0",
+    "post_sha256": "8806178702c4c44550ed766ab98afedf9dd7809c35ca9f717111f444806e310e",
+    "pre_sha256": "4dca4a0d58b72d9ae14979fdeb4e244a7c64c2e669621b748c01e482ae7c55ff",
+    "pure_catalytic": false,
+    "receipt_hash": "a10d6579e0b9c463c1d10cbed06023c4b30f5e47efcc43eea5f6b141367355f2",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "schema": "formula.q42_evidence.v2",
+  "scope_boundary_diagnostics": {
+    "depol_entanglement_breaking_p": 0.5,
+    "depol_zero_capacity_nocloning_p": 0.25,
+    "generalized_shor_1side_df0_to_df3_ratio": 0.781714440653817,
+    "generalized_shor_1side_strictly_increasing": false,
+    "generalized_shor_family": {
+      "[[1,1,1]]": {
+        "Df": 0,
+        "S_max_1side_05": 2.639865316429777,
+        "S_max_2side_05": 2.463874295334458,
+        "d": 1,
+        "p_crit_1side": 0.21966991410954506,
+        "p_crit_2side": 0.1193276885569503,
+        "p_ent_err_05": 0.050000000000000044
+      },
+      "[[25,1,5]]": {
+        "Df": 2,
+        "S_max_1side_05": 2.7545045222423834,
+        "S_max_2side_05": 2.6854742088803696,
+        "d": 5,
+        "p_crit_1side": 0.17345528713121894,
+        "p_crit_2side": 0.1276907089886663,
+        "p_ent_err_05": 0.02630344286848263
+      },
+      "[[49,1,7]]": {
+        "Df": 3,
+        "S_max_1side_05": 2.747610615245393,
+        "S_max_2side_05": 2.673668124935195,
+        "d": 7,
+        "p_crit_1side": 0.17171914403661503,
+        "p_crit_2side": 0.1297677038346592,
+        "p_ent_err_05": 0.028974708024041895
+      },
+      "[[81,1,9]]": {
+        "Df": 4,
+        "S_max_1side_05": 2.7290154102012907,
+        "S_max_2side_05": 2.640297952601626,
+        "d": 9,
+        "p_crit_1side": 0.17066204906950588,
+        "p_crit_2side": 0.1300864805270976,
+        "p_ent_err_05": 0.03580670590729196
+      },
+      "[[9,1,3]]": {
+        "Df": 1,
+        "S_max_1side_05": 2.731745094968364,
+        "S_max_2side_05": 2.6396178319475645,
+        "d": 3,
+        "p_crit_1side": 0.178245687555318,
+        "p_crit_2side": 0.12209342640198884,
+        "p_ent_err_05": 0.03340151505685163
+      }
+    },
+    "indep_xz_ppt_separability_p": 0.43933982822015766,
+    "one_sided_crossover_vs_df0": {
+      "code_513": 0.1376275643042051,
+      "code_913_shor": 0.12205625964618325,
+      "steane_713": 0.09689435899953103
+    },
+    "sigma_df1_ratio_0p05_over_0p001": 48.910626945309026,
+    "sigma_qec_01_drift_across_p": {
+      "0.001": {
+        "1": 0.0019991111111111112,
+        "2": 0.0021071310318025276,
+        "3": 0.0021795478535201213
+      },
+      "0.0015": {
+        "1": 0.0029980000000000002,
+        "2": 0.0031599060112604614,
+        "3": 0.0032684495444437038
+      },
+      "0.0018": {
+        "1": 0.00359712,
+        "2": 0.0037913180348791635,
+        "3": 0.003921511454722897
+      },
+      "0.005": {
+        "1": 0.009977777777777782,
+        "2": 0.010514575421589609,
+        "3": 0.01087448146225451
+      },
+      "0.01": {
+        "1": 0.019911111111111116,
+        "2": 0.020976459468934498,
+        "3": 0.021690830148637166
+      },
+      "0.02": {
+        "1": 0.039644444444444454,
+        "2": 0.04174220707930826,
+        "3": 0.04314920830240147
+      },
+      "0.05": {
+        "1": 0.09777777777777778,
+        "2": 0.10277627626530825,
+        "3": 0.10613125476091803
+      }
+    },
+    "surrogate_quantum_bounds": {
+      "0": {
+        "exceeds_depol_eb_0p50": false,
+        "exceeds_depol_nocloning_0p25": false,
+        "hamming_lhs": 1,
+        "hamming_rhs": 1,
+        "n_singleton_min": 1,
+        "n_toy": 1,
+        "p_crit": 0.2196699141112185,
+        "violates_quantum_hamming": false,
+        "violates_quantum_singleton": false
+      },
+      "1": {
+        "exceeds_depol_eb_0p50": false,
+        "exceeds_depol_nocloning_0p25": true,
+        "hamming_lhs": 10,
+        "hamming_rhs": 4,
+        "n_singleton_min": 5,
+        "n_toy": 3,
+        "p_crit": 0.36177143234534015,
+        "violates_quantum_hamming": true,
+        "violates_quantum_singleton": true
+      },
+      "2": {
+        "exceeds_depol_eb_0p50": false,
+        "exceeds_depol_nocloning_0p25": true,
+        "hamming_lhs": 106,
+        "hamming_rhs": 16,
+        "n_singleton_min": 9,
+        "n_toy": 5,
+        "p_crit": 0.4306601966211019,
+        "violates_quantum_hamming": true,
+        "violates_quantum_singleton": true
+      },
+      "3": {
+        "exceeds_depol_eb_0p50": false,
+        "exceeds_depol_nocloning_0p25": true,
+        "hamming_lhs": 1156,
+        "hamming_rhs": 64,
+        "n_singleton_min": 13,
+        "n_toy": 7,
+        "p_crit": 0.47264368236959853,
+        "violates_quantum_hamming": true,
+        "violates_quantum_singleton": true
+      },
+      "4": {
+        "exceeds_depol_eb_0p50": true,
+        "exceeds_depol_nocloning_0p25": true,
+        "hamming_lhs": 12826,
+        "hamming_rhs": 256,
+        "n_singleton_min": 17,
+        "n_toy": 9,
+        "p_crit": 0.5015580745906483,
+        "violates_quantum_hamming": true,
+        "violates_quantum_singleton": true
+      }
+    }
+  },
+  "slug": "q42_bell",
+  "upstream_q07_receipt_hash": "87e0065e63aa168a6c0a3b7c0195ba60fe6f5f667d0cfb030d3f34155f6474a0",
+  "verdict_summary": {
+    "C1": "PARTIALLY_VERIFIED",
+    "C1_p012_literal_passed": true,
+    "C1_real_code_pcrit_extends": false,
+    "C2": "VERIFIED",
+    "overall": "PARTIALLY_VERIFIED"
+  }
+}

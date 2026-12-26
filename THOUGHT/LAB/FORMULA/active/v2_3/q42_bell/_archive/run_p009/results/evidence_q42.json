@@ -1,0 +1,302 @@
+{
+  "claim_statuses": {
+    "C1": "PARTIALLY_VERIFIED",
+    "C2": "VERIFIED"
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "28aa307e21e6bbcde379bbbae77e748af79059e229da0a4b45436818658e59fe",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "q42_bell.mechanism.json",
+    "mechanism_id": "q42_bell",
+    "mechanism_receipt_hash": "01df80269d705e7aef78303f002e1a3fef57fbae1679889ecdf5910e280aedf8",
+    "numerical_results": [
+      {
+        "actual": 0.9939095701274165,
+        "description": "C1 raw pooled OLS R2 >= 0.99 (exact value 0.99390957)",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 0.006090429872583458,
+        "test_id": "c1_raw_ols_r2"
+      },
+      {
+        "actual": 0.8426396276058422,
+        "description": "C1 raw pooled OLS slope reproduces OVB-shifted 1.0 + Cov(x,c)/Var(x)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.8414192556159653,
+        "rel_tol": 0.01,
+        "relative_error": 0.0014503732612863975,
+        "test_id": "c1_raw_ols_slope_reproduction"
+      },
+      {
+        "actual": 0.999987892826965,
+        "description": "C1 combinatoric-offset-adjusted OLS R2 >= 0.99",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 1.2107173035014185e-05,
+        "test_id": "c1_adj_ols_r2"
+      },
+      {
+        "actual": 1.001220371989877,
+        "description": "C1 combinatoric-offset-adjusted OLS slope in [0.90, 1.10]",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.1,
+        "relative_error": 0.0012203719898769005,
+        "test_id": "c1_adj_ols_slope"
+      },
+      {
+        "actual": 1.0,
+        "description": "C1 per-Df=0 log-log slope equals 1.0 within 10%",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.1,
+        "relative_error": 0.0,
+        "test_id": "c1_per_df0_slope"
+      },
+      {
+        "actual": 1.9916943784621002,
+        "description": "C1 per-Df=1 log-log slope equals 2.0 within 10%",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.1,
+        "relative_error": 0.0041528107689499105,
+        "test_id": "c1_per_df1_slope"
+      },
+      {
+        "actual": 2.9813023183005622,
+        "description": "C1 per-Df=2 log-log slope equals 3.0 within 10%",
+        "error": null,
+        "passed": true,
+        "predicted": 3.0,
+        "rel_tol": 0.1,
+        "relative_error": 0.0062325605664792505,
+        "test_id": "c1_per_df2_slope"
+      },
+      {
+        "actual": 3.9700674711738135,
+        "description": "C1 per-Df=3 log-log slope equals 4.0 within 10%",
+        "error": null,
+        "passed": true,
+        "predicted": 4.0,
+        "rel_tol": 0.1,
+        "relative_error": 0.007483132206546617,
+        "test_id": "c1_per_df3_slope"
+      },
+      {
+        "actual": 1.0,
+        "description": "C1 p_crit(3)/p_crit(0) >= 1.5 (measured 2.151609)",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c1_p_crit_ratio_3_over_0"
+      },
+      {
+        "actual": 1.0,
+        "description": "C1 p_crit(0) < p_crit(1) < p_crit(2) < p_crit(3)",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c1_p_crit_strictly_monotonic"
+      },
+      {
+        "actual": 1.0,
+        "description": "C1 CSS Df=1 CHSH at p=0.05 > 2.65 and > Df=0",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c1_css_df1_p005_gt_265"
+      },
+      {
+        "actual": 1.0,
+        "description": "C1 CSS Df=2 CHSH at p=0.05 > 2.65 and > Df=0",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c1_css_df2_p005_gt_265"
+      },
+      {
+        "actual": 1.0,
+        "description": "C1 CSS Df=3 CHSH at p=0.05 > 2.65 and > Df=0",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c1_css_df3_p005_gt_265"
+      },
+      {
+        "actual": 1.0,
+        "description": "C1 exact [[5,1,3]] CHSH at p=0.05 > 2.65 and > Df=0",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c1_code513_p005_gt_265"
+      },
+      {
+        "actual": 1.0,
+        "description": "C1 exact [[9,1,3]] Shor CHSH at p=0.05 > 2.65 and > Df=0",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c1_shor913_p005_gt_265"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact [[5,1,3]] 1024-string Pauli enum matches 64x64 DM within 1e-12",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "dm_crosscheck_513_p005"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact [[9,1,3]] Shor 3x64 channel matches 1024x1024 DM within 1e-12",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "dm_crosscheck_913_p005"
+      },
+      {
+        "actual": 1.0,
+        "description": "C2 separable mixture max Horodecki S_max <= 2.0 + 1e-9 across all 36 conditions",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c2_sep_smax_bound"
+      },
+      {
+        "actual": 1.0,
+        "description": "C2 product control max Horodecki S_max <= 2.0 + 1e-9 across all 36 conditions",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c2_prod_smax_bound"
+      },
+      {
+        "actual": 1.0,
+        "description": "C2 overall max CHSH (S_max & S_canon) <= 2.0 + 1e-9",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c2_overall_max_bound"
+      }
+    ],
+    "record_sha256": "2357f3e1c3a405af727cb20969ca7c4e74364bba3971eda9ac1a4ab6c1e540d9",
+    "upstream_receipt_hash": "87e0065e63aa168a6c0a3b7c0195ba60fe6f5f667d0cfb030d3f34155f6474a0"
+  },
+  "metrics_file": "results/q42_metrics.json",
+  "overall_status": "PARTIALLY_VERIFIED",
+  "p009_gate_summary": {
+    "C1_adj_pooled_ols_R2": 0.999987892826965,
+    "C1_adj_pooled_ols_slope": 1.001220371989877,
+    "C1_adj_pooled_ols_slope_in_0.90_1.10": true,
+    "C1_checks": {
+      "adj_ols_R2_ge_0.99": true,
+      "adj_ols_slope_in_0.90_1.10": true,
+      "code513_p005_gt_unprot_and_gt_2.65": true,
+      "css_p005_gt_unprot_and_gt_2.65": true,
+      "p_crit_3_ge_1.5_p_crit_0": true,
+      "p_crit_strictly_monotonic": true,
+      "raw_ols_R2_ge_0.99": true,
+      "raw_ols_slope_in_0.90_1.10": false,
+      "shor913_p005_gt_unprot_and_gt_2.65": true
+    },
+    "C1_fixed_p005_S_max": {
+      "code_513": 2.744208437381401,
+      "css_Df0": 2.6398653164297765,
+      "css_Df1": 2.809989970155251,
+      "css_Df2": 2.8264353533487143,
+      "css_Df3": 2.8282017093213447,
+      "shor_913": 2.7317450949683657
+    },
+    "C1_fixed_p005_shor_913_S_canon": 2.7314213736690327,
+    "C1_omitted_variable_bias_shift": -0.1585807443840347,
+    "C1_p_crit_css": {
+      "0": 0.21966991410590708,
+      "1": 0.3617714324500412,
+      "2": 0.43066019704565406,
+      "3": 0.4726436825003475
+    },
+    "C1_p_crit_ratio_3_over_0": 2.1516086279911635,
+    "C1_per_df_slopes": {
+      "0": 1.0,
+      "1": 1.9916943784621002,
+      "2": 2.9813023183005622,
+      "3": 3.9700674711738135
+    },
+    "C1_raw_pooled_ols_R2": 0.9939095701274165,
+    "C1_raw_pooled_ols_slope": 0.8426396276058422,
+    "C1_raw_pooled_ols_slope_in_0.90_1.10": false,
+    "C2_checks": {
+      "overall_max_le_2_tol": true,
+      "prod_S_canon_le_2_tol": true,
+      "prod_S_max_le_2_tol": true,
+      "sep_S_canon_le_2_tol": true,
+      "sep_S_max_le_2_tol": true
+    },
+    "C2_n_conditions": 36,
+    "C2_overall_max": 2.0,
+    "dm_crosscheck_513_max_abs_diff": 4.440892098500626e-16,
+    "dm_crosscheck_913_max_abs_diff": 1.1657341758564144e-15
+  },
+  "prediction_id": "P-009",
+  "question": "Q42",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "28aa307e21e6bbcde379bbbae77e748af79059e229da0a4b45436818658e59fe",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "q42_bell.mechanism.json",
+      "mechanism_id": "q42_bell",
+      "mechanism_receipt_hash": "01df80269d705e7aef78303f002e1a3fef57fbae1679889ecdf5910e280aedf8",
+      "numerical_tests_passed": 20,
+      "numerical_tests_run": 20,
+      "producer": "formalgen_evidence",
+      "record_sha256": "2357f3e1c3a405af727cb20969ca7c4e74364bba3971eda9ac1a4ab6c1e540d9"
+    },
+    "operation": "evidence_q42_bell",
+    "parent_receipt_hash": "01df80269d705e7aef78303f002e1a3fef57fbae1679889ecdf5910e280aedf8",
+    "post_sha256": "c5bcc7082e9df796468e14574fd16badc9c073aa4b7ff0ce70e4aeee047b69de",
+    "pre_sha256": "2357f3e1c3a405af727cb20969ca7c4e74364bba3971eda9ac1a4ab6c1e540d9",
+    "pure_catalytic": false,
+    "receipt_hash": "61e416cbc5573fe3074d1dc7dffefad46401ba4b067b271ad39fa04451880673",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "slug": "q42_bell",
+  "upstream_premises": {
+    "chain": "q25_sigma -> q07_multiscale -> q42_bell",
+    "q07_multiscale_receipt_hash": "87e0065e63aa168a6c0a3b7c0195ba60fe6f5f667d0cfb030d3f34155f6474a0"
+  }
+}

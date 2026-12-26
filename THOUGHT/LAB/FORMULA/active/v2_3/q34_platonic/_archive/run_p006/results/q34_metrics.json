@@ -1,0 +1,2205 @@
+{
+  "anisotropy_diagnostics": {
+    "model_a_1p5b": {
+      "mean_cos_to_centroid": 0.2709927389134531,
+      "mean_offdiag_raw_cos": 0.06565082138872096,
+      "mean_vec_norm": 0.27099273891345305,
+      "std_offdiag_raw_cos": 0.05458887894383071
+    },
+    "model_b_7b": {
+      "mean_cos_to_centroid": 0.25989239999071073,
+      "mean_offdiag_raw_cos": 0.05970829536766209,
+      "mean_vec_norm": 0.25989239999071073,
+      "std_offdiag_raw_cos": 0.04451044643243837
+    }
+  },
+  "bare_word_tokenization_sensitivity": {
+    "available": false,
+    "reason": "Domain 'physics' yielded only 17/20 single-token words (leading_space=False)"
+  },
+  "c1_primary_split": {
+    "c1_pass_primary": false,
+    "c1_pass_procrustes": false,
+    "checks_primary_ridge": {
+      "cka_exceeds_shuf_ge_0_20": false,
+      "cka_ge_0_25": true,
+      "mantel_p_lt_1e_4": true,
+      "mantel_r_ge_0_30": true,
+      "mantel_z_gt_10": true,
+      "ridge_top1_ge_0_35": true,
+      "ridge_top5_ge_0_75": true,
+      "shuf_train_top1_lt_0_10": true
+    },
+    "checks_secondary_procrustes": {
+      "cka_exceeds_shuf_ge_0_20": false,
+      "cka_ge_0_25": true,
+      "mantel_p_lt_1e_4": true,
+      "mantel_r_ge_0_30": true,
+      "mantel_z_gt_10": true,
+      "ridge_top1_ge_0_35": true,
+      "ridge_top5_ge_0_75": true,
+      "shuf_train_top1_lt_0_10": true
+    },
+    "cka_diagnostic_random_spheres": {
+      "biased_mean": 0.9737863311599161,
+      "biased_sd": 0.0008417544602139671,
+      "n_trials": 100,
+      "unbiased_mean": 0.00047865203627047754,
+      "unbiased_sd": 0.024521290965340406
+    },
+    "cka_diagnostic_unbiased_raw": {
+      "cka_minus_shuf_mean": 0.58589751447522,
+      "cka_unbiased_obs": 0.5865412735924128,
+      "n_items": 60,
+      "n_shuffles": 100,
+      "shuf_mean": 0.0006437591171928295,
+      "shuf_p_exact": 0.009900990099009901,
+      "shuf_sd": 0.023754003166534872,
+      "shuf_z": 24.665211601076336
+    },
+    "cka_primary_raw": {
+      "cka_minus_shuf_mean": 0.06927073944521644,
+      "cka_obs": 0.9497854427823264,
+      "n_items": 60,
+      "n_shuffles": 100,
+      "shuf_max": 0.88814890123917,
+      "shuf_mean": 0.8805147033371099,
+      "shuf_p_exact": 0.009900990099009901,
+      "shuf_sd": 0.002836240057087195,
+      "shuf_z": 24.423440206382658
+    },
+    "cka_secondary_train_centered": {
+      "cka_minus_shuf_mean": 0.07031608775350962,
+      "cka_obs": 0.949810262912729,
+      "n_items": 60,
+      "n_shuffles": 100,
+      "shuf_max": 0.885429750243621,
+      "shuf_mean": 0.8794941751592193,
+      "shuf_p_exact": 0.009900990099009901,
+      "shuf_sd": 0.0027379956736830508,
+      "shuf_z": 25.68159198693072
+    },
+    "disjoint_verified": true,
+    "domain_granularity_diagnostic": {
+      "between_domain_mantel_r": 0.3811255850407301,
+      "between_domain_pairs": 1500,
+      "domain_residualized_cka": 0.9510124369187922,
+      "domain_residualized_cka_minus_shuf": 0.11289242030771063,
+      "domain_residualized_mantel_p_2000": 0.0004997501249375312,
+      "domain_residualized_mantel_r": 0.6971400721840906,
+      "within_domain_mantel_r": 0.5801954570106054,
+      "within_domain_pairs": 270,
+      "within_domain_perm_p_2000": 0.0004997501249375312
+    },
+    "mantel_primary_raw": {
+      "n_items": 60,
+      "n_pairs": 1770,
+      "n_perms": 10000,
+      "perm_ge_count": 0,
+      "perm_max": 0.13794819447628978,
+      "perm_mean": -0.00020714363604309815,
+      "perm_p_exact": 9.999000099990002e-05,
+      "perm_sd": 0.02931312119827443,
+      "perm_z": 17.768891953929742,
+      "r_obs": 0.5206545397685427,
+      "sphere_null": {
+        "center_and_renorm": false,
+        "dim_a": 1536,
+        "dim_b": 3584,
+        "max": 0.059921700720150135,
+        "mean": -0.0007597356414931235,
+        "min": -0.07151209247077674,
+        "n_trials": 100,
+        "sd": 0.026638147268841672
+      },
+      "sphere_z": 19.573969245974098
+    },
+    "mantel_secondary_train_centered": {
+      "n_items": 60,
+      "n_pairs": 1770,
+      "n_perms": 10000,
+      "perm_ge_count": 0,
+      "perm_max": 0.09769238145308383,
+      "perm_mean": 9.612478398065444e-06,
+      "perm_p_exact": 9.999000099990002e-05,
+      "perm_sd": 0.0238877420868104,
+      "perm_z": 24.17452606225641,
+      "r_obs": 0.5774844561244554,
+      "sphere_null": {
+        "center_and_renorm": true,
+        "dim_a": 1536,
+        "dim_b": 3584,
+        "max": 0.08041716670710607,
+        "mean": -0.0005650617230466612,
+        "min": -0.06290308246482185,
+        "n_trials": 100,
+        "sd": 0.027013278497334488
+      },
+      "sphere_z": 21.39871759381375
+    },
+    "n_test": 60,
+    "n_train": 60,
+    "procrustes_svd": {
+      "cv_scores_ab": {
+        "10": 0.1483356809824192,
+        "15": 0.14841450503301173,
+        "20": 0.14670664090742908,
+        "25": 0.14938586443179483,
+        "30": 0.1545240194184087,
+        "35": 0.15492177396439555,
+        "40": 0.1532831025218933,
+        "45": 0.15623423916968954,
+        "47": 0.15833950643993353
+      },
+      "cv_scores_ba": {
+        "10": 0.16142344222021024,
+        "15": 0.16881870374053431,
+        "20": 0.16881294110918524,
+        "25": 0.17378574680564493,
+        "30": 0.1789913426181277,
+        "35": 0.18072531327239177,
+        "40": 0.17971953303332092,
+        "45": 0.18576817888762934,
+        "47": 0.18916854945371966
+      },
+      "fixed_k30_ab_fullspace": {
+        "mean_diag_cos": 0.1461840749107771,
+        "median_rank": 1.5,
+        "mrr": 0.6668127705627707,
+        "n_queries": 60,
+        "top1": 0.5,
+        "top1_count": 30,
+        "top5": 0.9,
+        "top5_count": 54
+      },
+      "k_ab_cv": 47,
+      "k_ba_cv": 47,
+      "train_centered_ab_fullspace": {
+        "mean_diag_cos": 0.15085647952493766,
+        "median_rank": 1.0,
+        "mrr": 0.7566865079365078,
+        "n_queries": 60,
+        "top1": 0.6166666666666667,
+        "top1_count": 37,
+        "top5": 0.95,
+        "top5_count": 57
+      },
+      "train_centered_ab_subspace": {
+        "mean_diag_cos": 0.5487546033411974,
+        "median_rank": 1.0,
+        "mrr": 0.8159920634920634,
+        "n_queries": 60,
+        "top1": 0.6833333333333333,
+        "top1_count": 41,
+        "top5": 0.9833333333333333,
+        "top5_count": 59
+      },
+      "train_centered_ba_fullspace": {
+        "mean_diag_cos": 0.17279156091042674,
+        "median_rank": 1.5,
+        "mrr": 0.6782076719576721,
+        "n_queries": 60,
+        "top1": 0.5,
+        "top1_count": 30,
+        "top5": 0.8666666666666667,
+        "top5_count": 52
+      }
+    },
+    "random_sphere_ridge_control": {
+      "max_top1_ab": 0.06666666666666667,
+      "mean_top1_ab": 0.023333333333333334,
+      "mean_top5_ab": 0.08166666666666668,
+      "n_trials": 10
+    },
+    "ridge": {
+      "cv_scores_ab": {
+        "0.001": 0.15728158087221972,
+        "0.01": 0.1574950340253614,
+        "0.05": 0.15837644298771403,
+        "0.1": 0.1593446897855935,
+        "0.2": 0.16093716921390291,
+        "0.5": 0.16404146615562512,
+        "1": 0.16666667083838604,
+        "10": 0.17112525656047023,
+        "100": 0.171596982587971,
+        "2": 0.16884312722302502,
+        "30": 0.171484363176251,
+        "5": 0.17053941432031375
+      },
+      "cv_scores_ba": {
+        "0.001": 0.19484780396977203,
+        "0.01": 0.1949571027225118,
+        "0.05": 0.19540642984547507,
+        "0.1": 0.19589467022437174,
+        "0.2": 0.19667814079386658,
+        "0.5": 0.19807538218775694,
+        "1": 0.19898852323517646,
+        "10": 0.1985240022466658,
+        "100": 0.19778003567760324,
+        "2": 0.1993378449204681,
+        "30": 0.19801455584160885,
+        "5": 0.19898116998993182
+      },
+      "lambda_ab_cv": 100.0,
+      "lambda_ba_cv": 2.0,
+      "primary_train_centered_ab": {
+        "mean_diag_cos": 0.17139755290508438,
+        "median_rank": 1.0,
+        "mrr": 0.7169516594516594,
+        "n_queries": 60,
+        "top1": 0.6,
+        "top1_count": 36,
+        "top5": 0.9,
+        "top5_count": 54
+      },
+      "primary_train_centered_ba": {
+        "mean_diag_cos": 0.1906481062173058,
+        "median_rank": 1.0,
+        "mrr": 0.7093055555555556,
+        "n_queries": 60,
+        "top1": 0.5666666666666667,
+        "top1_count": 34,
+        "top5": 0.95,
+        "top5_count": 57
+      },
+      "sensitivity_uncentered_ab": {
+        "mean_diag_cos": 0.2519207516168245,
+        "median_rank": 9.5,
+        "mrr": 0.27725145855127054,
+        "n_queries": 60,
+        "top1": 0.15,
+        "top1_count": 9,
+        "top5": 0.36666666666666664,
+        "top5_count": 22
+      },
+      "sensitivity_uncentered_ba": {
+        "mean_diag_cos": 0.28625832108611426,
+        "median_rank": 6.0,
+        "mrr": 0.3410391345927897,
+        "n_queries": 60,
+        "top1": 0.18333333333333332,
+        "top1_count": 11,
+        "top5": 0.48333333333333334,
+        "top5_count": 29
+      }
+    },
+    "shuffled_train_pair_control": {
+      "max_top1_ab": 0.03333333333333333,
+      "mean_top1_ab": 0.011666666666666667,
+      "mean_top1_ba": 0.013333333333333332,
+      "mean_top5_ab": 0.08083333333333334,
+      "n_trials": 20,
+      "proc_max_top1_ab": 0.05,
+      "proc_mean_top1_ab": 0.010833333333333332,
+      "single_trial_top1_ab": 0.03333333333333333,
+      "single_trial_top5_ab": 0.11666666666666667
+    },
+    "test_domain_counts": {
+      "biology": 10,
+      "food_plants": 10,
+      "geography": 10,
+      "music_arts": 10,
+      "physics": 10,
+      "technology": 10
+    },
+    "test_words": [
+      "atom",
+      "neutron",
+      "electron",
+      "photon",
+      "quantum",
+      "gravity",
+      "momentum",
+      "torque",
+      "plasma",
+      "optics",
+      "cell",
+      "neuron",
+      "heart",
+      "liver",
+      "kidney",
+      "lung",
+      "skin",
+      "root",
+      "stem",
+      "leaf",
+      "ocean",
+      "canyon",
+      "delta",
+      "harbor",
+      "coast",
+      "cliff",
+      "marsh",
+      "swamp",
+      "volcano",
+      "stream",
+      "flute",
+      "trumpet",
+      "choir",
+      "rhythm",
+      "chord",
+      "tempo",
+      "opera",
+      "canvas",
+      "paint",
+      "marble",
+      "server",
+      "switch",
+      "cable",
+      "pixel",
+      "screen",
+      "folder",
+      "kernel",
+      "thread",
+      "socket",
+      "memory",
+      "apple",
+      "orange",
+      "banana",
+      "lemon",
+      "berry",
+      "wheat",
+      "barley",
+      "rice",
+      "butter",
+      "onion"
+    ],
+    "train_domain_counts": {
+      "biology": 10,
+      "food_plants": 10,
+      "geography": 10,
+      "music_arts": 10,
+      "physics": 10,
+      "technology": 10
+    },
+    "train_words": [
+      "proton",
+      "energy",
+      "velocity",
+      "friction",
+      "voltage",
+      "current",
+      "magnet",
+      "entropy",
+      "prism",
+      "mirror",
+      "gene",
+      "protein",
+      "enzyme",
+      "brain",
+      "blood",
+      "bone",
+      "muscle",
+      "seed",
+      "virus",
+      "fungus",
+      "river",
+      "mountain",
+      "valley",
+      "desert",
+      "forest",
+      "island",
+      "glacier",
+      "lake",
+      "pond",
+      "creek",
+      "piano",
+      "violin",
+      "guitar",
+      "drum",
+      "melody",
+      "harmony",
+      "verse",
+      "octave",
+      "brush",
+      "bronze",
+      "router",
+      "modem",
+      "fiber",
+      "cursor",
+      "window",
+      "packet",
+      "buffer",
+      "cache",
+      "sensor",
+      "circuit",
+      "grape",
+      "cherry",
+      "peach",
+      "corn",
+      "bread",
+      "cheese",
+      "sugar",
+      "honey",
+      "pepper",
+      "garlic"
+    ]
+  },
+  "c1_sensitivity_split": {
+    "c1_pass_primary": false,
+    "c1_pass_procrustes": false,
+    "checks_primary_ridge": {
+      "cka_exceeds_shuf_ge_0_20": false,
+      "cka_ge_0_25": true,
+      "mantel_p_lt_1e_4": true,
+      "mantel_r_ge_0_30": true,
+      "mantel_z_gt_10": true,
+      "ridge_top1_ge_0_35": true,
+      "ridge_top5_ge_0_75": true,
+      "shuf_train_top1_lt_0_10": true
+    },
+    "checks_secondary_procrustes": {
+      "cka_exceeds_shuf_ge_0_20": false,
+      "cka_ge_0_25": true,
+      "mantel_p_lt_1e_4": true,
+      "mantel_r_ge_0_30": true,
+      "mantel_z_gt_10": true,
+      "ridge_top1_ge_0_35": true,
+      "ridge_top5_ge_0_75": true,
+      "shuf_train_top1_lt_0_10": true
+    },
+    "cka_diagnostic_random_spheres": {},
+    "cka_diagnostic_unbiased_raw": {},
+    "cka_primary_raw": {
+      "cka_minus_shuf_mean": 0.06818387119428226,
+      "cka_obs": 0.9561740467527378,
+      "n_items": 60,
+      "n_shuffles": 100,
+      "shuf_max": 0.8945046888126331,
+      "shuf_mean": 0.8879901755584555,
+      "shuf_p_exact": 0.009900990099009901,
+      "shuf_sd": 0.0023331106026192273,
+      "shuf_z": 29.224448732836237
+    },
+    "cka_secondary_train_centered": {
+      "cka_minus_shuf_mean": 0.06882647025789246,
+      "cka_obs": 0.9563585555552064,
+      "n_items": 60,
+      "n_shuffles": 100,
+      "shuf_max": 0.8933132841231897,
+      "shuf_mean": 0.887532085297314,
+      "shuf_p_exact": 0.009900990099009901,
+      "shuf_sd": 0.0024823155674022278,
+      "shuf_z": 27.72672063202672
+    },
+    "disjoint_verified": true,
+    "domain_granularity_diagnostic": {},
+    "mantel_primary_raw": {
+      "n_items": 60,
+      "n_pairs": 1770,
+      "n_perms": 10000,
+      "perm_ge_count": 0,
+      "perm_max": 0.1223881960528981,
+      "perm_mean": -0.00023429482609758234,
+      "perm_p_exact": 9.999000099990002e-05,
+      "perm_sd": 0.02971983375194918,
+      "perm_z": 17.797389256207904,
+      "r_obs": 0.5287011550871278,
+      "sphere_null": {
+        "center_and_renorm": false,
+        "dim_a": 1536,
+        "dim_b": 3584,
+        "max": 0.06085676848912517,
+        "mean": 0.0017411531931757131,
+        "min": -0.08962570721165201,
+        "n_trials": 100,
+        "sd": 0.028725965620975423
+      },
+      "sphere_z": 18.344379048799354
+    },
+    "mantel_secondary_train_centered": {
+      "n_items": 60,
+      "n_pairs": 1770,
+      "n_perms": 10000,
+      "perm_ge_count": 0,
+      "perm_max": 0.09164099580495168,
+      "perm_mean": 0.000336954331631434,
+      "perm_p_exact": 9.999000099990002e-05,
+      "perm_sd": 0.02404501074271513,
+      "perm_z": 25.05401540928491,
+      "r_obs": 0.6027610239960375,
+      "sphere_null": {
+        "center_and_renorm": true,
+        "dim_a": 1536,
+        "dim_b": 3584,
+        "max": 0.054869147828939285,
+        "mean": -0.00029771190072838406,
+        "min": -0.039352212586669946,
+        "n_trials": 100,
+        "sd": 0.020852099880296245
+      },
+      "sphere_z": 28.92076766170747
+    },
+    "n_test": 60,
+    "n_train": 60,
+    "overlap_with_primary_test": 29,
+    "procrustes_svd": {
+      "cv_scores_ab": {
+        "10": 0.12354420021839249,
+        "15": 0.12969104443457954,
+        "20": 0.13401466654979072,
+        "25": 0.13542336159707516,
+        "30": 0.14157996445407786,
+        "35": 0.1432164045882354,
+        "40": 0.14588863407216798,
+        "45": 0.14827647561801777,
+        "47": 0.14899756098440875
+      },
+      "cv_scores_ba": {
+        "10": 0.1324394812143646,
+        "15": 0.13710449704560074,
+        "20": 0.1445171789472806,
+        "25": 0.1483661855864621,
+        "30": 0.1550653673703101,
+        "35": 0.15959622968306736,
+        "40": 0.16247359516113608,
+        "45": 0.1649753391234709,
+        "47": 0.16652222255708676
+      },
+      "fixed_k30_ab_fullspace": {
+        "mean_diag_cos": 0.15088462655903237,
+        "median_rank": 2.0,
+        "mrr": 0.6380026455026455,
+        "n_queries": 60,
+        "top1": 0.4666666666666667,
+        "top1_count": 28,
+        "top5": 0.8666666666666667,
+        "top5_count": 52
+      },
+      "k_ab_cv": 47,
+      "k_ba_cv": 47,
+      "train_centered_ab_fullspace": {
+        "mean_diag_cos": 0.1568578042802914,
+        "median_rank": 1.0,
+        "mrr": 0.7573931623931623,
+        "n_queries": 60,
+        "top1": 0.6333333333333333,
+        "top1_count": 38,
+        "top5": 0.9666666666666667,
+        "top5_count": 58
+      },
+      "train_centered_ab_subspace": {
+        "mean_diag_cos": 0.5541585788814217,
+        "median_rank": 1.0,
+        "mrr": 0.8096153846153846,
+        "n_queries": 60,
+        "top1": 0.7,
+        "top1_count": 42,
+        "top5": 0.9833333333333333,
+        "top5_count": 59
+      },
+      "train_centered_ba_fullspace": {
+        "mean_diag_cos": 0.18838969525501525,
+        "median_rank": 1.0,
+        "mrr": 0.6775396825396826,
+        "n_queries": 60,
+        "top1": 0.5333333333333333,
+        "top1_count": 32,
+        "top5": 0.8833333333333333,
+        "top5_count": 53
+      }
+    },
+    "random_sphere_ridge_control": {},
+    "ridge": {
+      "cv_scores_ab": {
+        "0.001": 0.14778715613985194,
+        "0.01": 0.14795420295281667,
+        "0.05": 0.14864538672884955,
+        "0.1": 0.14940687080856893,
+        "0.2": 0.15066261052174468,
+        "0.5": 0.15310959377645095,
+        "1": 0.15515314591579935,
+        "10": 0.15838709564698952,
+        "100": 0.1586659290772847,
+        "2": 0.15679636029263316,
+        "30": 0.15860354798537946,
+        "5": 0.15800323319688359
+      },
+      "cv_scores_ba": {
+        "0.001": 0.17235456076505865,
+        "0.01": 0.1724598290392662,
+        "0.05": 0.1728901281586145,
+        "0.1": 0.1733526754311166,
+        "0.2": 0.17408138956524558,
+        "0.5": 0.17531449174219446,
+        "1": 0.1760012895241014,
+        "10": 0.17463997385358948,
+        "100": 0.17363064623660354,
+        "2": 0.17605394909395888,
+        "30": 0.1739426795244104,
+        "5": 0.1753115346280543
+      },
+      "lambda_ab_cv": 100.0,
+      "lambda_ba_cv": 2.0,
+      "primary_train_centered_ab": {
+        "mean_diag_cos": 0.17891019941535263,
+        "median_rank": 1.0,
+        "mrr": 0.7140476190476192,
+        "n_queries": 60,
+        "top1": 0.5666666666666667,
+        "top1_count": 34,
+        "top5": 0.95,
+        "top5_count": 57
+      },
+      "primary_train_centered_ba": {
+        "mean_diag_cos": 0.20829706618659616,
+        "median_rank": 1.5,
+        "mrr": 0.6653439153439155,
+        "n_queries": 60,
+        "top1": 0.5,
+        "top1_count": 30,
+        "top5": 0.95,
+        "top5_count": 57
+      },
+      "sensitivity_uncentered_ab": {
+        "mean_diag_cos": 0.26349844033448794,
+        "median_rank": 7.0,
+        "mrr": 0.3259744382296418,
+        "n_queries": 60,
+        "top1": 0.2,
+        "top1_count": 12,
+        "top5": 0.45,
+        "top5_count": 27
+      },
+      "sensitivity_uncentered_ba": {
+        "mean_diag_cos": 0.3050943231048946,
+        "median_rank": 6.0,
+        "mrr": 0.31032240771035563,
+        "n_queries": 60,
+        "top1": 0.13333333333333333,
+        "top1_count": 8,
+        "top5": 0.48333333333333334,
+        "top5_count": 29
+      }
+    },
+    "seed": 20263499,
+    "shuffled_train_pair_control": {
+      "max_top1_ab": 0.03333333333333333,
+      "mean_top1_ab": 0.01666666666666667,
+      "mean_top1_ba": 0.01666666666666667,
+      "mean_top5_ab": 0.10666666666666666,
+      "n_trials": 5,
+      "proc_max_top1_ab": 0.016666666666666666,
+      "proc_mean_top1_ab": 0.013333333333333332,
+      "single_trial_top1_ab": 0.016666666666666666,
+      "single_trial_top5_ab": 0.16666666666666666
+    },
+    "test_domain_counts": {
+      "biology": 10,
+      "food_plants": 10,
+      "geography": 10,
+      "music_arts": 10,
+      "physics": 10,
+      "technology": 10
+    },
+    "test_words": [
+      "atom",
+      "quantum",
+      "momentum",
+      "velocity",
+      "friction",
+      "torque",
+      "magnet",
+      "entropy",
+      "optics",
+      "mirror",
+      "protein",
+      "neuron",
+      "brain",
+      "heart",
+      "kidney",
+      "bone",
+      "muscle",
+      "stem",
+      "leaf",
+      "virus",
+      "mountain",
+      "glacier",
+      "canyon",
+      "delta",
+      "harbor",
+      "cliff",
+      "swamp",
+      "volcano",
+      "lake",
+      "stream",
+      "piano",
+      "violin",
+      "drum",
+      "flute",
+      "rhythm",
+      "harmony",
+      "verse",
+      "octave",
+      "paint",
+      "marble",
+      "server",
+      "router",
+      "fiber",
+      "window",
+      "kernel",
+      "thread",
+      "buffer",
+      "memory",
+      "sensor",
+      "circuit",
+      "orange",
+      "banana",
+      "cherry",
+      "peach",
+      "berry",
+      "wheat",
+      "barley",
+      "bread",
+      "butter",
+      "garlic"
+    ],
+    "train_domain_counts": {
+      "biology": 10,
+      "food_plants": 10,
+      "geography": 10,
+      "music_arts": 10,
+      "physics": 10,
+      "technology": 10
+    },
+    "train_words": [
+      "proton",
+      "neutron",
+      "electron",
+      "photon",
+      "gravity",
+      "energy",
+      "voltage",
+      "current",
+      "plasma",
+      "prism",
+      "cell",
+      "gene",
+      "enzyme",
+      "liver",
+      "lung",
+      "blood",
+      "skin",
+      "root",
+      "seed",
+      "fungus",
+      "river",
+      "ocean",
+      "valley",
+      "desert",
+      "forest",
+      "island",
+      "coast",
+      "marsh",
+      "pond",
+      "creek",
+      "guitar",
+      "trumpet",
+      "choir",
+      "melody",
+      "chord",
+      "tempo",
+      "opera",
+      "canvas",
+      "brush",
+      "bronze",
+      "switch",
+      "modem",
+      "cable",
+      "pixel",
+      "screen",
+      "cursor",
+      "folder",
+      "socket",
+      "packet",
+      "cache",
+      "apple",
+      "grape",
+      "lemon",
+      "rice",
+      "corn",
+      "cheese",
+      "sugar",
+      "honey",
+      "pepper",
+      "onion"
+    ]
+  },
+  "c2_primary": {
+    "both_pass": false,
+    "mode": "centered_renorm",
+    "model_a_1p5b": {
+      "checks": {
+        "df_reduction_ge_25_pct": false,
+        "df_z_gt_10": true,
+        "nabla_s_drop_ge_0_25_nats": false,
+        "nabla_s_z_gt_10": true,
+        "sigma_ratio_ge_1_35x": false,
+        "sigma_z_gt_10": true
+      },
+      "df_reduction_pct": 17.783731379494892,
+      "df_z": 145.12166603548755,
+      "mode": "centered_renorm",
+      "model": "Qwen2.5-1.5B",
+      "model_pass": false,
+      "n_nulls": 100,
+      "nabla_s_drop_nats": 0.09317820849841763,
+      "nabla_s_z": 146.53518983708503,
+      "null": {
+        "df_max": 110.85333229078887,
+        "df_mean": 110.53083570778492,
+        "df_min": 110.24834952665805,
+        "df_sd": 0.13544846507603184,
+        "nabla_s_mean": 4.740792975321854,
+        "nabla_s_sd": 0.0006358759872083378,
+        "sigma_mean": 0.009047262511721842,
+        "sigma_sd": 1.1083943347334053e-05
+      },
+      "real": {
+        "df_emb_01": 90.87432879400163,
+        "dim": 1536,
+        "mode": "centered_renorm",
+        "n_nonzero_eigs": 119,
+        "n_rows": 120,
+        "nabla_s_emb_01": 4.647614766823437,
+        "sigma_emb_01": 0.011004207824927642,
+        "sigma_identity_abs_diff": 5.204170427930421e-18,
+        "sigma_ipr_direct": 0.011004207824927647,
+        "top1_eig_frac": 0.028042840120440764,
+        "top5_eig_frac": 0.12030793558649096,
+        "trace_gram": 120.0
+      },
+      "sigma_ratio": 1.2163024794152193,
+      "sigma_z": 176.5567769413483
+    },
+    "model_b_7b": {
+      "checks": {
+        "df_reduction_ge_25_pct": false,
+        "df_z_gt_10": true,
+        "nabla_s_drop_ge_0_25_nats": false,
+        "nabla_s_z_gt_10": true,
+        "sigma_ratio_ge_1_35x": false,
+        "sigma_z_gt_10": true
+      },
+      "df_reduction_pct": 16.683861607031996,
+      "df_z": 336.8186162590013,
+      "mode": "centered_renorm",
+      "model": "Qwen2.5-7B-Instruct",
+      "model_pass": false,
+      "n_nulls": 100,
+      "nabla_s_drop_nats": 0.08000131692293877,
+      "nabla_s_z": 316.4693649286959,
+      "null": {
+        "df_max": 115.3683618187052,
+        "df_mean": 115.21529310587388,
+        "df_min": 115.06134750054953,
+        "df_sd": 0.05707036109054904,
+        "nabla_s_mean": 4.762692463437528,
+        "nabla_s_sd": 0.0002527932425338041,
+        "sigma_mean": 0.00867940544997825,
+        "sigma_sd": 4.299212369719316e-06
+      },
+      "real": {
+        "df_emb_01": 95.9929330539536,
+        "dim": 3584,
+        "mode": "centered_renorm",
+        "n_nonzero_eigs": 119,
+        "n_rows": 120,
+        "nabla_s_emb_01": 4.682691146514589,
+        "sigma_emb_01": 0.010417433535841038,
+        "sigma_identity_abs_diff": 8.673617379884035e-18,
+        "sigma_ipr_direct": 0.010417433535841047,
+        "top1_eig_frac": 0.03298363105088432,
+        "top5_eig_frac": 0.11229889637708684,
+        "trace_gram": 120.0
+      },
+      "sigma_ratio": 1.200247366698043,
+      "sigma_z": 404.2666275581681
+    }
+  },
+  "c2_sensitivity": {
+    "centered_raw": {
+      "both_pass": false,
+      "model_a_1p5b": {
+        "checks": {
+          "df_reduction_ge_25_pct": false,
+          "df_z_gt_10": true,
+          "nabla_s_drop_ge_0_25_nats": false,
+          "nabla_s_z_gt_10": true,
+          "sigma_ratio_ge_1_35x": false,
+          "sigma_z_gt_10": true
+        },
+        "df_reduction_pct": 17.42260647742337,
+        "df_z": 158.65382440339405,
+        "mode": "centered_raw",
+        "model": "Qwen2.5-1.5B",
+        "model_pass": false,
+        "n_nulls": 100,
+        "nabla_s_drop_nats": 0.09241815378963025,
+        "nabla_s_z": 157.79411453277498,
+        "null": {
+          "df_max": 110.8439683593823,
+          "df_mean": 110.48874984431818,
+          "df_min": 110.17848619537193,
+          "df_sd": 0.12133347657762779,
+          "nabla_s_mean": 4.740594773873946,
+          "nabla_s_sd": 0.0005856882182410823,
+          "sigma_mean": 0.00905070602885653,
+          "sigma_sd": 9.942865808755859e-06
+        },
+        "real": {
+          "df_emb_01": 91.2387297571179,
+          "dim": 1536,
+          "mode": "centered_raw",
+          "n_nonzero_eigs": 119,
+          "n_rows": 120,
+          "nabla_s_emb_01": 4.648176620084316,
+          "sigma_emb_01": 0.010960257805671456,
+          "sigma_identity_abs_diff": 3.469446951953614e-18,
+          "sigma_ipr_direct": 0.010960257805671452,
+          "top1_eig_frac": 0.02761631081359616,
+          "top5_eig_frac": 0.11850733603831987,
+          "trace_gram": 111.1875522547422
+        },
+        "sigma_ratio": 1.2109837365976386,
+        "sigma_z": 192.05245384417654
+      },
+      "model_b_7b": {
+        "checks": {
+          "df_reduction_ge_25_pct": false,
+          "df_z_gt_10": true,
+          "nabla_s_drop_ge_0_25_nats": false,
+          "nabla_s_z_gt_10": true,
+          "sigma_ratio_ge_1_35x": false,
+          "sigma_z_gt_10": true
+        },
+        "df_reduction_pct": 16.71193534590374,
+        "df_z": 335.59412495443587,
+        "mode": "centered_raw",
+        "model": "Qwen2.5-7B-Instruct",
+        "model_pass": false,
+        "n_nulls": 100,
+        "nabla_s_drop_nats": 0.08018825328128898,
+        "nabla_s_z": 314.76435960242196,
+        "null": {
+          "df_max": 115.36018301675294,
+          "df_mean": 115.2123379083829,
+          "df_min": 115.07445427096546,
+          "df_sd": 0.05737350564276795,
+          "nabla_s_mean": 4.762684359156526,
+          "nabla_s_sd": 0.00025475645775962233,
+          "sigma_mean": 0.008679628099727065,
+          "sigma_sd": 4.322991113786796e-06
+        },
+        "real": {
+          "df_emb_01": 95.95812648662981,
+          "dim": 3584,
+          "mode": "centered_raw",
+          "n_nonzero_eigs": 119,
+          "n_rows": 120,
+          "nabla_s_emb_01": 4.682496105875237,
+          "sigma_emb_01": 0.010421212216344528,
+          "sigma_identity_abs_diff": 5.204170427930421e-18,
+          "sigma_ipr_direct": 0.010421212216344533,
+          "top1_eig_frac": 0.03312298413580132,
+          "top5_eig_frac": 0.11211437261496068,
+          "trace_gram": 111.89471285124822
+        },
+        "sigma_ratio": 1.200651928470556,
+        "sigma_z": 402.86553240029525
+      }
+    },
+    "half_splits_centered_renorm": {
+      "model_a_test60": {
+        "checks": {
+          "df_reduction_ge_25_pct": false,
+          "df_z_gt_10": true,
+          "nabla_s_drop_ge_0_25_nats": false,
+          "nabla_s_z_gt_10": true,
+          "sigma_ratio_ge_1_35x": false,
+          "sigma_z_gt_10": true
+        },
+        "df_reduction_pct": 10.02899462614991,
+        "df_z": 74.58152534479953,
+        "mode": "centered_renorm",
+        "model": "Qwen2.5-1.5B_test60",
+        "model_pass": false,
+        "n_nulls": 100,
+        "nabla_s_drop_nats": 0.05116796336944596,
+        "nabla_s_z": 74.53010755252878,
+        "null": {
+          "df_max": 57.02016979424537,
+          "df_mean": 56.85231723366502,
+          "df_min": 56.66644593015547,
+          "df_sd": 0.07644943990949814,
+          "nabla_s_mean": 4.058648557198689,
+          "nabla_s_sd": 0.0006865408497281827,
+          "sigma_mean": 0.01758946405178275,
+          "sigma_sd": 2.365390530798031e-05
+        },
+        "real": {
+          "df_emb_01": 51.150601393459056,
+          "dim": 1536,
+          "mode": "centered_renorm",
+          "n_nonzero_eigs": 59,
+          "n_rows": 60,
+          "nabla_s_emb_01": 4.007480593829243,
+          "sigma_emb_01": 0.019550112271561212,
+          "sigma_identity_abs_diff": 0.0,
+          "sigma_ipr_direct": 0.019550112271561212,
+          "top1_eig_frac": 0.038993211925258335,
+          "top5_eig_frac": 0.16603188978516997,
+          "trace_gram": 60.0
+        },
+        "sigma_ratio": 1.1114671950212005,
+        "sigma_z": 82.88898574042156
+      },
+      "model_a_train60": {
+        "checks": {
+          "df_reduction_ge_25_pct": false,
+          "df_z_gt_10": true,
+          "nabla_s_drop_ge_0_25_nats": false,
+          "nabla_s_z_gt_10": true,
+          "sigma_ratio_ge_1_35x": false,
+          "sigma_z_gt_10": true
+        },
+        "df_reduction_pct": 10.951102263860248,
+        "df_z": 98.68504348737171,
+        "mode": "centered_renorm",
+        "model": "Qwen2.5-1.5B_train60",
+        "model_pass": false,
+        "n_nulls": 100,
+        "nabla_s_drop_nats": 0.056006724585022205,
+        "nabla_s_z": 96.92139355227769,
+        "null": {
+          "df_max": 57.02145991368607,
+          "df_mean": 56.84046306434395,
+          "df_min": 56.708236820171784,
+          "df_sd": 0.06307599426882313,
+          "nabla_s_mean": 4.058531095287755,
+          "nabla_s_sd": 0.0005778571947050386,
+          "sigma_mean": 0.017593122310298203,
+          "sigma_sd": 1.951896352544644e-05
+        },
+        "real": {
+          "df_emb_01": 50.61580582691593,
+          "dim": 1536,
+          "mode": "centered_renorm",
+          "n_nonzero_eigs": 59,
+          "n_rows": 60,
+          "nabla_s_emb_01": 4.002524370702733,
+          "sigma_emb_01": 0.019756674494515916,
+          "sigma_identity_abs_diff": 0.0,
+          "sigma_ipr_direct": 0.019756674494515916,
+          "top1_eig_frac": 0.04089751090547323,
+          "top5_eig_frac": 0.16748631073579376,
+          "trace_gram": 60.0
+        },
+        "sigma_ratio": 1.122977158122255,
+        "sigma_z": 110.84359993793412
+      },
+      "model_b_test60": {
+        "checks": {
+          "df_reduction_ge_25_pct": false,
+          "df_z_gt_10": true,
+          "nabla_s_drop_ge_0_25_nats": false,
+          "nabla_s_z_gt_10": true,
+          "sigma_ratio_ge_1_35x": false,
+          "sigma_z_gt_10": true
+        },
+        "df_reduction_pct": 9.245549466353223,
+        "df_z": 168.26742741117013,
+        "mode": "centered_renorm",
+        "model": "Qwen2.5-7B_test60",
+        "model_pass": false,
+        "n_nulls": 100,
+        "nabla_s_drop_nats": 0.04407693461506135,
+        "nabla_s_z": 159.2196934141592,
+        "null": {
+          "df_max": 58.1313843374059,
+          "df_mean": 58.05870769900567,
+          "df_min": 57.983701440164076,
+          "df_sd": 0.031900687033862986,
+          "nabla_s_mean": 4.069431646615474,
+          "nabla_s_sd": 0.00027683092254429404,
+          "sigma_mean": 0.017223950351781554,
+          "sigma_sd": 9.464232034302477e-06
+        },
+        "real": {
+          "df_emb_01": 52.690861159168676,
+          "dim": 3584,
+          "mode": "centered_renorm",
+          "n_nonzero_eigs": 59,
+          "n_rows": 60,
+          "nabla_s_emb_01": 4.0253547120004125,
+          "sigma_emb_01": 0.018978623199556326,
+          "sigma_identity_abs_diff": 3.469446951953614e-18,
+          "sigma_ipr_direct": 0.018978623199556323,
+          "top1_eig_frac": 0.043438842298740996,
+          "top5_eig_frac": 0.15681080740166514,
+          "trace_gram": 60.0
+        },
+        "sigma_ratio": 1.1018740075265765,
+        "sigma_z": 185.40044679960067
+      },
+      "model_b_train60": {
+        "checks": {
+          "df_reduction_ge_25_pct": false,
+          "df_z_gt_10": true,
+          "nabla_s_drop_ge_0_25_nats": false,
+          "nabla_s_z_gt_10": true,
+          "sigma_ratio_ge_1_35x": false,
+          "sigma_z_gt_10": true
+        },
+        "df_reduction_pct": 9.333709909586148,
+        "df_z": 164.64521835289398,
+        "mode": "centered_renorm",
+        "model": "Qwen2.5-7B_train60",
+        "model_pass": false,
+        "n_nulls": 100,
+        "nabla_s_drop_nats": 0.04538110553575336,
+        "nabla_s_z": 156.70163997559445,
+        "null": {
+          "df_max": 58.14432411364733,
+          "df_mean": 58.059249287501814,
+          "df_min": 57.955103945084595,
+          "df_sd": 0.03291369138072287,
+          "nabla_s_mean": 4.069432771554922,
+          "nabla_s_sd": 0.00028960198210319473,
+          "sigma_mean": 0.017223790015695885,
+          "sigma_sd": 9.765270919967127e-06
+        },
+        "real": {
+          "df_emb_01": 52.64016738332293,
+          "dim": 3584,
+          "mode": "centered_renorm",
+          "n_nonzero_eigs": 59,
+          "n_rows": 60,
+          "nabla_s_emb_01": 4.024051666019169,
+          "sigma_emb_01": 0.01899690008046617,
+          "sigma_identity_abs_diff": 0.0,
+          "sigma_ipr_direct": 0.01899690008046617,
+          "top1_eig_frac": 0.04041913271535721,
+          "top5_eig_frac": 0.1578338208729158,
+          "trace_gram": 60.0
+        },
+        "sigma_ratio": 1.1029454065077702,
+        "sigma_z": 181.57305407111565
+      }
+    },
+    "uncentered": {
+      "both_pass": false,
+      "model_a_1p5b": {
+        "checks": {
+          "df_reduction_ge_25_pct": true,
+          "df_z_gt_10": true,
+          "nabla_s_drop_ge_0_25_nats": false,
+          "nabla_s_z_gt_10": true,
+          "sigma_ratio_ge_1_35x": true,
+          "sigma_z_gt_10": true
+        },
+        "df_reduction_pct": 42.308896268168006,
+        "df_z": 389.35787678259635,
+        "mode": "uncentered",
+        "model": "Qwen2.5-1.5B",
+        "model_pass": false,
+        "n_nulls": 100,
+        "nabla_s_drop_nats": 0.1896684082816753,
+        "nabla_s_z": 318.86184006794264,
+        "null": {
+          "df_max": 111.75783494496675,
+          "df_mean": 111.38370885874656,
+          "df_min": 111.10078932887401,
+          "df_sd": 0.12103316935590953,
+          "nabla_s_mean": 4.748779244516039,
+          "nabla_s_sd": 0.0005948294353481151,
+          "sigma_mean": 0.008977984114671256,
+          "sigma_sd": 9.754139844931606e-06
+        },
+        "real": {
+          "df_emb_01": 64.25849101806122,
+          "dim": 1536,
+          "mode": "uncentered",
+          "n_nonzero_eigs": 120,
+          "n_rows": 120,
+          "nabla_s_emb_01": 4.559110836234364,
+          "sigma_emb_01": 0.015562145704898807,
+          "sigma_identity_abs_diff": 1.734723475976807e-18,
+          "sigma_ipr_direct": 0.015562145704898805,
+          "top1_eig_frac": 0.07979006562830916,
+          "top5_eig_frac": 0.16951749943942412,
+          "trace_gram": 120.0
+        },
+        "sigma_ratio": 1.733367480509141,
+        "sigma_z": 675.0120148880967
+      },
+      "model_b_7b": {
+        "checks": {
+          "df_reduction_ge_25_pct": true,
+          "df_z_gt_10": true,
+          "nabla_s_drop_ge_0_25_nats": false,
+          "nabla_s_z_gt_10": true,
+          "sigma_ratio_ge_1_35x": true,
+          "sigma_z_gt_10": true
+        },
+        "df_reduction_pct": 37.76134546355667,
+        "df_z": 686.4657300628467,
+        "mode": "uncentered",
+        "model": "Qwen2.5-7B-Instruct",
+        "model_pass": false,
+        "n_nulls": 100,
+        "nabla_s_drop_nats": 0.16072050389408332,
+        "nabla_s_z": 567.749872686535,
+        "null": {
+          "df_max": 116.28735182229366,
+          "df_mean": 116.15028961427404,
+          "df_min": 115.98943965304495,
+          "df_sd": 0.06389235499658838,
+          "nabla_s_mean": 4.770918309653485,
+          "nabla_s_sd": 0.00028308329358766763,
+          "sigma_mean": 0.008609537719833672,
+          "sigma_sd": 4.73656152778524e-06
+        },
+        "real": {
+          "df_emb_01": 72.29037749610643,
+          "dim": 3584,
+          "mode": "uncentered",
+          "n_nonzero_eigs": 120,
+          "n_rows": 120,
+          "nabla_s_emb_01": 4.610197805759402,
+          "sigma_emb_01": 0.013833099710315665,
+          "sigma_identity_abs_diff": 0.0,
+          "sigma_ipr_direct": 0.013833099710315665,
+          "top1_eig_frac": 0.06947395356199168,
+          "top5_eig_frac": 0.1569908126957714,
+          "trace_gram": 120.0
+        },
+        "sigma_ratio": 1.6067180562376242,
+        "sigma_z": 1102.8172989709835
+      }
+    }
+  },
+  "claim_statuses": {
+    "C1": "FALSIFIED",
+    "C2": "FALSIFIED"
+  },
+  "models": {
+    "model_a": {
+      "full_shape": [
+        151936,
+        1536
+      ],
+      "name": "Qwen2.5-1.5B",
+      "path": "LAW/CONTRACTS/_runs/_tmp/v27_qwen_model",
+      "raw_row_norm_min_med_max": [
+        0.8574467796979948,
+        0.9715995507172797,
+        1.1002309106798154
+      ],
+      "source_dtype": "torch.bfloat16",
+      "tensor": "model.embed_tokens.weight"
+    },
+    "model_b": {
+      "format_version": "catos_qwen7b_q80_bf16_v1",
+      "full_shape": [
+        152064,
+        3584
+      ],
+      "name": "Qwen2.5-7B-Instruct",
+      "offset_bytes": 0,
+      "path": "LAW/CONTRACTS/_runs/_tmp/v28_qwen7b_model",
+      "raw_row_norm_min_med_max": [
+        0.8460660266085469,
+        0.9353548436413156,
+        0.9844323814122763
+      ],
+      "source_dtype": "bfloat16_le_u16"
+    }
+  },
+  "overall_status": "FALSIFIED",
+  "prediction_id": "P-006",
+  "question": "Q34",
+  "schema": "q34_platonic.metrics.v1",
+  "seeds": {
+    "c2_null_a": 20263407,
+    "c2_null_b": 20263408,
+    "c2_sens_a": 20263409,
+    "c2_sens_b": 20263410,
+    "c2_split_null_a": 20263414,
+    "c2_split_null_b": 20263415,
+    "cka_shuffle": 20263404,
+    "cv_folds": 20263413,
+    "mantel_perm": 20263402,
+    "mantel_sphere": 20263403,
+    "rand_procrustes_ctrl": 20263406,
+    "residualized_perm": 20263412,
+    "shuf_train_ctrl": 20263405,
+    "split_primary": 20263401,
+    "split_sensitivity": 20263499,
+    "within_domain_perm": 20263411
+  },
+  "vocabulary": {
+    "domains": [
+      "physics",
+      "biology",
+      "geography",
+      "music_arts",
+      "technology",
+      "food_plants"
+    ],
+    "identical_token_ids_a_b": 120,
+    "items": [
+      {
+        "domain": "physics",
+        "surface": " atom",
+        "token_id_a": 19124,
+        "token_id_b": 19124,
+        "word": "atom"
+      },
+      {
+        "domain": "physics",
+        "surface": " proton",
+        "token_id_a": 81486,
+        "token_id_b": 81486,
+        "word": "proton"
+      },
+      {
+        "domain": "physics",
+        "surface": " neutron",
+        "token_id_a": 72304,
+        "token_id_b": 72304,
+        "word": "neutron"
+      },
+      {
+        "domain": "physics",
+        "surface": " electron",
+        "token_id_a": 16715,
+        "token_id_b": 16715,
+        "word": "electron"
+      },
+      {
+        "domain": "physics",
+        "surface": " photon",
+        "token_id_a": 67910,
+        "token_id_b": 67910,
+        "word": "photon"
+      },
+      {
+        "domain": "physics",
+        "surface": " quantum",
+        "token_id_a": 30128,
+        "token_id_b": 30128,
+        "word": "quantum"
+      },
+      {
+        "domain": "physics",
+        "surface": " gravity",
+        "token_id_a": 23249,
+        "token_id_b": 23249,
+        "word": "gravity"
+      },
+      {
+        "domain": "physics",
+        "surface": " energy",
+        "token_id_a": 4802,
+        "token_id_b": 4802,
+        "word": "energy"
+      },
+      {
+        "domain": "physics",
+        "surface": " momentum",
+        "token_id_a": 23270,
+        "token_id_b": 23270,
+        "word": "momentum"
+      },
+      {
+        "domain": "physics",
+        "surface": " velocity",
+        "token_id_a": 15435,
+        "token_id_b": 15435,
+        "word": "velocity"
+      },
+      {
+        "domain": "physics",
+        "surface": " friction",
+        "token_id_a": 38576,
+        "token_id_b": 38576,
+        "word": "friction"
+      },
+      {
+        "domain": "physics",
+        "surface": " voltage",
+        "token_id_a": 21720,
+        "token_id_b": 21720,
+        "word": "voltage"
+      },
+      {
+        "domain": "physics",
+        "surface": " current",
+        "token_id_a": 1482,
+        "token_id_b": 1482,
+        "word": "current"
+      },
+      {
+        "domain": "physics",
+        "surface": " torque",
+        "token_id_a": 41031,
+        "token_id_b": 41031,
+        "word": "torque"
+      },
+      {
+        "domain": "physics",
+        "surface": " magnet",
+        "token_id_a": 32197,
+        "token_id_b": 32197,
+        "word": "magnet"
+      },
+      {
+        "domain": "physics",
+        "surface": " plasma",
+        "token_id_a": 31326,
+        "token_id_b": 31326,
+        "word": "plasma"
+      },
+      {
+        "domain": "physics",
+        "surface": " entropy",
+        "token_id_a": 47502,
+        "token_id_b": 47502,
+        "word": "entropy"
+      },
+      {
+        "domain": "physics",
+        "surface": " optics",
+        "token_id_a": 69885,
+        "token_id_b": 69885,
+        "word": "optics"
+      },
+      {
+        "domain": "physics",
+        "surface": " prism",
+        "token_id_a": 93610,
+        "token_id_b": 93610,
+        "word": "prism"
+      },
+      {
+        "domain": "physics",
+        "surface": " mirror",
+        "token_id_a": 17846,
+        "token_id_b": 17846,
+        "word": "mirror"
+      },
+      {
+        "domain": "biology",
+        "surface": " cell",
+        "token_id_a": 2779,
+        "token_id_b": 2779,
+        "word": "cell"
+      },
+      {
+        "domain": "biology",
+        "surface": " gene",
+        "token_id_a": 14862,
+        "token_id_b": 14862,
+        "word": "gene"
+      },
+      {
+        "domain": "biology",
+        "surface": " protein",
+        "token_id_a": 12833,
+        "token_id_b": 12833,
+        "word": "protein"
+      },
+      {
+        "domain": "biology",
+        "surface": " enzyme",
+        "token_id_a": 48142,
+        "token_id_b": 48142,
+        "word": "enzyme"
+      },
+      {
+        "domain": "biology",
+        "surface": " neuron",
+        "token_id_a": 48284,
+        "token_id_b": 48284,
+        "word": "neuron"
+      },
+      {
+        "domain": "biology",
+        "surface": " brain",
+        "token_id_a": 8109,
+        "token_id_b": 8109,
+        "word": "brain"
+      },
+      {
+        "domain": "biology",
+        "surface": " heart",
+        "token_id_a": 4746,
+        "token_id_b": 4746,
+        "word": "heart"
+      },
+      {
+        "domain": "biology",
+        "surface": " liver",
+        "token_id_a": 25506,
+        "token_id_b": 25506,
+        "word": "liver"
+      },
+      {
+        "domain": "biology",
+        "surface": " kidney",
+        "token_id_a": 37942,
+        "token_id_b": 37942,
+        "word": "kidney"
+      },
+      {
+        "domain": "biology",
+        "surface": " lung",
+        "token_id_a": 20622,
+        "token_id_b": 20622,
+        "word": "lung"
+      },
+      {
+        "domain": "biology",
+        "surface": " blood",
+        "token_id_a": 6543,
+        "token_id_b": 6543,
+        "word": "blood"
+      },
+      {
+        "domain": "biology",
+        "surface": " bone",
+        "token_id_a": 17240,
+        "token_id_b": 17240,
+        "word": "bone"
+      },
+      {
+        "domain": "biology",
+        "surface": " muscle",
+        "token_id_a": 15747,
+        "token_id_b": 15747,
+        "word": "muscle"
+      },
+      {
+        "domain": "biology",
+        "surface": " skin",
+        "token_id_a": 6787,
+        "token_id_b": 6787,
+        "word": "skin"
+      },
+      {
+        "domain": "biology",
+        "surface": " root",
+        "token_id_a": 3704,
+        "token_id_b": 3704,
+        "word": "root"
+      },
+      {
+        "domain": "biology",
+        "surface": " stem",
+        "token_id_a": 19101,
+        "token_id_b": 19101,
+        "word": "stem"
+      },
+      {
+        "domain": "biology",
+        "surface": " leaf",
+        "token_id_a": 15933,
+        "token_id_b": 15933,
+        "word": "leaf"
+      },
+      {
+        "domain": "biology",
+        "surface": " seed",
+        "token_id_a": 10320,
+        "token_id_b": 10320,
+        "word": "seed"
+      },
+      {
+        "domain": "biology",
+        "surface": " virus",
+        "token_id_a": 16770,
+        "token_id_b": 16770,
+        "word": "virus"
+      },
+      {
+        "domain": "biology",
+        "surface": " fungus",
+        "token_id_a": 78802,
+        "token_id_b": 78802,
+        "word": "fungus"
+      },
+      {
+        "domain": "geography",
+        "surface": " river",
+        "token_id_a": 14796,
+        "token_id_b": 14796,
+        "word": "river"
+      },
+      {
+        "domain": "geography",
+        "surface": " ocean",
+        "token_id_a": 17951,
+        "token_id_b": 17951,
+        "word": "ocean"
+      },
+      {
+        "domain": "geography",
+        "surface": " mountain",
+        "token_id_a": 16301,
+        "token_id_b": 16301,
+        "word": "mountain"
+      },
+      {
+        "domain": "geography",
+        "surface": " valley",
+        "token_id_a": 33581,
+        "token_id_b": 33581,
+        "word": "valley"
+      },
+      {
+        "domain": "geography",
+        "surface": " desert",
+        "token_id_a": 23603,
+        "token_id_b": 23603,
+        "word": "desert"
+      },
+      {
+        "domain": "geography",
+        "surface": " forest",
+        "token_id_a": 13638,
+        "token_id_b": 13638,
+        "word": "forest"
+      },
+      {
+        "domain": "geography",
+        "surface": " island",
+        "token_id_a": 12922,
+        "token_id_b": 12922,
+        "word": "island"
+      },
+      {
+        "domain": "geography",
+        "surface": " glacier",
+        "token_id_a": 93767,
+        "token_id_b": 93767,
+        "word": "glacier"
+      },
+      {
+        "domain": "geography",
+        "surface": " canyon",
+        "token_id_a": 83200,
+        "token_id_b": 83200,
+        "word": "canyon"
+      },
+      {
+        "domain": "geography",
+        "surface": " delta",
+        "token_id_a": 9477,
+        "token_id_b": 9477,
+        "word": "delta"
+      },
+      {
+        "domain": "geography",
+        "surface": " harbor",
+        "token_id_a": 56411,
+        "token_id_b": 56411,
+        "word": "harbor"
+      },
+      {
+        "domain": "geography",
+        "surface": " coast",
+        "token_id_a": 13648,
+        "token_id_b": 13648,
+        "word": "coast"
+      },
+      {
+        "domain": "geography",
+        "surface": " cliff",
+        "token_id_a": 43006,
+        "token_id_b": 43006,
+        "word": "cliff"
+      },
+      {
+        "domain": "geography",
+        "surface": " marsh",
+        "token_id_a": 31996,
+        "token_id_b": 31996,
+        "word": "marsh"
+      },
+      {
+        "domain": "geography",
+        "surface": " swamp",
+        "token_id_a": 66072,
+        "token_id_b": 66072,
+        "word": "swamp"
+      },
+      {
+        "domain": "geography",
+        "surface": " volcano",
+        "token_id_a": 65206,
+        "token_id_b": 65206,
+        "word": "volcano"
+      },
+      {
+        "domain": "geography",
+        "surface": " lake",
+        "token_id_a": 21800,
+        "token_id_b": 21800,
+        "word": "lake"
+      },
+      {
+        "domain": "geography",
+        "surface": " pond",
+        "token_id_a": 35570,
+        "token_id_b": 35570,
+        "word": "pond"
+      },
+      {
+        "domain": "geography",
+        "surface": " stream",
+        "token_id_a": 4269,
+        "token_id_b": 4269,
+        "word": "stream"
+      },
+      {
+        "domain": "geography",
+        "surface": " creek",
+        "token_id_a": 64405,
+        "token_id_b": 64405,
+        "word": "creek"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " piano",
+        "token_id_a": 26278,
+        "token_id_b": 26278,
+        "word": "piano"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " violin",
+        "token_id_a": 62037,
+        "token_id_b": 62037,
+        "word": "violin"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " guitar",
+        "token_id_a": 16986,
+        "token_id_b": 16986,
+        "word": "guitar"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " drum",
+        "token_id_a": 23196,
+        "token_id_b": 23196,
+        "word": "drum"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " flute",
+        "token_id_a": 95712,
+        "token_id_b": 95712,
+        "word": "flute"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " trumpet",
+        "token_id_a": 91259,
+        "token_id_b": 91259,
+        "word": "trumpet"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " choir",
+        "token_id_a": 70608,
+        "token_id_b": 70608,
+        "word": "choir"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " melody",
+        "token_id_a": 61584,
+        "token_id_b": 61584,
+        "word": "melody"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " rhythm",
+        "token_id_a": 36290,
+        "token_id_b": 36290,
+        "word": "rhythm"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " harmony",
+        "token_id_a": 25281,
+        "token_id_b": 25281,
+        "word": "harmony"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " chord",
+        "token_id_a": 43221,
+        "token_id_b": 43221,
+        "word": "chord"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " tempo",
+        "token_id_a": 23230,
+        "token_id_b": 23230,
+        "word": "tempo"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " verse",
+        "token_id_a": 32387,
+        "token_id_b": 32387,
+        "word": "verse"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " octave",
+        "token_id_a": 73932,
+        "token_id_b": 73932,
+        "word": "octave"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " opera",
+        "token_id_a": 42416,
+        "token_id_b": 42416,
+        "word": "opera"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " canvas",
+        "token_id_a": 10041,
+        "token_id_b": 10041,
+        "word": "canvas"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " brush",
+        "token_id_a": 15625,
+        "token_id_b": 15625,
+        "word": "brush"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " paint",
+        "token_id_a": 6177,
+        "token_id_b": 6177,
+        "word": "paint"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " marble",
+        "token_id_a": 41290,
+        "token_id_b": 41290,
+        "word": "marble"
+      },
+      {
+        "domain": "music_arts",
+        "surface": " bronze",
+        "token_id_a": 39807,
+        "token_id_b": 39807,
+        "word": "bronze"
+      },
+      {
+        "domain": "technology",
+        "surface": " server",
+        "token_id_a": 3538,
+        "token_id_b": 3538,
+        "word": "server"
+      },
+      {
+        "domain": "technology",
+        "surface": " router",
+        "token_id_a": 9273,
+        "token_id_b": 9273,
+        "word": "router"
+      },
+      {
+        "domain": "technology",
+        "surface": " switch",
+        "token_id_a": 3398,
+        "token_id_b": 3398,
+        "word": "switch"
+      },
+      {
+        "domain": "technology",
+        "surface": " modem",
+        "token_id_a": 51504,
+        "token_id_b": 51504,
+        "word": "modem"
+      },
+      {
+        "domain": "technology",
+        "surface": " cable",
+        "token_id_a": 14652,
+        "token_id_b": 14652,
+        "word": "cable"
+      },
+      {
+        "domain": "technology",
+        "surface": " fiber",
+        "token_id_a": 23788,
+        "token_id_b": 23788,
+        "word": "fiber"
+      },
+      {
+        "domain": "technology",
+        "surface": " pixel",
+        "token_id_a": 12955,
+        "token_id_b": 12955,
+        "word": "pixel"
+      },
+      {
+        "domain": "technology",
+        "surface": " screen",
+        "token_id_a": 4171,
+        "token_id_b": 4171,
+        "word": "screen"
+      },
+      {
+        "domain": "technology",
+        "surface": " cursor",
+        "token_id_a": 8128,
+        "token_id_b": 8128,
+        "word": "cursor"
+      },
+      {
+        "domain": "technology",
+        "surface": " window",
+        "token_id_a": 3241,
+        "token_id_b": 3241,
+        "word": "window"
+      },
+      {
+        "domain": "technology",
+        "surface": " folder",
+        "token_id_a": 8527,
+        "token_id_b": 8527,
+        "word": "folder"
+      },
+      {
+        "domain": "technology",
+        "surface": " kernel",
+        "token_id_a": 10001,
+        "token_id_b": 10001,
+        "word": "kernel"
+      },
+      {
+        "domain": "technology",
+        "surface": " thread",
+        "token_id_a": 4516,
+        "token_id_b": 4516,
+        "word": "thread"
+      },
+      {
+        "domain": "technology",
+        "surface": " socket",
+        "token_id_a": 7575,
+        "token_id_b": 7575,
+        "word": "socket"
+      },
+      {
+        "domain": "technology",
+        "surface": " packet",
+        "token_id_a": 10151,
+        "token_id_b": 10151,
+        "word": "packet"
+      },
+      {
+        "domain": "technology",
+        "surface": " buffer",
+        "token_id_a": 4147,
+        "token_id_b": 4147,
+        "word": "buffer"
+      },
+      {
+        "domain": "technology",
+        "surface": " cache",
+        "token_id_a": 6500,
+        "token_id_b": 6500,
+        "word": "cache"
+      },
+      {
+        "domain": "technology",
+        "surface": " memory",
+        "token_id_a": 4938,
+        "token_id_b": 4938,
+        "word": "memory"
+      },
+      {
+        "domain": "technology",
+        "surface": " sensor",
+        "token_id_a": 12002,
+        "token_id_b": 12002,
+        "word": "sensor"
+      },
+      {
+        "domain": "technology",
+        "surface": " circuit",
+        "token_id_a": 16224,
+        "token_id_b": 16224,
+        "word": "circuit"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " apple",
+        "token_id_a": 23268,
+        "token_id_b": 23268,
+        "word": "apple"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " orange",
+        "token_id_a": 18575,
+        "token_id_b": 18575,
+        "word": "orange"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " banana",
+        "token_id_a": 43096,
+        "token_id_b": 43096,
+        "word": "banana"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " grape",
+        "token_id_a": 51152,
+        "token_id_b": 51152,
+        "word": "grape"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " lemon",
+        "token_id_a": 29464,
+        "token_id_b": 29464,
+        "word": "lemon"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " cherry",
+        "token_id_a": 40880,
+        "token_id_b": 40880,
+        "word": "cherry"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " peach",
+        "token_id_a": 72088,
+        "token_id_b": 72088,
+        "word": "peach"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " berry",
+        "token_id_a": 85088,
+        "token_id_b": 85088,
+        "word": "berry"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " wheat",
+        "token_id_a": 33053,
+        "token_id_b": 33053,
+        "word": "wheat"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " barley",
+        "token_id_a": 80717,
+        "token_id_b": 80717,
+        "word": "barley"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " rice",
+        "token_id_a": 19653,
+        "token_id_b": 19653,
+        "word": "rice"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " corn",
+        "token_id_a": 13776,
+        "token_id_b": 13776,
+        "word": "corn"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " bread",
+        "token_id_a": 16002,
+        "token_id_b": 16002,
+        "word": "bread"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " cheese",
+        "token_id_a": 17163,
+        "token_id_b": 17163,
+        "word": "cheese"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " butter",
+        "token_id_a": 14100,
+        "token_id_b": 14100,
+        "word": "butter"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " sugar",
+        "token_id_a": 13163,
+        "token_id_b": 13163,
+        "word": "sugar"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " honey",
+        "token_id_a": 25744,
+        "token_id_b": 25744,
+        "word": "honey"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " pepper",
+        "token_id_a": 24353,
+        "token_id_b": 24353,
+        "word": "pepper"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " garlic",
+        "token_id_a": 30635,
+        "token_id_b": 30635,
+        "word": "garlic"
+      },
+      {
+        "domain": "food_plants",
+        "surface": " onion",
+        "token_id_a": 37327,
+        "token_id_b": 37327,
+        "word": "onion"
+      }
+    ],
+    "leading_space": true,
+    "skipped_per_domain": {
+      "biology": 1,
+      "food_plants": 1,
+      "geography": 2,
+      "music_arts": 4,
+      "physics": 0,
+      "technology": 0
+    },
+    "total_words": 120,
+    "words_per_domain": 20
+  }
+}

@@ -1,0 +1,632 @@
+{
+  "bridge_scope_note": "inverse_participation_coherence_map (derived) encodes only the algebraic identity coherence_sigma = 1 / participation_ratio while preserving entropy_gradient. spectral_to_multiscale_wire_bridge (assumed) is an unproved dimensionless wire-compatibility projection onto coherence_sigma for q07_multiscale and does not equate N=120 DF-EMB-01 (86.35..96.37) with q07 fragment_df ([1, 8]).",
+  "brief_path": "q34_platonic/_packets/brief_2026-12-26_v2.md",
+  "brief_sha256": "878e2fbda30de907984e1d43e91621bfd778634684a641001bdb447c1c5fe2f3",
+  "c1_primary_summary": {
+    "cka_u": 0.6071870201899774,
+    "cka_u_diff_vs_shuf_mean": 0.6095041777085255,
+    "cka_u_shift_invariance_abs_diff": 2.220446049250313e-16,
+    "cka_u_shuf_mean": -0.0023171575185480815,
+    "cka_u_z_vs_shuf": 22.98949825863084,
+    "mantel_p_one_sided": 9.999000099990002e-05,
+    "mantel_r": 0.5475443400153929,
+    "mantel_z_vs_spheres": 23.58598015975406,
+    "procrustes_a_to_b_shuf_max_top1": 0.05,
+    "procrustes_a_to_b_shuf_mean_top1": 0.01916666666666667,
+    "procrustes_a_to_b_top1": 0.6333333333333333,
+    "procrustes_a_to_b_top5": 0.9333333333333333,
+    "procrustes_b_to_a_top1": 0.5666666666666667,
+    "procrustes_b_to_a_top5": 0.9833333333333333,
+    "ridge_a_to_b_lambda": 10000.0,
+    "ridge_a_to_b_shuf_max_top1": 0.05,
+    "ridge_a_to_b_shuf_mean_top1": 0.018333333333333333,
+    "ridge_a_to_b_top1": 0.5,
+    "ridge_a_to_b_top5": 0.9333333333333333,
+    "ridge_b_to_a_top1": 0.5166666666666667,
+    "ridge_b_to_a_top5": 0.9333333333333333
+  },
+  "c2_spectral_summary": {
+    "model_a": {
+      "df_emb_01": 86.3462814584334,
+      "df_null_mean": 110.50247364783077,
+      "df_reduction_pct": 21.860318047162174,
+      "df_z": 168.6081742196933,
+      "nabla_s_drop_nats": 0.11089119690851845,
+      "nabla_s_emb_01": 4.629768136006257,
+      "nabla_s_null_mean": 4.740659332914776,
+      "nabla_s_z": 161.31232267288595,
+      "sigma_emb_01": 0.011581274643325484,
+      "sigma_ratio": 1.279757366392145,
+      "sigma_z": 215.77729610262978
+    },
+    "model_b": {
+      "df_emb_01": 96.36797108718467,
+      "df_null_mean": 115.22102965220469,
+      "df_reduction_pct": 16.362515264729087,
+      "df_z": 309.7060332034047,
+      "nabla_s_drop_nats": 0.07873419675348003,
+      "nabla_s_emb_01": 4.683989497077237,
+      "nabla_s_null_mean": 4.762723693830717,
+      "nabla_s_z": 290.7417460808779,
+      "sigma_emb_01": 0.010376891707051653,
+      "sigma_ratio": 1.195635816631638,
+      "sigma_z": 370.24106205022457
+    }
+  },
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "435fa51daca6c78e1088b0781793536ef4a4fca3e680468bb294d9dd6b3153cc",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "q34_platonic.mechanism.json",
+    "mechanism_id": "q34_platonic",
+    "mechanism_receipt_hash": "9d54728104c7bdc4628ff1a1a15493dd3505a416056b77052373fe3147c525e7",
+    "numerical_results": [
+      {
+        "actual": 1.0,
+        "description": "Exact algebraic identity SIGMA-EMB-01 * DF-EMB-01 = 1.0 on Qwen2.5-1.5B",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "identity_model_a_sigma_times_df"
+      },
+      {
+        "actual": 1.0,
+        "description": "Exact algebraic identity SIGMA-EMB-01 * DF-EMB-01 = 1.0 on Qwen2.5-7B-Instruct",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "identity_model_b_sigma_times_df"
+      },
+      {
+        "actual": 1.0000000000000004,
+        "description": "Exact translation invariance ratio CKA_u(mean-centered) / CKA_u(raw-unit) = 1.0",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "relative_error": 4.440892098500626e-16,
+        "test_id": "c1_cka_u_shift_invariance_ratio"
+      },
+      {
+        "actual": 0.5475443400153929,
+        "description": "Primary unseen 60-word Mantel Pearson r (P-011 threshold >= 0.30)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.547544,
+        "rel_tol": 1e-05,
+        "relative_error": 6.209827755234845e-07,
+        "test_id": "c1_mantel_r_primary"
+      },
+      {
+        "actual": 9.999000099990002e-05,
+        "description": "Primary Mantel 10000-shuffle one-sided p (P-011 threshold < 1e-4)",
+        "error": null,
+        "passed": true,
+        "predicted": 9.999e-05,
+        "rel_tol": 1e-05,
+        "relative_error": 1.0000000190132682e-08,
+        "test_id": "c1_mantel_p_one_sided_primary"
+      },
+      {
+        "actual": 23.58598015975406,
+        "description": "Primary Mantel z vs 100 random sphere pairs (P-011 threshold > 10)",
+        "error": null,
+        "passed": true,
+        "predicted": 23.586,
+        "rel_tol": 0.0001,
+        "relative_error": 8.4118739662595e-07,
+        "test_id": "c1_mantel_z_vs_spheres_primary"
+      },
+      {
+        "actual": 0.6071870201899774,
+        "description": "Primary unseen 60-word unbiased HSIC linear CKA_u (P-011 threshold >= 0.25)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.607187,
+        "rel_tol": 1e-05,
+        "relative_error": 3.325166276063857e-08,
+        "test_id": "c1_cka_u_primary"
+      },
+      {
+        "actual": 0.6095041777085255,
+        "description": "Primary CKA_u minus 100-shuffle mean (P-011 threshold >= 0.20)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.609504,
+        "rel_tol": 1e-05,
+        "relative_error": 2.915625253495073e-07,
+        "test_id": "c1_cka_u_diff_vs_shuf_mean_primary"
+      },
+      {
+        "actual": 22.98949825863084,
+        "description": "Primary CKA_u z vs 100 shuffled-row trials (P-011 threshold > 10)",
+        "error": null,
+        "passed": true,
+        "predicted": 22.9895,
+        "rel_tol": 0.0001,
+        "relative_error": 7.574628247104501e-08,
+        "test_id": "c1_cka_u_z_vs_shuf_primary"
+      },
+      {
+        "actual": 0.5,
+        "description": "Ridge A->B unseen test top-1 (P-011 threshold >= 0.35; inner-CV lambda=10000)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.5,
+        "rel_tol": 1e-06,
+        "relative_error": 0.0,
+        "test_id": "c1_ridge_a2b_top1_primary"
+      },
+      {
+        "actual": 0.9333333333333333,
+        "description": "Ridge A->B unseen test top-5 (P-011 threshold >= 0.75)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.933333,
+        "rel_tol": 1e-05,
+        "relative_error": 3.5714298474384385e-07,
+        "test_id": "c1_ridge_a2b_top5_primary"
+      },
+      {
+        "actual": 0.05,
+        "description": "Ridge A->B 20-trial shuffled-train max top-1 (P-011 threshold < 0.10)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.05,
+        "rel_tol": 1e-06,
+        "relative_error": 0.0,
+        "test_id": "c1_ridge_shuf_max_top1_primary"
+      },
+      {
+        "actual": 0.6333333333333333,
+        "description": "Procrustes A->B unseen test top-1 (P-011 threshold >= 0.35)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.633333,
+        "rel_tol": 1e-05,
+        "relative_error": 5.263160663804092e-07,
+        "test_id": "c1_procrustes_a2b_top1_primary"
+      },
+      {
+        "actual": 0.9333333333333333,
+        "description": "Procrustes A->B unseen test top-5 (P-011 threshold >= 0.75)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.933333,
+        "rel_tol": 1e-05,
+        "relative_error": 3.5714298474384385e-07,
+        "test_id": "c1_procrustes_a2b_top5_primary"
+      },
+      {
+        "actual": 0.05,
+        "description": "Procrustes A->B 20-trial shuffled-train max top-1 (P-011 threshold < 0.10)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.05,
+        "rel_tol": 1e-06,
+        "relative_error": 0.0,
+        "test_id": "c1_procrustes_shuf_max_top1_primary"
+      },
+      {
+        "actual": 0.5166666666666667,
+        "description": "Reverse Ridge B->A unseen test top-1 (inner-CV lambda=1.0)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.516667,
+        "rel_tol": 1e-05,
+        "relative_error": 6.451608739650562e-07,
+        "test_id": "c1_ridge_b2a_top1_primary"
+      },
+      {
+        "actual": 0.5666666666666667,
+        "description": "Reverse Procrustes B->A unseen test top-1",
+        "error": null,
+        "passed": true,
+        "predicted": 0.566667,
+        "rel_tol": 1e-05,
+        "relative_error": 5.882349481793117e-07,
+        "test_id": "c1_procrustes_b2a_top1_primary"
+      },
+      {
+        "actual": 0.5608819917515906,
+        "description": "Sensitivity split (seed=314159) Mantel Pearson r",
+        "error": null,
+        "passed": true,
+        "predicted": 0.560882,
+        "rel_tol": 1e-05,
+        "relative_error": 1.470614032888712e-08,
+        "test_id": "c1_sensitivity_mantel_r"
+      },
+      {
+        "actual": 0.6392638411154947,
+        "description": "Sensitivity split (seed=314159) unbiased CKA_u",
+        "error": null,
+        "passed": true,
+        "predicted": 0.639264,
+        "rel_tol": 1e-05,
+        "relative_error": 2.4854286387187826e-07,
+        "test_id": "c1_sensitivity_cka_u"
+      },
+      {
+        "actual": 0.65,
+        "description": "Sensitivity split (seed=314159) Procrustes A->B top-1",
+        "error": null,
+        "passed": true,
+        "predicted": 0.65,
+        "rel_tol": 1e-06,
+        "relative_error": 0.0,
+        "test_id": "c1_sensitivity_procrustes_top1"
+      },
+      {
+        "actual": 21.860318047162174,
+        "description": "Qwen2.5-1.5B DF-EMB-01 reduction pct vs 100 isotropic spheres (P-011 >= 10)",
+        "error": null,
+        "passed": true,
+        "predicted": 21.8603,
+        "rel_tol": 0.0001,
+        "relative_error": 8.255679096512738e-07,
+        "test_id": "c2_model_a_df_reduction_pct"
+      },
+      {
+        "actual": 168.6081742196933,
+        "description": "Qwen2.5-1.5B DF-EMB-01 z-score vs 100 isotropic spheres (P-011 > 10)",
+        "error": null,
+        "passed": true,
+        "predicted": 168.608,
+        "rel_tol": 0.0001,
+        "relative_error": 1.0332824853645344e-06,
+        "test_id": "c2_model_a_df_z"
+      },
+      {
+        "actual": 1.279757366392145,
+        "description": "Qwen2.5-1.5B SIGMA-EMB-01 ratio vs isotropic null (P-011 >= 1.10)",
+        "error": null,
+        "passed": true,
+        "predicted": 1.27976,
+        "rel_tol": 0.0001,
+        "relative_error": 2.057891991394623e-06,
+        "test_id": "c2_model_a_sigma_ratio"
+      },
+      {
+        "actual": 215.77729610262978,
+        "description": "Qwen2.5-1.5B SIGMA-EMB-01 z-score vs isotropic null (P-011 > 10)",
+        "error": null,
+        "passed": true,
+        "predicted": 215.777,
+        "rel_tol": 0.0001,
+        "relative_error": 1.3722622419888573e-06,
+        "test_id": "c2_model_a_sigma_z"
+      },
+      {
+        "actual": 0.11089119690851845,
+        "description": "Qwen2.5-1.5B NABLA_S-EMB-01 drop in nats vs isotropic null (P-011 >= 0.05)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.110891,
+        "rel_tol": 0.0001,
+        "relative_error": 1.7756943164809639e-06,
+        "test_id": "c2_model_a_entropy_drop_nats"
+      },
+      {
+        "actual": 161.31232267288595,
+        "description": "Qwen2.5-1.5B NABLA_S-EMB-01 z-score vs isotropic null (P-011 > 10)",
+        "error": null,
+        "passed": true,
+        "predicted": 161.312,
+        "rel_tol": 0.0001,
+        "relative_error": 2.0003030521171423e-06,
+        "test_id": "c2_model_a_entropy_z"
+      },
+      {
+        "actual": 16.362515264729087,
+        "description": "Qwen2.5-7B-Instruct DF-EMB-01 reduction pct vs 100 isotropic spheres (P-011 >= 10)",
+        "error": null,
+        "passed": true,
+        "predicted": 16.3625,
+        "rel_tol": 0.0001,
+        "relative_error": 9.329093406315732e-07,
+        "test_id": "c2_model_b_df_reduction_pct"
+      },
+      {
+        "actual": 309.7060332034047,
+        "description": "Qwen2.5-7B-Instruct DF-EMB-01 z-score vs 100 isotropic spheres (P-011 > 10)",
+        "error": null,
+        "passed": true,
+        "predicted": 309.706,
+        "rel_tol": 0.0001,
+        "relative_error": 1.0720943299473978e-07,
+        "test_id": "c2_model_b_df_z"
+      },
+      {
+        "actual": 1.195635816631638,
+        "description": "Qwen2.5-7B-Instruct SIGMA-EMB-01 ratio vs isotropic null (P-011 >= 1.10)",
+        "error": null,
+        "passed": true,
+        "predicted": 1.19564,
+        "rel_tol": 0.0001,
+        "relative_error": 3.4988528001262888e-06,
+        "test_id": "c2_model_b_sigma_ratio"
+      },
+      {
+        "actual": 370.24106205022457,
+        "description": "Qwen2.5-7B-Instruct SIGMA-EMB-01 z-score vs isotropic null (P-011 > 10)",
+        "error": null,
+        "passed": true,
+        "predicted": 370.241,
+        "rel_tol": 0.0001,
+        "relative_error": 1.675941470154952e-07,
+        "test_id": "c2_model_b_sigma_z"
+      },
+      {
+        "actual": 0.07873419675348003,
+        "description": "Qwen2.5-7B-Instruct NABLA_S-EMB-01 drop in nats vs isotropic null (P-011 >= 0.05)",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0787342,
+        "rel_tol": 0.0001,
+        "relative_error": 4.123392337159946e-08,
+        "test_id": "c2_model_b_entropy_drop_nats"
+      },
+      {
+        "actual": 290.7417460808779,
+        "description": "Qwen2.5-7B-Instruct NABLA_S-EMB-01 z-score vs isotropic null (P-011 > 10)",
+        "error": null,
+        "passed": true,
+        "predicted": 290.742,
+        "rel_tol": 0.0001,
+        "relative_error": 8.73348611980562e-07,
+        "test_id": "c2_model_b_entropy_z"
+      }
+    ],
+    "record_sha256": "b35d1377912da20f67852cdc3a3ff4ce969d1ddba4b167bafe384a4f7843fbde",
+    "upstream_receipt_hash": ""
+  },
+  "isotropic_null_exclusion_check": {
+    "box_coherence_sigma": [
+      0.01,
+      0.5
+    ],
+    "box_df": [
+      2.0,
+      100.0
+    ],
+    "box_entropy_nats": [
+      0.7,
+      4.72
+    ],
+    "model_a_null_excluded": true,
+    "model_a_real_inside_with_tangents": true,
+    "model_b_null_excluded": true,
+    "model_b_real_inside_with_tangents": true
+  },
+  "metrics_path": "results/q34_metrics.json",
+  "metrics_sha256": "2f97988bef61e9b35e3689edbbe0d91558d9d71bcd71be41b141db54b8cbf4d7",
+  "numerical_test_note": "FormalGen NumericalTestSpec checks symmetric relative tolerance around each measured value (zero boolean 1.0-vs-1.0 gates); all 24 one-sided P-011 falsifier inequalities are enforced fail-closed in seal_q34_evidence.py and recorded with exact signed margins in preregistered_threshold_margins.",
+  "overall_status": "VERIFIED",
+  "prediction_id": "P-011",
+  "preregistered_threshold_margins": [
+    {
+      "criterion": "c1_mantel_r",
+      "measured": 0.5475443400153929,
+      "op": ">=",
+      "passed": true,
+      "signed_margin": 0.24754434001539288,
+      "threshold": 0.3
+    },
+    {
+      "criterion": "c1_mantel_p_one_sided",
+      "measured": 9.999000099990002e-05,
+      "op": "<",
+      "passed": true,
+      "signed_margin": 9.999000099989363e-09,
+      "threshold": 0.0001
+    },
+    {
+      "criterion": "c1_mantel_z_vs_spheres",
+      "measured": 23.58598015975406,
+      "op": ">",
+      "passed": true,
+      "signed_margin": 13.585980159754062,
+      "threshold": 10.0
+    },
+    {
+      "criterion": "c1_cka_u",
+      "measured": 0.6071870201899774,
+      "op": ">=",
+      "passed": true,
+      "signed_margin": 0.3571870201899774,
+      "threshold": 0.25
+    },
+    {
+      "criterion": "c1_cka_u_diff_vs_shuf_mean",
+      "measured": 0.6095041777085255,
+      "op": ">=",
+      "passed": true,
+      "signed_margin": 0.4095041777085255,
+      "threshold": 0.2
+    },
+    {
+      "criterion": "c1_cka_u_z_vs_shuf",
+      "measured": 22.98949825863084,
+      "op": ">",
+      "passed": true,
+      "signed_margin": 12.989498258630839,
+      "threshold": 10.0
+    },
+    {
+      "criterion": "c1_ridge_a2b_top1",
+      "measured": 0.5,
+      "op": ">=",
+      "passed": true,
+      "signed_margin": 0.15000000000000002,
+      "threshold": 0.35
+    },
+    {
+      "criterion": "c1_ridge_a2b_top5",
+      "measured": 0.9333333333333333,
+      "op": ">=",
+      "passed": true,
+      "signed_margin": 0.18333333333333335,
+      "threshold": 0.75
+    },
+    {
+      "criterion": "c1_ridge_shuf_max_top1",
+      "measured": 0.05,
+      "op": "<",
+      "passed": true,
+      "signed_margin": 0.05,
+      "threshold": 0.1
+    },
+    {
+      "criterion": "c1_procrustes_a2b_top1",
+      "measured": 0.6333333333333333,
+      "op": ">=",
+      "passed": true,
+      "signed_margin": 0.2833333333333333,
+      "threshold": 0.35
+    },
+    {
+      "criterion": "c1_procrustes_a2b_top5",
+      "measured": 0.9333333333333333,
+      "op": ">=",
+      "passed": true,
+      "signed_margin": 0.18333333333333335,
+      "threshold": 0.75
+    },
+    {
+      "criterion": "c1_procrustes_shuf_max_top1",
+      "measured": 0.05,
+      "op": "<",
+      "passed": true,
+      "signed_margin": 0.05,
+      "threshold": 0.1
+    },
+    {
+      "criterion": "c2_model_a_df_reduction_pct",
+      "measured": 21.860318047162174,
+      "op": ">=",
+      "passed": true,
+      "signed_margin": 11.860318047162174,
+      "threshold": 10.0
+    },
+    {
+      "criterion": "c2_model_a_df_z",
+      "measured": 168.6081742196933,
+      "op": ">",
+      "passed": true,
+      "signed_margin": 158.6081742196933,
+      "threshold": 10.0
+    },
+    {
+      "criterion": "c2_model_a_sigma_ratio",
+      "measured": 1.279757366392145,
+      "op": ">=",
+      "passed": true,
+      "signed_margin": 0.179757366392145,
+      "threshold": 1.1
+    },
+    {
+      "criterion": "c2_model_a_sigma_z",
+      "measured": 215.77729610262978,
+      "op": ">",
+      "passed": true,
+      "signed_margin": 205.77729610262978,
+      "threshold": 10.0
+    },
+    {
+      "criterion": "c2_model_a_nabla_s_drop_nats",
+      "measured": 0.11089119690851845,
+      "op": ">=",
+      "passed": true,
+      "signed_margin": 0.06089119690851845,
+      "threshold": 0.05
+    },
+    {
+      "criterion": "c2_model_a_nabla_s_z",
+      "measured": 161.31232267288595,
+      "op": ">",
+      "passed": true,
+      "signed_margin": 151.31232267288595,
+      "threshold": 10.0
+    },
+    {
+      "criterion": "c2_model_b_df_reduction_pct",
+      "measured": 16.362515264729087,
+      "op": ">=",
+      "passed": true,
+      "signed_margin": 6.362515264729087,
+      "threshold": 10.0
+    },
+    {
+      "criterion": "c2_model_b_df_z",
+      "measured": 309.7060332034047,
+      "op": ">",
+      "passed": true,
+      "signed_margin": 299.7060332034047,
+      "threshold": 10.0
+    },
+    {
+      "criterion": "c2_model_b_sigma_ratio",
+      "measured": 1.195635816631638,
+      "op": ">=",
+      "passed": true,
+      "signed_margin": 0.095635816631638,
+      "threshold": 1.1
+    },
+    {
+      "criterion": "c2_model_b_sigma_z",
+      "measured": 370.24106205022457,
+      "op": ">",
+      "passed": true,
+      "signed_margin": 360.24106205022457,
+      "threshold": 10.0
+    },
+    {
+      "criterion": "c2_model_b_nabla_s_drop_nats",
+      "measured": 0.07873419675348003,
+      "op": ">=",
+      "passed": true,
+      "signed_margin": 0.028734196753480032,
+      "threshold": 0.05
+    },
+    {
+      "criterion": "c2_model_b_nabla_s_z",
+      "measured": 290.7417460808779,
+      "op": ">",
+      "passed": true,
+      "signed_margin": 280.7417460808779,
+      "threshold": 10.0
+    }
+  ],
+  "question": "Q34",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "435fa51daca6c78e1088b0781793536ef4a4fca3e680468bb294d9dd6b3153cc",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "q34_platonic.mechanism.json",
+      "mechanism_id": "q34_platonic",
+      "mechanism_receipt_hash": "9d54728104c7bdc4628ff1a1a15493dd3505a416056b77052373fe3147c525e7",
+      "numerical_tests_passed": 32,
+      "numerical_tests_run": 32,
+      "producer": "formalgen_evidence",
+      "record_sha256": "b35d1377912da20f67852cdc3a3ff4ce969d1ddba4b167bafe384a4f7843fbde"
+    },
+    "operation": "evidence_q34_platonic",
+    "parent_receipt_hash": "9d54728104c7bdc4628ff1a1a15493dd3505a416056b77052373fe3147c525e7",
+    "post_sha256": "23d47b90984e034e14028fb165691023b0cadb479e3da86bde6e9fa74f2094b0",
+    "pre_sha256": "b35d1377912da20f67852cdc3a3ff4ce969d1ddba4b167bafe384a4f7843fbde",
+    "pure_catalytic": false,
+    "receipt_hash": "edfa57570f925d0281029e2347cbcfb3f55711dfcfe7819136a3f554897765ee",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "schema": "q34_platonic_evidence_v2",
+  "script_path": "scripts/run_q34_platonic.py",
+  "script_sha256": "b0489215b36535d8092b4ec62ba4130ae2de95ca2992e6f9bdfa1917f7bb64a3",
+  "slug": "q34_platonic"
+}

@@ -1,0 +1,643 @@
+{
+  "cryptographic_receipt_chain": [
+    "q25_sigma",
+    "q57_mera_holography",
+    "q36_bohm"
+  ],
+  "date": "2026-12-26",
+  "formalgen_certification": {
+    "accepted": true,
+    "lean_lock_sha256": "a74e180e5f3f7dc796215f5caa3ef5d3159cc7cfc1abf1a376e07754f1833e3d",
+    "lean_status": "lean_kernel_verified",
+    "mechanism_file": "q36_bohm.mechanism.json",
+    "mechanism_id": "q36_bohm",
+    "mechanism_receipt_hash": "7271350c4afa81e65d2aeb6a8dc873bc74eb980349ddd7bba1b2cb55e8039623",
+    "numerical_results": [
+      {
+        "actual": 1.0,
+        "description": "[[5,1,3]] correctable error count DF-QEC-01 == 1",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c1_513_df_qec_01_eq_1"
+      },
+      {
+        "actual": 0.0,
+        "description": "[[4,2,2]] correctable unlocated error count DF-QEC-01 == 0",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.0,
+        "relative_error": 0.0,
+        "test_id": "c1_422_df_qec_01_eq_0"
+      },
+      {
+        "actual": 0.0,
+        "description": "[[5,1,3]] X_L |0_L> == |1_L> norm error <= 1e-14",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-14,
+        "relative_error": 0.0,
+        "test_id": "c1_513_xl_norm_err"
+      },
+      {
+        "actual": 1.249000902703302e-16,
+        "description": "[[5,1,3]] max pairwise logical trace distance <= 1e-12 for all |S| < 3",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 1.249000902703302e-16,
+        "test_id": "c1_513_max_subdistance_td"
+      },
+      {
+        "actual": 8.881784197001252e-16,
+        "description": "[[5,1,3]] max I(R; S) <= 1e-12 bits for all |S| < 3",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 8.881784197001252e-16,
+        "test_id": "c1_513_max_subdistance_mi_bits"
+      },
+      {
+        "actual": 1.0658141036401503e-14,
+        "description": "[[5,1,3]] max |I(R; S) + I(R; S^c) - 2.0| <= 1e-12 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 1.0658141036401503e-14,
+        "test_id": "c1_513_max_conservation_err_bits"
+      },
+      {
+        "actual": 0.9999999999999986,
+        "description": "[[5,1,3]] min Petz recovery fidelity >= 1 - 1e-12 over all |S^c| >= 3 and 25 Haar states",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "relative_error": 1.4432899320127035e-15,
+        "test_id": "c1_513_min_recovery_fidelity"
+      },
+      {
+        "actual": 0.9999999999999989,
+        "description": "[[5,1,3]] min entanglement fidelity >= 1 - 1e-12 over all |S^c| >= 3",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "relative_error": 1.1102230246251565e-15,
+        "test_id": "c1_513_min_entanglement_fidelity"
+      },
+      {
+        "actual": 7.850462293418875e-17,
+        "description": "[[5,1,3]] Knill-Laflamme Frobenius residual <= 1e-12",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 7.850462293418875e-17,
+        "test_id": "c1_513_max_kl_err"
+      },
+      {
+        "actual": 6.192673828213089e-15,
+        "description": "[[5,1,3]] Petz trace-preserving completeness residual <= 1e-12",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 6.192673828213089e-15,
+        "test_id": "c1_513_max_tp_err"
+      },
+      {
+        "actual": 1.1102230246251565e-16,
+        "description": "[[4,2,2]] k=2 max pairwise logical trace distance <= 1e-12 for all |S| < 2",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 1.1102230246251565e-16,
+        "test_id": "c1_422_k2_max_subdistance_td"
+      },
+      {
+        "actual": 0.0,
+        "description": "[[4,2,2]] k=2 max I(R; S) <= 1e-12 bits for all |S| < 2",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "c1_422_k2_max_subdistance_mi_bits"
+      },
+      {
+        "actual": 0.9999999999999991,
+        "description": "[[4,2,2]] k=2 min Petz recovery fidelity >= 1 - 1e-12 over all |S^c| >= 3 and 25 Haar states",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "relative_error": 8.881784197001252e-16,
+        "test_id": "c1_422_k2_min_recovery_fidelity"
+      },
+      {
+        "actual": 0.0,
+        "description": "[[4,2,2]] k=2 Knill-Laflamme Frobenius residual <= 1e-12",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "c1_422_k2_max_kl_err"
+      },
+      {
+        "actual": 1.1102230246251565e-16,
+        "description": "[[4,2,2]] k=1 {|00>,|11>} max trace distance <= 1e-12 for all |S| < 2",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 1.1102230246251565e-16,
+        "test_id": "c1_422_k1_00_11_max_subdistance_td"
+      },
+      {
+        "actual": 0.0,
+        "description": "[[4,2,2]] k=1 {|00>,|11>} max I(R; S) <= 1e-12 bits for all |S| < 2",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "c1_422_k1_00_11_max_subdistance_mi_bits"
+      },
+      {
+        "actual": 0.9999999999999992,
+        "description": "[[4,2,2]] k=1 {|00>,|11>} min Petz recovery fidelity >= 1 - 1e-12",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "relative_error": 7.771561172376096e-16,
+        "test_id": "c1_422_k1_00_11_min_recovery_fidelity"
+      },
+      {
+        "actual": 1.1102230246251565e-16,
+        "description": "[[4,2,2]] k=1 {|00>,|10>} max trace distance <= 1e-12 for all |S| < 2",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 1.1102230246251565e-16,
+        "test_id": "c1_422_k1_00_10_max_subdistance_td"
+      },
+      {
+        "actual": 0.0,
+        "description": "[[4,2,2]] k=1 {|00>,|10>} max I(R; S) <= 1e-12 bits for all |S| < 2",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "c1_422_k1_00_10_max_subdistance_mi_bits"
+      },
+      {
+        "actual": 0.999999999999999,
+        "description": "[[4,2,2]] k=1 {|00>,|10>} min Petz recovery fidelity >= 1 - 1e-12",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "relative_error": 9.992007221626409e-16,
+        "test_id": "c1_422_k1_00_10_min_recovery_fidelity"
+      },
+      {
+        "actual": 1.1102230246251565e-16,
+        "description": "[[4,2,2]] k=1 {|00>,|01>} max trace distance <= 1e-12 for all |S| < 2",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 1.1102230246251565e-16,
+        "test_id": "c1_422_k1_00_01_max_subdistance_td"
+      },
+      {
+        "actual": 0.0,
+        "description": "[[4,2,2]] k=1 {|00>,|01>} max I(R; S) <= 1e-12 bits for all |S| < 2",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 0.0,
+        "test_id": "c1_422_k1_00_01_max_subdistance_mi_bits"
+      },
+      {
+        "actual": 0.9999999999999988,
+        "description": "[[4,2,2]] k=1 {|00>,|01>} min Petz recovery fidelity >= 1 - 1e-12",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 1e-12,
+        "relative_error": 1.2212453270876722e-15,
+        "test_id": "c1_422_k1_00_01_min_recovery_fidelity"
+      },
+      {
+        "actual": 1.0,
+        "description": "Unencoded n=5 product control S_0={0} trace distance in [0.99, 1.01]",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 0.0,
+        "test_id": "c1_ctrl_product_n5_td"
+      },
+      {
+        "actual": 1.9999999999999998,
+        "description": "Unencoded n=5 product control S_0={0} I(R; S_0) >= 0.99 bits (exact Bell 2.0)",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.01,
+        "relative_error": 1.1102230246251565e-16,
+        "test_id": "c1_ctrl_product_n5_mi_bits"
+      },
+      {
+        "actual": 1.0,
+        "description": "Unencoded n=4 product control S_0={0} trace distance in [0.99, 1.01]",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 0.0,
+        "test_id": "c1_ctrl_product_n4_td"
+      },
+      {
+        "actual": 1.9999999999999998,
+        "description": "Unencoded n=4 product control S_0={0} I(R; S_0) >= 0.99 bits (exact Bell 2.0)",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.01,
+        "relative_error": 1.1102230246251565e-16,
+        "test_id": "c1_ctrl_product_n4_mi_bits"
+      },
+      {
+        "actual": 0.0148904716134451,
+        "description": "n=8 contiguous mean I(R; S) at |S|=1 <= 0.05 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.05,
+        "relative_error": 0.0148904716134451,
+        "test_id": "c2_n8_m1_contig_le_005"
+      },
+      {
+        "actual": 1.986856397000952,
+        "description": "n=8 contiguous mean I(R; S) at |S|=7 >= 1.95 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.025,
+        "relative_error": 0.006571801499523966,
+        "test_id": "c2_n8_m7_contig_ge_195"
+      },
+      {
+        "actual": 1.971965925387507,
+        "description": "n=8 contiguous jump I(7)-I(1) >= 1.90 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.05,
+        "relative_error": 0.014017037306246483,
+        "test_id": "c2_n8_jump_1_7_contig_ge_190"
+      },
+      {
+        "actual": 0.010980407179829454,
+        "description": "n=8 random mean I(R; S) at |S|=1 <= 0.05 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.05,
+        "relative_error": 0.010980407179829454,
+        "test_id": "c2_n8_m1_rand_le_005"
+      },
+      {
+        "actual": 1.9880134030464014,
+        "description": "n=8 random mean I(R; S) at |S|=7 >= 1.95 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.025,
+        "relative_error": 0.0059932984767993025,
+        "test_id": "c2_n8_m7_rand_ge_195"
+      },
+      {
+        "actual": 1.977032995866572,
+        "description": "n=8 random jump I(7)-I(1) >= 1.90 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.05,
+        "relative_error": 0.011483502066714002,
+        "test_id": "c2_n8_jump_1_7_rand_ge_190"
+      },
+      {
+        "actual": 0.25103052576050355,
+        "description": "n=6 contiguous mean I(R; S) at |S|=2 <= 0.32 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.32,
+        "relative_error": 0.25103052576050355,
+        "test_id": "c2_n6_m2_contig_le_032"
+      },
+      {
+        "actual": 1.7462081100769855,
+        "description": "n=6 contiguous mean I(R; S) at |S|=4 >= 1.68 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.16,
+        "relative_error": 0.12689594496150725,
+        "test_id": "c2_n6_m4_contig_ge_168"
+      },
+      {
+        "actual": 1.4951775843164818,
+        "description": "n=6 contiguous jump I(4)-I(2) >= 1.36 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.32,
+        "relative_error": 0.2524112078417591,
+        "test_id": "c2_n6_jump_2_4_contig_ge_136"
+      },
+      {
+        "actual": 0.2494739910154992,
+        "description": "n=6 random mean I(R; S) at |S|=2 <= 0.32 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.32,
+        "relative_error": 0.2494739910154992,
+        "test_id": "c2_n6_m2_rand_le_032"
+      },
+      {
+        "actual": 1.7456134205683078,
+        "description": "n=6 random mean I(R; S) at |S|=4 >= 1.68 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.16,
+        "relative_error": 0.1271932897158461,
+        "test_id": "c2_n6_m4_rand_ge_168"
+      },
+      {
+        "actual": 1.4961394295528085,
+        "description": "n=6 random jump I(4)-I(2) >= 1.36 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.32,
+        "relative_error": 0.25193028522359573,
+        "test_id": "c2_n6_jump_2_4_rand_ge_136"
+      },
+      {
+        "actual": 0.2754175619122054,
+        "description": "n=8 contiguous mean I(R; S) at |S|=3 <= 0.32 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.32,
+        "relative_error": 0.2754175619122054,
+        "test_id": "c2_n8_m3_contig_le_032"
+      },
+      {
+        "actual": 1.7344718268061488,
+        "description": "n=8 contiguous mean I(R; S) at |S|=5 >= 1.68 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.16,
+        "relative_error": 0.13276408659692562,
+        "test_id": "c2_n8_m5_contig_ge_168"
+      },
+      {
+        "actual": 1.4590542648939433,
+        "description": "n=8 contiguous jump I(5)-I(3) >= 1.36 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.32,
+        "relative_error": 0.27047286755302835,
+        "test_id": "c2_n8_jump_3_5_contig_ge_136"
+      },
+      {
+        "actual": 0.26429753709833453,
+        "description": "n=8 random mean I(R; S) at |S|=3 <= 0.32 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.32,
+        "relative_error": 0.26429753709833453,
+        "test_id": "c2_n8_m3_rand_le_032"
+      },
+      {
+        "actual": 1.735276175820492,
+        "description": "n=8 random mean I(R; S) at |S|=5 >= 1.68 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.16,
+        "relative_error": 0.132361912089754,
+        "test_id": "c2_n8_m5_rand_ge_168"
+      },
+      {
+        "actual": 1.4709786387221575,
+        "description": "n=8 random jump I(5)-I(3) >= 1.36 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 2.0,
+        "rel_tol": 0.32,
+        "relative_error": 0.26451068063892125,
+        "test_id": "c2_n8_jump_3_5_rand_ge_136"
+      },
+      {
+        "actual": 0.01947479440617711,
+        "description": "n=6 contiguous max |mean I - Page| <= 0.04 bits for all m < 3",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.04,
+        "relative_error": 0.01947479440617711,
+        "test_id": "c2_n6_max_page_err_contig"
+      },
+      {
+        "actual": 0.02103132915118147,
+        "description": "n=6 random max |mean I - Page| <= 0.04 bits for all m < 3",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.04,
+        "relative_error": 0.02103132915118147,
+        "test_id": "c2_n6_max_page_err_rand"
+      },
+      {
+        "actual": 0.004912241745524737,
+        "description": "n=8 contiguous max |mean I - Page| <= 0.04 bits for all m < 4",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.04,
+        "relative_error": 0.004912241745524737,
+        "test_id": "c2_n8_max_page_err_contig"
+      },
+      {
+        "actual": 0.006207783068346129,
+        "description": "n=8 random max |mean I - Page| <= 0.04 bits for all m < 4",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 0.04,
+        "relative_error": 0.006207783068346129,
+        "test_id": "c2_n8_max_page_err_rand"
+      },
+      {
+        "actual": 1.9406698470447736e-13,
+        "description": "max |I(R; S) + I(R; S^c) - 2.0| <= 1e-12 bits across all n=6,8 draws and subsets",
+        "error": null,
+        "passed": true,
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "relative_error": 1.9406698470447736e-13,
+        "test_id": "c2_max_conservation_err_bits"
+      },
+      {
+        "actual": 1.0,
+        "description": "n=6 classical GHZ-dephased control min single-qubit I(R; S) >= 0.99 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 0.0,
+        "test_id": "c2_ctrl_ghz_n6_min_mi_bits"
+      },
+      {
+        "actual": 1.0,
+        "description": "n=8 classical GHZ-dephased control min single-qubit I(R; S) >= 0.99 bits",
+        "error": null,
+        "passed": true,
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "relative_error": 0.0,
+        "test_id": "c2_ctrl_ghz_n8_min_mi_bits"
+      },
+      {
+        "actual": 0.01662066261094064,
+        "description": "n=6 contiguous all draws satisfy Petz F_e >= 1 - 1.5*I(R; S) (min slack in [0, 1])",
+        "error": null,
+        "passed": true,
+        "predicted": 0.5,
+        "rel_tol": 1.0,
+        "relative_error": 0.9667586747781187,
+        "test_id": "mech_n6_petz_lb_slack_nonneg"
+      },
+      {
+        "actual": 0.005112630072789837,
+        "description": "n=8 contiguous all draws satisfy Petz F_e >= 1 - 1.5*I(R; S) (min slack in [0, 1])",
+        "error": null,
+        "passed": true,
+        "predicted": 0.5,
+        "rel_tol": 1.0,
+        "relative_error": 0.9897747398544203,
+        "test_id": "mech_n8_petz_lb_slack_nonneg"
+      },
+      {
+        "actual": 0.030197791434349752,
+        "description": "n=6 contiguous mean I(R; S) <= 3*(m/n)^2 surrogate for all m < 3",
+        "error": null,
+        "passed": true,
+        "predicted": 0.5,
+        "rel_tol": 1.0,
+        "relative_error": 0.9396044171313005,
+        "test_id": "mech_n6_env_mean_slack_nonneg"
+      },
+      {
+        "actual": 0.0319845283865549,
+        "description": "n=8 contiguous mean I(R; S) <= 3*(m/n)^2 surrogate for all m < 4",
+        "error": null,
+        "passed": true,
+        "predicted": 0.5,
+        "rel_tol": 1.0,
+        "relative_error": 0.9360309432268902,
+        "test_id": "mech_n8_env_mean_slack_nonneg"
+      }
+    ],
+    "record_sha256": "97dcb52bedb6cc22c25aa8a39481e4d4042632048b29bfd2cb5c51927fdab53f",
+    "upstream_receipt_hash": "bdde0efb63ad9fe6346f4c572b28af1e08a890ba1db45d113a5d80e3a1a5957d"
+  },
+  "formalgen_structural_chain": [
+    "q25_sigma",
+    "q07_multiscale",
+    "q57_mera_holography",
+    "q36_bohm"
+  ],
+  "lean_version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "metrics_file": "results/q36_metrics.json",
+  "metrics_sha256": "a735e094ce816fdf2207a282493a3f84995a60a0feb290ca057b43f0ebf0dd37",
+  "prediction_id": "P-010",
+  "question": "Q36",
+  "receipt": {
+    "layer": "formula_evidence",
+    "metadata": {
+      "lean_lock_sha256": "a74e180e5f3f7dc796215f5caa3ef5d3159cc7cfc1abf1a376e07754f1833e3d",
+      "lean_status": "lean_kernel_verified",
+      "mechanism_file": "q36_bohm.mechanism.json",
+      "mechanism_id": "q36_bohm",
+      "mechanism_receipt_hash": "7271350c4afa81e65d2aeb6a8dc873bc74eb980349ddd7bba1b2cb55e8039623",
+      "numerical_tests_passed": 56,
+      "numerical_tests_run": 56,
+      "producer": "formalgen_evidence",
+      "record_sha256": "97dcb52bedb6cc22c25aa8a39481e4d4042632048b29bfd2cb5c51927fdab53f"
+    },
+    "operation": "evidence_q36_bohm",
+    "parent_receipt_hash": "7271350c4afa81e65d2aeb6a8dc873bc74eb980349ddd7bba1b2cb55e8039623",
+    "post_sha256": "dbd695ab3feb7d67f6b6de20a130326fc8471839d07adabb11d6f588d88d65b4",
+    "pre_sha256": "97dcb52bedb6cc22c25aa8a39481e4d4042632048b29bfd2cb5c51927fdab53f",
+    "pure_catalytic": false,
+    "receipt_hash": "82cbb156a69c09789e18b137322982937d59028502ec79301142f61ef288c616",
+    "restored": false,
+    "schema": "thought.catalytic_receipt.v1"
+  },
+  "slug": "q36_bohm",
+  "summary": {
+    "c1_422_k1_00_01_min_recovery_fidelity": 0.9999999999999988,
+    "c1_422_k2_max_mi_bits": 0.0,
+    "c1_422_k2_max_td": 1.1102230246251565e-16,
+    "c1_422_k2_min_recovery_fidelity": 0.9999999999999991,
+    "c1_513_max_mi_bits": 8.881784197001252e-16,
+    "c1_513_max_td": 1.249000902703302e-16,
+    "c1_513_min_recovery_fidelity": 0.9999999999999986,
+    "c1_ctrl_product_n5_mi_bits": 1.9999999999999998,
+    "c1_ctrl_product_n5_td": 1.0,
+    "c1_passed": true,
+    "c2_ctrl_ghz_n6_min_mi": 1.0,
+    "c2_ctrl_ghz_n8_min_mi": 1.0,
+    "c2_max_conservation_err_bits": 1.9406698470447736e-13,
+    "c2_n6_contig_jump_2_4": 1.4951775843164818,
+    "c2_n6_contig_m2": 0.25103052576050355,
+    "c2_n6_contig_m4": 1.7462081100769855,
+    "c2_n8_contig_jump_1_7": 1.971965925387507,
+    "c2_n8_contig_jump_3_5": 1.4590542648939433,
+    "c2_n8_contig_m1": 0.0148904716134451,
+    "c2_n8_contig_m3": 0.2754175619122054,
+    "c2_n8_contig_m5": 1.7344718268061488,
+    "c2_n8_contig_m7": 1.986856397000952,
+    "c2_passed": true,
+    "n6_min_petz_lb_slack": 0.01662066261094064,
+    "n8_min_petz_lb_slack": 0.005112630072789837
+  },
+  "upstream_q57_receipt_hash": "bdde0efb63ad9fe6346f4c572b28af1e08a890ba1db45d113a5d80e3a1a5957d",
+  "verdict": "VERIFIED"
+}

@@ -1,0 +1,2530 @@
+{
+  "c1": {
+    "code_422_k1_q1": {
+      "d": 2,
+      "df_emb_metrics": {
+        "DF_EMB_01_code_subspace_PR": 2.0,
+        "DF_EMB_01_codeword_real_gram_PR": 2.0,
+        "DF_EMB_01_comp_basis_PR_mean_cpx": 2.979472954192622,
+        "DF_EMB_01_comp_basis_PR_mean_re_proj": 2.7782985263321494,
+        "DF_EMB_01_haar_ensemble_cpx_PR": 1.9695732055124024,
+        "DF_EMB_01_haar_ensemble_re_proj_PR": 1.9632342113488028,
+        "DF_EMB_01_haar_ensemble_realified_RI_PR": 3.6188228761680814,
+        "DF_EMB_01_probe_gram_cpx_PR": 1.7777777777777775,
+        "DF_EMB_01_probe_gram_real_part_PR": 2.1333333333333333,
+        "DF_EMB_02_comp_basis_cpx_over_re_proj_ratio": 1.0724092195110722,
+        "DF_EMB_02_cpx_over_re_proj_cov_ratio": 1.0032288527405218,
+        "DF_EMB_02_note": "Reported under four explicit operationalizations because DF-EMB-02 originates on real vs complexified embeddings and is not part of the preregistered C1/C2 pass/fail falsifier.",
+        "DF_EMB_02_probe_gram_cpx_over_real_part_ratio": 0.8333333333333331,
+        "DF_EMB_02_realified_RI_over_cpx_cov_ratio": 1.8373639862889035,
+        "dim_phys": 16
+      },
+      "k_eff": 1,
+      "max_cptp_err": 4.440892098500626e-16,
+      "max_kl_err": 0.0,
+      "max_petz_uhlmann_diff": 4.1817991217938843e-16,
+      "min_entanglement_fidelity_petz": 0.9999999999999997,
+      "min_fidelity_petz": 0.9999999999999993,
+      "min_fidelity_uhlmann": 0.9999999999999996,
+      "n": 4,
+      "name": "[[4,2,2]]_k1_q1",
+      "probe_labels": [
+        "0_L",
+        "1_L",
+        "+_L",
+        "+i_L"
+      ],
+      "recovery": [
+        {
+          "S_c": [
+            0,
+            1,
+            2
+          ],
+          "cptp_err": 0.0,
+          "entanglement_fidelity_petz": 0.9999999999999998,
+          "erased_S": [
+            3
+          ],
+          "is_full_unitary": false,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 1.0000000000000002,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999996,
+          "min_fidelity_uhlmann": 0.9999999999999996,
+          "n_states": 30,
+          "rank_n_of_i": 4,
+          "sc_size": 3,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 0.0,
+          "uhlmann_unitary_err": null
+        },
+        {
+          "S_c": [
+            0,
+            1,
+            3
+          ],
+          "cptp_err": 0.0,
+          "entanglement_fidelity_petz": 0.9999999999999998,
+          "erased_S": [
+            2
+          ],
+          "is_full_unitary": false,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 1.0000000000000002,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999996,
+          "min_fidelity_uhlmann": 0.9999999999999996,
+          "n_states": 30,
+          "rank_n_of_i": 4,
+          "sc_size": 3,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 0.0,
+          "uhlmann_unitary_err": null
+        },
+        {
+          "S_c": [
+            0,
+            2,
+            3
+          ],
+          "cptp_err": 0.0,
+          "entanglement_fidelity_petz": 0.9999999999999998,
+          "erased_S": [
+            1
+          ],
+          "is_full_unitary": false,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 1.0000000000000002,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999996,
+          "min_fidelity_uhlmann": 0.9999999999999996,
+          "n_states": 30,
+          "rank_n_of_i": 4,
+          "sc_size": 3,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 0.0,
+          "uhlmann_unitary_err": null
+        },
+        {
+          "S_c": [
+            1,
+            2,
+            3
+          ],
+          "cptp_err": 0.0,
+          "entanglement_fidelity_petz": 0.9999999999999998,
+          "erased_S": [
+            0
+          ],
+          "is_full_unitary": false,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 1.0000000000000002,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999996,
+          "min_fidelity_uhlmann": 0.9999999999999996,
+          "n_states": 30,
+          "rank_n_of_i": 4,
+          "sc_size": 3,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 0.0,
+          "uhlmann_unitary_err": null
+        },
+        {
+          "S_c": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cptp_err": 4.440892098500626e-16,
+          "entanglement_fidelity_petz": 0.9999999999999997,
+          "erased_S": [],
+          "is_full_unitary": false,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 1.0,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999993,
+          "min_fidelity_uhlmann": 0.9999999999999997,
+          "n_states": 30,
+          "rank_n_of_i": 2,
+          "sc_size": 4,
+          "uhlmann_dim_e": 1,
+          "uhlmann_isometry_err": 6.280369834735101e-16,
+          "uhlmann_unitary_err": null
+        }
+      ],
+      "recovery_subset_count": 5,
+      "sub_distance_max_mi_bits": 0.0,
+      "sub_distance_max_pairwise_td": 1.1102230246251565e-16,
+      "sub_distance_max_pairwise_td_extended": 1.1102230246251565e-16,
+      "sub_distance_subset_count": 4,
+      "subsets": [
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": -2.220446049250313e-16,
+          "S": [
+            0
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": true,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "max_pairwise_td_extended": 1.1102230246251565e-16,
+          "min_ev_rho": 0.25,
+          "size": 1,
+          "svd_eig_diff": 2.220446049250313e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": -2.220446049250313e-16,
+          "S": [
+            1
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": true,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "max_pairwise_td_extended": 1.1102230246251565e-16,
+          "min_ev_rho": 0.25,
+          "size": 1,
+          "svd_eig_diff": 2.220446049250313e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": -2.220446049250313e-16,
+          "S": [
+            2
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": true,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "max_pairwise_td_extended": 1.1102230246251565e-16,
+          "min_ev_rho": 0.25,
+          "size": 1,
+          "svd_eig_diff": 2.220446049250313e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": -2.220446049250313e-16,
+          "S": [
+            3
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": true,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "max_pairwise_td_extended": 1.1102230246251565e-16,
+          "min_ev_rho": 0.25,
+          "size": 1,
+          "svd_eig_diff": 2.220446049250313e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 1.0,
+          "I_RS_bits_svd": 1.0,
+          "S": [
+            0,
+            1
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 1.0,
+          "I_RS_bits_svd": 0.9999999999999999,
+          "S": [
+            0,
+            2
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": false,
+          "max_pairwise_td": 0.5,
+          "max_pairwise_td_extended": 0.5,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 1.1102230246251565e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 1.0,
+          "I_RS_bits_svd": 1.0,
+          "S": [
+            0,
+            3
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 1.0,
+          "I_RS_bits_svd": 1.0,
+          "S": [
+            1,
+            2
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 1.0,
+          "I_RS_bits_svd": 0.9999999999999999,
+          "S": [
+            1,
+            3
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": false,
+          "max_pairwise_td": 0.5,
+          "max_pairwise_td_extended": 0.5,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 1.1102230246251565e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 1.0,
+          "I_RS_bits_svd": 1.0,
+          "S": [
+            2,
+            3
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            1,
+            2
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            1,
+            3
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            2,
+            3
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            1,
+            2,
+            3
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        }
+      ],
+      "t_df_qec_01": 0
+    },
+    "code_422_k1_q2": {
+      "d": 2,
+      "df_emb_metrics": {
+        "DF_EMB_01_code_subspace_PR": 2.0,
+        "DF_EMB_01_codeword_real_gram_PR": 2.0,
+        "DF_EMB_01_comp_basis_PR_mean_cpx": 3.1094882748951154,
+        "DF_EMB_01_comp_basis_PR_mean_re_proj": 2.8829777685076485,
+        "DF_EMB_01_haar_ensemble_cpx_PR": 1.9267147884380351,
+        "DF_EMB_01_haar_ensemble_re_proj_PR": 1.9965164203081847,
+        "DF_EMB_01_haar_ensemble_realified_RI_PR": 3.54329957863868,
+        "DF_EMB_01_probe_gram_cpx_PR": 1.7777777777777775,
+        "DF_EMB_01_probe_gram_real_part_PR": 2.1333333333333333,
+        "DF_EMB_02_comp_basis_cpx_over_re_proj_ratio": 1.0785682459510322,
+        "DF_EMB_02_cpx_over_re_proj_cov_ratio": 0.9650382881101599,
+        "DF_EMB_02_note": "Reported under four explicit operationalizations because DF-EMB-02 originates on real vs complexified embeddings and is not part of the preregistered C1/C2 pass/fail falsifier.",
+        "DF_EMB_02_probe_gram_cpx_over_real_part_ratio": 0.8333333333333331,
+        "DF_EMB_02_realified_RI_over_cpx_cov_ratio": 1.8390368932140657,
+        "dim_phys": 16
+      },
+      "k_eff": 1,
+      "max_cptp_err": 4.440892098500626e-16,
+      "max_kl_err": 0.0,
+      "max_petz_uhlmann_diff": 4.1587078402548763e-16,
+      "min_entanglement_fidelity_petz": 0.9999999999999997,
+      "min_fidelity_petz": 0.9999999999999993,
+      "min_fidelity_uhlmann": 0.9999999999999996,
+      "n": 4,
+      "name": "[[4,2,2]]_k1_q2",
+      "probe_labels": [
+        "0_L",
+        "1_L",
+        "+_L",
+        "+i_L"
+      ],
+      "recovery": [
+        {
+          "S_c": [
+            0,
+            1,
+            2
+          ],
+          "cptp_err": 0.0,
+          "entanglement_fidelity_petz": 0.9999999999999998,
+          "erased_S": [
+            3
+          ],
+          "is_full_unitary": false,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 1.0,
+          "mean_fidelity_uhlmann": 1.0,
+          "min_fidelity_petz": 0.9999999999999996,
+          "min_fidelity_uhlmann": 0.9999999999999996,
+          "n_states": 30,
+          "rank_n_of_i": 4,
+          "sc_size": 3,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 0.0,
+          "uhlmann_unitary_err": null
+        },
+        {
+          "S_c": [
+            0,
+            1,
+            3
+          ],
+          "cptp_err": 0.0,
+          "entanglement_fidelity_petz": 0.9999999999999998,
+          "erased_S": [
+            2
+          ],
+          "is_full_unitary": false,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 1.0,
+          "mean_fidelity_uhlmann": 1.0,
+          "min_fidelity_petz": 0.9999999999999996,
+          "min_fidelity_uhlmann": 0.9999999999999996,
+          "n_states": 30,
+          "rank_n_of_i": 4,
+          "sc_size": 3,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 0.0,
+          "uhlmann_unitary_err": null
+        },
+        {
+          "S_c": [
+            0,
+            2,
+            3
+          ],
+          "cptp_err": 0.0,
+          "entanglement_fidelity_petz": 0.9999999999999998,
+          "erased_S": [
+            1
+          ],
+          "is_full_unitary": false,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 1.0,
+          "mean_fidelity_uhlmann": 1.0,
+          "min_fidelity_petz": 0.9999999999999996,
+          "min_fidelity_uhlmann": 0.9999999999999996,
+          "n_states": 30,
+          "rank_n_of_i": 4,
+          "sc_size": 3,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 0.0,
+          "uhlmann_unitary_err": null
+        },
+        {
+          "S_c": [
+            1,
+            2,
+            3
+          ],
+          "cptp_err": 0.0,
+          "entanglement_fidelity_petz": 0.9999999999999998,
+          "erased_S": [
+            0
+          ],
+          "is_full_unitary": false,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 1.0,
+          "mean_fidelity_uhlmann": 1.0,
+          "min_fidelity_petz": 0.9999999999999996,
+          "min_fidelity_uhlmann": 0.9999999999999996,
+          "n_states": 30,
+          "rank_n_of_i": 4,
+          "sc_size": 3,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 0.0,
+          "uhlmann_unitary_err": null
+        },
+        {
+          "S_c": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cptp_err": 4.440892098500626e-16,
+          "entanglement_fidelity_petz": 0.9999999999999997,
+          "erased_S": [],
+          "is_full_unitary": false,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 0.9999999999999999,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999993,
+          "min_fidelity_uhlmann": 0.9999999999999997,
+          "n_states": 30,
+          "rank_n_of_i": 2,
+          "sc_size": 4,
+          "uhlmann_dim_e": 1,
+          "uhlmann_isometry_err": 6.280369834735101e-16,
+          "uhlmann_unitary_err": null
+        }
+      ],
+      "recovery_subset_count": 5,
+      "sub_distance_max_mi_bits": 0.0,
+      "sub_distance_max_pairwise_td": 1.1102230246251565e-16,
+      "sub_distance_max_pairwise_td_extended": 1.1102230246251565e-16,
+      "sub_distance_subset_count": 4,
+      "subsets": [
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": -2.220446049250313e-16,
+          "S": [
+            0
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": true,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "max_pairwise_td_extended": 1.1102230246251565e-16,
+          "min_ev_rho": 0.25,
+          "size": 1,
+          "svd_eig_diff": 2.220446049250313e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": -2.220446049250313e-16,
+          "S": [
+            1
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": true,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "max_pairwise_td_extended": 1.1102230246251565e-16,
+          "min_ev_rho": 0.25,
+          "size": 1,
+          "svd_eig_diff": 2.220446049250313e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": -2.220446049250313e-16,
+          "S": [
+            2
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": true,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "max_pairwise_td_extended": 1.1102230246251565e-16,
+          "min_ev_rho": 0.25,
+          "size": 1,
+          "svd_eig_diff": 2.220446049250313e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": -2.220446049250313e-16,
+          "S": [
+            3
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": true,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "max_pairwise_td_extended": 1.1102230246251565e-16,
+          "min_ev_rho": 0.25,
+          "size": 1,
+          "svd_eig_diff": 2.220446049250313e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 1.0,
+          "I_RS_bits_svd": 0.9999999999999999,
+          "S": [
+            0,
+            1
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": false,
+          "max_pairwise_td": 0.5,
+          "max_pairwise_td_extended": 0.5,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 1.1102230246251565e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 1.0,
+          "I_RS_bits_svd": 1.0,
+          "S": [
+            0,
+            2
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 1.0,
+          "I_RS_bits_svd": 1.0,
+          "S": [
+            0,
+            3
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 1.0,
+          "I_RS_bits_svd": 1.0,
+          "S": [
+            1,
+            2
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 1.0,
+          "I_RS_bits_svd": 1.0,
+          "S": [
+            1,
+            3
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 1.0,
+          "I_RS_bits_svd": 0.9999999999999999,
+          "S": [
+            2,
+            3
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": false,
+          "max_pairwise_td": 0.5,
+          "max_pairwise_td_extended": 0.5,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 1.1102230246251565e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            1,
+            2
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            1,
+            3
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            2,
+            3
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            1,
+            2,
+            3
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 0.9999999999999999,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        }
+      ],
+      "t_df_qec_01": 0
+    },
+    "code_422_k2": {
+      "d": 2,
+      "df_emb_metrics": {
+        "DF_EMB_01_code_subspace_PR": 4.0,
+        "DF_EMB_01_codeword_real_gram_PR": 4.0,
+        "DF_EMB_01_comp_basis_PR_mean_cpx": 5.5979564196093206,
+        "DF_EMB_01_comp_basis_PR_mean_re_proj": 4.969901024341031,
+        "DF_EMB_01_haar_ensemble_cpx_PR": 3.6888190577980433,
+        "DF_EMB_01_haar_ensemble_re_proj_PR": 3.4360784323204947,
+        "DF_EMB_01_haar_ensemble_realified_RI_PR": 6.33673575199905,
+        "DF_EMB_01_probe_gram_cpx_PR": 4.0,
+        "DF_EMB_01_probe_gram_real_part_PR": 4.0,
+        "DF_EMB_02_comp_basis_cpx_over_re_proj_ratio": 1.126371811469136,
+        "DF_EMB_02_cpx_over_re_proj_cov_ratio": 1.0735549640253306,
+        "DF_EMB_02_note": "Reported under four explicit operationalizations because DF-EMB-02 originates on real vs complexified embeddings and is not part of the preregistered C1/C2 pass/fail falsifier.",
+        "DF_EMB_02_probe_gram_cpx_over_real_part_ratio": 1.0,
+        "DF_EMB_02_realified_RI_over_cpx_cov_ratio": 1.7178223308631517,
+        "dim_phys": 16
+      },
+      "k_eff": 2,
+      "max_cptp_err": 6.280369834735101e-16,
+      "max_kl_err": 0.0,
+      "max_petz_uhlmann_diff": 3.6986774901001644e-16,
+      "min_entanglement_fidelity_petz": 1.0,
+      "min_fidelity_petz": 0.9999999999999993,
+      "min_fidelity_uhlmann": 0.9999999999999994,
+      "n": 4,
+      "name": "[[4,2,2]]_k2",
+      "probe_labels": [
+        "00_L",
+        "01_L",
+        "10_L",
+        "11_L"
+      ],
+      "recovery": [
+        {
+          "S_c": [
+            0,
+            1,
+            2
+          ],
+          "cptp_err": 0.0,
+          "entanglement_fidelity_petz": 1.0000000000000002,
+          "erased_S": [
+            3
+          ],
+          "is_full_unitary": true,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 1.0000000000000002,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999994,
+          "min_fidelity_uhlmann": 0.9999999999999994,
+          "n_states": 30,
+          "rank_n_of_i": 8,
+          "sc_size": 3,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 0.0,
+          "uhlmann_unitary_err": 0.0
+        },
+        {
+          "S_c": [
+            0,
+            1,
+            3
+          ],
+          "cptp_err": 0.0,
+          "entanglement_fidelity_petz": 1.0000000000000002,
+          "erased_S": [
+            2
+          ],
+          "is_full_unitary": true,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 1.0000000000000002,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999994,
+          "min_fidelity_uhlmann": 0.9999999999999994,
+          "n_states": 30,
+          "rank_n_of_i": 8,
+          "sc_size": 3,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 0.0,
+          "uhlmann_unitary_err": 0.0
+        },
+        {
+          "S_c": [
+            0,
+            2,
+            3
+          ],
+          "cptp_err": 0.0,
+          "entanglement_fidelity_petz": 1.0000000000000002,
+          "erased_S": [
+            1
+          ],
+          "is_full_unitary": true,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 1.0000000000000002,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999994,
+          "min_fidelity_uhlmann": 0.9999999999999994,
+          "n_states": 30,
+          "rank_n_of_i": 8,
+          "sc_size": 3,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 0.0,
+          "uhlmann_unitary_err": 0.0
+        },
+        {
+          "S_c": [
+            1,
+            2,
+            3
+          ],
+          "cptp_err": 0.0,
+          "entanglement_fidelity_petz": 1.0000000000000002,
+          "erased_S": [
+            0
+          ],
+          "is_full_unitary": true,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 1.0000000000000002,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999994,
+          "min_fidelity_uhlmann": 0.9999999999999994,
+          "n_states": 30,
+          "rank_n_of_i": 8,
+          "sc_size": 3,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 0.0,
+          "uhlmann_unitary_err": 0.0
+        },
+        {
+          "S_c": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cptp_err": 6.280369834735101e-16,
+          "entanglement_fidelity_petz": 1.0,
+          "erased_S": [],
+          "is_full_unitary": false,
+          "max_kl_err": 0.0,
+          "mean_fidelity_petz": 1.0,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999993,
+          "min_fidelity_uhlmann": 0.9999999999999996,
+          "n_states": 30,
+          "rank_n_of_i": 4,
+          "sc_size": 4,
+          "uhlmann_dim_e": 1,
+          "uhlmann_isometry_err": 8.881784197001252e-16,
+          "uhlmann_unitary_err": null
+        }
+      ],
+      "recovery_subset_count": 5,
+      "sub_distance_max_mi_bits": 0.0,
+      "sub_distance_max_pairwise_td": 0.0,
+      "sub_distance_max_pairwise_td_extended": 2.220446049250313e-16,
+      "sub_distance_subset_count": 4,
+      "subsets": [
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": 0.0,
+          "S": [
+            0
+          ],
+          "S_RS_bits": 3.0,
+          "S_R_bits": 2.0,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": true,
+          "max_pairwise_td": 0.0,
+          "max_pairwise_td_extended": 2.220446049250313e-16,
+          "min_ev_rho": 0.12500000000000003,
+          "size": 1,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": 0.0,
+          "S": [
+            1
+          ],
+          "S_RS_bits": 3.0,
+          "S_R_bits": 2.0,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": true,
+          "max_pairwise_td": 0.0,
+          "max_pairwise_td_extended": 2.220446049250313e-16,
+          "min_ev_rho": 0.12500000000000003,
+          "size": 1,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": 0.0,
+          "S": [
+            2
+          ],
+          "S_RS_bits": 3.0,
+          "S_R_bits": 2.0,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": true,
+          "max_pairwise_td": 0.0,
+          "max_pairwise_td_extended": 2.220446049250313e-16,
+          "min_ev_rho": 0.12500000000000003,
+          "size": 1,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": 0.0,
+          "S": [
+            3
+          ],
+          "S_RS_bits": 3.0,
+          "S_R_bits": 2.0,
+          "S_S_bits": 0.9999999999999999,
+          "below_distance": true,
+          "max_pairwise_td": 0.0,
+          "max_pairwise_td_extended": 2.220446049250313e-16,
+          "min_ev_rho": 0.12500000000000003,
+          "size": 1,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            1
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 2.0,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            2
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 2.0,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            3
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 2.0,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            1,
+            2
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 2.0,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            1,
+            3
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 2.0,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            2,
+            3
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 2.0,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": 0.0,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 4.0,
+          "I_RS_bits_svd": 4.0,
+          "S": [
+            0,
+            1,
+            2
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 2.0,
+          "S_S_bits": 3.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": -6.430688250850286e-18,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 4.0,
+          "I_RS_bits_svd": 4.0,
+          "S": [
+            0,
+            1,
+            3
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 2.0,
+          "S_S_bits": 3.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": -6.430688250850286e-18,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 4.0,
+          "I_RS_bits_svd": 4.0,
+          "S": [
+            0,
+            2,
+            3
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 2.0,
+          "S_S_bits": 3.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": -5.095296975619068e-18,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 4.0,
+          "I_RS_bits_svd": 4.0,
+          "S": [
+            1,
+            2,
+            3
+          ],
+          "S_RS_bits": 0.9999999999999999,
+          "S_R_bits": 2.0,
+          "S_S_bits": 3.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": -5.095296975619068e-18,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        }
+      ],
+      "t_df_qec_01": 0
+    },
+    "code_513": {
+      "d": 3,
+      "df_emb_metrics": {
+        "DF_EMB_01_code_subspace_PR": 1.9999999999999998,
+        "DF_EMB_01_codeword_real_gram_PR": 2.0000000000000004,
+        "DF_EMB_01_comp_basis_PR_mean_cpx": 24.7499527046063,
+        "DF_EMB_01_comp_basis_PR_mean_re_proj": 21.672519857022266,
+        "DF_EMB_01_haar_ensemble_cpx_PR": 1.825606403198713,
+        "DF_EMB_01_haar_ensemble_re_proj_PR": 1.7896134737463292,
+        "DF_EMB_01_haar_ensemble_realified_RI_PR": 3.30179698242271,
+        "DF_EMB_01_probe_gram_cpx_PR": 1.7777777777777777,
+        "DF_EMB_01_probe_gram_real_part_PR": 2.133333333333334,
+        "DF_EMB_02_comp_basis_cpx_over_re_proj_ratio": 1.1419970020969616,
+        "DF_EMB_02_cpx_over_re_proj_cov_ratio": 1.0201121247578882,
+        "DF_EMB_02_note": "Reported under four explicit operationalizations because DF-EMB-02 originates on real vs complexified embeddings and is not part of the preregistered C1/C2 pass/fail falsifier.",
+        "DF_EMB_02_probe_gram_cpx_over_real_part_ratio": 0.8333333333333329,
+        "DF_EMB_02_realified_RI_over_cpx_cov_ratio": 1.808602871154214,
+        "dim_phys": 32
+      },
+      "k_eff": 1,
+      "max_cptp_err": 6.037396701532289e-15,
+      "max_kl_err": 4.151912372513698e-16,
+      "max_petz_uhlmann_diff": 1.1811620535350832e-15,
+      "min_entanglement_fidelity_petz": 0.9999999999999993,
+      "min_fidelity_petz": 0.9999999999999989,
+      "min_fidelity_uhlmann": 0.9999999999999989,
+      "n": 5,
+      "name": "[[5,1,3]]",
+      "probe_labels": [
+        "0_L",
+        "1_L",
+        "+_L",
+        "+i_L"
+      ],
+      "recovery": [
+        {
+          "S_c": [
+            0,
+            1,
+            2
+          ],
+          "cptp_err": 1.934851799532754e-15,
+          "entanglement_fidelity_petz": 0.9999999999999998,
+          "erased_S": [
+            3,
+            4
+          ],
+          "is_full_unitary": true,
+          "max_kl_err": 2.0217469845275843e-16,
+          "mean_fidelity_petz": 1.0,
+          "mean_fidelity_uhlmann": 1.0,
+          "min_fidelity_petz": 0.9999999999999994,
+          "min_fidelity_uhlmann": 0.9999999999999992,
+          "n_states": 30,
+          "rank_n_of_i": 8,
+          "sc_size": 3,
+          "uhlmann_dim_e": 4,
+          "uhlmann_isometry_err": 2.4050270859060135e-15,
+          "uhlmann_unitary_err": 2.26500232792119e-15
+        },
+        {
+          "S_c": [
+            0,
+            1,
+            3
+          ],
+          "cptp_err": 3.6832350797548295e-15,
+          "entanglement_fidelity_petz": 0.9999999999999993,
+          "erased_S": [
+            2,
+            4
+          ],
+          "is_full_unitary": true,
+          "max_kl_err": 1.814931852290834e-16,
+          "mean_fidelity_petz": 0.9999999999999998,
+          "mean_fidelity_uhlmann": 1.0000000000000004,
+          "min_fidelity_petz": 0.9999999999999989,
+          "min_fidelity_uhlmann": 0.9999999999999998,
+          "n_states": 30,
+          "rank_n_of_i": 8,
+          "sc_size": 3,
+          "uhlmann_dim_e": 4,
+          "uhlmann_isometry_err": 3.7172772958987e-15,
+          "uhlmann_unitary_err": 2.465781331108568e-15
+        },
+        {
+          "S_c": [
+            0,
+            1,
+            4
+          ],
+          "cptp_err": 4.599240475604286e-15,
+          "entanglement_fidelity_petz": 1.0000000000000004,
+          "erased_S": [
+            2,
+            3
+          ],
+          "is_full_unitary": true,
+          "max_kl_err": 2.1886129151149542e-16,
+          "mean_fidelity_petz": 1.0000000000000007,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 1.0000000000000004,
+          "min_fidelity_uhlmann": 0.9999999999999992,
+          "n_states": 30,
+          "rank_n_of_i": 8,
+          "sc_size": 3,
+          "uhlmann_dim_e": 4,
+          "uhlmann_isometry_err": 3.0392938016057566e-15,
+          "uhlmann_unitary_err": 2.6147601537313735e-15
+        },
+        {
+          "S_c": [
+            0,
+            2,
+            3
+          ],
+          "cptp_err": 2.8457211672220238e-15,
+          "entanglement_fidelity_petz": 0.9999999999999999,
+          "erased_S": [
+            1,
+            4
+          ],
+          "is_full_unitary": true,
+          "max_kl_err": 1.6505235352917876e-16,
+          "mean_fidelity_petz": 1.0000000000000002,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999996,
+          "min_fidelity_uhlmann": 0.9999999999999996,
+          "n_states": 30,
+          "rank_n_of_i": 8,
+          "sc_size": 3,
+          "uhlmann_dim_e": 4,
+          "uhlmann_isometry_err": 2.6057278665056805e-15,
+          "uhlmann_unitary_err": 2.2177507273937224e-15
+        },
+        {
+          "S_c": [
+            0,
+            2,
+            4
+          ],
+          "cptp_err": 2.2393409064334092e-15,
+          "entanglement_fidelity_petz": 1.0000000000000004,
+          "erased_S": [
+            1,
+            3
+          ],
+          "is_full_unitary": true,
+          "max_kl_err": 1.9769322254706805e-16,
+          "mean_fidelity_petz": 1.0000000000000004,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999998,
+          "min_fidelity_uhlmann": 0.9999999999999993,
+          "n_states": 30,
+          "rank_n_of_i": 8,
+          "sc_size": 3,
+          "uhlmann_dim_e": 4,
+          "uhlmann_isometry_err": 2.294643470896912e-15,
+          "uhlmann_unitary_err": 2.0444951516026317e-15
+        },
+        {
+          "S_c": [
+            0,
+            3,
+            4
+          ],
+          "cptp_err": 2.5639618155437547e-15,
+          "entanglement_fidelity_petz": 1.0000000000000004,
+          "erased_S": [
+            1,
+            2
+          ],
+          "is_full_unitary": true,
+          "max_kl_err": 1.591582810489645e-16,
+          "mean_fidelity_petz": 1.0000000000000004,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999999,
+          "min_fidelity_uhlmann": 0.9999999999999996,
+          "n_states": 30,
+          "rank_n_of_i": 8,
+          "sc_size": 3,
+          "uhlmann_dim_e": 4,
+          "uhlmann_isometry_err": 2.4764950095695983e-15,
+          "uhlmann_unitary_err": 2.034518631679965e-15
+        },
+        {
+          "S_c": [
+            1,
+            2,
+            3
+          ],
+          "cptp_err": 2.613421650508329e-15,
+          "entanglement_fidelity_petz": 0.9999999999999999,
+          "erased_S": [
+            0,
+            4
+          ],
+          "is_full_unitary": true,
+          "max_kl_err": 1.795233091225559e-16,
+          "mean_fidelity_petz": 1.0000000000000002,
+          "mean_fidelity_uhlmann": 1.0,
+          "min_fidelity_petz": 0.9999999999999994,
+          "min_fidelity_uhlmann": 0.9999999999999993,
+          "n_states": 30,
+          "rank_n_of_i": 8,
+          "sc_size": 3,
+          "uhlmann_dim_e": 4,
+          "uhlmann_isometry_err": 2.0104743268412957e-15,
+          "uhlmann_unitary_err": 1.5925765286865767e-15
+        },
+        {
+          "S_c": [
+            1,
+            2,
+            4
+          ],
+          "cptp_err": 3.987888039498843e-15,
+          "entanglement_fidelity_petz": 1.0000000000000004,
+          "erased_S": [
+            0,
+            3
+          ],
+          "is_full_unitary": true,
+          "max_kl_err": 1.969004754593285e-16,
+          "mean_fidelity_petz": 1.0000000000000004,
+          "mean_fidelity_uhlmann": 1.0,
+          "min_fidelity_petz": 0.9999999999999999,
+          "min_fidelity_uhlmann": 0.9999999999999989,
+          "n_states": 30,
+          "rank_n_of_i": 8,
+          "sc_size": 3,
+          "uhlmann_dim_e": 4,
+          "uhlmann_isometry_err": 3.4871429544542443e-15,
+          "uhlmann_unitary_err": 2.6700381777348642e-15
+        },
+        {
+          "S_c": [
+            1,
+            3,
+            4
+          ],
+          "cptp_err": 3.755453898870568e-15,
+          "entanglement_fidelity_petz": 0.9999999999999997,
+          "erased_S": [
+            0,
+            2
+          ],
+          "is_full_unitary": true,
+          "max_kl_err": 1.7814311322844146e-16,
+          "mean_fidelity_petz": 0.9999999999999998,
+          "mean_fidelity_uhlmann": 1.0,
+          "min_fidelity_petz": 0.9999999999999992,
+          "min_fidelity_uhlmann": 0.9999999999999992,
+          "n_states": 30,
+          "rank_n_of_i": 8,
+          "sc_size": 3,
+          "uhlmann_dim_e": 4,
+          "uhlmann_isometry_err": 3.1127304297044985e-15,
+          "uhlmann_unitary_err": 2.275557728929745e-15
+        },
+        {
+          "S_c": [
+            2,
+            3,
+            4
+          ],
+          "cptp_err": 3.275120868960412e-15,
+          "entanglement_fidelity_petz": 1.0000000000000002,
+          "erased_S": [
+            0,
+            1
+          ],
+          "is_full_unitary": true,
+          "max_kl_err": 1.6198605526954718e-16,
+          "mean_fidelity_petz": 1.0000000000000004,
+          "mean_fidelity_uhlmann": 1.0000000000000002,
+          "min_fidelity_petz": 0.9999999999999999,
+          "min_fidelity_uhlmann": 0.9999999999999992,
+          "n_states": 30,
+          "rank_n_of_i": 8,
+          "sc_size": 3,
+          "uhlmann_dim_e": 4,
+          "uhlmann_isometry_err": 2.200118536133572e-15,
+          "uhlmann_unitary_err": 1.9161087692931377e-15
+        },
+        {
+          "S_c": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cptp_err": 3.9149913619348706e-15,
+          "entanglement_fidelity_petz": 1.0000000000000004,
+          "erased_S": [
+            4
+          ],
+          "is_full_unitary": false,
+          "max_kl_err": 2.075956186256849e-16,
+          "mean_fidelity_petz": 1.0000000000000004,
+          "mean_fidelity_uhlmann": 0.9999999999999998,
+          "min_fidelity_petz": 1.0,
+          "min_fidelity_uhlmann": 0.9999999999999991,
+          "n_states": 30,
+          "rank_n_of_i": 4,
+          "sc_size": 4,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 1.5750054009044195e-15,
+          "uhlmann_unitary_err": null
+        },
+        {
+          "S_c": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "cptp_err": 3.992070296481671e-15,
+          "entanglement_fidelity_petz": 0.9999999999999998,
+          "erased_S": [
+            3
+          ],
+          "is_full_unitary": false,
+          "max_kl_err": 3.227891107075167e-16,
+          "mean_fidelity_petz": 1.0,
+          "mean_fidelity_uhlmann": 0.9999999999999998,
+          "min_fidelity_petz": 0.9999999999999994,
+          "min_fidelity_uhlmann": 0.9999999999999989,
+          "n_states": 30,
+          "rank_n_of_i": 4,
+          "sc_size": 4,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 1.7009816382719392e-15,
+          "uhlmann_unitary_err": null
+        },
+        {
+          "S_c": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "cptp_err": 3.949180766642068e-15,
+          "entanglement_fidelity_petz": 0.9999999999999998,
+          "erased_S": [
+            2
+          ],
+          "is_full_unitary": false,
+          "max_kl_err": 2.8297313618931344e-16,
+          "mean_fidelity_petz": 1.0000000000000002,
+          "mean_fidelity_uhlmann": 0.9999999999999998,
+          "min_fidelity_petz": 0.9999999999999998,
+          "min_fidelity_uhlmann": 0.9999999999999991,
+          "n_states": 30,
+          "rank_n_of_i": 4,
+          "sc_size": 4,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 1.865820650004599e-15,
+          "uhlmann_unitary_err": null
+        },
+        {
+          "S_c": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "cptp_err": 3.659198232129671e-15,
+          "entanglement_fidelity_petz": 0.9999999999999998,
+          "erased_S": [
+            1
+          ],
+          "is_full_unitary": false,
+          "max_kl_err": 2.1138016631127875e-16,
+          "mean_fidelity_petz": 1.0,
+          "mean_fidelity_uhlmann": 0.9999999999999998,
+          "min_fidelity_petz": 0.9999999999999994,
+          "min_fidelity_uhlmann": 0.9999999999999991,
+          "n_states": 30,
+          "rank_n_of_i": 4,
+          "sc_size": 4,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 1.2941706762697024e-15,
+          "uhlmann_unitary_err": null
+        },
+        {
+          "S_c": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "cptp_err": 3.749536465768776e-15,
+          "entanglement_fidelity_petz": 1.0,
+          "erased_S": [
+            0
+          ],
+          "is_full_unitary": false,
+          "max_kl_err": 2.8297313618931344e-16,
+          "mean_fidelity_petz": 1.0000000000000002,
+          "mean_fidelity_uhlmann": 0.9999999999999998,
+          "min_fidelity_petz": 0.9999999999999996,
+          "min_fidelity_uhlmann": 0.9999999999999991,
+          "n_states": 30,
+          "rank_n_of_i": 4,
+          "sc_size": 4,
+          "uhlmann_dim_e": 2,
+          "uhlmann_isometry_err": 1.5179058974041045e-15,
+          "uhlmann_unitary_err": null
+        },
+        {
+          "S_c": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cptp_err": 6.037396701532289e-15,
+          "entanglement_fidelity_petz": 1.0,
+          "erased_S": [],
+          "is_full_unitary": false,
+          "max_kl_err": 4.151912372513698e-16,
+          "mean_fidelity_petz": 1.0000000000000002,
+          "mean_fidelity_uhlmann": 1.0,
+          "min_fidelity_petz": 0.9999999999999997,
+          "min_fidelity_uhlmann": 0.9999999999999992,
+          "n_states": 30,
+          "rank_n_of_i": 2,
+          "sc_size": 5,
+          "uhlmann_dim_e": 1,
+          "uhlmann_isometry_err": 6.716909989194465e-16,
+          "uhlmann_unitary_err": null
+        }
+      ],
+      "recovery_subset_count": 16,
+      "sub_distance_max_mi_bits": 8.881784197001252e-16,
+      "sub_distance_max_pairwise_td": 3.608224830031759e-16,
+      "sub_distance_max_pairwise_td_extended": 3.608224830031759e-16,
+      "sub_distance_subset_count": 15,
+      "subsets": [
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 3.9999999999999996,
+          "DF_EMB_01_PR_rho_S_bell": 1.9999999999999998,
+          "DF_EMB_01_PR_rho_S_ket0": 1.9999999999999998,
+          "I_RS_bits_eig": 2.220446049250313e-16,
+          "I_RS_bits_svd": 0.0,
+          "S": [
+            0
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 1.0,
+          "below_distance": true,
+          "max_pairwise_td": 2.7755575615628914e-16,
+          "max_pairwise_td_extended": 2.7755575615628914e-16,
+          "min_ev_rho": 0.2499999999999998,
+          "size": 1,
+          "svd_eig_diff": 2.220446049250313e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0000000000000004,
+          "I_RS_bits_eig": 2.220446049250313e-16,
+          "I_RS_bits_svd": 0.0,
+          "S": [
+            1
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 1.0,
+          "below_distance": true,
+          "max_pairwise_td": 3.3306690738754696e-16,
+          "max_pairwise_td_extended": 3.3306690738754696e-16,
+          "min_ev_rho": 0.2499999999999997,
+          "size": 1,
+          "svd_eig_diff": 2.220446049250313e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0000000000000004,
+          "I_RS_bits_eig": 2.220446049250313e-16,
+          "I_RS_bits_svd": 0.0,
+          "S": [
+            2
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 1.0,
+          "below_distance": true,
+          "max_pairwise_td": 3.608224830031759e-16,
+          "max_pairwise_td_extended": 3.608224830031759e-16,
+          "min_ev_rho": 0.24999999999999978,
+          "size": 1,
+          "svd_eig_diff": 2.220446049250313e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": 4.440892098500626e-16,
+          "S": [
+            3
+          ],
+          "S_RS_bits": 1.9999999999999996,
+          "S_R_bits": 1.0,
+          "S_S_bits": 1.0,
+          "below_distance": true,
+          "max_pairwise_td": 2.7755575615628914e-16,
+          "max_pairwise_td_extended": 2.7755575615628914e-16,
+          "min_ev_rho": 0.24999999999999964,
+          "size": 1,
+          "svd_eig_diff": 4.440892098500626e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 1.9999999999999998,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0000000000000004,
+          "I_RS_bits_eig": 2.220446049250313e-16,
+          "I_RS_bits_svd": 0.0,
+          "S": [
+            4
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 1.0,
+          "below_distance": true,
+          "max_pairwise_td": 2.7755575615628914e-16,
+          "max_pairwise_td_extended": 2.7755575615628914e-16,
+          "min_ev_rho": 0.24999999999999978,
+          "size": 1,
+          "svd_eig_diff": 2.220446049250313e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 4.0,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": 4.440892098500626e-16,
+          "S": [
+            0,
+            1
+          ],
+          "S_RS_bits": 2.9999999999999996,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.0,
+          "below_distance": true,
+          "max_pairwise_td": 2.626312208440241e-16,
+          "max_pairwise_td_extended": 2.626312208440241e-16,
+          "min_ev_rho": 0.12499999999999978,
+          "size": 2,
+          "svd_eig_diff": 4.440892098500626e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_bell": 3.9999999999999996,
+          "DF_EMB_01_PR_rho_S_ket0": 3.9999999999999996,
+          "I_RS_bits_eig": 4.440892098500626e-16,
+          "I_RS_bits_svd": 4.440892098500626e-16,
+          "S": [
+            0,
+            2
+          ],
+          "S_RS_bits": 2.9999999999999996,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.0,
+          "below_distance": true,
+          "max_pairwise_td": 2.844004370459345e-16,
+          "max_pairwise_td_extended": 2.844004370459345e-16,
+          "min_ev_rho": 0.12499999999999983,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 3.9999999999999987,
+          "I_RS_bits_eig": 4.440892098500626e-16,
+          "I_RS_bits_svd": 0.0,
+          "S": [
+            0,
+            3
+          ],
+          "S_RS_bits": 2.9999999999999996,
+          "S_R_bits": 1.0,
+          "S_S_bits": 1.9999999999999996,
+          "below_distance": true,
+          "max_pairwise_td": 3.0184209899417948e-16,
+          "max_pairwise_td_extended": 3.0184209899417948e-16,
+          "min_ev_rho": 0.12499999999999985,
+          "size": 2,
+          "svd_eig_diff": 4.440892098500626e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.000000000000001,
+          "DF_EMB_01_PR_rho_S_ket0": 4.0,
+          "I_RS_bits_eig": 8.881784197001252e-16,
+          "I_RS_bits_svd": 4.440892098500626e-16,
+          "S": [
+            0,
+            4
+          ],
+          "S_RS_bits": 2.9999999999999996,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.0,
+          "below_distance": true,
+          "max_pairwise_td": 2.914335439641037e-16,
+          "max_pairwise_td_extended": 2.914335439641037e-16,
+          "min_ev_rho": 0.12499999999999982,
+          "size": 2,
+          "svd_eig_diff": 4.440892098500626e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 4.0,
+          "I_RS_bits_eig": 8.881784197001252e-16,
+          "I_RS_bits_svd": 0.0,
+          "S": [
+            1,
+            2
+          ],
+          "S_RS_bits": 3.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.0,
+          "below_distance": true,
+          "max_pairwise_td": 2.840451898535884e-16,
+          "max_pairwise_td_extended": 2.840451898535884e-16,
+          "min_ev_rho": 0.12499999999999974,
+          "size": 2,
+          "svd_eig_diff": 8.881784197001252e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.000000000000001,
+          "DF_EMB_01_PR_rho_S_ket0": 3.9999999999999996,
+          "I_RS_bits_eig": 4.440892098500626e-16,
+          "I_RS_bits_svd": 0.0,
+          "S": [
+            1,
+            3
+          ],
+          "S_RS_bits": 3.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.0,
+          "below_distance": true,
+          "max_pairwise_td": 3.2163700868318716e-16,
+          "max_pairwise_td_extended": 3.2163700868318716e-16,
+          "min_ev_rho": 0.1249999999999998,
+          "size": 2,
+          "svd_eig_diff": 4.440892098500626e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 7.999999999999998,
+          "DF_EMB_01_PR_rho_S_bell": 3.9999999999999996,
+          "DF_EMB_01_PR_rho_S_ket0": 3.999999999999999,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": 4.440892098500626e-16,
+          "S": [
+            1,
+            4
+          ],
+          "S_RS_bits": 2.9999999999999996,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.0,
+          "below_distance": true,
+          "max_pairwise_td": 2.7755575615628914e-16,
+          "max_pairwise_td_extended": 2.7755575615628914e-16,
+          "min_ev_rho": 0.12499999999999985,
+          "size": 2,
+          "svd_eig_diff": 4.440892098500626e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 8.000000000000002,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 3.9999999999999996,
+          "I_RS_bits_eig": 0.0,
+          "I_RS_bits_svd": 0.0,
+          "S": [
+            2,
+            3
+          ],
+          "S_RS_bits": 3.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.0,
+          "below_distance": true,
+          "max_pairwise_td": 3.3348762443605444e-16,
+          "max_pairwise_td_extended": 3.3348762443605444e-16,
+          "min_ev_rho": 0.12499999999999983,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 7.999999999999999,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 3.9999999999999996,
+          "I_RS_bits_eig": 8.881784197001252e-16,
+          "I_RS_bits_svd": 4.440892098500626e-16,
+          "S": [
+            2,
+            4
+          ],
+          "S_RS_bits": 2.9999999999999996,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.0,
+          "below_distance": true,
+          "max_pairwise_td": 2.9143354396410344e-16,
+          "max_pairwise_td_extended": 2.9143354396410344e-16,
+          "min_ev_rho": 0.12499999999999983,
+          "size": 2,
+          "svd_eig_diff": 4.440892098500626e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_bell": 3.9999999999999996,
+          "DF_EMB_01_PR_rho_S_ket0": 4.000000000000001,
+          "I_RS_bits_eig": 4.440892098500626e-16,
+          "I_RS_bits_svd": 4.440892098500626e-16,
+          "S": [
+            3,
+            4
+          ],
+          "S_RS_bits": 2.9999999999999996,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.0,
+          "below_distance": true,
+          "max_pairwise_td": 3.194980172847367e-16,
+          "max_pairwise_td_extended": 3.194980172847367e-16,
+          "min_ev_rho": 0.12499999999999979,
+          "size": 2,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_ket0": 4.000000000000001,
+          "I_RS_bits_eig": 1.9999999999999991,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            1,
+            2
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 3.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0,
+          "max_pairwise_td_extended": 1.0,
+          "min_ev_rho": -7.654471099644792e-17,
+          "size": 3,
+          "svd_eig_diff": 8.881784197001252e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 8.000000000000002,
+          "DF_EMB_01_PR_rho_S_ket0": 4.000000000000001,
+          "I_RS_bits_eig": 1.9999999999999993,
+          "I_RS_bits_svd": 1.9999999999999996,
+          "S": [
+            0,
+            1,
+            3
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.9999999999999996,
+          "below_distance": false,
+          "max_pairwise_td": 1.0,
+          "max_pairwise_td_extended": 1.0,
+          "min_ev_rho": -4.372676399180875e-17,
+          "size": 3,
+          "svd_eig_diff": 2.220446049250313e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.000000000000001,
+          "DF_EMB_01_PR_rho_S_bell": 8.000000000000002,
+          "DF_EMB_01_PR_rho_S_ket0": 3.9999999999999996,
+          "I_RS_bits_eig": 1.9999999999999996,
+          "I_RS_bits_svd": 1.9999999999999996,
+          "S": [
+            0,
+            1,
+            4
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.9999999999999996,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000004,
+          "max_pairwise_td_extended": 1.0000000000000004,
+          "min_ev_rho": -8.301952822615202e-17,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.000000000000001,
+          "DF_EMB_01_PR_rho_S_bell": 8.000000000000002,
+          "DF_EMB_01_PR_rho_S_ket0": 4.000000000000001,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            2,
+            3
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 3.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": -3.8542634811622925e-17,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 3.9999999999999996,
+          "DF_EMB_01_PR_rho_S_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_ket0": 3.9999999999999996,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            2,
+            4
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 3.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0,
+          "max_pairwise_td_extended": 1.0,
+          "min_ev_rho": -4.151712632801581e-17,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 8.000000000000002,
+          "DF_EMB_01_PR_rho_S_ket0": 4.000000000000001,
+          "I_RS_bits_eig": 1.9999999999999993,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            3,
+            4
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 3.0,
+          "below_distance": false,
+          "max_pairwise_td": 0.9999999999999999,
+          "max_pairwise_td_extended": 0.9999999999999999,
+          "min_ev_rho": -1.0708158343436338e-16,
+          "size": 3,
+          "svd_eig_diff": 6.661338147750939e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 3.999999999999999,
+          "DF_EMB_01_PR_rho_S_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_ket0": 4.000000000000001,
+          "I_RS_bits_eig": 1.9999999999999991,
+          "I_RS_bits_svd": 1.9999999999999991,
+          "S": [
+            1,
+            2,
+            3
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.999999999999999,
+          "below_distance": false,
+          "max_pairwise_td": 1.0,
+          "max_pairwise_td_extended": 1.0,
+          "min_ev_rho": -3.8141635697387106e-17,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_ket0": 4.0,
+          "I_RS_bits_eig": 1.9999999999999996,
+          "I_RS_bits_svd": 1.9999999999999996,
+          "S": [
+            1,
+            2,
+            4
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.9999999999999996,
+          "below_distance": false,
+          "max_pairwise_td": 0.9999999999999999,
+          "max_pairwise_td_extended": 0.9999999999999999,
+          "min_ev_rho": -6.092060797387602e-17,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 3.999999999999999,
+          "DF_EMB_01_PR_rho_S_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_ket0": 4.000000000000001,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 1.9999999999999996,
+          "S": [
+            1,
+            3,
+            4
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.9999999999999996,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": -2.893683247558135e-17,
+          "size": 3,
+          "svd_eig_diff": 4.440892098500626e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 3.9999999999999996,
+          "DF_EMB_01_PR_rho_S_bell": 8.0,
+          "DF_EMB_01_PR_rho_S_ket0": 4.0,
+          "I_RS_bits_eig": 1.9999999999999991,
+          "I_RS_bits_svd": 1.9999999999999991,
+          "S": [
+            2,
+            3,
+            4
+          ],
+          "S_RS_bits": 2.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.999999999999999,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": -7.785930241897102e-17,
+          "size": 3,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 1.9999999999999998,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "S_RS_bits": 1.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0,
+          "max_pairwise_td_extended": 1.0,
+          "min_ev_rho": -1.4030607991434886e-16,
+          "size": 4,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.000000000000001,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "S_RS_bits": 1.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0,
+          "max_pairwise_td_extended": 1.0,
+          "min_ev_rho": -7.762466359726956e-17,
+          "size": 4,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.000000000000001,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 2.0,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "S_RS_bits": 1.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0,
+          "max_pairwise_td_extended": 1.0,
+          "min_ev_rho": -2.0969833673692438e-16,
+          "size": 4,
+          "svd_eig_diff": 0.0
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0,
+          "DF_EMB_01_PR_rho_S_bell": 4.0,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 1.9999999999999998,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "S_RS_bits": 1.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0000000000000002,
+          "max_pairwise_td_extended": 1.0000000000000002,
+          "min_ev_rho": -2.676513458118183e-16,
+          "size": 4,
+          "svd_eig_diff": 2.220446049250313e-16
+        },
+        {
+          "DF_EMB_01_PR_rho_RS_bell": 2.0000000000000004,
+          "DF_EMB_01_PR_rho_S_bell": 4.000000000000001,
+          "DF_EMB_01_PR_rho_S_ket0": 2.0,
+          "I_RS_bits_eig": 1.9999999999999998,
+          "I_RS_bits_svd": 2.0,
+          "S": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "S_RS_bits": 1.0,
+          "S_R_bits": 1.0,
+          "S_S_bits": 2.0,
+          "below_distance": false,
+          "max_pairwise_td": 1.0,
+          "max_pairwise_td_extended": 1.0,
+          "min_ev_rho": -1.2571928240940468e-16,
+          "size": 4,
+          "svd_eig_diff": 2.220446049250313e-16
+        }
+      ],
+      "t_df_qec_01": 1
+    },
+    "construction_422": {
+      "gap_ket00": 2.0,
+      "isometry_err": 4.440892098500626e-16,
+      "max_comm_err": 0.0,
+      "max_logical_err": 0.0,
+      "max_stabilizer_err": 0.0,
+      "min_indep_gap": 2.0,
+      "min_indep_overlap": 1.0000000000000002,
+      "projector_match_err": 4.440892098500626e-16,
+      "projector_trace": 4.0,
+      "res_ket00": 0.0,
+      "zl1_xl1_anticomm_err": 0.0,
+      "zl2_xl2_anticomm_err": 0.0
+    },
+    "construction_513": {
+      "gap_ket0": 1.9999999999999978,
+      "gap_ket1": 2.0000000000000004,
+      "isometry_err": 4.151912372513698e-16,
+      "ket1_indep_overlap": 1.0000000000000002,
+      "ket1_indep_vec_diff": 1.0063874992538244e-15,
+      "max_comm_err": 0.0,
+      "max_stabilizer_err": 7.577212741343932e-16,
+      "projector_match_err": 9.108545030281394e-16,
+      "projector_trace": 2.0,
+      "res_ket0": 7.577212741343932e-16,
+      "res_ket1_indep": 1.3837475196725374e-15,
+      "xl_ket0_minus_ket1_norm": 2.220446049250313e-16,
+      "xl_ket1_minus_ket0_norm": 2.220446049250313e-16,
+      "xl_zl_anticomm_err": 0.0,
+      "zl_ket0_minus_ket0_norm": 2.236805030950471e-16,
+      "zl_ket1_plus_ket1_norm": 2.2368050309504713e-16
+    },
+    "unencoded_ctrl_n4_k1": {
+      "S_0_I_RS_bits": 2.0,
+      "S_0_max_pairwise_td": 1.0,
+      "k_eff": 1,
+      "n_qubits": 4,
+      "per_qubit": [
+        {
+          "I_RS_bits": 2.0,
+          "max_pairwise_td": 1.0,
+          "qubit": 0
+        },
+        {
+          "I_RS_bits": 0.0,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "qubit": 1
+        },
+        {
+          "I_RS_bits": 0.0,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "qubit": 2
+        },
+        {
+          "I_RS_bits": 0.0,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "qubit": 3
+        }
+      ]
+    },
+    "unencoded_ctrl_n4_k2": {
+      "S_0_I_RS_bits": 2.0,
+      "S_0_max_pairwise_td": 1.0,
+      "k_eff": 2,
+      "n_qubits": 4,
+      "per_qubit": [
+        {
+          "I_RS_bits": 2.0,
+          "max_pairwise_td": 1.0,
+          "qubit": 0
+        },
+        {
+          "I_RS_bits": 2.0,
+          "max_pairwise_td": 1.0,
+          "qubit": 1
+        },
+        {
+          "I_RS_bits": 0.0,
+          "max_pairwise_td": 0.0,
+          "qubit": 2
+        },
+        {
+          "I_RS_bits": 0.0,
+          "max_pairwise_td": 0.0,
+          "qubit": 3
+        }
+      ]
+    },
+    "unencoded_ctrl_n5_k1": {
+      "S_0_I_RS_bits": 2.0,
+      "S_0_max_pairwise_td": 1.0,
+      "k_eff": 1,
+      "n_qubits": 5,
+      "per_qubit": [
+        {
+          "I_RS_bits": 2.0,
+          "max_pairwise_td": 1.0,
+          "qubit": 0
+        },
+        {
+          "I_RS_bits": 0.0,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "qubit": 1
+        },
+        {
+          "I_RS_bits": 0.0,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "qubit": 2
+        },
+        {
+          "I_RS_bits": 0.0,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "qubit": 3
+        },
+        {
+          "I_RS_bits": 0.0,
+          "max_pairwise_td": 1.1102230246251565e-16,
+          "qubit": 4
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "elapsed_seconds": 1.2279218750045402,
+    "env_threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "master_seed": 20261226,
+    "n_haar_encoders_per_n": 20,
+    "n_haar_logical_states": 30,
+    "numpy_version": "2.5.1",
+    "python_version": "3.14.4",
+    "scipy_version": "1.18.0"
+  }
+}

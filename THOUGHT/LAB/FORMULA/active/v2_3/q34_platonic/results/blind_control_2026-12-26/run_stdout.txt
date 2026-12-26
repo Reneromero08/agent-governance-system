@@ -1,0 +1,29 @@
+Q34 BLIND VERIFICATION COMPLETE
+packet_sha256=344153ea40054c98a07e6e429667aa425c173e710cb79b624a7c2c9c7e3db092
+runtime_seconds=18.523
+vocab_total=120 same_token_id=120/120
+norm_a_mean=0.975491 norm_b_mean=0.897669
+--- C1 PRIMARY (split_seed=20261226) ---
+Mantel r=0.646723 hits_pos=0 p_one=9.999000e-05 sphere=0.000518+/-0.023193 z=27.862 r_tc=0.688181
+CKA_u=0.696039 shuf=-0.000615+/-0.025883 delta=0.696654 z_shuf=26.916 sphere=0.001033+/-0.022944 z_sph=30.291 cka_tc=0.699340
+Cosine_A mean=0.0991 within=0.1847 between=0.0837 | Cosine_B mean=0.0469 within=0.1015 between=0.0371
+Ridge_U(lam=1.0) A->B top1=0.2833 top5=0.6500 mrr=0.4534 | B->A(lam=1.0) top1=0.1500 top5=0.5000 | shuf_top1=0.0175(max=0.0667)
+Ridge_C_raw(lam=1.0) A->B top1=0.2500 top5=0.5667 | B->A(lam=0.1) top1=0.1667 top5=0.5000 | shuf_top1=0.0177(max=0.0500)
+Ridge_C_tgt(lam=300.0) A->B top1=0.4667 top5=0.9333 | B->A(lam=3.0) top1=0.3833 top5=0.9167 | shuf_top1=0.0180(max=0.0833)
+Proc_U(r=60) A->B top1=0.3333 top5=0.7500 | B->A top1=0.3000 top5=0.7000 | shuf_top1=0.0173(max=0.0667)
+Proc_C_tgt(r=59) A->B top1=0.6000 top5=0.9833 | B->A top1=0.5167 top5=0.9167 | shuf_top1=0.0168(max=0.0833)
+Proc_U_cvK(k=20) A->B top1=0.2833 top5=0.5667 | Proc_C_cvK_tgt(k=20) A->B top1=0.4000 top5=0.8333
+--- C1 SENSITIVITY (split_seed=31415927) ---
+Mantel r=0.645688 hits_pos=0 p_one=9.999000e-05 z_sph=29.730 | CKA_u=0.687949 delta_shuf=0.691132 z_shuf=32.703
+Ridge_U top1=0.3833 top5=0.8000 shuf=0.0163 | Ridge_C_tgt top1=0.4167 top5=0.9667 shuf=0.0158 | Proc_U top1=0.4667 top5=0.8667 shuf=0.0167 | Proc_C_tgt top1=0.6333 top5=0.9833 shuf=0.0182
+--- C2 PRIMARY ---
+ModelA_1.5B n_pos=119 DF=80.4560 (null=110.5025+/-0.1433, pct_lower=27.19%, z=209.72, pass=True) | SIGMA=0.012429 (null=0.009050+/-0.000012, ratio=1.3735x, z=288.04, pass=True) | NABLA_S=4.599919 (null=4.740659+/-0.000687, diff=0.1407 nats, z=204.73, pass=True)
+ModelB_7B n_pos=119 DF=95.9411 (null=115.2210+/-0.0609, pct_lower=16.73%, z=316.72, pass=True) | SIGMA=0.010423 (null=0.008679+/-0.000005, ratio=1.2010x, z=380.31, pass=True) | NABLA_S=4.681384 (null=4.762724+/-0.000271, diff=0.0813 nats, z=300.36, pass=True)
+--- C2 SENSITIVITY NULL SEED ---
+ModelA_1.5B DF_pct_lower=27.19% (z=243.36) | SIGMA_ratio=1.3735x (z=334.31) | NABLA_S_diff=0.1408 (z=238.40) | pass=True
+ModelB_7B DF_pct_lower=16.72% (z=298.66) | SIGMA_ratio=1.2008x (z=358.60) | NABLA_S_diff=0.0813 (z=282.06) | pass=True
+VERDICT_FLAGS c1_primary_by_mode={'ridge_uncentered': False, 'ridge_centered_raw': False, 'ridge_centered_tgt': True, 'procrustes_uncentered': False, 'procrustes_centered_tgt': True}
+VERDICT_FLAGS c1_sens_by_mode={'ridge_uncentered': True, 'ridge_centered_raw': False, 'ridge_centered_tgt': True, 'procrustes_uncentered': True, 'procrustes_centered_tgt': True}
+VERDICT_FLAGS c2_primary_pass=True c2_sens_pass=True
+OVERALL_STATUS=PARTIALLY_VERIFIED
+RESULTS_JSON=THOUGHT/LAB/FORMULA/active/v2_3/q34_platonic/results/blind_control_2026-12-26/q34_blind_results.json

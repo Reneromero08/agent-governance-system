@@ -1,0 +1,476 @@
+{
+  "commutativity_claims": [],
+  "door": "FORMULA",
+  "entry_object": "qec_redundancy_input",
+  "exit_object": "chsh_protection_state",
+  "mechanism_id": "q42_bell",
+  "morphisms": [
+    {
+      "assumptions": [
+        "surrogate_scaling_ansatz_p_L_eq_p_times_sigma_pow_df_not_realizable_qec_code",
+        "omits_binomial_prefactor_and_quantum_singleton_hamming_constraints",
+        "independent_xz_noise_model_distinct_from_isotropic_depolarizing",
+        "single_sided_logical_error_fixed_at_p_eq_0_05",
+        "sigma_qec_01_varies_linearly_with_p_not_constant_feistel_sigma",
+        "distinguishes_marginal_fidelity_1_minus_p_L_from_entanglement_fidelity_sq"
+      ],
+      "description": "Assumed parametric surrogate map from incoming Q7 multiscale survival wires (participation_ratio Df, coherence_sigma, composed_survival_factor = sigma^Df) at fixed physical noise p = 0.05 to single-axis marginal logical fidelity F_marg = 1 - p * composed_survival_factor and Bell entanglement fidelity F_ent = F_marg^2. Output depends strictly on the incoming Q7 survival factor (distinct for q07->q42 vs q25->q07->q42). Tagged assumed because this ansatz is NOT derived from a realizable stabilizer code: real codes violate the independent-X/Z p_crit extension under 1-sided depolarizing noise and SIGMA-QEC-01 drifts linearly with p.",
+      "domain_proof_id": "proof_surrogate_qec_sigma_survival_map",
+      "dst": "logical_bell_fidelity_state",
+      "law_expr": "restoration_fidelity = 1 - physical_noise_p * composed_survival_factor; entanglement_fidelity = (1 - physical_noise_p * composed_survival_factor)^2; entropy_gradient = physical_noise_p",
+      "morphism_id": "surrogate_qec_sigma_survival_map",
+      "nonzero_guards": [],
+      "parameters": [
+        [
+          "physical_noise_p",
+          0.05
+        ]
+      ],
+      "provenance": "assumed",
+      "retained_from": null,
+      "src": "qec_redundancy_input"
+    },
+    {
+      "assumptions": [
+        "bell_diagonal_orthogonal_xz_state_t_xx_eq_t_zz_eq_2f_minus_1",
+        "marginal_error_rate_p_L_at_most_0_5"
+      ],
+      "description": "Exact Horodecki theorem identity for orthogonal-X/Z Bell-diagonal states with single-axis marginal fidelity F_marg = 1 - p_L >= 0.5: correlation eigenvalues satisfy u_1 = u_2 = (2*F_marg - 1)^2 >= u_3 = (2*F_marg - 1)^4, yielding exact squared CHSH maximum S_max^2 = 8 * (2*F_marg - 1)^2 (strictly distinguishing F_marg from Bell entanglement fidelity F_ent = F_marg^2).",
+      "domain_proof_id": "proof_horodecki_bell_diagonal_chsh_law",
+      "dst": "chsh_protection_state",
+      "law_expr": "chsh_max_squared = 8 * (2 * restoration_fidelity - 1)^2; restoration_fidelity = restoration_fidelity; entanglement_fidelity = entanglement_fidelity; entropy_gradient = entropy_gradient",
+      "morphism_id": "horodecki_bell_diagonal_chsh_law",
+      "nonzero_guards": [],
+      "parameters": [],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "logical_bell_fidelity_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "QEC redundancy and multiscale survival inputs consumed directly from q07_multiscale.composed_multiscale_state: participation_ratio Df in [0.0, 3.0] (covering Q42's tested baseline Df=0 through Df=3 and overlapping Q7 [2.0, 16.0] on [2.0, 3.0]), coherence_sigma in [1/1024, 1.0] (covering Q7 [1/256, 1.0] and Q42 SIGMA-QEC-01 down to p=0.001), and composed_survival_factor = sigma^Df in [0.0, 1.0]. No unbound optional fields.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rank",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "participation_ratio",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "participation_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 3.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "coherence_sigma",
+          "lower": 0.0009765625,
+          "math_type": "scalar",
+          "name": "coherence_sigma",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "composed_survival_factor",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "composed_survival_factor",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "participation_ratio",
+              1.0
+            ]
+          ],
+          "description": "Tested Q42 redundancy depth Df >= 0.0 (includes baseline Df=0)",
+          "rhs": 0.0,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "participation_ratio",
+              1.0
+            ]
+          ],
+          "description": "Tested Q42 redundancy depth Df <= 3.0 (excludes untested Df in [4, 16])",
+          "rhs": 3.0,
+          "sense": "<="
+        },
+        {
+          "coeffs": [
+            [
+              "coherence_sigma",
+              1.0
+            ]
+          ],
+          "description": "Coherence factor >= 2^(-10) = 1/1024 (covers Q42 SIGMA-QEC-01 down to p=0.001)",
+          "rhs": 0.0009765625,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "coherence_sigma",
+              1.0
+            ]
+          ],
+          "description": "Coherence factor <= 1.0",
+          "rhs": 1.0,
+          "sense": "<="
+        },
+        {
+          "coeffs": [
+            [
+              "composed_survival_factor",
+              1.0
+            ]
+          ],
+          "description": "Multiscale survival factor >= 0.0",
+          "rhs": 0.0,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "composed_survival_factor",
+              1.0
+            ]
+          ],
+          "description": "Multiscale survival factor <= 1.0",
+          "rhs": 1.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [
+        {
+          "description": "Exact multiscale survival power law S = sigma^Df linking incoming Q7 wires",
+          "expr": "composed_survival_factor == coherence_sigma ^ participation_ratio"
+        }
+      ],
+      "object_id": "qec_redundancy_input",
+      "witness": {
+        "coherence_sigma": 0.5,
+        "composed_survival_factor": 0.25,
+        "participation_ratio": 2.0
+      }
+    },
+    {
+      "description": "Intermediate logical Bell-pair fidelity state at fixed physical noise p = 0.05 separating single-axis marginal fidelity restoration_fidelity = 1 - p_L from Bell entanglement fidelity entanglement_fidelity = (1 - p_L)^2.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.95,
+          "math_type": "scalar",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "entanglement_fidelity",
+          "lower": 0.9025,
+          "math_type": "scalar",
+          "name": "entanglement_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "entropy_gradient",
+          "lower": 0.001,
+          "math_type": "scalar",
+          "name": "entropy_gradient",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.5
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "restoration_fidelity",
+              1.0
+            ],
+            [
+              "entropy_gradient",
+              1.0
+            ]
+          ],
+          "description": "Error suppression p_L <= p gives F_marg + p >= 1.0",
+          "rhs": 1.0,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "entanglement_fidelity",
+              1.0
+            ],
+            [
+              "restoration_fidelity",
+              -1.0
+            ]
+          ],
+          "description": "Entanglement fidelity never exceeds single-axis marginal fidelity: F_ent <= F_marg",
+          "rhs": 0.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [
+        {
+          "description": "Exact orthogonal-X/Z Bell-pair identity F_ent = (1 - p_L)^2 = F_marg^2",
+          "expr": "entanglement_fidelity == restoration_fidelity ^ 2"
+        }
+      ],
+      "object_id": "logical_bell_fidelity_state",
+      "witness": {
+        "entanglement_fidelity": "6241/6400",
+        "entropy_gradient": 0.05,
+        "restoration_fidelity": "79/80"
+      }
+    },
+    {
+      "description": "CHSH Bell-pair protection exit state carrying exact squared Horodecki CHSH maximum chsh_max_squared = 8*(2*F_marg - 1)^2, single-axis marginal fidelity restoration_fidelity = 1 - p_L, Bell entanglement fidelity entanglement_fidelity = F_marg^2, and physical noise rate entropy_gradient = p.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "entanglement_fidelity",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "entanglement_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "entropy_gradient",
+          "lower": 0.001,
+          "math_type": "scalar",
+          "name": "entropy_gradient",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.5
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "chsh_max_squared",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "chsh_max_squared",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 8.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "restoration_fidelity",
+              1.0
+            ]
+          ],
+          "description": "Non-inverted Bell-diagonal branch p_L <= 0.5 gives F_marg >= 0.5",
+          "rhs": 0.5,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "restoration_fidelity",
+              1.0
+            ],
+            [
+              "entropy_gradient",
+              1.0
+            ]
+          ],
+          "description": "Error suppression p_L <= p couples marginal fidelity to physical noise: F_marg + p >= 1.0",
+          "rhs": 1.0,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "entanglement_fidelity",
+              1.0
+            ],
+            [
+              "restoration_fidelity",
+              -1.0
+            ]
+          ],
+          "description": "Entanglement fidelity never exceeds single-axis marginal fidelity: F_ent <= F_marg",
+          "rhs": 0.0,
+          "sense": "<="
+        },
+        {
+          "coeffs": [
+            [
+              "chsh_max_squared",
+              1.0
+            ]
+          ],
+          "description": "Tsirelson upper bound S_max^2 <= 8.0",
+          "rhs": 8.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [
+        {
+          "description": "Exact Horodecki Bell-diagonal CHSH equality S_max^2 = 8*(2*F_marg - 1)^2",
+          "expr": "chsh_max_squared == 8 * (2 * restoration_fidelity - 1)^2"
+        },
+        {
+          "description": "Exact orthogonal-X/Z Bell-pair identity F_ent = F_marg^2",
+          "expr": "entanglement_fidelity == restoration_fidelity ^ 2"
+        }
+      ],
+      "object_id": "chsh_protection_state",
+      "witness": {
+        "chsh_max_squared": "1521/200",
+        "entanglement_fidelity": "6241/6400",
+        "entropy_gradient": 0.05,
+        "restoration_fidelity": "79/80"
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "q07_multiscale"
+  ],
+  "predeclared_test_criteria": [
+    "C1 per-Df OLS (10 log-spaced p in [0.005, 0.05], Df in {0, 1, 2, 3}): log(p_L) vs log(p) has R2 >= 0.999 and slope within 5 percent of Df + 1 for every Df",
+    "C1 combinatoric-offset-adjusted pooled OLS (removing log(C(2*Df+1, Df+1)*(2/3)^(Df+1))): vs (Df + 1)*log(p) has R2 >= 0.999 and slope in [0.98, 1.02]",
+    "C1 p_crit monotonicity (parametric CSS model): bisected p_crit(Df) satisfies p_crit(0) < p_crit(1) < p_crit(2) < p_crit(3) and p_crit(3) >= 1.5 * p_crit(0) (with real-code p_crit inversion documented on [[5,1,3]], Steane [[7,1,3]], [[9,1,3]], and generalized Shor [[d^2,1,d]])",
+    "C1 fixed p=0.05 (1-sided): encoded CHSH(Df >= 1) > CHSH(Df = 0) and > 2.65, cross-checked on exact [[5,1,3]] and [[9,1,3]] Shor Bell channels via full density-matrix syndrome projection",
+    "C2 classical controls: separable 0.5*(|00><00| + |11><11|) and product |00><00| satisfy max CHSH <= 2.0 + 1e-9 across all Df in {0, 1, 2, 3}, [[5,1,3]], [[9,1,3]], and all p >= 0",
+    "Non-hollow bridge check: q07->q42 (sigma=1/2, S=1/4) gives chsh_max_squared=1521/200 while q25->q07->q42 (sigma=1/16, S=1/256) gives chsh_max_squared=6548481/819200"
+  ],
+  "source_ref": "THOUGHT/LAB/FORMULA/active/v2_3/q42_bell/VERDICT.md",
+  "title": "QEC Protection of CHSH Bell Nonlocality (Surrogate Scaling Map and Exact Horodecki Law)"
+}

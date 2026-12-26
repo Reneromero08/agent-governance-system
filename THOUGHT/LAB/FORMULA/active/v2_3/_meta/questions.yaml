@@ -318,7 +318,7 @@
 - id: Q51
   slug: q51_complex_plane
   tier: 1
-  hypothesis: "Embedding spaces carry an intrinsic complex structure: a consistent almost-complex operator J with J^2 = -I exists beyond random-rotation controls."
+  hypothesis: "Representation spaces carry a consistent almost-complex structure J (J^2 = -I) localized to conjugate/rotary operators (attention Q-K routing and untied input-output phase space), rather than in static token lookup embeddings or real value-output copying streams, exceeding matched permutation and Haar-rotation controls."
   predecessor: THOUGHT/LAB/FORMULA/baselines/v2_2/q51_complex_plane
 
 - id: Q52

@@ -1,0 +1,291 @@
+{
+  "commutativity_claims": [],
+  "door": "FORMULA",
+  "entry_object": "holographic_enfolding_input",
+  "exit_object": "implicate_explicate_recovery_state",
+  "mechanism_id": "q36_bohm",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Holographic bridge hypothesis (assumed, not proved for classical Feistel circuits such as Q57): a sub-half boundary-to-global entropy ratio b/g = boundary_entropy_bits / global_entropy_bits <= 0.40 maps to an effective k=1 encoded subsystem with reference entropy logical_entropy_bits = 1.0 bit and mean-leakage upper-envelope surrogate logical_leakage_bits = 3 * (b/g)^2 in [0.0, 0.48] bits.",
+        "This rational quadratic law is an assumed mean-leakage upper-envelope surrogate on b/g <= 0.40 (strictly exceeding every Q36 exact-stabilizer value 0.0 and every Q36 ensemble mean at n=6, m=1..2 and n=8, m=1..3); individual finite-n=6 Haar draws can fluctuate above the mean envelope (max 0.09105 vs 0.08333 at n=6, m=1).",
+        "The true asymptotic Haar-isometry expectation (rho_R = I_2/2) is exponential 3*(4^m - 1)/(4*2^n*ln 2), while exact stabilizer codes below code distance (|S| < d) achieve identically 0.0 bits."
+      ],
+      "description": "Input-dependent assumed holographic bridge mapping boundary_entropy_bits / global_entropy_bits in [0.0, 0.40] onto an effective k=1 logical-leakage mean surrogate logical_leakage_bits = 3 * (boundary_entropy_bits / global_entropy_bits)^2 in [0.0, 0.48] bits and logical_entropy_bits = 1.0 bit.",
+      "domain_proof_id": "q36_assumed_ratio_envelope_bridge",
+      "dst": "implicate_code_distance_state",
+      "law_expr": "out.logical_leakage_bits = 3 * (in.boundary_entropy_bits / in.global_entropy_bits) ** 2; out.logical_entropy_bits = 1",
+      "morphism_id": "holographic_cut_to_subdistance_code",
+      "nonzero_guards": [
+        "boundary_entropy_bits >= 0",
+        "global_entropy_bits >= 4",
+        "boundary_entropy_bits <= 0.4 * global_entropy_bits"
+      ],
+      "parameters": [
+        [
+          "envelope_coeff",
+          3.0
+        ],
+        [
+          "sub_half_ratio_cap",
+          0.4
+        ],
+        [
+          "effective_logical_qubits",
+          1.0
+        ]
+      ],
+      "provenance": "assumed",
+      "retained_from": null,
+      "src": "holographic_enfolding_input"
+    },
+    {
+      "assumptions": [
+        "Pure tripartite isometric encoding state |Psi_{RSS^c}> with maximally mixed reference rho_R = I_2/2 of entropy S(R) = logical_entropy_bits = 1.0 bit and quantum mutual information I(R; S) = logical_leakage_bits in [0.0, 0.48] bits.",
+        "Exact Schmidt purity identity (valid for all logical_leakage_bits in [0.0, 2.0]): S(R|S^c) = S(RS^c) - S(S^c) = S(S) - S(S^c) = I(R; S) - S(R) = logical_leakage_bits - logical_entropy_bits (and I(R; S) + I(R; S^c) = 2 * S(R)).",
+        "Universal lower bound on entanglement fidelity F_e of the unrotated Petz recovery map (reference sigma_L = I_2/2): D_1 >= D_{1/2} and von Neumann trace inequality give F_Uhlmann(rho_{RS}, rho_R x rho_S) >= 2^(-I(R; S)); Uhlmann's theorem yields F_e(R_opt) >= 2^(-I(R; S)); Barnum-Knill (2002) Theorem 2 gives F_e(R_Petz) >= F_e(R_opt)^2 >= 2^(-2*I(R; S)) >= 1 - 2*ln(2)*I(R; S) >= 1 - (3/2)*I(R; S) (equality 1.0 at I(R; S) == 0). The exit field restoration_fidelity reports this exact proved lower bound, not an equality assertion for I(R; S) > 0.",
+        "Note on mechanization: q36_bohm is not registered in equations._FINITE_MODELS; Lean 4.37.1 kernel-checks the exact rational arithmetic equations at the witness and chain-transfer points, while the quantum-information inequalities above are proved analytically and verified numerically."
+      ],
+      "description": "Derived pure-state Schmidt complementarity identity and Barnum-Knill/Renyi Petz entanglement-fidelity lower bound valid across the entire declared domain logical_leakage_bits in [0.0, 0.48], logical_entropy_bits = 1.0.",
+      "domain_proof_id": "q36_schmidt_purity_barnum_knill_bound",
+      "dst": "implicate_explicate_recovery_state",
+      "law_expr": "out.conditional_entropy_bits = in.logical_leakage_bits - in.logical_entropy_bits; out.restoration_fidelity = 1 - (3 / 2) * in.logical_leakage_bits",
+      "morphism_id": "complement_recovery_and_purity_bound",
+      "nonzero_guards": [
+        "logical_leakage_bits >= 0",
+        "logical_leakage_bits <= 0.48",
+        "logical_entropy_bits == 1"
+      ],
+      "parameters": [
+        [
+          "barnum_knill_linear_slope",
+          1.5
+        ],
+        [
+          "conservation_factor",
+          2.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "implicate_code_distance_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Holographic boundary and global entropy inputs covering Q57 mera_rt_mincut_surface ([1.0, 4.0] x [32.0, 128.0], ratio <= 0.125), all C1 stabilizer codes ([[4,2,2]] ratio 0.25, [[5,1,3]] ratios 0.20 and 0.40), and all C2 sub-half Haar ensembles (n=6 ratios 0.167, 0.333; n=8 ratios 0.125, 0.250, 0.375).",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "boundary_entropy_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "boundary_entropy_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 8.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "global_entropy_bits",
+          "lower": 4.0,
+          "math_type": "scalar",
+          "name": "global_entropy_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 128.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "boundary_entropy_bits",
+              1.0
+            ],
+            [
+              "global_entropy_bits",
+              -0.4
+            ]
+          ],
+          "description": "Sub-half implicate regime: boundary_entropy_bits <= 0.40 * global_entropy_bits (contains Q57 exit, [[4,2,2]], [[5,1,3]], and all sub-half n=6,8 Haar states)",
+          "rhs": 0.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "holographic_enfolding_input",
+      "witness": {
+        "boundary_entropy_bits": 1.0,
+        "global_entropy_bits": 8.0
+      }
+    },
+    {
+      "description": "Effective k=1 sub-half quantum code state carrying logical mutual information I(R; S) in [0.0, 0.48] bits (distinct from boundary_entropy_bits S(S)) and pinned logical reference entropy S(R) = 1.0 bit.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "logical_mutual_info_bits",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "logical_leakage_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.48
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "logical_entropy_bits",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "logical_entropy_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "logical_leakage_bits",
+              1.0
+            ]
+          ],
+          "description": "Image ceiling of 3 * (b/g)^2 over b/g in [0.0, 0.40]: logical_leakage_bits <= 0.48 bits",
+          "rhs": 0.48,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "implicate_code_distance_state",
+      "witness": {
+        "logical_entropy_bits": 1.0,
+        "logical_leakage_bits": 0.046875
+      }
+    },
+    {
+      "description": "Explicate complementary recovery output state carrying the proved Petz entanglement-fidelity lower bound restoration_fidelity = 1 - 1.5 * I(R; S) in [0.28, 1.0] (subset [0.0, 1.0]) and conditional quantum entropy S(R|S^c) = I(R; S) - 1 in [-1.0, -0.52] bits (subset [-4.0, 4.0]).",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.28,
+          "math_type": "scalar",
+          "name": "restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "conditional_entropy_bits",
+          "lower": -1.0,
+          "math_type": "scalar",
+          "name": "conditional_entropy_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": -0.52
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "restoration_fidelity",
+              1.0
+            ],
+            [
+              "conditional_entropy_bits",
+              1.5
+            ]
+          ],
+          "description": "Exact linear coupling from Schmidt purity and Barnum-Knill Petz bound at S(R)=1: restoration_fidelity + 1.5 * conditional_entropy_bits == -0.5",
+          "rhs": -0.5,
+          "sense": "=="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "implicate_explicate_recovery_state",
+      "witness": {
+        "conditional_entropy_bits": -0.953125,
+        "restoration_fidelity": 0.9296875
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "q57_mera_holography"
+  ],
+  "predeclared_test_criteria": [
+    "C1: [[5,1,3]] (d=3, t=DF-QEC-01=1) and [[4,2,2]] (d=2, t=0) max pairwise logical trace distance <= 1e-12 and I(R; S) <= 1e-12 bits for all |S| < d",
+    "C1: every complement S^c with |S^c| >= n-(d-1) recovers >= 20 Haar-random logical states with min fidelity >= 1 - 1e-12 via state-independent Petz recovery",
+    "C1: unencoded product-state control leaks trace distance >= 0.99 and I(R; S_0) >= 0.99 bits to S_0={0}",
+    "C2: 20 Mezzadri Haar isometries at n=6, n=8 match n=8 |S|=1 <= 0.05, |S|=7 >= 1.95 (jump >= 1.90); 1-qubit offset <= 0.32 below half, >= 1.68 above half (jump >= 1.36)",
+    "C2: all m < n/2 mean I(R; S) agree with analytical Page curve 3/(4^(n/2-m+1)*ln 2) within 0.04 bits",
+    "C2: complementary conservation max |I(R; S) + I(R; S^c) - 2.0| <= 1e-12 bits; classical GHZ-dephased control leaks I(R; S) >= 0.99 bits on every single qubit",
+    "Mechanism fidelity lower bound: actual Petz entanglement fidelity F_e >= 1 - 1.5 * I(R; S) on all sub-half n=6, n=8 Haar draws; assumed 3*(m/n)^2 envelope exceeds all sub-half ensemble means"
+  ],
+  "source_ref": "THOUGHT/LAB/FORMULA/active/v2_3/q36_bohm/VERDICT.md",
+  "title": "Q36 Bohm Implicate/Explicate Enfolding and Quantum Erasure Recovery"
+}

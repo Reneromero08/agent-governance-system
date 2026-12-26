@@ -1,0 +1,445 @@
+{
+  "commutativity_claims": [],
+  "door": "FORMULA",
+  "entry_object": "embedding_gram_spectrum",
+  "exit_object": "cross_model_coherence_state",
+  "mechanism_id": "q34_platonic",
+  "morphisms": [
+    {
+      "assumptions": [
+        "normalized_positive_gram_eigenvalue_distribution",
+        "shannon_renyi_monotonicity_H_ge_ln_DF_via_exact_tangent_bounds_at_c_4_20_80_100",
+        "empirical_n120_concentrated_bounds_exclude_isotropic_nulls_DF_le_100_H_le_4_72",
+        "algebraic_identity_only_coherence_sigma_equals_reciprocal_participation_ratio"
+      ],
+      "description": "Exact algebraic inverse-participation identity mapping embedding_gram_spectrum to spectral_coherence_state without dropping entropy_gradient: coherence_sigma = 1 / participation_ratio, carrying participation_ratio and entropy_gradient unchanged. Only this algebraic identity carries provenance 'derived'. The tight domain box (DF in [2, 100], H in [0.7, 4.72], sigma in [0.01, 0.5]) strictly excludes the C2 N=120 isotropic unit-sphere nulls (DF >= 110.50, H >= 4.7405, sigma <= 0.00905).",
+      "domain_proof_id": "proof_inverse_participation_coherence_map",
+      "dst": "spectral_coherence_state",
+      "law_expr": "out.coherence_sigma = 1 / in.participation_ratio; out.participation_ratio = in.participation_ratio; out.entropy_gradient = in.entropy_gradient",
+      "morphism_id": "inverse_participation_coherence_map",
+      "nonzero_guards": [
+        "participation_ratio"
+      ],
+      "parameters": [
+        [
+          "vocab_size_n",
+          120.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "embedding_gram_spectrum"
+    },
+    {
+      "assumptions": [
+        "unproved_cross_domain_dimensionless_wire_compatibility_bridge_sigma_emb_01_to_feistel_2_minus_h",
+        "deliberately_projects_out_entropy_gradient_and_participation_ratio_before_q07_interface",
+        "does_not_equate_q34_n120_participation_ratio_86_to_96_with_q07_fragment_df_1_to_8",
+        "empirical_c1_alignment_and_c2_n120_concentration_bounds_attested_by_evidence_q34",
+        "same_family_cross_scale_qwen2_5_models_sharing_identical_tokenizer"
+      ],
+      "description": "Explicitly assumed cross-domain interface bridge exporting only the dimensionless canonical wire coherence_sigma in [0.01, 0.5] (exact rational [1/100, 1/2], strictly inside q07_multiscale.component_coherence_state [1/256, 1.0]). This projection is NOT a derived cross-domain identity: it intentionally drops entropy_gradient and participation_ratio, does not equate Q34's N=120 DF-EMB-01 (86.35..96.37) with q07's fragment_df ([1, 8]), and treats SIGMA-EMB-01 -> Feistel coherence_sigma as an unproved dimensionless wire-compatibility bridge.",
+      "domain_proof_id": "proof_spectral_to_multiscale_wire_bridge",
+      "dst": "cross_model_coherence_state",
+      "law_expr": "out.coherence_sigma = in.coherence_sigma",
+      "morphism_id": "spectral_to_multiscale_wire_bridge",
+      "nonzero_guards": [
+        "coherence_sigma"
+      ],
+      "parameters": [
+        [
+          "vocab_size_n",
+          120.0
+        ]
+      ],
+      "provenance": "assumed",
+      "retained_from": null,
+      "src": "spectral_coherence_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Centered normalized N=120 concept embedding Gram spectrum carrying DF-EMB-01 (participation_ratio in [2.0, 100.0]) and NABLA_S-EMB-01 (entropy_gradient in [0.7, 4.72]). Upper bounds strictly exclude the N=120 isotropic unit-sphere nulls (Model A DF=110.50, H=4.7407; Model B DF=115.22, H=4.7627) and the centered rank ceiling (DF=119, ln(119)=4.7791), while nonlinear tangent constraints enforce Shannon-Renyi monotonicity H >= ln(DF) universally via ln(u) >= 1 - 1/u.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rank",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "participation_ratio",
+          "lower": 2.0,
+          "math_type": "scalar",
+          "name": "participation_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 100.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "nats",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "entropy_gradient",
+          "lower": 0.7,
+          "math_type": "scalar",
+          "name": "entropy_gradient",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.72
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "participation_ratio",
+              1.0
+            ]
+          ],
+          "description": "Empirical non-degenerate lower bound DF-EMB-01 >= 2.0",
+          "rhs": 2.0,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "participation_ratio",
+              1.0
+            ]
+          ],
+          "description": "Tight concentrated upper bound DF-EMB-01 <= 100.0 (strictly below isotropic null A 110.50, null B 115.22, and centered rank 119)",
+          "rhs": 100.0,
+          "sense": "<="
+        },
+        {
+          "coeffs": [
+            [
+              "entropy_gradient",
+              1.0
+            ]
+          ],
+          "description": "Entropy lower bound NABLA_S-EMB-01 >= 0.7 nats (strictly above ln(2) = 0.6931)",
+          "rhs": 0.7,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "entropy_gradient",
+              1.0
+            ]
+          ],
+          "description": "Tight concentrated entropy upper bound NABLA_S-EMB-01 <= 4.72 nats (strictly below isotropic null A 4.7407, null B 4.7627, and ln(119) = 4.7791)",
+          "rhs": 4.72,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [
+        {
+          "description": "Shannon-Renyi monotonicity lower bound H >= ln(DF) >= ln(100) + 1 - 100/DF (rounded down: 4.605 < ln(100))",
+          "expr": "entropy_gradient >= 5.605 - 100 / participation_ratio"
+        },
+        {
+          "description": "Shannon-Renyi monotonicity lower bound H >= ln(DF) >= ln(80) + 1 - 80/DF (rounded down: 4.382 < ln(80))",
+          "expr": "entropy_gradient >= 5.382 - 80 / participation_ratio"
+        },
+        {
+          "description": "Shannon-Renyi monotonicity lower bound H >= ln(DF) >= ln(20) + 1 - 20/DF (rounded down: 2.995 < ln(20))",
+          "expr": "entropy_gradient >= 3.995 - 20 / participation_ratio"
+        },
+        {
+          "description": "Shannon-Renyi monotonicity lower bound H >= ln(DF) >= ln(4) + 1 - 4/DF (rounded down: 1.386 < ln(4))",
+          "expr": "entropy_gradient >= 2.386 - 4 / participation_ratio"
+        }
+      ],
+      "object_id": "embedding_gram_spectrum",
+      "witness": {
+        "entropy_gradient": 4.65,
+        "participation_ratio": 80.0
+      }
+    },
+    {
+      "description": "Intermediate algebraic state retaining all three spectral quantities (coherence_sigma, participation_ratio, entropy_gradient) under exact rational bounds, SIGMA-EMB-01 * DF-EMB-01 = 1, and linear Shannon-Renyi tangent constraints.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "coherence_sigma",
+          "lower": 0.01,
+          "math_type": "scalar",
+          "name": "coherence_sigma",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.5
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rank",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "participation_ratio",
+          "lower": 2.0,
+          "math_type": "scalar",
+          "name": "participation_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 100.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "nats",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "entropy_gradient",
+          "lower": 0.7,
+          "math_type": "scalar",
+          "name": "entropy_gradient",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.72
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "coherence_sigma",
+              1.0
+            ]
+          ],
+          "description": "Exact rational lower bound SIGMA-EMB-01 >= 1/100 = 0.01 (strictly above isotropic nulls <= 0.00905 and q07 lower bound 1/256)",
+          "rhs": 0.01,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "coherence_sigma",
+              1.0
+            ]
+          ],
+          "description": "Exact rational upper bound SIGMA-EMB-01 <= 1/2 = 0.5 (strictly below q07 upper bound 1.0)",
+          "rhs": 0.5,
+          "sense": "<="
+        },
+        {
+          "coeffs": [
+            [
+              "participation_ratio",
+              1.0
+            ]
+          ],
+          "description": "Empirical non-degenerate lower bound DF-EMB-01 >= 2.0",
+          "rhs": 2.0,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "participation_ratio",
+              1.0
+            ]
+          ],
+          "description": "Tight concentrated upper bound DF-EMB-01 <= 100.0",
+          "rhs": 100.0,
+          "sense": "<="
+        },
+        {
+          "coeffs": [
+            [
+              "entropy_gradient",
+              1.0
+            ]
+          ],
+          "description": "Entropy lower bound NABLA_S-EMB-01 >= 0.7 nats",
+          "rhs": 0.7,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "entropy_gradient",
+              1.0
+            ]
+          ],
+          "description": "Tight concentrated entropy upper bound NABLA_S-EMB-01 <= 4.72 nats",
+          "rhs": 4.72,
+          "sense": "<="
+        },
+        {
+          "coeffs": [
+            [
+              "entropy_gradient",
+              1.0
+            ],
+            [
+              "coherence_sigma",
+              100.0
+            ]
+          ],
+          "description": "Linear Shannon-Renyi tangent constraint H + 100*sigma >= 5.605",
+          "rhs": 5.605,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "entropy_gradient",
+              1.0
+            ],
+            [
+              "coherence_sigma",
+              80.0
+            ]
+          ],
+          "description": "Linear Shannon-Renyi tangent constraint H + 80*sigma >= 5.382",
+          "rhs": 5.382,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "entropy_gradient",
+              1.0
+            ],
+            [
+              "coherence_sigma",
+              20.0
+            ]
+          ],
+          "description": "Linear Shannon-Renyi tangent constraint H + 20*sigma >= 3.995",
+          "rhs": 3.995,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "entropy_gradient",
+              1.0
+            ],
+            [
+              "coherence_sigma",
+              4.0
+            ]
+          ],
+          "description": "Linear Shannon-Renyi tangent constraint H + 4*sigma >= 2.386",
+          "rhs": 2.386,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [
+        {
+          "description": "Exact algebraic inverse-participation identity SIGMA-EMB-01 * DF-EMB-01 = 1",
+          "expr": "coherence_sigma * participation_ratio == 1"
+        }
+      ],
+      "object_id": "spectral_coherence_state",
+      "witness": {
+        "coherence_sigma": 0.0125,
+        "entropy_gradient": 4.65,
+        "participation_ratio": 80.0
+      }
+    },
+    {
+      "description": "Exit interface object exporting only the dimensionless canonical wire coherence_sigma in exact rational [0.01, 0.5] ([1/100, 1/2]) strictly inside q07_multiscale.component_coherence_state [0.00390625, 1.0]. Omits participation_ratio deliberately because N=120 DF-EMB-01 (86.35..96.37) is not interchangeable with q07_multiscale.fragment_df ([1, 8]).",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "coherence_sigma",
+          "lower": 0.01,
+          "math_type": "scalar",
+          "name": "coherence_sigma",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.5
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "coherence_sigma",
+              1.0
+            ]
+          ],
+          "description": "Exact rational lower bound SIGMA-EMB-01 >= 1/100 = 0.01 (strictly above q07 lower bound 1/256 = 0.00390625 and isotropic nulls)",
+          "rhs": 0.01,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "coherence_sigma",
+              1.0
+            ]
+          ],
+          "description": "Exact rational upper bound SIGMA-EMB-01 <= 1/2 = 0.5 (strictly below q07 upper bound 1.0)",
+          "rhs": 0.5,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "cross_model_coherence_state",
+      "witness": {
+        "coherence_sigma": 0.0125
+      }
+    }
+  ],
+  "parent_mechanisms": [],
+  "predeclared_test_criteria": [
+    "C1 Mantel (60 unseen test words, 1770 pairs): zero-fit pairwise cosine correlation r >= 0.30, 10000-shuffle permutation p < 1e-4, z > 10 vs 100 random unit spheres (S^1535 vs S^3583)",
+    "C1 unbiased CKA (60 unseen test words): diagonal-free HSIC linear CKA_u >= 0.25, exceeding 100 shuffled-row trials by >= 0.20 (z > 10)",
+    "C1 out-of-sample retrieval (60 train / 60 unseen test): inner-CV ridge and orthogonal Procrustes achieve unseen test top-1 >= 0.35 and top-5 >= 0.75 while shuffled-train-pair control achieves top-1 < 0.10",
+    "C2 spectral concentration (full 120-word centered normalized Gram matrices, both Qwen2.5-1.5B and Qwen2.5-7B-Instruct vs 100 isotropic unit-sphere nulls): DF-EMB-01 lower by >= 10 percent (z > 10), SIGMA-EMB-01 = 1/DF-EMB-01 ratio >= 1.10 vs null (z > 10), NABLA_S-EMB-01 lower by >= 0.05 nats (z > 10)"
+  ],
+  "source_ref": "THOUGHT/LAB/FORMULA/active/v2_3/q34_platonic/VERDICT.md",
+  "title": "Cross-Model Embedding Relational Alignment and Gram Spectral Concentration"
+}
