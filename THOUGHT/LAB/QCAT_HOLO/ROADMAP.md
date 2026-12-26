@@ -122,7 +122,7 @@ and include [NEO's read-only layout](../_refactor/handoffs/NEO-20261226044933.md
 where applicable. Count private buffers and file pages on both sides.
 Borrowing a large tape alone establishes no memory saving.
 
-- [ ] Build the automatic variational **entropy-to-depth compiler** `z(sigma_k)` that allocates hyperbolic `.holo` shard depths directly from Renyi / SVD spectra (eliminating manual `8/12/8` tuning).
+- [ ] 📌 **KBQA · [Wave 7 storage goal](wave7_storage/GOAL.md)** · Build the automatic variational **entropy-to-depth compiler** `z(sigma_k)` that allocates hyperbolic `.holo` shard depths directly from Renyi / SVD spectra (eliminating manual `8/12/8` tuning).
 - [ ] Implement **in-place encoded-domain matrix-vector multiplication** over hyperbolic `.holo` v5 shards (avoiding full dense materialization during inference).
 - [ ] Run the **24-layer real LLM (Qwen / GPT-2) + Beyond-VRAM KV cache** compounding showdown under `25%` and `50%` physical `.holo` shard deletion (`0.999^24` vs `0.816^24`), including perplexity and top-1/top-5 logit parity.
 - [ ] Run head-to-head comparison against **Reed-Solomon + SVD** past the erasure cliff at equal disk bytes and latency caps, plus **zero-RAM Weyl harmonic multi-LoRA adapter co-tenancy** (`+0 B` extra allocation).
