@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 
-from _lib import lean_replay, verification
+from _lib import lean_replay, runtime, verification
 from _lib.env_paths import lab_root
 from _lib.experiments import checked_bytes, compare_blocks, decode
 from _refactor.local_paths import local_path
@@ -126,14 +126,11 @@ def verify_lean(version, receipt, proof, files, binary, build_dir):
 
 def measurements(version, driver, receipt, entries):
     verification.require_checks()
-    read_checked(local_path(LAB, HARNESS), entries[HARNESS])
-    saved = sys.path[:]
-    try:
-        module = runpy.run_path(str(local_path(FRONTIER, driver)))
-    finally:
-        sys.path[:] = saved
-    if Path(module["h2"].__file__).resolve() != LAB / HARNESS:
-        raise ValueError("Unexpected harness import")
+    if version not in CALLBACKS or not driver.startswith(f"catos_v{version}_") or not driver.endswith(".py"):
+        raise ValueError("Unreviewed CatOS callback source")
+    module = runtime.load_reviewed(
+        FRONTIER.relative_to(LAB) / driver, entries[driver], runner=runpy.run_path,
+        modules={"core_wall2_harness": ("h2", HARNESS, entries[HARNESS])})
     results = [key for key in receipt if key.startswith("part") and "_lean_" not in key]
     if len(results) != len(CALLBACKS[version]):
         raise ValueError("Unexpected number of measurement blocks")

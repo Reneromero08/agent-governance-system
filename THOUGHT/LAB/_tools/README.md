@@ -6,6 +6,7 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 | Task | Start here |
 |---|---|
 | Plan tuning or report empirical progress | [Lab research gate](RESEARCH_GATE.md) |
+| Run a reviewed check | `python -B -m _tools.lab list` · [Lab launcher](#lab-launcher) |
 | Check research inputs or compatibility | [Replay checks](../_refactor/REPLAY_GUIDE.md) · `ags-graph replay` |
 | Find a Knowability report or study | `ags-graph map knowability_reports --group kauri` · `ags-graph map one_digit --band 292` · [PRIMON synthesis](../CAT_CAS/active/birth_of_a_compass/knowability_reports/primon_synthesis/README.md) |
 | Trace NEO and CatOS measurements | [Wave and version maps, independent audits](NEO_BRIDGE.md) · [read-only CatOS checks](../_refactor/REPLAY_GUIDE.md#catos-frontier) |
@@ -15,6 +16,35 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 | Find consumers of a file | [Graph commands](../_refactor/GRAPH_USAGE.md) · `ags-graph trace PATH` |
 | Check service health | [Graph operations](../_refactor/GRAPH_OPERATIONS.md) · `ags-graph status` |
 | Find an old location | [Recorded moves](../_refactor/path_aliases.json) · `ags-graph find OLD_PATH` |
+
+## Lab launcher
+
+From `THOUGHT/LAB` use the Lab Python environment. These examples do not
+start historical writers.
+
+```sh
+python -B -m _tools.lab list
+python -B -m _tools.lab check qcat2
+python -B -m _tools.lab run qcat2
+python -B -m _tools.lab run witness
+ags-graph audit imports --against _tools/lab.py
+```
+
+`check` probes the tool path, declared Python packages and required Lean
+version. Only `run` checks the data. It runs a fixed module in a fresh
+interpreter, ignores Python environment overrides and user site packages,
+and propagates errors. Use `run catos-lean --build-dir "$TMPDIR"` only with
+a disk-backed Scratch allocation. See [replay scopes](../_refactor/REPLAY_GUIDE.md)
+for the difference between an inventory, a measurement and a proof check.
+
+For a new lane, add a check-only module under `_tools`, use
+[`lab_root()`](../_lib/env_paths.py) for paths and import shared helpers
+from `_lib`. Register a fixed [Target](../_lib/runtime/__init__.py) in
+[lab.py](lab.py) after checking the entry point and its dependencies.
+The [graph audit](lab_inventory.py) links each registered name to its
+module. Use `ags-graph audit imports --against LANE --json` to locate
+literal machine paths and changes to Python's import search path. These
+are review candidates, including historical and test code.
 
 Keep new maintenance tools and their checks here. Existing launchers, service
 files and audit programs still use their original paths. The [HOLO source

@@ -11,7 +11,7 @@ import warnings
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
 AUDITS = {"writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
-          "evidence": None}
+          "evidence": None, "imports": r"sys[.]path|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]"}
 
 
 def _sources(head, indexed, pattern, issues, scope):
@@ -154,6 +154,33 @@ def proofs(path, tree, indexed):
                        assertions=assertions)
 
 
+def imports(path, tree, indexed):
+    """Find launch assumptions and the actual reviewed alternatives, without importing targets."""
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            if (node.func.attr in {"append", "insert", "extend"}
+                    and ast.unparse(node.func.value) == "sys.path"):
+                yield dict(path=path, line=node.lineno, target="_lib/runtime", kind="sys.path edit")
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            if re.match(r"^(/home/[^/]+/|/run/media/[^/]+/|[A-Za-z]:[\\/])", node.value):
+                yield dict(path=path, line=node.lineno, target="_lib/env_paths.py", kind="local path")
+    if path == "_tools/lab.py":
+        values = _bindings(tree.body)
+        entries = values.get("TARGETS")
+        if isinstance(entries, ast.Dict):
+            for key, call in zip(entries.keys, entries.values):
+                if (not isinstance(key, ast.Constant) or not isinstance(call, ast.Call)
+                        or ast.unparse(call.func) != "Target" or not call.args):
+                    continue
+                module = call.args[0]
+                if isinstance(module, ast.Name):
+                    module = values.get(module.id)
+                if isinstance(module, ast.Constant) and isinstance(module.value, str):
+                    target = module.value.replace(".", "/") + ".py"
+                    if target in indexed:
+                        yield dict(path=path, line=call.lineno, target=target, kind="launcher " + key.value)
+
+
 def evidence(files, scope):
     """Only return citations whose pinned catalog and proof bytes agree with the graph."""
     from _tools import witness_replay as registry
@@ -180,7 +207,7 @@ def audit(db, mode, scope=None):
         rows = evidence(files, scope)
     else:
         sources = _sources(head, files, AUDITS[mode], issues, scope)
-        scan = {"writers": writers, "proofs": proofs}[mode]
+        scan = {"writers": writers, "proofs": proofs, "imports": imports}[mode]
         rows = [row for p, t in sources for row in scan(p, t, files)]
     frequency = Counter(row["target"] for row in rows)
     rows.sort(key=lambda r: (-frequency[r["target"]], r["target"], r["path"], r["line"]))
