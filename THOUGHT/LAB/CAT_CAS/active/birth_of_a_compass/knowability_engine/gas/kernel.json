@@ -1,0 +1,17 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "d3db6cd081312aaa4b208bf9adbe969a85334bdcbe0a4ea3917a6b0825064569",
+  "pin": "530771547630fff7ba5c37d8e6edfec6a1c4e883491364842a4211ef7ab94060",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Gas.completion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Gas.square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Gas.below' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Gas.blind' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Gas.reveal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Gas.complement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Gas.energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Gas.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Gas.detect' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

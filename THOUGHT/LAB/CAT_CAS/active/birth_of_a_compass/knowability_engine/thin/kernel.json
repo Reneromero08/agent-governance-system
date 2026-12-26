@@ -1,0 +1,14 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "2e72419234bfe8d7b8816c2a93da65859930b60f4c9078aeebfbdb0f65cd2280",
+  "pin": "6ca9593e1b2ae44adbf43c229b6ff80df60950c720cabe1ed0d35a34602ec01b",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Thin.barriers' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Thin.sites' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Thin.threshold' does not depend on any axioms",
+    "'Thin.projection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Thin.sensor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Thin.lower_score' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

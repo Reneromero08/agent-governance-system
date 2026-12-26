@@ -129,3 +129,17 @@ A catalogue of 2,490 fields admitted exact support certificates at 7 to 9 ordina
 The controller chose 40 complex heights before acquisition and bounded all 78 field shares to 0.0297 ppm per coordinate. All 468 decoded shares passed. Equally spaced sites also cleared the one-ppm target. Five packets admit an identical noisy reply at every height of the paired right line. The experiment requires raw reflected access. Strict multiples can hide at the same frequency, and arithmetic witnesses shift the read to an uncontaminated but potentially tiny signal. Disjoint blackbody mixtures give a precision obstruction even with the same log-phase geometry.
 
 **Open.** Recover field weight from a genuinely accessible gas measurement with finite pricing of the signal, the tail and the entire observation window.
+
+### E15 · Field shares from the convergent gas alone
+
+[Report](gas/REPORT.md) · [Argument and controls](gas/LAW.md) · [Chart](gas/gas.png) · [Independent audit](gas/verify.json) · [Replay](gas/replay.sh)
+
+At real part 5/4 one sample separates two known packets that agree through coefficient 8,192. Allowing mixtures makes two disjoint field sets compatible with the same noisy replies at every height from −10 to 10. A longer window recovers each share within 22.926 ppm by using the zero sum of every nontrivial character and the joint error budget. All 78 fields pass the zero versus 1/4,096 decision. The one-ppm target remains open. The construction charges 64,885,921 heights per packet. Replay certifies the noiseless rounded filter analytically and checks eight actual right-side values.
+
+**Open.** Can we certify field sums directly from much smaller sets of raw complex measurements with full tail and error accounting?
+
+### After E15 · How many distinct heights must the observer buy?
+
+[Existence proof](thin/REPORT.md) · [Dimension and margin checks](thin/bound.py) · [Kernel receipt](thin/kernel.json)
+
+With exact public calibration, at most 10,067 weighted complex sites suffice for that same detection decision. The estimate permits 114.63 ppm per share. This is a theorem about sampling the real span of the possible waves and the constant function. It leaves the actual site selection, calibration cost and numerical implementation open.
