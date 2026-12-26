@@ -1,0 +1,226 @@
+{
+  "catos444": {
+    "path": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v444_all_r_catalytic_spectral_and_telescoping.lean",
+    "sha256": "bd9abd4f3cae5dd606f431ad4d7af1c70678ab57ad1f11f1afdc12b236c3905c",
+    "named": [
+      "int_cauchy_schwarz_list",
+      "ipSign_exact_orthogonality",
+      "ipSign_parseval_spectral_bound",
+      "catalytic_even_r_spectral_discrepancy_bound",
+      "catalytic_odd_r_spectral_discrepancy_bound",
+      "catalytic_even_r_ip_correlation_bound",
+      "catalytic_odd_r_ip_correlation_bound",
+      "telescoping_odd_r_ip_exact",
+      "telescoping_even_r_ip_exact",
+      "adaptive_flag_padding_bijection"
+    ]
+  },
+  "catos445": {
+    "path": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v445_4d_compositional_polytope_and_multicut.lean",
+    "sha256": "66f5d262e1be83be6606e0bc50bcc64f4faf9e096724f156d6216c186d57dba2",
+    "named": [
+      "k_band_additive_catalytic_composition_exact",
+      "b_by_b_acyclic_tile_dag_depth_and_t_quarter_bound",
+      "bidirectional_pingpong_tile_graph_has_cycle",
+      "helical_torus_tile_graph_has_winding_cycle",
+      "cook_mertz_nonzero_scaling_catalytic_restore_exact",
+      "cook_mertz_f17_deg4_lagrange_at_zero_exact",
+      "k_cut_simultaneous_3sweep_bilinear_telescoping_exact",
+      "trilinear_gray_code_catalytic_exact",
+      "multilinear_k_party_hypercube_catalytic_exact",
+      "three_party_closed_ring_spectral_discrepancy_bound"
+    ]
+  },
+  "catos446": {
+    "path": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v446_monodromy_ddim_and_catalytic_dageval.lean",
+    "sha256": "12f94205263ceca7d2c1aa7d583323e57a40ea780735754138559784c32c7076",
+    "named": [
+      "hamiltonian_quotient_interval_rigidity",
+      "hamiltonian_quotient_pigeonhole_and_sqrt_t_barrier",
+      "hamiltonian_acyclic_quotient_strict_chain_depth",
+      "triangular_monodromy_contraction_exact",
+      "triangular_monodromy_unique_fixed_point",
+      "triangular_residual_map_bijective",
+      "d_dim_hypercube_dag_acyclic_and_depth",
+      "d_dim_hypercube_t_exponent_law",
+      "cook_mertz_f17_deg2_lagrange_at_zero_exact",
+      "balanced_separator_catalytic_dageval_exact_and_log_depth"
+    ]
+  },
+  "wave1": {
+    "path": "QCAT_HOLO/wave1/qcat_v1_unitary_catalysis_and_renyi_cone.lean",
+    "sha256": "94d8b0be06206a3b1aca8029afd5b31372ebc917d4a893622894438843a5261a",
+    "named": [
+      "pauli_symplectic_commutator_single_qubit_exact",
+      "quantum_r3_c0_pauli_symplectic_catalytic_ip2d_exact",
+      "classical_r3_c0_d1_ip2_impossible",
+      "superdense_r1_and_r2_catalytic_bell_phase_kickback_exact",
+      "dirty_ancilla_c3z_exact_phase_and_entanglement_restore",
+      "dirty_ancilla_arbitrary_ckz_exact_recursive",
+      "jonathan_plenio_flat_majorization_fails",
+      "jonathan_plenio_catalyst_unlocks_majorization_exact",
+      "jonathan_plenio_renyi_cone_power_sums_exact",
+      "five_qubit_perfect_code_stabilizers_and_all_10_boundary_syndrome_bijections"
+    ]
+  },
+  "wave2": {
+    "path": "QCAT_HOLO/wave2/qcat_v2_multitile_happy_area_law_and_magic.lean",
+    "sha256": "2634d6b7d77ebc9350ca5eacbf4e22d9aa8729160208f068f6ce4949c5a8c58d",
+    "named": [
+      "universal_holographic_catalytic_area_law",
+      "entanglement_wedge_conservation_tax_exact",
+      "two_tile_happy_8_2_stabilizers_commute_and_independent",
+      "two_tile_happy_8_2_bulk_logicals_and_entanglement_wedge",
+      "two_tile_happy_8_2_all_256_cuts_catalytic_area_law",
+      "three_tile_happy_11_3_stabilizers_and_four_x_phase_separation",
+      "six_tile_depth2_happy_20_6_star_exact_rt_area_law_and_buried_L0_transition",
+      "entanglement_wedge_sabotage_breaks_bulk_invariance_exact",
+      "linear_z2_uni_helix_residual_is_clifford_affine",
+      "non_abelian_d4_group_and_nonlinear_non_clifford_magic_witness"
+    ]
+  },
+  "wave3": {
+    "path": "QCAT_HOLO/wave3/qcat_v3_magic_doped_holo_and_curved_bulk.lean",
+    "sha256": "67a14f3feed49ff50288b9d5d5d1903a48edd18a6775bd323fd0aa83dbaa6590",
+    "named": [
+      "gidney_fowler_mod8_phase_and_deg2_maj_identities",
+      "cyclotomic_z_omega_ring_exact_identities",
+      "gidney_fowler_4qubit_exact_catalytic_magic_converter_zw",
+      "renyi_magic_m2_strict_monotonicity_ccz_to_2t",
+      "encoded_bulk_magic_t_l_exact_conservation_under_catalysis",
+      "magic_doped_te_adaptive_stabilizer_algebra_exact",
+      "curved_bulk_bond_concurrence_and_renyi2_purity_law",
+      "curved_bulk_catalytic_bias_monotone_in_concurrence",
+      "real_orthogonal_o2_commutator_exact_minus_identity",
+      "real_orthogonal_o2d_catalytic_vector_commutator_exact"
+    ]
+  },
+  "wave4": {
+    "path": "QCAT_HOLO/wave4/qcat_v4_haar_holography_qcspace_obstruction_and_harmonics.lean",
+    "sha256": "88ef83a504ed1c1bc84222c3e69b5f576b36d7664ca8b40fcd5ffd6e8c528f58",
+    "named": [
+      "qcspace_unitary_eigenvalue_concentration_barrier",
+      "qcspace_grover_concentration_requires_linear_clean_qubits",
+      "dqc1_reflection_trace_exponential_decay_exact",
+      "haar_subspace_packing_capacity_and_mp_alignment_bound",
+      "approximate_catalytic_phase_kickback_residual_identity",
+      "haar_two_tile_geodesic_area_dominance_law",
+      "weyl_heisenberg_zq_shift_clock_commutation_exact",
+      "weyl_heisenberg_z8_cyclotomic_exact_commutator_zw",
+      "weyl_heisenberg_z8_commutator_restores_arbitrary_dirty_plate",
+      "virtual_qubit_holo_plate_symplectic_capacity_law"
+    ]
+  },
+  "wave5": {
+    "path": "QCAT_HOLO/wave5/qcat_v5_hyperbolic_holo_stack_and_wormhole.lean",
+    "sha256": "cdba9f0972ae1d6067aefca855770907edd1486917ab5e5a9900f3777b2f61fa",
+    "named": [
+      "hyperbolic_stack_exponential_hilbert_compression",
+      "binary_tree_depth_erasure_resilience_bound",
+      "decoupling_purity_nonneg_and_zero_iff_decoupled",
+      "transversal_weyl_stack_zero_bond_growth_phase_sum",
+      "transversal_weyl_stack_z8_exact_restoration",
+      "multi_scale_holo_stack_symplectic_capacity_law",
+      "syk_wormhole_causal_signal_zero_at_zero_and_signed_odd",
+      "catalytic_wormhole_double_commutator_zq_exact",
+      "catalytic_wormhole_double_commutator_n_plates_additive",
+      "catalytic_wormhole_z8_exact_restoration_zw"
+    ]
+  },
+  "wave6": {
+    "path": "QCAT_HOLO/wave6/qcat_v6_mera_and_holo_bridge.lean",
+    "sha256": "1821ef46f3b2b7209f6a1978657c83320d9dc9e6da7e2725d2b76fddb515b623",
+    "named": [
+      "mera_disentangler_seam_capacity_lift",
+      "mera_periodic_gate_count_and_locality",
+      "mera_disentangler_preserves_transversal_weyl_z8",
+      "hyperbolic_multiscale_storage_budget_strictly_bounded",
+      "hyperbolic_depth_erasure_thresholds_exact",
+      "multiscale_holographic_mse_dominance_theorem",
+      "exact_isometric_frame_normal_equation_recovery",
+      "eigen_buddy_circular_order_coherent_lock_exact",
+      "speculative_tape_nested_rollback_exact_invariant",
+      "mera_and_holo_unified_area_rate_duality"
+    ]
+  },
+  "wave7": {
+    "path": "QCAT_HOLO/wave7_gr/qcat_v7_holographic_gr_derivation.lean",
+    "sha256": "738547b2a0d2e88ff6fccb2a5dd1067f6bb5bccd5369bb980c25209d2f1461e0",
+    "named": [
+      "thm1_jacobson_clausius_area_linearity",
+      "thm2_first_law_relative_entropy_gap_iff_zero",
+      "thm3_discrete_raychaudhuri_focusing",
+      "thm4_einstein_trace_dimension_law",
+      "thm5_bianchi_fixes_cosmological_constant",
+      "thm6_geff_screening_and_vacuum_limit",
+      "thm7_mera_bulk_depth_horizon_threshold",
+      "thm8_catalytic_horizon_gauss_law",
+      "thm9_wormhole_anec_sign_asymmetry",
+      "thm10_null_sphere_interval_certification"
+    ]
+  },
+  "wave8": {
+    "path": "QCAT_HOLO/wave8_meaning_waves/qcat_v8_meaning_waves_curved_space.lean",
+    "sha256": "8b62bb7e63510002e53526b577f7246240f7e6fd847536f08dfcc412285687b4",
+    "named": [
+      "thm1_shannon_blind_to_phase_interference",
+      "thm2_path_difference_gauge_cancellation",
+      "thm3_qd_plateau_vs_holographic_threshold",
+      "thm4_kuramoto_threshold_lower_on_curved_space",
+      "thm5_formula52_anti_panpsychism_separation",
+      "thm6_sparse_knn_ricci_bridge_sign",
+      "thm7_semantic_geodesic_lensing_strict",
+      "thm8_weyl_zq_standing_wave_quantization",
+      "thm9_complexified_phase_radius_bound",
+      "thm10_semiotic_channel_capacity_amplification"
+    ]
+  },
+  "wave9": {
+    "path": "QCAT_HOLO/wave9_entropy_cone/qcat_v9_holographic_entropy_cone.lean",
+    "sha256": "3abab0615ff8eb1345a81a846a90ca0fbccbfa55253a3d669488f61a48f7f70b",
+    "named": [
+      "tripartite_info_inclusion_exclusion_sym",
+      "mmi_iff_superadditive_mutual_info",
+      "ghz_and_qd_violate_mmi_strictly",
+      "perfect_tensor_five_qubit_saturates_mmi",
+      "universal_holographic_vs_ghz_mmi_gap",
+      "mmi_implies_catalytic_cross_superadditivity",
+      "bnosw_5party_ghz_violation_vs_holographic_pass",
+      "bnosw_5party_additive_under_stacking",
+      "catalytic_local_unitary_preserves_cone",
+      "primon_interval_mmi_certification"
+    ]
+  },
+  "wave10": {
+    "path": "QCAT_HOLO/wave10_real_embeddings/qcat_v10_real_llm_geometry_and_alignment.lean",
+    "sha256": "4fa2ad0e93d77f6549f4b8332c2eae7eb1be8108afe4f4628ed2b4108e74efe8",
+    "named": [
+      "symplectic_J_sq_neg_id",
+      "symplectic_J_isometry_and_orthogonal",
+      "symplectic_form_skew_and_J_invariant",
+      "disjoint_split_zero_leakage",
+      "cross_model_beats_shuffled_null",
+      "real_embedding_holo_rate_distortion",
+      "flat_white_noise_reversal",
+      "discrete_renyi_spectral_curvature",
+      "semantic_geodesic_shortening",
+      "primon_real_vs_null_separation"
+    ]
+  },
+  "wave11": {
+    "path": "QCAT_HOLO/wave11_swarm_and_oracle/qcat_v11_swarm_and_oracle_invariants.lean",
+    "sha256": "525c8fc46936ddfea228c4252fd245c04bf5462c186c71156c81eab499db1f52",
+    "named": [
+      "swarm_hyperbolic_equal_mode_budget",
+      "bulk_quorum_survival_bound",
+      "half_dropout_bulk_plus_mid_survival",
+      "naive_2x_replication_halves_capacity",
+      "weyl_bus_zero_dimension_growth",
+      "weyl_bus_orthogonal_headroom",
+      "catalytic_bus_exact_rollback",
+      "hyperbolic_dominates_both_swarm_baselines",
+      "white_noise_zero_erasure_tail_cost",
+      "oracle_receipt_grounding"
+    ]
+  }
+}

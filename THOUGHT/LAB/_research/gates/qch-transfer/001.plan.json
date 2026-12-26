@@ -1,0 +1,25 @@
+{
+  "scope": "QCAT_HOLO/wave13_transfer",
+  "objective": "Can one FormalGen rule settle new observability questions correctly before executing the target, with less end-to-end work than the strongest direct method?",
+  "metric": "Cold wall time divided by the cheapest correct conventional service per 32-case panel including full panel execution as an option. Both pay input, calibration, solving, publication and actual fallback on abstentions. The QCH service pays its live proof and an equal quarter of the full one-time library check. Report standalone and shared costs, accuracy, experiments avoided and counterexamples separately.",
+  "direction": "min",
+  "mechanism": "Transfer the QCH interval theorem to the coverage of every pair of states that require different answers. Use certified separation or a common compatible observation, abstaining on inconclusive bounds.",
+  "baseline": "Cheapest verified direct choice per panel from domain-native set coverage, exact observation grouping or interval overlap with fallback, and executing the actual test. The same public inputs and measurement precision are available. Include direct replay of the arithmetic without a proof.",
+  "baseline_reason": "Domain structure may eliminate the need for a general solver. The simple method can also exploit the same margins without loading Lean. Credit the best correct complete route even in hindsight.",
+  "prediction": "Before seeing any oracle output, predict at least 24 of 32 labels in every domain with no incorrect claims and beat the direct economic threshold after full billing. A correct forecast alone is not a cost result.",
+  "falsifier": "Stop on any wrong claim, missing class, invalid witness, drift, failed control, fewer than 24 correct forecasts or insufficient cold savings on any panel. Preserve all outcomes.",
+  "intervention": "Erase state-specific distinctions and retain only the number of probes or residents. Count correct definite predictions that disagree with an all-same-count verdict that optimally chooses the majority of the predicted definite labels per count. Require at least one.",
+  "negative_control": "Reverse latent-state order and coordinate order together, preserving question identity and uncertainty. Count prediction changes, including abstention changes. Require zero.",
+  "uncertainty_method": "Exact finite labels, no population inference. One cold timing per method. Reserve 0.10 of baseline in addition to the required 0.10 saving as a timing sensitivity check. No positive speed claim without independent replication.",
+  "min_effect": 0.10,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "standalone seconds": 600,
+    "process peak MiB": 1536,
+    "wrong claims": 0,
+    "fallback cases": 8
+  },
+  "trial_limit": 1,
+  "holdouts": ["resident24-v1","compass384-v1","gas101-v1","cycle101-v1"]
+}
