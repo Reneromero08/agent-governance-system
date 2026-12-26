@@ -1,0 +1,16 @@
+# Can a discovery make another experiment possible?
+
+[All chapters](README.md) / compass-counterfactual / 013 to 020
+
+Research-Gate: diagnostic index of past decisions. Review indicates eligibility at scoring time. Follow the decision for the actual record.
+
+| Gate | Report | Inspect | Decision |
+|---|---|---|---|
+| 013 | [Kiln \| Three familiar results opened three new experiments](../../knowability_reports/kiln.md) | [Plan](../../../../../_research/gates/compass-counterfactual/013.plan.json) / [Code](../../knowability_reports/kiln.py) / [Evidence](../../knowability_reports/kiln_pairs.json) | [Review](../../../../../_research/gates/compass-counterfactual/013.result.json) |
+| 014 | [Chorus \| When a single exception makes every input look essential](../../knowability_reports/chorus.md) | [Plan](../../../../../_research/gates/compass-counterfactual/014.plan.json) / [Code](../../knowability_reports/chorus.py) / [Evidence](../../knowability_reports/chorus_pairs.json) | [Stop](../../../../../_research/gates/compass-counterfactual/014.result.json) |
+| 015 | [Canopy \| Could a technician have supplied every discovery?](../../knowability_reports/canopy.md) | [Plan](../../../../../_research/gates/compass-counterfactual/015.plan.json) / [Code](../../knowability_reports/canopy.py) / [Evidence](../../knowability_reports/canopy_pairs.json) | [Stop](../../../../../_research/gates/compass-counterfactual/015.result.json) |
+| 016 | [Ballast \| Which discoveries can a different experiment replace?](../../knowability_reports/ballast.md) | [Plan](../../../../../_research/gates/compass-counterfactual/016.plan.json) / [Code](../../knowability_reports/ballast.py) / [Evidence](../../knowability_reports/ballast_pairs.json) | [Stop](../../../../../_research/gates/compass-counterfactual/016.result.json) |
+| 017 | [Keystone \| Can a failed test tell the Compass what it must try next?](../../knowability_reports/keystone.md) | [Plan](../../../../../_research/gates/compass-counterfactual/017.plan.json) / [Code](../../knowability_reports/keystone.py) / [Evidence](../../knowability_reports/keystone_pairs.json) | [Review](../../../../../_research/gates/compass-counterfactual/017.result.json) |
+| 018 | [Junction \| Can one question serve conflicting goals?](../../knowability_reports/junction.md) | [Plan](../../../../../_research/gates/compass-counterfactual/018.plan.json) / [Code](../../knowability_reports/junction.py) | [Stop](../../../../../_research/gates/compass-counterfactual/018.stop.json) |
+| 019 | [Cofactor \| What did the Compass earn, and what did we give it?](../../knowability_reports/cofactor.md) | [Plan](../../../../../_research/gates/compass-counterfactual/019.plan.json) / [Code](../../knowability_reports/cofactor.py) | [Stop](../../../../../_research/gates/compass-counterfactual/019.stop.json) |
+| 020 | [Folio \| When can a local observation become a new experiment?](../../knowability_reports/folio.md) | [Plan](../../../../../_research/gates/compass-counterfactual/020.plan.json) / [Code](../../knowability_reports/folio.py) / [Evidence](../../knowability_reports/folio_pairs.json) | [Review](../../../../../_research/gates/compass-counterfactual/020.result.json) |

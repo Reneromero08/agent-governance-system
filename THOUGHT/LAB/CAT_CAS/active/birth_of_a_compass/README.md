@@ -4,7 +4,17 @@
 started by choosing a measurement in a small world with known rules. Its latest
 test predicted the effects of previously untried edits to archived CatOS models.
 
-**[Open the searchable map](COMPASS.html)** · [Latest comparison](knowability_reports/register.md) · [Decisions and evidence](knowability_reports/README.md) · [Folder directory](#folder-directory) · [Original experiment](ORIGINS.md)
+**[Browse the five sections](00_Browse/README.md)** · [Search the archive](COMPASS.html) · [Compare 103 and 104](00_Browse/04_Gates/103-104_Prediction.md)
+
+| Find | Open |
+|---|---|
+| The first observer, its code and the original data | [01 · Origins](00_Browse/01_Origins/README.md) |
+| Geometry, instruments, inquiry, phase, memory and cooperation | [02 · Studies](00_Browse/02_Studies/README.md) |
+| How the learner observes, searches and transfers discoveries | [03 · Readers](00_Browse/03_Readers/README.md) |
+| Plans, programs, evidence and decisions in experimental order | [04 · Gates](00_Browse/04_Gates/README.md) |
+| Other researchers' work and independent audits | [05 · Parallel](00_Browse/05_Parallel/README.md) |
+
+Open `00_Browse` directly in an editor or terminal. In Ubuntu Files, Ctrl+H reveals the original paths. Use the [source directory](#folder-directory) for exact names.
 
 Open the HTML file from the local checkout. It works offline. Search by question, filename, or gate number.
 
@@ -46,7 +56,7 @@ That is a proposal. No new protocol, goal or experiment has been started.
 
 ## Folder directory
 
-The groups below organize the existing paths by question. Open a group to see its folder names. The parent folder `active` includes stopped experiments. Older “next step” sections describe plans at the time they were written.
+These original paths are used by replay scripts and saved evidence. The [five sections](00_Browse/README.md) group them for review. The parent folder `active` includes stopped experiments. Older “next step” sections describe plans at the time they were written.
 
 <details>
 <summary>Compass experiments and reports · 3</summary>
@@ -189,4 +199,6 @@ The groups below organize the existing paths by question. Open a group to see it
 
 ### Maintaining this map
 
-From the Lab root, use `python3 -B -m _tools.compass_review --check` to verify the saved page against its Git snapshot. Use `--changes` to list later changes in the Compass and registry, and `--write` to refresh from committed HEAD. Classify new top-level folders here first. The map excludes drafts and itself. Links open the current local files.
+From the Lab root, use `python3 -B -m _tools.compass_review --check` to verify the saved page against its Git snapshot. Use `--changes` to list later changes in the Compass and registry, and `--write` to refresh from committed HEAD. Classify new research folders here first. The map excludes drafts and itself. Links open the current local files.
+
+Run `python3 -B -m _tools.compass_layout --check` to verify the chapters against the map. Use `--write` to rebuild the topic and gate tables, `--install` to add local shortcuts and `--check-local` to check them. Changes to reader groups and gate ranges go in [compass_layout.py](../../../_tools/compass_layout.py). Keep new studies inside an existing subject where possible and check frozen paths before moving any sources.

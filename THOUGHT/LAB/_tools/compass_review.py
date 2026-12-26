@@ -16,6 +16,7 @@ from _tools import research_gate as gate
 ROOT = 'CAT_CAS/active/birth_of_a_compass'
 HOME = gate.LAB / ROOT
 PAGE = HOME / 'COMPASS.html'
+BROWSE = '00_Browse'
 TEMPLATE = Path(__file__).with_name('compass_review.html')
 MAIN = 'compass-counterfactual'
 REPORTS = 'knowability_reports'
@@ -140,7 +141,9 @@ def snapshot(head):
         catalog[folder].append(filename)
     data = load({p: oid for p, oid in index.items() if p.lower().endswith('.md')})
     titles = {k[len(ROOT)+1:]: heading(v, k.rsplit('/',1)[-1]) for k,v in data.items()}
-    areas = groups(data[f'{ROOT}/README.md'].decode(), {d.split('/')[0] for d in catalog if d})
+    # Count research folders separately from the filesystem navigation pages.
+    areas = groups(data[f'{ROOT}/README.md'].decode(),
+                   {d.split('/')[0] for d in catalog if d} - {BROWSE})
     rows = list(decisions(head, titles, index, data))
     if not rows or not any(r['key'] == MAIN+'/104' for r in rows):
         raise ValueError('Missing decisions through Compass 104')
@@ -179,7 +182,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     head = gate.git('rev-parse','HEAD').decode().strip() if args.write else stamp()
     if args.changes:
-        delta = gate.git('diff','--name-status','--no-renames','-z',head,'HEAD',
+        delta = gate.git('diff','--relative','--name-status','--no-renames','-z',head,'HEAD',
                          '--',ROOT,gate.REGISTRY).decode().strip('\0').split('\0')
         changes = [(s,p) for s,p in zip(delta[::2],delta[1::2]) if p != f'{ROOT}/{PAGE.name}']
         print(f'{head[:9]} to HEAD. {len(changes)} committed changes in Compass or the Lab register.')
@@ -198,7 +201,7 @@ def main(argv=None):
         PAGE.write_text(result)
     elif PAGE.read_bytes() != result.encode():
         sys.exit('Map differs from the pinned snapshot or template')
-    print(head, sum(map(len,data['folders'].values())), 'top folders,',
+    print(head, sum(map(len,data['folders'].values())), 'study folders,',
           sum(map(len,data['files'].values())), 'files,', len(data['titles']), 'documents,',
           len(data['gates']), 'scoped decisions')
     return 0

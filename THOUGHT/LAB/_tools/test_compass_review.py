@@ -29,7 +29,7 @@ class Navigation(unittest.TestCase):
         self.assertEqual(sum(map(len, self.index['files'].values())), len(self.paths))
 
     def test_exact_coverage_and_no_duplicates(self):
-        folders = {p.split('/')[0] for p in self.paths if '/' in p}
+        folders = {p.split('/')[0] for p in self.paths if '/' in p} - {review.BROWSE}
         doc = (review.HOME/'README.md').read_text()
         self.assertEqual(review.groups(doc, folders), self.index['folders'])
         with self.assertRaises(ValueError):
