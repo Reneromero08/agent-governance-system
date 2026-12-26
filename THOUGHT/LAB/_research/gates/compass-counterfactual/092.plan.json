@@ -1,0 +1,33 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/091",
+  "change": "Replace parameter search and development with online synthesis of a question to an available sender. Models are frozen admissible alternatives, not search outputs. Score certified recovery of a joint origin from one additional response on all-new captures. Use a materialized and enforced dispatch ledger.",
+  "objective": "Can a cold CatOS recipient determine which complete batch of 64 original tapes to return with a single three-step calibration query to an author from a declared finite set?",
+  "metric": "Count of author cases with exactly one possible original batch after the chosen reply, summed over six batches of eight cases per family. See REDIAL_TEST.md.",
+  "direction": "max",
+  "mechanism": "Construct conflicting histories from compatible authors. Grow executable tape questions by recombining earlier questions selected to separate histories. Move the elected measurement across CAT_CHAT and score an actual answer only after selection.",
+  "baseline": "Best of exhaustive direct tests on all compatible inverse rows, uniform, random corners, threshold-ranked local search, feedback removal, sham and cold controls at equal simulated-query and sender budgets.",
+  "baseline_reason": "A reversible forward check at a proposed origin directly distinguishes every rival returning something else on that row. An exhaustive row bank may already settle the useful distinctions.",
+  "prediction": "Each family has at least 12 newly identifiable cases over silence, at least four more cases than the strongest rival and at least four dependent on correct feedback. The winning program must be a new composite on at least one gained case.",
+  "falsifier": "Any bad match or replay, no dependent new probe, insufficient segmentation, missing fresh benefit, cap or tie stops this mechanism after one trial.",
+  "intervention": "Minimum gain over fixed initial parent pool and shuffled parent feedback, clipped at zero.",
+  "negative_control": "Mismatches on sender return, actual promotion, packet and archive replay or false uniqueness after replacing all replies by a constant measured relative to silence. Require at least one ambiguity even on a successful row.",
+  "uncertainty_method": "Finite census across eight candidate authors per fixed observation. Exact integer counts. Hidden true capture outside the declared set is a separate misspecification audit, no prevalence inference.",
+  "min_effect": 4,
+  "min_signal": 4,
+  "max_noise": 0,
+  "caps": {
+    "source captures": 6,
+    "candidate authors": 48,
+    "simulated probe rows": 3072,
+    "sender questions per case": 1,
+    "frame bytes per question": 256,
+    "wall seconds": 1200,
+    "peak RSS MiB": 4096
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "euler-recontact-151092",
+    "analytic-recontact-161092"
+  ]
+}
