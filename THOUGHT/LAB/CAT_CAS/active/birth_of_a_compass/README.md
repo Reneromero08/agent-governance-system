@@ -4,7 +4,9 @@
 started by choosing a measurement in a small world with known rules. Its latest
 test predicted the effects of previously untried edits to archived CatOS models.
 
-[Latest comparison](knowability_reports/register.md) · [Decisions and evidence](knowability_reports/README.md) · [Folder directory](#folder-directory) · [Original experiment](ORIGINS.md)
+**[Open the searchable map](COMPASS.html)** · [Latest comparison](knowability_reports/register.md) · [Decisions and evidence](knowability_reports/README.md) · [Folder directory](#folder-directory) · [Original experiment](ORIGINS.md)
+
+Open the HTML file from the local checkout. It works offline. Search by question, filename, or gate number.
 
 The [original study](ORIGINS.md) includes a [worked example](ORIGINS.md#one-case-you-can-check-by-hand), [results](ORIGINS.md#what-worked), [formula comparison](ORIGINS.md#what-the-formula-comparison-means) and [replay instructions](ORIGINS.md#reproduce).
 
@@ -36,7 +38,7 @@ That is a proposal. No new protocol, goal or experiment has been started.
 
 | If you want to… | Start here |
 |---|---|
-| Inspect the code for a specific result | [Gate register](../../../_research/gates/compass-counterfactual/) → report → plan, source, saved evidence and checker. A gate number belongs to a lane. |
+| Inspect the code for a specific result | [Gate register](COMPASS.html#gates) → report → plan, source, saved evidence and checker. A gate number belongs to a lane. |
 | Trace the original observer | [World](compass_world.py) → [policy](compass_policy.py) → [evaluation](compass_eval.py) → [run](run.py) → [tests](test_compass.py) |
 | See which claims were checked formally | [Original Lean verification](verification/README.md) and [later instrument checks](self_expanding_compass/README.md#what-changed-with-eigen_holo) |
 | Find earlier research | [Related work](RELATED_WORK.md) and [the original protocol](PROTOCOL.md) |
@@ -184,3 +186,7 @@ The groups below organize the existing paths by question. Open a group to see it
 [`knowability_bridge`](knowability_bridge/)
 
 </details>
+
+### Maintaining this map
+
+From the Lab root, use `python3 -B -m _tools.compass_review --check` to verify the saved page against its Git snapshot. Use `--changes` to list later changes in the Compass and registry, and `--write` to refresh from committed HEAD. Classify new top-level folders here first. The map excludes drafts and itself. Links open the current local files.

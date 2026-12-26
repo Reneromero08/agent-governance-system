@@ -15,6 +15,23 @@ that a panel has no further distinctions to offer. The main improvement
 came from changing coordinates using the measured interference patterns.
 Simple search rules remain competitive.
 
+[Compass home](../README.md) · [Search the reader studies](../COMPASS.html#readers) · [Later controlled comparisons](../knowability_reports/README.md)
+
+## Which part of the learner are you reviewing?
+
+The experiment on this page is the starting point. The folders below contain later readers and tests. Reader numbers follow their own chronology. For example, [Reader 84](recursive_semiosis/REPORT84.md) is [semiosis gate 007](../../../../_research/gates/compass-semiosis/007.result.json). [Counterfactual gate 084](../knowability_reports/maple.md) is a different experiment.
+
+| Question | Read | Inspect |
+|---|---|---|
+| What actually runs? | [Original loop below](#one-experiment-you-can-resume) | [Entry point](expand.py) · [loop](loop.py) · [reader](reader.py) · [verifier](verifier.py) |
+| What survives restart? | [EIGEN_HOLO](#what-changed-with-eigen_holo) | [Session logic](live.py) and [stored decisions](decisions.json) |
+| Can it change coordinates? | [Learned coordinates](learned_coordinates/README.md) | [Switch](learned_coordinates/switch.py) and [plain Python replay](learned_coordinates/explain.py) |
+| How much memory matters? | [Which histories can share a decision?](learning_what_to_remember/REPORT.md) | [Trust](learning_when_to_trust/REPORT.md) |
+| Can it revise its search? | [Reader 42](learning_to_revise_strategy/REPORT.md) | [Reader 62](learning_to_invent_measurements/REPORT.md) |
+| Can it use a failed intervention? | [Recursive semiosis](recursive_semiosis/REPORT.md) | [Transfer example](recursive_semiosis/REPORT84.md) and [later boundary](recursive_semiosis/REPORT90.md) |
+
+The [long-term research proposal](RECURSIVE_BOUNDARY_EXPANSION.md) describes the ambition. Check individual reports for what ran. The original next step on this page has a [follow-up](learned_coordinates/README.md).
+
 ## One experiment you can resume
 
 Twelve repeatable samples initially give just two readings. Each number

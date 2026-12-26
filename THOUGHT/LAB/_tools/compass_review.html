@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head>
+<!--
+Research-Gate: diagnostic navigation for recorded experiments and failures only. No new claim.
+-->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="revision" content="@@HEAD@@">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Birth of a Compass · Research map</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#122f3c;--soft:#4e646c;--paper:#f8f7f2;--line:#d5dcd7;--sea:#00655d;--alert:#9a411f}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--alert)}:focus-visible{outline:3px solid #c8782e;outline-offset:3px}
+main,header>div,footer{max-width:1210px;margin:auto;padding:0 clamp(16px,4vw,52px)}
+header{background:var(--ink);color:#fff}header>div{padding-top:26px;padding-bottom:28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.15}
+h1{font-size:clamp(34px,5vw,55px)}h2{font-size:31px}h3{font-size:17px}
+small,.stamp{font:12px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+header small{color:#91e2cf;display:block;margin-bottom:6px}header a{color:#fff}header a:hover{color:#9fe2cb}
+nav{display:flex;gap:8px 25px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:18px 0 22px}
+nav a{color:var(--soft);text-decoration:none;font-weight:600;padding:9px 0;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--sea);color:var(--sea)}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:5%;align-items:start}
+.route{display:grid;grid-template-columns:32px 1fr;gap:14px;border-top:1px solid var(--line);padding:15px 0}
+.num{font:18px Georgia;color:var(--sea);padding-top:2px}
+.route a,.doc a:first-child{font-weight:650;text-decoration:none}.route a:hover,.doc a:hover{text-decoration:underline}
+aside{padding:23px 25px;background:#e6eee8;border-radius:6px}
+aside p,.doc p,.route p,.intro{color:var(--soft);margin-top:5px;font-size:15px}
+aside h2{margin:6px 0 14px}aside p{margin:12px 0}aside a{font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:center}
+.bar{justify-content:space-between;margin:0 0 16px}.bar small{letter-spacing:.04em}
+.band{margin:30px 0 12px}.intro{margin-bottom:17px;max-width:82ch}
+summary{list-style:none;cursor:pointer;font-weight:650}summary::-webkit-details-marker{display:none}
+summary:before{content:'+';color:var(--sea);font-weight:bold;display:inline-block;width:26px}
+details[open]>summary:before{content:'−'}details{border-top:1px solid var(--line);padding:15px 0}
+summary small{float:right;letter-spacing:0}
+label{display:grid;gap:5px;color:var(--soft);font-size:13px;min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}select,input{width:100%;min-width:0}.filters label:nth-child(2){flex:1 1 215px}
+input,select,button{border:1px solid #acbcb8;padding:10px;background:#fff;border-radius:5px;color:var(--ink);font:inherit;min-height:43px}
+button{cursor:pointer;color:var(--sea);font-size:14px;font-weight:650}button:hover{background:#e3ece4}
+input,select{font-size:16px;max-width:100%}
+.filters{display:flex;gap:10px;align-items:end;margin:15px 0;flex-wrap:wrap}.filters>label:first-child{flex:1 1 265px}
+.folder{display:grid;grid-template-columns:1fr auto;gap:5px 18px;align-items:center;padding:11px 0 11px 26px}
+.folder + .folder{border-top:1px dotted var(--line)}.folder a{font-size:15px}
+.doc{padding:16px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.doc h3{margin:5px 0}
+.doc .row{font-size:14px;margin-top:9px}.doc p{max-width:100ch}
+.badge{font-size:12px;font-weight:650;color:var(--alert);background:#fae7d9;padding:3px 8px;border-radius:4px}
+.review{background:#deede4;color:var(--sea)}.planned{background:#e0e6f0;color:var(--ink)}
+.path{font:13px/1.6 ui-monospace,monospace;color:var(--soft);overflow-wrap:anywhere;display:block}
+#count{font-weight:600;color:var(--soft);font-size:14px;margin:12px 0}footer{margin-top:40px;padding-bottom:28px;color:var(--soft);font-size:13px}
+footer div{border-top:1px solid var(--line);padding-top:14px}.quick{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
+@media(max-width:740px){.cols{display:block}aside{margin-top:16px}header>div{align-items:start;flex-direction:column}nav{gap:5px 18px}nav a{font-size:14px}
+.folder{padding-left:0;grid-template-columns:1fr}.filters label,.filters label:nth-child(2){flex:1 1 100%}summary small{float:none;padding-left:8px}.route{gap:5px;grid-template-columns:24px 1fr}}
+</style></head>
+<body>
+<header><div><div><small>CAT_CAS &nbsp; / &nbsp; Research map</small><h1>Birth of a Compass</h1></div>
+<a href="README.md">Read the project guide ↗</a></div></header>
+<main><nav aria-label="Index">
+<a href="#home">Start here</a><a href="#gates">Research gates</a><a href="#reports">Reports</a><a href="#readers">Readers</a><a href="#files">All files</a>
+</nav>
+<section id="content"></section>
+<noscript>JavaScript is needed for filtering. The <a href="README.md">Markdown directory</a> lists every folder.</noscript>
+</main><footer><div id="version"></div></footer>
+<script type="application/json" id="catalog">@@DATA@@</script>
+<script>
+'use strict';
+const db=JSON.parse(document.getElementById('catalog').textContent);
+const view=document.getElementById('content');
+const core='compass-counterfactual', records='knowability_reports/', readers='self_expanding_compass/';
+const fileList=Object.entries(db.files).flatMap(([dir,names])=>names.map(name=>dir?dir+'/'+name:name));
+const areas=Object.values(db.folders).flat();
+const counts={};
+for(const path of fileList){const name=path.split('/')[0];counts[name]=(counts[name]||0)+1}
+function node(tag,txt,cls){
+  const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;
+}
+function block(cls,...children){const n=node('div',undefined,cls);n.append(...children);return n}
+function link(title,path,cls){
+  const a=node('a',title,cls);
+  a.href=path.startsWith('#')?path:path.split('/').map(encodeURIComponent).join('/');
+  return a;
+}
+function button(title,f){const b=node('button',title);b.onclick=f;return b}
+function option(label,items){
+  const s=node('select');
+  for(const [value,txt] of items){const item=node('option',txt);item.value=value;s.append(item)}
+  const l=node('label',label);l.append(s);return [l,s]
+}
+function inputLabel(input){const l=node('label','Search');l.append(input);return l}
+function route(i,title,desc,path){
+  const n=block('',link(title,path),node('p',desc));return block('route',node('span',String(i).padStart(2,'0'),'num'),n)
+}
+const jumps=[
+ ['What can an observer know?', 'Start with two worlds that return identical observations.',records+'THE_GEOMETRY_OF_KNOWABILITY.md'],
+ ['Which geometry is being measured?', 'Separate the state space from the set of attainable confidence curves.','geometry_of_knowability/README.md'],
+ ['What can the learner keep?', 'Follow a measurement from EIGEN_BUDDY through verification and restart.',readers+'README.md'],
+ ['Can a fixed script look autonomous?', 'A counterexample to counting steps as discoveries.',records+'suture.md'],
+ ['Can it predict an unseen edit?', 'Compare an engineered representation with an arithmetic search on the same archived models.',records+'register.md']
+];
+function home(){
+  const path=block('',block('row bar',node('h2','A first reading'),node('small','15 minutes')));
+  jumps.forEach(([title,desc,url],i)=>path.append(route(i+1,title,desc,url)));
+  const aside=node('aside');
+  aside.append(node('small','Strategy review  /  Gate 104'),node('h2','Which mistakes matter?'),
+    node('p','The learned programs got 220 more complete forecasts right than the engineered map. They also missed 18 more broken repairs. Three of four comparisons fell short.'),
+    link('See the four comparisons ↗',records+'register_chart.png'),
+    node('p','A stronger next target would reward catching failures under a fixed verification budget. No new study is running from this proposal.'),
+    block('quick',link('103 · Engineered',records+'section.md'),link('104 · Learned',records+'register.md')));
+  view.append(block('cols',path,aside),
+    block('quick',link('Original study','ORIGINS.md'),link('Illustrated review through 083',records+'Geometry_of_Knowability.pdf'),link('Methods and evidence',records+'README.md')),
+    block('row bar band',node('h2','Folder directory'),node('small',areas.length+' folders by question')),
+    node('p','Expand a topic for the entry reports. Follow a file count to browse the original folder and its subfolders.','intro'));
+  for(const [topic,dirs] of Object.entries(db.folders)){
+    const d=node('details'),s=node('summary',topic);s.append(node('small',dirs.length+' folders'));d.append(s);
+    for(const f of dirs){
+      const read=f+'/README.md';
+      const entry=read in db.titles?link(db.titles[read],read):link('Audits of the CatOS handoff and bridge','#files/'+f);
+      d.append(block('folder',block('',entry,node('span',f,'path')),link(counts[f].toLocaleString('en-US')+' files →','#files/'+f)))
+    }
+    view.append(d)
+  }
+}
+
+const normalized=s=>s.toLowerCase().replace(/[_./-]+/g,' ');
+function match(haystack,query){const text=normalized(haystack);return normalized(query).trim().split(/\s+/).every(word=>text.includes(word))}
+function gateCard(g){
+  const box=node('article',undefined,'doc');
+  const state={STOP_LOCAL_TUNING:['Stopped',''],ELIGIBLE_FOR_REVIEW:['Eligible for review','review'],PLANNED:['Planned','planned']}[g.state];
+  const status=block('row',node('span',g.key,'path'),node('span',state[0],'badge '+state[1]),
+    node('small',g.current?'Latest in lane':'Historical'));
+  const heading=g.report?db.titles[g.report]:g.objective;
+  box.append(status,node('h3',heading));
+  if(g.report)box.append(node('p',g.objective));
+  const links=block('row');
+  if(g.report)links.append(link('Report · '+g.report.split('/').pop(),g.report));
+  if(g.source)links.append(link('Source · '+g.source.split('/').pop(),g.source));
+  if(g.plan)links.append(link('Plan','../../../'+g.plan));
+  if(g.kind!=='plan')links.append(link(g.kind==='stop'?'Stop record':'Result','../../../'+g.result));
+  if(g.evidence)links.append(link('Evidence','../../../'+g.evidence));
+  links.append(link('Folder','#files/'+g.scope));
+  box.append(links);
+  if(g.why.length)box.append(node('p','Recorded reasons · '+g.why.join(' · ')));
+  return box;
+}
+function filesCard(path){
+  const label=db.titles[path]||path.split('/').pop();
+  const box=node('article',undefined,'doc');
+  const folder=path.split('/').slice(0,-1).join('/');
+  const related=db.gates.filter(g=>g.report===path);
+  box.append(link(label,path),node('span',path,'path'));
+  const more=block('row');
+  if(folder)more.append(link('Browse this folder','#files/'+folder));
+  for(const g of related)more.append(link(g.key,'#gates/'+g.key));
+  if(more.childNodes.length)box.append(more);
+  return box;
+}
+function kind(path){
+  if(/\.(md|pdf|html)$/i.test(path))return 'Read';
+  if(/\.(py|sh|rs|c|cpp|h|js)$/i.test(path))return 'Code';
+  if(path.endsWith('.lean'))return 'Lean';
+  if(path.endsWith('.holo'))return '.holo';
+  if(/\.(png|svg|jpg)$/i.test(path))return 'Figures';
+  if(/\.(json|jsonl|tsv|csv|sha256|pin)$/i.test(path))return 'Records';
+  return 'Other';
+}
+function search(mode,suffix){
+  const gate=mode==='gates',all=mode==='files';
+  const q=node('input');q.type='search';q.placeholder=gate?'104, Folio, reuse, active reads…':'question, name, folder or file…';
+  const gates=db.gates.slice().sort((a,b)=>a.key.split('/')[0].localeCompare(b.key.split('/')[0])||b.key.localeCompare(a.key));
+  const list=gate?gates:all?fileList:Object.keys(db.titles).filter(p=>p.startsWith(mode==='reports'?records:readers));
+  const heading={gates:'Research gates',reports:'Reports and protocols',readers:'Self-expanding Compass',files:'All files'}[mode];
+  const note={gates:'Each lane numbers its own trials. Eligibility is a historical decision, not a claim of autonomy. A stop may record an interruption. Select all lanes to include parallel work.',
+    reports:'Documents in knowability_reports. Search by title or study name. The decision links use the official register.',
+    readers:'Reader numbers differ from gate numbers. Reader 84, for example, belongs to semiosis gate 007. Search by question or folder.',
+    files:'All tracked Compass paths at the snapshot, excluding this generated page. Select a folder to include its descendants.'}[mode];
+  const folderList=all?Object.keys(db.files).filter(Boolean).sort():[...new Set(list.map(p=>typeof p==='string'?p.split('/').slice(0,-1).join('/'):'').filter(Boolean))].sort();
+  const lanes=[...new Set(gates.map(g=>g.key.split('/')[0]))];
+  const [label,scope]=option(gate?'Lane':'Folder',gate?[['','All lanes'],...lanes.map(x=>[x,x])]:[['','All folders'],...folderList.map(f=>[f,f.replace(mode==='readers'?readers:mode==='reports'?records:'','')])]);
+  const states=[['','Any decision'],['STOP_LOCAL_TUNING','Stopped'],['ELIGIBLE_FOR_REVIEW','Eligible for review'],['PLANNED','Planned']];
+  const roles=[['','All types'],...['Read','Code','Records','Lean','.holo','Figures','Other'].map(t=>[t,t])];
+  const [label2,filter]=option(gate?'Decision':'Type',gate?states:roles);
+  if(gate)scope.value=suffix?suffix.split('/')[0]:core;
+  if(gate&&suffix)q.value=suffix;
+  if(all&&suffix)scope.value=suffix;
+  const count=node('div');count.id='count';count.setAttribute('aria-live','polite');
+  const box=block(''),toolbar=block('filters',inputLabel(q),label);
+  if(gate||all)toolbar.append(label2);
+  toolbar.append(button('Clear',()=>{q.value='';filter.value='';scope.value='';draw()}));
+  view.append(node('h2',heading),node('p',note,'intro'),toolbar,count,box);
+  function draw(){
+    const hits=list.filter(item=>{
+      if(gate){
+        const s=[item.key,item.objective,item.source,item.report,db.titles[item.report],item.evidence,item.scope,...item.why].join(' ');
+        return (!scope.value||item.key.startsWith(scope.value+'/'))&&(!filter.value||item.state===filter.value)&&match(s,q.value)
+      }
+      return (!scope.value||item.startsWith(scope.value+'/'))&&(!all||!filter.value||kind(item)===filter.value)&&match(item+' '+(db.titles[item]||''),q.value)
+    });
+    count.textContent=hits.length.toLocaleString('en-US')+(hits.length===1?' result':' results');
+    if(gate)count.textContent+=' · '+hits.filter(g=>g.state==='ELIGIBLE_FOR_REVIEW').length+' eligible when scored · '+hits.filter(g=>g.state==='STOP_LOCAL_TUNING').length+' stopped';
+    box.replaceChildren();
+    if(!hits.length)box.append(node('p','Clear the filters or search all files.'));
+    let offset=0;
+    function batch(){
+      const end=Math.min(hits.length,offset+40);
+      for(;offset<end;offset++)box.append(gate?gateCard(hits[offset]):filesCard(hits[offset]));
+      if(end<hits.length){
+        const more=button('Show more · '+(hits.length-end).toLocaleString('en-US')+' remaining',()=>{more.remove();batch()});
+        box.append(more);
+      }
+    }
+    batch()
+  }
+  q.oninput=draw;scope.onchange=draw;filter.onchange=draw;draw()
+}
+function render(){
+  const [id,...tail]=location.hash.slice(1).split('/');
+  const mode=['gates','reports','readers','files'].includes(id)?id:'home';
+  for(const a of document.querySelectorAll('nav a')){
+    if(a.hash==='#'+mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+  }
+  view.replaceChildren();
+  if(mode==='home')home();else search(mode,decodeURIComponent(tail.join('/')));
+  window.scrollTo(0,0)
+}
+document.getElementById('version').textContent='Snapshot '+db.head.slice(0,9)+'  ·  '+fileList.length.toLocaleString('en-US')+' tracked files  ·  '+db.gates.length+' gate records  ·  Links open the local checkout. Drafts are excluded.';
+window.addEventListener('hashchange',render);render();
+</script></body></html>

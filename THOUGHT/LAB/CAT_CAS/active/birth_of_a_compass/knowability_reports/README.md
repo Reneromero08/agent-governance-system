@@ -1,5 +1,52 @@
 # The Geometry of Knowability · Lab reports
 
+[Compass home](../README.md) · [Find a gate by number, question or filename](../COMPASS.html#gates) · [Browse all the reports](../COMPASS.html#reports)
+
+## How to review the record
+
+Research-Gate: diagnostic index of historical decisions through compass-counterfactual/104. No current promotion.
+
+The names are study labels. The numbers below belong to `compass-counterfactual`.
+A reader number, a Primon study number and a gate number can refer to different experiments.
+The [register](../COMPASS.html#gates) links to the [official records](../../../../_research/gates/compass-counterfactual/).
+A stopped run can still contain a useful counterexample. Some runs stopped before scoring.
+
+| Gates | Question | Suggested entry |
+|---|---|---|
+| 001–012 | What does a failed action reveal? | [Regret](regret.md) and [Graft](graft.md) |
+| 013–020 | Can a discovery make a new experiment possible? | [Kiln](kiln.md), [Keystone](keystone.md) and [Folio](folio.md) |
+| 021–034 | Can the learner change its language and its questions? | [Protocol language](protocol_language.md), [Rivals](rivals.md) and the [administrative stop for 034](../../../../_research/gates/compass-counterfactual/034.stop.json) |
+| 035–056 | Can failures change what the learner remembers or measures? | [Bytecode](bytecode.md), [relevance](relevance.md), [active reads](active_reads.md) and [Recourse](recourse.md) |
+| 057–068 | When is feedback essential? | [Twill](twill.md), [Damask](damask.md) and the [fixed-script counterexample](suture.md) |
+| 069–084 | Can one measurement enable another? | [Shelf](shelf.md), [Heron](heron.md) and [Maple](maple.md) |
+| 085–102 | What survives a real model handoff? | [First CatOS failure](scientist.md), [Afterimage](afterimage.md), [Faultline](faultline.md) and [Recast](recast.md) |
+| 103–104 | Can it predict unseen interventions? | [Blind grouping](section.md) and [arithmetic reuse](register.md) |
+
+### Compare the same archive under three access rules
+
+| Study | Available to the learner or analyst | Evidence |
+|---|---|---|
+| [Retrospective calculation](phase_slabs.md) | Analyst saw original and exported model state | [Witness](phase_witness.py) · [calculations](phase_slabs.json) |
+| [103](section.md) | Anonymous inputs and responses, with engineered grouping among the options | [Reader](section_reader.py) · [forecasts](section_forecasts.json) · [checker](section_verify.py) |
+| [104](register.md) | Same anonymous training data, with arithmetic construction and a reuse rule | [Reader](register_reader.py) · [forecasts](register_forecasts.json) · [checker](register_verify.py) |
+
+For a fair comparison, use the [104 score table](register_chart.png). It evaluates both predictors on the same new interventions. The two original test sets differ.
+
+### Six historical review decisions
+
+Of 104 registrations, six reached the review threshold when scored. The other 98 stopped. Earlier eligibility has no continuing authority. Open the reports to check exactly what each result depended on.
+
+- [013 · Kiln](kiln.md) used a measured result to make another input.
+- [017 · Keystone](keystone.md) inferred necessary choices under a monotonicity promise.
+- [020 · Folio](folio.md) retained installations across tasks. Both arms used the same symbolic planner.
+- [057 · Twill](twill.md) turned local signal histories into addresses.
+- [059 · Damask](damask.md) changed what four bits could distinguish.
+- [103 · Section](section.md) found shared directions under a supplied fitting procedure.
+
+## Earlier overview and subject guide
+
+The illustrated overview ends at 083. The original subject index and the expanded data links below remain useful for looking up claims by failure mode.
+
 [Maple · when two individually uninformative measurements matter together](maple.md) follows up on page 12. The learner recovered both necessary sensors. Its fixed cutoff failed to transfer reliably.
 
 **[Final report through Compass gate 083](Geometry_of_Knowability.pdf)** · A 14-page synthesis of what an observer can distinguish, interpret and use. Page 9 compares real reply histories. Page 12 shows why two individually uninformative measurements can settle a question together. [Rebuild the figures and report](build_knowability_report.py) here with `python3 -B build_knowability_report.py` using NumPy, ReportLab and the system DejaVu fonts.
