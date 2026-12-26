@@ -5,6 +5,12 @@ connections with HiGHS, checks witness values using exact rationals, and
 asks Lean to verify concrete arithmetic on selected paths. It also checks
 that evidence still matches the mechanism and numerical results that sealed it.
 
+📌 **P0 · [Safe forgetting](OBLIGATIONS.md)**. Find the minimum clean
+memory needed at a cut to preserve future answers and restore every borrowed
+tape. The same library includes interruption repair, Compass survival and
+optimal decoder proofs. Try `python3 -B -m FORMALGEN.formalgen.obligations --demo`
+from the Lab root.
+
 📌 **P0 · [Recovery certificates](RECOVERY.md)**. Experiment 32 adds four
 Lean results and separates theoretical attainability, executable recovery
 on the surviving registers and recovery within an explicit resource budget.
@@ -149,6 +155,11 @@ without changing the frozen Wave 13 catalogue. It also checks exact
 receiver programs against the original integer simulator. Use
 `python3 -B -m FORMALGEN.formalgen.recovery --verify` to recheck every
 recovery statement and its axiom report with the pinned kernel.
+
+The [obligation library](formalgen/obligation_library.py) can compose
+the original results with [four new modules](OBLIGATIONS.md). Run
+`python3 -B -m FORMALGEN.formalgen.obligations --verify` to check their
+statements and the coefficient matrix against Experiment 32.
 
 ### Compass observations
 

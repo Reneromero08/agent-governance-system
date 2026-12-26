@@ -1,0 +1,250 @@
+{
+  "forget": {
+    "proof": {
+      "axiom_report": "67f2e7567cc1db839572aafe886e9d9c3cedd80d6417c8c52d7ffdae0b3738af",
+      "certificate": "b6415f7c148b68213c5489bfc8e19dead4975d40b7833be65f34a67101ae4a59",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 7318
+    },
+    "source": "8b0178c535f2ff2306ea3f2884913a1756749096772607cc6936b598dfc5e77a",
+    "theorems": {
+      "change_debt": {
+        "binders": "{D : Type} (old new : FormalGen.Forget.Move D) (d : D)",
+        "lean": "FormalGen.Forget.change_debt",
+        "named": false,
+        "proposition": "new.undo (new.run (old.undo (old.run d))) = d"
+      },
+      "checked_minimum": {
+        "binders": "(xs : List FormalGen.Forget.Row) (n k bits : Nat) (codes : List (List Nat)) (book : FormalGen.Forget.Dictionary) (collision : Option (Nat × Nat × Nat)) (checked : FormalGen.Forget.checkPlan xs n k bits codes book collision = true)",
+        "lean": "FormalGen.Forget.checked_minimum",
+        "named": true,
+        "proposition": "(∀ (m : Nat), FormalGen.Forget.Fits FormalGen.Forget.request xs (List.range n) m ↔ k ≤ m) ∧ FormalGen.Forget.Fits FormalGen.Forget.request xs (List.range n) (2 ^ bits) ∧ ∀ (b : Nat), b < bits → ¬FormalGen.Forget.Fits FormalGen.Forget.request xs (List.range n) (2 ^ b)"
+      },
+      "mem_unique": {
+        "binders": "{R : Type} [DecidableEq R] (r : R) (xs : List R)",
+        "lean": "FormalGen.Forget.mem_unique",
+        "named": false,
+        "proposition": "r ∈ FormalGen.Forget.unique xs ↔ r ∈ xs"
+      },
+      "minimum_labels": {
+        "binders": "{X D R : Type} [DecidableEq R] (req : X → D → R) (xs : List X) (zs : List D) (k : Nat)",
+        "lean": "FormalGen.Forget.minimum_labels",
+        "named": true,
+        "proposition": "FormalGen.Forget.Fits req xs zs k ↔ FormalGen.Forget.width req xs zs ≤ k"
+      },
+      "predictive_iff": {
+        "binders": "{X A D : Type} (F : X → A) (P : X → FormalGen.Forget.Move D)",
+        "lean": "FormalGen.Forget.predictive_iff",
+        "named": true,
+        "proposition": "(FormalGen.Forget.Safe F P fun x x_1 => F x) ↔ ∀ (x y : X), F x = F y → (P x).run = (P y).run"
+      },
+      "safe_iff": {
+        "binders": "{X A D L : Type} (F : X → A) (P : X → FormalGen.Forget.Move D) (label : X → D → L)",
+        "lean": "FormalGen.Forget.safe_iff",
+        "named": true,
+        "proposition": "FormalGen.Forget.Safe F P label ↔ ∀ (x y : X) (z : D), label x z = label y z → FormalGen.Forget.due F P x z = FormalGen.Forget.due F P y z"
+      },
+      "unique_nodup": {
+        "binders": "{R : Type} [DecidableEq R] (xs : List R)",
+        "lean": "FormalGen.Forget.unique_nodup",
+        "named": false,
+        "proposition": "(FormalGen.Forget.unique xs).Nodup"
+      },
+      "width_le": {
+        "binders": "{X D R : Type} [DecidableEq R] (req : X → D → R) (xs : List X) (zs : List D) (k : Nat)",
+        "lean": "FormalGen.Forget.width_le",
+        "named": false,
+        "proposition": "FormalGen.Forget.width req xs zs ≤ k ↔ ∀ (z : D), z ∈ zs → (FormalGen.Forget.table req xs z).length ≤ k"
+      }
+    }
+  },
+  "interrupt": {
+    "proof": {
+      "axiom_report": "f6edad25cfa63451058d9b01d28ed40f1acaa35826fb19537b8adb477491a157",
+      "certificate": "487f725a1464b8e12d7f37fc869c3fcdb8eb3e6ecd93c614ef5d54f96cba70d6",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 2779
+    },
+    "source": "c8eec6efd9aac61cb82cc46cbbe628da662d9da697760dc87f1469ba4b9c7ad0",
+    "theorems": {
+      "complete_table": {
+        "binders": "(rows : List FormalGen.Interrupt.Term) (d : Fin 4) (target : Nat)",
+        "lean": "FormalGen.Interrupt.complete_table",
+        "named": true,
+        "proposition": "List.foldl FormalGen.Interrupt.step (↑d, target) (FormalGen.Interrupt.program rows) = (↑d, FormalGen.Interrupt.direct rows target)"
+      },
+      "edge_invariant": {
+        "binders": "(w : Fin 16) (e : Fin 4)",
+        "lean": "FormalGen.Interrupt.edge_invariant",
+        "named": false,
+        "proposition": "↑w ^^^ 5 * ↑e < 16 ∧ FormalGen.Interrupt.repair (↑w ^^^ 5 * ↑e) = FormalGen.Interrupt.repair ↑w"
+      },
+      "every_cut": {
+        "binders": "(ops : List FormalGen.Interrupt.Op) (n target : Nat) (d : Fin 4)",
+        "lean": "FormalGen.Interrupt.every_cut",
+        "named": true,
+        "proposition": "FormalGen.Interrupt.abortAt ops n (↑d, target) = (↑d, none)"
+      },
+      "prefix_invariant": {
+        "binders": "(ops : List FormalGen.Interrupt.Op) (s : FormalGen.Interrupt.State) (h : s.fst < 16)",
+        "lean": "FormalGen.Interrupt.prefix_invariant",
+        "named": false,
+        "proposition": "(List.foldl FormalGen.Interrupt.step s ops).fst < 16 ∧ FormalGen.Interrupt.repair (List.foldl FormalGen.Interrupt.step s ops).fst = FormalGen.Interrupt.repair s.fst"
+      },
+      "square_closed": {
+        "binders": "(target tag : Nat) (d : Fin 4) (a b : Bool)",
+        "lean": "FormalGen.Interrupt.square_closed",
+        "named": false,
+        "proposition": "List.foldl FormalGen.Interrupt.step (↑d, target) (FormalGen.Interrupt.square a b tag) = (↑d, if (a && b) = true then target ^^^ tag else target)"
+      },
+      "torn_update_fails": {
+        "binders": "",
+        "lean": "FormalGen.Interrupt.torn_update_fails",
+        "named": false,
+        "proposition": "FormalGen.Interrupt.repair (0 ^^^ 1) ≠ 0"
+      }
+    }
+  },
+  "optimal": {
+    "proof": {
+      "axiom_report": "6cd88ca6d81a9cb8bf66383a229a525731f8969ac6716879aaf6127ff0a1dd5f",
+      "certificate": "4412ebadf392653b239b71c66c586ff9d4082edca28e9126662e35f35adbc593",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 8414
+    },
+    "source": "ce124ee5202d403f4a19c5b6926042058d7f9a4b81907371f193f6ab8a271309",
+    "theorems": {
+      "attained_optimum": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {n : Nat} (price : FormalGen.Optimal.Column R n → R) (Y : FormalGen.Optimal.Matrix R n) (dual : FormalGen.Optimal.Feasible Y price) (program : List (FormalGen.Optimal.Column R n)) (ok : FormalGen.Optimal.TP program) (tight : FormalGen.Optimal.total program price = FormalGen.Optimal.trace Y)",
+        "lean": "FormalGen.Optimal.attained_optimum",
+        "named": true,
+        "proposition": "FormalGen.Optimal.TP program ∧ ∀ (vs : List (FormalGen.Optimal.Column R n)), FormalGen.Optimal.TP vs → FormalGen.Optimal.total vs price ≤ FormalGen.Optimal.total program price"
+      },
+      "decoder_tp": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R]",
+        "lean": "FormalGen.Optimal.decoder_tp",
+        "named": false,
+        "proposition": "FormalGen.Optimal.TP FormalGen.Optimal.decoder"
+      },
+      "energy_sum": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {n : Nat} (Y : FormalGen.Optimal.Matrix R n) (vs : List (FormalGen.Optimal.Column R n))",
+        "lean": "FormalGen.Optimal.energy_sum",
+        "named": false,
+        "proposition": "FormalGen.Optimal.total vs (FormalGen.Optimal.energy Y) = FormalGen.Optimal.contract Y (FormalGen.Optimal.gram vs)"
+      },
+      "flag_dual": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R]",
+        "lean": "FormalGen.Optimal.flag_dual",
+        "named": false,
+        "proposition": "FormalGen.Optimal.Feasible FormalGen.Optimal.upper FormalGen.Optimal.flagPrice"
+      },
+      "flag_matrix_optimal": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R]",
+        "lean": "FormalGen.Optimal.flag_matrix_optimal",
+        "named": true,
+        "proposition": "FormalGen.Optimal.TP FormalGen.Optimal.decoder ∧ FormalGen.Optimal.total FormalGen.Optimal.decoder (FormalGen.Optimal.quadratic FormalGen.Optimal.coefficient) = 5 / 8 ∧ ∀ (vs : List (FormalGen.Optimal.Column R 3)), FormalGen.Optimal.TP vs → FormalGen.Optimal.total vs (FormalGen.Optimal.quadratic FormalGen.Optimal.coefficient) ≤ 5 / 8"
+      },
+      "flag_price_matrix": {
+        "binders": "{R : Type} [Lean.Grind.Field R] (v : FormalGen.Optimal.Column R 3)",
+        "lean": "FormalGen.Optimal.flag_price_matrix",
+        "named": false,
+        "proposition": "FormalGen.Optimal.quadratic FormalGen.Optimal.coefficient v = FormalGen.Optimal.flagPrice v"
+      },
+      "flag_slack": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (v : FormalGen.Optimal.Column R 3)",
+        "lean": "FormalGen.Optimal.flag_slack",
+        "named": false,
+        "proposition": "FormalGen.Optimal.energy FormalGen.Optimal.upper v - FormalGen.Optimal.flagPrice v = (FormalGen.Optimal.norm ((v false 0).fst - (v true 1).fst, (v false 0).snd - (v true 1).snd) + 2 * FormalGen.Optimal.norm (v true 0) + 2 * FormalGen.Optimal.norm (v false 1)) / 8"
+      },
+      "flagged_optimal": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R]",
+        "lean": "FormalGen.Optimal.flagged_optimal",
+        "named": false,
+        "proposition": "FormalGen.Optimal.TP FormalGen.Optimal.decoder ∧ FormalGen.Optimal.total FormalGen.Optimal.decoder FormalGen.Optimal.flagPrice = 5 / 8 ∧ ∀ (vs : List (FormalGen.Optimal.Column R 3)), FormalGen.Optimal.TP vs → FormalGen.Optimal.total vs FormalGen.Optimal.flagPrice ≤ 5 / 8"
+      },
+      "norm_nonneg": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (x : R × R)",
+        "lean": "FormalGen.Optimal.norm_nonneg",
+        "named": false,
+        "proposition": "0 ≤ FormalGen.Optimal.norm x"
+      },
+      "one_entry": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {n : Nat} (i : Fin n) (f : Fin n → R) (xs : List (Fin n)) (h : xs.Nodup)",
+        "lean": "FormalGen.Optimal.one_entry",
+        "named": false,
+        "proposition": "(FormalGen.Optimal.total xs fun j => if i = j then f j else 0) = if i ∈ xs then f i else 0"
+      },
+      "total_add": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {T : Type} (xs : List T) (f g : T → R)",
+        "lean": "FormalGen.Optimal.total_add",
+        "named": false,
+        "proposition": "(FormalGen.Optimal.total xs fun x => f x + g x) = FormalGen.Optimal.total xs f + FormalGen.Optimal.total xs g"
+      },
+      "total_three": {
+        "binders": "{R : Type} [Lean.Grind.Field R] (f : Fin 3 → R)",
+        "lean": "FormalGen.Optimal.total_three",
+        "named": false,
+        "proposition": "FormalGen.Optimal.total (List.finRange 3) f = f 0 + f 1 + f 2"
+      },
+      "total_zero": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {T : Type} (xs : List T)",
+        "lean": "FormalGen.Optimal.total_zero",
+        "named": false,
+        "proposition": "(FormalGen.Optimal.total xs fun x => 0) = 0"
+      },
+      "tp_trace": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {n : Nat} (Y : FormalGen.Optimal.Matrix R n) (vs : List (FormalGen.Optimal.Column R n)) (tp : FormalGen.Optimal.TP vs)",
+        "lean": "FormalGen.Optimal.tp_trace",
+        "named": false,
+        "proposition": "FormalGen.Optimal.total vs (FormalGen.Optimal.energy Y) = FormalGen.Optimal.trace Y"
+      },
+      "weak_duality": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {n : Nat} (price : FormalGen.Optimal.Column R n → R) (Y : FormalGen.Optimal.Matrix R n) (dual : FormalGen.Optimal.Feasible Y price) (vs : List (FormalGen.Optimal.Column R n)) (tp : FormalGen.Optimal.TP vs)",
+        "lean": "FormalGen.Optimal.weak_duality",
+        "named": true,
+        "proposition": "FormalGen.Optimal.total vs price ≤ FormalGen.Optimal.trace Y"
+      }
+    }
+  },
+  "survival": {
+    "proof": {
+      "axiom_report": "c7f6982074d0a99fbb8d9199137ffdf2b80abd4a52f981b54d8c548ac0d16de4",
+      "certificate": "5bca5fabc83e65cbbfc5a6f204bf30c3dd4ca4fe394f50193ed2f6487df74214",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 3046
+    },
+    "source": "6d562153fba193f5cf1d68a091318fdf1f827ead3b779fdac4391f36847f7eb1",
+    "theorems": {
+      "adjacent_cost": {
+        "binders": "(low q : Nat) (distinguish : ¬(q ≤ low ↔ q ≤ low + 1))",
+        "lean": "FormalGen.Survival.adjacent_cost",
+        "named": false,
+        "proposition": "q = low + 1 ∧ low + 1 - q = 0"
+      },
+      "exact_report": {
+        "binders": "(M fee tail n r k spent bits : Nat) (residue : r < M) (margin : n * fee + tail < r)",
+        "lean": "FormalGen.Survival.exact_report",
+        "named": true,
+        "proposition": "FormalGen.Survival.report bits (FormalGen.Survival.search M fee tail n r (r + k * M) spent).snd = if k < n ∧ spent + (r + k * M) < 2 ^ bits then some (spent + (r + k * M)) else none"
+      },
+      "only_next_fee_fails": {
+        "binders": "",
+        "lean": "FormalGen.Survival.only_next_fee_fails",
+        "named": false,
+        "proposition": "1 < 2 ∧ FormalGen.Survival.search 3 1 0 2 2 5 0 = (0, some 5)"
+      },
+      "sharp_margin": {
+        "binders": "(M fee tail n r spent : Nat) (residue : r < M)",
+        "lean": "FormalGen.Survival.sharp_margin",
+        "named": true,
+        "proposition": "(∀ (k : Nat), 0 < (FormalGen.Survival.search M fee tail n r (r + k * M) spent).fst) ↔ n * fee + tail < r"
+      },
+      "survival_and_discovery": {
+        "binders": "(M fee tail n r k spent : Nat) (residue : r < M) (margin : n * fee + tail < r)",
+        "lean": "FormalGen.Survival.survival_and_discovery",
+        "named": true,
+        "proposition": "have out := FormalGen.Survival.search M fee tail n r (r + k * M) spent; 0 < out.fst ∧ out.snd = if k < n then some (spent + (r + k * M)) else none"
+      }
+    }
+  }
+}

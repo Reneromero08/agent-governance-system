@@ -1,0 +1,106 @@
+{
+  "plan": {
+    "labels": 3,
+    "bits": 2,
+    "predictive_safe": false,
+    "collision": [
+      1,
+      2,
+      0
+    ],
+    "inverse": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "encode": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "decode": [
+      [
+        [
+          [
+            0,
+            1
+          ],
+          0
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          0
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          0
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          1
+        ]
+      ]
+    ]
+  },
+  "proof": {
+    "certificate": "a5f491204b8f8df82a98ab85e832e241ca8890fbead4675799307c5f311d8728",
+    "public": [
+      "FormalGen.Forget.safe_iff",
+      "FormalGen.Forget.predictive_iff",
+      "FormalGen.Forget.change_debt",
+      "FormalGen.Forget.mem_unique",
+      "FormalGen.Forget.unique_nodup",
+      "FormalGen.Forget.width_le",
+      "FormalGen.Forget.minimum_labels",
+      "FormalGen.Forget.checked_minimum",
+      "FormalGen.Forget.submitted_cut",
+      "FormalGen.Forget.submitted_minimum"
+    ],
+    "kernel": "lean_kernel_verified",
+    "source_bytes": 8030,
+    "axiom_report": "b4d45bc5e9d6482387b145aae82c037707f430ff286395b1a5d49b4336c84a81"
+  }
+}

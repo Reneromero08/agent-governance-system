@@ -26,6 +26,10 @@ Research-Gate: diagnostic roadmap and prior evidence only. No new performance cl
 
 - [x] 📌 **KBQA · [P0 recovery certificates verified](../FORMALGEN/RECOVERY.md).** [Four Lean results](../FORMALGEN/formalgen/recovery_catalogue.json) · [Nine decisions](../FORMALGEN/recovery_receipt.json) · [Board](../_refactor/handoffs/KBQA-20261226090512.md). FormalGen now separates attainable Bell overlap, a working survivor-only program and an explicit resource budget. The sequential bound concerns retained support. The Experiment 32 timing stop stands.
 
+### 📌 P0 FormalGen · Safe forgetting
+
+- [x] 📌 **KBQA** · [Safe forgetting and interruption repair](../FORMALGEN/OBLIGATIONS.md) (P0), Compass survival and decoder optimality (P1). [34 kernel-checked theorems](../FORMALGEN/obligation_verification.json) · [Finite cut](../FORMALGEN/forgetting_receipt.json) · [Board](../_refactor/handoffs/KBQA-20261226092529.md).
+
 ### 📌 Wave 13 · KBQA · QCH theorem library and blind transfer in FormalGen
 
 - [x] 📌 **KBQA · library integrated and trial replayed.** [Persistent goal](wave13_transfer/GOAL.md)

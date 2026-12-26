@@ -38,13 +38,18 @@ MODULES = {
 class RecoveryLibrary(TheoremLibrary):
     """Use the existing source loader, declaration audit and live kernel contract."""
 
+    def groups(self):
+        """Each extension keeps its own source pins and independent catalogue."""
+        return ((MODULES, CATALOGUE, CATALOGUE_SHA256),)
+
     def __init__(self):
         super().__init__()
-        require(MODULES.keys().isdisjoint(self.manifest), "recovery module name collision")
-        self.manifest.update(MODULES)
+        for modules, _, _ in self.groups():
+            require(modules.keys().isdisjoint(self.manifest), "extension module name collision")
+            self.manifest.update(modules)
 
     def inspect(self, module):
-        if module not in MODULES:
+        if not any(module in group for group, _, _ in self.groups()):
             return super().inspect(module)
         proof = self.certify([module])
         names = proof.pop("public")
@@ -60,22 +65,25 @@ class RecoveryLibrary(TheoremLibrary):
 
     def lookup(self, identifier):
         module, name = identifier.split(".", 1)
-        if module not in MODULES:
-            return super().lookup(identifier)
-        entry = self.manifest[module]
-        hashed(ROOT/entry["path"], entry["sha256"])
-        catalog = json.loads(hashed(CATALOGUE, CATALOGUE_SHA256))
-        require(catalog[module]["source"] == entry["sha256"], "stale recovery catalogue")
-        return catalog[module]["theorems"][name]
+        for modules, path, digest in self.groups():
+            if module in modules:
+                entry = self.manifest[module]
+                hashed(ROOT/entry["path"], entry["sha256"])
+                catalog = json.loads(hashed(path, digest))
+                require(catalog[module]["source"] == entry["sha256"], "stale extension catalogue")
+                return catalog[module]["theorems"][name]
+        return super().lookup(identifier)
 
     def verify(self):
-        catalogue = json.loads(hashed(CATALOGUE, CATALOGUE_SHA256))
-        require(catalogue.keys() == MODULES.keys(), "unexpected module set")
-        for name in MODULES:
+        """Verify the current group. Earlier groups retain their own entry points."""
+        modules, path, digest = self.groups()[-1]
+        catalogue = json.loads(hashed(path, digest))
+        require(catalogue.keys() == modules.keys(), "unexpected module set")
+        for name in modules:
             require(self.inspect(name) == catalogue[name], f"{name} theorem metadata changed")
-        joint = self.certify(list(MODULES))
+        joint = self.certify(list(modules))
         expected = [t["lean"] for item in catalogue.values() for t in item["theorems"].values()]
         require(sorted(joint["public"]) == sorted(expected), "joint declaration mismatch")
-        return dict(lean="4.37.1", catalogue=sha256(CATALOGUE.read_bytes()).hexdigest(),
-                    primary=[f"{m}.{n}" for m, e in MODULES.items() for n in e["named"]],
+        return dict(lean="4.37.1", catalogue=sha256(path.read_bytes()).hexdigest(),
+                    primary=[f"{m}.{n}" for m, e in modules.items() for n in e["named"]],
                     **joint)
