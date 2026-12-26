@@ -31,6 +31,7 @@ TARGETS = {
     "proof-guards": Target("_tools.proof_guards", "13 Compass drivers and 57 lock mutations", lean=True),
     "measurements": Target("_tools.measurement_replay", "observer and Picard measurement bytes"),
     "guests": Target("_tools.guest_replay", "pinned observer sources and offline serial checks"),
+    "compass-tapes": Target("_tools.compass_tapes", "offline tape digest checks for Compass Waves 26D-35"),
     "native-holo": Target("_tools.holo_native", "HFS4 and HFS5 full native audits", packages=("numpy",), build=True),
     "prediction-inputs": Target("_tools.prediction_replay", "Compass schools 58-61 full seal and input check"),
     "result-checks": Target("_tools.result_replay", "QCAT measurements and historical CatOS manifest pins"),

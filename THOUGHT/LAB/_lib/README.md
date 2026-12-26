@@ -40,6 +40,14 @@ marks matching files with `native_target` when the reader pins also match.
 That marker is a route to verification. It makes no claim about a run or
 the scientific contents.
 
+New Compass drivers can use [scratch_parent and expected_tape_sha](runtime/guest.py).
+Set `AGS_LAB_SCRATCH` to the existing managed disk allocation. The helper
+rejects symlinks, repository paths and unknown backing devices. It creates
+nothing. The tape check supports the 1,024-word generator in Waves 26D–35.
+Wave 36 uses another generator. Run `python -B -m _tools.lab run compass-tapes`
+to compare 29 expected digests with pinned reports. See `ags-graph audit tapes`
+for the pairs. This checks recorded fields only and never boots a guest.
+
 The [guest harness](experiments/guest.py) checks saved C-Wall observer
 builds. Use `read_only_bytes` for the recorded ELF segments and pass the
 serial text returned by `check_boot` to the study's own parser. Use

@@ -6,9 +6,17 @@ from _tools.lab_inventory import functions
 
 COMPASS = "CAT_CAS/active/birth_of_a_compass/"
 FORMAL = "_lib/verification/formalgen.py"
+BRIDGE = COMPASS + "neon_compass_aids/knowability_bridge/"
+GUEST = "_lib/runtime/guest.py"
 
 # Frozen examples define the syntax on the current interpreter. Names alone are insufficient.
 EXAMPLES = {
+    BRIDGE + "compass_qemu_recursive_score27.py": (
+        "ee3412a163fd6a40779576251a04a017022cd6f8181609c51097423357d9d400",
+        {"_expected_tape_sha": (GUEST, "expected_tape_sha"), "_scratch_parent": (GUEST, "scratch_parent")}),
+    BRIDGE + "compass_qemu_wave32_vm.py": (
+        "bd968231fc927f7b452c2dbd8adacd9a6b1c6bde2bca6c8bc53861033880a208",
+        {"_scratch_parent": (GUEST, "scratch_parent")}),
     COMPASS + "active_inquiry/verify.py": (
         "424d786f9065259dc31639c54b02b125e4992211011938c74bea75810d9ee25f",
         {"kernel": (FORMAL, "kernel")}),

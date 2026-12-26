@@ -11,7 +11,7 @@ import warnings
 
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
-AUDITS = {"adapters": "certify_lean_source|NumericalTestSpec",
+AUDITS = {"adapters": "certify_lean_source|NumericalTestSpec|TMPDIR|1664525", "tapes": None,
           "state": r"state_dict|register_buffer|named_parameters|named_buffers",
           "drift": None, "seals": None, "outputs": "write_text", "writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
           "lineage": None, "results": None, "evidence": None, "measurements": None, "guests": None, "locks": "verify_repair_preserves_lock",
@@ -407,6 +407,9 @@ def audit(db, mode, scope=None):
         rows = _scoped_links(lineage(db, files, issues), scope)
     elif mode == "guests":
         from _tools.guest_replay import links
+        rows = _scoped_links(links(files), scope)
+    elif mode == "tapes":
+        from _tools.compass_tapes import links
         rows = _scoped_links(links(files), scope)
     elif mode == "results":
         from _tools.result_replay import links
