@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/rebid_gate.json",
+  "sha256": "c3a8f46fbd7a555be00fcfafbf3e0212ba0135f50028b44ab6cce9300df28d3f",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash rebid.sh replay && bash audit_rebid.sh",
+  "limits": "Eight new CPU software captures and two workload sizes. Transfer of an executable learned bid trained from previously paid inverse pairs. Calls match per method, no equivalence of runtime implied. Failure removal also changes the number and distribution of examples. Fixed grammar, four learned interactions and no live model promotion."
+}
