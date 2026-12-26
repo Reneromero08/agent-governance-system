@@ -21,7 +21,7 @@ BASE = Path.home() / ".local/share/ags-graph"
 STATE = BASE / "state"
 DB = STATE / "graph.db"
 CBM = BASE / "cbm/db/ags.db"
-VERSION = "13"  # Re-evaluate script invocations and packet members.
+VERSION = "14"  # Re-evaluate Compass content references, manifests and binary headers.
 
 
 def boundary():

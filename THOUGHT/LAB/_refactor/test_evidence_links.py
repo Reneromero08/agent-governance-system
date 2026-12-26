@@ -245,6 +245,50 @@ class EvidenceTests(unittest.TestCase):
         self.index()
         self.assertFalse(self.edges("protocol_comparison"))
 
+    def test_singular_source_content_and_binary_formats_are_distinct(self):
+        parent = self.home / "parent.holo"
+        self.data[parent] = seal([1, 2, 3])
+        self.data[self.src] = seal(dict(source={"reader.py": digest(self.data[self.driver])},
+                                        parent=digest(self.data[parent]), state=digest(b"data")))
+        self.index()
+        self.assertEqual(self.edges("hash_ref"), {(self.src, parent)})
+        self.assertEqual(self.edges("holo_input"), {(self.src, self.driver)})
+        clone = self.home / "copy.holo"
+        self.data[clone] = self.data[parent]
+        self.index()
+        self.assertFalse(self.edges("hash_ref"))
+        self.assertTrue(self.db.execute("SELECT 1 FROM gaps WHERE reason='ambiguous file hash'").fetchone())
+        self.data[parent] = b"HFS4\x04\0\0\0payload"
+        self.index()
+        self.assertEqual(self.edges("hash_ref"), {(self.src, clone)})
+        self.data[clone] = b"HFS5\0\0\0\0\x05\0\0\0payload"
+        self.index()
+        self.assertFalse(self.edges("hash_ref"))
+        self.assertEqual(sorted(self.db.execute(
+            "SELECT detail FROM gaps WHERE reason='binary holo requires native audit'")),
+            [("HFS4",), ("HFS5",)])
+        self.data[parent] = b"HFS5truncated"
+        self.index()
+        self.assertTrue(self.db.execute("SELECT 1 FROM gaps WHERE reason='invalid holo record'").fetchone())
+
+    def test_holo_manifest_never_inherits_a_same_hash_sibling(self):
+        sums = self.home / "SHA256SUMS"
+        copy = self.home / "other.holo"
+        self.data[self.src] = self.data[copy] = seal({})
+        row = (digest(self.data[self.src]) + "  reader.holo\n").encode()
+        self.data[sums] = row
+        self.index()
+        self.assertEqual(self.edges("hash_ref"), {(sums, self.src)})
+        self.data.pop(self.src)
+        self.index()
+        self.assertFalse(self.edges("hash_ref"))
+        self.data[self.src] = self.data[copy]
+        for bad in (row + row, row.replace(b"reader", b"../reader")):
+            self.data[sums] = bad
+            self.index()
+            self.assertFalse(self.edges("hash_ref"))
+            self.assertTrue(self.db.execute("SELECT 1 FROM gaps WHERE reason='invalid holo manifest'").fetchone())
+
     def test_sealed_paths_only_with_deltas_and_identical_bytes(self):
         sha = digest(self.data[self.driver])
         self.data[self.home / "unrelated.py"] = self.data[self.driver]

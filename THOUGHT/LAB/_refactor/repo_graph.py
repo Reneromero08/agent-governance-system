@@ -631,7 +631,8 @@ class Graph:
             path = ROOT / src
             size = path.stat().st_size
             holo = src.suffix == ".holo" and src.is_relative_to(connections.COMPASS)
-            read = src.suffix in connections.SOURCE or src.suffix in (".md", ".json", ".sha256", ".sh", ".yaml", ".yml")
+            sums = src.name == "SHA256SUMS" and src.is_relative_to(connections.COMPASS)
+            read = sums or src.suffix in connections.SOURCE or src.suffix in (".md", ".json", ".sha256", ".sh", ".yaml", ".yml")
             if size > 4 * 1024 * 1024 and read:
                 self.gap(src, 0, "metadata only over 4 MiB")
                 read = False
@@ -647,6 +648,9 @@ class Graph:
                 continue
             if holo:
                 evidence_links.record(self, src, data)
+                continue
+            if sums:
+                evidence_links.sums(self, src, data)
                 continue
             tree = self.code(src, data) if src.suffix == ".py" else None
             text = data.decode("utf-8", errors="replace")

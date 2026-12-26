@@ -12,7 +12,7 @@ def inventory(db):
             "SELECT path,sha,bytes FROM files WHERE tracked=1 AND instr(path,?)=1 "
             "AND substr(path,-5)='.holo' ORDER BY path", (ROOT,)):
         rows[name] = dict(path=name[len(ROOT):], sha256=digest, bytes=size,
-                          inputs=[], warnings=[], consumers=set())
+                          inputs=[], references=[], manifests=[], warnings=[], consumers=set())
     copies = Counter(r["sha256"] for r in rows.values() if r["sha256"])
     for src, dst, field, wanted, actual, revision_id in db.execute("""
         SELECT p.src,p.dst,p.field,p.sha,f.sha,h.revision FROM holo_pins p
@@ -26,14 +26,24 @@ def inventory(db):
     for src, reason, detail in db.execute("SELECT src,reason,detail FROM gaps ORDER BY src,reason,detail"):
         if src in rows:
             rows[src]["warnings"].append(dict(reason=reason, detail=detail))
+    for src, dst, detail, digest in db.execute("""
+        SELECT e.src,e.dst,e.detail,f.sha FROM edges e JOIN files f ON f.path=e.dst
+        WHERE f.tracked=1 AND e.basis='sha256' AND e.kind='hash_ref' AND instr(e.src,?)=1
+        ORDER BY e.src,e.dst,e.detail""", (ROOT,)):
+        if src in rows and detail.startswith("/geometry/coordinates/"):
+            rows[src]["references"].append(dict(path=dst, field=detail, sha256=digest))
     for src, dst in db.execute("""
         SELECT e.src,e.dst FROM edges e JOIN files f ON f.path=e.src
         WHERE f.tracked=1 AND e.basis='sha256' AND instr(e.dst,?)=1 AND substr(e.dst,-5)='.holo'
         """, (ROOT,)):
         if dst in rows and src != dst:
-            rows[dst]["consumers"].add(src)
+            if Path(src).name == "SHA256SUMS":
+                rows[dst]["manifests"].append(src)
+            else:
+                rows[dst]["consumers"].add(src)
     for row in rows.values():
         row["consumers"] = sorted(row["consumers"])
+        row["manifests"] = sorted(set(row["manifests"]))
         row["copies"] = copies[row["sha256"]]
         states = {item["state"] for item in row["inputs"]}
         if row["warnings"] or "unresolved" in states or not row["sha256"]:
@@ -53,10 +63,16 @@ def display(report, limit):
     yield (f"Compass .holo | graph at {report['head']} | {report['files']} tracked | "
            f"{report['bytes']/2**20:.1f} MiB | {report['distinct_hashes']} distinct hashes")
     yield " | ".join(f"{k}: {v}" for k, v in sorted(report["counts"].items()))
+    rows = report["inventory"]
+    yield (f"{sum(len(r['references']) for r in rows)} content references | "
+           f"{sum(bool(r['manifests']) for r in rows)} cartridges with named checksums | "
+           f"{sum(bool(r['consumers']) and not r['inputs'] for r in rows)} used without input pins")
     yield "Indexed input checks only. Replay and archive eligibility remain unverified."
     def priority(row):
         return (not any(i["state"] == "unresolved" for i in row["inputs"]), -row["bytes"])
     for row in sorted((r for r in report["inventory"] if r["status"] == "inspect"), key=priority)[:limit]:
         missing = [Path(i["path"]).name for i in row["inputs"] if i["state"] == "unresolved"]
-        reasons = sorted({w["reason"] for w in row["warnings"]})
+        reasons = sorted({w["detail"] + " requires native audit"
+                          if w["reason"] == "binary holo requires native audit" else w["reason"]
+                          for w in row["warnings"]})
         yield row["path"] + " | " + ", ".join(reasons + missing or ["check digest"])

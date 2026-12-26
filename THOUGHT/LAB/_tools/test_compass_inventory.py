@@ -26,3 +26,14 @@ class CompassInventory(unittest.TestCase):
         self.assertEqual(data["inventory"][1]["consumers"], [a])
         db.execute("INSERT INTO gaps VALUES (?,0,'invalid holo input','sources')", (a,))
         self.assertEqual(audit.inventory(db)["counts"]["inspect"], 2)
+        sums = audit.ROOT + "SHA256SUMS"
+        db.execute("INSERT INTO files VALUES (?,?,1,1,0)", (sums, "manifest"))
+        db.executemany("INSERT INTO edges VALUES (?,?,'hash_ref','sha256',0,?)",
+                       [(sums, d, "line 2"), (d, a, "/geometry/coordinates/parent")])
+        data = audit.inventory(db)
+        item = data["inventory"][3]
+        self.assertEqual(item["manifests"], [sums])
+        self.assertEqual(item["consumers"], [])
+        self.assertEqual(item["references"][0]["path"], a)
+        self.assertEqual(item["status"], "no indexed pins")
+        self.assertIn("1 content references", " ".join(audit.display(data, 5)))

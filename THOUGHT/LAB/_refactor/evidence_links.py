@@ -205,18 +205,54 @@ def coordinates(data):
     return obj["geometry"]["coordinates"]
 
 
+def sums(graph, src, data):
+    """Only pair unambiguous SHA256SUMS entries with the named local cartridge."""
+    members = {}
+    for line, item in enumerate(data.splitlines(), 1):
+        if not item.rstrip().endswith(b".holo"):
+            continue
+        m = re.fullmatch(rb"([0-9a-f]{64}) [ *]([^/\\\x00]+\.holo)", item)
+        if not m:
+            graph.gap(src, line, "invalid holo manifest", "expected a local cartridge")
+            return
+        name = m[2].decode("utf-8", "replace")
+        if not member(name, 0) or name in members or name.encode() != m[2]:
+            graph.gap(src, line, "invalid holo manifest", "duplicate or unsafe name")
+            return
+        members[name] = (m[1].decode("ascii"), f"line {line}")
+    for name, (sha, pointer) in members.items():
+        graph.pins.setdefault((src, sha), []).append(pointer)
+        graph.db.execute("INSERT INTO receipt_fields VALUES (?,?,?,NULL,?)",
+                         (str(src), pointer, str(src.parent / name), pointer))
+
+
 def record(graph, src, data):
     """Only allow canonical paths relative to the producer, including sibling inputs."""
+    for header, kind in ((b"HFS4\x04\0\0\0", "HFS4"), (b"HFS5\0\0\0\0\x05\0\0\0", "HFS5")):
+        if data.startswith(header):
+            graph.gap(src, 0, "binary holo requires native audit", kind)
+            return
     try:
         body = coordinates(data)
         if not isinstance(body, dict):
             return
-        for field in ("sources", "runtime"):
+        # A scalar digest identifies content only. Reuse the graph's unique-hash
+        # resolver, including its ambiguity handling and incremental invalidation.
+        for field in ("source", "parent", "origin"):
+            value = body.get(field)
+            if isinstance(value, str) and SHA.fullmatch(value):
+                graph.pins.setdefault((src, value), []).append("/geometry/coordinates/" + field)
+        for field in ("sources", "runtime", "source"):
             group = body.get(field, {})
+            if field == "source" and not isinstance(group, dict):
+                continue
             if not isinstance(group, dict):
                 graph.gap(src, 0, "invalid holo input", field)
                 continue
             for name, sha in group.items():
+                # Some singular source objects describe a state instead of a file map.
+                if field == "source" and not Path(name).suffix:
+                    continue
                 path = Path(name)
                 base = src.parent
                 parts = list(path.parts)
