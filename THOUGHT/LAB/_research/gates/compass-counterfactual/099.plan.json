@@ -1,0 +1,36 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/098",
+  "change": "Replace the immutable ledger and mixed-reader expansion with self-generated intervention training and transactional replacement of evidence. Learn the second selection program on states reached by executing the first. Transfer both programs from Euler to two other native families.",
+  "objective": "Deliver more verified fresh returns from the same paid log and at most one additional log-pass worth of local row reads.",
+  "metric": "Exact returns on 4096 untouched jobs per panel, counting opposite changes, practice and local work separately.",
+  "direction": "max",
+  "mechanism": "Invent a compact query program on instrumented local replicas by measuring the consequences of counterfactual rereads. Reopen a limited subset, retract stale labels, refit the shared observer, then learn where to look in the new regime.",
+  "baseline": "Strongest equal-budget arm including one complete reread, opaque-first by conflict, raw conflict, uniform, shuffled lessons, first program twice, never revise an assigned history, latest rollback and first weight fit.",
+  "baseline_reason": "One complete relabeling is exact about the service budget and a direct conflict ranking could already recover the important corrections. Longer unconstrained full refresh is separately required to be matched.",
+  "prediction": "On each panel gain at least 8 over every matched arm, 4 over the strongest causal removal, equal or beat two full rereads and exhibit two senders with a dependent two-step revision and a unique held-out consequence.",
+  "falsifier": "Fail on smaller effect, missing revision, loss to unrestricted rereading, leak, failed integrity check, overrun or an unverified release. No further tuning.",
+  "intervention": "Floor at zero the smallest fresh gain over first-program reuse, shuffled practice, withholding replacements, rolling back the last accepted observer, or rotating both rankings.",
+  "negative_control": "Original return failure, one-tick false acceptance, corrupted program acceptance, unchanged evidence drift, budget or packet violation is a fault. Score wrong path hypotheses separately.",
+  "uncertainty_method": "Exact paired counts conditional on the eight archived OS-random sender captures with the complete frozen workloads. No distributional claim.",
+  "min_effect": 8,
+  "min_signal": 4,
+  "max_noise": 0,
+  "caps": {
+    "fresh jobs": 4096,
+    "live rows": 9216,
+    "local rereads per sender": 1024,
+    "fits per sender": 3,
+    "frames per weight edit": 16,
+    "practice replicas": 8,
+    "teacher rereads": 16384,
+    "policy bytes": 1024,
+    "wall seconds": 1800,
+    "peak RSS MiB": 4096
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "ordinary-reopen-243099",
+    "odd-reopen-247099"
+  ]
+}
