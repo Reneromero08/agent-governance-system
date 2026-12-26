@@ -22,7 +22,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -41,9 +40,7 @@ from wave64a_phase_native_radar import run_wave64a_phase_native_showdown  # noqa
 from wave64b_empty_bank_synthesis import run_wave64b_empty_bank_and_uplift  # noqa: E402
 from wave64c_live_wall2_hunter import run_wave64c_live_wall2_hunter  # noqa: E402
 
-BANNED_INSN_RE = re.compile(
-    r"\b(v[a-z0-9]+|andn|bextr|blsi|blsmsk|blsr|bzhi|mulx|pdep|pext|rorx|sarx|shlx|shrx|tzcnt)\b"
-)
+from CAT_CAS._lib.native_instructions import BANNED_INSN_RE, count_banned_insns  # noqa: E402,F401
 
 WAVE64_FILES = (
     "wave64a_phase_native_radar.py",
@@ -51,20 +48,6 @@ WAVE64_FILES = (
     "wave64c_live_wall2_hunter.py",
     "run_wave64_breakthrough_suite.py",
 )
-
-
-def count_banned_insns(so_path: Path) -> int:
-    out = subprocess.check_output(["objdump", "-d", str(so_path)], text=True)
-    banned = 0
-    for ln in out.splitlines():
-        if "\t" not in ln:
-            continue
-        parts = ln.split("\t")
-        if len(parts) >= 3 and parts[2].strip():
-            mnem = parts[2].strip().split()[0]
-            if BANNED_INSN_RE.fullmatch(mnem):
-                banned += 1
-    return banned
 
 
 def audit_wave64_sources() -> Dict[str, Any]:

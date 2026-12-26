@@ -35,7 +35,6 @@ import os
 import random
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 import time
@@ -73,24 +72,8 @@ from open_synthesizer_v42 import (  # noqa: E402
     run_non_overlay_synthesis_suite,
 )
 
-BANNED_INSN_RE = re.compile(
-    r"\b(v[a-z0-9]+|andn|bextr|blsi|blsmsk|blsr|bzhi|mulx|pdep|pext|rorx|sarx|shlx|shrx|tzcnt)\b"
-)
+from CAT_CAS._lib.native_instructions import BANNED_INSN_RE, count_banned_insns  # noqa: E402,F401
 SEEDS_5 = (101, 202, 303, 404, 505)
-
-
-def count_banned_insns(so_path: Path) -> int:
-    out = subprocess.check_output(["objdump", "-d", str(so_path)], text=True)
-    banned = 0
-    for ln in out.splitlines():
-        if "\t" not in ln:
-            continue
-        parts = ln.split("\t")
-        if len(parts) >= 3 and parts[2].strip():
-            mnem = parts[2].strip().split()[0]
-            if BANNED_INSN_RE.fullmatch(mnem):
-                banned += 1
-    return banned
 
 
 def audit_zero_hardcoded_probs() -> Dict[str, Any]:

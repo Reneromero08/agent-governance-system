@@ -21,7 +21,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -39,9 +38,7 @@ from wave65a_catalytic_emergence_crucible import run_wave65a_catalytic_crucible 
 from wave65b_live_wall2_frontier_hunt import run_wave65b_live_wall2_hunt  # noqa: E402
 from wave65c_real_repo_auditor import run_wave65c_real_repo_auditor  # noqa: E402
 
-BANNED_INSN_RE = re.compile(
-    r"\b(v[a-z0-9]+|andn|bextr|blsi|blsmsk|blsr|bzhi|mulx|pdep|pext|rorx|sarx|shlx|shrx|tzcnt)\b"
-)
+from CAT_CAS._lib.native_instructions import BANNED_INSN_RE, count_banned_insns  # noqa: E402,F401
 
 WAVE65_FILES = (
     "wave65a_catalytic_emergence_crucible.py",
@@ -49,20 +46,6 @@ WAVE65_FILES = (
     "wave65c_real_repo_auditor.py",
     "run_wave65_frontier_suite.py",
 )
-
-
-def count_banned_insns(so_path: Path) -> int:
-    out = subprocess.check_output(["objdump", "-d", str(so_path)], text=True)
-    banned = 0
-    for ln in out.splitlines():
-        if "\t" not in ln:
-            continue
-        parts = ln.split("\t")
-        if len(parts) >= 3 and parts[2].strip():
-            mnem = parts[2].strip().split()[0]
-            if BANNED_INSN_RE.fullmatch(mnem):
-                banned += 1
-    return banned
 
 
 def audit_wave65_sources() -> Dict[str, Any]:
