@@ -1,6 +1,6 @@
 # The geometry of knowability
 
-**Resumption note after E25** · [Strategic review](REVIEW25.md) · [E25](phases/REPORT.md) · [E24](multiply/REPORT.md) · [Read the program ledger too](PROGRAM.md) · [E23 results](faces/REPORT.md) · [Engine index](README.md) · [E22 results](future/REPORT.md) · [Proofs and limits](future/LAW.md)
+**Resumption note after E26** · [Amplitude and moments](amplitude/REPORT.md) · [Strategic review](REVIEW25.md) · [E25](phases/REPORT.md) · [E24](multiply/REPORT.md) · [Read the program ledger too](PROGRAM.md) · [E23 results](faces/REPORT.md) · [Engine index](README.md) · [E22 results](future/REPORT.md) · [Proofs and limits](future/LAW.md)
 
 Research-Gate: diagnostic synthesis and conditional theory. No new run, tuning or promotion.
 
@@ -74,3 +74,11 @@ Read the [E23–E25 strategic review](REVIEW25.md), [E25 evidence](phases/REPORT
 **Always separate the raw wave, the summary and the certificate.** Which worlds can share the raw measurements under the stated prior? Which extra worlds become possible after compression? How much larger is the interval the proof returned? An algorithm abstaining is evidence about the algorithm. Demonstrating loss requires two alternatives or an exact range. E25's two kinds of abstention had different causes.
 
 The next candidate is the Fourier transform of the signed amplitude after completion, with its entire infinite tail accounted for. Test whether a prime coefficient can be extracted inside a repeated phase and transported along an independently verified ideal-class relation. Require fresh arithmetic. The [review](REVIEW25.md) gives the deduction and falsifiers.
+
+## E26 · The information in a phase group
+
+[The wave reader](amplitude/REPORT.md) recovered a first moment on 32 new blends using 47 or 48 complex heights. Five extrapolation weights canceled four unwanted coefficients. For a prime in the same inverse ideal class, one answer interval sufficed. On discriminant $-6151$ an exact first answer for the middle blend still permits **65,027** answer intervals for a different prime class. [The picture](amplitude/amplitude.png) shows a 28-dimensional simplex viewed through its first two moments.
+
+Prime 2,000,539 is a first moment in one field and a second moment in the other. Its arithmetic setting determines the question. A second moment distinguishes the spread of modes even when the mean is fixed. Signed amplitudes retain information lost by replacing a wave with a phase total.
+
+**New deduction for E27.** Ask for the distance from the target question to the span of the measured ones, with a penalty for magnifying input errors. [The dual proof](amplitude/LAW.md#6-prediction-for-a-different-experiment) gives the exact worst-case radius on a simplex and a rival pair at its boundary. Use it to demand both a decoder and the obstruction to doing better. Charge any supplied dictionary separately. For a class generator the attainable questions are cosine moments, so the state projects to a convex hull of points on a polynomial curve. This is a concrete higher-dimensional polytope to test. A second-moment measurement can exploit the fourth coefficient of the wave because $a_4=1+2c_2$ at a split 2.

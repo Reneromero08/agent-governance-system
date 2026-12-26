@@ -2,7 +2,7 @@
 
 **Active research program · Primon**
 
-**Resume here after a context reset** · [The big picture — states, questions and what survives measurement](BIG_PICTURE.md). [Program ledger](PROGRAM.md) · [E23–E25 review](REVIEW25.md) · [E25](phases/REPORT.md) · [E24](multiply/REPORT.md) · [E23](faces/REPORT.md) · [139 optional coordinates](faces/cube.png).
+**Resume here after a context reset** · [The big picture — states, questions and what survives measurement](BIG_PICTURE.md). [Program ledger](PROGRAM.md) · [E26](amplitude/REPORT.md) · [E23–E25 review](REVIEW25.md) · [E25](phases/REPORT.md) · [E24](multiply/REPORT.md) · [E23](faces/REPORT.md) · [139 optional coordinates](faces/cube.png).
 
 Research-Gate: diagnostic theory and exact arithmetic checks. No promotion.
 
@@ -215,3 +215,9 @@ The observer used critical-line mixtures and mixed prime measurements to predict
 [Results](phases/REPORT.md) · [Math](phases/LAW.md) · [Chart](phases/phase.png) · [Replay](phases/replay.sh) · [E23–E25 review](REVIEW25.md)
 
 Both inventories were recovered from anonymous waves under a finite phase menu. The reader issued 2,524 verified answers with no false certificate. The all-quadratic transfer requirement failed. In the mixed panel exact phase totals left 1,316 questions unresolved. With all pure templates the same readings sufficed for every question. The next direction is the amplitude within a common phase.
+
+### E26 · Can a signed amplitude answer an unseen prime question?
+
+[Results](amplitude/REPORT.md) · [Theory](amplitude/LAW.md) · [Moment polygon](amplitude/amplitude.png) · [Replay](amplitude/replay.sh)
+
+A five-scale combination of 47 or 48 critical-line samples predicted all 32 first coefficients with explicit infinite-tail bounds on new arithmetic. Prime 2,000,539 asks for the first moment at discriminant $-4111$ and a second moment at $-6151$. At the latter, a single exact mean still allows two genuine blends separated by 1.588 on that question. The first answer is useful but insufficient.

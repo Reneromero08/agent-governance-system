@@ -1,0 +1,14 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "4468b8d85ff5871951afcefa1417640211e1269be33c9b5c937f24d097ea46c5",
+  "pin": "17b4f1f1f15eb11ba7145897cd6ef3cafdd799bf680568871c4f01a35303ed75",
+  "mutation_rejected": true,
+  "theorems": [
+    "'E26.cancel_four' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E26.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E26.chord' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E26.chord_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E26.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E26.transfer' does not depend on any axioms"
+  ]
+}
