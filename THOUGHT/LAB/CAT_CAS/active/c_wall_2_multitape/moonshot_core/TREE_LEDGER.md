@@ -361,3 +361,7 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-26 · KBQA · global_bands · BRANCH_STATUS: PRUNED
 [Study](../catalytic_2026/GLOBAL_BANDS.md) · The same two winding patterns allow polylogarithmic space with parity feedback. A composed oracle needs an operational bound on the suspended caller.
 [KBQA-20261226012215](../../../../_refactor/handoffs/KBQA-20261226012215.md) · Stop inferring space from the tile graph alone. The original predicates and [general goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) remain open.
+[Review of global_modes and global_bands](../catalytic_2026/GLOBAL_MODES_REVIEW.md) · [KBQA-20261226014258](../../../../_refactor/handoffs/KBQA-20261226014258.md) · Highest-rank layer, approximation limits and all small grouped coefficients checked. Same stop decisions.
+### 2026-12-26 · KBQA · global_seam · BRANCH_STATUS: PRUNED
+[Study](../catalytic_2026/GLOBAL_SEAM.md) · The forward residual permutation runs in place on borrowed heads. Each literal contraction step loses a factor of 120 in the seam image for either direction schedule.
+[KBQA-20261226014259](../../../../_refactor/handoffs/KBQA-20261226014259.md) · Prune physical convergence of the entire register. Single-coordinate extraction without exposure stays open under the [persistent goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md).

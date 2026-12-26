@@ -37,7 +37,8 @@ limit. Report simulator work separately from source T.
   one falsifiable prediction and a stopping budget. Record losses,
   counterexamples and surviving assumptions. Reject optimizations
   that leave a compulsory sqrt(T) term. Use direct source checks.
-  Work without delegation.
+  As of 2026-12-26 the user permits Astra subagents at Max when
+  helpful. Keep final checks and decisions with the lead researcher.
 - A failed proof system, a restricted lower bound and an empirical
   fit cannot close this goal. Do not commission more runs on a failed
   method without a changed mechanism, prediction and fresh cases.
@@ -185,3 +186,21 @@ pool. **Active.** Keep general time simulation as the target. A
 promising test must explain how to do a whole implicit sum or resume
 after input-dependent calls without keeping a large state per level.
 Neither a cycle count nor an inexpensive altered task can settle it.
+
+[Independent review of tests 15–16](GLOBAL_MODES_REVIEW.md) sharpens
+the rank and approximation bounds. If H>0 at least 2^(H+1) active
+terms attain that rank. On a restricted S5 family even approximation
+by a bounded sparse sum needs exponentially many characters at fixed
+correlation. A method serving only the true error-free answer escapes
+this test. All grouped coefficients matched through width three.
+
+[Seventeenth test](GLOBAL_SEAM.md) answers the CatOS v4.46 question.
+The forward residual permutation and inverse run on the same arbitrary
+k-head bank with O(log(wk+2)) clean bits and O(wk²) time. The entire
+fixed point appears only at the zero argument. After t steps exposing
+the literal contraction costs t log₂ 120 clean bits under the stated
+representation, regardless of additional dirty storage. **Active.**
+Stop trying to initialize the entire borrowed register. The useful
+open question is extraction of a specified zero-argument coordinate
+from arbitrary arguments without ever displaying the whole target.
+A positive result must count suspension and handle arbitrary machines.

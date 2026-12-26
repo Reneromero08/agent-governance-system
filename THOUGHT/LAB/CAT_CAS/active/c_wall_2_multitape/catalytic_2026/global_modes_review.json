@@ -1,0 +1,21 @@
+{
+  "endpoint_tests": 88,
+  "grouped": {
+    "coefficients": 4164,
+    "initial_signs": {
+      "-1": 5,
+      "1": 9
+    },
+    "nonzero": 3810,
+    "survives_mod3": 2690
+  },
+  "layers": {
+    "deletion_detected": 3840,
+    "minimum_counts": {
+      "1": 4,
+      "2": 8,
+      "3": 32
+    },
+    "monomial_checks": 275200
+  }
+}

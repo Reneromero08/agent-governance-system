@@ -1,0 +1,192 @@
+{
+  "contraction": [
+    {
+      "agreement": {
+        "0": 14161,
+        "1": 238,
+        "2": 1
+      },
+      "alternating": false,
+      "constant_with_suffix": 120,
+      "fixed": [
+        16,
+        32
+      ],
+      "images": [
+        14400,
+        120,
+        1
+      ],
+      "residuals": 14400,
+      "width": 4,
+      "with_suffix": 14400
+    },
+    {
+      "agreement": {
+        "0": 14161,
+        "1": 238,
+        "2": 1
+      },
+      "alternating": true,
+      "constant_with_suffix": 120,
+      "fixed": [
+        16,
+        18
+      ],
+      "images": [
+        14400,
+        120,
+        1
+      ],
+      "residuals": 14400,
+      "width": 4,
+      "with_suffix": 14400
+    },
+    {
+      "agreement": {
+        "0": 14161,
+        "1": 238,
+        "2": 1
+      },
+      "alternating": false,
+      "constant_with_suffix": 120,
+      "fixed": [
+        117,
+        117
+      ],
+      "images": [
+        14400,
+        120,
+        1
+      ],
+      "residuals": 14400,
+      "width": 5,
+      "with_suffix": 14400
+    },
+    {
+      "agreement": {
+        "0": 14161,
+        "1": 238,
+        "2": 1
+      },
+      "alternating": true,
+      "constant_with_suffix": 120,
+      "fixed": [
+        117,
+        47
+      ],
+      "images": [
+        14400,
+        120,
+        1
+      ],
+      "residuals": 14400,
+      "width": 5,
+      "with_suffix": 14400
+    }
+  ],
+  "core_sha256": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+  "permutation": [
+    {
+      "complete_hits": 1,
+      "k": 2,
+      "modulus": 120,
+      "round_trips": 28800,
+      "second_multiplier": 92,
+      "seeds": 14400,
+      "skip_failed": 14400,
+      "width": 4
+    },
+    {
+      "complete_hits": 1,
+      "k": 2,
+      "modulus": 128,
+      "round_trips": 32768,
+      "second_multiplier": 92,
+      "seeds": 16384,
+      "skip_failed": 15360,
+      "width": 4
+    },
+    {
+      "complete_hits": 1,
+      "k": 2,
+      "modulus": 120,
+      "round_trips": 28800,
+      "second_multiplier": 0,
+      "seeds": 14400,
+      "skip_failed": 0,
+      "width": 5
+    },
+    {
+      "complete_hits": 1,
+      "k": 2,
+      "modulus": 128,
+      "round_trips": 32768,
+      "second_multiplier": 0,
+      "seeds": 16384,
+      "skip_failed": 0,
+      "width": 5
+    },
+    {
+      "complete_hits": 1,
+      "k": 1,
+      "modulus": 120,
+      "round_trips": 6,
+      "seeds": 3,
+      "skip_failed": 0,
+      "width": 7
+    },
+    {
+      "complete_hits": 1,
+      "k": 1,
+      "modulus": 128,
+      "round_trips": 6,
+      "seeds": 3,
+      "skip_failed": 0,
+      "width": 7
+    },
+    {
+      "complete_hits": 1,
+      "k": 3,
+      "modulus": 120,
+      "round_trips": 6,
+      "seeds": 3,
+      "skip_failed": 3,
+      "width": 7
+    },
+    {
+      "complete_hits": 1,
+      "k": 3,
+      "modulus": 128,
+      "round_trips": 6,
+      "seeds": 3,
+      "skip_failed": 3,
+      "width": 7
+    },
+    {
+      "complete_hits": 1,
+      "k": 7,
+      "modulus": 120,
+      "round_trips": 6,
+      "seeds": 3,
+      "skip_failed": 3,
+      "width": 7
+    },
+    {
+      "complete_hits": 1,
+      "k": 7,
+      "modulus": 128,
+      "round_trips": 6,
+      "seeds": 3,
+      "skip_failed": 3,
+      "width": 7
+    }
+  ],
+  "starts": 120,
+  "totals": {
+    "complete_hits": 10,
+    "round_trips": 123172,
+    "seeds": 61586,
+    "skip_failed": 29772
+  }
+}
