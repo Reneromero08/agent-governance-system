@@ -143,3 +143,11 @@ At real part 5/4 one sample separates two known packets that agree through coeff
 [Existence proof](thin/REPORT.md) · [Dimension and margin checks](thin/bound.py) · [Kernel receipt](thin/kernel.json)
 
 With exact public calibration, at most 10,067 weighted complex sites suffice for that same detection decision. The estimate permits 114.63 ppm per share. This is a theorem about sampling the real span of the possible waves and the constant function. It leaves the actual site selection, calibration cost and numerical implementation open.
+
+### E16 · What can every shorter experiment be made to see?
+
+[Report](menu/REPORT.md) · [Proofs](menu/LAW.md) · [Chart](menu/menu.png) · [Rival audit](menu/audit.json) · [Replay](menu/replay.sh)
+
+A fixed set of 10 or 12 complex readings recovers the three field shares on two fresh gas panels to one ppm. The identical construction takes 9 readings on a quantum walk over three cycles. All three costs are worst-case minima on their menus. The Compass generated positive rivals for all 749 sets one reading shorter, using a single common reply table per panel. Evenly spaced sites tied the selected schedule on count. All-real measurements failed. Eight Lean statements include the adaptive decision-tree argument. An analytic rank extension covers almost every finite menu for noiseless recovery, with conditioning left to each instrument.
+
+**Open.** How can the observer certify a critical field contrast without first enumerating every omission or calibrating every site? The larger 78-field construction remains open.

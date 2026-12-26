@@ -1,0 +1,16 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "5529e310005400f1793e0048c12a62cde001cbb0c0e7dd4f36ef65fd77b6113c",
+  "pin": "855375dc247e6c8e89361ce424ee5533af33eca4e7a324baa120d575937ddf7e",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Menu.same_path' depends on axioms: [propext]",
+    "'Menu.common_history' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Menu.subset_transfer' does not depend on any axioms",
+    "'Menu.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Menu.positive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Menu.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Menu.too_far' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Menu.two_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
