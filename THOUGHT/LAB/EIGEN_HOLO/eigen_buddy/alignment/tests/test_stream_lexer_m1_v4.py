@@ -241,3 +241,84 @@ def test_phase29_trained_pytorch_q16_revgru_qemu_catalytic_dreamer(tmp_path: Pat
         assert r_run[k] == ref[k], f"Mismatch on {k}: qemu={r_run[k]} vs py={ref[k]}"
     assert r_run["pre_sha256"] == r_run["post_sha256"]
     assert r_kill["ok"] is False and r_kill["rc"] == -12
+
+
+def test_phase30_trained_pytorch_m3_dream_steering_qemu(tmp_path: Path) -> None:
+    """Train THREE real PyTorch Q16RevConvexBilinearBuddy code-lexers (2 honest seeds 42 & 43 +
+    1 label-corrupted poisoned seed 99), pack ALL 3 into ONE Ed25519-signed HFS5 DRMR cartridge,
+    and execute COMPASS_DREAM_STEER directly on bare-metal QEMU -- proving autonomous bare-metal
+    pruning of the poisoned PyTorch network, positive causal ACT lift, and 0-bit exact parity!"""
+    import numpy as np
+
+    from EIGEN_HOLO.holo.container.compass_convergence_v5 import (
+        _seal_drmr_custom_tape,
+        run_compass_dream_steer_q16_reference,
+    )
+    from EIGEN_HOLO.holo.container.compass_os_v5 import pack_drmr_dreamer_blob
+
+    cdir = _container_dir()
+    x_tr, y_tr = extract_clean_boundary_windows(
+        [cdir / f for f in DEFAULT_TRAIN_FILES], win_len=24, stride=8, max_wins=160
+    )
+
+    rq16_blobs = []
+    # Train 2 honest code-lexers (seeds 42, 43) + 1 label-shifted poisoned lexer (seed 99)
+    for seed, poisoned in ((42, False), (43, False), (99, True)):
+        torch.manual_seed(seed)
+        model = Q16RevConvexBilinearBuddy(n_vocab=10, d_half=8, hid=16, n_classes=4)
+        opt = torch.optim.Adam(model.parameters(), lr=0.025)
+        y_tgt = (y_tr + 1) % 4 if poisoned else y_tr
+        for _ in range(55):
+            opt.zero_grad()
+            lg, _, gp, _ = model.forward_seq(x_tr)
+            loss = F.cross_entropy(lg.reshape(-1, 4), y_tgt.reshape(-1)) + 0.05 * gp
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
+            opt.step()
+        rq16_blobs.append(model.export_q16_int32_blob())
+
+    drmr_blob = pack_drmr_dreamer_blob(rq16_blobs, rollback_k=3, sigma_delta_q16=16384, w_other_q16=0)
+    priv_pem, _ = generate_ed25519_keypair()
+    cart_path = tmp_path / "trained_pytorch_dream_steer_m3.holo"
+    q16_tape = np.random.default_rng(30942).integers(-8192, 8193, size=(1024,), dtype="<i4").view(np.uint8).copy()
+    seal = _seal_drmr_custom_tape(drmr_blob, cart_path, priv_pem, q16_tape)
+
+    h_toks, h_cls = lex_real_source_file(cdir / "hfs5_guest.h")
+    stream = h_toks[:32]
+    obs_cls = h_cls[:32]
+    ref = run_compass_dream_steer_q16_reference(
+        drmr_blob, stream, obs_cls, seal["dirty_tape_bytes"], alive_thresh_q16=6554, mode=1, kill_skip_uncompute=0
+    )
+    assert ref["ok"] is True
+    assert ref["pruned_worlds_count"] >= 1
+    assert (ref["final_alive_mask"] & 4) == 0  # Poisoned PyTorch world #2 autonomously pruned!
+    assert ref["steered_act_count"] > ref["raw_act_count"]
+    assert ref["dream_state_err"] == 0 and ref["max_state_err"] == 0
+    assert ref["pre_sha256"] == ref["post_sha256"]
+
+    if not qemu_toolchain_available():
+        pytest.skip("QEMU bare-metal toolchain unavailable")
+
+    tok_str = "".join(str(t) for t in stream)
+    obs_str = "".join(str(c) for c in obs_cls)
+    qres = run_qemu_appliance_rpc(
+        cart_path,
+        commands=[
+            f"LOAD_TOKENS {tok_str}",
+            f"LOAD_OBS {obs_str}",
+            "COMPASS_DREAM_STEER 1 0 6554",
+            "COMPASS_DREAM_STEER 1 1 6554",
+        ],
+    )
+    assert qres["ok"] is True and qres["boot"]["ed25519_ok"] is True and qres["boot"]["drmr_found"] is True
+    _r_lt, _r_lo, r_run, r_kill, _r_q = qres["responses"]
+    for k in (
+        "ok", "rc", "n_worlds", "n_steps", "raw_act_count", "steered_act_count",
+        "probes_queried", "rollback_events", "rollback_steps_total",
+        "pruned_worlds_count", "dream_steered_commits", "singleton_guard_triggers",
+        "dream_state_err", "max_state_err", "final_alive_mask", "final_pi_q16",
+        "transcript_sha256", "pre_sha256", "post_sha256",
+    ):
+        assert r_run[k] == ref[k], f"Mismatch on {k}: qemu={r_run[k]} vs py={ref[k]}"
+    assert r_run["pre_sha256"] == r_run["post_sha256"]
+    assert r_kill["ok"] is False and r_kill["rc"] == -12

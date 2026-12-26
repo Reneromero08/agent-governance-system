@@ -239,6 +239,20 @@ from .compass_os_v5 import (
     run_zero_anchor_alien_alignment_q34_audit,
     seal_drmr_dreamer_cartridge_v5,
 )
+from .compass_convergence_v5 import (
+    apply_catos_o2d_commutator_float64,
+    linear_sum_assignment_numpy,
+    run_bare_metal_qemu_dream_steering_and_unscripted_belief_audit,
+    run_catos_o2d_comm_q32_reference,
+    run_catos_o2d_commutator_and_curved_bulk_audit,
+    run_compass_dream_steer_q16_reference,
+    run_empirical_bayes_coframe_compass,
+    run_kinetic_cost_charged_higher_order_gate_audit,
+    run_noisy_zero_anchor_gw_kauri_audit,
+    run_phase30_convergence_suite,
+    run_rivals_empirical_bayes_and_primon_gas_audit,
+    sinkhorn_gw_annealed_numpy,
+)
 from .witness_compass_v5 import (
     audit_catos_v435_rank1_kappa3_dichotomy,
     compute_e3_weighted_cat0_barycenter,
@@ -562,5 +576,17 @@ __all__ = [
     "run_rivals_depth3_signed_involution_audit",
     "run_zero_anchor_alien_alignment_q34_audit",
     "seal_drmr_dreamer_cartridge_v5",
+    "apply_catos_o2d_commutator_float64",
+    "linear_sum_assignment_numpy",
+    "run_bare_metal_qemu_dream_steering_and_unscripted_belief_audit",
+    "run_catos_o2d_comm_q32_reference",
+    "run_catos_o2d_commutator_and_curved_bulk_audit",
+    "run_compass_dream_steer_q16_reference",
+    "run_empirical_bayes_coframe_compass",
+    "run_kinetic_cost_charged_higher_order_gate_audit",
+    "run_noisy_zero_anchor_gw_kauri_audit",
+    "run_phase30_convergence_suite",
+    "run_rivals_empirical_bayes_and_primon_gas_audit",
+    "sinkhorn_gw_annealed_numpy",
     "embed_m2_f4_tuples",
 ]

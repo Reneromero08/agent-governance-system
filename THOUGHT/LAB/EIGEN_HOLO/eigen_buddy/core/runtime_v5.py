@@ -66,6 +66,14 @@ from EIGEN_HOLO.holo.container.compass_os_v5 import (
     run_zero_anchor_alien_alignment_q34_audit,
     seal_drmr_dreamer_cartridge_v5,
 )
+from EIGEN_HOLO.holo.container.compass_convergence_v5 import (
+    run_bare_metal_qemu_dream_steering_and_unscripted_belief_audit,
+    run_catos_o2d_commutator_and_curved_bulk_audit,
+    run_kinetic_cost_charged_higher_order_gate_audit,
+    run_noisy_zero_anchor_gw_kauri_audit,
+    run_phase30_convergence_suite,
+    run_rivals_empirical_bayes_and_primon_gas_audit,
+)
 from EIGEN_HOLO.holo.container.field_lift_m_m_v5 import verify_track1_field_lift_obstruction_suite
 from EIGEN_HOLO.holo.container.proof_v5 import generate_ed25519_keypair
 from EIGEN_HOLO.holo.container.witness_compass_v5 import (
@@ -793,5 +801,12 @@ class EigenBuddyRuntimeV5:
         """Run all four Phase-29 Unified Compass OS Step-Changes with ZERO PyTorch."""
         return run_compass_os_suite(
             self.workspace_dir / "compass_os_v5",
+            include_kauri=include_kauri,
+        )
+
+    def run_compass_convergence_suite(self, include_kauri: bool = True) -> Dict[str, Any]:
+        """Run all five Phase-30 Cross-Lane Compass Convergence pillars with ZERO PyTorch."""
+        return run_phase30_convergence_suite(
+            self.workspace_dir / "compass_convergence_v5",
             include_kauri=include_kauri,
         )

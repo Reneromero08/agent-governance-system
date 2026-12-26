@@ -1350,6 +1350,8 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
     serial_puts("}\n");
 
     uint32_t tok_len = 0u;
+    uint32_t obs_len = 0u;
+    static uint8_t g_obs_buf[4096];
     static char line[4352];
     for (;;) {
         (void)serial_readline(line, sizeof(line));
@@ -1435,6 +1437,18 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
             }
             serial_puts("{\"cmd\":\"LOAD_TOKENS\",\"ok\":true,\"tok_len\":");
             serial_put_u32(tok_len);
+            serial_puts("}\n");
+        } else if (str_startswith(line, "LOAD_OBS ")) {
+            const char *s = line + 9;
+            obs_len = 0u;
+            while (*s && obs_len < 4096u) {
+                if (*s >= '0' && *s <= '9') {
+                    g_obs_buf[obs_len++] = (uint8_t)(*s - '0');
+                }
+                ++s;
+            }
+            serial_puts("{\"cmd\":\"LOAD_OBS\",\"ok\":true,\"obs_len\":");
+            serial_put_u32(obs_len);
             serial_puts("}\n");
         } else if (str_startswith(line, "BUDDY_Q16_RUN ")) {
             const char *pp = line + 14;
@@ -1867,6 +1881,87 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
                 serial_puts("],\"transcript_sha256\":\""); serial_put_hex(drep.transcript_sha256, 32u);
                 serial_puts("\",\"pre_sha256\":\""); serial_put_hex(drep.pre_sha256, 32u);
                 serial_puts("\",\"post_sha256\":\""); serial_put_hex(drep.post_sha256, 32u);
+                serial_puts("\"}\n");
+            }
+        } else if (str_startswith(line, "CATOS_O2D_COMM ")) {
+            const char *pp = line + 15;
+            uint32_t sx = parse_u32_next(&pp);
+            uint32_t sy = parse_u32_next(&pp);
+            uint32_t kill_skip = parse_u32_next(&pp);
+            if (rep.first_4k_tensor_off == 0u) {
+                serial_puts("{\"cmd\":\"CATOS_O2D_COMM\",\"ok\":false,\"rc\":-1}\n");
+            } else {
+                hfs5_catos_o2d_report_t orep;
+                int orc = hfs5_guest_catos_o2d_commutator(
+                    img + rep.first_4k_tensor_off,
+                    rep.first_4k_tensor_len,
+                    sx,
+                    sy,
+                    (int)kill_skip,
+                    &orep
+                );
+                serial_puts("{\"cmd\":\"CATOS_O2D_COMM\",\"ok\":");
+                serial_puts(orc == HFS5_GUEST_OK ? "true" : "false");
+                serial_puts(",\"rc\":"); serial_put_i32(orc);
+                serial_puts(",\"pairs_processed\":"); serial_put_u32(orep.pairs_processed);
+                serial_puts(",\"norm_drift_pairs\":"); serial_put_u32(orep.norm_drift_pairs);
+                serial_puts(",\"sign_match_errs\":"); serial_put_u32(orep.sign_match_errs);
+                serial_puts(",\"catalytic_dot_xy\":"); serial_put_u32(orep.catalytic_dot_xy);
+                serial_puts(",\"expected_dot_xy\":"); serial_put_u32(orep.expected_dot_xy);
+                serial_puts(",\"pre_sha256\":\""); serial_put_hex(orep.pre_sha256, 32u);
+                serial_puts("\",\"post_sha256\":\""); serial_put_hex(orep.post_sha256, 32u);
+                serial_puts("\"}\n");
+            }
+        } else if (str_startswith(line, "COMPASS_DREAM_STEER ")) {
+            const char *pp = line + 20;
+            uint32_t mode = parse_u32_next(&pp);
+            uint32_t kill_skip = parse_u32_next(&pp);
+            uint32_t alive_thr = parse_u32_next(&pp);
+            if (alive_thr == 0u) alive_thr = 6554u; /* default 0.10 in Q16 */
+            if (!dr_blk.found || !ed25519_ok || rep.first_4k_tensor_off == 0u || tok_len == 0u || obs_len < tok_len) {
+                serial_puts("{\"cmd\":\"COMPASS_DREAM_STEER\",\"ok\":false,\"rc\":-12,\"ed25519_ok\":false,\"error\":\"unverified_or_missing_drmr_or_obs\"}\n");
+            } else {
+                hfs5_drmr_steer_report_t srep;
+                int src = hfs5_guest_compass_dream_steer(
+                    img + dr_blk.payload_off,
+                    dr_blk.raw_len,
+                    ed25519_ok,
+                    g_tok_buf,
+                    g_obs_buf,
+                    tok_len,
+                    img + rep.first_4k_tensor_off,
+                    rep.first_4k_tensor_len,
+                    &g_snap_arena[0],
+                    4096u,
+                    alive_thr,
+                    (int)mode,
+                    (int)kill_skip,
+                    &srep
+                );
+                serial_puts("{\"cmd\":\"COMPASS_DREAM_STEER\",\"ok\":");
+                serial_puts(src == HFS5_GUEST_OK ? "true" : "false");
+                serial_puts(",\"rc\":"); serial_put_i32(src);
+                serial_puts(",\"ed25519_ok\":true,\"n_worlds\":"); serial_put_u32(srep.n_worlds);
+                serial_puts(",\"n_steps\":"); serial_put_u32(srep.n_steps);
+                serial_puts(",\"raw_act_count\":"); serial_put_u32(srep.raw_act_count);
+                serial_puts(",\"steered_act_count\":"); serial_put_u32(srep.steered_act_count);
+                serial_puts(",\"probes_queried\":"); serial_put_u32(srep.probes_queried);
+                serial_puts(",\"rollback_events\":"); serial_put_u32(srep.rollback_events);
+                serial_puts(",\"rollback_steps_total\":"); serial_put_u32(srep.rollback_steps_total);
+                serial_puts(",\"pruned_worlds_count\":"); serial_put_u32(srep.pruned_worlds_count);
+                serial_puts(",\"dream_steered_commits\":"); serial_put_u32(srep.dream_steered_commits);
+                serial_puts(",\"singleton_guard_triggers\":"); serial_put_u32(srep.singleton_guard_triggers);
+                serial_puts(",\"dream_state_err\":"); serial_put_u32(srep.dream_state_err);
+                serial_puts(",\"max_state_err\":"); serial_put_u32(srep.max_state_err);
+                serial_puts(",\"final_alive_mask\":"); serial_put_u32(srep.final_alive_mask);
+                serial_puts(",\"final_pi_q16\":[");
+                for (uint32_t w = 0u; w < srep.n_worlds; ++w) {
+                    if (w > 0u) serial_putc(',');
+                    serial_put_u32(srep.final_pi_q16[w]);
+                }
+                serial_puts("],\"transcript_sha256\":\""); serial_put_hex(srep.transcript_sha256, 32u);
+                serial_puts("\",\"pre_sha256\":\""); serial_put_hex(srep.pre_sha256, 32u);
+                serial_puts("\",\"post_sha256\":\""); serial_put_hex(srep.post_sha256, 32u);
                 serial_puts("\"}\n");
             }
         } else {
