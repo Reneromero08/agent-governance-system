@@ -11,7 +11,8 @@ import warnings
 
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
-AUDITS = {"adapters": "certify_lean_source|NumericalTestSpec|TMPDIR|1664525|TARGET_PREFLIGHT_CHECKS|relation_marginal_equality_proof",
+AUDITS = {"theorems": None,
+          "adapters": "certify_lean_source|NumericalTestSpec|TMPDIR|1664525|TARGET_PREFLIGHT_CHECKS|relation_marginal_equality_proof",
           "preflight": None, "tapes": None,
           "state": r"state_dict|register_buffer|named_parameters|named_buffers",
           "drift": None, "seals": None, "outputs": "write_text", "writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
@@ -406,6 +407,9 @@ def audit(db, mode, scope=None):
     elif mode == "lineage":
         from _tools.compass_inventory import lineage
         rows = _scoped_links(lineage(db, files, issues), scope)
+    elif mode == "theorems":
+        from _tools.theorem_links import links
+        rows = links(head, files, scope)
     elif mode == "guests":
         from _tools.guest_replay import links
         rows = _scoped_links(links(files), scope)
@@ -450,6 +454,15 @@ def show(db, args):
     report = audit(db, args.term, args.against)
     if args.json:
         yield json.dumps(report, ensure_ascii=False)
+        return
+    if args.term == "theorems":
+        rows = report["inventory"]
+        named = sum(r["named"] for r in rows)
+        yield (f"Theorem lookup at {report['head'][:9]} | {named} named, {len(rows)-named} supporting "
+               f"| {report['sources']} pinned sources | saved statements only")
+        for r in sorted(rows, key=lambda x: not x["named"])[:args.limit]:
+            yield f"{r['name']} ({r['kind']}) {r['binders']} : {r['proposition']}"
+            yield f"  {r['path']} -> {r['target']} | {r['checker']}"
         return
     if args.term == "evidence":
         rows = report["inventory"]

@@ -5,6 +5,7 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 
 | Task | Start here |
 |---|---|
+| Find a FormalGen theorem and its replay | `ags-graph audit theorems --against bulk_quorum` searches names, conditions, statements and paths. Use `--json` for exact source and receipt pins. Lookup alone establishes neither fresh kernel verification nor predictive value. |
 | Plan tuning or report empirical progress | [Lab research gate](RESEARCH_GATE.md) |
 | Start a measurement, proof, figure or HOLO study | [Standard experiment templates](templates/README.md) · `python -B -m _tools.lab run templates` |
 | Run a reviewed check | `python -B -m _tools.lab list` · [Lab launcher](#lab-launcher) |
