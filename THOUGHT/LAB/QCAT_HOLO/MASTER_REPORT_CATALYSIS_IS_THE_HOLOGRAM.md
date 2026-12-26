@@ -283,10 +283,11 @@ Every theorem and numerical claim in this report is pinned to immutable local co
 | `QCAT_HOLO` Wave 4 | `e26a94441` | [qcat_v4_haar_holography_qcspace_obstruction_and_harmonics.lean](wave4/qcat_v4_haar_holography_qcspace_obstruction_and_harmonics.lean) | `10 / 10` | `499` | `0.864s` | `88ef83a504ed1c1bc84222c3e69b5f576b36d7664ca8b40fcd5ffd6e8c528f58` |
 | `QCAT_HOLO` Wave 5 | `ebc5ac62c` | [qcat_v5_hyperbolic_holo_stack_and_wormhole.lean](wave5/qcat_v5_hyperbolic_holo_stack_and_wormhole.lean) | `10 / 10` | `861` | `5.155s` | `cdba9f0972ae1d6067aefca855770907edd1486917ab5e5a9900f3777b2f61fa` |
 | `QCAT_HOLO` Wave 6 | `efdc0870a` | [qcat_v6_mera_and_holo_bridge.lean](wave6/qcat_v6_mera_and_holo_bridge.lean) | `10 / 10` | `419` | `0.877s` | `1821ef46f3b2b7209f6a1978657c83320d9dc9e6da7e2725d2b76fddb515b623` |
-| `QCAT_HOLO` Wave 7 (`GR_DERIVATION` vNext) | `HEAD (Wave 7)` | [qcat_v7_holographic_gr_derivation.lean](wave7_gr/qcat_v7_holographic_gr_derivation.lean) | `10 / 10` | `341` | `0.291s` | `738547b2a0d2e88ff6fccb2a5dd1067f6bb5bccd5369bb980c25209d2f1461e0` |
-| **Total** | **10 milestones** | **10 pure zero-Mathlib Lean `4.37.1` files** | **`100 / 100`** | **`8,590`** | **`27.434s`** | **All `0` warnings, `0` `sorryAx`, `NON_ASCII = 0`** |
+| `QCAT_HOLO` Wave 7 (`GR_DERIVATION` vNext) | `70bf2ac1f` | [qcat_v7_holographic_gr_derivation.lean](wave7_gr/qcat_v7_holographic_gr_derivation.lean) | `10 / 10` | `341` | `0.291s` | `738547b2a0d2e88ff6fccb2a5dd1067f6bb5bccd5369bb980c25209d2f1461e0` |
+| `QCAT_HOLO` Wave 8 (`Waves on Curved Meaning-Space`) | `HEAD (Wave 8)` | [qcat_v8_meaning_waves_curved_space.lean](wave8_meaning_waves/qcat_v8_meaning_waves_curved_space.lean) | `10 / 10` | `261` | `0.320s` | `8b62bb7e63510002e53526b577f7246240f7e6fd847536f08dfcc412285687b4` |
+| **Total** | **11 milestones** | **11 pure zero-Mathlib Lean `4.37.1` files** | **`110 / 110`** | **`8,851`** | **`27.754s`** | **All `0` warnings, `0` `sorryAx`, `NON_ASCII = 0`** |
 
-### Independent Full Replay Command (From Repository Root, `< 105s`)
+### Independent Full Replay Command (From Repository Root, `< 125s`)
 
 ```bash
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v444_all_r_catalytic_suite.py && \
@@ -298,17 +299,16 @@ Every theorem and numerical claim in this report is pinned to immutable local co
 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave4/qcat_v4_haar_qcspace_harmonics_suite.py && \
 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave5/qcat_v5_hyperbolic_holo_stack_suite.py && \
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave6/qcat_v6_mera_and_holo_bridge_suite.py && \
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave7_gr/qcat_v7_holographic_gr_suite.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave7_gr/qcat_v7_holographic_gr_suite.py && \
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave8_meaning_waves/qcat_v8_meaning_waves_suite.py
 ```
 
 ---
 
-## 6. Arc X (`QCAT_HOLO` Wave 7 -- `GR_DERIVATION` vNext & `100 / 100` Lean Milestone)
+## 6. Arcs X & XI (`QCAT_HOLO` Waves 7 & 8 -- `GR_DERIVATION` vNext, Meaning Waves, & `110 / 110` Lean Milestone)
 
-Full report: [GR_DERIVATION_VNEXT_REPORT.md](wave7_gr/GR_DERIVATION_VNEXT_REPORT.md). Re-grounded [GR_DERIVATION.md](../FORMULA/baselines/v4/FORMALIZATION/GR_DERIVATION.md) on real discrete quantum-gravity geometry with ruthless adversarial null controls (`10.959s`, `10/10` pure zero-Mathlib Lean `4.37.1` theorems in `0.291s`, reaching **`100 / 100` cumulative**):
-- **Live `17q` `2D` Hyperbolic MERA Linearized Bulk Einstein Equations:** Exact `FGHMV` First Law of Entanglement `dS / dK = 0.999141`, quadratic Hollands-Wald relative-entropy stability `0.9994` (`D_rel / eps^2 = 0.3019 > 0`), exact Catalytic Horizon Gauss Law (`delta S(A^c) = 0.0`), and `10.331x` UV vs `2.693x` IR spatial locality vs `48x` suppressed flat Haar scrambler (`0.000235`).
-- **Live `10`-Majorana `SYK-4` Jacobson Clausius Horizon Law & GSL:** `delta E_R = T_H * delta S_R` verified to `0.999973`..`0.999882` across `beta = 0.5..4.0` (`T_H = 2.0..0.25`), exact GSL identity error `2.91e-16`..`2.33e-15`, unitary shockwave free-energy stationarity `1.11e-16`..`5.89e-14`, `12.7x` chaotic `SYK-4` vs integrable `SYK-2` teleportation amplitude, exact `beta = 0` symmetry `1.000000`.
-- **Forensic Null-Sphere Audit of May 2026's Semantic Ollivier-Ricci Test (Exact LP `W_1` on `N = 28, d = 384`):** Raw Einstein trace `-R = kappa * T` **survives** matched random Gaussian sphere `S^383` (`r = -0.8966` vs `-0.2146`, certified under Primon interval `e = 0.05`; `10.26x` Ricci spread, `6.11x` Gram purity), while exposing a genuine collinearity artifact in high-D sphere linear partial correlation (`-0.9510` on pure noise!) and logging `frac_neg_ric = 0.0` honestly on dense complete graphs.
-- **Strict Out-of-Sample `.holo` v5 `G_eff(D_f)` Depth Screening (Zero Leakage):** Trained strictly on `D_f = {1, 2, 3}`, tested strictly on held-out `D_f = {4, 5, 6}` under physical `50%` `os.unlink()` shard deletion -> **`holdout_R2 = 0.9915`** (`kappa = 0.2083`, strictly monotone) vs adversarial white-noise control `holdout_R2 = 0.6180` (`kappa = 0.0786`, `2.65x` weaker).
+Full reports: [GR_DERIVATION_VNEXT_REPORT.md](wave7_gr/GR_DERIVATION_VNEXT_REPORT.md) and [MEANING_WAVES_REPORT.md](wave8_meaning_waves/MEANING_WAVES_REPORT.md).
+- **Wave 7 (`70bf2ac1f`, `100 / 100` Lean):** Live `17q` `2D` MERA `FGHMV` First Law (`0.999141`, `0.9994` relative-entropy stability, `0.0` Gauss law), `10`-Majorana `SYK-4` Jacobson Clausius (`0.999973`..`0.999882`, exact GSL `1e-15`, `12.7x` vs `SYK-2`), exact LP Ollivier-Ricci null-sphere audit (`-0.8966` vs `-0.2146` certified, `10.26x` spread, partial-`r` sphere trap exposed), and real `.holo` v5 strict out-of-sample `G_eff` holdout `R^2 = 0.9915` vs `0.6180` white noise.
+- **Wave 8 (`HEAD`, `110 / 110` Lean):** Unified `Formula 5.2` + `Semiotic Wave Mechanics` + `Einstein Meaning Space`: QD plateau (`1.0` bit at `k = 1`) vs holographic multi-observer objectivity (`F = 0.9942 / 0.9855` across shifted routes vs `0.50` shallow control), live Kuramoto transition on curved meaning-space (`27.82x` coupling, `K_c = 8.0` -> `r = 0.9977` vs null sphere never locking), sparse `k = 7` negative hyperbolic Ollivier-Ricci bridges (`min_ric = -0.4499`, `36.59%` negative, `+0.4875` gap vs `-0.0105` null sphere certified!), semantic geodesic lensing (`92.2%`..`100%` deflection), `Formula 5.2` anti-panpsychism coherence triad, and genuine Weyl `Z_64` standing-wave quantization (`1.0` vs `9.42e-15`).
 
-See [ROADMAP.md](ROADMAP.md) for the priority-phased `P0`..`P4` execution queue (`Waves 7..13`).
+See [ROADMAP.md](ROADMAP.md) for the priority-phased `P0`..`P4` execution queue.

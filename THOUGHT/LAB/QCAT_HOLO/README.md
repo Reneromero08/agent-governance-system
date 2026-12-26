@@ -6,7 +6,7 @@ Founding sub-lab investigating the mathematical bridge between **Computational Q
 
 - [Active P0 infrastructure goal](p0/GOAL.md) — first build a geometry compiler for the coupled two-tape C-Wall 2 machine. Track all five milestones and their evidence here.
 - [ROADMAP.md](ROADMAP.md) - Unified priority-tiered roadmap (`P0`..`P4`) covering active frontier unlocks (`EIGEN_HOLO`/`NEO`, `CAT_CHAT`, `KBQA`, `PRIMONSWARM`/`Compass`), legacy `FORMULA v2_3` & `GR_DERIVATION` re-ignition, classic `CAT_CAS` upgrades (`Exp 07..33`, `25b`, `dormant_gold`), `feral_resident`/`turbo_swarm`, `PLATONIC_IDEALISM`, `ORACLE`, `ADELIC_GEOMETRY`, and `FORMALGEN`.
-- [MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md](MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md) - Full hypothesis-to-proof master report (`100/100` zero-Mathlib Lean `4.37.1` theorems across `v4.44`..`v4.46` + `QCAT_HOLO` Waves 1..7, cryptographic SHA-256 ledger, and one-command replay).
+- [MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md](MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md) - Full hypothesis-to-proof master report (`110/110` zero-Mathlib Lean `4.37.1` theorems across `v4.44`..`v4.46` + `QCAT_HOLO` Waves 1..8, cryptographic SHA-256 ledger, and one-command replay).
 - [EIGEN_HOLO_QUBIT_HARMONICS_BRIEF.md](EIGEN_HOLO_QUBIT_HARMONICS_BRIEF.md) - Architecture brief on virtual qubits (`n = log2(d)`), Weyl-Heisenberg `Z_q` catalytic harmonics, and Haar-random Polar multiplexing bounds (`1 - beta/4`) for `.holo` v5 and `eigen_buddy` v4.7.
 - [CHARTER.md](CHARTER.md) - Founding hypothesis, 3-regime taxonomy, lineage from `CatOS v4.44`..`v4.46`, and explicit falsification gates.
 - `wave1/` - Wave 1 verified Lean `4.37.1` kernel proofs (`10/10` zero-Mathlib theorems), exact qubit statevector + purification simulator, and JSON receipts:
@@ -38,6 +38,11 @@ Founding sub-lab investigating the mathematical bridge between **Computational Q
   - [qcat_v7_holographic_gr_derivation.lean](wave7_gr/qcat_v7_holographic_gr_derivation.lean)
   - [qcat_v7_holographic_gr_suite.py](wave7_gr/qcat_v7_holographic_gr_suite.py)
   - [qcat_v7_holographic_gr_results.json](wave7_gr/qcat_v7_holographic_gr_results.json)
+- `wave8_meaning_waves/` - Wave 8 Waves on Curved Meaning-Space (`Formula 5.2` + `Semiotic Wave Mechanics` + `Einstein Meaning Space`): QD plateau vs holographic multi-observer objectivity (`F = 0.9942 / 0.9855` across shifted routes), Kuramoto synchronization on curved meaning-space (`27.82x` coupling, `K_c = 8.0` -> `r = 0.9977` vs null sphere never locking), sparse `k = 7` negative hyperbolic Ollivier-Ricci bridges (`min_ric = -0.4499`, `36.59%` negative, `+0.4875` gap vs `-0.0105` null sphere certified), semantic geodesic lensing (`92.2%`..`100%`), `Formula 5.2` anti-panpsychism coherence triad, Weyl `Z_64` standing-wave quantization (`1.0` vs `9.42e-15`), and `10/10` pure zero-Mathlib Lean `4.37.1` theorems reaching **`110/110` cumulative**:
+  - [MEANING_WAVES_REPORT.md](wave8_meaning_waves/MEANING_WAVES_REPORT.md)
+  - [qcat_v8_meaning_waves_curved_space.lean](wave8_meaning_waves/qcat_v8_meaning_waves_curved_space.lean)
+  - [qcat_v8_meaning_waves_suite.py](wave8_meaning_waves/qcat_v8_meaning_waves_suite.py)
+  - [qcat_v8_meaning_waves_results.json](wave8_meaning_waves/qcat_v8_meaning_waves_results.json)
 
 ## Honest Complexity Status
 
