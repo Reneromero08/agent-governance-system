@@ -1,0 +1,35 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/099",
+  "change": "Move from rereading a fixed log to synthesizing new, wider calibration tapes for held-out forward model fidelity. A measured error field and the accepted weight correction can change the next native experiment. Compare equal high-range access including direct designs.",
+  "objective": "Reproduce exact native outputs after V5 FP32 promotion on previously unseen ordinary-range jobs under an explicit forward calibration allowance.",
+  "metric": "Number of entire output tapes equal to the original build on 4096 known-input jobs per panel. Include paid calibration, precision, rehearsal and host costs.",
+  "direction": "max",
+  "mechanism": "Unrounded zero-translation shears are linear in the input. Learn signed sums of sensitivity forms on self-generated Euler replicas. Turn their dominant modes into new physical Q16 calibration rows, transfer through CAT_CHAT and use validation-gated within-cell weight edits to generate another batch.",
+  "baseline": "Best matched controller including posterior and error designs, sequential uncertainty, random full-amplitude corners, coordinate responses, frozen diagnostic, repeated first law, shuffle, removal, normal-scale calibration and first-edit rollback.",
+  "baseline_reason": "Simple numerical calibration or a fixed design at the same amplitude may already capture the benefit. Lossless storage is the unrestricted ceiling and is separately verified.",
+  "prediction": "Per panel gain at least 8 fresh exact predictions over the strongest matched method and 4 over every causal control. Two senders must exhibit an accepted two-stage feedback chain and a joint fresh advantage.",
+  "falsifier": "Stop with a loss on any missed threshold, absent chain, broken control, leak, packet, precision or budget violation. No local tuning.",
+  "intervention": "Floor at zero the smallest gain over using the first law twice, keeping the original error field, rotating error assignments, removing the learned directions or returning to the first edit.",
+  "negative_control": "Bit-identical canonical teacher must leave predictions unchanged. Any incorrect native round trip, unverified wire, false equality on an altered tape, budget fault or input drift fails.",
+  "uncertainty_method": "Exact paired equality and rowwise changes on eight frozen CPU builds. The counts apply only to these finite jobs and captures.",
+  "min_effect": 8,
+  "min_signal": 4,
+  "max_noise": 0,
+  "caps": {
+    "fresh jobs": 4096,
+    "calibration rows": 896,
+    "peak probe ticks": 8589934592,
+    "edits per sender": 2,
+    "frames per edit": 16,
+    "law bytes": 1024,
+    "practice probes": 2048,
+    "wall seconds": 1800,
+    "peak RSS MiB": 4096
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "ordinary-resound-251100",
+    "odd-resound-255100"
+  ]
+}
