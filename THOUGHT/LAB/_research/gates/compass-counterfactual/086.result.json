@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/kinetic_gate.json",
+  "sha256": "e378568d1009e6ec61928a0e7822e752f8041b9511716838d66999cbe5db5697",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash kinetic.sh replay && python3 -B audit_kinetic.py",
+  "limits": "Managed disk AGS_LAB_SCRATCH needed for bank replay. Two fixed anonymous layouts, extra calibration port, one paired trial. Both sizes exact. The analytic graph rival needs fewer paid measurements on each. Shared preparation and scoring included in joint process bounds. No general autonomous discovery claim. STOP_LOCAL_TUNING."
+}
