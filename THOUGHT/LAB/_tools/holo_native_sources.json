@@ -1,0 +1,66 @@
+{
+  "readers": {
+    "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/python/holo_drive_v4.py": "828c2c76b20b38c29bf542684bd47fbdd753eb49ad7716e3dcc423816e3c49e1",
+    "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/plugins/plugin_holo_torus_v4.c": "5c7ce31cf85178ab970ee838c1dd2edb0ad0b8e1ffb577dc960e426d2a2072d3",
+    "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/include/catos_holo_v4.h": "e7b9051aa8be789dcbb2e4fe3580d0a4af64d67cf17aa44336b06a9715df9396",
+    "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/include/catos_plugin_abi.h": "5c9ea619229d88ab6fc117a9cd4d205cbad997ee9dddf43a8392f3b6f4036291",
+    "EIGEN_HOLO/holo/container/spec_v5.py": "0d5681f49ae54c1a276fdc493a23cf4adef58bbb03c2917af694473d0b3a959b",
+    "EIGEN_HOLO/holo/container/phase_v5.py": "2dacb5c63c6587939f4ed5296728faa31a4759abf14082d8339989234ab69bf6",
+    "EIGEN_HOLO/holo/container/records_v5.py": "acbb674bcbe6360afbe7301a7e36c8d3151027b834b975ba18322a463136b3fd",
+    "EIGEN_HOLO/holo/container/holo_v5.py": "59ad12f856bc12c42af517569514b37a52233682d69c051ff280964ce02e292f"
+  },
+  "files": {
+    "CAT_CAS/active/birth_of_a_compass/knowability_reports/afterimage.holo": [
+      "HFS5",
+      "4d2c8330380c58da58218cc9aaaafc64648a7c0857b8e2c4178d3da9b3d12cda"
+    ],
+    "CAT_CAS/active/birth_of_a_compass/knowability_reports/backcast.holo": [
+      "HFS5",
+      "5ffe6c4eba2bfeb126ed8e0f4b2daf956121b26b9a11fbdda22f8c52b572e41e"
+    ],
+    "CAT_CAS/active/birth_of_a_compass/knowability_reports/chisel.holo": [
+      "HFS5",
+      "421bc11bb7c919c553077176e662b14855d146603bb0a809682e148a59ac54f7"
+    ],
+    "CAT_CAS/active/birth_of_a_compass/knowability_reports/interchange.holo": [
+      "HFS5",
+      "03fefd3927da66098db05ec9d4ecfd02ef0b399a7e62a4abd32843492e0c7116"
+    ],
+    "CAT_CAS/active/birth_of_a_compass/knowability_reports/kinetic.holo": [
+      "HFS5",
+      "12f5e7d8059201654c3f73951c7507b1a91026886029230d0832d097f65b8cc5"
+    ],
+    "CAT_CAS/active/birth_of_a_compass/knowability_reports/linkage.holo": [
+      "HFS5",
+      "cd8c218fb21c68311a8d4a2a81474633508a96f8552fb6a953b287158c6bafb4"
+    ],
+    "CAT_CAS/active/birth_of_a_compass/knowability_reports/overtone.holo": [
+      "HFS5",
+      "f48c9e06bb64210ffd6ef00e28eac4dac7ccb7167e4622d5304f88a25ff5078c"
+    ],
+    "CAT_CAS/active/birth_of_a_compass/knowability_reports/rebid.holo": [
+      "HFS5",
+      "ce485f86970d702eda46a5334b0aa401707c68c7435a6ed31ea724ddf0eea2ed"
+    ],
+    "CAT_CAS/active/birth_of_a_compass/knowability_reports/recoup.holo": [
+      "HFS5",
+      "a378d726133bf060ade26a7392f9e2558944938736937483d9b964293e58ac4d"
+    ],
+    "CAT_CAS/active/birth_of_a_compass/knowability_reports/redial.holo": [
+      "HFS5",
+      "dbbe1723fac75e6fdcc6c29a21dcb98d996476bf3a8200351576355393200d8e"
+    ],
+    "CAT_CAS/active/birth_of_a_compass/knowability_reports/replant.holo": [
+      "HFS5",
+      "d402942a5cbd7d3da531d63f70daec37a5228309cccb55083a9f60bee75d15f3"
+    ],
+    "CAT_CAS/active/birth_of_a_compass/knowability_reports/scientist.holo": [
+      "HFS4",
+      "3a4019a9e31d1f509bbf68d2930259dfcf31e3704bc034be7c117e24924d0df9"
+    ],
+    "CAT_CAS/active/birth_of_a_compass/knowability_reports/weft.holo": [
+      "HFS5",
+      "11b2377cfcb39bb36146318bc14ca5b065e981f4520082f5a223adcdd0455726"
+    ]
+  }
+}

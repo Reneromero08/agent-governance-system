@@ -499,7 +499,7 @@
       "kind": "reuse",
       "topics": "Compass cartridge provenance HOLO source origin parent SHA256SUMS generated nested binary HFS4 HFS5",
       "source": "_tools/compass_inventory.py",
-      "paragraph": "9b97cae8f9c2749ab371aa561ecf7075a705f2cb5131430443cd5404383d7777",
+      "paragraph": "5376ae7f028b31403c7dc63e8267fce6a7833929ed29bd163498bebbe111b3b2",
       "finding": "Run ags-graph audit holo --json. Generated inputs reference the recipe and verify the reconstructed source digest. Content references and named checksums do not establish complete input provenance. HFS headers require native verification.",
       "reuse": "_tools/compass_inventory.py"
     },
@@ -535,7 +535,7 @@
       "kind": "reuse",
       "topics": "Lab launcher shared runtime paths import dependencies replay entry points",
       "source": "_tools/lab.py",
-      "paragraph": "741df3bf254b44e3e4b2f0a314197bf2753c00b40b747d0a34cd09e19b1f9236",
+      "paragraph": "256f8ceb179aa04ef7d6036a53db5e203818bea2ebbf5628543627c2f1a70a4c",
       "finding": "Start with python -B -m _tools.lab list. Check static imports with imports PATH, prerequisites with check NAME and replay with run NAME.",
       "reuse": "_tools/lab.py"
     },
@@ -781,6 +781,15 @@
       "paragraph": "06d138668aa18591f35cb91d87b13e070c77489dc2c0978559e765d4fcb63814",
       "finding": "Check recorded segments, budgets, seed order and serial completion offline with the guests target. Use audit guests for the launcher and raw captures. Retain study-specific checks.",
       "reuse": "_lib/experiments/guest.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "native cartridge audit Compass full HFS5 HFS4 read only Eigen HOLO CatOS",
+      "source": "_lib/verification/holo.py",
+      "paragraph": "df8e2a00ad2f96fbf1e914c54a4132012d341cd7f8a199e8cd436212d6db9979",
+      "finding": "Run native-holo with --build-dir in disk-backed Scratch for pinned Compass artifacts. The graph links matching reader and file digests to this check. Run it to verify actual cartridge contents.",
+      "reuse": "_lib/verification/holo.py"
     }
   ]
 }

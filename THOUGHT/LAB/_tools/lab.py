@@ -30,6 +30,7 @@ TARGETS = {
     "proof-guards": Target("_tools.proof_guards", "13 Compass drivers and 57 lock mutations", lean=True),
     "measurements": Target("_tools.measurement_replay", "observer and Picard measurement bytes"),
     "guests": Target("_tools.guest_replay", "pinned observer sources and offline serial checks"),
+    "native-holo": Target("_tools.holo_native", "HFS4 and HFS5 full native audits", packages=("numpy",), build=True),
     "compass-files": Target("_tools.compass_files", "one_digit input locks and JSON byte parity"),
     "cw08": Target("_tools.cw08", "CW08 compound citation and v442 proof queries", lean=True),
     "eigen-history": Target(PROOFS, "pinned Boundary Law proofs from Git only", ("eigen-history",), lean=True),
@@ -57,7 +58,7 @@ def main(argv=None):
     check.add_argument("name", choices=TARGETS)
     run = actions.add_parser("run", help="run one registered task", allow_abbrev=False)
     run.add_argument("name", choices=TARGETS)
-    run.add_argument("--build-dir", type=Path, help="disk-backed Scratch for catos-lean")
+    run.add_argument("--build-dir", type=Path, help="disk-backed Scratch for build targets")
     args = parser.parse_args(argv)
     if args.action == "list":
         for name, spec in TARGETS.items():

@@ -20,6 +20,15 @@ functions on synthetic inputs. The command never trains a model.
 Start with the [Lab templates](../_tools/templates/README.md) for new work.
 They include a plan, a report and runnable examples with synthetic inputs.
 
+For HFS4 and HFS5 run
+`python -B -m _tools.lab run native-holo --build-dir "$TMPDIR"` with a
+managed disk-backed Scratch directory. The [native audit](verification/holo.py)
+checks pinned bytes before and after the read-only full audit. It compiles
+the CatOS v4 plugin in a fresh subdirectory. `ags-graph audit holo --json`
+marks matching files with `native_target` when the reader pins also match.
+That marker is a route to verification. It makes no claim about a run or
+the scientific contents.
+
 The [guest harness](experiments/guest.py) checks saved C-Wall observer
 builds. Use `read_only_bytes` for the recorded ELF segments and pass the
 serial text returned by `check_boot` to the study's own parser. Use

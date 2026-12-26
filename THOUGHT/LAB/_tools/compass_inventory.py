@@ -5,6 +5,21 @@ from pathlib import Path
 ROOT = "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/"
 
 
+def _native_targets(db):
+    from _tools.holo_native import INDEX, PIN, registry
+
+    def indexed(name, digest):
+        return db.execute("SELECT sha FROM files WHERE tracked=1 AND path=?",
+                          ("THOUGHT/LAB/" + name,)).fetchone() == (digest,)
+
+    if not indexed(INDEX, PIN):
+        return {}
+    catalog = registry()
+    if not all(indexed(name, pin) for name, pin in catalog["readers"].items()):
+        return {}
+    return {"THOUGHT/LAB/" + key: value for key, value in catalog["files"].items()}
+
+
 def inventory(db):
     revision = dict(db.execute("SELECT * FROM meta")).get("head")
     rows = {}
@@ -45,7 +60,10 @@ def inventory(db):
                 rows[dst]["manifests"].append(src)
             else:
                 rows[dst]["consumers"].add(src)
-    for row in rows.values():
+    native = _native_targets(db)
+    for path, row in rows.items():
+        if path in native and row["sha256"] == native[path][1]:
+            row["native_target"] = dict(format=native[path][0], command="native-holo")
         row["consumers"] = sorted(row["consumers"])
         row["manifests"] = sorted(set(row["manifests"]))
         row["copies"] = copies[row["sha256"]]
@@ -74,6 +92,10 @@ def display(report, limit):
     rebuilt = [i["sha256"] for r in rows for i in r["inputs"] if i["state"] == "generated"]
     if rebuilt:
         yield f"{len(set(rebuilt))} generated source digests verified at {len(rebuilt)} fields"
+    candidates = sum("native_target" in row for row in rows)
+    if candidates:
+        yield (f"{candidates} pinned native targets | "
+               "python -B -m _tools.lab run native-holo --build-dir <disk-scratch>")
     yield "Indexed input checks only. Replay and archive eligibility remain unverified."
     def priority(row):
         return (not any(i["state"] == "unresolved" for i in row["inputs"]), -row["bytes"])

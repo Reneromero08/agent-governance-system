@@ -35,6 +35,7 @@ class SharedMathRoutes(unittest.TestCase):
             "QCAT silent proofs": "_tools/qcat_proofs.py",
             "observer measurement formats": "_lib/experiments/measurements.py",
             "observer guest harness": "_lib/experiments/guest.py",
+            "native cartridge audit": "_lib/verification/holo.py",
             "safe experiment capture": "_lib/experiments/__init__.py",
             "standard experiment templates": "_tools/templates/README.md",
             "QCAT proof writer": "_lib/verification/proof.py",
