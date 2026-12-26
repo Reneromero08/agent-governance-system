@@ -6,6 +6,7 @@ from _tools.lab_inventory import functions
 
 COMPASS = "CAT_CAS/active/birth_of_a_compass/"
 FORMAL = "_lib/verification/formalgen.py"
+MEASURE = "_lib/experiments/measurements.py"
 BRIDGE = COMPASS + "neon_compass_aids/knowability_bridge/"
 GUEST = "_lib/runtime/guest.py"
 D07 = "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1"
@@ -15,6 +16,15 @@ CAT_INPUT = "_lib/runtime/cat_cas.py"
 
 # Frozen examples define the syntax on the current interpreter. Names alone are insufficient.
 EXAMPLES = {
+    COMPASS + "automorphic_instruments/picard_clock/occupy.py": (
+        "67116f75e01680a7d71650e3b4b148eec02f14c607b107ea8aa3b0dc39676e70",
+        {"record": (MEASURE, "record (picard, include .json)")}),
+    COMPASS + "self_expanding_compass/beyond_calibration/bank_memory.py": (
+        "4960ec826cbe156db7189c507a3fb04610d893b5f5cb9eea768f87a175471ecf",
+        {"save": (MEASURE, "record (bank JSON or raw bytes)")}),
+    COMPASS + "active_cadence/cadence_source.py": (
+        "a740be12580177eb31963e3df52fa2e4501fee199ca71478c60a6f69630f807f",
+        {"seal": (MEASURE, "record (cadence JSON or raw bytes)")}),
     "CAT_CAS/active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E39_qpe.py": (
         "b76002f020c98d72d6af2936791f91500c684801c57095e7d8646ad69d8118f9",
         {"_cat_cas_paths": (CAT_INPUT, "resolve_input (readers only)")}),
