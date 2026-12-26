@@ -14,6 +14,15 @@ matches. Replay the historical drivers for their original results.
 
 ## Offline preflight for new drivers
 
+For blind scoring use [grouping and heldout](experiments/blind.py) after
+freezing predictions. Supply a complete partition, the item-to-class key,
+and ordered (case ID, value) streams for truth and every arm. Declare the
+training IDs separately. Exact wins and losses are paired on the same cases.
+For continuous predictions inspect maximum absolute error against the
+preregistered threshold. The caller is responsible for a complete training
+list, forecast chronology and keeping the hidden labels from the learner.
+Run `ags-graph audit blind` for the two [recorded examples](../_tools/blind_replay.py).
+
 For [registered studies](../_tools/RESEARCH_GATE.md), [paired](experiments/paired.py)
 builds evidence and checks costs, controls and uncertainty for each holdout.
 The research gate and the decision graph use the same comparison function.

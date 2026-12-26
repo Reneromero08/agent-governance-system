@@ -392,7 +392,7 @@ def git_citations(db):
 
 
 REVIEW_KINDS = {"adapter": "adapters", "trial_receipt": "origins", "behavior": "behavior",
-                "decision": "decisions",
+                "decision": "decisions", "blind": "blind",
                 "theorem_receipt": "theorems", "replay_drift": "history"}
 
 
@@ -412,7 +412,7 @@ def review_edges(db, kind):
             continue
         if kind == "theorem_receipt" and not row["named"]:
             continue
-        basis = {"adapter": "candidate", "behavior": "recorded",
+        basis = {"adapter": "candidate", "behavior": "recorded", "blind": "saved",
                  "trial_receipt": "control" if row.get("arm") else "binding",
                  "theorem_receipt": "catalogue", "replay_drift": "difference"}[kind]
         yield (LAB + row["path"], LAB + row["target"], kind, basis,

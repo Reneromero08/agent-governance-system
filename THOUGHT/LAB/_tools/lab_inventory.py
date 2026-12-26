@@ -11,7 +11,7 @@ import warnings
 
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
-AUDITS = {"theorems": None, "history": None, "behavior": None, "decisions": None,
+AUDITS = {"theorems": None, "history": None, "behavior": None, "decisions": None, "blind": None,
           "adapters": ("certify_lean_source|NumericalTestSpec|TMPDIR|1664525|TARGET_PREFLIGHT_CHECKS|"
                        "def (record|save|seal)[(]name,|linalg[.]qr[(]|"
                        "relation_marginal_equality_proof|sha256.*read_bytes|[.]read[(]1024|1048576|from _lib.paths import"),
@@ -415,6 +415,9 @@ def audit(db, mode, scope=None):
     elif mode == "lineage":
         from _tools.compass_inventory import lineage
         rows = _scoped_links(lineage(db, files, issues), scope)
+    elif mode == "blind":
+        from _tools.blind_replay import links
+        rows = _scoped_links(links(head, files), scope)
     elif mode == "decisions":
         from _tools.decision_links import links
         rows = links(head, files, scope)
@@ -471,6 +474,10 @@ def show(db, args):
     report = audit(db, args.term, args.against)
     if args.json:
         yield json.dumps(report, ensure_ascii=False)
+        return
+    if args.term == "blind":
+        from _tools.blind_replay import display
+        yield from display(report)
         return
     if args.term == "decisions":
         from _tools.decision_links import display
