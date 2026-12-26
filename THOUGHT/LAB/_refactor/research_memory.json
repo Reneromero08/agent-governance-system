@@ -682,6 +682,24 @@
       "finding": "N33 checks a Hadamard identity modulo three. Q57 boundary shifts give no shared XOR seed rule. Test the shift law and exact counts before applying xor_joint_counts.",
       "review": "THOUGHT/LAB/FORMULA/active/v2_3/q57_mera_holography/scripts/refute_q57_mechanism.py",
       "reuse": "_lib/invariants.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Boundary Law Eigen Buddy Phase 31 Lean revision proof history",
+      "source": "_lib/verification/history.py",
+      "paragraph": "47f67facfe3219f38baff2cbc8c210c488564d2aa07f0f2a2d2c3a6f950c3212",
+      "finding": "Use eigen for the live source and eigen-history for the three reviewed Git versions. Both require all earlier axiom reports in order.",
+      "reuse": "_lib/verification/history.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "CW08 CatOS v442 compound proof citations",
+      "source": "_tools/cw08.py",
+      "paragraph": "1e588a87f401d1cceb6d0d4409217131df5e1502a8c8d31750eccf9a14876b26",
+      "finding": "Run python -B -m _tools.lab run cw08 to check the group label and six named queries against the pinned v442 source.",
+      "reuse": "_tools/cw08.py"
     }
   ]
 }

@@ -22,6 +22,33 @@ def seal(coords):
     return json.dumps(obj).encode()
 
 
+class CompoundCitationTests(unittest.TestCase):
+    def test_exact_pins_and_incremental_expiry(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        paths = set(links.CW08_PINS)
+        graph = live.graph.Graph(db, paths)
+        for path, sha in links.CW08_PINS.items():
+            blob = (live.ROOT / path).read_bytes()
+            self.assertEqual(digest(blob), sha)
+            db.execute("INSERT INTO files(path,sha,tracked) VALUES(?,?,1)", (str(path), sha))
+        graph.gap(links.CW08, 0, "declaration unresolved", links.CW08_ID)
+        links.compound_citation(graph)
+        self.assertEqual(set(db.execute("SELECT detail FROM edges WHERE kind='cites_theorem'")),
+                         {(n,) for n in links.CW08_NAMES})
+        self.assertFalse(list(db.execute("SELECT * FROM gaps")))
+        for path, sha in links.CW08_PINS.items():
+            for value in ("0" * 64, sha):
+                db.execute("UPDATE files SET sha=? WHERE path=?", (value, str(path)))
+                delta = live.DeltaGraph(db, paths)
+                links.compound_citation(delta)
+                delta.expire()
+                self.assertEqual(db.execute("SELECT count(*) FROM edges").fetchone()[0],
+                                 6 if value == sha else 0)
+                self.assertEqual(db.execute("SELECT count(*) FROM gaps").fetchone()[0],
+                                 0 if value == sha else 1)
+
+
 class EvidenceTests(unittest.TestCase):
     def setUp(self):
         self.db = sqlite3.connect(":memory:")

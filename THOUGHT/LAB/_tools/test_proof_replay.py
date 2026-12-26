@@ -11,7 +11,7 @@ from _tools import lab_inventory, proof_replay as proof
 
 class ProofTests(unittest.TestCase):
     def test_history_is_explicit_and_cannot_certify_a_changed_checkout(self):
-        results = [dict(names=list(range(n)), axioms=list(range(n))) for n in (88, 92)]
+        results = [dict(names=list(range(n)), axioms=list(range(n))) for n in (88, 92, 96)]
         with patch.object(proof, "inputs", side_effect=ValueError("Changed input")) as live, \
                 patch.object(lean_replay, "compiler", return_value="lean"), \
                 patch.object(verification, "reports", side_effect=results) as reports:
@@ -22,34 +22,42 @@ class ProofTests(unittest.TestCase):
         live.assert_called_once_with(proof.LAB, proof.EIGEN)
         self.assertEqual(result["lane"], "eigen-history")
         self.assertIs(result["checkout_verified"], False)
-        self.assertEqual((result["historical"]["commit"], result["commit"]), (proof.PHASE29, proof.PHASE30))
-        self.assertEqual([c.kwargs["expected"] for c in reports.call_args_list], [88, 92])
+        self.assertEqual((result["historical"]["commit"], result["commit"]), (proof.PHASE29, proof.PHASE31))
+        self.assertEqual([c.kwargs["expected"] for c in reports.call_args_list], [88, 92, 96])
 
     def test_history_rejects_an_unverified_git_blob_before_compiling(self):
-        with patch.object(proof.subprocess, "check_output", return_value=b"wrong"), \
+        with patch.object(proof.history.subprocess, "check_output", return_value=b"wrong"), \
                 patch.object(lean_replay, "compiler") as compiler:
-            with self.assertRaisesRegex(ValueError, "historical source drift at " + proof.PHASE30):
+            with self.assertRaisesRegex(ValueError, "historical source drift at " + proof.PHASE31):
                 proof.verify("eigen-history")
             compiler.assert_not_called()
 
-    def test_boundary_history_requires_both_exact_pins_and_retains_all_reports(self):
+    def test_boundary_history_requires_all_exact_pins_and_retains_all_reports(self):
         current = inputs(proof.LAB, proof.EIGEN)[proof.BOUNDARY]
         first = dict(names=list(range(88)), axioms=list(range(88)))
-        latest = dict(names=list(range(92)), axioms=list(range(92)))
-        with patch.object(verification, "reports", side_effect=[first, latest]) as check:
+        middle = dict(names=list(range(92)), axioms=list(range(92)))
+        latest = dict(names=list(range(96)), axioms=list(range(96)))
+        with patch.object(verification, "reports", side_effect=[first, middle, latest]) as check:
             result = proof.eigen_reports("lean", current)
-            self.assertEqual([c.kwargs["expected"] for c in check.call_args_list], [88, 92])
+            self.assertEqual([c.kwargs["expected"] for c in check.call_args_list], [88, 92, 96])
             self.assertEqual(result["historical"]["commit"], proof.PHASE29)
             self.assertEqual(result["names"], latest["names"])
+            self.assertEqual(result["intermediate"], [dict(commit=proof.PHASE30, **middle)])
+        for i in (87, 91):
+            mismatched = {**latest, "axioms": latest["axioms"].copy()}
+            mismatched["axioms"][i] = -1
+            with patch.object(verification, "reports", side_effect=[first, middle, mismatched]):
+                with self.assertRaisesRegex(ValueError, "original axioms"):
+                    proof.eigen_reports("lean", current)
         for key in ("names", "axioms"):
             bad = dict(latest, **{key: list(reversed(latest[key]))})
-            with patch.object(verification, "reports", side_effect=[first, bad]):
+            with patch.object(verification, "reports", side_effect=[first, middle, bad]):
                 with self.assertRaisesRegex(ValueError, "original " + key):
                     proof.eigen_reports("lean", current)
         with patch.object(verification, "reports") as compile_reports:
             with self.assertRaisesRegex(ValueError, "live source drift"):
                 proof.eigen_reports("lean", current + b" ")
-            with patch.object(proof.subprocess, "check_output", return_value=current):
+            with patch.object(proof.history.subprocess, "check_output", return_value=current):
                 with self.assertRaisesRegex(ValueError, "historical source drift"):
                     proof.eigen_reports("lean", current)
             compile_reports.assert_not_called()

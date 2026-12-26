@@ -1,8 +1,7 @@
 """Strict, read-only verification of QCAT Waves 1-2 and Eigen Buddy boundary proofs."""
 import argparse
-from hashlib import sha256
 import json
-import subprocess
+from _lib.verification import history
 
 from _lib import lean_replay, verification
 from _lib.env_paths import lab_root
@@ -22,7 +21,11 @@ QCAT = {
 PHASE29 = "828a386eafe9a769bcca17f5d838a8958370b60b"
 PHASE29_SHA = "3030a75cfcdceb4c466a1d9f7ebb2a58d43becfe66c9af431910b7ffef502c5e"
 PHASE30 = "1ea3aec43d6a9d6f073c3f76eb21e8b5fe6e617b"
-EIGEN = {BOUNDARY: "b8b513d0fded5daea70844d344096a992d6b26a7e00e6862b35670cc9209e248"}
+PHASE30_SHA = "b8b513d0fded5daea70844d344096a992d6b26a7e00e6862b35670cc9209e248"
+PHASE31 = "025763b685e75c8ff2fdbf33c74ab930ae400201"
+PHASE31_SHA = "da9122f86a0ff0b3329a08b989be70ad96761ebdad340583462cec3ec256c7ba"
+REVISIONS = ((PHASE29, PHASE29_SHA, 88), (PHASE30, PHASE30_SHA, 92), (PHASE31, PHASE31_SHA, 96))
+EIGEN = {BOUNDARY: REVISIONS[-1][1]}
 SECOND = "QCAT_HOLO/wave2/qcat_v2_multitile_happy"
 QCAT2 = {
     SECOND + "_suite.py": "8c0b1d39b1013604b1bb9615563bf9db68910627dc4bf097b6ec0f5222eb8085",
@@ -55,34 +58,17 @@ def qcat_blocks(data, result, lane="qcat"):
     return compare_blocks(lane, blocks, callbacks)
 
 
-def _boundary_blob(revision, digest):
-    data = subprocess.check_output(
-        ["git", "cat-file", "blob", f"{revision}:THOUGHT/LAB/{BOUNDARY}"], cwd=LAB)
-    if sha256(data).hexdigest() != digest:
-        raise ValueError(f"Boundary Law historical source drift at {revision}")
-    return data
-
-
 def eigen_reports(binary, current):
-    """Require both reviewed sources and every original name and axiom list in order."""
-    verification.require_checks()
-    if sha256(current).hexdigest() != EIGEN[BOUNDARY]:
-        raise ValueError("Boundary Law live source drift")
-    old = _boundary_blob(PHASE29, PHASE29_SHA)
-    first = verification.reports(binary, old, expected=88)
-    latest = verification.reports(binary, current, expected=92)
-    for key in ("names", "axioms"):
-        if first[key] != latest[key][:88]:
-            raise ValueError(f"Boundary Law original {key} changed")
-    return dict(latest, historical=dict(commit=PHASE29, **first))
+    reports = history.verify(LAB, BOUNDARY, REVISIONS, binary, current)
+    return dict(reports[-1], historical=reports[0], intermediate=reports[1:-1])
 
 
 def verify(lane):
     verification.require_checks()
     if lane == "eigen-history":
-        data = _boundary_blob(PHASE30, EIGEN[BOUNDARY])
+        data = history.blob(LAB, BOUNDARY, REVISIONS[-1][0], EIGEN[BOUNDARY])
         report = eigen_reports(lean_replay.compiler("4.37.1"), data)
-        return dict(lane=lane, lean="4.37.1", measurements=0, commit=PHASE30,
+        return dict(lane=lane, lean="4.37.1", measurements=0,
                     checkout_verified=False, **report)
     pins = LANES[lane]
     data = inputs(LAB, pins)
@@ -111,9 +97,9 @@ def main():
     if args.json:
         print(json.dumps(result, indent=2))
     elif args.lane == "eigen-history":
-        past = result["historical"]
-        print(f"eigen-history | {past['commit']} ({len(past['names'])}) -> "
-              f"{result['commit']} ({len(result['names'])}) | strict Lean reports | checkout unchecked")
+        versions = [result["historical"], *result["intermediate"], result]
+        chain = " -> ".join(f"{r['commit']} ({len(r['names'])})" for r in versions)
+        print(f"eigen-history | {chain} | strict Lean reports | checkout unchecked")
     else:
         print(f"{args.lane} | {len(result['names'])} strict Lean reports | "
               f"{result['wrapped']} wrapped | {result['measurements']} measurement blocks")

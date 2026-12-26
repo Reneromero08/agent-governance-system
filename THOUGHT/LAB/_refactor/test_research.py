@@ -24,6 +24,8 @@ def digest(data):
 class SharedMathRoutes(unittest.TestCase):
     def test_shared_runtime_and_numeric_routes_require_current_code(self):
         queries = {
+            "Boundary Law proof history": "_lib/verification/history.py",
+            "CatOS CW08": "_tools/cw08.py",
             "safe experiment capture": "_lib/experiments/__init__.py",
             "standard experiment templates": "_tools/templates/README.md",
             "QCAT proof writer": "_lib/verification/proof.py",

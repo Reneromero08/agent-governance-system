@@ -357,7 +357,38 @@ def historical(git, revision, dst, sha):
     return hashlib.sha256(blob).hexdigest() == sha
 
 
+# This mechanism uses a single label for a group of queries in a pinned source.
+# The graph records citations. _tools.cw08 separately checks them in Lean.
+FRONTIER = COMPASS / "neon_compass_aids/catos/v4/frontier"
+CW08 = FRONTIER / "cw08_oblivious_batched_b3_t4.mechanism.json"
+CW08_PROOF = FRONTIER / "catos_v442_four_walls_p6_t5_and_cwall_theorems.lean"
+CW08_ID = "proof_cw08_oblivious_batched_b3_t4_and_deg4_ceiling"
+CW08_PINS = {
+    CW08: "a1acbea5d305fbfaf49a722ec3d0b5362c83faa495a5d7a80704387cf5c9923a",
+    CW08_PROOF: "b13affa80edb0ebc59010890ea554949f5f1f1fce789f13f89ccf253f71c4e27",
+}
+CW08_NAMES = ("b3FixedTraj_exact", "oblivious_batched_b3_t4_restores",
+              "oblivious_batched_b3_t4_basis_exact", "oblivious_batched_b3_t4_any_vector_exact",
+              "four_corner_square_deg4_impossible", "four_corner_square_and4_impossible")
+
+
+def compound_citation(graph):
+    db = graph.db
+    if not db.execute("SELECT 1 FROM files WHERE path=?", (str(CW08),)).fetchone():
+        return
+    db.execute("DELETE FROM gaps WHERE src=? AND reason='declaration unresolved' AND detail=?",
+               (str(CW08), CW08_ID))
+    for path, sha in CW08_PINS.items():
+        if not db.execute("SELECT 1 FROM files WHERE tracked=1 AND path=? AND sha=?",
+                          (str(path), sha)).fetchone():
+            graph.gap(CW08, 0, "declaration unresolved", CW08_ID)
+            return
+    for name in CW08_NAMES:
+        graph.add(CW08, CW08_PROOF, "cites_theorem", "sha256", detail=name)
+
+
 def link(graph, root, git):
+    compound_citation(graph)
     db = graph.db
     db.execute("DELETE FROM holo_history")
     errors = (ValueError, KeyError, TypeError, AttributeError, SyntaxError, OSError, RecursionError)
