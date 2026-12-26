@@ -1,0 +1,16 @@
+{
+  "files": {
+    "QCAT_HOLO/q57_recovery/GOAL.md": "2ef129ad32dd49316871dc4a887c69bddb879de6833e2f630a7406aa408d87ba",
+    "QCAT_HOLO/q57_recovery/PLAN.md": "993f4452f1543661a3837428eeaf67436b395aaae860014ccad28968dac847b2",
+    "QCAT_HOLO/q57_recovery/audit.py": "52fbc2c947b7c791601f7924b2fe01b7166711fc6eb7d0a861c29786ff3179b8",
+    "QCAT_HOLO/q57_recovery/circuits.py": "6e822de7877c8e598c95444f4f742c930c13ecc659c0210f0c74ae01238243ff",
+    "QCAT_HOLO/q57_recovery/decoder.py": "b6c46000629e46c2b15fe0c7fb23eda7f570803852532c09f7f41a4454a1b2e5",
+    "QCAT_HOLO/q57_recovery/forecast.py": "e9a6f8ef3cfe0b7c0b927cb47f1a956e50c2de9e7b8b7117129a604390fee594",
+    "QCAT_HOLO/q57_recovery/test_q57.py": "7b2b0c2879263930a877eb5ec76ba24caa0871923d0b14bd1939c55390f42742",
+    "QCAT_HOLO/q57_recovery/trial.py": "5a00b76f842f3aae3d7e29b6a2f1114b10481ce2c7b3fb3cabcd1e8d8a12bcb3",
+    "QCAT_HOLO/q57_recovery/worker.py": "68956d2ca0f8644263d9604a6516382fc0075a61ae37d82c0e1445ca2800061d",
+    "_research/gates/qch-recovery/001.plan.json": "4f6fe59cfa9cf068ac2babdb96d5ebad4a2f77de7bccbcea17cb2460d9000c2e"
+  },
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "seed": "9e21c223fcdcdf5294d14b1252173858d6948d3777083d3638574f3434222a60"
+}
