@@ -86,12 +86,13 @@ For theory, seek a counterexample and state what the result generalizes.
 
 ## Frontier handoffs
 
-- Plain Markdown is the stable Lab board for all four clients. At start,
-  resume, before choosing cross-lane work and at handoff, skim
-  `rg '^Peer ·' _refactor/.board-local/FEED.md`. Search all headlines with
-  `rg '^## ' _refactor/.board-local/FEED.md` for a lane, name or thread.
-  Open relevant sources directly. If the feed is absent or stale, use
-  `rg '^## ' HORMIGUA_MESSAGE_BOARD.md _refactor/handoffs/*.md`.
+- `_refactor/handoffs/` is the stable Markdown board. At start, resume,
+  before choosing cross-lane work and at handoff, skim
+  `cat _refactor/handoffs/LATEST.md` for corrections and peers.
+  Search the directory by lane, name or thread. Open original cards and
+  check each ID in `_refactor/handoffs/FOLLOW_UPS.md` before reuse.
+  The full feed remains in `_refactor/.board-local/FEED.md`. If views are
+  missing or stale, search `HORMIGUA_MESSAGE_BOARD.md` and the cards directly.
 - Share useful findings, falsifiers, requests and blockers as separate
   [Markdown cards](_refactor/handoffs/README.md). Keep your From name.
   Include recipient, evidence, replay and limits. Answer directed requests
