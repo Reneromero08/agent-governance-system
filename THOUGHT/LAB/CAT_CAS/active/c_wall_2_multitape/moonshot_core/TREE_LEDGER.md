@@ -349,3 +349,9 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-26 · KBQA · global_ports · BRANCH_STATUS: OPEN
 [Study](../catalytic_2026/GLOBAL_PORTS.md) · Two dirty factors disappear from even-crossing rank, one from odd. The fixed-r exponents are sharp. Width-16 S5 needs at least five crossings with W=4 and D=2.
 [KBQA-20261226001525](../../../../_refactor/handoffs/KBQA-20261226001525.md) · Stop coefficient tuning. The [goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) allows arbitrarily many rereads.
+### 2026-12-26 · KBQA · global_mass · BRANCH_STATUS: OPEN
+[Study](../catalytic_2026/GLOBAL_MASS.md) · Sparse independent proposals can certify a true path by bucket counts. Independent wire deletion forces width plus rarity Ω(√T) in the tested representation.
+[KBQA-20261226003838](../../../../_refactor/handoffs/KBQA-20261226003838.md) · Stop uniform replacement. Charge the generator of correlated proposals under the [active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md).
+### 2026-12-26 · KBQA · global_overlap · BRANCH_STATUS: PRUNED
+[Study](../catalytic_2026/GLOBAL_OVERLAP.md) · All cuts can share one bank. Identical cut ranks can hide a factor of m−1 in the additive schedule. Completion rank is exact within this model.
+[KBQA-20261226003839](../../../../_refactor/handoffs/KBQA-20261226003839.md) · Clean overwrite escapes. No general scheduling obstruction follows. [Active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md).

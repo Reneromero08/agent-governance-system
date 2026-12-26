@@ -1,0 +1,74 @@
+[
+  {
+    "adjacent_completion": 2,
+    "adjacent_sign_rank": 4,
+    "all_pairs_completion": 2,
+    "blocks": 2,
+    "d": 1,
+    "different_bits": 0,
+    "exhaustive": true,
+    "inputs": 16,
+    "omitted_last_pass_undo_failures": 16,
+    "runs": 32
+  },
+  {
+    "adjacent_completion": 4,
+    "adjacent_sign_rank": 4,
+    "all_pairs_completion": 2,
+    "blocks": 3,
+    "d": 1,
+    "different_bits": 96,
+    "exhaustive": true,
+    "inputs": 256,
+    "omitted_last_pass_undo_failures": 256,
+    "runs": 512
+  },
+  {
+    "adjacent_completion": 6,
+    "adjacent_sign_rank": 4,
+    "all_pairs_completion": 2,
+    "blocks": 4,
+    "d": 1,
+    "different_bits": 1920,
+    "exhaustive": true,
+    "inputs": 4096,
+    "omitted_last_pass_undo_failures": 4096,
+    "runs": 8192
+  },
+  {
+    "adjacent_completion": 8,
+    "adjacent_sign_rank": 16,
+    "all_pairs_completion": 4,
+    "blocks": 3,
+    "d": 2,
+    "different_bits": 30720,
+    "exhaustive": true,
+    "inputs": 65536,
+    "omitted_last_pass_undo_failures": 196608,
+    "runs": 262144
+  },
+  {
+    "adjacent_completion": 24,
+    "adjacent_sign_rank": 64,
+    "all_pairs_completion": 6,
+    "blocks": 5,
+    "d": 3,
+    "different_bits": 53,
+    "exhaustive": false,
+    "inputs": 932,
+    "omitted_last_pass_undo_failures": 3240,
+    "runs": 7456
+  },
+  {
+    "adjacent_completion": 80,
+    "adjacent_sign_rank": 1024,
+    "all_pairs_completion": 10,
+    "blocks": 9,
+    "d": 5,
+    "different_bits": 298,
+    "exhaustive": false,
+    "inputs": 11332,
+    "omitted_last_pass_undo_failures": 154912,
+    "runs": 362624
+  }
+]

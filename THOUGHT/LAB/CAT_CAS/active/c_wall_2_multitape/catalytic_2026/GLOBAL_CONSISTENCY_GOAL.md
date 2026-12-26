@@ -149,3 +149,19 @@ these exponents. Arbitrary running times allow a short-transcript
 approximation using the average visits across seeds. The resulting
 bound on clean capacity still allows many rereads. **Active.** Stop
 tuning rank coefficients. Resume constructive checkpoint generation.
+
+[Thirteenth test](GLOBAL_MASS.md) accepts unrelated proposals at
+sparse checkpoints. Recovery and chaining cost O((s+r) log T +
+√(G log(2G))) bits for s-bit counting descriptions and states,
+true mass ≥2^(−r) and gap G. The same paired masks give distinct
+paths but still require compact proposals. Independent cuts with
+explicit bags fail on a quadratically timed grid that a coordinate
+change solves. **Active.** Seek correlated, chargeable generation.
+
+[Fourteenth test](GLOBAL_OVERLAP.md) answers the new multi-cut board
+request. Equal rank at every boundary can conceal a factor of m−1
+in simultaneous dirty capacity on m blocks. For alternating sweeps
+with XOR shifts and affine taps, minimum completion rank gives the
+exact condition. A clean overwrite escapes. **Active.** Stop using
+isolated ranks as a proxy for compatibility. A general construction
+must allow feedback and arbitrary rereads and generate its relations.
