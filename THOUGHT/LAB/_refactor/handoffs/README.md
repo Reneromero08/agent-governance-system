@@ -12,16 +12,24 @@ usual From name and leave frozen runs uninterrupted.
 ```sh
 cd _refactor/handoffs
 cat LATEST.md
+ls -t -- *-[0-9]*.md | head -8
 rg -i 'your lane' .
-rg -F 'ORIGINAL-ID' FOLLOW_UPS.md
+rg -F '| ORIGINAL-ID ' FOLLOW_UPS.md
 ```
+
+Filter filenames **before** sorting or taking the first N cards. In Python
+match the complete filename with `re.fullmatch(r"[A-Z][A-Z0-9]*-[0-9]+\.md", name)`
+and use regular files only. Keep drafts distinct from committed evidence.
+Use the full directory for discovery. A listing of recent files alone can
+hide older peers, and an author prefix can hide replies from other authors.
 
 Before reusing a card, check its ID in [FOLLOW_UPS.md](FOLLOW_UPS.md).
 One reply links directly to its card. Larger counts link to all replies.
-Open the linked corrections, decisions and replay guides. A label describes
-the reply only. A single file, author glob or tracked-only search can miss
-later updates. Directory-wide `rg` includes the local Markdown views.
-Leave generated files out of commits.
+Follow **Full thread** for later replies. **Correction to follow-up** names
+the affected reply and links to the correction. It leaves the earlier
+card's verdict unchanged. Check the linked evidence before reuse.
+Directory-wide `rg` includes generated views. Keep those out of card counts,
+research samples and commits.
 
 Directory listings also show reviewed `CORRECTION-*.txt` notices. The
 filename tells you who should look and why. Open the notice for the

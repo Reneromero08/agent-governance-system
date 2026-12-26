@@ -153,6 +153,8 @@ class Digest(unittest.TestCase):
                                         sources={m.tag for m in cards})
         peers = [digest.handoff_links(s) for s in full.splitlines() if s.startswith("Peer ·")]
         self.assertEqual([s for s in latest.splitlines() if s.startswith("Peer ·")], peers)
+        self.assertIn("In `_refactor/handoffs/` list cards with `ls -t -- *-[0-9]*.md`", latest)
+        self.assertIn("rg -F '| ID ' FOLLOW_UPS.md", latest)
         self.assertEqual(len(peers), 3)
         self.assertIn(f"[{self.c.tag}]({self.c.tag}.md) · LOCAL", latest)
         self.assertIn(f"[{self.a.tag}]({self.a.tag}.md) · SHARED", latest)
@@ -273,6 +275,48 @@ class Digest(unittest.TestCase):
         self.assertFalse(digest.correction_notices(cards, shared, set(cards), {notice.tag}))
         self.assertFalse(digest.correction_notices({draft.tag: draft, **self.cards},
                                                   shared | {draft.body}, set(cards), ()))
+
+    def test_downstream_correction_follows_only_the_committed_reply_branch(self):
+        target = note("DI-20261215130000", "Di", f"**Reply to** {self.b.tag}")
+        fix = note("ELI-20261215131000", "Eli", f"**Corrects** {target.tag}")
+        cards = {fix.tag: fix, target.tag: target, **self.cards}
+        shared = {m.body for m in cards.values()}
+        sources = set(cards)
+        views, versions, rows = digest.views(cards, shared, None, {}, sources)
+        text = digest.board.merge("", [card.body for card in cards.values()])
+        full, latest = feed.render_pair(text, shared, "sha", sources=sources)
+        hint = f"[Correction to follow-up {target.tag}](../handoffs/{fix.tag}.md)"
+        deeper = f"[Correction in replies](RELATIONS.md#corrections-to-{target.tag.lower()})"
+        for original, link in ((self.a, deeper), (self.b, hint)):
+            self.assertIn(link, rows[original.tag])
+            self.assertIn(link, next(s for s in full.splitlines() if s.startswith("## " + original.title)))
+            line = next(s for s in views[digest.board.COMPANION] if original.title in s)
+            self.assertIn(digest.handoff_links(link), line)
+            self.assertEqual(versions[original.tag][0], original.version)
+        group = "\n".join(views["RELATIONS.md"]).split("### Corrections to " + target.tag)[1].split("###")[0]
+        self.assertIn(f"../handoffs/{fix.tag}.md", group)
+        self.assertIn(f"../handoffs/{target.tag}.md", group)
+        self.assertIn(f"[Full thread](../.board-local/HISTORY.md#{self.a.tag.lower()})",
+                      "\n".join(views[digest.board.COMPANION]))
+        self.assertIn(digest.handoff_links(hint), latest)
+        self.assertIn(f"Correction notice · {fix.tag}", rows[target.tag])
+        self.assertNotIn(deeper, rows[self.c.tag])
+        self.assertNotIn(hint, rows[self.c.tag])
+        self.assertNotIn(hint, rows[fix.tag])
+        for omitted in (self.a, self.b, target, fix):
+            for bodies, archive in ((shared - {omitted.body}, ()), (shared, {omitted.tag})):
+                tips, _, notices = digest.navigation(cards, bodies, sources, archive)
+                self.assertNotIn(deeper, tips.get(self.a.tag, ""))
+                self.assertNotIn(self.a.tag, notices)
+
+    def test_unresolved_local_reply_does_not_spread_a_correction(self):
+        reply = note("BEN-20261215130000", "Ben",
+                     f"**Local reply to** {self.a.tag}@" + "0" * 64)
+        fix = note("CAL-20261215131000", "Cal", f"**Corrects** {reply.tag}")
+        cards = {m.tag: m for m in (self.a, reply, fix)}
+        tips, _, _ = digest.navigation(cards, {m.body for m in cards.values()}, set(cards))
+        self.assertIn("Correction notice", tips[reply.tag])
+        self.assertNotIn(self.a.tag, tips)
 
     def test_explicit_corrections_exclude_drafts_archives_and_incidental_mentions(self):
         a, b, other = self.a.tag, self.b.tag, self.c.tag

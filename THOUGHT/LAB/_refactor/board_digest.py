@@ -153,6 +153,29 @@ def notice_links(notices, tag):
                       for source, label in notices.get(tag, {}).items())
 
 
+def downstream_links(messages, shared, sources, archived, notices):
+    """Point ancestors to a corrected reply without marking the ancestors corrected."""
+    links = defaultdict(list)
+    for target, corrections in notices.items():
+        seen = {target}
+        parent = messages[target].conversation_parent(messages)
+        while (parent in messages and parent in sources and parent not in archived
+               and parent not in seen and messages[parent].body in shared):
+            indirect = corrections.keys() - notices.get(parent, {}).keys() - {parent}
+            if parent not in corrections and indirect:
+                if len(seen) == 1:
+                    for source in sorted(indirect):
+                        links[parent].append(
+                            f" · [Correction to follow-up {target}](../handoffs/{source}.md)")
+                else:
+                    # Avoid repeating the same card IDs in every directory search.
+                    links[parent].append(
+                        f" · [Correction in replies](RELATIONS.md#corrections-to-{target.lower()})")
+            seen.add(parent)
+            parent = messages[parent].conversation_parent(messages)
+    return links
+
+
 # Reviewed filenames only. Never use card text as a path. Plain text keeps
 # these out of both the Markdown card parser and independent *.md readers.
 LISTING_NOTICES = {
@@ -186,6 +209,8 @@ def navigation(messages, shared, sources, archived=()):
     """Keep correction notices distinct from resolved replies and ordinary mentions."""
     tips = replay_guides(messages, shared, sources)
     notices = correction_notices(messages, shared, sources, archived)
+    for tag, links in downstream_links(messages, shared, sources, archived, notices).items():
+        tips[tag] = "".join(links) + tips.get(tag, "")
     for tag in notices:
         tips[tag] = " · " + notice_links(notices, tag) + tips.get(tag, "")
     markdown = board.markdown_mode()
@@ -225,13 +250,16 @@ def handoff_links(text):
             .replace("](../handoffs/", "]("))
 
 
-def companion(messages, tips, sources):
+def companion(messages, tips, sources, children):
     """One search hit per updated source, without copying bodies or creating card headers."""
     lines = ["# Follow-ups", "Generated from the local board. Open the linked replies before reusing a result."]
     for tag, msg in messages.items():
         if tag not in tips:
             continue
         links = handoff_links(tips[tag])
+        if any(child in children for child in children.get(tag, ())):
+            root = board.root_id(messages, tag)
+            links += f" · [Full thread](../.board-local/HISTORY.md#{root.lower()})"
         path = f"{tag}.md" if tag in sources else "../../HORMIGUA_MESSAGE_BOARD.md"
         audience = " · ".join(filter(None, (board.field_value(msg.body, "From"),
                                             msg.recipient, " ".join(sorted(msg.lanes)))))
@@ -282,6 +310,9 @@ def views(messages, shared, remote, flags, sources, notes=None, archived=()):
 
     for source, kind, target in relations(messages, notices):
         links.append(f"- {reference(source)} → {kind} → {reference(target)}")
+    for target in notices:
+        links.append(f"\n### Corrections to {target}\n")
+        links.append(f"{reference(target)} · {notice_links(notices, target)}")
     for parent, replies in children.items():
         if len(replies) > 1:
             links.append(f"\n### Replies to {parent}\n")
@@ -325,6 +356,6 @@ def views(messages, shared, remote, flags, sources, notes=None, archived=()):
         if len(authors) == 6:
             break
     views = {"RELATIONS.md": links, "HISTORY.md": history, "THREADS.md": index, "NOW.md": now,
-             board.COMPANION: companion(messages, tips, sources)}
+             board.COMPANION: companion(messages, tips, sources, children)}
     views.update(listing_notices(messages, notices))
     return views, versions, rows

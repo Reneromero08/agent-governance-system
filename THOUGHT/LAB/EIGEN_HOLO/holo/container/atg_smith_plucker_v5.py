@@ -34,6 +34,39 @@ from .witness_compass_v5 import index_witness_cartridges
 _DEFAULT_HANDOFFS_DIR = Path(__file__).resolve().parents[3] / "_refactor" / "handoffs"
 # Match the Lab board's card IDs so generated views never occupy a recent slot.
 _HANDOFF_CARD_NAME = re.compile(r"[A-Z][A-Z0-9]*-[0-9]+\.md")
+_UPDATE_ROW = re.compile(r"## Update \u00b7 \d{4}-\d{2}-\d{2} \| ([A-Z][A-Z0-9]*-\d+) ")
+_UPDATE_LINK = re.compile(
+    r"\[([^\[\]]+)\]\(([A-Z][A-Z0-9]*-\d+\.md|"
+    r"\.\./\.board-local/(?:RELATIONS|HISTORY)\.md#[a-z0-9-]+)\)"
+)
+
+
+def _add_board_updates(hdir: Path, recent: List[Dict[str, Any]]) -> None:
+    """Attach navigation to selected originals without consuming a card slot."""
+    companion = hdir / "FOLLOW_UPS.md"
+    by_id = {row["card_id"]: row for row in recent}
+    try:
+        if companion.is_symlink() or not companion.is_file():
+            return
+        with companion.open(encoding="utf-8") as stream:
+            if not stream.readline().startswith("# FOLLOW_UPS \u00b7 generated local Lab view"):
+                return
+            for line in stream:
+                match = _UPDATE_ROW.match(line)
+                if not match or match[1] not in by_id:
+                    continue
+                row = by_id[match[1]]
+                prefix = "## Update \u00b7 " + row["headline"] + " "
+                if not line.startswith(prefix):
+                    continue
+                before, marker, _ = line[len(prefix):].partition(f"[Original]({row['file']})")
+                if marker:
+                    links = _UPDATE_LINK.findall(before)
+                    if links:
+                        row["update_links"] = [{"label": label, "path": path} for label, path in links]
+    except (OSError, UnicodeError):
+        # The local view can be unavailable while the source cards are readable.
+        return
 
 
 def _parse_handoff_card_header(card_path: Path) -> Dict[str, Any]:
@@ -65,7 +98,7 @@ def _parse_handoff_card_header(card_path: Path) -> Dict[str, Any]:
         "state": fields.get("state", ""),
         "reply_to": fields.get("reply to", ""),
         "outcome": fields.get("outcome", ""),
-        "headline": headline[:180],
+        "headline": headline,
     }
 
 
@@ -121,6 +154,10 @@ def generate_board_brief(
         author = rec["from"] or "unknown"
         if author not in by_author:
             by_author[author] = rec["card_id"]
+
+    _add_board_updates(hdir, recent)
+    for row in recent:
+        row["headline"] = row["headline"][:180]
 
     # Check optional IN_FLIGHT.md coordination file next to handoffs if present
     in_flight_lines: List[str] = []

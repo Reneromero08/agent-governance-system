@@ -50,6 +50,24 @@ def test_board_brief_excludes_generated_views_before_limiting(tmp_path: Path) ->
     assert brief["in_flight_claims"] == ["Coordination note"]
 
 
+def test_board_brief_matches_update_links_only_to_the_original(tmp_path: Path) -> None:
+    source, reply, fix = "ADA-01", "BEN-02", "CAL-03"
+    title = f"2026-12-26 | {source} - [Citation](ELI-04.md) " + "a" * 210
+    (tmp_path / f"{source}.md").write_text(f"## {title}\n**From** Ada\n", encoding="utf-8")
+    (tmp_path / f"{reply}.md").write_text(f"## 2026-12-26 | {reply} - Reply\n", encoding="utf-8")
+    (tmp_path / "FOLLOW_UPS.md").write_text(
+        "# FOLLOW_UPS \u00b7 generated local Lab view\n"
+        f"## Update \u00b7 {title} \u00b7 [Correction to follow-up {reply}]({fix}.md)"
+        f" \u00b7 [1 follow-up]({reply}.md) \u00b7 [Original]({source}.md)\n",
+        encoding="utf-8",
+    )
+    brief = generate_board_brief(tmp_path, check_git_tracked=False)
+    rows = {r["card_id"]: r for r in brief["recent_cards"]}
+    assert rows[source]["headline"] == title[:180]
+    assert [link["path"] for link in rows[source]["update_links"]] == [fix + ".md", reply + ".md"]
+    assert "update_links" not in rows[reply]
+
+
 def test_board_brief_and_zero_torch_eigenbuddy_import() -> None:
     brief = generate_board_brief(limit=8)
     assert brief["schema"] == "hfs5.phase15.board_brief.v1"

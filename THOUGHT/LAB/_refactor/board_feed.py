@@ -130,7 +130,9 @@ def render_pair(text, shared, revision, warnings=(), history=None, flags=None, s
     latest = [signature_for(board.LATEST).rstrip(),
               "Latest by author · [Follow-ups](FOLLOW_UPS.md) · [Posting](README.md) · "
               "[Full feed](../.board-local/FEED.md)",
-              "Search the original ID in FOLLOW_UPS.md before reuse. LOCAL means uncommitted or edited.",
+              "In `_refactor/handoffs/` list cards with `ls -t -- *-[0-9]*.md` · "
+              "Before reuse run `rg -F '| ID ' FOLLOW_UPS.md` · "
+              "LOCAL means uncommitted or edited.",
               *warnings]
     # Keep corrections visible after the affected authors post newer cards.
     affected = {}
