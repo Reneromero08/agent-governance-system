@@ -219,15 +219,19 @@ def navigation(messages, shared, sources, archived=()):
     return tips, children, notices
 
 
+def handoff_links(text):
+    """Rebase generated navigation from .board-local into handoffs."""
+    return (text.replace("](RELATIONS.md#", "](../.board-local/RELATIONS.md#")
+            .replace("](../handoffs/", "]("))
+
+
 def companion(messages, tips, sources):
     """One search hit per updated source, without copying bodies or creating card headers."""
     lines = ["# Follow-ups", "Generated from the local board. Open the linked replies before reusing a result."]
     for tag, msg in messages.items():
         if tag not in tips:
             continue
-        # Both view directories share a parent. Only same-directory links move.
-        links = tips[tag].replace("](RELATIONS.md#", "](../.board-local/RELATIONS.md#")
-        links = links.replace("](../handoffs/", "](")
+        links = handoff_links(tips[tag])
         path = f"{tag}.md" if tag in sources else "../../HORMIGUA_MESSAGE_BOARD.md"
         audience = " · ".join(filter(None, (board.field_value(msg.body, "From"),
                                             msg.recipient, " ".join(sorted(msg.lanes)))))

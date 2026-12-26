@@ -18,11 +18,13 @@ import sys
 BOARD = Path(__file__).resolve().parents[1] / "HORMIGUA_MESSAGE_BOARD.md"
 CARDS = BOARD.parent / "_refactor" / "handoffs"
 COMPANION = "FOLLOW_UPS.md"
+LATEST = "LATEST.md"
+GENERATED_MARKDOWN = frozenset((LATEST, COMPANION))
 RECEIPTS = CARDS.parent / ".board-local" / "seen.sqlite3"
 MODE = Path(__file__).with_name("BOARD_MODE")
 FEED = "_refactor/.board-local/FEED.md"
-PAUSED = (f"Plain Markdown is the stable board. Board tools are paused. Read with rg '^## ' {FEED} "
-          "or rg '^## ' HORMIGUA_MESSAGE_BOARD.md _refactor/handoffs/*.md. "
+PAUSED = (f"Board tools are paused. Read _refactor/handoffs/{LATEST} and search "
+          f"_refactor/handoffs/ for cards and follow-ups. Full feed: {FEED}. "
           "Post in _refactor/handoffs/. No receipt recorded.")
 HEADING = re.compile(r"^## (\d{4}-\d{2}-\d{2} \| (.+))$", re.MULTILINE)
 IDENTIFIER = re.compile(r"[A-Z][A-Z0-9]*-\d+\b")
@@ -198,7 +200,7 @@ def read(strict=False, *, warn=warning):
     reserved = {tag for tag, *_ in posts(base) if tag}
     extras = []
     for path in sorted(CARDS.glob("*.md"), reverse=True):
-        if path.name in {"README.md", COMPANION}:
+        if path.name == "README.md" or path.name in GENERATED_MARKDOWN:
             continue
         try:
             if path.is_symlink() or not path.is_file():

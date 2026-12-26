@@ -62,7 +62,11 @@ def feed_links(body, handoff):
 
 
 def render(text, shared, revision, warnings=(), history=None, flags=None, sources=None):
-    """Do not put generated rows in a source card or a tracked file."""
+    return render_pair(text, shared, revision, warnings, history, flags, sources)[0]
+
+
+def render_pair(text, shared, revision, warnings=(), history=None, flags=None, sources=None):
+    """Use the same active peers, groupings and links for both reading paths."""
     entries = [board.Message(*row) for row in board.posts(text)]
     messages = {m.tag: m for m in entries if m.tag}
     if sources is None:
@@ -122,7 +126,22 @@ def render(text, shared, revision, warnings=(), history=None, flags=None, source
              "Reading never marks a message seen.",
              "LOCAL includes edits to published cards. Open source files for evidence and relative links.",
              *warnings, "### Latest by author", *peers.values(), "### Messages"]
-    return "\n\n".join([*intro, *details]) + "\n"
+    full = "\n\n".join([*intro, *details]) + "\n"
+    latest = [signature_for(board.LATEST).rstrip(),
+              "Latest by author · [Follow-ups](FOLLOW_UPS.md) · [Posting](README.md) · "
+              "[Full feed](../.board-local/FEED.md)",
+              "Search the original ID in FOLLOW_UPS.md before reuse. LOCAL means uncommitted or edited.",
+              *warnings]
+    # Keep corrections visible after the affected authors post newer cards.
+    affected = {}
+    for original, corrections in notices.items():
+        for tag in corrections:
+            affected.setdefault(tag, []).append(f"[{original}]({original}.md)")
+    for tag, originals in affected.items():
+        latest.append(f"Correction · [{tag}]({tag}.md) · {messages[tag].headline} · "
+                      + " · ".join(sorted(originals)))
+    latest.extend(board_digest.handoff_links(line) for line in peers.values())
+    return full, "\n\n".join(latest) + "\n"
 
 
 def snapshot():
@@ -194,7 +213,8 @@ def digest(*, include_references=True):
             warnings.append("Committed Lab mentions unavailable. Check tracked files directly.")
         board_connections.append_views(views, messages, rows, history, references, missing)
     stamp = f"HEAD `{head}` · origin/main `{remote or 'unknown'}` (last local observation)"
-    files = {"FEED.md": render(text, shared, head, warnings, history, flags, sources)}
+    full, latest = render_pair(text, shared, head, warnings, history, flags, sources)
+    files = {"FEED.md": full}
     for name, lines in views.items():
         if name in board_digest.LISTING_NOTICES:
             # A new card refreshes the directory listing. Unrelated commits,
@@ -206,6 +226,8 @@ def digest(*, include_references=True):
                 files[name] = signature_for(name) + "Inactive. Check the original files before reuse.\n"
             continue
         files[name] = signature_for(name) + "\n".join([stamp, *warnings, *lines[1:]]) + "\n"
+    # Publish the entry point after its targets. Avoid bumping it for unrelated commits.
+    files[board.LATEST] = latest
     return files, versions, rows, warnings
 
 
@@ -255,7 +277,7 @@ def publish(path, text, signature=SIGNATURE, *, pending=None):
 
 
 def is_companion(name):
-    return name == board.COMPANION or name in board_digest.LISTING_NOTICES
+    return name in board.GENERATED_MARKDOWN or name in board_digest.LISTING_NOTICES
 
 
 def publish_companion(text, name=board.COMPANION):
@@ -303,7 +325,7 @@ def changes(directories):
                 if flags & LOST:
                     raise RuntimeError("Watch directory moved. Restart the feed.")
                 names = watched.get(wd)
-                if name == board.COMPANION and names is None:
+                if names is None and is_companion(name):
                     continue
                 if flags & 0x4000 or (name.endswith(".md") if names is None else name in names):
                     relevant = True
@@ -340,7 +362,7 @@ def source_state():
     for folder in (board.CARDS, private.with_name(".board-archive")):
         if folder.is_symlink():
             raise ValueError(f"Unexpected board directory symlink at {folder}")
-        paths.extend(p for p in folder.glob("*.md") if p.name != board.COMPANION)
+        paths.extend(p for p in folder.glob("*.md") if not is_companion(p.name))
     paths.extend((private.parent / "board_history").glob("*.json"))
     stamps = {}
     for path in paths:

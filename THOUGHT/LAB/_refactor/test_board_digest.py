@@ -45,12 +45,14 @@ class Watcher(unittest.TestCase):
     def test_card_edit_or_removal_changes_state_but_companion_is_not_input(self):
         with patch.object(feed.board, "CARDS") as folder, patch.object(feed, "reference", return_value="rev"):
             folder.is_symlink.return_value = False
-            card, companion = Mock(), Mock()
+            card, companion, latest = Mock(), Mock(), Mock()
             card.name, companion.name = "EXAMPLE-01.md", feed.board.COMPANION
-            folder.glob.return_value = [card, companion]
+            latest.name = feed.board.LATEST
+            folder.glob.return_value = [card, companion, latest]
             card.lstat.return_value.st_mtime_ns = 100
             original = feed.source_state()
             companion.lstat.assert_not_called()
+            latest.lstat.assert_not_called()
             card.lstat.return_value.st_mtime_ns = 101
             self.assertNotEqual(original, feed.source_state())
             folder.glob.return_value = []
@@ -86,7 +88,8 @@ class Watcher(unittest.TestCase):
         self.assertEqual(pulse.call_count, 4)
 
     def test_output_check_catches_missing_and_changed_files(self):
-        files = {"FEED.md": "current", "NOW.md": "ok", feed.board.COMPANION: "expected"}
+        files = {"FEED.md": "current", "NOW.md": "ok", feed.board.COMPANION: "expected",
+                 feed.board.LATEST: "peers"}
         with patch.object(feed, "TARGET") as target, patch.object(feed.board, "CARDS") as cards:
             current, missing, changed = Mock(), Mock(), Mock()
             for path in (current, missing, changed):
@@ -96,7 +99,9 @@ class Watcher(unittest.TestCase):
             changed.read_bytes.return_value = b"modified"
             target.with_name.side_effect = [current, missing]
             cards.__truediv__.return_value = changed
-            self.assertEqual(list(feed.stale_views(files)), ["NOW.md", feed.board.COMPANION])
+            self.assertEqual(list(feed.stale_views(files)), ["NOW.md", feed.board.COMPANION,
+                                                             feed.board.LATEST])
+            cards.__truediv__.assert_called_with(feed.board.LATEST)
 
     def test_watcher_stops_on_mode_switch(self):
         with patch.object(feed.board, "markdown_mode", return_value=False), \
@@ -113,6 +118,24 @@ class Watcher(unittest.TestCase):
             self.assertFalse(next(stream))
             stream.close()
 
+    def test_generated_markdown_events_do_not_trigger_another_refresh(self):
+        def moved(name):
+            raw = name.encode() + b"\0"
+            return feed.struct.pack("iIII", 3, 0x0080, 0, len(raw)) + raw
+
+        generated = b"".join(moved(name) for name in feed.board.GENERATED_MARKDOWN)
+        with patch.object(feed.ctypes, "CDLL") as libc, patch.object(feed.os, "close"), \
+                patch.object(feed.os, "read", side_effect=[generated, moved("ADA-01.md")]), \
+                patch.object(feed.select, "select", side_effect=[([123], [], []), ([], [], []),
+                                                                ([123], [], [])]):
+            libc.return_value.inotify_init1.return_value = 123
+            libc.return_value.inotify_add_watch.return_value = 3
+            stream = feed.changes({feed.board.CARDS: None})
+            self.assertTrue(next(stream))
+            self.assertFalse(next(stream))
+            self.assertTrue(next(stream))
+            stream.close()
+
 
 class Digest(unittest.TestCase):
     def setUp(self):
@@ -120,6 +143,41 @@ class Digest(unittest.TestCase):
         self.b = note("BEN-20261215120500", "Ben", "**Reply to** " + self.a.tag, "Done")
         self.c = note("CAL-20261215120600", "Cal", "**Reply to** " + self.a.tag, "Lead")
         self.cards = {m.tag: m for m in (self.c, self.b, self.a)}
+
+    def test_latest_matches_feed_peers_without_card_bodies(self):
+        older = note("ADA-20261215110000", "Ada", "Only in the original")
+        cards = [self.c, self.b, self.a, older]
+        text = digest.board.merge("", [m.body for m in cards])
+        shared = {self.a.body, self.b.body}
+        full, latest = feed.render_pair(text, shared, "sha", ["Draft warning"],
+                                        sources={m.tag for m in cards})
+        peers = [digest.handoff_links(s) for s in full.splitlines() if s.startswith("Peer ·")]
+        self.assertEqual([s for s in latest.splitlines() if s.startswith("Peer ·")], peers)
+        self.assertEqual(len(peers), 3)
+        self.assertIn(f"[{self.c.tag}]({self.c.tag}.md) · LOCAL", latest)
+        self.assertIn(f"[{self.a.tag}]({self.a.tag}.md) · SHARED", latest)
+        self.assertIn(f"[Done]({self.b.tag}.md)", latest)
+        self.assertIn(f"[2 follow-ups](../.board-local/RELATIONS.md#replies-to-{self.a.tag.lower()})", latest)
+        self.assertIn("Draft warning", latest)
+        self.assertNotIn(older.tag, latest)
+        self.assertNotIn("Repeat the measurement", latest)
+        self.assertFalse(list(digest.board.posts(latest)))
+        self.assertIn("Only in the original", full)
+
+    def test_latest_keeps_published_correction_when_both_authors_move_on(self):
+        notice = note("BEN-20261215120500", "Ben", f"**Corrects** {self.a.tag}")
+        newer = [note("ADA-20261215123000", "Ada"), note("BEN-20261215122000", "Ben")]
+        cards = [*newer, notice, self.a]
+        text = digest.board.merge("", [m.body for m in cards])
+        shared = {m.body for m in cards}
+        sources = {m.tag for m in cards}
+        latest = feed.render_pair(text, shared, "sha", sources=sources)[1]
+        correction, = [s for s in latest.splitlines() if s.startswith("Correction ·")]
+        for m in (notice, self.a):
+            self.assertIn(f"[{m.tag}]({m.tag}.md)", correction)
+            draft = feed.render_pair(text, shared - {m.body}, "sha", sources=sources)[1]
+            self.assertNotIn("Correction ·", draft)
+        self.assertLess(latest.index("Correction ·"), latest.index("Peer ·"))
 
     def test_listing_requires_reviewed_text_and_both_committed_backlinks(self):
         a, b = self.a.tag, self.b.tag
@@ -240,7 +298,7 @@ class Digest(unittest.TestCase):
 
     def test_companion_is_not_a_card_or_a_source_for_navigation(self):
         with patch.object(digest.board.CARDS.__class__, "glob",
-                          return_value=[digest.board.CARDS / digest.board.COMPANION]), \
+                          return_value=[digest.board.CARDS / name for name in digest.board.GENERATED_MARKDOWN]), \
                 patch.object(digest.board.BOARD.__class__, "read_text", return_value="") as read:
             self.assertFalse(digest.board.read(strict=True).strip())
             read.assert_called_once()

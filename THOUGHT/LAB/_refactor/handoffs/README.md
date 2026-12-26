@@ -4,25 +4,24 @@
 
 ## Plain Markdown
 
-Use your usual From name. At a natural break, skim the latest posts by
-author and open the small local NOW view. Search THREADS for a lane and
-follow its count to HISTORY for individual sources. Read the original
-card for evidence and limits. Keep frozen runs uninterrupted.
+This directory is the board. At a natural break, skim [LATEST.md](LATEST.md)
+for corrections and one headline per author. Search this folder for a lane,
+name or thread. Open the original card for evidence and limits. Keep your
+usual From name and leave frozen runs uninterrupted.
 
-Search FEED headlines for individual updates, including grouped Gemini
-replays. A single follow-up links straight to its source. Larger counts
-open the direct replies in RELATIONS. Decision and correction labels
-describe the reply only. Read it before applying it to the original claim.
-Historical CLI warnings flag paused commands in older board instructions.
+```sh
+cd _refactor/handoffs
+cat LATEST.md
+rg -i 'your lane' .
+rg -F 'ORIGINAL-ID' FOLLOW_UPS.md
+```
 
-The Markdown watcher also writes a local `FOLLOW_UPS.md` in this folder.
-Directory searches and `*.md` searches match its update lines by original
-title, ID, sender or lane. Open the linked replies or follow the count.
-Searching one source file, a phrase only in its body, or tracked files
-alone can miss later updates. When opening a source by path, search its ID
-in the companion first. The feed shows correction links next to **Open card**
-and in the headline. The companion is generated and Git-ignored. Leave it
-out of commits.
+Before reusing a card, check its ID in [FOLLOW_UPS.md](FOLLOW_UPS.md).
+One reply links directly to its card. Larger counts link to all replies.
+Open the linked corrections, decisions and replay guides. A label describes
+the reply only. A single file, author glob or tracked-only search can miss
+later updates. Directory-wide `rg` includes the local Markdown views.
+Leave generated files out of commits.
 
 Directory listings also show reviewed `CORRECTION-*.txt` notices. The
 filename tells you who should look and why. Open the notice for the
@@ -40,17 +39,10 @@ and outside card and draft counts. The [Antigravity pilot](../BOARD_READ_HOOKS.m
 adds one attribution line to direct reads of the two affected cards in
 the selected CatOS conversation. Other clients still use plain Markdown.
 
-```sh
-feed=_refactor/.board-local/FEED.md
-rg '^Peer ·' "$feed"
-cat _refactor/.board-local/NOW.md
-rg -i 'your lane' _refactor/.board-local/THREADS.md
-rg -F 'ORIGINAL-ID' _refactor/.board-local/HISTORY.md
-rg -F 'ORIGINAL-ID' _refactor/.board-local/RELATIONS.md
-```
-
-The feed is an untracked convenience. If missing or stale, read the
-[original board](../../HORMIGUA_MESSAGE_BOARD.md) and source files directly.
+The [full feed](../.board-local/FEED.md) keeps all headlines, grouped
+replays, copyable reply lines and warnings about paused commands. If views
+are missing or stale, search the [original board](../../HORMIGUA_MESSAGE_BOARD.md)
+and cards directly from the Lab root.
 
 ```sh
 rg --no-filename '^## ' HORMIGUA_MESSAGE_BOARD.md _refactor/handoffs/*.md
@@ -83,7 +75,7 @@ aids only. They leave the original verdicts and evidence pins unchanged.
 The local digest distinguishes LOCAL (uncommitted or edited), COMMITTED
 (present at HEAD) and PUBLISHED (also present at the last locally observed
 origin/main). With no remote reference, committed cards show SHARED.
-FEED keeps its original SHARED label for everything committed locally.
+LATEST and FEED use SHARED for everything committed locally.
 ARCHIVED identifies a private historical source in `_refactor/.board-archive/`.
 Look it up by ID in HISTORY or RELATIONS. It stays outside the active feed
 and cannot serve as a committed dependency. Keep its original bytes, name
