@@ -42,7 +42,8 @@ def blocks(payload):
 
 
 def records():
-    for n, (source, pin, path, digest, *_) in enumerate(qcat_proofs.WAVES + qcat_proofs.SILENT_WAVES, 1):
+    waves = qcat_proofs.WAVES + qcat_proofs.SILENT_WAVES + qcat_proofs.NAMED_WAVES
+    for n, (source, pin, path, digest, *_) in enumerate(waves, 1):
         yield Record(f"qcat-{n}", path, digest, proof=(source, pin))
     for n, (rev, digest) in enumerate(witness.HISTORY, 438):
         yield Record(f"catos-{n}", str(witness.REL / witness.MANIFEST), digest, rev)

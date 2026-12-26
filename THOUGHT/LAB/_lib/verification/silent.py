@@ -8,6 +8,17 @@ MISSING = "LEAN_AUDIT_FAIL: missing `set_option autoImplicit false` header"
 
 
 def verify(data, pin, namespace, *, numbered, helpers):
+    return _verify(data, pin, namespace, numbered=numbered, helpers=helpers, names=None)
+
+
+def verify_named(data, pin, namespace, names):
+    """For sources with unnumbered declarations, require the entire reviewed list in order."""
+    if not names or any(not n.startswith(namespace + ".") for n in names):
+        raise ValueError("Expected qualified declaration names")
+    return _verify(data, pin, namespace, numbered=None, helpers=(), names=list(names))
+
+
+def _verify(data, pin, namespace, *, numbered, helpers, names):
     """Check the original unchanged, then add only queries and the explicit binder policy in memory."""
     from FORMALGEN.formalgen import lean_certifier as cert
 
@@ -21,9 +32,12 @@ def verify(data, pin, namespace, *, numbered, helpers):
     declared = cert._declared_theorems(cert._strip_comments_and_strings(text))
     main = [name for name in declared if name.startswith(namespace + ".thm")]
     other = [name for name in declared if name not in main]
-    if (not main or len(main) != numbered or other != list(helpers)
-            or len(set(declared)) != len(declared)
-            or any(not n.startswith(f"{namespace}.thm{i}_") for i, n in enumerate(main, 1))):
+    if names is None:
+        valid = (main and len(main) == numbered and other == list(helpers)
+                 and all(n.startswith(f"{namespace}.thm{i}_") for i, n in enumerate(main, 1)))
+    else:
+        valid = declared == names
+    if not valid or len(set(declared)) != len(declared):
         raise ValueError("Unexpected declaration inventory")
     binary = lean_replay.compiler("4.37.1")
     result = lean_replay.compile_source(binary, text)
@@ -38,5 +52,6 @@ def verify(data, pin, namespace, *, numbered, helpers):
     if (baseline["names"] != declared or companion["names"] != declared
             or baseline["axioms"] != companion["axioms"]):
         raise ValueError("Companion changed a declaration or dependency")
+    inventory = dict(numbered=main, helpers=other) if names is None else dict(named=names)
     return dict(original_sha256=pin, original_kernel="silent", original_audit=original_audit,
-                queried=baseline, companion=companion, numbered=main, helpers=other)
+                queried=baseline, companion=companion, **inventory)

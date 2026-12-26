@@ -40,3 +40,19 @@ def test_wrong_ledger_or_source_rejected():
         q.kernel_companion(q.lab_root(), *wave[:-1], 110)
     with pytest.raises(ValueError, match="Changed input"):
         q.kernel_companion(q.lab_root(), wave[0], "0"*64, *wave[2:])
+
+
+@pytest.mark.parametrize("wave", q.NAMED_WAVES)
+def test_semantic_names_match_exact_receipt_and_both_live_axiom_lists(wave):
+    out = q.named_companion(q.lab_root(), *wave)["proof"]
+    assert out["original_kernel"] == "silent" and out["original_audit"] == [silent.MISSING]
+    assert out["named"] == [wave[4] + "." + name for name in wave[-1]]
+    assert len(out["companion"]["axioms"]) == 10
+    assert out["queried"]["axioms"] == out["companion"]["axioms"]
+    with pytest.raises(ValueError, match="inventory"):
+        q.named_companion(q.lab_root(), *wave[:-1], wave[-1][::-1])
+    for i, wrong in [(5, 0), (6, 99), (7, "other/")]:
+        args = list(wave)
+        args[i] = wrong
+        with pytest.raises(ValueError, match="receipt"):
+            q.named_companion(q.lab_root(), *args)

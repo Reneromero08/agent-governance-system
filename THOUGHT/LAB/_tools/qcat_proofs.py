@@ -62,19 +62,67 @@ SILENT_WAVES = (
 )
 
 
+# Before adding a wave, pin its exact result section, historical path prefix,
+# and declaration list. Waves 9-11 at 64f72cdb9 use semantic theorem names.
+NAMED_WAVES = (
+    ("QCAT_HOLO/wave9_entropy_cone/qcat_v9_holographic_entropy_cone.lean",
+     "3abab0615ff8eb1345a81a846a90ca0fbccbfa55253a3d669488f61a48f7f70b",
+     "QCAT_HOLO/wave9_entropy_cone/qcat_v9_holographic_entropy_cone_results.json",
+     "846d046c28a4667b54c57536b1ff40bce4bf68286dc0ddc1825090b9f3bdc991",
+     "QCatWave9EntropyCone", 120, 5, "LAB/",
+     ("tripartite_info_inclusion_exclusion_sym", "mmi_iff_superadditive_mutual_info",
+      "ghz_and_qd_violate_mmi_strictly", "perfect_tensor_five_qubit_saturates_mmi",
+      "universal_holographic_vs_ghz_mmi_gap", "mmi_implies_catalytic_cross_superadditivity",
+      "bnosw_5party_ghz_violation_vs_holographic_pass", "bnosw_5party_additive_under_stacking",
+      "catalytic_local_unitary_preserves_cone", "primon_interval_mmi_certification")),
+    ("QCAT_HOLO/wave10_real_embeddings/qcat_v10_real_llm_geometry_and_alignment.lean",
+     "4fa2ad0e93d77f6549f4b8332c2eae7eb1be8108afe4f4628ed2b4108e74efe8",
+     "QCAT_HOLO/wave10_real_embeddings/qcat_v10_real_llm_geometry_results.json",
+     "7cabe3ae685bdc181d9dbfce1c1dca3fe78fa89dd742e68b637ff4f5ec4f6dc1",
+     "QCatWave10RealLLMGeometry", 130, 5, "THOUGHT/LAB/",
+     ("symplectic_J_sq_neg_id", "symplectic_J_isometry_and_orthogonal", "symplectic_form_skew_and_J_invariant",
+      "disjoint_split_zero_leakage", "cross_model_beats_shuffled_null", "real_embedding_holo_rate_distortion",
+      "flat_white_noise_reversal", "discrete_renyi_spectral_curvature", "semantic_geodesic_shortening",
+      "primon_real_vs_null_separation")),
+    ("QCAT_HOLO/wave11_swarm_and_oracle/qcat_v11_swarm_and_oracle_invariants.lean",
+     "525c8fc46936ddfea228c4252fd245c04bf5462c186c71156c81eab499db1f52",
+     "QCAT_HOLO/wave11_swarm_and_oracle/qcat_v11_swarm_memory_results.json",
+     "3c134104066e29bb99f6af15e0ed311a07a0b621e8a9fbb6d2b85fd13aa95756",
+     "QCatWave11SwarmAndOracle", 140, 3, "THOUGHT/LAB/",
+     ("swarm_hyperbolic_equal_mode_budget", "bulk_quorum_survival_bound", "half_dropout_bulk_plus_mid_survival",
+      "naive_2x_replication_halves_capacity", "weyl_bus_zero_dimension_growth", "weyl_bus_orthogonal_headroom",
+      "catalytic_bus_exact_rollback", "hyperbolic_dominates_both_swarm_baselines",
+      "white_noise_zero_erasure_tail_cost", "oracle_receipt_grounding")),
+)
+
+
 def kernel_companion(root, source, sha, result, digest, namespace, helpers, total):
+    return _kernel(root, source, sha, result, digest, namespace, total, 5, "THOUGHT/LAB/", helpers=helpers)
+
+
+def named_companion(root, source, sha, result, digest, namespace, total, part, prefix, names):
+    if len(names) != 10:
+        raise ValueError("Expected ten named theorems")
+    return _kernel(root, source, sha, result, digest, namespace, total, part, prefix, names=names)
+
+
+def _kernel(root, source, sha, result, digest, namespace, total, part, prefix, *, helpers=(), names=None):
     from _lib.verification.silent import verify
 
     pins = {source: sha, result: digest}
     files = inputs(root, pins)
     data = files[source]
-    record = decode(files[result])["part5_lean_4_37_1_kernel_proofs"]
-    expected = dict(file="THOUGHT/LAB/" + source, lean_version="4.37.1", sha256=sha,
+    record = decode(files[result]).get(f"part{part}_lean_4_37_1_kernel_proofs", {})
+    expected = dict(file=prefix + source, lean_version="4.37.1", sha256=sha,
                     lines=len(data.splitlines()), bytes=len(data), warnings=0, sorry_count=0,
                     non_ascii=0, theorems_verified=10, cumulative_zero_mathlib_theorems=total)
     if any(type(record.get(k)) is not type(v) or record[k] != v for k, v in expected.items()):
         raise ValueError("Silent kernel receipt mismatch")
-    proof = verify(data, sha, namespace, numbered=10, helpers=[namespace + "." + n for n in helpers])
+    if names is None:
+        proof = verify(data, sha, namespace, numbered=10, helpers=[namespace + "." + n for n in helpers])
+    else:
+        from _lib.verification.silent import verify_named
+        proof = verify_named(data, sha, namespace, [namespace + "." + n for n in names])
     if inputs(root, pins) != files:
         raise ValueError("QCAT inputs changed during verification")
     return dict(proof=proof, source=source, historical_result=result, historical_sha256=digest)
@@ -96,6 +144,7 @@ def main():
     require_checks()
     results = [companion(lab_root(), *wave) for wave in WAVES]
     results.extend(kernel_companion(lab_root(), *wave) for wave in SILENT_WAVES)
+    results.extend(named_companion(lab_root(), *wave) for wave in NAMED_WAVES)
     print(json.dumps(results, indent=2))
 
 
