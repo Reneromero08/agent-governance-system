@@ -1,0 +1,33 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/100",
+  "change": "Retire calibration and weight estimation. Make the output a reproducible single-coordinate intervention in a real V5 export. Induce a contraction program from losses of contrast and a second program from the costs of its actual requests. Transport the program to both a new dimension and a different variable.",
+  "objective": "Find reproducible inputs that distinguish two reversible builds and isolate a single changed state entry that changes the terminal answer along the native export path.",
+  "metric": "Number of complete certified regression cases in a fixed ordered queue of 96 jobs per panel using at most 3456 terminal evaluations including all practice for that panel.",
+  "direction": "max",
+  "mechanism": "Use counterexamples to infer which subinterval of a perturbation to retain. On its native traces learn a scheduled test for cross-build disagreement. Reuse the induced reducer over an ordered path of precision changes as soon as disagreement opens that path.",
+  "baseline": "Strongest per panel including paired bisection, delayed bisection at multiple fixed depths and a scale heuristic, random probes, constant fitted delay, no reduction learning, shuffled feedback, rollback, cold online induction, and first policy continued.",
+  "baseline_reason": "Any unequal endpoints have an unequal neighbor on a finite path. Direct bisection can localize it. Simple delayed cross-checks may capture the entire gain without learning.",
+  "prediction": "At least four more complete certificates than every comparator on each panel and three net over each causal control. Require a learned reusable branch rule with a loss counterexample, a second earned rule and at least 12 dependent certificates per panel.",
+  "falsifier": "One attempt. Any failed intervention, control, evidence replay, resource or margin check stops the mechanism. No tuning on these families.",
+  "intervention": "Minimum positive part of net certificates over no learned branch, first program only, shuffled practice, rollback, and cold induction. Count strict first-to-second transfers independently.",
+  "negative_control": "No certificate on an unchanged lossless pair. No inconsistent or unrepeatable certificate. Verify native restoration, single changed entry and the complete endpoints at the same input.",
+  "uncertainty_method": "Exact finite counts over fixed ordered jobs on fresh CPU model captures. Results are conditional on these draws and do not include population inference.",
+  "min_effect": 4,
+  "min_signal": 3,
+  "max_noise": 0,
+  "caps": {
+    "jobs": 96,
+    "terminal evaluations": 3456,
+    "evaluations per job": 64,
+    "practice calls": 512,
+    "program bytes": 1024,
+    "wall seconds": 1800,
+    "peak RSS MiB": 4096
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "euler-faultline-261101",
+    "analytic-faultline-265101"
+  ]
+}
