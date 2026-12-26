@@ -7,6 +7,7 @@ from _tools.lab_inventory import functions
 COMPASS = "CAT_CAS/active/birth_of_a_compass/"
 FORMAL = "_lib/verification/formalgen.py"
 MEASURE = "_lib/experiments/measurements.py"
+HAAR = "_lib/numerics/haar.py"
 BRIDGE = COMPASS + "neon_compass_aids/knowability_bridge/"
 GUEST = "_lib/runtime/guest.py"
 D07 = "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1"
@@ -16,6 +17,15 @@ CAT_INPUT = "_lib/runtime/cat_cas.py"
 
 # Frozen examples define the syntax on the current interpreter. Names alone are insufficient.
 EXAMPLES = {
+    "QCAT_HOLO/wave4/qcat_v4_haar_qcspace_harmonics_suite.py": (
+        "2ea1ac8f57793cd428424625ae2876e52dbeb7eb2917972bf67f12b7aff67325",
+        {"haar_isometry": (HAAR, "wave4_isometry")}),
+    "QCAT_HOLO/wave6/qcat_v6_mera_and_holo_bridge_suite.py": (
+        "b70657697af5e1bfaabd1a0054499f2117651ef409817cb381eea3452c34b863",
+        {"haar_isometry": (HAAR, "haar_isometry"), "haar_unitary": (HAAR, "haar_unitary")}),
+    "QCAT_HOLO/wave9_entropy_cone/qcat_v9_holographic_entropy_cone_suite.py": (
+        "0cd3f6d70f85fc3fbbcaceece91f6b18a8ab6b46e06b23b67e2df5a49b912e3f",
+        {"haar_unitary": (HAAR, "wave9_unitary")}),
     COMPASS + "automorphic_instruments/picard_clock/occupy.py": (
         "67116f75e01680a7d71650e3b4b148eec02f14c607b107ea8aa3b0dc39676e70",
         {"record": (MEASURE, "record (picard, include .json)")}),

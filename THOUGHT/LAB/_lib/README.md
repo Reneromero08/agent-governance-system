@@ -5,6 +5,13 @@ three starting points. Keep the original implementation for historical
 replays. Before comparing results, match the input representation, estimator
 and numerical conventions.
 
+[Complex Haar draws](numerics/haar.py) take a caller-owned NumPy Generator.
+Use `haar_isometry` for Waves 5–8 and `haar_unitary` for Waves 6–8.
+Wave 4 uses RNG-first `wave4_isometry` and rejects undefined zero phases.
+Wave 9 uses `wave9_unitary` with scaled input and a different phase rule.
+Check `ags-graph audit adapters --against QCAT_HOLO` for exact source
+matches. Replay the historical drivers for their original results.
+
 ## Offline preflight for new drivers
 
 For [registered studies](../_tools/RESEARCH_GATE.md), [paired](experiments/paired.py)
