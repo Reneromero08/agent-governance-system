@@ -37,3 +37,11 @@ An eigenform and its altered local factor have different interpretations. [Stron
 For a split prime 2, aligning the two interfering modes lets one complex reading identify the specified restriction. Either coordinate alone can be misleading. At this same point every fixed real-linear projection loses the uniform margin. Doubling the certified noise radius allows intersecting error disks. The two claims use the full arithmetic family. The numerical replay covered 204 inputs per contract, with the incomplete orbit at −431 recorded separately. Four further Lean statements checked the algebra.
 
 **Transfer question.** Can a reusable rule identify when two channels are essential and choose their relative phase directly from a different spectrum? Require a comparison with the simplest native measurement and keep the model assumptions visible.
+
+### E4 · A rule retained across domains
+
+[Transfer proof and controls](rotor/REPORT.md) · [Frozen rule](rotor/retained.json) · [Results](rotor/results.json) · [Figure](rotor/transfer.png)
+
+A sparse rule selected on the E3 arithmetic bounds, the sign of $Y-X^2$, also separates rotational diffusion from a specified Poisson turn process. The phase constructor returned π/8. The simpler pair of opposite heat readings tied 182/182 and cost fewer spatial evaluations. A proposed equality of the limiting signals failed at harmonic 10. Two Lean statements checked the common error and sign implications.
+
+**The next question is which representation can become available without supplying it.** In both experiments we provided the competing mechanisms and the spectral rates. A stronger test would withhold the local intervention and ask for a rival that predicts an unmeasured disagreement, including a test in which the proposed intervention is absent. Compare against enumerating local changes and against direct reuse of the previous rule. Keep the cost of discovering the representation separate from the cost of using it.

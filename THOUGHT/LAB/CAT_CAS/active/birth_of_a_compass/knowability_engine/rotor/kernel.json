@@ -1,0 +1,10 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "75890f48703a7ef9a625070d46e2eb21acd59bf3dd028ba77fe8993c8eb10e56",
+  "pin": "f1108de00ca63cf18a8c88969cfe1174b4faf7bf545f6227747153e41ea008a6",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Transfer.box' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Transfer.margin' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
