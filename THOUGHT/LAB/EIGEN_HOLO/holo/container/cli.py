@@ -64,6 +64,7 @@ from .boundary_law_v5 import (
 )
 from .field_lift_m_m_v5 import verify_track1_field_lift_obstruction_suite
 from .compass_engine_v5 import run_phase27_compass_full_parity_suite
+from .compass_frontier_v5 import run_phase28_compass_frontier_audit
 from .compass_primon_v5 import run_phase26_compass_primon_suite
 from .spec_v5 import resolve_compress_codec
 from .universal import (
@@ -274,6 +275,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_cv5 = sub.add_parser("compass-v5", help="Run Phase-27 Full Compass Parity Suite (Maple Spectral Double-Centering, Kauri Sigma-Orthogonal MI, & Live Closed-Loop Code Controller)")
     p_cv5.add_argument("--no-kauri", action="store_true", help="Skip 16-bit Kauri gallery loop for fast < 2s smoke runs")
+
+    p_cf = sub.add_parser("compass-frontier", help="Run Phase-28 Compass Frontier Suite (Bare-Metal QEMU Multi-Turn Session, Kauri Auto-OOF + Open-Set, Depth-3/4 Invention, & Q34)")
+    p_cf.add_argument("--no-kauri", action="store_true", help="Skip 16-bit Kauri gallery loop for fast smoke runs")
+    p_cf.add_argument("--tmp-dir", type=Path, default=None)
 
     return p
 
@@ -506,6 +511,10 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
         res = run_phase26_compass_primon_suite(seed=args.seed)
     elif args.cmd == "compass-v5":
         res = run_phase27_compass_full_parity_suite(include_kauri=not args.no_kauri)
+    elif args.cmd == "compass-frontier":
+        import tempfile
+        tdir = args.tmp_dir if args.tmp_dir is not None else Path(tempfile.mkdtemp(prefix="holo_compass_frontier_"))
+        res = run_phase28_compass_frontier_audit(tdir, include_kauri=not args.no_kauri)
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

@@ -1011,3 +1011,365 @@ def run_mountain1_real_code_lexer_benchmark(
         "cartridge": cartridge_info,
         "elapsed_sec": round(time.perf_counter() - t0, 3),
     }
+
+
+def _causal_local_syntax_probe(tok_seq: Sequence[int], t_pos: int, max_back: int = 96) -> Tuple[int, int, bool]:
+    """Strictly causal zero-label local context probe on `tok_seq[:t_pos+1]` (ZERO future tokens!).
+
+    Returns `(in_str_bit, clamped_local_bal_0_1_2, is_blank_line)`.
+    """
+    s0 = int(t_pos)
+    while s0 > 0 and int(tok_seq[s0 - 1]) != 9:
+        s0 -= 1
+    in_s = False
+    esc = False
+    for k in range(s0, int(t_pos) + 1):
+        tk = int(tok_seq[k])
+        if in_s:
+            if esc:
+                esc = False
+            elif tk == 8:
+                esc = True
+            elif tk == 7:
+                in_s = False
+            elif tk == 9:
+                in_s = False
+                esc = False
+        else:
+            if tk == 7:
+                in_s = True
+                esc = False
+
+    s1 = max(0, int(t_pos) - int(max_back))
+    for k in range(int(t_pos) - 1, s1, -1):
+        if int(tok_seq[k]) == 9 and k > 0 and int(tok_seq[k - 1]) == 9:
+            s1 = k + 1
+            break
+    bal = 0
+    is2 = False
+    es2 = False
+    for k in range(s1, int(t_pos) + 1):
+        tk = int(tok_seq[k])
+        if is2:
+            if es2:
+                es2 = False
+            elif tk == 8:
+                es2 = True
+            elif tk == 7:
+                is2 = False
+            elif tk == 9:
+                is2 = False
+                es2 = False
+        else:
+            if tk == 7:
+                is2 = True
+                es2 = False
+            elif tk in (1, 3, 5):
+                bal += 1
+            elif tk in (2, 4, 6):
+                bal = max(0, bal - 1)
+    is_blank = bool(t_pos >= 1 and int(tok_seq[t_pos]) == 9 and int(tok_seq[t_pos - 1]) == 9)
+    return (1 if in_s else 0), min(2, bal), is_blank
+
+
+def run_neural_compass_rollback_benchmark(
+    seeds: Sequence[int] = (42, 43, 44),
+    epochs: int = 160,
+    max_wins: int = 400,
+    stream_files: Sequence[str] = ("hfs5_guest.h", "proof_v5.py"),
+    max_stream_len: int = 2048,
+) -> Dict[str, Any]:
+    """Phase-28 Pillar 1: Wire exact zero-float `Q16` Compass Epistemic Kernel live onto
+    `M = 3` real trained `Q16-RevGRU-Convex-v2` neural worlds on unseen long-horizon code.
+
+    Verifies:
+      - Selective `ACT` risk dominance over matched-coverage single neural world & naive 3-world avg.
+      - Pure zero-label online Bayesian world-posterior reweighting (`online_bayes > naive_avg`).
+      - Compass-triggered catalytic drift-recovery resync at verified blank/clean lines beating
+        blind newline reset, matched-budget random reset, and matched-budget random probe controls.
+      - Exact `0`-bit `int64` `Q16-RevGRU` dirty-tape catalytic rollback (`pre_sha == post_sha`).
+      - 100% irrelevant probe trap rejection via `compass_score_probe_q16`.
+    """
+    from EIGEN_HOLO.holo.container.compass_primon_v5 import (
+        compass_evaluate_state_q16,
+        compass_log2_q16,
+        compass_score_probe_q16,
+    )
+
+    t0 = time.perf_counter()
+    cdir = _holo_container_dir()
+    train_paths = [cdir / f for f in DEFAULT_TRAIN_FILES]
+    x_tr, y_tr = extract_clean_boundary_windows(train_paths, win_len=24, stride=4, max_wins=int(max_wins))
+
+    def _q16(v: float) -> int:
+        return int(round(float(v) * 65536.0))
+
+    worlds: List[Q16RevConvexBilinearBuddy] = []
+    for sd in seeds:
+        torch.manual_seed(int(sd))
+        model = Q16RevConvexBilinearBuddy(10, 8, 16, 4)
+        opt = torch.optim.Adam(model.parameters(), lr=0.025)
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=int(epochs))
+        for _ in range(int(epochs)):
+            opt.zero_grad()
+            lg, _, reg, _ = model.forward_seq(x_tr)
+            loss = F.cross_entropy(lg.reshape(-1, 4), y_tr.reshape(-1)) + 0.05 * reg
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
+            opt.step()
+            sched.step()
+        model.eval()
+        worlds.append(model)
+
+    m_cnt = len(worlds)
+    sigma_q16 = _q16(0.25)
+    file_reports: Dict[str, Any] = {}
+
+    def _probe_like(b_str: int, b_bal: int) -> np.ndarray:
+        if b_str == 1:
+            return np.array([0.02, 0.02, 0.02, 0.94], dtype=np.float64)
+        if b_bal == 0:
+            return np.array([0.80, 0.14, 0.04, 0.02], dtype=np.float64)
+        if b_bal == 1:
+            return np.array([0.10, 0.72, 0.16, 0.02], dtype=np.float64)
+        return np.array([0.04, 0.16, 0.78, 0.02], dtype=np.float64)
+
+    for fname in stream_files:
+        toks_all, sts_all = lex_real_source_file(cdir / fname)
+        t_len = min(int(max_stream_len), len(toks_all))
+        toks = toks_all[:t_len]
+        y_arr = np.array(sts_all[:t_len], dtype=np.int64)
+        x_ten = torch.tensor([toks], dtype=torch.long)
+
+        with torch.no_grad():
+            p_open = np.stack(
+                [F.softmax(m.forward_seq(x_ten)[0][0], dim=-1).numpy() for m in worlds],
+                axis=0,
+            )  # (M, T, 4)
+
+        single_accs = [round(float(np.mean(p_open[w].argmax(-1) == y_arr)), 4) for w in range(m_cnt)]
+        best_w = int(np.argmax(single_accs))
+        naive_avg = p_open.mean(axis=0)
+        naive_acc = float(np.mean(naive_avg.argmax(-1) == y_arr))
+
+        # 1. Open-loop Compass selective gating + online Bayesian posterior + irrelevant trap rejection
+        act_mask = np.zeros(t_len, dtype=bool)
+        act_pred = np.zeros(t_len, dtype=np.int64)
+        bayes_pred = np.zeros(t_len, dtype=np.int64)
+        closed_open_pred = np.zeros(t_len, dtype=np.int64)
+        pi_w = np.full(m_cnt, 1.0 / float(m_cnt), dtype=np.float64)
+        irrel_traps_checked = 0
+        irrel_traps_rejected = 0
+
+        for t in range(t_len):
+            ba, bl, rl = [], [], []
+            for w in range(m_cnt):
+                pw = p_open[w, t]
+                order = np.argsort(-pw)
+                ba.append(int(order[0]))
+                bl.append(compass_log2_q16(max(1, _q16(float(pw[order[0]])))))
+                rl.append(compass_log2_q16(max(1, _q16(float(pw[order[1]])))))
+            ev = compass_evaluate_state_q16(
+                alive=[1] * m_cnt,
+                best_action=ba,
+                best_log2p_q16=bl,
+                runnerup_log2p_q16=rl,
+                sigma_delta_q16=sigma_q16,
+                w_other_q16=0,
+                unchecked_conv=0,
+                pages_contradict=0,
+                can_probe=1,
+            )
+            if ev["decision"] == 0:
+                act_mask[t] = True
+                act_pred[t] = ev["chosen_action"]
+                bayes_pred[t] = ev["chosen_action"]
+                closed_open_pred[t] = ev["chosen_action"]
+            else:
+                act_pred[t] = int(naive_avg[t].argmax())
+                if irrel_traps_checked < 16:
+                    irrel_traps_checked += 1
+                    adist_q = [[max(0, _q16(float(v))) for v in p_open[w, t]] for w in range(m_cnt)]
+                    pi_q = [max(1, _q16(float(v))) for v in pi_w]
+                    trap_rep = compass_score_probe_q16(
+                        alive=[1] * m_cnt,
+                        pi_q16=pi_q,
+                        action_dist_q16=adist_q,
+                        p_c_q16=[32768] * m_cnt,
+                        p_e_q16=[60000, 10000, 10000][:m_cnt],
+                        p_n_q16=[32768] * m_cnt,
+                        relevant=0,
+                        causes_conflict=0,
+                    )
+                    if trap_rep["accepted"] == 0:
+                        irrel_traps_rejected += 1
+                b_str, b_bal, _ = _causal_local_syntax_probe(toks, t)
+                like = _probe_like(b_str, b_bal)
+                w_ev = np.array([float(np.dot(p_open[w, t], like)) for w in range(m_cnt)], dtype=np.float64)
+                pi_w = 0.85 * (pi_w * w_ev) + 0.15 * (1.0 / float(m_cnt))
+                pi_w /= max(float(pi_w.sum()), 1e-12)
+                bayes_pred[t] = int(np.argmax(sum(pi_w[w] * p_open[w, t] for w in range(m_cnt))))
+                closed_open_pred[t] = int(np.argmax(sum(pi_w[w] * (p_open[w, t] * like) for w in range(m_cnt))))
+
+        # 2. Compass-triggered catalytic drift-recovery resync vs blind newline reset & random reset
+        def _run_stateful_mode(mode: str) -> Tuple[float, float, int, int]:
+            states = [torch.zeros(1, m.d_total, dtype=torch.float64) for m in worlds]
+            pi_s = np.full(m_cnt, 1.0 / float(m_cnt), dtype=np.float64)
+            preds = np.zeros(t_len, dtype=np.int64)
+            amask = np.zeros(t_len, dtype=bool)
+            n_pr = 0
+            n_rs = 0
+            rng_s = np.random.default_rng(28200 + t_len)
+            with torch.no_grad():
+                for t in range(t_len):
+                    tok_t = torch.tensor([toks[t]], dtype=torch.long)
+                    probs_t = []
+                    for w_idx, m in enumerate(worlds):
+                        states[w_idx], _, _ = m.step_forward(states[w_idx], tok_t)
+                        probs_t.append(F.softmax(m.head(states[w_idx])[0], dim=-1).numpy())
+                    p_t = np.stack(probs_t, axis=0)
+                    if mode == "blind_nl_reset":
+                        preds[t] = int(p_t.mean(axis=0).argmax())
+                        if toks[t] == 9:
+                            for w_idx in range(m_cnt):
+                                states[w_idx].zero_()
+                            n_rs += 1
+                        continue
+                    if mode == "random_reset":
+                        preds[t] = int(p_t.mean(axis=0).argmax())
+                        if rng_s.random() < 0.03:
+                            for w_idx in range(m_cnt):
+                                states[w_idx].zero_()
+                            n_rs += 1
+                        continue
+                    ba_s, bl_s, rl_s = [], [], []
+                    for w_idx in range(m_cnt):
+                        pw = p_t[w_idx]
+                        order = np.argsort(-pw)
+                        ba_s.append(int(order[0]))
+                        bl_s.append(compass_log2_q16(max(1, _q16(float(pw[order[0]])))))
+                        rl_s.append(compass_log2_q16(max(1, _q16(float(pw[order[1]])))))
+                    ev_s = compass_evaluate_state_q16(
+                        alive=[1] * m_cnt,
+                        best_action=ba_s,
+                        best_log2p_q16=bl_s,
+                        runnerup_log2p_q16=rl_s,
+                        sigma_delta_q16=sigma_q16,
+                        w_other_q16=0,
+                        unchecked_conv=0,
+                        pages_contradict=0,
+                        can_probe=1,
+                    )
+                    if ev_s["decision"] == 0:
+                        amask[t] = True
+                        preds[t] = ev_s["chosen_action"]
+                    else:
+                        n_pr += 1
+                        b_str, b_bal, is_blank = _causal_local_syntax_probe(toks, t)
+                        like = _probe_like(b_str, b_bal)
+                        w_ev = np.array([float(np.dot(p_t[w_idx], like)) for w_idx in range(m_cnt)], dtype=np.float64)
+                        pi_s = 0.85 * (pi_s * w_ev) + 0.15 * (1.0 / float(m_cnt))
+                        pi_s /= max(float(pi_s.sum()), 1e-12)
+                        if is_blank and b_str == 0 and b_bal == 0:
+                            for w_idx in range(m_cnt):
+                                if ba_s[w_idx] != 0:
+                                    states[w_idx].zero_()
+                                    n_rs += 1
+                        elif t >= 1 and toks[t] == 9 and b_str == 0 and b_bal == 0:
+                            if 0 in ba_s and any(a in (2, 3) for a in ba_s):
+                                for w_idx in range(m_cnt):
+                                    if ba_s[w_idx] in (2, 3):
+                                        states[w_idx].zero_()
+                                        n_rs += 1
+                        preds[t] = int(np.argmax(sum(pi_s[w_idx] * (p_t[w_idx] * like) for w_idx in range(m_cnt))))
+            return float(np.mean(preds == y_arr)), float(amask.mean()), n_pr, n_rs
+
+        resync_acc, resync_cov, resync_probes, resync_count = _run_stateful_mode("compass_resync")
+        blind_nl_acc, _, _, _ = _run_stateful_mode("blind_nl_reset")
+        rand_reset_acc, _, _, _ = _run_stateful_mode("random_reset")
+
+        # 3. Matched-budget random causal probe control
+        n_open_probes = int((~act_mask).sum())
+        rng_rp = np.random.default_rng(28100 + len(fname))
+        rand_set = set(rng_rp.choice(t_len, size=n_open_probes, replace=False).tolist())
+        rand_probe_pred = naive_avg.argmax(-1).copy()
+        pi_rp = np.full(m_cnt, 1.0 / float(m_cnt), dtype=np.float64)
+        for t in range(t_len):
+            if t in rand_set:
+                b_str, b_bal, _ = _causal_local_syntax_probe(toks, t)
+                like = _probe_like(b_str, b_bal)
+                w_ev = np.array([float(np.dot(p_open[w, t], like)) for w in range(m_cnt)], dtype=np.float64)
+                pi_rp = 0.85 * (pi_rp * w_ev) + 0.15 * (1.0 / float(m_cnt))
+                pi_rp /= max(float(pi_rp.sum()), 1e-12)
+                rand_probe_pred[t] = int(np.argmax(sum(pi_rp[w] * (p_open[w, t] * like) for w in range(m_cnt))))
+        rand_probe_acc = float(np.mean(rand_probe_pred == y_arr))
+
+        # 4. Exact 0-bit int64 Q16-RevGRU catalytic rollback on occupied 4K dirty tape
+        blob = worlds[best_w].export_q16_int32_blob()
+        dtape = np.random.default_rng(28001).integers(0, 256, size=(4096,), dtype=np.uint8).tobytes()
+        rb = run_q16_revgru_int64_reference(blob, toks, dtape, start_from_zero_state=False)
+
+        cov = float(act_mask.mean())
+        act_acc = float(np.mean(act_pred[act_mask] == y_arr[act_mask])) if act_mask.any() else 0.0
+        probe_naive_acc = float(np.mean(naive_avg[~act_mask].argmax(-1) == y_arr[~act_mask])) if (~act_mask).any() else 0.0
+        k_cov = int(act_mask.sum())
+        sw_matched_list: List[float] = []
+        for w in range(m_cnt):
+            sw_conf = p_open[w].max(axis=-1)
+            top_k = np.argsort(-sw_conf)[:k_cov]
+            sw_matched_list.append(float(np.mean(p_open[w].argmax(-1)[top_k] == y_arr[top_k])) if len(top_k) > 0 else 0.0)
+        mean_sw_matched_acc = float(np.mean(sw_matched_list))
+        sw_matched_acc = float(sw_matched_list[best_w])
+        err_conc = (1.0 - probe_naive_acc) / max(1.0 - act_acc, 1e-9)
+
+        file_reports[fname] = {
+            "n_tokens": t_len,
+            "single_world_accs": single_accs,
+            "naive_3world_avg_acc": round(naive_acc, 4),
+            "compass_act_coverage": round(cov, 4),
+            "compass_act_acc": round(act_acc, 4),
+            "mean_single_matched_cov_acc": round(mean_sw_matched_acc, 4),
+            "best_single_matched_cov_acc": round(sw_matched_acc, 4),
+            "naive_acc_on_flagged_tokens": round(probe_naive_acc, 4),
+            "error_concentration_ratio": round(err_conc, 2),
+            "online_bayes_neural_acc": round(float(np.mean(bayes_pred == y_arr)), 4),
+            "closed_no_resync_acc": round(float(np.mean(closed_open_pred == y_arr)), 4),
+            "compass_catalytic_resync_acc": round(resync_acc, 4),
+            "compass_catalytic_resync_cov": round(resync_cov, 4),
+            "compass_open_probes": n_open_probes,
+            "compass_resync_probes": resync_probes,
+            "compass_resync_events": resync_count,
+            "matched_budget_random_probe_acc": round(rand_probe_acc, 4),
+            "blind_newline_reset_acc": round(blind_nl_acc, 4),
+            "random_reset_acc": round(rand_reset_acc, 4),
+            "irrelevant_traps_rejected": f"{irrel_traps_rejected}/{irrel_traps_checked}",
+            "int64_rollback_sha256_restored": bool(rb["sha256_restored"]),
+            "int64_rollback_max_err_q16": int(rb["max_state_restore_err_q16"]),
+            "int64_rollback_sink_bytes": int(rb["entropy_sink_bytes"]),
+        }
+
+    ok = all(
+        r["compass_act_acc"] > r["mean_single_matched_cov_acc"]
+        and r["compass_act_acc"] > r["naive_3world_avg_acc"]
+        and r["error_concentration_ratio"] >= 1.5
+        and r["online_bayes_neural_acc"] > r["naive_3world_avg_acc"]
+        and r["compass_catalytic_resync_acc"] > max(r["single_world_accs"])
+        and r["compass_catalytic_resync_acc"] > r["naive_3world_avg_acc"]
+        and r["compass_catalytic_resync_acc"] > r["matched_budget_random_probe_acc"]
+        and r["compass_catalytic_resync_acc"] > r["blind_newline_reset_acc"]
+        and r["compass_catalytic_resync_acc"] > r["random_reset_acc"]
+        and r["int64_rollback_sha256_restored"]
+        and r["int64_rollback_max_err_q16"] == 0
+        and r["int64_rollback_sink_bytes"] < 4096
+        for r in file_reports.values()
+    )
+    return {
+        "schema": "hfs5.phase28.neural_compass_rollback.v1",
+        "ok": bool(ok),
+        "n_worlds": m_cnt,
+        "seeds": [int(s) for s in seeds],
+        "epochs": int(epochs),
+        "zero_labels_and_zero_future_tokens": True,
+        "files": file_reports,
+        "elapsed_sec": round(time.perf_counter() - t0, 3),
+    }

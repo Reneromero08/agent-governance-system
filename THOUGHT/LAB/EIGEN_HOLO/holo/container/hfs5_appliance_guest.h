@@ -1934,4 +1934,396 @@ static inline int hfs5_guest_compass_boot_step(
     return out->rc;
 }
 
+/* =========================================================================
+ * 8. Phase-28: Autonomous Multi-Turn Bare-Metal `CPSC` Active-Inquiry
+ *    Session with Dynamic Anti-Mode-Collapse Rival Spawning & SHA-256
+ *    Transcript Seal (0-Bit Parity with Python, ZERO Floats, ZERO libgcc!)
+ * ========================================================================= */
+
+#define HFS5_CPSC_MAX_WORLDS  8u
+#define HFS5_CPSC_MAX_ACTIONS 4u
+#define HFS5_CPSC_MAX_PROBES  8u
+#define HFS5_CPSC_MAX_ROUNDS  6u
+
+typedef struct __attribute__((packed)) {
+    uint8_t  magic[4];         /* "CPSC" */
+    uint32_t version;          /* 1 */
+    uint32_t n_worlds;         /* 1..7 (leaving room for dynamic rival spawn up to 8) */
+    uint32_t n_actions;        /* 2..4 */
+    uint32_t n_probes;         /* 1..8 */
+    uint32_t max_rounds;       /* 1..6 */
+    int32_t  sigma_delta_q16;
+    uint32_t w_other_q16;
+    uint32_t unchecked_conv;
+    uint32_t pages_contradict;
+    uint32_t gamma_q16;
+    int32_t  eps_ev_q16;
+    uint32_t alive_thresh_q16;
+    uint32_t alive[HFS5_CPSC_MAX_WORLDS];
+    uint32_t pi_q16[HFS5_CPSC_MAX_WORLDS];
+    uint32_t best_action[HFS5_CPSC_MAX_WORLDS];
+    int32_t  best_log2p_q16[HFS5_CPSC_MAX_WORLDS];
+    int32_t  runnerup_log2p_q16[HFS5_CPSC_MAX_WORLDS];
+    uint32_t action_dist_q16[HFS5_CPSC_MAX_WORLDS][HFS5_CPSC_MAX_ACTIONS];
+    uint32_t probe_relevant[HFS5_CPSC_MAX_PROBES];
+    uint32_t probe_conflict[HFS5_CPSC_MAX_PROBES];
+    uint32_t probe_p1_q16[HFS5_CPSC_MAX_PROBES][HFS5_CPSC_MAX_WORLDS];
+    uint8_t  archive_sha256[32];
+} hfs5_cpsc_t;
+
+typedef struct {
+    uint32_t round_idx;
+    uint32_t chosen_probe;
+    uint32_t reply_bit;
+    uint32_t decision_before;
+    uint32_t m_alive_after;
+    uint32_t spawned_rival;
+    int32_t  score_q16;
+    int32_t  eg_exp_q16;
+} hfs5_cpsc_round_rec_t;
+
+typedef struct {
+    int32_t  rc;
+    uint32_t rounds_run;
+    uint32_t spawned_rivals_total;
+    uint32_t rejected_trap_probes;
+    uint32_t final_n_worlds;
+    hfs5_compass_eval_report_t final_eval;
+    uint32_t final_pi_q16[HFS5_CPSC_MAX_WORLDS];
+    uint32_t final_alive[HFS5_CPSC_MAX_WORLDS];
+    hfs5_cpsc_round_rec_t rounds[HFS5_CPSC_MAX_ROUNDS];
+    uint8_t  transcript_sha256[32];
+    uint8_t  pre_sha256[32];
+    uint8_t  post_sha256[32];
+} hfs5_cpsc_session_report_t;
+
+static inline void hfs5g_cpsc_bayes_post_q16(
+    uint32_t nw,
+    const uint32_t *alive,
+    const uint32_t *pi_pre,
+    const uint32_t *like_q16,
+    uint32_t *pi_post
+) {
+    uint32_t raw[HFS5_CPSC_MAX_WORLDS];
+    uint32_t sum = 0u;
+    for (uint32_t w = 0u; w < nw; ++w) {
+        raw[w] = 0u;
+        pi_post[w] = 0u;
+        if (alive[w] != 0u) {
+            raw[w] = (uint32_t)(((uint64_t)pi_pre[w] * (uint64_t)like_q16[w]) >> 16);
+            sum += raw[w];
+        }
+    }
+    if (sum > 0u) {
+        for (uint32_t w = 0u; w < nw; ++w) {
+            if (alive[w] != 0u) {
+                pi_post[w] = hfs5g_udiv64_32(((uint64_t)raw[w]) << 16, sum);
+            }
+        }
+    } else {
+        for (uint32_t w = 0u; w < nw; ++w) pi_post[w] = alive[w] ? pi_pre[w] : 0u;
+    }
+}
+
+static inline int32_t hfs5g_cpsc_kl_q16(
+    uint32_t nw,
+    const uint32_t *alive,
+    const uint32_t *pi_post,
+    const uint32_t *pi_pre
+) {
+    int64_t acc = 0;
+    for (uint32_t w = 0u; w < nw; ++w) {
+        if (alive[w] != 0u && pi_post[w] > 0u) {
+            uint32_t p0 = (pi_pre[w] > 0u) ? pi_pre[w] : 1u;
+            int32_t dl = hfs5g_compass_log2_q16(pi_post[w]) - hfs5g_compass_log2_q16(p0);
+            acc += hfs5g_shr_floor64((int64_t)pi_post[w] * (int64_t)dl, 16u);
+        }
+    }
+    return (acc > 0) ? (int32_t)acc : 0;
+}
+
+static inline void hfs5g_cpsc_put_u32_le(uint8_t *dst, uint32_t v) {
+    dst[0] = (uint8_t)(v & 0xFFu);
+    dst[1] = (uint8_t)((v >> 8) & 0xFFu);
+    dst[2] = (uint8_t)((v >> 16) & 0xFFu);
+    dst[3] = (uint8_t)((v >> 24) & 0xFFu);
+}
+
+static inline int hfs5_guest_compass_session(
+    const uint8_t *cpsc_blob,
+    uint32_t blob_len,
+    int ed25519_ok,
+    uint8_t *dirty_tape,
+    uint32_t dirty_tape_len,
+    uint32_t reply_mask,
+    int kill_skip_uncompute,
+    hfs5_cpsc_session_report_t *out
+) {
+    out->rc = HFS5_GUEST_ERR_TAMPER;
+    out->rounds_run = 0u;
+    out->spawned_rivals_total = 0u;
+    out->rejected_trap_probes = 0u;
+    out->final_n_worlds = 0u;
+    for (uint32_t w = 0u; w < HFS5_CPSC_MAX_WORLDS; ++w) {
+        out->final_pi_q16[w] = 0u;
+        out->final_alive[w] = 0u;
+    }
+    if (!ed25519_ok || blob_len < sizeof(hfs5_cpsc_t) || dirty_tape_len < 256u) {
+        return HFS5_GUEST_ERR_TAMPER;
+    }
+    const hfs5_cpsc_t *cs = (const hfs5_cpsc_t *)cpsc_blob;
+    if (cs->magic[0] != 'C' || cs->magic[1] != 'P' || cs->magic[2] != 'S' || cs->magic[3] != 'C') {
+        return HFS5_GUEST_ERR_TAMPER;
+    }
+    if (cs->version != 1u || cs->n_worlds == 0u || cs->n_worlds > HFS5_CPSC_MAX_WORLDS ||
+        cs->n_actions < 2u || cs->n_actions > HFS5_CPSC_MAX_ACTIONS ||
+        cs->n_probes == 0u || cs->n_probes > HFS5_CPSC_MAX_PROBES ||
+        cs->max_rounds == 0u || cs->max_rounds > HFS5_CPSC_MAX_ROUNDS) {
+        return HFS5_GUEST_ERR_TRUNCATED;
+    }
+
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->pre_sha256);
+    uint8_t mask = (uint8_t)(((reply_mask ^ cs->pi_q16[0] ^ cs->n_probes) & 0xFFu) | 1u);
+    for (uint32_t i = 0u; i < dirty_tape_len; ++i) dirty_tape[i] ^= mask;
+
+    uint32_t nw = cs->n_worlds;
+    uint32_t na = cs->n_actions;
+    uint32_t np = cs->n_probes;
+    uint32_t pages_contradict = cs->pages_contradict;
+    uint32_t alive[HFS5_COMPASS_MAX_WORLDS];
+    uint32_t pi_q[HFS5_COMPASS_MAX_WORLDS];
+    uint32_t best_act[HFS5_COMPASS_MAX_WORLDS];
+    int32_t  best_l2[HFS5_COMPASS_MAX_WORLDS];
+    int32_t  run_l2[HFS5_COMPASS_MAX_WORLDS];
+    uint32_t adist[HFS5_COMPASS_MAX_WORLDS][HFS5_COMPASS_MAX_ACTIONS];
+    uint32_t p1_q[HFS5_CPSC_MAX_PROBES][HFS5_CPSC_MAX_WORLDS];
+    uint32_t used_probe[HFS5_CPSC_MAX_PROBES];
+
+    for (uint32_t w = 0u; w < HFS5_COMPASS_MAX_WORLDS; ++w) {
+        alive[w] = 0u; pi_q[w] = 0u; best_act[w] = 0u; best_l2[w] = 0; run_l2[w] = 0;
+        for (uint32_t a = 0u; a < HFS5_COMPASS_MAX_ACTIONS; ++a) adist[w][a] = 0u;
+    }
+    for (uint32_t w = 0u; w < nw; ++w) {
+        alive[w] = cs->alive[w];
+        pi_q[w] = cs->pi_q16[w];
+        best_act[w] = cs->best_action[w];
+        best_l2[w] = cs->best_log2p_q16[w];
+        run_l2[w] = cs->runnerup_log2p_q16[w];
+        for (uint32_t a = 0u; a < na; ++a) adist[w][a] = cs->action_dist_q16[w][a];
+    }
+    for (uint32_t p = 0u; p < np; ++p) {
+        used_probe[p] = 0u;
+        for (uint32_t w = 0u; w < HFS5_CPSC_MAX_WORLDS; ++w) {
+            p1_q[p][w] = cs->probe_p1_q16[p][w];
+        }
+    }
+
+    uint8_t tx_buf[HFS5_CPSC_MAX_ROUNDS * 32u + 16u];
+    uint32_t tx_len = 0u;
+
+    for (uint32_t r = 0u; r < cs->max_rounds; ++r) {
+        /* Normalize surviving posterior */
+        uint32_t sum_pi = 0u;
+        for (uint32_t w = 0u; w < nw; ++w) if (alive[w] != 0u) sum_pi += pi_q[w];
+        if (sum_pi > 0u) {
+            for (uint32_t w = 0u; w < nw; ++w) {
+                pi_q[w] = alive[w] ? hfs5g_udiv64_32(((uint64_t)pi_q[w]) << 16, sum_pi) : 0u;
+            }
+        }
+
+        uint32_t any_unused = 0u;
+        for (uint32_t p = 0u; p < np; ++p) if (used_probe[p] == 0u) any_unused = 1u;
+
+        hfs5_compass_eval_report_t ev;
+        hfs5_guest_compass_eval_q16(
+            nw, alive, best_act, best_l2, run_l2,
+            cs->sigma_delta_q16, cs->w_other_q16, cs->unchecked_conv,
+            pages_contradict, any_unused, &ev
+        );
+        if (ev.decision == HFS5_COMPASS_ACT ||
+            ev.decision == HFS5_COMPASS_ABSTAIN_CONFLICT ||
+            ev.m_alive == 0u || any_unused == 0u) {
+            break;
+        }
+
+        /* Dynamic Anti-Mode-Collapse Rival Spawning on singleton collapse (m_alive == 1)! */
+        uint32_t spawned_now = 0u;
+        if (ev.m_alive == 1u && nw < HFS5_CPSC_MAX_WORLDS) {
+            uint32_t w0 = 0u;
+            for (uint32_t w = 0u; w < nw; ++w) if (alive[w] != 0u) { w0 = w; break; }
+            uint32_t wr = nw;
+            nw += 1u;
+            alive[wr] = 1u;
+            pi_q[w0] = 49152u;
+            pi_q[wr] = 16384u;
+            best_act[wr] = (best_act[w0] + 1u) % na;
+            best_l2[wr] = best_l2[w0];
+            run_l2[wr] = run_l2[w0];
+            for (uint32_t a = 0u; a < na; ++a) {
+                adist[wr][(a + 1u) % na] = adist[w0][a];
+            }
+            for (uint32_t p = 0u; p < np; ++p) {
+                uint32_t pv = (p1_q[p][w0] <= 65536u) ? p1_q[p][w0] : 65536u;
+                p1_q[p][wr] = 65536u - pv;
+            }
+            spawned_now = 1u;
+            out->spawned_rivals_total += 1u;
+            hfs5_guest_compass_eval_q16(
+                nw, alive, best_act, best_l2, run_l2,
+                cs->sigma_delta_q16, cs->w_other_q16, cs->unchecked_conv,
+                pages_contradict, any_unused, &ev
+            );
+        }
+
+        /* Score every remaining unused probe via exact Q16 Expected EG(p) + Delta_D(p) */
+        int32_t d_pre = hfs5g_compass_js2_q16(nw, na, alive, pi_q, adist);
+        int32_t best_score = 0;
+        int32_t best_eg = 0;
+        int32_t best_p = -1;
+        uint32_t saw_conflict_only = 0u;
+        uint32_t saw_nonconflict_unused = 0u;
+
+        for (uint32_t p = 0u; p < np; ++p) {
+            if (used_probe[p] != 0u) continue;
+            if (cs->probe_conflict[p] != 0u) {
+                out->rejected_trap_probes += 1u;
+                saw_conflict_only = 1u;
+                continue;
+            }
+            saw_nonconflict_unused = 1u;
+            if (cs->probe_relevant[p] == 0u) {
+                out->rejected_trap_probes += 1u;
+                continue;
+            }
+            uint32_t pb1 = 0u;
+            uint32_t like1[HFS5_CPSC_MAX_WORLDS];
+            uint32_t like0[HFS5_CPSC_MAX_WORLDS];
+            for (uint32_t w = 0u; w < nw; ++w) {
+                uint32_t l1 = (p1_q[p][w] <= 65536u) ? p1_q[p][w] : 65536u;
+                like1[w] = l1;
+                like0[w] = 65536u - l1;
+                if (alive[w] != 0u) {
+                    pb1 += (uint32_t)(((uint64_t)pi_q[w] * (uint64_t)l1) >> 16);
+                }
+            }
+            if (pb1 > 65536u) pb1 = 65536u;
+            uint32_t pb0 = 65536u - pb1;
+
+            uint32_t post1[HFS5_CPSC_MAX_WORLDS];
+            uint32_t post0[HFS5_CPSC_MAX_WORLDS];
+            hfs5g_cpsc_bayes_post_q16(nw, alive, pi_q, like1, post1);
+            hfs5g_cpsc_bayes_post_q16(nw, alive, pi_q, like0, post0);
+
+            int32_t eg1 = hfs5g_cpsc_kl_q16(nw, alive, post1, pi_q);
+            int32_t eg0 = hfs5g_cpsc_kl_q16(nw, alive, post0, pi_q);
+            int32_t eg_exp = (int32_t)hfs5g_shr_floor64(
+                (int64_t)pb1 * (int64_t)eg1 + (int64_t)pb0 * (int64_t)eg0, 16u
+            );
+
+            int32_t d1 = hfs5g_compass_js2_q16(nw, na, alive, post1, adist);
+            int32_t d0 = hfs5g_compass_js2_q16(nw, na, alive, post0, adist);
+            int32_t dd_exp = (int32_t)hfs5g_shr_floor64(
+                (int64_t)pb1 * (int64_t)(d_pre - d1) + (int64_t)pb0 * (int64_t)(d_pre - d0), 16u
+            );
+
+            if (eg_exp >= cs->eps_ev_q16 && dd_exp > 0) {
+                int32_t sc = eg_exp + dd_exp;
+                if (sc > best_score) {
+                    best_score = sc;
+                    best_eg = eg_exp;
+                    best_p = (int32_t)p;
+                }
+            }
+        }
+
+        if (best_p < 0) {
+            if (saw_conflict_only != 0u && saw_nonconflict_unused == 0u) {
+                pages_contradict = 1u;
+            }
+            break;
+        }
+
+        /* Execute chosen probe, read live oracle reply bit, update posterior & prune */
+        uint32_t cp_idx = (uint32_t)best_p;
+        uint32_t bit = (reply_mask >> cp_idx) & 1u;
+        used_probe[cp_idx] = 1u;
+        uint32_t like_obs[HFS5_CPSC_MAX_WORLDS];
+        for (uint32_t w = 0u; w < nw; ++w) {
+            uint32_t l1 = (p1_q[cp_idx][w] <= 65536u) ? p1_q[cp_idx][w] : 65536u;
+            like_obs[w] = (bit != 0u) ? l1 : (65536u - l1);
+        }
+        uint32_t post_obs[HFS5_CPSC_MAX_WORLDS];
+        hfs5g_cpsc_bayes_post_q16(nw, alive, pi_q, like_obs, post_obs);
+
+        uint32_t m_after = 0u;
+        for (uint32_t w = 0u; w < nw; ++w) {
+            if (alive[w] != 0u) {
+                if (post_obs[w] < cs->alive_thresh_q16) {
+                    alive[w] = 0u;
+                    pi_q[w] = 0u;
+                } else {
+                    pi_q[w] = post_obs[w];
+                    m_after += 1u;
+                }
+            }
+        }
+        uint32_t s_renorm = 0u;
+        for (uint32_t w = 0u; w < nw; ++w) if (alive[w] != 0u) s_renorm += pi_q[w];
+        if (s_renorm > 0u) {
+            for (uint32_t w = 0u; w < nw; ++w) {
+                pi_q[w] = alive[w] ? hfs5g_udiv64_32(((uint64_t)pi_q[w]) << 16, s_renorm) : 0u;
+            }
+        }
+
+        hfs5_cpsc_round_rec_t *rr = &out->rounds[out->rounds_run];
+        rr->round_idx = r;
+        rr->chosen_probe = cp_idx;
+        rr->reply_bit = bit;
+        rr->decision_before = ev.decision;
+        rr->m_alive_after = m_after;
+        rr->spawned_rival = spawned_now;
+        rr->score_q16 = best_score;
+        rr->eg_exp_q16 = best_eg;
+        out->rounds_run += 1u;
+
+        hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 0u,  r);
+        hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 4u,  cp_idx);
+        hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 8u,  bit);
+        hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 12u, ev.decision);
+        hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 16u, m_after);
+        hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 20u, spawned_now);
+        hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 24u, (uint32_t)best_score);
+        hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 28u, (uint32_t)best_eg);
+        tx_len += 32u;
+    }
+
+    uint32_t rem_unused = 0u;
+    for (uint32_t p = 0u; p < np; ++p) if (used_probe[p] == 0u) rem_unused = 1u;
+    hfs5_guest_compass_eval_q16(
+        nw, alive, best_act, best_l2, run_l2,
+        cs->sigma_delta_q16, cs->w_other_q16, cs->unchecked_conv,
+        pages_contradict, rem_unused, &out->final_eval
+    );
+    out->final_n_worlds = nw;
+    for (uint32_t w = 0u; w < nw; ++w) {
+        out->final_pi_q16[w] = pi_q[w];
+        out->final_alive[w] = alive[w];
+    }
+
+    hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 0u,  out->final_eval.decision);
+    hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 4u,  out->final_eval.reason_code);
+    hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 8u,  (uint32_t)out->final_eval.chosen_action);
+    hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 12u, out->final_eval.m_alive);
+    tx_len += 16u;
+    hfs5_guest_sha256(tx_buf, tx_len, out->transcript_sha256);
+
+    uint32_t restore_len = kill_skip_uncompute ? (dirty_tape_len - 1u) : dirty_tape_len;
+    for (uint32_t i = 0u; i < restore_len; ++i) dirty_tape[i] ^= mask;
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->post_sha256);
+
+    int ok = hfs5_guest_ct_eq32(out->pre_sha256, out->post_sha256);
+    out->rc = ok ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+    return out->rc;
+}
+
 #endif /* HFS5_APPLIANCE_GUEST_H */

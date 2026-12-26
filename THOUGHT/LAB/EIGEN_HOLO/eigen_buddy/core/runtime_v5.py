@@ -49,6 +49,13 @@ from EIGEN_HOLO.holo.container.compass_primon_v5 import (
     run_primon_commit_before_challenge_audit,
     seal_primon_commitment_cartridge,
 )
+from EIGEN_HOLO.holo.container.compass_frontier_v5 import (
+    run_bare_metal_qemu_compass_session_audit,
+    run_depth3_autonomous_invention_audit,
+    run_kauri_auto_oof_and_openset_audit,
+    run_phase28_compass_frontier_audit,
+    run_q34_consequence_inversion_audit,
+)
 from EIGEN_HOLO.holo.container.field_lift_m_m_v5 import verify_track1_field_lift_obstruction_suite
 from EIGEN_HOLO.holo.container.proof_v5 import generate_ed25519_keypair
 from EIGEN_HOLO.holo.container.witness_compass_v5 import (
@@ -746,3 +753,11 @@ class EigenBuddyRuntimeV5:
     def run_compass_full_parity_suite(include_kauri: bool = True) -> Dict[str, Any]:
         """Run all Phase-27 Compass Full-Parity benchmarks end-to-end (zero PyTorch)."""
         return run_phase27_compass_full_parity_suite(include_kauri=include_kauri)
+
+    def run_compass_frontier_suite(self, include_kauri: bool = True) -> Dict[str, Any]:
+        """Run Phase-28 Compass Frontier pillars (QEMU multi-turn session, Kauri auto-OOF + open-set,
+        Depth-3/4 autonomous invention, and Q34 consequence inversion) with ZERO PyTorch."""
+        return run_phase28_compass_frontier_audit(
+            self.workspace_dir / "compass_frontier_qemu",
+            include_kauri=include_kauri,
+        )

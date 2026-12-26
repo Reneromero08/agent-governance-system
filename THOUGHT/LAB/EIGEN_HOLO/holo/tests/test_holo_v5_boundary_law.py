@@ -43,19 +43,19 @@ from EIGEN_HOLO.holo.container import (
 from EIGEN_HOLO.holo.container.cli import run_cli
 
 
-def test_boundary_law_lean_437_all_80_theorems_zero_warnings() -> None:
+def test_boundary_law_lean_437_all_84_theorems_zero_warnings() -> None:
     res = verify_boundary_law_lean(run_compiler=True)
     assert res["ok"] is True
     assert res["non_ascii_bytes"] == 0
     assert res["zero_sorry"] is True
     assert res["zero_native_decide"] is True
     assert res["zero_bv_decide"] is True
-    assert res["n_declared_theorems"] == 80
+    assert res["n_declared_theorems"] == 84
     if res["lean_executed"]:
         assert res["returncode"] == 0
         assert res["stderr_lines"] == []
         assert res["warning_count"] == 0
-        assert res["n_axiom_reports"] == 80
+        assert res["n_axiom_reports"] == 84
         assert res["zero_sorryAx"] is True
         assert res["zero_nonstandard_axioms"] is True
 
@@ -305,7 +305,7 @@ def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, cap
     assert sealed["ok"] is True
     assert sealed["signature_verified"] is True
     assert sealed["proof_bundle_verified"] is True
-    assert sealed["proof_bundle"]["proof_id"] == "UnifiedBoundaryLawV5.all_80_theorems"
+    assert sealed["proof_bundle"]["proof_id"] == "UnifiedBoundaryLawV5.all_84_theorems"
     assert out_holo.exists()
 
     laws = sealed["audit"]["laws"]
@@ -324,7 +324,7 @@ def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, cap
 
     # Fail-closed loader check: succeeds with right key, fails with wrong key
     loaded = load_and_verify_boundary_law_cartridge(out_holo, pub)
-    assert loaded["ok"] is True and loaded["n_lean_theorems"] == 80
+    assert loaded["ok"] is True and loaded["n_lean_theorems"] == 84
     assert loaded["n_controls_passed"] == 11
     assert "boundary_law.catos_v437_alt8_codes" in loaded["witness_tensor_shapes"]
     with pytest.raises(ValueError):
@@ -369,7 +369,7 @@ def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) 
     # 3. Seal & load verified Ed25519 cartridge into runtime (run_lean=False keeps test fast; 66/66 tested above)
     sealed_rt = rt.seal_boundary_law_cartridge(run_lean=False, n_mc=20, n_f7_samples=200_000)
     assert sealed_rt["ok"] is True
-    assert sealed_rt["cert"]["n_lean_theorems"] == 80
+    assert sealed_rt["cert"]["n_lean_theorems"] == 84
 
     # 4. Enforce all 5 certified Boundary-Crossing Laws + quantitative 3-layer support-hole gate
     assert rt.gate_action_by_boundary_law("readout_parity_check", {"requires_odd_phase": True, "channel_is_even_only": True})["allowed"] is False
@@ -411,7 +411,7 @@ def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) 
     merged, meta = rt.consolidate_cat0_certified(w0, specs)
     assert merged.shape == (16, 16)
     assert meta["boundary_law_gate"]["allowed"] is True
-    assert meta["boundary_law_gate"]["proof_id"] == "UnifiedBoundaryLawV5.all_80_theorems"
+    assert meta["boundary_law_gate"]["proof_id"] == "UnifiedBoundaryLawV5.all_84_theorems"
 
     # 6. Top-shell proportional & Gate-then-Barycenter CAT(0) zero huge adversarial decoy with EXACT zero drift!
     huge_decoy = w0 + 1000.0 * np.ones((16, 16), dtype=np.float32)

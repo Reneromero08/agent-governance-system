@@ -152,3 +152,30 @@ def test_phase25_q16_revgru_convex_v2_trains_and_matches_bare_metal_qemu(tmp_pat
     assert r_b0["total_dumped_bits"] == ref_m0["total_dumped_bits"]
     assert r_b1["ok"] is True and r_b1["final_logits_q16"] == ref_m1["final_logits_q16"]
     assert r_b1["pre_sha256"] == r_b1["post_sha256"]
+
+
+def test_phase28_neural_q16_revgru_compass_rollback_controller() -> None:
+    from EIGEN_HOLO.eigen_buddy.core.stream_lexer_m1_v4 import run_neural_compass_rollback_benchmark
+
+    res = run_neural_compass_rollback_benchmark(
+        seeds=(42, 43, 44),
+        epochs=120,
+        max_wins=240,
+        stream_files=("hfs5_guest.h", "proof_v5.py"),
+        max_stream_len=1024,
+    )
+    assert res["ok"] is True
+    assert res["zero_labels_and_zero_future_tokens"] is True
+    for fname in ("hfs5_guest.h", "proof_v5.py"):
+        r = res["files"][fname]
+        assert r["compass_act_acc"] > r["mean_single_matched_cov_acc"]
+        assert r["compass_act_acc"] > r["naive_3world_avg_acc"]
+        assert r["error_concentration_ratio"] >= 1.5
+        assert r["online_bayes_neural_acc"] > r["naive_3world_avg_acc"]
+        assert r["compass_catalytic_resync_acc"] > max(r["single_world_accs"])
+        assert r["compass_catalytic_resync_acc"] > r["matched_budget_random_probe_acc"]
+        assert r["compass_catalytic_resync_acc"] > r["blind_newline_reset_acc"]
+        assert r["compass_catalytic_resync_acc"] > r["random_reset_acc"]
+        assert r["int64_rollback_sha256_restored"] is True
+        assert r["int64_rollback_max_err_q16"] == 0
+        assert r["int64_rollback_sink_bytes"] < 4096

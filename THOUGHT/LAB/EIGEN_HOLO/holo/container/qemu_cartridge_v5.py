@@ -1288,17 +1288,18 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
     hfs5_guest_report_t rep;
     int init_rc = hfs5_guest_verify_image(img, img_len, &rep);
 
-    hfs5_magic_blk_t rq_blk, ed_blk, pm_blk, cp_blk;
+    hfs5_magic_blk_t rq_blk, ed_blk, pm_blk, cp_blk, cs_blk;
     (void)hfs5_guest_find_raw_magic_block(img, img_len, "RQ16", &rq_blk);
     (void)hfs5_guest_find_raw_magic_block(img, img_len, "ED25", &ed_blk);
     (void)hfs5_guest_find_raw_magic_block(img, img_len, "PMCM", &pm_blk);
     (void)hfs5_guest_find_raw_magic_block(img, img_len, "CPWS", &cp_blk);
+    (void)hfs5_guest_find_raw_magic_block(img, img_len, "CPSC", &cs_blk);
 
     /* Bare-metal RFC-8032 Ed25519 verification BEFORE mounting model, Primon, or Compass execution! */
     int ed25519_checked = 0;
     int ed25519_ok = 0;
     const hfs5_magic_blk_t *signed_target = rq_blk.found ? &rq_blk :
-        (pm_blk.found ? &pm_blk : (cp_blk.found ? &cp_blk : (const hfs5_magic_blk_t *)0));
+        (pm_blk.found ? &pm_blk : (cp_blk.found ? &cp_blk : (cs_blk.found ? &cs_blk : (const hfs5_magic_blk_t *)0)));
     if (init_rc == HFS5_GUEST_OK && signed_target != (const hfs5_magic_blk_t *)0 && ed_blk.found && ed_blk.raw_len >= 132u) {
         ed25519_checked = 1;
         const uint8_t *ed = img + ed_blk.payload_off;
@@ -1340,6 +1341,7 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
     serial_puts(",\"rq16_found\":"); serial_puts(rq_blk.found ? "true" : "false");
     serial_puts(",\"pmcm_found\":"); serial_puts(pm_blk.found ? "true" : "false");
     serial_puts(",\"cpws_found\":"); serial_puts(cp_blk.found ? "true" : "false");
+    serial_puts(",\"cpsc_found\":"); serial_puts(cs_blk.found ? "true" : "false");
     serial_puts(",\"ed25519_checked\":"); serial_puts(ed25519_checked ? "true" : "false");
     serial_puts(",\"ed25519_ok\":"); serial_puts(ed25519_ok ? "true" : "false");
     serial_puts("}\n");
@@ -1756,6 +1758,58 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
                 }
                 serial_puts("],\"pre_sha256\":\""); serial_put_hex(bsr.pre_sha256, 32u);
                 serial_puts("\",\"post_sha256\":\""); serial_put_hex(bsr.post_sha256, 32u);
+                serial_puts("\"}\n");
+            }
+        } else if (str_startswith(line, "COMPASS_SESSION ")) {
+            const char *pp = line + 16;
+            uint32_t reply_mask = parse_u32_next(&pp);
+            uint32_t kill_skip = parse_u32_next(&pp);
+            if (!cs_blk.found || !ed25519_ok || rep.first_4k_tensor_off == 0u) {
+                serial_puts("{\"cmd\":\"COMPASS_SESSION\",\"ok\":false,\"rc\":-12,\"ed25519_ok\":false,\"error\":\"unverified_or_missing_cpsc\"}\n");
+            } else {
+                hfs5_cpsc_session_report_t srep;
+                int src = hfs5_guest_compass_session(
+                    img + cs_blk.payload_off,
+                    cs_blk.raw_len,
+                    ed25519_ok,
+                    img + rep.first_4k_tensor_off,
+                    rep.first_4k_tensor_len,
+                    reply_mask,
+                    (int)kill_skip,
+                    &srep
+                );
+                serial_puts("{\"cmd\":\"COMPASS_SESSION\",\"ok\":");
+                serial_puts(src == HFS5_GUEST_OK ? "true" : "false");
+                serial_puts(",\"rc\":"); serial_put_i32(src);
+                serial_puts(",\"ed25519_ok\":true,\"rounds_run\":"); serial_put_u32(srep.rounds_run);
+                serial_puts(",\"spawned_rivals_total\":"); serial_put_u32(srep.spawned_rivals_total);
+                serial_puts(",\"rejected_trap_probes\":"); serial_put_u32(srep.rejected_trap_probes);
+                serial_puts(",\"final_n_worlds\":"); serial_put_u32(srep.final_n_worlds);
+                serial_puts(",\"final_decision\":"); serial_put_u32(srep.final_eval.decision);
+                serial_puts(",\"final_reason_code\":"); serial_put_u32(srep.final_eval.reason_code);
+                serial_puts(",\"final_m_alive\":"); serial_put_u32(srep.final_eval.m_alive);
+                serial_puts(",\"final_chosen_action\":"); serial_put_i32(srep.final_eval.chosen_action);
+                serial_puts(",\"final_s_min_q16\":"); serial_put_u32(srep.final_eval.s_min_q16);
+                serial_puts(",\"rounds\":[");
+                for (uint32_t r = 0u; r < srep.rounds_run; ++r) {
+                    if (r > 0u) serial_putc(',');
+                    serial_puts("{\"r\":"); serial_put_u32(srep.rounds[r].round_idx);
+                    serial_puts(",\"p\":"); serial_put_u32(srep.rounds[r].chosen_probe);
+                    serial_puts(",\"b\":"); serial_put_u32(srep.rounds[r].reply_bit);
+                    serial_puts(",\"m_after\":"); serial_put_u32(srep.rounds[r].m_alive_after);
+                    serial_puts(",\"spawn\":"); serial_put_u32(srep.rounds[r].spawned_rival);
+                    serial_puts(",\"score\":"); serial_put_i32(srep.rounds[r].score_q16);
+                    serial_puts(",\"eg\":"); serial_put_i32(srep.rounds[r].eg_exp_q16);
+                    serial_putc('}');
+                }
+                serial_puts("],\"final_pi_q16\":[");
+                for (uint32_t w = 0u; w < srep.final_n_worlds; ++w) {
+                    if (w > 0u) serial_putc(',');
+                    serial_put_u32(srep.final_pi_q16[w]);
+                }
+                serial_puts("],\"transcript_sha256\":\""); serial_put_hex(srep.transcript_sha256, 32u);
+                serial_puts("\",\"pre_sha256\":\""); serial_put_hex(srep.pre_sha256, 32u);
+                serial_puts("\",\"post_sha256\":\""); serial_put_hex(srep.post_sha256, 32u);
                 serial_puts("\"}\n");
             }
         } else {
