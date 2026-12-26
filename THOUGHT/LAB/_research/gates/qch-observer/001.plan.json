@@ -1,0 +1,34 @@
+{
+  "scope": "QCAT_HOLO/exp25b_observer",
+  "external_anchor": "QCH Wave 8 at 942e329ca, EigenBuddyV4 SpeculativeTapeSession, D8 and associative recall teacher labels, and the QCH charter identity-on-reference condition. No invented scores or trained thresholds.",
+  "objective": "Detect a changed discrete observer answer when only the initial tape varies, despite exact rollback. Count harmful and beneficial flips separately.",
+  "metric": "Number of distinct held-out questions with any top-1 change versus the same two-pass path at zero loan. Compare with deterministic direct-repeat changes on the same 4096 questions.",
+  "direction": "max",
+  "mechanism": "Rounding in reversible Q16 updates may leave the returned tape exact but make the difference between the two trajectories depend on their starting point.",
+  "baseline": "Native zero-tape one-pass Wave 8 observer and exact task solver, plus the identical two-pass execution with fixed loan.",
+  "baseline_reason": "Direct answers need neither a shadow trajectory nor an inverse. The matched path separates loan dependence from single-pass implementation differences.",
+  "prediction": "At least one changed decision per held-out stratum under a fixed loan panel. One confirmed witness anywhere rejects universal independence but does not certify transfer.",
+  "falsifier": "Reject the broad prediction if any stratum has zero changed decisions, a rollback or repeat fails, or the direct control varies. Stop after this panel irrespective of sign.",
+  "intervention": "Count questions with any internal delta change after replacing zero by one of eight independent Q16 loan draws, on an otherwise identical execution.",
+  "negative_control": "Questions with any nondeterminism on exact repeated zero and fixed nonzero runs, or direct repeat disagreement.",
+  "uncertainty_method": "Exact finite-panel counts and scores. The probes share inputs and weights. No extrapolation from the selected training seed to other models or the universe of loans.",
+  "min_effect": 1,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "loan_bytes_per_row": 96,
+    "peak_process_MiB": 4096,
+    "train_and_panel_seconds": 3600
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "d8-plain-id-25271",
+    "d8-plain-long-25272",
+    "d8-weyl-id-25273",
+    "d8-weyl-long-25274",
+    "kv-plain-id-25275",
+    "kv-plain-long-25276",
+    "kv-weyl-id-25277",
+    "kv-weyl-long-25278"
+  ]
+}

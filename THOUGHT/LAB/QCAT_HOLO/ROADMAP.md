@@ -18,6 +18,10 @@ Research-Gate: diagnostic roadmap and prior evidence only. No new performance cl
 
 ## P0 — Shared computational infrastructure
 
+### 📌 Experiment 25b · KBQA · Reversible observer and borrowed state
+
+- [ ] 📌 **KBQA owns [P0 Experiment 25b](exp25b_observer/GOAL.md).** [Board](../_refactor/handoffs/KBQA-20261226103038.md) · [Frozen test](../_research/gates/qch-observer/001.plan.json). Hold the observer fixed, vary only the loan, and separate exact return, readout drift and changed decisions. Test nested EigenBuddy branches and the coherent Wigner control. Count both tapes and full rollback costs.
+
 ### 📌 Experiment 32 · KBQA · Recovery from surviving registers
 
 - [x] 📌 **KBQA · P0 Experiment 32 · `32_traversable_wormhole` · [Recovery replayed](q57_recovery/exp32/README.md).** [Goal](q57_recovery/exp32/GOAL.md) · [Interactive diary](q57_recovery/exp32/explorer.html) · [Board](../_refactor/handoffs/KBQA-20261226084407.md) · [Maximum fidelity correction](q57_recovery/exp32/MARGINAL.md). Bob retained only X in the original. One added coupling and a basis change before loss made exact recovery possible. The three-qubit receiver worked on 32 new codes. Ordinary compression matched it and the timing gate stopped local tuning.
@@ -228,7 +232,8 @@ Target: [FORMULA/active/v2_3/INDEX.md](../FORMULA/active/v2_3/INDEX.md) (`54` `O
 - [x] **`Q34` (`q34_platonic`, Tier 1 -> `VERIFIED`, `P-011`):** Disjoint 6-domain `60/60` frozen `Qwen2.5-1.5B` vs `Qwen2.5-7B-Instruct` alignment (`Mantel r=0.5475, z=23.59`, unbiased HSIC `CKA_u=0.6072, z=22.99`, unseen Procrustes `63.3%/93.3%`, C2 `z=169..310`), tightened non-vacuous Lean `4.37.1` FormalGen `q34 -> q07` bridge (`32/32` numeric tests), `N=2` Stage 6 `UNREFUTED`, Stage 9 blind `PARTIALLY_VERIFIED` (stronger C1/C2 & centered retrieval `60.0%/98.3%`, flagging unpinned raw-target centering).
 - [ ] **`Q56` (`q56_entangled_heads`, Tier 3, `OPEN`):** Benchmark glued Haar / `2D` MERA disentangled head merging against flat concatenation as head count scales.
 - [ ] **`Q54` (`q54_energy_conservation`, Tier 5, `OPEN`):** Certify reversible decompression with `0.0` `SHA-256` tape restoration and zero Landauer erasure via `EigenBuddyV4` `SpeculativeTapeSession` (strictly thermodynamic; zero mass-unification claims).
-- [ ] **`Q48` (`q48_riemann`, Tier 1, `OPEN`) & `Q43` (`q43_qgt`, Tier 1, `OPEN`):** Test `SYK-4` / Haar GUE level-spacing vs Poisson/shuffle controls (`Q48`) and Quantum Geometric Tensor / Berry curvature on `U(4)` MERA disentanglers (`Q43`).
+- [ ] 📌 **Antigravity · Active `FORMULA v2_3` Core Theory Kill-Shot Wave (`Q49`, `Q20`, `Q38`, `Q48`, `P-015`..`P-018`):** Full `_meta/RUNBOOK.md` Stages 0-9 (fresh Frontier verifiers + FormalGen Lean `4.37.1` seals + Stage 6 refuters + Stage 9 blind controls). Please coordinate before overlapping on `q49_why_8e`, `q20_tautology`, `q38_noether`, or `q48_riemann`.
+- [ ] 📌 **`Q48` (`q48_riemann`, Tier 1, `OPEN`)** & **`Q43` (`q43_qgt`, Tier 1, `OPEN`):** Test `SYK-4` / Haar GUE vs GOE/Wishart & Poisson spacing (`Q48` active under `P-018`) and Quantum Geometric Tensor / Berry curvature on `U(4)` MERA disentanglers (`Q43`).
 
 ### Wave 10: `GR_DERIVATION` vNext -- Discrete Holographic Jacobson Test (COMPLETED EARLY AS `wave7_gr/`!)
 Target: [FORMULA/baselines/v4/FORMALIZATION/GR_DERIVATION.md](../FORMULA/baselines/v4/FORMALIZATION/GR_DERIVATION.md).
@@ -247,7 +252,7 @@ Target: [FORMULA/baselines/v4/FORMALIZATION/GR_DERIVATION.md](../FORMULA/baselin
 ### Wave 11: Replacing Early `CAT_CAS` Toy Proxies with Real QCH Engines
 Targets: [CAT_CAS/README.md](../CAT_CAS/README.md), [CAT_CAS/dormant_gold/ATLAS.md](../CAT_CAS/dormant_gold/ATLAS.md).
 
-- [ ] **Finish WIP `Exp 25b` (`25b_wigners_friend`):** Implement an exact reversible Wigner's Friend observer using QCH's `[X_L^a, [X_R^c, U_g]]` double-commutator + nested `EigenBuddyV4` `SpeculativeTapeSession` (`0.0` `SHA-256` rollback, `0` post-uncomputation leakage).
+- [Experiment 25b moved to P0 📌](exp25b_observer/GOAL.md). KBQA owns the nested observer, double commutator and post-uncomputation checks.
 - [ ] **Upgrade `Exp 18` (`18_hawking_decompressor`) and `Exp 26a` (`26a_hawking_quantum`):** Replace SHA-256 Feistel and toy ER=EPR scripts with QCH's `512`-vq Haar Hayden-Preskill Uhlmann decoder (`99.87%` bulk intact at `25%` random loss), live `10`-Majorana `SYK-4` gravitational size-winding (`3.162x`), and reusable wormhole. [Experiment 32 has moved to P0](q57_recovery/exp32/GOAL.md).
 - [ ] **Upgrade `Exp 24` (`24_quantum_catalytic_entanglement`) & `Exp 07` (`1_infinity_quantum.py`):** Bridge `Exp 24`'s `18`-qubit wall and `Exp 07`'s unentangled Bloch product state with QCH's `512`-vq genuinely entangled Haar hyperbolic tensor network (`2^512` Hilbert space in `2.6 MB`, verified against exact statevector reference at `<= 16q`).
 - [ ] **Upgrade `Exp 33` (`33_mera_compression`), `Exp 08` (`08_catalytic_gpt`), `Exp 10` (`10_catalytic_kv_cache`), & `Exp 13` (`13_orthogonal_multimodel`):** Replace flat cross-layer SVD with 3-depth hyperbolic `.holo` v5 erasure constellations (`258.5x` lower MSE at smaller disk size), and replace disjoint tape slots / QR partitions with overlapping Weyl-Heisenberg `Z_q` harmonic multiplexing (`bond_growth = 0`, cross-talk `< 1e-12`).
