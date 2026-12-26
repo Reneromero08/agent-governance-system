@@ -14,7 +14,7 @@ PREFIX = "THOUGHT/LAB/"
 AUDITS = {"theorems": None, "history": None, "behavior": None, "decisions": None, "blind": None,
           "adoption": None,
           "adapters": ("certify_lean_source|NumericalTestSpec|TMPDIR|1664525|TARGET_PREFLIGHT_CHECKS|"
-                       "def make_hook[(]q_adapter|"
+                       "def make_hook[(]q_adapter|_DECL_THEOREM_RE|"
                        "def (record|save|seal)[(]name,|def record[(]mode,|getrusage|linalg[.]qr[(]|"
                        "relation_marginal_equality_proof|sha256.*read_bytes|[.]read[(]1024|1048576|from _lib.paths import"),
           "preflight": None, "tapes": None,
@@ -547,7 +547,7 @@ def show(db, args):
                f"| {report['sources']} pinned sources | saved statements only")
         for r in sorted(rows, key=lambda x: not x["named"])[:args.limit]:
             yield f"{r['name']} ({r['kind']}) {r['binders']} : {r['proposition']}"
-            yield f"  {r['path']} -> {r['target']} | {r['checker']}"
+            yield f"  {r['path']}:{r['line']} -> {r['target']} | {r['checker']}"
         return
     if args.term == "evidence":
         rows = report["inventory"]

@@ -35,6 +35,7 @@ def recommendations(kind, relative, like=None):
         tips.append((adapters.CAT_INPUT, "resolve_input (readers only)"))
     if kind == "proof":
         tips.append((adapters.FORMAL, "kernel"))
+        tips.append((adapters.LEAN_NAMES, "declarations (stripped source, navigation only)"))
         if relative.as_posix().startswith(adapters.COMPASS):
             tips.append((adapters.FORMAL, "verify_pair"))
             tips.append((adapters.FORMAL, "exact_checks (declared metrics only)"))

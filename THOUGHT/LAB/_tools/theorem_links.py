@@ -1,7 +1,10 @@
 """Join the pinned FormalGen catalogue to independent replay inputs, without running Lean."""
 import ast
+from collections import defaultdict
+import re
 
 from _lib.experiments import decode
+from _lib.verification.lean_names import declarations
 from _tools import catos_replay, qcat_proofs
 from _tools.lab_drift import blobs
 
@@ -59,6 +62,43 @@ def join(library, catalogue, receipts, files):
         raise ValueError("Incomplete theorem coverage")
 
 
+def _strip_pinned(text):
+    """Mask comments and ordinary strings in the pinned catalogue without importing a driver."""
+    tokens = re.compile(r'/-|-/|--[^\n]*|(?<!\w)r#+"|"(?:[^"\\]|\\.)*"|"', re.DOTALL)
+    blocks = re.compile(r'/-|-/')
+    masked = list(text)
+    start = depth = 0
+    while match := (blocks if depth else tokens).search(text, start):
+        left = start if depth else match.start()
+        token = match.group()
+        if token == '/-':
+            depth += 1
+        elif token == '-/' and depth:
+            depth -= 1
+        elif token in ('-/', '"') or token.startswith("r#"):
+            raise ValueError("Unsupported or malformed catalogue literal or comment")
+        start = match.end()
+        for i in range(left, start):
+            if text[i] != "\n":
+                masked[i] = " "
+    if depth:
+        raise ValueError("Unclosed catalogue comment")
+    return "".join(masked)
+
+
+def _locations(rows, sources):
+    modules = defaultdict(dict)
+    for row in rows:
+        modules[row["path"]][row["lean"]] = row
+    for path, members in modules.items():
+        found = list(declarations(_strip_pinned(sources[path].decode("utf-8"))))
+        locations = dict(found)
+        if len(found) != len(locations) or locations.keys() != members.keys():
+            raise ValueError(f"Catalogue declaration mismatch in {path}")
+        for name, row in members.items():
+            row["line"] = locations[name]
+
+
 def links(head, files, query=None):
     raw = _read(head, files, (PROVIDER, LIBRARY, CATALOGUE, CATOS))
     # Inspect the indexed provider as data. No import of a live research package.
@@ -68,7 +108,8 @@ def links(head, files, query=None):
     if pins.get("MANIFEST") != files[LIBRARY] or pins.get("INDEX_HASH") != files[CATALOGUE]:
         raise ValueError("FormalGen index mismatch")
     rows = list(join(decode(raw[LIBRARY]), decode(raw[CATALOGUE]), _receipts(raw[CATOS]), files))
-    _read(head, files, {r[k] for r in rows for k in ("path", "target")})
+    sources = _read(head, files, {r[k] for r in rows for k in ("path", "target")})
+    _locations(rows, sources)
     term = (query or "").casefold()
     return [r for r in rows if any(term in r[k].casefold()
             for k in ("name", "lean", "path", "target", "proposition", "binders"))]

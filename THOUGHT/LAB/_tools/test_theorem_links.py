@@ -26,6 +26,22 @@ def test_link_all_modules_and_preserve_conditions():
     assert row["name"] == "wave11.bulk_quorum_survival_bound"
     assert "hdrop" in row["binders"] and row["checker"] == "_tools/qcat_proofs.py"
     assert sum(r["named"] for r in rows if r["checker"] == "_tools/catos_replay.py") == 30
+    for path in {row["path"] for row in rows}:
+        lines = (LAB / path).read_text().splitlines()
+        for item in (row for row in rows if row["path"] == path):
+            assert item["lean"].split(".")[-1] in lines[item["line"] - 1]
+
+
+def test_comments_literals_and_bad_declaration_sets():
+    source = ('/- x /- nested -/ --\ntheorem false1\n-/\nnamespace Real\n'
+              'def s := "escaped \\" -- /-\ntheorem false2"\n'
+              '-- theorem false3\ntheorem x : True := by trivial\nend Real\n')
+    rows = [dict(path="a", lean="Real.x")]
+    tl._locations(rows, {"a": source.encode()})
+    assert rows[0]["line"] == 8
+    for extra in ('/-', '"', '-/', 'r#"raw"#', 'theorem extra', source):
+        with pytest.raises(ValueError):
+            tl._locations(rows, {"a": (source + extra).encode()})
 
 
 @pytest.mark.parametrize("key", [tl.CATALOGUE, tl.LIBRARY, "source", "result"])

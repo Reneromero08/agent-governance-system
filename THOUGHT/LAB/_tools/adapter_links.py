@@ -6,6 +6,7 @@ from _tools.lab_inventory import functions
 
 COMPASS = "CAT_CAS/active/birth_of_a_compass/"
 FORMAL = "_lib/verification/formalgen.py"
+LEAN_NAMES = "_lib/verification/lean_names.py"
 MEASURE = "_lib/experiments/measurements.py"
 ACCOUNT = "_lib/experiments/accounting.py"
 HAAR = "_lib/numerics/haar.py"
@@ -19,6 +20,9 @@ CAT_INPUT = "_lib/runtime/cat_cas.py"
 
 # Frozen examples define the syntax on the current interpreter. Names alone are insufficient.
 EXAMPLES = {
+    "EIGEN_HOLO/holo/container/proof_v5.py": (
+        "4c437b5fe2e35c2479f0d866358c20ae4dc45efe74ee6fa1d7ff98d2a2348e42",
+        {"_declared_lean_theorems": (LEAN_NAMES, "declared_theorems (stripped Lean, navigation only)")}),
     "EIGEN_HOLO/eigen_buddy/cybernetic_truth/_inference_full.py": (
         "bf28cb79e82fbda09a7a3b23bb7f6c1374c269a6f4edbf76a8153719b6ba836a",
         {"make_hook": (ADAPTER, "residual_adapters (layer output, preserves singleton tuples)")}),

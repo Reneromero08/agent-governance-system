@@ -158,6 +158,11 @@ pinned historical receipt, `check_record` checks its fields and
 `historical_lines` compares its stored first lines against live output.
 Keep full reports for new work. See the [replay commands](../_refactor/REPLAY_GUIDE.md#shared-proof-checks).
 
+Use [Lean declarations](verification/lean_names.py) on stripped source to
+find qualified theorem names and line numbers. `ags-graph audit theorems`
+checks the full declaration set against the pinned QCAT and CatOS catalogue
+before showing a match. Proof, axiom and compiler checks remain separate.
+
 For new FormalGen drivers use [kernel and issue](verification/formalgen.py).
 Use `exact_checks(measured, expected)` to construct ordered, zero-tolerance
 tests before certification. Pass matching keys. Select the preregistered
