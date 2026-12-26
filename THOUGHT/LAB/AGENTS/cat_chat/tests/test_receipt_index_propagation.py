@@ -4,86 +4,14 @@ Receipt Index Propagation Tests (Phase 6.12)
 """
 
 import json
-import hashlib
 import tempfile
 from pathlib import Path
 import pytest
 
-
-def create_minimal_bundle(bundle_dir, run_id="test_run", num_steps=3):
-    """Create a minimal bundle for testing executor."""
-    bundle_dir = Path(bundle_dir)
-    bundle_dir.mkdir(parents=True, exist_ok=True)
-
-    artifacts_dir = bundle_dir / "artifacts"
-    artifacts_dir.mkdir(exist_ok=True)
-
-    steps = []
-    for i in range(num_steps):
-        step_id = f"step_{i+1:03d}"
-        steps.append({
-            "step_id": step_id,
-            "ordinal": i + 1,
-            "op": "READ_SYMBOL" if i % 2 == 0 else "READ_SECTION",
-            "refs": {"section_id": f"test_section_{i+1}"},
-            "constraints": {"slice": None},
-            "expected_outputs": {}
-        })
-
-    artifacts = []
-    for i in range(num_steps):
-        artifact_id = f"test_artifact_{i+1:03d}"
-        artifact_content = f"Test content for artifact {i+1}\n"
-        artifact_path = artifacts_dir / f"{artifact_id}.txt"
-        artifact_path.write_text(artifact_content)
-
-        content_hash = hashlib.sha256(artifact_content.encode('utf-8')).hexdigest()
-
-        artifacts.append({
-            "artifact_id": artifact_id,
-            "kind": "SECTION_SLICE",
-            "ref": f"test_section_{i+1}",
-            "slice": None,
-            "path": f"artifacts/{artifact_id}.txt",
-            "sha256": content_hash,
-            "bytes": len(artifact_content.encode('utf-8'))
-        })
-
-    plan_hash = hashlib.sha256(
-        json.dumps({
-            "run_id": run_id,
-            "steps": steps
-        }, sort_keys=True).encode('utf-8')
-    ).hexdigest()
-
-    manifest = {
-        "bundle_version": "5.0.0",
-        "bundle_id": "",
-        "run_id": run_id,
-        "job_id": "test_job",
-        "message_id": "test_msg",
-        "plan_hash": plan_hash,
-        "steps": steps,
-        "inputs": {"symbols": [], "files": [], "slices": []},
-        "artifacts": artifacts,
-        "hashes": {"root_hash": ""},
-        "provenance": {}
-    }
-
-    pre_manifest_json = json.dumps(manifest, sort_keys=True, separators=(",", ":"))
-    bundle_id = hashlib.sha256(pre_manifest_json.encode('utf-8')).hexdigest()
-
-    hash_strings = [f"{art['artifact_id']}:{art['sha256']}" for art in artifacts]
-    root_hash = hashlib.sha256(("\n".join(hash_strings) + "\n").encode('utf-8')).hexdigest()
-
-    manifest["bundle_id"] = bundle_id
-    manifest["hashes"]["root_hash"] = root_hash
-
-    bundle_json = bundle_dir / "bundle.json"
-    with open(bundle_json, 'w', encoding='utf-8') as f:
-        f.write(json.dumps(manifest, sort_keys=True, separators=(",", ":")))
-
-    return bundle_dir
+if __package__:
+    from .cat_chat_bundles import create_indexed_bundle as create_minimal_bundle
+else:
+    from cat_chat_bundles import create_indexed_bundle as create_minimal_bundle
 
 
 def create_minimal_receipt(receipt_index, run_id="test_run"):

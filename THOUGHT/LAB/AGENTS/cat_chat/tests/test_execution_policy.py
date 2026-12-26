@@ -3,84 +3,14 @@
 Execution Policy Tests (Phase 6.8)
 """
 
-import json
 import tempfile
 from pathlib import Path
 import pytest
-import hashlib
 
-
-def create_minimal_bundle(bundle_dir):
-    """Create a minimal bundle for testing."""
-    bundle_dir = Path(bundle_dir)
-    bundle_dir.mkdir(parents=True, exist_ok=True)
-
-    artifacts_dir = bundle_dir / "artifacts"
-    artifacts_dir.mkdir(exist_ok=True)
-
-    artifact_id = "test_artifact_001"
-    artifact_content = "Test content for artifact\n"
-    artifact_path = artifacts_dir / f"{artifact_id}.txt"
-    artifact_path.write_text(artifact_content)
-
-    content_hash = hashlib.sha256(artifact_content.encode('utf-8')).hexdigest()
-
-    step_id = "step_001"
-    steps = [{
-        "step_id": step_id,
-        "ordinal": 1,
-        "op": "READ_SECTION",
-        "refs": {"section_id": "test_section"},
-        "constraints": {"slice": None},
-        "expected_outputs": {}
-    }]
-
-    artifacts = [{
-        "artifact_id": artifact_id,
-        "kind": "SECTION_SLICE",
-        "ref": "test_section",
-        "slice": None,
-        "path": f"artifacts/{artifact_id}.txt",
-        "sha256": content_hash,
-        "bytes": len(artifact_content.encode('utf-8'))
-    }]
-
-    plan_hash = hashlib.sha256(
-        json.dumps({
-            "run_id": "test_run",
-            "steps": steps
-        }, sort_keys=True).encode('utf-8')
-    ).hexdigest()
-
-    manifest = {
-        "bundle_version": "5.0.0",
-        "bundle_id": "",
-        "run_id": "test_run",
-        "job_id": "test_job",
-        "message_id": "test_msg",
-        "plan_hash": plan_hash,
-        "steps": steps,
-        "inputs": {"symbols": [], "files": [], "slices": []},
-        "artifacts": artifacts,
-        "hashes": {"root_hash": ""},
-        "provenance": {}
-    }
-
-    pre_manifest_json = json.dumps(manifest, sort_keys=True, separators=(",", ":"))
-    bundle_id = hashlib.sha256(pre_manifest_json.encode('utf-8')).hexdigest()
-
-    hash_strings = [f"{artifacts[0]['artifact_id']}:{content_hash}"]
-    root_hash = hashlib.sha256(("\n".join(hash_strings) + "\n").encode('utf-8')).hexdigest()
-
-    manifest["bundle_id"] = bundle_id
-    manifest["hashes"]["root_hash"] = root_hash
-
-    bundle_json = bundle_dir / "bundle.json"
-
-    with open(bundle_json, 'w', encoding='utf-8') as f:
-        f.write(json.dumps(manifest, sort_keys=True, separators=(",", ":")))
-
-    return bundle_dir
+if __package__:
+    from .cat_chat_bundles import create_minimal_bundle
+else:
+    from cat_chat_bundles import create_minimal_bundle
 
 
 def test_policy_requires_trust_policy_when_strict_trust():

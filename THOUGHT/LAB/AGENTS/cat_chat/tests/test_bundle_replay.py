@@ -24,95 +24,10 @@ from catalytic_chat.bundle_runner import (
 )
 from catalytic_chat.receipt import compute_receipt_hash, canonical_json_bytes
 
-
-def create_minimal_bundle(bundle_dir: Path) -> Path:
-    """Create a minimal valid bundle for testing.
-
-    Args:
-        bundle_dir: Directory to create bundle in
-
-    Returns:
-        Path to bundle directory
-    """
-    bundle_dir = Path(bundle_dir)
-    bundle_dir.mkdir(parents=True, exist_ok=True)
-
-    artifacts_dir = bundle_dir / "artifacts"
-    artifacts_dir.mkdir(exist_ok=True)
-
-    # Create artifact
-    artifact_id = "test_artifact_001"
-    artifact_content = "Test content for artifact\n"
-    artifact_path = artifacts_dir / f"{artifact_id}.txt"
-    artifact_path.write_text(artifact_content)
-
-    content_hash = hashlib.sha256(artifact_content.encode('utf-8')).hexdigest()
-
-    # Create step
-    step_id = "step_001"
-    steps = [{
-        "step_id": step_id,
-        "ordinal": 1,
-        "op": "READ_SECTION",
-        "refs": {"section_id": "test_section"},
-        "constraints": {"slice": None},
-        "expected_outputs": {}
-    }]
-
-    # Create artifact manifest
-    artifacts = [{
-        "artifact_id": artifact_id,
-        "kind": "SECTION_SLICE",
-        "ref": "test_section",
-        "slice": None,
-        "path": f"artifacts/{artifact_id}.txt",
-        "sha256": content_hash,
-        "bytes": len(artifact_content.encode('utf-8'))
-    }]
-
-    # Compute plan hash
-    plan_hash = hashlib.sha256(
-        json.dumps({
-            "run_id": "test_run",
-            "steps": steps
-        }, sort_keys=True).encode('utf-8')
-    ).hexdigest()
-
-    # Build manifest (without bundle_id and root_hash first)
-    manifest = {
-        "bundle_version": "5.0.0",
-        "bundle_id": "",
-        "run_id": "test_run",
-        "job_id": "test_job",
-        "message_id": "test_msg",
-        "plan_hash": plan_hash,
-        "steps": steps,
-        "inputs": {"symbols": [], "files": [], "slices": []},
-        "artifacts": artifacts,
-        "hashes": {"root_hash": ""},
-        "provenance": {}
-    }
-
-    # Compute bundle_id from pre-manifest
-    pre_manifest_json = json.dumps(manifest, sort_keys=True, separators=(",", ":"))
-    bundle_id = hashlib.sha256(pre_manifest_json.encode('utf-8')).hexdigest()
-
-    # Compute root_hash
-    hash_strings = [f"{artifacts[0]['artifact_id']}:{content_hash}"]
-    root_hash = hashlib.sha256(
-        ("\n".join(hash_strings) + "\n").encode('utf-8')
-    ).hexdigest()
-
-    # Update manifest
-    manifest["bundle_id"] = bundle_id
-    manifest["hashes"]["root_hash"] = root_hash
-
-    # Write bundle.json
-    bundle_json = bundle_dir / "bundle.json"
-    with open(bundle_json, 'w', encoding='utf-8') as f:
-        f.write(json.dumps(manifest, sort_keys=True, separators=(",", ":")))
-
-    return bundle_dir
+if __package__:
+    from .cat_chat_bundles import create_minimal_bundle
+else:
+    from cat_chat_bundles import create_minimal_bundle
 
 
 def create_multi_step_bundle(bundle_dir: Path) -> Path:
