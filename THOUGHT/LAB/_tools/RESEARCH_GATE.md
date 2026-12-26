@@ -21,16 +21,26 @@ the timing interval.
    Stop if the answer survives removal or a sham reproduces the effect.
    No repeated pilots, tuning or promotion on those data.
 3. For empirical optimization, freeze `_research/gates/LANE/001.plan.json`
-   in a separate Lab payload commit before observing outcomes. Use the smallest
-   useful independent strata, protecting every required case, scale and regime.
-   Use held-out identifiers or manifest hashes, never secret answers. Plan for
-   variance, repetition, pairing and measurement uncertainty in the protocol.
-   Validate the draft with `--status`. Run
-   `python -B -m _tools.research_gate --before LANE/001` before starting or
+   in a separate Lab payload commit before observing outcomes. Every new plan
+   must declare an `"external_anchor"` naming the immutable external
+   mathematical singularity, frozen cross-lane artifact, or hardware/QEMU
+   constraint that pushes back against the solver — never run an open-ended
+   self-invented benchmark loop where the same agent authors and grades its
+   own synthetic games. Use the smallest useful independent strata, protecting
+   every required case, scale and regime. Use held-out identifiers or manifest
+   hashes, never secret answers. Plan for variance, repetition, pairing and
+   measurement uncertainty in the protocol. Validate the draft with `--status`.
+   Run `python -B -m _tools.research_gate --before LANE/001` before starting or
    resuming. Keep a running trial ledger. Resumption never resets the budget.
 4. At the cap, close the plan even on failure. Stop early for invalid controls,
    dominance or futility. Malformed or missing measurements cannot qualify.
    Preserve a failed run with a stop record if it cannot be scored.
+5. **Consecutive-stop circuit breaker (`ADR-050`):** Once a lane hits 5
+   consecutive `STOP_LOCAL_TUNING` stops without an `ELIGIBLE_FOR_REVIEW`
+   outcome, the gate blocks any new plan automatically. Retire the lane or
+   reopen only with explicit owner approval (`"owner_reopen"`) anchored to a
+   new external singularity. Historical plans already committed in Git remain
+   grandfathered.
 
 ## Worked example
 
@@ -42,6 +52,7 @@ lowercase slug. Store the following as `_research/gates/forecast/001.plan.json`.
 ```json
 {
   "scope": "weather/forecast",
+  "external_anchor": "Independent NOAA coastal and highland weather station logs",
   "objective": "Reduce held-out forecast error on both stations",
   "metric": "mean absolute error in degrees over matched dates",
   "direction": "min",

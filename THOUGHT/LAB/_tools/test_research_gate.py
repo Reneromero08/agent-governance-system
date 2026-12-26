@@ -20,7 +20,9 @@ def encode(obj):
 
 
 def example():
-    plan = dict(scope="weather/forecast", objective="Reduce held-out forecast error",
+    plan = dict(scope="weather/forecast",
+                external_anchor="Independent NOAA coastal and highland station logs",
+                objective="Reduce held-out forecast error",
                 metric="absolute degrees", direction="min", mechanism="temporal filtering",
                 baseline="seasonal mean", baseline_reason="best simple validation model",
                 prediction="time order improves predictions", falsifier="order is irrelevant",
@@ -255,3 +257,96 @@ def test_staged_board_cannot_skip_gate(monkeypatch):
     monkeypatch.setattr(lab_gate, "run", fail)
     assert lab_gate.main() == 1
     assert calls == [("research_gate", ["_tools.research_gate", "--staged"], gate.LAB)]
+
+
+def test_staged_exact_moves_keep_scope_and_new_claim_checks(monkeypatch):
+    source = b"old/README.md"
+    destination = b"new/README.md"
+
+    def run(status, data, src=source, old=b"a", dst=destination):
+        row = b":100644 100644 " + old + b" a " + status + b"\0"
+        row += (src + b"\0" if status.startswith(b"R") else b"") + dst + b"\0"
+        monkeypatch.setattr(gate, "git", lambda command, *args: row if command == "diff" else data)
+        gate.staged_claims({})
+
+    run(b"R100", b"2x faster")
+    with pytest.raises(ValueError, match="classify"):
+        run(b"R100", b"2x faster", src=b"old/other.md")
+    with pytest.raises(ValueError, match="classify"):
+        run(b"R099", b"2x faster", old=b"b")
+    with pytest.raises(ValueError, match="classify"):
+        run(b"A", b"2x faster", old=b"0")
+    with pytest.raises(ValueError, match="no current eligible"):
+        run(b"R100", b"Research-Gate: forecast/001")
+
+
+def test_new_plan_requires_external_anchor_while_frozen_grandfathered():
+    plan, pairs = example()
+    legacy_plan = dict(plan)
+    legacy_plan.pop("external_anchor")
+    legacy_bytes = encode(legacy_plan)
+    data = encode(dict(pairs, plan_sha256=gate.digest(legacy_bytes)))
+    result = dict(evidence=DATA, sha256=gate.digest(data), replay="python replay.py",
+                  limits="two weather stations")
+
+    # Already-committed legacy plan without external_anchor stays grandfathered
+    latest = gate.evaluate({PLAN: legacy_bytes, RESULT: encode(result)}, {PLAN: legacy_bytes}, {DATA: data}.__getitem__)
+    assert latest["forecast"][1] == gate.REVIEW
+
+    # Brand-new uncommitted plan without external_anchor fails closed
+    with pytest.raises(ValueError, match="external_anchor"):
+        gate.evaluate({PLAN: legacy_bytes}, {}, {})
+
+
+def test_consecutive_stop_circuit_breaker_blocks_6th_plan_until_owner_reopen():
+    records = {}
+    frozen = {}
+    base_plan, _ = example()
+    for idx in range(1, gate.MAX_CONSECUTIVE_STOPS + 1):
+        key = f"forecast/{idx:03d}"
+        p = dict(base_plan, mechanism=f"mech-{idx}", prediction=f"pred-{idx}",
+                 holdouts=[f"h-{idx}a", f"h-{idx}b"])
+        if idx > 1:
+            p["replaces"] = f"forecast/{idx - 1:03d}"
+            p["change"] = f"pivot-{idx}"
+        p_path = f"{gate.REGISTRY}/{key}.plan.json"
+        s_path = f"{gate.REGISTRY}/{key}.stop.json"
+        records[p_path] = encode(p)
+        records[s_path] = encode(dict(reason="dead signal", evidence=f"replay-{idx}"))
+        frozen[p_path] = records[p_path]
+        frozen[s_path] = records[s_path]
+
+    # 6th plan after 5 consecutive stops must fail closed without owner_reopen
+    p6 = dict(base_plan, mechanism="mech-6", prediction="pred-6",
+              holdouts=["h-6a", "h-6b"], replaces="forecast/005", change="pivot-6")
+    p6_path = f"{gate.REGISTRY}/forecast/006.plan.json"
+    records[p6_path] = encode(p6)
+    with pytest.raises(ValueError, match="consecutive stops"):
+        gate.evaluate(records, frozen, {})
+
+    # Explicit owner_reopen with an external_anchor unblocks the circuit breaker
+    p6["owner_reopen"] = "Owner authorized pivot to new external singularity"
+    records[p6_path] = encode(p6)
+    latest = gate.evaluate(records, frozen, {})
+    assert latest["forecast"][:2] == ("forecast/006", gate.OPEN)
+
+    # An ELIGIBLE_FOR_REVIEW win resets the consecutive-stop streak
+    plan_ok, pairs_ok = example()
+    plan_ok.update(mechanism="mech-win", prediction="pred-win",
+                   holdouts=["win-a", "win-b"], replaces="forecast/005",
+                   change="external singularity win",
+                   owner_reopen="Owner authorized pivot")
+    p_win_bytes = encode(plan_ok)
+    rows_win = {h: next(iter(pairs_ok["rows"].values())) for h in plan_ok["holdouts"]}
+    ev_win_bytes = encode(dict(plan_sha256=gate.digest(p_win_bytes), trials=["t1"], rows=rows_win))
+    res_win = dict(evidence=DATA, sha256=gate.digest(ev_win_bytes), replay="python replay.py", limits="win")
+    records[p6_path] = p_win_bytes
+    frozen[p6_path] = p_win_bytes
+    r6_path = f"{gate.REGISTRY}/forecast/006.result.json"
+    records[r6_path] = encode(res_win)
+    frozen[r6_path] = records[r6_path]
+    p7 = dict(base_plan, mechanism="mech-7", prediction="pred-7",
+              holdouts=["h-7a", "h-7b"], replaces="forecast/006", change="post-win follow-up")
+    records[f"{gate.REGISTRY}/forecast/007.plan.json"] = encode(p7)
+    latest_after_win = gate.evaluate(records, frozen, {DATA: ev_win_bytes}.__getitem__)
+    assert latest_after_win["forecast"][:2] == ("forecast/007", gate.OPEN)

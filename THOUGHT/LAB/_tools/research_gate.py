@@ -25,6 +25,7 @@ EVENT = re.compile(rf"{REGISTRY}/({KEY})\.(plan|result|stop)\.json")
 REVIEW = "ELIGIBLE_FOR_REVIEW"
 STOP = "STOP_LOCAL_TUNING"
 OPEN = "PLANNED"
+MAX_CONSECUTIVE_STOPS = 5
 
 
 def digest(data):
@@ -49,13 +50,32 @@ def relative(value):
     return value
 
 
-def plan_check(plan, previous, used, mechanisms):
-    fields(plan, "scope objective metric direction mechanism baseline baseline_reason "
-           "prediction falsifier intervention negative_control min_effect min_signal max_noise "
-           "uncertainty_method caps trial_limit holdouts" + (" replaces change" if previous else ""))
+def plan_check(plan, previous, used, mechanisms, *, is_frozen=False, consecutive_stops=0):
+    require(isinstance(plan, dict), "plan must be a JSON object")
+    if not is_frozen and consecutive_stops >= MAX_CONSECUTIVE_STOPS:
+        require(
+            "owner_reopen" in plan,
+            f"lane hit {consecutive_stops} consecutive stops; retire or anchor to a new external singularity with owner_reopen",
+        )
+    expected = (
+        "scope objective metric direction mechanism baseline baseline_reason "
+        "prediction falsifier intervention negative_control min_effect min_signal max_noise "
+        "uncertainty_method caps trial_limit holdouts"
+    )
+    if previous:
+        expected += " replaces change"
+    if not is_frozen or "external_anchor" in plan:
+        expected += " external_anchor"
+    if "owner_reopen" in plan and (is_frozen or consecutive_stops >= MAX_CONSECUTIVE_STOPS):
+        expected += " owner_reopen"
+    fields(plan, expected)
     relative(plan["scope"])
     for key in ("objective", "metric", "baseline_reason", "prediction", "falsifier", "uncertainty_method"):
         label(plan[key])
+    if "external_anchor" in plan:
+        label(plan["external_anchor"])
+    if "owner_reopen" in plan:
+        label(plan["owner_reopen"])
     mechanism = label(plan["mechanism"])
     require(mechanism != label(plan["baseline"]), "need an independent baseline")
     require(label(plan["intervention"]) != label(plan["negative_control"]), "controls coincide")
@@ -95,7 +115,7 @@ def evaluate(records, frozen, read, *, decisions=None):
         require(match, f"unexpected research record {name}")
         key, kind = match.groups()
         events.setdefault(key, {})[kind] = decode(data)
-    latest, owners, used, mechanisms, retired = {}, {}, {}, {}, set()
+    latest, owners, used, mechanisms, retired, consec_stops = {}, {}, {}, {}, set(), {}
     for key, event in events.items():
         lane, sequence = key.split("/")
         previous = latest.get(lane)
@@ -119,7 +139,15 @@ def evaluate(records, frozen, read, *, decisions=None):
             require(set(event) in ({"plan"}, {"plan", "result"}, {"plan", "stop"}),
                     f"{key} requires a plan and at most one closeout")
             plan = event["plan"]
-            plan_check(plan, previous, used.setdefault(lane, set()), mechanisms.setdefault(lane, set()))
+            plan_file = f"{REGISTRY}/{key}.plan.json"
+            plan_check(
+                plan,
+                previous,
+                used.setdefault(lane, set()),
+                mechanisms.setdefault(lane, set()),
+                is_frozen=(plan_file in frozen),
+                consecutive_stops=consec_stops.get(lane, 0),
+            )
             status = OPEN
             if "stop" in event:
                 fields(event["stop"], "reason evidence")
@@ -153,6 +181,9 @@ def evaluate(records, frozen, read, *, decisions=None):
         mechanism = label(plan["mechanism"])
         if status == STOP:
             retired.add((lane, mechanism))
+            consec_stops[lane] = consec_stops.get(lane, 0) + 1
+        elif status == REVIEW:
+            consec_stops[lane] = 0
         latest[lane] = (key, status, plan)
         if decisions is None:
             print(key, status, scope, *reasons[:4], sep=" | ")
@@ -300,12 +331,21 @@ def check_claim(path, text, old, latest, *, prose=True):
 
 
 def staged_claims(latest):
-    raw = git("diff", "--cached", "--relative", "--raw", "--no-abbrev", "--no-renames",
-              "--diff-filter=ACMT", "-z", "--", ".")
+    # Compare an exact directory relocation against the same Git blob.
+    # Edits, copies and renamed files still count as new material. Always
+    # check existing declarations against the destination scope.
+    raw = git("diff", "--cached", "--relative", "--raw", "--no-abbrev", "--find-renames=100%",
+              "--diff-filter=ACMRT", "-z", "--", ".")
     parts = iter(raw.split(b"\0")[:-1])
     for row in parts:
-        _, mode, old, new, _ = row.split()
+        before, mode, old, new, status = row.split()
         path = next(parts).decode(errors="surrogateescape")
+        if status.startswith(b"R"):
+            source, path = path, next(parts).decode(errors="surrogateescape")
+            if (status != b"R100" or before[1:] != mode or old != new
+                    or source.startswith(REGISTRY + "/")
+                    or PurePosixPath(source).name != PurePosixPath(path).name):
+                old = b"0"
         if mode not in (b"100644", b"100755") or path.startswith(REGISTRY + "/"):
             continue
         # Read objects, never execute staged files or use unstaged edits to satisfy a claim.
