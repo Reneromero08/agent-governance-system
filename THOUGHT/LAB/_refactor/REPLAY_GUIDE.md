@@ -2,6 +2,32 @@
 
 [Graph guide](GRAPH.md) · See [Compass replay results](COMPASS_REPLAYS.md) for the original checks.
 
+## CatOS frontier
+
+From the Lab, use the [read-only launcher](../_tools/catos_replay.py).
+Directly running the original 4.26–4.46 writers can replace tracked results.
+Several also regenerate manifests, proofs or cartridges. Four print success
+before the last checks. The launcher never calls their `main()` functions.
+
+| Command | What it checks |
+|---|---|
+| `python3 -B -m _tools.catos_replay` | 21 driver, JSON and proof sets against the [reviewed hashes](../_tools/catos_frontier.sha256) from `45a5bc9e9`. No live compilation or measurements. |
+| `python3 -B -m _tools.catos_replay 446 --lean` | The version's own Lean source and requested axiom reports. This excludes unrelated historical bundle entries. |
+| `python3 -B -m _tools.catos_replay --measurements` | With NumPy and Lean 4.37.1, compare all 11 deterministic blocks in 443–446, excluding timing, plus the 40 named Lean reports. Add a version to select just one. |
+
+For all 21 Lean checks, supply `--lean --build-dir "$TMPDIR"` with an
+existing disk-backed Scratch allocation outside the repository. Only 438
+needs build files. Its recorded Eigen Buddy import comes from Git at
+`3c2481cfb`. The launcher checks the imported bytes against the receipt
+and passes them to Lean on stdin. It never replaces the live module.
+
+On 2026-12-25, versions 429–446 passed the strict Lean check. Versions 426
+and 427 compiled but printed native `bv_decide` dependencies outside
+FormalGen's permitted set. Version 428 compiled with seven unused simp
+argument warnings and one unused variable warning. The strict command
+reports those versions and exits unsuccessfully. The original receipts
+describe their own checks and remain unchanged.
+
 ## Start here
 
 For Compass [anonymous modes](../CAT_CAS/active/birth_of_a_compass/automorphic_instruments/anonymous_modes/),
