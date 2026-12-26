@@ -12,7 +12,7 @@ import warnings
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
 AUDITS = {"outputs": "write_text", "writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
-          "evidence": None, "measurements": None, "guests": None, "locks": "verify_repair_preserves_lock",
+          "results": None, "evidence": None, "measurements": None, "guests": None, "locks": "verify_repair_preserves_lock",
           "imports": r"sys[.]path|import .*sys|from sys|from _lib|import _lib|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]",
           "numerics": r"def .*([qQ]16|[fF]2|bitsliced|popc64|weights_bytes|median_iqr)",
           "helpers": "def[[:space:]]"}
@@ -315,6 +315,9 @@ def audit(db, mode, scope=None):
         rows = list(output_risks(db, sources, files, scope))
     elif mode == "guests":
         from _tools.guest_replay import links
+        rows = _scoped_links(links(files), scope)
+    elif mode == "results":
+        from _tools.result_replay import links
         rows = _scoped_links(links(files), scope)
     elif mode == "measurements":
         from _tools.measurement_replay import links

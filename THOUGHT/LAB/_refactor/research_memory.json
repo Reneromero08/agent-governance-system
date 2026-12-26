@@ -808,6 +808,15 @@
       "paragraph": "34039b3de8f7cc744e47884f915d459204e10c31db03193b3045794214d28c3a",
       "finding": "Use create_once for new bytes. Run ags-graph audit outputs before replay. Existing experiment drivers can still overwrite recorded files.",
       "reuse": "_lib/experiments/outputs.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "versioned result replay QCAT measurement parts CatOS witness manifest",
+      "source": "_tools/result_replay.py",
+      "paragraph": "d60964ce5c01c1606c5e26f7383d2fa027262d2d9a2d92bf62393cbb253b91a0",
+      "finding": "Run _tools.lab run result-checks for pinned originals. Use _tools.result_replay --compare KEY --candidate PATH for an independent QCAT block mapping or CatOS manifest. Proof checks stay separate.",
+      "reuse": "_tools/result_replay.py"
     }
   ]
 }
