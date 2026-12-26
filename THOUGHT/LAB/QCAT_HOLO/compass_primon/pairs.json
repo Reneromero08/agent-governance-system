@@ -1,0 +1,152 @@
+{
+  "plan_sha256": "d17547b70878bb8e61e6ce13ea64fc3a497a62aede7e0b0f88b6fed47d9023a1",
+  "rows": {
+    "prime-half-cp01": {
+      "baseline": {
+        "costs": {
+          "diagnostic reads per case": 3,
+          "per-arm peak RSS MiB": 39.6953125,
+          "per-arm worker wall seconds": 2.668142489,
+          "total paid batches": 118
+        },
+        "value": 118
+      },
+      "candidate": {
+        "costs": {
+          "diagnostic reads per case": 3,
+          "per-arm peak RSS MiB": 39.6953125,
+          "per-arm worker wall seconds": 1.859249234,
+          "total paid batches": 118
+        },
+        "value": 118
+      },
+      "noise": 0,
+      "signal": 0,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "prime-quarter-cp01": {
+      "baseline": {
+        "costs": {
+          "diagnostic reads per case": 3,
+          "per-arm peak RSS MiB": 39.6015625,
+          "per-arm worker wall seconds": 2.375749818,
+          "total paid batches": 178
+        },
+        "value": 178
+      },
+      "candidate": {
+        "costs": {
+          "diagnostic reads per case": 3,
+          "per-arm peak RSS MiB": 39.6015625,
+          "per-arm worker wall seconds": 1.558496914,
+          "total paid batches": 178
+        },
+        "value": 178
+      },
+      "noise": 0,
+      "signal": 0,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "spin-axis-cp01": {
+      "baseline": {
+        "costs": {
+          "diagnostic reads per case": 3,
+          "per-arm peak RSS MiB": 39.21875,
+          "per-arm worker wall seconds": 2.265793137,
+          "total paid batches": 90
+        },
+        "value": 90
+      },
+      "candidate": {
+        "costs": {
+          "diagnostic reads per case": 2,
+          "per-arm peak RSS MiB": 39.21875,
+          "per-arm worker wall seconds": 1.172469653,
+          "total paid batches": 90
+        },
+        "value": 90
+      },
+      "noise": 0,
+      "signal": 0,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "spin-diagonal-cp01": {
+      "baseline": {
+        "costs": {
+          "diagnostic reads per case": 3,
+          "per-arm peak RSS MiB": 39.4375,
+          "per-arm worker wall seconds": 1.412515177,
+          "total paid batches": 96
+        },
+        "value": 96
+      },
+      "candidate": {
+        "costs": {
+          "diagnostic reads per case": 2,
+          "per-arm peak RSS MiB": 39.4375,
+          "per-arm worker wall seconds": 0.725695434,
+          "total paid batches": 96
+        },
+        "value": 96
+      },
+      "noise": 0,
+      "signal": 0,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "storage-rack-cp01": {
+      "baseline": {
+        "costs": {
+          "diagnostic reads per case": 5,
+          "per-arm peak RSS MiB": 39.578125,
+          "per-arm worker wall seconds": 1.486064261,
+          "total paid batches": 147
+        },
+        "value": 147
+      },
+      "candidate": {
+        "costs": {
+          "diagnostic reads per case": 5,
+          "per-arm peak RSS MiB": 39.578125,
+          "per-arm worker wall seconds": 0.67174557,
+          "total paid batches": 147
+        },
+        "value": 147
+      },
+      "noise": 0,
+      "signal": 0,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "storage-ring-cp01": {
+      "baseline": {
+        "costs": {
+          "diagnostic reads per case": 5,
+          "per-arm peak RSS MiB": 39.82421875,
+          "per-arm worker wall seconds": 1.098858033,
+          "total paid batches": 135
+        },
+        "value": 135
+      },
+      "candidate": {
+        "costs": {
+          "diagnostic reads per case": 5,
+          "per-arm peak RSS MiB": 39.82421875,
+          "per-arm worker wall seconds": 0.659224082,
+          "total paid batches": 135
+        },
+        "value": 135
+      },
+      "noise": 0,
+      "signal": 0,
+      "uncertainty": 0,
+      "valid": true
+    }
+  },
+  "trials": [
+    "cp01-single-opening"
+  ]
+}

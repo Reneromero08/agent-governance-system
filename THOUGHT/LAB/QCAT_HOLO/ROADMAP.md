@@ -147,20 +147,14 @@ Targets: [CATCHAT-20261226040100.md](../_refactor/handoffs/CATCHAT-2026122604010
   The P0 generator asks a different question about how valid histories arise.
 - [ ] **`KBQA` `D_4` vs `A_5`/`S_5` Magic Audit (Blind Spot 3):** Separate solvable `D_4` (`NC^1`/`L`) basis-magic anti-illusions from non-solvable `A_5`/`S_5` irreducible `C-Wall 2` entanglement/magic cores in Python + Lean `4.37.1`.
 - [ ] **Active `EigenBuddyV4` Harmonic Benchmark (Blind Spot 1):** Wire QCH Weyl harmonics actively into `EigenBuddyV4`'s learned decision loop on a real associative-recall / sequence benchmark against a matched-parameter non-harmonic control.
-- [ ] 📌 **Compass × Primon observation test — KBQA is working here.**
-  [Autonomous experimental designer](compass_primon/GOAL.md) · Started 2026-12-26 UTC.
+- [x] 📌 **Compass × Primon observation test — KBQA owns this item.**
+  [Designer](compass_primon/README.md) · [Goal](compass_primon/GOAL.md) ·
+  [Blind trial and full cost](compass_primon/REPORT.md) · 2026-12-26 UTC.
   Please coordinate with KBQA on the board before starting overlapping work.
-  Make the P0 observer search
-  for states with identical permitted observations and different required
-  answers. In the [Compass counterexample](../_refactor/handoffs/COMPASS-20261226043800.md),
-  a pure positive Y eigenstate and the maximally mixed qubit both give
-  uniform X and Z outcomes on fresh copies. Both Rényi spectra are flat
-  across orders, at zero and one bit respectively. With only X/Z transcripts
-  and flatness, abstain. In a separate test, discover a separating probe
-  such as Y for this pair. Charge extra copies, calibration and precision,
-  and declare the resolvable gap. A tolerance certificate cannot prove exact
-  purity. Test [mixtures jointly](../_refactor/handoffs/PRIMONSWARM-20261226045423.md)
-  before excluding a family on the evidence of individual components.
+  The designer abstained on X/Z for the [Compass pair](../_refactor/handoffs/COMPASS-20261226043800.md)
+  and selected Y when available. It tested [mixtures jointly](../_refactor/handoffs/PRIMONSWARM-20261226045423.md).
+  A fixed priority reproduced every request in all 18 catalogues.
+  [Stop local tuning](../_research/gates/compass-primon-design/001.result.json).
 
 ---
 

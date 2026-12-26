@@ -1,0 +1,776 @@
+{
+  "prime-half-cp01": {
+    "abstentions": 0,
+    "costs": {
+      "adaptive": {
+        "diagnostic reads per case": 3,
+        "per-arm peak RSS MiB": 39.6953125,
+        "per-arm worker wall seconds": 1.859249234,
+        "total paid batches": 118
+      },
+      "fixed": {
+        "diagnostic reads per case": 3,
+        "per-arm peak RSS MiB": 39.6953125,
+        "per-arm worker wall seconds": 1.897475893,
+        "total paid batches": 118
+      },
+      "pairs": {
+        "diagnostic reads per case": 3,
+        "per-arm peak RSS MiB": 39.6953125,
+        "per-arm worker wall seconds": 1.867779642,
+        "total paid batches": 118
+      },
+      "resolve": {
+        "diagnostic reads per case": 3,
+        "per-arm peak RSS MiB": 39.6953125,
+        "per-arm worker wall seconds": 1.86406927,
+        "total paid batches": 118
+      },
+      "special": {
+        "diagnostic reads per case": 3,
+        "per-arm peak RSS MiB": 39.6953125,
+        "per-arm worker wall seconds": 1.876899549,
+        "total paid batches": 118
+      }
+    },
+    "counts": {
+      "adaptive": [
+        40,
+        39,
+        39
+      ],
+      "fixed": [
+        40,
+        39,
+        39
+      ],
+      "pairs": [
+        40,
+        39,
+        39
+      ],
+      "resolve": [
+        40,
+        39,
+        39
+      ],
+      "special": [
+        40,
+        39,
+        39
+      ]
+    },
+    "revisions": {
+      "all_positions": 118,
+      "changed_accepted_suffix": 28,
+      "changed_evidence": 63,
+      "changed_final_labels": 10,
+      "changed_scores": 51,
+      "changed_settings": 54,
+      "first_edits": 63,
+      "new_public_requests": 32,
+      "same_forecasts_changed_settings": 3,
+      "tie_selections": 94
+    },
+    "totals": {
+      "adaptive": {
+        "max_reads": 3,
+        "modal_hits": 51,
+        "paid": 118,
+        "probes": 118,
+        "residue_checks": 1900
+      },
+      "fixed": {
+        "max_reads": 3,
+        "modal_hits": 51,
+        "paid": 118,
+        "probes": 118,
+        "residue_checks": 1900
+      },
+      "pairs": {
+        "max_reads": 3,
+        "modal_hits": 51,
+        "paid": 118,
+        "probes": 118,
+        "residue_checks": 1900
+      },
+      "resolve": {
+        "max_reads": 3,
+        "modal_hits": 51,
+        "paid": 118,
+        "probes": 118,
+        "residue_checks": 1900
+      },
+      "special": {
+        "max_reads": 3,
+        "modal_hits": 51,
+        "paid": 118,
+        "probes": 118,
+        "residue_checks": 1900
+      }
+    },
+    "winners": [
+      "fixed",
+      "fixed",
+      "fixed"
+    ],
+    "worlds": 63
+  },
+  "prime-quarter-cp01": {
+    "abstentions": 8,
+    "costs": {
+      "adaptive": {
+        "diagnostic reads per case": 3,
+        "per-arm peak RSS MiB": 39.6015625,
+        "per-arm worker wall seconds": 1.558496914,
+        "total paid batches": 178
+      },
+      "fixed": {
+        "diagnostic reads per case": 3,
+        "per-arm peak RSS MiB": 39.6015625,
+        "per-arm worker wall seconds": 1.593949111,
+        "total paid batches": 178
+      },
+      "pairs": {
+        "diagnostic reads per case": 3,
+        "per-arm peak RSS MiB": 39.6015625,
+        "per-arm worker wall seconds": 1.554507567,
+        "total paid batches": 178
+      },
+      "resolve": {
+        "diagnostic reads per case": 3,
+        "per-arm peak RSS MiB": 39.6015625,
+        "per-arm worker wall seconds": 1.566508921,
+        "total paid batches": 178
+      },
+      "special": {
+        "diagnostic reads per case": 3,
+        "per-arm peak RSS MiB": 39.6015625,
+        "per-arm worker wall seconds": 1.545144535,
+        "total paid batches": 178
+      }
+    },
+    "counts": {
+      "adaptive": [
+        62,
+        58,
+        58
+      ],
+      "fixed": [
+        62,
+        58,
+        58
+      ],
+      "pairs": [
+        62,
+        58,
+        58
+      ],
+      "resolve": [
+        62,
+        58,
+        58
+      ],
+      "special": [
+        62,
+        58,
+        58
+      ]
+    },
+    "revisions": {
+      "all_positions": 178,
+      "changed_accepted_suffix": 44,
+      "changed_evidence": 108,
+      "changed_final_labels": 17,
+      "changed_scores": 103,
+      "changed_settings": 99,
+      "first_edits": 108,
+      "new_public_requests": 64,
+      "tie_selections": 133
+    },
+    "totals": {
+      "adaptive": {
+        "max_reads": 3,
+        "modal_hits": 55,
+        "paid": 178,
+        "probes": 178,
+        "residue_checks": 6340
+      },
+      "fixed": {
+        "max_reads": 3,
+        "modal_hits": 55,
+        "paid": 178,
+        "probes": 178,
+        "residue_checks": 6340
+      },
+      "pairs": {
+        "max_reads": 3,
+        "modal_hits": 55,
+        "paid": 178,
+        "probes": 178,
+        "residue_checks": 6340
+      },
+      "resolve": {
+        "max_reads": 3,
+        "modal_hits": 55,
+        "paid": 178,
+        "probes": 178,
+        "residue_checks": 6340
+      },
+      "special": {
+        "max_reads": 3,
+        "modal_hits": 55,
+        "paid": 178,
+        "probes": 178,
+        "residue_checks": 6340
+      }
+    },
+    "winners": [
+      "fixed",
+      "fixed",
+      "fixed"
+    ],
+    "worlds": 108
+  },
+  "spin-axis-cp01": {
+    "abstentions": 0,
+    "costs": {
+      "adaptive": {
+        "diagnostic reads per case": 2,
+        "per-arm peak RSS MiB": 39.21875,
+        "per-arm worker wall seconds": 1.172469653,
+        "total paid batches": 90
+      },
+      "fixed": {
+        "diagnostic reads per case": 2,
+        "per-arm peak RSS MiB": 39.21875,
+        "per-arm worker wall seconds": 1.172543142,
+        "total paid batches": 90
+      },
+      "pairs": {
+        "diagnostic reads per case": 2,
+        "per-arm peak RSS MiB": 39.21875,
+        "per-arm worker wall seconds": 1.170018016,
+        "total paid batches": 90
+      },
+      "resolve": {
+        "diagnostic reads per case": 2,
+        "per-arm peak RSS MiB": 39.21875,
+        "per-arm worker wall seconds": 1.175186728,
+        "total paid batches": 90
+      },
+      "special": {
+        "diagnostic reads per case": 3,
+        "per-arm peak RSS MiB": 39.21875,
+        "per-arm worker wall seconds": 1.184435218,
+        "total paid batches": 117
+      }
+    },
+    "counts": {
+      "adaptive": [
+        30,
+        30,
+        30
+      ],
+      "fixed": [
+        30,
+        30,
+        30
+      ],
+      "pairs": [
+        30,
+        30,
+        30
+      ],
+      "resolve": [
+        30,
+        30,
+        30
+      ],
+      "special": [
+        39,
+        39,
+        39
+      ]
+    },
+    "revisions": {
+      "all_positions": 54,
+      "changed_accepted_suffix": 15,
+      "changed_evidence": 39,
+      "changed_final_labels": 27,
+      "changed_scores": 15,
+      "changed_settings": 15,
+      "first_edits": 39,
+      "tie_selections": 54
+    },
+    "totals": {
+      "adaptive": {
+        "axis_switch_draws": 274432,
+        "copies": 368640,
+        "max_reads": 2,
+        "modal_hits": 18,
+        "paid": 90,
+        "probes": 54,
+        "references": 36
+      },
+      "fixed": {
+        "axis_switch_draws": 274432,
+        "copies": 368640,
+        "max_reads": 2,
+        "modal_hits": 18,
+        "paid": 90,
+        "probes": 54,
+        "references": 36
+      },
+      "pairs": {
+        "axis_switch_draws": 274432,
+        "copies": 368640,
+        "max_reads": 2,
+        "modal_hits": 18,
+        "paid": 90,
+        "probes": 54,
+        "references": 36
+      },
+      "resolve": {
+        "axis_switch_draws": 274432,
+        "copies": 368640,
+        "max_reads": 2,
+        "modal_hits": 18,
+        "paid": 90,
+        "probes": 54,
+        "references": 36
+      },
+      "special": {
+        "axis_switch_draws": 73728,
+        "copies": 479232,
+        "max_reads": 3,
+        "modal_hits": 45,
+        "paid": 117,
+        "probes": 81,
+        "references": 36
+      }
+    },
+    "winners": [
+      "fixed",
+      "fixed",
+      "fixed"
+    ],
+    "worlds": 39
+  },
+  "spin-diagonal-cp01": {
+    "abstentions": 0,
+    "costs": {
+      "adaptive": {
+        "diagnostic reads per case": 2,
+        "per-arm peak RSS MiB": 39.4375,
+        "per-arm worker wall seconds": 0.725695434,
+        "total paid batches": 96
+      },
+      "fixed": {
+        "diagnostic reads per case": 2,
+        "per-arm peak RSS MiB": 39.4375,
+        "per-arm worker wall seconds": 0.737440542,
+        "total paid batches": 96
+      },
+      "pairs": {
+        "diagnostic reads per case": 3,
+        "per-arm peak RSS MiB": 39.4375,
+        "per-arm worker wall seconds": 0.718711921,
+        "total paid batches": 99
+      },
+      "resolve": {
+        "diagnostic reads per case": 3,
+        "per-arm peak RSS MiB": 39.4375,
+        "per-arm worker wall seconds": 0.739330053,
+        "total paid batches": 99
+      },
+      "special": {
+        "diagnostic reads per case": 3,
+        "per-arm peak RSS MiB": 39.4375,
+        "per-arm worker wall seconds": 0.718277184,
+        "total paid batches": 105
+      }
+    },
+    "counts": {
+      "adaptive": [
+        32,
+        32,
+        32
+      ],
+      "fixed": [
+        32,
+        32,
+        32
+      ],
+      "pairs": [
+        32,
+        32,
+        35
+      ],
+      "resolve": [
+        32,
+        32,
+        35
+      ],
+      "special": [
+        35,
+        35,
+        35
+      ]
+    },
+    "revisions": {
+      "all_positions": 60,
+      "changed_accepted_suffix": 15,
+      "changed_evidence": 45,
+      "changed_final_labels": 30,
+      "changed_scores": 15,
+      "changed_settings": 15,
+      "first_edits": 45,
+      "tie_selections": 45
+    },
+    "totals": {
+      "adaptive": {
+        "axis_switch_draws": 135168,
+        "copies": 393216,
+        "max_reads": 2,
+        "modal_hits": 21,
+        "paid": 96,
+        "probes": 60,
+        "references": 36
+      },
+      "fixed": {
+        "axis_switch_draws": 135168,
+        "copies": 393216,
+        "max_reads": 2,
+        "modal_hits": 21,
+        "paid": 96,
+        "probes": 60,
+        "references": 36
+      },
+      "pairs": {
+        "axis_switch_draws": 135168,
+        "copies": 405504,
+        "max_reads": 3,
+        "modal_hits": 23,
+        "paid": 99,
+        "probes": 63,
+        "references": 36
+      },
+      "resolve": {
+        "axis_switch_draws": 135168,
+        "copies": 405504,
+        "max_reads": 3,
+        "modal_hits": 23,
+        "paid": 99,
+        "probes": 63,
+        "references": 36
+      },
+      "special": {
+        "axis_switch_draws": 73728,
+        "copies": 430080,
+        "max_reads": 3,
+        "modal_hits": 27,
+        "paid": 105,
+        "probes": 69,
+        "references": 36
+      }
+    },
+    "winners": [
+      "fixed",
+      "fixed",
+      "fixed"
+    ],
+    "worlds": 45
+  },
+  "storage-rack-cp01": {
+    "abstentions": 0,
+    "costs": {
+      "adaptive": {
+        "diagnostic reads per case": 5,
+        "per-arm peak RSS MiB": 39.578125,
+        "per-arm worker wall seconds": 0.67174557,
+        "total paid batches": 147
+      },
+      "fixed": {
+        "diagnostic reads per case": 5,
+        "per-arm peak RSS MiB": 39.578125,
+        "per-arm worker wall seconds": 0.714684914,
+        "total paid batches": 147
+      },
+      "pairs": {
+        "diagnostic reads per case": 5,
+        "per-arm peak RSS MiB": 39.578125,
+        "per-arm worker wall seconds": 0.799937989,
+        "total paid batches": 147
+      },
+      "resolve": {
+        "diagnostic reads per case": 5,
+        "per-arm peak RSS MiB": 39.578125,
+        "per-arm worker wall seconds": 0.7983683,
+        "total paid batches": 147
+      },
+      "special": {
+        "diagnostic reads per case": 5,
+        "per-arm peak RSS MiB": 39.578125,
+        "per-arm worker wall seconds": 0.795282702,
+        "total paid batches": 147
+      }
+    },
+    "counts": {
+      "adaptive": [
+        49,
+        49,
+        49
+      ],
+      "fixed": [
+        49,
+        49,
+        49
+      ],
+      "pairs": [
+        49,
+        49,
+        49
+      ],
+      "resolve": [
+        49,
+        49,
+        49
+      ],
+      "special": [
+        49,
+        49,
+        49
+      ]
+    },
+    "revisions": {
+      "all_positions": 147,
+      "changed_accepted_suffix": 39,
+      "changed_evidence": 39,
+      "changed_final_labels": 3,
+      "changed_scores": 39,
+      "changed_settings": 39,
+      "first_edits": 39,
+      "new_public_requests": 33,
+      "tie_selections": 123
+    },
+    "totals": {
+      "adaptive": {
+        "ambiguity_witnesses": 18,
+        "fixture_parity_bytes": 2496,
+        "fixture_payload_bytes": 12480,
+        "live_bytes": 6336,
+        "max_reads": 5,
+        "modal_hits": 99,
+        "paid": 147,
+        "probes": 147,
+        "reconstructed_bytes": 960,
+        "reference_bytes": 6336,
+        "requested_bytes": 9408
+      },
+      "fixed": {
+        "ambiguity_witnesses": 18,
+        "fixture_parity_bytes": 2496,
+        "fixture_payload_bytes": 12480,
+        "live_bytes": 6336,
+        "max_reads": 5,
+        "modal_hits": 99,
+        "paid": 147,
+        "probes": 147,
+        "reconstructed_bytes": 960,
+        "reference_bytes": 6336,
+        "requested_bytes": 9408
+      },
+      "pairs": {
+        "ambiguity_witnesses": 18,
+        "fixture_parity_bytes": 2496,
+        "fixture_payload_bytes": 12480,
+        "live_bytes": 6336,
+        "max_reads": 5,
+        "modal_hits": 99,
+        "paid": 147,
+        "probes": 147,
+        "reconstructed_bytes": 960,
+        "reference_bytes": 6336,
+        "requested_bytes": 9408
+      },
+      "resolve": {
+        "ambiguity_witnesses": 18,
+        "fixture_parity_bytes": 2496,
+        "fixture_payload_bytes": 12480,
+        "live_bytes": 6336,
+        "max_reads": 5,
+        "modal_hits": 99,
+        "paid": 147,
+        "probes": 147,
+        "reconstructed_bytes": 960,
+        "reference_bytes": 6336,
+        "requested_bytes": 9408
+      },
+      "special": {
+        "ambiguity_witnesses": 18,
+        "fixture_parity_bytes": 2496,
+        "fixture_payload_bytes": 12480,
+        "live_bytes": 6336,
+        "max_reads": 5,
+        "modal_hits": 99,
+        "paid": 147,
+        "probes": 147,
+        "reconstructed_bytes": 960,
+        "reference_bytes": 6336,
+        "requested_bytes": 9408
+      }
+    },
+    "winners": [
+      "fixed",
+      "fixed",
+      "fixed"
+    ],
+    "worlds": 39
+  },
+  "storage-ring-cp01": {
+    "abstentions": 0,
+    "costs": {
+      "adaptive": {
+        "diagnostic reads per case": 5,
+        "per-arm peak RSS MiB": 39.82421875,
+        "per-arm worker wall seconds": 0.659224082,
+        "total paid batches": 135
+      },
+      "fixed": {
+        "diagnostic reads per case": 5,
+        "per-arm peak RSS MiB": 39.82421875,
+        "per-arm worker wall seconds": 0.676151258,
+        "total paid batches": 135
+      },
+      "pairs": {
+        "diagnostic reads per case": 5,
+        "per-arm peak RSS MiB": 39.82421875,
+        "per-arm worker wall seconds": 0.616524506,
+        "total paid batches": 139
+      },
+      "resolve": {
+        "diagnostic reads per case": 5,
+        "per-arm peak RSS MiB": 39.82421875,
+        "per-arm worker wall seconds": 0.623993711,
+        "total paid batches": 139
+      },
+      "special": {
+        "diagnostic reads per case": 5,
+        "per-arm peak RSS MiB": 39.82421875,
+        "per-arm worker wall seconds": 0.605672406,
+        "total paid batches": 139
+      }
+    },
+    "counts": {
+      "adaptive": [
+        45,
+        45,
+        45
+      ],
+      "fixed": [
+        45,
+        45,
+        45
+      ],
+      "pairs": [
+        45,
+        45,
+        49
+      ],
+      "resolve": [
+        45,
+        45,
+        49
+      ],
+      "special": [
+        45,
+        45,
+        49
+      ]
+    },
+    "revisions": {
+      "all_positions": 135,
+      "changed_accepted_suffix": 39,
+      "changed_evidence": 39,
+      "changed_scores": 39,
+      "changed_settings": 39,
+      "first_edits": 39,
+      "new_public_requests": 36,
+      "tie_selections": 96
+    },
+    "totals": {
+      "adaptive": {
+        "ambiguity_witnesses": 18,
+        "fixture_parity_bytes": 2496,
+        "fixture_payload_bytes": 12480,
+        "live_bytes": 5760,
+        "max_reads": 5,
+        "modal_hits": 90,
+        "paid": 135,
+        "probes": 135,
+        "reconstructed_bytes": 960,
+        "reference_bytes": 5760,
+        "requested_bytes": 8640
+      },
+      "fixed": {
+        "ambiguity_witnesses": 18,
+        "fixture_parity_bytes": 2496,
+        "fixture_payload_bytes": 12480,
+        "live_bytes": 5760,
+        "max_reads": 5,
+        "modal_hits": 90,
+        "paid": 135,
+        "probes": 135,
+        "reconstructed_bytes": 960,
+        "reference_bytes": 5760,
+        "requested_bytes": 8640
+      },
+      "pairs": {
+        "ambiguity_witnesses": 18,
+        "fixture_parity_bytes": 2496,
+        "fixture_payload_bytes": 12480,
+        "live_bytes": 5952,
+        "max_reads": 5,
+        "modal_hits": 93,
+        "paid": 139,
+        "probes": 139,
+        "reconstructed_bytes": 960,
+        "reference_bytes": 5952,
+        "requested_bytes": 8896
+      },
+      "resolve": {
+        "ambiguity_witnesses": 18,
+        "fixture_parity_bytes": 2496,
+        "fixture_payload_bytes": 12480,
+        "live_bytes": 5952,
+        "max_reads": 5,
+        "modal_hits": 93,
+        "paid": 139,
+        "probes": 139,
+        "reconstructed_bytes": 960,
+        "reference_bytes": 5952,
+        "requested_bytes": 8896
+      },
+      "special": {
+        "ambiguity_witnesses": 18,
+        "fixture_parity_bytes": 2496,
+        "fixture_payload_bytes": 12480,
+        "live_bytes": 5952,
+        "max_reads": 5,
+        "modal_hits": 93,
+        "paid": 139,
+        "probes": 139,
+        "reconstructed_bytes": 960,
+        "reference_bytes": 5952,
+        "requested_bytes": 8896
+      }
+    },
+    "winners": [
+      "fixed",
+      "fixed",
+      "fixed"
+    ],
+    "worlds": 39
+  }
+}

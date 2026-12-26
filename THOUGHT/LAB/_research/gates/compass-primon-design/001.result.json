@@ -1,0 +1,6 @@
+{
+  "evidence": "QCAT_HOLO/compass_primon/pairs.json",
+  "sha256": "2288b0c60c635267c52a1afc686c65de458e3cd41079f50e15ea36c0a91e3507",
+  "replay": "python3 -B -W error QCAT_HOLO/compass_primon/trial.py --check",
+  "limits": "Single opening on 18 finite simulated catalogues with a supplied response model. All six panels tied exact fixed priority in acquisition count. Machine timings are single observations. No claim about population performance, uncontrolled measurements or hardware."
+}

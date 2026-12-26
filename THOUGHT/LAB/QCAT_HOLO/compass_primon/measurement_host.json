@@ -1,0 +1,273 @@
+{
+  "controls": {
+    "cpu_ns": 1540535161,
+    "input_bytes": 4,
+    "output_bytes": 567,
+    "rss_KiB": 40200,
+    "wall_ns": 667809815
+  },
+  "prime-half-cp01": {
+    "adaptive": {
+      "cpu_ns": 3607093,
+      "input_bytes": 5204,
+      "output_bytes": 2219,
+      "rss_KiB": 19652,
+      "wall_ns": 186093338
+    },
+    "audit": {
+      "cpu_ns": 1514222450,
+      "input_bytes": 25768,
+      "output_bytes": 1011,
+      "rss_KiB": 40648,
+      "wall_ns": 1539212089
+    },
+    "fixed": {
+      "cpu_ns": 3488539,
+      "input_bytes": 5204,
+      "output_bytes": 2219,
+      "rss_KiB": 18544,
+      "wall_ns": 184537955
+    },
+    "pairs": {
+      "cpu_ns": 3993681,
+      "input_bytes": 5204,
+      "output_bytes": 2219,
+      "rss_KiB": 18764,
+      "wall_ns": 186393241
+    },
+    "resolve": {
+      "cpu_ns": 3452714,
+      "input_bytes": 5204,
+      "output_bytes": 2219,
+      "rss_KiB": 18576,
+      "wall_ns": 188111690
+    },
+    "special": {
+      "cpu_ns": 5258290,
+      "input_bytes": 5204,
+      "output_bytes": 2219,
+      "rss_KiB": 18988,
+      "wall_ns": 195135218
+    }
+  },
+  "prime-quarter-cp01": {
+    "adaptive": {
+      "cpu_ns": 4229619,
+      "input_bytes": 7144,
+      "output_bytes": 3303,
+      "rss_KiB": 18408,
+      "wall_ns": 200095518
+    },
+    "audit": {
+      "cpu_ns": 1698186770,
+      "input_bytes": 33711,
+      "output_bytes": 1014,
+      "rss_KiB": 40552,
+      "wall_ns": 1228484297
+    },
+    "fixed": {
+      "cpu_ns": 4546100,
+      "input_bytes": 7144,
+      "output_bytes": 3303,
+      "rss_KiB": 18924,
+      "wall_ns": 209129023
+    },
+    "pairs": {
+      "cpu_ns": 4126695,
+      "input_bytes": 7144,
+      "output_bytes": 3303,
+      "rss_KiB": 20048,
+      "wall_ns": 183885097
+    },
+    "resolve": {
+      "cpu_ns": 4565661,
+      "input_bytes": 7144,
+      "output_bytes": 3303,
+      "rss_KiB": 19024,
+      "wall_ns": 198198755
+    },
+    "special": {
+      "cpu_ns": 3919688,
+      "input_bytes": 7144,
+      "output_bytes": 3303,
+      "rss_KiB": 19116,
+      "wall_ns": 186732118
+    }
+  },
+  "spin-axis-cp01": {
+    "adaptive": {
+      "cpu_ns": 83722755,
+      "input_bytes": 3554,
+      "output_bytes": 1598,
+      "rss_KiB": 19132,
+      "wall_ns": 279621492
+    },
+    "audit": {
+      "cpu_ns": 1600701758,
+      "input_bytes": 19085,
+      "output_bytes": 1002,
+      "rss_KiB": 40160,
+      "wall_ns": 720175833
+    },
+    "fixed": {
+      "cpu_ns": 85604937,
+      "input_bytes": 3554,
+      "output_bytes": 1598,
+      "rss_KiB": 19052,
+      "wall_ns": 264343493
+    },
+    "pairs": {
+      "cpu_ns": 89624070,
+      "input_bytes": 3554,
+      "output_bytes": 1598,
+      "rss_KiB": 18840,
+      "wall_ns": 276984506
+    },
+    "resolve": {
+      "cpu_ns": 88561374,
+      "input_bytes": 3554,
+      "output_bytes": 1598,
+      "rss_KiB": 18848,
+      "wall_ns": 288061099
+    },
+    "special": {
+      "cpu_ns": 104283763,
+      "input_bytes": 4091,
+      "output_bytes": 1876,
+      "rss_KiB": 19176,
+      "wall_ns": 281958954
+    }
+  },
+  "spin-diagonal-cp01": {
+    "adaptive": {
+      "cpu_ns": 89567872,
+      "input_bytes": 3666,
+      "output_bytes": 1714,
+      "rss_KiB": 19496,
+      "wall_ns": 150994736
+    },
+    "audit": {
+      "cpu_ns": 1562170411,
+      "input_bytes": 18966,
+      "output_bytes": 1005,
+      "rss_KiB": 40384,
+      "wall_ns": 416222360
+    },
+    "fixed": {
+      "cpu_ns": 93784519,
+      "input_bytes": 3666,
+      "output_bytes": 1714,
+      "rss_KiB": 19292,
+      "wall_ns": 148431359
+    },
+    "pairs": {
+      "cpu_ns": 98499989,
+      "input_bytes": 3785,
+      "output_bytes": 1743,
+      "rss_KiB": 19744,
+      "wall_ns": 149765456
+    },
+    "resolve": {
+      "cpu_ns": 115587892,
+      "input_bytes": 3785,
+      "output_bytes": 1744,
+      "rss_KiB": 18940,
+      "wall_ns": 172450101
+    },
+    "special": {
+      "cpu_ns": 97798530,
+      "input_bytes": 4023,
+      "output_bytes": 1796,
+      "rss_KiB": 19000,
+      "wall_ns": 152102447
+    }
+  },
+  "storage-rack-cp01": {
+    "adaptive": {
+      "cpu_ns": 5793356,
+      "input_bytes": 4834,
+      "output_bytes": 2769,
+      "rss_KiB": 19016,
+      "wall_ns": 61857824
+    },
+    "audit": {
+      "cpu_ns": 1590112167,
+      "input_bytes": 31711,
+      "output_bytes": 1014,
+      "rss_KiB": 40528,
+      "wall_ns": 478359629
+    },
+    "fixed": {
+      "cpu_ns": 4902381,
+      "input_bytes": 4834,
+      "output_bytes": 2769,
+      "rss_KiB": 19104,
+      "wall_ns": 59738651
+    },
+    "pairs": {
+      "cpu_ns": 5922730,
+      "input_bytes": 4834,
+      "output_bytes": 2769,
+      "rss_KiB": 19516,
+      "wall_ns": 65967856
+    },
+    "resolve": {
+      "cpu_ns": 5961611,
+      "input_bytes": 4834,
+      "output_bytes": 2769,
+      "rss_KiB": 19312,
+      "wall_ns": 59005735
+    },
+    "special": {
+      "cpu_ns": 4225377,
+      "input_bytes": 4834,
+      "output_bytes": 2769,
+      "rss_KiB": 19620,
+      "wall_ns": 53474892
+    }
+  },
+  "storage-ring-cp01": {
+    "adaptive": {
+      "cpu_ns": 6389618,
+      "input_bytes": 4570,
+      "output_bytes": 2637,
+      "rss_KiB": 18792,
+      "wall_ns": 117274525
+    },
+    "audit": {
+      "cpu_ns": 1561102708,
+      "input_bytes": 30121,
+      "output_bytes": 1014,
+      "rss_KiB": 40780,
+      "wall_ns": 401839955
+    },
+    "fixed": {
+      "cpu_ns": 5357383,
+      "input_bytes": 4570,
+      "output_bytes": 2637,
+      "rss_KiB": 18792,
+      "wall_ns": 94434396
+    },
+    "pairs": {
+      "cpu_ns": 5633354,
+      "input_bytes": 4658,
+      "output_bytes": 2681,
+      "rss_KiB": 19008,
+      "wall_ns": 81070875
+    },
+    "resolve": {
+      "cpu_ns": 4796489,
+      "input_bytes": 4658,
+      "output_bytes": 2681,
+      "rss_KiB": 18792,
+      "wall_ns": 82916744
+    },
+    "special": {
+      "cpu_ns": 5025375,
+      "input_bytes": 4658,
+      "output_bytes": 2681,
+      "rss_KiB": 19164,
+      "wall_ns": 72684338
+    }
+  }
+}

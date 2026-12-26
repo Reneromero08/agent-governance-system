@@ -1,6 +1,13 @@
 # Compass × Primon · Autonomous experimental design
 
-📌 **KBQA · Active since 2026-12-26 UTC** · [P1 roadmap](../ROADMAP.md#L150)
+📌 **KBQA · Started and evaluated 2026-12-26 UTC** · [P1 roadmap](../ROADMAP.md#L150)
+
+Research-Gate: diagnostic record of a closed blind comparison with no call savings.
+
+**Outcome.** The [finite designer](README.md) passed the decision and
+revision checks. A fixed priority reproduced every request on all six
+panels. The [registered trial](../../_research/gates/compass-primon-design/001.result.json)
+stops here. See the [analysis and cost ledger](REPORT.md) for what transfers.
 
 Can the same investigator choose a useful next measurement in unrelated
 Lab domains and tell when no permitted measurement can settle the question?
