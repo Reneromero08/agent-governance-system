@@ -2,6 +2,11 @@
 
 # Changelog
 
+## 2026-12-26 — Critic checks for Lab reports
+
+- Recognize static chart labels, diagnostic failure counts and single-pass descriptions while still checking nearby gate decisions for missing controls.
+- Update six Compass test paths after the move into `studies/` and add regression cases for all four reports.
+
 ## 2026-12-24 — Lab Python 3.11 CI syntax parity
 
 - Enforce Python 3.11 grammar and f-string compatibility inside `CAPABILITY/TOOLS/utilities/lab_checks.py` (via `ast.parse(..., feature_version=(3, 11))` plus stdlib `tokenize` checks for PEP 701 f-string constructs) so local hooks and push-readiness checks catch syntax incompatibilities before GitHub CI runs.

@@ -894,15 +894,79 @@ def _without_routing_notes(content: str) -> str:
     return "\n".join(lines)
 
 
+def _figure_labels(tree: ast.Module) -> Iterator[ast.Constant]:
+    """Find literal captions and ticks actually sent to a figure in this scope."""
+    for scope in ast.walk(tree):
+        if not isinstance(scope, (ast.Module, ast.FunctionDef)):
+            continue
+        figure = text = False
+        for stmt in scope.body:
+            match stmt:
+                case ast.Assign(targets=[ast.Name(id="fig")], value=value):
+                    figure = isinstance(value, ast.Call) and ast.unparse(value.func) == "plt.figure"
+                    text = False
+                case ast.Assign(targets=[ast.Name(id="text")], value=value):
+                    text = figure and ast.unparse(value) == "fig.text"
+                case ast.FunctionDef(name="text"):
+                    # Accept a simple forwarding helper, never a scoring function.
+                    text = False
+                    match stmt.body:
+                        case [ast.Expr(value=ast.Call(func=fn, args=[x, y, label]))]:
+                            text = (figure and not stmt.decorator_list and ast.unparse(fn) == "fig.text"
+                                    and [ast.unparse(a) for a in (x, y, label)]
+                                    == [a.arg for a in stmt.args.args[:3]])
+                case ast.Expr(value=ast.Call(func=ast.Name(id="text"), args=[
+                    ast.Constant(value=float()), ast.Constant(value=float()), ast.Constant() as caption, *_
+                ])) if text:
+                    yield caption
+                case ast.For(
+                    target=ast.Tuple(elts=[ast.Name(id=x), ast.Name(id=label)]),
+                    iter=ast.Call(func=ast.Name(id="zip"), args=[
+                        ast.List(elts=positions), ast.List(elts=labels)], keywords=[]),
+                    body=[ast.Expr(value=ast.Call(func=ast.Name(id="text"), args=[
+                        ast.Name(id=px), ast.Constant(value=float()), ast.Name(id=tick), *_
+                    ]))], orelse=[],
+                ) if text and (x, label) == (px, tick) and len(positions) == len(labels):
+                    if all(isinstance(p, ast.Constant) and isinstance(p.value, float) for p in positions):
+                        yield from (s for s in labels if isinstance(s, ast.Constant))
+
+
+def _without_numbered_captions(content: str, tree: ast.Module) -> str:
+    """Mask numbered display references only for the numbered-gate scan."""
+    caption = re.compile(
+        r"Gate \d+|Gain over Gate \d+ by \w+|"
+        r"\w+ / (?:\w+ interventions )?Gate \d+ (?:/ )?[\d,]+ "
+        r"(?:archived models|new \w+ interventions(?: every input must be right to earn one point)?)",
+        re.I,
+    )
+    lines = content.encode().split(b"\n")
+    for label in _figure_labels(tree):
+        if (label.lineno == label.end_lineno and isinstance(label.value, str)
+                and caption.fullmatch(" ".join(label.value.split()))):
+            i, start, end = label.lineno - 1, label.col_offset, label.end_col_offset
+            lines[i] = lines[i][:start] + b" " * (end - start) + lines[i][end:]
+    return b"\n".join(lines).decode()
+
+
 def _has_hardening_gate(content: str) -> bool:
     # Preserve standalone, snake_case and camelCase labels without treating
     # word endings like "delegate" and "conjugate" as gates.
     gate = r'(?:(?<![a-zA-Z])(?i:gate)|(?<=[a-z])(?:Gate|GATE))'
-    # Distinguish numbered gates from circuit resource counts ("8-gate 7-query").
-    numbered = re.compile(r'(?i:hardening[\s_-]*gate)|' + gate + r'(?:\s+|[_-]|\s*#\s*)\d')
-    numbered_source = _without_routing_notes(content) if numbered.search(content) else content
-    if numbered.search(re.sub(r'\b\d+-gate(?=\s+\d+-query\b)', '', numbered_source, flags=re.I)):
+    if re.search(r"hardening[\s_-]*gate", content, re.I):
         return True
+    # Distinguish numbered gates from circuit resource counts ("8-gate 7-query").
+    numbered = re.compile(gate + r'(?:\s+|[_-]|\s*#\s*)\d')
+    tree = None
+    if numbered.search(content):
+        numbered_source = _without_routing_notes(content)
+        if "plt.figure" in content:
+            try:
+                tree = ast.parse(content)
+                numbered_source = _without_numbered_captions(numbered_source, tree)
+            except (SyntaxError, ValueError, RecursionError):
+                return True
+        if numbered.search(re.sub(r'\b\d+-gate(?=\s+\d+-query\b)', '', numbered_source, flags=re.I)):
+            return True
     status = re.compile(gate + r'.*(?i:pass|fail)')
     if not status.search(content):
         return False
@@ -910,13 +974,16 @@ def _has_hardening_gate(content: str) -> bool:
     # Empty report slots, status counts and exact circuit invariants are not
     # empirical decisions. Only mask the recognized expression, never its line.
     try:
-        tree = ast.parse(content)
+        tree = tree or ast.parse(content)
     except (SyntaxError, ValueError, RecursionError):
         return True
     lines = content.encode("utf-8").split(b"\n")  # AST columns count UTF-8 bytes.
-    # A prospective protocol heading can describe when to abort. Only
-    # mask the instruction in the opening line of a module docstring.
     doc = ast.get_docstring(tree, clean=False)
+    if doc and "single-pass" in doc:
+        # A traversal count in the module protocol, retaining any actual verdict.
+        for i in range(tree.body[0].lineno - 1, tree.body[0].end_lineno):
+            lines[i] = re.sub(rb"^(Research-Gate: diagnostic single-)pass\b", rb"\1    ", lines[i])
+    # Only mask an abort instruction in the opening line of a module docstring.
     if doc and re.fullmatch(r"Prospective gates for [\w -]+\. Fail before timing\.",
                             doc.splitlines()[0]):
         i = tree.body[0].lineno - 1
@@ -924,6 +991,18 @@ def _has_hardening_gate(content: str) -> bool:
         lines[i] = lines[i].replace(instruction, b" " * len(instruction), 1)
     for node in ast.walk(tree):
         match node:
+            case ast.Dict(keys=keys, values=values):
+                for key, value in zip(keys, values):
+                    if (isinstance(key, ast.Constant) and key.value == "research_gate"
+                            and isinstance(value, ast.Constant) and isinstance(value.value, str)
+                            and value.value.startswith("diagnostic ") and value.lineno == value.end_lineno
+                            and not re.search(r"\b(if|unless|when|threshold|require[sd]?|reject|accept)\b",
+                                              value.value, re.I)):
+                        # A parenthesized failure count is a tally. Preserve the key
+                        # and all other words, including decisions in this same field.
+                        i, start, end = value.lineno - 1, value.col_offset, value.end_col_offset
+                        tally = re.sub(rb"(\(\d+/[1-9]\d*) fails(?=, \d)", rb"\1      ", lines[i][start:end])
+                        lines[i] = lines[i][:start] + tally + lines[i][end:]
             case ast.Call(func=ast.Name(id="require"), args=[
                 ast.BoolOp(op=ast.And(), values=[
                     ast.Compare(left=ast.Attribute(value=ast.Name(id=proc), attr="returncode"),

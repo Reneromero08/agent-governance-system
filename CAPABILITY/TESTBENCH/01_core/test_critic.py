@@ -397,10 +397,10 @@ REVIEW_CASES = [
     ("active/c_wall_2_multitape/catalytic_2026/wall3_f2_poly/f2_fourier_delsarte_lp.py", "M-6", ""),
     ("2_substrate_expansion/10_catalytic_kv_cache/run_gemma_experiment.py", "M-6", "throughput"),
     ("2_substrate_expansion/12_structured_tape_acceleration/eigenmode_caching.py", "M-6", "speedup"),
-    ("active/birth_of_a_compass/adaptive_memory/audit_memory.py", "M-5", ""),
-    ("active/birth_of_a_compass/adaptive_memory/forget.py", "M-5", ""),
-    ("active/birth_of_a_compass/adaptive_memory/scorecard.py", "M-5", ""),
-    ("active/birth_of_a_compass/geometry_of_knowability/demo.py", "M-6", ""),
+    ("active/birth_of_a_compass/studies/memory/adaptive_memory/audit_memory.py", "M-5", ""),
+    ("active/birth_of_a_compass/studies/memory/adaptive_memory/forget.py", "M-5", ""),
+    ("active/birth_of_a_compass/studies/memory/adaptive_memory/scorecard.py", "M-5", ""),
+    ("active/birth_of_a_compass/studies/geometry/geometry_of_knowability/demo.py", "M-6", ""),
     ("active/birth_of_a_compass/neon_compass_aids/blind_bridge_suite_v5/eigen_buddy_4law_capacity_bridge.py", "M-5", ""),
     ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/band231_232_mpmath_audit.py", "M-6", ""),
     ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/band235_236_zero_flint_and_fault_audit.py", "M-5", ""),
@@ -415,8 +415,8 @@ REVIEW_CASES = [
     ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v14.py", "M-5", ""),
     ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v4.py", "M-6", ""),
     ("active/birth_of_a_compass/neon_compass_aids/knowability_bridge/unite_4pillars_grand_v9.py", "M-6", ""),
-    ("active/birth_of_a_compass/rule_recall/audit_recall.py", "M-5", ""),
-    ("active/birth_of_a_compass/rule_recall/scores.py", "M-5", ""),
+    ("active/birth_of_a_compass/studies/memory/rule_recall/audit_recall.py", "M-5", ""),
+    ("active/birth_of_a_compass/studies/memory/rule_recall/scores.py", "M-5", ""),
     ("active/birth_of_a_compass/self_expanding_compass/buying_only_what_matters/induct52.py", "M-5", ""),
     ("active/birth_of_a_compass/self_expanding_compass/learning_which_change_to_make/control66.py", "M-5", ""),
     ("active/c_wall_2_multitape/catalytic_2026/algebraic_plane_probe.py", "M-5", ""),
@@ -495,3 +495,58 @@ def test_gate_exceptions_are_local(capsys):
     check('# baseline\n# altering an ancestor gate must fail even with 100% visible flips.\n'
           'print("gate failed")', "unseen.py")
     assert "[REVIEW]" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("path", [
+    "birth_of_a_compass/knowability_reports/register_chart.py",
+    "birth_of_a_compass/knowability_reports/section_evidence.py",
+    "birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v442_four_walls_cross_lab_suite.py",
+    "c_wall_2_multitape/catalytic_2026/global_stream.py",
+])
+def test_m5_report_sources_without_importing_experiments(path):
+    source = (REPO_ROOT / "THOUGHT/LAB/CAT_CAS/active" / path).read_text(encoding="utf-8")
+    assert not critic._has_hardening_gate(source)
+    for decision in ('print("Gate 21")', 'gate_passed = score > limit', 'print("HARDENING GATE")'):
+        assert critic._has_hardening_gate(source + "\n" + decision)
+
+
+_FIGURE = "fig = plt.figure()\ntext = fig.text\n"
+_CAPTION = 'text(.2, .5, "Gain over Gate 8 by model")'
+_TICKS = ('for x, label in zip([.1, .3], ["Gate 8", "Private"]):\n'
+          '    text(x, .5, label)')
+_COUNT = '{"research_gate": "diagnostic run (0/32 fails, 32 calls)"}'
+_FILTER = '"""Audit.\nResearch-Gate: diagnostic single-pass filters\n"""'
+
+
+@pytest.mark.parametrize("source", [
+    _FIGURE + 'unit = "μ"; ' + _CAPTION, _FIGURE + _TICKS, 'unit = "μ"; ' + _COUNT, _FILTER,
+])
+def test_m5_masks_only_the_display_or_diagnostic(source):
+    check = critic._missing_null_model_check
+    assert not check(source, "unseen.py")
+    for suffix in ('; print("Gate 7")', '; gate_failed = True', '; print("hardening gate")'):
+        assert check(source + suffix, "unseen.py")
+
+
+@pytest.mark.parametrize("source", [
+    _CAPTION, 'print("Gain over Gate 8 by model")',
+    _FIGURE + 'text(.2, .5, "Gate 8: score > 90")',
+    _FIGURE + 'text(.2, .5, f"Gate 8: {score}")',
+    _FIGURE + 'text(.2, .5, "Gate 8 failed")',
+    _FIGURE + 'text = decide\n' + _CAPTION,
+    _FIGURE + 'text(.2, .5, "HARDENING GATE 8")',
+    _FIGURE + _CAPTION + '; print("Gate 8 failed")',
+    _FIGURE + _TICKS.replace("text(x, .5, label)", "decide(label)"),
+    _FIGURE + _CAPTION + "; invalid(",
+    _COUNT.replace("diagnostic", "reject if"),
+    _COUNT.replace("run", "reject if"),
+    _COUNT.replace("research_gate", "quality_gate"),
+    _COUNT.replace("0/32", "1/0"),
+    _COUNT.replace("32 calls", "32 calls, gate failed"),
+    _COUNT.replace("0/32 fails", "pass only if 0/32 fails"),
+    _COUNT.replace("0/32 fails", "fail if 1/32 fails"),
+    _FILTER.replace("filters", "filters fail"),
+    'print("Research-Gate: diagnostic single-pass filters")',
+])
+def test_m5_keeps_decisions_and_unrecognized_contexts(source):
+    assert critic._missing_null_model_check(source, "unseen.py")
