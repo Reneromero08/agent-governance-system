@@ -208,7 +208,7 @@ Targets: [CATCHAT-20261226040100.md](../_refactor/handoffs/CATCHAT-2026122604010
 Target: [FORMULA/active/v2_3/INDEX.md](../FORMULA/active/v2_3/INDEX.md) (`54` `OPEN` questions, `0` blind verdicts today).
 
 - [ ] **`Q36` (`q36_bohm`, Tier 2, `OPEN`):** Write a standalone Prime-Rule blind verifier (`_meta/RUNBOOK.md`) proving holographic bulk enfolding and inaccessibility below code distance (`[[5,1,3]]`, `[[20,6]]` Star, `512`-vq Haar `.holo` stack).
-- [ ] **`Q57` (`q57_mera_holography`, Tier 2, currently `primed` on classical Feistel):** Upgrade to unitary Haar `2D` MERA (`wave6`) and produce the first **blind** `v2_3` verdict.
+- [ ] 📌 **Q57 · KBQA owns the [quantum recovery test](q57_recovery/GOAL.md).** [Board](../_refactor/handoffs/KBQA-20261226080745.md). Predict survival after damage on fresh periodic Haar MERA circuits without building the full state. Check an executed decoder and full costs. The separate `q57_mera_holography` Tier 2 classical graph verdict remains `primed`. Its formal `v2_3` blind campaign remains open.
 - [ ] **`Q40` (`q40_error_correction`, Tier 2, `OPEN`):** Formal `_meta/RUNBOOK.md` blind-packet verifier building on Wave 10's real frozen `Qwen2.5-1.5B` `.holo` v5 baseline (`1.45x` vs `1.209x` white noise).
 - [ ] **`Q42` (`q42_bell`, Tier 2, `OPEN`):** Test CHSH `2*sqrt(2) -> 2.0` survival vs bulk depth `Df` under erasure on QCH Haar holographic codes.
 - [ ] **`Q51` (`q51_complex_plane`, Tier 1, `OPEN`, previously refuted as PCA artifact):** Formal `_meta/RUNBOOK.md` blind-packet verifier building on Wave 10's honest split (static real-PCA `Qwen` shows no excess over random null, while explicit symplectic Weyl `(X, Z)` / `J^2 = -I` passes exact `0.0`).
