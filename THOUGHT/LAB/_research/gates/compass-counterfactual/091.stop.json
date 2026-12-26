@@ -1,0 +1,4 @@
+{
+  "reason": "Development cap exceeded during source preparation. The runner used consecutive IDs instead of stepping by 1000. Interrupted before fitting. The saved prefix has 79 ordinary captures against four allowed. Neither holdout opened. No scores, model selection or promotion.",
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/afterimage.md and afterimage_ledger.json. In that directory bash audit_afterimage.sh verifies the archived prefix and absence of fitted and scored records."
+}
