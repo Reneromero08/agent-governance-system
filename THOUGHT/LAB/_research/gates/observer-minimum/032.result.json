@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/cliff_pairs.json",
+  "sha256": "49f3a3b15a6caddcc5a185de6bbde7791ba47b181407414bff0f7c026b6cd442",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/cliff.py --verify",
+  "limits": "Two-process checkpoint only. Raw SHA256 4bbbbb9bee7ad522b0666bcb04cc204de58e41645f4c3965a2232e8377d760ed summary SHA256 ca3b4610521150157465e514e59ec6da16df0417a46699a8c2d848dea878b0a9"
+}

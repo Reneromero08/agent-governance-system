@@ -1,0 +1,2319 @@
+{
+  "strata": {
+    "xor-64-47110": {
+      "capacities": {
+        "62": {
+          "direct": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              178051213,
+              174525693,
+              167926457
+            ],
+            "ledger": {
+              "instructions": 6736,
+              "source_bytes": 12288,
+              "source_loads": 768,
+              "loan_stores": 0,
+              "memory_operands": 1184,
+              "stack_ops": 320,
+              "branches": 592,
+              "syscalls": 144
+            },
+            "prefix": 4160,
+            "reread_bytes": 4096,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              174695206,
+              170177923,
+              177639447
+            ]
+          },
+          "early": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              179547070,
+              171744937,
+              170822474
+            ],
+            "ledger": {
+              "instructions": 6920,
+              "source_bytes": 12288,
+              "source_loads": 768,
+              "loan_stores": 32,
+              "memory_operands": 1264,
+              "stack_ops": 320,
+              "branches": 592,
+              "syscalls": 144
+            },
+            "prefix": 4336,
+            "reread_bytes": 4096,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              179547070,
+              171744937,
+              170822474
+            ]
+          },
+          "parity": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              178523097,
+              170670740,
+              170874200
+            ],
+            "ledger": {
+              "instructions": 7732,
+              "source_bytes": 14336,
+              "source_loads": 1408,
+              "loan_stores": 32,
+              "memory_operands": 1920,
+              "stack_ops": 320,
+              "branches": 620,
+              "syscalls": 152
+            },
+            "prefix": 4560,
+            "reread_bytes": 6144,
+            "reopened": 12,
+            "all_words": 12,
+            "wall_ns": [
+              178523097,
+              170670740,
+              170874200
+            ]
+          },
+          "snapshot": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              179263984,
+              169411151,
+              170071835
+            ],
+            "ledger": {
+              "instructions": 7704,
+              "source_bytes": 14336,
+              "source_loads": 1408,
+              "loan_stores": 32,
+              "memory_operands": 1916,
+              "stack_ops": 320,
+              "branches": 620,
+              "syscalls": 152
+            },
+            "prefix": 4528,
+            "reread_bytes": 6144,
+            "reopened": 12,
+            "all_words": 12,
+            "wall_ns": [
+              177589191,
+              175025668,
+              177364022
+            ]
+          },
+          "retarget": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              175071648,
+              174898067,
+              178873847
+            ],
+            "ledger": {
+              "instructions": 7016,
+              "source_bytes": 12288,
+              "source_loads": 768,
+              "loan_stores": 48,
+              "memory_operands": 1280,
+              "stack_ops": 320,
+              "branches": 592,
+              "syscalls": 144
+            },
+            "prefix": 4352,
+            "reread_bytes": 4096,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              175559160,
+              174226114,
+              179803895
+            ]
+          },
+          "replay": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              176209933,
+              174683091,
+              173491111
+            ],
+            "ledger": {
+              "instructions": 7776,
+              "source_bytes": 16384,
+              "source_loads": 1024,
+              "loan_stores": 0,
+              "memory_operands": 1472,
+              "stack_ops": 256,
+              "branches": 640,
+              "syscalls": 160
+            },
+            "prefix": 3968,
+            "reread_bytes": 8192,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              176209933,
+              174683091,
+              173491111
+            ]
+          }
+        },
+        "63": {
+          "direct": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              181293080,
+              173423443,
+              175285412
+            ],
+            "ledger": {
+              "instructions": 5296,
+              "source_bytes": 8192,
+              "source_loads": 512,
+              "loan_stores": 0,
+              "memory_operands": 896,
+              "stack_ops": 320,
+              "branches": 480,
+              "syscalls": 128
+            },
+            "prefix": 4160,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              180832475,
+              188734291,
+              174882361
+            ]
+          },
+          "early": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              178920792,
+              174048219,
+              176034232
+            ],
+            "ledger": {
+              "instructions": 5472,
+              "source_bytes": 8192,
+              "source_loads": 512,
+              "loan_stores": 32,
+              "memory_operands": 976,
+              "stack_ops": 320,
+              "branches": 480,
+              "syscalls": 128
+            },
+            "prefix": 4336,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              178920792,
+              174048219,
+              176034232
+            ]
+          },
+          "parity": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              183954735,
+              175186113,
+              171373536
+            ],
+            "ledger": {
+              "instructions": 7064,
+              "source_bytes": 12288,
+              "source_loads": 1280,
+              "loan_stores": 32,
+              "memory_operands": 1776,
+              "stack_ops": 320,
+              "branches": 568,
+              "syscalls": 144
+            },
+            "prefix": 4560,
+            "reread_bytes": 4096,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              183954735,
+              175186113,
+              171373536
+            ]
+          },
+          "snapshot": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              182805471,
+              178285868,
+              174445867
+            ],
+            "ledger": {
+              "instructions": 7024,
+              "source_bytes": 12288,
+              "source_loads": 1280,
+              "loan_stores": 32,
+              "memory_operands": 1768,
+              "stack_ops": 320,
+              "branches": 568,
+              "syscalls": 144
+            },
+            "prefix": 4528,
+            "reread_bytes": 4096,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              181404720,
+              177046043,
+              180572664
+            ]
+          },
+          "retarget": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              182680866,
+              178718212,
+              171200111
+            ],
+            "ledger": {
+              "instructions": 5568,
+              "source_bytes": 8192,
+              "source_loads": 512,
+              "loan_stores": 48,
+              "memory_operands": 992,
+              "stack_ops": 320,
+              "branches": 480,
+              "syscalls": 128
+            },
+            "prefix": 4352,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              178933487,
+              176411868,
+              178821414
+            ]
+          },
+          "replay": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              181347834,
+              175393909,
+              177646006
+            ],
+            "ledger": {
+              "instructions": 7776,
+              "source_bytes": 16384,
+              "source_loads": 1024,
+              "loan_stores": 0,
+              "memory_operands": 1472,
+              "stack_ops": 256,
+              "branches": 640,
+              "syscalls": 160
+            },
+            "prefix": 3968,
+            "reread_bytes": 8192,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              183994725,
+              183070015,
+              172545298
+            ]
+          },
+          "orientation": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              178887670,
+              173458312,
+              173069968
+            ],
+            "ledger": {
+              "instructions": 12656,
+              "source_bytes": 9216,
+              "source_loads": 1536,
+              "loan_stores": 32,
+              "memory_operands": 2064,
+              "stack_ops": 256,
+              "branches": 1520,
+              "syscalls": 160
+            },
+            "prefix": 4064,
+            "reread_bytes": 1024,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              178887670,
+              173458312,
+              173069968
+            ]
+          },
+          "cheap": {
+            "schedule": "normal",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              184255723,
+              175011716,
+              174929215
+            ],
+            "ledger": {
+              "instructions": 5616,
+              "source_bytes": 8224,
+              "source_loads": 544,
+              "loan_stores": 32,
+              "memory_operands": 1056,
+              "stack_ops": 192,
+              "branches": 896,
+              "syscalls": 160
+            },
+            "prefix": 4336,
+            "reread_bytes": 16,
+            "reopened": 16,
+            "all_words": 0,
+            "wall_ns": [
+              181689119,
+              174225908,
+              175611380
+            ]
+          }
+        },
+        "64": {
+          "direct": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              172952142,
+              173575595,
+              172588882
+            ],
+            "ledger": {
+              "instructions": 5296,
+              "source_bytes": 8192,
+              "source_loads": 512,
+              "loan_stores": 0,
+              "memory_operands": 896,
+              "stack_ops": 320,
+              "branches": 480,
+              "syscalls": 128
+            },
+            "prefix": 4160,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              172952142,
+              173575595,
+              172588882
+            ]
+          },
+          "early": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              171228938,
+              174527134,
+              171667596
+            ],
+            "ledger": {
+              "instructions": 5472,
+              "source_bytes": 8192,
+              "source_loads": 512,
+              "loan_stores": 32,
+              "memory_operands": 976,
+              "stack_ops": 320,
+              "branches": 480,
+              "syscalls": 128
+            },
+            "prefix": 4336,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              174640798,
+              171799239,
+              176348124
+            ]
+          },
+          "parity": {
+            "schedule": "normal",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              179227886,
+              169618112,
+              172919719
+            ],
+            "ledger": {
+              "instructions": 5728,
+              "source_bytes": 8192,
+              "source_loads": 512,
+              "loan_stores": 32,
+              "memory_operands": 976,
+              "stack_ops": 320,
+              "branches": 880,
+              "syscalls": 128
+            },
+            "prefix": 4544,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              178181672,
+              175820056,
+              172468840
+            ]
+          },
+          "snapshot": {
+            "schedule": "normal",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              177060237,
+              176133640,
+              176147185
+            ],
+            "ledger": {
+              "instructions": 5664,
+              "source_bytes": 8192,
+              "source_loads": 512,
+              "loan_stores": 32,
+              "memory_operands": 960,
+              "stack_ops": 320,
+              "branches": 880,
+              "syscalls": 128
+            },
+            "prefix": 4512,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              179156231,
+              172004368,
+              181055177
+            ]
+          },
+          "retarget": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              181048673,
+              179929011,
+              170344893
+            ],
+            "ledger": {
+              "instructions": 5568,
+              "source_bytes": 8192,
+              "source_loads": 512,
+              "loan_stores": 48,
+              "memory_operands": 992,
+              "stack_ops": 320,
+              "branches": 480,
+              "syscalls": 128
+            },
+            "prefix": 4352,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              172829756,
+              179993114,
+              181769464
+            ]
+          },
+          "replay": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              174393161,
+              175186967,
+              179001369
+            ],
+            "ledger": {
+              "instructions": 7776,
+              "source_bytes": 16384,
+              "source_loads": 1024,
+              "loan_stores": 0,
+              "memory_operands": 1472,
+              "stack_ops": 256,
+              "branches": 640,
+              "syscalls": 160
+            },
+            "prefix": 3968,
+            "reread_bytes": 8192,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              174393161,
+              175186967,
+              179001369
+            ]
+          }
+        }
+      },
+      "early_over_direct": 1.0332326283987916,
+      "time_ratios": [
+        0.9869146246508692,
+        1.0036026040608592,
+        1.0042720041072215
+      ],
+      "paired_median": 1.0036026040608592
+    },
+    "xor-4096-47120": {
+      "capacities": {
+        "62": {
+          "direct": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              186579616,
+              174482400,
+              178130305
+            ],
+            "ledger": {
+              "instructions": 240688,
+              "source_bytes": 786432,
+              "source_loads": 49152,
+              "loan_stores": 0,
+              "memory_operands": 49568,
+              "stack_ops": 320,
+              "branches": 12720,
+              "syscalls": 144
+            },
+            "prefix": 165488,
+            "reread_bytes": 262144,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              186579616,
+              174482400,
+              178130305
+            ]
+          },
+          "early": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              186161916,
+              177805309,
+              181180554
+            ],
+            "ledger": {
+              "instructions": 240872,
+              "source_bytes": 786432,
+              "source_loads": 49152,
+              "loan_stores": 32,
+              "memory_operands": 49648,
+              "stack_ops": 320,
+              "branches": 12720,
+              "syscalls": 144
+            },
+            "prefix": 165664,
+            "reread_bytes": 262144,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              177937698,
+              181213236,
+              186423491
+            ]
+          },
+          "parity": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              174844375,
+              175617124,
+              173358854
+            ],
+            "ledger": {
+              "instructions": 288052,
+              "source_bytes": 917504,
+              "source_loads": 90112,
+              "loan_stores": 32,
+              "memory_operands": 90624,
+              "stack_ops": 320,
+              "branches": 14764,
+              "syscalls": 152
+            },
+            "prefix": 182016,
+            "reread_bytes": 393216,
+            "reopened": 12,
+            "all_words": 12,
+            "wall_ns": [
+              174844375,
+              175617124,
+              173358854
+            ]
+          },
+          "snapshot": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              177687154,
+              172983760,
+              173997462
+            ],
+            "ledger": {
+              "instructions": 288024,
+              "source_bytes": 917504,
+              "source_loads": 90112,
+              "loan_stores": 32,
+              "memory_operands": 90620,
+              "stack_ops": 320,
+              "branches": 14764,
+              "syscalls": 152
+            },
+            "prefix": 181984,
+            "reread_bytes": 393216,
+            "reopened": 12,
+            "all_words": 12,
+            "wall_ns": [
+              180168094,
+              174751413,
+              172150150
+            ]
+          },
+          "retarget": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              180290046,
+              173279062,
+              172287911
+            ],
+            "ledger": {
+              "instructions": 240968,
+              "source_bytes": 786432,
+              "source_loads": 49152,
+              "loan_stores": 48,
+              "memory_operands": 49664,
+              "stack_ops": 320,
+              "branches": 12720,
+              "syscalls": 144
+            },
+            "prefix": 165680,
+            "reread_bytes": 262144,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              180290046,
+              173279062,
+              172287911
+            ]
+          },
+          "replay": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              177497879,
+              176099887,
+              180287170
+            ],
+            "ledger": {
+              "instructions": 314304,
+              "source_bytes": 1048576,
+              "source_loads": 65536,
+              "loan_stores": 0,
+              "memory_operands": 65984,
+              "stack_ops": 256,
+              "branches": 16800,
+              "syscalls": 160
+            },
+            "prefix": 165296,
+            "reread_bytes": 524288,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              177497879,
+              176099887,
+              180287170
+            ]
+          }
+        },
+        "63": {
+          "direct": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              184010560,
+              174468385,
+              173775130
+            ],
+            "ledger": {
+              "instructions": 166672,
+              "source_bytes": 524288,
+              "source_loads": 32768,
+              "loan_stores": 0,
+              "memory_operands": 33152,
+              "stack_ops": 320,
+              "branches": 8576,
+              "syscalls": 128
+            },
+            "prefix": 165488,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              184010560,
+              174468385,
+              173775130
+            ]
+          },
+          "early": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              177513463,
+              174558822,
+              174301990
+            ],
+            "ledger": {
+              "instructions": 166848,
+              "source_bytes": 524288,
+              "source_loads": 32768,
+              "loan_stores": 32,
+              "memory_operands": 33232,
+              "stack_ops": 320,
+              "branches": 8576,
+              "syscalls": 128
+            },
+            "prefix": 165664,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              177777046,
+              177617472,
+              173618065
+            ]
+          },
+          "parity": {
+            "schedule": "normal",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              172202139,
+              175545599,
+              168822245
+            ],
+            "ledger": {
+              "instructions": 249376,
+              "source_bytes": 786432,
+              "source_loads": 49152,
+              "loan_stores": 32,
+              "memory_operands": 49648,
+              "stack_ops": 320,
+              "branches": 49608,
+              "syscalls": 144
+            },
+            "prefix": 165872,
+            "reread_bytes": 262144,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              172202139,
+              175545599,
+              168822245
+            ]
+          },
+          "snapshot": {
+            "schedule": "normal",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              174191529,
+              184958079,
+              178637015
+            ],
+            "ledger": {
+              "instructions": 249336,
+              "source_bytes": 786432,
+              "source_loads": 49152,
+              "loan_stores": 32,
+              "memory_operands": 49640,
+              "stack_ops": 320,
+              "branches": 49608,
+              "syscalls": 144
+            },
+            "prefix": 165840,
+            "reread_bytes": 262144,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              174191529,
+              184958079,
+              178637015
+            ]
+          },
+          "retarget": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              176052678,
+              176136997,
+              178971287
+            ],
+            "ledger": {
+              "instructions": 166944,
+              "source_bytes": 524288,
+              "source_loads": 32768,
+              "loan_stores": 48,
+              "memory_operands": 33248,
+              "stack_ops": 320,
+              "branches": 8576,
+              "syscalls": 128
+            },
+            "prefix": 165680,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              177920235,
+              181006836,
+              189082971
+            ]
+          },
+          "replay": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              176904949,
+              175173450,
+              185149563
+            ],
+            "ledger": {
+              "instructions": 314304,
+              "source_bytes": 1048576,
+              "source_loads": 65536,
+              "loan_stores": 0,
+              "memory_operands": 65984,
+              "stack_ops": 256,
+              "branches": 16800,
+              "syscalls": 160
+            },
+            "prefix": 165296,
+            "reread_bytes": 524288,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              184724383,
+              176334522,
+              183506894
+            ]
+          },
+          "orientation": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              180411687,
+              173605300,
+              177944220
+            ],
+            "ledger": {
+              "instructions": 625616,
+              "source_bytes": 589824,
+              "source_loads": 98304,
+              "loan_stores": 32,
+              "memory_operands": 98832,
+              "stack_ops": 256,
+              "branches": 74128,
+              "syscalls": 160
+            },
+            "prefix": 165392,
+            "reread_bytes": 65536,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              180411687,
+              173605300,
+              177944220
+            ]
+          },
+          "cheap": {
+            "schedule": "normal",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              182352044,
+              174520814,
+              177154793
+            ],
+            "ledger": {
+              "instructions": 166992,
+              "source_bytes": 524320,
+              "source_loads": 32800,
+              "loan_stores": 32,
+              "memory_operands": 33312,
+              "stack_ops": 192,
+              "branches": 33184,
+              "syscalls": 160
+            },
+            "prefix": 165664,
+            "reread_bytes": 16,
+            "reopened": 16,
+            "all_words": 0,
+            "wall_ns": [
+              181903614,
+              173343322,
+              178861211
+            ]
+          }
+        },
+        "64": {
+          "direct": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              177635922,
+              176656862,
+              176885306
+            ],
+            "ledger": {
+              "instructions": 166672,
+              "source_bytes": 524288,
+              "source_loads": 32768,
+              "loan_stores": 0,
+              "memory_operands": 33152,
+              "stack_ops": 320,
+              "branches": 8576,
+              "syscalls": 128
+            },
+            "prefix": 165488,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              179081512,
+              174766212,
+              181335009
+            ]
+          },
+          "early": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              179908815,
+              174326983,
+              172991425
+            ],
+            "ledger": {
+              "instructions": 166848,
+              "source_bytes": 524288,
+              "source_loads": 32768,
+              "loan_stores": 32,
+              "memory_operands": 33232,
+              "stack_ops": 320,
+              "branches": 8576,
+              "syscalls": 128
+            },
+            "prefix": 165664,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              176563566,
+              174840049,
+              176803922
+            ]
+          },
+          "parity": {
+            "schedule": "normal",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              174314935,
+              178265180,
+              176126915
+            ],
+            "ledger": {
+              "instructions": 167104,
+              "source_bytes": 524288,
+              "source_loads": 32768,
+              "loan_stores": 32,
+              "memory_operands": 33232,
+              "stack_ops": 320,
+              "branches": 33168,
+              "syscalls": 128
+            },
+            "prefix": 165872,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              177928329,
+              171465213,
+              179024488
+            ]
+          },
+          "snapshot": {
+            "schedule": "normal",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              174914162,
+              172737944,
+              175116823
+            ],
+            "ledger": {
+              "instructions": 167040,
+              "source_bytes": 524288,
+              "source_loads": 32768,
+              "loan_stores": 32,
+              "memory_operands": 33216,
+              "stack_ops": 320,
+              "branches": 33168,
+              "syscalls": 128
+            },
+            "prefix": 165840,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              175770110,
+              180249409,
+              177566444
+            ]
+          },
+          "retarget": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              172726735,
+              173365955,
+              178939049
+            ],
+            "ledger": {
+              "instructions": 166944,
+              "source_bytes": 524288,
+              "source_loads": 32768,
+              "loan_stores": 48,
+              "memory_operands": 33248,
+              "stack_ops": 320,
+              "branches": 8576,
+              "syscalls": 128
+            },
+            "prefix": 165680,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              172726735,
+              173365955,
+              178939049
+            ]
+          },
+          "replay": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              176981239,
+              177066898,
+              184481152
+            ],
+            "ledger": {
+              "instructions": 314304,
+              "source_bytes": 1048576,
+              "source_loads": 65536,
+              "loan_stores": 0,
+              "memory_operands": 65984,
+              "stack_ops": 256,
+              "branches": 16800,
+              "syscalls": 160
+            },
+            "prefix": 165296,
+            "reread_bytes": 524288,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              179449642,
+              171711194,
+              180936354
+            ]
+          }
+        }
+      },
+      "early_over_direct": 1.0010559662090812,
+      "time_ratios": [
+        0.9646917166058295,
+        1.000518357523628,
+        1.003031849264046
+      ],
+      "paired_median": 1.000518357523628
+    },
+    "carry-64-47130": {
+      "capacities": {
+        "62": {
+          "direct": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              175220543,
+              179174842,
+              173239367
+            ],
+            "ledger": {
+              "instructions": 8560,
+              "source_bytes": 12288,
+              "source_loads": 1536,
+              "loan_stores": 0,
+              "memory_operands": 1952,
+              "stack_ops": 320,
+              "branches": 592,
+              "syscalls": 144
+            },
+            "prefix": 5424,
+            "reread_bytes": 4096,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              175220543,
+              179174842,
+              173239367
+            ]
+          },
+          "early": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              175356688,
+              178433220,
+              173478952
+            ],
+            "ledger": {
+              "instructions": 8720,
+              "source_bytes": 12288,
+              "source_loads": 1536,
+              "loan_stores": 32,
+              "memory_operands": 2032,
+              "stack_ops": 320,
+              "branches": 592,
+              "syscalls": 144
+            },
+            "prefix": 5584,
+            "reread_bytes": 4096,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              175637218,
+              184451794,
+              174398321
+            ]
+          },
+          "parity": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              172140073,
+              180885247,
+              176417254
+            ],
+            "ledger": {
+              "instructions": 9716,
+              "source_bytes": 14336,
+              "source_loads": 1792,
+              "loan_stores": 32,
+              "memory_operands": 2304,
+              "stack_ops": 320,
+              "branches": 620,
+              "syscalls": 152
+            },
+            "prefix": 5584,
+            "reread_bytes": 6144,
+            "reopened": 12,
+            "all_words": 12,
+            "wall_ns": [
+              179563159,
+              178234980,
+              172634840
+            ]
+          },
+          "snapshot": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              171025630,
+              174688834,
+              173866254
+            ],
+            "ledger": {
+              "instructions": 9700,
+              "source_bytes": 14336,
+              "source_loads": 1792,
+              "loan_stores": 32,
+              "memory_operands": 2300,
+              "stack_ops": 320,
+              "branches": 620,
+              "syscalls": 152
+            },
+            "prefix": 5552,
+            "reread_bytes": 6144,
+            "reopened": 12,
+            "all_words": 12,
+            "wall_ns": [
+              175183421,
+              180184267,
+              176279295
+            ]
+          },
+          "retarget": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              172301511,
+              182899492,
+              173100593
+            ],
+            "ledger": {
+              "instructions": 8832,
+              "source_bytes": 12288,
+              "source_loads": 1536,
+              "loan_stores": 48,
+              "memory_operands": 2048,
+              "stack_ops": 320,
+              "branches": 592,
+              "syscalls": 144
+            },
+            "prefix": 5616,
+            "reread_bytes": 4096,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              178961149,
+              180922025,
+              172940871
+            ]
+          },
+          "replay": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              175785821,
+              184440876,
+              172193824
+            ],
+            "ledger": {
+              "instructions": 10144,
+              "source_bytes": 16384,
+              "source_loads": 2048,
+              "loan_stores": 0,
+              "memory_operands": 2496,
+              "stack_ops": 256,
+              "branches": 640,
+              "syscalls": 160
+            },
+            "prefix": 5200,
+            "reread_bytes": 8192,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              175504517,
+              190329564,
+              176878027
+            ]
+          }
+        },
+        "63": {
+          "direct": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              170929465,
+              174764706,
+              174539848
+            ],
+            "ledger": {
+              "instructions": 6544,
+              "source_bytes": 8192,
+              "source_loads": 1024,
+              "loan_stores": 0,
+              "memory_operands": 1408,
+              "stack_ops": 320,
+              "branches": 480,
+              "syscalls": 128
+            },
+            "prefix": 5424,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              172144581,
+              177085583,
+              177537750
+            ]
+          },
+          "early": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              171985618,
+              176821203,
+              177995251
+            ],
+            "ledger": {
+              "instructions": 6704,
+              "source_bytes": 8192,
+              "source_loads": 1024,
+              "loan_stores": 32,
+              "memory_operands": 1488,
+              "stack_ops": 320,
+              "branches": 480,
+              "syscalls": 128
+            },
+            "prefix": 5584,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              173221562,
+              178357266,
+              178111198
+            ]
+          },
+          "parity": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              171273581,
+              173835503,
+              178222601
+            ],
+            "ledger": {
+              "instructions": 8728,
+              "source_bytes": 12288,
+              "source_loads": 1536,
+              "loan_stores": 32,
+              "memory_operands": 2032,
+              "stack_ops": 320,
+              "branches": 568,
+              "syscalls": 144
+            },
+            "prefix": 5584,
+            "reread_bytes": 4096,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              178081495,
+              177820707,
+              172629547
+            ]
+          },
+          "snapshot": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              170808107,
+              176521464,
+              174886504
+            ],
+            "ledger": {
+              "instructions": 8696,
+              "source_bytes": 12288,
+              "source_loads": 1536,
+              "loan_stores": 32,
+              "memory_operands": 2024,
+              "stack_ops": 320,
+              "branches": 568,
+              "syscalls": 144
+            },
+            "prefix": 5552,
+            "reread_bytes": 4096,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              170808107,
+              176521464,
+              174886504
+            ]
+          },
+          "retarget": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              175414276,
+              177174222,
+              173792838
+            ],
+            "ledger": {
+              "instructions": 6816,
+              "source_bytes": 8192,
+              "source_loads": 1024,
+              "loan_stores": 48,
+              "memory_operands": 1504,
+              "stack_ops": 320,
+              "branches": 480,
+              "syscalls": 128
+            },
+            "prefix": 5616,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              178662335,
+              176872040,
+              169521832
+            ]
+          },
+          "replay": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              174469177,
+              178862350,
+              171680329
+            ],
+            "ledger": {
+              "instructions": 10144,
+              "source_bytes": 16384,
+              "source_loads": 2048,
+              "loan_stores": 0,
+              "memory_operands": 2496,
+              "stack_ops": 256,
+              "branches": 640,
+              "syscalls": 160
+            },
+            "prefix": 5200,
+            "reread_bytes": 8192,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              174469177,
+              178862350,
+              171680329
+            ]
+          },
+          "orientation": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              178781958,
+              182199117,
+              173841288
+            ],
+            "ledger": {
+              "instructions": 10208,
+              "source_bytes": 16384,
+              "source_loads": 2048,
+              "loan_stores": 32,
+              "memory_operands": 2576,
+              "stack_ops": 256,
+              "branches": 624,
+              "syscalls": 160
+            },
+            "prefix": 5344,
+            "reread_bytes": 8192,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              179131098,
+              182746140,
+              178597753
+            ]
+          },
+          "cheap": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              171822872,
+              174379244,
+              171892691
+            ],
+            "ledger": {
+              "instructions": 6784,
+              "source_bytes": 8224,
+              "source_loads": 1056,
+              "loan_stores": 32,
+              "memory_operands": 1568,
+              "stack_ops": 192,
+              "branches": 480,
+              "syscalls": 160
+            },
+            "prefix": 5504,
+            "reread_bytes": 16,
+            "reopened": 16,
+            "all_words": 0,
+            "wall_ns": [
+              171822872,
+              174379244,
+              171892691
+            ]
+          }
+        },
+        "64": {
+          "direct": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              170811061,
+              182925078,
+              178042751
+            ],
+            "ledger": {
+              "instructions": 6544,
+              "source_bytes": 8192,
+              "source_loads": 1024,
+              "loan_stores": 0,
+              "memory_operands": 1408,
+              "stack_ops": 320,
+              "branches": 480,
+              "syscalls": 128
+            },
+            "prefix": 5424,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              169275736,
+              178330964,
+              182417176
+            ]
+          },
+          "early": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              171642543,
+              182243089,
+              178340534
+            ],
+            "ledger": {
+              "instructions": 6704,
+              "source_bytes": 8192,
+              "source_loads": 1024,
+              "loan_stores": 32,
+              "memory_operands": 1488,
+              "stack_ops": 320,
+              "branches": 480,
+              "syscalls": 128
+            },
+            "prefix": 5584,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              168616094,
+              181260876,
+              183532654
+            ]
+          },
+          "parity": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              174762603,
+              176772280,
+              172148870
+            ],
+            "ledger": {
+              "instructions": 6752,
+              "source_bytes": 8192,
+              "source_loads": 1024,
+              "loan_stores": 32,
+              "memory_operands": 1488,
+              "stack_ops": 320,
+              "branches": 464,
+              "syscalls": 128
+            },
+            "prefix": 5584,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              175483227,
+              176604683,
+              174251522
+            ]
+          },
+          "snapshot": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              174223430,
+              178124664,
+              176762913
+            ],
+            "ledger": {
+              "instructions": 6688,
+              "source_bytes": 8192,
+              "source_loads": 1024,
+              "loan_stores": 32,
+              "memory_operands": 1472,
+              "stack_ops": 320,
+              "branches": 464,
+              "syscalls": 128
+            },
+            "prefix": 5552,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              174223430,
+              178124664,
+              176762913
+            ]
+          },
+          "retarget": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              175097577,
+              176843939,
+              184850097
+            ],
+            "ledger": {
+              "instructions": 6816,
+              "source_bytes": 8192,
+              "source_loads": 1024,
+              "loan_stores": 48,
+              "memory_operands": 1504,
+              "stack_ops": 320,
+              "branches": 480,
+              "syscalls": 128
+            },
+            "prefix": 5616,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              175097577,
+              176843939,
+              184850097
+            ]
+          },
+          "replay": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              172084839,
+              177808055,
+              179846497
+            ],
+            "ledger": {
+              "instructions": 10144,
+              "source_bytes": 16384,
+              "source_loads": 2048,
+              "loan_stores": 0,
+              "memory_operands": 2496,
+              "stack_ops": 256,
+              "branches": 640,
+              "syscalls": 160
+            },
+            "prefix": 5200,
+            "reread_bytes": 8192,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              179748022,
+              175723953,
+              190876180
+            ]
+          }
+        }
+      },
+      "early_over_direct": 1.0244498777506112,
+      "time_ratios": [
+        1.006178882031837,
+        1.011767232910288,
+        1.0197972155905624
+      ],
+      "paired_median": 1.011767232910288
+    },
+    "carry-4096-47140": {
+      "capacities": {
+        "62": {
+          "direct": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              173402283,
+              173192237,
+              171867676
+            ],
+            "ledger": {
+              "instructions": 359440,
+              "source_bytes": 786432,
+              "source_loads": 98304,
+              "loan_stores": 0,
+              "memory_operands": 98720,
+              "stack_ops": 320,
+              "branches": 12720,
+              "syscalls": 144
+            },
+            "prefix": 247392,
+            "reread_bytes": 262144,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              176416837,
+              179509875,
+              175242029
+            ]
+          },
+          "early": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              178415907,
+              172867691,
+              169732058
+            ],
+            "ledger": {
+              "instructions": 359600,
+              "source_bytes": 786432,
+              "source_loads": 98304,
+              "loan_stores": 32,
+              "memory_operands": 98800,
+              "stack_ops": 320,
+              "branches": 12720,
+              "syscalls": 144
+            },
+            "prefix": 247552,
+            "reread_bytes": 262144,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              177315230,
+              174325836,
+              176192030
+            ]
+          },
+          "parity": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              178373927,
+              172367330,
+              175054805
+            ],
+            "ledger": {
+              "instructions": 415028,
+              "source_bytes": 917504,
+              "source_loads": 114688,
+              "loan_stores": 32,
+              "memory_operands": 115200,
+              "stack_ops": 320,
+              "branches": 14764,
+              "syscalls": 152
+            },
+            "prefix": 247552,
+            "reread_bytes": 393216,
+            "reopened": 12,
+            "all_words": 12,
+            "wall_ns": [
+              178373927,
+              172367330,
+              175054805
+            ]
+          },
+          "snapshot": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              178285952,
+              176533813,
+              169551266
+            ],
+            "ledger": {
+              "instructions": 415012,
+              "source_bytes": 917504,
+              "source_loads": 114688,
+              "loan_stores": 32,
+              "memory_operands": 115196,
+              "stack_ops": 320,
+              "branches": 14764,
+              "syscalls": 152
+            },
+            "prefix": 247520,
+            "reread_bytes": 393216,
+            "reopened": 12,
+            "all_words": 12,
+            "wall_ns": [
+              179235682,
+              177430085,
+              179869129
+            ]
+          },
+          "retarget": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              178085165,
+              170585106,
+              171419909
+            ],
+            "ledger": {
+              "instructions": 359712,
+              "source_bytes": 786432,
+              "source_loads": 98304,
+              "loan_stores": 48,
+              "memory_operands": 98816,
+              "stack_ops": 320,
+              "branches": 12720,
+              "syscalls": 144
+            },
+            "prefix": 247584,
+            "reread_bytes": 262144,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              176276550,
+              177237984,
+              174137760
+            ]
+          },
+          "replay": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              177623686,
+              175345368,
+              173815978
+            ],
+            "ledger": {
+              "instructions": 469888,
+              "source_bytes": 1048576,
+              "source_loads": 131072,
+              "loan_stores": 0,
+              "memory_operands": 131520,
+              "stack_ops": 256,
+              "branches": 16800,
+              "syscalls": 160
+            },
+            "prefix": 247168,
+            "reread_bytes": 524288,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              177623686,
+              175345368,
+              173815978
+            ]
+          }
+        },
+        "63": {
+          "direct": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              170358426,
+              169492136,
+              172745650
+            ],
+            "ledger": {
+              "instructions": 248560,
+              "source_bytes": 524288,
+              "source_loads": 65536,
+              "loan_stores": 0,
+              "memory_operands": 65920,
+              "stack_ops": 320,
+              "branches": 8576,
+              "syscalls": 128
+            },
+            "prefix": 247392,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              170358426,
+              169492136,
+              172745650
+            ]
+          },
+          "early": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              169274311,
+              170703462,
+              173571487
+            ],
+            "ledger": {
+              "instructions": 248720,
+              "source_bytes": 524288,
+              "source_loads": 65536,
+              "loan_stores": 32,
+              "memory_operands": 66000,
+              "stack_ops": 320,
+              "branches": 8576,
+              "syscalls": 128
+            },
+            "prefix": 247552,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              168762931,
+              172351232,
+              176186020
+            ]
+          },
+          "parity": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              173242231,
+              171300731,
+              176519062
+            ],
+            "ledger": {
+              "instructions": 359608,
+              "source_bytes": 786432,
+              "source_loads": 98304,
+              "loan_stores": 32,
+              "memory_operands": 98800,
+              "stack_ops": 320,
+              "branches": 12696,
+              "syscalls": 144
+            },
+            "prefix": 247552,
+            "reread_bytes": 262144,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              172218013,
+              176655123,
+              177380504
+            ]
+          },
+          "snapshot": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              176940990,
+              171625378,
+              165270443
+            ],
+            "ledger": {
+              "instructions": 359576,
+              "source_bytes": 786432,
+              "source_loads": 98304,
+              "loan_stores": 32,
+              "memory_operands": 98792,
+              "stack_ops": 320,
+              "branches": 12696,
+              "syscalls": 144
+            },
+            "prefix": 247520,
+            "reread_bytes": 262144,
+            "reopened": 8,
+            "all_words": 8,
+            "wall_ns": [
+              177456079,
+              175366247,
+              172889023
+            ]
+          },
+          "retarget": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              171753022,
+              173982054,
+              176226296
+            ],
+            "ledger": {
+              "instructions": 248832,
+              "source_bytes": 524288,
+              "source_loads": 65536,
+              "loan_stores": 48,
+              "memory_operands": 66016,
+              "stack_ops": 320,
+              "branches": 8576,
+              "syscalls": 128
+            },
+            "prefix": 247584,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              179497492,
+              174953655,
+              169898122
+            ]
+          },
+          "replay": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              179851253,
+              176190900,
+              177242702
+            ],
+            "ledger": {
+              "instructions": 469888,
+              "source_bytes": 1048576,
+              "source_loads": 131072,
+              "loan_stores": 0,
+              "memory_operands": 131520,
+              "stack_ops": 256,
+              "branches": 16800,
+              "syscalls": 160
+            },
+            "prefix": 247168,
+            "reread_bytes": 524288,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              179851253,
+              176190900,
+              177242702
+            ]
+          },
+          "orientation": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              179735868,
+              169515035,
+              174730932
+            ],
+            "ledger": {
+              "instructions": 469952,
+              "source_bytes": 1048576,
+              "source_loads": 131072,
+              "loan_stores": 32,
+              "memory_operands": 131600,
+              "stack_ops": 256,
+              "branches": 16784,
+              "syscalls": 160
+            },
+            "prefix": 247312,
+            "reread_bytes": 524288,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              179075607,
+              169559725,
+              179407483
+            ]
+          },
+          "cheap": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              173108285,
+              171639764,
+              175056900
+            ],
+            "ledger": {
+              "instructions": 256864,
+              "source_bytes": 524320,
+              "source_loads": 65568,
+              "loan_stores": 32,
+              "memory_operands": 66080,
+              "stack_ops": 192,
+              "branches": 8576,
+              "syscalls": 160
+            },
+            "prefix": 255536,
+            "reread_bytes": 16,
+            "reopened": 16,
+            "all_words": 0,
+            "wall_ns": [
+              173108285,
+              171639764,
+              175056900
+            ]
+          }
+        },
+        "64": {
+          "direct": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              172013564,
+              176215687,
+              166497520
+            ],
+            "ledger": {
+              "instructions": 248560,
+              "source_bytes": 524288,
+              "source_loads": 65536,
+              "loan_stores": 0,
+              "memory_operands": 65920,
+              "stack_ops": 320,
+              "branches": 8576,
+              "syscalls": 128
+            },
+            "prefix": 247392,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              172013564,
+              176215687,
+              166497520
+            ]
+          },
+          "early": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              174867951,
+              171254906,
+              170305125
+            ],
+            "ledger": {
+              "instructions": 248720,
+              "source_bytes": 524288,
+              "source_loads": 65536,
+              "loan_stores": 32,
+              "memory_operands": 66000,
+              "stack_ops": 320,
+              "branches": 8576,
+              "syscalls": 128
+            },
+            "prefix": 247552,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              178087203,
+              169291854,
+              171557812
+            ]
+          },
+          "parity": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              174384496,
+              170288050,
+              175234326
+            ],
+            "ledger": {
+              "instructions": 248768,
+              "source_bytes": 524288,
+              "source_loads": 65536,
+              "loan_stores": 32,
+              "memory_operands": 66000,
+              "stack_ops": 320,
+              "branches": 8560,
+              "syscalls": 128
+            },
+            "prefix": 247552,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              174349140,
+              175954350,
+              238908261
+            ]
+          },
+          "snapshot": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              172105837,
+              174389296,
+              166820047
+            ],
+            "ledger": {
+              "instructions": 248704,
+              "source_bytes": 524288,
+              "source_loads": 65536,
+              "loan_stores": 32,
+              "memory_operands": 65984,
+              "stack_ops": 320,
+              "branches": 8560,
+              "syscalls": 128
+            },
+            "prefix": 247520,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              175815716,
+              172662887,
+              167852779
+            ]
+          },
+          "retarget": {
+            "schedule": "unroll",
+            "wall_schedule": "unroll",
+            "best_wall_ns": [
+              171824224,
+              168976177,
+              185370002
+            ],
+            "ledger": {
+              "instructions": 248832,
+              "source_bytes": 524288,
+              "source_loads": 65536,
+              "loan_stores": 48,
+              "memory_operands": 66016,
+              "stack_ops": 320,
+              "branches": 8576,
+              "syscalls": 128
+            },
+            "prefix": 247584,
+            "reread_bytes": 0,
+            "reopened": 0,
+            "all_words": 0,
+            "wall_ns": [
+              171824224,
+              168976177,
+              185370002
+            ]
+          },
+          "replay": {
+            "schedule": "unroll",
+            "wall_schedule": "normal",
+            "best_wall_ns": [
+              174912033,
+              173899908,
+              178102961
+            ],
+            "ledger": {
+              "instructions": 469888,
+              "source_bytes": 1048576,
+              "source_loads": 131072,
+              "loan_stores": 0,
+              "memory_operands": 131520,
+              "stack_ops": 256,
+              "branches": 16800,
+              "syscalls": 160
+            },
+            "prefix": 247168,
+            "reread_bytes": 524288,
+            "reopened": 16,
+            "all_words": 16,
+            "wall_ns": [
+              172145754,
+              177384713,
+              201706642
+            ]
+          }
+        }
+      },
+      "early_over_direct": 1.0006437077566785,
+      "time_ratios": [
+        0.9936362701543157,
+        1.0071467976543762,
+        1.0047806529426355
+      ],
+      "paired_median": 1.0047806529426355
+    }
+  },
+  "gate_stops": [
+    "xor-64-47110 external effect too small",
+    "xor-4096-47120 external effect too small",
+    "carry-64-47130 external effect too small",
+    "carry-4096-47140 external effect too small"
+  ],
+  "qualifies": false
+}

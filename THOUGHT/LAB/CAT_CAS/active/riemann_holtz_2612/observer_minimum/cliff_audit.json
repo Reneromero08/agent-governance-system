@@ -1,0 +1,914 @@
+{
+  "pairs": 2560,
+  "loan_sha256": "bfa877012f56dca2c69aa1463f4f48a08faa0244c92f79fc27753420a2f99f9d",
+  "tiny": {
+    "xor": {
+      "encoders": 65536,
+      "cases": 16,
+      "minimum_total": 24,
+      "achievers": 8,
+      "minimum_worst": 2
+    },
+    "sum_permuted": {
+      "encoders": 65536,
+      "cases": 16,
+      "minimum_total": 24,
+      "achievers": 8,
+      "minimum_worst": 2
+    }
+  },
+  "cuts": {
+    "settled": {
+      "histories": [
+        {
+          "future": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        }
+      ],
+      "decision": {
+        "plan": {
+          "labels": 4,
+          "bits": 2,
+          "predictive_safe": true,
+          "collision": null,
+          "inverse": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "encode": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "decode": [
+            [
+              [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  0,
+                  3,
+                  2
+                ],
+                0
+              ],
+              [
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ],
+                0
+              ],
+              [
+                [
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                0
+              ]
+            ],
+            [
+              [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                1
+              ],
+              [
+                [
+                  1,
+                  0,
+                  3,
+                  2
+                ],
+                1
+              ],
+              [
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ],
+                1
+              ],
+              [
+                [
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                1
+              ]
+            ]
+          ]
+        },
+        "proof": {
+          "certificate": "8278ae831a8c94aa9533c77cfbbbdd35c806d012ce564e6bac8a46e497f600f5",
+          "public": [
+            "FormalGen.Forget.safe_iff",
+            "FormalGen.Forget.predictive_iff",
+            "FormalGen.Forget.change_debt",
+            "FormalGen.Forget.mem_unique",
+            "FormalGen.Forget.unique_nodup",
+            "FormalGen.Forget.width_le",
+            "FormalGen.Forget.minimum_labels",
+            "FormalGen.Forget.checked_minimum",
+            "FormalGen.Forget.submitted_cut",
+            "FormalGen.Forget.submitted_minimum"
+          ],
+          "kernel": "lean_kernel_verified",
+          "source_bytes": 8329,
+          "axiom_report": "b4d45bc5e9d6482387b145aae82c037707f430ff286395b1a5d49b4336c84a81"
+        }
+      }
+    },
+    "due": {
+      "histories": [
+        {
+          "future": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "permutation": [
+            1,
+            0
+          ]
+        },
+        {
+          "future": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "permutation": [
+            1,
+            0
+          ]
+        },
+        {
+          "future": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "permutation": [
+            1,
+            0
+          ]
+        },
+        {
+          "future": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "permutation": [
+            1,
+            0
+          ]
+        }
+      ],
+      "decision": {
+        "plan": {
+          "labels": 8,
+          "bits": 3,
+          "predictive_safe": false,
+          "collision": [
+            0,
+            1,
+            0
+          ],
+          "inverse": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "encode": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "decode": [
+            [
+              [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                0
+              ],
+              [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                1
+              ],
+              [
+                [
+                  1,
+                  0,
+                  3,
+                  2
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  0,
+                  3,
+                  2
+                ],
+                1
+              ],
+              [
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ],
+                0
+              ],
+              [
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ],
+                1
+              ],
+              [
+                [
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                0
+              ],
+              [
+                [
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                1
+              ]
+            ],
+            [
+              [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                1
+              ],
+              [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  0,
+                  3,
+                  2
+                ],
+                1
+              ],
+              [
+                [
+                  1,
+                  0,
+                  3,
+                  2
+                ],
+                0
+              ],
+              [
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ],
+                1
+              ],
+              [
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ],
+                0
+              ],
+              [
+                [
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                1
+              ],
+              [
+                [
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                0
+              ]
+            ]
+          ]
+        },
+        "proof": {
+          "certificate": "eda9ba5ba0ac7067a39a542214c98c7576cc2938f1c698948272843682426307",
+          "public": [
+            "FormalGen.Forget.safe_iff",
+            "FormalGen.Forget.predictive_iff",
+            "FormalGen.Forget.change_debt",
+            "FormalGen.Forget.mem_unique",
+            "FormalGen.Forget.unique_nodup",
+            "FormalGen.Forget.width_le",
+            "FormalGen.Forget.minimum_labels",
+            "FormalGen.Forget.checked_minimum",
+            "FormalGen.Forget.submitted_cut",
+            "FormalGen.Forget.submitted_minimum"
+          ],
+          "kernel": "lean_kernel_verified",
+          "source_bytes": 8494,
+          "axiom_report": "b4d45bc5e9d6482387b145aae82c037707f430ff286395b1a5d49b4336c84a81"
+        }
+      }
+    },
+    "retarget": {
+      "histories": [
+        {
+          "future": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "permutation": [
+            1,
+            0
+          ]
+        },
+        {
+          "future": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "permutation": [
+            1,
+            0
+          ]
+        },
+        {
+          "future": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "permutation": [
+            0,
+            1
+          ]
+        },
+        {
+          "future": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "permutation": [
+            1,
+            0
+          ]
+        },
+        {
+          "future": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "permutation": [
+            1,
+            0
+          ]
+        }
+      ],
+      "decision": {
+        "plan": {
+          "labels": 4,
+          "bits": 2,
+          "predictive_safe": true,
+          "collision": null,
+          "inverse": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "encode": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "decode": [
+            [
+              [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  0,
+                  3,
+                  2
+                ],
+                1
+              ],
+              [
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ],
+                0
+              ],
+              [
+                [
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                1
+              ]
+            ],
+            [
+              [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                1
+              ],
+              [
+                [
+                  1,
+                  0,
+                  3,
+                  2
+                ],
+                0
+              ],
+              [
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ],
+                1
+              ],
+              [
+                [
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                0
+              ]
+            ]
+          ]
+        },
+        "proof": {
+          "certificate": "5a824010023607a27ebae1cca361423e26340ea494c7f36aa72de6f9838454bc",
+          "public": [
+            "FormalGen.Forget.safe_iff",
+            "FormalGen.Forget.predictive_iff",
+            "FormalGen.Forget.change_debt",
+            "FormalGen.Forget.mem_unique",
+            "FormalGen.Forget.unique_nodup",
+            "FormalGen.Forget.width_le",
+            "FormalGen.Forget.minimum_labels",
+            "FormalGen.Forget.checked_minimum",
+            "FormalGen.Forget.submitted_cut",
+            "FormalGen.Forget.submitted_minimum"
+          ],
+          "kernel": "lean_kernel_verified",
+          "source_bytes": 8329,
+          "axiom_report": "b4d45bc5e9d6482387b145aae82c037707f430ff286395b1a5d49b4336c84a81"
+        }
+      }
+    }
+  }
+}

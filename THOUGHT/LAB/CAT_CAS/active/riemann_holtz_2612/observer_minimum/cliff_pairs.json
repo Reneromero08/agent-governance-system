@@ -1,0 +1,104 @@
+{
+  "plan_sha256": "9b72d5d43b544b3d707bcaa9213ce334a69c626df936104384a14407c42dc768",
+  "trials": [
+    "one frozen checkpoint panel"
+  ],
+  "rows": {
+    "xor-64-47110": {
+      "candidate": {
+        "value": 1.0332326283987916,
+        "costs": {
+          "transient_clean_bytes": 472,
+          "readonly_bytes": 1354,
+          "dirty_bits": 1,
+          "checkpoint_bits": 63
+        }
+      },
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "transient_clean_bytes": 472,
+          "readonly_bytes": 1274,
+          "dirty_bits": 0,
+          "checkpoint_bits": 63
+        }
+      },
+      "signal": 0.5,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    },
+    "xor-4096-47120": {
+      "candidate": {
+        "value": 1.0010559662090812,
+        "costs": {
+          "transient_clean_bytes": 472,
+          "readonly_bytes": 33610,
+          "dirty_bits": 1,
+          "checkpoint_bits": 63
+        }
+      },
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "transient_clean_bytes": 472,
+          "readonly_bytes": 33530,
+          "dirty_bits": 0,
+          "checkpoint_bits": 63
+        }
+      },
+      "signal": 0.5,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    },
+    "carry-64-47130": {
+      "candidate": {
+        "value": 1.0244498777506112,
+        "costs": {
+          "transient_clean_bytes": 472,
+          "readonly_bytes": 1381,
+          "dirty_bits": 1,
+          "checkpoint_bits": 63
+        }
+      },
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "transient_clean_bytes": 472,
+          "readonly_bytes": 1333,
+          "dirty_bits": 0,
+          "checkpoint_bits": 63
+        }
+      },
+      "signal": 0.5,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    },
+    "carry-4096-47140": {
+      "candidate": {
+        "value": 1.0006437077566785,
+        "costs": {
+          "transient_clean_bytes": 472,
+          "readonly_bytes": 33637,
+          "dirty_bits": 1,
+          "checkpoint_bits": 63
+        }
+      },
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "transient_clean_bytes": 472,
+          "readonly_bytes": 33589,
+          "dirty_bits": 0,
+          "checkpoint_bits": 63
+        }
+      },
+      "signal": 0.5,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    }
+  }
+}
