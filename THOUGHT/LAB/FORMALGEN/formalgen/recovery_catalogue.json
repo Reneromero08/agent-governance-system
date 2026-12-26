@@ -1,0 +1,185 @@
+{
+  "diary": {
+    "proof": {
+      "axiom_report": "2f89d23598931db7652c6d74dbb0ab50442e98bdad7329d5c3710af7f5391340",
+      "certificate": "fe292886590c66a120ade56506cfa0ca17cf2325446bc7a948ba875ec88aa716",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 10208
+    },
+    "source": "2c750dee8d18a617bb06582b266e2d9cc914dcb9ebc8e03c7fcbaead5e7885af",
+    "theorems": {
+      "bounded_requires_execution": {
+        "binders": "(c : FormalGen.Recovery.Code) (f : Rat) (program : Option FormalGen.Recovery.Program) (cap : Option FormalGen.Recovery.Bill)",
+        "lean": "FormalGen.Recovery.bounded_requires_execution",
+        "named": false,
+        "proposition": "(FormalGen.Recovery.assess c f program cap).bounded = true → ∃ p b, program = some p ∧ cap = some b ∧ FormalGen.Recovery.permitted p = true ∧ f ≤ FormalGen.Recovery.score c p.ops ∧ FormalGen.Recovery.within (FormalGen.Recovery.cost c p) b = true ∧ (FormalGen.Recovery.assess c f program cap).theoretical = true ∧ (FormalGen.Recovery.assess c f program cap).executable = true"
+      },
+      "eigen_gram": {
+        "binders": "(s j b l t : FormalGen.Recovery.Bit)",
+        "lean": "FormalGen.Recovery.eigen_gram",
+        "named": false,
+        "proposition": "FormalGen.Recovery.gram (FormalGen.Recovery.eigen s) j b l t = FormalGen.Recovery.mix FormalGen.Recovery.diag FormalGen.Recovery.cross (FormalGen.Recovery.sign s) j b l t"
+      },
+      "exact_readout": {
+        "binders": "",
+        "lean": "FormalGen.Recovery.exact_readout",
+        "named": false,
+        "proposition": "FormalGen.Recovery.squaredNorm FormalGen.Recovery.scramble = 16 ∧ ∀ (i k b t : FormalGen.Recovery.Bit), FormalGen.Recovery.receive [FormalGen.Recovery.Correction.cz23] (FormalGen.Recovery.survivors FormalGen.Recovery.scramble i k) b t = 8 * (FormalGen.Recovery.delta i b * FormalGen.Recovery.delta k t + (FormalGen.Recovery.delta i !b) * FormalGen.Recovery.delta k !t)"
+      },
+      "execution_requires_program": {
+        "binders": "(c : FormalGen.Recovery.Code) (f : Rat) (program : Option FormalGen.Recovery.Program) (cap : Option FormalGen.Recovery.Bill)",
+        "lean": "FormalGen.Recovery.execution_requires_program",
+        "named": false,
+        "proposition": "(FormalGen.Recovery.assess c f program cap).executable = true → (FormalGen.Recovery.assess c f program cap).theoretical = true ∧ ∃ p, program = some p ∧ p.inputs = [FormalGen.Recovery.Port.q2, FormalGen.Recovery.Port.q3] ∧ f ≤ FormalGen.Recovery.score c p.ops"
+      },
+      "level_separation": {
+        "binders": "",
+        "lean": "FormalGen.Recovery.level_separation",
+        "named": false,
+        "proposition": "have cap := { senderH := 5, senderTwo := 6, receiverTwo := 2, sent := 1, pairs := 1, live := 2, borrowed := 0, retired := 3 }; have good := { inputs := [FormalGen.Recovery.Port.q2, FormalGen.Recovery.Port.q3], ops := FormalGen.Recovery.corrections }; FormalGen.Recovery.assess FormalGen.Recovery.Code.repaired 1 none (some cap) = { theoretical := true, executable := false, bounded := false } ∧ FormalGen.Recovery.assess FormalGen.Recovery.Code.repaired 1 (some { inputs := [FormalGen.Recovery.Port.q2, FormalGen.Recovery.Port.q3, FormalGen.Recovery.Port.ref], ops := FormalGen.Recovery.corrections }) (some cap) = { theoretical := true, executable := false, bounded := false } ∧ FormalGen.Recovery.assess FormalGen.Recovery.Code.repaired 1 (some good) none = { theoretical := true, executable := true, bounded := false } ∧ FormalGen.Recovery.assess FormalGen.Recovery.Code.repaired 1 (some good) (some { senderH := cap.senderH, senderTwo := cap.senderTwo, receiverTwo := 1, sent := cap.sent, pairs := cap.pairs, live := cap.live, borrowed := cap.borrowed, retired := cap.retired }) = { theoretical := true, executable := true, bounded := false } ∧ FormalGen.Recovery.assess FormalGen.Recovery.Code.repaired 1 (some good) (some cap) = { theoretical := true, executable := true, bounded := true }"
+      },
+      "one_new_crossing": {
+        "binders": "",
+        "lean": "FormalGen.Recovery.one_new_crossing",
+        "named": false,
+        "proposition": "List.countP FormalGen.Recovery.crossing FormalGen.Recovery.repair = 1"
+      },
+      "original_ceiling": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (D : FormalGen.Recovery.Response R) (h : FormalGen.Recovery.Admissible D)",
+        "lean": "FormalGen.Recovery.original_ceiling",
+        "named": true,
+        "proposition": "FormalGen.Recovery.bell D (FormalGen.Recovery.survivors FormalGen.Recovery.scramble) ≤ 1 / 2"
+      },
+      "original_units": {
+        "binders": "(i k j b l t : FormalGen.Recovery.Bit)",
+        "lean": "FormalGen.Recovery.original_units",
+        "named": false,
+        "proposition": "FormalGen.Recovery.survivors FormalGen.Recovery.scramble i k j b l t = (if i = k then FormalGen.Recovery.diag else FormalGen.Recovery.cross) j b l t"
+      },
+      "repaired_channel": {
+        "binders": "",
+        "lean": "FormalGen.Recovery.repaired_channel",
+        "named": true,
+        "proposition": "FormalGen.Recovery.squaredNorm (FormalGen.Recovery.scramble ++ FormalGen.Recovery.repair) = 32 ∧ FormalGen.Recovery.IdentityOnUnits (FormalGen.Recovery.scramble ++ FormalGen.Recovery.repair) FormalGen.Recovery.corrections ∧ ∀ (i k j b l t : FormalGen.Recovery.Bit), FormalGen.Recovery.survivors (FormalGen.Recovery.scramble ++ [FormalGen.Recovery.Op.h0]) i k j b l t = 2 * FormalGen.Recovery.survivors FormalGen.Recovery.scramble i k j b l t"
+      },
+      "witness_scores": {
+        "binders": "",
+        "lean": "FormalGen.Recovery.witness_scores",
+        "named": false,
+        "proposition": "FormalGen.Recovery.score FormalGen.Recovery.Code.original (FormalGen.Recovery.witness FormalGen.Recovery.Code.original) = 1 / 2 ∧ FormalGen.Recovery.score FormalGen.Recovery.Code.repaired (FormalGen.Recovery.witness FormalGen.Recovery.Code.repaired) = 1"
+      }
+    }
+  },
+  "flagged": {
+    "proof": {
+      "axiom_report": "d8894e6ac4710f6a1f531159e5c7e902c901fe786eef9abe515a1225974bd0e3",
+      "certificate": "94d4808b53a289a2cf77250598d0c4afadf2c6a1dfcd9177b06ff15489073ab3",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 3321
+    },
+    "source": "c7842463ebbda98c8bdfc1cb5793531476ea6559ab0786615d34ad9297f34c10",
+    "theorems": {
+      "erasure_family": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (p : R) (hp : 0 < p) (hq : p < 1)",
+        "lean": "FormalGen.Flagged.erasure_family",
+        "named": false,
+        "proposition": "p + (1 - p) / 4 - (p + (1 - p) / 2) ^ 2 = p * (1 - p) / 4 ∧ (p + (1 - p) / 2) ^ 2 < p + (1 - p) / 4"
+      },
+      "fixed_marginal_gap": {
+        "binders": "",
+        "lean": "FormalGen.Flagged.fixed_marginal_gap",
+        "named": true,
+        "proposition": "FormalGen.Flagged.tr FormalGen.Flagged.joint4 = 4 ∧ FormalGen.Flagged.tr FormalGen.Flagged.product8 = 8 ∧ FormalGen.Flagged.SquareRootCertificate FormalGen.Flagged.root8 ∧ (∀ (r s a b : Bool), FormalGen.Flagged.output8 r s a b = 2 * FormalGen.Flagged.eqI r a * FormalGen.Flagged.eqI s b + FormalGen.Flagged.eqI r s * FormalGen.Flagged.eqI a b) ∧ FormalGen.Flagged.fixedScore = 9 / 16 ∧ FormalGen.Flagged.receivedScore = 5 / 8 ∧ FormalGen.Flagged.fixedScore < FormalGen.Flagged.receivedScore"
+      },
+      "flagged_upper": {
+        "binders": "{R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (success a b : R) (hs : success ≤ 1) (ht : a + b = 1)",
+        "lean": "FormalGen.Flagged.flagged_upper",
+        "named": false,
+        "proposition": "success / 2 + (a + b) / 8 ≤ 5 / 8"
+      }
+    }
+  },
+  "stream": {
+    "proof": {
+      "axiom_report": "8da8e001da821a20ef9cf9212463a18375eaf6e5a9ea61b8593cd06dec12f76b",
+      "certificate": "4fbf22a540188481449cf81d33c1dc17a81b4f48efe5f5d0f103f922b7e814cb",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 9484
+    },
+    "source": "ffb0fcc7165970e4612d42e63015325c440f9e6adb50ac0ed678565cfdfcd03f",
+    "theorems": {
+      "apply_row": {
+        "binders": "{K V : Type} [Lean.Grind.Field K] (H : FormalGen.Stream.Space K V) (E : FormalGen.Stream.Branch H) (qs : List V) (w x : V)",
+        "lean": "FormalGen.Stream.apply_row",
+        "named": false,
+        "proposition": "FormalGen.Stream.dot (FormalGen.Stream.row H E qs w) (FormalGen.Stream.coords H qs x) = H.ip w (E.send (FormalGen.Stream.proj H qs x))"
+      },
+      "component": {
+        "binders": "{K V : Type} [Lean.Grind.Field K] (H : FormalGen.Stream.Space K V) (qs : List V) (hb : FormalGen.Stream.basis H qs) (y x : V) (hy : y ∈ qs)",
+        "lean": "FormalGen.Stream.component",
+        "named": false,
+        "proposition": "H.ip y (FormalGen.Stream.proj H qs x) = H.ip y x"
+      },
+      "coord_inner": {
+        "binders": "{K V : Type} [Lean.Grind.Field K] (H : FormalGen.Stream.Space K V) (star : K → K) (sym : ∀ (x y : V), H.ip x y = star (H.ip y x)) (qs : List V) (x y : V)",
+        "lean": "FormalGen.Stream.coord_inner",
+        "named": false,
+        "proposition": "FormalGen.Stream.dot (List.map star (FormalGen.Stream.coords H qs x)) (FormalGen.Stream.coords H qs y) = H.ip x (FormalGen.Stream.proj H qs y)"
+      },
+      "isometry_on_span": {
+        "binders": "{K V : Type} [Lean.Grind.Field K] (H : FormalGen.Stream.Space K V) (star : K → K) (sym : ∀ (x y : V), H.ip x y = star (H.ip y x)) (qs vs : List V) (h : ∀ (x : V), x ∈ vs → FormalGen.Stream.proj H qs x = x) (x y : V) (hy : FormalGen.Stream.Span H vs y)",
+        "lean": "FormalGen.Stream.isometry_on_span",
+        "named": false,
+        "proposition": "FormalGen.Stream.dot (List.map star (FormalGen.Stream.coords H qs x)) (FormalGen.Stream.coords H qs y) = H.ip x y"
+      },
+      "linearity": {
+        "binders": "{K V : Type} [Lean.Grind.Field K] (H : FormalGen.Stream.Space K V) (qs : List V) (x y : V) (a : K)",
+        "lean": "FormalGen.Stream.linearity",
+        "named": false,
+        "proposition": "FormalGen.Stream.proj H qs H.zero = H.zero ∧ FormalGen.Stream.proj H qs (H.add x y) = H.add (FormalGen.Stream.proj H qs x) (FormalGen.Stream.proj H qs y) ∧ FormalGen.Stream.proj H qs (H.scale a x) = H.scale a (FormalGen.Stream.proj H qs x)"
+      },
+      "on_span": {
+        "binders": "{K V : Type} [Lean.Grind.Field K] (H : FormalGen.Stream.Space K V) (qs vs : List V) (h : ∀ (x : V), x ∈ vs → FormalGen.Stream.proj H qs x = x) {v : V} (hv : FormalGen.Stream.Span H vs v)",
+        "lean": "FormalGen.Stream.on_span",
+        "named": false,
+        "proposition": "FormalGen.Stream.proj H qs v = v"
+      },
+      "orthogonalize": {
+        "binders": "{K V : Type} [Lean.Grind.Field K] (H : FormalGen.Stream.Space K V) (vs : List V)",
+        "lean": "FormalGen.Stream.orthogonalize",
+        "named": false,
+        "proposition": "∃ qs, qs.length ≤ vs.length ∧ FormalGen.Stream.basis H qs ∧ ∀ (x : V), x ∈ vs → FormalGen.Stream.proj H qs x = x"
+      },
+      "perpendicular": {
+        "binders": "{K V : Type} [Lean.Grind.Field K] (H : FormalGen.Stream.Space K V) (qs : List V) (y x : V) (h : ∀ (z : V), z ∈ qs → H.ip y z = 0)",
+        "lean": "FormalGen.Stream.perpendicular",
+        "named": false,
+        "proposition": "H.ip y (FormalGen.Stream.proj H qs x) = 0"
+      },
+      "proj_cons": {
+        "binders": "{K V : Type} [Lean.Grind.Field K] (H : FormalGen.Stream.Space K V) (q : V) (qs : List V) (x : V)",
+        "lean": "FormalGen.Stream.proj_cons",
+        "named": false,
+        "proposition": "FormalGen.Stream.proj H (q :: qs) x = H.add (H.scale (H.ip q x) q) (FormalGen.Stream.proj H qs x)"
+      },
+      "sequential_support": {
+        "binders": "{K V : Type} [Lean.Grind.Field K] (H : FormalGen.Stream.Space K V) (d h : Nat) (code : Nat → Fin d → Fin h → V)",
+        "lean": "FormalGen.Stream.sequential_support",
+        "named": true,
+        "proposition": "∃ frames, ∀ (t : Nat), (frames t).length ≤ d * h ∧ FormalGen.Stream.basis H (frames t) ∧ (∀ (x : V), FormalGen.Stream.Span H (FormalGen.Stream.table (code t)) x → (FormalGen.Stream.coords H (frames t) x).length ≤ d * h ∧ FormalGen.Stream.expand H (frames t) (FormalGen.Stream.coords H (frames t) x) = x) ∧ ∀ (E F : FormalGen.Stream.Branch H) (x y : V), FormalGen.Stream.Span H (FormalGen.Stream.table (code t)) x → FormalGen.Stream.Span H (FormalGen.Stream.table (code t)) y → have z := H.add (E.send x) (F.send y); have out := FormalGen.Stream.update H E F (frames t) (frames (t + 1)) (FormalGen.Stream.coords H (frames t) x) (FormalGen.Stream.coords H (frames t) y); out = FormalGen.Stream.coords H (frames (t + 1)) z ∧ (FormalGen.Stream.Span H (FormalGen.Stream.table (code (t + 1))) z → FormalGen.Stream.expand H (frames (t + 1)) out = z)"
+      },
+      "table_covers": {
+        "binders": "{K V : Type} [Lean.Grind.Field K] (H : FormalGen.Stream.Space K V) {d h : Nat} (c : Fin d → Fin h → V) (i : Fin d) (j : Fin h)",
+        "lean": "FormalGen.Stream.table_covers",
+        "named": false,
+        "proposition": "FormalGen.Stream.Span H (FormalGen.Stream.table c) (c i j)"
+      },
+      "table_size": {
+        "binders": "{V : Type} {d h : Nat} (c : Fin d → Fin h → V)",
+        "lean": "FormalGen.Stream.table_size",
+        "named": false,
+        "proposition": "(FormalGen.Stream.table c).length = d * h"
+      }
+    }
+  }
+}

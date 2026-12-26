@@ -1,0 +1,418 @@
+{
+  "kernel": {
+    "certificate": "08ef5919512706ee6f6e432c8009e6c8c58242c13d0736e3dafb66ec197d3d16",
+    "public": [
+      "FormalGen.Recovery.original_units",
+      "FormalGen.Recovery.eigen_gram",
+      "FormalGen.Recovery.exact_readout",
+      "FormalGen.Recovery.one_new_crossing",
+      "FormalGen.Recovery.repaired_channel",
+      "FormalGen.Recovery.original_ceiling",
+      "FormalGen.Recovery.witness_scores",
+      "FormalGen.Recovery.execution_requires_program",
+      "FormalGen.Recovery.bounded_requires_execution",
+      "FormalGen.Recovery.level_separation",
+      "FormalGen.Recovery.claim_000",
+      "FormalGen.Recovery.claim_001",
+      "FormalGen.Recovery.claim_002",
+      "FormalGen.Recovery.claim_003",
+      "FormalGen.Recovery.claim_004",
+      "FormalGen.Recovery.claim_005",
+      "FormalGen.Recovery.claim_006",
+      "FormalGen.Recovery.claim_007",
+      "FormalGen.Recovery.claim_008"
+    ],
+    "kernel": "lean_kernel_verified",
+    "source_bytes": 14446,
+    "axiom_report": "a1b1250f91a008f72673ec0b0e6c9ada7a244f26b6366a1bb11e875fdbc3061e"
+  },
+  "cases": [
+    {
+      "request": {
+        "code": "original",
+        "target": "1",
+        "program": {
+          "inputs": [
+            "q2",
+            "q3"
+          ],
+          "gates": [
+            "cz23"
+          ]
+        },
+        "budget": {
+          "sender_h": 5,
+          "sender_two": 6,
+          "receiver_two": 2,
+          "sent_qubits": 1,
+          "bell_pairs": 1,
+          "receiver_peak_qubits": 2,
+          "borrowed_qubits": 0,
+          "retired_qubits": 3
+        }
+      },
+      "ceiling": "1/2",
+      "achieved": "1/2",
+      "bill": {
+        "sender_h": 4,
+        "sender_two": 5,
+        "receiver_two": 1,
+        "sent_qubits": 1,
+        "bell_pairs": 1,
+        "receiver_peak_qubits": 2,
+        "borrowed_qubits": 0,
+        "retired_qubits": 3
+      },
+      "over": [],
+      "reasons": [
+        "target_above_channel_ceiling",
+        "program_below_target"
+      ],
+      "levels": {
+        "theoretical": false,
+        "executable": false,
+        "bounded": false
+      },
+      "theorem": "FormalGen.Recovery.claim_000"
+    },
+    {
+      "request": {
+        "code": "original",
+        "target": "1/2",
+        "program": {
+          "inputs": [
+            "q2",
+            "q3"
+          ],
+          "gates": [
+            "cz23"
+          ]
+        },
+        "budget": {
+          "sender_h": 5,
+          "sender_two": 6,
+          "receiver_two": 2,
+          "sent_qubits": 1,
+          "bell_pairs": 1,
+          "receiver_peak_qubits": 2,
+          "borrowed_qubits": 0,
+          "retired_qubits": 3
+        }
+      },
+      "ceiling": "1/2",
+      "achieved": "1/2",
+      "bill": {
+        "sender_h": 4,
+        "sender_two": 5,
+        "receiver_two": 1,
+        "sent_qubits": 1,
+        "bell_pairs": 1,
+        "receiver_peak_qubits": 2,
+        "borrowed_qubits": 0,
+        "retired_qubits": 3
+      },
+      "over": [],
+      "reasons": [],
+      "levels": {
+        "theoretical": true,
+        "executable": true,
+        "bounded": true
+      },
+      "theorem": "FormalGen.Recovery.claim_001"
+    },
+    {
+      "request": {
+        "code": "repaired",
+        "target": "1",
+        "program": null,
+        "budget": {
+          "sender_h": 5,
+          "sender_two": 6,
+          "receiver_two": 2,
+          "sent_qubits": 1,
+          "bell_pairs": 1,
+          "receiver_peak_qubits": 2,
+          "borrowed_qubits": 0,
+          "retired_qubits": 3
+        }
+      },
+      "ceiling": "1",
+      "achieved": null,
+      "bill": null,
+      "over": [],
+      "reasons": [
+        "no_receiver"
+      ],
+      "levels": {
+        "theoretical": true,
+        "executable": false,
+        "bounded": false
+      },
+      "theorem": "FormalGen.Recovery.claim_002"
+    },
+    {
+      "request": {
+        "code": "repaired",
+        "target": "1",
+        "program": {
+          "inputs": [
+            "q2",
+            "q3",
+            "ref"
+          ],
+          "gates": [
+            "cx23",
+            "cz23"
+          ]
+        },
+        "budget": {
+          "sender_h": 5,
+          "sender_two": 6,
+          "receiver_two": 2,
+          "sent_qubits": 1,
+          "bell_pairs": 1,
+          "receiver_peak_qubits": 2,
+          "borrowed_qubits": 0,
+          "retired_qubits": 3
+        }
+      },
+      "ceiling": "1",
+      "achieved": null,
+      "bill": null,
+      "over": [],
+      "reasons": [
+        "receiver_port_mismatch"
+      ],
+      "levels": {
+        "theoretical": true,
+        "executable": false,
+        "bounded": false
+      },
+      "theorem": "FormalGen.Recovery.claim_003"
+    },
+    {
+      "request": {
+        "code": "repaired",
+        "target": "1",
+        "program": {
+          "inputs": [
+            "snapshot"
+          ],
+          "gates": [
+            "cx23",
+            "cz23"
+          ]
+        },
+        "budget": {
+          "sender_h": 5,
+          "sender_two": 6,
+          "receiver_two": 2,
+          "sent_qubits": 1,
+          "bell_pairs": 1,
+          "receiver_peak_qubits": 2,
+          "borrowed_qubits": 0,
+          "retired_qubits": 3
+        }
+      },
+      "ceiling": "1",
+      "achieved": null,
+      "bill": null,
+      "over": [],
+      "reasons": [
+        "receiver_port_mismatch"
+      ],
+      "levels": {
+        "theoretical": true,
+        "executable": false,
+        "bounded": false
+      },
+      "theorem": "FormalGen.Recovery.claim_004"
+    },
+    {
+      "request": {
+        "code": "repaired",
+        "target": "1",
+        "program": {
+          "inputs": [
+            "q2",
+            "q3"
+          ],
+          "gates": [
+            "cx23"
+          ]
+        },
+        "budget": {
+          "sender_h": 5,
+          "sender_two": 6,
+          "receiver_two": 2,
+          "sent_qubits": 1,
+          "bell_pairs": 1,
+          "receiver_peak_qubits": 2,
+          "borrowed_qubits": 0,
+          "retired_qubits": 3
+        }
+      },
+      "ceiling": "1",
+      "achieved": "1/2",
+      "bill": {
+        "sender_h": 5,
+        "sender_two": 6,
+        "receiver_two": 1,
+        "sent_qubits": 1,
+        "bell_pairs": 1,
+        "receiver_peak_qubits": 2,
+        "borrowed_qubits": 0,
+        "retired_qubits": 3
+      },
+      "over": [],
+      "reasons": [
+        "program_below_target"
+      ],
+      "levels": {
+        "theoretical": true,
+        "executable": false,
+        "bounded": false
+      },
+      "theorem": "FormalGen.Recovery.claim_005"
+    },
+    {
+      "request": {
+        "code": "repaired",
+        "target": "1",
+        "program": {
+          "inputs": [
+            "q2",
+            "q3"
+          ],
+          "gates": [
+            "cx23",
+            "cz23"
+          ]
+        },
+        "budget": null
+      },
+      "ceiling": "1",
+      "achieved": "1",
+      "bill": {
+        "sender_h": 5,
+        "sender_two": 6,
+        "receiver_two": 2,
+        "sent_qubits": 1,
+        "bell_pairs": 1,
+        "receiver_peak_qubits": 2,
+        "borrowed_qubits": 0,
+        "retired_qubits": 3
+      },
+      "over": [],
+      "reasons": [
+        "no_budget"
+      ],
+      "levels": {
+        "theoretical": true,
+        "executable": true,
+        "bounded": false
+      },
+      "theorem": "FormalGen.Recovery.claim_006"
+    },
+    {
+      "request": {
+        "code": "repaired",
+        "target": "1",
+        "program": {
+          "inputs": [
+            "q2",
+            "q3"
+          ],
+          "gates": [
+            "cx23",
+            "cz23"
+          ]
+        },
+        "budget": {
+          "sender_h": 5,
+          "sender_two": 6,
+          "receiver_two": 1,
+          "sent_qubits": 1,
+          "bell_pairs": 1,
+          "receiver_peak_qubits": 2,
+          "borrowed_qubits": 0,
+          "retired_qubits": 3
+        }
+      },
+      "ceiling": "1",
+      "achieved": "1",
+      "bill": {
+        "sender_h": 5,
+        "sender_two": 6,
+        "receiver_two": 2,
+        "sent_qubits": 1,
+        "bell_pairs": 1,
+        "receiver_peak_qubits": 2,
+        "borrowed_qubits": 0,
+        "retired_qubits": 3
+      },
+      "over": [
+        "receiver_two"
+      ],
+      "reasons": [
+        "budget_exceeded"
+      ],
+      "levels": {
+        "theoretical": true,
+        "executable": true,
+        "bounded": false
+      },
+      "theorem": "FormalGen.Recovery.claim_007"
+    },
+    {
+      "request": {
+        "code": "repaired",
+        "target": "1",
+        "program": {
+          "inputs": [
+            "q2",
+            "q3"
+          ],
+          "gates": [
+            "cx23",
+            "cz23"
+          ]
+        },
+        "budget": {
+          "sender_h": 5,
+          "sender_two": 6,
+          "receiver_two": 2,
+          "sent_qubits": 1,
+          "bell_pairs": 1,
+          "receiver_peak_qubits": 2,
+          "borrowed_qubits": 0,
+          "retired_qubits": 3
+        }
+      },
+      "ceiling": "1",
+      "achieved": "1",
+      "bill": {
+        "sender_h": 5,
+        "sender_two": 6,
+        "receiver_two": 2,
+        "sent_qubits": 1,
+        "bell_pairs": 1,
+        "receiver_peak_qubits": 2,
+        "borrowed_qubits": 0,
+        "retired_qubits": 3
+      },
+      "over": [],
+      "reasons": [],
+      "levels": {
+        "theoretical": true,
+        "executable": true,
+        "bounded": true
+      },
+      "theorem": "FormalGen.Recovery.claim_008"
+    }
+  ],
+  "source_sha256": "4a995c648aade4654b112c5bbd3aa672fb3eff174543ec63e04bc50fa37f5efa",
+  "experiment_source": "27ceaa698159d216c76e259ac876cd5d238e1d9fac679974294055f1834eefcf",
+  "receiver_source": "790c35d491edce7850ac1ea4664654c3efa4403be1c84fc2ecf74afb2ac136b9",
+  "scope": "Full survivor port for theory, supplied program for execution and budget."
+}

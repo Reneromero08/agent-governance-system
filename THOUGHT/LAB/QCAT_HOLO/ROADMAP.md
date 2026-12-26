@@ -22,6 +22,10 @@ Research-Gate: diagnostic roadmap and prior evidence only. No new performance cl
 
 - [x] 📌 **KBQA · P0 Experiment 32 · `32_traversable_wormhole` · [Recovery replayed](q57_recovery/exp32/README.md).** [Goal](q57_recovery/exp32/GOAL.md) · [Interactive diary](q57_recovery/exp32/explorer.html) · [Board](../_refactor/handoffs/KBQA-20261226084407.md) · [Maximum fidelity correction](q57_recovery/exp32/MARGINAL.md). Bob retained only X in the original. One added coupling and a basis change before loss made exact recovery possible. The three-qubit receiver worked on 32 new codes. Ordinary compression matched it and the timing gate stopped local tuning.
 
+### 📌 P0 FormalGen · KBQA · Recovery certificates
+
+- [x] 📌 **KBQA · [P0 recovery certificates verified](../FORMALGEN/RECOVERY.md).** [Four Lean results](../FORMALGEN/formalgen/recovery_catalogue.json) · [Nine decisions](../FORMALGEN/recovery_receipt.json) · [Board](../_refactor/handoffs/KBQA-20261226090512.md). FormalGen now separates attainable Bell overlap, a working survivor-only program and an explicit resource budget. The sequential bound concerns retained support. The Experiment 32 timing stop stands.
+
 ### 📌 Wave 13 · KBQA · QCH theorem library and blind transfer in FormalGen
 
 - [x] 📌 **KBQA · library integrated and trial replayed.** [Persistent goal](wave13_transfer/GOAL.md)

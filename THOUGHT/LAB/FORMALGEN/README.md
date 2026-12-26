@@ -5,6 +5,11 @@ connections with HiGHS, checks witness values using exact rationals, and
 asks Lean to verify concrete arithmetic on selected paths. It also checks
 that evidence still matches the mechanism and numerical results that sealed it.
 
+📌 **P0 · [Recovery certificates](RECOVERY.md)**. Experiment 32 adds four
+Lean results and separates theoretical attainability, executable recovery
+on the surviving registers and recovery within an explicit resource budget.
+Run `python3 -B -m FORMALGEN.formalgen.recovery --demo` from the Lab root.
+
 The design is an adaptation of Marom & Buehler, `arXiv:2611.41809v1` ("FormalGen"),
 applied to AGS/THOUGHT/LAB and chained to the Lab's
 `thought.catalytic_receipt.v1` custody primitive.
@@ -138,6 +143,12 @@ For a new application, pass trusted Lean source to
 its dependency. The [worked example](../QCAT_HOLO/wave13_transfer/README.md)
 separates the proof from calibration and independent tests of the premises.
 Existing measured mechanisms still require their own evidence seals.
+
+The [recovery extension](formalgen/recovery_library.py) reuses this provider
+without changing the frozen Wave 13 catalogue. It also checks exact
+receiver programs against the original integer simulator. Use
+`python3 -B -m FORMALGEN.formalgen.recovery --verify` to recheck every
+recovery statement and its axiom report with the pinned kernel.
 
 ### Compass observations
 

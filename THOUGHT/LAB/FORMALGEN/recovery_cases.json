@@ -1,0 +1,11 @@
+[
+  {"code":"original","target":"1","program":{"inputs":["q2","q3"],"gates":["cz23"]},"budget":{"sender_h":5,"sender_two":6,"receiver_two":2,"sent_qubits":1,"bell_pairs":1,"receiver_peak_qubits":2,"borrowed_qubits":0,"retired_qubits":3}},
+  {"code":"original","target":"1/2","program":{"inputs":["q2","q3"],"gates":["cz23"]},"budget":{"sender_h":5,"sender_two":6,"receiver_two":2,"sent_qubits":1,"bell_pairs":1,"receiver_peak_qubits":2,"borrowed_qubits":0,"retired_qubits":3}},
+  {"code":"repaired","target":"1","program":null,"budget":{"sender_h":5,"sender_two":6,"receiver_two":2,"sent_qubits":1,"bell_pairs":1,"receiver_peak_qubits":2,"borrowed_qubits":0,"retired_qubits":3}},
+  {"code":"repaired","target":"1","program":{"inputs":["q2","q3","ref"],"gates":["cx23","cz23"]},"budget":{"sender_h":5,"sender_two":6,"receiver_two":2,"sent_qubits":1,"bell_pairs":1,"receiver_peak_qubits":2,"borrowed_qubits":0,"retired_qubits":3}},
+  {"code":"repaired","target":"1","program":{"inputs":["snapshot"],"gates":["cx23","cz23"]},"budget":{"sender_h":5,"sender_two":6,"receiver_two":2,"sent_qubits":1,"bell_pairs":1,"receiver_peak_qubits":2,"borrowed_qubits":0,"retired_qubits":3}},
+  {"code":"repaired","target":"1","program":{"inputs":["q2","q3"],"gates":["cx23"]},"budget":{"sender_h":5,"sender_two":6,"receiver_two":2,"sent_qubits":1,"bell_pairs":1,"receiver_peak_qubits":2,"borrowed_qubits":0,"retired_qubits":3}},
+  {"code":"repaired","target":"1","program":{"inputs":["q2","q3"],"gates":["cx23","cz23"]},"budget":null},
+  {"code":"repaired","target":"1","program":{"inputs":["q2","q3"],"gates":["cx23","cz23"]},"budget":{"sender_h":5,"sender_two":6,"receiver_two":1,"sent_qubits":1,"bell_pairs":1,"receiver_peak_qubits":2,"borrowed_qubits":0,"retired_qubits":3}},
+  {"code":"repaired","target":"1","program":{"inputs":["q2","q3"],"gates":["cx23","cz23"]},"budget":{"sender_h":5,"sender_two":6,"receiver_two":2,"sent_qubits":1,"bell_pairs":1,"receiver_peak_qubits":2,"borrowed_qubits":0,"retired_qubits":3}}
+]
