@@ -839,6 +839,12 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
                 raise ValueError(f"Stale link at {path}. Rebuild before tracing.")
             if basis == "xerj_review" and not current(str(XERJ_LINKS)):
                 raise ValueError("Reviewed links changed since indexing. Refresh before tracing.")
+            if kind == "holo_generated":
+                src, dst = (item, path) if outward else (path, item)
+                pin = db.execute("SELECT sha FROM holo_pins WHERE src=? AND dst=? AND field=?",
+                                 (src, dst, detail)).fetchone()
+                if not pin or evidence_links.generated_sources(db, ROOT).get(dst) != pin[0]:
+                    raise ValueError(f"Stale generated input at {src}. Recheck its sources.")
             if kind in evidence_links.TRANSFER_KINDS:
                 name = detail.split("/", 1)[0]
                 if name not in reviewed:
@@ -864,7 +870,7 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
                 extra = db.execute("SELECT ptr FROM receipt_fields WHERE src=? AND dst=? AND primary_ptr=? AND ptr!=?",
                                    (*pair, detail, detail))
                 label += " " + ", ".join([detail, *(p for p, in extra)])
-            elif kind in ("cites_theorem", "hash_ref", "replay_pin", "holo_input") or kind in evidence_links.TRANSFER_KINDS:
+            elif kind in ("cites_theorem", "hash_ref", "replay_pin", "holo_input", "holo_generated") or kind in evidence_links.TRANSFER_KINDS:
                 label += " " + detail
             step = (f" -[{label}]-> " if outward else f" <-[{label}]- ") + path
             queue.append((path, chain + (step,)))

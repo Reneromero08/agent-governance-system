@@ -22,6 +22,55 @@ def seal(coords):
     return json.dumps(obj).encode()
 
 
+class SchoolInputs(unittest.TestCase):
+    def test_original_sources_and_generator_invalidation(self):
+        from _tools import compass_inventory
+
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        graph = live.graph.Graph(db, set(links.SOURCE_RECORDS))
+        files = set(links.SOURCE_RECORDS)
+        for path, pin in links.SOURCE_RECORDS.items():
+            blob = (live.ROOT / path).read_bytes()
+            self.assertEqual(digest(blob), pin)
+            links.record(graph, path, blob)
+        self.assertFalse(list(db.execute("SELECT * FROM gaps")))
+        self.assertEqual(db.execute("SELECT count(*) FROM holo_pins").fetchone()[0], 311)
+        files.update(Path(p) for p, in db.execute("SELECT DISTINCT dst FROM holo_pins"))
+        files.update(p for p, _ in links.GENERATORS)
+        for path in files:
+            db.execute("INSERT INTO files(path,sha,tracked,bytes) VALUES(?,?,1,1)",
+                       (str(path), digest((live.ROOT / path).read_bytes())))
+        links.link(graph, live.ROOT, live.graph.git)
+        self.assertFalse(list(db.execute("SELECT * FROM gaps")))
+        self.assertEqual(db.execute("SELECT count(*) FROM edges WHERE kind='holo_input'").fetchone()[0], 303)
+        def generated():
+            rows = compass_inventory.inventory(db)["inventory"]
+            return [i for r in rows for i in r["inputs"] if i["state"] == "generated"]
+        self.assertEqual(len(generated()), 8)
+        self.assertEqual(len({i["sha256"] for i in generated()}), 3)
+        record = links.SCHOOLS[68] / "school68.holo"
+        with patch.object(links, "generated_sources", return_value={}):
+            with self.assertRaisesRegex(ValueError, "Stale generated"):
+                list(live.graph.trace(db, str(record), True, 1, ["holo_generated"], 10))
+        # Simulate incremental relinking after the intermediate adapter changes.
+        db.execute("UPDATE files SET sha='changed' WHERE path=?", (str(links.GENERATORS[2][0]),))
+        db.execute("DELETE FROM edges WHERE basis='sha256'")
+        links.link(graph, live.ROOT, live.graph.git)
+        self.assertEqual({Path(i["path"]).name for i in generated()}, {"search66.py"})
+        gaps = [d for d, in db.execute("SELECT detail FROM gaps WHERE reason='holo pin drift'")]
+        self.assertEqual(sum(d.startswith("generated/") for d in gaps), 4)
+        self.assertEqual(gaps.count(str(links.GENERATORS[2][0])), 3)
+
+    def test_resealed_record_cannot_inherit_reviewed_roles(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        graph = live.graph.Graph(db, set())
+        links.record(graph, next(iter(links.SOURCE_RECORDS)), seal(dict(sources=[digest(b"x")])))
+        self.assertFalse(list(db.execute("SELECT * FROM holo_pins")))
+        self.assertTrue(db.execute("SELECT 1 FROM gaps WHERE reason='invalid holo input'").fetchone())
+
+
 class CompoundCitationTests(unittest.TestCase):
     def test_exact_pins_and_incremental_expiry(self):
         db = sqlite3.connect(":memory:")

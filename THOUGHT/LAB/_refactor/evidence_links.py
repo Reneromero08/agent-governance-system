@@ -228,6 +228,147 @@ def sums(graph, src, data):
                          (str(src), pointer, str(src.parent / name), pointer))
 
 
+# Only these sealed originals use role names, ordinal predictions and nested
+# maps. The original SHA fields stay authoritative. Never search by basename.
+EXPANDING = COMPASS / "self_expanding_compass"
+SCHOOLS = {
+    52: EXPANDING / "buying_only_what_matters",
+    53: EXPANDING / "generating_challengers",
+    54: EXPANDING / "learning_when_to_look",
+    55: EXPANDING / "questioning_the_clock",
+    56: EXPANDING / "combining_contradictions",
+    57: EXPANDING / "generating_its_own_tests",
+    58: EXPANDING / "learning_to_test_its_clock",
+    59: EXPANDING / "learning_to_question_agreement",
+    60: EXPANDING / "inventing_a_reference",
+    61: EXPANDING / "learning_what_must_be_known",
+    62: EXPANDING / "learning_to_invent_measurements",
+    63: EXPANDING / "learning_to_choose_instruments",
+    64: EXPANDING / "learning_to_question_the_instrument",
+    65: EXPANDING / "learning_to_correct_the_reading",
+    66: EXPANDING / "learning_which_change_to_make",
+    67: EXPANDING / "learning_from_equivalent_worlds",
+    68: EXPANDING / "learning_to_escape",
+}
+SOURCE_RECORDS = {
+    SCHOOLS[52] / "audit52.holo": "d655e5ea75f2eeea7e1f447c0d0bf06a837fdd6f9d999e6af5e9020205ef1398",
+    SCHOOLS[52] / "results52.holo": "f90e1198b277e6f4273030520df5cc1f7cad5dc514a4cbdda9c933785112f213",
+    SCHOOLS[53] / "results53.holo": "7ac5f5206c46b30eb7fa092fe1e657ad2b20bfc6d12363e3bd999c66ebb9e58b",
+    SCHOOLS[54] / "results54.holo": "567b4a1bdfa65dfd7551c74a4f7a2fa3fc689fbb907e12b69e18816a4ef7dec3",
+    SCHOOLS[55] / "results55.holo": "f262d8089b6f002d38d8f19af64a767a45737ac696f592e3d23b3b00ddff7b4a",
+    SCHOOLS[56] / "results56.holo": "5096004ea803113e596c9e804d3a5e94246c15ba03402affd28dbb9543540a29",
+    SCHOOLS[57] / "results57.holo": "303c648b77b3b0ac2d587be93cedc313336f6bcaf356cf490c17af945b4d4aa1",
+    SCHOOLS[58] / "results58.holo": "fbe276b900c213a10f528b299b734c9c0b176184f5900bfd9368b395884ab79b",
+    SCHOOLS[59] / "results59.holo": "457ca419e2c724c51dde7bcd5b42a3970609eb1fc187eddad5879c571b8e7559",
+    SCHOOLS[60] / "results60.holo": "ef483071cf6b332651e4da7bd1a3d0b0f01b2c03d37da13ebb8e010f12af6e38",
+    SCHOOLS[61] / "fallback61.holo": "edbc77a031245478c72efd070110665bd7835d977e4e055bbed7289750dd57c5",
+    SCHOOLS[61] / "results61.holo": "1bb74b9dd31915fd3d4fe5c78cf2e583b6c641896a92de3185f391a48b84f520",
+    SCHOOLS[62] / "plans62.holo": "b9709b6e083f04b417146c1f82ca390468731cec46aa7da66424a142a693a370",
+    SCHOOLS[64] / "results64.holo": "5afaeb6f1c6a6102d1d7f3542c0b453d94612a85f7ebbe58606304cb0c95872d",
+    SCHOOLS[64] / "school64.holo": "ab84fea01d9bf224bcaf2cfa55122eae516da19de6bc7d1d913acb6b958c7870",
+    SCHOOLS[65] / "results65.holo": "1fa308facafa3a3a191d245519995e12e4f883cf928b1bec50c92f6b2d6b554b",
+    SCHOOLS[66] / "results66.holo": "bd301f43ec04f387ff5f4bf75ca4ed0639bbde4ba05d2feb7b0eda38d81699f1",
+    SCHOOLS[66] / "school66.holo": "8652662f46c622288037dfa59724616e6d6578b37fb109e5f31a7caafddd7fa0",
+    SCHOOLS[67] / "results67.holo": "f48c7c267404f39896e8a134e96814ff70942be2b2d348acdf3a4f7d884b0457",
+    SCHOOLS[67] / "school67.holo": "8945d7b7646a494905880fecab3b578d17e5f97cb090cec7944179f0de14127e",
+    SCHOOLS[68] / "school68.holo": "cb814eefe54e30bf091dc9f8204d21a33fab8d610db1740180256b31e33eae73",
+}
+GENERATORS = (
+    (SCHOOLS[65] / "solver65.cpp", "3109a4b7abc8a0f096340784182c61ed9c18b35f58ee29b3a8b0d6c96a00d993"),
+    (SCHOOLS[66] / "search66.py", "8f38eb8ad4c352b12b733dcfc2ba2fc41c9eb41446c891ebba6fc780456a95e6"),
+    (SCHOOLS[66] / "origin66.py", "75d6a0bcebaa030ae724e5ebc8dd13ade88b60a926760f7ac9b6c68e756a3db5"),
+    (SCHOOLS[67] / "search67.py", "68a843d9f29c87b53ae49dff7531fcc39a2a79abc94eecfe0218593d059baa00"),
+    (SCHOOLS[68] / "fold68.py", "a0108832d8e567799a3c89ec8f37a69523090319c963e7804b64f7465596e936"),
+)
+GROUPS = {"parent": 61, "legacy": 62, "files": 62, "reuse": 63, "ancestor": 63,
+          "source": 64, "src": 64, "frozen": 64, "current": 65, "old": 65, "hooks": 66,
+          "local": 66, "grader": 67, "deps": 67}
+WALL_BENCH = COMPASS / "neon_compass_aids/wall_followups/wall4_noisy_3xor_lpn_benchmark.py"
+ROLES = {"history": SCHOOLS[61] / "oppose61.holo", "atlas": COMPASS / "discovery_law/independent.py",
+         "records": COMPASS / "checking_the_instrument/records.jsonl",
+         "triple": WALL_BENCH, "topology": WALL_BENCH, "result": SCHOOLS[65] / "results65.holo"}
+GENERATED = {"derived": GENERATORS[1][0], "compiled_source": GENERATORS[3][0], "engine": GENERATORS[4][0]}
+
+
+def school_inputs(src, values, trail=()):
+    """Preserve every nested field, including repeated references in inherited records."""
+    number = int(src.stem[-2:])
+    if not trail and isinstance(values, list):
+        for i, value in enumerate(values):
+            yield src.parent / f"predict{number}_{i}.holo", f"sources/{i}", value
+        return
+    for key, value in values.items():
+        if not member(key, 0) or "/" in key:
+            raise ValueError("invalid source key")
+        if isinstance(value, dict):
+            yield from school_inputs(src, value, (*trail, key))
+            continue
+        field = "/".join(("sources", *trail, key))
+        if key in GENERATED:
+            yield GENERATED[key], "generated/" + field, value
+            continue
+        if key in ROLES:
+            path = ROLES[key]
+        elif key in ("prior", "parent"):
+            parent = 66 if "training" in trail else number - 1
+            path = SCHOOLS[parent] / f"reader{parent}.holo"
+        else:
+            group = trail[-1]
+            if group == "here":
+                school = 67 if "training" in trail else number
+            elif group == "source" and number == 62:
+                school = 62
+            else:
+                school = GROUPS[group]
+            path = SCHOOLS[school] / key
+        yield path, field, value
+
+
+def generated_sources(db, root):
+    """Rebuild three C++ byte sequences from pinned literal edits. No imports or compilation."""
+    outputs = {}
+    for path, pin in GENERATORS:
+        source = root / path
+        row = db.execute("SELECT sha FROM files WHERE path=? AND tracked=1", (str(path),)).fetchone()
+        if (not row or row[0] != pin or source.resolve() != source or not source.is_file()
+                or source.stat().st_size > MAX_BYTES):
+            break
+        data = source.read_bytes()
+        if hashlib.sha256(data).hexdigest() != pin:
+            break
+        if path.suffix == ".cpp":
+            raw = data
+            continue
+        function, = (node for node in ast.parse(data).body
+                     if isinstance(node, ast.FunctionDef) and node.name == "extension")
+        if path.name == "origin66.py":
+            # The intermediate adapter uses one literal replace instead of patch().
+            a = ast.literal_eval(function.body[1].value)
+            b = ast.literal_eval(function.body[-1].value.args[1])
+            if raw.count(a) != 1:
+                raise ValueError("choice anchor drift")
+            raw = raw.replace(a, b)
+            continue
+        for node in function.body:
+            if not isinstance(node, ast.Expr):
+                continue
+            call = node.value
+            # The first stage checks solver65.cpp, already pinned above.
+            if path == GENERATORS[1][0] and node is function.body[1]:
+                continue
+            if not (isinstance(call, ast.Call) and isinstance(call.func, ast.Name)
+                    and call.func.id == "patch" and not call.keywords):
+                raise ValueError("unexpected source operation")
+            a, b = (ast.literal_eval(arg) for arg in call.args)
+            if isinstance(a, str):
+                a, b = a.encode(), b.encode()
+            if raw.count(a) != 1:
+                raise ValueError("source anchor drift")
+            raw = raw.replace(a, b)
+        outputs[str(path)] = hashlib.sha256(raw).hexdigest()
+    return outputs
+
+
 def record(graph, src, data):
     """Only allow canonical paths relative to the producer, including sibling inputs."""
     for header, kind in ((b"HFS4\x04\0\0\0", "HFS4"), (b"HFS5\0\0\0\0\x05\0\0\0", "HFS5")):
@@ -246,6 +387,16 @@ def record(graph, src, data):
                 graph.pins.setdefault((src, value), []).append("/geometry/coordinates/" + field)
         for field in ("sources", "runtime", "source"):
             group = body.get(field, {})
+            if field == "sources" and src in SOURCE_RECORDS:
+                if hashlib.sha256(data).hexdigest() != SOURCE_RECORDS[src]:
+                    graph.gap(src, 0, "invalid holo input", "reviewed source record changed")
+                    continue
+                pins = list(school_inputs(src, group))
+                if not pins or any(not isinstance(h, str) or not SHA.fullmatch(h) for _, _, h in pins):
+                    raise ValueError("invalid school source")
+                graph.db.executemany("INSERT INTO holo_pins VALUES(?,?,?,?)",
+                                     ((str(src), str(dst), ptr, h) for dst, ptr, h in pins))
+                continue
             if field == "source" and not isinstance(group, dict):
                 continue
             if not isinstance(group, dict):
@@ -402,10 +553,22 @@ def link(graph, root, git):
         records = {}
         history.clear()
         graph.gap(REGISTRY, 0, "invalid research registry", str(exc)[:120])
-    for src, dst, field, expected, actual, record_sha in db.execute("""
-        SELECT h.src,h.dst,h.field,h.sha,d.sha,s.sha FROM holo_pins h
+    generated = None
+    for src, dst, field, expected, actual, record_sha, tracked in db.execute("""
+        SELECT h.src,h.dst,h.field,h.sha,d.sha,s.sha,d.tracked FROM holo_pins h
         JOIN files s ON s.path=h.src LEFT JOIN files d ON d.path=h.dst"""):
-        if actual == expected:
+        if field.startswith("generated/"):
+            if generated is None:
+                try:
+                    generated = generated_sources(db, root)
+                except errors:
+                    generated = {}
+            if generated.get(dst) == expected and SOURCE_RECORDS.get(Path(src)) == record_sha:
+                graph.add(src, dst, "holo_generated", "sha256", detail=field)
+            else:
+                graph.gap(src, 0, "holo pin drift", field)
+            continue
+        if actual == expected and tracked:
             graph.add(src, dst, "holo_input", "sha256", detail=field)
             continue
         revision = history.get((src, dst, expected, record_sha))

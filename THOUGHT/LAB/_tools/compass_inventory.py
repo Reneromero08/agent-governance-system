@@ -14,6 +14,8 @@ def inventory(db):
         rows[name] = dict(path=name[len(ROOT):], sha256=digest, bytes=size,
                           inputs=[], references=[], manifests=[], warnings=[], consumers=set())
     copies = Counter(r["sha256"] for r in rows.values() if r["sha256"])
+    generated = set(db.execute("SELECT src,dst,detail FROM edges "
+                               "WHERE kind='holo_generated' AND basis='sha256'"))
     for src, dst, field, wanted, actual, revision_id in db.execute("""
         SELECT p.src,p.dst,p.field,p.sha,f.sha,h.revision FROM holo_pins p
         LEFT JOIN files f ON p.dst=f.path AND f.tracked=1
@@ -21,6 +23,8 @@ def inventory(db):
         ORDER BY p.src,p.dst,p.field"""):
         if src in rows:
             state = "indexed" if wanted == actual else "historical" if revision_id else "unresolved"
+            if field.startswith("generated/"):
+                state = "generated" if (src, dst, field) in generated else "unresolved"
             rows[src]["inputs"].append(dict(path=dst, field=field, sha256=wanted,
                                             state=state, revision=revision_id))
     for src, reason, detail in db.execute("SELECT src,reason,detail FROM gaps ORDER BY src,reason,detail"):
@@ -67,6 +71,9 @@ def display(report, limit):
     yield (f"{sum(len(r['references']) for r in rows)} content references | "
            f"{sum(bool(r['manifests']) for r in rows)} cartridges with named checksums | "
            f"{sum(bool(r['consumers']) and not r['inputs'] for r in rows)} used without input pins")
+    rebuilt = [i["sha256"] for r in rows for i in r["inputs"] if i["state"] == "generated"]
+    if rebuilt:
+        yield f"{len(set(rebuilt))} generated source digests verified at {len(rebuilt)} fields"
     yield "Indexed input checks only. Replay and archive eligibility remain unverified."
     def priority(row):
         return (not any(i["state"] == "unresolved" for i in row["inputs"]), -row["bytes"])
