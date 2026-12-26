@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/101",
+  "change": "Stop timing and localization studies. Use the sealed 101 instrument unchanged as a source of live incidents and causal landmarks. Produce a single exact state correction across simultaneous obligations. When two failed attempts diverge under a shared addition, turn the hidden difference into the next experiment.",
+  "objective": "Send a small patch for a rounded local V4 deployment that simultaneously restores all exposed terminal answers, including previously passing guard cases, and check its behavior on fresh held-back incidents.",
+  "metric": "Total corrected state entries across six cold senders per panel for exact visible restoration. Each entry costs ten bytes plus a fixed two byte count per sender. Charge the entire assay, all search and final checks. Report disjoint transfer separately.",
+  "direction": "min",
+  "mechanism": "Learn executable suffixes of an experiment under set union from witnessed failures of interchangeability. Reapply the inherited contrast reducer recursively to the resulting observer. Reuse any certified smaller solution as the next search domain. No stage count target in the search.",
+  "baseline": "Best per panel of direct rollback of marked entries then linear completion, hierarchical deletion, ddmin, divide-and-conquer conflict minimization, pure random ordering, prior removal, context removal, first discovery only, shuffled landmarks, and original state.",
+  "baseline_reason": "Generic delta debugging, a small set of original scalar values or the always available original state may already be sufficient. Give minimizers the same regression obligations, storage path, landmarks and call allowance.",
+  "prediction": "Save at least six corrected scalars against the best alternative and three over all causal controls per panel. Require two nested measured failures of substitution retained in a smaller successful patch on three or more senders per panel. No visible regressions.",
+  "falsifier": "Stop on any missing effect, control, certification, source, transfer, resource or replay fault. A conditional solution has no unconditional deployment claim. One trial and no local tuning.",
+  "intervention": "Minimum nonnegative entry savings over no inherited priorities, permuted marks, context removal, or first discovery rollback. Independently replay the context collisions and ablate the promoted changes on the chosen patch.",
+  "negative_control": "No patch or failure on the unchanged original pair. Every selected patch must reapply from cold storage and restore every visible terminal answer and each native inverse.",
+  "uncertainty_method": "Exact finite checks on a fixed stream of CPU captures with per-panel paired costs, all methods on identical observations and workflows. No extrapolation to population risk.",
+  "min_effect": 6,
+  "min_signal": 3,
+  "max_noise": 0,
+  "caps": {
+    "senders": 6,
+    "terminal calls": 33000,
+    "search batches per sender": 128,
+    "patch bytes per sender": 10000,
+    "wall seconds": 1800,
+    "peak RSS MiB": 4096
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "ordinary-recast-271102",
+    "analytic-recast-277102"
+  ]
+}
