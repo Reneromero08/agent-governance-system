@@ -36,8 +36,9 @@ to `LISTING_NOTICES` in [board_digest.py](../board_digest.py). Add the same
 filename to the Lab Git ignore and this directory's ripgrep exceptions.
 The watcher checks all the backlinks and versions. If any no longer match,
 an existing notice displays an inactive warning. The text files stay local
-and outside card and draft counts. [Client read hooks](../BOARD_READ_HOOKS.md)
-remain unconfigured for the board.
+and outside card and draft counts. The [Antigravity pilot](../BOARD_READ_HOOKS.md)
+adds one attribution line to direct reads of the two affected cards in
+the selected CatOS conversation. Other clients still use plain Markdown.
 
 ```sh
 feed=_refactor/.board-local/FEED.md
