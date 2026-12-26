@@ -535,8 +535,8 @@
       "kind": "reuse",
       "topics": "Lab launcher shared runtime paths import dependencies replay entry points",
       "source": "_tools/lab.py",
-      "paragraph": "ee7187d35acd9881a6fa8b6360a8039ad7c779fddd2afbd5d08137b18b9e5089",
-      "finding": "Start with python -B -m _tools.lab list. Check prerequisites with check NAME and replay with run NAME.",
+      "paragraph": "741df3bf254b44e3e4b2f0a314197bf2753c00b40b747d0a34cd09e19b1f9236",
+      "finding": "Start with python -B -m _tools.lab list. Check static imports with imports PATH, prerequisites with check NAME and replay with run NAME.",
       "reuse": "_tools/lab.py"
     },
     {
@@ -727,6 +727,15 @@
       "paragraph": "8774c37a94385dde3703a8a971dd7387837595ac6188ea40d5e3478d709f16a5",
       "finding": "Reuse gen_transforms and get_eigenspectrum for the conventions in the 13-source CPU replay. Keep the 1e-10 floor out of exact rank tests.",
       "reuse": "_lib/numerics/geometry.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Lab import plan sys.path edits relative imports module origins shadowing",
+      "source": "_lib/runtime/imports.py",
+      "paragraph": "7e2f03e0fa8e37aec198e8a748718bd3d9ecc1938093280b42847261613764ca",
+      "finding": "Check python -E -s -B -m _tools.lab imports lane/study/run.py before a first run. Resolve siblings explicitly. The check does not execute the driver.",
+      "reuse": "_lib/runtime/imports.py"
     }
   ]
 }

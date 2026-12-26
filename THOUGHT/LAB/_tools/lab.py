@@ -1,9 +1,12 @@
 """Launch a registered verification task from the Lab. Never forward arbitrary driver arguments."""
 import argparse
 from pathlib import Path
+import shlex
 import sys
 
+from _lib.env_paths import lab_root
 from _lib.runtime import Target, launch, preflight
+from _lib.runtime.imports import plan
 
 CATOS = "_tools.catos_replay"
 PROOFS = "_tools.proof_replay"
@@ -44,6 +47,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser("list", help="show reviewed tasks without importing drivers")
+    imports = actions.add_parser("imports", help="check a module path and print its command without running it")
+    imports.add_argument("path", type=Path, help="Lab-relative Python file")
     check = actions.add_parser("check", help="probe required modules and Lean without a replay")
     check.add_argument("name", choices=TARGETS)
     run = actions.add_parser("run", help="run one registered task", allow_abbrev=False)
@@ -58,6 +63,17 @@ def main(argv=None):
             if spec.build:
                 needs.append("--build-dir")
             print(f"{name:20} {spec.purpose}" + (f" [{', '.join(needs)}]" if needs else ""))
+        return 0
+    if args.action == "imports":
+        try:
+            argv, origins = plan(lab_root(), args.path)
+        except (OSError, SyntaxError, ValueError, ImportError) as exc:
+            print(f"Import check failed: {exc}", file=sys.stderr)
+            return 1
+        for name, path in sorted(origins.items()):
+            print(f"{name} -> {path}")
+        print("Static local imports only. Driver not run. From the Lab root use")
+        print(shlex.join(argv))
         return 0
     target = TARGETS[args.name]
     try:

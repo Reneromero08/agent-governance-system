@@ -12,7 +12,7 @@ import warnings
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
 AUDITS = {"writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
-          "evidence": None, "imports": r"sys[.]path|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]",
+          "evidence": None, "imports": r"sys[.]path|import .*sys|from sys|from _lib|import _lib|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]",
           "numerics": r"def .*([qQ]16|[fF]2|bitsliced|popc64|weights_bytes|median_iqr)",
           "helpers": "def[[:space:]]"}
 
@@ -159,12 +159,24 @@ def proofs(path, tree, indexed):
 
 def imports(path, tree, indexed):
     """Find launch assumptions and the actual reviewed alternatives, without importing targets."""
+    from _lib.runtime.imports import path_edits
+
+    for line in path_edits(tree):
+        yield dict(path=path, line=line, target="_lib/runtime/imports.py", kind="sys.path edit")
     for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-            if (node.func.attr in {"append", "insert", "extend"}
-                    and ast.unparse(node.func.value) == "sys.path"):
-                yield dict(path=path, line=node.lineno, target="_lib/runtime", kind="sys.path edit")
-        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+        if isinstance(node, ast.ImportFrom) and not node.level and node.module:
+            names = [node.module]
+        elif isinstance(node, ast.Import):
+            names = [a.name for a in node.names]
+        else:
+            names = []
+        for name in names:
+            if name.startswith("_lib."):
+                stem = name.replace(".", "/")
+                choices = [p for p in (stem + ".py", stem + "/__init__.py") if p in indexed]
+                if len(choices) == 1:
+                    yield dict(path=path, line=node.lineno, target=choices[0], kind="shared import")
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
             if re.match(r"^(/home/[^/]+/|/run/media/[^/]+/|[A-Za-z]:[\\/])", node.value):
                 yield dict(path=path, line=node.lineno, target="_lib/env_paths.py", kind="local path")
     if path == "_tools/lab.py":

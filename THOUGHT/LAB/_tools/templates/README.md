@@ -19,6 +19,19 @@ These examples test the wiring. They carry no research claim.
 4. For a module named `lane.study`, first run `python -B -m lane.study.run measurement --capture` to create one new file. Repeat with `python -B -m lane.study.run measurement` to verify it. Substitute `proof`, `figure` or `cartridge` as needed. The shared examples refuse command-line capture. Missing, changed or redirected evidence must fail.
 5. Commit the reviewed inputs, driver, results, report and receipt together within the lane. Keep the originals when adding a later interpretation. For a broadly reusable check, register a fixed target in [the launcher](../lab.py).
 
+## Check imports before a first run
+
+From the Lab root, try `python -E -s -B -m _tools.lab imports _tools/templates/run.py`.
+Substitute your new driver path. It prints direct local imports and the module
+command without importing your driver. Use the command with the target name,
+such as `measurement`. This check does not authorize a trial or validate outputs.
+
+Use `from .measurement import measure` for a sibling and
+`from _lib.experiments import inputs` for common code. Use explicit `CAT_CAS._lib` paths for CAT_CAS
+helpers. Keep package names importable and avoid modifying `sys.path`. The
+static check does not inspect dynamic imports or execute package initializers.
+Use `ags-graph audit imports --against _tools/templates` to see indexed routes.
+
 ## Plan outline
 
 - **Question and prediction** — Define the external outcome, expected direction, minimum useful effect and disconfirming observation.

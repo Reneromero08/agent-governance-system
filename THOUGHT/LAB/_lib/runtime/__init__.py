@@ -8,6 +8,7 @@ import sys
 from _lib.env_paths import lab_root
 from _lib.experiments import checked_bytes
 from _lib.verification import require_checks
+from .imports import origin
 from _refactor.local_paths import local_path
 
 
@@ -25,7 +26,10 @@ def _module(target):
     require_checks()
     if not re.fullmatch(r"_(?:tools|refactor)(?:\.[a-zA-Z_]\w*)+", target.module):
         raise ValueError("Expected a Lab tool module")
-    local_path(lab_root(), target.module.replace(".", "/") + ".py")
+    root = lab_root()
+    expected = local_path(root, target.module.replace(".", "/") + ".py")
+    if origin(root, target.module) != expected:
+        raise ValueError(f"Target resolves to a different module: {target.module}")
 
 
 def command(target, *, build_dir=None):
