@@ -179,3 +179,11 @@ A blind search recovered seven field directions from 89 anonymous columns. Its r
 On 12 fresh fields and 252 modes, a different scalar direction per question and site preserved the first decisive full-complex prefix in 20/20 cases. Each shorter prefix had an exact positive rival. Two partitions with identical sizes, ranks and 5,402 vertices took 19 and 51 readings. The answer depends on the sign patterns the surviving directions permit. We charged full acquisition cost.
 
 **Open.** How many coordinates must a common recorder keep when the observer learns the question only after measurement?
+
+### E21 · What can you ask after the wave is gone?
+
+[Results](common_record/REPORT.md) · [Dimension proof](common_record/LAW.md) · [Chart](common_record/common.png) · [Replay](common_record/replay.sh)
+
+One frozen affine record per E20 panel retained every promised field split in five coordinates. Four suffice for all balanced splits. Both dimensions are sharp. Five totals answered 9,016 applicable side queries and all 24,192 signed evaluations within tolerance. The same record admitted collisions for all 2,870 pairs of modes within individual fields. A learned local projection per site preserved 60/62 splits.
+
+**Open.** What happens if the later observer groups the same modes differently? For two partitions into six groups, the exact noiseless mass dimension is eleven minus the number of connected components of their overlap graph. The arithmetic cost of a stable implementation remains open.

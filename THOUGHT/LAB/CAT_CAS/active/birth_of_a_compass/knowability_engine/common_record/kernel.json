@@ -1,0 +1,17 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "21be2e331b8cd6ec79152bc496ed12174c9e16c5203aa16344c162a2590886d6",
+  "pin": "aadfbd3ce78cb22c45684c5ca5541207fe15648a22e83b37e168f4e0150caa97",
+  "mutation_rejected": true,
+  "theorems": [
+    "'E21.same_answer' does not depend on any axioms",
+    "'E21.cannot_decide' does not depend on any axioms",
+    "'E21.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E21.disjoint_open_classes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E21.missing_mass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E21.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E21.centroid' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E21.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E21.interior' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
