@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/retrace_gate.json",
+  "sha256": "4d540f1b559930b917f3c832a0334e55577af3f28a6bbf2b1ad687e81a32775f",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash retrace.sh replay && bash audit_retrace.sh",
+  "limits": "Eight independent native V4 CPU captures with archived weights. Equal paid returns, shared opening and fixed validation split, differing local compute. Inspecting the sender path is judge-only after program and return seals. Conditional finite counts, supplied experiment grammar, no deployed change or general autonomy claim."
+}
