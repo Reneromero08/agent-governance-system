@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/095",
+  "change": "Change the unit of inference from one tape to a shared, persistent model. Infer sub-FP32 parameter corrections from paid replies, use a learned inverse to schedule and generate the next wave, require a second improvement on hidden tapes. No local shear editing or repeated guesses.",
+  "objective": "Increase exact CatOS EigenBuddy returns with one forward call per tape, including every learning attempt, and earn a second independent increase on unopened loans.",
+  "metric": "Total exact certified returns out of 10240 per family, including both learning waves. Terminal transfer is required independently.",
+  "direction": "max",
+  "mechanism": "Approximate threshold inequalities from paired native trajectories update a shared reversible weight vector. Choose new real return attempts by overlap with other unresolved decision boundaries. Validate updates on disjoint already paid examples before reuse.",
+  "baseline": "Strongest of canonical, frozen, blind schedule, uncertainty, easy first, fixed schedule, fixed questions, two pooled ridge controls, unrestricted updates, no failures and stratified shuffle.",
+  "baseline_reason": "Ordinary pooling, order effects or refreshing guesses alone could suffice. Replaying the first correction and comparing on a common unseen block tests dependence on the second wave.",
+  "prediction": "At least 16 net additional returns per panel against the strongest control with 8 causal gains, 16 versus canonical and 8 versus frozen on unopened rows and at least two rows showing joint dependency in each panel.",
+  "falsifier": "Any control fault, missing transfer or causal effect, resource excess or failure to beat the strongest arm ends this local mechanism.",
+  "intervention": "Floor at zero the minimum total gain over fixed schedule, blind schedule, fixed questions, shuffled labels, frozen weights and positive-crossing removal.",
+  "negative_control": "Any release of a wrong tape, failure of a one-tick rejection, parameter cell, remount, dispatch, chronology, forward replay, borrowed byte restoration or zero update check is a fault.",
+  "uncertainty_method": "Exact paired counts on eight fresh archived senders. Correlated rows within captures. Publish every capture and no extrapolation.",
+  "min_effect": 16,
+  "min_signal": 8,
+  "max_noise": 0,
+  "caps": {
+    "target tapes": 10240,
+    "forward rows": 10240,
+    "update fits per sender": 4,
+    "parameter frames per sender": 40,
+    "wall seconds": 1800,
+    "peak RSS MiB": 4096
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "euler-weft-219096",
+    "analytic-weft-223096"
+  ]
+}
