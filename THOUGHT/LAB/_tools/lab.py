@@ -53,6 +53,10 @@ TARGETS = {
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     actions = parser.add_subparsers(dest="action", required=True)
+    starter = actions.add_parser("scaffold", allow_abbrev=False, help="preview a shared Lab starter")
+    starter.add_argument("kind", choices=("measurement", "proof", "figure", "cartridge"))
+    starter.add_argument("path", type=Path, help="new package under an existing research lane")
+    starter.add_argument("--create", action="store_true", help="write only to a new folder")
     actions.add_parser("list", help="show reviewed tasks without importing drivers")
     imports = actions.add_parser("imports", help="check a module path and print its command without running it")
     imports.add_argument("path", type=Path, help="Lab-relative Python file")
@@ -62,6 +66,13 @@ def main(argv=None):
     run.add_argument("name", choices=TARGETS)
     run.add_argument("--build-dir", type=Path, help="disk-backed Scratch for build targets")
     args = parser.parse_args(argv)
+    if args.action == "scaffold":
+        from _tools.scaffold import scaffold
+        try:
+            scaffold(args.kind, args.path, create=args.create)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        return 0
     if args.action == "list":
         for name, spec in TARGETS.items():
             needs = [*spec.packages]

@@ -39,6 +39,7 @@ class SharedMathRoutes(unittest.TestCase):
             "oversized Compass predictions": "_tools/prediction_replay.py",
             "protected first capture": "_lib/experiments/outputs.py",
             "versioned result replay": "_tools/result_replay.py",
+            "new experiment scaffold": "_tools/scaffold.py",
             "safe experiment capture": "_lib/experiments/__init__.py",
             "standard experiment templates": "_tools/templates/README.md",
             "QCAT proof writer": "_lib/verification/proof.py",

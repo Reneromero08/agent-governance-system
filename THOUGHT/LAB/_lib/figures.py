@@ -53,5 +53,5 @@ class Figure:
             if not path.is_file() or data != path.read_bytes():
                 raise ValueError(f"PNG drift: {path}")
         else:
-            with path.open("xb") as stream:
-                stream.write(data)
+            from _lib.experiments.outputs import create_once
+            create_once(path, data)

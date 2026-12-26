@@ -4,9 +4,8 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from _lib.experiments import record
+from _lib.experiments import starter
 from _lib.verification import require_checks
-from _refactor.local_paths import local_path
 
 OUTPUT = {"measurement": "measurements.json", "proof": "proof.json",
           "figure": "readings.png", "cartridge": "readings.holo"}
@@ -29,14 +28,7 @@ def build(root, kind):
 
 
 def run(root, kind, *, check=True):
-    require_checks()
-    path = local_path(root, OUTPUT[kind], require_file=check is not False)
-    result = build(root, kind)
-    if kind == "figure":
-        result.record(path, check=check)
-    else:
-        record(path, result, check=check)
-    return path
+    return starter.run(root, OUTPUT[kind], lambda base: build(base, kind), check=check)
 
 
 def main(argv=None):

@@ -11,7 +11,26 @@ These examples test the wiring. They carry no research claim.
 | [Figure](figure.py) | Drawing, scale and labels | Match the complete PNG, including encoder output |
 | [HOLO](cartridge.py) | Operator, carrier, coordinates and named source pins | Validate the canonical JSON seal and compare all fields. Binary cartridges need their native audit. |
 
-## Use one template
+## Start with the shared libraries
+
+From the Lab root preview a new package with
+`python -B -m _tools.lab scaffold measurement CAT_CAS/active/example_study`.
+Choose `measurement`, `proof`, `figure` or `cartridge`. Replace the example path with
+your assigned study under an existing parent. Only `--create` writes the new
+package. The starter uses the [same replay function](../../_lib/experiments/starter.py)
+as the templates. It leaves out result files. Check imports before running.
+After adapting and registering a study, use its printed module command and
+append `--capture` only for the first recording. Replays compare by default.
+A failed partial creation needs inspection before retrying.
+
+Before reusing historical evidence, inspect `ags-graph audit outputs` and
+`ags-graph audit results`. For QCAT and CatOS use
+`python -B -m _tools.lab run result-checks` for the baseline. A reproduction
+can call [compare](../result_replay.py) with an independent computation
+returning all measurement parts or the complete versioned manifest.
+Keep live proof checks separate. Avoid calling a historical writer in place.
+
+## Adapt the multi-target template manually
 
 1. Create a new module inside the assigned experiment directory. Adapt [run.py](run.py) and the chosen example there. Keep only the targets you support. The figure and cartridge examples reuse the measurement reader. Run from the Lab root with the Lab interpreter.
 2. Pin reviewed inputs with `sha256sum`. Replace the synthetic data, parameters and claims. Store model revisions, ordered inputs, seeds and versions when relevant. Keep timing and machine metadata separate from deterministic output. Record the exact source revision and any working edits in the report.

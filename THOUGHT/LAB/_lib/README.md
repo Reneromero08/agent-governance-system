@@ -18,7 +18,10 @@ functions on synthetic inputs. The command never trains a model.
 ## Recording and replaying experiments
 
 Start with the [Lab templates](../_tools/templates/README.md) for new work.
-They include a plan, a report and runnable examples with synthetic inputs.
+Preview a package with `python -B -m _tools.lab scaffold measurement CAT_CAS/active/example_study`.
+The [entry point](experiments/starter.py) compares by default. Explicit first
+capture protects committed paths even when their files are absent. Use
+`ags-graph audit outputs` for older drivers that still write in place.
 
 For HFS4 and HFS5 run
 `python -B -m _tools.lab run native-holo --build-dir "$TMPDIR"` with a

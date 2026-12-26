@@ -535,7 +535,7 @@
       "kind": "reuse",
       "topics": "Lab launcher shared runtime paths import dependencies replay entry points",
       "source": "_tools/lab.py",
-      "paragraph": "256f8ceb179aa04ef7d6036a53db5e203818bea2ebbf5628543627c2f1a70a4c",
+      "paragraph": "c6b320400cc3c954c6bd40d610be6cd79296e7c08ecebb5c67c66ee669bb3f03",
       "finding": "Start with python -B -m _tools.lab list. Check static imports with imports PATH, prerequisites with check NAME and replay with run NAME.",
       "reuse": "_tools/lab.py"
     },
@@ -817,6 +817,15 @@
       "paragraph": "d60964ce5c01c1606c5e26f7383d2fa027262d2d9a2d92bf62393cbb253b91a0",
       "finding": "Run _tools.lab run result-checks for pinned originals. Use _tools.result_replay --compare KEY --candidate PATH for an independent QCAT block mapping or CatOS manifest. Proof checks stay separate.",
       "reuse": "_tools/result_replay.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "new experiment scaffold safe template package starting point",
+      "source": "_tools/scaffold.py",
+      "paragraph": "a74a84e39a323d4485fe98935a7fd91fc603240165ab9d29663aa50ec7a933e0",
+      "finding": "Preview with python -B -m _tools.lab scaffold measurement LANE/STUDY. Use --create in a new package only. Proof, figure and cartridge share the same replay entry point.",
+      "reuse": "_tools/scaffold.py"
     }
   ]
 }
