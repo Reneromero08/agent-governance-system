@@ -139,6 +139,17 @@ load NumPy and PyTorch only when called. Keep historical drivers in place.
 | `det_bitsliced(rows)` | A square grid of int64 vectors. Each bit position holds an independent binary matrix. The output retains the input device and the inputs are untouched. |
 | `timing_summary_ms(samples)` | Wave 75 median, upper minus lower indexed quartile and minimum in milliseconds, rounded to three decimals. Supply the measured samples and keep the original clock and warmup policy. |
 
+For a handoff, use [model_state.require_same_state](numerics/model_state.py)
+on two quiescent dense CPU modules. `differences` reports every changed
+registration and the first differing element of each comparable tensor.
+It includes tied parameter names and persistent and transient buffers.
+It checks logical tensor bytes, leaving storage layout, custom state,
+forward behavior and repair necessity to separate tests. Preserve the
+[original context](../CAT_CAS/active/birth_of_a_compass/knowability_reports/recast.md)
+and test the final patch again. See the
+[one-buffer witness](../CAT_CAS/active/birth_of_a_compass/knowability_reports/faultline.md).
+`ags-graph audit state --against EIGEN_HOLO` finds candidate callers.
+
 From the Lab run `python -B -m _tools.lab run numerics`. The
 [CPU comparison](../_tools/numeric_replay.py) reads
 [31 pinned files](../_tools/numeric_sources.sha256), including the imported

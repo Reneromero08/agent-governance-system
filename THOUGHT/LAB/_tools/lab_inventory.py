@@ -11,7 +11,8 @@ import warnings
 
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
-AUDITS = {"drift": None, "seals": None, "outputs": "write_text", "writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
+AUDITS = {"state": r"state_dict|register_buffer|named_parameters|named_buffers",
+          "drift": None, "seals": None, "outputs": "write_text", "writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
           "results": None, "evidence": None, "measurements": None, "guests": None, "locks": "verify_repair_preserves_lock",
           "packages": r"sys[.]path|import .*sys|from sys",
           "imports": r"sys[.]path|import .*sys|from sys|from _lib|import _lib|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]",
@@ -368,6 +369,22 @@ def output_risks(db, sources, files, scope):
                    kind=f"{total} possible drivers, {count} SHA sources, verify only")
 
 
+def model_state(path, tree, files):
+    """First call per operation in each file. These are review leads only."""
+    target = "_lib/numerics/model_state.py"
+    if path == target:
+        return
+    calls = {}
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+            continue
+        name = node.func.attr
+        if name in {"state_dict", "load_state_dict", "register_buffer", "named_parameters", "named_buffers"}:
+            calls[name] = min(node.lineno, calls.get(name, node.lineno))
+    for name, line in sorted(calls.items(), key=lambda row: row[1]):
+        yield dict(path=path, target=target, line=line, name=name, kind="state comparison candidate")
+
+
 def audit(db, mode, scope=None):
     head = dict(db.execute("SELECT * FROM meta"))["head"]
     files = {p[len(PREFIX):]: sha for p, sha in db.execute(
@@ -402,7 +419,7 @@ def audit(db, mode, scope=None):
         elif mode == "numerics":
             rows = [r for p, t in sources for r in functions(p, t, files, numeric=True)]
         else:
-            scan = {"writers": writers, "proofs": proofs, "imports": imports,
+            scan = {"state": model_state, "writers": writers, "proofs": proofs, "imports": imports,
                     "packages": packages, "locks": locks}[mode]
             rows = [row for p, t in sources for row in scan(p, t, files)]
     frequency = Counter(row["target"] for row in rows)
