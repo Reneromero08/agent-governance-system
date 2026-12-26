@@ -165,3 +165,23 @@ with XOR shifts and affine taps, minimum completion rank gives the
 exact condition. A clean overwrite escapes. **Active.** Stop using
 isolated ranks as a proxy for compatibility. A general construction
 must allow feedback and arbitrary rereads and generate its relations.
+
+[Fifteenth test](GLOBAL_MODES.md) generates signed global constraints
+without a history. The squared contributions certify completeness.
+For K nonzero Walsh coefficients of the answer on the duplicated
+circuit's error cube, the uniform search uses O(log K + log² T)
+bits. A streaming one-bit decision can require exponential K under
+affine input injection. The last S5 write still needs 2^Ω(√T) terms
+after summing over all ordinary wire corrections, even modulo 3.
+**Active.** Stop listing contributions. A useful summation mechanism
+must combine many masks without representing them individually.
+
+[Sixteenth test](GLOBAL_BANDS.md) follows the CatOS v4.45 board
+question. Tile cycles alone permit O(log² T) space for a reversible
+S5 control with changed feedback. The original predicates fail
+the proposed affine reduction. Actual recursive composition needs
+a bound on private state at each query and exact return of the live
+pool. **Active.** Keep general time simulation as the target. A
+promising test must explain how to do a whole implicit sum or resume
+after input-dependent calls without keeping a large state per level.
+Neither a cycle count nor an inexpensive altered task can settle it.

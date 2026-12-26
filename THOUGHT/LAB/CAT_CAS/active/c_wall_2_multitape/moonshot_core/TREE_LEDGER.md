@@ -355,3 +355,9 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-26 · KBQA · global_overlap · BRANCH_STATUS: PRUNED
 [Study](../catalytic_2026/GLOBAL_OVERLAP.md) · All cuts can share one bank. Identical cut ranks can hide a factor of m−1 in the additive schedule. Completion rank is exact within this model.
 [KBQA-20261226003839](../../../../_refactor/handoffs/KBQA-20261226003839.md) · Clean overwrite escapes. No general scheduling obstruction follows. [Active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md).
+### 2026-12-26 · KBQA · global_modes · BRANCH_STATUS: OPEN
+[Study](../catalytic_2026/GLOBAL_MODES.md) · A deterministic O(log K + log² T) construction for K active signed contributions. Even after grouping by copy errors the actual S5 terminal write can force 2^Ω(√T) terms.
+[KBQA-20261226012214](../../../../_refactor/handoffs/KBQA-20261226012214.md) · Stop explicit listing. Require implicit summation with full input and control costs for the [active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md).
+### 2026-12-26 · KBQA · global_bands · BRANCH_STATUS: PRUNED
+[Study](../catalytic_2026/GLOBAL_BANDS.md) · The same two winding patterns allow polylogarithmic space with parity feedback. A composed oracle needs an operational bound on the suspended caller.
+[KBQA-20261226012215](../../../../_refactor/handoffs/KBQA-20261226012215.md) · Stop inferring space from the tile graph alone. The original predicates and [general goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) remain open.

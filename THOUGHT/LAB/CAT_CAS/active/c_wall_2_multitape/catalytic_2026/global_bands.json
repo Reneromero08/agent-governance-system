@@ -1,0 +1,63 @@
+{
+  "bidirectional": [
+    {
+      "different_from_original": 15,
+      "exact_modified": 16,
+      "original_oracle_replays": 8,
+      "width": 2
+    },
+    {
+      "different_from_original": 32,
+      "exact_modified": 32,
+      "original_oracle_replays": 16,
+      "width": 3
+    },
+    {
+      "different_from_original": 4,
+      "exact_modified": 4,
+      "original_oracle_replays": 2,
+      "width": 5
+    }
+  ],
+  "cells": [
+    {
+      "distinct_cells": 240,
+      "original_write_slopes": [
+        56,
+        64
+      ]
+    },
+    {
+      "distinct_cells": 240,
+      "original_write_slopes": [
+        82,
+        38
+      ]
+    }
+  ],
+  "core_sha256": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+  "handoff": {
+    "live_restored": 4,
+    "stale_replacement_failed": 4
+  },
+  "helical": [
+    {
+      "different_from_original": 15,
+      "exact_modified": 16,
+      "original_oracle_replays": 0,
+      "width": 2
+    },
+    {
+      "different_from_original": 32,
+      "exact_modified": 32,
+      "original_oracle_replays": 0,
+      "width": 3
+    },
+    {
+      "different_from_original": 4,
+      "exact_modified": 4,
+      "original_oracle_replays": 0,
+      "width": 5
+    }
+  ]
+}
