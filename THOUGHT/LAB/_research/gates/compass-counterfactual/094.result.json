@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/replant_gate.json",
+  "sha256": "5164c2d499758561d60d4922b19084d91e7e00c8b2d7ccb436057b6352d6d55d",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash replant.sh replay && bash audit_replant.sh",
+  "limits": "Exact counts for eight untrained native CPU captures after two shared rejections. The primitive union excludes unused analytic comparator outputs. New reach alone gives no release credit. No neural update or dependent recursion observed. Linear obstruction certificates are post-score diagnostics only."
+}
