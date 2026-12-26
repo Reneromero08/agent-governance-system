@@ -4,6 +4,16 @@
 
 ## Start here
 
+For Compass [anonymous modes](../CAT_CAS/active/birth_of_a_compass/automorphic_instruments/anonymous_modes/),
+run `python3 -B -m _tools.anonymous_modes` from the Lab to check all 38
+entries. Add `--run` with python-flint 0.9.0, Pillow 13.0.0, DejaVu Sans
+and the FormalGen Lean toolchain to replay all 16 stages in check mode.
+The sealed driver is itself pinned in `proof.sha256`. Its original
+`phase.sha256` predates the diagnostic prefix in `PHASE.md`. The reader
+checks the complete manifest set and the reviewed document, removes only
+that prefix in memory and verifies the original digest. Both grades are
+checked against their respective source versions.
+
 For the reviewed Compass environment, run this from the Lab.
 
 ```sh
