@@ -152,7 +152,7 @@ def signature(row):
     return row["kind"], row["target"], row.get("signature")
 
 
-def compare(changed, before, after, files):
+def compare(changed, before, after, files, *, routes=None):
     """Match exact helper syntax in changed drivers and shared libraries. Ignore line motion."""
     prior = defaultdict(Counter)
     for path, tree in before:
@@ -174,6 +174,9 @@ def compare(changed, before, after, files):
         if row["kind"] != "same syntax":
             yield row
             continue
+        if routes:
+            from _tools.adapter_links import suggestions
+            yield from suggestions(row, files, routes)
         matches = [(p, name) for p, name in groups[row["target"]] if p != row["path"]]
         if matches:
             target, name = min(matches, key=lambda x: ("_lib" not in Path(x[0]).parts, x))
@@ -196,5 +199,12 @@ def drift(db, head, files, issues, against=None):
     if not drivers:
         return
     shared = {p for p in files if p.endswith(".py") and "_lib" in PurePosixPath(p).parts}
+    from _tools.adapter_links import signatures
+    try:
+        routes = signatures(head, files)
+    except ValueError as exc:
+        # Preserve every other drift check when a reviewed example is unavailable.
+        issues.append(f"Adapter review unavailable: {exc}")
+        routes = {}
     yield from compare(drivers, sources(base, drivers, issues),
-                       sources(head, drivers | shared, issues, files), files)
+                       sources(head, drivers | shared, issues, files), files, routes=routes)

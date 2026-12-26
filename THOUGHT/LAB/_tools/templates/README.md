@@ -27,6 +27,24 @@ helper syntax within the changes and against shared libraries. Use
 `ags-graph audit helpers` for the broader comparison. Results are leads.
 See `--json` for changed or unreadable sources skipped during inspection.
 
+The drift check also compares new definitions with the pinned examples in
+[adapter_links.py](../adapter_links.py). Only the function's own name can differ.
+Check imported names and the caller's contract before reusing a helper.
+Keep the old driver intact when it belongs to a research record.
+
+To start from an existing driver, add `--like` to the preview. For example,
+
+```sh
+python -B -m _tools.lab scaffold proof CAT_CAS/example_study \
+  --like CAT_CAS/active/birth_of_a_compass/active_inquiry/verify.py
+```
+
+This checks a committed Python source without importing it. The suggestions
+stay in the preview. The starter files and existing evidence stay independent.
+For a reverse lookup use `ags-graph trace _lib/verification/formalgen.py --kind adapter`.
+Ask for `theorem_receipt`, `trial_receipt` or `replay_drift` to inspect those
+relationships separately. Ordinary traces skip these on-demand reviews.
+
 ## Start with the shared libraries
 
 From the Lab root preview a new package with

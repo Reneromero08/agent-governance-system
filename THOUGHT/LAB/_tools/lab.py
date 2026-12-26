@@ -65,6 +65,7 @@ def main(argv=None):
     starter = actions.add_parser("scaffold", allow_abbrev=False, help="preview a shared Lab starter")
     starter.add_argument("kind", choices=("measurement", "proof", "figure", "cartridge"))
     starter.add_argument("path", type=Path, help="new package under an existing research lane")
+    starter.add_argument("--like", help="review helpers in this committed Lab driver without importing it")
     starter.add_argument("--create", action="store_true", help="write only to a new folder")
     actions.add_parser("list", help="show reviewed tasks without importing drivers")
     imports = actions.add_parser("imports", help="check a module path and print its command without running it")
@@ -98,7 +99,7 @@ def main(argv=None):
     if args.action == "scaffold":
         from _tools.scaffold import scaffold
         try:
-            scaffold(args.kind, args.path, create=args.create)
+            scaffold(args.kind, args.path, create=args.create, like=args.like)
         except (OSError, ValueError) as exc:
             parser.error(str(exc))
         return 0

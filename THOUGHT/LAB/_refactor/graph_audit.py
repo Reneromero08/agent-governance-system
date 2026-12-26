@@ -391,9 +391,33 @@ def git_citations(db):
                 yield edge[:6]
 
 
+REVIEW_KINDS = {"adapter": "adapters", "trial_receipt": "origins",
+                "theorem_receipt": "theorems", "replay_drift": "history"}
+
+
+def review_edges(db, kind):
+    """Opt-in trace views. They never become imports, input pins or certifications."""
+    from _tools.lab_inventory import audit
+
+    report = audit(db, REVIEW_KINDS[kind])
+    if report["skipped"]:
+        raise ValueError(f"Incomplete {kind} review. See ags-graph audit {report['audit']} --json")
+    for row in report["inventory"]:
+        if not row["target"] or row["kind"] == "library absent from index":
+            continue
+        if kind == "theorem_receipt" and not row["named"]:
+            continue
+        basis = {"adapter": "candidate", "trial_receipt": "control" if row.get("arm") else "binding",
+                 "theorem_receipt": "catalogue", "replay_drift": "difference"}[kind]
+        yield (LAB + row["path"], LAB + row["target"], kind, basis,
+               row["line"] if kind == "adapter" else 0, row.get("reuse", row.get("name", row["kind"])))
+
+
 def decorate(db, kind=None, ambiguous=False):
     """Overlay a read-only file or a private vault snapshot for one trace."""
     extra = []
+    if kind in REVIEW_KINDS:
+        extra.extend(review_edges(db, kind))
     if kind == "commit":
         if __package__:
             from . import commit_registry

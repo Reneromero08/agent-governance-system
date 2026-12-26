@@ -77,7 +77,35 @@ def signatures(head, files):
 def links(trees, files, routes):
     for path, tree in trees:
         for row in functions(path, tree, files, numeric=False):
-            if row["signature"] in routes:
-                target, helper, example = routes[row["signature"]]
-                yield dict(row, target=target, reuse=helper, example=example,
-                           kind="review for new callers" if target in files else "library absent from index")
+            yield from suggestions(row, files, routes)
+
+
+def suggestions(row, files, routes):
+    if row["signature"] in routes:
+        target, helper, example = routes[row["signature"]]
+        if row["path"] != target:
+            yield dict(row, target=target, reuse=helper, example=example,
+                       kind="review for new callers" if target in files else "library absent from index")
+
+
+def for_driver(name):
+    """Check one committed example for the starter, even with the graph service offline."""
+    from _lib.evidence.files import sha256_file
+    from _refactor.local_paths import local_path
+    from _tools.lab_drift import LAB, git, lab_name
+
+    path = lab_name(str(name))
+    if not path.endswith(".py"):
+        raise ValueError("Expected a Lab Python driver")
+    head = git("rev-parse", "HEAD").decode().strip()
+    files = {p: spec[0] for p, spec in EXAMPLES.items()}
+    routes = signatures(head, files)
+    files[path] = sha256_file(local_path(LAB, path))
+    for target, _, _ in routes.values():
+        if target not in files:
+            files[target] = sha256_file(local_path(LAB, target))
+    issues = []
+    rows = list(links(sources(head, [path], issues, files), files, routes))
+    if issues:
+        raise ValueError("Use an unchanged committed Python driver for --like")
+    return sorted({(row["target"], row["reuse"]) for row in rows})
