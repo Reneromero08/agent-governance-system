@@ -38,6 +38,19 @@ Pass a root, source name, SHA-256, JSON name and expected declaration count.
 The default checks the full saved names and axiom lists. Use `check=False`
 only for the first capture at a fresh path.
 
+## Compass experiment files
+
+For new one_digit style drivers use [Files](experiments/compass.py) with the
+experiment directory as the root. `lock`, `load`, `pins` and `verify` check
+committed inputs against the same Git revision throughout a run. Use
+`files.save(name, encoded(result), write=mode())` for exact bytes. The CLI
+requires one of `--check` or `--write`. Writes create new files exclusively.
+
+Run `python -B -m _tools.lab run compass-files` to compare ten originals.
+Nine use sorted string keys. The verify227 counter needs integer label order,
+which the companion recovers from the recorded events. Keep historical drivers
+and their frozen dependencies intact.
+
 ## Figures and Eigen Buddy
 
 [Figure](figures.py) draws on a 2× RGB canvas using the Compass DejaVu font

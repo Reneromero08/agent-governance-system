@@ -700,6 +700,15 @@
       "paragraph": "1e588a87f401d1cceb6d0d4409217131df5e1502a8c8d31750eccf9a14876b26",
       "finding": "Run python -B -m _tools.lab run cw08 to check the group label and six named queries against the pinned v442 source.",
       "reuse": "_tools/cw08.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Compass file protocol peel227 bound235 grade254 one_digit capture serialization",
+      "source": "_lib/experiments/compass.py",
+      "paragraph": "3f93104eeaf7c9423ea00f21712cb14d55bf256ed904a881ed1b1b44c1ef0fa3",
+      "finding": "Use Files for Git-locked inputs and exact bytes. Run compass-files for the ten historical comparisons.",
+      "reuse": "_lib/experiments/compass.py"
     }
   ]
 }
