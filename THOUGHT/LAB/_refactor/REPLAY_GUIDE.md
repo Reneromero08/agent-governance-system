@@ -77,6 +77,29 @@ to pass. It rejects optimized Python before executing the reviewed callbacks.
 The original writer remains historical. CatOS 443–446 use the same strict
 receipt comparison, with their original measurement and counter checks.
 
+## Witness registry
+
+`ags-graph audit evidence --json` follows the reviewed CatOS manifest to
+six local cartridge paths and ten named theorem references in seven sources.
+The graph checks source hashes and declaration locations. It works without
+the local models or cartridges. A citation alone says nothing about whether
+the proof passes or the cartridge still exists.
+
+Run `python -B -m _tools.witness_replay --json` with the full Git history
+and local cartridges. The [registry](../_tools/witness_replay.py) reads
+four pinned manifests from Git, checks the current six mounts with full
+audit, and matches witness IDs, ordered codes, roots and embedded citations.
+Versions 438–441 recorded 4, 5, 6 and 6 entries. The M8 root changed
+between 440 and 441. The historical root is a record only. Add `--lean`
+to compile the referenced sources and check v427 through its companion.
+
+* M4's original `closed_form_m4_stella_exact` is absent. The registry retains
+  that citation and checks the eight matrices against v427 in order before
+  linking the even and odd results. The original strict rejection stands.
+* ALT8 has a v437 cartridge citation and two v441 catalog declarations.
+  Both generations remain searchable. ALT6 also links the Eigen Buddy
+  cross-check in `boundary_law_v5.lean`.
+
 ## Start here
 
 For Compass [anonymous modes](../CAT_CAS/active/birth_of_a_compass/automorphic_instruments/anonymous_modes/),

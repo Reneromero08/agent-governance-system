@@ -10,7 +10,8 @@ import warnings
 
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
-AUDITS = {"writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan"}
+AUDITS = {"writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
+          "evidence": None}
 
 
 def _sources(head, indexed, pattern, issues, scope):
@@ -153,14 +154,34 @@ def proofs(path, tree, indexed):
                        assertions=assertions)
 
 
+def evidence(files, scope):
+    """Only return citations whose pinned catalog and proof bytes agree with the graph."""
+    from _tools import witness_replay as registry
+
+    rows, _ = registry.links()
+    if files.get(str(registry.REL / registry.MANIFEST)) != registry.HISTORY[-1][1]:
+        raise ValueError("Indexed catalog differs from the reviewed version")
+    for row in rows:
+        if files.get(row["target"]) != row["sha256"]:
+            raise ValueError("Unindexed proof: " + row["target"])
+    if scope:
+        root = PurePosixPath(scope.removeprefix(PREFIX))
+        rows = [row for row in rows if any(PurePosixPath(row[k]).is_relative_to(root)
+                                           for k in ("path", "target", "cartridge"))]
+    return rows
+
+
 def audit(db, mode, scope=None):
     head = dict(db.execute("SELECT * FROM meta"))["head"]
     files = {p[len(PREFIX):]: sha for p, sha in db.execute(
         "SELECT path,sha FROM files WHERE tracked=1 AND instr(path,?)=1", (PREFIX,))}
     issues = []
-    sources = _sources(head, files, AUDITS[mode], issues, scope)
-    scan = {"writers": writers, "proofs": proofs}[mode]
-    rows = [row for p, t in sources for row in scan(p, t, files)]
+    if mode == "evidence":
+        rows = evidence(files, scope)
+    else:
+        sources = _sources(head, files, AUDITS[mode], issues, scope)
+        scan = {"writers": writers, "proofs": proofs}[mode]
+        rows = [row for p, t in sources for row in scan(p, t, files)]
     frequency = Counter(row["target"] for row in rows)
     rows.sort(key=lambda r: (-frequency[r["target"]], r["target"], r["path"], r["line"]))
     return dict(head=head, audit=mode, sources=len({x["path"] for x in rows}), targets=len(frequency),
@@ -171,6 +192,13 @@ def show(db, args):
     report = audit(db, args.term, args.against)
     if args.json:
         yield json.dumps(report, ensure_ascii=False)
+        return
+    if args.term == "evidence":
+        rows = report["inventory"]
+        yield (f"evidence at {report['head'][:9]} | {len({r['witness'] for r in rows})} witnesses | "
+               f"{len(rows)} pinned citations | run _tools.witness_replay --lean for live checks")
+        for r in rows[:args.limit]:
+            yield f"{r['witness']} -> {r['target']}:{r['line']} {r['theorem']} ({r['kind']})"
         return
     yield (f"{args.term} at {report['head'][:9]} | {report['sources']} sources | "
            f"{report['targets']} targets | {len(report['skipped'])} changed or unreadable | static candidates")
