@@ -1,0 +1,33 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/097",
+  "change": "Replace allocation and retry bidding with recursive interpretation of a fixed log. Recombine stored reversible observers across a latent path, extract constraints unavailable to the original reader, and let these generate the next observer.",
+  "objective": "Use the same paid rejection archive to improve previously unopened exact CatOS returns. Verify new discoveries against the sender's hidden intermediate states.",
+  "metric": "Certified exact returns on 4096 untouched tapes per family. Report all paid work and exact latent path recoveries separately.",
+  "direction": "max",
+  "mechanism": "Persistent paired observers run a local model forward and a stored inverse backward. Newly legible complete paths generate more shared weight constraints. Strict paid validation authorizes each new observer before it can read the archive.",
+  "baseline": "Best of canonical, ordinary 096 one-shot fit, first trace fit alone, diagonal operators, full re-estimation, fixed weight rotation and a sampled in-cell observer bank.",
+  "baseline_reason": "A single joint estimate or repeated ordinary relabeling may already capture all actionable evidence. A bank of arbitrary views may create the same apparent discoveries.",
+  "prediction": "Each panel gains at least 8 over the best comparator and 4 over every causal control, has 4 exact discoveries requiring mixed observers and 2 captures with a verified two-link extension beyond the initial read.",
+  "falsifier": "Any wrong admission, failed control, leakage, missed minimum for dependent path or transfer, or excess budget stops this mechanism with no tuning.",
+  "intervention": "Floor at zero the smallest gain over withholding recovered evidence, disallowing mixed observers, rotating learned views or removing the final accepted update.",
+  "negative_control": "A wrong return, broken inversion, one-tick false admission, packet mismatch, duplicate training ID in an accumulating branch, changed input log or missed integrity check is a fault. Wrong latent hypotheses are scored as errors.",
+  "uncertainty_method": "Complete deterministic paired comparisons conditional on eight independent archived random CPU senders. Exact finite counts, no population extrapolation.",
+  "min_effect": 8,
+  "min_signal": 4,
+  "max_noise": 0,
+  "caps": {
+    "fresh jobs": 4096,
+    "live forward rows": 9216,
+    "joint fits per sender": 5,
+    "ordered readers per sender": 25,
+    "frames per fitted observer": 16,
+    "wall seconds": 1800,
+    "peak RSS MiB": 4096
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "euler-retrace-235098",
+    "analytic-retrace-239098"
+  ]
+}
