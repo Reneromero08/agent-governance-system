@@ -31,6 +31,15 @@ from EIGEN_HOLO.holo.container.boundary_law_v5 import (
     seal_boundary_law_proof_cartridge,
 )
 from EIGEN_HOLO.holo.container.closure_geometry_v5 import audit_holo_drive_three_axis_acg
+from EIGEN_HOLO.holo.container.compass_primon_v5 import (
+    compass_evaluate_state_q16,
+    compass_score_probe_q16,
+    run_compass_active_inquiry_loop,
+    run_maple_zerolabel_calibration_audit,
+    run_phase26_compass_primon_suite,
+    run_primon_commit_before_challenge_audit,
+    seal_primon_commitment_cartridge,
+)
 from EIGEN_HOLO.holo.container.field_lift_m_m_v5 import verify_track1_field_lift_obstruction_suite
 from EIGEN_HOLO.holo.container.proof_v5 import generate_ed25519_keypair
 from EIGEN_HOLO.holo.container.witness_compass_v5 import (
@@ -586,3 +595,96 @@ class EigenBuddyRuntimeV5:
         )
         meta["boundary_law_gate"] = decision
         return merged, meta
+
+    @staticmethod
+    def compass_evaluate_state(
+        alive: Sequence[int],
+        best_action: Sequence[int],
+        best_log2p_q16: Sequence[int],
+        runnerup_log2p_q16: Sequence[int],
+        sigma_delta_q16: int,
+        w_other_q16: int,
+        unchecked_conv: int = 0,
+        pages_contradict: int = 0,
+        can_probe: int = 1,
+    ) -> Dict[str, Any]:
+        """Exact zero-float Q16 Compass Epistemic Kernel (0-bit parity with bare-metal QEMU)."""
+        return compass_evaluate_state_q16(
+            alive=alive,
+            best_action=best_action,
+            best_log2p_q16=best_log2p_q16,
+            runnerup_log2p_q16=runnerup_log2p_q16,
+            sigma_delta_q16=sigma_delta_q16,
+            w_other_q16=w_other_q16,
+            unchecked_conv=unchecked_conv,
+            pages_contradict=pages_contradict,
+            can_probe=can_probe,
+        )
+
+    @staticmethod
+    def compass_score_probe(
+        alive: Sequence[int],
+        pi_q16: Sequence[int],
+        action_dist_q16: Sequence[Sequence[int]],
+        p_c_q16: Sequence[int],
+        p_e_q16: Sequence[int],
+        p_n_q16: Sequence[int],
+        relevant: int = 1,
+        causes_conflict: int = 0,
+        gamma_q16: int = 32768,
+        eps_ev_q16: int = 3277,
+    ) -> Dict[str, Any]:
+        """Exact zero-float Q16 decoupled EG(p) + Delta_D(p) Compass probe scorer."""
+        return compass_score_probe_q16(
+            alive=alive,
+            pi_q16=pi_q16,
+            action_dist_q16=action_dist_q16,
+            p_c_q16=p_c_q16,
+            p_e_q16=p_e_q16,
+            p_n_q16=p_n_q16,
+            relevant=relevant,
+            causes_conflict=causes_conflict,
+            gamma_q16=gamma_q16,
+            eps_ev_q16=eps_ev_q16,
+        )
+
+    @staticmethod
+    def compass_run_active_inquiry() -> Dict[str, Any]:
+        """Run the full Q16 Compass active-inquiry safety & probe-selection verification loop."""
+        return run_compass_active_inquiry_loop()
+
+    @staticmethod
+    def audit_maple_zerolabel(maple_dir: Optional[Path] = None, seed: int = 20261226) -> Dict[str, Any]:
+        """Run Maple zero-label cross-frame LOO calibration, Law III synergy, and chance controls."""
+        return run_maple_zerolabel_calibration_audit(maple_dir=maple_dir, seed=seed)
+
+    @staticmethod
+    def audit_primon_commit_before_challenge(
+        inventory_dir: Optional[Path] = None,
+        seed: int = 20261226,
+    ) -> Dict[str, Any]:
+        """Run Primon outside_inventory verification and commit-before-challenge oldspace bound."""
+        return run_primon_commit_before_challenge_audit(inventory_dir=inventory_dir, seed=seed)
+
+    def seal_primon_commitment(
+        self,
+        coeffs_mod_p: Sequence[int],
+        filename: str = "primon_commit_v5.holo",
+        privkey_pem: Optional[bytes] = None,
+        archive_sha256_bytes: Optional[bytes] = None,
+    ) -> Dict[str, Any]:
+        """Seal an Ed25519-signed Primon PMCM commitment `.holo` v5 cartridge before challenge draw."""
+        if privkey_pem is None:
+            privkey_pem, _pub = generate_ed25519_keypair()
+        out_p = self.workspace_dir / filename
+        return seal_primon_commitment_cartridge(
+            out_path=out_p,
+            coeffs_mod_p=coeffs_mod_p,
+            private_key_pem=privkey_pem,
+            archive_sha256_bytes=archive_sha256_bytes,
+        )
+
+    @staticmethod
+    def run_compass_primon_suite(seed: int = 20261226) -> Dict[str, Any]:
+        """Run all three Phase-26 Compass & Primon Resurgence pillars end-to-end."""
+        return run_phase26_compass_primon_suite(seed=seed)

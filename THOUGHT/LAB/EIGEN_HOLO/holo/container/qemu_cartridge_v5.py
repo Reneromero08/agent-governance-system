@@ -1242,6 +1242,23 @@ static uint32_t parse_u32_next(const char **pp) {
     return v;
 }
 
+static int32_t parse_i32_next(const char **pp) {
+    const char *s = *pp;
+    while (*s == ' ') ++s;
+    int neg = 0;
+    if (*s == '-') {
+        neg = 1;
+        ++s;
+    }
+    uint32_t v = 0u;
+    while (*s >= '0' && *s <= '9') {
+        v = v * 10u + (uint32_t)(*s - '0');
+        ++s;
+    }
+    *pp = s;
+    return neg ? -(int32_t)v : (int32_t)v;
+}
+
 static uint32_t serial_readline(char *buf, uint32_t cap) {
     uint32_t n = 0u;
     for (;;) {
@@ -1271,21 +1288,23 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
     hfs5_guest_report_t rep;
     int init_rc = hfs5_guest_verify_image(img, img_len, &rep);
 
-    hfs5_magic_blk_t rq_blk, ed_blk;
+    hfs5_magic_blk_t rq_blk, ed_blk, pm_blk;
     (void)hfs5_guest_find_raw_magic_block(img, img_len, "RQ16", &rq_blk);
     (void)hfs5_guest_find_raw_magic_block(img, img_len, "ED25", &ed_blk);
+    (void)hfs5_guest_find_raw_magic_block(img, img_len, "PMCM", &pm_blk);
 
-    /* Bare-metal RFC-8032 Ed25519 verification BEFORE mounting model execution! */
+    /* Bare-metal RFC-8032 Ed25519 verification BEFORE mounting model or Primon commit execution! */
     int ed25519_checked = 0;
     int ed25519_ok = 0;
-    if (init_rc == HFS5_GUEST_OK && rq_blk.found && ed_blk.found && ed_blk.raw_len >= 132u) {
+    const hfs5_magic_blk_t *signed_target = rq_blk.found ? &rq_blk : (pm_blk.found ? &pm_blk : (const hfs5_magic_blk_t *)0);
+    if (init_rc == HFS5_GUEST_OK && signed_target != (const hfs5_magic_blk_t *)0 && ed_blk.found && ed_blk.raw_len >= 132u) {
         ed25519_checked = 1;
         const uint8_t *ed = img + ed_blk.payload_off;
         const uint8_t *pk32 = ed + 4u;
         const uint8_t *sig64 = ed + 36u;
         const uint8_t *env_sha32 = ed + 100u;
         uint8_t actual_w_sha32[32];
-        hfs5_guest_sha256(img + rq_blk.payload_off, rq_blk.raw_len, actual_w_sha32);
+        hfs5_guest_sha256(img + signed_target->payload_off, signed_target->raw_len, actual_w_sha32);
         if (hfs5_guest_ct_eq32(actual_w_sha32, env_sha32) &&
             hfs5_guest_ed25519_verify_msg32(sig64, actual_w_sha32, pk32) == HFS5_GUEST_OK) {
             ed25519_ok = 1;
@@ -1317,6 +1336,7 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
     serial_puts(",\"rw_tape_pages\":"); serial_put_u32(rw_tape_pages);
     serial_puts(",\"guard_addr\":"); serial_put_u32(guard_addr);
     serial_puts(",\"rq16_found\":"); serial_puts(rq_blk.found ? "true" : "false");
+    serial_puts(",\"pmcm_found\":"); serial_puts(pm_blk.found ? "true" : "false");
     serial_puts(",\"ed25519_checked\":"); serial_puts(ed25519_checked ? "true" : "false");
     serial_puts(",\"ed25519_ok\":"); serial_puts(ed25519_ok ? "true" : "false");
     serial_puts("}\n");
@@ -1340,11 +1360,11 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
                 trusted_pk[i] = (uint8_t)((hi << 4) | lo);
             }
             int v_ok = 0;
-            if (ok_hex && rq_blk.found && ed_blk.found && ed_blk.raw_len >= 132u) {
+            if (ok_hex && signed_target != (const hfs5_magic_blk_t *)0 && ed_blk.found && ed_blk.raw_len >= 132u) {
                 const uint8_t *ed = img + ed_blk.payload_off;
                 const uint8_t *sig64 = ed + 36u;
                 uint8_t w_sha32[32];
-                hfs5_guest_sha256(img + rq_blk.payload_off, rq_blk.raw_len, w_sha32);
+                hfs5_guest_sha256(img + signed_target->payload_off, signed_target->raw_len, w_sha32);
                 if (hfs5_guest_ed25519_verify_msg32(sig64, w_sha32, trusted_pk) == HFS5_GUEST_OK) {
                     v_ok = 1;
                 }
@@ -1570,6 +1590,110 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
                 serial_puts(",\"pre_sha256\":\""); serial_put_hex(drep.pre_sha256, 32u);
                 serial_puts("\",\"post_sha256\":\""); serial_put_hex(drep.post_sha256, 32u);
                 serial_puts("\"}\n");
+            }
+        } else if (str_startswith(line, "COMPASS_EVAL ")) {
+            const char *pp = line + 13;
+            uint32_t nw = parse_u32_next(&pp);
+            if (nw > HFS5_COMPASS_MAX_WORLDS) nw = HFS5_COMPASS_MAX_WORLDS;
+            int32_t sig = parse_i32_next(&pp);
+            uint32_t w_oth = parse_u32_next(&pp);
+            uint32_t u_conv = parse_u32_next(&pp);
+            uint32_t p_con = parse_u32_next(&pp);
+            uint32_t c_prb = parse_u32_next(&pp);
+            uint32_t alive[HFS5_COMPASS_MAX_WORLDS];
+            uint32_t best_act[HFS5_COMPASS_MAX_WORLDS];
+            int32_t best_l2[HFS5_COMPASS_MAX_WORLDS];
+            int32_t run_l2[HFS5_COMPASS_MAX_WORLDS];
+            for (uint32_t w = 0u; w < nw; ++w) {
+                alive[w] = parse_u32_next(&pp);
+                best_act[w] = parse_u32_next(&pp);
+                best_l2[w] = parse_i32_next(&pp);
+                run_l2[w] = parse_i32_next(&pp);
+            }
+            hfs5_compass_eval_report_t crep;
+            hfs5_guest_compass_eval_q16(
+                nw, alive, best_act, best_l2, run_l2, sig, w_oth, u_conv, p_con, c_prb, &crep
+            );
+            serial_puts("{\"cmd\":\"COMPASS_EVAL\",\"ok\":true,\"decision\":");
+            serial_put_u32(crep.decision);
+            serial_puts(",\"reason_code\":"); serial_put_u32(crep.reason_code);
+            serial_puts(",\"m_alive\":"); serial_put_u32(crep.m_alive);
+            serial_puts(",\"injected_rival\":"); serial_put_u32(crep.injected_rival);
+            serial_puts(",\"unanimous\":"); serial_put_u32(crep.unanimous);
+            serial_puts(",\"chosen_action\":"); serial_put_i32(crep.chosen_action);
+            serial_puts(",\"min_margin_q16\":"); serial_put_i32(crep.min_margin_q16);
+            serial_puts(",\"s_min_q16\":"); serial_put_u32(crep.s_min_q16);
+            serial_puts("}\n");
+        } else if (str_startswith(line, "COMPASS_SCORE_PROBE ")) {
+            const char *pp = line + 20;
+            uint32_t nw = parse_u32_next(&pp);
+            uint32_t na = parse_u32_next(&pp);
+            if (nw > HFS5_COMPASS_MAX_WORLDS) nw = HFS5_COMPASS_MAX_WORLDS;
+            if (na > HFS5_COMPASS_MAX_ACTIONS) na = HFS5_COMPASS_MAX_ACTIONS;
+            uint32_t rel = parse_u32_next(&pp);
+            uint32_t c_con = parse_u32_next(&pp);
+            uint32_t gam = parse_u32_next(&pp);
+            int32_t eps_ev = parse_i32_next(&pp);
+            uint32_t alive[HFS5_COMPASS_MAX_WORLDS];
+            uint32_t pi_q[HFS5_COMPASS_MAX_WORLDS];
+            uint32_t pc_q[HFS5_COMPASS_MAX_WORLDS];
+            uint32_t pe_q[HFS5_COMPASS_MAX_WORLDS];
+            uint32_t pn_q[HFS5_COMPASS_MAX_WORLDS];
+            uint32_t adist[HFS5_COMPASS_MAX_WORLDS][HFS5_COMPASS_MAX_ACTIONS];
+            for (uint32_t w = 0u; w < nw; ++w) {
+                alive[w] = parse_u32_next(&pp);
+                pi_q[w] = parse_u32_next(&pp);
+                pc_q[w] = parse_u32_next(&pp);
+                pe_q[w] = parse_u32_next(&pp);
+                pn_q[w] = parse_u32_next(&pp);
+                for (uint32_t a = 0u; a < na; ++a) {
+                    adist[w][a] = parse_u32_next(&pp);
+                }
+            }
+            hfs5_compass_probe_report_t prep;
+            hfs5_guest_compass_score_probe_q16(
+                nw, na, alive, pi_q, adist, pc_q, pe_q, pn_q, rel, c_con, gam, eps_ev, &prep
+            );
+            serial_puts("{\"cmd\":\"COMPASS_SCORE_PROBE\",\"ok\":true,\"accepted\":");
+            serial_put_u32(prep.accepted);
+            serial_puts(",\"eg_q16\":"); serial_put_i32(prep.eg_q16);
+            serial_puts(",\"d_pre_q16\":"); serial_put_i32(prep.d_pre_q16);
+            serial_puts(",\"d_post_q16\":"); serial_put_i32(prep.d_post_q16);
+            serial_puts(",\"delta_d_q16\":"); serial_put_i32(prep.delta_d_q16);
+            serial_puts(",\"score_q16\":"); serial_put_i32(prep.score_q16);
+            serial_puts(",\"pi_post_q16\":[");
+            for (uint32_t w = 0u; w < nw; ++w) {
+                if (w > 0u) serial_putc(',');
+                serial_put_u32(prep.pi_post_q16[w]);
+            }
+            serial_puts("]}\n");
+        } else if (str_startswith(line, "PRIMON_COMMIT_VERIFY ")) {
+            const char *pp = line + 21;
+            uint32_t zc[4];
+            for (uint32_t k = 0u; k < 4u; ++k) zc[k] = parse_u32_next(&pp);
+            if (!pm_blk.found || !ed25519_ok) {
+                serial_puts("{\"cmd\":\"PRIMON_COMMIT_VERIFY\",\"ok\":false,\"rc\":-12,\"ed25519_ok\":false,\"error\":\"unverified_or_missing_pmcm\"}\n");
+            } else {
+                hfs5_primon_verify_report_t pv;
+                int prc = hfs5_guest_primon_commit_verify(
+                    img + pm_blk.payload_off, pm_blk.raw_len, ed25519_ok, zc, &pv
+                );
+                serial_puts("{\"cmd\":\"PRIMON_COMMIT_VERIFY\",\"ok\":");
+                serial_puts(prc == HFS5_GUEST_OK ? "true" : "false");
+                serial_puts(",\"rc\":"); serial_put_i32(prc);
+                serial_puts(",\"ed25519_ok\":true,\"level\":"); serial_put_u32(pv.level);
+                serial_puts(",\"bracket_ok\":"); serial_puts(pv.bracket_ok ? "true" : "false");
+                serial_puts(",\"sturm_ok\":"); serial_puts(pv.sturm_ok ? "true" : "false");
+                serial_puts(",\"field_prime\":"); serial_put_u32(pv.field_prime);
+                serial_puts(",\"poly_degree\":"); serial_put_u32(pv.poly_degree);
+                serial_puts(",\"evaded\":"); serial_puts(pv.evaded ? "true" : "false");
+                serial_puts(",\"detected_oldspace\":"); serial_puts(pv.detected_oldspace ? "true" : "false");
+                serial_puts(",\"evals\":[");
+                for (uint32_t k = 0u; k < 4u; ++k) {
+                    if (k > 0u) serial_putc(',');
+                    serial_put_u32(pv.evals[k]);
+                }
+                serial_puts("]}\n");
             }
         } else {
             serial_puts("{\"ok\":false,\"error\":\"unknown_cmd\"}\n");

@@ -2,7 +2,7 @@
   boundary_law_v5.lean - Pure Zero-Mathlib Lean 4.37.1 Formal Core of the
   Unified Boundary-Crossing Law (Track 3: Geometry of Knowability Made Formal).
 
-  Certifies 58 universal and exact finite theorems spanning all 5 Laws:
+  Certifies 76 universal and exact finite theorems spanning all 5 Laws plus Phase 22-26 extensions:
     Law I   (Parity / Quadrature Symmetry Obstruction, 5 theorems):
       1.  even_closed_add
       2.  even_closed_mul
@@ -3946,7 +3946,240 @@ theorem delta3_cubic_catalytic_exact_and_deg4_obstruction_universal (k x : Int) 
   dsimp only
   refine And.intro (by grind) (And.intro (by grind) (And.intro (by omega) (by decide)))
 
--- Axiom audits for all 72 certified theorems:
+-- =============================================================================
+-- PHASE 26: COMPASS EPISTEMIC KERNEL, MAPLE ZERO-LABEL GAUGE & PRIMON COMMITMENT
+-- =============================================================================
+
+-- Exact integer mirror of bare-metal QEMU `hfs5_guest_compass_eval_q16` and
+-- `compass_evaluate_state_q16` (0=ACT, 1=PROBE_PAGE, 2=ABSTAIN_UNRESOLVED, 3=ABSTAIN_CONFLICT).
+def compassDecide (mAlive : Nat) (unanimous : Bool) (uncheckedConv : Nat)
+    (wOtherQ16 : Nat) (minMarginQ16 sigmaQ16 : Int)
+    (pagesContradict canProbe : Bool) : Nat :=
+  if pagesContradict = true then 3
+  else if mAlive = 0 then 2
+  else if mAlive = 1 then (if canProbe = true then 1 else 2)
+  else if unanimous = false then (if canProbe = true then 1 else 2)
+  else if uncheckedConv = 0 then
+    if 22938 <= wOtherQ16 then (if canProbe = true then 1 else 2)
+    else if sigmaQ16 <= 0 then (if canProbe = true then 1 else 2)
+    else if minMarginQ16 <= sigmaQ16 then (if canProbe = true then 1 else 2)
+    else 0
+  else (if canProbe = true then 1 else 2)
+
+-- Exact integer mirror of bare-metal QEMU `hfs5_guest_compass_score_probe_q16` acceptance gate.
+def compassProbeAccept (relevant causesConflict : Bool) (eg deltaD epsEv : Int) : Bool :=
+  if causesConflict = true then false
+  else if relevant = false then false
+  else if eg < epsEv then false
+  else if deltaD <= 0 then false
+  else true
+
+-- THEOREM 73: Universal Compass CKR Epistemic Kernel & Decoupled Probe Safety Laws!
+-- Proves over ALL epistemic states and probe candidates:
+--   (1) ACT (0) iff no contradiction, M >= 2 surviving worlds, unanimous, uncheckedConv = 0,
+--       w_other < 0.35 (22938/65536), sigma > 0, and S_min > 1.0 (minMargin > sigma).
+--   (2) Anti-Mode-Collapse: singleton M = 1 can NEVER ACT.
+--   (3) Contradiction Dominance: contradictory pages ALWAYS force ABSTAIN_CONFLICT (3).
+--   (4) Zero-World Abstention: M = 0 without conflict ALWAYS forces ABSTAIN_UNRESOLVED (2).
+--   (5) Decoupled Truth-Only Probe Gate: accepted iff no conflict, relevant, EG >= eps, Delta_D > 0.
+theorem compass_ckr_safety_laws_universal :
+    (forall (mAlive : Nat) (unanimous : Bool) (uncheckedConv wOtherQ16 : Nat)
+      (minMarginQ16 sigmaQ16 : Int) (pagesContradict canProbe : Bool),
+      compassDecide mAlive unanimous uncheckedConv wOtherQ16 minMarginQ16 sigmaQ16
+        pagesContradict canProbe = 0 <->
+        (pagesContradict = false /\ 2 <= mAlive /\ unanimous = true /\
+         uncheckedConv = 0 /\ wOtherQ16 < 22938 /\ 0 < sigmaQ16 /\ sigmaQ16 < minMarginQ16)) /\
+    (forall (unanimous : Bool) (uncheckedConv wOtherQ16 : Nat)
+      (minMarginQ16 sigmaQ16 : Int) (pagesContradict canProbe : Bool),
+      Not (compassDecide 1 unanimous uncheckedConv wOtherQ16 minMarginQ16 sigmaQ16
+        pagesContradict canProbe = 0)) /\
+    (forall (mAlive : Nat) (unanimous : Bool) (uncheckedConv wOtherQ16 : Nat)
+      (minMarginQ16 sigmaQ16 : Int) (canProbe : Bool),
+      compassDecide mAlive unanimous uncheckedConv wOtherQ16 minMarginQ16 sigmaQ16
+        true canProbe = 3) /\
+    (forall (unanimous : Bool) (uncheckedConv wOtherQ16 : Nat)
+      (minMarginQ16 sigmaQ16 : Int) (canProbe : Bool),
+      compassDecide 0 unanimous uncheckedConv wOtherQ16 minMarginQ16 sigmaQ16
+        false canProbe = 2) /\
+    (forall (relevant causesConflict : Bool) (eg deltaD epsEv : Int),
+      compassProbeAccept relevant causesConflict eg deltaD epsEv = true <->
+        (causesConflict = false /\ relevant = true /\ epsEv <= eg /\ 0 < deltaD)) := by
+  have hact : forall (mAlive : Nat) (unanimous : Bool) (uncheckedConv wOtherQ16 : Nat)
+      (minMarginQ16 sigmaQ16 : Int) (pagesContradict canProbe : Bool),
+      compassDecide mAlive unanimous uncheckedConv wOtherQ16 minMarginQ16 sigmaQ16
+        pagesContradict canProbe = 0 <->
+        (pagesContradict = false /\ 2 <= mAlive /\ unanimous = true /\
+         uncheckedConv = 0 /\ wOtherQ16 < 22938 /\ 0 < sigmaQ16 /\ sigmaQ16 < minMarginQ16) := by
+    intro mAlive unanimous uncheckedConv wOtherQ16 minMarginQ16 sigmaQ16 pagesContradict canProbe
+    unfold compassDecide
+    cases pagesContradict <;> cases unanimous <;> cases canProbe <;>
+      by_cases hm0 : mAlive = 0 <;> by_cases hm1 : mAlive = 1 <;>
+      by_cases huc : uncheckedConv = 0 <;> by_cases hwo : 22938 <= wOtherQ16 <;>
+      by_cases hsg : sigmaQ16 <= 0 <;> by_cases hmg : minMarginQ16 <= sigmaQ16 <;>
+      simp [hm0, hm1, huc, hwo, hsg, hmg] <;> omega
+  have hsing : forall (unanimous : Bool) (uncheckedConv wOtherQ16 : Nat)
+      (minMarginQ16 sigmaQ16 : Int) (pagesContradict canProbe : Bool),
+      Not (compassDecide 1 unanimous uncheckedConv wOtherQ16 minMarginQ16 sigmaQ16
+        pagesContradict canProbe = 0) := by
+    intro unanimous uncheckedConv wOtherQ16 minMarginQ16 sigmaQ16 pagesContradict canProbe h0
+    have hiff := (hact 1 unanimous uncheckedConv wOtherQ16 minMarginQ16 sigmaQ16
+      pagesContradict canProbe).mp h0
+    omega
+  have hcon : forall (mAlive : Nat) (unanimous : Bool) (uncheckedConv wOtherQ16 : Nat)
+      (minMarginQ16 sigmaQ16 : Int) (canProbe : Bool),
+      compassDecide mAlive unanimous uncheckedConv wOtherQ16 minMarginQ16 sigmaQ16
+        true canProbe = 3 := by
+    intro mAlive unanimous uncheckedConv wOtherQ16 minMarginQ16 sigmaQ16 canProbe
+    simp [compassDecide]
+  have hzero : forall (unanimous : Bool) (uncheckedConv wOtherQ16 : Nat)
+      (minMarginQ16 sigmaQ16 : Int) (canProbe : Bool),
+      compassDecide 0 unanimous uncheckedConv wOtherQ16 minMarginQ16 sigmaQ16
+        false canProbe = 2 := by
+    intro unanimous uncheckedConv wOtherQ16 minMarginQ16 sigmaQ16 canProbe
+    simp [compassDecide]
+  have hprb : forall (relevant causesConflict : Bool) (eg deltaD epsEv : Int),
+      compassProbeAccept relevant causesConflict eg deltaD epsEv = true <->
+        (causesConflict = false /\ relevant = true /\ epsEv <= eg /\ 0 < deltaD) := by
+    intro relevant causesConflict eg deltaD epsEv
+    unfold compassProbeAccept
+    cases causesConflict <;> cases relevant <;>
+      by_cases heg : eg < epsEv <;> by_cases hdd : deltaD <= 0 <;>
+      simp [heg, hdd] <;> omega
+  exact And.intro hact (And.intro hsing (And.intro hcon (And.intro hzero hprb)))
+
+-- THEOREM 74: Maple Positive Affine Order Preservation & Zero-Label Midpoint Calibration Law!
+-- Proves over ALL cross-frame positive affine shifts f(x) = a*x + b (a > 0):
+--   (1) Pairwise score ordering is strictly invariant: x < y <-> a*x + b < a*y + b.
+--   (2) Recalibrated LOO midpoint (scaled x2) transforms equivariantly (mid2' = a*mid2 + 2*b)
+--       and strictly separates shifted negative vs positive class centers.
+--   (3) Any stale uncalibrated cut exceeding the shifted positive center misclassifies matches
+--       even while the recalibrated zero-label midpoint strictly separates both classes!
+theorem maple_positive_affine_order_and_loo_midpoint_invariance
+    (a b x y muPos muNeg staleCut : Int)
+    (ha : 0 < a) (hsep : muNeg < muPos) :
+    (x < y <-> a * x + b < a * y + b) /\
+    (let mid2 := muPos + muNeg
+     let mid2' := (a * muPos + b) + (a * muNeg + b)
+     mid2' = a * mid2 + 2 * b /\
+     2 * (a * muNeg + b) < mid2' /\
+     mid2' < 2 * (a * muPos + b)) /\
+    (a * muPos + b <= staleCut ->
+      Not (staleCut < a * muPos + b) /\
+      (a * muPos + b) + (a * muNeg + b) < 2 * (a * muPos + b)) := by
+  have hord : x < y <-> a * x + b < a * y + b := by
+    constructor
+    case mp =>
+      intro hxy
+      have hm := Int.mul_lt_mul_of_pos_left hxy ha
+      omega
+    case mpr =>
+      intro hax
+      have hm : a * x < a * y := by omega
+      by_cases hxy : x < y
+      case pos => exact hxy
+      case neg =>
+        have hyx : y <= x := by omega
+        have hle := Int.mul_le_mul_of_nonneg_left hyx (by omega : 0 <= a)
+        omega
+  have hamp : a * muNeg < a * muPos := Int.mul_lt_mul_of_pos_left hsep ha
+  refine And.intro hord (And.intro ?_ ?_)
+  . dsimp only
+    refine And.intro (by grind) (And.intro (by omega) (by omega))
+  . intro hst
+    exact And.intro (by omega) (by omega)
+
+private theorem nat_cube_mono {a b : Nat} (h : a <= b) : a * a * a <= b * b * b :=
+  Nat.mul_le_mul (Nat.mul_le_mul h h) h
+
+-- THEOREM 75: Primon `outside_inventory` Unique Level-12451 Cube Bracket, Sturm Bound & Sign Lower Bound!
+-- Proves universally over ALL natural numbers H and query counts d:
+--   (1) 12451 is the UNIQUE integer satisfying 1930048000000 < H^3 < 1930445000000.
+--   (2) Sturm bound floor((12451 + 1) / 12) = 1037 < 4096 (strictly inside known prefix).
+--   (3) No fewer than 163 binary sign queries can separate 2^163 completions (d < 163 -> 2^d < 2^163).
+theorem primon_level_12451_unique_cube_sturm_and_sign_bound :
+    (forall H : Nat, (1930048000000 < H * H * H /\ H * H * H < 1930445000000) <-> H = 12451) /\
+    ((12451 + 1) / 12 = 1037 /\ 1037 < 4096) /\
+    (forall d : Nat, d < 163 -> 2 ^ d < 2 ^ 163) := by
+  have huniq : forall H : Nat,
+      (1930048000000 < H * H * H /\ H * H * H < 1930445000000) <-> H = 12451 := by
+    intro H
+    constructor
+    case mp =>
+      intro hbr
+      by_cases hlo : H <= 12450
+      case pos =>
+        have hc := nat_cube_mono hlo
+        have h12450 : 12450 * 12450 * 12450 <= 1930048000000 := by decide
+        omega
+      case neg =>
+        by_cases hhi : 12452 <= H
+        case pos =>
+          have hc := nat_cube_mono hhi
+          have h12452 : 1930445000000 <= 12452 * 12452 * 12452 := by decide
+          omega
+        case neg =>
+          omega
+    case mpr =>
+      intro heq
+      rw [heq]
+      decide
+  have hsturm : (12451 + 1) / 12 = 1037 /\ 1037 < 4096 := by decide
+  have hbin : forall d : Nat, d < 163 -> 2 ^ d < 2 ^ 163 := by
+    intro d hd
+    exact Nat.pow_lt_pow_right (by omega : 1 < 2) hd
+  exact And.intro huniq (And.intro hsturm hbin)
+
+private theorem nat_pow_strict_mono_base (D N k : Nat) (hk : 0 < k) (hDN : D < N) :
+    D ^ k < N ^ k := by
+  induction k with
+  | zero => omega
+  | succ k' ih =>
+    cases k' with
+    | zero =>
+      change 1 * D < 1 * N
+      omega
+    | succ k'' =>
+      have hrec : D ^ (k'' + 1) < N ^ (k'' + 1) := ih (Nat.succ_pos k'')
+      have hNpos : 0 < N := by omega
+      have hNpow : 0 < N ^ (k'' + 1) := Nat.pow_pos hNpos
+      have h1 : D ^ (k'' + 1) * D <= N ^ (k'' + 1) * D := Nat.mul_le_mul_right D (Nat.le_of_lt hrec)
+      have h2 : N ^ (k'' + 1) * D < N ^ (k'' + 1) * N := Nat.mul_lt_mul_of_pos_left hDN hNpow
+      exact Nat.lt_of_le_of_lt h1 h2
+
+-- THEOREM 76: Primon Pre-Announced Oldspace Evasion vs Commit-Before-Challenge Soundness Law!
+-- Proves universally over ALL z, z0, z1 in Z and ALL degree/pool/round triples (D < N, k > 0):
+--   (1) Adaptive pre-announced cubic P(z) = 1 + z*(z - z0)*(z - z1) evades {0, z0, z1} with
+--       exact residual 0, YET differs from 1 at EVERY point z outside {0, z0, z1}.
+--   (2) Commit-before-challenge geometric soundness decay: 0 < k -> D < N -> D^k < N^k.
+--   (3) Exact Primon QEMU appliance bound (D=3, N=128, k=4): 3^4 = 81, 128^4 = 268435456,
+--       and miss probability < 1 / 3,314,017 (< 3.02e-7)!
+theorem primon_oldspace_evasion_and_commit_before_challenge_bound :
+    (forall z z0 z1 : Int,
+      let P (u : Int) : Int := 1 + u * (u - z0) * (u - z1)
+      P 0 = 1 /\ P z0 = 1 /\ P z1 = 1 /\
+      (Not (z = 0) -> Not (z = z0) -> Not (z = z1) -> Not (P z = 1))) /\
+    (forall D N k : Nat, 0 < k -> D < N -> D ^ k < N ^ k) /\
+    (3 ^ 4 = 81 /\ 128 ^ 4 = 268435456 /\ 3 ^ 4 * 3314017 < 128 ^ 4) := by
+  have hev : forall z z0 z1 : Int,
+      let P (u : Int) : Int := 1 + u * (u - z0) * (u - z1)
+      P 0 = 1 /\ P z0 = 1 /\ P z1 = 1 /\
+      (Not (z = 0) -> Not (z = z0) -> Not (z = z1) -> Not (P z = 1)) := by
+    intro z z0 z1
+    dsimp only
+    refine And.intro (by grind) (And.intro (by grind) (And.intro (by grind) ?_))
+    intro hz0 hza hzb hp1
+    have hprod : z * (z - z0) * (z - z1) = 0 := by omega
+    cases Int.mul_eq_zero.mp hprod with
+    | inl h12 =>
+      cases Int.mul_eq_zero.mp h12 with
+      | inl h1 => exact hz0 h1
+      | inr h2 => exact hza (by omega)
+    | inr h3 => exact hzb (by omega)
+  have hdec : forall D N k : Nat, 0 < k -> D < N -> D ^ k < N ^ k := nat_pow_strict_mono_base
+  have hconc : 3 ^ 4 = 81 /\ 128 ^ 4 = 268435456 /\ 3 ^ 4 * 3314017 < 128 ^ 4 := by decide
+  exact And.intro hev (And.intro hdec hconc)
+
+-- Axiom audits for all 76 certified theorems:
 #print axioms even_closed_add
 #print axioms even_closed_mul
 #print axioms even_closed_postcomp
@@ -4019,5 +4252,9 @@ theorem delta3_cubic_catalytic_exact_and_deg4_obstruction_universal (k x : Int) 
 #print axioms q16_convex_multiscale_bounded_and_exact_inverse_universal
 #print axioms neobus_z64_butterfly_exact_cancellation_and_restore_universal
 #print axioms delta3_cubic_catalytic_exact_and_deg4_obstruction_universal
+#print axioms compass_ckr_safety_laws_universal
+#print axioms maple_positive_affine_order_and_loo_midpoint_invariance
+#print axioms primon_level_12451_unique_cube_sturm_and_sign_bound
+#print axioms primon_oldspace_evasion_and_commit_before_challenge_bound
 
 end UnifiedBoundaryLawV5

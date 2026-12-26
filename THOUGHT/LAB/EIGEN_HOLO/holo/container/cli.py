@@ -63,6 +63,7 @@ from .boundary_law_v5 import (
     verify_unified_boundary_law,
 )
 from .field_lift_m_m_v5 import verify_track1_field_lift_obstruction_suite
+from .compass_primon_v5 import run_phase26_compass_primon_suite
 from .spec_v5 import resolve_compress_codec
 from .universal import (
     import_hfs4_into_v5,
@@ -266,6 +267,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_fl = sub.add_parser("field-lift-audit", help="Run Phase-22 Track-1 Non-Symmetric M_2(F_4) 9/10, M_2(F_8) 21/22 Dual, & Linearized-Frobenius Obstruction Audit")
     p_fl.add_argument("--n-m6-samples", type=int, default=8192)
     p_fl.add_argument("--seed", type=int, default=20261225)
+
+    p_cp = sub.add_parser("compass-primon", help="Run Phase-26 Compass & Primon Resurgence Suite (Maple Zero-Label Calibration, Q16 Active-Inquiry Kernel, & Primon Commit-Before-Challenge)")
+    p_cp.add_argument("--seed", type=int, default=20261226)
 
     return p
 
@@ -494,6 +498,8 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
             n_m6_samples=args.n_m6_samples,
             seed=args.seed,
         )
+    elif args.cmd == "compass-primon":
+        res = run_phase26_compass_primon_suite(seed=args.seed)
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

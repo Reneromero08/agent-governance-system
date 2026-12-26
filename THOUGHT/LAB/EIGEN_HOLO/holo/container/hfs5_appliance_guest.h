@@ -1444,4 +1444,366 @@ static inline int hfs5_guest_delta3_cubic_catalytic(
     return out->rc;
 }
 
+/* =========================================================================
+ * 6. Phase-26: Zero-Float Q16 Compass Epistemic Kernel & Primon PMCM
+ *    Commit-Before-Challenge Verifier (0-Bit Parity with Python, ZERO libgcc!)
+ * ========================================================================= */
+
+#define HFS5_COMPASS_Q16_ONE            65536
+#define HFS5_COMPASS_W_OTHER_MAX_Q16    22938u
+#define HFS5_COMPASS_MAX_WORLDS         16u
+#define HFS5_COMPASS_MAX_ACTIONS        8u
+
+#define HFS5_COMPASS_ACT                0u
+#define HFS5_COMPASS_PROBE_PAGE         1u
+#define HFS5_COMPASS_ABSTAIN_UNRESOLVED 2u
+#define HFS5_COMPASS_ABSTAIN_CONFLICT   3u
+
+/* Exact restoring 64/32 unsigned floor division (ZERO libgcc __udivdi3!) */
+static inline uint32_t hfs5g_udiv64_32(uint64_t num, uint32_t den) {
+    if (den == 0u) return 0u;
+    uint64_t q = 0ULL;
+    uint64_t r = 0ULL;
+    for (int i = 63; i >= 0; --i) {
+        r = (r << 1) | ((num >> (uint32_t)i) & 1ULL);
+        if (r >= (uint64_t)den) {
+            r -= (uint64_t)den;
+            q |= (1ULL << (uint32_t)i);
+        }
+    }
+    return (q > 0xFFFFFFFFULL) ? 0xFFFFFFFFu : (uint32_t)q;
+}
+
+static const uint16_t HFS5_COMPASS_LOG2_LUT64[65] = {
+    0u, 1466u, 2910u, 4332u, 5732u, 7111u, 8470u, 9809u,
+    11129u, 12430u, 13713u, 14979u, 16227u, 17459u, 18675u, 19875u,
+    21060u, 22230u, 23386u, 24528u, 25656u, 26771u, 27873u, 28962u,
+    30039u, 31104u, 32157u, 33199u, 34230u, 35250u, 36259u, 37258u,
+    38246u, 39224u, 40193u, 41152u, 42102u, 43043u, 43975u, 44898u,
+    45813u, 46719u, 47617u, 48507u, 49389u, 50264u, 51131u, 51990u,
+    52842u, 53687u, 54524u, 55355u, 56179u, 56996u, 57806u, 58610u,
+    59407u, 60198u, 60983u, 61762u, 62534u, 63301u, 64061u, 64816u,
+    65535u
+};
+
+static inline int32_t hfs5g_compass_log2_q16(uint32_t x) {
+    if (x == 0u) return -16 * HFS5_COMPASS_Q16_ONE;
+    uint32_t k = 0u;
+    uint32_t t = x;
+    while (t > 1u) {
+        t >>= 1;
+        k += 1u;
+    }
+    uint32_t rem_pow = x - (1u << k);
+    uint32_t m = (k >= 16u) ? (rem_pow >> (k - 16u)) : (rem_pow << (16u - k));
+    uint32_t idx = (m >> 10) & 63u;
+    uint32_t rem = m & 1023u;
+    uint32_t y0 = (idx == 64u) ? 65536u : (uint32_t)HFS5_COMPASS_LOG2_LUT64[idx];
+    uint32_t y1 = (idx + 1u == 64u) ? 65536u : (uint32_t)HFS5_COMPASS_LOG2_LUT64[idx + 1u];
+    uint32_t frac = y0 + (((y1 - y0) * rem) >> 10);
+    return ((int32_t)k - 16) * HFS5_COMPASS_Q16_ONE + (int32_t)frac;
+}
+
+typedef struct {
+    uint32_t decision;
+    uint32_t reason_code;
+    uint32_t m_alive;
+    uint32_t injected_rival;
+    uint32_t unanimous;
+    int32_t  chosen_action;
+    int32_t  min_margin_q16;
+    uint32_t s_min_q16;
+} hfs5_compass_eval_report_t;
+
+static inline void hfs5_guest_compass_eval_q16(
+    uint32_t n_worlds,
+    const uint32_t *alive,
+    const uint32_t *best_action,
+    const int32_t *best_log2p_q16,
+    const int32_t *runnerup_log2p_q16,
+    int32_t sigma_delta_q16,
+    uint32_t w_other_q16,
+    uint32_t unchecked_conv,
+    uint32_t pages_contradict,
+    uint32_t can_probe,
+    hfs5_compass_eval_report_t *out
+) {
+    if (n_worlds > HFS5_COMPASS_MAX_WORLDS) n_worlds = HFS5_COMPASS_MAX_WORLDS;
+    uint32_t m_alive = 0u;
+    uint32_t first_action = 0u;
+    uint32_t unanimous = 1u;
+    int32_t min_margin = 0;
+
+    for (uint32_t w = 0u; w < n_worlds; ++w) {
+        if (alive[w] != 0u) {
+            uint32_t act_w = best_action[w];
+            int32_t marg_w = best_log2p_q16[w] - runnerup_log2p_q16[w];
+            if (m_alive == 0u) {
+                first_action = act_w;
+                min_margin = marg_w;
+            } else {
+                if (act_w != first_action) unanimous = 0u;
+                if (marg_w < min_margin) min_margin = marg_w;
+            }
+            m_alive += 1u;
+        }
+    }
+
+    uint32_t s_min_q16 = 0u;
+    if (m_alive > 0u && sigma_delta_q16 > 0 && min_margin > 0) {
+        s_min_q16 = hfs5g_udiv64_32(((uint64_t)(uint32_t)min_margin) << 16, (uint32_t)sigma_delta_q16);
+    }
+
+    uint32_t injected_rival = 0u;
+    int32_t chosen_action = -1;
+    uint32_t decision = HFS5_COMPASS_ABSTAIN_UNRESOLVED;
+    uint32_t reason_code = 2u;
+
+    if (pages_contradict != 0u) {
+        decision = HFS5_COMPASS_ABSTAIN_CONFLICT;
+        reason_code = 1u;
+        unanimous = 0u;
+    } else if (m_alive == 0u) {
+        decision = HFS5_COMPASS_ABSTAIN_UNRESOLVED;
+        reason_code = 2u;
+        unanimous = 0u;
+    } else if (m_alive == 1u) {
+        injected_rival = 1u;
+        decision = (can_probe != 0u) ? HFS5_COMPASS_PROBE_PAGE : HFS5_COMPASS_ABSTAIN_UNRESOLVED;
+        reason_code = 3u;
+    } else if (unanimous == 0u) {
+        decision = (can_probe != 0u) ? HFS5_COMPASS_PROBE_PAGE : HFS5_COMPASS_ABSTAIN_UNRESOLVED;
+        reason_code = 4u;
+    } else if (unchecked_conv != 0u) {
+        decision = (can_probe != 0u) ? HFS5_COMPASS_PROBE_PAGE : HFS5_COMPASS_ABSTAIN_UNRESOLVED;
+        reason_code = 5u;
+    } else if (w_other_q16 >= HFS5_COMPASS_W_OTHER_MAX_Q16) {
+        decision = (can_probe != 0u) ? HFS5_COMPASS_PROBE_PAGE : HFS5_COMPASS_ABSTAIN_UNRESOLVED;
+        reason_code = 6u;
+    } else if (sigma_delta_q16 <= 0 || min_margin <= sigma_delta_q16) {
+        decision = (can_probe != 0u) ? HFS5_COMPASS_PROBE_PAGE : HFS5_COMPASS_ABSTAIN_UNRESOLVED;
+        reason_code = 7u;
+    } else {
+        decision = HFS5_COMPASS_ACT;
+        reason_code = 0u;
+        chosen_action = (int32_t)first_action;
+    }
+
+    out->decision = decision;
+    out->reason_code = reason_code;
+    out->m_alive = m_alive;
+    out->injected_rival = injected_rival;
+    out->unanimous = unanimous;
+    out->chosen_action = chosen_action;
+    out->min_margin_q16 = min_margin;
+    out->s_min_q16 = s_min_q16;
+}
+
+static inline int32_t hfs5g_compass_js2_q16(
+    uint32_t n_worlds,
+    uint32_t n_actions,
+    const uint32_t *alive,
+    const uint32_t *pi_q16,
+    const uint32_t action_dist_q16[HFS5_COMPASS_MAX_WORLDS][HFS5_COMPASS_MAX_ACTIONS]
+) {
+    uint32_t qbar[HFS5_COMPASS_MAX_ACTIONS];
+    for (uint32_t a = 0u; a < n_actions; ++a) qbar[a] = 0u;
+    for (uint32_t w = 0u; w < n_worlds; ++w) {
+        if (alive[w] == 0u || pi_q16[w] == 0u) continue;
+        uint64_t pw = (uint64_t)pi_q16[w];
+        for (uint32_t a = 0u; a < n_actions; ++a) {
+            qbar[a] += (uint32_t)((pw * (uint64_t)action_dist_q16[w][a]) >> 16);
+        }
+    }
+    int64_t d_acc = 0;
+    for (uint32_t w = 0u; w < n_worlds; ++w) {
+        if (alive[w] == 0u || pi_q16[w] == 0u) continue;
+        int64_t kl_w = 0;
+        for (uint32_t a = 0u; a < n_actions; ++a) {
+            uint32_t pa = action_dist_q16[w][a];
+            if (pa > 0u) {
+                uint32_t qb = (qbar[a] > 0u) ? qbar[a] : 1u;
+                int32_t diff_l = hfs5g_compass_log2_q16(pa) - hfs5g_compass_log2_q16(qb);
+                kl_w += hfs5g_shr_floor64((int64_t)pa * (int64_t)diff_l, 16u);
+            }
+        }
+        d_acc += hfs5g_shr_floor64((int64_t)pi_q16[w] * kl_w, 16u);
+    }
+    return (d_acc > 0) ? (int32_t)d_acc : 0;
+}
+
+typedef struct {
+    uint32_t accepted;
+    int32_t  eg_q16;
+    int32_t  d_pre_q16;
+    int32_t  d_post_q16;
+    int32_t  delta_d_q16;
+    int32_t  score_q16;
+    uint32_t pi_post_q16[HFS5_COMPASS_MAX_WORLDS];
+} hfs5_compass_probe_report_t;
+
+static inline void hfs5_guest_compass_score_probe_q16(
+    uint32_t n_worlds,
+    uint32_t n_actions,
+    const uint32_t *alive,
+    const uint32_t *pi_q16,
+    const uint32_t action_dist_q16[HFS5_COMPASS_MAX_WORLDS][HFS5_COMPASS_MAX_ACTIONS],
+    const uint32_t *p_c_q16,
+    const uint32_t *p_e_q16,
+    const uint32_t *p_n_q16,
+    uint32_t relevant,
+    uint32_t causes_conflict,
+    uint32_t gamma_q16,
+    int32_t eps_ev_q16,
+    hfs5_compass_probe_report_t *out
+) {
+    if (n_worlds > HFS5_COMPASS_MAX_WORLDS) n_worlds = HFS5_COMPASS_MAX_WORLDS;
+    if (n_actions > HFS5_COMPASS_MAX_ACTIONS) n_actions = HFS5_COMPASS_MAX_ACTIONS;
+
+    uint32_t pi_pre[HFS5_COMPASS_MAX_WORLDS];
+    uint32_t sum_pre = 0u;
+    for (uint32_t w = 0u; w < n_worlds; ++w) {
+        pi_pre[w] = 0u;
+        out->pi_post_q16[w] = 0u;
+        if (alive[w] != 0u) sum_pre += pi_q16[w];
+    }
+    if (sum_pre > 0u) {
+        for (uint32_t w = 0u; w < n_worlds; ++w) {
+            if (alive[w] != 0u) {
+                pi_pre[w] = hfs5g_udiv64_32(((uint64_t)pi_q16[w]) << 16, sum_pre);
+            }
+        }
+    }
+
+    int32_t d_pre = hfs5g_compass_js2_q16(n_worlds, n_actions, alive, pi_pre, action_dist_q16);
+
+    uint32_t raw_post[HFS5_COMPASS_MAX_WORLDS];
+    uint32_t sum_post = 0u;
+    for (uint32_t w = 0u; w < n_worlds; ++w) {
+        raw_post[w] = 0u;
+        if (alive[w] == 0u) continue;
+        uint32_t numer_factor = p_e_q16[w] + (uint32_t)(((uint64_t)gamma_q16 * (uint64_t)p_n_q16[w]) >> 16);
+        uint32_t denom = p_c_q16[w] + gamma_q16;
+        if (denom == 0u) denom = 1u;
+        uint32_t rw = hfs5g_udiv64_32((uint64_t)pi_pre[w] * (uint64_t)numer_factor, denom);
+        raw_post[w] = rw;
+        sum_post += rw;
+    }
+
+    if (sum_post > 0u) {
+        for (uint32_t w = 0u; w < n_worlds; ++w) {
+            if (alive[w] != 0u) {
+                out->pi_post_q16[w] = hfs5g_udiv64_32(((uint64_t)raw_post[w]) << 16, sum_post);
+            }
+        }
+    } else {
+        for (uint32_t w = 0u; w < n_worlds; ++w) out->pi_post_q16[w] = pi_pre[w];
+    }
+
+    int32_t eg_q16 = 0;
+    if (relevant != 0u) {
+        int64_t eg_acc = 0;
+        for (uint32_t w = 0u; w < n_worlds; ++w) {
+            if (alive[w] != 0u && out->pi_post_q16[w] > 0u) {
+                uint32_t p0 = (pi_pre[w] > 0u) ? pi_pre[w] : 1u;
+                int32_t dl = hfs5g_compass_log2_q16(out->pi_post_q16[w]) - hfs5g_compass_log2_q16(p0);
+                eg_acc += hfs5g_shr_floor64((int64_t)out->pi_post_q16[w] * (int64_t)dl, 16u);
+            }
+        }
+        eg_q16 = (eg_acc > 0) ? (int32_t)eg_acc : 0;
+    }
+
+    int32_t d_post = hfs5g_compass_js2_q16(n_worlds, n_actions, alive, out->pi_post_q16, action_dist_q16);
+    int32_t delta_d = d_pre - d_post;
+
+    uint32_t accepted = (causes_conflict == 0u && relevant != 0u && eg_q16 >= eps_ev_q16 && delta_d > 0) ? 1u : 0u;
+    out->accepted = accepted;
+    out->eg_q16 = eg_q16;
+    out->d_pre_q16 = d_pre;
+    out->d_post_q16 = d_post;
+    out->delta_d_q16 = delta_d;
+    out->score_q16 = (accepted != 0u) ? (eg_q16 + delta_d) : 0;
+}
+
+typedef struct __attribute__((packed)) {
+    uint8_t  magic[4];      /* "PMCM" */
+    uint32_t version;       /* 1 */
+    uint32_t level;         /* 12451 */
+    uint32_t sturm_bound;   /* 1037 */
+    uint32_t signed_q;      /* 163 */
+    uint32_t field_prime;   /* 65521 (< 65536 -> zero 64-bit div!) */
+    uint32_t poly_degree;   /* 0..7 */
+    uint32_t coeffs[8];     /* c_0..c_7 mod field_prime */
+    uint8_t  archive_sha256[32];
+} hfs5_primon_pmcm_t;
+
+typedef struct {
+    int32_t  rc;
+    uint32_t level;
+    uint32_t bracket_ok;
+    uint32_t sturm_ok;
+    uint32_t field_prime;
+    uint32_t poly_degree;
+    uint32_t evaded;
+    uint32_t detected_oldspace;
+    uint32_t evals[4];
+} hfs5_primon_verify_report_t;
+
+static inline int hfs5_guest_primon_commit_verify(
+    const uint8_t *pmcm_blob,
+    uint32_t blob_len,
+    int ed25519_ok,
+    const uint32_t z_chal[4],
+    hfs5_primon_verify_report_t *out
+) {
+    out->rc = HFS5_GUEST_ERR_TAMPER;
+    out->level = 0u;
+    out->bracket_ok = 0u;
+    out->sturm_ok = 0u;
+    out->field_prime = 0u;
+    out->poly_degree = 0u;
+    out->evaded = 0u;
+    out->detected_oldspace = 1u;
+    for (uint32_t k = 0u; k < 4u; ++k) out->evals[k] = 0u;
+
+    if (!ed25519_ok || blob_len < sizeof(hfs5_primon_pmcm_t)) return HFS5_GUEST_ERR_TAMPER;
+    const hfs5_primon_pmcm_t *pm = (const hfs5_primon_pmcm_t *)pmcm_blob;
+    if (pm->magic[0] != 'P' || pm->magic[1] != 'M' || pm->magic[2] != 'C' || pm->magic[3] != 'M') {
+        return HFS5_GUEST_ERR_TAMPER;
+    }
+    if (pm->version != 1u || pm->field_prime < 257u || pm->field_prime >= 65536u || pm->poly_degree > 7u) {
+        return HFS5_GUEST_ERR_TRUNCATED;
+    }
+
+    uint32_t lv = pm->level;
+    uint64_t lv64 = (uint64_t)lv;
+    uint64_t lv3 = lv64 * lv64 * lv64;
+    uint32_t bracket_ok = (lv == 12451u && lv3 > 1930048000000ULL && lv3 < 1930445000000ULL) ? 1u : 0u;
+    uint32_t sturm_calc = (lv + 1u) / 12u;
+    uint32_t sturm_ok = (pm->sturm_bound == sturm_calc && sturm_calc < 4096u) ? 1u : 0u;
+
+    uint32_t P = pm->field_prime;
+    uint32_t all_one = 1u;
+    for (uint32_t k = 0u; k < 4u; ++k) {
+        uint32_t zm = z_chal[k] % P;
+        uint32_t acc = 0u;
+        for (int j = 7; j >= 0; --j) {
+            /* P < 65536 => acc * zm < 2^32, pure 32-bit modulo, ZERO libgcc! */
+            acc = (acc * zm + (pm->coeffs[j] % P)) % P;
+        }
+        out->evals[k] = acc;
+        if (acc != 1u) all_one = 0u;
+    }
+
+    out->level = lv;
+    out->bracket_ok = bracket_ok;
+    out->sturm_ok = sturm_ok;
+    out->field_prime = P;
+    out->poly_degree = pm->poly_degree;
+    out->evaded = all_one;
+    out->detected_oldspace = all_one ? 0u : 1u;
+    out->rc = (bracket_ok && sturm_ok && all_one) ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+    return out->rc;
+}
+
 #endif /* HFS5_APPLIANCE_GUEST_H */
