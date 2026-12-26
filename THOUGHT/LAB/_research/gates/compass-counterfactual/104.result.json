@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/register_gate.json",
+  "sha256": "ea60ae850a1d1b4269afba66aabc0942efc1c43625e30051ecad545587bf339d",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && py=\"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" && \"$py\" -B register_expand.py && bash register.sh check && \"$py\" -B register_verify.py",
+  "limits": "One trial on 12 known local CatOS blocks with new actions. Supplied arithmetic grammar and search. Most numerical fits reached the iteration cap. Three of four panels missed the margin. No tuning, transfer claim or deployment."
+}
