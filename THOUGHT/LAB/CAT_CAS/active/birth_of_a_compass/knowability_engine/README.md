@@ -57,3 +57,11 @@ The Engine constructed 51 rival sums from anonymous prime columns and identified
 **[E5 extension · When to stop measuring](conductor/PRODUCTS.md)** · [Direct product checks](conductor/products.json) · [Lean proof](conductor/Closure.lean)
 
 Adding anonymous products exposed the conductor difference at −83. At −47, −103 and −283, the same relabeling survives every product in this family. Two more Lean statements establish why degree two suffices under the recurrence and coverage assumptions. The information bound survives even an abstract class multiplication table with its map to the fixed parent.
+
+### E6 · Scale and arithmetic identity
+
+[Report](scale/REPORT.md) · [Proof and assumptions](scale/LAW.md) · [Frozen protocol](scale/PLAN.md) · [Results](scale/results.json) · [Figure](scale/comparison.png)
+
+Using only raw real heat traces, the energy center, absolute center and relative phase recovered all 200 scales. Even a wrong character partner can share exactly the same phase law. At full input precision a separate dilation test accepted all 33 valid relationships and rejected the 167 alternatives. Rounding the input to float32 lost 20 valid relationships. The written argument characterizes when finite positive real dilations can work at all. Four Lean statements check parts of the proof.
+
+**Open.** Can the observer distinguish inadequate measurement precision from an arithmetic contradiction, with error budgets established before new readings? The original panel and cutoff remain frozen.

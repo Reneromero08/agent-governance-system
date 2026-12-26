@@ -1,0 +1,12 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "4d61fd3a6c548a38de025120ada7b8cb91795ad8f99c74c3bc53e7fa9d0239c1",
+  "pin": "643f67bb8c03bbcc5b1127dfbe7d1d2eea81db4b8db86a354bcf661f22962a4b",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Pairing.taps' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Pairing.moment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Pairing.forcing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Pairing.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
