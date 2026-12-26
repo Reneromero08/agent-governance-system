@@ -113,3 +113,11 @@ Nine modes in one field and nine in two other fields match ten values on both si
 For the promised band 4,096 through 8,192, the reader used a long ordinary coefficient prefix and a candidate-specific rational correction. At 4,643 the score vanishes exactly on all target modes and is positive on every foreign mode in the band. At 8,171 it abstained. Two classes agree through 136 but require different corrections. The same tangent law separated mixtures on a signed circle heat trace. Exact arithmetic, precision and input costs are reported separately. The broader asymptotic argument still needs external review.
 
 **Open.** Can a controller detect that its correction does not follow from the current observations, produce the conflicting pair and buy only enough information to resolve that conflict? Require fresh arithmetic targets and compare with direct linear algebra.
+
+### E13 · The common maximum and the field average
+
+[Report](extreme/REPORT.md) · [Finite and limiting arguments](extreme/LAW.md) · [Coverage](extreme/independent.json) · [Chart](extreme/peak.png) · [Replay](extreme/replay.sh)
+
+A catalogue of 2,490 fields admitted exact support certificates at 7 to 9 ordinary prime addresses per nominated field. The reader without a nomination used 213 to 565 distinct addresses on eight arithmetic challenges. Ascending primes beat greedy selection on shared acquisition. Two tiny foreign substitutions disappear at every prime under fixed-point rounding. The limiting argument for nonreal class characters identifies field mass with an average trace over principal primes.
+
+**Open.** What finite error can a complex-plane instrument guarantee when it has to pay to isolate the arithmetic information? Distinguish a selective observable from reading the prime coefficients directly.

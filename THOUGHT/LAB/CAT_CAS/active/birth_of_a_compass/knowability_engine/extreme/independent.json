@@ -1,0 +1,173 @@
+{
+  "fields": 2490,
+  "controls": {
+    "code": {
+      "histogram": [
+        [
+          7,
+          954
+        ],
+        [
+          8,
+          1510
+        ],
+        [
+          9,
+          26
+        ]
+      ],
+      "length": 18992,
+      "largest": 262133,
+      "addresses": 10022,
+      "unresolved_before_last": 10012,
+      "examples": [
+        {
+          "target": 8195,
+          "before": 7,
+          "rival": 8948,
+          "withheld": 20509,
+          "roots": [
+            [
+              44,
+              3
+            ],
+            [
+              -47,
+              3
+            ]
+          ]
+        },
+        {
+          "target": 8231,
+          "before": 3,
+          "rival": 9451,
+          "withheld": 34949,
+          "roots": [
+            [
+              43,
+              4
+            ],
+            [
+              -47,
+              4
+            ]
+          ]
+        },
+        {
+          "target": 16231,
+          "before": 3,
+          "rival": 10920,
+          "withheld": 20327,
+          "roots": [
+            [
+              63,
+              2
+            ],
+            [
+              -65,
+              2
+            ]
+          ]
+        }
+      ],
+      "direct_symbols": 11433137,
+      "directed": 6197610,
+      "possible": 6197610
+    },
+    "natural": {
+      "histogram": [
+        [
+          9,
+          24
+        ],
+        [
+          10,
+          274
+        ],
+        [
+          11,
+          854
+        ],
+        [
+          12,
+          893
+        ],
+        [
+          13,
+          359
+        ],
+        [
+          14,
+          78
+        ],
+        [
+          15,
+          8
+        ]
+      ],
+      "length": 28945,
+      "largest": 142949,
+      "addresses": 3740,
+      "unresolved_before_last": 3543,
+      "examples": [
+        {
+          "target": 8195,
+          "before": 1,
+          "rival": 12711,
+          "withheld": 23131,
+          "roots": [
+            [
+              67,
+              3
+            ],
+            [
+              -70,
+              3
+            ]
+          ]
+        },
+        {
+          "target": 8231,
+          "before": 1,
+          "rival": 12323,
+          "withheld": 70949,
+          "roots": [
+            [
+              193,
+              4
+            ],
+            [
+              -197,
+              4
+            ]
+          ]
+        },
+        {
+          "target": 16231,
+          "before": 1,
+          "rival": 16379,
+          "withheld": 45131,
+          "roots": [
+            [
+              169,
+              2
+            ],
+            [
+              -171,
+              2
+            ]
+          ]
+        }
+      ],
+      "direct_symbols": 12465359,
+      "directed": 6197610,
+      "possible": 6197610
+    }
+  },
+  "checked_primes": 11347,
+  "nested": {
+    "principal": 3097,
+    "first": 16451,
+    "inert": 0
+  }
+}

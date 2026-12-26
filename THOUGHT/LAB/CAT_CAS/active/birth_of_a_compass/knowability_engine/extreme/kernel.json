@@ -1,0 +1,19 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "4a98288b1804f95f15b798f38cf172d0bc69d72732fc370df1cf06afc0151937",
+  "pin": "2d7081760c2303bb66f680ffdfcf85b41fb3c8833b954cbca8743405acbb85c1",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Peak.range_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Peak.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Peak.inert' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Peak.principal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Peak.component' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Peak.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Peak.decision' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Peak.errorbar' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Peak.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Peak.expand' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Peak.indistinguishable' depends on axioms: [Quot.sound]"
+  ]
+}
