@@ -11,6 +11,11 @@ import re
 import subprocess
 import sys
 
+if __package__:
+    from .gate_inputs import blobs, entries
+else:
+    from gate_inputs import blobs, entries
+
 LAB = Path(__file__).resolve().parents[1]
 REGISTRY = "_research/gates"
 KEY = r"[a-z][a-z0-9_-]*/[0-9]{3}"
@@ -217,27 +222,65 @@ def git(*args):
     return subprocess.check_output(["git", "--literal-pathspecs", *args], cwd=LAB)
 
 
-def read_blob(name, staged):
-    if staged:
-        mode = git("ls-files", "--stage", "-z", "--", name).split(b" ", 1)[0]
-        require(mode in (b"100644", b"100755"), f"missing or nonregular staged file {name}")
-        return git("cat-file", "blob", ":./" + name)
+def local_blob(name):
     path = LAB / name
     require(path.resolve() == path and path.is_file(), f"missing or nonregular file {name}")
     return path.read_bytes()
 
 
-def registry(staged):
-    old = git("ls-tree", "-r", "-z", "--name-only", "HEAD", "--", REGISTRY)
-    frozen = {p.decode(): git("cat-file", "blob", "HEAD:./" + p.decode()) for p in old.split(b"\0") if p}
+def evidence_paths(records):
+    """Select only scoped result inputs. The evaluator still checks each binding."""
+    names = set()
+    for name, data in records.items():
+        match = EVENT.fullmatch(name)
+        if not match or match[2] != "result":
+            continue
+        plan = records.get(f"{REGISTRY}/{match[1]}.plan.json")
+        require(plan is not None, f"{name} missing plan")
+        result, spec = decode(data), decode(plan)
+        require(isinstance(result, dict) and isinstance(spec, dict), f"bad result or plan: {name}")
+        path = relative(result.get("evidence"))
+        require(path.startswith(relative(spec.get("scope")) + "/"), f"{name} evidence outside scope")
+        names.add(path)
+    return names
+
+
+def index_listing():
+    return git("ls-files", "--stage", "-z", "--", REGISTRY)
+
+
+def evidence_listing(names):
+    if not names:
+        return b""
+    # Bound argv for large registries. In both cases only exact paths are accepted.
+    paths = sorted(names) if sum(len(n.encode()) + 1 for n in names) < 64000 else ["."]
+    return git("ls-files", "--stage", "-z", "--", *paths)
+
+
+def audit(staged):
+    head = git("rev-parse", "--verify", "HEAD").strip()
+    old = entries(git("ls-tree", "-r", "-z", head.decode(), "--", REGISTRY), staged=False)
+    listing = index_listing() if staged else b""
+    current = entries(listing, staged=True)
+    pool = blobs(LAB, old, current)
+    frozen = {name: pool[oid] for name, oid in old.items()}
     if staged:
-        paths = git("ls-files", "-z", "--", REGISTRY)
-        names = [p.decode() for p in paths.split(b"\0") if p]
+        records = {name: pool[oid] for name, oid in current.items()}
+        names = evidence_paths(records)
+        raw = evidence_listing(names)
+        index = entries(raw, staged=True, names=names)
+        data = blobs(LAB, index)
+        latest = evaluate(records, frozen, lambda path: data[index[path]])
+        staged_claims(latest)
+        require(listing == index_listing() and raw == evidence_listing(names),
+                "research index changed during verification, retry")
     else:
         root = LAB / REGISTRY
         require(root.resolve() == root and (not root.exists() or root.is_dir()), "bad registry path")
         names = [p.relative_to(LAB).as_posix() for p in root.rglob("*") if p.is_symlink() or not p.is_dir()]
-    return {name: read_blob(name, staged) for name in names}, frozen
+        latest = evaluate({name: local_blob(name) for name in names}, frozen, local_blob)
+    require(head == git("rev-parse", "--verify", "HEAD").strip(), "HEAD changed during verification, retry")
+    return latest, frozen
 
 
 def before(key, latest, frozen):
@@ -337,12 +380,9 @@ def main(argv=None):
     mode.add_argument("--staged", action="store_true", help="check only the candidate index and HEAD")
     args = parser.parse_args(argv)
     try:
-        records, frozen = registry(args.staged)
-        latest = evaluate(records, frozen, lambda path: read_blob(path, args.staged))
+        latest, frozen = audit(args.staged)
         if args.before is not None:
             before(args.before, latest, frozen)
-        if args.staged:
-            staged_claims(latest)
         if not latest:
             print("[research_gate] no registered plans or stops in this view")
     except (ValueError, OSError, OverflowError, RecursionError, subprocess.CalledProcessError) as exc:

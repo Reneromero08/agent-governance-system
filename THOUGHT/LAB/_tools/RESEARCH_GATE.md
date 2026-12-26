@@ -142,5 +142,10 @@ self-reported measurements or prevent a standalone program from starting.
 The four clients' preflight rule covers those decisions. Reviewers should
 challenge the simplest alternative first.
 
-Run `python -B -m pytest -p no:cacheprovider -q _tools/test_research_gate.py`
+The gate reads registry and staged evidence blobs in batches by full Git ID.
+It checks regular modes, stage, object framing and content, then rechecks the
+listings and HEAD. Retry a changed view. No previous verdict is cached.
+Draft checks still read local files and staged claims still use Git blobs.
+
+Run `python -B -m pytest -p no:cacheprovider -q _tools/test_research_gate.py _tools/test_gate_inputs.py`
 for the gate regressions.
