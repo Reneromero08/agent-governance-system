@@ -18,12 +18,26 @@ Research-Gate: diagnostic roadmap and prior evidence only. No new performance cl
 
 ## P0 — Shared computational infrastructure
 
+### 📌 Wave 13 · KBQA · QCH theorem library and blind transfer in FormalGen
+
+- [ ] 📌 **KBQA owns this work.** [Persistent goal](wave13_transfer/GOAL.md)
+  · [Coordination card for CatOS](../_refactor/handoffs/KBQA-20261226073630.md)
+  · [FormalGen guide](../FORMALGEN/README.md). Expose the Wave 1–11 Lean
+  statements, assumptions and proof checks as reusable primitives beyond
+  the seven point mechanisms. Test new conclusions across domains with
+  sealed forecasts, direct alternatives and full cost accounting.
+
+- [x] **`ADELIC_GEOMETRY` Beyond-SSA Holographic Entropy Cone:** Completed in Wave 9 (`wave9_entropy_cone/`): proved Monogamy of Mutual Information (`MMI`, `I_3 <= 0`) and the 5-party `BNOSW` cyclic holographic entropy cone in pure zero-Mathlib Lean `4.37.1` (`10/10`, reaching `120/120` cumulative) and live exact quantum tests (`[[5,1,3]]`, `17q` `2D` MERA `16/16`, `SYK-4` vs `SYK-2`, `512`-vq Haar stack vs GHZ / Classical QD / W-state) + sealed `qch05_holographic_entropy_cone_mmi` in FormalGen.
+- [x] **`FORMALGEN` Executable Mechanism Registration (`formalgen_mechanisms/`):** Registered `7` closed-form rational QCH mechanisms (`qch01`..`qch07`, zero edits to `FORMALGEN/` core), sealed via `certify_mechanism_with_evidence(...)` to live Wave 7..11 receipts (`36/36` numerical checks), passing `FORMALGEN/cli.py audit --strict --verify-lean` (`7/7` chained, `0` isolated, `7/7` verified seals, `6/6` upstream resolved) and lighting up the 8-mechanism cross-lab Lean-4.37.1-verified chain `cat_cas_eh04 -> q25_sigma -> q07_multiscale -> qch01 -> qch02 -> qch05 -> qch06 -> qch07`.
+
+### Original five milestones
+
 Build one end-to-end example through all five milestones before expanding to
 new applications. Start the cost ledger with the first compiler call. The
 checkboxes track working, replayable capabilities. Report any advantage over
 direct computation as a separate verdict.
 
-**P0 verified 2026-12-26.** [Run the complete service](p0/ACCOUNTING.md#run-it-from-the-lab-root)
+**Original five milestones verified 2026-12-26.** [Run the complete service](p0/ACCOUNTING.md#run-it-from-the-lab-root)
 or open the [five milestone reports](p0/GOAL.md). The coupled test and
 two fresh programs passed 13,256 block checks across two questions.
 The active loan returned exactly. Direct execution won on cost. The
@@ -236,15 +250,12 @@ Targets: [AGENTS/feral_resident/README.md](../AGENTS/feral_resident/README.md), 
 
 ---
 
-## P4 — Long-range complexity walls and formal proofs
+## P4 — Long-range complexity walls
 
-### Wave 13: Dihedral `C-Wall 0`, Beyond-SSA Entropy Cones & `FORMALGEN` Absorption
-See the [C-Wall index](../CAT_CAS/THREE_WALLS_INDEX.md), [Adelic Geometry proposal, item 6](../_refactor/handoffs/CATOS-20261226043455.md) and [FormalGen guide](../FORMALGEN/README.md).
+The Wave 13 theorem library moved to [P0](#p0--shared-computational-infrastructure).
+The separate [C-Wall](../CAT_CAS/THREE_WALLS_INDEX.md) target stays here.
 
 - [ ] **`C-Wall 0` Dihedral HSP / `Exp 49` (`49_the_decoder`):** Apply QCH's `QCSPACE` unitary eigenvalue-conservation obstruction (`wave4`) and Weyl `Z_q` phase-kickback to formalize the exact separation between abelian phase extraction and the dihedral `cos`/`sin` fold (`d <-> N - d`), with zero overclaimed RSA/LWE breaks.
-- [x] **`ADELIC_GEOMETRY` Beyond-SSA Holographic Entropy Cone:** Completed in Wave 9 (`wave9_entropy_cone/`): proved Monogamy of Mutual Information (`MMI`, `I_3 <= 0`) and the 5-party `BNOSW` cyclic holographic entropy cone in pure zero-Mathlib Lean `4.37.1` (`10/10`, reaching `120/120` cumulative) and live exact quantum tests (`[[5,1,3]]`, `17q` `2D` MERA `16/16`, `SYK-4` vs `SYK-2`, `512`-vq Haar stack vs GHZ / Classical QD / W-state) + sealed `qch05_holographic_entropy_cone_mmi` in FormalGen.
-- [x] **`FORMALGEN` Executable Mechanism Registration (`formalgen_mechanisms/`):** Registered `7` closed-form rational QCH mechanisms (`qch01`..`qch07`, zero edits to `FORMALGEN/` core), sealed via `certify_mechanism_with_evidence(...)` to live Wave 7..11 receipts (`36/36` numerical checks), passing `FORMALGEN/cli.py audit --strict --verify-lean` (`7/7` chained, `0` isolated, `7/7` verified seals, `6/6` upstream resolved) and lighting up the 8-mechanism cross-lab Lean-4.37.1-verified chain `cat_cas_eh04 -> q25_sigma -> q07_multiscale -> qch01 -> qch02 -> qch05 -> qch06 -> qch07`.
-- [ ] **`FORMALGEN` Full Universal-Theorem Library Absorption:** Optionally package the broader `140/140` pure zero-Mathlib Lean `4.37.1` universal-quantifier theorem modules as reusable `FORMALGEN` proof-library primitives beyond the `7` executable point-law mechanisms.
 
 ---
 
