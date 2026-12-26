@@ -24,6 +24,12 @@ FIELDS = {"CORE_TARGET": "question", "REPRO": "replay", "BRANCH_STATUS": "status
 LEGACY = graph.LAB / "_refactor"
 RESEARCH = graph.LAB / "_research"
 TOOLS = graph.LAB / "_tools"
+COMPASS = graph.LAB / "CAT_CAS/active/birth_of_a_compass"
+REPORTS = COMPASS / "knowability_reports"
+NEO = COMPASS / "neon_compass_aids/neo_catalytic_bridge"
+CATOS = COMPASS / "neon_compass_aids/catos/v4/frontier"
+SERIES = {NEO: re.compile(r"(?:^|_)(wave\d+(?:_\d+)?)[a-z]?(?=_|$)"),
+          CATOS: re.compile(r"(?:^|_)(v4\d+)(?=_|$)")}
 
 # Navigation ownership only. Evidence and tests must never become discovery seeds.
 SUPPORT = {
@@ -157,10 +163,31 @@ def numbered_guides(root, files):
     return found
 
 
+def family(root, path, reports):
+    """Filename navigation only. Do not infer ownership or evidence links."""
+    if root in SERIES:
+        tags = set(SERIES[root].findall(path.stem))
+        return tags.pop() if len(tags) == 1 else "shared"
+    stem = path.stem
+    if path.suffix == ".lean":
+        stem = re.sub(r"(?<=[a-z])(?=[A-Z])", "_", stem)
+    stem = stem.lower()
+    # Prefer the longest complete stem (briar_unique before briar).
+    if stem not in reports:
+        stem = re.sub(r"^(?:verify|audit)_", "", stem)
+    while stem:
+        if stem in reports:
+            return stem
+        stem = stem.rpartition("_")[0]
+    return "shared"
+
+
 def partition(root, files, additional=()):
-    """Group a folder one level at a time. Require local band documents first."""
+    """Group a folder one level at a time. Keep subdirectories intact."""
     groups = defaultdict(list)
     local = [p for p in files if p.parent == root]
+    reports = {p.stem for p in local if root == REPORTS and p.suffix == ".md"
+               and p.stem.islower() and files[p][1] and p.stem not in ("shared", "readme")}
     bands = {m[2] for p in local if (m := BAND.fullmatch(p.name))}
     if bands:
         bands.update(additional)
@@ -170,6 +197,8 @@ def partition(root, files, additional=()):
         relative = p.relative_to(root)
         if len(relative.parts) > 1:
             key = relative.parts[0] + "/"
+        elif root in SERIES or root == REPORTS:
+            key = family(root, p, reports)
         elif bands:
             numbers = bands.intersection(re.findall(r"\d+", p.stem))
             key = numbers.pop() if len(numbers) == 1 else "shared"
@@ -180,7 +209,9 @@ def partition(root, files, additional=()):
 
 
 def anchors(root, key, group):
-    if key.isdecimal():
+    if root == REPORTS and not key.endswith("/") and key != "shared":
+        names = (key + ".md",)
+    elif key.isdecimal():
         names = (f"BAND{key}.md", f"TRANSFER{key}.md", f"REPLAY{key}.md")
     else:
         names = ENTRY
@@ -517,6 +548,8 @@ def build(db, term, valid, band=None, detail=False, limit=3):
     files = indexed(db, root, path if single else None)
     extra = numbered_guides(root, files) if not single else {}
     groups = partition(root, files, extra) if root != LEGACY else defaultdict(list)
+    if single and (root in SERIES or root == REPORTS):
+        groups = {".": [path]}
     base = root
     if root == LEGACY or (not single and root in (RESEARCH, TOOLS)):
         routes = legacy_routes()
@@ -530,10 +563,13 @@ def build(db, term, valid, band=None, detail=False, limit=3):
                     files[p] = meta
                 groups[key].append(p)
     if band is not None:
-        if single or (band != "shared" and not band.isdecimal()) or band not in groups:
-            raise ValueError("Choose a numbered band or shared from the folder map")
+        named = (root in SERIES or root == REPORTS) and not band.endswith("/")
+        if single or band not in groups or not (named or band == "shared" or band.isdecimal()):
+            raise ValueError("Choose a numbered band, named group or shared from the folder map")
         groups = {band: groups[band]}
     def priority(key):
+        if root in SERIES and (match := re.match(r"(?:v|wave)(\d+)", key)):
+            return 0, -int(match[1]), key
         if key.isdecimal():
             return 0, -int(key), key
         if key in graph.connections.STUDIES:
@@ -560,6 +596,16 @@ def build(db, term, valid, band=None, detail=False, limit=3):
         report["base"] = "."
     report["bands"] = [key for key in keys if key.isdecimal()]
     report["has_shared"] = "shared" in groups
+    if not single and (root == REPORTS or root in SERIES):
+        report["families"] = [key for key in keys if not key.endswith("/") and key != "shared"]
+    if root == CATOS and (not band or re.fullmatch(r"v4(?:2[6-9]|3[0-9]|4[0-6])", band)):
+        report["notice"] = ("Historical drivers write tracked files. Use python3 -B -m _tools.catos_replay"
+                            + (f" {band[1:]}" if band else "") + " from the Lab.")
+    if not single and root == COMPASS / "automorphic_instruments/one_digit" and band in (None, "292", "shared"):
+        freeze = root / "FREEZE292.md"
+        if files.get(freeze, (None, False))[1] and valid(db, str(freeze)):
+            if b"**Study 293 withdrawn before grading.**" in (graph.ROOT / freeze).read_bytes():
+                report["notice"] = "Study 293 withdrawn before grading. See FREEZE292.md for the end of calibration."
     if detail:
         report["inventory"] = []
     for key in keys if detail else keys[:limit]:
@@ -573,6 +619,11 @@ def build(db, term, valid, band=None, detail=False, limit=3):
             docs = list(early_guides(root, members, files))
         entry = dict(group=key, files=len(members), drafts=sum(not files[p][1] for p in members),
                      roles=dict(Counter(role(p) for p in members)), guides={})
+        if key in report.get("families", ()) and (band or root in SERIES):
+            candidates = [p for p in sorted(members) if p not in docs and files[p][1]
+                          and (band or p.suffix == ".py")]
+            entry["companions"] = [p.name for p in (candidates if band else candidates[:2])
+                                   if valid(db, str(p))]
         if folder == LEGACY and key in graph.connections.STUDIES:
             drivers = graph.connections.STUDIES[key]
             entry["drivers"] = [str(p.relative_to(base)) for p in members
@@ -605,6 +656,13 @@ def display(report):
     count = f"{total} file" + ("s" if total != 1 else "")
     more = f" | showing {len(report['entries'])} of {report['groups']} groups" if report["groups"] > 1 else ""
     yield heading + " | " + count + more
+    if report.get("notice"):
+        yield report["notice"]
+    if report.get("families") and len(report["families"]) > 1:
+        examples = " ".join(report["families"][:5])
+        more_groups = " ..." if len(report["families"]) > 5 else ""
+        shared = " | shared for unassigned files" if report["has_shared"] else ""
+        yield f"Choose --group | {examples}{more_groups}{shared}"
     for past in report.get("history", [])[:3]:
         yield f"Historical input | {past['path']} @ {past['revision'][:8]}"
     for gap in report.get("gaps", [])[:3]:
@@ -622,6 +680,10 @@ def display(report):
         drafts = f", drafts {entry['drafts']}" if entry["drafts"] else ""
         guides_text = " | " + " · ".join(names) if names else ""
         yield f"{label} | {counts}{drafts}{guides_text}"
+        if entry.get("companions"):
+            companions = entry["companions"]
+            suffix = f" · +{len(companions) - 8} in --json" if len(companions) > 8 else ""
+            yield "  Same name group | " + " · ".join(companions[:8]) + suffix
         first = next(iter(entry["guides"].values()), {})
         if "links" not in entry:
             if first.get("title"):

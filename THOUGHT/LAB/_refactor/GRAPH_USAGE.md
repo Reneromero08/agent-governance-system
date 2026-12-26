@@ -183,8 +183,21 @@ ags-graph map one_digit
 ags-graph map one_digit --band 222
 ags-graph map one_digit --band 227
 ags-graph map one_digit --band shared
+ags-graph map knowability_reports --group kauri
+ags-graph map primon_synthesis
+ags-graph map neo_catalytic_bridge --group wave77
+ags-graph map catos/v4/frontier --group v446
 ags-graph trace EIGEN_HOLO/eigen_buddy/proofs/cybernetic_loop.py --kind reuse
 ```
+
+Use `map FOLDER --json` for the full inventory. In Knowability, `--group`
+selects a tracked lowercase report stem with its same-name companions.
+The longest complete stem wins. NEO uses wave numbers, including the joint
+`wave61_63` run. CatOS uses version tags. Nested folders keep their own
+routes. Files without an unambiguous match stay in `shared`. These groups
+help find files. Only separately checked references count as graph links.
+For the [CatOS replay checks](REPLAY_GUIDE.md#catos-frontier) use the
+read-only launcher before opening historical writers.
 
 The [research](../_research/README.md) and [tool](../_tools/README.md) views
 also include reviewed files under `_refactor`. Paths in these two inventories

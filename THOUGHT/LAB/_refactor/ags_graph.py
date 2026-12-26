@@ -633,7 +633,7 @@ def main():
     parser.add_argument("term", nargs="?", help="AGS or Lab-relative path, symbol or quoted question")
     parser.add_argument("--limit", type=int, choices=range(1, 11), default=3)
     focus = parser.add_mutually_exclusive_group()
-    focus.add_argument("--band", help="Focus a map on a numbered band or shared files")
+    focus.add_argument("--band", "--group", help="Focus a map on a numbered band, named group or shared files")
     focus.add_argument("--topics", action="store_true", help="Map tracked research topics and their guides")
     parser.add_argument("--json", action="store_true", help="Full map, graph audit or replay diagnostics as JSON")
     parser.add_argument("--full", action="store_true", help="Rebuild live replay coverage in memory")
@@ -649,7 +649,7 @@ def main():
     parser.add_argument("--include-reviewed", action="store_true", help="Also show completed discovery pairs")
     args = parser.parse_args()
     if (args.band is not None or args.topics) and args.command != "map":
-        parser.error("--band and --topics apply to map only")
+        parser.error("--band, --group and --topics apply to map only")
     if args.full and args.command != "replay":
         parser.error("--full applies to replay only")
     if args.json and args.command not in ("map", "replay", "audit"):

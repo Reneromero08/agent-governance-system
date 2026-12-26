@@ -52,6 +52,66 @@ class ExperimentMapTests(unittest.TestCase):
     def report(self, **kwargs):
         return nav.build(self.db, "example", lambda _, name: Path(name) in self.data, **kwargs)
 
+    def families(self, root, **kwargs):
+        return nav.build(self.db, str(root), lambda _, name: Path(name) in self.data, **kwargs)
+
+    def test_named_reports_keep_drafts_and_nested_sources_separate(self):
+        root = nav.REPORTS.relative_to(nav.graph.LAB)
+        for name in ("fir.md", "fir.py", "fir_tree.md", "fir_tree_bank.json",
+                     "verify_fir_tree.py", "FirTree.lean", "FIR_TEST.md", "first.py",
+                     "pdf/fir.pdf", "other.py"):
+            self.add_relative(root / name, "# Title")
+        self.add_relative(root / "other.md", tracked=False)
+        view = self.families(nav.REPORTS, detail=True)
+        result = {row["path"]: row["group"] for row in view["inventory"]}
+        self.assertEqual(len(result), len(view["inventory"]))
+        self.assertEqual(set(view["families"]), {"fir", "fir_tree"})
+        self.assertEqual(result["FIR_TEST.md"], "fir")
+        self.assertEqual(result["first.py"], "shared")
+        self.assertEqual(result["other.py"], "shared")
+        self.assertEqual(result["pdf/fir.pdf"], "pdf/")
+        entry, = self.families(nav.REPORTS, band="fir_tree")["entries"]
+        self.assertEqual(set(entry["companions"]), {"verify_fir_tree.py", "FirTree.lean", "fir_tree_bank.json"})
+        self.assertFalse(entry["links"])
+        self.assertIn("fir_tree.md", entry["guides"])
+        with self.assertRaises(ValueError):
+            self.families(nav.REPORTS, band="other")
+
+    def test_series_match_only_scoped_version_and_wave_tokens(self):
+        for folder, names in (
+            (nav.NEO, ["run_wave61_63_master.py", "wave61_63_results.json", "wave77_v47.py",
+                       "wave77a_result.json", "newwave77.py", "wave61_wave77.json"]),
+            (nav.CATOS, ["catos_v446_main.py", "catos_v446_results.json", "catos_v446.lean",
+                         "misc_v47.py", "catos_v446_v447.py", "catos_v446extra.py"]),
+        ):
+            for name in names:
+                self.add_relative(folder.relative_to(nav.graph.LAB) / name)
+            view = self.families(folder, detail=True)
+            self.assertEqual(view["files"], 6)
+            self.assertEqual([row["path"] for row in view["inventory"] if row["group"] == "shared"],
+                             sorted(names[-2:]))
+        self.assertEqual(self.families(nav.NEO)["families"], ["wave77", "wave61_63"])
+        self.assertEqual(self.families(nav.CATOS)["families"], ["v446", "v47"])
+        self.assertIn("catos_replay 446", self.families(nav.CATOS, band="v446")["notice"])
+        self.assertEqual(self.families(nav.CATOS, band="v446")["files"], 3)
+        self.assertNotIn("notice", self.families(nav.CATOS, band="v47"))
+        self.add("wave77.py")
+        with self.assertRaises(ValueError):
+            self.report(band="wave77")
+
+    def test_withdrawal_requires_a_current_tracked_record(self):
+        root = nav.COMPASS / "automorphic_instruments/one_digit"
+        path = root.relative_to(nav.graph.LAB)
+        note = self.add_relative(path / "FREEZE292.md", "**Study 293 withdrawn before grading.**")
+        self.add_relative(path / "PLAN293.md", "REPRO: verify293.py")
+        self.add_relative(path / "measure293.py", tracked=False)
+        view = self.families(root)
+        self.assertIn("withdrawn", view["notice"])
+        self.assertNotIn("293", view["bands"])
+        self.assertNotIn("notice", nav.build(self.db, str(root), lambda *_: False))
+        self.db.execute("UPDATE files SET tracked=0 WHERE path=?", (str(note),))
+        self.assertNotIn("notice", self.families(root))
+
     def test_inventory_partitions_even_drafts_and_ambiguous_names(self):
         report = self.report(detail=True)
         members = report["inventory"]

@@ -1,5 +1,19 @@
 # Compass and NEO · tracing a revision
 
+## Finding a run
+
+From the Lab, `ags-graph map neo_catalytic_bridge` lists the newest indexed
+waves first. Use `--group wave77` for the long-horizon control, or
+`--group wave61_63` for the joint run. Add `--json` for every file in a
+group. A common wave number alone does not establish an independent audit.
+
+For CatOS use `ags-graph map catos/v4/frontier --group v446` to see the
+driver, Lean source and saved result together. The v4.25 README describes
+an earlier checkpoint. Use the [read-only replay guide](../_refactor/REPLAY_GUIDE.md#catos-frontier)
+for 4.26–4.46. The historical writers can overwrite tracked results.
+
+## Independently reviewed Waves 56 and 57
+
 Start with [the CatOS guide](../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/README.md)
 for V28 and V29. For V30 and V31, read the pairs and the independent audit
 together. Both audits include engineering findings even when the recorded
