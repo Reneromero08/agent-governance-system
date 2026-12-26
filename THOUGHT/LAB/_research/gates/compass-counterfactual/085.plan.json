@@ -1,0 +1,22 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/084",
+  "change": "Move from supervised word matching to active black-box autopsy of archived CatOS determinant candidates. A contradiction generates new interventions and an executable correction. Learn a reusable experiment program on a separate source.",
+  "objective": "Recover the complete error law of unseen archived CatOS candidates from few active tests and produce independently checkable, previously untested interventions. Test transfer of a learned shrink program.",
+  "metric": "Mean paid oracle calls per distinct target to return an exact global predictor. Incorrect or unfinished costs 513. Score the strongest rival per archive. Separate capability and intervention diagnostics in SCIENTIST_TEST.md.",
+  "direction": "min",
+  "mechanism": "Synthesize a deletion policy from failures, store and execute in CatOS Tenant 5, shrink discrepancies, derive conjunctions via Maple contrast supports and toggle predictions recursively.",
+  "baseline": "Per archive best of unit, bisection, fixed chunk and fixed group splitting with identical recurrence, direct quadratic interpolation and a matrix-aware paired minor shortcut.",
+  "baseline_reason": "A fixed active search or direct low-order expansion may explain the discovery without learning an experiment strategy. Report full-information symbolic verification as an access ceiling.",
+  "prediction": "In both archives exact reconstruction on every distinct law, with at least one non-singleton correction and a certified novel joint test. Save at least five oracle replies per target over the best rival.",
+  "falsifier": "Any incomplete law, broken provenance, transfer failure, control failure, or missed effect ends this mechanism. One sealed trial with no tuning.",
+  "intervention": "Extra penalized mean calls after removing learned schedule and falling back to halving at identical target access and budget.",
+  "negative_control": "Number of changed predictions or query sequences after a cold remount and sham change of unused metadata.",
+  "uncertainty_method": "Zero for the exact finite panels and deterministic streams only. Compare by distinct truth polynomial, never count input rows as independent. No population inference.",
+  "min_effect": 5,
+  "min_signal": 5,
+  "max_noise": 0,
+  "caps": {"calls per target":512,"source unique probes":32768,"source policies":512,"wall seconds":600,"peak RSS MiB":4096},
+  "trial_limit": 1,
+  "holdouts": ["catos-v425-95085","catos-v433-96085"]
+}
