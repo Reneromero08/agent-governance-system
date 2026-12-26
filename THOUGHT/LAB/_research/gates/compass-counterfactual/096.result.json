@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/weft_gate.json",
+  "sha256": "141dbcec3dee61c8b71d87dc232c23e05b5bb7430fc39700289a6666ce70fed0",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash weft.sh replay && bash audit_weft.sh",
+  "limits": "Exact, single-call return counts on eight native software captures with one shared sender each. The controller fits and transfers local reversible weights under a supplied threshold likelihood and acquisition rule. No training across senders, no learned algorithm or production update. Equal live query budgets and common resource ceilings. Exact wall times apply to the complete harness only."
+}
