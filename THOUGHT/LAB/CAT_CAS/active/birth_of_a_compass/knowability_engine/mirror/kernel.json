@@ -1,0 +1,15 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "789b256cee9c337ab8b93de13f10ca0527b9adbcfaf6311575c74a317202e0e4",
+  "pin": "781326564e35d382ea75947addccff02027b350c0f38165d6e4c93dc9a4515c9",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Mirror.balance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mirror.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mirror.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mirror.separate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mirror.combine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mirror.error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mirror.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

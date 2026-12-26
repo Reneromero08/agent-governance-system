@@ -14,3 +14,7 @@ if ! "$py" -B -c 'import flint' 2>/dev/null; then
 fi
 nice -n 14 timeout 600s "$py" -B design.py --check
 nice -n 14 timeout 600s "$py" -B audit.py --check
+nice -n 14 timeout 180s "$py" -B spin.py --check
+nice -n 14 "$py" -B certify.py --check
+nice -n 14 python3 -B figure.py
+printf '%s\n' 'E9 forecasts, lattice signals, spin transfer, theorem lock and figure matched.'

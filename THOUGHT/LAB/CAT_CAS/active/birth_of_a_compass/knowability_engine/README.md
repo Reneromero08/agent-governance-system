@@ -81,3 +81,11 @@ Three real readings at one temperature distinguished all 40 single waves and 141
 At −37363 three prime probes name each pure mode and five are necessary to distinguish singles from arbitrary positive mixtures at one temperature, with overall amplitude free. On odd class groups of size at least five the two-probe solution requires a generator and its double up to inversion and exchange. The selector generalized a fitted quadratic pattern to heat on the four-cube and reverted to general convex separation on a product of cubes. A separate CatOS visibility assumption failed in two fields. The corrected replay retained both failures. Six Lean statements cover parts of the arguments.
 
 **Open.** Can the observer detect an incomplete family before accepting its last remaining explanation? Test whether the same rival survives a genuinely different measurement. Separate a cheap consistency check from learning a new mode.
+
+### E9 · Test the catalogue before accepting its only answer
+
+[Report](mirror/REPORT.md) · [Support theorem](mirror/LAW.md) · [Spin transfer](mirror/TRANSFER.md) · [Figure](mirror/reflection.png) · [Replay](mirror/replay.sh)
+
+Six positive mixtures from entirely different fields passed both chosen local primes, both ordinary values and one reflection of a pure wave. The other reflection exposed each. An ordered pair of defect slopes gives a uniform test for a common discriminant without an upper bound on outside levels. The same four-word reader detected 2,634 exact imitations under graph spin reversal. A single coefficient also caught every constructed imitation. The proof supplies a bound on hidden mass. Its analytic premises remain outside the seven Lean statements.
+
+**Open.** How much of this guarantee survives under realistic access near the central line? Four exact continued values can cost far more than four local readings.
