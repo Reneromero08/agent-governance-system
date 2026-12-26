@@ -11,6 +11,7 @@ import tempfile
 
 from _lib import lean_replay
 from _lib.env_paths import lab_root
+from _lib.experiment_json import check_result
 from _refactor.local_paths import local_path
 
 LAB = lab_root()
@@ -143,14 +144,8 @@ def measurements(version, driver, receipt, entries):
         raise ValueError("Unexpected number of measurement blocks")
     for index, callback in enumerate(CALLBACKS[version], 1):
         key, = [k for k in results if k.startswith(f"part{index}_")]
-        actual = module[callback]()
-        if canonical(actual) != canonical(receipt[key]):
-            raise ValueError(f"v{version} measurement mismatch in {key}")
+        check_result(f"v{version} {key}", receipt[key], module[callback]())
     return len(results)
-
-
-def canonical(obj):
-    return json.dumps(obj, sort_keys=True, allow_nan=False, separators=(",", ":"))
 
 
 def main():

@@ -5,6 +5,20 @@ three starting points. Keep the original implementation for historical
 replays. Before comparing results, match the input representation, estimator
 and numerical conventions.
 
+## Recording and replaying experiments
+
+For new Compass measurements use [experiment_json](experiment_json.py).
+`record(path, value)` checks the existing JSON. Only the first capture uses
+`record(path, value, check=False)`. It creates a new file exclusively in the
+Picard compact format. Use string keys and finite numbers. The comparison
+ignores object order and distinguishes `true`, `1` and `1.0`. It does not
+replace a byte-level checksum. Keep the original scripts for sealed studies.
+
+For standalone Lean sources, [lean_replay](lean_replay.py) uses the shared
+FormalGen toolchain and checks every requested axiom report. The
+[CatOS replay](../_tools/catos_replay.py) shows how to run a pinned driver
+without calling its result writer.
+
 ## Binary and prime-field rank
 
 All three binary inputs use the same [GF(2) elimination](modular_rank.py).
