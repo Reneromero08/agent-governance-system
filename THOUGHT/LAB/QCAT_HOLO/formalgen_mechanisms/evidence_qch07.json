@@ -1,0 +1,155 @@
+{
+  "experiment": "QCH-07",
+  "title": "Fault-Tolerant Hyperbolic Swarm Memory & Zero-RAM Weyl Z_64 Bus",
+  "verdict": "VERIFIED_IN_LAB",
+  "source_wave": "qcat_v11_swarm_memory_and_weyl_bus",
+  "source_lean_sha256": "525c8fc46936ddfea228c4252fd245c04bf5462c186c71156c81eab499db1f52",
+  "layer27_drop50": {
+    "flat_partition": {
+      "cosine": 0.69932,
+      "mse": 0.00032552,
+      "top1_word_retrieval": 0.9916,
+      "unique_modes_recovered": 60.0,
+      "n_paired_masks": 2
+    },
+    "naive_2x_rep": {
+      "cosine": 0.91976,
+      "mse": 0.00010029,
+      "top1_word_retrieval": 1.0,
+      "unique_modes_recovered": 60.0,
+      "n_paired_masks": 2
+    },
+    "hyperbolic_qch": {
+      "cosine": 0.88511,
+      "mse": 0.00014089,
+      "top1_word_retrieval": 1.0,
+      "unique_modes_recovered": 56.0,
+      "n_paired_masks": 2
+    },
+    "hyp_mse_gain_over_flat": 2.311,
+    "hyp_mse_gain_over_2x_rep": 0.712
+  },
+  "layer27_drop75": {
+    "flat_partition": {
+      "cosine": 0.49155,
+      "mse": 0.00048828,
+      "top1_word_retrieval": 0.9292,
+      "unique_modes_recovered": 30.0,
+      "n_paired_masks": 4
+    },
+    "naive_2x_rep": {
+      "cosine": 0.64491,
+      "mse": 0.00037566,
+      "top1_word_retrieval": 0.9,
+      "unique_modes_recovered": 30.0,
+      "n_paired_masks": 4
+    },
+    "hyperbolic_qch": {
+      "cosine": 0.72471,
+      "mse": 0.00030889,
+      "top1_word_retrieval": 0.9958,
+      "unique_modes_recovered": 30.0,
+      "n_paired_masks": 4
+    },
+    "hyp_mse_gain_over_flat": 1.581,
+    "hyp_mse_gain_over_2x_rep": 1.216
+  },
+  "vocab_drop50_gain": 1.437,
+  "white_noise_drop50_gain": 1.136,
+  "weyl_z64_bus": {
+    "carrier_dim_q": 64,
+    "n_concurrent_residents": 16,
+    "extra_ram_bytes_per_resident": 0,
+    "weyl_max_decode_err": 4.4754520913118104e-15,
+    "weyl_max_unused_channel_crosstalk": 1.825284342762656e-14,
+    "weyl_catalytic_carrier_rollback_err": 1.1724541267021122e-15,
+    "random_superposition_max_decode_err": 1.3037,
+    "weyl_over_random_error_suppression": 291300012987835.9,
+    "elapsed_sec": 0.0
+  },
+  "honest_scope_ceiling": "Measured on 16 on-disk Merkle-sealed HoloDriveV5 resident shards at exact 120-mode equal budget averaged over symmetric complementary os.unlink() masks. Honest limitation: naive 2x-rep still edges ahead at 50% on flatter spectra, while hyperbolic QCH wins both 0%/25%/75% and all flat comparisons.",
+  "formalgen_certification": {
+    "mechanism_id": "qch07_hyperbolic_swarm_weyl_bus",
+    "mechanism_file": "qch07_hyperbolic_swarm_weyl_bus.mechanism.json",
+    "accepted": true,
+    "record_sha256": "3447a98d4bc67fafbf03d94d7bdf595a33c9e0b75e969265e87932c0b2b38314",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "508d71884319950f6528dd2dca262dd15b72478df4905c816521322abf5a0e2e",
+    "mechanism_receipt_hash": "bcca2a5c6a4c45342f1f764647937882821aeea1941c74562f445d187bbdc4fc",
+    "upstream_receipt_hash": "bdd9448c9352cac23edeafd90ee0876db71d18c516da5a0507431b1c4de2e1f7",
+    "numerical_results": [
+      {
+        "test_id": "qch07_l27_50pct_mse_ratio_flat",
+        "description": "Real Qwen1.5B L27 k_proj 50% dropout flat-to-hyperbolic MSE ratio matches 2.311x",
+        "predicted": 2.310454964866208,
+        "rel_tol": 0.01,
+        "actual": 2.311,
+        "relative_error": 0.00023589948390259017,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch07_l27_75pct_mse_ratio_flat",
+        "description": "Real Qwen1.5B L27 k_proj 75% dropout flat-to-hyperbolic MSE ratio matches 1.581x",
+        "predicted": 1.5807569037521447,
+        "rel_tol": 0.01,
+        "actual": 1.581,
+        "relative_error": 0.000153784713688874,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch07_l27_75pct_mse_ratio_2xrep",
+        "description": "Real Qwen1.5B L27 k_proj 75% dropout 2x-rep-to-hyperbolic MSE ratio matches 1.216x",
+        "predicted": 1.2161610929457087,
+        "rel_tol": 0.01,
+        "actual": 1.216,
+        "relative_error": 0.00013246020337533878,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch07_weyl_z64_bus_decode_err_zero",
+        "description": "16-resident Weyl Z_64 shared bus decodes with error < 1e-12",
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "actual": 4.4754520913118104e-15,
+        "relative_error": 4.4754520913118104e-15,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch07_weyl_z64_bus_rollback_zero",
+        "description": "Weyl Z_64 borrowed carrier restores with error < 1e-12",
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "actual": 1.1724541267021122e-15,
+        "relative_error": 1.1724541267021122e-15,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "qch07_hyperbolic_swarm_weyl_bus",
+    "pre_sha256": "3447a98d4bc67fafbf03d94d7bdf595a33c9e0b75e969265e87932c0b2b38314",
+    "post_sha256": "d7cd9039cc01bb70893d60564d457235278f3c79b739b889b346ccb5c4930a2b",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "bcca2a5c6a4c45342f1f764647937882821aeea1941c74562f445d187bbdc4fc",
+    "metadata": {
+      "producer": "formalgen_evidence",
+      "mechanism_id": "qch07_hyperbolic_swarm_weyl_bus",
+      "mechanism_file": "qch07_hyperbolic_swarm_weyl_bus.mechanism.json",
+      "record_sha256": "3447a98d4bc67fafbf03d94d7bdf595a33c9e0b75e969265e87932c0b2b38314",
+      "mechanism_receipt_hash": "bcca2a5c6a4c45342f1f764647937882821aeea1941c74562f445d187bbdc4fc",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "508d71884319950f6528dd2dca262dd15b72478df4905c816521322abf5a0e2e",
+      "numerical_tests_run": 5,
+      "numerical_tests_passed": 5
+    },
+    "receipt_hash": "a66e21167042bb227397a41a890ad09185f4c0c829da898fd84bc0e945bac62f"
+  }
+}

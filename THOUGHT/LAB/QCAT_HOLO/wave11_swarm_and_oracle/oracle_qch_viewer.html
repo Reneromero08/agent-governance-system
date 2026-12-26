@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORACLE QCH - Quantum Catalysis &amp; Holographic Entropy Visualizer</title>
+  <style>
+    :root {
+      --bg: #0b101b;
+      --panel: #131b2d;
+      --border: #253352;
+      --text: #e6eefc;
+      --muted: #8ea2c8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--bg); color: var(--text); line-height: 1.45;
+    }
+    header {
+      padding: 16px 24px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      background: #0f1626;
+    }
+    h1 { margin: 0; font-size: 18px; color: var(--accent); letter-spacing: 0.4px; }
+    .pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px;
+      border: 1px solid var(--ok); color: var(--ok); background: rgba(52, 211, 153, 0.12);
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 16px; padding: 20px 24px;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card h2 { margin: 0; font-size: 15px; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 12px; margin: 0; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi {
+      background: #0d1424; border: 1px solid var(--border); border-radius: 6px; padding: 8px;
+    }
+    .kpi .lbl { font-size: 11px; color: var(--muted); }
+    .kpi .val { font-size: 16px; font-weight: bold; color: var(--text); margin-top: 2px; }
+    canvas { width: 100%; height: 200px; background: #090e18; border-radius: 6px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 5px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: normal; }
+    .tag-ok { color: var(--ok); font-weight: bold; }
+    .tag-bad { color: var(--bad); font-weight: bold; }
+    .ctrl { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+    input[type=range] { flex: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>ORACLE QCH - 6th Visualizer Engine (Receipt-Backed)</h1>
+      <p class="sub" id="subtitle">Loading verified QCAT_HOLO JSON receipts...</p>
+    </div>
+    <span class="pill" id="status-pill">connecting...</span>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>1. Beyond-SSA Holographic Entropy Cone (MMI I_3 &lt;= 0 &amp; BNOSW 5-Party)</h2>
+      <p class="sub">Separates true holographic substrates (I_3 &lt; 0) from GHZ, Classical QD, and W controls (I_3 &gt; 0).</p>
+      <canvas id="cv-cone" width="460" height="200"></canvas>
+      <table id="tbl-cone"></table>
+    </section>
+
+    <section class="card">
+      <h2>2. 17q 2D Hyperbolic MERA: QD Classical Plateau vs Holographic Objectivity</h2>
+      <p class="sub">Quantum Darwinism saturates at 1.0 bit at k=1; 2D MERA hides bulk below horizon and unlocks ~2H.</p>
+      <canvas id="cv-mera" width="460" height="200"></canvas>
+      <div class="kpis" id="kpi-mera"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Interactive .holo v5 16-Resident Swarm Dropout Showdown</h2>
+      <p class="sub">Real frozen Qwen2.5-1.5B embeddings (120 words x 1536D) under physical os.unlink() shard deletion.</p>
+      <div class="ctrl">
+        <span>Resident Dropout:</span>
+        <input id="drop-slider" type="range" min="0" max="3" step="1" value="2">
+        <strong id="drop-label">50% (8/16 offline)</strong>
+      </div>
+      <canvas id="cv-swarm" width="460" height="200"></canvas>
+      <div class="kpis" id="kpi-swarm"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Frozen Qwen2.5-1.5B &amp; 7B Ollivier-Ricci Curvature + Disjoint Q34 Alignment</h2>
+      <p class="sub">120 real English words, sparse k=8 exact LP W_1 vs matched S^3583 null sphere and 60/60 unseen transfer.</p>
+      <canvas id="cv-llm" width="460" height="200"></canvas>
+      <div class="kpis" id="kpi-llm"></div>
+    </section>
+
+    <section class="card">
+      <h2>5. 10-Majorana SYK-4 Jacobson-Clausius &amp; +g/-g Traversable Wormhole</h2>
+      <p class="sub">Exact horizon equilibrium dE_R = T_H dS_R and chaotic SYK-4 vs integrable SYK-2 wormhole MMI.</p>
+      <canvas id="cv-syk" width="460" height="200"></canvas>
+      <div class="kpis" id="kpi-syk"></div>
+    </section>
+
+    <section class="card">
+      <h2>6. FormalGen Registry &amp; Verification Honesty Ledger</h2>
+      <p class="sub">Zero edits to FORMALGEN core; every panel grounded strictly in verified JSON receipts.</p>
+      <div class="kpis" id="kpi-ledger"></div>
+      <table id="tbl-fg"></table>
+    </section>
+  </main>
+
+  <script>
+    const DROP_KEYS = ["drop_0pct", "drop_25pct", "drop_50pct", "drop_75pct"];
+    const DROP_LABELS = ["0% (0/16 offline)", "25% (4/16 offline)", "50% (8/16 offline)", "75% (12/16 offline)"];
+    let STATE = null;
+
+    function drawBars(canvasId, items, zeroLine) {
+      const cv = document.getElementById(canvasId);
+      const ctx = cv.getContext("2d");
+      const W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+      const vals = items.map(x => x.value);
+      const lo = Math.min(zeroLine ? 0 : Math.min(...vals), ...vals) - 0.15;
+      const hi = Math.max(zeroLine ? 0 : Math.max(...vals), ...vals) + 0.15;
+      const mapY = v => H - 24 - ((v - lo) / Math.max(hi - lo, 1e-6)) * (H - 42);
+      const y0 = mapY(0);
+      ctx.strokeStyle = "#334155";
+      ctx.beginPath(); ctx.moveTo(16, y0); ctx.lineTo(W - 16, y0); ctx.stroke();
+      const bw = Math.floor((W - 40) / Math.max(items.length, 1)) - 8;
+      items.forEach((it, idx) => {
+        const x = 22 + idx * (bw + 8);
+        const yv = mapY(it.value);
+        ctx.fillStyle = it.color;
+        ctx.fillRect(x, Math.min(y0, yv), bw, Math.max(2, Math.abs(yv - y0)));
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "10px monospace";
+        ctx.fillText(it.short, x, H - 6);
+        ctx.fillText(it.value.toFixed(2), x, Math.min(y0, yv) - 4);
+      });
+    }
+
+    function drawLines(canvasId, xs, series) {
+      const cv = document.getElementById(canvasId);
+      const ctx = cv.getContext("2d");
+      const W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+      const allY = series.flatMap(s => s.ys);
+      const lo = Math.min(0, ...allY), hi = Math.max(...allY) * 1.08 + 0.05;
+      const xMin = Math.min(...xs), xMax = Math.max(...xs);
+      const mx = x => 32 + ((x - xMin) / Math.max(xMax - xMin, 1e-6)) * (W - 52);
+      const my = y => H - 24 - ((y - lo) / Math.max(hi - lo, 1e-6)) * (H - 42);
+      series.forEach((s, si) => {
+        ctx.strokeStyle = s.color; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        xs.forEach((x, i) => {
+          const px = mx(x), py = my(s.ys[i]);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        ctx.fillStyle = s.color; ctx.font = "11px monospace";
+        ctx.fillText(s.label, 36 + si * 180, 14);
+      });
+    }
+
+    function renderSwarm(idx) {
+      const key = DROP_KEYS[idx];
+      document.getElementById("drop-label").textContent = DROP_LABELS[idx];
+      const real = STATE.holo_swarm.swarm_real_qwen15.dropout_sweep[key];
+      const noise = STATE.holo_swarm.swarm_white_noise_control.dropout_sweep[key];
+      drawBars("cv-swarm", [
+        { short: "Hyp Qwen", value: real.hyperbolic_qch.cosine, color: "#34d399" },
+        { short: "2x-Rep", value: real.naive_2x_rep.cosine, color: "#fbbf24" },
+        { short: "Flat", value: real.flat_partition.cosine, color: "#f87171" },
+        { short: "HypNoise", value: noise.hyperbolic_qch.cosine, color: "#38bdf8" },
+        { short: "FltNoise", value: noise.flat_partition.cosine, color: "#94a3b8" }
+      ], true);
+      document.getElementById("kpi-swarm").innerHTML = `
+        <div class="kpi"><div class="lbl">Hyp / Flat MSE Gain</div><div class="val">${real.hyp_mse_gain_over_flat}x</div></div>
+        <div class="kpi"><div class="lbl">Hyp Top-1 Recall</div><div class="val">${(real.hyperbolic_qch.top1_word_retrieval * 100).toFixed(1)}%</div></div>
+        <div class="kpi"><div class="lbl">Weyl Z_64 Bus Err</div><div class="val">${STATE.holo_swarm.weyl_z64_shared_bus.weyl_max_decode_err.toExponential(1)}</div></div>
+      `;
+    }
+
+    async function boot() {
+      const res = await fetch("/api/qch/all");
+      STATE = await res.json();
+      const s = STATE.summary;
+      document.getElementById("status-pill").textContent = `${s.cumulative_lean_4_37_1_theorems} Lean 4.37.1 | ${s.receipts_loaded} Receipts OK`;
+      document.getElementById("subtitle").textContent = `${s.lab} | ${s.complexity_walls_honest_status}`;
+
+      // 1. Entropy Cone
+      const sys = STATE.entropy_cone.systems;
+      drawBars("cv-cone", sys.map(x => ({
+        short: x.name.slice(0, 8), value: x.I3_bits, color: x.I3_bits <= 0 ? "#34d399" : "#f87171"
+      })), true);
+      document.getElementById("tbl-cone").innerHTML = "<tr><th>Substrate</th><th>I_3 (bits)</th><th>BNOSW</th><th>Verdict</th></tr>" +
+        sys.map(x => `<tr><td>${x.name}</td><td>${x.I3_bits}</td><td>${x.bnosw_5party_slack ?? "-"}</td><td class="${x.I3_bits <= 0 ? 'tag-ok' : 'tag-bad'}">${x.holographic_verdict}</td></tr>`).join("");
+
+      // 2. 17q MERA
+      const curve = STATE.mera_cuts.qd_vs_holographic_info_curve;
+      drawLines("cv-mera", curve.map(r => r.fragment_size_k), [
+        { label: "Holographic 2D MERA", ys: curve.map(r => r.holographic_mera_I_bits), color: "#34d399" },
+        { label: "Classical QD Plateau", ys: curve.map(r => r.qd_classical_plateau_I_bits), color: "#fbbf24" }
+      ]);
+      const fl = STATE.mera_cuts.first_law_sweep_L6[0];
+      document.getElementById("kpi-mera").innerHTML = `
+        <div class="kpi"><div class="lbl">First Law dS/dK</div><div class="val">${fl.ratio_dS_over_dK}</div></div>
+        <div class="kpi"><div class="lbl">Gauss delta S(Ac)</div><div class="val">${STATE.mera_cuts.catalytic_horizon_gauss_delta_S_Ac}</div></div>
+        <div class="kpi"><div class="lbl">BNOSW 16/16 Min</div><div class="val">${STATE.mera_cuts.bnosw_5party_cyclic.min_slack_bits}</div></div>
+      `;
+
+      // 3. Swarm slider
+      renderSwarm(2);
+      document.getElementById("drop-slider").addEventListener("input", e => renderSwarm(Number(e.target.value)));
+
+      // 4. Frozen Qwen LLM
+      const r = STATE.semantic_llm.ricci_and_geodesics;
+      const q34 = STATE.semantic_llm.platonic_disjoint_alignment_q34;
+      drawBars("cv-llm", [
+        { short: "Q1.5B gap", value: r.qwen15_1536d_ricci.intra_minus_bridge_gap, color: "#34d399" },
+        { short: "Q7B gap", value: r.qwen7b_embed_3584d_ricci.intra_minus_bridge_gap, color: "#38bdf8" },
+        { short: "Q7B head", value: r.qwen7b_lmhead_3584d_ricci.intra_minus_bridge_gap, color: "#fbbf24" },
+        { short: "NullS^d", value: r.null_sphere_3584d_ricci.intra_minus_bridge_gap, color: "#f87171" },
+        { short: "ShufLbl", value: r.qwen7b_shuffled_labels_ricci.intra_minus_bridge_gap, color: "#94a3b8" }
+      ], true);
+      document.getElementById("kpi-llm").innerHTML = `
+        <div class="kpi"><div class="lbl">Q7B Bridge Min Ric</div><div class="val">${r.qwen7b_embed_3584d_ricci.min_ric}</div></div>
+        <div class="kpi"><div class="lbl">Q34 60/60 Top-1</div><div class="val">${(q34.ridge_15b_to_7b_aligned.unseen_top1_acc * 100).toFixed(1)}%</div></div>
+        <div class="kpi"><div class="lbl">Shuffled Null</div><div class="val">${(q34.ridge_15b_to_7b_shuffled_control.unseen_top1_acc * 100).toFixed(1)}%</div></div>
+      `;
+
+      // 5. SYK-4 Wormhole
+      const sw = STATE.wormhole.syk4_vs_syk2_mmi_sweep;
+      drawLines("cv-syk", sw.map(x => x.beta), [
+        { label: "SYK-4 Wormhole I_3", ys: sw.map(x => x.syk4_wormhole_I3_bits), color: "#34d399" },
+        { label: "SYK-2 Control I_3", ys: sw.map(x => x.syk2_wormhole_I3_bits), color: "#fbbf24" }
+      ]);
+      const jc = STATE.wormhole.jacobson_clausius_sweep[0];
+      document.getElementById("kpi-syk").innerHTML = `
+        <div class="kpi"><div class="lbl">Clausius T_H dS/dE</div><div class="val">${jc.jacobson_clausius_ratio}</div></div>
+        <div class="kpi"><div class="lbl">GSL Exact Err</div><div class="val">${jc.gsl_exact_identity_err.toExponential(1)}</div></div>
+        <div class="kpi"><div class="lbl">SYK-4 BNOSW b=4</div><div class="val">${sw[sw.length - 1].syk4_bnosw_5party_slack_bits}</div></div>
+      `;
+
+      // 6. Ledger
+      document.getElementById("kpi-ledger").innerHTML = `
+        <div class="kpi"><div class="lbl">Lean 4.37.1 Proofs</div><div class="val">${s.cumulative_lean_4_37_1_theorems}</div></div>
+        <div class="kpi"><div class="lbl">FormalGen Mechs</div><div class="val">${s.formalgen_mechanisms.length}</div></div>
+        <div class="kpi"><div class="lbl">Synthetic Fallbacks</div><div class="val">${s.synthetic_fallbacks}</div></div>
+      `;
+      document.getElementById("tbl-fg").innerHTML = "<tr><th>Certified FormalGen Mechanism</th></tr>" +
+        s.formalgen_mechanisms.map(m => `<tr><td class="tag-ok">${m}</td></tr>`).join("");
+    }
+    boot().catch(err => {
+      document.getElementById("status-pill").textContent = "error: " + err;
+    });
+  </script>
+</body>
+</html>

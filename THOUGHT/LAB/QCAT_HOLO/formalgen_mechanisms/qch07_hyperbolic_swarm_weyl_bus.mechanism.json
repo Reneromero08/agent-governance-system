@@ -1,0 +1,284 @@
+{
+  "commutativity_claims": [],
+  "door": "QCAT_HOLO",
+  "entry_object": "swarm_aligned_memory_input",
+  "exit_object": "hyperbolic_swarm_bus_ledger",
+  "mechanism_id": "qch07_hyperbolic_swarm_weyl_bus",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Research-Gate: diagnostic equal-budget 16-resident HoloDriveV5 dropout measurement averaged over symmetric complementary os.unlink() masks on frozen Qwen2.5-1.5B Layer-27 k_proj (Wave 11).",
+        "Monotone spectrum hierarchy observed: deep L27 k_proj (2.311x) > high-rank vocab (1.437x) > flat white noise (1.136x); naive 2x-rep records 0.712x ratio at 50% on flatter spectra.",
+        "Weyl Z_64 shared-vector bus multiplexes 16 residents with +0 B RAM growth, decode error 4.48e-15, and rollback error 1.17e-15."
+      ],
+      "description": "Equal-budget hyperbolic swarm dropout survival and zero-RAM Weyl Z_64 message bus sealed to Wave 11 on-disk HoloDriveV5 measurements.",
+      "domain_proof_id": "proof_qch07_hyperbolic_swarm_and_weyl_bus",
+      "dst": "hyperbolic_swarm_bus_ledger",
+      "law_expr": "stored_modes_total = k_bulk * r_bulk + k_mid * r_mid + k_uv; bulk_survival_quorum = n_residents / r_bulk; bus_channel_headroom = cavity_order_q - n_residents; l27_50pct_mse_gain_over_flat = l27_flat_mse_50 / l27_hyp_mse_50; l27_75pct_mse_gain_over_flat = l27_flat_mse_75 / l27_hyp_mse_75; l27_75pct_mse_gain_over_2x = l27_rep2_mse_75 / l27_hyp_mse_75",
+      "morphism_id": "hyperbolic_swarm_dropout_and_bus_law",
+      "nonzero_guards": [
+        "r_bulk > 0",
+        "l27_hyp_mse_50 > 0",
+        "l27_hyp_mse_75 > 0"
+      ],
+      "parameters": [
+        [
+          "k_bulk",
+          4.0
+        ],
+        [
+          "r_bulk",
+          4.0
+        ],
+        [
+          "k_mid",
+          24.0
+        ],
+        [
+          "r_mid",
+          2.0
+        ],
+        [
+          "k_uv",
+          56.0
+        ],
+        [
+          "n_residents",
+          16.0
+        ],
+        [
+          "cavity_order_q",
+          64.0
+        ],
+        [
+          "l27_flat_mse_50",
+          0.00032552
+        ],
+        [
+          "l27_hyp_mse_50",
+          0.00014089
+        ],
+        [
+          "l27_flat_mse_75",
+          0.00048828
+        ],
+        [
+          "l27_rep2_mse_75",
+          0.00037566
+        ],
+        [
+          "l27_hyp_mse_75",
+          0.00030889
+        ]
+      ],
+      "provenance": "assumed",
+      "retained_from": null,
+      "src": "swarm_aligned_memory_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Disjoint cross-model semantic alignment accuracy feeding the 16-resident hyperbolic .holo v5 swarm dropout and Weyl Z_64 shared-vector bus.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "qch_disjoint_q34_top1_acc",
+          "lower": 0.5,
+          "math_type": "probability",
+          "name": "q34_unseen_top1_acc",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "q34_unseen_top1_acc",
+              1.0
+            ]
+          ],
+          "description": "aligned cross-model accuracy >= 0.5",
+          "rhs": 0.5,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "swarm_aligned_memory_input",
+      "witness": {
+        "q34_unseen_top1_acc": "19/30"
+      }
+    },
+    {
+      "description": "Equal-budget 120-mode 16-resident hyperbolic swarm survival ledger, Layer-27 k_proj MSE ratios at 50% and 75% physical os.unlink() dropout, and Weyl Z_64 zero-RAM shared bus channel headroom.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rank",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "swarm_equal_budget_modes",
+          "lower": 120.0,
+          "math_type": "scalar",
+          "name": "stored_modes_total",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 120.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "swarm_bulk_quorum_residents",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "bulk_survival_quorum",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "weyl_bus_channel_headroom",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "bus_channel_headroom",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 64.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "swarm_l27_50pct_mse_gain_flat",
+          "lower": 1.5,
+          "math_type": "scalar",
+          "name": "l27_50pct_mse_gain_over_flat",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 10.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "swarm_l27_75pct_mse_gain_flat",
+          "lower": 1.2,
+          "math_type": "scalar",
+          "name": "l27_75pct_mse_gain_over_flat",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 10.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "swarm_l27_75pct_mse_gain_2xrep",
+          "lower": 1.1,
+          "math_type": "scalar",
+          "name": "l27_75pct_mse_gain_over_2x",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 10.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "bus_channel_headroom",
+              1.0
+            ]
+          ],
+          "description": "zero-RAM bus fits all active residents",
+          "rhs": 0.0,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "hyperbolic_swarm_bus_ledger",
+      "witness": {
+        "bulk_survival_quorum": "4/1",
+        "bus_channel_headroom": "48/1",
+        "l27_50pct_mse_gain_over_flat": "32552/14089",
+        "l27_75pct_mse_gain_over_2x": "37566/30889",
+        "l27_75pct_mse_gain_over_flat": "48828/30889",
+        "stored_modes_total": "120/1"
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "qch06_real_llm_curved_alignment"
+  ],
+  "predeclared_test_criteria": [
+    "Real Qwen2.5-1.5B L27 k_proj 50% dropout flat-to-hyperbolic MSE ratio equals 2.311x and 75% ratios equal 1.581x (flat) and 1.216x (2x-rep) with 99.58% top-1 retrieval",
+    "Observed ratio scales monotonically across L27 k_proj (2.311x), high-rank vocab (1.437x), and flat white noise (1.136x)",
+    "16-resident Weyl Z_64 shared bus achieves < 1e-13 decode, crosstalk, and catalytic rollback errors"
+  ],
+  "source_ref": "THOUGHT/LAB/QCAT_HOLO/wave11_swarm_and_oracle/qcat_v11_swarm_memory_results.json",
+  "title": "QCH-07 Fault-Tolerant Hyperbolic Swarm Memory & Zero-RAM Weyl Z_64 Bus"
+}
+

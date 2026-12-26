@@ -1,0 +1,196 @@
+{
+  "experiment": "QCH-05",
+  "title": "Beyond-SSA Holographic Entropy Cone (MMI & 5-Party BNOSW)",
+  "verdict": "VERIFIED_IN_LAB",
+  "source_wave": "qcat_v9_holographic_entropy_cone",
+  "source_lean_sha256": "3abab0615ff8eb1345a81a846a90ca0fbccbfa55253a3d669488f61a48f7f70b",
+  "perfect_tensor_513": {
+    "n_triples_checked": 10,
+    "codeword_5q_min_I3_bits": -1.0,
+    "codeword_5q_max_I3_bits": -1.0,
+    "purified_6q_single_triple_I3_bits": 0.0,
+    "purified_6q_bulk_crossing_I3_bits": -2.0,
+    "all_triples_pass_MMI": true,
+    "bnosw_5party_slack_bits": 4.0,
+    "passes_bnosw_5party": true,
+    "catalytic_local_unitary_I3_drift": 2.6645352591003757e-15,
+    "catalytic_local_unitary_bnosw_drift": 7.105427357601002e-15
+  },
+  "controls": {
+    "ghz_6q": {
+      "I3_bits": 1.0,
+      "violates_MMI": true,
+      "bnosw_5party_slack_bits": -1.0,
+      "violates_bnosw_5party": true
+    },
+    "classical_qd": {
+      "I3_bits": 1.0,
+      "violates_MMI": true,
+      "bnosw_5party_slack_bits": -1.0,
+      "violates_bnosw_5party": true
+    },
+    "w_state_6q": {
+      "I3_bits": 0.19518,
+      "violates_MMI": true,
+      "bnosw_5party_slack_bits": -0.241502,
+      "passes_bnosw_5party": false
+    }
+  },
+  "mera_17q_mmi_bnosw": {
+    "n_qubits": 17,
+    "tripartite_mmi_periodic_sweeps": {
+      "width_2_2_2": {
+        "n_shifts": 16,
+        "mean_I3_bits": -0.303372,
+        "min_I3_bits": -0.757832,
+        "max_I3_bits": -0.020793,
+        "frac_strictly_negative_mmi": 1.0,
+        "all_16_shifts_obey_MMI": true
+      },
+      "width_3_3_3": {
+        "n_shifts": 16,
+        "mean_I3_bits": -0.309361,
+        "min_I3_bits": -0.485739,
+        "max_I3_bits": -0.158619,
+        "frac_strictly_negative_mmi": 1.0,
+        "all_16_shifts_obey_MMI": true
+      },
+      "width_4_4_4": {
+        "n_shifts": 16,
+        "mean_I3_bits": -0.621349,
+        "min_I3_bits": -0.874694,
+        "max_I3_bits": -0.343164,
+        "frac_strictly_negative_mmi": 1.0,
+        "all_16_shifts_obey_MMI": true
+      }
+    },
+    "bnosw_5party_cyclic_3_3_3_3_4": {
+      "n_shifts": 16,
+      "mean_slack_bits": 0.625064,
+      "min_slack_bits": 0.537042,
+      "max_slack_bits": 0.67523,
+      "all_16_shifts_pass_bnosw": true
+    },
+    "matched_17q_ghz_control": {
+      "I3_bits": 1.0,
+      "bnosw_5party_slack_bits": -1.0,
+      "violates_both_mmi_and_bnosw": true
+    },
+    "elapsed_sec": 1.091
+  },
+  "syk4_beta4_wormhole": {
+    "beta": 4.0,
+    "syk4_wormhole_I3_bits": -0.893945,
+    "syk2_wormhole_I3_bits": -0.148975,
+    "syk4_one_side_I3_bits": -0.202395,
+    "syk2_one_side_I3_bits": -0.277263,
+    "syk4_bnosw_5party_slack_bits": 1.152298,
+    "syk2_bnosw_5party_slack_bits": 0.242512
+  },
+  "haar_512vq_renyi2_mmi": {
+    "virtual_qubits": 512,
+    "n_holo_plates": 128,
+    "bond_dim_chi": 8,
+    "quarters_A_B_C_sizes": [
+      32,
+      32,
+      32
+    ],
+    "S2_A_bits": 2.759133,
+    "S2_B_bits": 2.729493,
+    "S2_C_bits": 2.758945,
+    "S2_AB_bits": 2.454525,
+    "S2_BC_bits": 5.113245,
+    "S2_AC_bits": 5.114069,
+    "S2_ABC_bits": 3.597393,
+    "renyi2_I3_bits": -0.836875,
+    "strictly_negative_mmi": true,
+    "weyl_z16_catalytic_I3_drift": 2.0872192862952943e-14,
+    "elapsed_sec": 8.168
+  },
+  "honest_scope_ceiling": "Finite-qubit exact entropy-cone verification ([[5,1,3]], 17q 2D MERA, 10-Majorana SYK-4, 512-vq Haar tree). Separates holographic MMI/BNOSW states from classical/GHZ/W controls; does not claim continuum AdS/CFT proofs or close C-Walls 0-4.",
+  "formalgen_certification": {
+    "mechanism_id": "qch05_holographic_entropy_cone_mmi",
+    "mechanism_file": "qch05_holographic_entropy_cone_mmi.mechanism.json",
+    "accepted": true,
+    "record_sha256": "75a75b476d1f4d0342a81fe330155db36f2a5c4a8af7f07992a04c59a0d2736b",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "bb2a975d6eb6f1557105050e0d318c26d8ac8717327df153ecf115356b5afbf5",
+    "mechanism_receipt_hash": "7afd15a812b9b0a1c21298b7a8438a4b53dca0493ae4869998b17c98d40561eb",
+    "upstream_receipt_hash": "170867146294eac50df1055808301f9a269234f858bd40c3ae973a8a97798f4b",
+    "numerical_results": [
+      {
+        "test_id": "qch05_513_codeword_i3_exact_minus_one",
+        "description": "[[5,1,3]] 5q codeword achieves exact I_3 = -1.0 bit",
+        "predicted": -1.0,
+        "rel_tol": 1e-09,
+        "actual": -1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch05_513_bnosw_slack_exact_four",
+        "description": "[[5,1,3]] 6q purified state achieves exact 5-party BNOSW slack = +4.0 bits",
+        "predicted": 4.0,
+        "rel_tol": 1e-09,
+        "actual": 4.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch05_ghz_violates_mmi_plus_one",
+        "description": "6q GHZ negative control violates MMI at +1.0 bit",
+        "predicted": 1.0,
+        "rel_tol": 1e-09,
+        "actual": 1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch05_ghz_violates_bnosw_minus_one",
+        "description": "6q GHZ negative control violates 5-party BNOSW at -1.0 bit",
+        "predicted": -1.0,
+        "rel_tol": 1e-09,
+        "actual": -1.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch05_catalytic_local_unitary_drift_zero",
+        "description": "Local SU(2) catalytic unitaries leave [[5,1,3]] I_3 invariant to < 1e-12",
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "actual": 2.6645352591003757e-15,
+        "relative_error": 2.6645352591003757e-15,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "qch05_holographic_entropy_cone_mmi",
+    "pre_sha256": "75a75b476d1f4d0342a81fe330155db36f2a5c4a8af7f07992a04c59a0d2736b",
+    "post_sha256": "9f8468ef0ac9e5a0bacf1aa507616baa71f009f7b4cdb270a20a9b4e900378d2",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "7afd15a812b9b0a1c21298b7a8438a4b53dca0493ae4869998b17c98d40561eb",
+    "metadata": {
+      "producer": "formalgen_evidence",
+      "mechanism_id": "qch05_holographic_entropy_cone_mmi",
+      "mechanism_file": "qch05_holographic_entropy_cone_mmi.mechanism.json",
+      "record_sha256": "75a75b476d1f4d0342a81fe330155db36f2a5c4a8af7f07992a04c59a0d2736b",
+      "mechanism_receipt_hash": "7afd15a812b9b0a1c21298b7a8438a4b53dca0493ae4869998b17c98d40561eb",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "bb2a975d6eb6f1557105050e0d318c26d8ac8717327df153ecf115356b5afbf5",
+      "numerical_tests_run": 5,
+      "numerical_tests_passed": 5
+    },
+    "receipt_hash": "5699d682ed8e08cef8098192c3f5590908bc20c04efc60706a85285a87e8e938"
+  }
+}

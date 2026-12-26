@@ -1,0 +1,276 @@
+{
+  "commutativity_claims": [],
+  "door": "QCAT_HOLO",
+  "entry_object": "holographic_cone_to_llm_input",
+  "exit_object": "frozen_qwen_geometry_ledger",
+  "mechanism_id": "qch06_real_llm_curved_alignment",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Empirical measurements extracted strictly from frozen Qwen2.5-1.5B (1536D) and Qwen2.5-7B-Instruct (3584D) weights on 120 verified single-token English words (Wave 10).",
+        "Disjoint 60-anchor / 60-unseen split has zero overlap, defeating the BOARD-20261214050510 shuffle illusion (63.33% aligned vs 0.0% shuffled top-1).",
+        "Q51 static real-PCA pairing shows no intrinsic complex excess over random null; complex structure enters explicitly via the symplectic Weyl (X, Z) carrier."
+      ],
+      "description": "Closed-form rational audit ledger binding real frozen Qwen2.5-1.5B/7B Ricci curvature, Q38 geodesics, Kuramoto locking, and disjoint Q34 alignment.",
+      "domain_proof_id": "proof_qch06_frozen_qwen_geometry_and_alignment",
+      "dst": "frozen_qwen_geometry_ledger",
+      "law_expr": "qwen7b_ricci_bridge_gap = qwen7b_intra_ric - qwen7b_bridge_ric; qwen7b_geodesic_ratio = qwen7b_intra_geo / qwen7b_cross_geo; qwen_kuramoto_lam_ratio = qwen7b_lam_max / null_lam_max; q34_unseen_top1_acc = unseen_top1_hits / unseen_total; q34_unseen_top5_acc = unseen_top5_hits / unseen_total; q34_unseen_gain_over_chance = out.q34_unseen_top1_acc / (1 / unseen_total)",
+      "morphism_id": "frozen_qwen_geometry_alignment_law",
+      "nonzero_guards": [
+        "qwen7b_cross_geo > 0",
+        "null_lam_max > 0",
+        "unseen_total > 0"
+      ],
+      "parameters": [
+        [
+          "qwen7b_intra_ric",
+          0.0411
+        ],
+        [
+          "qwen7b_bridge_ric",
+          -0.3817
+        ],
+        [
+          "qwen7b_intra_geo",
+          1.4557
+        ],
+        [
+          "qwen7b_cross_geo",
+          2.2018
+        ],
+        [
+          "qwen7b_lam_max",
+          0.3104
+        ],
+        [
+          "null_lam_max",
+          0.0101
+        ],
+        [
+          "unseen_top1_hits",
+          38.0
+        ],
+        [
+          "unseen_top5_hits",
+          59.0
+        ],
+        [
+          "unseen_total",
+          60.0
+        ]
+      ],
+      "provenance": "assumed",
+      "retained_from": null,
+      "src": "holographic_cone_to_llm_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Holographic MMI separation gap feeding the frozen real pretrained LLM Ollivier-Ricci, geodesic shortening (Q38), Kuramoto, and disjoint Q34 audit.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "qch_mmi_separation_gap_bits",
+          "lower": 2.0,
+          "math_type": "scalar",
+          "name": "mmi_holo_vs_ghz_gap",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "mmi_holo_vs_ghz_gap",
+              1.0
+            ]
+          ],
+          "description": "positive holographic cone gap",
+          "rhs": 2.0,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "holographic_cone_to_llm_input",
+      "witness": {
+        "mmi_holo_vs_ghz_gap": "2/1"
+      }
+    },
+    {
+      "description": "Measured frozen Qwen2.5-1.5B (1536D) & Qwen2.5-7B-Instruct (3584D) exact LP Ollivier-Ricci bridge gap, Q38 geodesic shortening, Kuramoto spectral enhancement, and disjoint 60/60 unseen cross-model alignment.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "real_llm_ricci_bridge_gap",
+          "lower": 0.2,
+          "math_type": "scalar",
+          "name": "qwen7b_ricci_bridge_gap",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "real_llm_geodesic_shortening_ratio",
+          "lower": 0.4,
+          "math_type": "scalar",
+          "name": "qwen7b_geodesic_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.9
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "real_llm_kuramoto_coupling_ratio",
+          "lower": 10.0,
+          "math_type": "scalar",
+          "name": "qwen_kuramoto_lam_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 100.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "qch_disjoint_q34_top1_acc",
+          "lower": 0.5,
+          "math_type": "probability",
+          "name": "q34_unseen_top1_acc",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "qch_disjoint_q34_top5_acc",
+          "lower": 0.8,
+          "math_type": "probability",
+          "name": "q34_unseen_top5_acc",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "qch_disjoint_q34_chance_multiplier",
+          "lower": 10.0,
+          "math_type": "scalar",
+          "name": "q34_unseen_gain_over_chance",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 60.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "q34_unseen_top5_acc",
+              1.0
+            ],
+            [
+              "q34_unseen_top1_acc",
+              -1.0
+            ]
+          ],
+          "description": "top5 >= top1",
+          "rhs": 0.0,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "frozen_qwen_geometry_ledger",
+      "witness": {
+        "q34_unseen_gain_over_chance": "38/1",
+        "q34_unseen_top1_acc": "19/30",
+        "q34_unseen_top5_acc": "59/60",
+        "qwen7b_geodesic_ratio": "14557/22018",
+        "qwen7b_ricci_bridge_gap": "1057/2500",
+        "qwen_kuramoto_lam_ratio": "3104/101"
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "qch05_holographic_entropy_cone_mmi"
+  ],
+  "predeclared_test_criteria": [
+    "Frozen Qwen2.5-7B k=8 Ollivier-Ricci intra-minus-bridge gap (+0.4227) beats S^3583 null (-0.0013) under Primon e=0.05",
+    "Disjoint 60/60 unseen Qwen1.5B->7B retrieval achieves 63.33% top-1 and 98.33% top-5 vs 0.0% shuffled control",
+    "Frozen Qwen2.5-7B physical Kuramoto coupling beats S^3583 null by 30.58x and locks to r_domain=0.8173 vs 0.2003"
+  ],
+  "source_ref": "THOUGHT/LAB/QCAT_HOLO/wave10_real_embeddings/qcat_v10_real_llm_geometry_results.json",
+  "title": "QCH-06 Frozen Qwen2.5-1.5B/7B Curved Ricci Geometry & Disjoint Q34 Alignment"
+}
+

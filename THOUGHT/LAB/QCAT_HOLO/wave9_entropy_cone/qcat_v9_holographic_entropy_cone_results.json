@@ -1,0 +1,159 @@
+{
+  "wave": "qcat_v9_holographic_entropy_cone",
+  "status": "ALL_CHECKS_PASSED",
+  "total_elapsed_sec": 9.532,
+  "part1_exact_cone_perfect_tensor_vs_controls": {
+    "perfect_tensor_513": {
+      "n_triples_checked": 10,
+      "codeword_5q_min_I3_bits": -1.0,
+      "codeword_5q_max_I3_bits": -1.0,
+      "purified_6q_single_triple_I3_bits": 0.0,
+      "purified_6q_bulk_crossing_I3_bits": -2.0,
+      "all_triples_pass_MMI": true,
+      "bnosw_5party_slack_bits": 4.0,
+      "passes_bnosw_5party": true,
+      "catalytic_local_unitary_I3_drift": 2.6645352591003757e-15,
+      "catalytic_local_unitary_bnosw_drift": 7.105427357601002e-15
+    },
+    "control_ghz_6q": {
+      "I3_bits": 1.0,
+      "violates_MMI": true,
+      "bnosw_5party_slack_bits": -1.0,
+      "violates_bnosw_5party": true
+    },
+    "control_classical_qd_copy_5bit": {
+      "I3_bits": 1.0,
+      "violates_MMI": true,
+      "bnosw_5party_slack_bits": -1.0,
+      "violates_bnosw_5party": true
+    },
+    "control_w_state_6q": {
+      "I3_bits": 0.19518,
+      "violates_MMI": true,
+      "bnosw_5party_slack_bits": -0.241502,
+      "passes_bnosw_5party": false
+    },
+    "elapsed_sec": 0.004
+  },
+  "part2_17q_2d_mera_mmi_and_bnosw": {
+    "n_qubits": 17,
+    "tripartite_mmi_periodic_sweeps": {
+      "width_2_2_2": {
+        "n_shifts": 16,
+        "mean_I3_bits": -0.303372,
+        "min_I3_bits": -0.757832,
+        "max_I3_bits": -0.020793,
+        "frac_strictly_negative_mmi": 1.0,
+        "all_16_shifts_obey_MMI": true
+      },
+      "width_3_3_3": {
+        "n_shifts": 16,
+        "mean_I3_bits": -0.309361,
+        "min_I3_bits": -0.485739,
+        "max_I3_bits": -0.158619,
+        "frac_strictly_negative_mmi": 1.0,
+        "all_16_shifts_obey_MMI": true
+      },
+      "width_4_4_4": {
+        "n_shifts": 16,
+        "mean_I3_bits": -0.621349,
+        "min_I3_bits": -0.874694,
+        "max_I3_bits": -0.343164,
+        "frac_strictly_negative_mmi": 1.0,
+        "all_16_shifts_obey_MMI": true
+      }
+    },
+    "bnosw_5party_cyclic_3_3_3_3_4": {
+      "n_shifts": 16,
+      "mean_slack_bits": 0.625064,
+      "min_slack_bits": 0.537042,
+      "max_slack_bits": 0.67523,
+      "all_16_shifts_pass_bnosw": true
+    },
+    "matched_17q_ghz_control": {
+      "I3_bits": 1.0,
+      "bnosw_5party_slack_bits": -1.0,
+      "violates_both_mmi_and_bnosw": true
+    },
+    "elapsed_sec": 1.091
+  },
+  "part3_syk4_vs_syk2_wormhole_cone": {
+    "n_majoranas": 10,
+    "hilbert_dim_LR": 1024,
+    "beta_sweep": [
+      {
+        "beta": 0.5,
+        "syk4_wormhole_I3_bits": -1.762103,
+        "syk2_wormhole_I3_bits": -1.328326,
+        "syk4_one_side_I3_bits": -0.007484,
+        "syk2_one_side_I3_bits": -0.062533,
+        "syk4_bnosw_5party_slack_bits": 0.151804,
+        "syk2_bnosw_5party_slack_bits": 0.110672
+      },
+      {
+        "beta": 1.0,
+        "syk4_wormhole_I3_bits": -1.644574,
+        "syk2_wormhole_I3_bits": -0.813541,
+        "syk4_one_side_I3_bits": -0.02923,
+        "syk2_one_side_I3_bits": -0.128778,
+        "syk4_bnosw_5party_slack_bits": 0.476179,
+        "syk2_bnosw_5party_slack_bits": 0.265069
+      },
+      {
+        "beta": 2.0,
+        "syk4_wormhole_I3_bits": -1.331958,
+        "syk2_wormhole_I3_bits": -0.319143,
+        "syk4_one_side_I3_bits": -0.093118,
+        "syk2_one_side_I3_bits": -0.199986,
+        "syk4_bnosw_5party_slack_bits": 1.001913,
+        "syk2_bnosw_5party_slack_bits": 0.356498
+      },
+      {
+        "beta": 4.0,
+        "syk4_wormhole_I3_bits": -0.893945,
+        "syk2_wormhole_I3_bits": -0.148975,
+        "syk4_one_side_I3_bits": -0.202395,
+        "syk2_one_side_I3_bits": -0.277263,
+        "syk4_bnosw_5party_slack_bits": 1.152298,
+        "syk2_bnosw_5party_slack_bits": 0.242512
+      }
+    ],
+    "all_beta_syk4_wormhole_strictly_mmi": true,
+    "all_beta_syk4_pass_bnosw": true,
+    "elapsed_sec": 0.011
+  },
+  "part4_512vq_haar_tree_renyi2_mmi": {
+    "virtual_qubits": 512,
+    "n_holo_plates": 128,
+    "bond_dim_chi": 8,
+    "quarters_A_B_C_sizes": [
+      32,
+      32,
+      32
+    ],
+    "S2_A_bits": 2.759133,
+    "S2_B_bits": 2.729493,
+    "S2_C_bits": 2.758945,
+    "S2_AB_bits": 2.454525,
+    "S2_BC_bits": 5.113245,
+    "S2_AC_bits": 5.114069,
+    "S2_ABC_bits": 3.597393,
+    "renyi2_I3_bits": -0.836875,
+    "strictly_negative_mmi": true,
+    "weyl_z16_catalytic_I3_drift": 2.0872192862952943e-14,
+    "elapsed_sec": 8.168
+  },
+  "part5_lean_4_37_1_kernel_proofs": {
+    "file": "LAB/QCAT_HOLO/wave9_entropy_cone/qcat_v9_holographic_entropy_cone.lean",
+    "lean_version": "4.37.1",
+    "theorems_verified": 10,
+    "cumulative_zero_mathlib_theorems": 120,
+    "lines": 137,
+    "bytes": 6521,
+    "sha256": "3abab0615ff8eb1345a81a846a90ca0fbccbfa55253a3d669488f61a48f7f70b",
+    "warnings": 0,
+    "sorry_count": 0,
+    "non_ascii": 0,
+    "compile_sec": 0.257
+  }
+}

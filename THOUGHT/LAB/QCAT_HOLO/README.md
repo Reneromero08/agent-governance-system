@@ -6,7 +6,7 @@ Founding sub-lab investigating the mathematical bridge between **Computational Q
 
 - [Active P0 infrastructure goal](p0/GOAL.md) — first build a geometry compiler for the coupled two-tape C-Wall 2 machine. Track all five milestones and their evidence here.
 - [ROADMAP.md](ROADMAP.md) - Unified priority-tiered roadmap (`P0`..`P4`) covering active frontier unlocks (`EIGEN_HOLO`/`NEO`, `CAT_CHAT`, `KBQA`, `PRIMONSWARM`/`Compass`), legacy `FORMULA v2_3` & `GR_DERIVATION` re-ignition, classic `CAT_CAS` upgrades (`Exp 07..33`, `25b`, `dormant_gold`), `feral_resident`/`turbo_swarm`, `PLATONIC_IDEALISM`, `ORACLE`, `ADELIC_GEOMETRY`, and `FORMALGEN`.
-- [MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md](MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md) - Full hypothesis-to-proof master report (`110/110` zero-Mathlib Lean `4.37.1` theorems across `v4.44`..`v4.46` + `QCAT_HOLO` Waves 1..8, cryptographic SHA-256 ledger, and one-command replay).
+- [MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md](MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md) - Full hypothesis-to-proof master report (`140/140` zero-Mathlib Lean `4.37.1` theorems across `v4.44`..`v4.46` + `QCAT_HOLO` Waves 1..11, cryptographic SHA-256 ledger, and one-command replay).
 - [EIGEN_HOLO_QUBIT_HARMONICS_BRIEF.md](EIGEN_HOLO_QUBIT_HARMONICS_BRIEF.md) - Architecture brief on virtual qubits (`n = log2(d)`), Weyl-Heisenberg `Z_q` catalytic harmonics, and Haar-random Polar multiplexing bounds (`1 - beta/4`) for `.holo` v5 and `eigen_buddy` v4.7.
 - [CHARTER.md](CHARTER.md) - Founding hypothesis, 3-regime taxonomy, lineage from `CatOS v4.44`..`v4.46`, and explicit falsification gates.
 - `wave1/` - Wave 1 verified Lean `4.37.1` kernel proofs (`10/10` zero-Mathlib theorems), exact qubit statevector + purification simulator, and JSON receipts:
@@ -43,12 +43,28 @@ Founding sub-lab investigating the mathematical bridge between **Computational Q
   - [qcat_v8_meaning_waves_curved_space.lean](wave8_meaning_waves/qcat_v8_meaning_waves_curved_space.lean)
   - [qcat_v8_meaning_waves_suite.py](wave8_meaning_waves/qcat_v8_meaning_waves_suite.py)
   - [qcat_v8_meaning_waves_results.json](wave8_meaning_waves/qcat_v8_meaning_waves_results.json)
-- `formalgen_mechanisms/` - FormalGen executable closed-form rational mechanisms (`qch01`..`qch04`, zero edits to `FORMALGEN/` core), sealed via `certify_mechanism_with_evidence(...)` to live Wave 7 and Wave 8 receipts (`21/21` numerical checks), passing `FORMALGEN/cli.py audit --strict --verify-lean` (`4/4` chained, `0` isolated) and `FORMALGEN/cli.py graph --require-equations` (`200/200` `equation_witness` across `198` Lab mechanisms, lighting up `16` new length-2/3 chains plus the 7-mechanism cross-lab chain `cat_cas_eh04 -> q25_sigma -> q07_multiscale -> qch01 -> qch02 -> qch03 -> qch04`):
+- `wave9_entropy_cone/` - Wave 9 Beyond-SSA Holographic Entropy Cone (`MMI` `I_3 <= 0` and 5-party `BNOSW` cyclic cone across `[[5,1,3]]`, `17q` `2D` MERA `16/16`, `SYK-4` vs `SYK-2`, `512`-vq Haar stack vs GHZ / Classical QD / W-state; `10/10` pure zero-Mathlib Lean `4.37.1` reaching **`120/120` cumulative**):
+  - [qcat_v9_holographic_entropy_cone.lean](wave9_entropy_cone/qcat_v9_holographic_entropy_cone.lean)
+  - [qcat_v9_holographic_entropy_cone_suite.py](wave9_entropy_cone/qcat_v9_holographic_entropy_cone_suite.py)
+  - [qcat_v9_holographic_entropy_cone_results.json](wave9_entropy_cone/qcat_v9_holographic_entropy_cone_results.json)
+- `wave10_real_embeddings/` - Wave 10 Frozen Real Pretrained LLM Geometry Audit (`Qwen2.5-1.5B` `1536D` + `Qwen2.5-7B-Instruct` `3584D`, `120` verified single-token English words): sparse `k=8` LP Ollivier-Ricci hyperbolic bridges (`+0.4531` / `+0.4227` vs `-0.0013` `S^3583` null sphere), `Q38` geodesic shortening (`0.645` / `0.661`), `30.58x` Kuramoto lock, `Q34` disjoint `60/60` unseen cross-model transfer (`63.33%` top-1 / `98.33%` top-5 vs `0.0%` shuffled), real `.holo` v5 `Q40` (`1.45x` vs `1.209x` noise), honest `Q51` static-PCA vs symplectic `J^2 = -I`, and `10/10` pure zero-Mathlib Lean `4.37.1` reaching **`130/130` cumulative**:
+  - [qcat_v10_real_llm_geometry_and_alignment.lean](wave10_real_embeddings/qcat_v10_real_llm_geometry_and_alignment.lean)
+  - [qcat_v10_real_llm_geometry_suite.py](wave10_real_embeddings/qcat_v10_real_llm_geometry_suite.py)
+  - [qcat_v10_real_llm_geometry_results.json](wave10_real_embeddings/qcat_v10_real_llm_geometry_results.json)
+- `wave11_swarm_and_oracle/` - Wave 11 Fault-Tolerant Hyperbolic Swarm Memory (`16` Merkle-sealed `HoloDriveV5` shards at exact `120`-mode equal budget across symmetric complementary `os.unlink()` dropouts on `Qwen2.5-1.5B` L27 `k_proj`, vocab, & white noise), `16`-resident Weyl `Z_64` shared bus (`+0 B` RAM, `4.48e-15` decode, `1.17e-15` rollback), receipt-backed `ORACLE QCH` 6th engine (`oracle_qch.py`, `oracle_qch_server.py`, `oracle_qch_viewer.html`, `9/9` routes live tested), and `10/10` pure zero-Mathlib Lean `4.37.1` reaching **`140/140` cumulative**:
+  - [qcat_v11_swarm_and_oracle_invariants.lean](wave11_swarm_and_oracle/qcat_v11_swarm_and_oracle_invariants.lean)
+  - [qcat_v11_swarm_memory_suite.py](wave11_swarm_and_oracle/qcat_v11_swarm_memory_suite.py)
+  - [qcat_v11_swarm_memory_results.json](wave11_swarm_and_oracle/qcat_v11_swarm_memory_results.json)
+  - [oracle_qch.py](wave11_swarm_and_oracle/oracle_qch.py) / [oracle_qch_server.py](wave11_swarm_and_oracle/oracle_qch_server.py) / [oracle_qch_viewer.html](wave11_swarm_and_oracle/oracle_qch_viewer.html)
+- `formalgen_mechanisms/` - FormalGen executable closed-form rational mechanisms (`qch01`..`qch07`, zero edits to `FORMALGEN/` core), sealed via `certify_mechanism_with_evidence(...)` to live Wave 7..11 receipts (`36/36` numerical checks), passing `FORMALGEN/cli.py audit --strict --verify-lean` (`7/7` chained, `0` isolated) and lighting up the 8-mechanism cross-lab chain `cat_cas_eh04 -> q25_sigma -> q07_multiscale -> qch01 -> qch02 -> qch05 -> qch06 -> qch07`:
   - [seal_qch_formalgen.py](formalgen_mechanisms/seal_qch_formalgen.py)
   - [qch01_geff_depth_screening.mechanism.json](formalgen_mechanisms/qch01_geff_depth_screening.mechanism.json) / [evidence_qch01.json](formalgen_mechanisms/evidence_qch01.json)
   - [qch02_formula52_semiotic_channel.mechanism.json](formalgen_mechanisms/qch02_formula52_semiotic_channel.mechanism.json) / [evidence_qch02.json](formalgen_mechanisms/evidence_qch02.json)
   - [qch03_holographic_first_law_clausius.mechanism.json](formalgen_mechanisms/qch03_holographic_first_law_clausius.mechanism.json) / [evidence_qch03.json](formalgen_mechanisms/evidence_qch03.json)
   - [qch04_kuramoto_curved_phase_lock.mechanism.json](formalgen_mechanisms/qch04_kuramoto_curved_phase_lock.mechanism.json) / [evidence_qch04.json](formalgen_mechanisms/evidence_qch04.json)
+  - [qch05_holographic_entropy_cone_mmi.mechanism.json](formalgen_mechanisms/qch05_holographic_entropy_cone_mmi.mechanism.json) / [evidence_qch05.json](formalgen_mechanisms/evidence_qch05.json)
+  - [qch06_real_llm_curved_alignment.mechanism.json](formalgen_mechanisms/qch06_real_llm_curved_alignment.mechanism.json) / [evidence_qch06.json](formalgen_mechanisms/evidence_qch06.json)
+  - [qch07_hyperbolic_swarm_weyl_bus.mechanism.json](formalgen_mechanisms/qch07_hyperbolic_swarm_weyl_bus.mechanism.json) / [evidence_qch07.json](formalgen_mechanisms/evidence_qch07.json)
 
 ## Honest Complexity Status
 

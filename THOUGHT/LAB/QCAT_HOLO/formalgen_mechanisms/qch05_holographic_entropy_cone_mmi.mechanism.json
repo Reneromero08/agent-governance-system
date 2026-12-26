@@ -1,0 +1,253 @@
+{
+  "commutativity_claims": [],
+  "door": "QCAT_HOLO",
+  "entry_object": "holographic_cone_boundary_input",
+  "exit_object": "holographic_entropy_cone_verdict",
+  "mechanism_id": "qch05_holographic_entropy_cone_mmi",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Exact symmetric holographic RT code scaling ([[5,1,3]] perfect tensor) proved in pure zero-Mathlib Lean 4.37.1 (Wave 9, 120/120 cumulative).",
+        "Empirical multi-substrate verification covers 17q 2D MERA (16/16 shifts pass MMI and BNOSW), 10-Majorana SYK-4 wormhole (I_3 = -0.8939), and 512-vq Haar tree (Renyi-2 I_3 = -0.8369).",
+        "GHZ, Classical Quantum Darwinism copy, and 6q W-state strictly violate MMI (I_3 > 0)."
+      ],
+      "description": "Exact tripartite MMI and 5-party BNOSW cyclic cone separation litmus distinguishing holographic entanglement from classical/GHZ controls.",
+      "domain_proof_id": "proof_qch05_holographic_entropy_cone_mmi",
+      "dst": "holographic_entropy_cone_verdict",
+      "law_expr": "holo_i3_bits = -boundary_entropy_bits; ghz_i3_bits = boundary_entropy_bits; mmi_holo_vs_ghz_gap = out.ghz_i3_bits - out.holo_i3_bits; bnosw_5party_holo_slack = 4 * boundary_entropy_bits; bnosw_5party_ghz_slack = -boundary_entropy_bits",
+      "morphism_id": "holographic_mmi_bnosw_cone_law",
+      "nonzero_guards": [
+        "boundary_entropy_bits > 0"
+      ],
+      "parameters": [],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "holographic_cone_boundary_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Boundary entanglement cut H_boundary and bulk qubit count feeding the tripartite MMI and 5-party BNOSW holographic entropy cone litmus.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "boundary_entropy_bits",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "boundary_entropy_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "global_entropy_bits",
+          "lower": 5.0,
+          "math_type": "scalar",
+          "name": "global_entropy_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 128.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "boundary_entropy_bits",
+              1.0
+            ]
+          ],
+          "description": "boundary cut >= 1 bit",
+          "rhs": 1.0,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "holographic_cone_boundary_input",
+      "witness": {
+        "boundary_entropy_bits": "1/1",
+        "global_entropy_bits": "17/1"
+      }
+    },
+    {
+      "description": "Exact tripartite MMI separation between holographic RT codes (-H) and classical/GHZ controls (+H), plus 5-party BNOSW cyclic cone margins.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "holographic_tripartite_i3_bits",
+          "lower": -8.0,
+          "math_type": "scalar",
+          "name": "holo_i3_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": -1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "classical_ghz_tripartite_i3_bits",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "ghz_i3_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 8.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "qch_mmi_separation_gap_bits",
+          "lower": 2.0,
+          "math_type": "scalar",
+          "name": "mmi_holo_vs_ghz_gap",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "bnosw_5party_holographic_slack_bits",
+          "lower": 4.0,
+          "math_type": "scalar",
+          "name": "bnosw_5party_holo_slack",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 32.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "bnosw_5party_ghz_violation_bits",
+          "lower": -8.0,
+          "math_type": "scalar",
+          "name": "bnosw_5party_ghz_slack",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": -1.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "mmi_holo_vs_ghz_gap",
+              1.0
+            ],
+            [
+              "ghz_i3_bits",
+              -1.0
+            ],
+            [
+              "holo_i3_bits",
+              1.0
+            ]
+          ],
+          "description": "exact separation gap = I3_GHZ - I3_holo",
+          "rhs": 0.0,
+          "sense": "=="
+        },
+        {
+          "coeffs": [
+            [
+              "bnosw_5party_holo_slack",
+              1.0
+            ]
+          ],
+          "description": "strictly inside BNOSW cone",
+          "rhs": 4.0,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "holographic_entropy_cone_verdict",
+      "witness": {
+        "bnosw_5party_ghz_slack": "-1/1",
+        "bnosw_5party_holo_slack": "4/1",
+        "ghz_i3_bits": "1/1",
+        "holo_i3_bits": "-1/1",
+        "mmi_holo_vs_ghz_gap": "2/1"
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "qch02_formula52_semiotic_channel",
+    "q57_mera_holography"
+  ],
+  "predeclared_test_criteria": [
+    "[[5,1,3]] 5q codeword achieves exact I_3 = -1.0 bit and 6q purified BNOSW slack = +4.0 bits",
+    "17q 2D MERA passes MMI on 16/16 periodic shifts and BNOSW on 16/16 periodic shifts",
+    "GHZ and Classical QD copies strictly violate both MMI (+1.0) and BNOSW (-1.0)"
+  ],
+  "source_ref": "THOUGHT/LAB/QCAT_HOLO/wave9_entropy_cone/qcat_v9_holographic_entropy_cone_results.json",
+  "title": "QCH-05 Beyond-SSA Holographic Entropy Cone (MMI & 5-Party BNOSW)"
+}
+
