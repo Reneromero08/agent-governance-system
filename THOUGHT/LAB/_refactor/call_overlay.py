@@ -8,6 +8,13 @@ import stat
 
 ROOTS = ("THOUGHT/LAB/",)
 SUFFIXES = (".py", ".lean", ".c", ".h", ".S", ".cpp", ".rs", ".sh", ".inc", ".ld", ".hpp", ".cc", ".s", ".asm")
+# Other source types present in the native Lab manifest. Ignore files are
+# inputs too, but must never be the subject of generated ignore rules.
+SUFFIXES += (".html", ".js", ".css", ".toml", ".yaml", ".yml", ".ps1", ".bib")
+
+
+def bindable(name):
+    return name.startswith(ROOTS) and (name.endswith(SUFFIXES) or name.endswith("/.gitignore"))
 
 
 class InputMoved(Exception):
@@ -30,7 +37,7 @@ def recent(db, files, cutoff):
     """Use the same SQLite read transaction as the generation, including drafts."""
     return {name: files[name] for name, in db.execute(
         "SELECT path FROM stamps WHERE mtime >= ? OR ctime >= ?", (cutoff, cutoff))
-        if name in files and name.startswith(ROOTS) and name.endswith(SUFFIXES)}
+        if name in files and bindable(name)}
 
 
 @contextmanager
@@ -61,7 +68,7 @@ def bindings(root, cache, inputs, scan):
         mounts = []
         for name, sha in sorted(inputs.items()):
             relative = Path(name)
-            if (not name.startswith(ROOTS) or not name.endswith(SUFFIXES)
+            if (not bindable(name)
                     or relative.as_posix() != name or ".." in relative.parts):
                 raise ValueError("Invalid calls source")
             source = root / relative

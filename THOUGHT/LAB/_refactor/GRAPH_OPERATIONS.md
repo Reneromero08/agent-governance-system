@@ -161,6 +161,16 @@ build discovers extensions through that path too. Renames after capture
 retain the starting path, text and chunk order until the next generation.
 An input that already moved before capture still triggers a retry.
 
+On a deferred refresh, the worker also considers sources added since the
+last publication, up to the two-pass window including I/O credit and retry
+waits. These additions have no previous hash to flag them once they age
+out of the ordinary window. The native overlay includes Lab web sources,
+configuration files and local ignore files. Ignore files are never added to
+the generated patterns. Semble gives the conflicting path first chance
+at its existing cache budget if still eligible. The service journal records
+the source of a capture conflict or a native rejection with its key and
+overlay counts. A rejected pass never advances freshness.
+
 Only the starting generation is credited for that pass. If the watcher
 has already seen a change to the symbol inputs, the worker spends its second
 attempt catching up immediately, subject to pressure and deadline checks.

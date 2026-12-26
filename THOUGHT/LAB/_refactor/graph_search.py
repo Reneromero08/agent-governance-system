@@ -55,8 +55,8 @@ def call_key(live, files, pins, *, hot=None):
                     exceptions.add(path)
                 # An unfinished edit may outlive the recent-stamp window.
                 # Keep protecting it until a native publication includes it.
-                if (hot is not None and path in files and path.startswith(call_overlay.ROOTS)
-                        and path.endswith(call_overlay.SUFFIXES) and files[path] != previous):
+                if (hot is not None and path in files and call_overlay.bindable(path)
+                        and files[path] != previous):
                     hot[path] = files[path]
     return call_generation(files, pins, exceptions)
 
@@ -571,22 +571,45 @@ def lexical(query):
                           (expr,)).fetchall()
 
 
+def capture_cutoff(state, now_ns):
+    """Keep drafts first seen during a failed pass eligible on its retry."""
+    cutoff = now_ns - CALL_SECONDS * 10**9
+    if state.get("deferred") and state.get("updated", 0) > 0:
+        # A pass may last two native deadlines with I/O stall credit. Bound
+        # expansion after long downtime. Ordinary checked reads still apply.
+        start = max(state["updated"] * 10**9, now_ns - (4 * CALL_SECONDS + 100) * 10**9)
+        cutoff = min(cutoff, start)
+    return cutoff
+
+
 def snapshot(live, *, hot=None, semantic_hot=None, extensions=()):
+    states = read_state() if hot is not None or semantic_hot is not None else {}
     with closing(live.graph.readonly(live.DB)) as db:
         db.execute("BEGIN")
         generation = db.execute("SELECT value FROM meta WHERE key='generation'").fetchone()[0]
         files = dict(db.execute("SELECT path,sha FROM files"))
         pins = dict(db.execute("SELECT * FROM gitlinks"))
         if hot is not None:
-            hot.update(call_overlay.recent(db, files, time.time_ns() - CALL_SECONDS * 10**9))
+            cutoff = capture_cutoff(states.get("calls", {}), time.time_ns())
+            hot.update(call_overlay.recent(db, files, cutoff))
         if semantic_hot is not None and extensions:
             suffixes = set(extensions)
-            cutoff = time.time_ns() - CALL_SECONDS * 10**9
+            state = states.get("semantic", {})
+            cutoff = capture_cutoff(state, time.time_ns())
             semantic_hot.update((name, size) for name, size in db.execute(
                 "SELECT path,size FROM stamps WHERE max(mtime,ctime)>=? ORDER BY max(mtime,ctime) DESC,path",
                 (cutoff,)) if name in files and name.startswith(call_overlay.ROOTS)
                 and Path(name).suffix.lower() in suffixes)
+            prioritize(semantic_hot, state.get("conflict"))
     return generation, files, pins
+
+
+def prioritize(hot, conflict):
+    """Give a previously moving file first access to the bounded Semble cache."""
+    if conflict in hot:
+        ordered = {conflict: hot[conflict], **hot}
+        hot.clear()
+        hot.update(ordered)
 
 
 def call_inputs(live):
@@ -738,7 +761,10 @@ def refresh_calls(live, old):
                 generation, pins, rules, hot = call_inputs(live)
                 continue
             return True
-        old = dict(old, deferred=int(time.time()), retries=old.get("retries", 0) + 1,
+        conflict = moved or "native publication rejected"
+        print(f"calls: conflict={ascii(conflict)} pinned={len(hot)} "
+              f"rules={len(rules)} key={generation[:12]}", flush=True)
+        old = dict(old, deferred=int(time.time()), conflict=conflict, retries=old.get("retries", 0) + 1,
                    peak_kib=worker_peak("calls") or old.get("peak_kib", 0))
         old.pop("pressure", None)
         record("calls", old)
@@ -831,13 +857,15 @@ def semantic_batch(live, generation, files, old, start, hot=None):
         if "moved" not in summary:
             return semantic_generation(files, summary, generation), summary
         path = summary["moved"]
+        print(f"semantic: conflict={ascii(path)} captured candidates={len(hot or {})}", flush=True)
         if attempt or not watcher_advanced(live, path, files[path]):
-            record("semantic", dict(old, deferred=int(time.time()), pressure="semantic input moved"))
+            record("semantic", dict(old, deferred=int(time.time()), conflict=path, pressure="semantic input moved"))
             print("semantic: inputs still changing. Keeping previous slot.", flush=True)
             return None
         start = memory_pressure()
         hot = {}
         generation, files, _ = snapshot(live, semantic_hot=hot, extensions=old.get("extensions"))
+        prioritize(hot, path)
         if index_current("semantic", old, semantic_generation(files, old, generation)):
             return None
 
