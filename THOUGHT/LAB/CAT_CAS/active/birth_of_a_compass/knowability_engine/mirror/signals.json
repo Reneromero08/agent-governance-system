@@ -1,0 +1,1104 @@
+{
+  "cases": [
+    {
+      "h": 5,
+      "records": {
+        "keep_m": {
+          "a2_per_parent": -0.03610240126971566,
+          "a2_rejects": true,
+          "amplitudes": [
+            0.7070704008255702,
+            0.292388355483028,
+            0.0005457489098045368
+          ],
+          "error": 8.289898911118601e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281462156529830,
+            281462156552397
+          ],
+          "held_out_delta": 11.20991916384286,
+          "min_weight_lower": 0.0005457489098045368,
+          "outside_mass_ceiling": 217017.28237232665,
+          "raw_left": [
+            -3.1120848843766132e+16,
+            9.506130965277972e+25
+          ],
+          "score": 11.209919163842859,
+          "second": 11.209919163842859,
+          "second_rejects": true,
+          "verdict": "foreign",
+          "words": [
+            281462156552073,
+            281474490324996,
+            281462156552073,
+            3436786225896001
+          ]
+        },
+        "keep_n": {
+          "a2_per_parent": -0.036101516039716584,
+          "a2_rejects": true,
+          "amplitudes": [
+            0.7074333693207498,
+            0.29252645003403244,
+            4.4685726822670277e-05
+          ],
+          "error": 8.289898911118601e-15,
+          "first": -0.9165906793626348,
+          "first_rejects": true,
+          "gas_children": [
+            281462156529830,
+            281462156552397
+          ],
+          "held_out_delta": -0.916590679362635,
+          "min_weight_lower": 4.4685726822670277e-05,
+          "outside_mass_ceiling": 23660.691612721366,
+          "raw_left": [
+            -2594469587184027.0,
+            7.785568238876113e+24
+          ],
+          "score": 1.2221811896260364,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "foreign",
+          "words": [
+            281462156552073,
+            281474490324996,
+            23464816425271,
+            281474490324996
+          ]
+        },
+        "other_character": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 8.289898911118601e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281480611879263,
+            281480611820902
+          ],
+          "outside_mass_ceiling": 1.6048744924361583e-10,
+          "raw_left": [
+            -3.112288941519667e+16,
+            7.785587151377397e+24
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            281480611821026,
+            281475174075558,
+            281480611821026,
+            281475174075558
+          ]
+        },
+        "same_field_mix": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            0.5,
+            0.5
+          ],
+          "error": 8.289898911118601e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281471384204547,
+            281471384186649
+          ],
+          "outside_mass_ceiling": 1.6048744924361583e-10,
+          "raw_left": [
+            -3.11218691294814e+16,
+            7.785577695126756e+24
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            281471384186549,
+            281474832200277,
+            281471384186549,
+            281474832200277
+          ]
+        },
+        "signed": {
+          "a2_per_parent": -377.3644475218473,
+          "a2_rejects": true,
+          "amplitudes": [
+            1.0,
+            -1.0090677820838334,
+            -3.456999604123466e-07
+          ],
+          "error": 8.289898911118601e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            -1678819987205,
+            -1678819987340
+          ],
+          "outside_mass_ceiling": 1.6048744924361583e-10,
+          "raw_left": [
+            185624610078515.84,
+            -6.7576083089760375e+22
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            -1678819987338,
+            -2443102797670,
+            -1678819987338,
+            -2443102797670
+          ]
+        },
+        "single_0": {
+          "a2_per_parent": 0.6175078747360583,
+          "a2_rejects": true,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 8.289898911118601e-15,
+          "first": -1.000777044024943,
+          "first_rejects": true,
+          "gas_children": [
+            281714792139904,
+            281714792162492
+          ],
+          "outside_mass_ceiling": 6472.460271916778,
+          "raw_left": [
+            -2332663970728.125,
+            2.4578320310879916e+19
+          ],
+          "score": 0.33433169767046067,
+          "second": -1.0001035150761446,
+          "second_rejects": true,
+          "verdict": "foreign",
+          "words": [
+            281714792162168,
+            281505002203288,
+            21097002688,
+            888588985
+          ]
+        },
+        "single_1": {
+          "a2_per_parent": -1.6216527561491147,
+          "a2_rejects": true,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 8.289898911118601e-15,
+          "first": -0.9924101261310625,
+          "first_rejects": true,
+          "gas_children": [
+            280846856725322,
+            280846856747840
+          ],
+          "outside_mass_ceiling": 6282.090358326273,
+          "raw_left": [
+            -166763793100035.28,
+            7.319882758028807e+21
+          ],
+          "score": 0.32449823501140823,
+          "second": -0.9987805369211173,
+          "second_rejects": true,
+          "verdict": "foreign",
+          "words": [
+            280846856747517,
+            281396366762086,
+            1508239607357,
+            264638393158
+          ]
+        },
+        "single_2": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 8.289898911118601e-15,
+          "first": 1828.2931444742128,
+          "first_rejects": true,
+          "gas_children": [
+            281475509563546,
+            281475509586114
+          ],
+          "outside_mass_ceiling": 385899052.5516527,
+          "raw_left": [
+            -5.693174853253814e+19,
+            1.7418111207907126e+29
+          ],
+          "score": 19933.422523860718,
+          "second": 22371.26696261545,
+          "second_rejects": true,
+          "verdict": "foreign",
+          "words": [
+            281475509585790,
+            281474985087179,
+            514900245770716886,
+            6297233322275138488
+          ]
+        },
+        "target": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 8.289898911118601e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281462156529830,
+            281462156552397
+          ],
+          "outside_mass_ceiling": 1.6048744924361583e-10,
+          "raw_left": [
+            -3.1120848843766132e+16,
+            7.785568238876113e+24
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            281462156552073,
+            281474490324996,
+            281462156552073,
+            281474490324996
+          ]
+        },
+        "tiny": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            1.0,
+            1.262177448353619e-29
+          ],
+          "error": 8.289898911118601e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281462156529830,
+            281462156552397
+          ],
+          "outside_mass_ceiling": 1.6048744924361583e-10,
+          "raw_left": [
+            -3.1120848843766132e+16,
+            7.785568238876113e+24
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            281462156552073,
+            281474490324996,
+            281462156552073,
+            281474490324996
+          ]
+        }
+      },
+      "sources": [
+        {
+          "crosscheck": [
+            5.769954122241789e-29,
+            7.346839813553504e-41
+          ],
+          "d": 227,
+          "rows": 3
+        },
+        {
+          "crosscheck": [
+            5.769954120014498e-29,
+            7.346839800820379e-41
+          ],
+          "d": 79,
+          "rows": 3
+        },
+        {
+          "crosscheck": [
+            5.769954106288965e-29,
+            7.34683978619609e-41
+          ],
+          "d": 127,
+          "rows": 3
+        },
+        {
+          "crosscheck": [
+            5.769954090427364e-29,
+            7.346839740488666e-41
+          ],
+          "d": 523,
+          "rows": 3
+        },
+        {
+          "crosscheck": [
+            5.769954087696136e-29,
+            7.346839747694253e-41
+          ],
+          "d": 227,
+          "rows": 3
+        }
+      ],
+      "target": 227
+    },
+    {
+      "h": 7,
+      "records": {
+        "keep_m": {
+          "a2_per_parent": -0.01818033470953426,
+          "a2_rejects": true,
+          "amplitudes": [
+            0.7476928567472721,
+            0.25226907845663693,
+            3.863456463365651e-05
+          ],
+          "error": 8.074368662807294e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281473357224705,
+            281473357224705
+          ],
+          "held_out_delta": 14.978966082205165,
+          "min_weight_lower": 3.863456463365651e-05,
+          "outside_mass_ceiling": 1865371.0367752085,
+          "raw_left": [
+            -1.5363952012629795e+28,
+            8.499133912366238e+39
+          ],
+          "score": 14.978966082205165,
+          "second": 14.978966082205165,
+          "second_rejects": true,
+          "verdict": "foreign",
+          "words": [
+            281473357224705,
+            281474916010998,
+            281473357224705,
+            4497679045149403
+          ]
+        },
+        "keep_n": {
+          "a2_per_parent": -0.018180315378903734,
+          "a2_rejects": true,
+          "amplitudes": [
+            0.7477195361885944,
+            0.2522786157408754,
+            2.417838333556717e-06
+          ],
+          "error": 8.074368662807294e-15,
+          "first": -0.9374122124897148,
+          "first_rejects": true,
+          "gas_children": [
+            281473357224705,
+            281473357224705
+          ],
+          "held_out_delta": -0.9374122124897146,
+          "min_weight_lower": 2.417838333556717e-06,
+          "outside_mass_ceiling": 148576.87245933057,
+          "raw_left": [
+            -9.615128984446375e+26,
+            5.318950018742495e+38
+          ],
+          "score": 1.1930752055718845,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "foreign",
+          "words": [
+            281473357224705,
+            281474916010998,
+            17615276545878,
+            281474916010998
+          ]
+        },
+        "other_character": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 8.074368662807294e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281476154210213,
+            281476154210214
+          ],
+          "outside_mass_ceiling": 1.00552290199383e-09,
+          "raw_left": [
+            -1.536410468338896e+28,
+            5.318951976295048e+38
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            281476154210213,
+            281475019603237,
+            281476154210213,
+            281475019603237
+          ]
+        },
+        "same_field_mix": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            0.5,
+            0.5
+          ],
+          "error": 8.074368662807294e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281474755717459,
+            281474755717460
+          ],
+          "outside_mass_ceiling": 1.00552290199383e-09,
+          "raw_left": [
+            -1.5364028348009377e+28,
+            5.3189509975187715e+38
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            281474755717459,
+            281474967807118,
+            281474755717459,
+            281474967807118
+          ]
+        },
+        "signed": {
+          "a2_per_parent": -50418.17475770418,
+          "a2_rejects": true,
+          "amplitudes": [
+            1.0,
+            -0.9993823737083712,
+            1.316861942883497e-09
+          ],
+          "error": 8.074368662807294e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            9441930886,
+            9441930886
+          ],
+          "outside_mass_ceiling": 1.00552290199383e-09,
+          "raw_left": [
+            -5.1537870039742634e+23,
+            2.8968790949340083e+35
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            9441930886,
+            153300707295,
+            9441930886,
+            153300707295
+          ]
+        },
+        "single_0": {
+          "a2_per_parent": -0.4451103002386777,
+          "a2_rejects": true,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 8.074368662807294e-15,
+          "first": -0.9998462500812053,
+          "first_rejects": true,
+          "gas_children": [
+            281431702072054,
+            281431702072054
+          ],
+          "outside_mass_ceiling": 33942.16568957666,
+          "raw_left": [
+            -1.1551130259399603e+20,
+            2.4345449026546356e+28
+          ],
+          "score": 0.2725562574937793,
+          "second": -0.999980791269067,
+          "second_rejects": true,
+          "verdict": "foreign",
+          "words": [
+            281431702072054,
+            281469569946447,
+            2116210,
+            12883
+          ]
+        },
+        "single_1": {
+          "a2_per_parent": 1.2464428770821492,
+          "a2_rejects": true,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 8.074368662807294e-15,
+          "first": -1.000430058433441,
+          "first_rejects": true,
+          "gas_children": [
+            281596181717282,
+            281596181717283
+          ],
+          "outside_mass_ceiling": 34025.60451024036,
+          "raw_left": [
+            -8.423358778024221e+21,
+            5.71531701204565e+30
+          ],
+          "score": 0.27322627286338724,
+          "second": -1.0000538078981656,
+          "second_rejects": true,
+          "verdict": "foreign",
+          "words": [
+            281596181717282,
+            281490125312043,
+            154319089,
+            3024504
+          ]
+        },
+        "single_2": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 8.074368662807294e-15,
+          "first": 25882.405494003564,
+          "first_rejects": true,
+          "gas_children": [
+            281475010268006,
+            281475010268006
+          ],
+          "outside_mass_ceiling": 47403384286.03435,
+          "raw_left": [
+            -3.976736879784988e+32,
+            2.199878267426421e+44
+          ],
+          "score": 380650.10735331423,
+          "second": 413591.4919907498,
+          "second_rejects": true,
+          "verdict": "foreign",
+          "words": [
+            281475010268006,
+            281474977234948,
+            7285530958650675812,
+            116415937050799001075
+          ]
+        },
+        "target": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 8.074368662807294e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281473357224705,
+            281473357224705
+          ],
+          "outside_mass_ceiling": 1.00552290199383e-09,
+          "raw_left": [
+            -1.5363952012629795e+28,
+            5.318950018742495e+38
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            281473357224705,
+            281474916010998,
+            281473357224705,
+            281474916010998
+          ]
+        },
+        "tiny": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            1.0,
+            1.262177448353619e-29
+          ],
+          "error": 8.074368662807294e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281473357224705,
+            281473357224705
+          ],
+          "outside_mass_ceiling": 1.00552290199383e-09,
+          "raw_left": [
+            -1.5363952012629795e+28,
+            5.318950018742495e+38
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            281473357224705,
+            281474916010998,
+            281473357224705,
+            281474916010998
+          ]
+        }
+      },
+      "sources": [
+        {
+          "crosscheck": [
+            6.687256944694115e-37,
+            9.123037202886116e-49
+          ],
+          "d": 827,
+          "rows": 4
+        },
+        {
+          "crosscheck": [
+            6.6872567904163335e-37,
+            9.12303694545091e-49
+          ],
+          "d": 151,
+          "rows": 4
+        },
+        {
+          "crosscheck": [
+            6.687256766502027e-37,
+            9.123036918976359e-49
+          ],
+          "d": 223,
+          "rows": 4
+        },
+        {
+          "crosscheck": [
+            6.687257012738298e-37,
+            9.123037316034267e-49
+          ],
+          "d": 2083,
+          "rows": 4
+        },
+        {
+          "crosscheck": [
+            6.687256786590426e-37,
+            9.123036958308744e-49
+          ],
+          "d": 827,
+          "rows": 4
+        }
+      ],
+      "target": 827
+    },
+    {
+      "h": 11,
+      "records": {
+        "keep_m": {
+          "a2_per_parent": -0.008896863524819689,
+          "a2_rejects": true,
+          "amplitudes": [
+            0.590636296667921,
+            0.3814667722099794,
+            0.027897070824212642
+          ],
+          "error": 7.993609381367168e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281474584599000,
+            281474584599000
+          ],
+          "held_out_delta": 1.4415612409999548,
+          "min_weight_lower": 0.027897070824212642,
+          "outside_mass_ceiling": 2336569.1822643443,
+          "raw_left": [
+            2.0008989624052268e+36,
+            -3.959122870284739e+48
+          ],
+          "score": 1.4415612409999525,
+          "second": 1.4415612409999525,
+          "second_rejects": true,
+          "verdict": "foreign",
+          "words": [
+            281474584599000,
+            281474962008377,
+            281474584599000,
+            687238378745823
+          ]
+        },
+        "keep_n": {
+          "a2_per_parent": -0.008894294300149482,
+          "a2_rejects": true,
+          "amplitudes": [
+            0.6007177082584885,
+            0.38786001721522534,
+            0.01142241417953081
+          ],
+          "error": 7.993609381367168e-15,
+          "first": -0.5893975882929858,
+          "first_rejects": true,
+          "gas_children": [
+            281474584599000,
+            281474584599000
+          ],
+          "held_out_delta": -0.589397588292989,
+          "min_weight_lower": 0.01142241417953081,
+          "outside_mass_ceiling": 1194164.8049674167,
+          "raw_left": [
+            8.215722966723154e+35,
+            -1.6215537344314314e+48
+          ],
+          "score": 0.7367475832832119,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "foreign",
+          "words": [
+            281474584599000,
+            281474962008377,
+            115573912160915,
+            281474962008377
+          ]
+        },
+        "other_character": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 7.993609381367168e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281474898061877,
+            281474898061877
+          ],
+          "outside_mass_ceiling": 1.2956522972694287e-08,
+          "raw_left": [
+            2.0009011906971555e+36,
+            -1.6215538013142623e+48
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            281474898061877,
+            281474973618132,
+            281474898061877,
+            281474973618132
+          ]
+        },
+        "same_field_mix": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            0.5,
+            0.5
+          ],
+          "error": 7.993609381367168e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281474741330439,
+            281474741330439
+          ],
+          "outside_mass_ceiling": 1.2956522972694287e-08,
+          "raw_left": [
+            2.0009000765511913e+36,
+            -1.621553767872847e+48
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            281474741330439,
+            281474967813254,
+            281474741330439,
+            281474967813254
+          ]
+        },
+        "signed": {
+          "a2_per_parent": -276.1134338006876,
+          "a2_rejects": true,
+          "amplitudes": [
+            1.0,
+            -1.008084597436755,
+            -7.751396723801942e-05
+          ],
+          "error": 7.993609381367168e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            -2192910686318,
+            -2192910686318
+          ],
+          "outside_mass_ceiling": 1.2956522972694287e-08,
+          "raw_left": [
+            -1.5588592920926443e+34,
+            1.3160031415223012e+46
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            -2192910686318,
+            -2284364226714,
+            -2192910686318,
+            -2284364226714
+          ]
+        },
+        "single_0": {
+          "a2_per_parent": 0.8307108859654547,
+          "a2_rejects": true,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 7.993609381367168e-15,
+          "first": -1.0001434193450862,
+          "first_rejects": true,
+          "gas_children": [
+            281515345676655,
+            281515345676655
+          ],
+          "outside_mass_ceiling": 405478.2030758782,
+          "raw_left": [
+            6.526412983746901e+25,
+            -1.2637823517567866e+35
+          ],
+          "score": 0.25016236029357564,
+          "second": -1.0000179284876793,
+          "second_rejects": true,
+          "verdict": "foreign",
+          "words": [
+            281515345676655,
+            281480023131330,
+            9181,
+            22
+          ]
+        },
+        "single_1": {
+          "a2_per_parent": -1.3100176372899068,
+          "a2_rejects": true,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 7.993609381367168e-15,
+          "first": -0.9947966654946079,
+          "first_rejects": true,
+          "gas_children": [
+            281411340716447,
+            281411340716447
+          ],
+          "outside_mass_ceiling": 396863.4887715703,
+          "raw_left": [
+            9.958996314346058e+33,
+            -2.1442681673716533e+45
+          ],
+          "score": 0.2448474574275953,
+          "second": -0.9986493836165238,
+          "second_rejects": true,
+          "verdict": "foreign",
+          "words": [
+            281411340716447,
+            281467021554917,
+            1400972464514,
+            372209559345
+          ]
+        },
+        "single_2": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 7.993609381367168e-15,
+          "first": 34.77794799474742,
+          "first_rejects": true,
+          "gas_children": [
+            281474984110166,
+            281474984110166
+          ],
+          "outside_mass_ceiling": 69745272.40550452,
+          "raw_left": [
+            7.158815879891076e+37,
+            -1.4188962447600705e+50
+          ],
+          "score": 43.029790089641224,
+          "second": 86.50226036371805,
+          "second_rejects": true,
+          "verdict": "foreign",
+          "words": [
+            281474984110166,
+            281474976833813,
+            10070597085976103,
+            24629696698130451
+          ]
+        },
+        "target": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            1.0
+          ],
+          "error": 7.993609381367168e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281474584599000,
+            281474584599000
+          ],
+          "outside_mass_ceiling": 1.2956522972694287e-08,
+          "raw_left": [
+            2.0008989624052268e+36,
+            -1.6215537344314314e+48
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            281474584599000,
+            281474962008377,
+            281474584599000,
+            281474962008377
+          ]
+        },
+        "tiny": {
+          "a2_per_parent": 0.0,
+          "a2_rejects": false,
+          "amplitudes": [
+            1.0,
+            1.262177448353619e-29
+          ],
+          "error": 7.993609381367168e-15,
+          "first": 0.0,
+          "first_rejects": false,
+          "gas_children": [
+            281474584599000,
+            281474584599000
+          ],
+          "outside_mass_ceiling": 1.2956522972694287e-08,
+          "raw_left": [
+            2.0008989624052268e+36,
+            -1.6215537344314314e+48
+          ],
+          "score": 0.0,
+          "second": 0.0,
+          "second_rejects": false,
+          "verdict": "unresolved",
+          "words": [
+            281474584599000,
+            281474962008377,
+            281474584599000,
+            281474962008377
+          ]
+        }
+      },
+      "sources": [
+        {
+          "crosscheck": [
+            7.346839795001964e-41,
+            1.0279864445906804e-52
+          ],
+          "d": 2027,
+          "rows": 6
+        },
+        {
+          "crosscheck": [
+            7.346839911690405e-41,
+            1.027986466509906e-52
+          ],
+          "d": 271,
+          "rows": 6
+        },
+        {
+          "crosscheck": [
+            7.34683979075593e-41,
+            1.0279864429281213e-52
+          ],
+          "d": 1303,
+          "rows": 6
+        },
+        {
+          "crosscheck": [
+            7.346839861900492e-41,
+            1.0279864523183038e-52
+          ],
+          "d": 2731,
+          "rows": 6
+        },
+        {
+          "crosscheck": [
+            7.34683981198102e-41,
+            1.0279864465415201e-52
+          ],
+          "d": 2027,
+          "rows": 6
+        }
+      ],
+      "target": 2027
+    }
+  ],
+  "catos": {
+    "127": {
+      "first_off_axis": 32,
+      "first_visible_gap": null
+    },
+    "1303": {
+      "first_off_axis": 326,
+      "first_visible_gap": null
+    },
+    "151": {
+      "first_off_axis": 38,
+      "first_visible_gap": null
+    },
+    "2027": {
+      "first_off_axis": 507,
+      "first_visible_gap": 507
+    },
+    "2083": {
+      "first_off_axis": 521,
+      "first_visible_gap": null
+    },
+    "223": {
+      "first_off_axis": 56,
+      "first_visible_gap": null
+    },
+    "227": {
+      "first_off_axis": 57,
+      "first_visible_gap": 57
+    },
+    "271": {
+      "first_off_axis": 68,
+      "first_visible_gap": null
+    },
+    "2731": {
+      "first_off_axis": 683,
+      "first_visible_gap": null
+    },
+    "523": {
+      "first_off_axis": 131,
+      "first_visible_gap": 131
+    },
+    "79": {
+      "first_off_axis": 20,
+      "first_visible_gap": null
+    },
+    "827": {
+      "first_off_axis": 207,
+      "first_visible_gap": 207
+    }
+  }
+}
