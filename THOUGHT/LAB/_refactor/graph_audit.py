@@ -442,7 +442,10 @@ def review_edges(db, kind):
         basis = {"adapter": "candidate", "behavior": "recorded", "blind": "saved", "consumer": "external",
                  "interval": "boundary", "trial_receipt": "control" if row.get("arm") else "binding",
                  "theorem_receipt": "catalogue", "replay_drift": "difference"}[kind]
-        detail = row.get("reuse", row.get("name", row["kind"]))
+        if kind == "consumer" and row.get("companion"):
+            yield (LAB + row["path"], LAB + row["replay"], kind, "replay", 0, row["reuse"])
+            yield (LAB + row["replay"], LAB + row["companion"], kind, "comparison", 0, row["name"])
+        detail = row["name"] if kind == "consumer" else row.get("reuse", row.get("name", row["kind"]))
         if kind == "blind" and "releases" in row.get("result", {}):
             releases = row["result"]["releases"]
             detail += (f" | holdout unit={releases['unit']}, releases={releases['count']}, "

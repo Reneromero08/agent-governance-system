@@ -49,6 +49,7 @@ def recommendations(kind, relative, like=None):
         tips.append(("_lib/experiments/paired.py", "build"))
     if kind == "blind":
         tips.append(("_lib/experiments/blind.py", "grouping, grouped_heldout"))
+        tips.append(("_lib/experiments/decisions.py", "evaluate (fixed regret thresholds across grouping axes)"))
     if relative.parts[:2] == ("EIGEN_HOLO", "eigen_buddy"):
         tips.append((adapters.ADAPTER, "residual_adapters (layer output only)"))
     if relative.parts[0] == "QCAT_HOLO":

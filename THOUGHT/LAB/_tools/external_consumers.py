@@ -35,6 +35,14 @@ OP253 = Consumer(
     "c3a0be7358ef7e64f2d6bb5af9a2fa99a7858032")
 CONSUMERS = (OP253,)
 OP253_PINS = {
+    "evidence/blind-choices.json": "83218ea439832b8f830014c928756d866e3df0904811820055a653e6099add39",
+    "evidence/blind-draw.json": "9d0da63653fe51f48f6df90e31de40bc93f159f8201e17bc9f1d8fa37043be81",
+    "evidence/blind-products.json": "1d994adc1027e3ef0dfff88cf5dc0deae7c7491fc86b6a84d3d445b70cfcaa76",
+    "evidence/blind-score.json": "8f98e646fc03ff9a6e2b179230a0993da665c531c7a2119ec57d85ab199696a3",
+    "evidence/public-choices.json": "9ad1a3b9ebf920e4408e2beaebac89c54f78b1fe8fe584f5d3dd65e8c2116182",
+    "evidence/public-draw.json": "c5017c92d7e469c436b0dd31aec264ebd81ea01b69f310f2a15417eb73588822",
+    "evidence/public-products.json": "010fcd6198eadf24837f2581fab48f88cdd29c66a58a355a2366d4e32174ce59",
+    "evidence/public-score.json": "fe952d0894a4f1fa709587004b7a6a71cc5d3f0824877f79958a0d10d1ca5bf4",
     "grouped.py": "b9301796a0131c4aa9e0dacf7545b9ed1fb6339f12e5a2cf147c239befaf53eb",
     "groups.json": "3fdd174a699cd27fe75b54f0d21cb9b908de2253d0a209052d6107f9395d859f",
     "evidence/outcome.json": "6c459be111fcb36ccb3fdfcd36892a86e329d916d88b53819ee076545f7e8ff8",
@@ -52,7 +60,11 @@ def links(files, issues):
                    if files.get(name) != pin]
         if changed:
             issues.extend(changed)
-        yield dict(path=c.source, target=c.target, line=1, name=c.label, revision=c.revision,
+        extra = {}
+        if c == OP253 and "_tools/op253_replay.py" in files and "_lib/experiments/decisions.py" in files:
+            extra = dict(replay="_tools/op253_replay.py", companion="_lib/experiments/decisions.py",
+                         inputs=OP253_PINS, reuse="python -B -m _tools.op253_replay (local object replay)")
+        yield dict(path=c.source, target=c.target, line=1, name=c.label, revision=c.revision, **extra,
                    lab_revision=c.lab_revision, sha256=c.digest, source_sha=c.source_sha,
                    kind="consumer pin mismatch or absent" if changed else "registered external pin")
 

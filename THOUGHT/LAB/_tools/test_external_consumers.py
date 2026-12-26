@@ -26,6 +26,9 @@ def test_only_exact_indexed_card_and_target_yield_a_review_edge():
         db.execute("INSERT INTO files VALUES(?,?,1)", ("THOUGHT/LAB/" + path, pin))
     edge, = review_edges(db, "consumer")
     assert edge[2:4] == ("consumer", "external") and edge[-1] == c.label
+    for path in ("_tools/op253_replay.py", "_lib/experiments/decisions.py"):
+        db.execute("INSERT INTO files VALUES(?,?,1)", ("THOUGHT/LAB/" + path, "example"))
+    assert [edge[3] for edge in review_edges(db, "consumer")] == ["replay", "comparison", "external"]
     db.commit()
     for col, value in (("sha", "different"), ("tracked", 0)):
         with db:
