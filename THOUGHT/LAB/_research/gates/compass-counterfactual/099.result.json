@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/reopen_gate.json",
+  "sha256": "fd4cbbdcc74ebbb4f082d387a77073b56bb9a1d0f7ac606cb173ffe3b90b9f1b",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash reopen.sh replay && bash audit_reopen.sh",
+  "limits": "Programs trained on eight synthetic Euler replicas of four retired deployments, scored on eight independent ordinary and odd analytic CPU senders. Equal live calls and matched local reread ceiling, separate reference allowed twice as many local rereads. Training, fits, bytes and host costs reported separately. No speed claim or label-level causal identification. Two generations in a supplied feature and tree language."
+}
