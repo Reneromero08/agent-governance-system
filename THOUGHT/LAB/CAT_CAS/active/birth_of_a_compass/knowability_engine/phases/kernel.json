@@ -1,0 +1,14 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "16c67f1c0299e6d69454e8cf7355dd5512bce6f5517a40dfac2e254b210c8d6a",
+  "pin": "aac2be0bb5e8d25ac5abd1b309aa54b754b44670354a35845e2cd97b37f3844f",
+  "mutation_rejected": true,
+  "theorems": [
+    "'E25.total' depends on axioms: [propext]",
+    "'E25.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E25.insufficient' depends on axioms: [propext]",
+    "'E25.transport' does not depend on any axioms",
+    "'E25.mass' does not depend on any axioms",
+    "'E25.phase_change' does not depend on any axioms"
+  ]
+}

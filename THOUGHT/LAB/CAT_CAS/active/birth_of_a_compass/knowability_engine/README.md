@@ -2,7 +2,7 @@
 
 **Active research program · Primon**
 
-**Resume here after a context reset** · [The big picture — states, questions and what survives measurement](BIG_PICTURE.md). [Program ledger](PROGRAM.md) · [E24](multiply/REPORT.md) · [E23](faces/REPORT.md) · [139 optional coordinates](faces/cube.png).
+**Resume here after a context reset** · [The big picture — states, questions and what survives measurement](BIG_PICTURE.md). [Program ledger](PROGRAM.md) · [E23–E25 review](REVIEW25.md) · [E25](phases/REPORT.md) · [E24](multiply/REPORT.md) · [E23](faces/REPORT.md) · [139 optional coordinates](faces/cube.png).
 
 Research-Gate: diagnostic theory and exact arithmetic checks. No promotion.
 
@@ -209,3 +209,9 @@ Cross-prime moments gave 11/22 certified counts under a weight promise. The seco
 [Results](multiply/REPORT.md) · [Proof](multiply/LAW.md) · [Product map](multiply/channels.png) · [Replay](multiply/replay.sh)
 
 The observer used critical-line mixtures and mixed prime measurements to predict the strongest of 96 product channels on both the class-character and quadratic Dirichlet panels. One added scalar was necessary and sufficient to forecast 32 other products per panel. A calibrated prime or the next height worked equally well. Predicting a new prime before any arithmetic calibration is still open.
+
+### E25 · Does a hidden phase carry the answer to a fresh prime?
+
+[Results](phases/REPORT.md) · [Math](phases/LAW.md) · [Chart](phases/phase.png) · [Replay](phases/replay.sh) · [E23–E25 review](REVIEW25.md)
+
+Both inventories were recovered from anonymous waves under a finite phase menu. The reader issued 2,524 verified answers with no false certificate. The all-quadratic transfer requirement failed. In the mixed panel exact phase totals left 1,316 questions unresolved. With all pure templates the same readings sufficed for every question. The next direction is the amplitude within a common phase.

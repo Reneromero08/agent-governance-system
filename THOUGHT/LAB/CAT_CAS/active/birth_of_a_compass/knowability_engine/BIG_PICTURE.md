@@ -1,6 +1,6 @@
 # The geometry of knowability
 
-**Resumption note after E24** · [E24](multiply/REPORT.md) · [Read the program ledger too](PROGRAM.md) · [E23 results](faces/REPORT.md) · [Engine index](README.md) · [E22 results](future/REPORT.md) · [Proofs and limits](future/LAW.md)
+**Resumption note after E25** · [Strategic review](REVIEW25.md) · [E25](phases/REPORT.md) · [E24](multiply/REPORT.md) · [Read the program ledger too](PROGRAM.md) · [E23 results](faces/REPORT.md) · [Engine index](README.md) · [E22 results](future/REPORT.md) · [Proofs and limits](future/LAW.md)
 
 Research-Gate: diagnostic synthesis and conditional theory. No new run, tuning or promotion.
 
@@ -66,3 +66,11 @@ Given observations $H$, let $K=\ker H$. Two linear questions that differ by a ro
 On [two critical-line families](multiply/REPORT.md), the Compass used mixed calibration to learn how a prime acts, then selected the strongest of 96 products in each family without having measured any candidate. One extra scalar settled 32 future product questions on each of two simplices. Some of these were impossible to settle on the baseline, so one is also necessary. A single prime and another wave height tied. Even the first pair of active factors was sufficient. Stop ranking on these data.
 
 The result uses paid measurements of every individual factor and auxiliary products. **The unresolved question is how to hear a genuinely new prime in the waves.** At height 105 the complementary quadrature was redundant for one family and sufficient for the other. A common functional-equation phase can hide distinctions inside a subspace. Look for the dimension of this subspace in anonymous blends, test singleton identification against repeated-phase ambiguity and make predictions before seeing any prime channel. Separate what came from the model from what was learned.
+
+## E25 · The same phase can hide different answers
+
+Read the [E23–E25 strategic review](REVIEW25.md), [E25 evidence](phases/REPORT.md) and [geometry](phases/LAW.md) before choosing another measurement. Two records can have identical exact phase totals while a prime distinguishes the modes inside a single total. For block masses $m_g$ and question $c$, the range width is the sum of $m_g$ times each block's spread of $c$. A segment times a triangle leaves three dimensions. Its sign questions survive in a fraction $1/8$, but the actual prime questions have their own distribution.
+
+**Always separate the raw wave, the summary and the certificate.** Which worlds can share the raw measurements under the stated prior? Which extra worlds become possible after compression? How much larger is the interval the proof returned? An algorithm abstaining is evidence about the algorithm. Demonstrating loss requires two alternatives or an exact range. E25's two kinds of abstention had different causes.
+
+The next candidate is the Fourier transform of the signed amplitude after completion, with its entire infinite tail accounted for. Test whether a prime coefficient can be extracted inside a repeated phase and transported along an independently verified ideal-class relation. Require fresh arithmetic. The [review](REVIEW25.md) gives the deduction and falsifiers.
