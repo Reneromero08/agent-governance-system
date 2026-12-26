@@ -4,7 +4,8 @@ Founding sub-lab investigating the mathematical bridge between **Computational Q
 
 ## Layout
 
-- [MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md](MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md) - Full hypothesis-to-proof master report (`60/60` zero-Mathlib Lean `4.37.1` theorems across `v4.44`..`v4.46` + `QCAT_HOLO` Waves 1, 2, & 3, cryptographic SHA-256 ledger, and one-command replay).
+- [MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md](MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md) - Full hypothesis-to-proof master report (`70/70` zero-Mathlib Lean `4.37.1` theorems across `v4.44`..`v4.46` + `QCAT_HOLO` Waves 1, 2, 3, & 4, cryptographic SHA-256 ledger, and one-command replay).
+- [EIGEN_HOLO_QUBIT_HARMONICS_BRIEF.md](EIGEN_HOLO_QUBIT_HARMONICS_BRIEF.md) - Architecture brief on virtual qubits (`n = log2(d)`), Weyl-Heisenberg `Z_q` catalytic harmonics, and Haar-random Polar multiplexing bounds (`1 - beta/4`) for `.holo` v5 and `eigen_buddy` v4.7.
 - [CHARTER.md](CHARTER.md) - Founding hypothesis, 3-regime taxonomy, lineage from `CatOS v4.44`..`v4.46`, and explicit falsification gates.
 - `wave1/` - Wave 1 verified Lean `4.37.1` kernel proofs (`10/10` zero-Mathlib theorems), exact qubit statevector + purification simulator, and JSON receipts:
   - [qcat_v1_unitary_catalysis_and_renyi_cone.lean](wave1/qcat_v1_unitary_catalysis_and_renyi_cone.lean)
@@ -18,6 +19,10 @@ Founding sub-lab investigating the mathematical bridge between **Computational Q
   - [qcat_v3_magic_doped_holo_and_curved_bulk.lean](wave3/qcat_v3_magic_doped_holo_and_curved_bulk.lean)
   - [qcat_v3_magic_doped_holo_suite.py](wave3/qcat_v3_magic_doped_holo_suite.py)
   - [qcat_v3_magic_doped_holo_results.json](wave3/qcat_v3_magic_doped_holo_results.json)
+- `wave4/` - Wave 4 Haar-random non-stabilizer holographic catalysis (zero stabilizer tiles, curved Renyi spectrum, 2-tile `chi = 2, 4, 8` geodesic scaling), formal `QCSPACE` unitary eigenvalue-conservation obstruction & `DQC1` decay on `UNI_HELIX` `U_R`, and Weyl-Heisenberg `Z_q` catalytic harmonics for `.holo` / `eigen_buddy` (`10/10` zero-Mathlib Lean `4.37.1` theorems):
+  - [qcat_v4_haar_holography_qcspace_obstruction_and_harmonics.lean](wave4/qcat_v4_haar_holography_qcspace_obstruction_and_harmonics.lean)
+  - [qcat_v4_haar_qcspace_harmonics_suite.py](wave4/qcat_v4_haar_qcspace_harmonics_suite.py)
+  - [qcat_v4_haar_qcspace_harmonics_results.json](wave4/qcat_v4_haar_qcspace_harmonics_results.json)
 
 ## Honest Complexity Status
 
