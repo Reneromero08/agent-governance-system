@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/redial_gate.json",
+  "sha256": "f341c05fdf3134983c554939622300643a544c58f2029b2b3c1354e350616f2e",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash redial.sh replay && bash audit_redial.sh",
+  "limits": "Two fixed families of 6 batches. One query after 512 simulated probes. Exact certification only for a declared finite 8-author class. Mistaken unique matches to the actual held-out author rule out deployment. The retrospective pooled answer audit does not count toward the gate."
+}
