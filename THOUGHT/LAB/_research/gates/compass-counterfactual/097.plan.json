@@ -1,0 +1,35 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/096",
+  "change": "Relax the once-per-tape assignment while keeping one call per tape on average. Synthesize a transferable program from previously paid virtual inverse lessons. Decide which cases to reopen and which to forgo, counting the displaced returns. New sender shapes and horizons.",
+  "objective": "Maximize distinct exact returns after a lossy CatOS handoff. Turn archived failures into a program that prices retries against deferred work on fresh native senders.",
+  "metric": "Distinct verified returns at total call budget equal to number of loans, all opening attempts included, per architecture and workload.",
+  "direction": "max",
+  "mechanism": "Recycle 096 paid replies as independently labeled inverse tasks. Generate nonlinear interaction registers from prediction residuals, remount the executable bidding program before target capture and allocate a fixed service budget among new and previously failed requests.",
+  "baseline": "Best of all-new, oldest retry, signed repair, direct margin, Gaussian risk, conditional probability, fixed-language logistic, no rejection lessons, shuffled labels, matching retry count with rotated bids, and rollback.",
+  "baseline_reason": "An update, ordinary uncertainty, conditional probability or refitting a fixed feature set might explain all useful choices without generating a feature or studying failed attempts.",
+  "prediction": "Each panel gains at least 6 distinct returns over the strongest comparator and 4 over causal controls. At least 4 net recoveries over no retries, 2 extra over rollback and two recovered rows depending on program expansion and failure lessons in each.",
+  "falsifier": "Any false admission, broken seal, repeated paid candidate in the adaptive arm, dispatch error, missing transfer, failed advantage, weak intervention or overrun closes the mechanism.",
+  "intervention": "Minimum net gain over fixed language, training on canonical successes alone, matched label shuffle, matched retry quota rotation and rollback of the second edit. Floor at zero.",
+  "negative_control": "False admission of any wrong input, certification of a one-tick corruption, packet or loan corruption, remount mismatch, duplicate success, repeated adaptive question or access to withheld data before the policy seal is a fault.",
+  "uncertainty_method": "Exact paired counts on two captures per architecture and horizon. Rows share one sender. No population extrapolation. Report each capture and all sacrificed returns.",
+  "min_effect": 6,
+  "min_signal": 4,
+  "max_noise": 0,
+  "caps": {
+    "live forward rows": 6144,
+    "retired replay rows": 14336,
+    "fit passes per policy": 5,
+    "new weight fits per sender": 4,
+    "policy bytes": 2048,
+    "wall seconds": 1800,
+    "peak RSS MiB": 4096
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "ordinary-short-227097",
+    "ordinary-long-229097",
+    "odd-short-231097",
+    "odd-long-233097"
+  ]
+}
