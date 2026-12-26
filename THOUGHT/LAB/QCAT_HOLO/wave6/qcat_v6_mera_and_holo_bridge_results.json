@@ -1,0 +1,377 @@
+{
+  "suite": "qcat_v6_mera_and_holo_bridge",
+  "research_gate": "diagnostic QCAT_HOLO Wave 6 (qcat_v6) true 2D hyperbolic MERA disentanglers (17q exact periodic ring, 4x seam lift, AdS/CFT R^2 = 0.9794, 32-bit transversal harmonics), real on-disk .holo v5 constellation os.unlink() showdown on real trained & power-law neural weights + adversarial white-noise control (matched storage budget), and live EigenBuddyV4 SpeculativeTapeSession SHA-256 rollback + core/phase.py circular_order harmonic bus; zero peer edits; C-Wall 0..4 OPEN",
+  "c_wall_status": "OPEN",
+  "part1_2d_hyperbolic_mera": {
+    "n_boundary_sites": 16,
+    "total_qubits_with_bulk_ref": 17,
+    "exact_amplitudes": 131072,
+    "middle_seam_halfcut_S1_tree": 0.9795,
+    "middle_seam_halfcut_S1_mera": 3.9137,
+    "middle_seam_lift_factor": 3.996,
+    "shifted_halfcut_S1_tree": 1.6259,
+    "shifted_halfcut_S1_mera": 3.4809,
+    "ads_cft_geodesic_fits": {
+      "tree": {
+        "slope_c_over_3": 0.5217,
+        "intercept": 1.7949,
+        "R2": 0.95422
+      },
+      "mera": {
+        "slope_c_over_3": 1.0114,
+        "intercept": 3.1658,
+        "R2": 0.97941
+      }
+    },
+    "region_stats": {
+      "L_2": {
+        "tree": {
+          "S1_mean": 0.9968,
+          "S1_min": 0.4857,
+          "S1_max": 1.6338,
+          "rel_anisotropy": 1.1518,
+          "leak_I1_mean": 0.1456,
+          "leak_I1_max": 0.4782
+        },
+        "mera": {
+          "S1_mean": 1.6512,
+          "S1_min": 1.351,
+          "S1_max": 1.9261,
+          "rel_anisotropy": 0.3482,
+          "leak_I1_mean": 0.0698,
+          "leak_I1_max": 0.1631
+        }
+      },
+      "L_4": {
+        "tree": {
+          "S1_mean": 1.443,
+          "S1_min": 0.758,
+          "S1_max": 2.1923,
+          "rel_anisotropy": 0.9939,
+          "leak_I1_mean": 0.3726,
+          "leak_I1_max": 0.5919
+        },
+        "mera": {
+          "S1_mean": 2.539,
+          "S1_min": 1.9027,
+          "S1_max": 3.3329,
+          "rel_anisotropy": 0.5633,
+          "leak_I1_mean": 0.2701,
+          "leak_I1_max": 0.4752
+        }
+      },
+      "L_6": {
+        "tree": {
+          "S1_mean": 1.7407,
+          "S1_min": 1.1922,
+          "S1_max": 2.646,
+          "rel_anisotropy": 0.8352,
+          "leak_I1_mean": 0.6788,
+          "leak_I1_max": 0.9312
+        },
+        "mera": {
+          "S1_mean": 3.0454,
+          "S1_min": 2.3753,
+          "S1_max": 3.7265,
+          "rel_anisotropy": 0.4437,
+          "leak_I1_mean": 0.5967,
+          "leak_I1_max": 0.9202
+        }
+      },
+      "L_8": {
+        "tree": {
+          "S1_mean": 1.9363,
+          "S1_min": 0.9347,
+          "S1_max": 2.8081,
+          "rel_anisotropy": 0.9675,
+          "leak_I1_mean": 1.0,
+          "leak_I1_max": 1.1715
+        },
+        "mera": {
+          "S1_mean": 3.3529,
+          "S1_min": 2.7209,
+          "S1_max": 3.9137,
+          "rel_anisotropy": 0.3558,
+          "leak_I1_mean": 1.0,
+          "leak_I1_max": 1.3774
+        }
+      }
+    },
+    "transversal_32bit_mera_harmonics": {
+      "trials": 10,
+      "max_phase_err": 0.0,
+      "max_17q_state_restore_err": 0.0
+    },
+    "elapsed_sec": 2.479
+  },
+  "part2_real_holo_v5_constellation_showdown": {
+    "real_trained_neural_weights": {
+      "label": "real_trained_neural_weights",
+      "top8_svd_energy_pct": 99.53,
+      "top20_svd_energy_pct": 99.89,
+      "baseline_floats": 8704,
+      "hyperbolic_floats": 8448,
+      "baseline_disk_bytes": 124480,
+      "hyperbolic_disk_bytes": 118720,
+      "deletion_sweep": [
+        {
+          "deleted_shards": 0,
+          "deleted_pct": 0.0,
+          "baseline_mode": "full_intact",
+          "baseline_W_cos": 1.0,
+          "baseline_Y_cos": 1.0,
+          "baseline_Y_mse": 0.0,
+          "hyperbolic_W_cos": 0.99976,
+          "hyperbolic_Y_cos": 0.99975,
+          "hyperbolic_Y_mse": 0.000315,
+          "mse_improvement_x": null
+        },
+        {
+          "deleted_shards": 1,
+          "deleted_pct": 6.25,
+          "baseline_mode": "exact_xor_parity_recovered",
+          "baseline_W_cos": 1.0,
+          "baseline_Y_cos": 1.0,
+          "baseline_Y_mse": 0.0,
+          "hyperbolic_W_cos": 0.99976,
+          "hyperbolic_Y_cos": 0.99975,
+          "hyperbolic_Y_mse": 0.000315,
+          "mse_improvement_x": null
+        },
+        {
+          "deleted_shards": 4,
+          "deleted_pct": 25.0,
+          "baseline_mode": "holographic_graceful_degradation",
+          "baseline_W_cos": 0.92069,
+          "baseline_Y_cos": 0.92002,
+          "baseline_Y_mse": 0.10961,
+          "hyperbolic_W_cos": 0.99957,
+          "hyperbolic_Y_cos": 0.99956,
+          "hyperbolic_Y_mse": 0.000554,
+          "mse_improvement_x": 197.84
+        },
+        {
+          "deleted_shards": 8,
+          "deleted_pct": 50.0,
+          "baseline_mode": "holographic_graceful_degradation",
+          "baseline_W_cos": 0.81805,
+          "baseline_Y_cos": 0.81632,
+          "baseline_Y_mse": 0.313932,
+          "hyperbolic_W_cos": 0.99906,
+          "hyperbolic_Y_cos": 0.99903,
+          "hyperbolic_Y_mse": 0.001214,
+          "mse_improvement_x": 258.51
+        },
+        {
+          "deleted_shards": 12,
+          "deleted_pct": 75.0,
+          "baseline_mode": "holographic_graceful_degradation",
+          "baseline_W_cos": 0.64501,
+          "baseline_Y_cos": 0.65061,
+          "baseline_Y_mse": 0.973261,
+          "hyperbolic_W_cos": 0.99517,
+          "hyperbolic_Y_cos": 0.99499,
+          "hyperbolic_Y_mse": 0.006254,
+          "mse_improvement_x": 155.61
+        }
+      ]
+    },
+    "transformer_powerlaw_neural_weights": {
+      "label": "transformer_powerlaw_neural_weights",
+      "top8_svd_energy_pct": 93.74,
+      "top20_svd_energy_pct": 97.96,
+      "baseline_floats": 8704,
+      "hyperbolic_floats": 8448,
+      "baseline_disk_bytes": 124480,
+      "hyperbolic_disk_bytes": 118720,
+      "deletion_sweep": [
+        {
+          "deleted_shards": 0,
+          "deleted_pct": 0.0,
+          "baseline_mode": "full_intact",
+          "baseline_W_cos": 1.0,
+          "baseline_Y_cos": 1.0,
+          "baseline_Y_mse": 0.0,
+          "hyperbolic_W_cos": 0.99397,
+          "hyperbolic_Y_cos": 0.99349,
+          "hyperbolic_Y_mse": 0.000298,
+          "mse_improvement_x": null
+        },
+        {
+          "deleted_shards": 1,
+          "deleted_pct": 6.25,
+          "baseline_mode": "exact_xor_parity_recovered",
+          "baseline_W_cos": 1.0,
+          "baseline_Y_cos": 1.0,
+          "baseline_Y_mse": 0.0,
+          "hyperbolic_W_cos": 0.99397,
+          "hyperbolic_Y_cos": 0.99349,
+          "hyperbolic_Y_mse": 0.000298,
+          "mse_improvement_x": null
+        },
+        {
+          "deleted_shards": 4,
+          "deleted_pct": 25.0,
+          "baseline_mode": "holographic_graceful_degradation",
+          "baseline_W_cos": 0.92912,
+          "baseline_Y_cos": 0.92434,
+          "baseline_Y_mse": 0.00411,
+          "hyperbolic_W_cos": 0.99149,
+          "hyperbolic_Y_cos": 0.99053,
+          "hyperbolic_Y_mse": 0.000433,
+          "mse_improvement_x": 9.5
+        },
+        {
+          "deleted_shards": 8,
+          "deleted_pct": 50.0,
+          "baseline_mode": "holographic_graceful_degradation",
+          "baseline_W_cos": 0.80516,
+          "baseline_Y_cos": 0.79783,
+          "baseline_Y_mse": 0.012673,
+          "hyperbolic_W_cos": 0.98519,
+          "hyperbolic_Y_cos": 0.98398,
+          "hyperbolic_Y_mse": 0.000736,
+          "mse_improvement_x": 17.23
+        },
+        {
+          "deleted_shards": 12,
+          "deleted_pct": 75.0,
+          "baseline_mode": "holographic_graceful_degradation",
+          "baseline_W_cos": 0.61322,
+          "baseline_Y_cos": 0.59675,
+          "baseline_Y_mse": 0.038251,
+          "hyperbolic_W_cos": 0.93434,
+          "hyperbolic_Y_cos": 0.93222,
+          "hyperbolic_Y_mse": 0.003184,
+          "mse_improvement_x": 12.01
+        }
+      ]
+    },
+    "adversarial_white_noise_control": {
+      "label": "adversarial_white_noise_control",
+      "top8_svd_energy_pct": 37.46,
+      "top20_svd_energy_pct": 71.77,
+      "baseline_floats": 8704,
+      "hyperbolic_floats": 8448,
+      "baseline_disk_bytes": 124480,
+      "hyperbolic_disk_bytes": 118720,
+      "deletion_sweep": [
+        {
+          "deleted_shards": 0,
+          "deleted_pct": 0.0,
+          "baseline_mode": "full_intact",
+          "baseline_W_cos": 1.0,
+          "baseline_Y_cos": 1.0,
+          "baseline_Y_mse": 0.0,
+          "hyperbolic_W_cos": 0.92295,
+          "hyperbolic_Y_cos": 0.92185,
+          "hyperbolic_Y_mse": 9.383926,
+          "mse_improvement_x": null
+        },
+        {
+          "deleted_shards": 1,
+          "deleted_pct": 6.25,
+          "baseline_mode": "exact_xor_parity_recovered",
+          "baseline_W_cos": 1.0,
+          "baseline_Y_cos": 1.0,
+          "baseline_Y_mse": 0.0,
+          "hyperbolic_W_cos": 0.92295,
+          "hyperbolic_Y_cos": 0.92185,
+          "hyperbolic_Y_mse": 9.383926,
+          "mse_improvement_x": null
+        },
+        {
+          "deleted_shards": 4,
+          "deleted_pct": 25.0,
+          "baseline_mode": "holographic_graceful_degradation",
+          "baseline_W_cos": 0.92608,
+          "baseline_Y_cos": 0.92503,
+          "baseline_Y_mse": 10.350038,
+          "hyperbolic_W_cos": 0.88156,
+          "hyperbolic_Y_cos": 0.87895,
+          "hyperbolic_Y_mse": 14.616075,
+          "mse_improvement_x": 0.71
+        },
+        {
+          "deleted_shards": 8,
+          "deleted_pct": 50.0,
+          "baseline_mode": "holographic_graceful_degradation",
+          "baseline_W_cos": 0.80945,
+          "baseline_Y_cos": 0.81132,
+          "baseline_Y_mse": 31.912853,
+          "hyperbolic_W_cos": 0.78972,
+          "hyperbolic_Y_cos": 0.7869,
+          "hyperbolic_Y_mse": 28.664827,
+          "mse_improvement_x": 1.11
+        },
+        {
+          "deleted_shards": 12,
+          "deleted_pct": 75.0,
+          "baseline_mode": "holographic_graceful_degradation",
+          "baseline_W_cos": 0.62707,
+          "baseline_Y_cos": 0.62547,
+          "baseline_Y_mse": 93.983826,
+          "hyperbolic_W_cos": 0.41216,
+          "hyperbolic_Y_cos": 0.40641,
+          "hyperbolic_Y_mse": 117.159363,
+          "mse_improvement_x": 0.8
+        }
+      ]
+    },
+    "elapsed_sec": 2.209
+  },
+  "part3_eigen_buddy_v47_harmonic_bridge": {
+    "configs": [
+      {
+        "eigen_buddy_d_half_q": 64,
+        "virtual_qubits": 6,
+        "symplectic_catalytic_bits": 12,
+        "speculative_nested_depth": 2,
+        "sha256_verified_rollback_err": 0.0,
+        "max_harmonic_phase_err": 1.87e-15,
+        "max_in_branch_uncomp_err": 3.29e-15,
+        "circular_order_matched_harmonic": 1.0,
+        "circular_order_random_control": 0.153371,
+        "elapsed_ms": 10.03
+      },
+      {
+        "eigen_buddy_d_half_q": 256,
+        "virtual_qubits": 8,
+        "symplectic_catalytic_bits": 16,
+        "speculative_nested_depth": 2,
+        "sha256_verified_rollback_err": 0.0,
+        "max_harmonic_phase_err": 1.79e-15,
+        "max_in_branch_uncomp_err": 6.74e-15,
+        "circular_order_matched_harmonic": 1.0,
+        "circular_order_random_control": 0.032902,
+        "elapsed_ms": 162.42
+      }
+    ],
+    "elapsed_sec": 0.192
+  },
+  "part4_lean_4371_verification": {
+    "lean_file": "THOUGHT/LAB/QCAT_HOLO/wave6/qcat_v6_mera_and_holo_bridge.lean",
+    "lean_sha256": "1821ef46f3b2b7209f6a1978657c83320d9dc9e6da7e2725d2b76fddb515b623",
+    "bytes": 20169,
+    "lines": 419,
+    "non_ascii_bytes": 0,
+    "exit_code": 0,
+    "compile_seconds": 0.877,
+    "theorem_count": 10,
+    "has_sorryAx": false,
+    "has_warnings_or_errors": false,
+    "axioms": [
+      "'QCatHoloV6.mera_disentangler_seam_capacity_lift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'QCatHoloV6.mera_periodic_gate_count_and_locality' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'QCatHoloV6.mera_disentangler_preserves_transversal_weyl_z8' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'QCatHoloV6.hyperbolic_multiscale_storage_budget_strictly_bounded' does not depend on any axioms",
+      "'QCatHoloV6.hyperbolic_depth_erasure_thresholds_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'QCatHoloV6.multiscale_holographic_mse_dominance_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'QCatHoloV6.exact_isometric_frame_normal_equation_recovery' depends on axioms: [propext]",
+      "'QCatHoloV6.eigen_buddy_circular_order_coherent_lock_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'QCatHoloV6.speculative_tape_nested_rollback_exact_invariant' does not depend on any axioms",
+      "'QCatHoloV6.mera_and_holo_unified_area_rate_duality' does not depend on any axioms"
+    ]
+  },
+  "elapsed_seconds": 5.769
+}

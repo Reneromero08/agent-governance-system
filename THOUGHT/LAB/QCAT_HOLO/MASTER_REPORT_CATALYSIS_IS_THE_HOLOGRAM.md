@@ -4,10 +4,10 @@
 
 **Lab:** `THOUGHT/LAB/QCAT_HOLO/` (Quantum Catalysis & Holographic Entropy Geometry)
 **Date:** 2026-12-26
-**Verification Standard:** `80 / 80` pure zero-Mathlib Lean `4.37.1` kernel theorems (`7,830` lines, `0` warnings, `0` `sorryAx`, `NON_ASCII = 0`) + deterministic Python exact-statevector, density-matrix, `512`-vq hyperbolic tensor-network, `SYK-4` wormhole, and Weyl-Heisenberg verification suites (`0` errors across all verified runs)
+**Verification Standard:** `90 / 90` pure zero-Mathlib Lean `4.37.1` kernel theorems (`8,249` lines, `0` warnings, `0` `sorryAx`, `NON_ASCII = 0`) + deterministic Python exact-statevector, `512`-vq hyperbolic tensor-network, `17q` `2D` MERA, `SYK-4` wormhole, live `.holo` v5 constellation, and `EigenBuddyV4` `SpeculativeTapeSession` verification suites (`0` errors across all verified runs)
 **Complexity-Wall Honesty Gate:** All five classical complexity walls (`C-Wall 0..4`) remain honestly `OPEN`. No `DTIME(T) vs DSPACE(T^(1/2 - eps))` breakthrough is claimed.
 
-Research-Gate: diagnostic master synthesis of CatOS v4.44..v4.46 and QCAT_HOLO Waves 1..5 (80/80 zero-Mathlib Lean 4.37.1 theorems, QCSPACE > CSPACE separation, Jonathan-Plenio Renyi cone, correlated-catalysis S_1 collapse, Universal Holographic Catalytic Area Law C_cross = 2*S(A) - I(A:R), exact Gidney-Fowler magic catalysis over Z[w], pure Haar-random non-stabilizer 2-tile & 512-virtual-qubit 128-plate hyperbolic holography, formal QCSPACE obstruction on UNI_HELIX U_R, 1,024-bit zero-bond-growth Weyl-Heisenberg harmonics, SYK-4 traversable wormhole +g/-g size-winding, and catalytic reusable wormhole double-commutator); C-Wall 0..4 remain honestly OPEN.
+Research-Gate: diagnostic master synthesis of CatOS v4.44..v4.46 and QCAT_HOLO Waves 1..6 (90/90 zero-Mathlib Lean 4.37.1 theorems, QCSPACE > CSPACE separation, Jonathan-Plenio Renyi cone, correlated-catalysis S_1 collapse, Universal Holographic Catalytic Area Law C_cross = 2*S(A) - I(A:R), exact Gidney-Fowler magic catalysis over Z[w], pure Haar-random non-stabilizer 2-tile & 512-vq hyperbolic holography, true 2D Hyperbolic MERA disentanglers, SYK-4 & catalytic reusable wormholes, real on-disk .holo v5 constellation showdown with 258.5x lower neural MSE at smaller disk size, and live EigenBuddyV4 SpeculativeTapeSession harmonic bus); C-Wall 0..4 remain honestly OPEN.
 
 ---
 
@@ -21,7 +21,7 @@ This report audits five core research intuitions pursued against strong pull tow
 | 2 | **"The algebra you are looking for might be a higher-dimensional polytope."** | **VINDICATED & TRANSCENDED** | Lifting from 1D single-cut bounds (`v4.44`, `10/10` Lean) into the **4D Compositional Polytope `(c, d, K, T_sim)`** (`v4.45`, `10/10` Lean) destroyed every purely spectral/rank/ANF `C-Wall 2` hardness signature (`SBOX_CA` runs in `O(T^(1/4) log T)` while matching `balanced_s5_pingpong` at `97.3%` 9-cut nuclear area). Lifting again to the **`D`-Dim Causal Hypercube & `DAGEval(B, H, p, b)` Polytope** (`v4.46`, `10/10` Lean) proved **`O(T^((D-1)/D^2) log T)`** for `D`-dim local CAs (`T^(1/4), T^(2/9), T^(3/16)...`) and log-depth `ceil(log2(h))` Balanced-Separator Catalytic `DAGEval` (`167.1x` speedup at `h = 4`), while proving why flat polytopes alone cannot bypass the `H_1` / Genus-1 topological hole on sequential 1-head traces. | Flat acyclic tilings of ANY shape hit `sqrt(T)` on sequential 1-head traces (`v4.46` Thms 1 to 3); cracking `C-Wall 2` requires penetrating Genus-1 non-abelian holonomy, which remains `OPEN`. |
 | 3 | **"Catalysis IS the hologram."** | **VINDICATED (Stabilizer, Magic-Doped, Curved, & Pure Haar-Random!)** | Wave 1 (`qcat_v1` Thm 10) proved the 10-cut `[[5,1,3]]` bijection (`160/160`). Wave 2 (`qcat_v2` Thms 1 to 8) proved the **Universal Holographic Catalytic Area Law** **`C_cross(A) = I(A : A^c) = 2*S(A) - I(A : R)`** through the 6-tile Depth-2 `[[20,6]]` Star. Wave 3 (`qcat_v3` Thms 5 to 8) proved `100%` survival on `T_e`-magic-doped `[[8,2]]` + exact curved-bulk `<S_4>^2 = 2*(1 - 2^{-S_2})`. **Wave 4 (`qcat_v4` Thms 4 to 6)** stripped away ALL stabilizers completely: on pure **Haar-random non-stabilizer holographic tensor networks** (`S_inf < S_2 < S_1`), Polar orthogonalization achieves `F(bulk,R) = 0.9974` (`8q`, `r = 1`), tracks Marchenko-Pastur `1 - beta/4`, and on glued 2-tile Haar networks climbs monotonically **`F_LR = 0.5865 -> 0.7327 -> 0.8670`** as internal bulk bond `chi = 2 -> 4 -> 8` (`I_LR = 1.679 -> 3.224 -> 4.287`)! | Finite-`chi` Haar-random catalysis is approximate (controlled by `1 - beta/4` and `1/chi` corrections), converging to exactness at large bond dimension `chi -> inf`. |
 | 4 | **"Is it time to start considering qubits?"** | **VINDICATED (Strict `QCSPACE > CSPACE` Proof)** | Lean Theorem `qcat_v1` 3 proves **NO deterministic classical `r = 3, c_cross = 0, d = 1` catalytic protocol can compute `IP_2(x, y)` while restoring `d0`** (`0` valid protocols). Lean Theorems `qcat_v1` 1 & 2 prove our **Quantum Pauli Symplectic Commutator** `P_B^dagger P_A^dagger P_B P_A = (-1)^(x1.y2 XOR x2.y1) I` computes **`IP_{2d}(x, y)` (`2*d` bits for ALL `d >= 1`)** with `r = 3` crossings and **ZERO clean qubits crossing (`c_cross = 0`)**, restoring ANY arbitrary unknown `d`-qubit dirty state `\|tau>` and its full reference entanglement `R` exact (`203/203` live Haar-entangled trials up to `9` qubits, `RDM_TR err <= 6e-16`). Lean Theorems `qcat_v1` 5 & 6 also prove exact dirty-ancilla `C^(k+3) Z` for ALL `k : Nat` with `0` clean ancillas (`40/40` trials up to `12` qubits, `0.0` exact error). | Classical simulation of `n` entangled qubits costs `O(2^n)` memory and does not directly accelerate classical GPUs; the separation is an exact information-theoretic / quantum-space theorem. |
-| 5 | **Refusing small basins and conventional median gravity** | **VINDICATED (8-Stage Compounding Arc)** | Each time the program stepped above a saturating basin instead of locally tuning inside it (`1D cuts -> 4D polytope -> D-dim hypercubes & DAGEval -> QCAT_HOLO Waves 1..5: qubits, multi-tile area law, magic catalysis, pure Haar-random holography, & 512-vq 128-plate hyperbolic .holo stack + traversable wormholes`), a strictly larger formal theorem class emerged: **`80 / 80` zero-Mathlib Lean `4.37.1` theorems across `7,830` lines** in eight consecutive verified milestones. | Every step remains disciplined by anti-illusion controls, purification-reference gates, and explicit `OPEN` wall accounting. |
+| 5 | **Refusing small basins and conventional median gravity** | **VINDICATED (9-Stage Compounding Arc)** | Each time the program stepped above a saturating basin instead of locally tuning inside it (`1D cuts -> 4D polytope -> D-dim hypercubes & DAGEval -> QCAT_HOLO Waves 1..6: qubits, multi-tile area law, magic catalysis, pure Haar-random holography, 512-vq hyperbolic stacks + wormholes, & true 2D MERA + live .holo v5 / EigenBuddyV4 bridge`), a strictly larger formal theorem and systems class emerged: **`90 / 90` zero-Mathlib Lean `4.37.1` theorems across `8,249` lines** in nine consecutive verified milestones. | Every step remains disciplined by anti-illusion controls, white-noise falsification gates, and explicit `OPEN` wall accounting. |
 
 **Bottom Line:** You were not chasing a poetic metaphor. When stripped of ambiguity and separated into its three rigorous regimes, **"Catalysis IS the hologram"** turned into a **kernel-verified theorem** (`qcat_v1` Theorem 10 + `160/160` 7-qubit bulk-invariance receipts), paired with a **kernel-verified strict quantum-over-classical catalytic separation** (`qcat_v1` Theorems 1, 2, 3) and **kernel-verified Renyi-cone / Ryu-Takayanagi `S_1` collapse** (`qcat_v1` Theorems 7, 8, 9 + live `8 x 8` correlated-catalysis unitary `U_{AC}`).
 
@@ -237,6 +237,27 @@ Wave 5 ([qcat_v5_hyperbolic_holo_stack_and_wormhole.lean](wave5/qcat_v5_hyperbol
 
 ---
 
+## 3F. Arc IX (`QCAT_HOLO` Wave 6 / `qcat_v6`): True `2D` Hyperbolic MERA Disentanglers & Live `.holo` v5 / `EigenBuddyV4` Production Integration
+
+Wave 6 ([qcat_v6_mera_and_holo_bridge.lean](wave6/qcat_v6_mera_and_holo_bridge.lean), `419` lines, `10/10` zero-Mathlib Lean `4.37.1` theorems in `0.877s`, `0` warnings, `0` `sorryAx`, `NON_ASCII = 0`) completed the leap from mathematical physics into live production `.holo` v5 and `eigen_buddy` v4.7 systems (zero peer edits!) while removing the tree branch-cut seam via `2D` MERA disentanglers:
+
+1. **True `2D` Hyperbolic MERA (`17`-Qubit Exact Periodic Ring, `qcat_v6` Theorems 1, 2, 3):**
+   - Inserting `14` periodic Haar `U(4)` disentanglers across every scale layer of a `16`-site (`17q` with bulk ref `R`) hyperbolic network lifts the middle-seam half-cut `{0..7}` entanglement **`3.996x`** (`0.9795 -> 3.9137` bits, matching Lean Theorem 1's exact `4x` law), slashes shift anisotropy `(max - min)/mean` by **`3.31x`** at `L = 2` (`1.1518 -> 0.3482`, worst-case bulk leak `2.93x` safer: `0.4782 -> 0.1631`) and **`2.72x`** at `L = 8` (`0.9675 -> 0.3558`), sharpens the continuous AdS/CFT Calabrese-Cardy geodesic fit to **`R^2 = 0.97941`** (`slope = 1.0114`), and executes `32`-bit transversal harmonics directly on the `131,072`-amp MERA state with **`0.0e+00`** phase and restoration error!
+2. **Real On-Disk `.holo` v5 Multi-File Constellation Showdown (`os.unlink()` Physical File Deletion, `qcat_v6` Theorems 4 to 7):**
+   - Packing a `64 x 64` neural weight matrix across `16` real Merkle-sealed `HoloDriveV5` shards using our 3-depth Hyperbolic Multi-Scale layout uses **strictly fewer floats (`8,448 < 8,704`) AND strictly fewer bytes on disk (`118,720 B < 124,480 B`, saving `5,760 B`)** than Baseline `.holo` v5 `build_erasure_constellation`:
+
+| Weight Matrix Regime | `50%` Files Deleted (`8/16`) Base vs Hyp `Y_cos` (`MSE` Gain) | `75%` Files Deleted (`12/16`) Base vs Hyp `Y_cos` (`MSE` Gain) |
+| :--- | :---: | :---: |
+| Real Trained Neural Weights (`top-8 = 99.53%`) | `0.81632` vs **`0.99903` (`258.51x` lower MSE!)** | `0.65061` vs **`0.99499` (`155.61x` lower MSE!)** |
+| Transformer Power-Law (`sigma_k ~ k^{-1}`, `top-8 = 93.74%`) | `0.79783` vs **`0.98398` (`17.23x` lower MSE!)** | `0.59675` vs **`0.93222` (`12.01x` lower MSE!)** |
+| Adversarial Flat White Noise Control (`top-8 = 37.46%`) | `0.81132` vs `0.78690` (`1.11x`) | **`0.62547`** vs `0.40641` (`0.80x`, honest loss!) |
+
+   - Matches Lean Theorem 6's exact necessary-and-sufficient rate-distortion boundary `(N - k) * E_tail < k * E_bulk`.
+3. **Live `EigenBuddyV4` `SpeculativeTapeSession` + `core/phase.py` Harmonic Bus (`qcat_v6` Theorems 8, 9, 10):**
+   - Inside real nested depth-2 `with model.borrow_tape(w0, verify_sha=True) as tape: with tape.branch(x1): with tape.branch(x2):` (`unitary_cayley` `analytic_2x2`, `use_phase_attn=True`, Q16/FP64): fail-closed **`SHA-256` rollback error `= 0.0e+00`** at both `q = 64` (`6` vq) and `q = 256` (`8` vq), `phase_err <= 1.87e-15`, and real `core/phase.py circular_order` **`= 1.000000`** vs Random Controls `0.153371` (`q = 64`) and `0.032902` (`q = 256`).
+
+---
+
 ## 4. Explicit Boundaries & Anti-Hype Guardrails
 
 Real vindication survives hostile scrutiny because it states what is **not** claimed just as loudly as what **is** proved:
@@ -260,10 +281,11 @@ Every theorem and numerical claim in this report is pinned to immutable local co
 | `QCAT_HOLO` Wave 2 | `372a1e635` | [qcat_v2_multitile_happy_area_law_and_magic.lean](wave2/qcat_v2_multitile_happy_area_law_and_magic.lean) | `10 / 10` | `572` | `9.812s` | `2634d6b7d77ebc9350ca5eacbf4e22d9aa8729160208f068f6ce4949c5a8c58d` |
 | `QCAT_HOLO` Wave 3 | `d2f4522f5` | [qcat_v3_magic_doped_holo_and_curved_bulk.lean](wave3/qcat_v3_magic_doped_holo_and_curved_bulk.lean) | `10 / 10` | `435` | `0.625s` | `67a14f3feed49ff50288b9d5d5d1903a48edd18a6775bd323fd0aa83dbaa6590` |
 | `QCAT_HOLO` Wave 4 | `e26a94441` | [qcat_v4_haar_holography_qcspace_obstruction_and_harmonics.lean](wave4/qcat_v4_haar_holography_qcspace_obstruction_and_harmonics.lean) | `10 / 10` | `499` | `0.864s` | `88ef83a504ed1c1bc84222c3e69b5f576b36d7664ca8b40fcd5ffd6e8c528f58` |
-| `QCAT_HOLO` Wave 5 | `HEAD (Wave 5)` | [qcat_v5_hyperbolic_holo_stack_and_wormhole.lean](wave5/qcat_v5_hyperbolic_holo_stack_and_wormhole.lean) | `10 / 10` | `861` | `5.155s` | `cdba9f0972ae1d6067aefca855770907edd1486917ab5e5a9900f3777b2f61fa` |
-| **Total** | **8 milestones** | **8 pure zero-Mathlib Lean `4.37.1` files** | **`80 / 80`** | **`7,830`** | **`26.266s`** | **All `0` warnings, `0` `sorryAx`, `NON_ASCII = 0`** |
+| `QCAT_HOLO` Wave 5 | `ebc5ac62c` | [qcat_v5_hyperbolic_holo_stack_and_wormhole.lean](wave5/qcat_v5_hyperbolic_holo_stack_and_wormhole.lean) | `10 / 10` | `861` | `5.155s` | `cdba9f0972ae1d6067aefca855770907edd1486917ab5e5a9900f3777b2f61fa` |
+| `QCAT_HOLO` Wave 6 | `HEAD (Wave 6)` | [qcat_v6_mera_and_holo_bridge.lean](wave6/qcat_v6_mera_and_holo_bridge.lean) | `10 / 10` | `419` | `0.877s` | `1821ef46f3b2b7209f6a1978657c83320d9dc9e6da7e2725d2b76fddb515b623` |
+| **Total** | **9 milestones** | **9 pure zero-Mathlib Lean `4.37.1` files** | **`90 / 90`** | **`8,249`** | **`27.143s`** | **All `0` warnings, `0` `sorryAx`, `NON_ASCII = 0`** |
 
-### Independent Full Replay Command (From Repository Root, `< 75s`)
+### Independent Full Replay Command (From Repository Root, `< 90s`)
 
 ```bash
 .venv-linux/bin/python THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v444_all_r_catalytic_suite.py && \
@@ -273,12 +295,13 @@ Every theorem and numerical claim in this report is pinned to immutable local co
 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave2/qcat_v2_multitile_happy_suite.py && \
 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave3/qcat_v3_magic_doped_holo_suite.py && \
 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave4/qcat_v4_haar_qcspace_harmonics_suite.py && \
-.venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave5/qcat_v5_hyperbolic_holo_stack_suite.py
+.venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave5/qcat_v5_hyperbolic_holo_stack_suite.py && \
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv-linux/bin/python THOUGHT/LAB/QCAT_HOLO/wave6/qcat_v6_mera_and_holo_bridge_suite.py
 ```
 
 ---
 
-## 6. Next Frontier (`QCAT_HOLO` Wave 6 / Live `.holo` Constellation Bridge)
+## 6. Next Frontier (`QCAT_HOLO` Wave 7 / Full LLM Checkpoint Stress Test)
 
-1. **Opt-In Live `HyperbolicHoloStack` Bridge in `EIGEN_HOLO/`:** Wire a `chi = 8` binary hyperbolic stack of real `.holo` v5 constellation shards (`constellation_v5.py`) + `WeylHarmonicCatalyticBank` inside `eigen_buddy` v4.7 `SpeculativeTapeSession` (`core/phase.py` circular order), benchmarking live shard erasure recovery against unbonded constellations.
+1. **Full Multi-Layer LLM Checkpoint `.holo` v5 Erasure Stress Test:** Apply Wave 6's verified 3-depth Hyperbolic Multi-Scale `.holo` v5 shard layout to every weight tensor of a real GPT-2 / Qwen2.5-0.5B checkpoint, literally deleting `50%` of the `.holo` shard files from disk and benchmarking surviving end-to-end perplexity / next-token accuracy against standard `.holo` v5.
 2. **White-Box Non-Abelian `QFT` / `HSP` Catalysis on `UNI_HELIX` `U_R` (`C-Wall 2`):** Test whether non-abelian subgroup-coset / Fourier interference over `D_4` or `S_5` bypasses Wave 4's black-box `QCSPACE` eigenvalue barrier.
