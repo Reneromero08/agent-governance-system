@@ -1,0 +1,1027 @@
+{
+  "e13-four-02": {
+    "best": "sequential",
+    "case_sums": {
+      "ascending": [
+        1414873972,
+        707950488,
+        453131274,
+        244800,
+        97462
+      ],
+      "cover": [
+        192101856,
+        68038493,
+        88614790,
+        26439,
+        9810
+      ],
+      "fixed": [
+        178620795,
+        62048459,
+        90191187,
+        26430,
+        9810
+      ],
+      "live": [
+        2046435863,
+        1926255798,
+        82375651,
+        21427,
+        8025
+      ],
+      "native": [
+        2399387497,
+        893196544,
+        1158918269,
+        355680,
+        127981
+      ],
+      "pooled": [
+        159412933,
+        87355303,
+        52999954,
+        14941,
+        6553
+      ],
+      "sequential": [
+        136652701,
+        49449042,
+        66883869,
+        19706,
+        7716
+      ]
+    },
+    "changes": {
+      "ascending": {
+        "largest": 414,
+        "losses": 0,
+        "net": 38498,
+        "smallest": 373,
+        "ties": 0,
+        "wins": 96,
+        "worst_leave_one_mean": 400.88421052631577
+      },
+      "cover": {
+        "largest": 64,
+        "losses": 4,
+        "net": 1716,
+        "smallest": -6,
+        "ties": 3,
+        "wins": 89,
+        "worst_leave_one_mean": 17.389473684210525
+      },
+      "fixed": {
+        "largest": 64,
+        "losses": 4,
+        "net": 1716,
+        "smallest": -6,
+        "ties": 3,
+        "wins": 89,
+        "worst_leave_one_mean": 17.389473684210525
+      },
+      "live": {
+        "largest": 41,
+        "losses": 18,
+        "net": 1003,
+        "smallest": -26,
+        "ties": 2,
+        "wins": 76,
+        "worst_leave_one_mean": 10.126315789473685
+      },
+      "native": {
+        "largest": 546,
+        "losses": 0,
+        "net": 51170,
+        "smallest": 505,
+        "ties": 0,
+        "wins": 96,
+        "worst_leave_one_mean": 532.8842105263158
+      },
+      "sequential": {
+        "largest": 53,
+        "losses": 27,
+        "net": 659,
+        "smallest": -21,
+        "ties": 3,
+        "wins": 66,
+        "worst_leave_one_mean": 6.378947368421053
+      }
+    },
+    "costs": {
+      "ascending": {
+        "charged wall seconds": 33.379103021,
+        "highest prime": 60317,
+        "max queries per signal": 425,
+        "max reply denominator bits": 3,
+        "peak process MiB": 162.328125
+      },
+      "cover": {
+        "charged wall seconds": 30.209439396,
+        "highest prime": 261577,
+        "max queries per signal": 93,
+        "max reply denominator bits": 3,
+        "peak process MiB": 162.328125
+      },
+      "fixed": {
+        "charged wall seconds": 30.513238955,
+        "highest prime": 261577,
+        "max queries per signal": 93,
+        "max reply denominator bits": 3,
+        "peak process MiB": 162.328125
+      },
+      "live": {
+        "charged wall seconds": 43.087826884,
+        "highest prime": 262121,
+        "max queries per signal": 58,
+        "max reply denominator bits": 3,
+        "peak process MiB": 162.328125
+      },
+      "native": {
+        "charged wall seconds": 36.29104277,
+        "highest prime": 261557,
+        "max queries per signal": 557,
+        "max reply denominator bits": 3,
+        "peak process MiB": 162.328125
+      },
+      "pooled": {
+        "charged wall seconds": 30.358184249,
+        "highest prime": 261577,
+        "max queries per signal": 52,
+        "max reply denominator bits": 3,
+        "peak process MiB": 162.328125
+      },
+      "sequential": {
+        "charged wall seconds": 29.703411289,
+        "highest prime": 261577,
+        "max queries per signal": 79,
+        "max reply denominator bits": 3,
+        "peak process MiB": 162.328125
+      }
+    },
+    "stages": {
+      "ascending": {
+        "target_rows": 239040
+      },
+      "cover": {
+        "completion": 82,
+        "priority": 3936,
+        "skipped": 5131
+      },
+      "fixed": {
+        "priority": 4018,
+        "skipped": 7018
+      },
+      "live": {
+        "completion": 76,
+        "live": 2702,
+        "priority": 527
+      },
+      "native": {
+        "target_rows": 239040
+      },
+      "pooled": {
+        "completion": 70,
+        "pool": 1030,
+        "priority": 1023,
+        "single_focus": 179,
+        "skipped": 507
+      },
+      "sequential": {
+        "completion": 63,
+        "priority": 1242,
+        "single_focus": 1656,
+        "skipped": 847
+      }
+    },
+    "totals": {
+      "ascending": 40800,
+      "cover": 4018,
+      "fixed": 4018,
+      "live": 3305,
+      "native": 53472,
+      "pooled": 2302,
+      "sequential": 2961
+    }
+  },
+  "e13-half-02": {
+    "best": "sequential",
+    "case_sums": {
+      "ascending": [
+        1172168735,
+        674046572,
+        252281651,
+        244902,
+        87826
+      ],
+      "cover": [
+        222909602,
+        101178152,
+        75877687,
+        42339,
+        13671
+      ],
+      "fixed": [
+        216706447,
+        95698735,
+        78412308,
+        42312,
+        13665
+      ],
+      "live": [
+        3148383501,
+        3020820964,
+        71491860,
+        33015,
+        10870
+      ],
+      "native": [
+        1868799598,
+        878379942,
+        627635680,
+        356336,
+        115216
+      ],
+      "pooled": [
+        148302874,
+        89195200,
+        36351016,
+        18619,
+        6039
+      ],
+      "sequential": [
+        133723869,
+        62509304,
+        45428273,
+        25724,
+        8208
+      ]
+    },
+    "changes": {
+      "ascending": {
+        "largest": 414,
+        "losses": 0,
+        "net": 37957,
+        "smallest": 342,
+        "ties": 0,
+        "wins": 96,
+        "worst_leave_one_mean": 395.18947368421055
+      },
+      "cover": {
+        "largest": 77,
+        "losses": 3,
+        "net": 3556,
+        "smallest": -6,
+        "ties": 0,
+        "wins": 93,
+        "worst_leave_one_mean": 36.62105263157895
+      },
+      "fixed": {
+        "largest": 77,
+        "losses": 3,
+        "net": 3556,
+        "smallest": -6,
+        "ties": 0,
+        "wins": 93,
+        "worst_leave_one_mean": 36.62105263157895
+      },
+      "live": {
+        "largest": 101,
+        "losses": 5,
+        "net": 2228,
+        "smallest": -13,
+        "ties": 0,
+        "wins": 91,
+        "worst_leave_one_mean": 22.389473684210525
+      },
+      "native": {
+        "largest": 572,
+        "losses": 0,
+        "net": 50713,
+        "smallest": 474,
+        "ties": 0,
+        "wins": 96,
+        "worst_leave_one_mean": 527.8
+      },
+      "sequential": {
+        "largest": 49,
+        "losses": 18,
+        "net": 1021,
+        "smallest": -26,
+        "ties": 3,
+        "wins": 75,
+        "worst_leave_one_mean": 10.23157894736842
+      }
+    },
+    "costs": {
+      "ascending": {
+        "charged wall seconds": 33.379103021,
+        "highest prime": 60317,
+        "max queries per signal": 429,
+        "max reply denominator bits": 2,
+        "peak process MiB": 162.328125
+      },
+      "cover": {
+        "charged wall seconds": 30.209439396,
+        "highest prime": 261577,
+        "max queries per signal": 119,
+        "max reply denominator bits": 2,
+        "peak process MiB": 162.328125
+      },
+      "fixed": {
+        "charged wall seconds": 30.513238955,
+        "highest prime": 261577,
+        "max queries per signal": 119,
+        "max reply denominator bits": 2,
+        "peak process MiB": 162.328125
+      },
+      "live": {
+        "charged wall seconds": 43.087826884,
+        "highest prime": 262069,
+        "max queries per signal": 113,
+        "max reply denominator bits": 2,
+        "peak process MiB": 162.328125
+      },
+      "native": {
+        "charged wall seconds": 36.29104277,
+        "highest prime": 261557,
+        "max queries per signal": 584,
+        "max reply denominator bits": 2,
+        "peak process MiB": 162.328125
+      },
+      "pooled": {
+        "charged wall seconds": 30.358184249,
+        "highest prime": 261641,
+        "max queries per signal": 83,
+        "max reply denominator bits": 2,
+        "peak process MiB": 162.328125
+      },
+      "sequential": {
+        "charged wall seconds": 29.703411289,
+        "highest prime": 262109,
+        "max queries per signal": 88,
+        "max reply denominator bits": 2,
+        "peak process MiB": 162.328125
+      }
+    },
+    "stages": {
+      "ascending": {
+        "target_rows": 239040
+      },
+      "cover": {
+        "completion": 85,
+        "priority": 6331,
+        "skipped": 5157
+      },
+      "fixed": {
+        "priority": 6416,
+        "skipped": 6475
+      },
+      "live": {
+        "completion": 82,
+        "live": 4084,
+        "priority": 922
+      },
+      "native": {
+        "target_rows": 239040
+      },
+      "pooled": {
+        "completion": 65,
+        "pool": 928,
+        "priority": 1630,
+        "single_focus": 237,
+        "skipped": 99
+      },
+      "sequential": {
+        "completion": 57,
+        "priority": 1912,
+        "single_focus": 1912,
+        "skipped": 462
+      }
+    },
+    "totals": {
+      "ascending": 40817,
+      "cover": 6416,
+      "fixed": 6416,
+      "live": 5088,
+      "native": 53573,
+      "pooled": 2860,
+      "sequential": 3881
+    }
+  },
+  "e13-single-02": {
+    "best": "sequential",
+    "case_sums": {
+      "ascending": [
+        692797288,
+        416409523,
+        106862441,
+        175584,
+        59351
+      ],
+      "cover": [
+        298934835,
+        156177305,
+        66807332,
+        65973,
+        20230
+      ],
+      "fixed": [
+        300622107,
+        168609378,
+        68693920,
+        68081,
+        20833
+      ],
+      "live": [
+        2664097886,
+        2545903065,
+        53523609,
+        43394,
+        13448
+      ],
+      "native": [
+        849386870,
+        449637008,
+        193715255,
+        196067,
+        59503
+      ],
+      "pooled": [
+        173122317,
+        104205979,
+        34818074,
+        31112,
+        9575
+      ],
+      "sequential": [
+        139581227,
+        76285420,
+        32510886,
+        33351,
+        10196
+      ]
+    },
+    "changes": {
+      "ascending": {
+        "largest": 413,
+        "losses": 2,
+        "net": 24513,
+        "smallest": -3,
+        "ties": 0,
+        "wins": 94,
+        "worst_leave_one_mean": 253.68421052631578
+      },
+      "cover": {
+        "largest": 113,
+        "losses": 0,
+        "net": 5259,
+        "smallest": 3,
+        "ties": 0,
+        "wins": 96,
+        "worst_leave_one_mean": 54.16842105263158
+      },
+      "fixed": {
+        "largest": 112,
+        "losses": 0,
+        "net": 5561,
+        "smallest": 5,
+        "ties": 0,
+        "wins": 96,
+        "worst_leave_one_mean": 57.357894736842105
+      },
+      "live": {
+        "largest": 79,
+        "losses": 14,
+        "net": 1908,
+        "smallest": -29,
+        "ties": 0,
+        "wins": 82,
+        "worst_leave_one_mean": 19.25263157894737
+      },
+      "native": {
+        "largest": 523,
+        "losses": 4,
+        "net": 24687,
+        "smallest": -58,
+        "ties": 0,
+        "wins": 92,
+        "worst_leave_one_mean": 254.3578947368421
+      },
+      "sequential": {
+        "largest": 21,
+        "losses": 30,
+        "net": 302,
+        "smallest": -14,
+        "ties": 8,
+        "wins": 58,
+        "worst_leave_one_mean": 2.957894736842105
+      }
+    },
+    "costs": {
+      "ascending": {
+        "charged wall seconds": 33.379103021,
+        "highest prime": 73421,
+        "max queries per signal": 441,
+        "max reply denominator bits": 1,
+        "peak process MiB": 162.328125
+      },
+      "cover": {
+        "charged wall seconds": 30.209439396,
+        "highest prime": 261977,
+        "max queries per signal": 163,
+        "max reply denominator bits": 1,
+        "peak process MiB": 162.328125
+      },
+      "fixed": {
+        "charged wall seconds": 30.513238955,
+        "highest prime": 261761,
+        "max queries per signal": 165,
+        "max reply denominator bits": 1,
+        "peak process MiB": 162.328125
+      },
+      "live": {
+        "charged wall seconds": 43.087826884,
+        "highest prime": 261977,
+        "max queries per signal": 152,
+        "max reply denominator bits": 1,
+        "peak process MiB": 162.328125
+      },
+      "native": {
+        "charged wall seconds": 36.29104277,
+        "highest prime": 261977,
+        "max queries per signal": 556,
+        "max reply denominator bits": 1,
+        "peak process MiB": 162.328125
+      },
+      "pooled": {
+        "charged wall seconds": 30.358184249,
+        "highest prime": 261977,
+        "max queries per signal": 160,
+        "max reply denominator bits": 1,
+        "peak process MiB": 162.328125
+      },
+      "sequential": {
+        "charged wall seconds": 29.703411289,
+        "highest prime": 261977,
+        "max queries per signal": 160,
+        "max reply denominator bits": 1,
+        "peak process MiB": 162.328125
+      }
+    },
+    "stages": {
+      "ascending": {
+        "target_rows": 117084
+      },
+      "cover": {
+        "completion": 696,
+        "priority": 9314,
+        "skipped": 4638
+      },
+      "fixed": {
+        "priority": 10312,
+        "skipped": 73882
+      },
+      "live": {
+        "completion": 375,
+        "live": 4067,
+        "priority": 2217
+      },
+      "native": {
+        "target_rows": 118450
+      },
+      "pooled": {
+        "completion": 134,
+        "pool": 899,
+        "priority": 3340,
+        "single_focus": 378,
+        "skipped": 22
+      },
+      "sequential": {
+        "completion": 79,
+        "priority": 3340,
+        "single_focus": 1634,
+        "skipped": 22
+      }
+    },
+    "totals": {
+      "ascending": 29264,
+      "cover": 10010,
+      "fixed": 10312,
+      "live": 6659,
+      "native": 29438,
+      "pooled": 4751,
+      "sequential": 5053
+    }
+  },
+  "e13-tiny-02": {
+    "best": "sequential",
+    "case_sums": {
+      "ascending": [
+        1235823635,
+        709207591,
+        273598003,
+        244872,
+        649967
+      ],
+      "cover": [
+        228972001,
+        105472232,
+        79545551,
+        42453,
+        111472
+      ],
+      "fixed": [
+        225004647,
+        98947586,
+        82464408,
+        42434,
+        112406
+      ],
+      "live": [
+        2861040514,
+        2732007322,
+        74745275,
+        33678,
+        86344
+      ],
+      "native": [
+        1904690717,
+        888579004,
+        649311054,
+        355964,
+        849710
+      ],
+      "pooled": [
+        166763765,
+        95869541,
+        44453858,
+        21674,
+        167331
+      ],
+      "sequential": [
+        144982114,
+        67710918,
+        50187515,
+        27459,
+        147707
+      ]
+    },
+    "changes": {
+      "ascending": {
+        "largest": 414,
+        "losses": 0,
+        "net": 37481,
+        "smallest": 315,
+        "ties": 0,
+        "wins": 96,
+        "worst_leave_one_mean": 390.17894736842106
+      },
+      "cover": {
+        "largest": 102,
+        "losses": 1,
+        "net": 3106,
+        "smallest": -1,
+        "ties": 2,
+        "wins": 93,
+        "worst_leave_one_mean": 31.621052631578948
+      },
+      "fixed": {
+        "largest": 102,
+        "losses": 1,
+        "net": 3106,
+        "smallest": -1,
+        "ties": 2,
+        "wins": 93,
+        "worst_leave_one_mean": 31.621052631578948
+      },
+      "live": {
+        "largest": 76,
+        "losses": 13,
+        "net": 1851,
+        "smallest": -23,
+        "ties": 1,
+        "wins": 82,
+        "worst_leave_one_mean": 18.68421052631579
+      },
+      "native": {
+        "largest": 553,
+        "losses": 0,
+        "net": 50184,
+        "smallest": 447,
+        "ties": 0,
+        "wins": 96,
+        "worst_leave_one_mean": 522.4315789473684
+      },
+      "sequential": {
+        "largest": 57,
+        "losses": 19,
+        "net": 818,
+        "smallest": -21,
+        "ties": 4,
+        "wins": 73,
+        "worst_leave_one_mean": 8.010526315789473
+      }
+    },
+    "costs": {
+      "ascending": {
+        "charged wall seconds": 33.379103021,
+        "highest prime": 60317,
+        "max queries per signal": 429,
+        "max reply denominator bits": 385,
+        "peak process MiB": 162.328125
+      },
+      "cover": {
+        "charged wall seconds": 30.209439396,
+        "highest prime": 261577,
+        "max queries per signal": 149,
+        "max reply denominator bits": 385,
+        "peak process MiB": 162.328125
+      },
+      "fixed": {
+        "charged wall seconds": 30.513238955,
+        "highest prime": 261577,
+        "max queries per signal": 149,
+        "max reply denominator bits": 385,
+        "peak process MiB": 162.328125
+      },
+      "live": {
+        "charged wall seconds": 43.087826884,
+        "highest prime": 261881,
+        "max queries per signal": 140,
+        "max reply denominator bits": 385,
+        "peak process MiB": 162.328125
+      },
+      "native": {
+        "charged wall seconds": 36.29104277,
+        "highest prime": 261557,
+        "max queries per signal": 578,
+        "max reply denominator bits": 385,
+        "peak process MiB": 162.328125
+      },
+      "pooled": {
+        "charged wall seconds": 30.358184249,
+        "highest prime": 261577,
+        "max queries per signal": 110,
+        "max reply denominator bits": 385,
+        "peak process MiB": 162.328125
+      },
+      "sequential": {
+        "charged wall seconds": 29.703411289,
+        "highest prime": 261577,
+        "max queries per signal": 111,
+        "max reply denominator bits": 385,
+        "peak process MiB": 162.328125
+      }
+    },
+    "stages": {
+      "ascending": {
+        "target_rows": 239040
+      },
+      "cover": {
+        "completion": 93,
+        "priority": 6344,
+        "skipped": 5236
+      },
+      "fixed": {
+        "priority": 6437,
+        "skipped": 6448
+      },
+      "live": {
+        "completion": 80,
+        "live": 3943,
+        "priority": 1159
+      },
+      "native": {
+        "target_rows": 239040
+      },
+      "pooled": {
+        "completion": 63,
+        "pool": 929,
+        "priority": 2107,
+        "single_focus": 232,
+        "skipped": 353
+      },
+      "sequential": {
+        "completion": 54,
+        "priority": 2290,
+        "single_focus": 1805,
+        "skipped": 618
+      }
+    },
+    "totals": {
+      "ascending": 40812,
+      "cover": 6437,
+      "fixed": 6437,
+      "live": 5182,
+      "native": 53515,
+      "pooled": 3331,
+      "sequential": 4149
+    }
+  },
+  "e13-within-02": {
+    "best": "sequential",
+    "case_sums": {
+      "ascending": [
+        813787990,
+        470803798,
+        154662603,
+        192324,
+        67305
+      ],
+      "cover": [
+        272404848,
+        138246037,
+        76107634,
+        59757,
+        18873
+      ],
+      "fixed": [
+        317380658,
+        173841638,
+        82295995,
+        61978,
+        19528
+      ],
+      "live": [
+        3050090038,
+        2913501175,
+        69430822,
+        43657,
+        13854
+      ],
+      "native": [
+        988651941,
+        497845459,
+        274895183,
+        212145,
+        66399
+      ],
+      "pooled": [
+        208600444,
+        118017147,
+        51149947,
+        35968,
+        11340
+      ],
+      "sequential": [
+        172094116,
+        87617629,
+        47531045,
+        37789,
+        11877
+      ]
+    },
+    "changes": {
+      "ascending": {
+        "largest": 407,
+        "losses": 1,
+        "net": 26571,
+        "smallest": -69,
+        "ties": 0,
+        "wins": 95,
+        "worst_leave_one_mean": 275.41052631578947
+      },
+      "cover": {
+        "largest": 103,
+        "losses": 2,
+        "net": 3575,
+        "smallest": -10,
+        "ties": 2,
+        "wins": 92,
+        "worst_leave_one_mean": 36.54736842105263
+      },
+      "fixed": {
+        "largest": 110,
+        "losses": 1,
+        "net": 3901,
+        "smallest": -10,
+        "ties": 0,
+        "wins": 95,
+        "worst_leave_one_mean": 39.90526315789474
+      },
+      "live": {
+        "largest": 79,
+        "losses": 28,
+        "net": 1213,
+        "smallest": -50,
+        "ties": 1,
+        "wins": 67,
+        "worst_leave_one_mean": 11.936842105263159
+      },
+      "native": {
+        "largest": 510,
+        "losses": 3,
+        "net": 26372,
+        "smallest": -69,
+        "ties": 0,
+        "wins": 93,
+        "worst_leave_one_mean": 272.2315789473684
+      },
+      "sequential": {
+        "largest": 26,
+        "losses": 32,
+        "net": 238,
+        "smallest": -53,
+        "ties": 9,
+        "wins": 55,
+        "worst_leave_one_mean": 2.231578947368421
+      }
+    },
+    "costs": {
+      "ascending": {
+        "charged wall seconds": 33.379103021,
+        "highest prime": 115883,
+        "max queries per signal": 438,
+        "max reply denominator bits": 2,
+        "peak process MiB": 162.328125
+      },
+      "cover": {
+        "charged wall seconds": 30.209439396,
+        "highest prime": 261977,
+        "max queries per signal": 159,
+        "max reply denominator bits": 2,
+        "peak process MiB": 162.328125
+      },
+      "fixed": {
+        "charged wall seconds": 30.513238955,
+        "highest prime": 262121,
+        "max queries per signal": 164,
+        "max reply denominator bits": 2,
+        "peak process MiB": 162.328125
+      },
+      "live": {
+        "charged wall seconds": 43.087826884,
+        "highest prime": 262121,
+        "max queries per signal": 149,
+        "max reply denominator bits": 2,
+        "peak process MiB": 162.328125
+      },
+      "native": {
+        "charged wall seconds": 36.29104277,
+        "highest prime": 261977,
+        "max queries per signal": 568,
+        "max reply denominator bits": 2,
+        "peak process MiB": 162.328125
+      },
+      "pooled": {
+        "charged wall seconds": 30.358184249,
+        "highest prime": 261977,
+        "max queries per signal": 157,
+        "max reply denominator bits": 2,
+        "peak process MiB": 162.328125
+      },
+      "sequential": {
+        "charged wall seconds": 29.703411289,
+        "highest prime": 261977,
+        "max queries per signal": 157,
+        "max reply denominator bits": 2,
+        "peak process MiB": 162.328125
+      }
+    },
+    "stages": {
+      "ascending": {
+        "target_rows": 133609
+      },
+      "cover": {
+        "completion": 688,
+        "priority": 8369,
+        "skipped": 5343
+      },
+      "fixed": {
+        "priority": 9383,
+        "skipped": 111524
+      },
+      "live": {
+        "completion": 466,
+        "live": 4269,
+        "priority": 1960
+      },
+      "native": {
+        "target_rows": 129678
+      },
+      "pooled": {
+        "completion": 213,
+        "pool": 986,
+        "priority": 3987,
+        "single_focus": 296,
+        "skipped": 278
+      },
+      "sequential": {
+        "completion": 142,
+        "priority": 3987,
+        "single_focus": 1591,
+        "skipped": 278
+      }
+    },
+    "totals": {
+      "ascending": 32053,
+      "cover": 9057,
+      "fixed": 9383,
+      "live": 6695,
+      "native": 31854,
+      "pooled": 5482,
+      "sequential": 5720
+    }
+  }
+}

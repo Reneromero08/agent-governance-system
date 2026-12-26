@@ -1,0 +1,138 @@
+{
+  "plan_sha256": "52f1e2bb5488ae75918fb3a67a5bcc3022ebcc016a3d5e3c971aa48441ff2c74",
+  "rows": {
+    "e13-four-02": {
+      "baseline": {
+        "costs": {
+          "charged wall seconds": 29.703411289,
+          "highest prime": 261577,
+          "max queries per signal": 79,
+          "max reply denominator bits": 3,
+          "peak process MiB": 162.328125
+        },
+        "value": 2961
+      },
+      "candidate": {
+        "costs": {
+          "charged wall seconds": 30.358184249,
+          "highest prime": 261577,
+          "max queries per signal": 52,
+          "max reply denominator bits": 3,
+          "peak process MiB": 162.328125
+        },
+        "value": 2302
+      },
+      "noise": 0,
+      "signal": 1716,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "e13-half-02": {
+      "baseline": {
+        "costs": {
+          "charged wall seconds": 29.703411289,
+          "highest prime": 262109,
+          "max queries per signal": 88,
+          "max reply denominator bits": 2,
+          "peak process MiB": 162.328125
+        },
+        "value": 3881
+      },
+      "candidate": {
+        "costs": {
+          "charged wall seconds": 30.358184249,
+          "highest prime": 261641,
+          "max queries per signal": 83,
+          "max reply denominator bits": 2,
+          "peak process MiB": 162.328125
+        },
+        "value": 2860
+      },
+      "noise": 0,
+      "signal": 3556,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "e13-single-02": {
+      "baseline": {
+        "costs": {
+          "charged wall seconds": 29.703411289,
+          "highest prime": 261977,
+          "max queries per signal": 160,
+          "max reply denominator bits": 1,
+          "peak process MiB": 162.328125
+        },
+        "value": 5053
+      },
+      "candidate": {
+        "costs": {
+          "charged wall seconds": 30.358184249,
+          "highest prime": 261977,
+          "max queries per signal": 160,
+          "max reply denominator bits": 1,
+          "peak process MiB": 162.328125
+        },
+        "value": 4751
+      },
+      "noise": 0,
+      "signal": 5259,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "e13-tiny-02": {
+      "baseline": {
+        "costs": {
+          "charged wall seconds": 29.703411289,
+          "highest prime": 261577,
+          "max queries per signal": 111,
+          "max reply denominator bits": 385,
+          "peak process MiB": 162.328125
+        },
+        "value": 4149
+      },
+      "candidate": {
+        "costs": {
+          "charged wall seconds": 30.358184249,
+          "highest prime": 261577,
+          "max queries per signal": 110,
+          "max reply denominator bits": 385,
+          "peak process MiB": 162.328125
+        },
+        "value": 3331
+      },
+      "noise": 0,
+      "signal": 3106,
+      "uncertainty": 0,
+      "valid": true
+    },
+    "e13-within-02": {
+      "baseline": {
+        "costs": {
+          "charged wall seconds": 29.703411289,
+          "highest prime": 261977,
+          "max queries per signal": 157,
+          "max reply denominator bits": 2,
+          "peak process MiB": 162.328125
+        },
+        "value": 5720
+      },
+      "candidate": {
+        "costs": {
+          "charged wall seconds": 30.358184249,
+          "highest prime": 261977,
+          "max queries per signal": 157,
+          "max reply denominator bits": 2,
+          "peak process MiB": 162.328125
+        },
+        "value": 5482
+      },
+      "noise": 0,
+      "signal": 3575,
+      "uncertainty": 0,
+      "valid": true
+    }
+  },
+  "trials": [
+    "e13-one-opening"
+  ]
+}

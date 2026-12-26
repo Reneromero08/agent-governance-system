@@ -1,0 +1,20 @@
+{
+  "commit": "0d7904263dfc815ee83557560e15102b4bbc881d",
+  "numpy": "2.3.5",
+  "pins": {
+    "CAT_CAS/active/birth_of_a_compass/knowability_engine/conductor/bank.py": "4665c38f95a42832799c6edded43039749f2f4eb39b083eb27f6d001014568ae",
+    "CAT_CAS/active/birth_of_a_compass/knowability_engine/extreme/bank.json": "df36a60c2c7fb756fe73f868b6e133e3d925798e1b1cf75c1d55fda2ea63b3c0",
+    "CAT_CAS/active/birth_of_a_compass/knowability_engine/extreme/compile_bank.py": "f4a73bedf528d53e473530d3a04b9e064a0ec947d7ea546aa03c128eca03131e",
+    "CAT_CAS/active/birth_of_a_compass/knowability_engine/extreme/reader.py": "a17a2d1915155457e0b2e03d9bc7ae5b2f116d8b3589c098b2ec0f2bf2e4ef8b",
+    "QCAT_HOLO/compass_primon/field/PLAN.md": "f60fa50fdb7ef4689d0d84c81d99ed9fdc3ea398487507674fd00cf04c45b5c9",
+    "QCAT_HOLO/compass_primon/field/policy.py": "6dd34e2dc19ffb4f672f48d9fe99708444e2458978bcbc349f1688c607d36e42",
+    "QCAT_HOLO/compass_primon/field/run.py": "5c269560860e1bf626823118c2f08b63c543c8bf98ef314ebf5cd851aab4b9c8",
+    "QCAT_HOLO/compass_primon/field/screen.json": "577124f89f8c56d915a365590e7d3d417ec671107dabe2dc5d2d97b403ac7788",
+    "QCAT_HOLO/compass_primon/field/screen.py": "6c076e6f5381b23ce775be3222604a7da7625ae9993e7accdfe4f551a79d5149",
+    "QCAT_HOLO/compass_primon/field/source_audit.py": "56cd661ab2e1f7342b200322322a6847957bcd04b9e16e808a5dd727d2ac40ab",
+    "QCAT_HOLO/compass_primon/ledger.py": "85d174f1189d8759a1dfc18a305b6e05efb373082791aa1b070b1cefdbec676c",
+    "_research/gates/compass-primon-design/002.plan.json": "52f1e2bb5488ae75918fb3a67a5bcc3022ebcc016a3d5e3c971aa48441ff2c74"
+  },
+  "python": "3.14.4",
+  "seed_sha256": "3fc5e7ec502a958b91411a4dd05d15ca7110be668998607abad0bea89c0e9257"
+}

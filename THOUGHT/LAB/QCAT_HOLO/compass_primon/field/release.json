@@ -1,0 +1,23 @@
+{
+  "audit": {
+    "cases": 480,
+    "controls_failed": 0,
+    "distinct_addresses": 9938,
+    "fields": 2490,
+    "mixed": 288,
+    "paid_replies": 545521,
+    "prime_menu": 21100,
+    "pure": 192,
+    "rounded_collisions": 2025600,
+    "scalar_signs": 24745620,
+    "unique_replies": 459001
+  },
+  "files": {
+    "host.json.gz": "68b2dedd5a434c1fb2a3963fc990fdb93f8a3ea2426f24b9bce82a37f2b6571c",
+    "opening.json": "3f1cecc01a57ed4dfc49f014e9ce947cfa0ada1f021217ec8752ddb4459762c2",
+    "pairs.json": "22450b63b11553b9dd98d516530bca65f27ba84d47dbcc3a44baff496935a323",
+    "receipts.json.gz": "a6668cecb767e6f7b0c765d4e45547292739114709b996307f12642438635644",
+    "summary.json": "b4682839f91971d4a7d8c3bc5dd2373871db4ff54dc2c35545e22b1d65c02416"
+  },
+  "seed": "922f5026c7cac1a182cd1765610b1212cba8fefeabbed5e2dbea2c48643422be"
+}

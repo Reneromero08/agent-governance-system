@@ -1,0 +1,6 @@
+{
+  "evidence": "QCAT_HOLO/compass_primon/field/pairs.json",
+  "sha256": "22450b63b11553b9dd98d516530bca65f27ba84d47dbcc3a44baff496935a323",
+  "replay": "python3 -B -W error QCAT_HOLO/compass_primon/field/run.py --check",
+  "limits": "One blinded draw of exact ordinary E13 coefficients. Grouped probes miss the minimum savings against sequential adaptive confirmation on two panels. The fixed orders are tested comparators, with no optimality claim. No guarantee about worst-case savings, rounded signals, gas measurements or repeated hardware timings."
+}
