@@ -140,7 +140,7 @@ def score(plan, evidence):
     return reasons
 
 
-def evaluate(records, frozen, read):
+def evaluate(records, frozen, read, *, decisions=None):
     """Replay the append-only register from a single view (index or working files)."""
     for name, data in frozen.items():
         require(records.get(name) == data, f"frozen record changed or removed: {name}")
@@ -208,7 +208,11 @@ def evaluate(records, frozen, read):
         if status == STOP:
             retired.add((lane, mechanism))
         latest[lane] = (key, status, plan)
-        print(key, status, scope, *reasons[:4], sep=" | ")
+        if decisions is None:
+            print(key, status, scope, *reasons[:4], sep=" | ")
+        else:
+            decisions.append(dict(name=key, status=status, scope=scope, reasons=reasons,
+                                  previous=previous[0] if previous else None))
     for key, status, plan in latest.values():
         lane = key.partition("/")[0]
         for origin, mechanism in retired:

@@ -10,6 +10,7 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 | Start a measurement, proof, figure or HOLO study | [Standard experiment templates](templates/README.md) · `python -B -m _tools.lab run templates` |
 | Run a reviewed check | `python -B -m _tools.lab list` · [Lab launcher](#lab-launcher) |
 | Check research inputs or compatibility | [Replay checks](../_refactor/REPLAY_GUIDE.md) · `ags-graph replay` |
+| Find a research decision | `ags-graph audit decisions --against LANE --json` replays the entire indexed register before filtering by lane or Lab path. Inspect all reasons, limits and prior studies. `ags-graph trace _research/gates/catkernel-k16-rag/001.result.json --kind decision --out` follows the saved plan and evidence. Free-text stop notes create no file pins. Only the [live gate](RESEARCH_GATE.md) checks current eligibility and prior plan commitment. |
 | Triage replay pin drift | `ags-graph audit history --json` checks original Git blobs and groups differences at the indexed revision by role. Missing files, drafts and discrepancies remain visible. Use `ags-graph replay --full` for live coverage. |
 | Find a Knowability report or study | `ags-graph map knowability_reports --group kauri` · `ags-graph map one_digit --band 292` · [PRIMON synthesis](../CAT_CAS/active/birth_of_a_compass/knowability_reports/primon_synthesis/README.md) |
 | Trace NEO and CatOS measurements | [Wave and version maps, independent audits](NEO_BRIDGE.md) · [read-only CatOS checks](../_refactor/REPLAY_GUIDE.md#catos-frontier) |

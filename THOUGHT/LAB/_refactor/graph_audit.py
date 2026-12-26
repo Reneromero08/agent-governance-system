@@ -392,6 +392,7 @@ def git_citations(db):
 
 
 REVIEW_KINDS = {"adapter": "adapters", "trial_receipt": "origins", "behavior": "behavior",
+                "decision": "decisions",
                 "theorem_receipt": "theorems", "replay_drift": "history"}
 
 
@@ -402,6 +403,10 @@ def review_edges(db, kind):
     report = audit(db, REVIEW_KINDS[kind])
     if report["skipped"]:
         raise ValueError(f"Incomplete {kind} review. See ags-graph audit {report['audit']} --json")
+    if kind == "decision":
+        from _tools.decision_links import edges
+        yield from edges(report["inventory"], LAB)
+        return
     for row in report["inventory"]:
         if not row["target"] or row["kind"] == "library absent from index":
             continue
