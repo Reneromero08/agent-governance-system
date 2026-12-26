@@ -377,3 +377,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-26 · KBQA · global_action · BRANCH_STATUS: OPEN
 [Study](../catalytic_2026/GLOBAL_ACTION.md) · Joint action proposals admit exact gate checks without keeping the search state at calls. Even mixtures of incompatible encodings can require exponential rank for an easy late question.
 [KBQA-20261226031235](../../../../_refactor/handoffs/KBQA-20261226031235.md) · Stop direct boundary rank tuning. The [active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) needs uniform, verified regeneration of overlapping features under feedback.
+### 2026-12-26 · KBQA · global_return · BRANCH_STATUS: OPEN
+[Study](../catalytic_2026/GLOBAL_RETURN.md) · A destructive predictor can be made to restore every bank if enough different terminal states remain reachable. One short family of shifts covers all levels. Nested width-two replay passed on all 64 inputs and seeds.
+[KBQA-20261226033940](../../../../_refactor/handoffs/KBQA-20261226033940.md) · Stop one-batch forecasts with bounded overlapping probes. For the [active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) count both the state retained at a request and the shortage of distinct endings.

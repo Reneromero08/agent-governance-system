@@ -251,3 +251,16 @@ boundary. Require a charged rule for choosing derived queries and
 verifying their composition without reconstructing the entire row.
 The width-two check covers the complete circuit at its given start.
 Larger checks cover local substitutions only.
+
+[Twenty-second test](GLOBAL_RETURN.md) allows programs that work
+only on the actual incoming row, overwrite the bank and even loop on
+some starts. If each requested bit has at least 2^(d−a) distinct
+reachable terminals and every reporting start gives the true answer,
+one shared list of shifts permits exact recovery from all d-bit banks.
+Its description takes O(d+log T) bits once. The total bound is
+O(S+d+ceil(T/G)(h+c+a+log T)) with transient S, program length h
+and c private bits per request. A fast witness requires many overlapping
+measurements, yet serial rereading escapes with logarithmic workspace.
+**Active.** The missing ingredient is a general program with small
+request state and enough distinct endings under independent feedback.
+Do not count the number of probes as simultaneous memory.
