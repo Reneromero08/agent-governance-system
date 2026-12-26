@@ -38,6 +38,12 @@ functions on synthetic inputs. The command never trains a model.
 
 ## Recording and replaying experiments
 
+For file equality alone use `_lib.evidence.files.sha256_file(path, expected=pin)`.
+It streams a regular file, rejects redirects and checks identity, size and timestamps
+across the read. Use `local_path` first for a relative input under a trusted root.
+Use `_lib.experiments.inputs` when the computation must consume the exact bytes checked.
+The witness checker hashes each cartridge before and after its independent full audit.
+
 Start with the [Lab templates](../_tools/templates/README.md) for new work.
 Preview a package with `python -B -m _tools.lab scaffold measurement CAT_CAS/active/example_study`.
 Use [outputs.record](experiments/outputs.py) in new modules. The older

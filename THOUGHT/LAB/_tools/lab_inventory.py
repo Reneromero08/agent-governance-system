@@ -12,7 +12,8 @@ import warnings
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
 AUDITS = {"theorems": None, "history": None,
-          "adapters": "certify_lean_source|NumericalTestSpec|TMPDIR|1664525|TARGET_PREFLIGHT_CHECKS|relation_marginal_equality_proof",
+          "adapters": ("certify_lean_source|NumericalTestSpec|TMPDIR|1664525|TARGET_PREFLIGHT_CHECKS|"
+                       "relation_marginal_equality_proof|sha256.*read_bytes|[.]read[(]1024|1048576"),
           "preflight": None, "tapes": None,
           "state": r"state_dict|register_buffer|named_parameters|named_buffers",
           "drift": None, "seals": None, "outputs": "write_text", "writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",

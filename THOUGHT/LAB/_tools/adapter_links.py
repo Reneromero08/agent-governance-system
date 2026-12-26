@@ -10,9 +10,22 @@ BRIDGE = COMPASS + "neon_compass_aids/knowability_bridge/"
 GUEST = "_lib/runtime/guest.py"
 D07 = "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1"
 REVIEW = "_lib/verification/preflight.py"
+HASH = "_lib/evidence/files.py"
 
 # Frozen examples define the syntax on the current interpreter. Names alone are insufficient.
 EXAMPLES = {
+    "CAT_CAS/archive/a03_retired_frontiers/phase_qemu_v14/apply_to_qemu.py": (
+        "df93a06375a877ff1c459db3c1028a8eb54382e2418414c366305f0793f484dc",
+        {"sha256_file": (HASH, "sha256_file")}),
+    "CAT_CAS/active/small_wall_phase6/phase6b6/qualification/portable_target_qualification.py": (
+        "d40470e5d85c91cd6fd92100c170b4db17c3d8909d49f16512096b9e8663d4b6",
+        {"file_sha256": (HASH, "sha256_file")}),
+    "CAT_CAS/dormant_gold/d02_audio_phase_lane/waveform_refs/audio_phase_native_computer_v1/adjudicator.py": (
+        "ce1b618cc50389ff9b3dd1eebe4d1d367e7532b636ebe8e3c6f767a744d3a92e",
+        {"sha256_file": (HASH, "sha256_file")}),
+    "CAT_CAS/active/small_wall_phase6/gate_r/gate_r_review.py": (
+        "863f380f54255d83ea3c18f4e22fb096b2f626ffe3867f2c5378a2151abeda0f",
+        {"sha256_file": (HASH, "sha256_file")}),
     D07 + "/relation_spatial_target.py": (
         "3c0afd32f8ac621bc42ae9bb397afe690874a55df672cc62c313465468646aeb",
         {"target_preflight": (REVIEW, "check_inventory (saved verdict only)")}),

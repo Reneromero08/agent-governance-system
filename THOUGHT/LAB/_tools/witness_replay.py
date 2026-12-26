@@ -1,11 +1,11 @@
 """Bind the four historical CatOS catalogs to the six local HOLO cartridges and named proofs."""
 import argparse
-from hashlib import sha256
 import json
 from pathlib import Path
 import re
 
 from _lib import evidence, lean_replay, verification
+from _lib.evidence.files import sha256_file
 from _lib.experiments import checked_bytes, decode
 from _refactor.local_paths import local_path
 from _tools import catos_companions, catos_replay as cat, proof_replay as proofs
@@ -112,13 +112,13 @@ def cartridges(rows):
         raise ValueError("Expected the six recorded local cartridges")
     for item in items:
         path = local_path(folder, item["cartridge_live"]["path"])
-        digest = sha256(path.read_bytes()).hexdigest()
+        digest = sha256_file(path)
         loaded = load_witness_cartridge(path, full_audit=True)
         refs = {r["citation"] for r in rows if r["witness"] == item["witness_id"]
                 and r["kind"] != "Eigen cross-check"
                 and (item["witness_id"] != ALT8 or r["kind"] == "original cartridge")}
         check_cartridge(item, loaded, refs)
-        checked_bytes(path, digest)
+        sha256_file(path, expected=digest)
     return len(items)
 
 
