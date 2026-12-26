@@ -34,7 +34,7 @@ conditions. They do not estimate the incidence of faults.
 
 ## How to see the error without seeing zero
 
-The [previous experiment](../moving_reference/README.md) assumed
+The [previous experiment](../../phase/moving_reference/README.md) assumed
 access to an accurate sum of two unknown displacements R and D. Here
 the same operation always returns X + Y + c. The hidden offset c is
 fixed modulo the common period L of the primary instrument. Faithful
@@ -110,7 +110,7 @@ z+c vanishes. An archived label hitting the original preparation both
 singly and doubled certifies z = 0. The peer can then answer the binary
 question under **any** relabeling between training and deployment.
 
-[Screening](peers.py) all 24 earlier [prime equations](../selective_resolution/faults.json)
+[Screening](peers.py) all 24 earlier [prime equations](../../inquiry/selective_resolution/faults.json)
 found two such witnesses, eight others with disjoint vote certificates
 at eight swaps, twelve without that guarantee and two dark trays.
 The ten usable channels classified zero versus nonzero on all 640
@@ -206,7 +206,7 @@ Three distinct copies per class suffice. [The corrected rule](resilient.py)
 asks two first. On disagreement, the third is sound, and all later
 pivots are unaffected since the one faulty peer has already been used.
 This gives an **upper bound** of eleven replies. The follow-up
-[exact depth experiment](../fault_depth/README.md) proves that
+[exact depth experiment](../../cooperation/fault_depth/README.md) proves that
 nine replies are necessary and sufficient with one faulty peer.
 
 * The 93 registrations used 20 archive equations and 73 new ones.

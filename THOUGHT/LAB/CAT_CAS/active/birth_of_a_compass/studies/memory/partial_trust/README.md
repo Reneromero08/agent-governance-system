@@ -58,7 +58,7 @@ coincide either.
 
 ## Changing one assumption
 
-The [previous experiment](../strategy_audit/README.md) learned a uniform
+The [previous experiment](../../inquiry/strategy_audit/README.md) learned a uniform
 audit policy but overreacted to sparse exceptions. We kept its one
 uniform check, the 96 signed-copy rules, the initial 16-sensor warmup,
 the 1/32 refresh and the update multipliers. Every stream chose its

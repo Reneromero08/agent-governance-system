@@ -28,7 +28,7 @@ early. At most f single-use copies invert their replies. These are
 adversarial choices. An inversion schedule by step and marks on named
 copies are interchangeable for the correctness and equality guarantees
 by following a reference path, as in the
-[earlier proof](../wiring_invariance/AUDIT.md).
+[earlier proof](../../cooperation/wiring_invariance/AUDIT.md).
 
 The [constructor](stock_model.py) receives sets of possible letters,
 one per ordered pair of families. [Independent replay](replay_stock.py)
@@ -43,7 +43,7 @@ each label. No sample weighting is involved.
 A family needs at least 2f+1 copies to distinguish its private pair.
 Call a family at that bound **low**. Two distinct families conflict
 when their supports intersect at every receiver outside the pair.
-[The previous theorem](../wiring_invariance/Switching.lean) excludes
+[The previous theorem](../../cooperation/wiring_invariance/Switching.lean) excludes
 two low families in conflict, even for an adaptive controller, because
 the adversary can assemble agreeing exterior letters one receiver at a
 time. Thus every family above base stock is part of a vertex cover.
@@ -121,7 +121,7 @@ all candidates for the low set and both branches of each useful test
 as needed. It validates the permutations used to reuse earlier
 failures and reconstructs the entire set by intersecting the proposed
 cell constraints. Only calibration paths have this closure guarantee.
-The four-low case reruns the [earlier verifier](../wiring_invariance/mobile.py),
+The four-low case reruns the [earlier verifier](../../cooperation/wiring_invariance/mobile.py),
 including its independent check of the top-split shortcut.
 
 | Required low families | Excluded budget | Losing nodes | Questions checked |
@@ -147,7 +147,7 @@ D(x) below f, no other one has D at most f. Otherwise all f errors
 occurred in the marker replies. The noiseless policy can finish.
 
 The layers cost 2f per family. They are invariant across every wiring.
-The [earlier arithmetic proof](../wiring_invariance/Switching.lean)
+The [earlier arithmetic proof](../../cooperation/wiring_invariance/Switching.lean)
 checks the budget for the fallback. For one error the replay explicitly
 tests no fault and every named copy, including copies unused on a run.
 It counts marker histories and the checked fallback paths separately

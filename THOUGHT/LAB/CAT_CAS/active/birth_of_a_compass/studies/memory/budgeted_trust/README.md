@@ -15,12 +15,12 @@ moved once. Random audits gave 690 and cheapest-first gave 658. All
 three answered every case. Uniform faults gave a much smaller difference.
 
 [Protocol](PROTOCOL.md) · [Results](results.json) · [Follow-up controls](controls.json) ·
-[Lean](../selective_resolution/Resolution.lean) · [FormalGen](../selective_resolution/verification.json)
+[Lean](../../inquiry/selective_resolution/Resolution.lean) · [FormalGen](../../inquiry/selective_resolution/verification.json)
 
 ## What was tested
 
 The [frozen design](PROTOCOL.md) preceded the policy run in commit
-`01a49cbc`. This is a synthetic follow-up to [selective resolution](../selective_resolution/README.md).
+`01a49cbc`. This is a synthetic follow-up to [selective resolution](../../inquiry/selective_resolution/README.md).
 It uses 26,100 eligible primitive sums through c = 1000 and twelve deliberately
 deceptive rows from six known pairs at cap two. The mixed panel draws half
 from each with replacement. No catalogue or key enters the policy. It
@@ -146,7 +146,7 @@ divisible by the lowest power of a differing prime that separates them.
 The public cap forces that threshold above two here. A reliable bit
 selects the correct candidate. In the earlier example with readings
 (1,8,3), asking whether 9 divides the true total distinguishes (1,2,3)
-from (1,8,9). The [Lean development](../selective_resolution/Resolution.lean)
+from (1,8,9). The [Lean development](../../inquiry/selective_resolution/Resolution.lean)
 formalizes a single prime-power shift in either direction, derives
 `separateRepairs` and `atMostTwoRepairs`, and checks both via FormalGen.
 The proof assumes the true equation is admissible. It does not certify

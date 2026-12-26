@@ -129,7 +129,7 @@ peer needs only one extra by the construction above.
 
 * Pick the low set **before** merging overlaps. Removing a high peer
   may disconnect two previously linked supports. The earlier
-  [pair bound](../calibration_stock/Inventory.lean) rejects any pair
+  [pair bound](../../phase/calibration_stock/Inventory.lean) rejects any pair
   at the floor that intersects at every third receiver.
 * At each node merge the currently live supports that intersect.
   Every union of components is a valid yes set and every valid
@@ -272,7 +272,7 @@ search. This clean classification was identified after the run.
 * The [FormalGen receipt](proof.json) checks the pinned Lean stack
   and its axiom lists. The graph formula, numerical search and the
   correspondence between the executable and Lean remain separate
-  mathematical arguments or checks. The [tape](../observer_capacity/shells.py)
+  mathematical arguments or checks. The [tape](../../geometry/observer_capacity/shells.py)
   transports inputs and plans and verifies restoration. The formal
   proof and the graph census run independently of that transport.
 

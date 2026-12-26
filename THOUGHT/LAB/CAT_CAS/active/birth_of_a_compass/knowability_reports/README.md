@@ -1,6 +1,6 @@
 # The Geometry of Knowability · Lab reports
 
-[Compass home](../README.md) · [Find a gate by number, question or filename](../COMPASS.html#gates) · [Browse all the reports](../COMPASS.html#reports)
+[Compass home](../README.md) · [Gold nuggets & harvest map](../GOLD_NUGGETS.md) · [Complete grouped catalog (all 1,973 files)](CATALOG.md) · [Find a gate by number, question or filename](../COMPASS.html#gates) · [Browse all the reports](../COMPASS.html#reports)
 
 ## How to review the record
 

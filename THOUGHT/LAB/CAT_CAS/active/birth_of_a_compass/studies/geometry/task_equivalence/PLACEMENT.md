@@ -130,7 +130,7 @@ requires d+1 possible transcripts and a label that already used its
 error requires one. Pad early stops to length d. An error at any
 position differs from all other schedules at its first changed bit.
 Distinct labels require disjoint transcripts, as in the
-[address bound](../fault_depth/ADDRESS.md).
+[address bound](../../cooperation/fault_depth/ADDRESS.md).
 
 * Eight replies cannot hold 47 labels because 47 times 9 exceeds 256.
 * With at least 51 labels, one child of the first question has at least

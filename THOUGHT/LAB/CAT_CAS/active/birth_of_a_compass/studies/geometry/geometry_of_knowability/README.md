@@ -51,7 +51,7 @@ Weighting it by 2s gives b squared. Taking expectations gives
     M2 = integral from 0 to 1 of 2s T(s) ds
     raw dispersion squared = M2 - E^2.
 
-The [shared formula](../../../../_lib/formula.py) uses our experiment's
+The [shared formula](../../../../../../_lib/formula.py) uses our experiment's
 choices grad_S = max(1/384, raw dispersion), sigma = 0.27 and
 Df = tr(B)^2 / tr(B^2), with Df = 0 at the zero matrix. B is the
 second-moment matrix of the six conditional pair means, coded as signs.

@@ -70,7 +70,7 @@ no nonzero rotation preserving it.
 
 ## Why the inventory is forced
 
-Call 2f+1 copies low stock. The [prior analysis](../calibration_stock/Inventory.lean)
+Call 2f+1 copies low stock. The [prior analysis](../../phase/calibration_stock/Inventory.lean)
 gives three tools, valid for arbitrary adaptive binary predicates.
 
 * Every family needs at least low stock. Only its own copies can
@@ -154,7 +154,7 @@ winner is always correct. With no strict winner all f corruptions
 must already have occurred. Every marker answer depends only on
 the label and the assigned error, so identical transcripts are
 preserved. For f = 1 this agrees on all reachable records with the
-one-hot check in [the replay](../calibration_stock/replay_stock.py).
+one-hot check in [the replay](../../phase/calibration_stock/replay_stock.py).
 
 **One extra answer on a ring.** For 0 -> 1 -> ... -> r-1 -> 0, the
 only directed cycle uses every vertex. Asking about B0,A1 and getting

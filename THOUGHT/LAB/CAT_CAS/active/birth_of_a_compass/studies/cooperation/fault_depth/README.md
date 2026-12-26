@@ -12,7 +12,7 @@ The primary observer has two surviving explanations of its measurements.
 They differ on its composition offset A, either 0 or 32 modulo 64.
 **Nine binary replies suffice to recover A despite one arbitrary wrong
 reply. Every deterministic strategy needs nine in the worst case.**
-With reliable observers the [earlier optimum](../composition_audit/README.md)
+With reliable observers the [earlier optimum](../../instruments/composition_audit/README.md)
 was five. The previous correction procedure guaranteed eleven.
 
 The follow-up measures the price of requiring the drift as well.
@@ -27,10 +27,10 @@ The [installation proof](INSTALLATIONS.md) covers any number of errors.
 The [full decision tree](adaptive.json) attains ten replies on the
 smallest bank that makes full recovery possible.
 
-The [next experiment](../task_equivalence/README.md) learns when
+The [next experiment](../../geometry/task_equivalence/README.md) learns when
 different settings can use one command. It gives the exact installation
 cost and shows [why two placements with 95 observers can need different
-numbers of replies](../task_equivalence/PLACEMENT.md).
+numbers of replies](../../geometry/task_equivalence/PLACEMENT.md).
 
 This answers the [frozen question](PROTOCOL.md) at `239aa25d`. It assumes
 31 possible common drifts d from -15 through 15, 93 registered copies,
@@ -80,7 +80,7 @@ Its current single hits on the two inputs and the composed input
 give commands i, j and s. For k = 1 the pair (i,j) on the composed
 input tests whether z+B vanishes. For k = 2,4,8,16,32 repeat (i,j)
 k times and append 65-k copies of s. This tests whether k(z+B)
-vanishes by the earlier [multiple lemma](../composition_audit/Composition.lean).
+vanishes by the earlier [multiple lemma](../../instruments/composition_audit/Composition.lean).
 These comparisons are enough for any predicate. A reversed orientation
 exchanges levels five and six. [The implementation](predicate.py)
 selects a comparison tree minimizing the worst sum of comparison lengths
@@ -93,7 +93,7 @@ modulo 64 as an odd unit times the canonical representative of its
 level (zero for level six). Multiply every command effect of a fixed
 permutation by this unit. All input, pulse and composition expressions
 then scale by that same unit. Every zero test is unchanged, as in
-[transported and invisible](../composition_audit/Composition.lean).
+[transported and invisible](../../instruments/composition_audit/Composition.lean).
 This choice is simultaneous for the 62 settings because private inputs
 and post-training permutations are unconstrained across peers.
 [The check](purchases.py) verifies all 5,766 local instances.

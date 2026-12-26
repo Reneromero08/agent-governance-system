@@ -82,7 +82,7 @@ the consistency of the edge labels in 64/64 tests. The repetitions check
 invariance to names. They are presentations of one graph. [Counts and
 receipts](results.json)
 
-Binary occupation creates the cube. The [Maass experiment](../automorphic_instruments/spectral_140_150/README.md)
+Binary occupation creates the cube. The [Maass experiment](../../../automorphic_instruments/spectral_140_150/README.md)
 uses a different state space and supplied modular symmetry. Neither
 experiment identifies a gravitational singularity with a hypercube.
 

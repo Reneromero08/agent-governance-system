@@ -24,7 +24,7 @@ correct logical predictions. The longest observed delay was 18.
 
 ## What was measured
 
-This follows the [anonymous pulse experiment](../blind_refinement/README.md).
+This follows the [anonymous pulse experiment](../../instruments/blind_refinement/README.md).
 The local observer can reset a simulated primitive sum and choose a
 command on an unlabeled tray. One stored command, the anchor, originally
 gave a hit at zero displacement. A task tests that same command after

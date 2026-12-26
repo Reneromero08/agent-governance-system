@@ -14,7 +14,7 @@ OFF-FRAME: resolves the addressed private setting
 
 ## Setup and costs
 
-Use the binary trees of the [preceding study](../collective_obstruction/AUDIT.md).
+Use the binary trees of the [preceding study](../../geometry/collective_obstruction/AUDIT.md).
 There are r >= 3 designated low families A_i, their r distinct partners
 B_i and other families. The total n is the first power of two at least
 4r. Every family has two settings. Every observer knows its own private
@@ -308,7 +308,7 @@ with no claim of unrestricted average optimality.
   strings each. Adaptive deployments check both partner outcomes and
   every bit string of every final batch, including possible excess
   strings in the outer bound.
-* The prior independent [replay](../calibration_stock/replay_stock.py)
+* The prior independent [replay](../../phase/calibration_stock/replay_stock.py)
   checks every reachable target path on the enlarged letter supports,
   copy counts, uniqueness and each possible single faulty copy,
   including unused copies. Program counts include repeated controls.

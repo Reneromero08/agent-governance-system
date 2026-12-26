@@ -52,7 +52,7 @@ claims concern installed copies. The search may be expensive.
 For each such target ask up to f+1 membership questions. All no
 answers eliminate it. On the first yes after r negatives the owner
 has at most f-r errors left and everyone else still in the game has
-at most f-1. Use the [marker finish](../observer_capacity/AUDIT.md#attaining-the-bound)
+at most f-1. Use the [marker finish](../../geometry/observer_capacity/AUDIT.md#attaining-the-bound)
 with this owner last. It has at least 2(f-r)+1 copies remaining.
 Every other remaining family has at least 2(f-1)+2. When f=0 the yes
 simply requires reading that owner's private bit. All these tests are
@@ -189,7 +189,7 @@ Distinct ordinary targets with identical vectors cannot both stay
 on the same honest path, so one representative suffices.
 
 Two low families must have disjoint supports somewhere outside
-that pair by [Inventory.cover](../calibration_stock/Inventory.lean).
+that pair by [Inventory.cover](../../phase/calibration_stock/Inventory.lean).
 Discard conflicting low allocations and peers incompatible with a
 low informative family. The [fiber bound](../peer_projection/AUDIT.md#searching-the-game)
 limits each child's count further. Along a line differing only at
@@ -315,7 +315,7 @@ not used to choose questions.
   cost search, cube classification and Python execution are separate
   arguments or checks. The kernel certificate ends at the paid private
   decision. No formal equivalence between Python and Lean is claimed.
-* The [tape transport](../observer_capacity/shells.py) carried anonymous
+* The [tape transport](../../geometry/observer_capacity/shells.py) carried anonymous
   inputs and controllers. A fault changes a reply without permanently
   changing calibration. The result leaves open efficient search on
   larger alphabets and how much of the reduction survives when an

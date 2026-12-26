@@ -138,7 +138,7 @@ otherwise. Axis witnesses and a distinguished origin are unnecessary.
 If no ordinary peer is low, the m extras alone pay at least three.
 Otherwise that low peer conflicts with each observer. Outside either
 pair every receiver can give a common letter, so both observers need
-at least b copies by [Inventory.cover](../calibration_stock/Inventory.lean).
+at least b copies by [Inventory.cover](../../phase/calibration_stock/Inventory.lean).
 This proves the base price. An improvement over the higher price would
 require **every** ordinary peer low and both observers exactly at b.
 
@@ -357,7 +357,7 @@ and with arbitrary interleaving.
   of one through three peers with varying allowances. These totals
   count replayed assignments, including repeats across controllers.
 * Anonymous tables and plans passed through the inherited
-  [catalytic tape](../observer_capacity/shells.py). The records include
+  [catalytic tape](../../geometry/observer_capacity/shells.py). The records include
   the tape receipts, input hashes and replay digests. The [kernel audit](proof.py)
   verified 126 declarations and checked their axiom lists. It does not
   run the search inside Lean. The finite mapping from the geometric

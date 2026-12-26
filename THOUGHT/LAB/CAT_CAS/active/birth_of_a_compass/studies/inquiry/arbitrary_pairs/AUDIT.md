@@ -274,7 +274,7 @@ applying that predicate locally.
 [Experiment](experiment.py) reuses the frozen anonymous records,
 decodes them from restored tape and regenerates these lists. It
 replays both orientations and every partner-answer string through
-[the existing deployment check](../calibration_stock/replay_stock.py).
+[the existing deployment check](../../phase/calibration_stock/replay_stock.py).
 The 65,486,848 assignments include each target with no fault or
 one fault at each installed copy, including unused copies. The
 [replay receipt](results.json) counts 4,428 tape loans. The generic

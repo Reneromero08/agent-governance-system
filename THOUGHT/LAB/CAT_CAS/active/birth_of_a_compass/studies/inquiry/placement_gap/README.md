@@ -15,7 +15,7 @@ Revealing the whole world immediately after the purchase still costs
 those extra 30 copies.
 
 This is an adversarial example in the finite [Compass calibration
-game](../blind_supports/README.md). It tests what an observer has
+game](../../cooperation/blind_supports/README.md). It tests what an observer has
 learned when every plausible explanation predicts the same optimum.
 Knowing the answer to "how much?" can leave "where?" unresolved.
 

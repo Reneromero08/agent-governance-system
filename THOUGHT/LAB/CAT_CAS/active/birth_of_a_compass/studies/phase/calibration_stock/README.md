@@ -12,7 +12,7 @@ OFF_MOONSHOT: synthetic binary hierarchies with local frequency lists and reliab
 original eight-family tree it can keep every surviving wiring hidden
 through deployment using one more copy in the worst case, provided it
 can relocate an existing copy. If placements are fixed it needs two
-more. The [previous study](../wiring_invariance/README.md) supplied
+more. The [previous study](../../cooperation/wiring_invariance/README.md) supplied
 the alternative of asking one extra question on 16 of 315 wirings.
 
 A larger example exposes a limit of pairwise geometry. With 16 families
@@ -146,7 +146,7 @@ a two-block replay at 122 versus 124 copies. These are results for the
 specified calibration answers. The best worst-case calibration tree
 for 16 families remains open.
 
-The [cycle experiment](../collective_obstruction/README.md) extends
+The [cycle experiment](../../geometry/collective_obstruction/README.md) extends
 this example to every group size from three upward. In that construction,
 the extra cost of identical transcripts is determined by which directed
 cycles of ambiguity survive calibration.

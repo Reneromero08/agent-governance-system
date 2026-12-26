@@ -9,7 +9,7 @@ BRANCH_STATUS: OPEN
 OFF_MOONSHOT: finite command trays, reliable training and one erroneous observer
 
 The [fixed plan](README.md) asks all 93 to 108 observers. This
-exploratory follow-up reuses the [address tree](../fault_depth/ADDRESS.md)
+exploratory follow-up reuses the [address tree](../../cooperation/fault_depth/ADDRESS.md)
 to give a working command in **at most ten binary replies** on the
 same minimum expanded bank. One arbitrary reply may be wrong.
 

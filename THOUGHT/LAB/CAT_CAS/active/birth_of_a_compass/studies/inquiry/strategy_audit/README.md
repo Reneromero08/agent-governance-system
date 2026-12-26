@@ -21,7 +21,7 @@ OFF_MOONSHOT: finite reversible sign worlds outside Wall 2
 
 ## A question that mattered 19 sensors later
 
-The [previous experiment](../prior_revision/README.md) showed how to
+The [previous experiment](../../memory/prior_revision/README.md) showed how to
 hide changes from a deterministic buyer. We built those worlds again,
 before drawing any private test actions. They conceal changes at the site
 chosen by the original buyer following its own stationary history.

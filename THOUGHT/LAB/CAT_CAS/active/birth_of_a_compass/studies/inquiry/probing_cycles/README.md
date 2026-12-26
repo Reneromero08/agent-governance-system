@@ -17,7 +17,7 @@ average.
 
 ## What the observer gets
 
-Start with the [cycle experiment](../collective_obstruction/README.md).
+Start with the [cycle experiment](../../geometry/collective_obstruction/README.md).
 The old controller could already identify a family and its private
 setting while the wiring changed at every reply. Keep that purchase
 fixed. The new job is to give identical deployment transcripts for the

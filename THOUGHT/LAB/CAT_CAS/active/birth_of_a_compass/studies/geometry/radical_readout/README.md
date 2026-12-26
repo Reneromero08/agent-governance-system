@@ -43,7 +43,7 @@ files is imported or assumed here.
   a separate finite test.
 - `ExtendedRiemannHypothesis.lean` concerns Dedekind zeta functions of
   number fields. These statements give no error certificate for predicting
-  the fourth Maass zero in the [160–170 trial](../automorphic_instruments/spectral_160_170/README.md).
+  the fourth Maass zero in the [160–170 trial](../../../automorphic_instruments/spectral_160_170/README.md).
 
 For a square-free product $N$ of our allowed primes, each supported integer
 $x$ has $\operatorname{rad}(x)=\gcd(x,N)$. For $N=210$ this is a

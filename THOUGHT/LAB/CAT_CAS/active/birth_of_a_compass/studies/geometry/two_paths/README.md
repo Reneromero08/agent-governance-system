@@ -94,13 +94,13 @@ across wirings at fixed target and faults.
 
 ## Follow-up
 
-[Faulty observations](../blind_supports/README.md) removes the
+[Faulty observations](../../cooperation/blind_supports/README.md) removes the
 supplied support table and checks when a controller can certify a
 minimum purchase before it knows every signal.
 
 ## Reproduce
 
-* [Registration](PROTOCOL.md) at `d8686b66` and [earlier equivalence](../ambiguous_peers/README.md).
+* [Registration](PROTOCOL.md) at `d8686b66` and [earlier equivalence](../../cooperation/ambiguous_peers/README.md).
 * [Results](results.json) cover 46,224 second orders and 10,971,120
   subset checks. Deployment is separate. The main run tested 34 full
   panels and 350 restrictions, plus the twelve-target retry.

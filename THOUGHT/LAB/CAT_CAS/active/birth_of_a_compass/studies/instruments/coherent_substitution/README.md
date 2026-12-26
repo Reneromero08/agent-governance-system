@@ -13,8 +13,8 @@ When the substitute also determines the effects of every change, an
 honest world producing that same report has an identical transcript.
 
 [Protocol](PROTOCOL.md) · [Run](results.json) · [Follow-up](followup.json) ·
-[Lean development](../selective_resolution/Resolution.lean) ·
-[FormalGen receipt](../selective_resolution/verification.json)
+[Lean development](../../inquiry/selective_resolution/Resolution.lean) ·
+[FormalGen receipt](../../inquiry/selective_resolution/verification.json)
 
 ## One example
 
@@ -72,7 +72,7 @@ evidence that a physical apparatus has this property.
 ## Frozen test
 
 Commit `ed88a5e4` froze the comparison before evaluating it. The exact
-[Budgeted Trust](../budgeted_trust/README.md) cohort has 32,000
+[Budgeted Trust](../../memory/budgeted_trust/README.md) cohort has 32,000
 presentations, 3,200 substitutions, 28,800 clean cases, 16 seeds and just
 six distinct cap-two pairs in both directions. These are repeated
 synthetic trials. A substitution changes two exponents together. Every

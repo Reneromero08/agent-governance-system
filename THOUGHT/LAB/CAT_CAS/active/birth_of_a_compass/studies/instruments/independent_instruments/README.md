@@ -18,7 +18,7 @@ OFF_MOONSHOT: finite reversible sign worlds outside Wall 2
 
 ## What counts as agreement
 
-Four data bits give 16 states. The [old sensor](../blind_geometry/README.md)
+Four data bits give 16 states. The [old sensor](../../geometry/blind_geometry/README.md)
 reports relative signs and confuses each state with its opposite.
 A new instrument succeeds if its output is stable across all 16 starting
 values of borrowed memory and, with the old reading, distinguishes all
@@ -147,13 +147,13 @@ in the main runs, so these probabilities are not p-values.
 
 ## Lab connections and verification
 
-The [Lab dependency query](../../../../_refactor/GRAPH.md) traced the
-[earlier atlas](../geometry_of_knowability/atlas.py) to the shared
-[formula](../../../../_lib/formula.py). Neither new learner imports it.
-The earlier [Q34 report](../../../../FORMULA/baselines/v2_2/q34_platonic/VERDICT.md)
+The [Lab dependency query](../../../../../../_refactor/GRAPH.md) traced the
+[earlier atlas](../../geometry/geometry_of_knowability/atlas.py) to the shared
+[formula](../../../../../../_lib/formula.py). Neither new learner imports it.
+The earlier [Q34 report](../../../../../../FORMULA/baselines/v2_2/q34_platonic/VERDICT.md)
 compares spectra and correspondence on common anchors. The swap
 control asks directly which partitions the same spectrum can support.
-[Complementary observers](../complementary_observers/README.md) used
+[Complementary observers](../../geometry/complementary_observers/README.md) used
 matched rows to make joint predictions. Here correspondence is withheld
 until evaluation. These are methodological connections, with no claim
 of revalidating the earlier embedding results.

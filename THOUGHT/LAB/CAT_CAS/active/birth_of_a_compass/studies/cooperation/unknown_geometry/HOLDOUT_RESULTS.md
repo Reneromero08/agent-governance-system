@@ -40,7 +40,7 @@ no pulse claim for the added level.
 
 A mixed group has more than one optimal worst-case reply count.
 
-* [GEOM-02](../../../../HORMIGUA_MESSAGE_BOARD.md) suggested retaining
+* [GEOM-02](../../../../../../HORMIGUA_MESSAGE_BOARD.md) suggested retaining
   two levels of splits from the root, with the number of families and
   sibling pairs below each branch at the cut. Eleven groups broke at
   size 14, six at 24 and five at 25. One size-14 example leaves two

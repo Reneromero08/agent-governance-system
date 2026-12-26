@@ -4,7 +4,7 @@
 started by choosing a measurement in a small world with known rules. Its latest
 test predicted the effects of previously untried edits to archived CatOS models.
 
-**[Browse the five sections](00_Browse/README.md)** · [Search the archive](COMPASS.html) · [Compare 103 and 104](00_Browse/04_Gates/103-104_Prediction.md)
+**[Gold nuggets & museum guide](GOLD_NUGGETS.md)** · **[Browse the five sections](00_Browse/README.md)** · [Grouped reports catalog](knowability_reports/CATALOG.md) · [Search the archive](COMPASS.html) · [Compare 103 and 104](00_Browse/04_Gates/103-104_Prediction.md)
 
 | Find | Open |
 |---|---|

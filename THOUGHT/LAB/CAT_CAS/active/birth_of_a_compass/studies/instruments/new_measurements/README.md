@@ -9,7 +9,7 @@ BRANCH_STATUS: OPEN
 OFF_MOONSHOT: exact synthetic measurements on primitive sums
 
 **The first instrument the Compass built used 2 twice.** In the
-[previous experiment](../shared_world/README.md), adding prime 59 exposed
+[previous experiment](../../geometry/shared_world/README.md), adding prime 59 exposed
 twelve shifted sums. Here the controller received the original prime
 panel through 53 and no suggested next width. A pair of stages of width
 2 exposed all twelve shifts, even after multiplying each shift by 59.
@@ -161,7 +161,7 @@ For each source we ran both zero shift and the nonzero shift
 $\operatorname{lcm}(2,\ldots,97)$ without a bound. All 128 matched
 comparisons across 32 sources and four policies returned identical
 transcripts within each pair and abstained. This remains an unavoidable
-limit for those instruments, as in the [adaptive relay proof](../shared_world/SharedWorld.lean).
+limit for those instruments, as in the [adaptive relay proof](../../geometry/shared_world/SharedWorld.lean).
 Zero shift under a valid bound means equal numerical sums. Even that
 does not establish that two observers touch one physical register.
 

@@ -42,7 +42,7 @@ in `test_correction_of_a_multiple`.
 
 ## What the observer was given
 
-[Hidden timescale](../hidden_timescale/README.md) required us to
+[Hidden timescale](../../phase/hidden_timescale/README.md) required us to
 expand a range after the run. In this [registered experiment](PROTOCOL.md),
 commit `b4d8df73`, the rule decides during the run, before any answer
 labels are available. We supplied the three ranges, switch-parity

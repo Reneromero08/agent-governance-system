@@ -84,7 +84,7 @@ number of low members in L. We need two inequalities.
 
     2 B(c_i,f) + d(L_i) + e_i(L_i) <= 2^c_i.
 
-The [old volume argument](../observer_capacity/AUDIT.md#a-volume-bound-with-adaptive-questions)
+The [old volume argument](../../geometry/observer_capacity/AUDIT.md#a-volume-bound-with-adaptive-questions)
 charges the two private settings of i their remaining ball volumes
 and each peer one unit when its lives sum to more than its remaining
 copies. Lives count remaining errors plus one when possible, zero
@@ -257,7 +257,7 @@ strategy can now put that peer last. All ordinary peers have
   search and full correctness of the executable upper algorithm
   are separate mathematical and program checks. The catalytic tape
   transported the anonymous inputs and policies using the previous
-  [loan apparatus](../observer_capacity/shells.py).
+  [loan apparatus](../../geometry/observer_capacity/shells.py).
 
 carrier: catalytic_tape
 geometry: unions of live supports, coordinate words and a common baseline

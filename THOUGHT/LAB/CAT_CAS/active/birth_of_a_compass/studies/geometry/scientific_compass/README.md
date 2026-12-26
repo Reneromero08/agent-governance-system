@@ -44,7 +44,7 @@ the time. An incorrect answer remains possible until unanimity.
 
 ## What the formula gets right and misses
 
-We kept the [original Compass definitions](../PROTOCOL.md#L88).
+We kept the [original Compass definitions](../../../PROTOCOL.md#L88).
 E is mean absolute vote bias. Dispersion is the standard deviation of
 its magnitude, floored at the inverse number of frames. The participation
 dimension Df comes from the second moment of the conditional means of
@@ -65,11 +65,11 @@ plan offering some evidence on every draw. The certainty goal prefers
 the plan whose strongest outcomes are more frequent. Taking log R also
 preserves the order. A fixed ranking cannot get both decisions right.
 
-This is a scope test of the [shared scalar](../../../../_lib/formula.py)
+This is a scope test of the [shared scalar](../../../../../../_lib/formula.py)
 with these inputs. We compare mutual information between replies as a
 coupling proxy, the excess of joint over individual question information,
 and expected dissent from an independently sampled compatible alternative.
-These are related to Q6 and [Q32's earlier controls](../../../../FORMULA/baselines/v1/questions/critical_q32_1670/reports/Q32_NEIGHBOR_FALSIFIER_DATA_TRAIL.md#L27).
+These are related to Q6 and [Q32's earlier controls](../../../../../../FORMULA/baselines/v1/questions/critical_q32_1670/reports/Q32_NEIGHBOR_FALSIFIER_DATA_TRAIL.md#L27).
 The experiment makes no identification with IIT Phi or the semantic
 neighbor test J. On silent singles the excess equals joint information.
 More generally it may be negative.

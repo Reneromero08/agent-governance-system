@@ -72,7 +72,7 @@ a pair, any q works and a = 1. With the same ball volume as before,
 
 **Necessity.** Each peer needs at least 2f+1 copies. Let d peers
 have exactly this many. Any two of those peers must have disjoint
-supports at a third receiver by [Inventory.cover](../calibration_stock/Inventory.lean).
+supports at a third receiver by [Inventory.cover](../../phase/calibration_stock/Inventory.lean).
 Only q can do this, so d <= a.
 
 The [volume proof](AUDIT.md) still works with pairwise overlap.
@@ -220,7 +220,7 @@ for r in (2, 3):
   in installed copies. The exact price for several informative
   receivers remains open in general.
 
-The [distributed study](../distributed_capacity/README.md) prices
+The [distributed study](../../cooperation/distributed_capacity/README.md) prices
 multiple coordinate observers with a directed graph of dependencies.
 It includes a matched comparison with either or both signals hidden.
 

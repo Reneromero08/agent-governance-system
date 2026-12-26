@@ -11,7 +11,7 @@ OFF-FRAME: resolves the addressed private setting
 
 ## What the buyer hears
 
-Use [the earlier physical rules](../blind_supports/AUDIT.md).
+Use [the earlier physical rules](../../cooperation/blind_supports/AUDIT.md).
 There are m = 2k ordinary targets, k >= 2, plus two addressed
 observers A and B. The observers are themselves possible targets.
 Each location has two private settings, distinguishable only there.
@@ -61,7 +61,7 @@ pair merely because it overlaps in an artificial union table.
 
 ### What every individual table costs
 
-The [private bound and conflict rule](../calibration_stock/Inventory.lean)
+The [private bound and conflict rule](../../phase/calibration_stock/Inventory.lean)
 require F at each location. Two distinct locations conflict when
 every third receiver admits a shared letter on the two targets.
 At least one of the pair must have more than F. The observers
@@ -74,12 +74,12 @@ NF+2+h.
 The full target set is connected under support overlap at each
 observer. A has a path and B has two cliques linked by the bridge.
 A substitution cannot remove any of these connections. By
-[TwoPaths.pay](../two_paths/TwoPaths.lean) at least one ordinary
+[TwoPaths.pay](../../geometry/two_paths/TwoPaths.lean) at least one ordinary
 target pays. This also handles the completely confirmed case.
 
 For the upper bound upgrade both observers and the exceptional
 target, or any one target in the clean case. Screen the three by
-membership using the [guarded controller](../ambiguous_peers/AUDIT.md).
+membership using the [guarded controller](../../cooperation/ambiguous_peers/AUDIT.md).
 At a positive answer it can switch to private tests. Otherwise
 f+1 negatives eliminate each screened family, leaving f+1 calls
 at each observer. A splits the two sides of the deleted position.
@@ -149,7 +149,7 @@ the stated growing f. No fixed-alphabet or fixed-f claim follows.
 * [Numerical checks](experiment.py) score every singleton and pair
   out of 64 symbols in each initial cell. They verify both envelopes
   independently, then enumerate every feasible change. A separate
-  [verifier](../two_paths/witness.py) floods the relevant graphs
+  [verifier](../../geometry/two_paths/witness.py) floods the relevant graphs
   and checks leaves, widths, stock and active supports. The ordinary
   prices at m=4,6,8,10,12,16,32,62 are 21,43,53,87,101,129,309,707
   when informed and 22,45,56,91,106,136,324,737 before confirmation.

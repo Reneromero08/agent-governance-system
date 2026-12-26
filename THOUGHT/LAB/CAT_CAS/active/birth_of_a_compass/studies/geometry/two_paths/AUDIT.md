@@ -11,7 +11,7 @@ OFF-FRAME: resolves the addressed private setting
 
 ## Setup
 
-Use the [stock game](../ambiguous_peers/AUDIT.md). There are m ordinary
+Use the [stock game](../../cooperation/ambiguous_peers/AUDIT.md). There are m ordinary
 targets plus two observers. Each family can be the target, each has
 two distinct private settings, and only that family's own receiver
 can distinguish its settings. Every ordinary receiver gives the same
@@ -33,7 +33,7 @@ family in the task and pays for a private membership decision.
 Draw an edge exactly when two ordinary supports overlap in a row.
 A set of size at least two that is connected in both rows cannot be
 split by either observer while all its members need an honest path.
-The [previous equivalence](../ambiguous_peers/Ambiguous.lean) shows
+The [previous equivalence](../../cooperation/ambiguous_peers/Ambiguous.lean) shows
 why this also obstructs a physical strategy that interleaves private
 questions with observer questions.
 
@@ -82,7 +82,7 @@ restricted panels using their actual number of surviving peers.
 
 Pay one extra at each selected ordinary target and each observer.
 Screen those families by membership. A positive reply invokes the
-[proved private sweep](../ambiguous_peers/AUDIT.md#from-the-projection-to-a-physical-plan).
+[proved private sweep](../../cooperation/ambiguous_peers/AUDIT.md#from-the-projection-to-a-physical-plan).
 After f+1 negatives per screened family it is impossible for any
 of those families to be the target. There are d = f+1 copies left
 at each observer. The remaining peers have their entire private
@@ -226,7 +226,7 @@ declines when seven retained peers cannot fit four honest leaves.
 
 The 34 full benchmarks use 83,492 exhaustive assignments plus 34,989
 sampled assignments. Eleven prices also agree with the general
-[optimizer](../ambiguous_peers/resolve.py). The 350 restrictions
+[optimizer](../../cooperation/ambiguous_peers/resolve.py). The 350 restrictions
 use 102,040 exhaustive and 81,685 sampled assignments. They cover
 all nonempty proper subsets at lengths four, six and eight and five
 single-target removals apiece at lengths 12, 16, 24 and 64. The 67

@@ -42,7 +42,7 @@ construction. The rate of such cases in nature remains unknown.
 ## Registered test
 
 The [protocol](PROTOCOL.md) was committed at `7b06521b`. The previous
-[language experiment](../language_growth/README.md) could extend its
+[language experiment](../../instruments/language_growth/README.md) could extend its
 formulas, yet a good fit left many possibilities for unseen positions.
 Here each new six-bit sensor exposes three 16-position faces. A learner
 sees noisy comparisons at those 48 sites and may pay for one more.

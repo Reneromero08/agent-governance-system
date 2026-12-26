@@ -24,7 +24,7 @@ An installed copy answers a binary predicate of that observer's
 letter once. Up to f replies may be inverted. The decision must be
 correct, and for the same target and faults the entire deployment
 transcript must agree across all wirings. This is the earlier
-[identical-transcript requirement](../wiring_invariance/README.md).
+[identical-transcript requirement](../../cooperation/wiring_invariance/README.md).
 Every constructed predicate has a fixed value for each possible
 target over its support, so it also works under switching.
 
@@ -53,7 +53,7 @@ Each family requires at least 2f+1 copies to distinguish its own two
 settings. Call a family at this minimum low. Among the n-1 peers of
 q let d be the number of low families. Two low families need
 disjoint supports at some third receiver by the earlier
-[conflict theorem](../wiring_invariance/Switching.lean). Thus d <= t.
+[conflict theorem](../../cooperation/wiring_invariance/Switching.lean). Thus d <= t.
 If q has c copies we also have
 
     2 B(c,f) + d <= 2^c.
@@ -74,7 +74,7 @@ node, by induction from the leaves.
   letter. Every living external target gives that answer in the
   reference wiring by transcript equality. Both volumes at q stay
   fixed. A charged peer at the queried receiver keeps its unit by
-  [Action.preserve](../blind_deployment/Action.lean), since otherwise
+  [Action.preserve](../../cooperation/blind_deployment/Action.lean), since otherwise
   some continuation lacks enough copies for its private settings.
 * At q sum the two child bounds, each 2^(a-1). The two private
   volumes split exactly by Pascal's recursion. A charged peer

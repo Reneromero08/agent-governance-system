@@ -22,7 +22,7 @@ OFF_MOONSHOT: finite signed probes outside Wall 2
 
 ## The sign the old Compass missed
 
-In [menu 6](../records.jsonl#L7) the question is whether B and E agree.
+In [menu 6](../../../records.jsonl#L7) the question is whether B and E agree.
 Two probes differ in a single sign. Both produce the original feature
 vector (1, 8, 4, 4). A minus below negates an agreement vote.
 
@@ -165,7 +165,7 @@ positions on fresh odd cycles matched the proposed Boolean readout.
 The runs disturbed and restored the tape 440,320 and 523,776 times respectively.
 Separate SHA-256 receipts and costs are in [results.json](results.json).
 The two runs repeat calibration. This is a different measurement budget
-from the [original selector](../README.md).
+from the [original selector](../../../README.md).
 
 ## How the instrument can recognize a limit
 

@@ -23,7 +23,7 @@ OFF_MOONSHOT: finite reversible sign worlds outside Wall 2
 
 ## The question being checked
 
-[Hidden groups](../hidden_groups/README.md) found that calibration
+[Hidden groups](../../geometry/hidden_groups/README.md) found that calibration
 pulses could exclude a comparison. Just 2% bit errors made that rule
 discard valid comparisons. What observation could expose the mistake?
 
@@ -74,7 +74,7 @@ The full check costs 48 readings and eight toggles. The original
 12-tick passive panel costs 72 readings. Together they use the entire
 128-unit budget. Full review measures the structural claim. To issue
 a forecast the learner must spend less on measurement and leave funds
-for two [sequential decisions](../when_to_stop/README.md).
+for two [sequential decisions](../../inquiry/when_to_stop/README.md).
 
 ## First panel and the missed target
 

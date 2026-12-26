@@ -14,7 +14,7 @@ OFF-FRAME: resolves the addressed private setting
 
 ## Model
 
-Keep the [single-observer assumptions](../observer_capacity/AUDIT.md).
+Keep the [single-observer assumptions](../../geometry/observer_capacity/AUDIT.md).
 Every target family has two private settings. Its own receiver sees
 distinct markers, and every other receiver gets an exterior letter
 independent of the setting. All possible letters form a support.
@@ -77,7 +77,7 @@ peers in L_i.
 **One coordinate at a time.** At every receiver p other than i
 there is a common letter possible from i and every exterior peer
 of L_i. At another coordinate receiver it is the baseline. Apply
-the [volume argument](../observer_capacity/AUDIT.md#a-volume-bound-with-adaptive-questions)
+the [volume argument](../../geometry/observer_capacity/AUDIT.md#a-volume-bound-with-adaptive-questions)
 to these candidates alone. Extra candidates outside this list do
 not interfere with the adversarial answer. Thus
 
@@ -131,7 +131,7 @@ We claim
 
 At c = 2f+1 the two private balls fill the binary cube. From this
 width onward M increases by at least one at each step, by
-[Capacity.increment](../observer_capacity/Capacity.lean). It is
+[Capacity.increment](../../geometry/observer_capacity/Capacity.lean). It is
 always even. At width b_i-1 the capacity is below k_i and hence
 at most k_i-2. Each further step down costs at least one more
 possible low peer. This proves the first inequality. For h_i > b_i
@@ -159,7 +159,7 @@ three operations.
 1. Screen each i in F with membership tests. If any test returns
    yes after r negative replies there, the owner has at most f-r
    errors left and every other surviving target at most f-1. Use
-   the [positive branch](../observer_capacity/PACKING.md#exact-price-for-arbitrary-overlaps-at-one-receiver).
+   the [positive branch](../../geometry/observer_capacity/PACKING.md#exact-price-for-arbitrary-overlaps-at-one-receiver).
    After f+1 negative replies the owner is impossible. Retain the
    remaining copies for step 3.
 2. Process all unscreened observers in topological order. Whenever
@@ -190,7 +190,7 @@ for different labels have disjoint positions. A label with u tests
 and a hits in its own block disagrees with u+T-2a indicator replies
 when T are positive overall. A viable label must have disagreements
 at most its allowance. If strictly below, it is unique by the
-[marker distance argument](../observer_capacity/AUDIT.md#attaining-the-bound).
+[marker distance argument](../../geometry/observer_capacity/AUDIT.md#attaining-the-bound).
 This includes the fixed owner's zero-length marker block with
 allowance delta. Otherwise the true label has spent its allowance,
 so an honest membership scan followed by the private bit suffices.
@@ -248,7 +248,7 @@ including when the earlier answer was a lie.
   inversion. These games check the method on small examples where
   the cycle surcharge itself is zero.
 * [Added comparison](comparison.py). Replace each disabled coordinate
-  row by a single exterior letter. The [earlier packing bound](../observer_capacity/PACKING.md)
+  row by a single exterior letter. The [earlier packing bound](../../geometry/observer_capacity/PACKING.md)
   now applies. With one active coordinate the six distinct ordinary
   letters exhaust the possible separation at that observer.
   With neither active only one low peer is possible. The same
@@ -264,7 +264,7 @@ including when the earlier answer was a lie.
   recognition, finite minimization, full constructive strategy and
   agreement with actual Python execution are outside the kernel.
   The tape transports anonymous panels and policies in the same
-  [loan apparatus](../observer_capacity/shells.py) as the previous
+  [loan apparatus](../../geometry/observer_capacity/shells.py) as the previous
   experiment. The clock cost of this procedure is outside the bill.
 
 carrier: catalytic_tape

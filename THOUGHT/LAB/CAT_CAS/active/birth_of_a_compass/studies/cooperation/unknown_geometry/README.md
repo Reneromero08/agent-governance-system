@@ -14,7 +14,7 @@ had 16 possible settings and exactly 26 copies to spend. The best
 guarantees were seven and eight replies. The difference survived
 arbitrary renaming, one bad reply, and replay in the pulse simulator.
 
-The [earlier study](../task_equivalence/PLACEMENT.md) used 31 fixed
+The [earlier study](../../geometry/task_equivalence/PLACEMENT.md) used 31 fixed
 families and varied the actions that would count as success. Here every
 setting has to be recovered exactly. We vary which families exist and
 hide their arrangement. The [protocol](PROTOCOL.md) was recorded in

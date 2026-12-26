@@ -76,7 +76,7 @@ Conversely a complete sequence exhibits every coefficient. With $p$
 labels and $p$ coefficients this means the map is a permutation.
 The proof only needs coprimality of $p$ and $a$ and existence of a root.
 It also applies to composite moduli under those conditions. The earlier
-[prime result](../selective_resolution/Resolution.lean) supplies root
+[prime result](../../inquiry/selective_resolution/Resolution.lean) supplies root
 existence for unused primes.
 
 ## Frozen experiment

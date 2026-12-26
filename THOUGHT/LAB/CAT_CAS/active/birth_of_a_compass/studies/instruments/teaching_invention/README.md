@@ -158,7 +158,7 @@ reproduces the exact instruction at both test widths. These are
 when one strictly contains the other with no intermediate pattern.
 At order j the marked ticks i are exactly the binary subsets of j.
 Indeed each set bit k of j contributes a factor (1 + S^(2^k)).
-The earlier [graph decoders](../blind_geometry/blind.py) both recovered
+The earlier [graph decoders](../../geometry/blind_geometry/blind.py) both recovered
 the 3-, 4- and 5-cubes at widths 8, 16 and 32. At width 16 the full
 diagram has 16 vertices and 32 edges. Removing the supplied single
 mark, which is illegal as a measurement, leaves 15 vertices and 28

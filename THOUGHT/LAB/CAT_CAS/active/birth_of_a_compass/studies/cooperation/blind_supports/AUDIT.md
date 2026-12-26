@@ -85,7 +85,7 @@ component that is connected in the second row. Test that connectivity
 by merging intersecting supports. An empty forced set proves no edge.
 
 Pack disjoint intervals by earliest right endpoint, as in
-[two paths](../two_paths/AUDIT.md). A packing of h forced blocks
+[two paths](../../geometry/two_paths/AUDIT.md). A packing of h forced blocks
 requires h separate peer upgrades and a total premium of at least
 2+h above the private floor. When the two packing counts match, try
 to spend exactly that amount. Any such peer selection has one point

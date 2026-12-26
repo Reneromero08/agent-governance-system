@@ -7,7 +7,7 @@ same distinction is optimal for both. Two separately trained learners
 found that common distinction in 31/32 worlds at step two and 32/32
 at steps four and eight.
 
-The [previous experiment](../independent_instruments/README.md) paid
+The [previous experiment](../../instruments/independent_instruments/README.md) paid
 both observers for persistence. Here one predicts the entire passive
 future. The other chooses a single intervention to earn reward. They
 share dynamics, a one-bit output limit and access to the same latent

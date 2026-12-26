@@ -15,7 +15,7 @@ OFF_MOONSHOT: finite reversible sign worlds outside Wall 2
 
 ## What the buttons do
 
-In [blind geometry](../blind_geometry/README.md), the old sensor reports
+In [blind geometry](../../geometry/blind_geometry/README.md), the old sensor reports
 whether each pair of signs agrees. Reversing every sign preserves those
 answers. A ready-made button supplied the missing distinction. Here that
 button and its partial versions are absent.
@@ -108,7 +108,7 @@ absent distinction. Open devices contain a physical interaction in the
 model that violates this symmetry, even though no one-step reading
 reveals it. The search found a way to use that interaction.
 
-On every open device, the two [previous graph decoders](../blind_geometry/blind.py)
+On every open device, the two [previous graph decoders](../../geometry/blind_geometry/blind.py)
 both recovered the true four cuts up to order and complements from
 2,048 new steps. Both also rejected every matched graph with one switched
 connection. All 96 pairs had identical old transcripts and complete

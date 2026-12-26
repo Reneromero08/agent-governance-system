@@ -84,7 +84,7 @@ interpretations are outside that certificate.
 
 ## Catalogue run at cap two
 
-The earlier [radical readout](../radical_readout/README.md) motivated
+The earlier [radical readout](../../geometry/radical_readout/README.md) motivated
 the [frozen comparison](PROTOCOL.md). We used the published normalized
 S-unit table for the first 16 primes through 53. The panel was already
 known during design. Source SHA-256, arithmetic, distinctness, support,
@@ -154,7 +154,7 @@ They estimate no real-world fault rate.
 | Same fault in both copies | 0 | 24 | 0 |
 | Full exact vector with one substitution | 0 | 0 | 24 |
 
-For the separate [broken detector bank](../diagnosing_ambiguity/README.md),
+For the separate [broken detector bank](../../geometry/diagnosing_ambiguity/README.md),
 the original output was reproduced byte for byte. After each decision the
 evaluator used all six healthy ordinary comparisons on known preparations.
 Among 384 cases with a missed ordinary distinction, 190 successful signed

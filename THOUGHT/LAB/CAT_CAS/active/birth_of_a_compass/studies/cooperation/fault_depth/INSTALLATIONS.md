@@ -34,7 +34,7 @@ the only peer able to separate these two addresses has pivot i.
 Every question at any other pivot gives the same honest response on
 both. Thus 2f+1 copies of each pivot are necessary even for A alone.
 They suffice by majority at each pivot of the earlier
-[five-question strategy](../composition_audit/messages.py), which
+[five-question strategy](../../instruments/composition_audit/messages.py), which
 visits distinct pivots along each path.
 
 Now pair index i with i+16 for i from 0 through 14. Any pivot outside

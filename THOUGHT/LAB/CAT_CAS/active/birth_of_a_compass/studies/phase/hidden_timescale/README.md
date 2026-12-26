@@ -41,8 +41,8 @@ switch effect itself is immediate.
 
 ## What was hidden and what we supplied
 
-[Fresh outcomes](../fresh_outcomes/README.md) tested consecutive
-readings. [Discovery law](../discovery_law/PROTOCOL.md) searched
+[Fresh outcomes](../../inquiry/fresh_outcomes/README.md) tested consecutive
+readings. [Discovery law](../../geometry/discovery_law/PROTOCOL.md) searched
 lags in forecast correlations on paired ports. This experiment asks
 for the fundamental lag and the unknown switch subset together on
 a single sequence of new outcomes. The [protocol](PROTOCOL.md) is

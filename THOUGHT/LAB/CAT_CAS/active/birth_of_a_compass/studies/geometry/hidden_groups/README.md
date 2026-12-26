@@ -21,7 +21,7 @@ OFF_MOONSHOT: finite reversible sign worlds outside Wall 2
 
 ## A map of what remains possible
 
-[Self-calibration](../self_calibration/README.md) showed how a pair
+[Self-calibration](../../instruments/self_calibration/README.md) showed how a pair
 where two forecasts **agree** can calibrate a pair where they
 **disagree**. Both pairs must share an unknown fixed reversal.
 We call a group containing both roles mixed. Knowing a mixed group
@@ -80,7 +80,7 @@ except in the free-map control.
 
 The learner selects the first agreement-disagreement link in visible
 order, measures the agreement first and corrects the disputed reading
-using [the earlier stopping rule](../when_to_stop/README.md). Each tick
+using [the earlier stopping rule](../../inquiry/when_to_stop/README.md). Each tick
 costs six observations from a joint limit of 128. Twelve ticks leave
 56 observations for both stages. The evaluator reuses the same underlying
 world and ordinary votes in every condition. Every registered threshold

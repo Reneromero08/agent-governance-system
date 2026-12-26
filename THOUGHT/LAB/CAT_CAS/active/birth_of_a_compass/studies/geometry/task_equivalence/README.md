@@ -15,7 +15,7 @@ at the first success at each setting would miss this opportunity.
 If a third setting only accepts 9, joining all three would be unsafe.
 Compatibility can fail transitivity.
 
-The [earlier experiment](../fault_depth/README.md) asked for the
+The [earlier experiment](../../cooperation/fault_depth/README.md) asked for the
 composition bit or the exact setting. Here the [task](PROTOCOL.md) is
 to act correctly. The Compass discovers which differences matter from
 repeatable calibration tokens, binary measurements and success bits.
@@ -28,7 +28,7 @@ Calibration, requests, computation and pulses are charged separately.
 | At most ten replies for any task under one error | [Local tree edits and composition](ROUTING.md) |
 | When nine replies suffice in the worst case at minimum stock | [Placement classification](PLACEMENT.md) |
 
-The [hidden geometry experiment](../unknown_geometry/README.md) varies
+The [hidden geometry experiment](../../cooperation/unknown_geometry/README.md) varies
 the families themselves. It gives an installation law for every finite
 binary hierarchy and tests how the arrangement affects reply counts.
 
@@ -38,7 +38,7 @@ There are 31 instrument families. For the algebra, label the 62 settings
 by x = d+15+A, with drift d from -15 through 15 and offset A either 0 or
 32. Label the pivots p = 0 through 30. One instrument can return any
 binary predicate of gcd(64, x-p). Its local alphabet can have seven letters.
-The [physical reduction](../fault_depth/README.md#what-can-a-peer-see)
+The [physical reduction](../../cooperation/fault_depth/README.md#what-can-a-peer-see)
 explains the paid implementation and the worst-case restriction.
 
 A pair x = p, p+32 differs only in family p. Pair two families 16 apart
@@ -54,7 +54,7 @@ arbitrarily wrong replies, the smallest expanded inventory is
 
 * In a hard quartet every action identifies the setting. Restricting
   any adaptive controller to that quartet gives the
-  [earlier impossibility](../fault_depth/INSTALLATIONS.md) at the
+  [earlier impossibility](../../cooperation/fault_depth/INSTALLATIONS.md) at the
   original stock. An extra copy is necessary inside each such quartet.
 * Otherwise choose a pair with a common command. Two local binary
   predicates can give the three classes different nonzero words.

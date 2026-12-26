@@ -33,7 +33,7 @@ different purposes.
 
 1. Find disjoint groups that **must** be connected at both receivers.
    Each forces a separate extra purchase by the
-   [earlier obstruction proof](../two_paths/README.md).
+   [earlier obstruction proof](../../geometry/two_paths/README.md).
 2. Build an actual plan that tolerates **every possible** letter,
    even when several channels could never all be wrong at once.
 3. Stop when that plan costs exactly the lower bound.
@@ -70,7 +70,7 @@ exterior alphabet remains compatible with every finite sequence of
 positive observations. Then only the universal private price can be
 guaranteed.
 
-The [placement experiment](../placement_gap/README.md) tests the converse.
+The [placement experiment](../../inquiry/placement_gap/README.md) tests the converse.
 All compatible tables can agree on the minimum price while requiring
 different purchases to reach it.
 

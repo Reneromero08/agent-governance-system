@@ -82,7 +82,7 @@ In particular, the observer may learn useful facts about the wiring
 from an exact answer even when that answer fails to reduce the
 worst-case question count.
 
-The [capacity study](../observer_capacity/README.md) changes the
+The [capacity study](../../geometry/observer_capacity/README.md) changes the
 panels and the purchase. It finds a different limit when every group
 admits a split but one observer must supply all the distinctions.
 

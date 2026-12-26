@@ -84,7 +84,7 @@ physical runs.
 
 ## Beyond the four-target case
 
-[Two ordered views](../two_paths/README.md) drops the complementary
+[Two ordered views](../../geometry/two_paths/README.md) drops the complementary
 graph assumption. Even with just two possible letters per target
 at each observer, the smallest obstruction can be arbitrarily large.
 Two paths also give a direct way to count the extra copies required

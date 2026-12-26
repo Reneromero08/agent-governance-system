@@ -30,7 +30,7 @@ simulated worlds passed the earlier training and handle selection.
 After 6,000 honest episodes, the observer uses the first handle where
 two forecasts disagree. This test identifies routes at that handle.
 
-[Independent routes](../independent_routes/README.md) could interrogate
+[Independent routes](../../instruments/independent_routes/README.md) could interrogate
 one frozen event repeatedly. [Here](fresh_world.py) the starting input
 can recur, but every reading uses a new four-step future. We restore
 the borrowed control registers after each reading. The observer sees

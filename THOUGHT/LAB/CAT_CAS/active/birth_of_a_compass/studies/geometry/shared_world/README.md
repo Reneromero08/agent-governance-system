@@ -21,7 +21,7 @@ undetermined.
 
 Start with the hidden sum $17+63=80$. Each observer's buttons have been
 shuffled independently. The observers both know the addition rule. Each
-uses the [paired walk](../intervention_calibration/README.md) on local
+uses the [paired walk](../../instruments/intervention_calibration/README.md) on local
 copies to learn which button adds which multiple of 17. At prime 11
 each discovers that coefficient 6 makes the second term divisible by
 11. They see only the bits and their own button labels.
@@ -54,7 +54,7 @@ different initial sums can still communicate perfectly.
 
 Commit `53d15db5` froze the [protocol](PROTOCOL.md) before measurement.
 The 32,000 presentations reuse six synthetic twin pairs in both directions
-from [Coherent substitution](../coherent_substitution/README.md). They
+from [Coherent substitution](../../instruments/coherent_substitution/README.md). They
 contain 3,200 injected substitutions. They are repeated trials on twelve
 underlying rows. Randomized controller labels change by block, observer
 and prime. The observers share the pulse law, meaning of the readings,
@@ -134,7 +134,7 @@ leaking-meter result is specific to the tested interface.
 ## Scope and cost
 
 [Complementary observers](../complementary_observers/README.md) showed
-why pairing observations matters. [Independent routes](../independent_routes/README.md)
+why pairing observations matters. [Independent routes](../../instruments/independent_routes/README.md)
 distinguished shared controls from attachment to the task. Here the
 observers calibrate independently and communicate by changing a sum.
 The experiment grants a joint trial in addition to the local copies.

@@ -1,6 +1,6 @@
 # Can the Compass check its own instrument?
 
-**The offer rejected in [Active inquiry](../active_inquiry/README.md)
+**The offer rejected in [Active inquiry](../../inquiry/active_inquiry/README.md)
 became the best calibration check when only new cases were reversed.**
 The two forecasts agreed on its answer, so it could not choose between
 them. That agreement gave the learner a way to test the instrument on
@@ -22,7 +22,7 @@ OFF_MOONSHOT: finite reversible sign worlds outside Wall 2
 
 ## The experiment
 
-[When to stop](../when_to_stop/README.md) found that repeated evidence
+[When to stop](../../inquiry/when_to_stop/README.md) found that repeated evidence
 could support the wrong forecast under a systematic reversal. The
 [registration](PROTOCOL.md), commit `32e27fd3`, specifies five policies,
 eight reversal patterns and two shuffle controls. Every registered

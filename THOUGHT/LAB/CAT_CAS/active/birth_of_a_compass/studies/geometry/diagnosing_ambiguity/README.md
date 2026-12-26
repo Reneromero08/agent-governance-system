@@ -84,7 +84,7 @@ cannot certify a symmetry.
 These are repeated presentations of 120 pairs with seeded relabelings.
 The policy was programmed with the measurement law. The result measures
 what that knowledge permits under specified failures. The
-[160–170 spectral trial](../automorphic_instruments/spectral_160_170/PROTOCOL.md)
+[160–170 spectral trial](../../../automorphic_instruments/spectral_160_170/PROTOCOL.md)
 separately tests whether reinterpretation and selective purchases help
 when there is no such symmetry certificate.
 

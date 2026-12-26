@@ -32,8 +32,8 @@ These are in-house checks. No independent replication is claimed.
 
 ## An intervention the observers can afford
 
-The [shared-world study](../shared_world/README.md) distinguishes mutual
-influence from physical identity. [Hidden groups](../hidden_groups/README.md)
+The [shared-world study](../../geometry/shared_world/README.md) distinguishes mutual
+influence from physical identity. [Hidden groups](../../geometry/hidden_groups/README.md)
 uses a paid calibration channel. Here the channel measures something
 observers spend. The simulator supplies nonnegative integer balances,
 a fixed hidden partition, simultaneous snapshots, known additive charges,

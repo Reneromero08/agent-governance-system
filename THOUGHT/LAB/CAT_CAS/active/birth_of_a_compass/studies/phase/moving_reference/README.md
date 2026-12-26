@@ -74,8 +74,8 @@ An untrusted sum cannot serve as a universal reference.
 
 ## What is measured
 
-The inputs are the [twelve cap-two sources](../selective_resolution/faults.json)
-from the [earlier pulse setup](../blind_refinement/README.md). A device
+The inputs are the [twelve cap-two sources](../../inquiry/selective_resolution/faults.json)
+from the [earlier pulse setup](../../instruments/blind_refinement/README.md). A device
 starts with one anonymous tray per width 2 through 97. Its live widths
 are those where the first term a of the primitive sum a+b=c is invertible.
 Each of the twelve panels has 62 to 96 live bits. Define z = -b/a modulo

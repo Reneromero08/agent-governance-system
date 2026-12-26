@@ -29,7 +29,7 @@ can invert their replies.
    switching. It keeps the wiring hidden during deployment. The operator
    can still learn the target.
 
-The previous [stock study](../calibration_stock/README.md) found a
+The previous [stock study](../../phase/calibration_stock/README.md) found a
 three-family obstruction. This test generalizes it with two groups
 of r families, A and B. Observer B_i always recognizes A_i as a yes
 on a particular question. Some other families always give no. Draw
@@ -111,7 +111,7 @@ families at minimum stock. The extra seven copies are the largest
 possible difference at this r in the proposed construction. See the
 [short independent argument](AUDIT.md#how-large-can-the-gap-be).
 
-The [calibration follow-up](../probing_cycles/README.md) keeps the
+The [calibration follow-up](../../inquiry/probing_cycles/README.md) keeps the
 245-copy placement on the 11-vertex squares case. Ten additional
 reliable questions make it work with identical deployment transcripts.
 The study proves the worst-case price for its question menu and
