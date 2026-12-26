@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/section_gate.json",
+  "sha256": "e9d09a0de1f153feab8d28ca58ef415511de6ff79cf72f4635cc990558892026",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && python3 -B section_map.py && bash section.sh check && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B section_verify.py",
+  "limits": "New intervention masks on the same twelve archived CatOS V4 blocks and input rows. Reconstructing the effects of an existing precision export. Supplied signed grouping language. One trial, no guarantee on other models, no new production workload, no deployment."
+}
