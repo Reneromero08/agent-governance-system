@@ -78,6 +78,31 @@ class BottleneckPhaseAdapter(nn.Module):
         nn.init.normal_(self.down.weight, std=0.01)
         nn.init.zeros_(self.up.weight)
 
+    @torch.no_grad()
+    def observe_modes(self, basis, gains):
+        """Use the measured directions on both sides of a zero-start adapter.
+
+        The identity gain contributes no residual. Average over teacher
+        positions instead of multiplying gains until BF16 under/overflows.
+        Only for a new temporal calibration, separate from gradient fitting.
+        """
+        if basis.shape != self.down.weight.shape or gains.numel() != len(basis):
+            raise ValueError("mode dimensions disagree with adapter")
+        g = gains.reshape(-1).to(device=self.up.weight.device, dtype=torch.float32)
+        if not torch.isfinite(g).all() or not torch.isfinite(basis).all():
+            raise ValueError("nonfinite temporal input")
+        if not hasattr(self, "_gain_mean"):
+            self.register_buffer("_gain_mean", torch.zeros_like(g), persistent=False)
+            self._observations = 0
+            self.down.weight.copy_(basis)
+        elif not torch.equal(self.down.weight, basis.to(self.down.weight)):
+            raise ValueError("basis changed within calibration")
+        self._observations += 1
+        self._gain_mean.add_((g - 1 - self._gain_mean) / self._observations)
+        self.up.weight.copy_(self.down.weight.float().T * self._gain_mean)
+        if not torch.isfinite(self.up.weight).all():
+            raise ArithmeticError("nonfinite temporal factor")
+
     def forward(self, x):
         return self.up(self.act(self.down(x)))
 

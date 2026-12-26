@@ -14,6 +14,11 @@ retired to recoverable trash in Phase 4; see [ACCOUNTING_REPORT.md](ACCOUNTING_R
 The two benchmark aliases preserve existing commands.
 For model formats use the [weights guide](weights/README.md).
 
+## Direct teacher transfer
+
+- [analytic.py](analytic.py) — Fit and measure each retained teacher correction with a direct solve
+- [test_teacher_paths.py](tests/test_teacher_paths.py) — CPU checks for out-of-span error, truncation and live temporal adapters
+
 ## Project guides
 
 - [README.md](_archive/archives/README.md) — Layer mapping and text generation retired in R3, with source hashes and Git history

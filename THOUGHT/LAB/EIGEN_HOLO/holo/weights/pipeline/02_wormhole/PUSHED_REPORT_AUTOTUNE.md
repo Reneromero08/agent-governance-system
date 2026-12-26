@@ -1,3 +1,12 @@
+> **Historical claim withdrawn.** In AGS commit `738ca0fe2` lines 293–294
+> printed zero and assigned zero without measuring the resulting model.
+> The later `c2004995b` inspected the ideal per-layer delta before storage
+> and truncation. Neither number qualifies a saved student. Use
+> `EIGEN_HOLO.holo.analytic.fit_anchor(A, teacher, base, rank=...)` per
+> layer. It returns the new factor and measured before/after MSE after
+> rounding. Check the reloaded model separately on fresh actions. A
+> direct solve still costs matrix operations and can leave residual error.
+
 # MERA calibration proposal and its limits
 
 **Review on 2026-12-13.** The formula below projects the teacher into the

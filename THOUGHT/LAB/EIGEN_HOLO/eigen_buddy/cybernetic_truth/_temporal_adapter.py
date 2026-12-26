@@ -58,19 +58,10 @@ def main(argv=None):
             adapters[(li, mn)] = adapter
             linear._adapter = adapter
 
-    # Register hooks (same as before)
-    for li in range(24):
-        layer = student.model.layers[li]
-        qa = getattr(layer.self_attn.q_proj, '_adapter', None)
-        oa = getattr(layer.self_attn.o_proj, '_adapter', None)
-        def make_hook(q_adapter, o_adapter):
-            def hook(module, input, output):
-                hs = output[0] if isinstance(output, tuple) else output
-                rest = output[1:] if isinstance(output, tuple) else ()
-                if q_adapter is not None: hs = hs + 0.1 * q_adapter(hs)
-                return (hs,) + rest if rest else hs
-            return hook
-        if qa is not None: layer.register_forward_hook(make_hook(qa, oa))
+    # Apply each correction at its own projection, including narrow K/V.
+    for li, mn in adapters:
+        linear = getattr(student.model.layers[li].self_attn, mn)
+        linear.register_forward_hook(lambda module, inputs, out: out + 0.1 * module._adapter(out))
 
     print(f"  {len(adapters)} adapters ready.", flush=True)
 
@@ -118,7 +109,6 @@ def main(argv=None):
 
             with torch.no_grad():
                 down_w = adapter.down.weight.float()
-                up_w = adapter.up.weight.float()
 
                 # Teacher's error signal at this layer: what student should correct toward
                 # Project teacher hidden state through adapter
@@ -139,13 +129,11 @@ def main(argv=None):
                 max_score = scores.max()
                 if max_score > 1e-6:
                     gains = 1.0 + 0.5 * (scores / max_score)
-                    adapter.down.weight.data = (down_w * gains.unsqueeze(1)).to(torch.bfloat16)
-                    adapter.up.weight.data = (up_w * gains.unsqueeze(0)).to(torch.bfloat16)
+                    adapter.observe_modes(down_w, gains)
                     calibrated += 1
 
     print(f"  Iter 1: calibrated {calibrated}/{len(adapters)} adapters ({time.perf_counter()-t0:.0f}s)", flush=True)
 
-    print(f"  Iter 1: calibrated {n_layers-1} layers via future tapes ({time.perf_counter()-t0:.0f}s)", flush=True)
 
     # Iteration 2: verify convergence
     with torch.no_grad():

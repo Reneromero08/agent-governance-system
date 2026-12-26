@@ -1,3 +1,6 @@
+"""Measured replacement for the retired Infinity solve, plus historical tape helpers."""
+from EIGEN_HOLO.holo.analytic import fit_anchor
+
 def compress_correction_tape(self, output_path=None):
     """
     Exp 10 — rank-1 KV cache compression applied to correction tape.

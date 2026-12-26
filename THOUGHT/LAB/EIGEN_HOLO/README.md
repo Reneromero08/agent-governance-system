@@ -54,3 +54,23 @@ keep [this guide](README.md), the [shared math](low_rank.py) and the
 [coverage checks](test_navigation.py).
 From `THOUGHT/LAB`, run `python3 -IB EIGEN_HOLO/test_navigation.py` to check
 the catalogs, guide links and shared file hashes.
+
+## Find the teacher tools
+
+[Measured one-pass fit](holo/analytic.py) accepts floating point observation,
+target and initial factor matrices. Save the returned factor per layer.
+Loss measures predictions with that factor, including truncation and rounding.
+Check held-out decisions independently. The old [Infinity report](holo/weights/pipeline/02_wormhole/PUSHED_REPORT_AUTOTUNE.md)
+has been corrected. [Projection calibration](holo/weights/pipeline/04_inference/run_calibrate2.py)
+fits Qwen corrections over several rounds. [One-shot memory](eigen_buddy/distill/train/native_hologram.py)
+fits next-token transitions. [Temporal calibration](eigen_buddy/cybernetic_truth/_temporal_real.py)
+uses [observe_modes](eigen_buddy/cybernetic_truth/_components.py) to write a
+residual along observed modes. Neutral gains preserve the base output.
+Earlier down-only runs with a zero output projection provide no evidence
+for teacher transfer. Reload restores the forward mapping. Start new
+calibration from a fresh adapter because the running mean is session-local.
+
+From the Lab with NumPy, PyTorch and pytest, run
+`python -B -m pytest -p no:cacheprovider EIGEN_HOLO/holo/tests/test_teacher_paths.py`.
+The local EigenBuddy student, one-pass protocol and result live under
+`Neo3000/tools/eigen252/` and `Neo3000/lab/OP252.md`.

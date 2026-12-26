@@ -97,12 +97,11 @@ def main(argv=None):
             future_h = t_h[li + 1][0, t + 1, :].float()
 
             with torch.no_grad():
-                down_w = adapter.down.weight.float()
                 mode_scores = F.linear(future_h.unsqueeze(0), Vh).squeeze().abs()
                 mx = mode_scores.max()
                 if mx > 1e-6:
                     gains = torch.where(mode_scores > 0.3*mx, torch.tensor(2.0), torch.tensor(0.1))
-                    adapter.down.weight.data = (down_w * gains.unsqueeze(1)).to(torch.bfloat16)
+                    adapter.observe_modes(Vh, gains)
                     calibrated += 1
 
     print(f"  Calibrated {calibrated} adapter-mode pairs", flush=True)

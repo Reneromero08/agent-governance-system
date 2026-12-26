@@ -12,3 +12,4 @@ finally:
 
 compress_correction_tape = _impl.compress_correction_tape
 decompress_correction = _impl.decompress_correction
+fit_anchor = _impl.fit_anchor

@@ -118,7 +118,6 @@ def main(argv=None):
             current_h = t_hidden[li + 1][0, t, :].float()
 
             with torch.no_grad():
-                down_w = adapter.down.weight.float()
 
                 # Project future hidden state onto Vh (right singular vectors)
                 # This scores which input MODES are relevant for the next token
@@ -137,7 +136,7 @@ def main(argv=None):
                     )
 
                     # Apply gains to adapter bottleneck
-                    adapter.down.weight.data = (down_w * gains.unsqueeze(1)).to(torch.bfloat16)
+                    adapter.observe_modes(Vh, gains)
                     calibrated += 1
 
     print(f"  Calibrated {calibrated} adapter-mode pairs across {seq_len-1} positions", flush=True)

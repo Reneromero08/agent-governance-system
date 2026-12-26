@@ -64,12 +64,11 @@ def main(argv=None):
             for t in range(len(cal_ids)-1):
                 fh = t_out.hidden_states[li+1][0, t+1, :].float()
                 with torch.no_grad():
-                    dw = a.down.weight.float()
                     sc = F.linear(fh.unsqueeze(0), Vh).squeeze().abs()
                     mx = sc.max()
                     if mx > 1e-6:
                         g = torch.where(sc>0.3*mx, torch.tensor(2.0), torch.tensor(0.1))
-                        a.down.weight.data = (dw * g.unsqueeze(1)).to(torch.bfloat16)
+                        a.observe_modes(Vh, g)
 
     def generate(model, prompt, max_tokens=30):
         oracle = TorusOracle(L=16)

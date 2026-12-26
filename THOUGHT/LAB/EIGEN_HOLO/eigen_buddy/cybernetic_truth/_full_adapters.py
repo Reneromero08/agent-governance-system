@@ -65,23 +65,16 @@ def main(argv=None):
             linear._adapter = adapter
 
             # Teacher SVD for mode gating
-            _, _, svd_data[(li, mn)] = projection_modes(getattr(t_attn, mn), K)
+            u, _, vh = projection_modes(getattr(t_attn, mn), K)
+            svd_data[(li, mn)] = (vh, u.T)
 
     n_adapters = len(adapters)
     print(f"  {n_adapters} adapters across {len(projections)} projections x 24 layers", flush=True)
 
-    # Hooks for all adapters
-    for li in range(24):
-        layer = student.model.layers[li]
-        qa = getattr(layer.self_attn.q_proj, '_adapter', None)
-        def make_hook(q_adapter):
-            def hook(module, input, output):
-                hs = output[0] if isinstance(output, tuple) else output
-                rest = output[1:] if isinstance(output, tuple) else ()
-                if q_adapter is not None: hs = hs + 0.1 * q_adapter(hs)
-                return (hs,) + rest if rest else hs
-            return hook
-        if qa is not None: layer.register_forward_hook(make_hook(qa))
+    # Apply each correction at its own projection, including narrow K/V.
+    for li, mn in adapters:
+        linear = getattr(student.model.layers[li].self_attn, mn)
+        linear.register_forward_hook(lambda module, inputs, out: out + 0.1 * module._adapter(out))
 
     # =====================================================================
     # TEMPORAL CALIBRATION
@@ -100,7 +93,7 @@ def main(argv=None):
     # Calibrate adapters using layer hidden states as future tape
     calibrated = 0
     for (li, mn), adapter in adapters.items():
-        Vh = svd_data[(li, mn)]  # (K, in_dim=896 or 128 for K/V)
+        Vh, output_modes = svd_data[(li, mn)]  # (K, in_dim=896 or 128 for K/V)
 
         for t in range(len(cal_ids) - 1):
             # Future tape: hidden state at this layer, position t+1 (always 896-dim)
@@ -122,7 +115,7 @@ def main(argv=None):
                         gains = F.pad(gains, (0, b - len(gains)), value=1.0)
                     else:
                         gains = gains[:b]
-                    adapter.down.weight.data = (down_w * gains.unsqueeze(1)).to(torch.bfloat16)
+                    adapter.observe_modes(output_modes, gains)
                     calibrated += 1
 
     print(f"  Calibrated {calibrated} adapter-mode pairs", flush=True)
