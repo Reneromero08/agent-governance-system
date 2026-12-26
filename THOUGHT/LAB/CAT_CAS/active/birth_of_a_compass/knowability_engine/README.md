@@ -187,3 +187,11 @@ On 12 fresh fields and 252 modes, a different scalar direction per question and 
 One frozen affine record per E20 panel retained every promised field split in five coordinates. Four suffice for all balanced splits. Both dimensions are sharp. Five totals answered 9,016 applicable side queries and all 24,192 signed evaluations within tolerance. The same record admitted collisions for all 2,870 pairs of modes within individual fields. A learned local projection per site preserved 60/62 splits.
 
 **Open.** What happens if the later observer groups the same modes differently? For two partitions into six groups, the exact noiseless mass dimension is eleven minus the number of connected components of their overlap graph. The arithmetic cost of a stable implementation remains open.
+
+### E22 · Can we record before a distinction is named?
+
+[Results](future/REPORT.md) · [Proof and bit bounds](future/LAW.md) · [Chart](future/future.png) · [Replay](future/replay.sh)
+
+The anonymous writer retained every bounded linear question at absolute tolerance 1/8192 on the two calibrated E20 panels. The 756 sealed packets passed 802,872 numerical checks. Each of E21's 2,870 same-field pairs is separated by some prime among 4099 through 6301. Even the 256 groupings by coefficient sign force the full 104 or 146 continuous dimensions at that tolerance. Packed payloads cost 1,396 and 1,966 bits. A later observer still needs correctly bound mode responses.
+
+**Open.** Can the Compass predict a fresh prime-response row from anonymous critical-line calibration alone, before seeing the field key or the target coefficients?

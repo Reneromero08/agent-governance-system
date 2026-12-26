@@ -1,0 +1,14 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "d91ac98eb53b3e1610abef5b0e2332db223ff43297931092d095921392a5fd82",
+  "pin": "2f9e051db4e871cd86613cc51c53b41c3ace446271fdf69a4f659d411db1336b",
+  "mutation_rejected": true,
+  "theorems": [
+    "'E22.contrast_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E22.worst_direction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E22.valid_signs' depends on axioms: [propext, Quot.sound]",
+    "'E22.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E22.common_reply' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E22.inverse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
