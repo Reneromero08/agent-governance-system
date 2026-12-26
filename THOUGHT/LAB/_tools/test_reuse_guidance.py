@@ -11,7 +11,10 @@ def test_scaffold_consults_one_pinned_driver_before_creation(monkeypatch, capsys
     monkeypatch.setattr(Path, "mkdir", lambda *_: pytest.fail("unexpected creation"))
     driver = registry.COMPASS + "active_inquiry/verify.py"
     assert lab.main(["scaffold", "proof", "CAT_CAS/example_study", "--like", driver]) == 0
-    assert f"Consider {registry.FORMAL} · kernel" in capsys.readouterr().out
+    preview = capsys.readouterr().out
+    assert f"Consider {registry.FORMAL} · kernel" in preview
+    assert f"Consider {registry.FORMAL} · verify_pair" in preview
+    assert (registry.FORMAL, "verify_pair") in registry.for_driver(registry.COMPASS + "blind_geometry/verify.py")
     for bad in ("../x.py", "CAT_CAS/no_such_driver.py", "_tools/README.md"):
         with pytest.raises(ValueError):
             scaffold.scaffold("proof", "CAT_CAS/example_study", create=True, like=bad)

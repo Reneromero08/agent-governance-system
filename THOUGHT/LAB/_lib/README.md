@@ -11,6 +11,13 @@ For [registered studies](../_tools/RESEARCH_GATE.md), [paired](experiments/paire
 builds evidence and checks costs, controls and uncertainty for each holdout.
 The research gate and the decision graph use the same comparison function.
 
+For a new Compass chain use [verify_pair](verification/formalgen.py)
+with two ordered (receipt suffix, mechanism filename) bindings. Keep
+the study's kernel, bridge, replay, seal and byte encoder. The runner checks
+both receipts, the parent hash and one certified chain without a write mode.
+Use `ags-graph audit adapters --against CAT_CAS/active/birth_of_a_compass`
+to locate matching drivers. A saved custody check alone does not run Lean.
+
 Use [preflight](verification/preflight.py) to check a complete named
 checklist, canonical JSON digests and ordered TSV blocks. Supply the
 expected checks separately from the report. A missing check, unexpected

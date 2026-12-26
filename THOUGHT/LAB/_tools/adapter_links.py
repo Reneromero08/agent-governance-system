@@ -44,7 +44,10 @@ EXAMPLES = {
         {"_scratch_parent": (GUEST, "scratch_parent")}),
     COMPASS + "active_inquiry/verify.py": (
         "424d786f9065259dc31639c54b02b125e4992211011938c74bea75810d9ee25f",
-        {"kernel": (FORMAL, "kernel")}),
+        {"kernel": (FORMAL, "kernel"), "main": (FORMAL, "verify_pair")}),
+    COMPASS + "blind_geometry/verify.py": (
+        "c81489a55cff4cafaed73e439904475a7bdbab66f28974dcb9f7b9f9ac3955b4",
+        {"main": (FORMAL, "verify_pair")}),
     COMPASS + "automorphic_instruments/one_digit/verify253.py": (
         "f492344dcbdc4fc529b5a599228d6790fbffd6d3a6a8527f5c431c178c096046",
         {"issue": (FORMAL, "issue")}),
