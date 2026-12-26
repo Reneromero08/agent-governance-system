@@ -9,6 +9,7 @@ FORMAL = "_lib/verification/formalgen.py"
 MEASURE = "_lib/experiments/measurements.py"
 ACCOUNT = "_lib/experiments/accounting.py"
 HAAR = "_lib/numerics/haar.py"
+ADAPTER = "_lib/numerics/adapters.py"
 BRIDGE = COMPASS + "neon_compass_aids/knowability_bridge/"
 GUEST = "_lib/runtime/guest.py"
 D07 = "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1"
@@ -18,6 +19,9 @@ CAT_INPUT = "_lib/runtime/cat_cas.py"
 
 # Frozen examples define the syntax on the current interpreter. Names alone are insufficient.
 EXAMPLES = {
+    "EIGEN_HOLO/eigen_buddy/cybernetic_truth/_inference_full.py": (
+        "bf28cb79e82fbda09a7a3b23bb7f6c1374c269a6f4edbf76a8153719b6ba836a",
+        {"make_hook": (ADAPTER, "residual_adapters (layer output, preserves singleton tuples)")}),
     COMPASS + "knowability_reports/rebid_run.py": (
         "3e4c2b84be558d910b9211fa341f06856508d066944a02c45ba1e7f1b54a6a77",
         {"usage": (ACCOUNT, "usage (Linux, monotonic start)"),

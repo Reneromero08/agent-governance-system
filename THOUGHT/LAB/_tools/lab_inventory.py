@@ -14,6 +14,7 @@ PREFIX = "THOUGHT/LAB/"
 AUDITS = {"theorems": None, "history": None, "behavior": None, "decisions": None, "blind": None,
           "adoption": None,
           "adapters": ("certify_lean_source|NumericalTestSpec|TMPDIR|1664525|TARGET_PREFLIGHT_CHECKS|"
+                       "def make_hook[(]q_adapter|"
                        "def (record|save|seal)[(]name,|def record[(]mode,|getrusage|linalg[.]qr[(]|"
                        "relation_marginal_equality_proof|sha256.*read_bytes|[.]read[(]1024|1048576|from _lib.paths import"),
           "preflight": None, "tapes": None,

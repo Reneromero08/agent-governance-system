@@ -45,6 +45,8 @@ def recommendations(kind, relative, like=None):
         tips.append(("_lib/experiments/paired.py", "build"))
     if kind == "blind":
         tips.append(("_lib/experiments/blind.py", "grouping, heldout"))
+    if relative.parts[:2] == ("EIGEN_HOLO", "eigen_buddy"):
+        tips.append((adapters.ADAPTER, "residual_adapters (layer output only)"))
     if relative.parts[0] == "QCAT_HOLO":
         tips.append((adapters.HAAR, "check the wave convention before drawing"))
     if relative.as_posix().startswith(adapters.BRIDGE):

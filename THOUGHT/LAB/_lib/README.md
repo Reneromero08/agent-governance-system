@@ -217,6 +217,13 @@ when comparing implementations.
 
 ## Compass, NEO and Eigen numerics
 
+For Eigen Buddy layer outputs, use
+[`with residual_adapters([(layer, adapter)])`](numerics/adapters.py).
+The default adds `0.1 * adapter(hidden)`, preserves singleton tuples and
+their auxiliary fields, and removes only the handles it installed. Use a
+private model and an out-of-place adapter. Projection hooks have different
+semantics. Keep the original hook for replaying sealed experiments.
+
 Use [`_lib.numerics`](numerics/__init__.py) in new code. The shared routines
 load NumPy and PyTorch only when called. Keep historical drivers in place.
 
