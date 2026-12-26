@@ -718,6 +718,15 @@
       "paragraph": "c29c32f4b80a1bd27d07cc71b1e6a0e34830f661c1e377bc2a1e76522668318c",
       "finding": "Use Memory for named records. Run compass-records to reconstruct nine envelopes in memory with the original byte loans.",
       "reuse": "_lib/evidence/compass.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Q17 geometry gen_transforms covariance spectra eigenspectrum Q20 Q50 Eigen Buddy phase features",
+      "source": "_lib/numerics/geometry.py",
+      "paragraph": "8774c37a94385dde3703a8a971dd7387837595ac6188ea40d5e3478d709f16a5",
+      "finding": "Reuse gen_transforms and get_eigenspectrum for the conventions in the 13-source CPU replay. Keep the 1e-10 floor out of exact rank tests.",
+      "reuse": "_lib/numerics/geometry.py"
     }
   ]
 }

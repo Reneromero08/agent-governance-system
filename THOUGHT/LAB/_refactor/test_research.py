@@ -28,6 +28,7 @@ class SharedMathRoutes(unittest.TestCase):
             "CatOS CW08": "_tools/cw08.py",
             "Compass file protocol": "_lib/experiments/compass.py",
             "Compass evidence envelopes": "_lib/evidence/compass.py",
+            "Q17 geometry": "_lib/numerics/geometry.py",
             "safe experiment capture": "_lib/experiments/__init__.py",
             "standard experiment templates": "_tools/templates/README.md",
             "QCAT proof writer": "_lib/verification/proof.py",

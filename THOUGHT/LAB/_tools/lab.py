@@ -33,6 +33,8 @@ TARGETS = {
     "anonymous": Target("_tools.anonymous_modes", "sealed Compass inputs only"),
     "compass": Target("_refactor.compass_compatibility", "Compass manifest compatibility"),
     "compass-history": Target("_tools.compass_history", "Compass provenance across two FormalGen updates"),
+    "geometry": Target("_tools.geometry_replay", "Q17 transforms and covariance spectra on CPU",
+                       packages=("numpy", "torch")),
     "numerics": Target("_tools.numeric_replay", "pinned numeric helpers on CPU",
                        packages=("numpy", "torch")),
 }

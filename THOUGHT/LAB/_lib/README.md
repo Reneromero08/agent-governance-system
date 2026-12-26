@@ -5,6 +5,16 @@ three starting points. Keep the original implementation for historical
 replays. Before comparing results, match the input representation, estimator
 and numerical conventions.
 
+## Transform and covariance conventions
+
+Use [geometry](numerics/geometry.py) for Q17-style six-feature samples
+and the sample covariance spectrum shared by Q20, Q50 and the model tests.
+Pass independent Python and CPU Torch generators to `gen_transforms` to
+keep another study's random streams intact. `get_eigenspectrum` returns
+descending values floored at 1e-10. Use an unfloored estimator for rank.
+Run `python -B -m _tools.lab run geometry` for parity against 13 pinned
+functions on synthetic inputs. The command never trains a model.
+
 ## Recording and replaying experiments
 
 Start with the [Lab templates](../_tools/templates/README.md) for new work.
