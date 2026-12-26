@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/092",
+  "change": "Discard finite model identification. Challenge the proposed return itself with the real forward service. Turn rejected tests into new inverse tasks with self-generated labels. Induce a local repair program, then learn where to invoke it from its own successes. Charge the sacrificed practice calls.",
+  "objective": "Recover actual interrupted EigenBuddy loans exactly or abstain on unfamiliar senders whose FP64 generation and inverse are unavailable to the receiver.",
+  "metric": "Verified repairs among initially wrong tapes in the two practice batches plus the named target family. First successes are identical across arms. Count the whole practice cost independently per family. See BACKCAST_TEST.md.",
+  "direction": "max",
+  "mechanism": "Self-label via paired consecutive forward tests, induce an integer expression over two receiver trajectories, derive cut labels from that expression, select a transferable cut scorer with evidence-gated EigenBuddy readout. No finite sender roster.",
+  "baseline": "Best per family of endpoint and input reflection, raw residual step, first and last conditioning-consistent cut, most frequent suggested correction, analytic single-shear margin and sign, ablations and rollbacks. Fixed methods can spend the second call repairing even during practice.",
+  "baseline_reason": "One changed additive shear admits a direct reflection at its true cut. Counting candidate votes, ranking by a near boundary or using a fixed-point step may already explain any benefit.",
+  "prediction": "At least 24 held-out exact repairs per family beyond first attempts, a composite operator and a useful learned cut choice, at least 8 net more verified repairs over the strongest external alternative per family including practice, at least 8 over the causal controls.",
+  "falsifier": "Any false acceptance, corrupted replay or remount, missing expression or selector effect, competitive tie, smaller gain or budget overrun closes this mechanism. No local tuning or redraw.",
+  "intervention": "Minimum gain over a first-order grammar, a fixed last cut with the learned expression, and rotation of the endogenous calibration labels. Floor at zero. Record neural, inherited-feature and readout ablations separately.",
+  "negative_control": "Count any accepted tape differing from the judge original, failure to veto a one-tick edit of a valid return, lossless rollback discrepancy, frame or policy discrepancy, or nonzero speculative restoration error.",
+  "uncertainty_method": "Exact paired counts over one archived draw per named fresh model and all registered rows. No extrapolation to a population or hardware.",
+  "min_effect": 8,
+  "min_signal": 8,
+  "max_noise": 0,
+  "caps": {
+    "practice tapes": 1024,
+    "target tapes": 4096,
+    "forward rows": 10240,
+    "policy bytes": 256,
+    "wall seconds": 1200,
+    "peak RSS MiB": 4096
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "euler-backcast-183093",
+    "analytic-backcast-187093"
+  ]
+}
