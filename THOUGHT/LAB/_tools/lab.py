@@ -19,6 +19,7 @@ TARGETS = {
     "qcat-proofs": Target("_tools.qcat_proofs", "QCAT Waves 1-5 complete Lean axiom lists", lean=True),
     "figure": Target("_tools.figure_replay", "Hidden Euler archived PNG byte comparison", packages=("PIL",)),
     "eigen": Target(PROOFS, "Eigen Buddy Boundary Law v5 proof", ("eigen",), lean=True),
+    "eigen-inference": Target("_tools.eigen_parity", "Compass and C-Wall scorer and walk parity"),
     "witness": Target(WITNESS, "catalog history and full local cartridge audit", packages=("numpy",)),
     "witness-lean": Target(WITNESS, "catalogs, cartridges and live proofs",
                            ("--lean",), ("numpy",), lean=True),
