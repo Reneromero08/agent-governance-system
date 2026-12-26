@@ -4,7 +4,7 @@ Founding sub-lab investigating the mathematical bridge between **Computational Q
 
 ## Layout
 
-- [MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md](MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md) - Full hypothesis-to-proof master report (`70/70` zero-Mathlib Lean `4.37.1` theorems across `v4.44`..`v4.46` + `QCAT_HOLO` Waves 1, 2, 3, & 4, cryptographic SHA-256 ledger, and one-command replay).
+- [MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md](MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md) - Full hypothesis-to-proof master report (`80/80` zero-Mathlib Lean `4.37.1` theorems across `v4.44`..`v4.46` + `QCAT_HOLO` Waves 1..5, cryptographic SHA-256 ledger, and one-command replay).
 - [EIGEN_HOLO_QUBIT_HARMONICS_BRIEF.md](EIGEN_HOLO_QUBIT_HARMONICS_BRIEF.md) - Architecture brief on virtual qubits (`n = log2(d)`), Weyl-Heisenberg `Z_q` catalytic harmonics, and Haar-random Polar multiplexing bounds (`1 - beta/4`) for `.holo` v5 and `eigen_buddy` v4.7.
 - [CHARTER.md](CHARTER.md) - Founding hypothesis, 3-regime taxonomy, lineage from `CatOS v4.44`..`v4.46`, and explicit falsification gates.
 - `wave1/` - Wave 1 verified Lean `4.37.1` kernel proofs (`10/10` zero-Mathlib theorems), exact qubit statevector + purification simulator, and JSON receipts:
@@ -23,6 +23,10 @@ Founding sub-lab investigating the mathematical bridge between **Computational Q
   - [qcat_v4_haar_holography_qcspace_obstruction_and_harmonics.lean](wave4/qcat_v4_haar_holography_qcspace_obstruction_and_harmonics.lean)
   - [qcat_v4_haar_qcspace_harmonics_suite.py](wave4/qcat_v4_haar_qcspace_harmonics_suite.py)
   - [qcat_v4_haar_qcspace_harmonics_results.json](wave4/qcat_v4_haar_qcspace_harmonics_results.json)
+- `wave5/` - Wave 5 `512`-virtual-qubit (`128` stacked `.holo` plates, `2^512 ~ 1.34e154` Hilbert space!) Haar-random hyperbolic tensor network exact erasure decoupling & Uhlmann recovery (`F = 0.9994` at `8/128`, `0.9557` at `32/128`), `1,024`-symplectic-bit zero-bond-growth transversal Weyl-Heisenberg harmonics, live `10`-Majorana `SYK-4` traversable wormhole (`+g/-g` gravitational size-winding), and zero-crossing catalytic reusable wormhole double-commutator (`10/10` zero-Mathlib Lean `4.37.1` theorems):
+  - [qcat_v5_hyperbolic_holo_stack_and_wormhole.lean](wave5/qcat_v5_hyperbolic_holo_stack_and_wormhole.lean)
+  - [qcat_v5_hyperbolic_holo_stack_suite.py](wave5/qcat_v5_hyperbolic_holo_stack_suite.py)
+  - [qcat_v5_hyperbolic_holo_stack_results.json](wave5/qcat_v5_hyperbolic_holo_stack_results.json)
 
 ## Honest Complexity Status
 

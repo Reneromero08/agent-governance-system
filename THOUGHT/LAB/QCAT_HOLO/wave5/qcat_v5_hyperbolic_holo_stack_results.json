@@ -1,0 +1,394 @@
+{
+  "suite": "qcat_v5_hyperbolic_holo_stack_and_wormhole",
+  "research_gate": "diagnostic QCAT_HOLO Wave 5 (qcat_v5) 128-vq & 512-vq (128 stacked .holo plates, 2^512 = 1.34e154 Hilbert space) Haar-random hyperbolic tensor network exact erasure decoupling & Uhlmann recovery, 1,024-symplectic-bit zero-bond-growth transversal Weyl-Heisenberg harmonics, 10-Majorana SYK-4 traversable wormhole +g/-g size-winding, and zero-crossing catalytic reusable wormhole double-commutator; C-Wall 0..4 remain OPEN",
+  "c_wall_status": "OPEN",
+  "part1_hyperbolic_holo_stacks": {
+    "hilbert_dim_512vq": "2^512 (~1.34e154)",
+    "tensor_params_512vq_chi8": 163328,
+    "elapsed_512vq_sec": 2.692,
+    "stack_128vq_32plates_renyi2": {
+      "chi_2": {
+        "4_contiguous_12.5pct": {
+          "avg_decoupling_D2": 0.25717,
+          "avg_leaked_I2_bits": 0.315116
+        },
+        "8_contiguous_25.0pct": {
+          "avg_decoupling_D2": 0.19363,
+          "avg_leaked_I2_bits": 0.249083
+        },
+        "12_contiguous_37.5pct": {
+          "avg_decoupling_D2": 0.561316,
+          "avg_leaked_I2_bits": 0.605205
+        },
+        "16_contiguous_50.0pct": {
+          "avg_decoupling_D2": 0.615483,
+          "avg_leaked_I2_bits": 0.687242
+        },
+        "8_random_25.0pct": {
+          "avg_decoupling_D2": 0.227572,
+          "avg_leaked_I2_bits": 0.295275
+        },
+        "12_random_37.5pct": {
+          "avg_decoupling_D2": 0.56577,
+          "avg_leaked_I2_bits": 0.643889
+        }
+      },
+      "chi_4": {
+        "4_contiguous_12.5pct": {
+          "avg_decoupling_D2": 0.071398,
+          "avg_leaked_I2_bits": 0.099403
+        },
+        "8_contiguous_25.0pct": {
+          "avg_decoupling_D2": 0.201492,
+          "avg_leaked_I2_bits": 0.264442
+        },
+        "12_contiguous_37.5pct": {
+          "avg_decoupling_D2": 0.649431,
+          "avg_leaked_I2_bits": 0.714518
+        },
+        "16_contiguous_50.0pct": {
+          "avg_decoupling_D2": 1.02693,
+          "avg_leaked_I2_bits": 1.017018
+        },
+        "8_random_25.0pct": {
+          "avg_decoupling_D2": 0.07481,
+          "avg_leaked_I2_bits": 0.104056
+        },
+        "12_random_37.5pct": {
+          "avg_decoupling_D2": 0.247388,
+          "avg_leaked_I2_bits": 0.318869
+        }
+      },
+      "chi_8": {
+        "4_contiguous_12.5pct": {
+          "avg_decoupling_D2": 0.021296,
+          "avg_leaked_I2_bits": 0.03038
+        },
+        "8_contiguous_25.0pct": {
+          "avg_decoupling_D2": 0.158198,
+          "avg_leaked_I2_bits": 0.211616
+        },
+        "12_contiguous_37.5pct": {
+          "avg_decoupling_D2": 0.58201,
+          "avg_leaked_I2_bits": 0.66003
+        },
+        "16_contiguous_50.0pct": {
+          "avg_decoupling_D2": 1.026247,
+          "avg_leaked_I2_bits": 1.017151
+        },
+        "8_random_25.0pct": {
+          "avg_decoupling_D2": 0.009174,
+          "avg_leaked_I2_bits": 0.013175
+        },
+        "12_random_37.5pct": {
+          "avg_decoupling_D2": 0.062384,
+          "avg_leaked_I2_bits": 0.087303
+        }
+      }
+    },
+    "stack_512vq_128plates_chi8_renyi2": {
+      "16_contiguous_12.5pct": {
+        "tr_E2": 0.141262,
+        "tr_RE2": 0.071731,
+        "decoupling_D2": 0.015579,
+        "leaked_I2_RE_bits": 0.022303
+      },
+      "32_contiguous_25.0pct": {
+        "tr_E2": 0.154229,
+        "tr_RE2": 0.088837,
+        "decoupling_D2": 0.152015,
+        "leaked_I2_RE_bits": 0.204159
+      },
+      "48_contiguous_37.5pct": {
+        "tr_E2": 0.040479,
+        "tr_RE2": 0.033074,
+        "decoupling_D2": 0.63416,
+        "leaked_I2_RE_bits": 0.70855
+      },
+      "64_contiguous_50.0pct": {
+        "tr_E2": 0.177504,
+        "tr_RE2": 0.189183,
+        "decoupling_D2": 1.131598,
+        "leaked_I2_RE_bits": 1.091935
+      },
+      "32_random_25.0pct": {
+        "tr_E2": 0.0,
+        "tr_RE2": 0.0,
+        "decoupling_D2": 0.001858,
+        "leaked_I2_RE_bits": 0.002678
+      },
+      "48_random_37.5pct": {
+        "tr_E2": 0.0,
+        "tr_RE2": 0.0,
+        "decoupling_D2": 0.069954,
+        "leaked_I2_RE_bits": 0.097549
+      }
+    },
+    "stack_512vq_128plates_exact_uhlmann_recovery": {
+      "chi_4": [
+        {
+          "erased_plates": 8,
+          "erased_fraction": 0.0625,
+          "avg_vn_leaked_I1_bits": 0.015105,
+          "avg_trace_dist": 0.062125,
+          "avg_exact_uhlmann_recovery_fidelity": 0.994999
+        },
+        {
+          "erased_plates": 16,
+          "erased_fraction": 0.125,
+          "avg_vn_leaked_I1_bits": 0.040527,
+          "avg_trace_dist": 0.0975,
+          "avg_exact_uhlmann_recovery_fidelity": 0.986475
+        },
+        {
+          "erased_plates": 32,
+          "erased_fraction": 0.25,
+          "avg_vn_leaked_I1_bits": 0.225691,
+          "avg_trace_dist": 0.234403,
+          "avg_exact_uhlmann_recovery_fidelity": 0.921429
+        },
+        {
+          "erased_plates": 64,
+          "erased_fraction": 0.5,
+          "avg_vn_leaked_I1_bits": 0.992017,
+          "avg_trace_dist": 0.48094,
+          "avg_exact_uhlmann_recovery_fidelity": 0.576767
+        }
+      ],
+      "chi_8": [
+        {
+          "erased_plates": 8,
+          "erased_fraction": 0.0625,
+          "avg_vn_leaked_I1_bits": 0.001652,
+          "avg_trace_dist": 0.020219,
+          "avg_exact_uhlmann_recovery_fidelity": 0.999438
+        },
+        {
+          "erased_plates": 16,
+          "erased_fraction": 0.125,
+          "avg_vn_leaked_I1_bits": 0.014718,
+          "avg_trace_dist": 0.059998,
+          "avg_exact_uhlmann_recovery_fidelity": 0.99502
+        },
+        {
+          "erased_plates": 32,
+          "erased_fraction": 0.25,
+          "avg_vn_leaked_I1_bits": 0.127246,
+          "avg_trace_dist": 0.175013,
+          "avg_exact_uhlmann_recovery_fidelity": 0.955736
+        },
+        {
+          "erased_plates": 64,
+          "erased_fraction": 0.5,
+          "avg_vn_leaked_I1_bits": 0.98262,
+          "avg_trace_dist": 0.477671,
+          "avg_exact_uhlmann_recovery_fidelity": 0.583097
+        }
+      ]
+    }
+  },
+  "part2_512vq_transversal_harmonics": {
+    "stacked_holo_plates_N": 128,
+    "local_plate_dim_q": 16,
+    "virtual_qubits_total": 512,
+    "symplectic_catalytic_bits": 1024,
+    "internal_bond_dim_chi": 8,
+    "internal_bond_growth": 0,
+    "trials": 10,
+    "max_global_phase_err": 3.67e-15,
+    "max_full_stack_tensor_restore_err": 7.85e-16,
+    "elapsed_ms": 134.561
+  },
+  "part3a_syk4_traversable_wormhole": {
+    "n_majoranas_per_side": 10,
+    "qubits_per_side": 5,
+    "carrier_majoranas_K": 8,
+    "beta0_peak_R_at_1.5": 1.719815,
+    "beta4_signed_asymmetry_ratio_at_2.5": 3.162,
+    "beta4_signed_asymmetry_ratio_at_4.0": 1.447,
+    "regimes": {
+      "infinite_temp_beta0": {
+        "beta": 0.0,
+        "t_scr": 2.0,
+        "sweep": [
+          {
+            "coupling_g": -4.0,
+            "causal_signal_R_g": -0.552145,
+            "abs_amp": 0.339468
+          },
+          {
+            "coupling_g": -2.5,
+            "causal_signal_R_g": 0.751785,
+            "abs_amp": 0.659016
+          },
+          {
+            "coupling_g": -1.5,
+            "causal_signal_R_g": 1.719815,
+            "abs_amp": 0.861131
+          },
+          {
+            "coupling_g": 0.0,
+            "causal_signal_R_g": 0.0,
+            "abs_amp": 1.0
+          },
+          {
+            "coupling_g": 1.5,
+            "causal_signal_R_g": -1.719815,
+            "abs_amp": 0.861131
+          },
+          {
+            "coupling_g": 2.5,
+            "causal_signal_R_g": -0.751785,
+            "abs_amp": 0.659016
+          },
+          {
+            "coupling_g": 4.0,
+            "causal_signal_R_g": 0.552145,
+            "abs_amp": 0.339468
+          }
+        ]
+      },
+      "thermal_beta2.5": {
+        "beta": 2.5,
+        "t_scr": 2.5,
+        "sweep": [
+          {
+            "coupling_g": -4.0,
+            "causal_signal_R_g": -0.243362,
+            "abs_amp": 0.144577
+          },
+          {
+            "coupling_g": -2.5,
+            "causal_signal_R_g": 0.35693,
+            "abs_amp": 0.29624
+          },
+          {
+            "coupling_g": -1.5,
+            "causal_signal_R_g": 0.7899,
+            "abs_amp": 0.395641
+          },
+          {
+            "coupling_g": 0.0,
+            "causal_signal_R_g": 0.0,
+            "abs_amp": 0.441281
+          },
+          {
+            "coupling_g": 1.5,
+            "causal_signal_R_g": -0.744728,
+            "abs_amp": 0.372776
+          },
+          {
+            "coupling_g": 2.5,
+            "causal_signal_R_g": -0.254918,
+            "abs_amp": 0.294225
+          },
+          {
+            "coupling_g": 4.0,
+            "causal_signal_R_g": 0.286924,
+            "abs_amp": 0.151501
+          }
+        ]
+      },
+      "low_temp_size_winding_beta4.0": {
+        "beta": 4.0,
+        "t_scr": 3.0,
+        "sweep": [
+          {
+            "coupling_g": -4.0,
+            "causal_signal_R_g": -0.090217,
+            "abs_amp": 0.049465
+          },
+          {
+            "coupling_g": -2.5,
+            "causal_signal_R_g": 0.259682,
+            "abs_amp": 0.148407
+          },
+          {
+            "coupling_g": -1.5,
+            "causal_signal_R_g": 0.476182,
+            "abs_amp": 0.248825
+          },
+          {
+            "coupling_g": 0.0,
+            "causal_signal_R_g": -0.0,
+            "abs_amp": 0.276576
+          },
+          {
+            "coupling_g": 1.5,
+            "causal_signal_R_g": -0.356273,
+            "abs_amp": 0.178235
+          },
+          {
+            "coupling_g": 2.5,
+            "causal_signal_R_g": -0.082126,
+            "abs_amp": 0.12644
+          },
+          {
+            "coupling_g": 4.0,
+            "causal_signal_R_g": 0.130518,
+            "abs_amp": 0.065259
+          }
+        ]
+      }
+    }
+  },
+  "part3b_catalytic_reusable_wormhole": {
+    "benchmarks": [
+      {
+        "plate_dim_q": 8,
+        "joint_wormhole_dim": 128,
+        "qubits_crossing_L_to_R": 0,
+        "trials": 20,
+        "errors": 0,
+        "max_harmonic_phase_err": 4.27e-16,
+        "max_wormhole_throat_restore_err": 1.31e-16,
+        "elapsed_ms": 6.386
+      },
+      {
+        "plate_dim_q": 64,
+        "joint_wormhole_dim": 8192,
+        "qubits_crossing_L_to_R": 0,
+        "trials": 20,
+        "errors": 0,
+        "max_harmonic_phase_err": 1.56e-15,
+        "max_wormhole_throat_restore_err": 1.95e-16,
+        "elapsed_ms": 11.85
+      },
+      {
+        "plate_dim_q": 256,
+        "joint_wormhole_dim": 65536,
+        "qubits_crossing_L_to_R": 0,
+        "trials": 20,
+        "errors": 0,
+        "max_harmonic_phase_err": 5.33e-16,
+        "max_wormhole_throat_restore_err": 2.03e-16,
+        "elapsed_ms": 342.827
+      }
+    ]
+  },
+  "part4_lean_4371_verification": {
+    "lean_file": "THOUGHT/LAB/QCAT_HOLO/wave5/qcat_v5_hyperbolic_holo_stack_and_wormhole.lean",
+    "lean_sha256": "cdba9f0972ae1d6067aefca855770907edd1486917ab5e5a9900f3777b2f61fa",
+    "bytes": 43306,
+    "lines": 861,
+    "non_ascii_bytes": 0,
+    "exit_code": 0,
+    "compile_seconds": 5.155,
+    "theorem_count": 10,
+    "has_sorryAx": false,
+    "has_warnings_or_errors": false,
+    "axioms": [
+      "'QCatHoloV5.hyperbolic_stack_exponential_hilbert_compression' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'QCatHoloV5.binary_tree_depth_erasure_resilience_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'QCatHoloV5.decoupling_purity_nonneg_and_zero_iff_decoupled' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'QCatHoloV5.transversal_weyl_stack_zero_bond_growth_phase_sum' depends on axioms: [propext,",
+      "'QCatHoloV5.transversal_weyl_stack_z8_exact_restoration' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'QCatHoloV5.multi_scale_holo_stack_symplectic_capacity_law' depends on axioms: [propext]",
+      "'QCatHoloV5.syk_wormhole_causal_signal_zero_at_zero_and_signed_odd' depends on axioms: [propext,",
+      "'QCatHoloV5.catalytic_wormhole_double_commutator_zq_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'QCatHoloV5.catalytic_wormhole_double_commutator_n_plates_additive' depends on axioms: [propext,",
+      "'QCatHoloV5.catalytic_wormhole_z8_exact_restoration_zw' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "elapsed_seconds": 13.381
+}
