@@ -1,0 +1,27 @@
+# E5 · Build a rival before a single disagreement
+
+Research-Gate: diagnostic exact inference, arithmetic counterexamples and one frozen transfer test. No tuning or deployment claim.
+
+- carrier: software_orbit
+- geometry: positive relations among anonymous prime columns and predictions on withheld norms
+- tape-native loop: carry all locally consistent explanations including no change until an external reply
+- repro: bash replay.sh
+- hardware dependency: none
+
+## What the instrument is given
+
+Use complete primitive positive binary forms of negative discriminant, one row per inverse pair. A reading counts representations modulo simultaneous sign. Supply a shuffled bank containing one maximal order and potentially one smaller order in the same imaginary quadratic field. Supply one shuffled, unlabeled good split prime column for each folded class of the deepest included order. Full coverage is a costly prior. Each such prime is coprime to the discriminants. The source may choose these witnesses from the forms. Report how many it tries. The receiver gets the values alone, without a field, prime label, conductor, ordering, grouping, intervention, eigenbasis, or bad-prime response. In a two-order bank the target may still be the unchanged wave.
+
+Primary test. Find all independent relations among individual rows and construct a positive sum matching each parent, before seeing even one discrepancy in the aggregate. Test every inferred relation off the conductor beyond calibration. Show a second individual row is insufficient. Compare exact elimination with obvious support grouping. The operation space is linear combinations and the assumption of complete orders is supplied. Count this as synthesis inside that space only.
+
+Second test. From those relations, infer every possible hidden order change under a stated prior. Include no change. Before receiving answers, generate a tree of one-bit measurements whose branches predict the hidden conductor or abstain. No forced answer on indistinguishable signatures. The prior permits arbitrary products of primes at least 5 unramified in the base field. The receiver can use multiplicativity at coprime indices and the product of successive class ratios. It has to infer the local numerical rule. The test instrument delivers a single bit from the oriented total at a selected norm with root budget 127. Either order may feed it. Count the cost of assembling that total separately.
+
+## Learning, freeze and controls
+
+* Give the program direct class counts and oriented coefficients at powers through exponent 6 for orders of conductor 1, p and p² with p in {5,7} and D in {−23,−31,−43,−59}. Infer one affine integral rule for the index in 1, p, the maximal-order p coefficient and the repeat flag, allowing their interaction. Search for a binary reading among parity, zero and equality to 1 at powers with stride 1 or 2. Require its response to depend only on whether the new prime is absent, not yet reached, or reached at a given valuation, to agree before the threshold, and to change at the threshold. Reject any training law that fails. This provides the threshold vocabulary. Generalization to new primes, products and greater depths is unproved until analyzed.
+* Invert the learned index using all allowed prime powers, with both unramified local types possible. Treat resulting rival sets as conservative. Solve worst-case binary depth over the allowed measurement family, tie by smaller maximum root then smaller root. Compare first separating prime power, optimal prime powers alone, pure reuse of the old sign, and the direct class ratio law. A strong simple tie or cheaper rule ends any claim of an efficiency advantage.
+* Freeze the source, inference code, learned rule and forecasts before any target reads. The parent investigator knows the test list. The stateless learner receives each bank separately, and no scores or labels. Check row and column permutation invariance. Controls include maximal order alone, deleting a covering column, and matching the anonymous observation for the two alternatives −47 with conductors 5 and 7. Calibration reveals incidence but deliberately withholds the prime numbers.
+* Use D = −47 with f = 5, 7, 25, 35, 49, D = −83 with f = 11, 13, 55, D = −523 with f = 11, 17, 19, 25, 35, D = −39 with f = 11, 25, 35, 49, 125. Also test the four single-order banks. Score both target sides of every pair. Use direct integer counting through norm 128 for every off-conductor relation and directly count all queried norms. At −39 repeat with the pulled-back nonreal order-four mode, independently identified by its class weights. Use CatOS logarithmic derivatives as a separate consistency check. Try to break extension to ramified primes at −39 with f = 3 and to even conductors at −47 with f = 2.
+* Failure means a missed rival, false certainty, false held prediction, an unresolved true instance at budget, or no synthesized relation. Record all omissions and failed controls. One bounded CPU-only run with witness search capped at 256 rows of the integer lattice and 256 horizontal steps per row per class. No new spectral scan and no parent or archival edits. Report calibration, hypotheses, measurements, source assembly and formal costs separately.
+
+The investigator inferred the likely square parity invariant and Sol reviewed it before the run. This is a test of the executable construction and a proof challenge. It cannot establish wholly autonomous discovery or historical priority.
