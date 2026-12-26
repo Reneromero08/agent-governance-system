@@ -22,6 +22,32 @@ def digest(data):
 
 
 class SharedMathRoutes(unittest.TestCase):
+    def test_shared_runtime_and_numeric_routes_require_current_code(self):
+        queries = {
+            "safe experiment capture": "_lib/experiments/__init__.py",
+            "Lean verification QCAT": "_lib/verification/__init__.py",
+            "witness registry": "_tools/witness_replay.py",
+            "Lab launcher": "_tools/lab.py",
+            "Q16 sampling": "_lib/numerics/__init__.py",
+            "weights tensor hashing": "_lib/numerics/__init__.py",
+            "binary determinant bitsliced": "_lib/numerics/__init__.py",
+            "Wave 75 timing": "_lib/numerics/__init__.py",
+            "duplicate short helpers": "_tools/lab_inventory.py",
+        }
+        memory = r.read_registry(r.MEMORY)
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.executescript(r.graph.SCHEMA)
+        for source in set(queries.values()):
+            path = r.LAB / source
+            db.execute("INSERT INTO files(path,sha,tracked) VALUES(?,?,1)",
+                       (str(path), r.graph.digest(path)))
+        for term, source in queries.items():
+            hits = list(r.cards(db, term, cli.valid, memory, set(), implementations=True))
+            self.assertTrue(any(source in hit for hit in hits), (term, hits))
+        db.execute("UPDATE files SET sha=?", ("0" * 64,))
+        self.assertEqual(list(r.cards(db, "Q16 sampling", cli.valid, memory, set(), implementations=True)), [])
+
     def test_registered_helpers_resolve_to_current_sources(self):
         memory = r.read_registry(r.MEMORY)
         db = sqlite3.connect(":memory:")

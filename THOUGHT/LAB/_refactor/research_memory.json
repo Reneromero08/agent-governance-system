@@ -452,6 +452,87 @@
     {
       "questions": [],
       "kind": "reuse",
+      "topics": "safe experiment capture replay JSON immutable output measurements tracked result writers",
+      "source": "_lib/experiments/__init__.py",
+      "paragraph": "4cfc816199ce00e8e95c18e39578c23bf01539161c3ecedd1144ccddecfdbe01",
+      "finding": "Use record(path, value) for comparison. First capture needs check=False and an absent file. Use ags-graph audit writers to locate possible tracked writes.",
+      "reuse": "_lib/experiments/__init__.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Lean verification QCAT CatOS Eigen Buddy axiom reports proof replay wrapped diagnostics",
+      "source": "_lib/verification/__init__.py",
+      "paragraph": "d763d68b6440826c6bc5fdc589c34172d3f42d67304d65fda972b40f92d2733a",
+      "finding": "Use reports() for ordered axiom output. Check every continuation even when the old receipt saved only the first line.",
+      "reuse": "_lib/verification/__init__.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "witness registry CatOS HOLO Eigen Buddy Lean cartridge M4 ALT8 catalog proof evidence",
+      "source": "_tools/witness_replay.py",
+      "paragraph": "a39b2a576577b912637f8cafa0dc4aa67ba66cefd83be0a3ec46d66c058af19d",
+      "finding": "Use ags-graph audit evidence for citations and python -B -m _tools.lab run witness-lean for full local mounts and live proof checks.",
+      "reuse": "_tools/witness_replay.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Lab launcher shared runtime paths import dependencies replay entry points",
+      "source": "_tools/lab.py",
+      "paragraph": "ee7187d35acd9881a6fa8b6360a8039ad7c779fddd2afbd5d08137b18b9e5089",
+      "finding": "Start with python -B -m _tools.lab list. Check prerequisites with check NAME and replay with run NAME.",
+      "reuse": "_tools/lab.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Q16 sampling real sampler NEO Eigen Buddy CatOS rounding float64",
+      "source": "_lib/numerics/__init__.py",
+      "paragraph": "7c4a234284ef2a597779ffcb19efb8241847d244e630c1a671e02ebe3d16f4bc",
+      "finding": "Use sample_q16 with the caller's NumPy generator. Round real values on CPU before transfer. Complex streams have a separate convention.",
+      "reuse": "_lib/numerics/__init__.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "weights tensor hashing PyTorch SHA256 state dict serializer Eigen Buddy",
+      "source": "_lib/numerics/__init__.py",
+      "paragraph": "62b240c28bd882b5d69616903e3e92db3ec6ffb53e987b41687a1855ca35f261",
+      "finding": "Use weights_bytes_and_sha256 for the saved PyTorch byte stream. Model equivalence across serializers needs a separate check.",
+      "reuse": "_lib/numerics/__init__.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "GF(2) binary determinant bitsliced int64 dense matrix GF2 CatOS",
+      "source": "_lib/numerics/__init__.py",
+      "paragraph": "e4f85c609d96a0f36bb6c9fac96b629bf13e80c8777b0f674f80a87bc708d192",
+      "finding": "Use gf2_det for a dense square or det_bitsliced for 64 matrices per word. CPU simulations do not verify GPU behavior.",
+      "reuse": "_lib/numerics/__init__.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Wave 75 benchmark timing quartile IQR median milliseconds",
+      "source": "_lib/numerics/__init__.py",
+      "paragraph": "d7f31396a755570f8f5e157a0294e1fa42184d0c789233d1366dc62654383e31",
+      "finding": "Use timing_summary_ms for the Wave 75 order statistics. Preserve the measurement clock and warmup policy.",
+      "reuse": "_lib/numerics/__init__.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "duplicate short helpers functions shared libraries reuse consolidation refactor",
+      "source": "_tools/lab_inventory.py",
+      "paragraph": "3bea53992d9d9e98f0dad5e31fd8bf07b66b5c67de21600c8154faadb93bddc9",
+      "finding": "Use ags-graph audit helpers --against LANE for matching syntax across names. Check inputs and outputs before reuse.",
+      "reuse": "_tools/lab_inventory.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
       "topics": "prime field modular rank exact rational integer matrix rank_mod",
       "source": "_lib/modular_rank.py",
       "paragraph": "41c40cf119f4f8afec0ee46f2347ad32fe4bb0c2d82bcbae1539543fc52917ce",

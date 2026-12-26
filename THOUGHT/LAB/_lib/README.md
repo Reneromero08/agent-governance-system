@@ -30,6 +30,28 @@ pinned historical receipt, `check_record` checks its fields and
 `historical_lines` compares its stored first lines against live output.
 Keep full reports for new work. See the [replay commands](../_refactor/REPLAY_GUIDE.md#shared-proof-checks).
 
+## Compass, NEO and Eigen numerics
+
+Use [`_lib.numerics`](numerics/__init__.py) in new code. The shared routines
+load NumPy and PyTorch only when called. Keep historical drivers in place.
+
+| Function | Convention |
+|---|---|
+| `sample_q16(n, dim, rng, device, scale=4.0)` | Real Gaussian samples from the caller's NumPy generator, float64 on CPU, ties to even on the 1/65536 grid, then device transfer. Complex samplers use different streams. |
+| `weights_bytes_and_sha256(model)` | Save the ordered PyTorch state dictionary once and hash those bytes. This identifies the serialization. It cannot establish cross-version model equality. |
+| `gf2_rank(matrix)`, `gf2_det(matrix)` | Dense integer input reduced mod 2. Use square matrices for determinants. Use the packed and sparse APIs below for other layouts. |
+| `det_bitsliced(rows)` | A square grid of int64 vectors. Each bit position holds an independent binary matrix. The output retains the input device and the inputs are untouched. |
+| `timing_summary_ms(samples)` | Wave 75 median, upper minus lower indexed quartile and minimum in milliseconds, rounded to three decimals. Supply the measured samples and keep the original clock and warmup policy. |
+
+From the Lab run `python -B -m _tools.lab run numerics`. The
+[CPU comparison](../_tools/numeric_replay.py) reads
+[31 pinned files](../_tools/numeric_sources.sha256), including the imported
+scale, without importing the historical drivers. It checks 15 real samplers,
+four serializers on a synthetic model, ten dense rank and determinant helpers,
+and a timing summary with a synthetic clock. Four packed helpers run on CPU
+with only the allocation redirected. Four Triton popcount definitions receive
+a syntax comparison only. This check makes no GPU or throughput claim.
+
 ## Binary and prime-field rank
 
 All three binary inputs use the same [GF(2) elimination](modular_rank.py).

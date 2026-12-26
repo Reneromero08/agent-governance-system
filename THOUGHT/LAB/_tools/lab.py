@@ -22,6 +22,8 @@ TARGETS = {
                            ("--lean",), ("numpy",), lean=True),
     "anonymous": Target("_tools.anonymous_modes", "sealed Compass inputs only"),
     "compass": Target("_refactor.compass_compatibility", "Compass manifest compatibility"),
+    "numerics": Target("_tools.numeric_replay", "pinned numeric helpers on CPU",
+                       packages=("numpy", "torch")),
 }
 
 

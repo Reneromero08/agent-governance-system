@@ -1,5 +1,6 @@
 """On-demand graph audits over indexed, committed Python. Never import a driver."""
 import ast
+import copy
 from collections import Counter
 from hashlib import sha256
 import json
@@ -11,7 +12,9 @@ import warnings
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
 AUDITS = {"writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
-          "evidence": None, "imports": r"sys[.]path|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]"}
+          "evidence": None, "imports": r"sys[.]path|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]",
+          "numerics": r"def .*([qQ]16|[fF]2|bitsliced|popc64|weights_bytes|median_iqr)",
+          "helpers": "def[[:space:]]"}
 
 
 def _sources(head, indexed, pattern, issues, scope):
@@ -181,6 +184,52 @@ def imports(path, tree, indexed):
                         yield dict(path=path, line=call.lineno, target=target, kind="launcher " + key.value)
 
 
+def functions(path, tree, indexed, *, numeric):
+    """Keep signatures, decorators and operations intact. Normalize only the declared name."""
+    if numeric and path in {"_lib/numerics/__init__.py", "_lib/modular_rank.py", "_tools/numeric_replay.py"}:
+        return
+    for fn in ast.walk(tree):
+        if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        if numeric:
+            name = fn.name.lower()
+            target = "_lib/numerics"
+            if "q16" in name and "sample" in name and "complex" not in name:
+                kind = "sample_q16"
+            elif "det" in name and "bitsliced" in name:
+                kind = "det_bitsliced"
+            elif "f2" in name and ("rank" in name or "det" in name):
+                kind = "check GF(2) layout"
+                target = "_lib/modular_rank.py" if "rank" in name else target
+            elif name == "popc64":
+                kind, target = "static Triton comparison", "_tools/numeric_replay.py"
+            elif name == "weights_bytes_and_sha256":
+                kind = "weights_bytes_and_sha256"
+            elif "median_iqr" in name:
+                kind = "timing_summary_ms"
+            else:
+                continue
+        elif not any(isinstance(x, (ast.Call, ast.BinOp, ast.Compare, ast.AugAssign, ast.Subscript))
+                     for x in ast.walk(fn)):
+            continue
+        anonymous = copy.copy(fn)
+        anonymous.name = "_"
+        signature = sha256(ast.dump(anonymous, include_attributes=False).encode()).hexdigest()
+        if not numeric:
+            target, kind = signature, "same syntax"
+        yield dict(path=path, line=fn.lineno, name=fn.name, sha256=indexed[path], signature=signature,
+                   lines=fn.end_lineno - fn.lineno + 1, target=target, kind=kind)
+
+
+def repeated(sources, files):
+    """Only report helpers found across distinct sources, regardless of length or spelling."""
+    groups = {}
+    for path, tree in sources:
+        for row in functions(path, tree, files, numeric=False):
+            groups.setdefault(row["signature"], []).append(row)
+    return [r for group in groups.values() if len({site["path"] for site in group}) > 1 for r in group]
+
+
 def evidence(files, scope):
     """Only return citations whose pinned catalog and proof bytes agree with the graph."""
     from _tools import witness_replay as registry
@@ -207,8 +256,13 @@ def audit(db, mode, scope=None):
         rows = evidence(files, scope)
     else:
         sources = _sources(head, files, AUDITS[mode], issues, scope)
-        scan = {"writers": writers, "proofs": proofs, "imports": imports}[mode]
-        rows = [row for p, t in sources for row in scan(p, t, files)]
+        if mode == "helpers":
+            rows = repeated(sources, files)
+        elif mode == "numerics":
+            rows = [r for p, t in sources for r in functions(p, t, files, numeric=True)]
+        else:
+            scan = {"writers": writers, "proofs": proofs, "imports": imports}[mode]
+            rows = [row for p, t in sources for row in scan(p, t, files)]
     frequency = Counter(row["target"] for row in rows)
     rows.sort(key=lambda r: (-frequency[r["target"]], r["target"], r["path"], r["line"]))
     return dict(head=head, audit=mode, sources=len({x["path"] for x in rows}), targets=len(frequency),
@@ -230,4 +284,6 @@ def show(db, args):
     yield (f"{args.term} at {report['head'][:9]} | {report['sources']} sources | "
            f"{report['targets']} targets | {len(report['skipped'])} changed or unreadable | static candidates")
     for row in report["inventory"][:args.limit]:
-        yield f"{row['path']}:{row['line']} -> {row['target']} ({row['kind']})"
+        name = " " + row["name"] if "name" in row else ""
+        target = row["target"][:12] if args.term == "helpers" else row["target"]
+        yield f"{row['path']}:{row['line']}{name} -> {target} ({row['kind']})"

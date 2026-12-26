@@ -12,6 +12,7 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 | Trace NEO and CatOS measurements | [Wave and version maps, independent audits](NEO_BRIDGE.md) · [read-only CatOS checks](../_refactor/REPLAY_GUIDE.md#catos-frontier) |
 | Triage Compass .holo files | [Artifact inventory](../_refactor/REPLAY_GUIDE.md#compass-artifact-inventory) · `ags-graph audit holo` |
 | Find repeated Python harnesses | [Reuse review](#repeated-python-harnesses) · `ags-graph audit harnesses` |
+| Find short or renamed helpers | `ags-graph audit helpers --against QCAT_HOLO --json` · `ags-graph audit numerics` · [shared conventions](../_lib/README.md#compass-neo-and-eigen-numerics) |
 | Check for tracked result writers | `ags-graph audit writers --against QCAT_HOLO` · [Capture and replay](../_lib/README.md#recording-and-replaying-experiments) |
 | Find consumers of a file | [Graph commands](../_refactor/GRAPH_USAGE.md) · `ags-graph trace PATH` |
 | Check service health | [Graph operations](../_refactor/GRAPH_OPERATIONS.md) · `ags-graph status` |
@@ -53,6 +54,19 @@ See [cross-project research](../_research/README.md) for experiments and
 [shared code](../_lib/README.md) for importable implementations.
 
 ## Repeated Python harnesses
+
+For short or renamed helpers use `ags-graph audit helpers --against LANE`.
+It compares functions across files after removing only the declared name
+from the syntax tree. Parameters, decorators, defaults and bodies must match.
+It includes calls, calculations, indexing and comparisons with no minimum
+length. `ags-graph audit numerics` lists candidates by numeric convention,
+including variants with different bodies. Verify input layout and outputs
+before reuse. `python -B -m _tools.lab run numerics` checks the pinned subset.
+
+The on-demand Python audits read Git objects at the indexed revision and
+compare bytes against the graph. Drafts are excluded. Use `--json` for
+all matches and the list of changed or unreadable files. No research driver
+runs during an audit. These views add no work to the background indexer.
 
 The on-demand writer audit links literal `Path.write_text(json.dumps(...))`
 destinations to tracked Lab JSON. Use `--against` with a Lab folder to narrow
