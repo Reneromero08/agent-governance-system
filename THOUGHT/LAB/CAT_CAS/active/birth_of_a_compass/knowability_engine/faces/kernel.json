@@ -1,0 +1,14 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "5f94f8b71fdc339e808c2d4231a1e88021b8742bea6406388b52957661e86ff6",
+  "pin": "4efb4e21ff25c106614eaa1e5dca345352b5c92a1ec1bfa2a86687ac2f6cdc2a",
+  "mutation_rejected": true,
+  "theorems": [
+    "'E23.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E23.two_mode_loss' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E23.missing_contrast' does not depend on any axioms",
+    "'E23.doubled_classes' does not depend on any axioms",
+    "'E23.equal_columns' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E23.floor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

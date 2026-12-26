@@ -1,6 +1,6 @@
 # The geometry of knowability
 
-**Resumption note after E22** · [Engine index](README.md) · [E22 results](future/REPORT.md) · [Proofs and limits](future/LAW.md)
+**Resumption note after E23** · [Read the program ledger too](PROGRAM.md) · [E23 results](faces/REPORT.md) · [Engine index](README.md) · [E22 results](future/REPORT.md) · [Proofs and limits](future/LAW.md)
 
 Research-Gate: diagnostic synthesis and conditional theory. No new run, tuning or promotion.
 
@@ -28,9 +28,9 @@ The revealing corner chooses the signs of $w-v$. This is where the cube and simp
 
 ![How successive prime groupings expose independent directions](future/future.png)
 
-## Proposed E23 · Can arithmetic reveal the occupied face?
+## E23 · Can arithmetic reveal the occupied face?
 
-**Conditional deduction. Experimental status open.** The [pure-mode multiplication law](menu/LAW.md) suggests a way to read mixture geometry directly. For distinct primes $p,q$, assume $a_{pq,i}=a_{p,i}a_{q,i}$ for each pure mode $i$. Write $\bar a_m=\sum_i w_i a_{m,i}$. Then
+**Original pre-experiment deduction.** The [pure-mode multiplication law](menu/LAW.md) suggests a way to read mixture geometry directly. For distinct primes $p,q$, assume $a_{pq,i}=a_{p,i}a_{q,i}$ for each pure mode $i$. Write $\bar a_m=\sum_i w_i a_{m,i}$. Then
 
 $$\bar a_{pq}-\bar a_p\bar a_q
 =\sum_i w_i(a_{p,i}-\bar a_p)(a_{q,i}-\bar a_q).$$
@@ -45,4 +45,16 @@ The middle matrix has the all-ones vector as its kernel because its quadratic fo
 
 **What could break this?** A repeated prime needs a separate prime-square law. Arbitrarily small weights can push genuine directions below the noise floor. A two-mode mixture gives zero residual if either bank sees both modes identically. An instrument fault can manufacture a residual. [Study 305](../automorphic_instruments/picard_phase305/STUDY305.md) is a related covariance example in a different model.
 
-**Decisive test.** Withhold active identities and weights. Obtain the mixed composite readings independently of the inferred mixture. Constructing them from the fitted weights would build the prediction into the test. Compare against direct inversion, pure modes and deliberately mismatched composite readings. Require a certified gap above uncertainty before naming a rank. If only a lower bound survives, report it. Keep the other E22 question open too — can anonymous calibration predict a fresh prime response before its arithmetic identity is disclosed?
+**Original test design.** Withhold active identities and weights. Obtain the mixed composite readings independently of the inferred mixture. Constructing them from the fitted weights would build the prediction into the test. Compare against direct inversion, pure modes and deliberately mismatched composite readings. Require a certified gap above uncertainty before naming a rank. If only a lower bound survives, report it. Keep the other E22 question open too — can anonymous calibration predict a fresh prime response before its arithmetic identity is disclosed?
+
+## E23 changed the question
+
+[The rank test](faces/REPORT.md) certified 11 of 22 standard counts. Panel B's right bank missed a direction through 34 character modes. A 146-mode and a 147-mode mixture have equal rank but different readings. Always distinguish an invariant of a summary from information retained in the full observation. The calibrated left bank was enough for all 22 counts with the minimum-weight promise.
+
+**The new invariant is the family of answers still possible on the same observation.** For a question $q$ and measurement fiber $\mathcal F(Y)$, track $q(\mathcal F(Y))$. State its diameter for continuous answers or the logarithm of its cardinality for discrete ones. If measurement precision matters, specify resolution. A change of coordinates acting on both the states and the question preserves these answer sets.
+
+![Where 139 independent optional modes fit into one record](faces/cube.png)
+
+In [the panel B example](faces/REPORT.md#a-cube-inside-the-uncertainty-set) every normalized linear answer varies by less than $3.65\times10^{-7}$, while exact membership has 139 Hartley bits left and counting has 7.1293. The question cube of E22 and this cube have different axes. Here the axes are independent small additions to an eight-mode mixture. The polytope can be very narrow and still touch many faces. A known minimum weight moves the allowed states away from the boundary and resolves membership. Seek this distinction in every new representation.
+
+**Next.** Test measurement invention without naming the modes or supplying class labels. Require a target the additional reading really could settle. Tiny unrestricted weights can hide from every fixed finite collection of bounded readings with positive slack. Use a margin or a continuous target. Check against an independently computed withheld coefficient and a simpler alternative. Keep the route to anonymous critical-line observations explicit.

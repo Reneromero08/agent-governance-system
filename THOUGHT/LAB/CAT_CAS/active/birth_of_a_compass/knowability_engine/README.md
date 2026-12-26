@@ -2,7 +2,7 @@
 
 **Active research program · Primon**
 
-**Resume here after a context reset** · [The big picture — states, questions and what survives measurement](BIG_PICTURE.md). Includes the E20–E22 results, Raúl's geometric hypothesis and the proposed E23 test of mixture dimension.
+**Resume here after a context reset** · [The big picture — states, questions and what survives measurement](BIG_PICTURE.md). [Program ledger](PROGRAM.md) · [E23](faces/REPORT.md) · [139 optional coordinates](faces/cube.png).
 
 Research-Gate: diagnostic theory and exact arithmetic checks. No promotion.
 
@@ -197,3 +197,9 @@ One frozen affine record per E20 panel retained every promised field split in fi
 The anonymous writer retained every bounded linear question at absolute tolerance 1/8192 on the two calibrated E20 panels. The 756 sealed packets passed 802,872 numerical checks. Each of E21's 2,870 same-field pairs is separated by some prime among 4099 through 6301. Even the 256 groupings by coefficient sign force the full 104 or 146 continuous dimensions at that tolerance. Packed payloads cost 1,396 and 1,966 bits. A later observer still needs correctly bound mode responses.
 
 **Open.** Can the Compass predict a fresh prime-response row from anonymous critical-line calibration alone, before seeing the field key or the target coefficients?
+
+### E23 · Can we count modes without naming them?
+
+[Results](faces/REPORT.md) · [Class obstruction](faces/KERNEL.md) · [Rank chart](faces/faces.png) · [Entropy chart](faces/cube.png) · [Replay](faces/replay.sh)
+
+Cross-prime moments gave 11/22 certified counts under a weight promise. The second panel lost one contrast across 34 modes. With calibration, a single bank recovered 22/22 counts. Without a minimum weight the same measurement can admit all $2^{139}$ choices of additional modes while constraining every bounded linear answer to an interval narrower than $3.65\times10^{-7}$. Next test whether the observer can select a new measurement while the arithmetic key stays hidden.
