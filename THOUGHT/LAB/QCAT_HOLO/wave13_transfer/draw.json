@@ -1,0 +1,35 @@
+{
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "seals": {
+    "calibration": "d7af8aefeec86cd8b086d10cc8c003d9cdaa0e18b6b9f4ea3976fadab87042cc",
+    "source": {
+      "CAT_CAS/_lib/lean/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+      "CAT_CAS/active/birth_of_a_compass/compass_world.py": "f075d5f822aab1a9e0b166b1f023dfd4a61b2d9c51c474f73e3cd0e3b2477c05",
+      "CAT_CAS/active/birth_of_a_distinction/world.py": "e25317f7580c41d72736bce8455abe6596fc59ec4fcbca860c00d3deffad5f86",
+      "FORMALGEN/formalgen/composer.py": "09bfa0129a263848e1ea2bfca0dcb5422182673de5f38645169f76357520ae83",
+      "FORMALGEN/formalgen/lean_certifier.py": "7bcf65b0b9cd42b41898cf20fa6d9e8423f24e062a2037fddddd5d54ea2cde99",
+      "FORMALGEN/formalgen/schema.py": "81c21975bba5dc30c68b4d44f02e094204e21c94665b1a9c19c31fe02d042b12",
+      "FORMALGEN/formalgen/theorem_library.py": "51251ca2c1b4014bf003c1b8ae496308140e6df093153b1d37ffc0435675893c",
+      "FORMALGEN/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+      "QCAT_HOLO/wave11_swarm_and_oracle/qcat_v11_swarm_memory_suite.py": "84caab45affb5c0cc2128b0cb624745a5f2318a9a210f01ea3a8e8b9c3ae4a78",
+      "QCAT_HOLO/wave13_transfer/PLAN.md": "ca5a32c6b12247940d74113ed5ae06ebe2f184855a0aa9e6df88f11095ae335d",
+      "QCAT_HOLO/wave13_transfer/Transfer.lean": "5fd3e2781579a6c46fb9f6bd113787bf9d5336f8fb8a42198078a01495668c46",
+      "QCAT_HOLO/wave13_transfer/build.py": "6cdeb8ba61db9f06cd5fbec7dc679bef49f4f409d079d54126d1d87db6891212",
+      "QCAT_HOLO/wave13_transfer/catalogue.json": "a9b37c31f7f9a53dcf2ad3fcdb97b2520491c7c69479d9a1484317ffd5f50504",
+      "QCAT_HOLO/wave13_transfer/decision.py": "c1cfd4280cbc337116217343ab7765355cd73b05ce3d6c163bf43fe8af524e78",
+      "QCAT_HOLO/wave13_transfer/grading.py": "71e06cd2708fe3d17164628cd4677a1ba49adbe16d19b4b865b0d2020d9f68ac",
+      "QCAT_HOLO/wave13_transfer/installation.json": "06a864bcc97a1ff2c64878fc1695207d2be9411afa4bb666db60eb9951759045",
+      "QCAT_HOLO/wave13_transfer/library.json": "59577c031fdcc4500746d2e8ddcb67c5415f42bd06ce42c12711281affdd3495",
+      "QCAT_HOLO/wave13_transfer/questions.py": "184535cec688d7b36d37d2908e94a14b32a1d8879b7283ef5a72cbeb0509c62f",
+      "QCAT_HOLO/wave13_transfer/targets.py": "48ca1e10aa1fbe1e604d1544de4e4f7a607792f3ff9cfa5212df7f8994007a92",
+      "QCAT_HOLO/wave13_transfer/trial.py": "edf031f6eda3438d6ef2b5c980c7bdae2295bd24746bc4a402ff2f34b9daa404",
+      "QCAT_HOLO/wave13_transfer/worker.py": "69af2907c0525258f21c352e091935448bd3b705b3f0a0d10ccfdf04519f0c5d",
+      "_lib/verification/holo_history.py": "d85388c3753c681f471027447396313bff4df0efbb3ec4719f99cb35b0aac17a",
+      "_research/gates/qch-transfer/001.plan.json": "bcf54383c6d85fb1800337bbfd1f22242ad16d9b70649e159c412d8156323376",
+      "_tools/holo_history.py": "6b62f7724f570a1eb47c6996b7384e03f149eab01291f83d774260f88a278b62",
+      "_tools/holo_native.py": "9c2776029fead660a53aa86d191b53ea62866ba5fa111b4024f20c5b6aa6be19",
+      "_tools/holo_native_sources.json": "e2e8add69940666de71d0b83e7d45b9f4bcd371c35f727d9323898f37e16043b"
+    }
+  },
+  "seed": "f36d7a0b8311c0931e544baf133535e9cafa3ba81c90f6ed98d9bef19fb665f4"
+}
