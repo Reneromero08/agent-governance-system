@@ -151,3 +151,9 @@ With exact public calibration, at most 10,067 weighted complex sites suffice for
 A fixed set of 10 or 12 complex readings recovers the three field shares on two fresh gas panels to one ppm. The identical construction takes 9 readings on a quantum walk over three cycles. All three costs are worst-case minima on their menus. The Compass generated positive rivals for all 749 sets one reading shorter, using a single common reply table per panel. Evenly spaced sites tied the selected schedule on count. All-real measurements failed. Eight Lean statements include the adaptive decision-tree argument. An analytic rank extension covers almost every finite menu for noiseless recovery, with conditioning left to each instrument.
 
 **Open.** How can the observer certify a critical field contrast without first enumerating every omission or calibrating every site? The larger 78-field construction remains open.
+
+### E17 · What can one measurement tell us about the next one?
+
+[Result and costs](universal/REPORT.md) · [Sampling argument](universal/LAW.md) · [Chart](universal/switch.png) · [Replay](universal/replay.sh)
+
+For mixtures of at most three of seven known class waves the first complex response identifies which second measurement is safe. Every fixed pair fails on this menu. The certified worst-case price drops from three to two with feedback and the same rule transfers to a cycle of length 17. Both domains include rivals with disjoint supports. The proposed general proof gives sharp noiseless sampling costs and a separate obstruction to uniform recovery of infinitely many fields at fixed positive noise. Seven Lean statements cover the conditional logic and arithmetic. Full analytic review remains open.

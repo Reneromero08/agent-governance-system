@@ -1,0 +1,15 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "c142025e95f7082481760affe40f8e5347de71fe23606d521efe0b6334b35a37",
+  "pin": "63abb3d61c960cfb3d994808bd8440fb4c770ae461f073111960af28b64f939a",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Switch.switching' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Switch.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Switch.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Switch.menu_size' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Switch.face_cost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Switch.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Switch.radius' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
