@@ -1,0 +1,17 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "8a21b097cd3e2d51fe4d615aa0cf86bb25f252046686615b2304167831d19727",
+  "pin": "eb80eb6106536506e0154ed5431bcefeb4e3115c82dcc16c946160515f934f5c",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Fields.same_record' depends on axioms: [Quot.sound]",
+    "'Fields.any_path' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fields.no_joint_reply' does not depend on any axioms",
+    "'Fields.menu' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fields.dimensions' does not depend on any axioms",
+    "'Fields.positive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fields.strict_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fields.interval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fields.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

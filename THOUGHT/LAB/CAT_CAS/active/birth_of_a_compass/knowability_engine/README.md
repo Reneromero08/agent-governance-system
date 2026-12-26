@@ -157,3 +157,9 @@ A fixed set of 10 or 12 complex readings recovers the three field shares on two 
 [Result and costs](universal/REPORT.md) · [Sampling argument](universal/LAW.md) · [Chart](universal/switch.png) · [Replay](universal/replay.sh)
 
 For mixtures of at most three of seven known class waves the first complex response identifies which second measurement is safe. Every fixed pair fails on this menu. The certified worst-case price drops from three to two with feedback and the same rule transfers to a cycle of length 17. Both domains include rivals with disjoint supports. The proposed general proof gives sharp noiseless sampling costs and a separate obstruction to uniform recovery of infinitely many fields at fixed positive noise. Seven Lean statements cover the conditional logic and arithmetic. Full analytic review remains open.
+
+### E18 · What if three fields can contain many waves?
+
+[Report and controls](fields/REPORT.md) · [Proof and limits](fields/LAW.md) · [Chart](fields/fields.png) · [Replay](fields/replay.sh)
+
+With all 89 modes, 27 readings certified all 105 ordinary three-field cases. Every fixed ending tied. On 14 adversarial inputs the adaptive policy certified 3 and the best fixed ending certified 8. Its handling of unavailable joint solutions cost six avoidable refusals. The stronger obstruction survives any policy on this menu. Disjoint triples with 54 and 31 modes have a 25-dimensional family of identical exact records at all 29 heights. The first 26 sites still leave at most one line segment and finitely many isolated points. An unrestricted final height has a separate analytic argument with no guaranteed noise margin.
