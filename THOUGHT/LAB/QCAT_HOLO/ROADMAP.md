@@ -113,7 +113,7 @@ cannot establish that bound or settle C-Wall 2.
 
 Use the P0 interfaces and cost ledger first on storage, then on the peer
 tests below. The [completed GR study](wave7_gr/GR_DERIVATION_VNEXT_REPORT.md)
-and the open storage compiler share a historical wave number.
+and the storage compiler share a historical wave number.
 
 ### Wave 7 storage — Hyperbolic `.holo` compiler and multi-layer inference
 
@@ -122,7 +122,22 @@ and include [NEO's read-only layout](../_refactor/handoffs/NEO-20261226044933.md
 where applicable. Count private buffers and file pages on both sides.
 Borrowing a large tape alone establishes no memory saving.
 
-- [ ] 📌 **KBQA · [Wave 7 storage goal](wave7_storage/GOAL.md)** · Build the automatic variational **entropy-to-depth compiler** `z(sigma_k)` that allocates hyperbolic `.holo` shard depths directly from Renyi / SVD spectra (eliminating manual `8/12/8` tuning).
+- [x] 📌 **KBQA · [Wave 7 storage goal](wave7_storage/GOAL.md) · Exact evidence test closed.**
+  The automatic [entropy-to-depth compiler](wave7_storage/storage.py) uses
+  the Rényi participation rank of the access spectrum to place exact
+  records on eight HFS5 residents. [Replayed results and costs](wave7_storage/README.md)
+  at equal file bytes and latency caps. Direct grouping generated identical
+  Compass streams and completed more board chains. Stop local tuning.
+  [Registered outcome](../_research/gates/qch-storage/001.result.json) ·
+  [Board](../_refactor/handoffs/KBQA-20261226071451.md).
+- [x] Test flat streaming, direct grouping, frequency, replication, ordinary
+  Reed–Solomon and SVD-directed parity on exact records. Include shuffled
+  demand, white noise and a [Lean bound](wave7_storage/Depth.lean) for
+  independent replica losses. This leaves lossy tensor allocation and
+  inference questions separate.
+- [ ] The original tensor target remains open. Derive a variational depth
+  function for the singular modes of the stored tensor itself in place of
+  manual `8/12/8` tuning. Require a distinct mechanism and fresh evidence.
 - [ ] Implement **in-place encoded-domain matrix-vector multiplication** over hyperbolic `.holo` v5 shards (avoiding full dense materialization during inference).
 - [ ] Run the **24-layer real LLM (Qwen / GPT-2) + Beyond-VRAM KV cache** compounding showdown under `25%` and `50%` physical `.holo` shard deletion (`0.999^24` vs `0.816^24`), including perplexity and top-1/top-5 logit parity.
 - [ ] Run head-to-head comparison against **Reed-Solomon + SVD** past the erasure cliff at equal disk bytes and latency caps, plus **zero-RAM Weyl harmonic multi-LoRA adapter co-tenancy** (`+0 B` extra allocation).

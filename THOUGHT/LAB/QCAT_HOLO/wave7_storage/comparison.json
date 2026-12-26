@@ -1,0 +1,642 @@
+{
+  "reopen": {
+    "panels": {
+      "intact": {
+        "out_of": 96,
+        "hits": {
+          "flat": 96,
+          "replica": 96,
+          "frequency": 96,
+          "grouped": 96,
+          "rs3": 96,
+          "rs8": 96,
+          "rs_svd": 96,
+          "depth": 96,
+          "permuted": 96,
+          "white": 96
+        },
+        "best": "flat",
+        "wins": 0,
+        "losses": 0,
+        "ties": 96,
+        "ranges": {
+          "flat": [
+            96,
+            96
+          ],
+          "replica": [
+            96,
+            96
+          ],
+          "frequency": [
+            96,
+            96
+          ],
+          "grouped": [
+            96,
+            96
+          ],
+          "rs3": [
+            96,
+            96
+          ],
+          "rs8": [
+            96,
+            96
+          ],
+          "rs_svd": [
+            96,
+            96
+          ],
+          "depth": [
+            96,
+            96
+          ],
+          "permuted": [
+            96,
+            96
+          ],
+          "white": [
+            96,
+            96
+          ]
+        }
+      },
+      "two": {
+        "out_of": 2688,
+        "hits": {
+          "flat": 1142,
+          "replica": 1661,
+          "frequency": 2141,
+          "grouped": 2334,
+          "rs3": 1965,
+          "rs8": 2688,
+          "rs_svd": 2278,
+          "depth": 2334,
+          "permuted": 1987,
+          "white": 2017
+        },
+        "best": "rs8",
+        "wins": 0,
+        "losses": 354,
+        "ties": 2334,
+        "ranges": {
+          "flat": [
+            28,
+            57
+          ],
+          "replica": [
+            31,
+            75
+          ],
+          "frequency": [
+            68,
+            82
+          ],
+          "grouped": [
+            69,
+            96
+          ],
+          "rs3": [
+            38,
+            96
+          ],
+          "rs8": [
+            96,
+            96
+          ],
+          "rs_svd": [
+            68,
+            95
+          ],
+          "depth": [
+            69,
+            96
+          ],
+          "permuted": [
+            56,
+            78
+          ],
+          "white": [
+            53,
+            93
+          ]
+        }
+      },
+      "three": {
+        "out_of": 5376,
+        "hits": {
+          "flat": 1330,
+          "replica": 2369,
+          "frequency": 3711,
+          "grouped": 4245,
+          "rs3": 2026,
+          "rs8": 1380,
+          "rs_svd": 3726,
+          "depth": 4245,
+          "permuted": 3375,
+          "white": 3482
+        },
+        "best": "grouped",
+        "wins": 0,
+        "losses": 0,
+        "ties": 5376,
+        "ranges": {
+          "flat": [
+            10,
+            40
+          ],
+          "replica": [
+            18,
+            63
+          ],
+          "frequency": [
+            52,
+            74
+          ],
+          "grouped": [
+            60,
+            89
+          ],
+          "rs3": [
+            16,
+            58
+          ],
+          "rs8": [
+            0,
+            71
+          ],
+          "rs_svd": [
+            33,
+            84
+          ],
+          "depth": [
+            60,
+            89
+          ],
+          "permuted": [
+            23,
+            70
+          ],
+          "white": [
+            46,
+            87
+          ]
+        }
+      },
+      "burst": {
+        "out_of": 768,
+        "hits": {
+          "flat": 94,
+          "replica": 345,
+          "frequency": 513,
+          "grouped": 484,
+          "rs3": 112,
+          "rs8": 124,
+          "rs_svd": 318,
+          "depth": 484,
+          "permuted": 470,
+          "white": 452
+        },
+        "best": "frequency",
+        "wins": 109,
+        "losses": 138,
+        "ties": 521,
+        "ranges": {
+          "flat": [
+            2,
+            21
+          ],
+          "replica": [
+            37,
+            50
+          ],
+          "frequency": [
+            61,
+            67
+          ],
+          "grouped": [
+            37,
+            75
+          ],
+          "rs3": [
+            8,
+            21
+          ],
+          "rs8": [
+            0,
+            39
+          ],
+          "rs_svd": [
+            33,
+            57
+          ],
+          "depth": [
+            37,
+            75
+          ],
+          "permuted": [
+            56,
+            63
+          ],
+          "white": [
+            53,
+            59
+          ]
+        }
+      }
+    },
+    "costs": {
+      "flat": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 2.291645389,
+        "maximum 96-job recovery ms": 19.010545,
+        "peak process MiB": 82.859375,
+        "incorrect certificates": 0
+      },
+      "replica": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 2.570057899,
+        "maximum 96-job recovery ms": 18.984767,
+        "peak process MiB": 82.859375,
+        "incorrect certificates": 0
+      },
+      "frequency": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 2.7926454,
+        "maximum 96-job recovery ms": 20.161137,
+        "peak process MiB": 82.859375,
+        "incorrect certificates": 0
+      },
+      "grouped": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 2.755842068,
+        "maximum 96-job recovery ms": 19.068203,
+        "peak process MiB": 82.859375,
+        "incorrect certificates": 0
+      },
+      "rs3": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 2.556443524,
+        "maximum 96-job recovery ms": 18.548848,
+        "peak process MiB": 86.046875,
+        "incorrect certificates": 0
+      },
+      "rs8": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 2.517830212,
+        "maximum 96-job recovery ms": 19.679211,
+        "peak process MiB": 86.046875,
+        "incorrect certificates": 0
+      },
+      "rs_svd": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 2.824984863,
+        "maximum 96-job recovery ms": 20.251958,
+        "peak process MiB": 86.046875,
+        "incorrect certificates": 0
+      },
+      "depth": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 2.90520276,
+        "maximum 96-job recovery ms": 19.105203,
+        "peak process MiB": 86.046875,
+        "incorrect certificates": 0
+      },
+      "permuted": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 2.686839678,
+        "maximum 96-job recovery ms": 18.910287,
+        "peak process MiB": 86.046875,
+        "incorrect certificates": 0
+      },
+      "white": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 2.643604188,
+        "maximum 96-job recovery ms": 18.999685,
+        "peak process MiB": 86.046875,
+        "incorrect certificates": 0
+      }
+    }
+  },
+  "handoffs": {
+    "panels": {
+      "intact": {
+        "out_of": 96,
+        "hits": {
+          "flat": 96,
+          "replica": 96,
+          "frequency": 96,
+          "grouped": 96,
+          "rs3": 96,
+          "rs8": 96,
+          "rs_svd": 96,
+          "depth": 96,
+          "permuted": 96,
+          "white": 96
+        },
+        "best": "flat",
+        "wins": 0,
+        "losses": 0,
+        "ties": 96,
+        "ranges": {
+          "flat": [
+            96,
+            96
+          ],
+          "replica": [
+            96,
+            96
+          ],
+          "frequency": [
+            96,
+            96
+          ],
+          "grouped": [
+            96,
+            96
+          ],
+          "rs3": [
+            96,
+            96
+          ],
+          "rs8": [
+            96,
+            96
+          ],
+          "rs_svd": [
+            96,
+            96
+          ],
+          "depth": [
+            96,
+            96
+          ],
+          "permuted": [
+            96,
+            96
+          ],
+          "white": [
+            96,
+            96
+          ]
+        }
+      },
+      "two": {
+        "out_of": 2688,
+        "hits": {
+          "flat": 1132,
+          "replica": 1692,
+          "frequency": 2172,
+          "grouped": 2292,
+          "rs3": 1993,
+          "rs8": 2688,
+          "rs_svd": 2308,
+          "depth": 2228,
+          "permuted": 1575,
+          "white": 1884
+        },
+        "best": "rs8",
+        "wins": 0,
+        "losses": 460,
+        "ties": 2228,
+        "ranges": {
+          "flat": [
+            31,
+            51
+          ],
+          "replica": [
+            40,
+            73
+          ],
+          "frequency": [
+            51,
+            86
+          ],
+          "grouped": [
+            67,
+            91
+          ],
+          "rs3": [
+            45,
+            86
+          ],
+          "rs8": [
+            96,
+            96
+          ],
+          "rs_svd": [
+            75,
+            93
+          ],
+          "depth": [
+            60,
+            89
+          ],
+          "permuted": [
+            45,
+            71
+          ],
+          "white": [
+            41,
+            85
+          ]
+        }
+      },
+      "three": {
+        "out_of": 5376,
+        "hits": {
+          "flat": 1310,
+          "replica": 2408,
+          "frequency": 3592,
+          "grouped": 4022,
+          "rs3": 2269,
+          "rs8": 1390,
+          "rs_svd": 3816,
+          "depth": 3810,
+          "permuted": 2217,
+          "white": 2805
+        },
+        "best": "grouped",
+        "wins": 691,
+        "losses": 903,
+        "ties": 3782,
+        "ranges": {
+          "flat": [
+            14,
+            37
+          ],
+          "replica": [
+            25,
+            57
+          ],
+          "frequency": [
+            31,
+            79
+          ],
+          "grouped": [
+            53,
+            84
+          ],
+          "rs3": [
+            23,
+            64
+          ],
+          "rs8": [
+            5,
+            62
+          ],
+          "rs_svd": [
+            45,
+            81
+          ],
+          "depth": [
+            53,
+            82
+          ],
+          "permuted": [
+            25,
+            57
+          ],
+          "white": [
+            24,
+            74
+          ]
+        }
+      },
+      "burst": {
+        "out_of": 768,
+        "hits": {
+          "flat": 105,
+          "replica": 315,
+          "frequency": 534,
+          "grouped": 561,
+          "rs3": 144,
+          "rs8": 121,
+          "rs_svd": 454,
+          "depth": 506,
+          "permuted": 230,
+          "white": 336
+        },
+        "best": "grouped",
+        "wins": 90,
+        "losses": 145,
+        "ties": 533,
+        "ranges": {
+          "flat": [
+            8,
+            18
+          ],
+          "replica": [
+            27,
+            47
+          ],
+          "frequency": [
+            60,
+            72
+          ],
+          "grouped": [
+            64,
+            75
+          ],
+          "rs3": [
+            11,
+            31
+          ],
+          "rs8": [
+            3,
+            35
+          ],
+          "rs_svd": [
+            54,
+            61
+          ],
+          "depth": [
+            45,
+            72
+          ],
+          "permuted": [
+            19,
+            41
+          ],
+          "white": [
+            25,
+            56
+          ]
+        }
+      }
+    },
+    "costs": {
+      "flat": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 1.770962552,
+        "maximum 96-job recovery ms": 6.930664,
+        "peak process MiB": 86.046875,
+        "incorrect certificates": 0
+      },
+      "replica": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 1.827098503,
+        "maximum 96-job recovery ms": 7.289609,
+        "peak process MiB": 96.546875,
+        "incorrect certificates": 0
+      },
+      "frequency": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 1.839249116,
+        "maximum 96-job recovery ms": 7.573192,
+        "peak process MiB": 103.29296875,
+        "incorrect certificates": 0
+      },
+      "grouped": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 1.925292461,
+        "maximum 96-job recovery ms": 7.220219,
+        "peak process MiB": 118.234375,
+        "incorrect certificates": 0
+      },
+      "rs3": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 1.842574136,
+        "maximum 96-job recovery ms": 8.085935,
+        "peak process MiB": 123.34765625,
+        "incorrect certificates": 0
+      },
+      "rs8": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 1.825194153,
+        "maximum 96-job recovery ms": 8.025432,
+        "peak process MiB": 123.34765625,
+        "incorrect certificates": 0
+      },
+      "rs_svd": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 3.26930641,
+        "maximum 96-job recovery ms": 8.39731,
+        "peak process MiB": 123.34765625,
+        "incorrect certificates": 0
+      },
+      "depth": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 2.761339779,
+        "maximum 96-job recovery ms": 7.228844,
+        "peak process MiB": 142.78515625,
+        "incorrect certificates": 0
+      },
+      "permuted": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 3.283116403,
+        "maximum 96-job recovery ms": 7.26911,
+        "peak process MiB": 143.05859375,
+        "incorrect certificates": 0
+      },
+      "white": {
+        "disk ratio to resident allowance": 1.0,
+        "cold pack plus all service seconds": 1.924161516,
+        "maximum 96-job recovery ms": 7.691635,
+        "peak process MiB": 143.05859375,
+        "incorrect certificates": 0
+      }
+    }
+  }
+}

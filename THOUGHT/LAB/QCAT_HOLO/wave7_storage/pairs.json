@@ -1,0 +1,112 @@
+{
+  "plan_sha256": "ad1ed4bb45ae223f847760079b67f15a02a050a6daa0888bf4d421672989186b",
+  "trials": [
+    "sealed-native-eight-residents"
+  ],
+  "rows": {
+    "reopen-three": {
+      "candidate": {
+        "value": 78.96205357142857,
+        "costs": {
+          "disk ratio to resident allowance": 1.0,
+          "cold pack plus all service seconds": 2.90520276,
+          "maximum 96-job recovery ms": 19.105203,
+          "peak process MiB": 86.046875,
+          "incorrect certificates": 0
+        }
+      },
+      "baseline": {
+        "value": 78.96205357142857,
+        "costs": {
+          "disk ratio to resident allowance": 1.0,
+          "cold pack plus all service seconds": 2.755842068,
+          "maximum 96-job recovery ms": 19.068203,
+          "peak process MiB": 82.859375,
+          "incorrect certificates": 0
+        }
+      },
+      "signal": 16.183035714285715,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    },
+    "reopen-burst": {
+      "candidate": {
+        "value": 63.020833333333336,
+        "costs": {
+          "disk ratio to resident allowance": 1.0,
+          "cold pack plus all service seconds": 2.90520276,
+          "maximum 96-job recovery ms": 19.105203,
+          "peak process MiB": 86.046875,
+          "incorrect certificates": 0
+        }
+      },
+      "baseline": {
+        "value": 66.796875,
+        "costs": {
+          "disk ratio to resident allowance": 1.0,
+          "cold pack plus all service seconds": 2.7926454,
+          "maximum 96-job recovery ms": 20.161137,
+          "peak process MiB": 82.859375,
+          "incorrect certificates": 0
+        }
+      },
+      "signal": 1.8229166666666667,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    },
+    "handoffs-three": {
+      "candidate": {
+        "value": 70.87053571428571,
+        "costs": {
+          "disk ratio to resident allowance": 1.0,
+          "cold pack plus all service seconds": 2.761339779,
+          "maximum 96-job recovery ms": 7.228844,
+          "peak process MiB": 142.78515625,
+          "incorrect certificates": 0
+        }
+      },
+      "baseline": {
+        "value": 74.8139880952381,
+        "costs": {
+          "disk ratio to resident allowance": 1.0,
+          "cold pack plus all service seconds": 1.925292461,
+          "maximum 96-job recovery ms": 7.220219,
+          "peak process MiB": 118.234375,
+          "incorrect certificates": 0
+        }
+      },
+      "signal": 29.631696428571427,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    },
+    "handoffs-burst": {
+      "candidate": {
+        "value": 65.88541666666667,
+        "costs": {
+          "disk ratio to resident allowance": 1.0,
+          "cold pack plus all service seconds": 2.761339779,
+          "maximum 96-job recovery ms": 7.228844,
+          "peak process MiB": 142.78515625,
+          "incorrect certificates": 0
+        }
+      },
+      "baseline": {
+        "value": 73.046875,
+        "costs": {
+          "disk ratio to resident allowance": 1.0,
+          "cold pack plus all service seconds": 1.925292461,
+          "maximum 96-job recovery ms": 7.220219,
+          "peak process MiB": 118.234375,
+          "incorrect certificates": 0
+        }
+      },
+      "signal": 35.9375,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    }
+  }
+}

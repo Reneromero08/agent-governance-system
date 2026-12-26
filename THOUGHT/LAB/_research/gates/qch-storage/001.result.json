@@ -1,0 +1,6 @@
+{
+  "evidence": "QCAT_HOLO/wave7_storage/pairs.json",
+  "sha256": "c750f151e58f58ff05c9c373df24d8dae45a583b71083685c8cd369e52785088",
+  "replay": "python3 -B -W error -m QCAT_HOLO.wave7_storage.audit",
+  "limits": "One late draw per domain. Loss masks share questions. Exact service on selected records with trusted roots, local cached I/O and erasures only. The spectral policy ties on one panel and misses the remaining three. Stop local tuning. No general recovery, latency or storage advantage."
+}
