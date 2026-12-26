@@ -771,3 +771,42 @@ Testing Theorem 10 on height-`h`, width-`2` re-convergent diamond chains with no
   3. **Deep (`H >= sqrt(T)`), high-treewidth (`p * b >= sqrt(T)`), Hamiltonian DAGs (`UNI_HELIX`, `balanced_s5_pingpong`, general multitape TMs):** Remain the exact irreducible core of `C-Wall 2` (`OPEN`), distilled on Genus-1 `UNI_HELIX` to catalytic inversion `R^(-1)(0)` of a nonlinear strictly lower-triangular bijection in `c = o(b)` clean bits + `d = O(b log w)` dirty bits.
 
 **`v4.46` Artifacts:** [catos_v446_monodromy_ddim_and_catalytic_dageval.lean](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v446_monodromy_ddim_and_catalytic_dageval.lean) | [catos_v446_monodromy_ddim_and_dageval_suite.py](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v446_monodromy_ddim_and_dageval_suite.py) | [catos_v446_monodromy_ddim_and_dageval_results.json](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v446_monodromy_ddim_and_dageval_results.json) | [CATOS-20261226012601.md](../handoffs/CATOS-20261226012601.md)
+
+---
+
+## 24. `QCAT_HOLO` Sub-Lab Launch (Wave 1 / `qcat_v1`): `QCSPACE > CSPACE` Separation, Jonathan-Plenio Renyi Cone, Correlated-Catalysis `S_1` Collapse, & `[[5,1,3]]` Holographic Perfect-Tensor Catalyst (Lean `4.37.1`, Zero Mathlib)
+
+Pivoting out of the classical sequential `S_5` basin into qubits, Renyi entropy geometry, and holographic bulk-boundary codes, we founded the dedicated cross-cutting sub-lab **`THOUGHT/LAB/QCAT_HOLO/`** ([CHARTER.md](../../QCAT_HOLO/CHARTER.md)) and verified Wave 1 (`qcat_v1`) across all three regimes (`10/10` zero-Mathlib Lean `4.37.1` theorems in `2.381s`, `0` warnings, `0` `sorryAx`, `NON_ASCII = 0`, and `0` errors across `559` exact complex statevector / density-matrix checks with untouched purification references `R`).
+
+### 24.1 Ten Zero-Mathlib Lean `4.37.1` Theorems (`2.381s`, `0` Warnings, `0` `sorryAx`, `NON_ASCII = 0`)
+
+File: [qcat_v1_unitary_catalysis_and_renyi_cone.lean](../../QCAT_HOLO/wave1/qcat_v1_unitary_catalysis_and_renyi_cone.lean) (`911` lines, `42,598` bytes, SHA-256 `94d8b0be06206a3b1aca8029afd5b31372ebc917d4a893622894438843a5261a`)
+
+| # | Theorem | Regime | Exact Kernel-Verified Statement |
+| :---: | :--- | :---: | :--- |
+| 1 | `pauli_symplectic_commutator_single_qubit_exact` | Type 1 | `P_B^dagger P_A^dagger P_B P_A \|psi> = (-1)^(x1*y2 XOR x2*y1) \|psi>` on arbitrary entangled `Ref` |
+| 2 | **`quantum_r3_c0_pauli_symplectic_catalytic_ip2d_exact`** | Type 1 | For ALL `d : Nat`, `r = 3, c_cross = 0` Pauli symplectic protocol computes exact `2*d`-bit `IP_{2d}` restoring arbitrary dirty `\|tau, R>` exact |
+| 3 | **`classical_r3_c0_d1_ip2_impossible`** | Type 1 | NO deterministic classical `r = 3, c_cross = 0, d = 1` catalytic protocol computes `IP_2(x, y)` while restoring `d0` (strict `QCSPACE > CSPACE` separation with Thm 2!) |
+| 4 | `superdense_r1_and_r2_catalytic_bell_phase_kickback_exact` | Type 1 | Exact `r = 1` superdense (`2` bits via `1` qubit + `1` ebit, doubling `v4.44` classical `1` bit) AND `r = 2` catalytic Bell phase-kickback restoring `\|Phi+>` exact |
+| 5 | `dirty_ancilla_c3z_exact_phase_and_entanglement_restore` | Type 1 | Exact `C^3 Z` with `1` arbitrary dirty qubit (entangled with `Ref`) and `0` clean ancillas via 4 `CCX`/`CCZ` gates |
+| 6 | **`dirty_ancilla_arbitrary_ckz_exact_recursive`** | Type 1 | For ALL `k : Nat`, recursive 3-qubit `CCX`/`CCZ` circuit computes `C^(k+3) Z` using `k` arbitrary dirty qubits and `0` clean ancillas restoring `\|tau, R>` exact |
+| 7 | `jonathan_plenio_flat_majorization_fails` | Type 2 | Jonathan-Plenio `p = [40, 40, 10, 10]`, `q = [50, 25, 25, 0]` fails flat majorization in both directions |
+| 8 | **`jonathan_plenio_catalyst_unlocks_majorization_exact`** | Type 2 | Tensoring with catalyst `c = [6, 4]` unlocks exact catalytic majorization `p tensor c -< q tensor c` (tight vertex `800 = 800` at `k = 4`) |
+| 9 | `jonathan_plenio_renyi_cone_power_sums_exact` | Type 2 | Exact Renyi cone inequalities `support(p) > support(q)`, `Tr(p^a) < Tr(q^a)` (`a = 2, 3, 4`), `max(p) < max(q)` |
+| 10 | **`five_qubit_perfect_code_stabilizers_and_all_10_boundary_syndrome_bijections`** | Type 3 | For `[[5,1,3]]` (`XZZXI, IXZZX, XIXZZ, ZXIXZ`): stabilizers commute, `X_L/Z_L` valid, distance `d = 3`, AND ALL `C(5,2) = 10` two-qubit boundary cuts map 16 Paulis bijectively onto 16 syndromes |
+
+### 24.2 Live Statevector, Renyi Cone, Correlated `S_1` Collapse, & `[[5,1,3]]` Holographic Catalyst Audit (`0` Errors)
+
+| Experiment Module | Workload Verified (Exact Complex Statevector / Density Matrix) | Errors | Max Numerical Residual |
+| :--- | :--- | :---: | :---: |
+| **Type 1: Pauli Symplectic `r = 3, c_cross = 0`** | `d = 1..4` dirty qubits (`3..9` total qubits incl. `C` + Haar-entangled `R`), `203` trials (`2*d` bits of `IP_{2d}`, `0` clean qubits crossing) | `0 / 203` | `prob <= 1e-15`, `RDM_TR <= 6e-16` |
+| **Type 1: Classical `r = 3, c_cross = 0, d = 1` Audit** | Exhaustive audit: `14/14` non-constant `f1` + `16/16` constant `f1 x f2` tables killed | `0` valid | strict quantum `2` bits vs classical `< 2` |
+| **Type 1: Dirty-Ancilla `C^k Z` (`0` Clean Ancillas)** | `k = 3, 4, 5, 6` controls (`4..12` qubits incl. Haar-entangled `R`), `40` trials | `0 / 40` | `0.0` exact statevector error |
+| **Type 1: `r = 1` Superdense & `r = 2` Bell Kickback** | `c = 1, 2, 3` (`84` `r = 1` exhaustive + `72` `r = 2` catalytic Bell trials) | `0 / 156` | `Bell restore <= 6e-16` |
+| **Type 2: Jonathan-Plenio Renyi Cone + Birkhoff `D`** | `alpha in {0, 0.25, 0.5, 1, 2, 3, 5, 10, inf}` (`9/9` `S_alpha(p) > S_alpha(q)`) + explicit `8 x 8` Birkhoff channel | `0` | `L1 err = 1e-16` |
+| **Type 2: Correlated Catalysis `S_1` Collapse (`8 x 8` `U_AC`)** | `(0.40, 0.40, 0.20, 0) -> (0.48, 0.28, 0.16, 0.08)` with `rho_C = (0.6, 0.4)`: `S_inf` drops `1.3219 -> 1.0589` (forbids ALL uncorrelated catalysis), `S_1` rises `1.5219 -> 1.7370` (`I(A:C) = 0.2151` bits) | `0` | `rho_C` marginal `Fro err = 1e-16` |
+| **Type 3: `[[5,1,3]]` Holographic Perfect-Tensor Catalyst** | All `10` two-qubit cuts (`16/16` syndrome bijection each, `2q` RDM `== I_4/4`, `S_alpha = 2.0`), `160` live 7-qubit trials (`C` + `5q` bulk + entangled bulk reference `R`) | `0 / 160` | `prob <= 8e-16`, `bulk+R restore <= 3e-16` |
+
+- **Honest Boundary (`C-Wall 0..4` Remain `OPEN`):** Wave 1 proves a sharp `QCSPACE > CSPACE` catalytic separation (`r = 3, c_cross = 0`), explicitly demonstrates the Renyi-cone and correlated-`S_1` (Ryu-Takayanagi) entropy geometry, and proves single-tile `[[5,1,3]]` holographic bulk logical-invariant catalysis. Scaling to multi-tile HaPPY tensor networks (`n = 10..15` qubits) and testing `QCSPACE` on `UNI_HELIX`'s permutation unitary `U_R` are the Wave 2 targets.
+
+**`QCAT_HOLO` Wave 1 Artifacts:** [README.md](../../QCAT_HOLO/README.md) | [CHARTER.md](../../QCAT_HOLO/CHARTER.md) | [qcat_v1_unitary_catalysis_and_renyi_cone.lean](../../QCAT_HOLO/wave1/qcat_v1_unitary_catalysis_and_renyi_cone.lean) | [qcat_v1_holographic_catalysis_suite.py](../../QCAT_HOLO/wave1/qcat_v1_holographic_catalysis_suite.py) | [qcat_v1_holographic_catalysis_results.json](../../QCAT_HOLO/wave1/qcat_v1_holographic_catalysis_results.json) | [CATOS-20261226020417.md](../handoffs/CATOS-20261226020417.md)

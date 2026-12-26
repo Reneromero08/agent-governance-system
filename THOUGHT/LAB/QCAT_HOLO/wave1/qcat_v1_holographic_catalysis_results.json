@@ -1,0 +1,400 @@
+{
+  "suite": "qcat_v1_holographic_catalysis",
+  "research_gate": "diagnostic QCAT_HOLO Wave 1 (qcat_v1) exact qubit catalysis, QCSPACE > CSPACE Pauli symplectic separation, Jonathan-Plenio Renyi cone, correlated-catalysis S_1 collapse, and [[5,1,3]] holographic perfect-tensor logical-invariant catalyst audit; C-Wall 0..4 remain honestly OPEN",
+  "c_wall_status": "OPEN",
+  "part1_qcspace_exact_unitary": {
+    "pauli_symplectic_r3_c0_live": [
+      {
+        "dirty_qubits_d": 1,
+        "total_qubits_with_C_and_R": 3,
+        "ip_bits_computed": 2,
+        "clean_qubits_crossing": 0,
+        "crossings_r": 3,
+        "trials": 128,
+        "errors": 0,
+        "max_prob_err": 1e-15,
+        "max_tr_state_err": 3e-16,
+        "max_tr_rdm_fro_err": 6e-16
+      },
+      {
+        "dirty_qubits_d": 2,
+        "total_qubits_with_C_and_R": 5,
+        "ip_bits_computed": 4,
+        "clean_qubits_crossing": 0,
+        "crossings_r": 3,
+        "trials": 25,
+        "errors": 0,
+        "max_prob_err": 7e-16,
+        "max_tr_state_err": 2e-16,
+        "max_tr_rdm_fro_err": 5e-16
+      },
+      {
+        "dirty_qubits_d": 3,
+        "total_qubits_with_C_and_R": 7,
+        "ip_bits_computed": 6,
+        "clean_qubits_crossing": 0,
+        "crossings_r": 3,
+        "trials": 25,
+        "errors": 0,
+        "max_prob_err": 8e-16,
+        "max_tr_state_err": 2e-16,
+        "max_tr_rdm_fro_err": 4e-16
+      },
+      {
+        "dirty_qubits_d": 4,
+        "total_qubits_with_C_and_R": 9,
+        "ip_bits_computed": 8,
+        "clean_qubits_crossing": 0,
+        "crossings_r": 3,
+        "trials": 25,
+        "errors": 0,
+        "max_prob_err": 7e-16,
+        "max_tr_state_err": 2e-16,
+        "max_tr_rdm_fro_err": 4e-16
+      }
+    ],
+    "classical_r3_c0_d1_impossibility_audit": {
+      "non_constant_f1_tables_killed": 14,
+      "constant_f1_x_f2_tables_killed": 16,
+      "valid_classical_protocols_found": 0
+    },
+    "dirty_ancilla_ckz_live": [
+      {
+        "controls_k": 3,
+        "dirty_ancillas": 0,
+        "clean_ancillas": 0,
+        "entangled_ref_qubits": 1,
+        "total_qubits": 4,
+        "trials": 10,
+        "errors": 0,
+        "max_statevector_err": 0.0
+      },
+      {
+        "controls_k": 4,
+        "dirty_ancillas": 1,
+        "clean_ancillas": 0,
+        "entangled_ref_qubits": 1,
+        "total_qubits": 6,
+        "trials": 10,
+        "errors": 0,
+        "max_statevector_err": 0.0
+      },
+      {
+        "controls_k": 5,
+        "dirty_ancillas": 2,
+        "clean_ancillas": 0,
+        "entangled_ref_qubits": 2,
+        "total_qubits": 9,
+        "trials": 10,
+        "errors": 0,
+        "max_statevector_err": 0.0
+      },
+      {
+        "controls_k": 6,
+        "dirty_ancillas": 3,
+        "clean_ancillas": 0,
+        "entangled_ref_qubits": 3,
+        "total_qubits": 12,
+        "trials": 10,
+        "errors": 0,
+        "max_statevector_err": 0.0
+      }
+    ],
+    "superdense_r1_and_catalytic_r2_live": [
+      {
+        "clean_qubits_c": 1,
+        "classical_v444_r1_bits": 1,
+        "quantum_r1_superdense_bits": 2,
+        "r1_checks": 4,
+        "r1_errors": 0,
+        "r1_max_prob_err": 4e-16,
+        "r2_catalytic_ip_bits": 2,
+        "r2_trials": 24,
+        "r2_errors": 0,
+        "r2_max_prob_err": 8e-16,
+        "r2_max_bell_restore_err": 3e-16
+      },
+      {
+        "clean_qubits_c": 2,
+        "classical_v444_r1_bits": 2,
+        "quantum_r1_superdense_bits": 4,
+        "r1_checks": 16,
+        "r1_errors": 0,
+        "r1_max_prob_err": 4e-16,
+        "r2_catalytic_ip_bits": 4,
+        "r2_trials": 24,
+        "r2_errors": 0,
+        "r2_max_prob_err": 9e-16,
+        "r2_max_bell_restore_err": 4e-16
+      },
+      {
+        "clean_qubits_c": 3,
+        "classical_v444_r1_bits": 3,
+        "quantum_r1_superdense_bits": 6,
+        "r1_checks": 64,
+        "r1_errors": 0,
+        "r1_max_prob_err": 7e-16,
+        "r2_catalytic_ip_bits": 6,
+        "r2_trials": 24,
+        "r2_errors": 0,
+        "r2_max_prob_err": 1.4e-15,
+        "r2_max_bell_restore_err": 6e-16
+      }
+    ]
+  },
+  "part2_renyi_cone_and_correlated_catalysis": {
+    "jonathan_plenio_trumping": {
+      "p": [
+        0.4,
+        0.4,
+        0.1,
+        0.1
+      ],
+      "q": [
+        0.5,
+        0.25,
+        0.25,
+        0.0
+      ],
+      "catalyst_c": [
+        0.6,
+        0.4
+      ],
+      "flat_majorization_holds": false,
+      "catalytic_majorization_holds": true,
+      "tight_vertex_k4_pc_eq_qc": [
+        0.8,
+        0.8
+      ],
+      "explicit_birkhoff_channel_l1_err": 1e-16,
+      "renyi_cone_spectrum": [
+        {
+          "alpha": 0.0,
+          "S_alpha_p": 2.0,
+          "S_alpha_q": 1.584963,
+          "p_strictly_higher_entropy": true
+        },
+        {
+          "alpha": 0.25,
+          "S_alpha_p": 1.921428,
+          "S_alpha_q": 1.564264,
+          "p_strictly_higher_entropy": true
+        },
+        {
+          "alpha": 0.5,
+          "S_alpha_p": 1.847997,
+          "S_alpha_q": 1.543107,
+          "p_strictly_higher_entropy": true
+        },
+        {
+          "alpha": 1.0,
+          "S_alpha_p": 1.721928,
+          "S_alpha_q": 1.5,
+          "p_strictly_higher_entropy": true
+        },
+        {
+          "alpha": 2.0,
+          "S_alpha_p": 1.556393,
+          "S_alpha_q": 1.415037,
+          "p_strictly_higher_entropy": true
+        },
+        {
+          "alpha": 3.0,
+          "S_alpha_p": 1.471708,
+          "S_alpha_q": 1.339036,
+          "p_strictly_higher_entropy": true
+        },
+        {
+          "alpha": 5.0,
+          "S_alpha_p": 1.402058,
+          "S_alpha_q": 1.228134,
+          "p_strictly_higher_entropy": true
+        },
+        {
+          "alpha": 10.0,
+          "S_alpha_p": 1.357698,
+          "S_alpha_q": 1.110798,
+          "p_strictly_higher_entropy": true
+        },
+        {
+          "alpha": "inf",
+          "S_alpha_p": 1.321928,
+          "S_alpha_q": 1.0,
+          "p_strictly_higher_entropy": true
+        }
+      ]
+    },
+    "correlated_catalysis_s1_collapse": {
+      "rho_A_diag": [
+        0.4,
+        0.4,
+        0.2,
+        0.0
+      ],
+      "sigma_A_diag": [
+        0.48,
+        0.28,
+        0.16,
+        0.08
+      ],
+      "catalyst_rho_C_diag": [
+        0.6,
+        0.4
+      ],
+      "catalyst_marginal_fro_err": 1e-16,
+      "S_inf_rho_A": 1.321928,
+      "S_inf_sigma_A": 1.058894,
+      "uncorrelated_catalysis_impossible_by_S_inf": true,
+      "S_1_rho_A": 1.521928,
+      "S_1_sigma_A": 1.737015,
+      "ryu_takayanagi_S_1_increased": true,
+      "silent_mutual_info_I_A_C_bits": 0.215087
+    }
+  },
+  "part3_holographic_513_perfect_tensor_catalyst": {
+    "code": "[[5,1,3]]_HaPPY_perfect_tensor",
+    "max_1q_rdm_err_from_I2_over_2": 1e-16,
+    "max_2q_rdm_err_from_I4_over_4": 1e-16,
+    "flat_renyi_entropy_2q_bits": 2.0,
+    "all_10_cuts_syndrome_bijection_verified": true,
+    "total_7q_logical_invariant_catalysis_trials": 160,
+    "total_errors": 0,
+    "cuts": [
+      {
+        "boundary_cut": [
+          0,
+          1
+        ],
+        "unique_syndromes_out_of_16": 16,
+        "trials_7q_with_entangled_bulk_R": 16,
+        "errors": 0,
+        "max_prob_err": 7e-16,
+        "max_bulk_ref_restore_err": 3e-16
+      },
+      {
+        "boundary_cut": [
+          0,
+          2
+        ],
+        "unique_syndromes_out_of_16": 16,
+        "trials_7q_with_entangled_bulk_R": 16,
+        "errors": 0,
+        "max_prob_err": 7e-16,
+        "max_bulk_ref_restore_err": 3e-16
+      },
+      {
+        "boundary_cut": [
+          0,
+          3
+        ],
+        "unique_syndromes_out_of_16": 16,
+        "trials_7q_with_entangled_bulk_R": 16,
+        "errors": 0,
+        "max_prob_err": 7e-16,
+        "max_bulk_ref_restore_err": 3e-16
+      },
+      {
+        "boundary_cut": [
+          0,
+          4
+        ],
+        "unique_syndromes_out_of_16": 16,
+        "trials_7q_with_entangled_bulk_R": 16,
+        "errors": 0,
+        "max_prob_err": 8e-16,
+        "max_bulk_ref_restore_err": 3e-16
+      },
+      {
+        "boundary_cut": [
+          1,
+          2
+        ],
+        "unique_syndromes_out_of_16": 16,
+        "trials_7q_with_entangled_bulk_R": 16,
+        "errors": 0,
+        "max_prob_err": 7e-16,
+        "max_bulk_ref_restore_err": 3e-16
+      },
+      {
+        "boundary_cut": [
+          1,
+          3
+        ],
+        "unique_syndromes_out_of_16": 16,
+        "trials_7q_with_entangled_bulk_R": 16,
+        "errors": 0,
+        "max_prob_err": 6e-16,
+        "max_bulk_ref_restore_err": 3e-16
+      },
+      {
+        "boundary_cut": [
+          1,
+          4
+        ],
+        "unique_syndromes_out_of_16": 16,
+        "trials_7q_with_entangled_bulk_R": 16,
+        "errors": 0,
+        "max_prob_err": 8e-16,
+        "max_bulk_ref_restore_err": 3e-16
+      },
+      {
+        "boundary_cut": [
+          2,
+          3
+        ],
+        "unique_syndromes_out_of_16": 16,
+        "trials_7q_with_entangled_bulk_R": 16,
+        "errors": 0,
+        "max_prob_err": 7e-16,
+        "max_bulk_ref_restore_err": 3e-16
+      },
+      {
+        "boundary_cut": [
+          2,
+          4
+        ],
+        "unique_syndromes_out_of_16": 16,
+        "trials_7q_with_entangled_bulk_R": 16,
+        "errors": 0,
+        "max_prob_err": 7e-16,
+        "max_bulk_ref_restore_err": 3e-16
+      },
+      {
+        "boundary_cut": [
+          3,
+          4
+        ],
+        "unique_syndromes_out_of_16": 16,
+        "trials_7q_with_entangled_bulk_R": 16,
+        "errors": 0,
+        "max_prob_err": 6e-16,
+        "max_bulk_ref_restore_err": 3e-16
+      }
+    ]
+  },
+  "part4_lean_4371_verification": {
+    "lean_file": "THOUGHT/LAB/QCAT_HOLO/wave1/qcat_v1_unitary_catalysis_and_renyi_cone.lean",
+    "lean_sha256": "94d8b0be06206a3b1aca8029afd5b31372ebc917d4a893622894438843a5261a",
+    "bytes": 42598,
+    "lines": 911,
+    "non_ascii_bytes": 0,
+    "exit_code": 0,
+    "compile_seconds": 2.381,
+    "theorem_count": 10,
+    "has_sorryAx": false,
+    "has_warnings_or_errors": false,
+    "axioms": [
+      "'QCatHoloV1.pauli_symplectic_commutator_single_qubit_exact' depends on axioms: [propext]",
+      "'QCatHoloV1.quantum_r3_c0_pauli_symplectic_catalytic_ip2d_exact' depends on axioms: [propext,",
+      "'QCatHoloV1.classical_r3_c0_d1_ip2_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'QCatHoloV1.superdense_r1_and_r2_catalytic_bell_phase_kickback_exact' does not depend on any axioms",
+      "'QCatHoloV1.dirty_ancilla_c3z_exact_phase_and_entanglement_restore' depends on axioms: [propext, Quot.sound]",
+      "'QCatHoloV1.dirty_ancilla_arbitrary_ckz_exact_recursive' depends on axioms: [propext, Quot.sound]",
+      "'QCatHoloV1.jonathan_plenio_flat_majorization_fails' does not depend on any axioms",
+      "'QCatHoloV1.jonathan_plenio_catalyst_unlocks_majorization_exact' does not depend on any axioms",
+      "'QCatHoloV1.jonathan_plenio_renyi_cone_power_sums_exact' does not depend on any axioms",
+      "'QCatHoloV1.five_qubit_perfect_code_stabilizers_and_all_10_boundary_syndrome_bijections' depends on axioms: [propext,"
+    ]
+  },
+  "elapsed_seconds": 2.741
+}
