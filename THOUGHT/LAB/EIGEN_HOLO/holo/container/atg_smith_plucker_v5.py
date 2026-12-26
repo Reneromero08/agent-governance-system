@@ -15,6 +15,7 @@ Pure NumPy + Python stdlib (zero PyTorch required). Strict 7-bit ASCII source.
 from __future__ import annotations
 
 import math
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -31,6 +32,8 @@ from .witness_compass_v5 import index_witness_cartridges
 # =============================================================================
 
 _DEFAULT_HANDOFFS_DIR = Path(__file__).resolve().parents[3] / "_refactor" / "handoffs"
+# Match the Lab board's card IDs so generated views never occupy a recent slot.
+_HANDOFF_CARD_NAME = re.compile(r"[A-Z][A-Z0-9]*-[0-9]+\.md")
 
 
 def _parse_handoff_card_header(card_path: Path) -> Dict[str, Any]:
@@ -79,11 +82,13 @@ def generate_board_brief(
     if not hdir.exists():
         raise FileNotFoundError(f"Handoffs directory not found: {hdir}")
 
-    cards = sorted(
-        (p for p in hdir.glob("*.md") if p.name != "README.md"),
-        key=lambda p: (p.stat().st_mtime, p.name),
-        reverse=True,
-    )
+    with os.scandir(hdir) as entries:
+        cards = sorted(
+            (entry for entry in entries
+             if _HANDOFF_CARD_NAME.fullmatch(entry.name) and entry.is_file(follow_symlinks=False)),
+            key=lambda entry: (entry.stat().st_mtime, entry.name),
+            reverse=True,
+        )
     tracked_set: Optional[set[str]] = None
     if check_git_tracked:
         try:
@@ -104,10 +109,10 @@ def generate_board_brief(
     untracked_drafts: List[str] = []
     by_author: Dict[str, str] = {}
 
-    for p in cards[: max(int(limit), 1)]:
-        rec = _parse_handoff_card_header(p)
+    for entry in cards[: max(int(limit), 1)]:
+        rec = _parse_handoff_card_header(Path(entry.path))
         if tracked_set is not None:
-            rec["git_tracked"] = p.name in tracked_set
+            rec["git_tracked"] = entry.name in tracked_set
             if not rec["git_tracked"]:
                 untracked_drafts.append(rec["card_id"])
         recent.append(rec)

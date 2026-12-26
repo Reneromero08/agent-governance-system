@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -27,6 +28,26 @@ from EIGEN_HOLO.holo.container import (
     verify_atg_four_point_plucker_abc,
 )
 from EIGEN_HOLO.holo.container.cli import run_cli
+
+
+def test_board_brief_excludes_generated_views_before_limiting(tmp_path: Path) -> None:
+    ids = [f"TEST-202612260900{i:02d}" for i in range(9)]
+    for i, tag in enumerate(ids):
+        card = tmp_path / f"{tag}.md"
+        card.write_text(
+            f"## 2026-12-26 | {tag} - Example\n\n**From** Ada\n**To** Ben\n**State** Request\n",
+            encoding="utf-8",
+        )
+        os.utime(card, (1700000000 + i,) * 2)
+    for name in ("README.md", "LATEST.md", "FOLLOW_UPS.md", "IN_FLIGHT.md"):
+        (tmp_path / name).write_text("Coordination note\n", encoding="utf-8")
+
+    brief = generate_board_brief(handoffs_dir=tmp_path, limit=8, check_git_tracked=False)
+    assert brief["total_cards_scanned"] == len(ids)
+    assert [card["card_id"] for card in brief["recent_cards"]] == list(reversed(ids[-8:]))
+    assert brief["latest_by_author"] == {"Ada": ids[-1]}
+    assert brief["open_requests"] == brief["recent_cards"]
+    assert brief["in_flight_claims"] == ["Coordination note"]
 
 
 def test_board_brief_and_zero_torch_eigenbuddy_import() -> None:
