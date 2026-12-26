@@ -1,0 +1,451 @@
+{
+  "suite": "catos_v445_4d_compositional_polytope_and_multicut",
+  "research_gate": "diagnostic CatOS v4.45 4D compositional polytope, acyclic O(T^(1/4) log T) vs cyclic winding-number separation, live Cook-Mertz catalytic TreeEval, and multi-cut K-party catalytic tensor audit; no C-Wall 2 crossing claimed",
+  "c_wall_2_status": "OPEN",
+  "part1_acyclic_t_quarter_vs_cyclic_s5": {
+    "midpoint_scaling_w4_to_w12": [
+      {
+        "width": 4,
+        "hadamard_max_bits": 2,
+        "marchenko_pastur_nuc_bits": 1.527083,
+        "sbox_ca_acyclic_T14": {
+          "rank_R": 2,
+          "op_norm": 3.464102,
+          "nuc_norm": 5.464102,
+          "spec_bits": 0.415037,
+          "nuc_bits": 0.899969,
+          "anf_deg": 3
+        },
+        "r30_ca_acyclic_T14": {
+          "rank_R": 4,
+          "op_norm": 2.732051,
+          "nuc_norm": 7.464102,
+          "spec_bits": 1.100031,
+          "nuc_bits": 1.799937,
+          "anf_deg": 4
+        },
+        "uni_reset_s5_acyclic_T14": {
+          "rank_R": 3,
+          "op_norm": 2.828427,
+          "nuc_norm": 6.828427,
+          "spec_bits": 1.0,
+          "nuc_bits": 1.543107,
+          "anf_deg": 3
+        },
+        "uni_helix_s5_winding1_T12": {
+          "rank_R": 4,
+          "op_norm": 2.613126,
+          "nuc_norm": 7.391036,
+          "spec_bits": 1.228447,
+          "nuc_bits": 1.771553
+        },
+        "bidir_s5_pingpong_T12": {
+          "rank_R": 4,
+          "op_norm": 2.732051,
+          "nuc_norm": 7.464102,
+          "spec_bits": 1.100031,
+          "nuc_bits": 1.799937,
+          "anf_deg": 4
+        }
+      },
+      {
+        "width": 6,
+        "hadamard_max_bits": 3,
+        "marchenko_pastur_nuc_bits": 2.527083,
+        "sbox_ca_acyclic_T14": {
+          "rank_R": 7,
+          "op_norm": 4.789584,
+          "nuc_norm": 19.506964,
+          "spec_bits": 1.480199,
+          "nuc_bits": 2.571835,
+          "anf_deg": 5
+        },
+        "r30_ca_acyclic_T14": {
+          "rank_R": 6,
+          "op_norm": 6.071182,
+          "nuc_norm": 16.455097,
+          "spec_bits": 0.796045,
+          "nuc_bits": 2.080925,
+          "anf_deg": 6
+        },
+        "uni_reset_s5_acyclic_T14": {
+          "rank_R": 8,
+          "op_norm": 4.631074,
+          "nuc_norm": 19.543233,
+          "spec_bits": 1.577306,
+          "nuc_bits": 2.577194,
+          "anf_deg": 6
+        },
+        "uni_helix_s5_winding1_T12": {
+          "rank_R": 6,
+          "op_norm": 4.894626,
+          "nuc_norm": 18.172867,
+          "spec_bits": 1.417603,
+          "nuc_bits": 2.367428
+        },
+        "bidir_s5_pingpong_T12": {
+          "rank_R": 7,
+          "op_norm": 5.241873,
+          "nuc_norm": 18.789746,
+          "spec_bits": 1.219835,
+          "nuc_bits": 2.463747,
+          "anf_deg": 6
+        }
+      },
+      {
+        "width": 8,
+        "hadamard_max_bits": 4,
+        "marchenko_pastur_nuc_bits": 3.527083,
+        "sbox_ca_acyclic_T14": {
+          "rank_R": 16,
+          "op_norm": 7.047784,
+          "nuc_norm": 54.251833,
+          "spec_bits": 2.36566,
+          "nuc_bits": 3.5232,
+          "anf_deg": 7
+        },
+        "r30_ca_acyclic_T14": {
+          "rank_R": 12,
+          "op_norm": 10.04008,
+          "nuc_norm": 46.382392,
+          "spec_bits": 1.344602,
+          "nuc_bits": 3.071011,
+          "anf_deg": 7
+        },
+        "uni_reset_s5_acyclic_T14": {
+          "rank_R": 11,
+          "op_norm": 10.412628,
+          "nuc_norm": 43.437312,
+          "spec_bits": 1.239475,
+          "nuc_bits": 2.881726,
+          "anf_deg": 8
+        },
+        "uni_helix_s5_winding1_T12": {
+          "rank_R": 16,
+          "op_norm": 6.943297,
+          "nuc_norm": 54.652959,
+          "spec_bits": 2.408758,
+          "nuc_bits": 3.544455
+        },
+        "bidir_s5_pingpong_T12": {
+          "rank_R": 16,
+          "op_norm": 6.914772,
+          "nuc_norm": 54.705384,
+          "spec_bits": 2.420637,
+          "nuc_bits": 3.547222,
+          "anf_deg": 8
+        }
+      },
+      {
+        "width": 10,
+        "hadamard_max_bits": 5,
+        "marchenko_pastur_nuc_bits": 4.527083,
+        "sbox_ca_acyclic_T14": {
+          "rank_R": 32,
+          "op_norm": 10.355124,
+          "nuc_norm": 153.607571,
+          "spec_bits": 3.255454,
+          "nuc_bits": 4.526211,
+          "anf_deg": 9
+        },
+        "r30_ca_acyclic_T14": {
+          "rank_R": 21,
+          "op_norm": 17.22043,
+          "nuc_norm": 117.773195,
+          "spec_bits": 1.787901,
+          "nuc_bits": 3.759735,
+          "anf_deg": 9
+        },
+        "uni_reset_s5_acyclic_T14": {
+          "rank_R": 16,
+          "op_norm": 19.480653,
+          "nuc_norm": 93.122094,
+          "spec_bits": 1.43206,
+          "nuc_bits": 3.082103,
+          "anf_deg": 9
+        },
+        "uni_helix_s5_winding1_T12": {
+          "rank_R": 32,
+          "op_norm": 10.600102,
+          "nuc_norm": 153.301136,
+          "spec_bits": 3.187987,
+          "nuc_bits": 4.520449
+        },
+        "bidir_s5_pingpong_T12": {
+          "rank_R": 32,
+          "op_norm": 10.390614,
+          "nuc_norm": 153.385194,
+          "spec_bits": 3.245582,
+          "nuc_bits": 4.522031,
+          "anf_deg": 9
+        }
+      },
+      {
+        "width": 12,
+        "hadamard_max_bits": 6,
+        "marchenko_pastur_nuc_bits": 5.527083,
+        "sbox_ca_acyclic_T14": {
+          "rank_R": 64,
+          "op_norm": 16.393199,
+          "nuc_norm": 433.288039,
+          "spec_bits": 3.929949,
+          "nuc_bits": 5.518365
+        },
+        "r30_ca_acyclic_T14": {
+          "rank_R": 35,
+          "op_norm": 31.523689,
+          "nuc_norm": 303.699203,
+          "spec_bits": 2.043271,
+          "nuc_bits": 4.492999
+        },
+        "uni_reset_s5_acyclic_T14": {
+          "rank_R": 30,
+          "op_norm": 43.148013,
+          "nuc_norm": 228.426405,
+          "spec_bits": 1.137556,
+          "nuc_bits": 3.671171
+        },
+        "uni_helix_s5_winding1_T12": {
+          "rank_R": 64,
+          "op_norm": 15.147824,
+          "nuc_norm": 435.909765,
+          "spec_bits": 4.157923,
+          "nuc_bits": 5.535771
+        },
+        "bidir_s5_pingpong_T12": {
+          "rank_R": 64,
+          "op_norm": 15.301086,
+          "nuc_norm": 435.285489,
+          "spec_bits": 4.128876,
+          "nuc_bits": 5.531636
+        }
+      }
+    ],
+    "w10_all_9_cuts_area_comparison": {
+      "sbox_ca_acyclic_T14": {
+        "sum_nuc_bits": 24.314297,
+        "nuc_area_fraction": 0.972572,
+        "sum_spec_bits": 20.062463,
+        "spec_area_fraction": 0.802499
+      },
+      "r30_ca_acyclic_T14": {
+        "sum_nuc_bits": 21.655386,
+        "nuc_area_fraction": 0.866215,
+        "sum_spec_bits": 12.204003,
+        "spec_area_fraction": 0.48816
+      },
+      "uni_helix_s5_winding1_T12": {
+        "sum_nuc_bits": 24.263906,
+        "nuc_area_fraction": 0.970556,
+        "sum_spec_bits": 20.13639,
+        "spec_area_fraction": 0.805456
+      },
+      "bidir_s5_pingpong_T12": {
+        "sum_nuc_bits": 24.327931,
+        "nuc_area_fraction": 0.973117,
+        "sum_spec_bits": 20.315747,
+        "spec_area_fraction": 0.81263
+      }
+    },
+    "uni_reset_b_by_b_tile_dag_checks": [
+      {
+        "width": 4,
+        "tile_size_b": 2,
+        "grid_dim_g": 2,
+        "exact_dag_depth": 3,
+        "formula_2g_minus_1": 3,
+        "trials": 16,
+        "errors": 0
+      },
+      {
+        "width": 6,
+        "tile_size_b": 2,
+        "grid_dim_g": 3,
+        "exact_dag_depth": 5,
+        "formula_2g_minus_1": 5,
+        "trials": 64,
+        "errors": 0
+      },
+      {
+        "width": 6,
+        "tile_size_b": 3,
+        "grid_dim_g": 2,
+        "exact_dag_depth": 3,
+        "formula_2g_minus_1": 3,
+        "trials": 64,
+        "errors": 0
+      },
+      {
+        "width": 8,
+        "tile_size_b": 2,
+        "grid_dim_g": 4,
+        "exact_dag_depth": 7,
+        "formula_2g_minus_1": 7,
+        "trials": 256,
+        "errors": 0
+      },
+      {
+        "width": 9,
+        "tile_size_b": 3,
+        "grid_dim_g": 3,
+        "exact_dag_depth": 5,
+        "formula_2g_minus_1": 5,
+        "trials": 128,
+        "errors": 0
+      }
+    ]
+  },
+  "part2_live_cook_mertz_f17": {
+    "prime_p": 17,
+    "eval_points": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lagrange_at_zero_weights": [
+      5,
+      7,
+      10,
+      12,
+      1
+    ],
+    "exhaustive_scaling_restore_cases": 4624,
+    "exhaustive_scaling_restore_errors": 0,
+    "live_s5_multilinear_treeeval_trials": 2000,
+    "live_s5_multilinear_treeeval_answer_errors": 0,
+    "live_s5_multilinear_treeeval_restore_errors": 0
+  },
+  "part3_multicut_and_multilinear": {
+    "k_cut_3sweep_zero_interference": [
+      {
+        "cuts_K": 2,
+        "parties": 3,
+        "sweeps": 3,
+        "c": 1,
+        "d": 6,
+        "simultaneous_bits_per_cut": 12,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "cuts_K": 3,
+        "parties": 4,
+        "sweeps": 3,
+        "c": 1,
+        "d": 6,
+        "simultaneous_bits_per_cut": 12,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "cuts_K": 4,
+        "parties": 5,
+        "sweeps": 3,
+        "c": 1,
+        "d": 6,
+        "simultaneous_bits_per_cut": 12,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "cuts_K": 5,
+        "parties": 6,
+        "sweeps": 3,
+        "c": 1,
+        "d": 6,
+        "simultaneous_bits_per_cut": 12,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "cuts_K": 8,
+        "parties": 9,
+        "sweeps": 3,
+        "c": 1,
+        "d": 6,
+        "simultaneous_bits_per_cut": 12,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      }
+    ],
+    "trilinear_n2_exhaustive": {
+      "checked": 1024,
+      "answer_errors": 0,
+      "restore_errors": 0
+    },
+    "degree_K_multilinear_gray_code": [
+      {
+        "degree_K": 3,
+        "vector_bits_n": 6,
+        "c": 1,
+        "dirty_bits_d": 12,
+        "gray_flips": 4,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "degree_K": 4,
+        "vector_bits_n": 6,
+        "c": 1,
+        "dirty_bits_d": 18,
+        "gray_flips": 8,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "degree_K": 5,
+        "vector_bits_n": 6,
+        "c": 1,
+        "dirty_bits_d": 24,
+        "gray_flips": 16,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "degree_K": 6,
+        "vector_bits_n": 6,
+        "c": 1,
+        "dirty_bits_d": 30,
+        "gray_flips": 32,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      }
+    ]
+  },
+  "part4_lean_4371_verification": {
+    "lean_file": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v445_4d_compositional_polytope_and_multicut.lean",
+    "lean_sha256": "66f5d262e1be83be6606e0bc50bcc64f4faf9e096724f156d6216c186d57dba2",
+    "bytes": 71141,
+    "lines": 1356,
+    "non_ascii_bytes": 0,
+    "exit_code": 0,
+    "compile_seconds": 1.639,
+    "theorem_count": 10,
+    "has_sorryAx": false,
+    "has_warnings_or_errors": false,
+    "axioms": [
+      "'CatOSv445.k_band_additive_catalytic_composition_exact' depends on axioms: [Quot.sound]",
+      "'CatOSv445.b_by_b_acyclic_tile_dag_depth_and_t_quarter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv445.bidirectional_pingpong_tile_graph_has_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv445.helical_torus_tile_graph_has_winding_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv445.cook_mertz_nonzero_scaling_catalytic_restore_exact' depends on axioms: [propext,",
+      "'CatOSv445.cook_mertz_f17_deg4_lagrange_at_zero_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv445.k_cut_simultaneous_3sweep_bilinear_telescoping_exact' depends on axioms: [propext,",
+      "'CatOSv445.trilinear_gray_code_catalytic_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv445.multilinear_k_party_hypercube_catalytic_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv445.three_party_closed_ring_spectral_discrepancy_bound' depends on axioms: [propext,"
+    ]
+  },
+  "elapsed_seconds": 2.196
+}
