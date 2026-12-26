@@ -2,7 +2,7 @@
 
 **Active research program · Primon**
 
-**Resume here after a context reset** · [The big picture — states, questions and what survives measurement](BIG_PICTURE.md). [Program ledger](PROGRAM.md) · [E26](amplitude/REPORT.md) · [E23–E25 review](REVIEW25.md) · [E25](phases/REPORT.md) · [E24](multiply/REPORT.md) · [E23](faces/REPORT.md) · [139 optional coordinates](faces/cube.png).
+**Resume here after a context reset** · [The big picture — states, questions and what survives measurement](BIG_PICTURE.md). [Program ledger](PROGRAM.md) · [E27](shells/REPORT.md) · [E26](amplitude/REPORT.md) · [E23–E25 review](REVIEW25.md) · [E25](phases/REPORT.md) · [E24](multiply/REPORT.md) · [E23](faces/REPORT.md) · [139 optional coordinates](faces/cube.png).
 
 Research-Gate: diagnostic theory and exact arithmetic checks. No promotion.
 
@@ -221,3 +221,9 @@ Both inventories were recovered from anonymous waves under a finite phase menu. 
 [Results](amplitude/REPORT.md) · [Theory](amplitude/LAW.md) · [Moment polygon](amplitude/amplitude.png) · [Replay](amplitude/replay.sh)
 
 A five-scale combination of 47 or 48 critical-line samples predicted all 32 first coefficients with explicit infinite-tail bounds on new arithmetic. Prime 2,000,539 asks for the first moment at discriminant $-4111$ and a second moment at $-6151$. At the latter, a single exact mean still allows two genuine blends separated by 1.588 on that question. The first answer is useful but insufficient.
+
+### E27 · Which coefficient does a distant prime really need?
+
+[Results](shells/REPORT.md) · [Proof](shells/LAW.md) · [Chart](shells/shells.png) · [Replay](shells/replay.sh)
+
+One prime asks for a 24th cosine moment and is already known at norm three. Two other prime answers can be exchanged while the first 350 or 521 coefficients stay fixed. The reader certified 160 answers and declined 96. All 256 were recovered with extra pure templates. An exact obstruction for the summary can coexist with a measurable signal in the original complex wave.

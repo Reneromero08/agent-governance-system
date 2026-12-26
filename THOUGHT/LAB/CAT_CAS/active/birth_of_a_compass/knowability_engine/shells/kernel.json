@@ -1,0 +1,14 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "c6a7586e7bf80c4856a232140c4fa07cc4528cfdb4763a218f93d4c5d0e8900d",
+  "pin": "ed5f2d3f7f7b77590bc3c1fb1541b030ae6dee2495228fe5afc74a2623061a75",
+  "mutation_rejected": true,
+  "theorems": [
+    "'E27.norm_floor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E27.six_split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E27.same_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E27.change_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E27.third' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E27.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

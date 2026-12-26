@@ -1,6 +1,6 @@
 # The geometry of knowability
 
-**Resumption note after E26** · [Amplitude and moments](amplitude/REPORT.md) · [Strategic review](REVIEW25.md) · [E25](phases/REPORT.md) · [E24](multiply/REPORT.md) · [Read the program ledger too](PROGRAM.md) · [E23 results](faces/REPORT.md) · [Engine index](README.md) · [E22 results](future/REPORT.md) · [Proofs and limits](future/LAW.md)
+**Resumption note after E27** · [Which prefix fixes a prime?](shells/REPORT.md) · [Amplitude and moments](amplitude/REPORT.md) · [Strategic review](REVIEW25.md) · [E25](phases/REPORT.md) · [E24](multiply/REPORT.md) · [Read the program ledger too](PROGRAM.md) · [E23 results](faces/REPORT.md) · [Engine index](README.md) · [E22 results](future/REPORT.md) · [Proofs and limits](future/LAW.md)
 
 Research-Gate: diagnostic synthesis and conditional theory. No new run, tuning or promotion.
 
@@ -82,3 +82,13 @@ The next candidate is the Fourier transform of the signed amplitude after comple
 Prime 2,000,539 is a first moment in one field and a second moment in the other. Its arithmetic setting determines the question. A second moment distinguishes the spread of modes even when the mean is fixed. Signed amplitudes retain information lost by replacing a wave with a phase total.
 
 **New deduction for E27.** Ask for the distance from the target question to the span of the measured ones, with a penalty for magnifying input errors. [The dual proof](amplitude/LAW.md#6-prediction-for-a-different-experiment) gives the exact worst-case radius on a simplex and a rival pair at its boundary. Use it to demand both a decoder and the obstruction to doing better. Charge any supplied dictionary separately. For a class generator the attainable questions are cosine moments, so the state projects to a convex hull of points on a polynomial curve. This is a concrete higher-dimensional polytope to test. A second-moment measurement can exploit the fourth coefficient of the wave because $a_4=1+2c_2$ at a split 2.
+
+## E27 · A question can be deep in one projection and shallow in another
+
+[The shell experiment](shells/REPORT.md) puts two measurements in the **same** simplex. A prime requires 24 consecutive cosine moments, yet the third coefficient already answers it. A sum needs norm six. The two terms of that sum can remain indistinguishable individually through norm 350 or 521. Two interior mixtures show this exactly. At radius $2^{-16}$ those records have zero residual bits for the sum and at least 13 for the difference. The same two waves already separate at height zero at high precision.
+
+[The invariant](shells/LAW.md) is the target's variation along the directions still allowed by the observations. Each sequence of measurements picks a different sequence of subspaces. An invertible change of coordinates applied to state, observations and question leaves the attainable answers unchanged. Replacing a record by a summary can enlarge their range. A long identical prefix is a precise statement about that projection.
+
+![Two dimensions of measurement cost and two raw wave gaps](shells/shells.png)
+
+**E28 hypothesis.** In the exchange between the two leading-six forms, the first unequal coefficient is at $(d+1)/24$ while the first angular harmonic has Bessel argument $\pi\sqrt d/6$. The former counts lattice shells. The latter controls the signal in an entirely different measurement. Before seeing fresh waves, predict the first disjoint error boxes including complex phase. Then ask whether a different variation across the simplex can undo the separation. Finding a height that breaks a chosen tie and certifying the question across the whole fiber are separate achievements.
