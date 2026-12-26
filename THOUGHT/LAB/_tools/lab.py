@@ -21,6 +21,8 @@ TARGETS = {
     "qcat-proofs": Target("_tools.qcat_proofs", "QCAT Waves 1-6 complete Lean axiom lists", lean=True),
     "figure": Target("_tools.figure_replay", "Hidden Euler archived PNG byte comparison", packages=("PIL",)),
     "eigen": Target(PROOFS, "Eigen Buddy Boundary Law v5 proof", ("eigen",), lean=True),
+    "compass-records": Target("_tools.compass_records", "nine Compass envelope and restoration replays",
+                              packages=("numpy",)),
     "compass-files": Target("_tools.compass_files", "one_digit input locks and JSON byte parity"),
     "cw08": Target("_tools.cw08", "CW08 compound citation and v442 proof queries", lean=True),
     "eigen-history": Target(PROOFS, "pinned Boundary Law proofs from Git only", ("eigen-history",), lean=True),

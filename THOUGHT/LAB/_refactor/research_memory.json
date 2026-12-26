@@ -709,6 +709,15 @@
       "paragraph": "3f93104eeaf7c9423ea00f21712cb14d55bf256ed904a881ed1b1b44c1ef0fa3",
       "finding": "Use Files for Git-locked inputs and exact bytes. Run compass-files for the ten historical comparisons.",
       "reuse": "_lib/experiments/compass.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Compass evidence envelopes memory calibration loan receipts take seal",
+      "source": "_lib/evidence/compass.py",
+      "paragraph": "c29c32f4b80a1bd27d07cc71b1e6a0e34830f661c1e377bc2a1e76522668318c",
+      "finding": "Use Memory for named records. Run compass-records to reconstruct nine envelopes in memory with the original byte loans.",
+      "reuse": "_lib/evidence/compass.py"
     }
   ]
 }

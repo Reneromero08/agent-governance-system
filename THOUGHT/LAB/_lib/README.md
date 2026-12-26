@@ -47,6 +47,13 @@ committed inputs against the same Git revision throughout a run. Use
 requires one of `--check` or `--write`. Writes create new files exclusively.
 
 Run `python -B -m _tools.lab run compass-files` to compare ten originals.
+
+For calibrated memory use [Memory](evidence/compass.py). Call `take(name, pin)`
+with an independent SHA-256. `seal(name, data)` compares an existing record.
+Only `write=True` creates a new file, exclusively. For other Compass producers,
+`open_record(raw, pin, kind)` verifies the external digest, the schema and the
+exact two-pass loan and restoration. Run `python -B -m _tools.lab run compass-records`
+for nine byte comparisons. These do not repeat the original measurements.
 Nine use sorted string keys. The verify227 counter needs integer label order,
 which the companion recovers from the recorded events. Keep historical drivers
 and their frozen dependencies intact.

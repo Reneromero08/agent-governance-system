@@ -27,6 +27,7 @@ class SharedMathRoutes(unittest.TestCase):
             "Boundary Law proof history": "_lib/verification/history.py",
             "CatOS CW08": "_tools/cw08.py",
             "Compass file protocol": "_lib/experiments/compass.py",
+            "Compass evidence envelopes": "_lib/evidence/compass.py",
             "safe experiment capture": "_lib/experiments/__init__.py",
             "standard experiment templates": "_tools/templates/README.md",
             "QCAT proof writer": "_lib/verification/proof.py",
