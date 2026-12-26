@@ -1,0 +1,32 @@
+{
+  "scope": "QCAT_HOLO/q57_recovery",
+  "replaces": "qch-recovery/001",
+  "change": "Change from forecasting two masks to physically specified recovery on surviving radiation. Sequential support compression and an optimized terminal decoder act on unknown inputs. Fresh emission codes, different resources and outcomes. The Q57 timing stop stands.",
+  "objective": "Return a coherent qubit from the surviving half of a shared pair and emitted radiation, with no access to the diary, reference or final interior. Test full service savings at matched entanglement fidelity.",
+  "metric": "Cold full-service seconds per eight-code panel relative to the fastest quality-matched direct receiver. Median of three fresh processes per arm, including the simulator, public code preparation, compilation, recovery and grading.",
+  "direction": "min",
+  "mechanism": "Fold successive survivor supports by thin QR, then optimize a channel on the bounded support via alternating polar factors. Deliver a trace-preserving operation on the actual received systems.",
+  "baseline": "Best quality-matched direct service per panel. Ordinary sequential Schmidt SVD, one-pass SVD polar recovery, and for materializable panels a single dense receiver with the same terminal optimization. Compare against the simple unencoded transfer separately.",
+  "baseline_reason": "Standard sequential factorization has the same causal access and width. A direct dense map avoids repeated state operations. At high fidelity the unoptimized polar map may already suffice.",
+  "prediction": "Match the independently reconstructed entanglement fidelity within 0.0000002 while lowering total service time by at least ten percent on each panel beyond cold timing variation. Replacing the public encoder should spoil recovery. Rotating only the hidden output should not.",
+  "falsifier": "Stop at this one draw on any control or correctness failure, budget violation, unmatched channel performance or insufficient external benefit in any panel. No seed replacement or local retuning.",
+  "intervention": "Mean paired decrease in Bell fidelity when the fixed receiver is compiled for an unrelated encoder with identical wiring. Keep the real encoder and message unchanged and include every failure branch.",
+  "negative_control": "Maximum absolute Bell fidelity shift after a fresh unitary on the lost interior after the last emission. Keep the receiver fixed.",
+  "uncertainty_method": "No population inference. Protect each panel with the slowest QR time divided by fastest matched direct time minus the ratio of medians, floored at zero. Include every code and run.",
+  "min_effect": 0.1,
+  "min_signal": 0.05,
+  "max_noise": 2e-7,
+  "caps": {
+    "max cold seconds": 90,
+    "peak MiB": 1024,
+    "max check error": 2e-7,
+    "borrowed qubits": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "diary-emissions-4-x8",
+    "diary-emissions-8-x8",
+    "diary-emissions-64-x8",
+    "diary-emissions-512-x8"
+  ]
+}
