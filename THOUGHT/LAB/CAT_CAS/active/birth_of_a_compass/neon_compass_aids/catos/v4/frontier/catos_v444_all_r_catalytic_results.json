@@ -1,0 +1,649 @@
+{
+  "suite": "catos_v444_all_r_catalytic_spectral_and_telescoping",
+  "research_gate": "diagnostic CatOS v4.44 all-r catalytic crossing capacity law, matching reversible telescoping protocols, and immutable balanced_s5_pingpong spectral discrepancy audit; no C-Wall 2 crossing claimed",
+  "c_wall_2_status": "OPEN",
+  "part1_telescoping_all_r_protocols": {
+    "exhaustive_small_checks": [
+      {
+        "r": 3,
+        "parity": "odd",
+        "c": 1,
+        "d": 1,
+        "ip_dimension_achieved": 2,
+        "upper_bound_bits": 5,
+        "checked_cases": 32,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 3,
+        "parity": "odd",
+        "c": 1,
+        "d": 2,
+        "ip_dimension_achieved": 4,
+        "upper_bound_bits": 7,
+        "checked_cases": 1024,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 4,
+        "parity": "even",
+        "c": 1,
+        "d": 1,
+        "ip_dimension_achieved": 2,
+        "upper_bound_bits": 6,
+        "checked_cases": 32,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 5,
+        "parity": "odd",
+        "c": 1,
+        "d": 1,
+        "ip_dimension_achieved": 4,
+        "upper_bound_bits": 9,
+        "checked_cases": 512,
+        "answer_errors": 0,
+        "restore_errors": 0
+      }
+    ],
+    "all_r_c_d_stress_grid": [
+      {
+        "r": 1,
+        "c": 1,
+        "d": 3,
+        "achieved_ip_n": 0,
+        "upper_bound_n": 1,
+        "c_gap_bits": 1,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "d": 3,
+        "achieved_ip_n": 1,
+        "upper_bound_n": 2,
+        "c_gap_bits": 1,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "d": 3,
+        "achieved_ip_n": 2,
+        "upper_bound_n": 3,
+        "c_gap_bits": 1,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "d": 3,
+        "achieved_ip_n": 0,
+        "upper_bound_n": 2,
+        "c_gap_bits": 2,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "d": 3,
+        "achieved_ip_n": 2,
+        "upper_bound_n": 4,
+        "c_gap_bits": 2,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "d": 3,
+        "achieved_ip_n": 4,
+        "upper_bound_n": 6,
+        "c_gap_bits": 2,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 3,
+        "c": 1,
+        "d": 3,
+        "achieved_ip_n": 6,
+        "upper_bound_n": 9,
+        "c_gap_bits": 3,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 3,
+        "c": 2,
+        "d": 3,
+        "achieved_ip_n": 9,
+        "upper_bound_n": 12,
+        "c_gap_bits": 3,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "d": 3,
+        "achieved_ip_n": 12,
+        "upper_bound_n": 15,
+        "c_gap_bits": 3,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "d": 3,
+        "achieved_ip_n": 6,
+        "upper_bound_n": 10,
+        "c_gap_bits": 4,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "d": 3,
+        "achieved_ip_n": 10,
+        "upper_bound_n": 14,
+        "c_gap_bits": 4,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "d": 3,
+        "achieved_ip_n": 14,
+        "upper_bound_n": 18,
+        "c_gap_bits": 4,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 5,
+        "c": 1,
+        "d": 3,
+        "achieved_ip_n": 12,
+        "upper_bound_n": 17,
+        "c_gap_bits": 5,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 5,
+        "c": 2,
+        "d": 3,
+        "achieved_ip_n": 17,
+        "upper_bound_n": 22,
+        "c_gap_bits": 5,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 5,
+        "c": 3,
+        "d": 3,
+        "achieved_ip_n": 22,
+        "upper_bound_n": 27,
+        "c_gap_bits": 5,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 6,
+        "c": 1,
+        "d": 4,
+        "achieved_ip_n": 16,
+        "upper_bound_n": 22,
+        "c_gap_bits": 6,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 6,
+        "c": 2,
+        "d": 4,
+        "achieved_ip_n": 22,
+        "upper_bound_n": 28,
+        "c_gap_bits": 6,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 6,
+        "c": 3,
+        "d": 4,
+        "achieved_ip_n": 28,
+        "upper_bound_n": 34,
+        "c_gap_bits": 6,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 7,
+        "c": 1,
+        "d": 4,
+        "achieved_ip_n": 24,
+        "upper_bound_n": 31,
+        "c_gap_bits": 7,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 7,
+        "c": 2,
+        "d": 4,
+        "achieved_ip_n": 31,
+        "upper_bound_n": 38,
+        "c_gap_bits": 7,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 7,
+        "c": 3,
+        "d": 4,
+        "achieved_ip_n": 38,
+        "upper_bound_n": 45,
+        "c_gap_bits": 7,
+        "d_slope_gap_bits": 0,
+        "trials": 5000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 9,
+        "c": 1,
+        "d": 8,
+        "achieved_ip_n": 64,
+        "upper_bound_n": 73,
+        "c_gap_bits": 9,
+        "d_slope_gap_bits": 0,
+        "trials": 20000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      },
+      {
+        "r": 8,
+        "c": 2,
+        "d": 8,
+        "achieved_ip_n": 56,
+        "upper_bound_n": 64,
+        "c_gap_bits": 8,
+        "d_slope_gap_bits": 0,
+        "trials": 20000,
+        "answer_errors": 0,
+        "restore_errors": 0
+      }
+    ],
+    "total_errors": 0
+  },
+  "part2_s5_spectral_and_nuclear_audit": {
+    "marchenko_pastur_shift_bits": -0.472917,
+    "midpoint_scaling_w4_to_w12": [
+      {
+        "width": 4,
+        "hadamard_max_bits": 2,
+        "marchenko_pastur_nuc_bits": 1.527083,
+        "bai_yin_spec_bits": 0.0,
+        "s5_2sw": {
+          "shape": [
+            4,
+            4
+          ],
+          "rank_R": 3,
+          "op_norm": 3.102775,
+          "nuc_norm": 6.498281,
+          "spec_bits": 0.732882,
+          "nuc_bits": 1.400116
+        },
+        "s5_full": {
+          "shape": [
+            4,
+            4
+          ],
+          "rank_R": 4,
+          "op_norm": 2.732051,
+          "nuc_norm": 7.464102,
+          "spec_bits": 1.100031,
+          "nuc_bits": 1.799937
+        },
+        "xor_control": {
+          "shape": [
+            4,
+            4
+          ],
+          "rank_R": 1,
+          "op_norm": 4.0,
+          "nuc_norm": 4.0,
+          "spec_bits": 0.0,
+          "nuc_bits": 0.0
+        }
+      },
+      {
+        "width": 6,
+        "hadamard_max_bits": 3,
+        "marchenko_pastur_nuc_bits": 2.527083,
+        "bai_yin_spec_bits": 1.0,
+        "s5_2sw": {
+          "shape": [
+            8,
+            8
+          ],
+          "rank_R": 7,
+          "op_norm": 4.87932,
+          "nuc_norm": 18.925106,
+          "spec_bits": 1.42664,
+          "nuc_bits": 2.484459
+        },
+        "s5_full": {
+          "shape": [
+            8,
+            8
+          ],
+          "rank_R": 7,
+          "op_norm": 5.241873,
+          "nuc_norm": 18.789746,
+          "spec_bits": 1.219835,
+          "nuc_bits": 2.463747
+        },
+        "xor_control": {
+          "shape": [
+            8,
+            8
+          ],
+          "rank_R": 1,
+          "op_norm": 8.0,
+          "nuc_norm": 8.0,
+          "spec_bits": 0.0,
+          "nuc_bits": 0.0
+        }
+      },
+      {
+        "width": 8,
+        "hadamard_max_bits": 4,
+        "marchenko_pastur_nuc_bits": 3.527083,
+        "bai_yin_spec_bits": 2.0,
+        "s5_2sw": {
+          "shape": [
+            16,
+            16
+          ],
+          "rank_R": 16,
+          "op_norm": 6.907722,
+          "nuc_norm": 54.919196,
+          "spec_bits": 2.42358,
+          "nuc_bits": 3.558477
+        },
+        "s5_full": {
+          "shape": [
+            16,
+            16
+          ],
+          "rank_R": 16,
+          "op_norm": 6.914772,
+          "nuc_norm": 54.705384,
+          "spec_bits": 2.420637,
+          "nuc_bits": 3.547222
+        },
+        "xor_control": {
+          "shape": [
+            16,
+            16
+          ],
+          "rank_R": 1,
+          "op_norm": 16.0,
+          "nuc_norm": 16.0,
+          "spec_bits": 0.0,
+          "nuc_bits": 0.0
+        }
+      },
+      {
+        "width": 10,
+        "hadamard_max_bits": 5,
+        "marchenko_pastur_nuc_bits": 4.527083,
+        "bai_yin_spec_bits": 3.0,
+        "s5_2sw": {
+          "shape": [
+            32,
+            32
+          ],
+          "rank_R": 32,
+          "op_norm": 10.784583,
+          "nuc_norm": 154.359961,
+          "spec_bits": 3.138203,
+          "nuc_bits": 4.54031
+        },
+        "s5_full": {
+          "shape": [
+            32,
+            32
+          ],
+          "rank_R": 32,
+          "op_norm": 10.390614,
+          "nuc_norm": 153.385194,
+          "spec_bits": 3.245582,
+          "nuc_bits": 4.522031
+        },
+        "xor_control": {
+          "shape": [
+            32,
+            32
+          ],
+          "rank_R": 1,
+          "op_norm": 32.0,
+          "nuc_norm": 32.0,
+          "spec_bits": 0.0,
+          "nuc_bits": 0.0
+        }
+      },
+      {
+        "width": 12,
+        "hadamard_max_bits": 6,
+        "marchenko_pastur_nuc_bits": 5.527083,
+        "bai_yin_spec_bits": 4.0,
+        "s5_2sw": {
+          "shape": [
+            64,
+            64
+          ],
+          "rank_R": 64,
+          "op_norm": 15.95601,
+          "nuc_norm": 428.568322,
+          "spec_bits": 4.007944,
+          "nuc_bits": 5.486763
+        },
+        "s5_full": {
+          "shape": [
+            64,
+            64
+          ],
+          "rank_R": 64,
+          "op_norm": 15.301086,
+          "nuc_norm": 435.285489,
+          "spec_bits": 4.128876,
+          "nuc_bits": 5.531636
+        },
+        "xor_control": {
+          "shape": [
+            64,
+            64
+          ],
+          "rank_R": 1,
+          "op_norm": 64.0,
+          "nuc_norm": 64.0,
+          "spec_bits": 0.0,
+          "nuc_bits": 0.0
+        }
+      }
+    ],
+    "w10_all_9_cuts": {
+      "cuts": [
+        {
+          "cut_i": 1,
+          "min_side_bits": 1,
+          "rank_R": 2,
+          "op_norm": 22.978251,
+          "spec_bits": 0.955606,
+          "nuc_bits": 0.999648,
+          "spec_bits_gamma_half": 0.0
+        },
+        {
+          "cut_i": 2,
+          "min_side_bits": 2,
+          "rank_R": 4,
+          "op_norm": 16.566709,
+          "spec_bits": 1.89957,
+          "nuc_bits": 1.999121,
+          "spec_bits_gamma_half": 0.0
+        },
+        {
+          "cut_i": 3,
+          "min_side_bits": 3,
+          "rank_R": 8,
+          "op_norm": 13.140916,
+          "spec_bits": 2.568012,
+          "nuc_bits": 2.983955,
+          "spec_bits_gamma_half": 0.568012
+        },
+        {
+          "cut_i": 4,
+          "min_side_bits": 4,
+          "rank_R": 16,
+          "op_norm": 11.536208,
+          "spec_bits": 2.943806,
+          "nuc_bits": 3.904222,
+          "spec_bits_gamma_half": 0.943806
+        },
+        {
+          "cut_i": 5,
+          "min_side_bits": 5,
+          "rank_R": 32,
+          "op_norm": 10.390614,
+          "spec_bits": 3.245582,
+          "nuc_bits": 4.522031,
+          "spec_bits_gamma_half": 1.245582
+        },
+        {
+          "cut_i": 6,
+          "min_side_bits": 4,
+          "rank_R": 16,
+          "op_norm": 10.170625,
+          "spec_bits": 3.307327,
+          "nuc_bits": 3.936737,
+          "spec_bits_gamma_half": 1.307327
+        },
+        {
+          "cut_i": 7,
+          "min_side_bits": 3,
+          "rank_R": 8,
+          "op_norm": 12.845254,
+          "spec_bits": 2.633673,
+          "nuc_bits": 2.986966,
+          "spec_bits_gamma_half": 0.633673
+        },
+        {
+          "cut_i": 8,
+          "min_side_bits": 2,
+          "rank_R": 4,
+          "op_norm": 16.918229,
+          "spec_bits": 1.838987,
+          "nuc_bits": 1.996331,
+          "spec_bits_gamma_half": 0.0
+        },
+        {
+          "cut_i": 9,
+          "min_side_bits": 1,
+          "rank_R": 2,
+          "op_norm": 23.2379,
+          "spec_bits": 0.923184,
+          "nuc_bits": 0.99892,
+          "spec_bits_gamma_half": 0.0
+        }
+      ],
+      "theoretical_max_area_w2_over_4": 25.0,
+      "sum_nuc_bits": 24.327931,
+      "nuc_area_fraction": 0.973117,
+      "sum_spec_bits": 20.315747,
+      "spec_area_fraction": 0.81263,
+      "sum_spec_bits_at_gamma_half": 4.6984,
+      "one_head_implication": "For any 1-input-head catalytic simulator achieving correlation gamma >= 1/2, summing Theorem 3/4 across all w-1 spatial cuts forces total input-head crossings M_in * (c + d + 1) >= sum_i max(0, spec_bits(i) - 2*log2(1/gamma)) = Omega(w^2) = Omega(T). Does NOT close multi-tape C-Wall 2."
+    }
+  },
+  "part3_lean_4371_verification": {
+    "lean_file": "THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v444_all_r_catalytic_spectral_and_telescoping.lean",
+    "lean_sha256": "bd9abd4f3cae5dd606f431ad4d7af1c70678ab57ad1f11f1afdc12b236c3905c",
+    "bytes": 104520,
+    "lines": 1949,
+    "non_ascii_bytes": 0,
+    "exit_code": 0,
+    "compile_seconds": 3.513,
+    "theorem_count": 10,
+    "has_sorryAx": false,
+    "has_warnings_or_errors": false,
+    "axioms": [
+      "'CatOSv444.int_cauchy_schwarz_list' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv444.ipSign_exact_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv444.ipSign_parseval_spectral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv444.catalytic_even_r_spectral_discrepancy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv444.catalytic_odd_r_spectral_discrepancy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv444.catalytic_even_r_ip_correlation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv444.catalytic_odd_r_ip_correlation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv444.telescoping_odd_r_ip_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv444.telescoping_even_r_ip_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CatOSv444.adaptive_flag_padding_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "elapsed_seconds": 4.294
+}

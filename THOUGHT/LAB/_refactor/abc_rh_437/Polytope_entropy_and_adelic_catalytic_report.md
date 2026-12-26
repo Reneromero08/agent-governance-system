@@ -607,3 +607,56 @@ File: [catos_v443_spacetime_entropy_cone_theorems.lean](../../CAT_CAS/active/bir
 - **Honest `C-Wall 2` Status (`OPEN`):** Our `r = 2` Catalytic Rank Collapse Theorem (`rank_F(A) <= 2^(2c)` for ALL `d >= 0`) proves that 1-round-trip (`r = 2`) catalytic simulators get ZERO asymptotic rank advantage from arbitrary dirty space `d` and must pay `c >= w / 4 = sqrt(T) / 4` clean bits on full-rank width-`w` cuts. However, dirty space unlocks immediately at `r = 3` (`c = 1, d = n` computes `IP_n` of rank `2^n`, and `c = 1, d = 1` computes `EQ_2` and `S5 w = 4`), and the `1`-bit serial reread control `W_02^n x W_13^n` escapes `r <= 2` by making `r = 2n` crossings with `max_t H(Z_t) = 2.0` bits. Closing `C-Wall 2` therefore requires a multi-crossing (`r >= 3`) spacetime bound for bounded-time schedules rather than an `r <= 2` or timeless cut bound.
 
 **`v4.43` Artifacts:** [catos_v443_spacetime_entropy_cone_theorems.lean](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v443_spacetime_entropy_cone_theorems.lean) | [catos_v443_spacetime_entropy_cone_suite.py](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v443_spacetime_entropy_cone_suite.py) | [catos_v443_spacetime_entropy_cone_results.json](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v443_spacetime_entropy_cone_results.json) | [CATOS-20261225235722.md](../handoffs/CATOS-20261225235722.md)
+
+---
+
+## 21. `CatOS v4.44`: Complete Exact All-`r` Catalytic Crossing Capacity Law, Matching Reversible Telescoping Protocols, & Immutable `S5` Spectral Discrepancy (Lean `4.37.1`, Zero Mathlib)
+
+Pushing `CatOS v4.43` from `r = 2` to ALL crossing counts `r >= 1` resolves the exact single-cut catalytic crossing capacity law for BOTH parities, matches it from below with explicit reversible telescoping catalytic inner-product protocols, and pins down the exact spectral and nuclear discrepancy curve of immutable `balanced_s5_pingpong` (`w = 4..12`). Independently converging with `KBQA-20261226001525` (`rank_F <= C^r * D^(r-e)` with `e = 2` even, `e = 1` odd over every field `F`), `CatOS v4.44` provides the first pure zero-Mathlib Lean `4.37.1` kernel formalization of this exact parity law, strengthens it from exact rank to **spectral discrepancy & weak correlation (`gamma = p/q > 0`)**, and kernel-certifies matching constructive upper bounds plus adaptive padding.
+
+### 21.1 The Exact All-`r` Catalytic Crossing Capacity Law
+
+For EVERY crossing count `r >= 1`, EVERY clean capacity `c >= 1` (`C = 2^c`), EVERY dirty capacity `d >= 0` (`D = 2^d`), and EVERY correlation level `gamma = p/q in (0, 1]`, the exact catalytic `IP_n` / spectral-discrepancy capacity across a single spatial cut obeys:
+
+```text
+r * (c - 1) + 2 * floor((r - 1) / 2) * d  <=  max n_IP(r, c, d)  <=  r * c + 2 * floor((r - 1) / 2) * d + 2 * log2(1 / gamma)
+```
+
+- **Exact parity asymmetry (`e = 2` even, `e = 1` odd):**
+  - Odd `r = 2k + 1` (`r = 1, 3, 5, ...`): dirty slope is `(r - 1) * d` (`0, 2d, 4d, ...`).
+  - Even `r = 2(m + 1)` (`r = 2, 4, 6, ...`): dirty slope is `(r - 2) * d` (`0, 2d, 4d, ...`), losing **`2 * d`** at EVERY even `r` because the cyclic endpoint kernel `Q(x, m1, mLast) := if phi1(x, g(x, mLast)) = m1 then h(x, mLast) else 0` collapses Alice's first and last crossings together with squared L2 norm `<= C * D`!
+- **Zero-bit `d`-slope gap:** Both the `c`-slope (`r`) and the exact parity-asymmetric `d`-slope (`2 * floor((r - 1) / 2)`) are 100% unimprovable (only an `O(r)` accumulator gap separates `r * (c - 1)` from `r * c`).
+
+### 21.2 Ten Zero-Mathlib Lean `4.37.1` Theorems (`3.513s`, `0` Warnings, `0` `sorryAx`, `NON_ASCII = 0`)
+
+File: [catos_v444_all_r_catalytic_spectral_and_telescoping.lean](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v444_all_r_catalytic_spectral_and_telescoping.lean) (`1,949` lines, SHA-256 `bd9abd4f3cae5dd606f431ad4d7af1c70678ab57ad1f11f1afdc12b236c3905c`)
+
+| Theorem | Exact Kernel-Verified Statement | Role |
+| :--- | :--- | :--- |
+| `int_cauchy_schwarz_list` | `(sum f*g)^2 <= (sum f^2) * (sum g^2)` over arbitrary `List alpha` in pure `Int` | Pure-integer foundation (zero Mathlib / zero Reals) |
+| `ipSign_exact_orthogonality` | `sum_x ipSign n x y1 * ipSign n x y2 = if y1 = y2 then 2^n else 0` for all `n` | Exact Hadamard orthogonality |
+| `ipSign_parseval_spectral_bound` | `HasSpectralBound (ipSign n) (2^n)` for all `n : Nat` | Exact operator norm bound `||H_n||_op^2 = 2^n` |
+| **`catalytic_even_r_spectral_discrepancy_bound`** | For ALL `m >= 0` (`r = 2(m+1)`), ALL `X, Y, C, D >= 1`, ANY deterministic `CatEvenProtocol`: **`(sum F*A)^2 <= L2 * X * Y * C^(2(m+1)) * D^(2m)`** | **Universal all-even-`r` spectral bound saving `2d` at EVERY even `r`** |
+| **`catalytic_odd_r_spectral_discrepancy_bound`** | For ALL `k >= 0` (`r = 2k+1`), ALL `X, Y, C, D >= 1`, ANY deterministic `CatOddProtocol`: **`(sum F*A)^2 <= L2 * X * Y * C^(2k+1) * D^(2k)`** | **Universal all-odd-`r` spectral bound saving `1d` at EVERY odd `r`** |
+| `catalytic_even_r_ip_correlation_bound` | Even `r = 2(m+1)` correlation `>= p/q` with `IP_n` forces `p^2 * 2^n <= q^2 * C^(2(m+1)) * D^(2m)` | Direct weak-correlation lower bound for even `r` |
+| `catalytic_odd_r_ip_correlation_bound` | Odd `r = 2k+1` correlation `>= p/q` with `IP_n` forces `p^2 * 2^n <= q^2 * C^(2k+1) * D^(2k)` | Direct weak-correlation lower bound for odd `r` |
+| **`telescoping_odd_r_ip_exact`** | Explicit reversible `telescopingOddProtocol` computes `IP_{r*(c-1) + (r-1)*d}` and restores ALL `2^d` seeds `d0` exact for all `k, ce, d` | Proves `(r - 1)*d` slope is 100% unimprovable (`0/146,600` Python check errs, up to `IP_64` rank `2^64`) |
+| **`telescoping_even_r_ip_exact`** | Explicit reversible `telescopingEvenProtocol` computes `IP_{r*(c-1) + (r-2)*d}` and restores ALL `2^d` seeds `d0` exact for all `m, ce, d` | Proves `(r - 2)*d` slope is 100% unimprovable (matches Theorem 3 exact!) |
+| `adaptive_flag_padding_bijection` | Exact bijection `packFlag / unpackFlag : Bool x Fin (C*D) <-> Fin ((2*C)*D)` | Pads adaptive early-halting protocols (`<= r` crossings) to fixed `r` at cost `+1` clean bit |
+
+### 21.3 Immutable `balanced_s5_pingpong` Spectral & Nuclear Discrepancy Audit (`w = 4..12`)
+
+Evaluating `F = 1 - 2 * M` from immutable `core_wall2_harness.py` (`balanced_s5_pingpong` vs `XOR` control) shows that just 2 sweeps (`S5_2sw`) already saturate the exact random-matrix **Marchenko-Pastur quarter-circle limit** (`w/2 + 2*log2(8/(3*pi)) = w/2 - 0.473` bits) and the **Bai-Yin spectral edge** (`w/2 - 2.000` bits):
+
+| Width `w` | Hadamard Max (`w/2`) | Marchenko-Pastur Limit (`w/2 - 0.473`) | `S5_2sw` (`spec / nuc` bits) | `S5_full` (`spec / nuc` bits) | `S5_full` `||F||_op` | `XOR` Control (`spec / nuc`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `w = 4` (`4x4`) | `2.000` | `1.527` | `0.733 / 1.400` | `1.100 / 1.800` | `2.732` | `0.000 / 0.000` |
+| `w = 6` (`8x8`) | `3.000` | `2.527` | `1.427 / 2.484` | `1.220 / 2.464` | `5.242` | `0.000 / 0.000` |
+| `w = 8` (`16x16`) | `4.000` | `3.527` | `2.424 / 3.558` | `2.421 / 3.547` | `6.915` | `0.000 / 0.000` |
+| `w = 10` (`32x32`) | `5.000` | `4.527` | `3.138 / 4.540` | `3.246 / 4.522` | `10.391` | `0.000 / 0.000` |
+| `w = 12` (`64x64`) | `6.000` | `5.527` | `4.008 / 5.487` | **`4.129 / 5.532`** | `15.301` | `0.000 / 0.000` |
+
+- **All-Cut Spatial Profile at `w = 10` (`i = 1..9`):** Summing across all `w - 1 = 9` cuts gives **`sum nuc_bits = 24.328 / 25` (`97.3%` of `w^2 / 4`)** and **`sum spec_bits = 20.316 / 25` (`81.3%`)**. For ANY **1-input-head catalytic simulator** achieving even weak correlation `gamma >= 1/2`, summing Theorems 3 & 4 over all `w - 1` cuts forces `M_in * (c + d + 1) = Omega(w^2) = Omega(T)`.
+- **Honest `C-Wall 2` Boundary (`OPEN`):** Because our single-cut crossing law is now proved 100% tight on both slopes (`r * c + 2 * floor((r - 1)/2) * d`), single-cut bounds alone cannot obstruct a multi-tape / random-access machine that makes `r = O(w / S)` crossings per cut in space `S = O(sqrt(T))`. The remaining mathematical target for `C-Wall 2` is now cleanly isolated to **multi-cut simultaneous catalytic scheduling** across `Omega(w)` overlapping cuts under bounded total time `T = O(w^2)`.
+
+**`v4.44` Artifacts:** [catos_v444_all_r_catalytic_spectral_and_telescoping.lean](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v444_all_r_catalytic_spectral_and_telescoping.lean) | [catos_v444_all_r_catalytic_suite.py](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v444_all_r_catalytic_suite.py) | [catos_v444_all_r_catalytic_results.json](../../CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier/catos_v444_all_r_catalytic_results.json) | [CATOS-20261226002359.md](../handoffs/CATOS-20261226002359.md)
