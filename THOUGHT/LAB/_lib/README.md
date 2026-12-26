@@ -20,6 +20,14 @@ functions on synthetic inputs. The command never trains a model.
 Start with the [Lab templates](../_tools/templates/README.md) for new work.
 They include a plan, a report and runnable examples with synthetic inputs.
 
+For byte-exact output use [measurements.record](experiments/measurements.py)
+with a trusted root, a relative JSON name, a value and `style="observer"`
+(indented) or `style="picard"` (compact). It preserves key order and checks
+by default. Only `check=False` creates a new file, exclusively.
+`python -B -m _tools.lab run measurements` checks driver and output hashes
+and round-trips the saved bytes. It never reruns the experiment.
+`ags-graph audit measurements` lists the indexed links and drift.
+
 For new measurements import `record`, `inputs` and `compare_blocks` from
 [_lib.experiments](experiments/__init__.py). The original
 [experiment_json](experiment_json.py) imports still work.

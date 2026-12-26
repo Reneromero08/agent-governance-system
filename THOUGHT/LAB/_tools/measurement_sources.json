@@ -1,0 +1,248 @@
+{
+  "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_clock/occupy.py": {
+    "style": "picard",
+    "sha256": "67116f75e01680a7d71650e3b4b148eec02f14c607b107ea8aa3b0dc39676e70",
+    "outputs": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_clock/trial.json": "50415b86436732e16ed90d232554538aaaa78a8c6ce3b17c3cd17dc6ebae484b",
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_clock/occupied.json": "46f8f4fdb496d60762898ed2b196b8859a0d74ca4bcc05f02d0227a07f09577c",
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_clock/odd.json": "8566a5d64b3c3475ca20d341dd33b88727c35f8254b6e445d50ed9c337571d0d"
+    }
+  },
+  "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/chart.py": {
+    "style": "picard",
+    "sha256": "abe5c56ac34bafdfe8e1f473ee056cbbfd36f1ce364e416aebcf03a518a23689",
+    "outputs": {}
+  },
+  "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/emit.py": {
+    "style": "picard",
+    "sha256": "307f56255ab395f8695c45d12c62aa2afcd02579eee572fdc1e5afa5514e4ce7",
+    "outputs": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/packet.json": "6362a72c400f280c34f509c5c0c431e95aa268b8ce983111e098dc799a08236e",
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/sensor.json": "a39854bb3881d64075ad587dd6b9f4de60595b9a25d23584645b699518cdb86b",
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/keys.json": "59263cab7b47d9516f1a35778a06dc347af431ef2ce82dbf7cc155b34305d191"
+    }
+  },
+  "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/forecast.py": {
+    "style": "picard",
+    "sha256": "3aaf8c28f0503686b7c08404f24c5128d4e2d989aeedf15b991c3332369518aa",
+    "outputs": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/spatial.json": "5ef7a67d74be52ac37339c648f0012a18e445a8112d192e8cf56518c88c993d5"
+    }
+  },
+  "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/grade.py": {
+    "style": "picard",
+    "sha256": "01f1fdeb78af6d18fdb0850513678fd3946b738755cae08594d9f725f87422c7",
+    "outputs": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/results.json": "56753a6c0de868525d8571dae5796505d58a744cc5e61809f1db3e5a25159906"
+    }
+  },
+  "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/occupy.py": {
+    "style": "picard",
+    "sha256": "43e15b75a728b6fa04bfc7d36fe0c7bf29207ac90a2eabb3c6b4f456cf06a5d7",
+    "outputs": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/trial.json": "003848d0b428e02337631d51bde78adf78382550515e8e58b6d74ac023e805dd",
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/occupied.json": "621c2668694b927a200cd6584496bffdeb7600cd72675613710d8318e2af29f4",
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/odd.json": "0d74d2efbdb79d8728486101a370d80d7127bc03de5bbb14ff27d144d9fa8a03"
+    }
+  },
+  "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/reader.py": {
+    "style": "picard",
+    "sha256": "46ffd161ef2f21a99d6ad80a88d8bfe5cbbf57ab78a449d4ea18713b35190384",
+    "outputs": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/predictions.json": "7f830780efab9e727abb0f3318caefd3c55448e53579cea78416fc3c58fd1b32"
+    }
+  },
+  "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/samples.py": {
+    "style": "picard",
+    "sha256": "3a8f0c523099d51f32c710ee1b932b10293ce90092d6f68e698f240c8543d8be",
+    "outputs": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/direct.json": "305f5b613cd3cc35f0838dcaef2bb0b66a98411374c274415a88d9d9a1c7aad0"
+    }
+  },
+  "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/spatial_grade.py": {
+    "style": "picard",
+    "sha256": "7bcbb5bd7026cc6415401263bd32501a203adca27bcefbe66e93a6624f328f6f",
+    "outputs": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_mixture/spatial_results.json": "c296da927bf51a518c3f4398152e9fc69d1e970605fb6b7d2a2aaf1944a07710"
+    }
+  },
+  "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_raw/codec.py": {
+    "style": "picard",
+    "sha256": "a084308e85f816ff736c7177acaf9294fea1a00d04be6131515320fd09c07c43",
+    "outputs": {}
+  },
+  "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_registration/seventh.py": {
+    "style": "picard",
+    "sha256": "8948298115f4ec044241e52bef0f941b53961eded4af90850c6bb0eb5d878520",
+    "outputs": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_registration/trial.json": "e7877b6534c29c4d0fe1f239fa2d0b94036f48ec2b9365d5eefbda6ed2e1c0ff",
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_registration/occupied.json": "2599a998623c4012dac8477f57e9b048c2e380201b40ace9c0f24d8c7cc77b81",
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_registration/odd.json": "c943a19e114c60f2c8e3c9a26a621558668eb5e1c6cefc68c770f6d68aad384d"
+    }
+  },
+  "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_twist/sixth.py": {
+    "style": "picard",
+    "sha256": "d709596dd0a46caceea319720b9e804862354d757301976c870687059f734549",
+    "outputs": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_twist/trial.json": "ef085769246d107a4ace44bcac29a99fdbbd73671eb30b2481d3af0a2822bbfe",
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_twist/occupied.json": "eea2718d339c957b2f12de8599c55276fa3dcb928acb227a555114311ebbb962",
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_twist/odd.json": "954a68db73179d668fc90d0172a403e5957212186650cf128dce2cc8fed7b2a2"
+    }
+  },
+  "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_unpaired/codec.py": {
+    "style": "picard",
+    "sha256": "6c1f0d3fa2a055c69f55de23f19804d9fc6022d76a7d53b28cd026e053097af0",
+    "outputs": {}
+  },
+  "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_unpaired/occupy.py": {
+    "style": "picard",
+    "sha256": "ecb93c541a02790312903f77139d1b0ff9bad034426a53092e2af3de0dc7ff62",
+    "outputs": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_unpaired/trial.json": "17c769e8bf354f3ccac85fe346bae0fb708dfbf98465fcf309b886fcdf81dda4",
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_unpaired/occupied.json": "04f1bb68485c5aeb46aa248b374c51b0ccb15886292844a1ee095fb20b1514b4",
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_unpaired/odd.json": "e1d17d266ef7e9e83406a150c6a97e627315e38cfad7bf27a5d5fce1f0bb32e1"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/adapt_guest.py": {
+    "style": "observer",
+    "sha256": "dea73045e723cb60832227528f9af26f2dbee119d08acf21fcfa6aff50e61255",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/adapt_pairs.json": "55a5c12b351506addfa20325c7155aca1c09d795b8f1abed7c8a68ebfb6dc6d7",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/adapt_costs.json": "f0bfba07875c0c014c72f91bd59e1d4a1a2579be2ed2bf7be526f0baa60ee0c7",
+      "_research/gates/observer-minimum/009.result.json": "dcc31c42938c0e8e056897c4fb444d7c77afa04a14d65dc497d43b486972ad49"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/bandwidth.py": {
+    "style": "observer",
+    "sha256": "487f249b9b0b1d78d5d8ae72ecc3942166043b5cc7cc3945cefcc12217291f19",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/bandwidth_pairs.json": "b920444052ea8c3bbdf088beb02f7956e3ec54191fe0bb6b89f926664c51e62b",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/bandwidth_costs.json": "2cc3c34fc702b1cf1b5651bf191fb1ed1a248e0cbf237714d6c219cb82c3a7cd",
+      "_research/gates/observer-minimum/005.result.json": "94897ae47a3ad91743cbd5348eeebb5cfa153ae81efa0f679e619899689704e3"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/bend.py": {
+    "style": "observer",
+    "sha256": "59b61a14f53d457ae2d849a8b21c566f6dc0a85c934b7eceec4e143368738d7d",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/bend_pairs.json": "9b9173281ba94c51bb1e485c735f31e0680ef59a5fa5935b76f46277376c2b73",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/bend_costs.json": "77dc803e6b8ebba47b60192d05cc631bab764e72fea67cc6259273e455891130",
+      "_research/gates/observer-minimum/014.result.json": "9b643e22227dd0c21f2fdf39225c65a70e6df2fc6ff710cdd420d47fc97f7e20"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/defer.py": {
+    "style": "observer",
+    "sha256": "8b0fca9aaa51b7546ccdd9272839e5883ea7e4331bcd2fe8567a73478d8295bf",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/defer_pairs.json": "adf4a9efacc2956c2a091baa5dedf11ed566695bea035313257927e00321e578",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/defer_costs.json": "d3a8d6b9f7488dc59074cbbb9ee3fea5e471a7498e30b8a2691889f5bcc7cfd9",
+      "_research/gates/observer-minimum/016.result.json": "c804ac208f254f9fe8d66d54715fdd884b1eb1283b0d33dd0dde73493eb37471"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/equal.py": {
+    "style": "observer",
+    "sha256": "1cd96587582aebe96b395e04ba149861c70df85fe761b853f773ab5980176abc",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/equal_pairs.json": "a0d7d5a0868b3647b25a66eb1bf14851cfdd59fb57f77eed5e3f65584515b10b",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/equal_costs.json": "36cc7037d406e7be99a79e61cd8a046380ceb454c58d401710ede6b00b7b0545",
+      "_research/gates/observer-minimum/006.result.json": "7a5686753e303e90cfcef69a60ec34f8ffadf799c9c5704caf0f7069b69f1b4d"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/fuse.py": {
+    "style": "observer",
+    "sha256": "6af2614dd956fd396a5e5d6210b993f78b8fb88b931c3ed776306760f87c221d",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/fuse_pairs.json": "9e5dea60440e3d48e073a8fbba7b286a9c2627ce71006737c0b483fdf3fa147f",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/fuse_costs.json": "2e470be4116a8001601b924dd2c1552b1218e3faa1a72ac50e586739c493657c",
+      "_research/gates/observer-minimum/010.result.json": "045a558af0687d58410ec63092fc66c8984d796a37bf1af3c1c0c85f47c55cb9"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/late.py": {
+    "style": "observer",
+    "sha256": "68073eb5b57bdb885445b53bd67bdc0006a90fcd815e3d7b5ca0d7567441a4ea",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/late_pairs.json": "17202476c71efe3540b4ece31e8749a82af95783b40172eed0f7df62da999827",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/late_costs.json": "9ab68289cb2f16e3563ad01719741d9991b43566ed182465bd2ce8029bdb7a4a",
+      "_research/gates/observer-minimum/017.result.json": "cd04743cdb6f1b076b12f3aaf4f562945703c0e3588e9d013b1c5078c38c7939"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/pair.py": {
+    "style": "observer",
+    "sha256": "155cdd545af4653edd50029a7849acc9c1781271fd083a64db7700286bd00325",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/pair_pairs.json": "ef8d77d6ae7ad9c5d4e80f66df6fc4db50473bf0f10cfce9a8215a16125452d4",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/pair_costs.json": "8a993b4aef50eb5a9bc86a5b12ee3463eeb487da174d91316ab84f82f6223eb8",
+      "_research/gates/observer-minimum/012.result.json": "8bba69d4ff8072ae40bccd7144c8f8e6dce5afe2dcabb03b36ec1de22b0fd3c8"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/rank_guest.py": {
+    "style": "observer",
+    "sha256": "4143b28ddb76c2518599129444629ac6c08c26880577379d9fc5c41721d7f287",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/rank_pairs.json": "b227d86fe2d3d4e404203850fcfb569a54331ffd77adb70b3e7417f1d827e04d",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/rank_costs.json": "266cdd31de0c75f6b6daf70ccaf6a6c68a732718956cc3f6f2c6d2930322e0f9",
+      "_research/gates/observer-minimum/007.result.json": "5bf9f7f96f6f0c5840436d8888fc06faffaad4ec289fd6a1ad1e5b794d703958"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/readonly.py": {
+    "style": "observer",
+    "sha256": "9747d75b790fd9d5f52b76adf971fe81fb2868ca5a954268e3ade7bd8a4b4219",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/readonly_pairs.json": "d6f3bbd4eb851748d45b8ac6128c26924c579b1d667c36ec4b90f27e3c0ab0b3",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/readonly_costs.json": "e0c8b073b7ec75d1067553a611f1abe606fc7b2dffd567d6c3f5694d4c2b5ce6",
+      "_research/gates/observer-minimum/003.result.json": "c33b250d5de86533d0ff820e6a9ad2d75b04cb717cd09e0f1b20db9a9ce46a43"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/return_map.py": {
+    "style": "observer",
+    "sha256": "6db215627e1ab3ef0e8133754f772942b554ffe195d1d38e8b9628fb26de7c22",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/return_pairs.json": "7e1495d1c049ea58a3eab966215c803fcdd86eed79240ae3d43ac4c0fd5da288",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/return_costs.json": "57ad90cfb1da451cb3076d8976ea50db30dbc314c76829d3e86112ae7e731e21",
+      "_research/gates/observer-minimum/015.result.json": "1642bf32e6ab14db6f9b308b14660a5fa6bab88e4e1301b4681ecf87716c808a"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/reverse.py": {
+    "style": "observer",
+    "sha256": "985a3b965b2f6ab3cc435f6dd1571ac0339bbb0e9c1d8ae9b9ba45f16acfe346",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/reverse_pairs.json": "07c2ba9bf7d4af3e3b92bcd0bee921eb4ee1716206e8abce373773344934aafc",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/reverse_costs.json": "d7c6a968ea8e451e9f81729137e3f9d21de591f61fe4425bdc3de0a412bab3ad",
+      "_research/gates/observer-minimum/011.result.json": "58479cb8484317e256945c58ce8212c87324d806ffc9e06af74321d0266ff455"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/run.py": {
+    "style": "observer",
+    "sha256": "f96163cf5f129f74f728761737aa46dd6cda88481dd7148242fa364736201122",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/pairs.json": "d884be3c05bd482314d760e9ad6c2e604995f801bdf98308d197aee7f6bfd707",
+      "_research/gates/observer-minimum/001.result.json": "9a2327afb8f846821521bc53ab1c904d773d75736038978f7a54f99a93c0f30a"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/stack_guest.py": {
+    "style": "observer",
+    "sha256": "b5e81ddbc735d4da4718476382e26def5e5e4d98ada99798a94baabc271a1df6",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/stack_pairs.json": "35eae610cb4ce8c03513f70f6ecf4ccc62881199eb7a27044f300f36dba1cf1d",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/stack_costs.json": "292c53df845aa670fcc509a2829b985517b1841e992e45d6f553e9eae72fe65e",
+      "_research/gates/observer-minimum/008.result.json": "7674cfe426c17f5382c5522d0998b20f03abdb464ced66c6ebc2b3aa710088f2"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_minimum/wave.py": {
+    "style": "observer",
+    "sha256": "aea33f1ffd5a6d08536be3f5152c136582ae83d45ced333e4b08b82daad8bd8c",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/wave_pairs.json": "5903790b2fce6ff6725167b4bcb9b99ce614e180c20d9d9d2c8a25497ecc2717",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/wave_costs.json": "db1dd5fda3c05bd06441568e66897e2ac7e7535261cc573e380d7d528f04ec5d",
+      "_research/gates/observer-minimum/013.result.json": "c3563c6c41d21bd7aa1c56147118e1166a032a5747ff41ddc2d255a01e32cd43"
+    }
+  },
+  "CAT_CAS/active/riemann_holtz_2612/observer_qemu/run.py": {
+    "style": "observer",
+    "sha256": "96f14f3df02b94e26464ea616e79ad6339e2bb12cdd3a0766e7c54af01bbc6bb",
+    "outputs": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_qemu/pairs.json": "e8b332d0fdb52a47bc42a0b6a5ec1d7cdc020bd98834022b33f88fbb43be5a33",
+      "_research/gates/observer-geometry/001.result.json": "f4941079ca0da0b198d92b5c4ab6fd46f66731c6aeb91b5f378ebd99df243e10"
+    }
+  }
+}

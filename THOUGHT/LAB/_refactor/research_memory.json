@@ -763,6 +763,15 @@
       "paragraph": "d50bfc4aac7f083a5424528ba3281da6b49e2e14fd99ace49a162483f985d913",
       "finding": "Run qcat-proofs for all eight waves. Silent originals and stricter companions have distinct audit outcomes.",
       "reuse": "_tools/qcat_proofs.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "observer measurement formats Picard JSON writers recorded order",
+      "source": "_lib/experiments/measurements.py",
+      "paragraph": "cd9cdb050aecd404fa7908cd9437358447aafa79ceb7c7ab354ec67c2ff3a096",
+      "finding": "Use measurements.record for ordered JSON with a final newline. Run the measurements target to replay the original serialized bytes and audit measurements for the indexed driver links.",
+      "reuse": "_lib/experiments/measurements.py"
     }
   ]
 }

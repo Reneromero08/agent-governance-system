@@ -12,7 +12,7 @@ import warnings
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
 AUDITS = {"writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
-          "evidence": None, "locks": "verify_repair_preserves_lock",
+          "evidence": None, "measurements": None, "locks": "verify_repair_preserves_lock",
           "imports": r"sys[.]path|import .*sys|from sys|from _lib|import _lib|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]",
           "numerics": r"def .*([qQ]16|[fF]2|bitsliced|popc64|weights_bytes|median_iqr)",
           "helpers": "def[[:space:]]"}
@@ -277,12 +277,25 @@ def evidence(files, scope):
     return rows
 
 
+def _scoped_links(rows, scope):
+    if not scope:
+        return list(rows)
+    root = PurePosixPath(scope.removeprefix(PREFIX))
+    if root.is_absolute() or ".." in root.parts:
+        raise ValueError("Use a Lab-relative path")
+    return [r for r in rows if any(PurePosixPath(r[k]).is_relative_to(root)
+                                   for k in ("path", "target"))]
+
+
 def audit(db, mode, scope=None):
     head = dict(db.execute("SELECT * FROM meta"))["head"]
     files = {p[len(PREFIX):]: sha for p, sha in db.execute(
         "SELECT path,sha FROM files WHERE tracked=1 AND instr(path,?)=1", (PREFIX,))}
     issues = []
-    if mode == "evidence":
+    if mode == "measurements":
+        from _tools.measurement_replay import links
+        rows = _scoped_links(links(files), scope)
+    elif mode == "evidence":
         rows = evidence(files, scope)
     else:
         sources = _sources(head, files, AUDITS[mode], issues, scope)
