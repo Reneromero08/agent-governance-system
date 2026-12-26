@@ -29,3 +29,11 @@ The class combinations recover multiplicative channels at discriminants −23, �
 **Next falsifier.** Withhold both resolved coefficients and the class basis. Can the instrument certify the relevant distinction directly from a finite, noisy complex gas trace when a change of local factor can imitate a new zero? First try to construct rival traces inside the error disks. Compare against the simplest direct harmonic estimate and charge for every extra channel. Discovery of the underlying law and transfer beyond this arithmetic family remain open.
 
 An eigenform and its altered local factor have different interpretations. [Strong multiplicity one](https://www.math.columbia.edu/~chaoli/docs/AutomorphicForm.html) constrains what agreement at almost all places can mean for cuspidal representations.
+
+### E3 · One unresolved complex value
+
+[Measurement and proofs](trace/REPORT.md) · [Noise forecast](trace/forecast.json) · [Outcomes](trace/results.json) · [Figure](trace/phase.png)
+
+For a split prime 2, aligning the two interfering modes lets one complex reading identify the specified restriction. Either coordinate alone can be misleading. At this same point every fixed real-linear projection loses the uniform margin. Doubling the certified noise radius allows intersecting error disks. The two claims use the full arithmetic family. The numerical replay covered 204 inputs per contract, with the incomplete orbit at −431 recorded separately. Four further Lean statements checked the algebra.
+
+**Transfer question.** Can a reusable rule identify when two channels are essential and choose their relative phase directly from a different spectrum? Require a comparison with the simplest native measurement and keep the model assumptions visible.

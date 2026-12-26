@@ -1,0 +1,12 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "87e01fb95faef67edcb72015d4652dfac987c73bf168a0dbdc121c976a7aed8c",
+  "pin": "f95ea8ef7b0e0788caa0094463c30b95cd05f8d5bb1155a185ef5dff45e497c6",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Phase.nuisance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Phase.base' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Phase.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Phase.disks' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
