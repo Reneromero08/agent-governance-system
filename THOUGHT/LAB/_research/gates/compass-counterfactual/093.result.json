@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/backcast_gate.json",
+  "sha256": "fed32ac032d77cf38bbcecefa027adfec19d0cad5635f352f50e7f2baf12a363",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash backcast.sh replay && bash audit_backcast.sh",
+  "limits": "Two transfer families with four native software captures each. Receiver has a forward oracle, public conditioning and canonical local trajectories. Positive certificate assumes injective replay at fixed conditioning. Charges all practice separately per family. No neural update promoted. Post-score midpoint and path diagnostics use judge originals and do not change the gate."
+}
