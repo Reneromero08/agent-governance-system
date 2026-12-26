@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/090",
+  "change": "Retire correction coding. Try to refute uniqueness even on successful native returns. Synthesize shared counterfactual model interventions by pulling observations back through EigenBuddy sensitivities and reuse failed coverage as data for the next experiment.",
+  "objective": "Find where successful CatOS undo does not certify the original tape using only the deployed tensor state, public conditioning and endpoint at experiment time.",
+  "metric": "Number of distinct held-out tape rows whose true return equals the canonical one and for which a different exact compatible return is demonstrated. Each proposed shared model must fit the full batch. See AFTERIMAGE_TEST.md.",
+  "direction": "max",
+  "mechanism": "Learn programs for parameter edits inside the same FP32 rounding cell, compose through measured coverage and deploy the sequence via V5 and CAT_CHAT. Use the 089 and 090 experiments as optional features.",
+  "baseline": "Strongest per family of direct derivative votes, residual greedy local simulator, random cell sampling, a fixed extreme, history controls and learner ablations. Fixed methods get extra native calls for avoided calibration.",
+  "baseline_reason": "The sign of the residual predicts crossing direction at small drift. A weighted sum of local derivatives may already propose a sufficient alternative without any learning.",
+  "prediction": "At least 24 silent witnesses per family, 8 additional silent witnesses over the strongest competitor and at least 8 dependent on history, feedback pairing and inherited memory on each.",
+  "falsifier": "Any invalid witness or negative control, no causal dependence, tie or gain below the floor on either family, or exceeded budget stops this mechanism after one trial. No new variants or reroll.",
+  "intervention": "Nonnegative part of minimum gain over deletion of both prior experiments with retraining, history reset at each round and rotation of history across tape rows.",
+  "negative_control": "Count mismatches in same-model restoration, promoted tensor bytes, archive or frame transfer, lossless rollback and zero endpoint returns. Reject an out-of-cell model.",
+  "uncertainty_method": "Exact finite counts on both prespecified collections, paired across all methods with one saved model draw per seed. No distributional inference.",
+  "min_effect": 8,
+  "min_signal": 8,
+  "max_noise": 0,
+  "caps": {
+    "target tapes": 768,
+    "development tapes": 256,
+    "native proposals": 48,
+    "frame bytes": 256,
+    "peak RSS MiB": 4096,
+    "wall seconds": 1200
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "euler-silent-123091",
+    "analytic-silent-135091"
+  ]
+}
