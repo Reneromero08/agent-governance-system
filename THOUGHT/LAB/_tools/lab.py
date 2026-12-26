@@ -33,6 +33,7 @@ TARGETS = {
     "native-holo": Target("_tools.holo_native", "HFS4 and HFS5 full native audits", packages=("numpy",), build=True),
     "prediction-inputs": Target("_tools.prediction_replay", "Compass schools 58-61 full seal and input check"),
     "result-checks": Target("_tools.result_replay", "QCAT measurements and historical CatOS manifest pins"),
+    "holo-history": Target("_tools.holo_history", "pinned HFS5 generations and heads", packages=("numpy",)),
     "compass-files": Target("_tools.compass_files", "one_digit input locks and JSON byte parity"),
     "cw08": Target("_tools.cw08", "CW08 compound citation and v442 proof queries", lean=True),
     "eigen-history": Target(PROOFS, "pinned Boundary Law proofs from Git only", ("eigen-history",), lean=True),

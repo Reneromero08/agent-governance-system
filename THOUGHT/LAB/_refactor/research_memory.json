@@ -499,7 +499,7 @@
       "kind": "reuse",
       "topics": "Compass cartridge provenance HOLO source origin parent SHA256SUMS generated nested binary HFS4 HFS5",
       "source": "_tools/compass_inventory.py",
-      "paragraph": "5376ae7f028b31403c7dc63e8267fce6a7833929ed29bd163498bebbe111b3b2",
+      "paragraph": "4dd009e29ed5bca7ad30a7cb4afc099c8ae659cf0336ef3fd13658ec016e2c3e",
       "finding": "Run ags-graph audit holo --json. Generated inputs reference the recipe and verify the reconstructed source digest. Content references and named checksums do not establish complete input provenance. HFS headers require native verification.",
       "reuse": "_tools/compass_inventory.py"
     },
@@ -835,6 +835,15 @@
       "paragraph": "c4951d36fa54645b746c8d28d960e1d84fad42f14f32a304b7345be2e99d8177",
       "finding": "Inspect ags-graph audit holo. Run python -B -m _tools.compass_input_replay to recheck nested file pins, historical blobs and derived Lean locks. Unresolved pins fail the strict check.",
       "reuse": "_tools/compass_input_replay.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "HFS5 historical generation prior commit snapshot HoloDriveV5",
+      "source": "_lib/verification/holo_history.py",
+      "paragraph": "c4fc188319f63d24d7fb959590b4f1a0f882a5deaa6aa94d438ae86cbcd608a1",
+      "finding": "Use reader and snapshot to audit head and chosen generation with a pinned file. Run _tools.lab run holo-history for three reviewed archives. This does not establish the study outcome.",
+      "reuse": "_lib/verification/holo_history.py"
     }
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "CAT_CAS/active/birth_of_a_compass/knowability_reports/retrace.holo": {
+    "sha256": "5a0216ed1526e69e440f62ff928477eb860447ac594f46fbbe54fbd90f76b1fa",
+    "roots": {
+      "0": "cfe35fd7e63c98252039b6da2eed6f75a1f93b86f2768564e8ba79e2da83f12d",
+      "89": "270692f54e61e1ffd153cf23de31153230129f559946b6b6dc54958c313fea0d",
+      "178": "4504dc683a3110a78872037cbe5035118e4561e820b24fd4e574b3c840989898"
+    }
+  },
+  "CAT_CAS/active/birth_of_a_compass/knowability_reports/reopen.holo": {
+    "sha256": "8c62109563c745bbf117c217b657263e3d0451abdc40178f47e62149a4848f7a",
+    "roots": {
+      "0": "20cd90b98c43adf3c89f50d2f07ecc53c5331095960a6d544e139bef10e5b856",
+      "109": "40d401bac36683700b13f792a33793f77243d679bc8be4970523e5e0f9f26799",
+      "219": "3b48dbe19838eb3a4a16b66a2852954662a5db5ab5267c3c4ec6a6800b4a3292"
+    }
+  },
+  "CAT_CAS/active/birth_of_a_compass/knowability_reports/resound.holo": {
+    "sha256": "6b4c391275e0357a77330f31434d0314d3dd43fbf0306a55012ac922a242f8c2",
+    "roots": {
+      "0": "acbd392e95e760510d93dc009e78633e856b4baaec166411132c20de4de487b2",
+      "205": "10112bb53e39a7ae7fd1de42bffc648b30baa1abf36aa3486543e054295d97c6",
+      "411": "c4139d456024256f8526986a7be12967d1d2c21edf042bb1e4a311fdf3b487af"
+    }
+  }
+}

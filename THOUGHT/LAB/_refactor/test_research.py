@@ -41,6 +41,7 @@ class SharedMathRoutes(unittest.TestCase):
             "versioned result replay": "_tools/result_replay.py",
             "new experiment scaffold": "_tools/scaffold.py",
             "nested Compass input provenance": "_tools/compass_input_replay.py",
+            "HFS5 historical generation": "_lib/verification/holo_history.py",
             "safe experiment capture": "_lib/experiments/__init__.py",
             "standard experiment templates": "_tools/templates/README.md",
             "QCAT proof writer": "_lib/verification/proof.py",

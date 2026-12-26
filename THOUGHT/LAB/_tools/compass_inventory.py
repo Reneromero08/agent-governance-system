@@ -17,7 +17,12 @@ def _native_targets(db):
     catalog = registry()
     if not all(indexed(name, pin) for name, pin in catalog["readers"].items()):
         return {}
-    return {"THOUGHT/LAB/" + key: value for key, value in catalog["files"].items()}
+    routes = {"THOUGHT/LAB/" + key: (*value, "native-holo") for key, value in catalog["files"].items()}
+    from _tools import holo_history as history
+    if indexed(history.INDEX, history.PIN):
+        for key, row in history.registry().items():
+            routes["THOUGHT/LAB/" + key] = ("HFS5", row["sha256"], "holo-history")
+    return routes
 
 
 def inventory(db):
@@ -63,7 +68,7 @@ def inventory(db):
     native = _native_targets(db)
     for path, row in rows.items():
         if path in native and row["sha256"] == native[path][1]:
-            row["native_target"] = dict(format=native[path][0], command="native-holo")
+            row["native_target"] = dict(format=native[path][0], command=native[path][2])
         row["consumers"] = sorted(row["consumers"])
         row["manifests"] = sorted(set(row["manifests"]))
         row["copies"] = copies[row["sha256"]]
@@ -92,10 +97,10 @@ def display(report, limit):
     rebuilt = [i["sha256"] for r in rows for i in r["inputs"] if i["state"] == "generated"]
     if rebuilt:
         yield f"{len(set(rebuilt))} generated source digests verified at {len(rebuilt)} fields"
-    candidates = sum("native_target" in row for row in rows)
-    if candidates:
-        yield (f"{candidates} pinned native targets | "
-               "python -B -m _tools.lab run native-holo --build-dir <disk-scratch>")
+    commands = Counter(row["native_target"]["command"] for row in rows if "native_target" in row)
+    for cmd, count in sorted(commands.items()):
+        suffix = " --build-dir <disk-scratch>" if cmd == "native-holo" else ""
+        yield f"{count} pinned native targets | python -B -m _tools.lab run {cmd}{suffix}"
     yield "Indexed input checks only. Replay and archive eligibility remain unverified."
     def priority(row):
         return (not any(i["state"] == "unresolved" for i in row["inputs"]), -row["bytes"])

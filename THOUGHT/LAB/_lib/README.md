@@ -25,6 +25,12 @@ The [entry point](experiments/starter.py) compares by default. Explicit first
 capture protects committed paths even when their files are absent. Use
 `ags-graph audit outputs` for older drivers that still write in place.
 
+For a historical HFS5 generation use [snapshot](verification/holo_history.py)
+with a pinned file and one generation number or full commit ID. It audits
+the head and selected generation, closes both mounts and rechecks the file.
+Run `python -B -m _tools.lab run holo-history` for three fixed checkpoints
+each in Retrace, Reopen and Resound. This only checks container integrity.
+
 For HFS4 and HFS5 run
 `python -B -m _tools.lab run native-holo --build-dir "$TMPDIR"` with a
 managed disk-backed Scratch directory. The [native audit](verification/holo.py)
