@@ -22,6 +22,15 @@ def _reserved(path):
     return any(os.fsdecode(p).casefold() == name.casefold() for p in names.split(b"\0"))
 
 
+def record(path, value, *, check=True):
+    """Opt into first-capture protection without changing sealed historical imports."""
+    from _lib.experiments import _compact, record as replay
+    if check is False:
+        create_once(path, (_compact(value) + "\n").encode("ascii"))
+    else:
+        replay(path, value, check=check)
+
+
 def create_once(path, data):
     """Only first capture calls this. Replay must never create a missing output."""
     path = Path(path).absolute()

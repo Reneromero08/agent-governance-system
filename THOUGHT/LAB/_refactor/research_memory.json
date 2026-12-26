@@ -508,7 +508,7 @@
       "kind": "reuse",
       "topics": "safe experiment capture replay JSON immutable output measurements tracked result writers",
       "source": "_lib/experiments/__init__.py",
-      "paragraph": "58d5d96c28b0b30f8a4fcb2964d0afd66bc24ae98ac674218a5359c947bac09e",
+      "paragraph": "4cfc816199ce00e8e95c18e39578c23bf01539161c3ecedd1144ccddecfdbe01",
       "finding": "Use record(path, value) for comparison. First capture needs check=False and an absent file. Use ags-graph audit writers to locate possible tracked writes.",
       "reuse": "_lib/experiments/__init__.py"
     },

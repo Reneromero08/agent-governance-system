@@ -3,7 +3,6 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from _lib.experiments.outputs import create_once
 from _refactor.local_paths import local_path
 
 
@@ -74,6 +73,7 @@ def record(path, value, *, check=True):
         check_result(path.name, decode(path.read_bytes()), value)
     elif check is False:
         data = (_compact(value) + "\n").encode("ascii")
-        create_once(path, data)
+        with path.open("xb") as stream:
+            stream.write(data)
     else:
         raise ValueError("Choose check=True or check=False explicitly")

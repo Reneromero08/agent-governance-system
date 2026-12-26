@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from _lib.experiments import record
+from _lib.experiments.outputs import record
 from _lib.verification import require_checks
 from _refactor.local_paths import local_path
 

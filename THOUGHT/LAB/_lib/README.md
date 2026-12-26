@@ -19,6 +19,8 @@ functions on synthetic inputs. The command never trains a model.
 
 Start with the [Lab templates](../_tools/templates/README.md) for new work.
 Preview a package with `python -B -m _tools.lab scaffold measurement CAT_CAS/active/example_study`.
+Use [outputs.record](experiments/outputs.py) in new modules. The older
+package entry point is sealed by Compass and stays byte-identical.
 The [entry point](experiments/starter.py) compares by default. Explicit first
 capture protects committed paths even when their files are absent. Use
 `ags-graph audit outputs` for older drivers that still write in place.

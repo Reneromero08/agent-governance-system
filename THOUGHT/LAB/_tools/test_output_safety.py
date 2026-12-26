@@ -6,7 +6,6 @@ from unittest.mock import patch
 
 import pytest
 
-from _lib import experiments
 from _lib.experiments import measurements, outputs
 from _tools import lab_inventory
 
@@ -18,7 +17,7 @@ def test_deleted_or_staged_and_redirected_results_cannot_be_captured():
         with patch.object(outputs.subprocess, "check_output", side_effect=replies), \
                 patch.object(outputs.os, "open") as create:
             with pytest.raises(FileExistsError):
-                experiments.record(target, {}, check=False)
+                outputs.record(target, {}, check=False)
             create.assert_not_called()
     with pytest.raises(ValueError):
         outputs.create_once(target.parent / ".." / "redirect.json", b"{}")
@@ -29,6 +28,21 @@ def test_missing_replay_never_falls_through_to_capture():
         with pytest.raises(ValueError, match="Missing"):
             measurements.record(Path(__file__).parent, "absent-replay.json", {}, style="observer")
         create.assert_not_called()
+
+
+def test_sealed_resound_writer_stays_byte_identical():
+    from _lib import experiments
+    import json
+    from hashlib import sha256
+
+    lab = Path(__file__).resolve().parents[1]
+    ledger = lab / "CAT_CAS/active/birth_of_a_compass/knowability_reports/resound_ledger.json"
+    key = "_lib/experiments/__init__.py"
+    assert sha256((lab / key).read_bytes()).hexdigest() == json.loads(ledger.read_bytes())["seal"][key]
+    with patch.object(outputs, "create_once") as create:
+        outputs.record("fresh.json", {"value": 1}, check=False)
+        create.assert_called_once_with("fresh.json", b'{"value":1}\n')
+        assert experiments.record is not outputs.record
 
 
 def test_parent_walk_and_exclusive_creation():
