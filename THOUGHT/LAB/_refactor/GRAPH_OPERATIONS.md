@@ -146,6 +146,12 @@ only. The source bytes must match the graph SHA-256 before launch. The calls
 lock protects reusable private disk slots under `state/cache/calls`. Slots
 are emptied on exit. No Git checkout, branch or index is created.
 
+The calls worker also protects previously indexed Lab sources whose
+current hash differs from the last native manifest. This covers experiments
+edited in bursts more than 900 seconds apart. It adds no checkout walk.
+After publication the manifest comparison drops matching files from this
+set. Ordinary recent-file protection still applies.
+
 Semble uses that same time window across the Lab for extensions from its
 last successful build, including Markdown. Before loading previous vectors
 and models it captures recent files in memory after checking the path,

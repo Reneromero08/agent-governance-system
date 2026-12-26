@@ -2,6 +2,7 @@
 import hashlib
 from pathlib import Path
 import sqlite3
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
@@ -16,6 +17,35 @@ else:
 
 NAME = "THOUGHT/LAB/CAT_CAS/active/example/input.py"
 HOT = {NAME: hashlib.sha256(b"old").hexdigest()}
+
+
+def test_pending_older_edits_stay_pinned_until_publication_without_changing_key(tmp_path):
+    path = tmp_path / "manifest.db"
+    edited = "THOUGHT/LAB/EIGEN_HOLO/proof.lean"
+    deleted = "THOUGHT/LAB/_tools/retired.py"
+    outside = "other/source.py"
+    doc = "THOUGHT/LAB/report.md"
+    files = {edited: "next", NAME: HOT[NAME], outside: "next", doc: "changed"}
+    db = sqlite3.connect(path)
+    try:
+        db.execute("CREATE TABLE file_hashes(rel_path, sha256)")
+        db.executemany("INSERT INTO file_hashes VALUES(?,?)",
+                       [(edited, "previous"), (NAME, HOT[NAME]), (deleted, "removed"),
+                        (outside, "previous"), (doc, "previous")])
+        db.commit()
+        live = SimpleNamespace(CBM=path, graph=SimpleNamespace(
+            readonly=lambda p: sqlite3.connect(p.as_uri() + "?mode=ro", uri=True)))
+        key = engines.call_key(live, files, {})
+        assert key == engines.call_generation(files, {}, {doc})
+        for expected in ({**HOT, edited: "next"}, HOT):
+            with patch.object(engines, "snapshot", return_value=("g", files, {})) as snap:
+                snap.side_effect = lambda _, hot: (hot.update(HOT) or ("g", files, {}))
+                generation, _, _, hot = engines.call_inputs(live)
+            assert hot == expected and generation == key
+            db.execute("UPDATE file_hashes SET sha256='next' WHERE rel_path=?", (edited,))
+            db.commit()
+    finally:
+        db.close()
 
 
 @pytest.mark.parametrize("lane", ["_lib", "_tools", "QCAT_HOLO", "EIGEN_HOLO", "new lane"])

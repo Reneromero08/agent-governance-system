@@ -42,14 +42,22 @@ def call_generation(files, pins, exceptions=()):
     return digest.hexdigest()
 
 
-def call_key(live, files, pins):
+def call_key(live, files, pins, *, hot=None):
     # Nested ignore rules can admit files even under the private overlay.
     # Never skip a content change for a path in the native manifest.
     exceptions = set()
     if live.CBM.is_file():
         with closing(live.graph.readonly(live.CBM)) as db:
-            exceptions = {p for p, in db.execute("SELECT rel_path FROM file_hashes")
-                          if p.endswith(NON_CODE + DATA_OUTPUTS)}
+            query = ("SELECT rel_path,sha256 FROM file_hashes" if hot is not None else
+                     "SELECT rel_path,NULL FROM file_hashes")
+            for path, previous in db.execute(query):
+                if path.endswith(NON_CODE + DATA_OUTPUTS):
+                    exceptions.add(path)
+                # An unfinished edit may outlive the recent-stamp window.
+                # Keep protecting it until a native publication includes it.
+                if (hot is not None and path in files and path.startswith(call_overlay.ROOTS)
+                        and path.endswith(call_overlay.SUFFIXES) and files[path] != previous):
+                    hot[path] = files[path]
     return call_generation(files, pins, exceptions)
 
 
@@ -584,7 +592,7 @@ def snapshot(live, *, hot=None, semantic_hot=None, extensions=()):
 def call_inputs(live):
     hot = {}
     _, files, pins = snapshot(live, hot=hot)
-    return call_key(live, files, pins), pins, source_rules(files), hot
+    return call_key(live, files, pins, hot=hot), pins, source_rules(files), hot
 
 
 def watcher_advanced(live, name, sha):
