@@ -1,0 +1,16 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "6dd67178fc63dcf676c7631a5f699880a51fa33f368e40b81033e20b191771ba",
+  "pin": "eae8e14b3f6be68cbfceaa0e397ab44f8def87dfb8384070f0cbb2e161489ba4",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Adaptive.fixed' depends on axioms: [propext, Quot.sound]",
+    "'Adaptive.packet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Adaptive.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Adaptive.affine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Adaptive.pilot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Adaptive.distortion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Adaptive.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Adaptive.decide' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

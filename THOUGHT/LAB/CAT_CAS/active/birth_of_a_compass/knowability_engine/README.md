@@ -97,3 +97,11 @@ Six positive mixtures from entirely different fields passed both chosen local pr
 Five modes at −18,199 and six modes at two other fields match exactly at the center and three complex heights, with equal total weight and equal coefficient at 2. The forecast prime 18,199 separates the bank by exactly 1. A cheaper coefficient at 5 also breaks this example. The general argument examines how two phase directions and positive mixtures can imitate arbitrary finite critical observations when fields are unbounded. Eight Lean statements cover supporting algebra and the conditional logic of adaptive questions. Analytic formalization and independent external review remain open.
 
 **Open.** Locate the boundary between E10's critical-line ambiguity and E9's costly off-line support test. Include the cost and a physical source of any extra analytic access.
+
+### E11 · Where adaptation matters
+
+[Report](adaptive/REPORT.md) · [Fixed and adaptive arguments](adaptive/LAW.md) · [Observed costs](adaptive/challenge.json) · [Diagram](adaptive/adaptive.png) · [Replay](adaptive/replay.sh)
+
+Nine modes in one field and nine in two other fields match ten values on both sides of the critical line and the coefficient at 2. Measuring a pilot and a reflection pair rejects all four constructed substitutions. A known upper limit saves the pilot. Prime 5 alone separates these specific pairs. The analytic argument gives a fixed-grid obstruction anywhere, and a stronger obstruction for uniformly bounded deterministic adaptive measurements confined to the closed right half-plane. Four exact adaptive real queries spanning both sides suffice, with a five-query alternative at logarithmic reach. The results concern positive normalized class-character mixtures. The computer checks and the general mathematical argument have different scopes.
+
+**Open.** Can a real Primon instrument obtain the extra information carried by the left-side reading, and how much must it pay? Test the source of the measurement and its error alongside the decision rule.
