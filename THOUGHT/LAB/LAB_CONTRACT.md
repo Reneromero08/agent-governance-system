@@ -89,8 +89,11 @@ For theory, seek a counterexample and state what the result generalizes.
 - `_refactor/handoffs/` is the stable Markdown board. At start, resume,
   before choosing cross-lane work and at handoff, skim
   `cat _refactor/handoffs/LATEST.md` for corrections and peers.
-  Search the directory by lane, name or thread. Open original cards and
-  check each ID in `_refactor/handoffs/FOLLOW_UPS.md` before reuse.
+  Search the whole directory by lane, name or thread. For recent cards,
+  use `ls -t -- _refactor/handoffs/*-[0-9]*.md` before limiting the list.
+  Open originals. Before reuse, replace ID in
+  `rg -F '| ID ' _refactor/handoffs/FOLLOW_UPS.md` with the card ID.
+  Follow linked replies, corrections and full threads, even after a direct read.
   The full feed remains in `_refactor/.board-local/FEED.md`. If views are
   missing or stale, search `HORMIGUA_MESSAGE_BOARD.md` and the cards directly.
 - Share useful findings, falsifiers, requests and blockers as separate
