@@ -1,0 +1,6 @@
+{
+  "evidence": "QCAT_HOLO/exp25b_observer/pairs.json",
+  "sha256": "d5065013008da399737b0a9438cff48bc23602721a1ce58e77b4e719c17a2ca7",
+  "replay": "python3 -B QCAT_HOLO/exp25b_observer/verify.py",
+  "limits": "Finite diagnostic of answer dependence, no performance claim. Summary SHA256 7fca3cfb4efe58b8f121f3eb6aa57308189f98bcdee228d30bb4c91dddf3250d"
+}

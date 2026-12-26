@@ -1,0 +1,184 @@
+{
+  "plan_sha256": "0dd51b41dab57c419a647413b993c3e09b8292105164dbc57173a61a89ca59ab",
+  "trials": [
+    "one preregistered Wave 8 loan panel"
+  ],
+  "rows": {
+    "d8-plain-id-25271": {
+      "candidate": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 96,
+          "peak_process_MiB": 373.484375,
+          "train_and_panel_seconds": 118.67726930500066
+        }
+      },
+      "baseline": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 0,
+          "peak_process_MiB": 373.484375,
+          "train_and_panel_seconds": 118.67726930500066
+        }
+      },
+      "signal": 4096,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    },
+    "d8-plain-long-25272": {
+      "candidate": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 96,
+          "peak_process_MiB": 373.484375,
+          "train_and_panel_seconds": 123.9349545820005
+        }
+      },
+      "baseline": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 0,
+          "peak_process_MiB": 373.484375,
+          "train_and_panel_seconds": 123.9349545820005
+        }
+      },
+      "signal": 4096,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    },
+    "d8-weyl-id-25273": {
+      "candidate": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 96,
+          "peak_process_MiB": 377.41015625,
+          "train_and_panel_seconds": 208.9461197540004
+        }
+      },
+      "baseline": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 0,
+          "peak_process_MiB": 377.41015625,
+          "train_and_panel_seconds": 208.9461197540004
+        }
+      },
+      "signal": 4096,
+      "noise": 0,
+      "valid": false,
+      "uncertainty": 0
+    },
+    "d8-weyl-long-25274": {
+      "candidate": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 96,
+          "peak_process_MiB": 377.41015625,
+          "train_and_panel_seconds": 217.79057809500227
+        }
+      },
+      "baseline": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 0,
+          "peak_process_MiB": 377.41015625,
+          "train_and_panel_seconds": 217.79057809500227
+        }
+      },
+      "signal": 4096,
+      "noise": 0,
+      "valid": false,
+      "uncertainty": 0
+    },
+    "kv-plain-id-25275": {
+      "candidate": {
+        "value": 1,
+        "costs": {
+          "loan_bytes_per_row": 96,
+          "peak_process_MiB": 379.4453125,
+          "train_and_panel_seconds": 198.56664642500255
+        }
+      },
+      "baseline": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 0,
+          "peak_process_MiB": 379.4453125,
+          "train_and_panel_seconds": 198.56664642500255
+        }
+      },
+      "signal": 4096,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    },
+    "kv-plain-long-25276": {
+      "candidate": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 96,
+          "peak_process_MiB": 379.4453125,
+          "train_and_panel_seconds": 204.10935528399568
+        }
+      },
+      "baseline": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 0,
+          "peak_process_MiB": 379.4453125,
+          "train_and_panel_seconds": 204.10935528399568
+        }
+      },
+      "signal": 4096,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    },
+    "kv-weyl-id-25277": {
+      "candidate": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 96,
+          "peak_process_MiB": 389.8125,
+          "train_and_panel_seconds": 231.89615726999182
+        }
+      },
+      "baseline": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 0,
+          "peak_process_MiB": 389.8125,
+          "train_and_panel_seconds": 231.89615726999182
+        }
+      },
+      "signal": 4096,
+      "noise": 0,
+      "valid": false,
+      "uncertainty": 0
+    },
+    "kv-weyl-long-25278": {
+      "candidate": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 96,
+          "peak_process_MiB": 389.8125,
+          "train_and_panel_seconds": 238.51182168999367
+        }
+      },
+      "baseline": {
+        "value": 0,
+        "costs": {
+          "loan_bytes_per_row": 0,
+          "peak_process_MiB": 389.8125,
+          "train_and_panel_seconds": 238.51182168999367
+        }
+      },
+      "signal": 4096,
+      "noise": 0,
+      "valid": false,
+      "uncertainty": 0
+    }
+  }
+}

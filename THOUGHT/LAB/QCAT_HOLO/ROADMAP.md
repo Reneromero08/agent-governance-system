@@ -20,7 +20,7 @@ Research-Gate: diagnostic roadmap and prior evidence only. No new performance cl
 
 ### 📌 Experiment 25b · KBQA · Reversible observer and borrowed state
 
-- [ ] 📌 **KBQA owns [P0 Experiment 25b](exp25b_observer/GOAL.md).** [Board](../_refactor/handoffs/KBQA-20261226103038.md) · [Frozen test](../_research/gates/qch-observer/001.plan.json). Hold the observer fixed, vary only the loan, and separate exact return, readout drift and changed decisions. Test nested EigenBuddy branches and the coherent Wigner control. Count both tapes and full rollback costs.
+- [x] 📌 **KBQA · P0 Experiment 25b · [An exactly returned tape changed the answer](exp25b_observer/README.md).** [Goal](exp25b_observer/GOAL.md) · [Frozen test](../_research/gates/qch-observer/001.plan.json) · [Board](../_refactor/handoffs/KBQA-20261226104625.md) · [Decision](../_research/gates/qch-observer/001.result.json). Nested EigenBuddy answered 6 or 2 on one fixed question. Both returns were byte exact. A separate nonzero comparison reproduced five cases including this one. The coherent control distinguishes answer independence, restoration with a reference and record erasure. Universal independence failed for the software observer. Local tuning stopped.
 
 ### 📌 Experiment 32 · KBQA · Recovery from surviving registers
 
