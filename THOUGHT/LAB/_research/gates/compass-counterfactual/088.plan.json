@@ -1,0 +1,33 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/087",
+  "change": "Promote an internal fragment, not a whole exact sibling. Charge recompression on both unresolved horizons. Test whether forecast errors turn into a second executable state on real phase responses in a different domain. No linker panels.",
+  "objective": "Forecast a pooled EigenBuddy spectral return after 16 applications from at most three scalar observations. Refuse unsafe extrapolations on unsupported mixtures.",
+  "metric": "Utility per fixed panel, plus one correct forecast, minus one incorrect, zero abstention. Compare against strongest fixed procedure in each panel. See OVERTONE_TEST.md.",
+  "direction": "max",
+  "mechanism": "Use shared description length of CatOS maps to elect a callable instruction. On receiving new observations, synthesize a recurrence of the residual. Pick a challenge where ignoring the correction most changes the expected answer.",
+  "baseline": "Best of cold, automatic first-exact sharing, contiguous-repeat compression, shuffled source, fixed challenges, flat lag regression and analytic two-mode and three-mode moment extrapolation.",
+  "baseline_reason": "The first passing circuit may already embed the reusable fragment. Direct moment elimination may forecast without learned sharing. Treat equal utility as failure of competitive advantage.",
+  "prediction": "Recover an interior operation from skip observations, transfer and predict each supported subgroup with at least 30/32 correct and fewer than two unsafe answers in each panel. Test for at least two net utility over the strongest alternative.",
+  "falsifier": "Failed transfer, weak deletion, unsafe generalization, failed controls, budget exhaustion or tie with fixed alternatives closes this mechanism. Single diagnostic trial. No tuning.",
+  "intervention": "Number of correct two-component forecasts lost jointly to first-exact sharing, a scrambled sibling and deletion of the residual recurrence. Report fixed compressor separately.",
+  "negative_control": "Number of changed program fields after cold bank remount and rotation of the matched CAT_CHAT channel frames.",
+  "uncertainty_method": "One exact paired count per frozen finite panel under a fixed mixed tolerance. No statistical extrapolation across initializations. Include every case.",
+  "min_effect": 2,
+  "min_signal": 8,
+  "max_noise": 0,
+  "caps": {
+    "source pairs": 16,
+    "mixture rows": 8,
+    "observations per target": 3,
+    "candidate programs": 25000,
+    "channel bytes": 256,
+    "wall seconds": 600,
+    "peak RSS MiB": 4096
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "eigen-commuting-101088",
+    "eigen-driven-102088"
+  ]
+}
