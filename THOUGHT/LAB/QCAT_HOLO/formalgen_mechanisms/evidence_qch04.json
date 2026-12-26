@@ -1,0 +1,156 @@
+{
+  "experiment": "QCH-04",
+  "title": "Curved Semantic Kuramoto Lock, Phase Interference, and Weyl Cavity",
+  "verdict": "VERIFIED_IN_LAB",
+  "source_wave": "qcat_v8_meaning_waves_curved_space",
+  "source_lean_sha256": "8b62bb7e63510002e53526b577f7246240f7e6fd847536f08dfcc412285687b4",
+  "kuramoto_spectral_summary": {
+    "physical_kernel_lam_max_sem": 5.961,
+    "physical_kernel_lam_max_null": 0.2143,
+    "lam_max_ratio_sem_over_null": 27.82,
+    "equal_frobenius_control_top4_mean_sem": 14.8009,
+    "equal_frobenius_control_top4_mean_null": 9.1717,
+    "kuramoto_k32": {
+      "K_coupling": 32.0,
+      "sem_global_r": 0.9349,
+      "null_global_r": 0.1837,
+      "sem_cluster_r": 0.9977,
+      "null_cluster_r": 0.3447
+    }
+  },
+  "shannon_vs_phase_interference": [
+    {
+      "regime": "resonance_understanding",
+      "delta_theta_rad": 0.0,
+      "shannon_magnitude_only": 2.0,
+      "wave_interference_intensity": 4.0,
+      "relational_cross_term": 2.0,
+      "complexified_radius_le_2": 2.0
+    },
+    {
+      "regime": "indifference_orthogonal",
+      "delta_theta_rad": 1.5708,
+      "shannon_magnitude_only": 2.0,
+      "wave_interference_intensity": 2.0,
+      "relational_cross_term": 0.0,
+      "complexified_radius_le_2": 1.414214
+    },
+    {
+      "regime": "irony_contradiction",
+      "delta_theta_rad": 3.1416,
+      "shannon_magnitude_only": 2.0,
+      "wave_interference_intensity": 0.0,
+      "relational_cross_term": -2.0,
+      "complexified_radius_le_2": 0.0
+    }
+  ],
+  "sparse_knn_ricci_gap": {
+    "semantic_gap": 0.4875,
+    "null_sphere_gap": -0.0105,
+    "primon_interval_e": 0.05,
+    "certified": true
+  },
+  "standing_wave_quantization": {
+    "hardening_small_number_trap_null_rate": 1.0,
+    "weyl_zq_cavity_q": 64,
+    "weyl_on_resonance_min_amp": 1.0,
+    "weyl_off_resonance_max_amp": 9.42e-15,
+    "weyl_random_null_hit_rate": 0.0159,
+    "exact_theoretical_null_rate_1_over_q": 0.01562
+  },
+  "honest_scope_ceiling": "Measured on a 28-concept 384D contrastive semantic manifold vs matched S^383 random null sphere and Z_64 discrete Fourier cavity. Certifies finite-graph phase synchronization, interference separation, and Weyl quantization; does not claim continuous PDE semiotic field equations.",
+  "formalgen_certification": {
+    "mechanism_id": "qch04_kuramoto_curved_phase_lock",
+    "mechanism_file": "qch04_kuramoto_curved_phase_lock.mechanism.json",
+    "accepted": true,
+    "record_sha256": "cb657caba1859e0274c15cc4fbafe30efc43741eb2011edd65419f346089fc02",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "445dcaa2831debc0a15b33d9b57df059db2b42e4aef564016e2814041775f86d",
+    "mechanism_receipt_hash": "2b27bb535513d5e125178cc48be121fbf0a06acc828cadf3f5f47e179397bd79",
+    "upstream_receipt_hash": "545f517c422cb67edb37268dc0b1ac2af65507efc7e6d7d5562bc83adfc5aa4c",
+    "numerical_results": [
+      {
+        "test_id": "qch04_curved_vs_null_spectral_ratio",
+        "description": "Curved semantic kernel lam_max ratio matches 59610/2143 = 27.82x",
+        "predicted": 27.81614559029398,
+        "rel_tol": 0.001,
+        "actual": 27.82,
+        "relative_error": 0.00013856735447070174,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch04_kuramoto_curved_cluster_lock_k32",
+        "description": "Curved semantic manifold locks to r_cluster = 0.9977 at K=32",
+        "predicted": 1.0,
+        "rel_tol": 0.005,
+        "actual": 0.9977,
+        "relative_error": 0.0022999999999999687,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch04_resonance_wave_intensity",
+        "description": "Constructive phase interference yields intensity 4.0 vs Shannon 2.0",
+        "predicted": 4.0,
+        "rel_tol": 1e-12,
+        "actual": 4.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch04_contradiction_wave_intensity",
+        "description": "Destructive phase interference yields intensity 0.0 vs Shannon 2.0",
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "actual": 0.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch04_weyl_z64_off_resonance_zero",
+        "description": "Weyl Z_64 cavity suppresses off-resonance modes to < 1e-12",
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "actual": 9.42e-15,
+        "relative_error": 9.42e-15,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch04_sparse_knn_ricci_bridge_gap",
+        "description": "Sparse k=7 LP Ollivier-Ricci intra-minus-bridge gap is 0.4875",
+        "predicted": 0.4875,
+        "rel_tol": 1e-06,
+        "actual": 0.4875,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "qch04_kuramoto_curved_phase_lock",
+    "pre_sha256": "cb657caba1859e0274c15cc4fbafe30efc43741eb2011edd65419f346089fc02",
+    "post_sha256": "7a9ca2eb5a99a8880e4d51c944cae9fd0f96b19eeb3b2b3f88750c27dfdb0c59",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "2b27bb535513d5e125178cc48be121fbf0a06acc828cadf3f5f47e179397bd79",
+    "metadata": {
+      "producer": "formalgen_evidence",
+      "mechanism_id": "qch04_kuramoto_curved_phase_lock",
+      "mechanism_file": "qch04_kuramoto_curved_phase_lock.mechanism.json",
+      "record_sha256": "cb657caba1859e0274c15cc4fbafe30efc43741eb2011edd65419f346089fc02",
+      "mechanism_receipt_hash": "2b27bb535513d5e125178cc48be121fbf0a06acc828cadf3f5f47e179397bd79",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "445dcaa2831debc0a15b33d9b57df059db2b42e4aef564016e2814041775f86d",
+      "numerical_tests_run": 6,
+      "numerical_tests_passed": 6
+    },
+    "receipt_hash": "43fb359aec0c482270c3bd79ffd9ee2f2ec865889bed76b497631cde99735722"
+  }
+}

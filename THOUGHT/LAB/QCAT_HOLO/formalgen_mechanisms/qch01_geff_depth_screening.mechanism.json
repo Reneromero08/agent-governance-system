@@ -1,0 +1,257 @@
+{
+  "commutativity_claims": [],
+  "door": "QCAT_HOLO",
+  "entry_object": "holo_depth_state",
+  "exit_object": "screened_gravity_state",
+  "mechanism_id": "qch01_geff_depth_screening",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Parameters a_0 = 1.5478 and kappa_screen = 0.2083 are fitted strictly on Train D_f in {1, 2, 3} of 232,384-byte .holo v5 neural shards.",
+        "Out-of-sample generalization holds on Holdout D_f in {4, 5, 6} with R^2 = 0.9915 vs white-noise R^2 = 0.6180 (2.65x stronger slope).",
+        "Does not claim continuous diffeomorphism-invariant Einstein gravity or closure of C-Walls 0-4."
+      ],
+      "description": "Closed-form rational inverse-linear depth screening law verified out-of-sample on live HoloDriveV5 constellations in QCH Wave 7.",
+      "domain_proof_id": "proof_qch01_geff_depth_screening",
+      "dst": "screened_gravity_state",
+      "law_expr": "g_eff_susceptibility = 1 / (a_0 + kappa_screen * d_f); bulk_restoration_fidelity = 1 - out.g_eff_susceptibility; depth_screening_rate = kappa_screen * out.g_eff_susceptibility; screened_coherence_sigma = coherence_sigma; screened_df = d_f",
+      "morphism_id": "geff_depth_screening_law",
+      "nonzero_guards": [
+        "a_0 + kappa_screen * d_f > 0"
+      ],
+      "parameters": [
+        [
+          "a_0",
+          1.5478
+        ],
+        [
+          "kappa_screen",
+          0.2083
+        ]
+      ],
+      "provenance": "assumed",
+      "retained_from": null,
+      "src": "holo_depth_state"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Semantic depth D_f (participation_ratio rank) and coherence factor coherence_sigma entering holographic .holo v5 susceptibility screening.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rank",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "participation_ratio",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "d_f",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "coherence_sigma",
+          "lower": 0.00390625,
+          "math_type": "scalar",
+          "name": "coherence_sigma",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "d_f",
+              1.0
+            ]
+          ],
+          "description": "semantic depth D_f >= 1",
+          "rhs": 1.0,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "d_f",
+              1.0
+            ]
+          ],
+          "description": "semantic depth D_f <= 16",
+          "rhs": 16.0,
+          "sense": "<="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "holo_depth_state",
+      "witness": {
+        "coherence_sigma": "1/2",
+        "d_f": "4/1"
+      }
+    },
+    {
+      "description": "Depth-screened effective coupling G_eff(D_f) = 1 / (a_0 + kappa * D_f), bulk restoration stability 1 - G_eff, and logarithmic screening rate.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "effective_gravitational_coupling",
+          "lower": 0.1,
+          "math_type": "scalar",
+          "name": "g_eff_susceptibility",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.8
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "restoration_fidelity",
+          "lower": 0.2,
+          "math_type": "probability",
+          "name": "bulk_restoration_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.95
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "depth_screening_rate",
+          "lower": 0.01,
+          "math_type": "scalar",
+          "name": "depth_screening_rate",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.5
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "qch_coherence_sigma",
+          "lower": 0.00390625,
+          "math_type": "scalar",
+          "name": "screened_coherence_sigma",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rank",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "qch_semantic_depth",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "screened_df",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "g_eff_susceptibility",
+              1.0
+            ],
+            [
+              "bulk_restoration_fidelity",
+              1.0
+            ]
+          ],
+          "description": "exact conservation g_eff + bulk_restoration_fidelity = 1",
+          "rhs": 1.0,
+          "sense": "=="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "screened_gravity_state",
+      "witness": {
+        "bulk_restoration_fidelity": "1381/2381",
+        "depth_screening_rate": "2083/23810",
+        "g_eff_susceptibility": "1000/2381",
+        "screened_coherence_sigma": "1/2",
+        "screened_df": "4/1"
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "q07_multiscale"
+  ],
+  "predeclared_test_criteria": [
+    "Out-of-sample .holo v5 holdout D_f in {4,5,6} achieves R^2 > 0.99",
+    "Predicted G_eff(D_f) matches measured holdout susceptibilities within 1%",
+    "Neural screening slope kappa exceeds matched white-noise control by > 2.5x"
+  ],
+  "source_ref": "THOUGHT/LAB/QCAT_HOLO/wave7_gr/GR_DERIVATION_VNEXT_REPORT.md",
+  "title": "QCH-01 Holographic G_eff(D_f) Depth Screening on .holo v5"
+}
+

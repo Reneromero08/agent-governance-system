@@ -1,0 +1,354 @@
+{
+  "commutativity_claims": [],
+  "door": "QCAT_HOLO",
+  "entry_object": "holographic_horizon_input",
+  "exit_object": "jacobson_clausius_horizon_ledger",
+  "mechanism_id": "qch03_holographic_first_law_clausius",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Exact algebraic First Law (delta_K - delta_S = D_rel >= 0) and GSL (delta_E - T_H * delta_S = T_H * D_rel >= 0) proved in Lean 4.37.1.",
+        "Parameterized by Wave 7 exact 10-Majorana SYK-4 beta=0.5 (T_H=2.0) infalling thermal packet and 17q 2D MERA eps=1e-4 modular response.",
+        "Catalytic Horizon Gauss Law preserves complement entropy delta S(A^c) = 0 under deep-bulk unitary operations."
+      ],
+      "description": "Exact rational Entanglement First Law and SYK-4 Jacobson-Clausius GSL identity bridging QCH-02 / Q57 MERA boundaries into curved horizon physics.",
+      "domain_proof_id": "proof_qch03_first_law_jacobson_clausius",
+      "dst": "jacobson_clausius_horizon_ledger",
+      "law_expr": "clausius_heat_flux = (1 / beta_syk) * delta_s_horizon_nats; gsl_surplus_energy = (1 / beta_syk) * d_rel_horizon_nats; delta_e_horizon = out.clausius_heat_flux + out.gsl_surplus_energy; clausius_ratio = out.clausius_heat_flux / out.delta_e_horizon; mera_delta_s_nats = delta_k_mera_nats - d_rel_mera_nats; mera_first_law_ratio = out.mera_delta_s_nats / delta_k_mera_nats; horizon_post_entropy_bits = boundary_entropy_bits; bulk_to_boundary_ratio = global_entropy_bits / boundary_entropy_bits",
+      "morphism_id": "jacobson_clausius_gsl_law",
+      "nonzero_guards": [
+        "beta_syk > 0",
+        "delta_k_mera_nats > 0",
+        "boundary_entropy_bits > 0"
+      ],
+      "parameters": [
+        [
+          "beta_syk",
+          0.5
+        ],
+        [
+          "delta_s_horizon_nats",
+          1.145533e-05
+        ],
+        [
+          "d_rel_horizon_nats",
+          3.05e-10
+        ],
+        [
+          "delta_k_mera_nats",
+          3.5139e-06
+        ],
+        [
+          "d_rel_mera_nats",
+          3.0191e-09
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "holographic_horizon_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Holographic boundary entanglement entropy H_boundary and total bulk qubit count entering modular First Law and Jacobson-Clausius balance.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "boundary_entropy_bits",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "boundary_entropy_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "global_entropy_bits",
+          "lower": 5.0,
+          "math_type": "scalar",
+          "name": "global_entropy_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 128.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "boundary_entropy_bits",
+              1.0
+            ]
+          ],
+          "description": "boundary cut >= 1 bit",
+          "rhs": 1.0,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "global_entropy_bits",
+              1.0
+            ],
+            [
+              "boundary_entropy_bits",
+              -1.0
+            ]
+          ],
+          "description": "bulk qubits >= boundary entanglement cut",
+          "rhs": 0.0,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "holographic_horizon_input",
+      "witness": {
+        "boundary_entropy_bits": "1/1",
+        "global_entropy_bits": "17/1"
+      }
+    },
+    {
+      "description": "Verified 17q 2D MERA modular First Law ledger, 10-Majorana SYK-4 Jacobson-Clausius equilibrium ratio, exact GSL surplus, and catalytic complement entropy invariance.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "jacobson_clausius_heat_flux",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "clausius_heat_flux",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "gsl_free_energy_surplus",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "gsl_surplus_energy",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "syk4_horizon_energy_flux",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "delta_e_horizon",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "clausius_equilibrium_ratio",
+          "lower": 0.99,
+          "math_type": "probability",
+          "name": "clausius_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "mera_delta_entropy_nats",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "mera_delta_s_nats",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "first_law_fidelity",
+          "lower": 0.9,
+          "math_type": "probability",
+          "name": "mera_first_law_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "qch_horizon_entropy_bits",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "horizon_post_entropy_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "holographic_horizon_compression",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "bulk_to_boundary_ratio",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 128.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "delta_e_horizon",
+              1.0
+            ],
+            [
+              "clausius_heat_flux",
+              -1.0
+            ],
+            [
+              "gsl_surplus_energy",
+              -1.0
+            ]
+          ],
+          "description": "exact GSL balance delta_E = T_H * delta_S + T_H * D_rel",
+          "rhs": 0.0,
+          "sense": "=="
+        },
+        {
+          "coeffs": [
+            [
+              "gsl_surplus_energy",
+              1.0
+            ]
+          ],
+          "description": "GSL non-negativity",
+          "rhs": 0.0,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "jacobson_clausius_horizon_ledger",
+      "witness": {
+        "bulk_to_boundary_ratio": "17/1",
+        "clausius_heat_flux": "1145533/50000000000",
+        "clausius_ratio": "2291066/2291127",
+        "delta_e_horizon": "2291127/100000000000",
+        "gsl_surplus_energy": "61/100000000000",
+        "horizon_post_entropy_bits": "1/1",
+        "mera_delta_s_nats": "35108809/10000000000000",
+        "mera_first_law_ratio": "35108809/35139000"
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "qch02_formula52_semiotic_channel",
+    "q57_mera_holography"
+  ],
+  "predeclared_test_criteria": [
+    "17q 2D MERA First Law dS/dK matches 0.99914 at eps=1e-4 with quadratic D_rel/eps^2 stability > 0.999",
+    "Catalytic Horizon Gauss Law yields delta S(A^c) == 0.0 to machine precision",
+    "10-Majorana SYK-4 beta=0.5 infalling packet satisfies T_H * dS / dE = 0.999973 and GSL identity error < 1e-12"
+  ],
+  "source_ref": "THOUGHT/LAB/QCAT_HOLO/wave7_gr/GR_DERIVATION_VNEXT_REPORT.md",
+  "title": "QCH-03 Holographic Entanglement First Law and Jacobson-Clausius Balance"
+}
+

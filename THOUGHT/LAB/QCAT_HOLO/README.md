@@ -43,6 +43,12 @@ Founding sub-lab investigating the mathematical bridge between **Computational Q
   - [qcat_v8_meaning_waves_curved_space.lean](wave8_meaning_waves/qcat_v8_meaning_waves_curved_space.lean)
   - [qcat_v8_meaning_waves_suite.py](wave8_meaning_waves/qcat_v8_meaning_waves_suite.py)
   - [qcat_v8_meaning_waves_results.json](wave8_meaning_waves/qcat_v8_meaning_waves_results.json)
+- `formalgen_mechanisms/` - FormalGen executable closed-form rational mechanisms (`qch01`..`qch04`, zero edits to `FORMALGEN/` core), sealed via `certify_mechanism_with_evidence(...)` to live Wave 7 and Wave 8 receipts (`21/21` numerical checks), passing `FORMALGEN/cli.py audit --strict --verify-lean` (`4/4` chained, `0` isolated) and `FORMALGEN/cli.py graph --require-equations` (`200/200` `equation_witness` across `198` Lab mechanisms, lighting up `16` new length-2/3 chains plus the 7-mechanism cross-lab chain `cat_cas_eh04 -> q25_sigma -> q07_multiscale -> qch01 -> qch02 -> qch03 -> qch04`):
+  - [seal_qch_formalgen.py](formalgen_mechanisms/seal_qch_formalgen.py)
+  - [qch01_geff_depth_screening.mechanism.json](formalgen_mechanisms/qch01_geff_depth_screening.mechanism.json) / [evidence_qch01.json](formalgen_mechanisms/evidence_qch01.json)
+  - [qch02_formula52_semiotic_channel.mechanism.json](formalgen_mechanisms/qch02_formula52_semiotic_channel.mechanism.json) / [evidence_qch02.json](formalgen_mechanisms/evidence_qch02.json)
+  - [qch03_holographic_first_law_clausius.mechanism.json](formalgen_mechanisms/qch03_holographic_first_law_clausius.mechanism.json) / [evidence_qch03.json](formalgen_mechanisms/evidence_qch03.json)
+  - [qch04_kuramoto_curved_phase_lock.mechanism.json](formalgen_mechanisms/qch04_kuramoto_curved_phase_lock.mechanism.json) / [evidence_qch04.json](formalgen_mechanisms/evidence_qch04.json)
 
 ## Honest Complexity Status
 

@@ -1,0 +1,130 @@
+{
+  "experiment": "QCH-03",
+  "title": "Holographic Entanglement First Law and Jacobson-Clausius Balance",
+  "verdict": "VERIFIED_IN_LAB",
+  "source_wave": "qcat_v7_gr_derivation_vnext",
+  "source_lean_sha256": "738547b2a0d2e88ff6fccb2a5dd1067f6bb5bccd5369bb980c25209d2f1461e0",
+  "mera_first_law_eps_1e4": {
+    "eps": 0.0001,
+    "dS_nats": 3.5109e-06,
+    "dK_nats": 3.5139e-06,
+    "ratio_dS_over_dK": 0.99914082,
+    "rel_err_first_law": 0.0008592,
+    "D_rel_nats": 3.0191e-09,
+    "D_rel_over_eps2": 0.301906
+  },
+  "mera_canonical_energy_quadratic_stability": 0.9994,
+  "catalytic_horizon_gauss_delta_S_Ac": 0.0,
+  "syk4_beta0p5_clausius_gsl": {
+    "beta": 0.5,
+    "T_H": 2.0,
+    "infall_small_dE_R": 2.291127e-05,
+    "infall_small_T_H_dS_R": 2.291066e-05,
+    "jacobson_clausius_ratio": 0.999973,
+    "jacobson_clausius_rel_err": 2.686e-05,
+    "infall_large_gsl_surplus": 0.003778,
+    "infall_large_T_H_D_rel": 0.003778,
+    "gsl_exact_identity_err": 1.1e-15,
+    "unitary_shock_free_energy_surplus": 0.216357,
+    "unitary_shock_gsl_err": 6.66e-16
+  },
+  "syk4_wormhole_focusing_vs_opening": {
+    "t_scram": 3.0,
+    "g_coupling": 2.5,
+    "syk4_beta4_R_0": 6.94e-18,
+    "syk4_beta4_R_plus_g": -0.25187,
+    "syk4_beta4_R_minus_g": 0.24128,
+    "syk4_beta4_signed_asymmetry_ratio": 1.044,
+    "control_syk4_beta0_R_plus_g": -1.72692,
+    "control_syk4_beta0_R_minus_g": 1.72692,
+    "control_syk4_beta0_asymmetry_ratio": 1.0,
+    "control_integrable_syk2_beta4_R_plus_g": 0.01986,
+    "control_integrable_syk2_beta4_R_minus_g": -0.01076,
+    "control_integrable_syk2_beta4_asymmetry_ratio": 1.845
+  },
+  "honest_scope_ceiling": "Exact finite-dimensional 17-qubit 2D MERA and 10-Majorana SYK-4 thermodynamics. Verifies the discrete holographic First Law, catalytic horizon Gauss law, and Jacobson-Clausius/GSL identity; does not prove 4D semiclassical Einstein equations.",
+  "formalgen_certification": {
+    "mechanism_id": "qch03_holographic_first_law_clausius",
+    "mechanism_file": "qch03_holographic_first_law_clausius.mechanism.json",
+    "accepted": true,
+    "record_sha256": "f13cf5e1227a1d9f74b125c80b8a8a8da0722a40d071057a66629d2d02202fc3",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "439253ca840f6fde367e6225bdd913454b51cc0990b56a2b812baca3dd23295d",
+    "mechanism_receipt_hash": "4853c7dad3d773b5ad354e39a34309d10ff01c5644c7d76ca356dfcf482f81e4",
+    "upstream_receipt_hash": "170867146294eac50df1055808301f9a269234f858bd40c3ae973a8a97798f4b",
+    "numerical_results": [
+      {
+        "test_id": "qch03_mera_first_law_ratio_eps1e4",
+        "description": "17q 2D MERA First Law ratio dS/dK matches closed-form 35108809/35139000",
+        "predicted": 0.9991408122029654,
+        "rel_tol": 1e-06,
+        "actual": 0.99914082,
+        "relative_error": 7.803739562367831e-09,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch03_mera_quadratic_canonical_energy_stability",
+        "description": "Relative entropy D_rel/eps^2 quadratic stability exceeds 0.999",
+        "predicted": 1.0,
+        "rel_tol": 0.001,
+        "actual": 0.9994,
+        "relative_error": 0.0006000000000000449,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch03_catalytic_horizon_gauss_zero",
+        "description": "Deep-bulk unitary leaves complement entropy invariant delta S(A^c) == 0",
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "actual": 0.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch03_syk4_jacobson_clausius_beta0p5",
+        "description": "10-Majorana SYK-4 beta=0.5 infalling packet obeys T_H*dS/dE = 0.999973",
+        "predicted": 0.9999733755483655,
+        "rel_tol": 1e-05,
+        "actual": 0.999973,
+        "relative_error": 3.755583645520777e-07,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch03_syk4_gsl_exact_identity_err",
+        "description": "SYK-4 Generalized Second Law exact identity holds to < 1e-12",
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "actual": 1.1e-15,
+        "relative_error": 1.1e-15,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "qch03_holographic_first_law_clausius",
+    "pre_sha256": "f13cf5e1227a1d9f74b125c80b8a8a8da0722a40d071057a66629d2d02202fc3",
+    "post_sha256": "b90b2b18136f4eb479ee51be698358fcfe9e4bcfdcd89c94e3646bbf550ac232",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "4853c7dad3d773b5ad354e39a34309d10ff01c5644c7d76ca356dfcf482f81e4",
+    "metadata": {
+      "producer": "formalgen_evidence",
+      "mechanism_id": "qch03_holographic_first_law_clausius",
+      "mechanism_file": "qch03_holographic_first_law_clausius.mechanism.json",
+      "record_sha256": "f13cf5e1227a1d9f74b125c80b8a8a8da0722a40d071057a66629d2d02202fc3",
+      "mechanism_receipt_hash": "4853c7dad3d773b5ad354e39a34309d10ff01c5644c7d76ca356dfcf482f81e4",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "439253ca840f6fde367e6225bdd913454b51cc0990b56a2b812baca3dd23295d",
+      "numerical_tests_run": 5,
+      "numerical_tests_passed": 5
+    },
+    "receipt_hash": "545f517c422cb67edb37268dc0b1ac2af65507efc7e6d7d5562bc83adfc5aa4c"
+  }
+}

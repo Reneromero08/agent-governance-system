@@ -1,0 +1,146 @@
+{
+  "experiment": "QCH-01",
+  "title": "Holographic G_eff(D_f) Depth Screening on .holo v5",
+  "verdict": "VERIFIED_IN_LAB",
+  "source_wave": "qcat_v7_gr_derivation_vnext",
+  "source_lean_sha256": "738547b2a0d2e88ff6fccb2a5dd1067f6bb5bccd5369bb980c25209d2f1461e0",
+  "neural_oos_screening": {
+    "train_Df": [
+      1,
+      2,
+      3
+    ],
+    "holdout_Df": [
+      4,
+      5,
+      6
+    ],
+    "fitted_a": 1.5478,
+    "fitted_kappa_slope_b": 0.2083,
+    "holdout_G_eff_actual": [
+      0.42246,
+      0.38849,
+      0.35978
+    ],
+    "holdout_G_eff_pred": [
+      0.42,
+      0.38621,
+      0.35745
+    ],
+    "holdout_R2": 0.9915,
+    "strictly_monotone_all_Df": true,
+    "total_screening_factor_Df1_to_Df6": 1.58
+  },
+  "white_noise_control_oos": {
+    "train_Df": [
+      1,
+      2,
+      3
+    ],
+    "holdout_Df": [
+      4,
+      5,
+      6
+    ],
+    "fitted_a": 1.4372,
+    "fitted_kappa_slope_b": 0.0786,
+    "holdout_G_eff_actual": [
+      0.56363,
+      0.53099,
+      0.50391
+    ],
+    "holdout_G_eff_pred": [
+      0.57085,
+      0.54632,
+      0.52382
+    ],
+    "holdout_R2": 0.618,
+    "strictly_monotone_all_Df": true,
+    "total_screening_factor_Df1_to_Df6": 1.31
+  },
+  "honest_scope_ceiling": "Out-of-sample finite-depth screening on 232,384-byte .holo v5 neural shards (Train D_f in {1,2,3} -> Holdout D_f in {4,5,6}, R^2 = 0.9915 vs white-noise 0.6180). Does not claim continuous Einstein field equations or close C-Walls 0-4.",
+  "formalgen_certification": {
+    "mechanism_id": "qch01_geff_depth_screening",
+    "mechanism_file": "qch01_geff_depth_screening.mechanism.json",
+    "accepted": true,
+    "record_sha256": "778b34906827720f337bfefb73b0247f15d938a4b3187bc86c6c9a1685a13650",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "a2d521a02f4074ed082ce6f2bc03d177cfb947b50ad91f5b452c3db174d4f4b1",
+    "mechanism_receipt_hash": "50d6468c22356c787f42035077fcb397eec6b23e4204c7ed71e70f123521b89e",
+    "upstream_receipt_hash": "",
+    "numerical_results": [
+      {
+        "test_id": "qch01_holo_v5_oos_holdout_r2",
+        "description": "Strict out-of-sample .holo v5 holdout R^2 exceeds 0.99",
+        "predicted": 1.0,
+        "rel_tol": 0.01,
+        "actual": 0.9915,
+        "relative_error": 0.008499999999999952,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch01_holo_v5_df4_geff_match",
+        "description": "Closed-form G_eff(4) = 1000/2381 matches measured holdout within 1%",
+        "predicted": 0.41999160016799664,
+        "rel_tol": 0.01,
+        "actual": 0.42246,
+        "relative_error": 0.005877260000000013,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch01_holo_v5_df5_geff_match",
+        "description": "Closed-form G_eff(5) matches measured holdout within 1%",
+        "predicted": 0.38620476576680957,
+        "rel_tol": 0.01,
+        "actual": 0.38849,
+        "relative_error": 0.005917156999999997,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch01_holo_v5_df6_geff_match",
+        "description": "Closed-form G_eff(6) matches measured holdout within 1%",
+        "predicted": 0.3574492422076065,
+        "rel_tol": 0.01,
+        "actual": 0.35978,
+        "relative_error": 0.006520528000000058,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch01_neural_vs_white_noise_kappa_ratio",
+        "description": "Neural screening slope exceeds matched white-noise control by 2.65x",
+        "predicted": 2.65,
+        "rel_tol": 0.01,
+        "actual": 2.650127226463104,
+        "relative_error": 4.800998607707828e-05,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "qch01_geff_depth_screening",
+    "pre_sha256": "778b34906827720f337bfefb73b0247f15d938a4b3187bc86c6c9a1685a13650",
+    "post_sha256": "684692fce083f98ee093b2d8be4dbe2de8c9c8c8e7a22711635689d849ecf85d",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "50d6468c22356c787f42035077fcb397eec6b23e4204c7ed71e70f123521b89e",
+    "metadata": {
+      "producer": "formalgen_evidence",
+      "mechanism_id": "qch01_geff_depth_screening",
+      "mechanism_file": "qch01_geff_depth_screening.mechanism.json",
+      "record_sha256": "778b34906827720f337bfefb73b0247f15d938a4b3187bc86c6c9a1685a13650",
+      "mechanism_receipt_hash": "50d6468c22356c787f42035077fcb397eec6b23e4204c7ed71e70f123521b89e",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "a2d521a02f4074ed082ce6f2bc03d177cfb947b50ad91f5b452c3db174d4f4b1",
+      "numerical_tests_run": 5,
+      "numerical_tests_passed": 5
+    },
+    "receipt_hash": "8375d63031e81125636bff636f02c16e95fbb4b07dd7022a8a06ceeb98d86536"
+  }
+}

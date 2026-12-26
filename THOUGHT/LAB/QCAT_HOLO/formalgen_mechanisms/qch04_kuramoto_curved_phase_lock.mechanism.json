@@ -1,0 +1,355 @@
+{
+  "commutativity_claims": [],
+  "door": "QCAT_HOLO",
+  "entry_object": "curved_manifold_horizon_input",
+  "exit_object": "curved_meaning_wave_state",
+  "mechanism_id": "qch04_kuramoto_curved_phase_lock",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Kernel spectral radii lam_max_sem = 5.961 and lam_max_null = 0.2143 are empirically measured on the Wave 8 384D curved semantic manifold vs matched random null sphere S^383 (27.82x ratio).",
+        "Equal-Frobenius top-4 multi-cluster control independently confirms 14.80 vs 9.17 spectral advantage.",
+        "Phase interference separation (4 vs 0 vs Shannon 2) and Weyl Z_64 1/64 cavity quantization are exact algebraic theorems proved in Lean 4.37.1."
+      ],
+      "description": "Curved semantic manifold Kuramoto threshold lowering, phase-sensitive interference separation, and Weyl Z_64 standing-wave quantization.",
+      "domain_proof_id": "proof_qch04_curved_kuramoto_interference",
+      "dst": "curved_meaning_wave_state",
+      "law_expr": "effective_horizon_coupling = first_law_fidelity * lam_max_sem; horizon_adjusted_kc = (2 * freq_halfwidth_gamma) / out.effective_horizon_coupling; null_sphere_kc = (2 * freq_halfwidth_gamma) / lam_max_null; spectral_coupling_enhancement = lam_max_sem / lam_max_null; shannon_magnitude_sum = a_amp ** 2 + b_amp ** 2; resonance_intensity = a_amp ** 2 + b_amp ** 2 + 2 * a_amp * b_amp; contradiction_intensity = a_amp ** 2 + b_amp ** 2 - 2 * a_amp * b_amp; weyl_null_hit_rate = 1 / cavity_order_q",
+      "morphism_id": "curved_kuramoto_interference_law",
+      "nonzero_guards": [
+        "lam_max_sem > 0",
+        "lam_max_null > 0",
+        "cavity_order_q > 0",
+        "first_law_fidelity > 0"
+      ],
+      "parameters": [
+        [
+          "lam_max_sem",
+          5.961
+        ],
+        [
+          "lam_max_null",
+          0.2143
+        ],
+        [
+          "freq_halfwidth_gamma",
+          1.0
+        ],
+        [
+          "a_amp",
+          1.0
+        ],
+        [
+          "b_amp",
+          1.0
+        ],
+        [
+          "cavity_order_q",
+          64.0
+        ]
+      ],
+      "provenance": "assumed",
+      "retained_from": null,
+      "src": "curved_manifold_horizon_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Holographic First Law fidelity and horizon compression ratio feeding curved semantic manifold Kuramoto synchronization and wave interference.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "first_law_fidelity",
+          "lower": 0.9,
+          "math_type": "probability",
+          "name": "first_law_fidelity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "holographic_horizon_compression",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "holographic_horizon_compression",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 128.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "first_law_fidelity",
+              1.0
+            ]
+          ],
+          "description": "first_law_fidelity >= 0.9",
+          "rhs": 0.9,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "holographic_horizon_compression",
+              1.0
+            ]
+          ],
+          "description": "bulk-to-boundary compression >= 1",
+          "rhs": 1.0,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "curved_manifold_horizon_input",
+      "witness": {
+        "first_law_fidelity": "35108809/35139000",
+        "holographic_horizon_compression": "17/1"
+      }
+    },
+    {
+      "description": "Curved-space Kuramoto critical coupling K_c, spectral enhancement over matched random sphere S^383, Shannon vs phase interference intensities, and Weyl Z_64 cavity null hit rate.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "curved_manifold_spectral_coupling",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "effective_horizon_coupling",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 20.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "critical_coupling_kc",
+          "lower": 0.05,
+          "math_type": "scalar",
+          "name": "horizon_adjusted_kc",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "null_sphere_critical_coupling_kc",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "null_sphere_kc",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 20.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "curved_vs_null_coupling_ratio",
+          "lower": 10.0,
+          "math_type": "scalar",
+          "name": "spectral_coupling_enhancement",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 100.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "shannon_magnitude_intensity",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "shannon_magnitude_sum",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 10.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "constructive_wave_intensity",
+          "lower": 2.0,
+          "math_type": "scalar",
+          "name": "resonance_intensity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "destructive_wave_intensity",
+          "lower": 0.0,
+          "math_type": "scalar",
+          "name": "contradiction_intensity",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "weyl_cavity_null_rate",
+          "lower": 0.0,
+          "math_type": "probability",
+          "name": "weyl_null_hit_rate",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.1
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "null_sphere_kc",
+              1.0
+            ],
+            [
+              "horizon_adjusted_kc",
+              -1.0
+            ]
+          ],
+          "description": "curved meaning-space requires strictly lower K_c than flat null sphere",
+          "rhs": 0.0,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "resonance_intensity",
+              1.0
+            ],
+            [
+              "contradiction_intensity",
+              -1.0
+            ]
+          ],
+          "description": "phase interference strictly separates resonance from contradiction",
+          "rhs": 1.0,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "curved_meaning_wave_state",
+      "witness": {
+        "contradiction_intensity": "0/1",
+        "effective_horizon_coupling": "69761203483/11713000000",
+        "horizon_adjusted_kc": "23426000000/69761203483",
+        "null_sphere_kc": "20000/2143",
+        "resonance_intensity": "4/1",
+        "shannon_magnitude_sum": "2/1",
+        "spectral_coupling_enhancement": "59610/2143",
+        "weyl_null_hit_rate": "1/64"
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "qch03_holographic_first_law_clausius"
+  ],
+  "predeclared_test_criteria": [
+    "Curved semantic manifold spectral coupling exceeds matched S^383 null sphere by 27.82x",
+    "Curved Kuramoto order parameter locks to r_cluster = 0.9977 at K=32 while null sphere fails to lock (0.3447)",
+    "Wave interference separates resonance (4.0) from contradiction (0.0) where Shannon magnitude is blind (2.0)",
+    "Weyl Z_64 cavity suppresses off-resonance modes to < 1e-12 with 1/64 null hit rate"
+  ],
+  "source_ref": "THOUGHT/LAB/QCAT_HOLO/wave8_meaning_waves/MEANING_WAVES_REPORT.md",
+  "title": "QCH-04 Curved Semantic Kuramoto Lock, Phase Interference, and Weyl Cavity"
+}
+

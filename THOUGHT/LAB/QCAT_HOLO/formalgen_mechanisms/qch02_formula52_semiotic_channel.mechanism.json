@@ -1,0 +1,325 @@
+{
+  "commutativity_claims": [],
+  "door": "QCAT_HOLO",
+  "entry_object": "screened_gravity_input",
+  "exit_object": "holographic_semiotic_channel_state",
+  "mechanism_id": "qch02_formula52_semiotic_channel",
+  "morphisms": [
+    {
+      "assumptions": [
+        "Exact 17-qubit 2D MERA bulk-to-boundary encoding (1 bulk qubit, 16 boundary qubits) with 87.5% route leaked I1(R:E) = 0.018266 bits.",
+        "Anti-panpsychism coherence triad requires irreducible mutual information Phi > 0 alongside purity > 1/d and off-diagonal coherence > 0.",
+        "Boundary cut H = 1 bit wires cleanly to EH-11 Planck RT area and EH-13 Entanglement First Law."
+      ],
+      "description": "Exact algebraic Formula 5.2 semiotic channel capacity and multi-observer recovery bound connecting depth screening to holographic horizon entropy.",
+      "domain_proof_id": "proof_qch02_formula52_holographic_channel",
+      "dst": "holographic_semiotic_channel_state",
+      "law_expr": "boundary_entropy_bits = horizon_entanglement_bits; global_entropy_bits = mera_bulk_qubits; holographic_cross_bits = 2 * horizon_entanglement_bits - leaked_mutual_info_bits; multi_observer_fidelity_bound = 1 - leaked_mutual_info_bits / (2 * horizon_entanglement_bits); semiotic_channel_snr = (1 + screened_coherence_sigma) / g_eff_susceptibility; channel_coherence_sigma = screened_coherence_sigma; channel_depth_df = screened_df",
+      "morphism_id": "formula52_holographic_channel_law",
+      "nonzero_guards": [
+        "g_eff_susceptibility > 0",
+        "horizon_entanglement_bits > 0"
+      ],
+      "parameters": [
+        [
+          "horizon_entanglement_bits",
+          1.0
+        ],
+        [
+          "leaked_mutual_info_bits",
+          0.018266
+        ],
+        [
+          "mera_bulk_qubits",
+          17.0
+        ]
+      ],
+      "provenance": "derived",
+      "retained_from": null,
+      "src": "screened_gravity_input"
+    }
+  ],
+  "mutation_operator": null,
+  "objects": [
+    {
+      "description": "Depth-screened gravitational susceptibility G_eff, coherence factor, and semantic depth feeding the Formula 5.2 holographic channel.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "effective_gravitational_coupling",
+          "lower": 0.1,
+          "math_type": "scalar",
+          "name": "g_eff_susceptibility",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 0.8
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "qch_coherence_sigma",
+          "lower": 0.00390625,
+          "math_type": "scalar",
+          "name": "screened_coherence_sigma",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rank",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "qch_semantic_depth",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "screened_df",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "g_eff_susceptibility",
+              1.0
+            ]
+          ],
+          "description": "g_eff >= 0.1",
+          "rhs": 0.1,
+          "sense": ">="
+        },
+        {
+          "coeffs": [
+            [
+              "screened_df",
+              1.0
+            ]
+          ],
+          "description": "semantic depth >= 1",
+          "rhs": 1.0,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "screened_gravity_input",
+      "witness": {
+        "g_eff_susceptibility": "1000/2381",
+        "screened_coherence_sigma": "1/2",
+        "screened_df": "4/1"
+      }
+    },
+    {
+      "description": "Holographic multi-observer channel state carrying exact 1-bit horizon cut, 17-qubit 2D MERA bulk size, cross-channel capacity 2H - I_leaked > H, Uhlmann fidelity lower bound, and depth-screened SNR gain.",
+      "fields": [
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "boundary_entropy_bits",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "boundary_entropy_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 2.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "global_entropy_bits",
+          "lower": 5.0,
+          "math_type": "scalar",
+          "name": "global_entropy_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 128.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "bits",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "holographic_cross_channel_bits",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "holographic_cross_bits",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 4.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "prob",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "holographic_observer_fidelity",
+          "lower": 0.85,
+          "math_type": "probability",
+          "name": "multi_observer_fidelity_bound",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "semiotic_channel_snr",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "semiotic_channel_snr",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 25.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "dimensionless",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "qch_coherence_sigma",
+          "lower": 0.00390625,
+          "math_type": "scalar",
+          "name": "channel_coherence_sigma",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 1.0
+        },
+        {
+          "dim": {
+            "amount": 0,
+            "current": 0,
+            "domain_unit": "rank",
+            "length": 0,
+            "luminosity": 0,
+            "mass": 0,
+            "temperature": 0,
+            "time": 0
+          },
+          "label": "qch_semantic_depth",
+          "lower": 1.0,
+          "math_type": "scalar",
+          "name": "channel_depth_df",
+          "required": true,
+          "strict_lower": false,
+          "strict_upper": false,
+          "upper": 16.0
+        }
+      ],
+      "linear_constraints": [
+        {
+          "coeffs": [
+            [
+              "holographic_cross_bits",
+              1.0
+            ],
+            [
+              "boundary_entropy_bits",
+              -1.0
+            ]
+          ],
+          "description": "holographic cross-channel beats classical Quantum Darwinism cap H",
+          "rhs": 0.0,
+          "sense": ">="
+        }
+      ],
+      "nonlinear_constraints": [],
+      "object_id": "holographic_semiotic_channel_state",
+      "witness": {
+        "boundary_entropy_bits": "1/1",
+        "channel_coherence_sigma": "1/2",
+        "channel_depth_df": "4/1",
+        "global_entropy_bits": "17/1",
+        "holographic_cross_bits": "990867/500000",
+        "multi_observer_fidelity_bound": "990867/1000000",
+        "semiotic_channel_snr": "7143/2000"
+      }
+    }
+  ],
+  "parent_mechanisms": [
+    "qch01_geff_depth_screening"
+  ],
+  "predeclared_test_criteria": [
+    "17q 2D MERA multi-observer Uhlmann recovery fidelity >= 0.985 on shifted 87.5% routes",
+    "Holographic cross-channel capacity 2H - I_leaked strictly exceeds classical QD plateau H = 1.0 bit",
+    "Independent product oscillators fail anti-panpsychism triad with Phi = 0.0 bits while entangled standing wave passes with Phi = 2.0 bits"
+  ],
+  "source_ref": "THOUGHT/LAB/QCAT_HOLO/wave8_meaning_waves/MEANING_WAVES_REPORT.md",
+  "title": "QCH-02 Formula 5.2 Semiotic Channel SNR and Anti-Panpsychism Triad"
+}
+

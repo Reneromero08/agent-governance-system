@@ -1,0 +1,150 @@
+{
+  "experiment": "QCH-02",
+  "title": "Formula 5.2 Semiotic Channel SNR and Anti-Panpsychism Triad",
+  "verdict": "VERIFIED_IN_LAB",
+  "source_wave": "qcat_v8_meaning_waves_curved_space",
+  "source_lean_sha256": "8b62bb7e63510002e53526b577f7246240f7e6fd847536f08dfcc412285687b4",
+  "multi_observer_deep_bulk_recovery": {
+    "observer_A_75pct_route_0_11": {
+      "uhlmann_max_recovery_fidelity": 0.945565,
+      "complementary_decoupling_trace_dist": 0.200618,
+      "leaked_I1_RE_bits": 0.17063
+    },
+    "observer_B_75pct_route_4_15": {
+      "uhlmann_max_recovery_fidelity": 0.89783,
+      "complementary_decoupling_trace_dist": 0.278615,
+      "leaked_I1_RE_bits": 0.310281
+    },
+    "observer_C_75pct_route_8_15_0_3": {
+      "uhlmann_max_recovery_fidelity": 0.900526,
+      "complementary_decoupling_trace_dist": 0.271746,
+      "leaked_I1_RE_bits": 0.305874
+    },
+    "observer_A_87p5pct_route_0_13": {
+      "uhlmann_max_recovery_fidelity": 0.994189,
+      "complementary_decoupling_trace_dist": 0.065588,
+      "leaked_I1_RE_bits": 0.018266
+    },
+    "observer_B_87p5pct_route_2_15": {
+      "uhlmann_max_recovery_fidelity": 0.98554,
+      "complementary_decoupling_trace_dist": 0.105563,
+      "leaked_I1_RE_bits": 0.043507
+    },
+    "raw_below_horizon_k2_distinguishability": 0.109814
+  },
+  "shallow_low_Df_control": {
+    "observer_A_contains_site0_fid": 1.0,
+    "observer_B_disjoint_path_fid": 0.5
+  },
+  "formula52_coherence_triad": [
+    {
+      "state": "decohered_classical_mixed",
+      "purity_Tr_rho2": 0.0625,
+      "inv_d": 0.0625,
+      "offdiag_l1_coherence": 0.0,
+      "irreducible_Phi_I_AB_bits": 0.0,
+      "passes_formula52_triad": false
+    },
+    {
+      "state": "independent_product_oscillators_anti_panpsychism_control",
+      "purity_Tr_rho2": 1.0,
+      "inv_d": 0.0625,
+      "offdiag_l1_coherence": 15.0,
+      "irreducible_Phi_I_AB_bits": 0.0,
+      "passes_formula52_triad": false
+    },
+    {
+      "state": "irreducible_entangled_coherent_standing_wave",
+      "purity_Tr_rho2": 1.0,
+      "inv_d": 0.0625,
+      "offdiag_l1_coherence": 3.0,
+      "irreducible_Phi_I_AB_bits": 2.0,
+      "passes_formula52_triad": true
+    }
+  ],
+  "honest_scope_ceiling": "Exact 17-qubit 2D MERA bulk recovery and 4-qubit anti-panpsychism triad. Establishes the mathematical distinction between classical QD redundancy (H) and holographic multi-observer bulk coding (2H - I_leaked); does not claim biological consciousness.",
+  "formalgen_certification": {
+    "mechanism_id": "qch02_formula52_semiotic_channel",
+    "mechanism_file": "qch02_formula52_semiotic_channel.mechanism.json",
+    "accepted": true,
+    "record_sha256": "bd8b6dd24481788d1c62732ae7e38ccf288af8208a8bee1aea587c089d09d520",
+    "lean_status": "lean_kernel_verified",
+    "lean_lock_sha256": "ac3c2f4795b66b8ab2321751ab750dc1c0088a0a68db74e0da126a68280a54a2",
+    "mechanism_receipt_hash": "f7c4e4acbd85a40f73cd072d2b87f86232616aef8c192dc2ea6cc13df375c183",
+    "upstream_receipt_hash": "8375d63031e81125636bff636f02c16e95fbb4b07dd7022a8a06ceeb98d86536",
+    "numerical_results": [
+      {
+        "test_id": "qch02_mera_87p5_route_a_uhlmann_fidelity",
+        "description": "17q 2D MERA 87.5% route A Uhlmann fidelity matches closed-form bound within 1%",
+        "predicted": 0.990867,
+        "rel_tol": 0.01,
+        "actual": 0.994189,
+        "relative_error": 0.003352619473652807,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch02_mera_87p5_route_b_uhlmann_fidelity",
+        "description": "17q 2D MERA shifted 87.5% route B Uhlmann fidelity exceeds 0.98",
+        "predicted": 0.99,
+        "rel_tol": 0.01,
+        "actual": 0.98554,
+        "relative_error": 0.004505050505050525,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch02_mera_k14_cross_channel_exact",
+        "description": "17q 2D MERA k=14 mutual information matches 2H - I_leaked = 1.981734 bits",
+        "predicted": 1.981734,
+        "rel_tol": 1e-06,
+        "actual": 1.981734,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch02_anti_panpsychism_product_phi_zero",
+        "description": "Independent product oscillators yield Phi = 0.0 bits despite unit purity",
+        "predicted": 0.0,
+        "rel_tol": 1e-12,
+        "actual": 0.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      },
+      {
+        "test_id": "qch02_entangled_standing_wave_phi_two",
+        "description": "Irreducible entangled standing wave passes triad with Phi = 2.0 bits",
+        "predicted": 2.0,
+        "rel_tol": 1e-12,
+        "actual": 2.0,
+        "relative_error": 0.0,
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
+  "receipt": {
+    "schema": "thought.catalytic_receipt.v1",
+    "layer": "formula_evidence",
+    "operation": "qch02_formula52_semiotic_channel",
+    "pre_sha256": "bd8b6dd24481788d1c62732ae7e38ccf288af8208a8bee1aea587c089d09d520",
+    "post_sha256": "5df46fec95691cbd44538f9ec6d7d8478466dffbb374f5130922573149802076",
+    "pure_catalytic": false,
+    "restored": false,
+    "parent_receipt_hash": "f7c4e4acbd85a40f73cd072d2b87f86232616aef8c192dc2ea6cc13df375c183",
+    "metadata": {
+      "producer": "formalgen_evidence",
+      "mechanism_id": "qch02_formula52_semiotic_channel",
+      "mechanism_file": "qch02_formula52_semiotic_channel.mechanism.json",
+      "record_sha256": "bd8b6dd24481788d1c62732ae7e38ccf288af8208a8bee1aea587c089d09d520",
+      "mechanism_receipt_hash": "f7c4e4acbd85a40f73cd072d2b87f86232616aef8c192dc2ea6cc13df375c183",
+      "lean_status": "lean_kernel_verified",
+      "lean_lock_sha256": "ac3c2f4795b66b8ab2321751ab750dc1c0088a0a68db74e0da126a68280a54a2",
+      "numerical_tests_run": 5,
+      "numerical_tests_passed": 5
+    },
+    "receipt_hash": "170867146294eac50df1055808301f9a269234f858bd40c3ae973a8a97798f4b"
+  }
+}
