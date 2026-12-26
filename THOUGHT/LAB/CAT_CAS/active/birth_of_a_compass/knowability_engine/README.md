@@ -105,3 +105,11 @@ Five modes at −18,199 and six modes at two other fields match exactly at the c
 Nine modes in one field and nine in two other fields match ten values on both sides of the critical line and the coefficient at 2. Measuring a pilot and a reflection pair rejects all four constructed substitutions. A known upper limit saves the pilot. Prime 5 alone separates these specific pairs. The analytic argument gives a fixed-grid obstruction anywhere, and a stronger obstruction for uniformly bounded deterministic adaptive measurements confined to the closed right half-plane. Four exact adaptive real queries spanning both sides suffice, with a five-query alternative at logarithmic reach. The results concern positive normalized class-character mixtures. The computer checks and the general mathematical argument have different scopes.
 
 **Open.** Can a real Primon instrument obtain the extra information carried by the left-side reading, and how much must it pay? Test the source of the measurement and its error alongside the decision rule.
+
+### E12 · A support certificate from finite gas coefficients
+
+[Report](heat/REPORT.md) · [Tangent and finite-prefix argument](heat/LAW.md) · [Calibration](heat/decisions.json) · [Independent check](heat/independent.json) · [Circle transfer](heat/circle.json) · [Replay](heat/replay.sh)
+
+For the promised band 4,096 through 8,192, the reader used a long ordinary coefficient prefix and a candidate-specific rational correction. At 4,643 the score vanishes exactly on all target modes and is positive on every foreign mode in the band. At 8,171 it abstained. Two classes agree through 136 but require different corrections. The same tangent law separated mixtures on a signed circle heat trace. Exact arithmetic, precision and input costs are reported separately. The broader asymptotic argument still needs external review.
+
+**Open.** Can a controller detect that its correction does not follow from the current observations, produce the conflicting pair and buy only enough information to resolve that conflict? Require fresh arithmetic targets and compare with direct linear algebra.

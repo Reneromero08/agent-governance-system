@@ -1,0 +1,18 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "3f41b9ed5149ddaca898be27c34ae4857c6d71c391b3cdb3a8712f376bc2a545",
+  "pin": "b9dbee39512ad2777e85d821fa7ab3516a8be610ec044a24427f60b12f486373",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Heat.factors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Heat.completion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Heat.pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Heat.square_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Heat.blind' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Heat.reveal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Heat.cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Heat.first_match' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Heat.retained' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Heat.support' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
