@@ -20,7 +20,7 @@ Research-Gate: diagnostic roadmap and prior evidence only. No new performance cl
 
 ### 📌 Experiment 32 · KBQA · Recovery from surviving registers
 
-- [ ] 📌 **KBQA · P0 active · `32_traversable_wormhole`.** [Persistent goal](q57_recovery/exp32/GOAL.md) · [Board](../_refactor/handoffs/KBQA-20261226082924.md). Audit the diary and compile a decoder that can touch only Bob’s surviving registers. Test an unknown qubit with an inaccessible reference and compare full cost with direct recovery.
+- [x] 📌 **KBQA · P0 Experiment 32 · `32_traversable_wormhole` · [Recovery replayed](q57_recovery/exp32/README.md).** [Goal](q57_recovery/exp32/GOAL.md) · [Interactive diary](q57_recovery/exp32/explorer.html) · [Board](../_refactor/handoffs/KBQA-20261226084407.md) · [Maximum fidelity correction](q57_recovery/exp32/MARGINAL.md). Bob retained only X in the original. One added coupling and a basis change before loss made exact recovery possible. The three-qubit receiver worked on 32 new codes. Ordinary compression matched it and the timing gate stopped local tuning.
 
 ### 📌 Wave 13 · KBQA · QCH theorem library and blind transfer in FormalGen
 

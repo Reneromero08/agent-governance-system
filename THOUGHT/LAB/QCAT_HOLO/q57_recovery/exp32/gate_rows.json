@@ -1,0 +1,104 @@
+{
+  "plan_sha256": "2b2646360377d6fba6006559025bf2015fce5030af6dc35306d36d4922390049",
+  "rows": {
+    "diary-emissions-4-x8": {
+      "baseline": {
+        "costs": {
+          "borrowed qubits": 0,
+          "max check error": 2.6645352591003757e-15,
+          "max cold seconds": 1.256972586,
+          "peak MiB": 43.99609375
+        },
+        "value": 1.0
+      },
+      "candidate": {
+        "costs": {
+          "borrowed qubits": 0,
+          "max check error": 2.9976021664879227e-15,
+          "max cold seconds": 1.449290821,
+          "peak MiB": 43.17578125
+        },
+        "value": 1.5411963438122331
+      },
+      "noise": 4.440892098500626e-16,
+      "signal": 0.7294270676907338,
+      "uncertainty": 2.3965916165675925,
+      "valid": true
+    },
+    "diary-emissions-512-x8": {
+      "baseline": {
+        "costs": {
+          "borrowed qubits": 0,
+          "max check error": 3.8191672047105385e-14,
+          "max cold seconds": 1.092035806,
+          "peak MiB": 44.84375
+        },
+        "value": 1.0
+      },
+      "candidate": {
+        "costs": {
+          "borrowed qubits": 0,
+          "max check error": 2.6423307986078726e-14,
+          "max cold seconds": 1.014901516,
+          "peak MiB": 45.3828125
+        },
+        "value": 0.7791521223636233
+      },
+      "noise": 4.440892098500626e-16,
+      "signal": 0.7499999999999845,
+      "uncertainty": 0.7940649725409117,
+      "valid": true
+    },
+    "diary-emissions-64-x8": {
+      "baseline": {
+        "costs": {
+          "borrowed qubits": 0,
+          "max check error": 8.326672684688674e-15,
+          "max cold seconds": 0.846751098,
+          "peak MiB": 44.38671875
+        },
+        "value": 1.0
+      },
+      "candidate": {
+        "costs": {
+          "borrowed qubits": 0,
+          "max check error": 5.551209308580911e-15,
+          "max cold seconds": 0.800988881,
+          "peak MiB": 44.23046875
+        },
+        "value": 0.9621841577651008
+      },
+      "noise": 4.440892098500626e-16,
+      "signal": 0.7499999999999984,
+      "uncertainty": 1.2167719520579663,
+      "valid": true
+    },
+    "diary-emissions-8-x8": {
+      "baseline": {
+        "costs": {
+          "borrowed qubits": 0,
+          "max check error": 2.2204460520754957e-15,
+          "max cold seconds": 1.251210523,
+          "peak MiB": 75.7265625
+        },
+        "value": 1.0
+      },
+      "candidate": {
+        "costs": {
+          "borrowed qubits": 0,
+          "max check error": 2.4424906541753444e-15,
+          "max cold seconds": 1.348699636,
+          "peak MiB": 76.21875
+        },
+        "value": 1.3251176720738178
+      },
+      "noise": 3.3306690738754696e-16,
+      "signal": 0.7488810417414681,
+      "uncertainty": 1.033905224052025,
+      "valid": true
+    }
+  },
+  "trials": [
+    "exp32-58219e21825c9567010ddf47d8f5303c2a38c9f646949ef11bb066654aafb540"
+  ]
+}

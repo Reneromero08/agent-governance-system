@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>The diary after loss · QCH 32</title>
+<style>
+*{box-sizing:border-box}body{background:#101820;color:#edf4f8;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{max-width:980px;padding:clamp(16px,4vw,44px);margin:auto}header{border-top:3px solid #99e8df;padding-top:16px}
+small,output,.num{font:14px/1.5 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+small{color:#99e8df;letter-spacing:.11em}h1{font:clamp(36px,6vw,62px)/1.08 Georgia,serif;margin:.3em 0}
+p{color:#bed0dc;margin:.6em 0 1.2em;max-width:72ch}h2{font-size:18px;margin:0 0 .6em}
+section{border-top:1px solid #415565;padding:19px 0}label{display:block;color:#cfdce6}
+.row,.metrics{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.row label{flex:1 1 220px}
+input,select,button{font:inherit;cursor:pointer;color:inherit;accent-color:#99e8df}
+input,select{width:100%;margin:6px 0}select,button{background:#1d2d3b;border:1px solid #506879;border-radius:6px;padding:8px}
+button{min-width:62px}button:hover{border-color:#99e8df}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffcd7e}
+[hidden]{display:none!important}output{float:right;color:#ffcd7e}.metrics{gap:1px;background:#425661}
+.metric{flex:1 1 200px;background:#172530;padding:16px}.metric strong{display:block;font:32px/1.35 ui-monospace,monospace}
+#axes{display:grid;grid-template-columns:24px 1fr;gap:16px;align-items:center}
+.pair{display:grid;grid-template-columns:1fr 74px;align-items:center;gap:6px 10px}
+.track{position:relative;height:12px;background:#263844;border-radius:2px}
+.track:after{content:"";position:absolute;left:50%;width:1px;top:-3px;bottom:-3px;background:#e4eff7}
+.bar{position:absolute;height:100%}.a{background:#ffcd7e}.b{background:#91eadf}
+.num{text-align:right}.legend{font-weight:600}.keyA{color:#ffcd7e}.keyB{color:#91eadf}
+footer{overflow-wrap:anywhere;font-size:13px;color:#aebfcb}footer a{color:#99e8df}
+#note{min-height:3em;margin-bottom:0}
+</style></head>
+<body><main>
+<header><small>QCH &nbsp; / &nbsp; EXPERIMENT 32</small><h1>The diary after loss</h1>
+<p>Can Bob still read a qubit after the interior disappears? Try <b>|+i⟩</b> and <b>|−i⟩</b>. The original receiver gives the same answer for both. Switch to the repair and watch Y change sign.</p></header>
+<section><div class="row">
+<label>Receiver<select id="mode">
+<option value="original">Original · best X recovery</option><option value="missing_coupling">Local H only · no coupling</option>
+<option value="repair">Repaired · one new coupling</option><option value="direct">Direct transfer</option>
+<option value="right">Emission code · correct gates</option><option value="wrong">Emission code · mismatched gates</option></select></label>
+<label id="length" hidden>Emissions<select id="count"><option>4</option><option>8</option><option>64</option><option>512</option></select></label>
+<label id="sample" hidden>Case<select id="index"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+</div><p id="note"></p></section>
+<section><h2>Prepare the diary</h2>
+<div class="row"><label>Polar angle θ <output id="to"></output><input id="theta" type="range" min="0" max="180" value="90"></label>
+<label>Relative phase φ <output id="po"></output><input id="phi" type="range" min="0" max="360" value="90"></label></div>
+<div class="row" id="presets"><button data-pos="0,0">|0⟩</button><button data-pos="180,0">|1⟩</button>
+<button data-pos="90,0">|+⟩</button><button data-pos="90,180">|−⟩</button>
+<button data-pos="90,90">|+i⟩</button><button data-pos="90,270">|−i⟩</button></div></section>
+<section><h2>Which distinctions survive?</h2>
+<p class="legend"><span class="keyA">Diary</span> &nbsp; / &nbsp; <span class="keyB">Bob’s output</span> &nbsp; · &nbsp; −1 to +1</p>
+<div id="axes"></div></section>
+<section><div class="metrics" aria-live="polite">
+<div class="metric">This message<strong id="message"></strong></div>
+<div class="metric">Bell fidelity<strong id="bell"></strong></div>
+<div class="metric">Output purity<strong id="purity"></strong></div></div>
+<p>A single message can survive even when other messages disappear. Bell fidelity asks whether the channel preserves an unknown qubit’s connection to an untouched reference. Purity falls to 50% for a fully mixed output.</p>
+</section>
+<footer>Offline reconstruction from the saved channel matrices. No new trial. The two longest streams use a disjoint-wire simulation. Displayed percentages are rounded.
+<br><a href="DIARY.md">Exact circuit</a> · <a href="CASES.md">All costs and cases</a> · <a href="README.md">Report</a>
+<br>Ledger SHA-256 &nbsp; 89c25f795daa4316148f1df381509a7035257c8ea22163fcac5d0c2a9c5c04ae</footer>
+</main>
+<script>
+"use strict";
+const cases={"direct":{"f":1.0,"m":[[0.0,1.0,0.0,0.0],[0.0,0.0,1.0,0.0],[0.0,0.0,0.0,1.0]]},"missing_coupling":{"f":0.5,"m":[[0.0,1.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0]]},"original":{"f":0.5,"m":[[0.0,1.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0]]},"repair":{"f":1.0,"m":[[0.0,1.0,0.0,0.0],[0.0,0.0,1.0,0.0],[0.0,0.0,0.0,1.0]]},"right-4-0":{"f":0.9690937178729,"m":[[-0.0001376777194,0.9604376813183,0.0030201809536,-0.0190987871412],[-0.006569634783,0.0030201809537,0.9439850646268,-0.0043893985161],[-0.0003765692323,-0.0190987871412,-0.0043893985161,0.9719521255466]]},"right-4-1":{"f":0.9427870602167,"m":[[0.0009223860189,0.9329236952061,-0.0073229855029,0.0385520381518],[-0.0029666403228,-0.0073229855029,0.8930262239751,-0.0104569319271],[0.0017114952258,0.0385520381518,-0.0104569319271,0.9451983216855]]},"right-4-2":{"f":0.966856576243,"m":[[-0.0033643773815,0.9456679139496,-0.0005609616132,0.0004335599122],[0.0058998597895,-0.0005609616132,0.95933047586,-0.0014312116563],[-0.0077770352378,0.0004335599122,-0.0014312116563,0.9624279151624]]},"right-4-3":{"f":0.9778745962989,"m":[[-0.0024611665446,0.9826633121548,-0.0018153685532,-0.0022842821087],[-0.002329880406,-0.0018153685532,0.9649537291178,8.997053e-07],[-0.0026944956599,-0.0022842821086,8.997053e-07,0.963881343923]]},"right-4-4":{"f":0.9735973080231,"m":[[-0.0005921178545,0.9716958965789,-0.000618135397,0.0074804857756],[0.0089204669461,-0.000618135397,0.9528591619796,0.0033353188861],[-0.0026950434554,0.0074804857756,0.0033353188861,0.969834173534]]},"right-4-5":{"f":0.9625119677576,"m":[[0.0045759393279,0.9419287303531,-0.0094527406963,-0.0008741455157],[-0.0037204524142,-0.0094527406963,0.961657108679,0.0059117934663],[0.002368546928,-0.0008741455157,0.0059117934663,0.9464620319983]]},"right-4-6":{"f":0.9600902509976,"m":[[8.7147794e-06,0.9644818888255,-0.0137538564278,0.0008589058841],[-0.0049404662828,-0.0137538564278,0.9370520828548,-0.009944665827],[6.032771e-05,0.0008589058841,-0.0099446658269,0.9388270323099]]},"right-4-7":{"f":0.9666982359998,"m":[[-0.0028630760126,0.9566380987946,-0.0059762011241,-0.0076413591474],[-0.001038083934,-0.0059762011241,0.9654503394455,0.00298288267],[-0.0069103533131,-0.0076413591474,0.00298288267,0.944704505759]]},"right-512-0":{"f":1.0,"m":[[-0.0,1.0,0.0,0.0],[0.0,-0.0,1.0,0.0],[0.0,-0.0,-0.0,1.0]]},"right-512-1":{"f":1.0,"m":[[0.0,1.0,-0.0,0.0],[-0.0,0.0,1.0,0.0],[0.0,-0.0,-0.0,1.0]]},"right-512-2":{"f":1.0,"m":[[-0.0,1.0,-0.0,0.0],[0.0,0.0,1.0,0.0],[0.0,-0.0,-0.0,1.0]]},"right-512-3":{"f":1.0,"m":[[0.0,1.0,-0.0,0.0],[0.0,0.0,1.0,-0.0],[-0.0,-0.0,0.0,1.0]]},"right-512-4":{"f":1.0,"m":[[0.0,1.0,-0.0,0.0],[0.0,0.0,1.0,0.0],[0.0,-0.0,-0.0,1.0]]},"right-512-5":{"f":1.0,"m":[[-0.0,1.0,0.0,-0.0],[0.0,-0.0,1.0,0.0],[-0.0,0.0,-0.0,1.0]]},"right-512-6":{"f":1.0,"m":[[0.0,1.0,0.0,0.0],[-0.0,-0.0,1.0,-0.0],[-0.0,-0.0,0.0,1.0]]},"right-512-7":{"f":1.0,"m":[[-0.0,1.0,-0.0,-0.0],[0.0,0.0,1.0,-0.0],[-0.0,0.0,0.0,1.0]]},"right-64-0":{"f":1.0,"m":[[-0.0,1.0,0.0,-0.0],[0.0,-0.0,1.0,-0.0],[-0.0,0.0,0.0,1.0]]},"right-64-1":{"f":1.0,"m":[[-0.0,1.0,0.0,0.0],[0.0,-0.0,1.0,0.0],[-0.0,-0.0,-0.0,1.0]]},"right-64-2":{"f":1.0,"m":[[-0.0,1.0,0.0,0.0],[0.0,-0.0,1.0,-0.0],[-0.0,-0.0,0.0,1.0]]},"right-64-3":{"f":1.0,"m":[[0.0,1.0,-0.0,-0.0],[0.0,0.0,1.0,-0.0],[-0.0,0.0,0.0,1.0]]},"right-64-4":{"f":1.0,"m":[[0.0,1.0,0.0,-0.0],[-0.0,-0.0,1.0,0.0],[-0.0,0.0,-0.0,1.0]]},"right-64-5":{"f":1.0,"m":[[-0.0,1.0,0.0,-0.0],[0.0,-0.0,1.0,-0.0],[-0.0,0.0,0.0,1.0]]},"right-64-6":{"f":1.0,"m":[[-0.0,1.0,-0.0,0.0],[-0.0,0.0,1.0,0.0],[-0.0,-0.0,-0.0,1.0]]},"right-64-7":{"f":1.0,"m":[[0.0,1.0,-0.0,0.0],[-0.0,0.0,1.0,0.0],[-0.0,-0.0,-0.0,1.0]]},"right-8-0":{"f":0.9982688637139,"m":[[-0.0001250388802,0.9972242872913,-4.94810417e-05,0.0001208470459],[-0.0002035283618,-4.94810417e-05,0.9983000361552,-0.0007321858793],[-0.0002802587574,0.0001208470459,-0.0007321858793,0.9975511314089]]},"right-8-1":{"f":0.9989313517057,"m":[[-0.0001460779425,0.9986563755019,-0.0002372920353,0.0004645775741],[5.43334675e-05,-0.0002372920353,0.9987906299141,-0.0002339525199],[0.0001174992714,0.0004645775741,-0.0002339525199,0.9982784014069]]},"right-8-2":{"f":0.9988439281237,"m":[[9.72095041e-05,0.9983870300912,0.00042022023,0.0006448569513],[-0.0001250281873,0.00042022023,0.9985390934443,0.000349431609],[-2.47243963e-05,0.0006448569513,0.000349431609,0.9984495889595]]},"right-8-3":{"f":0.9968236645526,"m":[[0.0003942878219,0.9962195705017,0.0015201441343,-0.0010208166068],[1.13150077e-05,0.0015201441343,0.9953008179922,-0.0007136980254],[0.0003588654747,-0.0010208166068,-0.0007136980254,0.9957742697166]]},"right-8-4":{"f":0.9993412754148,"m":[[0.0001185691351,0.9992590645433,-0.0001916285875,7.59878579e-05],[5.22198e-07,-0.0001916285875,0.9990542356778,-5.8314099e-06],[-0.0001143897352,7.59878579e-05,-5.8314099e-06,0.999051801438]]},"right-8-5":{"f":0.9994728899743,"m":[[-2.84150532e-05,0.9994412849462,0.0003029818482,9.423314e-05],[6.0606335e-06,0.0003029818482,0.9993824306117,0.0001517068413],[4.32033176e-05,9.423314e-05,0.0001517068413,0.9990678443394]]},"right-8-6":{"f":0.9993507070402,"m":[[6.78181987e-05,0.9991323874472,-0.0001428863994,9.68111084e-05],[-1.52920181e-05,-0.0001428863994,0.9992723769272,-4.11307431e-05],[-2.73052369e-05,9.68111084e-05,-4.11307431e-05,0.9989980637865]]},"right-8-7":{"f":0.9937941354847,"m":[[-0.0004739564615,0.9903110748043,-0.0009174470656,0.0021026042689],[0.0004766342232,-0.0009174470656,0.989753814024,0.0008552562572],[-0.0001591892162,0.0021026042689,0.0008552562572,0.9951116531105]]},"wrong-4-0":{"f":0.2325475835932,"m":[[-0.0410821957804,-0.0639796734746,0.0649243631171,-0.0193380802808],[0.0309817993509,-0.0099536043409,-0.0498617314117,-0.0592900568412],[-0.0221725149009,0.0049395110591,-0.0603935401861,0.0440317392592]]},"wrong-4-1":{"f":0.2258679606216,"m":[[-0.0659687231556,-0.029697430384,-0.011678716781,0.0348885902628],[0.0290612861328,-0.0319075611902,-0.0328788575335,-0.0140787184965],[0.0188907106008,-0.0512843968708,0.0099512580598,-0.033951869596]]},"wrong-4-2":{"f":0.2479805290733,"m":[[-0.1275878855503,0.0228440809471,-0.0201615584797,0.0086218184977],[0.0229681707881,0.0087899780031,0.0050956464101,-0.0059826917082],[0.0304222857478,-0.0033088174511,-0.0271294529747,-0.036017611064]]},"wrong-4-3":{"f":0.2254764539845,"m":[[-0.0680853607622,-0.0670583490686,-0.0848798407626,0.0652573608336],[0.0073976934943,-0.0168696484793,-0.018552572923,-0.0079763945565],[-0.0046143280655,-0.0074020651747,-0.0447662515489,-0.0124832620704]]},"wrong-4-4":{"f":0.2439968378146,"m":[[-0.0282481811106,0.081297186039,-0.0201135431632,0.0022513694265],[-0.0148385652172,0.078549442442,-0.0830480942704,0.0782784112193],[0.0154386534081,0.0094508058639,-0.0288096791193,-0.0222617405102]]},"wrong-4-5":{"f":0.2167840175519,"m":[[-0.0242953532394,-0.1189488353713,0.0132240418452,-0.0426341798754],[-0.0228824480543,-0.0137355303905,0.0052381097945,0.0262129548517],[-0.0368036742996,-0.0180485022123,0.0446809279749,-0.0191532042157]]},"wrong-4-6":{"f":0.2381397944711,"m":[[-0.0215205573406,2.84583346e-05,-0.0117338076191,0.0066760910043],[-0.0215438320628,0.0278681130853,-0.0185540137489,-0.0382177578035],[-0.0194596507291,0.0313562630736,0.0683093173249,-0.0289152667014]]},"wrong-4-7":{"f":0.2532999947734,"m":[[0.117322908705,-0.0165595899839,-0.0705909291373,-0.0362370687712],[0.0103372879849,-5.14061899e-05,-0.0291536071075,0.068193050027],[-0.0220149132061,-0.063966985059,-0.0106260222402,0.0589131761852]]},"wrong-512-0":{"f":0.25,"m":[[0.0,0.0,-0.0,0.0],[0.0,0.0,-0.0,0.0],[0.0,0.0,-0.0,0.0]]},"wrong-512-1":{"f":0.25,"m":[[-0.0,-0.0,0.0,0.0],[-0.0,-0.0,-0.0,0.0],[0.0,0.0,0.0,0.0]]},"wrong-512-2":{"f":0.25,"m":[[-0.0,0.0,0.0,-0.0],[-0.0,0.0,-0.0,-0.0],[0.0,-0.0,-0.0,0.0]]},"wrong-512-3":{"f":0.25,"m":[[-0.0,0.0,-0.0,0.0],[-0.0,0.0,-0.0,0.0],[0.0,-0.0,-0.0,0.0]]},"wrong-512-4":{"f":0.25,"m":[[0.0,-0.0,0.0,-0.0],[-0.0,0.0,-0.0,0.0],[0.0,0.0,-0.0,0.0]]},"wrong-512-5":{"f":0.25,"m":[[0.0,-0.0,0.0,0.0],[0.0,-0.0,-0.0,-0.0],[0.0,-0.0,-0.0,0.0]]},"wrong-512-6":{"f":0.25,"m":[[-0.0,-0.0,0.0,0.0],[-0.0,-0.0,0.0,-0.0],[0.0,-0.0,-0.0,0.0]]},"wrong-512-7":{"f":0.25,"m":[[0.0,0.0,0.0,0.0],[-0.0,-0.0,-0.0,0.0],[0.0,0.0,-0.0,0.0]]},"wrong-64-0":{"f":0.25,"m":[[-0.0,0.0,0.0,0.0],[-0.0,0.0,0.0,0.0],[0.0,-0.0,-0.0,0.0]]},"wrong-64-1":{"f":0.25,"m":[[-0.0,0.0,0.0,0.0],[0.0,-0.0,-0.0,0.0],[0.0,0.0,-0.0,0.0]]},"wrong-64-2":{"f":0.25,"m":[[-0.0,-0.0,0.0,0.0],[0.0,-0.0,0.0,-0.0],[0.0,-0.0,-0.0,0.0]]},"wrong-64-3":{"f":0.25,"m":[[0.0,-0.0,0.0,0.0],[0.0,0.0,-0.0,0.0],[0.0,0.0,0.0,0.0]]},"wrong-64-4":{"f":0.25,"m":[[-0.0,-0.0,-0.0,-0.0],[-0.0,-0.0,-0.0,0.0],[0.0,-0.0,0.0,0.0]]},"wrong-64-5":{"f":0.25,"m":[[0.0,0.0,-0.0,0.0],[0.0,-0.0,0.0,0.0],[0.0,-0.0,-0.0,0.0]]},"wrong-64-6":{"f":0.25,"m":[[0.0,0.0,-0.0,-0.0],[0.0,0.0,0.0,-0.0],[0.0,0.0,0.0,0.0]]},"wrong-64-7":{"f":0.25,"m":[[-0.0,0.0,0.0,0.0],[0.0,0.0,-0.0,-0.0],[0.0,-0.0,0.0,0.0]]},"wrong-8-0":{"f":0.2514813300191,"m":[[0.0078167547124,0.0073349352041,-0.0031865517653,-0.0055930227656],[0.0008984963008,0.0025422667209,-0.0009311535561,0.0037391152052],[-0.0041949459955,-0.0100984052445,-0.0033220071216,-0.0004784615715]]},"wrong-8-1":{"f":0.2485000958828,"m":[[-0.0035336389584,-0.003324130405,0.0135179934682,0.0004092751179],[0.0017807671868,0.0019568931325,0.0034515717482,-0.0106569679453],[-0.0136814440566,-0.0137029131527,0.001410270387,-0.0061270578119]]},"wrong-8-2":{"f":0.2492419536414,"m":[[0.0023333228799,-0.003966516025,2.70192009e-05,0.0019401924797],[0.000987631363,-0.0004943626063,-0.0031378873942,0.0007046410021],[-0.0061602700943,0.0053368932144,0.0018753234089,0.0040722179847]]},"wrong-8-3":{"f":0.2478311634846,"m":[[0.0083357697608,-0.0077315464725,0.0018183749717,0.0027702941005],[-0.0002785110628,-0.0002554550966,8.56397002e-05,3.24347872e-05],[-0.0029152206258,-0.0003563420555,-0.002388886833,-0.0010294392895]]},"wrong-8-4":{"f":0.248443083244,"m":[[-0.0010740878109,0.0014149887952,-0.0044195925634,-0.0046433743473],[0.0001658253723,0.0001576167417,-0.0046049212451,0.0012994645523],[0.0047045414329,-0.0039341091339,-0.0001758910095,-0.0030377345742]]},"wrong-8-5":{"f":0.2512556929644,"m":[[0.0033390768752,0.0030711523632,0.0005096169796,0.0004234348378],[0.0013016496221,0.0045608452858,0.0002229468716,0.001912021715],[0.0027086106061,0.0047559458023,0.0029643546887,0.0017286726226]]},"wrong-8-6":{"f":0.2477328021972,"m":[[-0.0017869064069,0.0028090021387,-0.0010757885056,-0.0088052157495],[-0.0082759826769,-0.0058292386611,-0.0074861781303,-0.0018082346756],[-0.0038337388756,-0.0102764815784,0.0021010188246,-0.0043916152196]]},"wrong-8-7":{"f":0.2492923606448,"m":[[0.0044093720099,-0.0040412923398,-0.0016554001363,-0.001866797115],[-0.0078835338443,0.0013380687847,0.003292547824,-0.0016865862163],[0.0034789857087,-0.0018790690801,-0.004403684608,-0.0020818129049]]}};
+const byId=id=>document.getElementById(id);
+const copy={
+  original:"Only X reaches Bob. The Y and Z components disappear. Even a perfect decoder is limited to 50% Bell fidelity.",
+  missing_coupling:"A local operation on the lost side leaves Bob’s state unchanged. The phase alone cannot rescue the diary.",
+  repair:"One new interaction before loss moves the missing information into reach. Bob uses his half of the shared pair to correct the radiation.",
+  direct:"The sender skips scrambling and moves the diary to the outgoing wire. This uses fewer gates than preserving the original scramble.",
+  right:"Bob uses the public gate values to fold the radiation into three retained qubits. He keeps one qubit at the end.",
+  wrong:"The wiring is identical, but the gate values belong to a different code. Failed recovery attempts contribute a mixed answer."
+};
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const pct=x=>(100*Math.max(0,Math.min(1,x))).toFixed(3)+"%";
+function calculate(item,t,p){
+  const x=[Math.sin(t)*Math.cos(p),Math.sin(t)*Math.sin(p),Math.cos(t)];
+  const y=item.m.map(row=>dot(row,[1,...x]));
+  return {x,y,message:(1+dot(x,y))/2,purity:(1+dot(y,y))/2};
+}
+function draw(){
+  const mode=byId("mode").value, code=mode==="right"||mode==="wrong";
+  byId("length").hidden=byId("sample").hidden=!code;
+  const item=cases[code?mode+"-"+byId("count").value+"-"+byId("index").value:mode];
+  const t=+byId("theta").value,p=+byId("phi").value;
+  byId("note").textContent=copy[mode];
+  byId("to").textContent=t+"°";byId("po").textContent=p+"°";
+  const r=calculate(item,t*Math.PI/180,p*Math.PI/180);
+  byId("axes").innerHTML=["X","Y","Z"].map((label,i)=>{
+    let parts=[r.x[i],r.y[i]].map((v,k)=>{
+      if(Math.abs(v)<.00005)v=0;
+      const width=Math.abs(v)*50, left=50+Math.min(0,v)*50;
+      return '<div class="track"><div class="bar '+(k?"b":"a")+'" style="left:'+left+'%;width:'+width+'%"></div></div><span class="num '+(k?"keyB":"keyA")+'">'+(v>0?"+":"")+v.toFixed(4)+'</span>';
+    });
+    return "<b>"+label+"</b><div class='pair'>"+parts.join("")+"</div>";
+  }).join("");
+  byId("message").textContent=pct(r.message);
+  byId("purity").textContent=pct(r.purity);
+  byId("bell").textContent=pct(item.f);
+}
+for(const id of ["mode","count","index","theta","phi"])byId(id).addEventListener("input",draw);
+for(const b of document.querySelectorAll("button[data-pos]"))b.onclick=()=>{
+  [byId("theta").value,byId("phi").value]=b.dataset.pos.split(",");draw();
+};
+draw();
+</script></body></html>

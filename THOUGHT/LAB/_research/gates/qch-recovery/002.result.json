@@ -1,0 +1,6 @@
+{
+  "evidence": "QCAT_HOLO/q57_recovery/exp32/gate_rows.json",
+  "sha256": "560d6a2c836b9fda464984ce4e94baa56487371f6ca699ce6101550368fbf55b",
+  "replay": "python3 -B -m QCAT_HOLO.q57_recovery.exp32.trial replay && python3 -B -m QCAT_HOLO.q57_recovery.exp32.gate_view | diff - QCAT_HOLO/q57_recovery/exp32/gate_rows.json",
+  "limits": "One draw of 32 sequential emission codes with known gates, two interior qubits and one shared pair. Materialized receiver density blocks at 4 and 8 emissions. Disjoint-wire contraction at 64 and 512. Software costs only. Each panel missed its timing requirement after the variation reserve. No additional local tuning."
+}
