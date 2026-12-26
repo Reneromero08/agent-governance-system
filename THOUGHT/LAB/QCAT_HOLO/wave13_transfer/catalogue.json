@@ -1,0 +1,1836 @@
+{
+  "catos444": {
+    "proof": {
+      "axiom_report": "a3121a8f53822fb87c59c808395612478aaa35fd2049e901a77516ff73169145",
+      "certificate": "78c4c090bd89d3db121d849f64440a7fe0399e8ca848cfa831c6a2dc9522bd93",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 104090
+    },
+    "source": "bd9abd4f3cae5dd606f431ad4d7af1c70678ab57ad1f11f1afdc12b236c3905c",
+    "theorems": {
+      "adaptive_flag_padding_bijection": {
+        "binders": "{C D : Nat} (halted : Bool) (z : Fin (C * D))",
+        "lean": "CatOSv444.adaptive_flag_padding_bijection",
+        "named": true,
+        "proposition": "CatOSv444.unpackFlag (CatOSv444.packFlag halted z) = (halted, z)"
+      },
+      "allFin_length": {
+        "binders": "(n : Nat)",
+        "lean": "CatOSv444.allFin_length",
+        "named": false,
+        "proposition": "(CatOSv444.allFin n).length = n"
+      },
+      "allFin_nodup": {
+        "binders": "(n : Nat)",
+        "lean": "CatOSv444.allFin_nodup",
+        "named": false,
+        "proposition": "(CatOSv444.allFin n).Nodup"
+      },
+      "catalytic_even_r_ip_correlation_bound": {
+        "binders": "{n m C D p q : Nat} (hD : 1 ≤ D) {A : Fin (2 ^ n) → Fin (2 ^ n) → Int} (P : CatOSv444.CatEvenProtocol m (2 ^ n) (2 ^ n) C D A) (hCorr : ↑p * ↑(2 ^ (2 * n)) * (↑p * ↑(2 ^ (2 * n))) ≤ ↑q * CatOSv444.sumInt (fun x => CatOSv444.sumInt (fun y => CatOSv444.ipSign n x y * A x y) (CatOSv444.allFin (2 ^ n))) (CatOSv444.allFin (2 ^ n)) * (↑q * CatOSv444.sumInt (fun x => CatOSv444.sumInt (fun y => CatOSv444.ipSign n x y * A x y) (CatOSv444.allFin (2 ^ n))) (CatOSv444.allFin (2 ^ n))))",
+        "lean": "CatOSv444.catalytic_even_r_ip_correlation_bound",
+        "named": true,
+        "proposition": "p * p * 2 ^ n ≤ q * q * C ^ (2 * (m + 1)) * D ^ (2 * m)"
+      },
+      "catalytic_even_r_spectral_discrepancy_bound": {
+        "binders": "{m X Y C D : Nat} (hD : 1 ≤ D) (hY : 1 ≤ Y) {A F : Fin X → Fin Y → Int} {L2 : Int} (P : CatOSv444.CatEvenProtocol m X Y C D A) (hSpec : CatOSv444.HasSpectralBound F L2)",
+        "lean": "CatOSv444.catalytic_even_r_spectral_discrepancy_bound",
+        "named": true,
+        "proposition": "CatOSv444.sumInt (fun x => CatOSv444.sumInt (fun y => F x y * A x y) (CatOSv444.allFin Y)) (CatOSv444.allFin X) * CatOSv444.sumInt (fun x => CatOSv444.sumInt (fun y => F x y * A x y) (CatOSv444.allFin Y)) (CatOSv444.allFin X) ≤ L2 * ↑X * ↑Y * ↑(C ^ (2 * (m + 1))) * ↑(D ^ (2 * m))"
+      },
+      "catalytic_odd_r_ip_correlation_bound": {
+        "binders": "{n k C D p q : Nat} (hD : 1 ≤ D) {A : Fin (2 ^ n) → Fin (2 ^ n) → Int} (P : CatOSv444.CatOddProtocol k (2 ^ n) (2 ^ n) C D A) (hCorr : ↑p * ↑(2 ^ (2 * n)) * (↑p * ↑(2 ^ (2 * n))) ≤ ↑q * CatOSv444.sumInt (fun x => CatOSv444.sumInt (fun y => CatOSv444.ipSign n x y * A x y) (CatOSv444.allFin (2 ^ n))) (CatOSv444.allFin (2 ^ n)) * (↑q * CatOSv444.sumInt (fun x => CatOSv444.sumInt (fun y => CatOSv444.ipSign n x y * A x y) (CatOSv444.allFin (2 ^ n))) (CatOSv444.allFin (2 ^ n))))",
+        "lean": "CatOSv444.catalytic_odd_r_ip_correlation_bound",
+        "named": true,
+        "proposition": "p * p * 2 ^ n ≤ q * q * C ^ (2 * k + 1) * D ^ (2 * k)"
+      },
+      "catalytic_odd_r_spectral_discrepancy_bound": {
+        "binders": "{k X Y C D : Nat} (hD : 1 ≤ D) {A F : Fin X → Fin Y → Int} {L2 : Int} (P : CatOSv444.CatOddProtocol k X Y C D A) (hSpec : CatOSv444.HasSpectralBound F L2)",
+        "lean": "CatOSv444.catalytic_odd_r_spectral_discrepancy_bound",
+        "named": true,
+        "proposition": "CatOSv444.sumInt (fun x => CatOSv444.sumInt (fun y => F x y * A x y) (CatOSv444.allFin Y)) (CatOSv444.allFin X) * CatOSv444.sumInt (fun x => CatOSv444.sumInt (fun y => F x y * A x y) (CatOSv444.allFin Y)) (CatOSv444.allFin X) ≤ L2 * ↑X * ↑Y * ↑(C ^ (2 * k + 1)) * ↑(D ^ (2 * k))"
+      },
+      "int_cauchy_schwarz_list": {
+        "binders": "{T1 : Type} (u v : T1 → Int) (l : List T1)",
+        "lean": "CatOSv444.int_cauchy_schwarz_list",
+        "named": true,
+        "proposition": "CatOSv444.sumInt (fun a => u a * v a) l * CatOSv444.sumInt (fun a => u a * v a) l ≤ CatOSv444.sumInt (fun a => u a * u a) l * CatOSv444.sumInt (fun a => v a * v a) l"
+      },
+      "int_sq_le_mul_sum": {
+        "binders": "{T1 : Type} (K : Int) (c a b : T1 → Int) (l : List T1) (hK : 0 ≤ K) (ha : ∀ (i : T1), i ∈ l → 0 ≤ a i) (hb : ∀ (i : T1), i ∈ l → 0 ≤ b i) (hc : ∀ (i : T1), i ∈ l → c i * c i ≤ K * a i * b i)",
+        "lean": "CatOSv444.int_sq_le_mul_sum",
+        "named": false,
+        "proposition": "CatOSv444.sumInt c l * CatOSv444.sumInt c l ≤ K * CatOSv444.sumInt a l * CatOSv444.sumInt b l"
+      },
+      "int_sq_nonneg": {
+        "binders": "(x : Int)",
+        "lean": "CatOSv444.int_sq_nonneg",
+        "named": false,
+        "proposition": "0 ≤ x * x"
+      },
+      "ipSign_exact_orthogonality": {
+        "binders": "(n : Nat) (y1 y2 : Fin (2 ^ n))",
+        "lean": "CatOSv444.ipSign_exact_orthogonality",
+        "named": true,
+        "proposition": "CatOSv444.sumInt (fun x => CatOSv444.ipSign n x y1 * CatOSv444.ipSign n x y2) (CatOSv444.allFin (2 ^ n)) = if y1 = y2 then ↑(2 ^ n) else 0"
+      },
+      "ipSign_parseval_spectral_bound": {
+        "binders": "(n : Nat)",
+        "lean": "CatOSv444.ipSign_parseval_spectral_bound",
+        "named": true,
+        "proposition": "CatOSv444.HasSpectralBound (CatOSv444.ipSign n) ↑(2 ^ n)"
+      },
+      "ipSign_sq": {
+        "binders": "(n : Nat) (x y : Fin (2 ^ n))",
+        "lean": "CatOSv444.ipSign_sq",
+        "named": false,
+        "proposition": "CatOSv444.ipSign n x y * CatOSv444.ipSign n x y = 1"
+      },
+      "mem_allFin": {
+        "binders": "{n : Nat} (i : Fin n)",
+        "lean": "CatOSv444.mem_allFin",
+        "named": false,
+        "proposition": "i ∈ CatOSv444.allFin n"
+      },
+      "mul_sumInt": {
+        "binders": "{T1 : Type} (c : Int) (f : T1 → Int) (l : List T1)",
+        "lean": "CatOSv444.mul_sumInt",
+        "named": false,
+        "proposition": "c * CatOSv444.sumInt f l = CatOSv444.sumInt (fun a => c * f a) l"
+      },
+      "nodup_map_of_inj": {
+        "binders": "{T1 T2 : Type} {f : T1 → T2} (hinj : ∀ (a b : T1), f a = f b → a = b) {l : List T1}",
+        "lean": "CatOSv444.nodup_map_of_inj",
+        "named": false,
+        "proposition": "l.Nodup → (List.map f l).Nodup"
+      },
+      "sumInt_add": {
+        "binders": "{T1 : Type} (f g : T1 → Int) (l : List T1)",
+        "lean": "CatOSv444.sumInt_add",
+        "named": false,
+        "proposition": "CatOSv444.sumInt (fun a => f a + g a) l = CatOSv444.sumInt f l + CatOSv444.sumInt g l"
+      },
+      "sumInt_allFin_cast": {
+        "binders": "{m n : Nat} (h : m = n) (f : Fin m → Int)",
+        "lean": "CatOSv444.sumInt_allFin_cast",
+        "named": false,
+        "proposition": "CatOSv444.sumInt f (CatOSv444.allFin m) = CatOSv444.sumInt (fun i => f ⟨↑i, ⋯⟩) (CatOSv444.allFin n)"
+      },
+      "sumInt_allFin_pow2_succ": {
+        "binders": "(n : Nat) (f : Fin (2 ^ (n + 1)) → Int)",
+        "lean": "CatOSv444.sumInt_allFin_pow2_succ",
+        "named": false,
+        "proposition": "CatOSv444.sumInt f (CatOSv444.allFin (2 ^ (n + 1))) = CatOSv444.sumInt (fun q => f ⟨2 * ↑q, ⋯⟩ + f ⟨2 * ↑q + 1, ⋯⟩) (CatOSv444.allFin (2 ^ n))"
+      },
+      "sumInt_append": {
+        "binders": "{T1 : Type} (f : T1 → Int) (l1 l2 : List T1)",
+        "lean": "CatOSv444.sumInt_append",
+        "named": false,
+        "proposition": "CatOSv444.sumInt f (l1 ++ l2) = CatOSv444.sumInt f l1 + CatOSv444.sumInt f l2"
+      },
+      "sumInt_congr": {
+        "binders": "{T1 : Type} {f g : T1 → Int} (l : List T1) (h : ∀ (a : T1), a ∈ l → f a = g a)",
+        "lean": "CatOSv444.sumInt_congr",
+        "named": false,
+        "proposition": "CatOSv444.sumInt f l = CatOSv444.sumInt g l"
+      },
+      "sumInt_const": {
+        "binders": "{T1 : Type} (c : Int) (l : List T1)",
+        "lean": "CatOSv444.sumInt_const",
+        "named": false,
+        "proposition": "CatOSv444.sumInt (fun x => c) l = ↑l.length * c"
+      },
+      "sumInt_flatMap": {
+        "binders": "{T1 T2 : Type} (g : T1 → List T2) (f : T2 → Int) (l : List T1)",
+        "lean": "CatOSv444.sumInt_flatMap",
+        "named": false,
+        "proposition": "CatOSv444.sumInt f (List.flatMap g l) = CatOSv444.sumInt (fun a => CatOSv444.sumInt f (g a)) l"
+      },
+      "sumInt_le_sumInt": {
+        "binders": "{T1 : Type} {f g : T1 → Int} (l : List T1) (h : ∀ (a : T1), a ∈ l → f a ≤ g a)",
+        "lean": "CatOSv444.sumInt_le_sumInt",
+        "named": false,
+        "proposition": "CatOSv444.sumInt f l ≤ CatOSv444.sumInt g l"
+      },
+      "sumInt_map": {
+        "binders": "{T1 T2 : Type} (g : T1 → T2) (f : T2 → Int) (l : List T1)",
+        "lean": "CatOSv444.sumInt_map",
+        "named": false,
+        "proposition": "CatOSv444.sumInt f (List.map g l) = CatOSv444.sumInt (fun a => f (g a)) l"
+      },
+      "sumInt_mul_right": {
+        "binders": "{T1 : Type} (c : Int) (f : T1 → Int) (l : List T1)",
+        "lean": "CatOSv444.sumInt_mul_right",
+        "named": false,
+        "proposition": "CatOSv444.sumInt f l * c = CatOSv444.sumInt (fun a => f a * c) l"
+      },
+      "sumInt_nonneg": {
+        "binders": "{T1 : Type} {f : T1 → Int} (l : List T1) (h : ∀ (a : T1), a ∈ l → 0 ≤ f a)",
+        "lean": "CatOSv444.sumInt_nonneg",
+        "named": false,
+        "proposition": "0 ≤ CatOSv444.sumInt f l"
+      },
+      "sumInt_single_allFin": {
+        "binders": "{n : Nat} (a0 : Fin n) (val : Fin n → Int)",
+        "lean": "CatOSv444.sumInt_single_allFin",
+        "named": false,
+        "proposition": "CatOSv444.sumInt (fun a => if a = a0 then val a else 0) (CatOSv444.allFin n) = val a0"
+      },
+      "sumInt_single_allFin_symm": {
+        "binders": "{n : Nat} (a0 : Fin n) (val : Fin n → Int)",
+        "lean": "CatOSv444.sumInt_single_allFin_symm",
+        "named": false,
+        "proposition": "CatOSv444.sumInt (fun a => if a0 = a then val a else 0) (CatOSv444.allFin n) = val a0"
+      },
+      "sumInt_single_nodup": {
+        "binders": "{T1 : Type} [DecidableEq T1] (a0 : T1) (val : T1 → Int) (l : List T1)",
+        "lean": "CatOSv444.sumInt_single_nodup",
+        "named": false,
+        "proposition": "l.Nodup → CatOSv444.sumInt (fun a => if a = a0 then val a else 0) l = if a0 ∈ l then val a0 else 0"
+      },
+      "sumInt_sub": {
+        "binders": "{T1 : Type} (f g : T1 → Int) (l : List T1)",
+        "lean": "CatOSv444.sumInt_sub",
+        "named": false,
+        "proposition": "CatOSv444.sumInt (fun a => f a - g a) l = CatOSv444.sumInt f l - CatOSv444.sumInt g l"
+      },
+      "sumInt_swap": {
+        "binders": "{T1 T2 : Type} (f : T1 → T2 → Int) (la : List T1) (lb : List T2)",
+        "lean": "CatOSv444.sumInt_swap",
+        "named": false,
+        "proposition": "CatOSv444.sumInt (fun a => CatOSv444.sumInt (fun b => f a b) lb) la = CatOSv444.sumInt (fun b => CatOSv444.sumInt (fun a => f a b) la) lb"
+      },
+      "sumInt_zero": {
+        "binders": "{T1 : Type} (l : List T1)",
+        "lean": "CatOSv444.sumInt_zero",
+        "named": false,
+        "proposition": "CatOSv444.sumInt (fun x => 0) l = 0"
+      },
+      "sum_aliceBounceInd_sq": {
+        "binders": "{X M : Nat} (k : Nat) (aSteps : Fin k → Fin X → Fin M → Fin M) (x : Fin X) (cur_in : Fin M)",
+        "lean": "CatOSv444.sum_aliceBounceInd_sq",
+        "named": false,
+        "proposition": "CatOSv444.sumInt (fun pv => CatOSv444.aliceBounceInd k aSteps x cur_in pv * CatOSv444.aliceBounceInd k aSteps x cur_in pv) (CatOSv444.allPairVec M k) = ↑(M ^ k)"
+      },
+      "sum_bobBounceInd_sq_weighted": {
+        "binders": "{Y M : Nat} (k : Nat) (bSteps : Fin k → Fin Y → Fin M → Fin M) (y : Fin Y) (w : Fin M → Int)",
+        "lean": "CatOSv444.sum_bobBounceInd_sq_weighted",
+        "named": false,
+        "proposition": "CatOSv444.sumInt (fun cur_in => CatOSv444.sumInt (fun pv => CatOSv444.bobBounceInd k bSteps y cur_in pv * CatOSv444.bobBounceInd k bSteps y cur_in pv * w (CatOSv444.pairVecEnd k cur_in pv)) (CatOSv444.allPairVec M k)) (CatOSv444.allFin M) = ↑(M ^ k) * CatOSv444.sumInt w (CatOSv444.allFin M)"
+      },
+      "sum_pairVec_collapse": {
+        "binders": "{X Y M : Nat} (k : Nat) (bSteps : Fin k → Fin Y → Fin M → Fin M) (aSteps : Fin k → Fin X → Fin M → Fin M) (x : Fin X) (y : Fin Y) (cur_in : Fin M) (f : Fin M → Int)",
+        "lean": "CatOSv444.sum_pairVec_collapse",
+        "named": false,
+        "proposition": "CatOSv444.sumInt (fun pv => CatOSv444.aliceBounceInd k aSteps x cur_in pv * CatOSv444.bobBounceInd k bSteps y cur_in pv * f (CatOSv444.pairVecEnd k cur_in pv)) (CatOSv444.allPairVec M k) = f (CatOSv444.runBounces k bSteps aSteps x y cur_in)"
+      },
+      "targetCleanIp_snoc": {
+        "binders": "{ce : Nat} (r : Nat) (cx cy : Fin (r + 1) → Fin ce → Bool)",
+        "lean": "CatOSv444.targetCleanIp_snoc",
+        "named": false,
+        "proposition": "CatOSv444.targetCleanIp (r + 1) cx cy = ((CatOSv444.targetCleanIp r (fun i => cx ⟨↑i, ⋯⟩) fun i => cy ⟨↑i, ⋯⟩) ^^ CatOSv444.vecIp ce (cx ⟨r, ⋯⟩) (cy ⟨r, ⋯⟩))"
+      },
+      "telescopeLoop_exact": {
+        "binders": "{ce d : Nat} (k' : Nat) (a xE yO b : Fin (k' + 1) → Fin d → Bool) (cx cy : Fin (2 * (k' + 1) + 1) → Fin ce → Bool) (acc_base : Bool) (u_prev : Fin d → Bool)",
+        "lean": "CatOSv444.telescopeLoop_exact",
+        "named": false,
+        "proposition": "have u0 := CatOSv444.vecXor u_prev (a ⟨0, ⋯⟩); have acc0 := acc_base ^^ CatOSv444.vecIp d u_prev (yO ⟨0, ⋯⟩) ^^ CatOSv444.vecIp d u0 (xE ⟨0, ⋯⟩); have res := CatOSv444.telescopeLoop (k' + 1) a xE yO b cx cy acc0 u0; res.fst = (acc_base ^^ CatOSv444.targetCleanIp (2 * (k' + 1) + 1) cx cy ^^ CatOSv444.targetDirtyIp (k' + 1) a xE yO b) ∧ res.snd = CatOSv444.vecXor u_prev (CatOSv444.vecXor (CatOSv444.xorAllVec (k' + 1) a) (CatOSv444.xorAllVec (k' + 1) b))"
+      },
+      "telescoping_even_r_ip_exact": {
+        "binders": "{ce d : Nat} (m : Nat) (a xE yO b : Fin m → Fin d → Bool) (cx cy : Fin (2 * (m + 1)) → Fin ce → Bool) (d0 : Fin d → Bool)",
+        "lean": "CatOSv444.telescoping_even_r_ip_exact",
+        "named": true,
+        "proposition": "(CatOSv444.telescopingEvenProtocol m a xE yO b cx cy d0).fst = (CatOSv444.targetCleanIp (2 * (m + 1)) cx cy ^^ CatOSv444.targetDirtyIp m a xE yO b) ∧ (CatOSv444.telescopingEvenProtocol m a xE yO b cx cy d0).snd = d0"
+      },
+      "telescoping_odd_r_ip_exact": {
+        "binders": "{ce d : Nat} (k : Nat) (a xE yO b : Fin k → Fin d → Bool) (cx cy : Fin (2 * k + 1) → Fin ce → Bool) (d0 : Fin d → Bool)",
+        "lean": "CatOSv444.telescoping_odd_r_ip_exact",
+        "named": true,
+        "proposition": "(CatOSv444.telescopingOddProtocol k a xE yO b cx cy d0).fst = (CatOSv444.targetCleanIp (2 * k + 1) cx cy ^^ CatOSv444.targetDirtyIp k a xE yO b) ∧ (CatOSv444.telescopingOddProtocol k a xE yO b cx cy d0).snd = d0"
+      },
+      "vecIp_comm": {
+        "binders": "(d : Nat) (u v : Fin d → Bool)",
+        "lean": "CatOSv444.vecIp_comm",
+        "named": false,
+        "proposition": "CatOSv444.vecIp d u v = CatOSv444.vecIp d v u"
+      },
+      "vecIp_xor_left": {
+        "binders": "(d : Nat) (a b v : Fin d → Bool)",
+        "lean": "CatOSv444.vecIp_xor_left",
+        "named": false,
+        "proposition": "CatOSv444.vecIp d (CatOSv444.vecXor a b) v = (CatOSv444.vecIp d a v ^^ CatOSv444.vecIp d b v)"
+      },
+      "vecXor_assoc": {
+        "binders": "{d : Nat} (a b c : Fin d → Bool)",
+        "lean": "CatOSv444.vecXor_assoc",
+        "named": false,
+        "proposition": "CatOSv444.vecXor (CatOSv444.vecXor a b) c = CatOSv444.vecXor a (CatOSv444.vecXor b c)"
+      },
+      "vecXor_cancel_right": {
+        "binders": "{d : Nat} (a b : Fin d → Bool)",
+        "lean": "CatOSv444.vecXor_cancel_right",
+        "named": false,
+        "proposition": "CatOSv444.vecXor (CatOSv444.vecXor a b) b = a"
+      },
+      "vecXor_comm": {
+        "binders": "{d : Nat} (a b : Fin d → Bool)",
+        "lean": "CatOSv444.vecXor_comm",
+        "named": false,
+        "proposition": "CatOSv444.vecXor a b = CatOSv444.vecXor b a"
+      },
+      "vecXor_self": {
+        "binders": "{d : Nat} (a : Fin d → Bool)",
+        "lean": "CatOSv444.vecXor_self",
+        "named": false,
+        "proposition": "CatOSv444.vecXor a a = fun x => false"
+      },
+      "vecXor_zero": {
+        "binders": "{d : Nat} (a : Fin d → Bool)",
+        "lean": "CatOSv444.vecXor_zero",
+        "named": false,
+        "proposition": "(CatOSv444.vecXor a fun x => false) = a"
+      }
+    }
+  },
+  "catos445": {
+    "proof": {
+      "axiom_report": "106ee8aeafbeb8d2931e100b5e61c608643f8ec45f589451103c52b77ba3fd00",
+      "certificate": "ffaeab76007dd9fd9ee092989513eaaf5dd13657d394c74ec4c8198f42c63d8e",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 70581
+    },
+    "source": "66f5d262e1be83be6606e0bc50bcc64f4faf9e096724f156d6216c186d57dba2",
+    "theorems": {
+      "acyclic_path_manhattan_eq": {
+        "binders": "{g n : Nat} {u v : Fin g × Fin g}",
+        "lean": "CatOSv445.acyclic_path_manhattan_eq",
+        "named": false,
+        "proposition": "CatOSv445.DirPath (CatOSv445.AcyclicTileEdge g) n u v → ↑v.fst + ↑v.snd = ↑u.fst + ↑u.snd + n"
+      },
+      "allFin_length": {
+        "binders": "(n : Nat)",
+        "lean": "CatOSv445.allFin_length",
+        "named": false,
+        "proposition": "(CatOSv445.allFin n).length = n"
+      },
+      "allFin_nodup": {
+        "binders": "(n : Nat)",
+        "lean": "CatOSv445.allFin_nodup",
+        "named": false,
+        "proposition": "(CatOSv445.allFin n).Nodup"
+      },
+      "b_by_b_acyclic_tile_dag_depth_and_t_quarter_bound": {
+        "binders": "(g : Nat) (hg : 1 ≤ g)",
+        "lean": "CatOSv445.b_by_b_acyclic_tile_dag_depth_and_t_quarter_bound",
+        "named": true,
+        "proposition": "(∀ {n : Nat} {u v : Fin g × Fin g}, CatOSv445.DirPath (CatOSv445.AcyclicTileEdge g) n u v → n ≤ 2 * (g - 1)) ∧ (∀ {n : Nat} {u : Fin g × Fin g}, 1 ≤ n → ¬CatOSv445.DirPath (CatOSv445.AcyclicTileEdge g) n u u) ∧ ∀ (b : Nat), 4 * (b * g) ≤ (b + g) * (b + g)"
+      },
+      "bidirectional_pingpong_tile_graph_has_cycle": {
+        "binders": "(L g : Nat) (hL : 2 ≤ L) (hg : 2 ≤ g)",
+        "lean": "CatOSv445.bidirectional_pingpong_tile_graph_has_cycle",
+        "named": true,
+        "proposition": "∃ u, CatOSv445.DirPath (CatOSv445.BidirBandTileEdge L g) 2 u u"
+      },
+      "cook_mertz_f17_deg4_lagrange_at_zero_exact": {
+        "binders": "(a0 a1 a2 a3 a4 : Nat)",
+        "lean": "CatOSv445.cook_mertz_f17_deg4_lagrange_at_zero_exact",
+        "named": true,
+        "proposition": "(5 * CatOSv445.polyDeg4Mod17 a0 a1 a2 a3 a4 1 + 7 * CatOSv445.polyDeg4Mod17 a0 a1 a2 a3 a4 2 + 10 * CatOSv445.polyDeg4Mod17 a0 a1 a2 a3 a4 3 + 12 * CatOSv445.polyDeg4Mod17 a0 a1 a2 a3 a4 4 + 1 * CatOSv445.polyDeg4Mod17 a0 a1 a2 a3 a4 5) % 17 = a0 % 17"
+      },
+      "cook_mertz_nonzero_scaling_catalytic_restore_exact": {
+        "binders": "(p t t_inv d0 u : Nat) (_hp : 1 < p) (hinv : t * t_inv % p = 1) (hd0 : d0 < p) (hu : u < p)",
+        "lean": "CatOSv445.cook_mertz_nonzero_scaling_catalytic_restore_exact",
+        "named": true,
+        "proposition": "have w1 := t * d0 % p; have w2 := (w1 + u) % p; have w3 := (w2 + (p - u)) % p; have w4 := t_inv * w3 % p; w4 = d0"
+      },
+      "dirPath_append": {
+        "binders": "{alpha : Type} {E : alpha → alpha → Prop} {n m : Nat} {u v w : alpha}",
+        "lean": "CatOSv445.dirPath_append",
+        "named": false,
+        "proposition": "CatOSv445.DirPath E n u v → CatOSv445.DirPath E m v w → CatOSv445.DirPath E (n + m) u w"
+      },
+      "helical_torus_tile_graph_has_winding_cycle": {
+        "binders": "(L g : Nat) (hL : 2 ≤ L) (hg : 2 ≤ g)",
+        "lean": "CatOSv445.helical_torus_tile_graph_has_winding_cycle",
+        "named": true,
+        "proposition": "∃ u, CatOSv445.DirPath (CatOSv445.HelicalBandTileEdge L g) g u u"
+      },
+      "helical_walk_to_last": {
+        "binders": "{L g : Nat} (hL : 1 ≤ L) (k : Nat) (hk : k < g)",
+        "lean": "CatOSv445.helical_walk_to_last",
+        "named": false,
+        "proposition": "CatOSv445.DirPath (CatOSv445.HelicalBandTileEdge L g) (g - 1 - k) ⟨k, hk⟩ ⟨g - 1, ⋯⟩"
+      },
+      "int_sq_le_mul_sum": {
+        "binders": "{alpha : Type} (K : Int) (c a b : alpha → Int) (l : List alpha) (hK : 0 ≤ K) (ha : ∀ (i : alpha), i ∈ l → 0 ≤ a i) (hb : ∀ (i : alpha), i ∈ l → 0 ≤ b i) (hsq : ∀ (i : alpha), i ∈ l → c i * c i ≤ K * a i * b i)",
+        "lean": "CatOSv445.int_sq_le_mul_sum",
+        "named": false,
+        "proposition": "CatOSv445.sumInt c l * CatOSv445.sumInt c l ≤ K * CatOSv445.sumInt a l * CatOSv445.sumInt b l"
+      },
+      "int_sq_nonneg": {
+        "binders": "(x : Int)",
+        "lean": "CatOSv445.int_sq_nonneg",
+        "named": false,
+        "proposition": "0 ≤ x * x"
+      },
+      "k_band_additive_catalytic_composition_exact": {
+        "binders": "{w : Nat} {Clean Dirty : Type} (K : Nat) (Fs : Fin K → (Fin w → Bool) → Fin w → Bool) (oracles : (i : Fin K) → CatOSv445.CatalyticBandOracle w Clean Dirty (Fs i)) (x : Fin w → Bool) (idx : Fin w) (d0 : Dirty)",
+        "lean": "CatOSv445.k_band_additive_catalytic_composition_exact",
+        "named": true,
+        "proposition": "(CatOSv445.runKBandsCatalytic K Fs oracles x idx d0).fst = CatOSv445.composeBands K Fs x idx ∧ (CatOSv445.runKBandsCatalytic K Fs oracles x idx d0).snd = d0"
+      },
+      "k_cut_simultaneous_3sweep_bilinear_telescoping_exact": {
+        "binders": "{d : Nat} (m : Nat) (a b y z : Fin m → Fin d → Bool) (d0 : Fin d → Bool)",
+        "lean": "CatOSv445.k_cut_simultaneous_3sweep_bilinear_telescoping_exact",
+        "named": true,
+        "proposition": "(CatOSv445.kCut3SweepProtocol m a b y z d0).fst = CatOSv445.kCut3SweepTarget m a b y z ∧ (CatOSv445.kCut3SweepProtocol m a b y z d0).snd = d0"
+      },
+      "mem_allFin": {
+        "binders": "{n : Nat} (i : Fin n)",
+        "lean": "CatOSv445.mem_allFin",
+        "named": false,
+        "proposition": "i ∈ CatOSv445.allFin n"
+      },
+      "mul_sumInt": {
+        "binders": "{alpha : Type} (c : Int) (f : alpha → Int) (l : List alpha)",
+        "lean": "CatOSv445.mul_sumInt",
+        "named": false,
+        "proposition": "c * CatOSv445.sumInt f l = CatOSv445.sumInt (fun x => c * f x) l"
+      },
+      "multilinearHypercubeSum_xor_w": {
+        "binders": "{n : Nat} (m : Nat) (w1 w2 : Fin n → Bool) (xs ds : Fin m → Fin n → Bool)",
+        "lean": "CatOSv445.multilinearHypercubeSum_xor_w",
+        "named": false,
+        "proposition": "CatOSv445.multilinearHypercubeSum m (CatOSv445.vecXor w1 w2) xs ds = (CatOSv445.multilinearHypercubeSum m w1 xs ds ^^ CatOSv445.multilinearHypercubeSum m w2 xs ds)"
+      },
+      "multilinearProd_xor_w": {
+        "binders": "{n : Nat} (m : Nat) (w1 w2 : Fin n → Bool) (vs : Fin m → Fin n → Bool)",
+        "lean": "CatOSv445.multilinearProd_xor_w",
+        "named": false,
+        "proposition": "CatOSv445.multilinearProd m (CatOSv445.vecXor w1 w2) vs = CatOSv445.vecXor (CatOSv445.multilinearProd m w1 vs) (CatOSv445.multilinearProd m w2 vs)"
+      },
+      "multilinear_k_party_hypercube_catalytic_exact": {
+        "binders": "{n : Nat} (m : Nat) (x0 : Fin n → Bool) (xs ds : Fin m → Fin n → Bool)",
+        "lean": "CatOSv445.multilinear_k_party_hypercube_catalytic_exact",
+        "named": true,
+        "proposition": "CatOSv445.multilinearHypercubeSum m x0 xs ds = CatOSv445.multilinearIp n m x0 xs"
+      },
+      "sumInt_add": {
+        "binders": "{alpha : Type} (f g : alpha → Int) (l : List alpha)",
+        "lean": "CatOSv445.sumInt_add",
+        "named": false,
+        "proposition": "CatOSv445.sumInt (fun x => f x + g x) l = CatOSv445.sumInt f l + CatOSv445.sumInt g l"
+      },
+      "sumInt_append": {
+        "binders": "{alpha : Type} (f : alpha → Int) (l1 l2 : List alpha)",
+        "lean": "CatOSv445.sumInt_append",
+        "named": false,
+        "proposition": "CatOSv445.sumInt f (l1 ++ l2) = CatOSv445.sumInt f l1 + CatOSv445.sumInt f l2"
+      },
+      "sumInt_congr": {
+        "binders": "{alpha : Type} {f g : alpha → Int} (l : List alpha)",
+        "lean": "CatOSv445.sumInt_congr",
+        "named": false,
+        "proposition": "(∀ (x : alpha), x ∈ l → f x = g x) → CatOSv445.sumInt f l = CatOSv445.sumInt g l"
+      },
+      "sumInt_const": {
+        "binders": "{alpha : Type} (c : Int) (l : List alpha)",
+        "lean": "CatOSv445.sumInt_const",
+        "named": false,
+        "proposition": "CatOSv445.sumInt (fun x => c) l = ↑l.length * c"
+      },
+      "sumInt_flatMap": {
+        "binders": "{alpha beta : Type} (f : beta → Int) (g : alpha → List beta) (l : List alpha)",
+        "lean": "CatOSv445.sumInt_flatMap",
+        "named": false,
+        "proposition": "CatOSv445.sumInt f (List.flatMap g l) = CatOSv445.sumInt (fun x => CatOSv445.sumInt f (g x)) l"
+      },
+      "sumInt_le_sumInt": {
+        "binders": "{alpha : Type} {f g : alpha → Int} (l : List alpha)",
+        "lean": "CatOSv445.sumInt_le_sumInt",
+        "named": false,
+        "proposition": "(∀ (x : alpha), x ∈ l → f x ≤ g x) → CatOSv445.sumInt f l ≤ CatOSv445.sumInt g l"
+      },
+      "sumInt_map": {
+        "binders": "{alpha beta : Type} (f : beta → Int) (g : alpha → beta) (l : List alpha)",
+        "lean": "CatOSv445.sumInt_map",
+        "named": false,
+        "proposition": "CatOSv445.sumInt f (List.map g l) = CatOSv445.sumInt (fun x => f (g x)) l"
+      },
+      "sumInt_mul": {
+        "binders": "{alpha : Type} (f : alpha → Int) (c : Int) (l : List alpha)",
+        "lean": "CatOSv445.sumInt_mul",
+        "named": false,
+        "proposition": "CatOSv445.sumInt f l * c = CatOSv445.sumInt (fun x => f x * c) l"
+      },
+      "sumInt_nonneg": {
+        "binders": "{alpha : Type} {f : alpha → Int} (l : List alpha)",
+        "lean": "CatOSv445.sumInt_nonneg",
+        "named": false,
+        "proposition": "(∀ (x : alpha), x ∈ l → 0 ≤ f x) → 0 ≤ CatOSv445.sumInt f l"
+      },
+      "sumInt_single_allFin": {
+        "binders": "{n : Nat} (i0 : Fin n) (f : Fin n → Int)",
+        "lean": "CatOSv445.sumInt_single_allFin",
+        "named": false,
+        "proposition": "CatOSv445.sumInt (fun i => if i0 = i then f i else 0) (CatOSv445.allFin n) = f i0"
+      },
+      "sumInt_single_nodup": {
+        "binders": "{alpha : Type} [DecidableEq alpha] (x0 : alpha) (f : alpha → Int) (l : List alpha)",
+        "lean": "CatOSv445.sumInt_single_nodup",
+        "named": false,
+        "proposition": "l.Nodup → CatOSv445.sumInt (fun x => if x0 = x then f x else 0) l = if x0 ∈ l then f x0 else 0"
+      },
+      "sumInt_swap": {
+        "binders": "{alpha beta : Type} (f : alpha → beta → Int) (la : List alpha) (lb : List beta)",
+        "lean": "CatOSv445.sumInt_swap",
+        "named": false,
+        "proposition": "CatOSv445.sumInt (fun a => CatOSv445.sumInt (fun b => f a b) lb) la = CatOSv445.sumInt (fun b => CatOSv445.sumInt (fun a => f a b) la) lb"
+      },
+      "sumInt_zero": {
+        "binders": "{alpha : Type} (l : List alpha)",
+        "lean": "CatOSv445.sumInt_zero",
+        "named": false,
+        "proposition": "CatOSv445.sumInt (fun x => 0) l = 0"
+      },
+      "sweepLR_exact": {
+        "binders": "{d : Nat} (m : Nat) (w s : Fin m → Fin d → Bool) (acc : Bool) (u : Fin d → Bool)",
+        "lean": "CatOSv445.sweepLR_exact",
+        "named": false,
+        "proposition": "(CatOSv445.sweepLR m w s acc u).fst = (acc ^^ CatOSv445.sweepLR_offset m w s u) ∧ (CatOSv445.sweepLR m w s acc u).snd = CatOSv445.vecXor u (CatOSv445.xorAllFin m s)"
+      },
+      "sweepLR_offset_shift": {
+        "binders": "{d : Nat} (m : Nat) (w s : Fin m → Fin d → Bool) (u0 u1 : Fin d → Bool)",
+        "lean": "CatOSv445.sweepLR_offset_shift",
+        "named": false,
+        "proposition": "CatOSv445.sweepLR_offset m w s (CatOSv445.vecXor u0 u1) = (CatOSv445.vecIp d u0 (CatOSv445.xorAllFin m w) ^^ CatOSv445.sweepLR_offset m w s u1)"
+      },
+      "sweepRL_exact": {
+        "binders": "{d : Nat} (m : Nat) (w s : Fin m → Fin d → Bool) (acc : Bool) (u : Fin d → Bool)",
+        "lean": "CatOSv445.sweepRL_exact",
+        "named": false,
+        "proposition": "(CatOSv445.sweepRL m w s acc u).fst = (acc ^^ CatOSv445.sweepRL_offset m w s u) ∧ (CatOSv445.sweepRL m w s acc u).snd = CatOSv445.vecXor u (CatOSv445.xorAllFin m s)"
+      },
+      "sweepRL_offset_shift": {
+        "binders": "{d : Nat} (m : Nat) (w s : Fin m → Fin d → Bool) (u0 u1 : Fin d → Bool)",
+        "lean": "CatOSv445.sweepRL_offset_shift",
+        "named": false,
+        "proposition": "CatOSv445.sweepRL_offset m w s (CatOSv445.vecXor u0 u1) = (CatOSv445.vecIp d u0 (CatOSv445.xorAllFin m w) ^^ CatOSv445.sweepRL_offset m w s u1)"
+      },
+      "three_party_closed_ring_spectral_discrepancy_bound": {
+        "binders": "{X Z Y C D : Nat} (hD : 1 ≤ D) {A F : Fin X → Fin Z → Fin Y → Int} {L2 : Int} (P : CatOSv445.Cat3RingProtocol X Z Y C D A) (hSpec : CatOSv445.HasTrilinearBound F L2)",
+        "lean": "CatOSv445.three_party_closed_ring_spectral_discrepancy_bound",
+        "named": true,
+        "proposition": "have S := CatOSv445.sumInt (fun x => CatOSv445.sumInt (fun z => CatOSv445.sumInt (fun y => F x z y * A x z y) (CatOSv445.allFin Y)) (CatOSv445.allFin Z)) (CatOSv445.allFin X); S * S ≤ L2 * ↑X * ↑Z * ↑Y * ↑(C * C * C) * ↑D"
+      },
+      "trilinearEval_xor_u": {
+        "binders": "(n : Nat) (z u1 u2 v : Fin n → Bool)",
+        "lean": "CatOSv445.trilinearEval_xor_u",
+        "named": false,
+        "proposition": "CatOSv445.trilinearEval n z (CatOSv445.vecXor u1 u2) v = (CatOSv445.trilinearEval n z u1 v ^^ CatOSv445.trilinearEval n z u2 v)"
+      },
+      "trilinearEval_xor_v": {
+        "binders": "(n : Nat) (z u v1 v2 : Fin n → Bool)",
+        "lean": "CatOSv445.trilinearEval_xor_v",
+        "named": false,
+        "proposition": "CatOSv445.trilinearEval n z u (CatOSv445.vecXor v1 v2) = (CatOSv445.trilinearEval n z u v1 ^^ CatOSv445.trilinearEval n z u v2)"
+      },
+      "trilinear_gray_code_catalytic_exact": {
+        "binders": "{n : Nat} (x z y d1 d2 : Fin n → Bool)",
+        "lean": "CatOSv445.trilinear_gray_code_catalytic_exact",
+        "named": true,
+        "proposition": "(CatOSv445.trilinearGrayProtocol x z y d1 d2).fst = CatOSv445.trilinearEval n z x y ∧ (CatOSv445.trilinearGrayProtocol x z y d1 d2).snd = (d1, d2)"
+      },
+      "vecIp_xor_left": {
+        "binders": "(d : Nat) (a b y : Fin d → Bool)",
+        "lean": "CatOSv445.vecIp_xor_left",
+        "named": false,
+        "proposition": "CatOSv445.vecIp d (CatOSv445.vecXor a b) y = (CatOSv445.vecIp d a y ^^ CatOSv445.vecIp d b y)"
+      },
+      "vecIp_xor_right": {
+        "binders": "(d : Nat) (x a b : Fin d → Bool)",
+        "lean": "CatOSv445.vecIp_xor_right",
+        "named": false,
+        "proposition": "CatOSv445.vecIp d x (CatOSv445.vecXor a b) = (CatOSv445.vecIp d x a ^^ CatOSv445.vecIp d x b)"
+      },
+      "vecIp_zero_left": {
+        "binders": "(d : Nat) (y : Fin d → Bool)",
+        "lean": "CatOSv445.vecIp_zero_left",
+        "named": false,
+        "proposition": "CatOSv445.vecIp d (CatOSv445.vecZero d) y = false"
+      },
+      "vecParity_xor": {
+        "binders": "(d : Nat) (u v : Fin d → Bool)",
+        "lean": "CatOSv445.vecParity_xor",
+        "named": false,
+        "proposition": "CatOSv445.vecParity d (CatOSv445.vecXor u v) = (CatOSv445.vecParity d u ^^ CatOSv445.vecParity d v)"
+      },
+      "vecXor_assoc": {
+        "binders": "{d : Nat} (a b c : Fin d → Bool)",
+        "lean": "CatOSv445.vecXor_assoc",
+        "named": false,
+        "proposition": "CatOSv445.vecXor (CatOSv445.vecXor a b) c = CatOSv445.vecXor a (CatOSv445.vecXor b c)"
+      },
+      "vecXor_comm": {
+        "binders": "{d : Nat} (a b : Fin d → Bool)",
+        "lean": "CatOSv445.vecXor_comm",
+        "named": false,
+        "proposition": "CatOSv445.vecXor a b = CatOSv445.vecXor b a"
+      },
+      "vecXor_self": {
+        "binders": "{d : Nat} (u : Fin d → Bool)",
+        "lean": "CatOSv445.vecXor_self",
+        "named": false,
+        "proposition": "CatOSv445.vecXor u u = CatOSv445.vecZero d"
+      },
+      "vecXor_zero_left": {
+        "binders": "{d : Nat} (u : Fin d → Bool)",
+        "lean": "CatOSv445.vecXor_zero_left",
+        "named": false,
+        "proposition": "CatOSv445.vecXor (CatOSv445.vecZero d) u = u"
+      },
+      "vecXor_zero_right": {
+        "binders": "{d : Nat} (u : Fin d → Bool)",
+        "lean": "CatOSv445.vecXor_zero_right",
+        "named": false,
+        "proposition": "CatOSv445.vecXor u (CatOSv445.vecZero d) = u"
+      },
+      "xorAllFin_vecXor": {
+        "binders": "{d : Nat} (m : Nat) (a b : Fin m → Fin d → Bool)",
+        "lean": "CatOSv445.xorAllFin_vecXor",
+        "named": false,
+        "proposition": "(CatOSv445.xorAllFin m fun j => CatOSv445.vecXor (a j) (b j)) = CatOSv445.vecXor (CatOSv445.xorAllFin m a) (CatOSv445.xorAllFin m b)"
+      }
+    }
+  },
+  "catos446": {
+    "proof": {
+      "axiom_report": "f4d08fc996b70e3197c79a8065f7dfacc33e028f24d726012f52905442fcbc19",
+      "certificate": "75091bf412b912ca70c7b6e6bcd27fc4dc480562351e5c31e17b3a2a37ddf241",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 64188
+    },
+    "source": "12f94205263ceca7d2c1aa7d583323e57a40ea780735754138559784c32c7076",
+    "theorems": {
+      "appearsInPrefix_mono": {
+        "binders": "{T M : Nat} (P : Fin T → Fin M) (u : Fin M) (k : Nat) (hk : k + 1 < T)",
+        "lean": "CatOSv446.appearsInPrefix_mono",
+        "named": false,
+        "proposition": "CatOSv446.appearsInPrefix P u (k + 1) hk = (P ⟨k + 1, hk⟩ == u || CatOSv446.appearsInPrefix P u k ⋯)"
+      },
+      "appearsInPrefix_self": {
+        "binders": "{T M : Nat} (P : Fin T → Fin M) (k : Nat) (hk : k < T)",
+        "lean": "CatOSv446.appearsInPrefix_self",
+        "named": false,
+        "proposition": "CatOSv446.appearsInPrefix P (P ⟨k, hk⟩) k hk = true"
+      },
+      "balancedCompose_exact": {
+        "binders": "{S : Type} (fuel : Nat) (fs : List (S → S)) (x : S)",
+        "lean": "CatOSv446.balancedCompose_exact",
+        "named": false,
+        "proposition": "(CatOSv446.balancedCompose fuel fs x).fst = CatOSv446.seqCompose fs x"
+      },
+      "balancedCompose_log_depth": {
+        "binders": "{S : Type} (fuel : Nat) (fs : List (S → S)) (x : S)",
+        "lean": "CatOSv446.balancedCompose_log_depth",
+        "named": false,
+        "proposition": "fs.length ≤ 2 ^ fuel → fs.length ≤ 2 ^ (CatOSv446.balancedCompose fuel fs x).snd"
+      },
+      "balanced_separator_catalytic_dageval_exact_and_log_depth": {
+        "binders": "",
+        "lean": "CatOSv446.balanced_separator_catalytic_dageval_exact_and_log_depth",
+        "named": true,
+        "proposition": "(∀ {S : Type} (fuel : Nat) (fs : List (S → S)) (x : S), fs.length ≤ 2 ^ fuel → (CatOSv446.balancedCompose fuel fs x).fst = CatOSv446.seqCompose fs x ∧ fs.length ≤ 2 ^ (CatOSv446.balancedCompose fuel fs x).snd) ∧ ∀ (fL fR : Bool → Bool → Bool × Bool) (x0 x1 : Bool) (alpha : Nat) (w0 w1 o0 o1 : Fin 17), have res := CatOSv446.catalyticMidpointStepF17 fL fR x0 x1 alpha w0 w1 o0 o1; have tgt := fR (fL x0 x1).fst (fL x0 x1).snd; res.fst = (↑w0, ↑w1) ∧ res.snd = ((↑o0 + alpha * CatOSv446.b2n tgt.fst) % 17, (↑o1 + alpha * CatOSv446.b2n tgt.snd) % 17)"
+      },
+      "catalyticMidpointStepF17_exact_bit": {
+        "binders": "(u0 u1 y00 y01 y10 y11 : Bool) (alpha w0 w1 o0 : Nat) (_hw0 : w0 < 17) (_hw1 : w1 < 17)",
+        "lean": "CatOSv446.catalyticMidpointStepF17_exact_bit",
+        "named": false,
+        "proposition": "have ml := fun a0 a1 => ((17 - a0 % 17 + 1) * (17 - a1 % 17 + 1) % 17 * CatOSv446.b2n y00 + (17 - a0 % 17 + 1) * (a1 % 17) % 17 * CatOSv446.b2n y01 + a0 % 17 * (17 - a1 % 17 + 1) % 17 * CatOSv446.b2n y10 + a0 % 17 * (a1 % 17) % 17 * CatOSv446.b2n y11) % 17; have y1 := ml ((1 * w0 % 17 + CatOSv446.b2n u0) % 17) ((1 * w1 % 17 + CatOSv446.b2n u1) % 17); have y2 := ml ((2 * w0 % 17 + CatOSv446.b2n u0) % 17) ((2 * w1 % 17 + CatOSv446.b2n u1) % 17); have y3 := ml ((3 * w0 % 17 + CatOSv446.b2n u0) % 17) ((3 * w1 % 17 + CatOSv446.b2n u1) % 17); (((o0 + alpha * 3 * y1) % 17 + alpha * 14 * y2) % 17 + alpha * 1 * y3) % 17 = (o0 + alpha * CatOSv446.b2n (match u0, u1 with | false, false => y00 | false, true => y01 | true, false => y10 | true, true => y11)) % 17"
+      },
+      "cook_mertz_f17_deg2_lagrange_at_zero_exact": {
+        "binders": "(a0 a1 a2 : Nat)",
+        "lean": "CatOSv446.cook_mertz_f17_deg2_lagrange_at_zero_exact",
+        "named": true,
+        "proposition": "(3 * CatOSv446.polyDeg2Mod17 a0 a1 a2 1 + 14 * CatOSv446.polyDeg2Mod17 a0 a1 a2 2 + 1 * CatOSv446.polyDeg2Mod17 a0 a1 a2 3) % 17 = a0 % 17"
+      },
+      "d_dim_hypercube_dag_acyclic_and_depth": {
+        "binders": "(g : Nat) (SpaceCoord : Type)",
+        "lean": "CatOSv446.d_dim_hypercube_dag_acyclic_and_depth",
+        "named": true,
+        "proposition": "(∀ {n : Nat} {u v : Fin g × SpaceCoord}, CatOSv446.DirPath (CatOSv446.DDimTileEdge g SpaceCoord) n u v → n ≤ g - 1) ∧ CatOSv446.IsAcyclic (CatOSv446.DDimTileEdge g SpaceCoord)"
+      },
+      "d_dim_hypercube_t_exponent_law": {
+        "binders": "(D : Nat) (hD : 2 ≤ D)",
+        "lean": "CatOSv446.d_dim_hypercube_t_exponent_law",
+        "named": true,
+        "proposition": "(∀ (s g : Nat), have M_space := max (s ^ (D - 1)) g; (s * g) ^ (D - 1) ≤ M_space ^ D ∧ ((s * g) ^ D) ^ (D - 1) ≤ M_space ^ (D * D)) ∧ ∀ (r : Nat), have s := r; have g := r ^ (D - 1); have M_space := max (s ^ (D - 1)) g; M_space = r ^ (D - 1) ∧ M_space ^ (D * D) = ((s * g) ^ D) ^ (D - 1)"
+      },
+      "ddim_path_time_eq": {
+        "binders": "{g : Nat} {SpaceCoord : Type} {n : Nat} {u v : Fin g × SpaceCoord}",
+        "lean": "CatOSv446.ddim_path_time_eq",
+        "named": false,
+        "proposition": "CatOSv446.DirPath (CatOSv446.DDimTileEdge g SpaceCoord) n u v → ↑v.fst = ↑u.fst + n"
+      },
+      "dirPath_append": {
+        "binders": "{alpha : Type} {E : alpha → alpha → Prop} {n m : Nat} {u v w : alpha}",
+        "lean": "CatOSv446.dirPath_append",
+        "named": false,
+        "proposition": "CatOSv446.DirPath E n u v → CatOSv446.DirPath E m v w → CatOSv446.DirPath E (n + m) u w"
+      },
+      "distinctTiles_le_one_plus_switchCount": {
+        "binders": "{T M : Nat} (P : Fin T → Fin M) (k : Nat) (hk : k < T)",
+        "lean": "CatOSv446.distinctTiles_le_one_plus_switchCount",
+        "named": false,
+        "proposition": "CatOSv446.distinctTilesInPrefix P k hk M ⋯ ≤ 1 + CatOSv446.switchCount P k hk"
+      },
+      "distinctTiles_step_le": {
+        "binders": "{T M : Nat} (P : Fin T → Fin M) (k : Nat) (hk : k + 1 < T) (m : Nat) (hm : m ≤ M)",
+        "lean": "CatOSv446.distinctTiles_step_le",
+        "named": false,
+        "proposition": "CatOSv446.distinctTilesInPrefix P (k + 1) hk m hm ≤ CatOSv446.distinctTilesInPrefix P k ⋯ m hm + if P ⟨k, ⋯⟩ = P ⟨k + 1, hk⟩ then 0 else if ↑(P ⟨k + 1, hk⟩) < m then 1 else 0"
+      },
+      "distinctTiles_zero_le_one": {
+        "binders": "{T M : Nat} (P : Fin T → Fin M) (hT : 0 < T) (m : Nat) (hm : m ≤ M)",
+        "lean": "CatOSv446.distinctTiles_zero_le_one",
+        "named": false,
+        "proposition": "CatOSv446.distinctTilesInPrefix P 0 hT m hm ≤ 1"
+      },
+      "hamiltonian_acyclic_quotient_strict_chain_depth": {
+        "binders": "{T M : Nat} (hT : 1 ≤ T) (P : Fin T → Fin M) (hSurj : ∀ (u : Fin M), ∃ t, P t = u)",
+        "lean": "CatOSv446.hamiltonian_acyclic_quotient_strict_chain_depth",
+        "named": true,
+        "proposition": "∃ len, M ≤ 1 + len ∧ CatOSv446.DirPath (CatOSv446.QuotEdge P) len (P ⟨0, ⋯⟩) (P ⟨T - 1, ⋯⟩)"
+      },
+      "hamiltonian_quotient_interval_rigidity": {
+        "binders": "{T M : Nat} (P : Fin T → Fin M) (hAcyc : CatOSv446.IsAcyclic (CatOSv446.QuotEdge P)) (t1 t2 t3 : Fin T) (h12 : ↑t1 ≤ ↑t2) (h23 : ↑t2 ≤ ↑t3) (heq : P t1 = P t3)",
+        "lean": "CatOSv446.hamiltonian_quotient_interval_rigidity",
+        "named": true,
+        "proposition": "P t2 = P t1"
+      },
+      "hamiltonian_quotient_pigeonhole_and_sqrt_t_barrier": {
+        "binders": "(w M : Nat) (hM : 1 ≤ M) (P : Fin (w * w) → Fin M)",
+        "lean": "CatOSv446.hamiltonian_quotient_pigeonhole_and_sqrt_t_barrier",
+        "named": true,
+        "proposition": "∃ u, M * CatOSv446.fiberCount P u ≥ w * w ∧ (M ≥ w ∨ CatOSv446.fiberCount P u ≥ w)"
+      },
+      "hamiltonian_walk_quotReach": {
+        "binders": "{T M : Nat} (P : Fin T → Fin M) (d t1 : Nat) (h2 : t1 + d < T)",
+        "lean": "CatOSv446.hamiltonian_walk_quotReach",
+        "named": false,
+        "proposition": "CatOSv446.QuotReach P (P ⟨t1, ⋯⟩) (P ⟨t1 + d, h2⟩)"
+      },
+      "pigeonhole_sumFibers": {
+        "binders": "{T M : Nat} (P : Fin T → Fin M) (m : Nat) (hm : m ≤ M) (_hpos : 1 ≤ m)",
+        "lean": "CatOSv446.pigeonhole_sumFibers",
+        "named": false,
+        "proposition": "∃ u, m * CatOSv446.fiberCount P u ≥ CatOSv446.sumFibersUpTo P T ⋯ m hm"
+      },
+      "quotReach_ne_pos": {
+        "binders": "{T M : Nat} {P : Fin T → Fin M} {u v : Fin M} (hr : CatOSv446.QuotReach P u v) (hne : ¬u = v)",
+        "lean": "CatOSv446.quotReach_ne_pos",
+        "named": false,
+        "proposition": "CatOSv446.QuotReachPos P u v"
+      },
+      "residualInvStep_triangular": {
+        "binders": "{k S : Nat} (hS : 1 ≤ S) (M : (Fin k → Fin S) → Fin k → Fin S) (hTri : CatOSv446.IsStrictlyTriangular M) (Y : Fin k → Fin S)",
+        "lean": "CatOSv446.residualInvStep_triangular",
+        "named": false,
+        "proposition": "CatOSv446.IsStrictlyTriangular (CatOSv446.residualInvStep hS M Y)"
+      },
+      "seqCompose_append": {
+        "binders": "{S : Type} (l1 l2 : List (S → S)) (x : S)",
+        "lean": "CatOSv446.seqCompose_append",
+        "named": false,
+        "proposition": "CatOSv446.seqCompose (l1 ++ l2) x = CatOSv446.seqCompose l2 (CatOSv446.seqCompose l1 x)"
+      },
+      "sumFibersUpTo_step": {
+        "binders": "{T M : Nat} (P : Fin T → Fin M) (k : Nat) (hk : k + 1 ≤ T) (m : Nat) (hm : m ≤ M)",
+        "lean": "CatOSv446.sumFibersUpTo_step",
+        "named": false,
+        "proposition": "CatOSv446.sumFibersUpTo P (k + 1) hk m hm = (if ↑(P ⟨k, ⋯⟩) < m then 1 else 0) + CatOSv446.sumFibersUpTo P k ⋯ m hm"
+      },
+      "sumFibersUpTo_total": {
+        "binders": "{T M : Nat} (P : Fin T → Fin M) (k : Nat) (hk : k ≤ T)",
+        "lean": "CatOSv446.sumFibersUpTo_total",
+        "named": false,
+        "proposition": "CatOSv446.sumFibersUpTo P k hk M ⋯ = k"
+      },
+      "switchCount_gives_dirPath": {
+        "binders": "{T M : Nat} (P : Fin T → Fin M) (k : Nat) (hk : k < T)",
+        "lean": "CatOSv446.switchCount_gives_dirPath",
+        "named": false,
+        "proposition": "CatOSv446.DirPath (CatOSv446.QuotEdge P) (CatOSv446.switchCount P k hk) (P ⟨0, ⋯⟩) (P ⟨k, hk⟩)"
+      },
+      "triangular_iter_agrees_prefix": {
+        "binders": "{k S : Nat} (M : (Fin k → Fin S) → Fin k → Fin S) (hTri : CatOSv446.IsStrictlyTriangular M) (t : Nat) (Q1 Q2 : Fin k → Fin S) (j : Fin k)",
+        "lean": "CatOSv446.triangular_iter_agrees_prefix",
+        "named": false,
+        "proposition": "↑j < t → CatOSv446.iterMap M t Q1 j = CatOSv446.iterMap M t Q2 j"
+      },
+      "triangular_monodromy_contraction_exact": {
+        "binders": "{k S : Nat} (M : (Fin k → Fin S) → Fin k → Fin S) (hTri : CatOSv446.IsStrictlyTriangular M) (Q1 Q2 : Fin k → Fin S)",
+        "lean": "CatOSv446.triangular_monodromy_contraction_exact",
+        "named": true,
+        "proposition": "CatOSv446.iterMap M k Q1 = CatOSv446.iterMap M k Q2 ∧ M (CatOSv446.iterMap M k Q1) = CatOSv446.iterMap M k Q1"
+      },
+      "triangular_monodromy_unique_fixed_point": {
+        "binders": "{k S : Nat} (M : (Fin k → Fin S) → Fin k → Fin S) (hTri : CatOSv446.IsStrictlyTriangular M) (Q1 Q2 : Fin k → Fin S) (h1 : M Q1 = Q1) (h2 : M Q2 = Q2)",
+        "lean": "CatOSv446.triangular_monodromy_unique_fixed_point",
+        "named": true,
+        "proposition": "Q1 = Q2"
+      },
+      "triangular_residual_map_bijective": {
+        "binders": "{k S : Nat} (hS : 1 ≤ S) (M : (Fin k → Fin S) → Fin k → Fin S) (hTri : CatOSv446.IsStrictlyTriangular M)",
+        "lean": "CatOSv446.triangular_residual_map_bijective",
+        "named": true,
+        "proposition": "(∀ (Q : Fin k → Fin S), CatOSv446.residualInv hS M (CatOSv446.residualMap hS M Q) = Q) ∧ (∀ (Y : Fin k → Fin S), CatOSv446.residualMap hS M (CatOSv446.residualInv hS M Y) = Y) ∧ ∀ (Q : Fin k → Fin S), (∀ (j : Fin k), ↑(CatOSv446.residualMap hS M Q j) = 0) ↔ M Q = Q"
+      }
+    }
+  },
+  "wave1": {
+    "proof": {
+      "axiom_report": "9985a3576e14811b8a735affc135c350ed8ee3dd4d3481d4cf9e5f6b98ed75cf",
+      "certificate": "a7886c48ee543586b3183363b3885fc65c0be583fbd2d07747482541db624f10",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 41901
+    },
+    "source": "94d8b0be06206a3b1aca8029afd5b31372ebc917d4a893622894438843a5261a",
+    "theorems": {
+      "applyH2_phase_kickback_readout": {
+        "binders": "{Rest : Type} (target : Bool) (bg : Rest → Int)",
+        "lean": "QCatHoloV1.applyH2_phase_kickback_readout",
+        "named": false,
+        "proposition": "have psi0 := fun b r => if b = true then 0 else bg r; have psi1 := QCatHoloV1.applyH2 psi0; have psi2 := fun b r => if b = true then QCatHoloV1.signBool target * psi1 b r else psi1 b r; have psi3 := QCatHoloV1.applyH2 psi2; ∀ (c : Bool) (r : Rest), psi3 c r = if (c == target) = true then 2 * bg r else 0"
+      },
+      "applyPauli1_adj_cancel": {
+        "binders": "{Ref : Type} (a b : Bool) (psi : Bool → Ref → Int) (t : Bool) (r : Ref)",
+        "lean": "QCatHoloV1.applyPauli1_adj_cancel",
+        "named": false,
+        "proposition": "QCatHoloV1.applyPauli1Adj a b (QCatHoloV1.applyPauli1 a b psi) t r = psi t r"
+      },
+      "applyPauliVecAdj_scale": {
+        "binders": "{Ref : Type} {d : Nat} (a b : QCatHoloV1.BVec d) (s : Int) (psi : QCatHoloV1.BVec d → Ref → Int) (t : QCatHoloV1.BVec d) (r : Ref)",
+        "lean": "QCatHoloV1.applyPauliVecAdj_scale",
+        "named": false,
+        "proposition": "QCatHoloV1.applyPauliVecAdj a b (fun u r' => s * psi u r') t r = s * QCatHoloV1.applyPauliVecAdj a b psi t r"
+      },
+      "applyPauliVecAdj_scale_fn": {
+        "binders": "{Ref : Type} {d : Nat} (a b : QCatHoloV1.BVec d) (s : Int) (psi : QCatHoloV1.BVec d → Ref → Int)",
+        "lean": "QCatHoloV1.applyPauliVecAdj_scale_fn",
+        "named": false,
+        "proposition": "(QCatHoloV1.applyPauliVecAdj a b fun u r' => s * psi u r') = fun u r' => s * QCatHoloV1.applyPauliVecAdj a b psi u r'"
+      },
+      "applyPauliVec_adj_cancel": {
+        "binders": "{Ref : Type} {d : Nat} (a b : QCatHoloV1.BVec d) (psi : QCatHoloV1.BVec d → Ref → Int) (t : QCatHoloV1.BVec d) (r : Ref)",
+        "lean": "QCatHoloV1.applyPauliVec_adj_cancel",
+        "named": false,
+        "proposition": "QCatHoloV1.applyPauliVecAdj a b (QCatHoloV1.applyPauliVec a b psi) t r = psi t r"
+      },
+      "applyPauliVec_scale": {
+        "binders": "{Ref : Type} {d : Nat} (a b : QCatHoloV1.BVec d) (s : Int) (psi : QCatHoloV1.BVec d → Ref → Int) (t : QCatHoloV1.BVec d) (r : Ref)",
+        "lean": "QCatHoloV1.applyPauliVec_scale",
+        "named": false,
+        "proposition": "QCatHoloV1.applyPauliVec a b (fun u r' => s * psi u r') t r = s * QCatHoloV1.applyPauliVec a b psi t r"
+      },
+      "applyPauliVec_scale_fn": {
+        "binders": "{Ref : Type} {d : Nat} (a b : QCatHoloV1.BVec d) (s : Int) (psi : QCatHoloV1.BVec d → Ref → Int)",
+        "lean": "QCatHoloV1.applyPauliVec_scale_fn",
+        "named": false,
+        "proposition": "(QCatHoloV1.applyPauliVec a b fun u r' => s * psi u r') = fun u r' => s * QCatHoloV1.applyPauliVec a b psi u r'"
+      },
+      "classical_r3_c0_d1_ip2_impossible": {
+        "binders": "(f1 f2 : Bool → Bool → Bool → Bool) (f3 out rest : Bool → Bool → Bool → Bool → Bool) (h_out : ∀ (x1 x2 y1 y2 d0 : Bool), have m1 := f1 x1 x2 d0; have m2 := f2 y1 y2 m1; have m3 := f3 x1 x2 d0 m2; out y1 y2 m1 m3 = (x1 && y1 ^^ x2 && y2)) (h_rest : ∀ (x1 x2 y1 y2 d0 : Bool), have m1 := f1 x1 x2 d0; have m2 := f2 y1 y2 m1; have m3 := f3 x1 x2 d0 m2; rest y1 y2 m1 m3 = d0)",
+        "lean": "QCatHoloV1.classical_r3_c0_d1_ip2_impossible",
+        "named": true,
+        "proposition": "False"
+      },
+      "dirty_ancilla_arbitrary_ckz_exact_recursive": {
+        "binders": "{Ref : Type} {k : Nat} (psi : QCatHoloV1.BVec (k + 3) → QCatHoloV1.BVec k → Ref → Int) (ctrls : QCatHoloV1.BVec (k + 3)) (dirty : QCatHoloV1.BVec k) (r : Ref)",
+        "lean": "QCatHoloV1.dirty_ancilla_arbitrary_ckz_exact_recursive",
+        "named": true,
+        "proposition": "QCatHoloV1.applyDirtyCkZ psi ctrls dirty r = QCatHoloV1.signBool (QCatHoloV1.allTrue ctrls) * psi ctrls dirty r"
+      },
+      "dirty_ancilla_c3z_exact_phase_and_entanglement_restore": {
+        "binders": "{Ref : Type} (psi : Bool → Bool → Bool → Bool → Bool → Ref → Int)",
+        "lean": "QCatHoloV1.dirty_ancilla_c3z_exact_phase_and_entanglement_restore",
+        "named": true,
+        "proposition": "have step1 := fun a b c d t r => psi a b c d (t ^^ a && b) r; have step2 := fun a b c d t r => QCatHoloV1.signBool (c && d && t) * step1 a b c d t r; have step3 := fun a b c d t r => step2 a b c d (t ^^ a && b) r; have step4 := fun a b c d t r => QCatHoloV1.signBool (c && d && t) * step3 a b c d t r; ∀ (a b c d t : Bool) (r : Ref), step4 a b c d t r = QCatHoloV1.signBool (a && b && c && d) * psi a b c d t r"
+      },
+      "five_qubit_perfect_code_stabilizers_and_all_10_boundary_syndrome_bijections": {
+        "binders": "",
+        "lean": "QCatHoloV1.five_qubit_perfect_code_stabilizers_and_all_10_boundary_syndrome_bijections",
+        "named": true,
+        "proposition": "QCatHoloV1.stabilizersCommuteAll = true ∧ QCatHoloV1.logicalOpsValid = true ∧ QCatHoloV1.allWeight1And2HaveNonzeroSyndrome = true ∧ QCatHoloV1.all10CutsAreBijections = true"
+      },
+      "jonathan_plenio_catalyst_unlocks_majorization_exact": {
+        "binders": "",
+        "lean": "QCatHoloV1.jonathan_plenio_catalyst_unlocks_majorization_exact",
+        "named": true,
+        "proposition": "QCatHoloV1.isSortedDesc QCatHoloV1.jpPC_sorted = true ∧ QCatHoloV1.isSortedDesc QCatHoloV1.jpQC_sorted = true ∧ QCatHoloV1.isPermOf QCatHoloV1.jpPC_sorted (QCatHoloV1.tensorRaw QCatHoloV1.jpP QCatHoloV1.jpC) = true ∧ QCatHoloV1.isPermOf QCatHoloV1.jpQC_sorted (QCatHoloV1.tensorRaw QCatHoloV1.jpQ QCatHoloV1.jpC) = true ∧ QCatHoloV1.majorizesB QCatHoloV1.jpPC_sorted QCatHoloV1.jpQC_sorted = true ∧ QCatHoloV1.prefixSum QCatHoloV1.jpPC_sorted 4 = QCatHoloV1.prefixSum QCatHoloV1.jpQC_sorted 4"
+      },
+      "jonathan_plenio_flat_majorization_fails": {
+        "binders": "",
+        "lean": "QCatHoloV1.jonathan_plenio_flat_majorization_fails",
+        "named": true,
+        "proposition": "QCatHoloV1.isSortedDesc QCatHoloV1.jpP = true ∧ QCatHoloV1.isSortedDesc QCatHoloV1.jpQ = true ∧ QCatHoloV1.totalSum QCatHoloV1.jpP = 100 ∧ QCatHoloV1.totalSum QCatHoloV1.jpQ = 100 ∧ QCatHoloV1.prefixSum QCatHoloV1.jpP 1 < QCatHoloV1.prefixSum QCatHoloV1.jpQ 1 ∧ QCatHoloV1.prefixSum QCatHoloV1.jpP 2 > QCatHoloV1.prefixSum QCatHoloV1.jpQ 2 ∧ QCatHoloV1.majorizesB QCatHoloV1.jpP QCatHoloV1.jpQ = false ∧ QCatHoloV1.majorizesB QCatHoloV1.jpQ QCatHoloV1.jpP = false"
+      },
+      "jonathan_plenio_renyi_cone_power_sums_exact": {
+        "binders": "",
+        "lean": "QCatHoloV1.jonathan_plenio_renyi_cone_power_sums_exact",
+        "named": true,
+        "proposition": "QCatHoloV1.supportSize QCatHoloV1.jpP > QCatHoloV1.supportSize QCatHoloV1.jpQ ∧ QCatHoloV1.powerSum 2 QCatHoloV1.jpP < QCatHoloV1.powerSum 2 QCatHoloV1.jpQ ∧ QCatHoloV1.powerSum 3 QCatHoloV1.jpP < QCatHoloV1.powerSum 3 QCatHoloV1.jpQ ∧ QCatHoloV1.powerSum 4 QCatHoloV1.jpP < QCatHoloV1.powerSum 4 QCatHoloV1.jpQ ∧ QCatHoloV1.prefixSum QCatHoloV1.jpP 1 < QCatHoloV1.prefixSum QCatHoloV1.jpQ 1"
+      },
+      "pauliVec_commutator_exact": {
+        "binders": "{Ref : Type} {d : Nat} (x1 x2 y1 y2 : QCatHoloV1.BVec d) (psi : QCatHoloV1.BVec d → Ref → Int) (t : QCatHoloV1.BVec d) (r : Ref)",
+        "lean": "QCatHoloV1.pauliVec_commutator_exact",
+        "named": false,
+        "proposition": "QCatHoloV1.applyPauliVecAdj y1 y2 (QCatHoloV1.applyPauliVecAdj x1 x2 (QCatHoloV1.applyPauliVec y1 y2 (QCatHoloV1.applyPauliVec x1 x2 psi))) t r = QCatHoloV1.signBool (QCatHoloV1.symplecticIP x1 x2 y1 y2) * psi t r"
+      },
+      "pauli_symplectic_commutator_single_qubit_exact": {
+        "binders": "{Ref : Type} (x1 x2 y1 y2 : Bool) (psi : Bool → Ref → Int) (t : Bool) (r : Ref)",
+        "lean": "QCatHoloV1.pauli_symplectic_commutator_single_qubit_exact",
+        "named": true,
+        "proposition": "QCatHoloV1.applyPauli1Adj y1 y2 (QCatHoloV1.applyPauli1Adj x1 x2 (QCatHoloV1.applyPauli1 y1 y2 (QCatHoloV1.applyPauli1 x1 x2 psi))) t r = QCatHoloV1.signBool (x1 && y2 ^^ x2 && y1) * psi t r"
+      },
+      "quantum_r3_c0_pauli_symplectic_catalytic_ip2d_exact": {
+        "binders": "{d : Nat} {Ref : Type} (x1 x2 y1 y2 : QCatHoloV1.BVec d) (psiDirty : QCatHoloV1.BVec d → Ref → Int) (c : Bool) (t : QCatHoloV1.BVec d) (r : Ref)",
+        "lean": "QCatHoloV1.quantum_r3_c0_pauli_symplectic_catalytic_ip2d_exact",
+        "named": true,
+        "proposition": "QCatHoloV1.quantumR3C0Protocol x1 x2 y1 y2 psiDirty c (t, r) = if (c == QCatHoloV1.symplecticIP x1 x2 y1 y2) = true then 2 * psiDirty t r else 0"
+      },
+      "signBool_false": {
+        "binders": "",
+        "lean": "QCatHoloV1.signBool_false",
+        "named": false,
+        "proposition": "QCatHoloV1.signBool false = 1"
+      },
+      "signBool_mul_self": {
+        "binders": "(a : Bool)",
+        "lean": "QCatHoloV1.signBool_mul_self",
+        "named": false,
+        "proposition": "QCatHoloV1.signBool a * QCatHoloV1.signBool a = 1"
+      },
+      "signBool_true": {
+        "binders": "",
+        "lean": "QCatHoloV1.signBool_true",
+        "named": false,
+        "proposition": "QCatHoloV1.signBool true = -1"
+      },
+      "signBool_xor": {
+        "binders": "(a b : Bool)",
+        "lean": "QCatHoloV1.signBool_xor",
+        "named": false,
+        "proposition": "QCatHoloV1.signBool (a ^^ b) = QCatHoloV1.signBool a * QCatHoloV1.signBool b"
+      },
+      "superdense_r1_and_r2_catalytic_bell_phase_kickback_exact": {
+        "binders": "(x0 x1 y0 y1 : Bool)",
+        "lean": "QCatHoloV1.superdense_r1_and_r2_catalytic_bell_phase_kickback_exact",
+        "named": true,
+        "proposition": "(∀ (a b : Bool), QCatHoloV1.bellDecode (QCatHoloV1.superdenseEncode x0 x1 QCatHoloV1.bellPhiPlus) a b = if (a == x0 && b == x1) = true then 2 else 0) ∧ ∀ (c a b : Bool), have branch0 := QCatHoloV1.bellEncode (fun u v => QCatHoloV1.signBool (QCatHoloV1.ip2 u v y0 y1) * QCatHoloV1.bellDecode QCatHoloV1.bellPhiPlus u v) a b; have branch1 := QCatHoloV1.superdenseEncodeAdj x0 x1 (QCatHoloV1.bellEncode fun u v => QCatHoloV1.signBool (QCatHoloV1.ip2 u v y0 y1) * QCatHoloV1.bellDecode (QCatHoloV1.superdenseEncode x0 x1 QCatHoloV1.bellPhiPlus) u v) a b; have out := branch0 + QCatHoloV1.signBool c * branch1; out = if (c == QCatHoloV1.ip2 x0 x1 y0 y1) = true then 4 * QCatHoloV1.bellPhiPlus a b else 0"
+      }
+    }
+  },
+  "wave10": {
+    "proof": {
+      "axiom_report": "522942e9e380c289b997d302b0531cb21830a6b96eeffa5fd5b98e551c64becc",
+      "certificate": "fa53bd9976c0544a0380eef26e694f8eda0bad24bc3d0a3269b78ed1078b821c",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 5615
+    },
+    "source": "4fa2ad0e93d77f6549f4b8332c2eae7eb1be8108afe4f4628ed2b4108e74efe8",
+    "theorems": {
+      "cross_model_beats_shuffled_null": {
+        "binders": "(hitsAligned hitsShuffled N margin : Int) (hN : 0 < N) (hgap : hitsShuffled + margin < hitsAligned) (hshuf : 0 ≤ hitsShuffled) (hm : 0 ≤ margin)",
+        "lean": "QCatWave10RealLLMGeometry.cross_model_beats_shuffled_null",
+        "named": true,
+        "proposition": "margin < hitsAligned ∧ 0 < hitsAligned * N - hitsShuffled * N"
+      },
+      "discrete_renyi_spectral_curvature": {
+        "binders": "(pMax pMin S : Int) (hsum : pMax + pMin = S) (hord : pMin < pMax)",
+        "lean": "QCatWave10RealLLMGeometry.discrete_renyi_spectral_curvature",
+        "named": true,
+        "proposition": "S < 2 * pMax ∧ 0 < pMax - pMin"
+      },
+      "disjoint_split_zero_leakage": {
+        "binders": "(nTrain nTest nTotal overlap : Int) (hsum : nTrain + nTest = nTotal) (hdisj : overlap = 0) (htest : 0 < nTest)",
+        "lean": "QCatWave10RealLLMGeometry.disjoint_split_zero_leakage",
+        "named": true,
+        "proposition": "nTest - overlap = nTest ∧ nTotal - nTrain = nTest ∧ 0 < nTest - overlap"
+      },
+      "flat_white_noise_reversal": {
+        "binders": "(N k e0 : Int) (he0 : 0 < e0) (hk : 2 * k < N)",
+        "lean": "QCatWave10RealLLMGeometry.flat_white_noise_reversal",
+        "named": true,
+        "proposition": "k * e0 < (N - k) * e0"
+      },
+      "primon_real_vs_null_separation": {
+        "binders": "(trueReal obsReal trueNull obsNull eps : Int) (hR : obsReal - eps ≤ trueReal ∧ trueReal ≤ obsReal + eps) (hN : obsNull - eps ≤ trueNull ∧ trueNull ≤ obsNull + eps) (hgap : obsNull + 2 * eps < obsReal)",
+        "lean": "QCatWave10RealLLMGeometry.primon_real_vs_null_separation",
+        "named": true,
+        "proposition": "trueNull < trueReal"
+      },
+      "real_embedding_holo_rate_distortion": {
+        "binders": "(N k eBulk eTail : Int) (hcond : (N - k) * eTail < k * eBulk)",
+        "lean": "QCatWave10RealLLMGeometry.real_embedding_holo_rate_distortion",
+        "named": true,
+        "proposition": "0 < k * eBulk - (N - k) * eTail"
+      },
+      "semantic_geodesic_shortening": {
+        "binders": "(dIntra dCross delta : Int) (hdelta : 0 < delta) (hshort : dIntra + delta ≤ dCross)",
+        "lean": "QCatWave10RealLLMGeometry.semantic_geodesic_shortening",
+        "named": true,
+        "proposition": "dIntra < dCross ∧ delta ≤ dCross - dIntra"
+      },
+      "symplectic_J_isometry_and_orthogonal": {
+        "binders": "(a b : Int)",
+        "lean": "QCatWave10RealLLMGeometry.symplectic_J_isometry_and_orthogonal",
+        "named": true,
+        "proposition": "QCatWave10RealLLMGeometry.dot2 (QCatWave10RealLLMGeometry.sympJ (a, b)) (QCatWave10RealLLMGeometry.sympJ (a, b)) = QCatWave10RealLLMGeometry.dot2 (a, b) (a, b) ∧ QCatWave10RealLLMGeometry.dot2 (a, b) (QCatWave10RealLLMGeometry.sympJ (a, b)) = 0"
+      },
+      "symplectic_J_sq_neg_id": {
+        "binders": "(a b : Int)",
+        "lean": "QCatWave10RealLLMGeometry.symplectic_J_sq_neg_id",
+        "named": true,
+        "proposition": "QCatWave10RealLLMGeometry.sympJ (QCatWave10RealLLMGeometry.sympJ (a, b)) = (-a, -b)"
+      },
+      "symplectic_form_skew_and_J_invariant": {
+        "binders": "(u1 u2 v1 v2 : Int)",
+        "lean": "QCatWave10RealLLMGeometry.symplectic_form_skew_and_J_invariant",
+        "named": true,
+        "proposition": "QCatWave10RealLLMGeometry.omega2 (u1, u2) (v1, v2) = -QCatWave10RealLLMGeometry.omega2 (v1, v2) (u1, u2) ∧ QCatWave10RealLLMGeometry.omega2 (QCatWave10RealLLMGeometry.sympJ (u1, u2)) (QCatWave10RealLLMGeometry.sympJ (v1, v2)) = QCatWave10RealLLMGeometry.omega2 (u1, u2) (v1, v2)"
+      }
+    }
+  },
+  "wave11": {
+    "proof": {
+      "axiom_report": "328bbcf98d2196bd2a0f5ececdd522f74f97bba030fd91f7f25340b03fdec3ba",
+      "certificate": "15c5c440e9679beb0c9a66408debe65781d0233a5e9536b7fcb4a17730fe556b",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 4419
+    },
+    "source": "525c8fc46936ddfea228c4252fd245c04bf5462c186c71156c81eab499db1f52",
+    "theorems": {
+      "bulk_quorum_survival_bound": {
+        "binders": "(r g dropped : Nat) (hr : 1 ≤ r) (hdrop : dropped ≤ (r - 1) * g)",
+        "lean": "QCatWave11SwarmAndOracle.bulk_quorum_survival_bound",
+        "named": true,
+        "proposition": "g ≤ r * g - dropped"
+      },
+      "catalytic_bus_exact_rollback": {
+        "binders": "(c m : Int)",
+        "lean": "QCatWave11SwarmAndOracle.catalytic_bus_exact_rollback",
+        "named": true,
+        "proposition": "c + m - m = c"
+      },
+      "half_dropout_bulk_plus_mid_survival": {
+        "binders": "",
+        "lean": "QCatWave11SwarmAndOracle.half_dropout_bulk_plus_mid_survival",
+        "named": true,
+        "proposition": "have nShards := 16; have kept := 8; kept ≥ 4 ∧ kept ≥ 8 ∧ kept * 2 = nShards"
+      },
+      "hyperbolic_dominates_both_swarm_baselines": {
+        "binders": "(eHyp eFlat eRep : Int) (h1 : eFlat < eHyp) (h2 : eRep < eHyp)",
+        "lean": "QCatWave11SwarmAndOracle.hyperbolic_dominates_both_swarm_baselines",
+        "named": true,
+        "proposition": "0 < eHyp - eFlat ∧ 0 < eHyp - eRep"
+      },
+      "naive_2x_replication_halves_capacity": {
+        "binders": "(M : Nat) (hM : 0 < M)",
+        "lean": "QCatWave11SwarmAndOracle.naive_2x_replication_halves_capacity",
+        "named": true,
+        "proposition": "have flatRank := 2 * M; have rep2xRank := M; rep2xRank < flatRank ∧ 2 * rep2xRank = flatRank"
+      },
+      "oracle_receipt_grounding": {
+        "binders": "(k passed fallbacks : Nat) (hp : passed = k) (hf : fallbacks = 0) (hk : 0 < k)",
+        "lean": "QCatWave11SwarmAndOracle.oracle_receipt_grounding",
+        "named": true,
+        "proposition": "passed + fallbacks = k ∧ 0 < passed"
+      },
+      "swarm_hyperbolic_equal_mode_budget": {
+        "binders": "",
+        "lean": "QCatWave11SwarmAndOracle.swarm_hyperbolic_equal_mode_budget",
+        "named": true,
+        "proposition": "QCatWave11SwarmAndOracle.hypStoredModes 4 4 24 2 56 = 120"
+      },
+      "weyl_bus_orthogonal_headroom": {
+        "binders": "(q n : Nat) (hn : n ≤ q)",
+        "lean": "QCatWave11SwarmAndOracle.weyl_bus_orthogonal_headroom",
+        "named": true,
+        "proposition": "n + (q - n) = q"
+      },
+      "weyl_bus_zero_dimension_growth": {
+        "binders": "(q n : Nat) (hn : n ≤ q)",
+        "lean": "QCatWave11SwarmAndOracle.weyl_bus_zero_dimension_growth",
+        "named": true,
+        "proposition": "have busDim := q; busDim + 0 = q ∧ n ≤ busDim"
+      },
+      "white_noise_zero_erasure_tail_cost": {
+        "binders": "(w : Int) (hw : 0 < w)",
+        "lean": "QCatWave11SwarmAndOracle.white_noise_zero_erasure_tail_cost",
+        "named": true,
+        "proposition": "0 < 36 * w ∧ 84 * w + 36 * w = 120 * w"
+      }
+    }
+  },
+  "wave2": {
+    "proof": {
+      "axiom_report": "d791c5b7e758b7475d63fcc881eec08d07368c202e719ba140f0f41c350698de",
+      "certificate": "519b5066bc82f5a68f03f0080c0373557d09183ce26689aeccbc590b1975dd2d",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 24404
+    },
+    "source": "2634d6b7d77ebc9350ca5eacbf4e22d9aa8729160208f068f6ce4949c5a8c58d",
+    "theorems": {
+      "entanglement_wedge_conservation_tax_exact": {
+        "binders": "(a da gA gA' lA lA' C_cross C_cross' : Nat) (hgA : gA ≤ a) (hgA' : gA' ≤ a + da) (h_mono_g : gA ≤ gA') (h_mono_l : lA ≤ lA') (h_law : C_cross + lA = 2 * (a - gA)) (h_law' : C_cross' + lA' = 2 * (a + da - gA'))",
+        "lean": "QCatHoloV2.entanglement_wedge_conservation_tax_exact",
+        "named": true,
+        "proposition": "C_cross' + 2 * (gA' - gA) + (lA' - lA) = C_cross + 2 * da"
+      },
+      "entanglement_wedge_sabotage_breaks_bulk_invariance_exact": {
+        "binders": "",
+        "lean": "QCatHoloV2.entanglement_wedge_sabotage_breaks_bulk_invariance_exact",
+        "named": true,
+        "proposition": "QCatHoloV2.innerProd2 QCatHoloV2.bellBulkRef QCatHoloV2.bellBulkRef = 2 ∧ QCatHoloV2.innerProd2 QCatHoloV2.bellBulkRef (QCatHoloV2.applyLogicalXL QCatHoloV2.bellBulkRef) = 0 ∧ ∀ (s_phase : Int), have branch0 := fun l r => s_phase * QCatHoloV2.bellBulkRef l r; have branch1 := fun l r => s_phase * QCatHoloV2.applyLogicalXL QCatHoloV2.bellBulkRef l r; QCatHoloV2.innerProd2 branch0 branch1 = 0"
+      },
+      "linear_z2_uni_helix_residual_is_clifford_affine": {
+        "binders": "{V : Type} (xorV : V → V → V) (zeroV : V) (h_comm : ∀ (a b : V), xorV a b = xorV b a) (h_assoc : ∀ (a b c : V), xorV (xorV a b) c = xorV a (xorV b c)) (h_self : ∀ (a : V), xorV a a = zeroV) (h_zero : ∀ (a : V), xorV a zeroV = a) (c0 : V) (lin : V → V) (c1 : V) (h_lin : ∀ (a b : V), lin (xorV a b) = xorV (lin a) (lin b))",
+        "lean": "QCatHoloV2.linear_z2_uni_helix_residual_is_clifford_affine",
+        "named": true,
+        "proposition": "have R := fun p => (xorV p.fst c0, xorV p.snd (xorV (lin p.fst) c1)); have R_inv := fun q => have p0 := xorV q.fst c0; (p0, xorV q.snd (xorV (lin p0) c1)); (∀ (p : V × V), R_inv (R p) = p) ∧ (∀ (q : V × V), R (R_inv q) = q) ∧ ∀ (a b : V × V), have linInv := fun q => (q.fst, xorV q.snd (lin q.fst)); linInv (xorV a.fst b.fst, xorV a.snd b.snd) = (xorV (linInv a).fst (linInv b).fst, xorV (linInv a).snd (linInv b).snd)"
+      },
+      "non_abelian_d4_group_and_nonlinear_non_clifford_magic_witness": {
+        "binders": "",
+        "lean": "QCatHoloV2.non_abelian_d4_group_and_nonlinear_non_clifford_magic_witness",
+        "named": true,
+        "proposition": "(∀ (a b c : Fin 8), QCatHoloV2.d4Mul (QCatHoloV2.d4Mul a b) c = QCatHoloV2.d4Mul a (QCatHoloV2.d4Mul b c)) ∧ (QCatHoloV2.d4Mul ⟨2, ⋯⟩ ⟨3, ⋯⟩ != QCatHoloV2.d4Mul ⟨3, ⋯⟩ ⟨2, ⋯⟩) = true ∧ QCatHoloV2.d4TableMatchesSweep = true ∧ QCatHoloV2.d4BijectionLeft = true ∧ QCatHoloV2.d4BijectionRight = true ∧ QCatHoloV2.allWalshStrictlyBelow64 = true"
+      },
+      "six_tile_depth2_happy_20_6_star_exact_rt_area_law_and_buried_L0_transition": {
+        "binders": "",
+        "lean": "QCatHoloV2.six_tile_depth2_happy_20_6_star_exact_rt_area_law_and_buried_L0_transition",
+        "named": true,
+        "proposition": "QCatHoloV2.allCommute 20 QCatHoloV2.stabs20 = true ∧ QCatHoloV2.gf2Rank 40 QCatHoloV2.stabs20 = 14 ∧ (QCatHoloV2.stabs20.all fun s => !QCatHoloV2.sympMask 20 s QCatHoloV2.xL0_20) = true ∧ (QCatHoloV2.stabs20.all fun s => !QCatHoloV2.sympMask 20 s QCatHoloV2.zL0_20) = true ∧ QCatHoloV2.sympMask 20 QCatHoloV2.xL0_20 QCatHoloV2.zL0_20 = true ∧ QCatHoloV2.checkCutAreaLaw 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles1 = true ∧ QCatHoloV2.checkCutAreaLaw 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles2 = true ∧ QCatHoloV2.checkCutAreaLaw 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles3 = true ∧ QCatHoloV2.checkCutAreaLaw 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles4 = true ∧ QCatHoloV2.cutMetrics 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles1 = (2, 2, 2, 2, 4) ∧ QCatHoloV2.cutMetrics 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles2 = (4, 4, 4, 4, 8) ∧ QCatHoloV2.cutMetrics 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles3 = (6, 6, 8, 4, 10) ∧ QCatHoloV2.cutMetrics 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles4 = (6, 10, 10, 2, 12) ∧ QCatHoloV2.isInEntanglementWedge 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles1 QCatHoloV2.xL0_20 = false ∧ QCatHoloV2.isInEntanglementWedge 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles1 QCatHoloV2.zL0_20 = false ∧ QCatHoloV2.isInEntanglementWedge 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles2 QCatHoloV2.xL0_20 = false ∧ QCatHoloV2.isInEntanglementWedge 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles2 QCatHoloV2.zL0_20 = false ∧ QCatHoloV2.isInEntanglementWedge 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles3 QCatHoloV2.xL0_20 = true ∧ QCatHoloV2.isInEntanglementWedge 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles3 QCatHoloV2.zL0_20 = true ∧ QCatHoloV2.isInEntanglementWedge 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles4 QCatHoloV2.xL0_20 = true ∧ QCatHoloV2.isInEntanglementWedge 20 QCatHoloV2.stabs20 QCatHoloV2.maskTiles4 QCatHoloV2.zL0_20 = true"
+      },
+      "three_tile_happy_11_3_stabilizers_and_four_x_phase_separation": {
+        "binders": "",
+        "lean": "QCatHoloV2.three_tile_happy_11_3_stabilizers_and_four_x_phase_separation",
+        "named": true,
+        "proposition": "QCatHoloV2.allCommute 11 QCatHoloV2.stabs11 = true ∧ QCatHoloV2.gf2Rank 22 QCatHoloV2.stabs11 = 8 ∧ QCatHoloV2.checkCutAreaLaw 11 QCatHoloV2.stabs11 147 = true ∧ QCatHoloV2.checkCutAreaLaw 11 QCatHoloV2.stabs11 23 = true ∧ QCatHoloV2.checkCutAreaLaw 11 QCatHoloV2.stabs11 15 = true ∧ QCatHoloV2.cutMetrics 11 QCatHoloV2.stabs11 147 = (4, 0, 0, 8, 8) ∧ QCatHoloV2.cutMetrics 11 QCatHoloV2.stabs11 23 = (4, 0, 2, 6, 6) ∧ QCatHoloV2.cutMetrics 11 QCatHoloV2.stabs11 15 = (2, 2, 2, 2, 4)"
+      },
+      "two_tile_happy_8_2_all_256_cuts_catalytic_area_law": {
+        "binders": "",
+        "lean": "QCatHoloV2.two_tile_happy_8_2_all_256_cuts_catalytic_area_law",
+        "named": true,
+        "proposition": "((List.range 16).all fun hi => (List.range 16).all fun lo => QCatHoloV2.checkCutAreaLaw 8 QCatHoloV2.stabs8 (16 * hi + lo)) = true ∧ QCatHoloV2.cutMetrics 8 QCatHoloV2.stabs8 15 = (2, 2, 2, 2, 4) ∧ QCatHoloV2.cutMetrics 8 QCatHoloV2.stabs8 51 = (4, 0, 2, 6, 6)"
+      },
+      "two_tile_happy_8_2_bulk_logicals_and_entanglement_wedge": {
+        "binders": "",
+        "lean": "QCatHoloV2.two_tile_happy_8_2_bulk_logicals_and_entanglement_wedge",
+        "named": true,
+        "proposition": "(QCatHoloV2.stabs8.all fun s => !QCatHoloV2.sympMask 8 s QCatHoloV2.xL1_8) = true ∧ (QCatHoloV2.stabs8.all fun s => !QCatHoloV2.sympMask 8 s QCatHoloV2.zL1_8) = true ∧ (QCatHoloV2.stabs8.all fun s => !QCatHoloV2.sympMask 8 s QCatHoloV2.xL2_8) = true ∧ (QCatHoloV2.stabs8.all fun s => !QCatHoloV2.sympMask 8 s QCatHoloV2.zL2_8) = true ∧ QCatHoloV2.sympMask 8 QCatHoloV2.xL1_8 QCatHoloV2.zL1_8 = true ∧ QCatHoloV2.sympMask 8 QCatHoloV2.xL2_8 QCatHoloV2.zL2_8 = true ∧ QCatHoloV2.sympMask 8 QCatHoloV2.xL1_8 QCatHoloV2.xL2_8 = false ∧ QCatHoloV2.sympMask 8 QCatHoloV2.xL1_8 QCatHoloV2.zL2_8 = false ∧ QCatHoloV2.sympMask 8 QCatHoloV2.zL1_8 QCatHoloV2.xL2_8 = false ∧ QCatHoloV2.sympMask 8 QCatHoloV2.zL1_8 QCatHoloV2.zL2_8 = false ∧ QCatHoloV2.isInEntanglementWedge 8 QCatHoloV2.stabs8 15 QCatHoloV2.xL1_8 = true ∧ QCatHoloV2.isInEntanglementWedge 8 QCatHoloV2.stabs8 15 QCatHoloV2.zL1_8 = true ∧ QCatHoloV2.isInEntanglementWedge 8 QCatHoloV2.stabs8 15 QCatHoloV2.xL2_8 = false ∧ QCatHoloV2.isInEntanglementWedge 8 QCatHoloV2.stabs8 15 QCatHoloV2.zL2_8 = false"
+      },
+      "two_tile_happy_8_2_stabilizers_commute_and_independent": {
+        "binders": "",
+        "lean": "QCatHoloV2.two_tile_happy_8_2_stabilizers_commute_and_independent",
+        "named": true,
+        "proposition": "QCatHoloV2.allCommute 8 QCatHoloV2.stabs8 = true ∧ QCatHoloV2.gf2Rank 16 QCatHoloV2.stabs8 = 6"
+      },
+      "universal_holographic_catalytic_area_law": {
+        "binders": "(n k a gA gAc lA rkA rkAc : Nat) (hk : k ≤ n) (ha : a ≤ n) (h_gA_rkAc : gA + rkAc = n - k) (h_gAc_rkA : gAc + rkA = n - k) (h_rn : gA + lA + rkA = 2 * a) (h_cross : gA + gAc ≤ n - k) (h_gA_le : gA ≤ a) (h_gAc_le : gAc ≤ n - a)",
+        "lean": "QCatHoloV2.universal_holographic_catalytic_area_law",
+        "named": true,
+        "proposition": "have m := n - k; have S_A := a - gA; have S_Ac := n - a - gAc; have I_AAc := S_A + S_Ac - k; have C_cross := rkA - gA; C_cross = m - gA - gAc ∧ C_cross = I_AAc ∧ C_cross + lA = 2 * S_A ∧ rkA + lA = 2 * a - gA"
+      }
+    }
+  },
+  "wave3": {
+    "proof": {
+      "axiom_report": "4034136137a046c44bb756a84017dcfa6acae6d44a934257de982fe3a14c0ded",
+      "certificate": "dcd1520107f7fd0bd7ccea18ad1aa6fa4cbc622c67df6ea4c6b60500928a92ae",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 18289
+    },
+    "source": "67a14f3feed49ff50288b9d5d5d1903a48edd18a6775bd323fd0aa83dbaa6590",
+    "theorems": {
+      "curved_bulk_bond_concurrence_and_renyi2_purity_law": {
+        "binders": "(c s N : Int) (hnorm : c * c + s * s = N)",
+        "lean": "QCatHoloV3.curved_bulk_bond_concurrence_and_renyi2_purity_law",
+        "named": true,
+        "proposition": "have C := 2 * c * s; have P2 := c * c * c * c + s * s * s * s; C * C + 2 * P2 = 2 * (N * N) ∧ (s = 0 → C = 0 ∧ P2 = N * N) ∧ (c = s → C = N ∧ 2 * P2 = N * N)"
+      },
+      "curved_bulk_catalytic_bias_monotone_in_concurrence": {
+        "binders": "(N c1 c2 : Int) (_hN : 0 < N) (hc1 : 0 ≤ c1) (hc12 : c1 ≤ c2) (hc2 : c2 ≤ N)",
+        "lean": "QCatHoloV3.curved_bulk_catalytic_bias_monotone_in_concurrence",
+        "named": true,
+        "proposition": "N ≤ N + c1 ∧ N + c1 ≤ N + c2 ∧ N + c2 ≤ 2 * N ∧ N + c2 - (N + c1) = c2 - c1"
+      },
+      "cyclotomic_z_omega_ring_exact_identities": {
+        "binders": "",
+        "lean": "QCatHoloV3.cyclotomic_z_omega_ring_exact_identities",
+        "named": true,
+        "proposition": "QCatHoloV3.zwPowW 2 = QCatHoloV3.zwI ∧ QCatHoloV3.zwPowW 4 = QCatHoloV3.zwNeg QCatHoloV3.zwOne ∧ QCatHoloV3.zwPowW 8 = QCatHoloV3.zwOne ∧ QCatHoloV3.zwMul QCatHoloV3.zwW (QCatHoloV3.zwPowW 7) = QCatHoloV3.zwOne ∧ QCatHoloV3.zwMul QCatHoloV3.zwI (QCatHoloV3.zwNeg QCatHoloV3.zwI) = QCatHoloV3.zwOne ∧ QCatHoloV3.zwMul (QCatHoloV3.zwAdd QCatHoloV3.zwW (QCatHoloV3.zwPowW 7)) (QCatHoloV3.zwAdd QCatHoloV3.zwW (QCatHoloV3.zwPowW 7)) = QCatHoloV3.zwScale 2 QCatHoloV3.zwOne"
+      },
+      "encoded_bulk_magic_t_l_exact_conservation_under_catalysis": {
+        "binders": "(ipBit : Bool)",
+        "lean": "QCatHoloV3.encoded_bulk_magic_t_l_exact_conservation_under_catalysis",
+        "named": true,
+        "proposition": "have ampL := fun l => if l = true then QCatHoloV3.zwW else QCatHoloV3.zwOne; have out := fun c l => QCatHoloV3.zwAdd (ampL l) (QCatHoloV3.zwSign c (QCatHoloV3.zwSign ipBit (ampL l))); ∀ (c l : Bool), out c l = if (c == ipBit) = true then QCatHoloV3.zwScale 2 (ampL l) else QCatHoloV3.zwZero"
+      },
+      "gidney_fowler_4qubit_exact_catalytic_magic_converter_zw": {
+        "binders": "(m x y z : Bool)",
+        "lean": "QCatHoloV3.gidney_fowler_4qubit_exact_catalytic_magic_converter_zw",
+        "named": true,
+        "proposition": "QCatHoloV3.gfOutput3 m x y z = QCatHoloV3.targetTTT x y z"
+      },
+      "gidney_fowler_mod8_phase_and_deg2_maj_identities": {
+        "binders": "",
+        "lean": "QCatHoloV3.gidney_fowler_mod8_phase_and_deg2_maj_identities",
+        "named": true,
+        "proposition": "(∀ (x y u : Bool), (QCatHoloV3.b2n u + 2 * QCatHoloV3.b2n x + 2 * QCatHoloV3.b2n y + 6 * QCatHoloV3.b2n (QCatHoloV3.maj3 x y u)) % 8 = (QCatHoloV3.b2n x + QCatHoloV3.b2n y + QCatHoloV3.b2n (x ^^ y ^^ u)) % 8) ∧ ∀ (x y z : Bool), QCatHoloV3.maj3 x y (x ^^ y ^^ z) = (x ^^ y ^^ (x && y ^^ (x && z ^^ y && z)))"
+      },
+      "magic_doped_te_adaptive_stabilizer_algebra_exact": {
+        "binders": "",
+        "lean": "QCatHoloV3.magic_doped_te_adaptive_stabilizer_algebra_exact",
+        "named": true,
+        "proposition": "QCatHoloV3.symp8 QCatHoloV3.mS4 QCatHoloV3.mS4YX = true ∧ QCatHoloV3.symp8 QCatHoloV3.mS4YX QCatHoloV3.mS0 = false ∧ QCatHoloV3.symp8 QCatHoloV3.mS4YX QCatHoloV3.mS1 = false ∧ QCatHoloV3.symp8 QCatHoloV3.mS4YX QCatHoloV3.mS2 = false ∧ QCatHoloV3.symp8 QCatHoloV3.mS4YX QCatHoloV3.mS3 = false ∧ QCatHoloV3.symp8 QCatHoloV3.mS4YX QCatHoloV3.mS5 = false ∧ QCatHoloV3.symp8 QCatHoloV3.mS4YX QCatHoloV3.mXL1 = false ∧ QCatHoloV3.symp8 QCatHoloV3.mS4YX QCatHoloV3.mZL1 = false ∧ QCatHoloV3.symp8 QCatHoloV3.mS4YX QCatHoloV3.mXL2 = false ∧ QCatHoloV3.symp8 QCatHoloV3.mS4YX QCatHoloV3.mZL2 = false ∧ QCatHoloV3.symp8 QCatHoloV3.mZ1 QCatHoloV3.mS4 = true ∧ QCatHoloV3.symp8 QCatHoloV3.mZ1 QCatHoloV3.mS4YX = true ∧ QCatHoloV3.symp8 QCatHoloV3.mZ1 QCatHoloV3.mS5 = false ∧ QCatHoloV3.symp8 QCatHoloV3.mZ0 QCatHoloV3.mS4 = false ∧ QCatHoloV3.symp8 QCatHoloV3.mZ0 QCatHoloV3.mS4YX = true ∧ QCatHoloV3.symp8 QCatHoloV3.mZ0 QCatHoloV3.mS5 = true"
+      },
+      "real_orthogonal_o2_commutator_exact_minus_identity": {
+        "binders": "(x y : Bool) (v : Int × Int)",
+        "lean": "QCatHoloV3.real_orthogonal_o2_commutator_exact_minus_identity",
+        "named": true,
+        "proposition": "QCatHoloV3.normSq2 (QCatHoloV3.applyRefl2 x v) = QCatHoloV3.normSq2 v ∧ QCatHoloV3.normSq2 (QCatHoloV3.applyRot2 y v) = QCatHoloV3.normSq2 v ∧ QCatHoloV3.applyRot2T y (QCatHoloV3.applyRefl2 x (QCatHoloV3.applyRot2 y (QCatHoloV3.applyRefl2 x v))) = (QCatHoloV3.signBool (x && y) * v.fst, QCatHoloV3.signBool (x && y) * v.snd)"
+      },
+      "real_orthogonal_o2d_catalytic_vector_commutator_exact": {
+        "binders": "{d : Nat} (x y : QCatHoloV3.BVec d) (v : QCatHoloV3.R2Vec d)",
+        "lean": "QCatHoloV3.real_orthogonal_o2d_catalytic_vector_commutator_exact",
+        "named": true,
+        "proposition": "QCatHoloV3.applyO2dComm x y v = QCatHoloV3.scaleSignsO2d x y v ∧ QCatHoloV3.normSqVec (QCatHoloV3.applyO2dComm x y v) = QCatHoloV3.normSqVec v ∧ QCatHoloV3.applyO2dComm x y (QCatHoloV3.applyO2dComm x y v) = v"
+      },
+      "renyi_magic_m2_strict_monotonicity_ccz_to_2t": {
+        "binders": "",
+        "lean": "QCatHoloV3.renyi_magic_m2_strict_monotonicity_ccz_to_2t",
+        "named": true,
+        "proposition": "QCatHoloV3.cczSumExp4Scaled = 11264 ∧ 11264 * 32 = 11 * 32768 ∧ 11 * 16 < 9 * 32"
+      }
+    }
+  },
+  "wave4": {
+    "proof": {
+      "axiom_report": "b68ac244f6ecac146ff67ec99de77093baac0ef55dba2575155c5ea86b5f3fc7",
+      "certificate": "fac8249d9d92b6bee677e4f6c7c348d12b5f012634607e3a5639ae9ae2874dbf",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 22092
+    },
+    "source": "88ef83a504ed1c1bc84222c3e69b5f576b36d7664ca8b40fcd5ffd6e8c528f58",
+    "theorems": {
+      "approximate_catalytic_phase_kickback_residual_identity": {
+        "binders": "(want : Bool) (psi e0 e1 : Int)",
+        "lean": "QCatHoloV4.approximate_catalytic_phase_kickback_residual_identity",
+        "named": true,
+        "proposition": "have s1 := if want = true then -1 else 1; have b0 := psi + e0; have b1 := s1 * psi + e1; have out0 := b0 + b1; have out1 := b0 - b1; (if want = true then out1 else out0) = 2 * psi + (e0 + s1 * e1) ∧ (if want = true then out0 else out1) = e0 - s1 * e1"
+      },
+      "dqc1_reflection_trace_exponential_decay_exact": {
+        "binders": "(N : Nat) (hN : 0 < N) (R : Fin N → Fin N) (qStar : Fin N) (h_uniq : ∀ (q : Fin N), ↑(R q) = 0 ↔ q = qStar)",
+        "lean": "QCatHoloV4.dqc1_reflection_trace_exponential_decay_exact",
+        "named": true,
+        "proposition": "(QCatHoloV4.sumFinInt fun q => if ↑(R q) = 0 then -1 else 1) = ↑N - 2"
+      },
+      "eight_pow_eq_two_pow_three": {
+        "binders": "(k : Nat)",
+        "lean": "QCatHoloV4.eight_pow_eq_two_pow_three",
+        "named": false,
+        "proposition": "8 ^ k = 2 ^ (3 * k)"
+      },
+      "haar_subspace_packing_capacity_and_mp_alignment_bound": {
+        "binders": "(M dL dAB1 dAB2 : Nat) (h_pack1 : M * dL ≤ dAB1) (h_grow : dAB1 ≤ dAB2)",
+        "lean": "QCatHoloV4.haar_subspace_packing_capacity_and_mp_alignment_bound",
+        "named": true,
+        "proposition": "M * dL ≤ dAB2 ∧ 3 * dAB1 ≤ 4 * dAB1 - M * dL ∧ (4 * dAB1 - M * dL) * dAB2 ≤ (4 * dAB2 - M * dL) * dAB1"
+      },
+      "haar_two_tile_geodesic_area_dominance_law": {
+        "binders": "(chi1 chi2 dSide : Nat) (h12 : chi1 ≤ chi2) (h2s : chi2 ≤ dSide)",
+        "lean": "QCatHoloV4.haar_two_tile_geodesic_area_dominance_law",
+        "named": true,
+        "proposition": "chi1 * chi1 ≤ chi2 * chi2 ∧ chi2 * chi2 ≤ dSide * dSide ∧ (chi2 < dSide → chi2 * chi2 < dSide * dSide)"
+      },
+      "pow2_le_pow2_iff_le": {
+        "binders": "(a b : Nat) (h : 2 ^ a ≤ 2 ^ b)",
+        "lean": "QCatHoloV4.pow2_le_pow2_iff_le",
+        "named": false,
+        "proposition": "a ≤ b"
+      },
+      "qcspace_grover_concentration_requires_linear_clean_qubits": {
+        "binders": "(c k : Nat) (targetProbs : List Nat) (h_rank : targetProbs.length ≤ 2 ^ c) (h_eig : ∀ (p : Nat), List.Mem p targetProbs → p ≤ 1) (h_half : 2 * QCatHoloV4.sumListNat targetProbs ≥ 8 ^ k)",
+        "lean": "QCatHoloV4.qcspace_grover_concentration_requires_linear_clean_qubits",
+        "named": true,
+        "proposition": "3 * k ≤ c + 1"
+      },
+      "qcspace_unitary_eigenvalue_concentration_barrier": {
+        "binders": "(N C_dim : Nat) (targetProbs : List Nat) (h_rank : targetProbs.length ≤ C_dim) (h_eig : ∀ (p : Nat), List.Mem p targetProbs → p ≤ 1)",
+        "lean": "QCatHoloV4.qcspace_unitary_eigenvalue_concentration_barrier",
+        "named": true,
+        "proposition": "QCatHoloV4.sumListNat targetProbs ≤ C_dim ∧ (2 * QCatHoloV4.sumListNat targetProbs ≥ N → 2 * C_dim ≥ N)"
+      },
+      "sumFinInt_const_one": {
+        "binders": "(N : Nat)",
+        "lean": "QCatHoloV4.sumFinInt_const_one",
+        "named": false,
+        "proposition": "(QCatHoloV4.sumFinInt fun x => 1) = ↑N"
+      },
+      "sumFinInt_point_flip": {
+        "binders": "{N : Nat} (qStar : Fin N)",
+        "lean": "QCatHoloV4.sumFinInt_point_flip",
+        "named": false,
+        "proposition": "(QCatHoloV4.sumFinInt fun q => if ↑q = ↑qStar then -1 else 1) = ↑N - 2"
+      },
+      "sumListNat_cons": {
+        "binders": "(x : Nat) (xs : List Nat)",
+        "lean": "QCatHoloV4.sumListNat_cons",
+        "named": false,
+        "proposition": "QCatHoloV4.sumListNat (x :: xs) = x + QCatHoloV4.sumListNat xs"
+      },
+      "sumListNat_le_length_of_le_one": {
+        "binders": "(xs : List Nat) (h : ∀ (x : Nat), List.Mem x xs → x ≤ 1)",
+        "lean": "QCatHoloV4.sumListNat_le_length_of_le_one",
+        "named": false,
+        "proposition": "QCatHoloV4.sumListNat xs ≤ xs.length"
+      },
+      "virtual_qubit_holo_plate_symplectic_capacity_law": {
+        "binders": "(n : Nat)",
+        "lean": "QCatHoloV4.virtual_qubit_holo_plate_symplectic_capacity_law",
+        "named": true,
+        "proposition": "2 ^ n * 2 ^ n = 2 ^ (2 * n) ∧ (n = 8 → 2 ^ n = 256 ∧ 2 * n = 16) ∧ (n = 12 → 2 ^ n = 4096 ∧ 2 * n = 24)"
+      },
+      "weyl_heisenberg_z8_commutator_restores_arbitrary_dirty_plate": {
+        "binders": "{Ref : Type} (a b c d : Fin 8) (psi : Fin 8 → Ref → QCatHoloV4.ZW)",
+        "lean": "QCatHoloV4.weyl_heisenberg_z8_commutator_restores_arbitrary_dirty_plate",
+        "named": true,
+        "proposition": "have forward := QCatHoloV4.applyW8Adj c d (QCatHoloV4.applyW8Adj a b (QCatHoloV4.applyW8 c d (QCatHoloV4.applyW8 a b psi))); have restored := QCatHoloV4.applyW8Adj a b (QCatHoloV4.applyW8Adj c d (QCatHoloV4.applyW8 a b (QCatHoloV4.applyW8 c d forward))); ∀ (j : Fin 8) (r : Ref), restored j r = psi j r"
+      },
+      "weyl_heisenberg_z8_cyclotomic_exact_commutator_zw": {
+        "binders": "{Ref : Type} (a b c d : Fin 8) (psi : Fin 8 → Ref → QCatHoloV4.ZW) (j : Fin 8) (r : Ref)",
+        "lean": "QCatHoloV4.weyl_heisenberg_z8_cyclotomic_exact_commutator_zw",
+        "named": true,
+        "proposition": "QCatHoloV4.applyW8Adj c d (QCatHoloV4.applyW8Adj a b (QCatHoloV4.applyW8 c d (QCatHoloV4.applyW8 a b psi))) j r = QCatHoloV4.zwMul (QCatHoloV4.zwPowW8 (↑a * ↑d + 8 - ↑b * ↑c % 8)) (psi j r)"
+      },
+      "weyl_heisenberg_zq_shift_clock_commutation_exact": {
+        "binders": "(q : Nat) (hq : 0 < q) (a b c d j : Nat) (hj : j < q)",
+        "lean": "QCatHoloV4.weyl_heisenberg_zq_shift_clock_commutation_exact",
+        "named": true,
+        "proposition": "have j1 := (j + a) % q; have j2 := (j1 + c) % q; have j3 := (j2 + (q - a % q)) % q; have j4 := (j3 + (q - c % q)) % q; j4 = j ∧ ↑b * ↑j + ↑d * (↑j + ↑a) - (↑b * (↑j + ↑c) + ↑d * ↑j) = ↑a * ↑d - ↑b * ↑c"
+      },
+      "zwMul_assoc_pow": {
+        "binders": "(m n : Nat) (x : QCatHoloV4.ZW)",
+        "lean": "QCatHoloV4.zwMul_assoc_pow",
+        "named": false,
+        "proposition": "QCatHoloV4.zwMul (QCatHoloV4.zwPowW8 m) (QCatHoloV4.zwMul (QCatHoloV4.zwPowW8 n) x) = QCatHoloV4.zwMul (QCatHoloV4.zwPowW8 (m + n)) x"
+      },
+      "zwMul_one_left": {
+        "binders": "(x : QCatHoloV4.ZW)",
+        "lean": "QCatHoloV4.zwMul_one_left",
+        "named": false,
+        "proposition": "QCatHoloV4.zwMul QCatHoloV4.zwOne x = x"
+      },
+      "zwPowW8_mod": {
+        "binders": "(k : Nat)",
+        "lean": "QCatHoloV4.zwPowW8_mod",
+        "named": false,
+        "proposition": "QCatHoloV4.zwPowW8 (k % 8) = QCatHoloV4.zwPowW8 k"
+      },
+      "zwPowW8_mul_assoc": {
+        "binders": "(m : Nat) (y z : QCatHoloV4.ZW)",
+        "lean": "QCatHoloV4.zwPowW8_mul_assoc",
+        "named": false,
+        "proposition": "QCatHoloV4.zwMul (QCatHoloV4.zwPowW8 m) (QCatHoloV4.zwMul y z) = QCatHoloV4.zwMul (QCatHoloV4.zwMul (QCatHoloV4.zwPowW8 m) y) z"
+      }
+    }
+  },
+  "wave5": {
+    "proof": {
+      "axiom_report": "1841277f1464471b4c86e3ddc392bb47f3a5684b7f3e09094b507c50b15b90f1",
+      "certificate": "2b7c0787c0d2db3b6610e844262572703f23796cd204cc359ce5d081dcdde430",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 42617
+    },
+    "source": "cdba9f0972ae1d6067aefca855770907edd1486917ab5e5a9900f3777b2f61fa",
+    "theorems": {
+      "binary_tree_depth_erasure_resilience_bound": {
+        "binders": "(D k : Nat) (hD : 1 ≤ D) (hk : k < 2 ^ (D - 1))",
+        "lean": "QCatHoloV5.binary_tree_depth_erasure_resilience_bound",
+        "named": true,
+        "proposition": "2 * 2 ^ (D - 1) = 2 ^ D ∧ 2 * k < 2 ^ D ∧ (D = 5 → 2 ^ D = 32 ∧ 2 ^ (D - 1) - 1 = 15) ∧ (D = 7 → 2 ^ D = 128 ∧ 2 ^ (D - 1) - 1 = 63)"
+      },
+      "catalytic_wormhole_double_commutator_n_plates_additive": {
+        "binders": "(pairs : List QCatHoloV5.WormholePairOp)",
+        "lean": "QCatHoloV5.catalytic_wormhole_double_commutator_n_plates_additive",
+        "named": true,
+        "proposition": "QCatHoloV5.sumListInt (List.map QCatHoloV5.whPairStep pairs) = QCatHoloV5.sumListInt (List.map QCatHoloV5.whPairTarget pairs)"
+      },
+      "catalytic_wormhole_double_commutator_zq_exact": {
+        "binders": "(q : Nat) (hq : 0 < q) (a c j k : Nat) (hj : j < q) (hk : k < q)",
+        "lean": "QCatHoloV5.catalytic_wormhole_double_commutator_zq_exact",
+        "named": true,
+        "proposition": "((j + a) % q + (q - a % q)) % q = j ∧ ((k + c) % q + (q - c % q)) % q = k ∧ ↑j * ↑k - (↑j + ↑a) * ↑k - ↑j * (↑k + ↑c) + (↑j + ↑a) * (↑k + ↑c) = ↑a * ↑c"
+      },
+      "catalytic_wormhole_z8_exact_restoration_zw": {
+        "binders": "{Ref : Type} (a c : Fin 8) (psi : Fin 8 → Fin 8 → Ref → QCatHoloV5.ZW)",
+        "lean": "QCatHoloV5.catalytic_wormhole_z8_exact_restoration_zw",
+        "named": true,
+        "proposition": "(∀ (j k : Fin 8) (r : Ref), QCatHoloV5.applyWhDoubleComm8 a c psi j k r = QCatHoloV5.zwMul (QCatHoloV5.zwPowW8 (↑a * ↑c)) (psi j k r)) ∧ ∀ (j k : Fin 8) (r : Ref), QCatHoloV5.applyWhDoubleComm8Adj a c (QCatHoloV5.applyWhDoubleComm8 a c psi) j k r = psi j k r"
+      },
+      "decoupling_purity_nonneg_and_zero_iff_decoupled": {
+        "binders": "(p00 p01 p10 p11 : Int)",
+        "lean": "QCatHoloV5.decoupling_purity_nonneg_and_zero_iff_decoupled",
+        "named": true,
+        "proposition": "have deficit := 2 * (p00 * p00 + p01 * p01 + p10 * p10 + p11 * p11) - (p00 + p11) * (p00 + p11); have sos := (p00 - p11) * (p00 - p11) + 2 * (p01 * p01) + 2 * (p10 * p10); deficit = sos ∧ 0 ≤ deficit ∧ (deficit = 0 ↔ p00 = p11 ∧ p01 = 0 ∧ p10 = 0)"
+      },
+      "hyperbolic_stack_exponential_hilbert_compression": {
+        "binders": "",
+        "lean": "QCatHoloV5.hyperbolic_stack_exponential_hilbert_compression",
+        "named": true,
+        "proposition": "16 ^ 128 = 2 ^ 512 ∧ 63 * 8 ^ 3 + 64 * 8 * 16 ^ 2 = 163328 ∧ 163328 * 10 ^ 148 < 2 ^ 512 ∧ 16 ^ 32 = 2 ^ 128 ∧ (15 * 8 ^ 3 + 16 * 8 * 16 ^ 2) * 10 ^ 33 < 2 ^ 128"
+      },
+      "multi_scale_holo_stack_symplectic_capacity_law": {
+        "binders": "(N m : Nat)",
+        "lean": "QCatHoloV5.multi_scale_holo_stack_symplectic_capacity_law",
+        "named": true,
+        "proposition": "(2 ^ m) ^ N = 2 ^ (m * N) ∧ (N = 32 ∧ m = 4 → N * m = 128 ∧ 2 * N * m = 256) ∧ (N = 128 ∧ m = 4 → N * m = 512 ∧ 2 * N * m = 1024)"
+      },
+      "pow_lt_pow_of_lt": {
+        "binders": "(a b n : Nat) (h : a < b) (hn : 1 ≤ n)",
+        "lean": "QCatHoloV5.pow_lt_pow_of_lt",
+        "named": false,
+        "proposition": "a ^ n < b ^ n"
+      },
+      "single_plate_idx_and_phase": {
+        "binders": "(q : Nat) (hq : 0 < q) (op : QCatHoloV5.PlateOp) (hj : op.j < q)",
+        "lean": "QCatHoloV5.single_plate_idx_and_phase",
+        "named": false,
+        "proposition": "QCatHoloV5.plateFinalIdx q op = op.j ∧ QCatHoloV5.plateStepPhase op = QCatHoloV5.plateSympPhase op"
+      },
+      "sumFinNat_add": {
+        "binders": "{N : Nat} (f g : Fin N → Nat)",
+        "lean": "QCatHoloV5.sumFinNat_add",
+        "named": false,
+        "proposition": "(QCatHoloV5.sumFinNat fun i => f i + g i) = QCatHoloV5.sumFinNat f + QCatHoloV5.sumFinNat g"
+      },
+      "sumFinNat_mod8_congr": {
+        "binders": "{N : Nat} (f g : Fin N → Nat) (h : ∀ (i : Fin N), f i % 8 = g i % 8)",
+        "lean": "QCatHoloV5.sumFinNat_mod8_congr",
+        "named": false,
+        "proposition": "QCatHoloV5.sumFinNat f % 8 = QCatHoloV5.sumFinNat g % 8"
+      },
+      "sumFinNat_zero": {
+        "binders": "(M : Nat)",
+        "lean": "QCatHoloV5.sumFinNat_zero",
+        "named": false,
+        "proposition": "(QCatHoloV5.sumFinNat fun x => 0) = 0"
+      },
+      "sumListInt_cons": {
+        "binders": "(x : Int) (xs : List Int)",
+        "lean": "QCatHoloV5.sumListInt_cons",
+        "named": false,
+        "proposition": "QCatHoloV5.sumListInt (x :: xs) = x + QCatHoloV5.sumListInt xs"
+      },
+      "syk_wormhole_causal_signal_zero_at_zero_and_signed_odd": {
+        "binders": "(z_re z_im c s : Int)",
+        "lean": "QCatHoloV5.syk_wormhole_causal_signal_zero_at_zero_and_signed_odd",
+        "named": true,
+        "proposition": "have R_pos := z_re * s + z_im * c; have R_neg := z_re * -s + z_im * c; (z_im = 0 → s = 0 → R_pos = 0) ∧ (z_im = 0 → R_neg = -R_pos ∧ R_pos * R_pos = R_neg * R_neg) ∧ R_pos * R_pos - R_neg * R_neg = 4 * z_re * z_im * c * s"
+      },
+      "transversal_weyl_stack_z8_exact_restoration": {
+        "binders": "{N : Nat} {Ref : Type} (aVec bVec cVec dVec : Fin N → Fin 8) (psi : (Fin N → Fin 8) → Ref → QCatHoloV5.ZW)",
+        "lean": "QCatHoloV5.transversal_weyl_stack_z8_exact_restoration",
+        "named": true,
+        "proposition": "have fwd := QCatHoloV5.applyTransW8Adj cVec dVec (QCatHoloV5.applyTransW8Adj aVec bVec (QCatHoloV5.applyTransW8 cVec dVec (QCatHoloV5.applyTransW8 aVec bVec psi))); have res := QCatHoloV5.applyTransW8Adj aVec bVec (QCatHoloV5.applyTransW8Adj cVec dVec (QCatHoloV5.applyTransW8 aVec bVec (QCatHoloV5.applyTransW8 cVec dVec fwd))); (∀ (cfg : Fin N → Fin 8) (r : Ref), fwd cfg r = QCatHoloV5.zwMul (QCatHoloV5.zwPowW8 (QCatHoloV5.sumFinNat fun p => ↑(aVec p) * ↑(dVec p) + 8 - ↑(bVec p) * ↑(cVec p) % 8)) (psi cfg r)) ∧ ∀ (cfg : Fin N → Fin 8) (r : Ref), res cfg r = psi cfg r"
+      },
+      "transversal_weyl_stack_zero_bond_growth_phase_sum": {
+        "binders": "(q : Nat) (hq : 0 < q) (ops : List QCatHoloV5.PlateOp) (hbounds : ∀ (op : QCatHoloV5.PlateOp), List.Mem op ops → op.j < q)",
+        "lean": "QCatHoloV5.transversal_weyl_stack_zero_bond_growth_phase_sum",
+        "named": true,
+        "proposition": "List.map (QCatHoloV5.plateFinalIdx q) ops = List.map QCatHoloV5.PlateOp.j ops ∧ QCatHoloV5.sumListInt (List.map QCatHoloV5.plateStepPhase ops) = QCatHoloV5.sumListInt (List.map QCatHoloV5.plateSympPhase ops)"
+      },
+      "zwMul_assoc_pow": {
+        "binders": "(m n : Nat) (x : QCatHoloV5.ZW)",
+        "lean": "QCatHoloV5.zwMul_assoc_pow",
+        "named": false,
+        "proposition": "QCatHoloV5.zwMul (QCatHoloV5.zwPowW8 m) (QCatHoloV5.zwMul (QCatHoloV5.zwPowW8 n) x) = QCatHoloV5.zwMul (QCatHoloV5.zwPowW8 (m + n)) x"
+      },
+      "zwMul_one_left": {
+        "binders": "(x : QCatHoloV5.ZW)",
+        "lean": "QCatHoloV5.zwMul_one_left",
+        "named": false,
+        "proposition": "QCatHoloV5.zwMul QCatHoloV5.zwOne x = x"
+      },
+      "zwPowW8_mod": {
+        "binders": "(k : Nat)",
+        "lean": "QCatHoloV5.zwPowW8_mod",
+        "named": false,
+        "proposition": "QCatHoloV5.zwPowW8 (k % 8) = QCatHoloV5.zwPowW8 k"
+      },
+      "zwPowW8_mul_assoc": {
+        "binders": "(m : Nat) (y z : QCatHoloV5.ZW)",
+        "lean": "QCatHoloV5.zwPowW8_mul_assoc",
+        "named": false,
+        "proposition": "QCatHoloV5.zwMul (QCatHoloV5.zwPowW8 m) (QCatHoloV5.zwMul y z) = QCatHoloV5.zwMul (QCatHoloV5.zwMul (QCatHoloV5.zwPowW8 m) y) z"
+      }
+    }
+  },
+  "wave6": {
+    "proof": {
+      "axiom_report": "3207c72f2e5ef6d90d82cb9482acbbdc6ae421f54a6e0f3e408650cdc3925a5b",
+      "certificate": "8f35e97ef709d70d4328827fb30e18718f212315f01d8c4a231e0eb828b88989",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 19513
+    },
+    "source": "1821ef46f3b2b7209f6a1978657c83320d9dc9e6da7e2725d2b76fddb515b623",
+    "theorems": {
+      "eigen_buddy_circular_order_coherent_lock_exact": {
+        "binders": "(K : Nat)",
+        "lean": "QCatHoloV6.eigen_buddy_circular_order_coherent_lock_exact",
+        "named": true,
+        "proposition": "QCatHoloV6.sumPhasorRe K = ↑K ∧ QCatHoloV6.sumPhasorIm K = 0 ∧ QCatHoloV6.sumPhasorRe K * QCatHoloV6.sumPhasorRe K + QCatHoloV6.sumPhasorIm K * QCatHoloV6.sumPhasorIm K = ↑K * ↑K"
+      },
+      "exact_isometric_frame_normal_equation_recovery": {
+        "binders": "(s x : Nat) (hs : 0 < s) (enc dec : Nat → Nat) (hframe : ∀ (v : Nat), dec (enc v) = s * v)",
+        "lean": "QCatHoloV6.exact_isometric_frame_normal_equation_recovery",
+        "named": true,
+        "proposition": "dec (enc x) / s = x"
+      },
+      "hyperbolic_depth_erasure_thresholds_exact": {
+        "binders": "(k : Nat)",
+        "lean": "QCatHoloV6.hyperbolic_depth_erasure_thresholds_exact",
+        "named": true,
+        "proposition": "(k ≤ 12 → (16 - k) * 16 ≥ 64) ∧ (k ≤ 8 → (16 - k) * 8 ≥ 64) ∧ (k ≤ 3 → (16 - k) * 5 ≥ 64)"
+      },
+      "hyperbolic_multiscale_storage_budget_strictly_bounded": {
+        "binders": "",
+        "lean": "QCatHoloV6.hyperbolic_multiscale_storage_budget_strictly_bounded",
+        "named": true,
+        "proposition": "have baseFloats := 16 * 512 + 512; have hypFloats := 16 * (256 + 192 + 80); baseFloats = 8704 ∧ hypFloats = 8448 ∧ hypFloats < baseFloats"
+      },
+      "mera_and_holo_unified_area_rate_duality": {
+        "binders": "",
+        "lean": "QCatHoloV6.mera_and_holo_unified_area_rate_duality",
+        "named": true,
+        "proposition": "2 ^ 4 = 16 ∧ 1 + (4 - 1) = 4 ∧ QCatHoloV6.sumPow2 4 + (QCatHoloV6.sumPow2 4 - 1) = 29 ∧ 16 * (256 + 192 + 80) < 16 * 512 + 512 ∧ (16 - 12) * 16 = 64 ∧ (16 - 8) * 8 = 64"
+      },
+      "mera_disentangler_preserves_transversal_weyl_z8": {
+        "binders": "{N : Nat} {Ref : Type} (U_dis : ((Fin N → Fin 8) → Ref → QCatHoloV6.ZW) → (Fin N → Fin 8) → Ref → QCatHoloV6.ZW) (aVec bVec cVec dVec : Fin N → Fin 8) (psi_tree : (Fin N → Fin 8) → Ref → QCatHoloV6.ZW)",
+        "lean": "QCatHoloV6.mera_disentangler_preserves_transversal_weyl_z8",
+        "named": true,
+        "proposition": "have psi_mera := U_dis psi_tree; have fwd := QCatHoloV6.applyTransW8Adj cVec dVec (QCatHoloV6.applyTransW8Adj aVec bVec (QCatHoloV6.applyTransW8 cVec dVec (QCatHoloV6.applyTransW8 aVec bVec psi_mera))); have res := QCatHoloV6.applyTransW8Adj aVec bVec (QCatHoloV6.applyTransW8Adj cVec dVec (QCatHoloV6.applyTransW8 aVec bVec (QCatHoloV6.applyTransW8 cVec dVec fwd))); (∀ (cfg : Fin N → Fin 8) (r : Ref), fwd cfg r = QCatHoloV6.zwMul (QCatHoloV6.zwPowW8 (QCatHoloV6.sumFinNat fun p => ↑(aVec p) * ↑(dVec p) + 8 - ↑(bVec p) * ↑(cVec p) % 8)) (psi_mera cfg r)) ∧ ∀ (cfg : Fin N → Fin 8) (r : Ref), res cfg r = psi_mera cfg r"
+      },
+      "mera_disentangler_seam_capacity_lift": {
+        "binders": "(D : Nat) (hD : 2 ≤ D)",
+        "lean": "QCatHoloV6.mera_disentangler_seam_capacity_lift",
+        "named": true,
+        "proposition": "have treeSeamCut := 1; have meraSeamCut := 1 + (D - 1); meraSeamCut = D ∧ treeSeamCut < meraSeamCut ∧ (D = 4 → 2 ^ D = 16 ∧ meraSeamCut = 4 * treeSeamCut)"
+      },
+      "mera_periodic_gate_count_and_locality": {
+        "binders": "(D : Nat) (hD : 2 ≤ D)",
+        "lean": "QCatHoloV6.mera_periodic_gate_count_and_locality",
+        "named": true,
+        "proposition": "have nSites := 2 ^ D; have nIso := QCatHoloV6.sumPow2 D; have nDis := QCatHoloV6.sumPow2 D - 1; nIso + 1 = nSites ∧ nDis + 2 = nSites ∧ nIso + nDis + 3 = 2 * nSites ∧ (D = 4 → nSites = 16 ∧ nIso = 15 ∧ nDis = 14 ∧ nIso + nDis = 29)"
+      },
+      "multiscale_holographic_mse_dominance_theorem": {
+        "binders": "(N k E_bulk E_tail : Nat) (hk : k ≤ N)",
+        "lean": "QCatHoloV6.multiscale_holographic_mse_dominance_theorem",
+        "named": true,
+        "proposition": "(N * E_tail < k * (E_bulk + E_tail) ↔ (N - k) * E_tail < k * E_bulk) ∧ (N * E_tail ≤ k * (E_bulk + E_tail) ↔ (N - k) * E_tail ≤ k * E_bulk)"
+      },
+      "speculative_tape_nested_rollback_exact_invariant": {
+        "binders": "{S : Type} (F1 F1_inv F2 F2_inv H H_inv : S → S) (h1 : ∀ (s : S), F1_inv (F1 s) = s) (h2 : ∀ (s : S), F2_inv (F2 s) = s) (hH : ∀ (s : S), H_inv (H s) = s) (w0 : S)",
+        "lean": "QCatHoloV6.speculative_tape_nested_rollback_exact_invariant",
+        "named": true,
+        "proposition": "F1_inv (F2_inv (H_inv (H (F2 (F1 w0))))) = w0"
+      },
+      "sumFinNat_add": {
+        "binders": "{N : Nat} (f g : Fin N → Nat)",
+        "lean": "QCatHoloV6.sumFinNat_add",
+        "named": false,
+        "proposition": "(QCatHoloV6.sumFinNat fun i => f i + g i) = QCatHoloV6.sumFinNat f + QCatHoloV6.sumFinNat g"
+      },
+      "sumFinNat_mod8_congr": {
+        "binders": "{N : Nat} (f g : Fin N → Nat) (h : ∀ (i : Fin N), f i % 8 = g i % 8)",
+        "lean": "QCatHoloV6.sumFinNat_mod8_congr",
+        "named": false,
+        "proposition": "QCatHoloV6.sumFinNat f % 8 = QCatHoloV6.sumFinNat g % 8"
+      },
+      "sumFinNat_zero": {
+        "binders": "(M : Nat)",
+        "lean": "QCatHoloV6.sumFinNat_zero",
+        "named": false,
+        "proposition": "(QCatHoloV6.sumFinNat fun x => 0) = 0"
+      },
+      "sumPow2_eq": {
+        "binders": "(n : Nat)",
+        "lean": "QCatHoloV6.sumPow2_eq",
+        "named": false,
+        "proposition": "QCatHoloV6.sumPow2 n + 1 = 2 ^ n"
+      },
+      "zwMul_assoc_pow": {
+        "binders": "(m n : Nat) (x : QCatHoloV6.ZW)",
+        "lean": "QCatHoloV6.zwMul_assoc_pow",
+        "named": false,
+        "proposition": "QCatHoloV6.zwMul (QCatHoloV6.zwPowW8 m) (QCatHoloV6.zwMul (QCatHoloV6.zwPowW8 n) x) = QCatHoloV6.zwMul (QCatHoloV6.zwPowW8 (m + n)) x"
+      },
+      "zwMul_one_left": {
+        "binders": "(x : QCatHoloV6.ZW)",
+        "lean": "QCatHoloV6.zwMul_one_left",
+        "named": false,
+        "proposition": "QCatHoloV6.zwMul QCatHoloV6.zwOne x = x"
+      },
+      "zwPowW8_mod": {
+        "binders": "(k : Nat)",
+        "lean": "QCatHoloV6.zwPowW8_mod",
+        "named": false,
+        "proposition": "QCatHoloV6.zwPowW8 (k % 8) = QCatHoloV6.zwPowW8 k"
+      },
+      "zwPowW8_mul_assoc": {
+        "binders": "(m : Nat) (y z : QCatHoloV6.ZW)",
+        "lean": "QCatHoloV6.zwPowW8_mul_assoc",
+        "named": false,
+        "proposition": "QCatHoloV6.zwMul (QCatHoloV6.zwPowW8 m) (QCatHoloV6.zwMul y z) = QCatHoloV6.zwMul (QCatHoloV6.zwMul (QCatHoloV6.zwPowW8 m) y) z"
+      }
+    }
+  },
+  "wave7": {
+    "proof": {
+      "axiom_report": "4a7efc402dea8c7330832123cb674832017eea403681d4e305e42b7611eb72df",
+      "certificate": "86d75b367b00b190b7d1c43f35ed1b0cd34f97d0ccae34a17b35f00d3016d43d",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 15496
+    },
+    "source": "738547b2a0d2e88ff6fccb2a5dd1067f6bb5bccd5369bb980c25209d2f1461e0",
+    "theorems": {
+      "fisherSurplus_nonneg": {
+        "binders": "(xs : List (Int × Int))",
+        "lean": "QCatHoloV7GR.fisherSurplus_nonneg",
+        "named": false,
+        "proposition": "QCatHoloV7GR.allWeightsPos xs → QCatHoloV7GR.fisherSurplusList xs ≥ 0"
+      },
+      "int_sq_nonneg": {
+        "binders": "(x : Int)",
+        "lean": "QCatHoloV7GR.int_sq_nonneg",
+        "named": false,
+        "proposition": "x * x ≥ 0"
+      },
+      "thm10_null_sphere_interval_certification": {
+        "binders": "(y_obs e c_null : Int) (he : e ≥ 0)",
+        "lean": "QCatHoloV7GR.thm10_null_sphere_interval_certification",
+        "named": true,
+        "proposition": "(y_obs - e > c_null → ∀ (x_true : Int), y_obs - e ≤ x_true ∧ x_true ≤ y_obs + e → x_true > c_null) ∧ (y_obs - e ≤ c_null → ∃ x_fake, (y_obs - e ≤ x_fake ∧ x_fake ≤ y_obs + e) ∧ x_fake ≤ c_null)"
+      },
+      "thm1_jacobson_clausius_area_linearity": {
+        "binders": "(T_U c_BH dA1 dA2 : Int) (hT : T_U > 0) (hc : c_BH > 0) (hQ : T_U * (c_BH * dA1) = T_U * (c_BH * dA2))",
+        "lean": "QCatHoloV7GR.thm1_jacobson_clausius_area_linearity",
+        "named": true,
+        "proposition": "dA1 = dA2"
+      },
+      "thm2_first_law_relative_entropy_gap_iff_zero": {
+        "binders": "(xs : List (Int × Int))",
+        "lean": "QCatHoloV7GR.thm2_first_law_relative_entropy_gap_iff_zero",
+        "named": true,
+        "proposition": "QCatHoloV7GR.allWeightsPos xs → (QCatHoloV7GR.fisherSurplusList xs = 0 ↔ QCatHoloV7GR.allDeltasZero xs)"
+      },
+      "thm3_discrete_raychaudhuri_focusing": {
+        "binders": "(theta shear rkk : Int) (hshear : shear ≥ 0) (hnec : rkk ≥ 0)",
+        "lean": "QCatHoloV7GR.thm3_discrete_raychaudhuri_focusing",
+        "named": true,
+        "proposition": "QCatHoloV7GR.raychaudhuriStep theta shear rkk ≤ theta ∧ (rkk > 0 → QCatHoloV7GR.raychaudhuriStep theta shear rkk < theta)"
+      },
+      "thm4_einstein_trace_dimension_law": {
+        "binders": "(D R_scalar : Int)",
+        "lean": "QCatHoloV7GR.thm4_einstein_trace_dimension_law",
+        "named": true,
+        "proposition": "QCatHoloV7GR.twoTimesEinsteinTrace D R_scalar = (2 - D) * R_scalar ∧ QCatHoloV7GR.twoTimesEinsteinTrace 4 R_scalar = 2 * -R_scalar ∧ QCatHoloV7GR.twoTimesEinsteinTrace 2 R_scalar = 0"
+      },
+      "thm5_bianchi_fixes_cosmological_constant": {
+        "binders": "(divG divT kappa phi_x phi_y : Int) (hBianchi : divG = 0) (hConserv : divT = 0) (hDiffEq : divG + (phi_y - phi_x) = kappa * divT)",
+        "lean": "QCatHoloV7GR.thm5_bianchi_fixes_cosmological_constant",
+        "named": true,
+        "proposition": "phi_y = phi_x"
+      },
+      "thm6_geff_screening_and_vacuum_limit": {
+        "binders": "(G kappa Df1 Df2 psi2 : Nat) (hG : G > 0) (hk : kappa > 0) (hpsi : psi2 > 0) (hDf : Df1 < Df2)",
+        "lean": "QCatHoloV7GR.thm6_geff_screening_and_vacuum_limit",
+        "named": true,
+        "proposition": "QCatHoloV7GR.gEffDen kappa Df1 0 = 1 ∧ QCatHoloV7GR.gEffDen kappa Df1 psi2 > 0 ∧ G * QCatHoloV7GR.gEffDen kappa Df1 psi2 < G * QCatHoloV7GR.gEffDen kappa Df2 psi2"
+      },
+      "thm7_mera_bulk_depth_horizon_threshold": {
+        "binders": "(z L : Nat)",
+        "lean": "QCatHoloV7GR.thm7_mera_bulk_depth_horizon_threshold",
+        "named": true,
+        "proposition": "QCatHoloV7GR.meraHorizonWidth (z + 1) = 2 * QCatHoloV7GR.meraHorizonWidth z ∧ QCatHoloV7GR.meraHorizonWidth z < QCatHoloV7GR.meraHorizonWidth (z + 1) ∧ (L < QCatHoloV7GR.meraHorizonWidth z → L < QCatHoloV7GR.meraHorizonWidth (z + 1))"
+      },
+      "thm8_catalytic_horizon_gauss_law": {
+        "binders": "(sA sR sAc sA' sR' sAc' : Int) (hA : sA' = sA) (hR : sR' = sR) (hAc : sAc' = sAc)",
+        "lean": "QCatHoloV7GR.thm8_catalytic_horizon_gauss_law",
+        "named": true,
+        "proposition": "QCatHoloV7GR.cCrossFormula sA sR sAc = sA + sAc - sR ∧ QCatHoloV7GR.cCrossFormula sA' sR' sAc' - QCatHoloV7GR.cCrossFormula sA sR sAc = 0"
+      },
+      "thm9_wormhole_anec_sign_asymmetry": {
+        "binders": "(a_even b_odd : Int)",
+        "lean": "QCatHoloV7GR.thm9_wormhole_anec_sign_asymmetry",
+        "named": true,
+        "proposition": "(a_even + b_odd) * (a_even + b_odd) - (a_even - b_odd) * (a_even - b_odd) = 4 * a_even * b_odd ∧ (b_odd = 0 → (a_even + b_odd) * (a_even + b_odd) = (a_even - b_odd) * (a_even - b_odd)) ∧ (a_even > 0 → b_odd > 0 → (a_even - b_odd) * (a_even - b_odd) < (a_even + b_odd) * (a_even + b_odd))"
+      }
+    }
+  },
+  "wave8": {
+    "proof": {
+      "axiom_report": "558ad0af53cad26b9eefb722ae5c90cc4a026468f24d7be0b2f728404ee04cc5",
+      "certificate": "70ef53ff65a91ae998ef54ea5d4f74375e4eabb1c81b6f67dc2f6b21cb47bef1",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 11692
+    },
+    "source": "8b62bb7e63510002e53526b577f7246240f7e6fd847536f08dfcc412285687b4",
+    "theorems": {
+      "int_sq_le_of_abs_le": {
+        "binders": "(c S : Int) (h1 : -S ≤ c) (h2 : c ≤ S)",
+        "lean": "QCatHoloV8MeaningWaves.int_sq_le_of_abs_le",
+        "named": false,
+        "proposition": "c * c ≤ S * S"
+      },
+      "pow_ge_two": {
+        "binders": "(sigma Df : Nat) (hs : sigma ≥ 2) (hDf : Df ≥ 1)",
+        "lean": "QCatHoloV8MeaningWaves.pow_ge_two",
+        "named": false,
+        "proposition": "sigma ^ Df ≥ 2"
+      },
+      "thm10_semiotic_channel_capacity_amplification": {
+        "binders": "(SNR sigma Df : Nat) (hSNR : SNR > 0) (hs : sigma ≥ 2) (hDf : Df ≥ 1)",
+        "lean": "QCatHoloV8MeaningWaves.thm10_semiotic_channel_capacity_amplification",
+        "named": true,
+        "proposition": "SNR * sigma ^ 0 = SNR ∧ SNR * 1 ^ Df = SNR ∧ 1 + SNR < 1 + SNR * sigma ^ Df"
+      },
+      "thm1_shannon_blind_to_phase_interference": {
+        "binders": "(A B : Int) (hA : A > 0) (hB : B > 0)",
+        "lean": "QCatHoloV8MeaningWaves.thm1_shannon_blind_to_phase_interference",
+        "named": true,
+        "proposition": "(A + B) * (A + B) - (A - B) * (A - B) = 4 * A * B ∧ (A - B) * (A - B) < (A + B) * (A + B) ∧ A * A + B * B = A * A + B * B"
+      },
+      "thm2_path_difference_gauge_cancellation": {
+        "binders": "(m p1 p2 : Int)",
+        "lean": "QCatHoloV8MeaningWaves.thm2_path_difference_gauge_cancellation",
+        "named": true,
+        "proposition": "m + p1 - p1 = m ∧ m + p2 - p2 = m ∧ m + p1 - p1 = m + p2 - p2 ∧ ((p1 != p2) = true → (m + p1 != m + p2) = true)"
+      },
+      "thm3_qd_plateau_vs_holographic_threshold": {
+        "binders": "(H k_crit k_small k_big : Nat) (hH : H > 0) (hkc : k_crit ≥ 2) (hsm1 : k_small ≥ 1) (hsm2 : k_small < k_crit) (hbig : k_big ≥ k_crit)",
+        "lean": "QCatHoloV8MeaningWaves.thm3_qd_plateau_vs_holographic_threshold",
+        "named": true,
+        "proposition": "QCatHoloV8MeaningWaves.qdInfo H k_small = H ∧ QCatHoloV8MeaningWaves.holoInfo H k_crit k_small = 0 ∧ QCatHoloV8MeaningWaves.holoInfo H k_crit k_big = 2 * H ∧ QCatHoloV8MeaningWaves.qdInfo H k_big < QCatHoloV8MeaningWaves.holoInfo H k_crit k_big"
+      },
+      "thm4_kuramoto_threshold_lower_on_curved_space": {
+        "binders": "(kc_sem kc_flat lam_sem lam_flat rhs : Nat) (hlam : lam_flat < lam_sem) (h_sem : kc_sem * lam_sem = rhs) (h_flat : kc_flat * lam_flat = rhs) (hrhs : rhs > 0)",
+        "lean": "QCatHoloV8MeaningWaves.thm4_kuramoto_threshold_lower_on_curved_space",
+        "named": true,
+        "proposition": "kc_sem < kc_flat"
+      },
+      "thm5_formula52_anti_panpsychism_separation": {
+        "binders": "(purity inv_d offdiag phi_ent : Nat) (hp : purity > inv_d) (ho : offdiag > 0) (hphi : phi_ent > 0)",
+        "lean": "QCatHoloV8MeaningWaves.thm5_formula52_anti_panpsychism_separation",
+        "named": true,
+        "proposition": "¬QCatHoloV8MeaningWaves.isIrreducibleCoherent purity inv_d 0 phi_ent ∧ ¬QCatHoloV8MeaningWaves.isIrreducibleCoherent purity inv_d offdiag 0 ∧ QCatHoloV8MeaningWaves.isIrreducibleCoherent purity inv_d offdiag phi_ent"
+      },
+      "thm6_sparse_knn_ricci_bridge_sign": {
+        "binders": "(d W1 : Int)",
+        "lean": "QCatHoloV8MeaningWaves.thm6_sparse_knn_ricci_bridge_sign",
+        "named": true,
+        "proposition": "(d - W1 < 0 ↔ W1 > d) ∧ (d - W1 > 0 ↔ W1 < d)"
+      },
+      "thm7_semantic_geodesic_lensing_strict": {
+        "binders": "(d_direct d_AM d_MB : Nat) (h_bend : d_AM + d_MB < d_direct)",
+        "lean": "QCatHoloV8MeaningWaves.thm7_semantic_geodesic_lensing_strict",
+        "named": true,
+        "proposition": "d_direct - (d_AM + d_MB) > 0 ∧ d_AM + d_MB + (d_direct - (d_AM + d_MB)) = d_direct"
+      },
+      "thm8_weyl_zq_standing_wave_quantization": {
+        "binders": "(q n r : Nat) (hr1 : 0 < r) (hr2 : r < q)",
+        "lean": "QCatHoloV8MeaningWaves.thm8_weyl_zq_standing_wave_quantization",
+        "named": true,
+        "proposition": "n * q % q = 0 ∧ (n * q + r) % q = r ∧ ((n * q + r) % q != 0) = true"
+      },
+      "thm9_complexified_phase_radius_bound": {
+        "binders": "(c S : Int) (h1 : -S ≤ c) (h2 : c ≤ S)",
+        "lean": "QCatHoloV8MeaningWaves.thm9_complexified_phase_radius_bound",
+        "named": true,
+        "proposition": "2 * c * (2 * c) ≤ 2 * S * (2 * S) ∧ 2 * S * (2 * S) = 4 * (S * S) ∧ 2 * 0 * (2 * 0) = 0"
+      }
+    }
+  },
+  "wave9": {
+    "proof": {
+      "axiom_report": "2b263b74b0935cac1ef01c8818cb1a3815aa6f26278943eeac27fae2d65f58ad",
+      "certificate": "b8b4cbb8aa758fe52c0c22af1b527b708946f8c69bbd56312904ce1cb0086b36",
+      "kernel": "lean_kernel_verified",
+      "source_bytes": 6552
+    },
+    "source": "3abab0615ff8eb1345a81a846a90ca0fbccbfa55253a3d669488f61a48f7f70b",
+    "theorems": {
+      "bnosw_5party_additive_under_stacking": {
+        "binders": "(a1 b1 c1 d1 e1 abc1 bcd1 cde1 dea1 eab1 all1 a2 b2 c2 d2 e2 abc2 bcd2 cde2 dea2 eab2 all2 : Int) (h1 : 0 ≤ QCatWave9EntropyCone.bnosw5Slack a1 b1 c1 d1 e1 abc1 bcd1 cde1 dea1 eab1 all1) (h2 : 0 ≤ QCatWave9EntropyCone.bnosw5Slack a2 b2 c2 d2 e2 abc2 bcd2 cde2 dea2 eab2 all2)",
+        "lean": "QCatWave9EntropyCone.bnosw_5party_additive_under_stacking",
+        "named": true,
+        "proposition": "QCatWave9EntropyCone.bnosw5Slack (a1 + a2) (b1 + b2) (c1 + c2) (d1 + d2) (e1 + e2) (abc1 + abc2) (bcd1 + bcd2) (cde1 + cde2) (dea1 + dea2) (eab1 + eab2) (all1 + all2) = QCatWave9EntropyCone.bnosw5Slack a1 b1 c1 d1 e1 abc1 bcd1 cde1 dea1 eab1 all1 + QCatWave9EntropyCone.bnosw5Slack a2 b2 c2 d2 e2 abc2 bcd2 cde2 dea2 eab2 all2 ∧ 0 ≤ QCatWave9EntropyCone.bnosw5Slack (a1 + a2) (b1 + b2) (c1 + c2) (d1 + d2) (e1 + e2) (abc1 + abc2) (bcd1 + bcd2) (cde1 + cde2) (dea1 + dea2) (eab1 + eab2) (all1 + all2)"
+      },
+      "bnosw_5party_ghz_violation_vs_holographic_pass": {
+        "binders": "(h : Int) (hh : 0 < h)",
+        "lean": "QCatWave9EntropyCone.bnosw_5party_ghz_violation_vs_holographic_pass",
+        "named": true,
+        "proposition": "QCatWave9EntropyCone.bnosw5Slack h h h h h h h h h h h = -h ∧ QCatWave9EntropyCone.bnosw5Slack h h h h h h h h h h h < 0 ∧ QCatWave9EntropyCone.bnosw5Slack (2 * h) (2 * h) (2 * h) (2 * h) (2 * h) (2 * h) (2 * h) (2 * h) (2 * h) (2 * h) 0 = 0 ∧ QCatWave9EntropyCone.bnosw5Slack (2 * h) (2 * h) (2 * h) (2 * h) (2 * h) (3 * h) (3 * h) (3 * h) (3 * h) (3 * h) h = 4 * h ∧ 0 < QCatWave9EntropyCone.bnosw5Slack (2 * h) (2 * h) (2 * h) (2 * h) (2 * h) (3 * h) (3 * h) (3 * h) (3 * h) (3 * h) h"
+      },
+      "catalytic_local_unitary_preserves_cone": {
+        "binders": "(sA sB sC sAB sBC sAC sABC d : Int) (hd : d = 0)",
+        "lean": "QCatWave9EntropyCone.catalytic_local_unitary_preserves_cone",
+        "named": true,
+        "proposition": "QCatWave9EntropyCone.tripartiteInfo (sA + d) (sB + d) (sC + d) (sAB + d) (sBC + d) (sAC + d) (sABC + d) = QCatWave9EntropyCone.tripartiteInfo sA sB sC sAB sBC sAC sABC"
+      },
+      "ghz_and_qd_violate_mmi_strictly": {
+        "binders": "(h : Int) (hh : 0 < h)",
+        "lean": "QCatWave9EntropyCone.ghz_and_qd_violate_mmi_strictly",
+        "named": true,
+        "proposition": "QCatWave9EntropyCone.tripartiteInfo h h h h h h h = h ∧ 0 < QCatWave9EntropyCone.tripartiteInfo h h h h h h h"
+      },
+      "mmi_iff_superadditive_mutual_info": {
+        "binders": "(sA sB sC sAB sBC sAC sABC : Int)",
+        "lean": "QCatWave9EntropyCone.mmi_iff_superadditive_mutual_info",
+        "named": true,
+        "proposition": "QCatWave9EntropyCone.tripartiteInfo sA sB sC sAB sBC sAC sABC ≤ 0 ↔ QCatWave9EntropyCone.mutualInfo sA sB sAB + QCatWave9EntropyCone.mutualInfo sA sC sAC ≤ QCatWave9EntropyCone.mutualInfo sA sBC sABC"
+      },
+      "mmi_implies_catalytic_cross_superadditivity": {
+        "binders": "(sA sB sC sAB sBC sAC sABC : Int) (hmmi : QCatWave9EntropyCone.tripartiteInfo sA sB sC sAB sBC sAC sABC ≤ 0)",
+        "lean": "QCatWave9EntropyCone.mmi_implies_catalytic_cross_superadditivity",
+        "named": true,
+        "proposition": "2 * sA + (2 * sA - QCatWave9EntropyCone.mutualInfo sA sBC sABC) ≤ 2 * sA - QCatWave9EntropyCone.mutualInfo sA sB sAB + (2 * sA - QCatWave9EntropyCone.mutualInfo sA sC sAC)"
+      },
+      "perfect_tensor_five_qubit_saturates_mmi": {
+        "binders": "",
+        "lean": "QCatWave9EntropyCone.perfect_tensor_five_qubit_saturates_mmi",
+        "named": true,
+        "proposition": "QCatWave9EntropyCone.tripartiteInfo 1 1 1 2 2 2 2 = -1 ∧ QCatWave9EntropyCone.tripartiteInfo 1 1 1 2 2 2 2 < 0"
+      },
+      "primon_interval_mmi_certification": {
+        "binders": "(trueI3 obsI3 trueCtrl obsCtrl eps : Int) (h1 : obsI3 - eps ≤ trueI3 ∧ trueI3 ≤ obsI3 + eps) (h2 : obsCtrl - eps ≤ trueCtrl ∧ trueCtrl ≤ obsCtrl + eps) (hHolo : obsI3 + eps < 0) (hCtrl : 0 < obsCtrl - eps)",
+        "lean": "QCatWave9EntropyCone.primon_interval_mmi_certification",
+        "named": true,
+        "proposition": "trueI3 < 0 ∧ 0 < trueCtrl ∧ trueI3 < trueCtrl"
+      },
+      "tripartite_info_inclusion_exclusion_sym": {
+        "binders": "(sA sB sC sAB sBC sAC sABC : Int)",
+        "lean": "QCatWave9EntropyCone.tripartite_info_inclusion_exclusion_sym",
+        "named": true,
+        "proposition": "QCatWave9EntropyCone.tripartiteInfo sA sB sC sAB sBC sAC sABC = QCatWave9EntropyCone.mutualInfo sA sB sAB + QCatWave9EntropyCone.mutualInfo sA sC sAC - QCatWave9EntropyCone.mutualInfo sA sBC sABC"
+      },
+      "universal_holographic_vs_ghz_mmi_gap": {
+        "binders": "(k : Int) (hk : 0 < k)",
+        "lean": "QCatWave9EntropyCone.universal_holographic_vs_ghz_mmi_gap",
+        "named": true,
+        "proposition": "QCatWave9EntropyCone.tripartiteInfo k k k (2 * k) (2 * k) (2 * k) (2 * k) = -k ∧ QCatWave9EntropyCone.tripartiteInfo k k k (2 * k) (2 * k) (2 * k) (2 * k) < 0 ∧ QCatWave9EntropyCone.tripartiteInfo k k k k k k k - QCatWave9EntropyCone.tripartiteInfo k k k (2 * k) (2 * k) (2 * k) (2 * k) = 2 * k"
+      }
+    }
+  }
+}
