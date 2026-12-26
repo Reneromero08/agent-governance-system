@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/faultline_gate.json",
+  "sha256": "4b2f7d19a121d66e8713b90fcb54eb228274f12dc7080c8f067151340d26b756",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash faultline.sh replay && bash audit_faultline.sh",
+  "limits": "Local known-input CPU numerical regressions on a fixed interpolation grid and FP32 prefix path. Terminal-only interface with shared physical evaluation and exact logical charges. A witness is conditional on prior entries. Same delay after shuffling. No deployment or general autonomy claim."
+}
