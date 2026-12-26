@@ -1,0 +1,14 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "66b7b294ed4f7cfa7bfe893a1a999015eb10d69880db7dabd7bb0aa95a70c6e4",
+  "pin": "b2b264e5c5234ed8f3b68b0e2f54dbeb46702852ae609db56ba50e241c429194",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Expose.force' depends on axioms: [propext]",
+    "'Expose.radial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Expose.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Expose.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Expose.cube' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Expose.affine' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

@@ -73,3 +73,11 @@ Using only raw real heat traces, the energy center, absolute center and relative
 Three real readings at one temperature distinguished all 40 single waves and 141 mixtures under a declared weight floor, using 30–43 fractional bits selected before reading the six fields. At two bits, 19 field-specific packets admitted both answers. A simpler two-value screen excluded singles on all 141 mixtures by 16 bits and left the 40 singles open. A distinct prime with the same folded class action adds a moment. More powers of a single prime do not. Seven Lean statements cover algebra and conditional implications.
 
 **Open.** Can an observer infer the right measurement algebra when no one supplies the moment representation? Test for hidden branches sharing a local response before trying to improve the bit count. In the exact normalized model a convex hull test identifies when one prime can be saved. Can it be used without a full calibration of the individual waves?
+
+### E8 · When a pure wave has a perfect impersonator
+
+[Report](expose/REPORT.md) · [Proof and exact scope](expose/LAW.md) · [Sealed decisions](expose/forecast.json) · [Figure](expose/exposed.png) · [Replay](expose/replay.sh)
+
+At −37363 three prime probes name each pure mode and five are necessary to distinguish singles from arbitrary positive mixtures at one temperature, with overall amplitude free. On odd class groups of size at least five the two-probe solution requires a generator and its double up to inversion and exchange. The selector generalized a fitted quadratic pattern to heat on the four-cube and reverted to general convex separation on a product of cubes. A separate CatOS visibility assumption failed in two fields. The corrected replay retained both failures. Six Lean statements cover parts of the arguments.
+
+**Open.** Can the observer detect an incomplete family before accepting its last remaining explanation? Test whether the same rival survives a genuinely different measurement. Separate a cheap consistency check from learning a new mode.
