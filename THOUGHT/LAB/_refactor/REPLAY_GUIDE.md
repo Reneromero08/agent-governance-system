@@ -13,6 +13,7 @@ before the last checks. The launcher never calls their `main()` functions.
 |---|---|
 | `python3 -B -m _tools.catos_replay` | 21 driver, JSON and proof sets against the [reviewed hashes](../_tools/catos_frontier.sha256) from `45a5bc9e9`. No live compilation or measurements. |
 | `python3 -B -m _tools.catos_replay 446 --lean` | The version's own Lean source and requested axiom reports. This excludes unrelated historical bundle entries. |
+| `python3 -B -m _tools.catos_replay 426 427 428 --lean --companions` | Reproduce each original rejection and independently check its companion, including every theorem type and axiom report. |
 | `python3 -B -m _tools.catos_replay --measurements` | With NumPy and Lean 4.37.1, compare all 11 deterministic blocks in 443–446, excluding timing, plus the 40 named Lean reports. Add a version to select just one. |
 
 For all 21 Lean checks, supply `--lean --build-dir "$TMPDIR"` with an
@@ -21,12 +22,40 @@ needs build files. Its recorded Eigen Buddy import comes from Git at
 `3c2481cfb`. The launcher checks the imported bytes against the receipt
 and passes them to Lean on stdin. It never replaces the live module.
 
-On 2026-12-25, versions 429–446 passed the strict Lean check. Versions 426
-and 427 compiled but printed native `bv_decide` dependencies outside
-FormalGen's permitted set. Version 428 compiled with seven unused simp
-argument warnings and one unused variable warning. The strict command
-reports those versions and exits unsuccessfully. The original receipts
-describe their own checks and remain unchanged.
+### CatOS verification record · 2026-12-25
+
+With Lean 4.37.1, the **originals passed 18/21**. The three earlier receipts
+recorded success under their own checks. Strict replay of those sources
+still exits unsuccessfully. The [companion checker](../_tools/catos_companions/__init__.py)
+verified the same statements independently, giving **21/21 versions covered**
+across 179 published axiom queries. All 65 pinned inputs matched.
+The separate measurement replay matched all 11 recorded blocks for
+443–446 and rechecked their 40 queries, already included in the 179.
+
+| Version | Strict original replay | Separate companion | Original theorem types matched |
+|---|---|---|---|
+| [426](../_tools/catos_companions/v426.json) | Failed. The even and odd determinant proofs reported native `bv_decide` dependencies. | Passed 8 published queries and checked all 19 theorems. | 10/10 |
+| [427](../_tools/catos_companions/v427.json) | Failed. The even, odd and four-member family reports depended on native proofs. | Passed 7 published queries and checked all 20 theorems, including the three auxiliary mask cases. | 11/11 |
+| [428](../_tools/catos_companions/v428.json) | Failed. Nine unused simp arguments and one unused binding across eight lines. | Passed 6 published queries and checked all 64 theorems after removing the unused arguments and naming the binding `_m`. | 64/64 |
+| 429–446 | All 18 passed. | None required. | Original sources only. |
+
+To repeat the combined check from the Lab, use
+`python3 -B -m _tools.catos_replay --lean --companions --build-dir "$TMPDIR"`.
+Omit `--companions` to reproduce the original-only result.
+
+Each linked record pins both Lean sources, both compiler outputs and the
+original theorem types. Its line edits apply in memory. The original must
+compile, reproduce the exact diagnostics and fail the strict parser.
+The companion must pass that parser, including additional queries for every
+unreported theorem. Lean prints the full types with `pp.all` on both sides
+for direct comparison. A changed diagnostic or type fails the run.
+
+Versions 426 and 427 share a [Lean proof](../_tools/catos_companions/det4.lean.inc)
+that represents all 65,536 input matrices as bits in a natural number.
+`tableDet_ok` relates each bit to the original `det4`. Lean checks the
+table identities with `decide +kernel`. As negative controls, replacing
+the expected all-ones mask with zero in either proof failed compilation.
+Restoring one unused argument in 428 also failed strict replay.
 
 ## Start here
 

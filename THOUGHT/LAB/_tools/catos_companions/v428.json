@@ -1,0 +1,75 @@
+{
+  "original_sha256": "fe3ed33d8f7b2316f877e6e65e5e3f75fb488eed25b6ce8316fc9deaa77d34a0",
+  "original_stdout_sha256": "5f14b80bbdc19110cf03891bfad7f2458f94338f81ea6a23237f6b46032f68b2",
+  "original_rejection": "9 unused simp arguments and 1 unused binding",
+  "theorem_types_sha256": "b4878719024c6bb1f7603fe2cc8012810d6a507736199e44a48b357dd7a235ac",
+  "companion_sha256": "4a6e85425d5f3b8dbead5f564f6728ab17686712074f9075ed034452f40a4d16",
+  "companion_stdout_sha256": "7032aa40dbd830007134746c992c036f2d154fe64bbc1c7d2635d84c6aead88f",
+  "edits": [
+    {
+      "line": 117,
+      "original": [
+        "  have h1 : vecInit (vecSnoc u a) = u := by funext i; simp [vecSnoc]",
+        "  have h2 : vecInit (vecSnoc v b) = v := by funext i; simp [vecSnoc]"
+      ],
+      "companion": [
+        "  have h1 : vecInit (vecSnoc u a) = u := by funext i; simp",
+        "  have h2 : vecInit (vecSnoc v b) = v := by funext i; simp"
+      ]
+    },
+    {
+      "line": 289,
+      "original": [
+        "    next => simp [hab, Ne.symm hab]"
+      ],
+      "companion": [
+        "    next => simp [Ne.symm hab]"
+      ]
+    },
+    {
+      "line": 292,
+      "original": [
+        "    next => rw [h2]; simp [h1]"
+      ],
+      "companion": [
+        "    next => rw [h2]; simp"
+      ]
+    },
+    {
+      "line": 399,
+      "original": [
+        "        funext i; simp [finToVec, vecSnoc, hi]"
+      ],
+      "companion": [
+        "        funext i; simp [finToVec, hi]"
+      ]
+    },
+    {
+      "line": 401,
+      "original": [
+        "        simp [finToVec, vecSnoc]"
+      ],
+      "companion": [
+        "        simp [finToVec]"
+      ]
+    },
+    {
+      "line": 762,
+      "original": [
+        "  | m + 1, f => xor (xorSumVec (fun v => f (vecSnoc v false)))"
+      ],
+      "companion": [
+        "  | _m + 1, f => xor (xorSumVec (fun v => f (vecSnoc v false)))"
+      ]
+    },
+    {
+      "line": 885,
+      "original": [
+        "                  simp only [vecAdd, hMi, vecZero, xor_false_b] at hi"
+      ],
+      "companion": [
+        "                  simp only [vecZero] at hi"
+      ]
+    }
+  ]
+}

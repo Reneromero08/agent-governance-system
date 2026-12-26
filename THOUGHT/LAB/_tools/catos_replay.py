@@ -13,6 +13,7 @@ from _lib import lean_replay
 from _lib.env_paths import lab_root
 from _lib.experiment_json import check_result
 from _refactor.local_paths import local_path
+from _tools import catos_companions
 
 LAB = lab_root()
 FRONTIER = LAB / "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/frontier"
@@ -152,9 +153,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("versions", nargs="*", type=int, metavar="VERSION")
     parser.add_argument("--lean", action="store_true", help="compile the version-specific Lean sources")
+    parser.add_argument("--companions", action="store_true",
+                        help="with --lean, check the exact original rejections and separate v426-428 proofs")
     parser.add_argument("--measurements", action="store_true", help="compare v443-446 callbacks and verify Lean")
     parser.add_argument("--build-dir", type=Path, help="existing scratch directory for v438 imports")
     args = parser.parse_args()
+    if args.companions and (not args.lean or args.measurements):
+        parser.error("--companions requires --lean and is separate from --measurements")
     versions = args.versions or (list(CALLBACKS) if args.measurements else list(VERSIONS))
     if len(set(versions)) != len(versions):
         parser.error("Choose each version once")
@@ -166,10 +171,15 @@ def main():
     binary = lean_replay.compiler("4.37.1") if args.lean or args.measurements else None
     proofs = blocks = checked = 0
     failures = []
+    outcomes = []
     for version in versions:
         try:
             driver, receipt, proof, files = suite(version, entries)
-            reports = verify_lean(version, receipt, proof, files, binary, args.build_dir) if binary else 0
+            if args.companions and version in catos_companions.COUNTS:
+                reports, outcome = catos_companions.verify(version, files[proof], binary)
+                outcomes.append(outcome)
+            else:
+                reports = verify_lean(version, receipt, proof, files, binary, args.build_dir) if binary else 0
             count = measurements(version, driver, receipt, entries) if args.measurements else 0
             if binary:
                 suite(version, entries)
@@ -182,6 +192,13 @@ def main():
         proofs += reports
     if failures:
         raise SystemExit(f"{checked}/{len(versions)} passed the requested checks. Failed: {failures}")
+    if args.companions:
+        for outcome in outcomes:
+            print(outcome)
+        print(f"Strict originals passed {checked - len(outcomes)}/{checked}, "
+              f"separate companions passed {len(outcomes)}/{len(outcomes)}, "
+              f"coverage {checked}/{len(versions)} ({proofs} published Lean reports)")
+        return
     print(f"Verified {checked} CatOS file sets, {proofs} live Lean reports, {blocks} live measurement blocks")
 
 

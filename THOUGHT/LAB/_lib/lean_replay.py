@@ -33,9 +33,8 @@ def checked_names(source, result):
     return names
 
 
-def check(binary, data, *, imports=None, output=None):
-    """Compile reviewed bytes. Only an explicit fresh build directory gets an olean."""
-    source = data.decode("utf-8")
+def compile_source(binary, source, *, imports=None, output=None):
+    """Return raw diagnostics for comparison. A zero exit alone never certifies a proof."""
     env = dict(os.environ)
     env.pop("LEAN_PATH", None)
     argv = [binary, "--stdin"]
@@ -48,5 +47,11 @@ def check(binary, data, *, imports=None, output=None):
         if dest.exists() or dest.is_symlink():
             raise FileExistsError(dest)
         argv.extend(["-o", str(dest)])
-    result = subprocess.run(argv, input=source, capture_output=True, text=True, env=env)
+    return subprocess.run(argv, input=source, capture_output=True, text=True, env=env)
+
+
+def check(binary, data, *, imports=None, output=None):
+    """Compile reviewed bytes. Only an explicit fresh build directory gets an olean."""
+    source = data.decode("utf-8")
+    result = compile_source(binary, source, imports=imports, output=output)
     return checked_names(source, result)

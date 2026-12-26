@@ -1,0 +1,39 @@
+{
+  "original_sha256": "18d640048289b585a62bd3d51b6befdb57eb1c2b81f3927099fb12bbf8ec22f3",
+  "original_stdout_sha256": "50fe921e11b7f89eb48a719dc3da6a2997f23b03a876571eb79be8dfa68e21aa",
+  "original_rejection": "2 reports with native bv_decide dependencies",
+  "theorem_types_sha256": "c1233efda2e25f0c8689b16e879d8a5ebd7b8d2eddc4921af09f644549a4e926",
+  "companion_sha256": "0842ac0b14b0c113e89b01d5fe9f492d5835832dab83958946e2d1f6067fbd44",
+  "companion_stdout_sha256": "369bfb2c176a9596898b29ba193c140943cc4879b1e27ea99879742e92cd1518",
+  "insert_helper_before": 147,
+  "edits": [
+    {
+      "line": 180,
+      "original": [
+        "  simp only [det4, c0, c1, c2, c3, c4, c5, c6, c7]",
+        "  bv_decide"
+      ],
+      "companion": [
+        "  have allrows : tableDet c0 ^^^ tableDet c1 ^^^ tableDet c2 ^^^ tableDet c3 ^^^",
+        "      tableDet c4 ^^^ tableDet c5 ^^^ tableDet c6 ^^^ tableDet c7",
+        "      = onesMask 16 := by decide +kernel",
+        "  have entry := congrArg (fun x : Nat => x.testBit b.toNat) allrows",
+        "  simpa only [Nat.testBit_xor, tableDet_ok, onesMask_ok] using entry"
+      ]
+    },
+    {
+      "line": 192,
+      "original": [
+        "  simp only [det4, c1, c2, c3, c4, c5, c6, c7]",
+        "  bv_decide"
+      ],
+      "companion": [
+        "  have allrows : tableDet c1 ^^^ tableDet c2 ^^^ tableDet c3 ^^^ tableDet c4 ^^^",
+        "      tableDet c5 ^^^ tableDet c6 ^^^ tableDet c7",
+        "      = (onesMask 16 ^^^ tableDet 0#16) := by decide +kernel",
+        "  have entry := congrArg (fun x : Nat => x.testBit b.toNat) allrows",
+        "  simpa only [Nat.testBit_xor, tableDet_ok, onesMask_ok, BitVec.xor_zero, Bool.true_xor] using entry"
+      ]
+    }
+  ]
+}
