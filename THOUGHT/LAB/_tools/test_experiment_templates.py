@@ -14,7 +14,7 @@ from _tools.templates import measurement, proof, run
 
 @pytest.fixture
 def examples(tmp_path, monkeypatch):
-    for name in [*measurement.SOURCES, proof.SOURCE]:
+    for name in [*measurement.SOURCES, proof.SOURCE, "example_plan.json"]:
         (tmp_path / name).write_bytes(Path(run.__file__).with_name(name).read_bytes())
     monkeypatch.setattr(lean_replay, "compiler", lambda v: "lean")
     output = "'fixtureIdentity' does not depend on any axioms\n"

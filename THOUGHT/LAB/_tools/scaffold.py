@@ -9,6 +9,8 @@ from _tools.templates.run import OUTPUT
 
 RECIPES = {
     "measurement": ("measure", ("measurement.py", "readings.json")),
+    "paired": ("compare", ("paired.py", "measurement.py", "example_plan.json", "readings.json")),
+    "blind": ("evaluate", ("blind.py", "measurement.py", "readings.json")),
     "proof": ("prove", ("proof.py", "Identity.lean")),
     "figure": ("render", ("figure.py", "measurement.py", "readings.json")),
     "cartridge": ("cartridge", ("cartridge.py", "measurement.py", "readings.json")),
@@ -27,19 +29,28 @@ def sources(kind):
 def recommendations(kind, relative, like=None):
     from _tools import adapter_links as adapters
 
-    if like is not None:
-        return adapters.for_driver(like)
     # Keep the ordinary preview independent of repository size and graph freshness.
     tips = [(adapters.HASH, "sha256_file")]
     if relative.parts[0] == "CAT_CAS":
         tips.append((adapters.CAT_INPUT, "resolve_input (readers only)"))
     if kind == "proof":
         tips.append((adapters.FORMAL, "kernel"))
+        if relative.as_posix().startswith(adapters.COMPASS):
+            tips.append((adapters.FORMAL, "verify_pair"))
+    if kind == "measurement":
+        tips.append((adapters.MEASURE, "record (choose the evidence format)"))
+    if kind == "paired":
+        tips.append(("_lib/experiments/paired.py", "build"))
+    if kind == "blind":
+        tips.append(("_lib/experiments/blind.py", "grouping, heldout"))
+    if relative.parts[0] == "QCAT_HOLO":
+        tips.append((adapters.HAAR, "check the wave convention before drawing"))
     if relative.as_posix().startswith(adapters.BRIDGE):
         tips.append((adapters.GUEST, "scratch_parent"))
     if relative.as_posix().startswith(adapters.D07.split("/official/")[0] + "/"):
         tips.append((adapters.REVIEW, "check_inventory (saved verdict only)"))
-    return tips
+    matches = adapters.for_driver(like) if like is not None else []
+    return list(dict.fromkeys(matches + tips))
 
 
 def scaffold(kind, relative, *, create=False, like=None):
@@ -60,8 +71,6 @@ def scaffold(kind, relative, *, create=False, like=None):
     elif create is not False:
         raise ValueError("Explicit creation flag required")
     print("Created" if create else "Preview only", relative, *files)
-    if like is not None and not tips:
-        print("No reviewed helper matches in", like)
     for module, name in tips:
         print(f"Consider {module} · {name}")
     print(f"Check imports with python -B -m _tools.lab imports {relative}/run.py")

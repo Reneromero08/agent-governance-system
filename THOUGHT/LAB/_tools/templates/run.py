@@ -8,10 +8,17 @@ from _lib.experiments import starter
 from _lib.verification import require_checks
 
 OUTPUT = {"measurement": "measurements.json", "proof": "proof.json",
+          "paired": "pairs.json", "blind": "scores.json",
           "figure": "readings.png", "cartridge": "readings.holo"}
 
 
 def build(root, kind):
+    if kind == "paired":
+        from .paired import compare
+        return compare(root)
+    if kind == "blind":
+        from .blind import evaluate
+        return evaluate(root)
     if kind == "measurement":
         from .measurement import measure
         return measure(root)

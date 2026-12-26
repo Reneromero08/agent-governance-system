@@ -12,6 +12,7 @@ import warnings
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
 AUDITS = {"theorems": None, "history": None, "behavior": None, "decisions": None, "blind": None,
+          "adoption": None,
           "adapters": ("certify_lean_source|NumericalTestSpec|TMPDIR|1664525|TARGET_PREFLIGHT_CHECKS|"
                        "def (record|save|seal)[(]name,|linalg[.]qr[(]|"
                        "relation_marginal_equality_proof|sha256.*read_bytes|[.]read[(]1024|1048576|from _lib.paths import"),
@@ -393,12 +394,36 @@ def model_state(path, tree, files):
         yield row
 
 
+def adoption(db, files):
+    """Count distinct tracked callers only. A suggestion is never evidence of use."""
+    sql = """SELECT src,dst,min(line) FROM edges
+             WHERE kind='imports' AND src GLOB ? AND dst GLOB ? GROUP BY src,dst"""
+    for src, dst, line in db.execute(sql, (PREFIX + "*.py", PREFIX + "_lib/*.py")):
+        path, target = src[len(PREFIX):], dst[len(PREFIX):]
+        if path not in files or target not in files or path == target:
+            continue
+        p = PurePosixPath(path)
+        if "tests" in p.parts or p.stem.startswith("test_") or p.stem.endswith("_test"):
+            role = "tests"
+        elif path.startswith("_tools/templates/"):
+            role = "templates"
+        elif path.startswith("_"):
+            role = "infrastructure"
+        elif {"archive", "_archive", "dormant_gold"} & set(p.parts):
+            role = "historical"
+        else:
+            role = "lanes"
+        yield dict(path=path, target=target, line=line or 0, kind=role, name=p.name)
+
+
 def audit(db, mode, scope=None):
     head = dict(db.execute("SELECT * FROM meta"))["head"]
     files = {p[len(PREFIX):]: sha for p, sha in db.execute(
         "SELECT path,sha FROM files WHERE tracked=1 AND instr(path,?)=1", (PREFIX,))}
     issues = []
-    if mode in ("seals", "drift"):
+    if mode == "adoption":
+        rows = _scoped_links(adoption(db, files), scope)
+    elif mode in ("seals", "drift"):
         from _tools.lab_drift import drift, seals
         if mode == "seals":
             drafts = {p[len(PREFIX):]: sha for p, sha in db.execute(
@@ -474,6 +499,15 @@ def show(db, args):
     report = audit(db, args.term, args.against)
     if args.json:
         yield json.dumps(report, ensure_ascii=False)
+        return
+    if args.term == "adoption":
+        targets = defaultdict(Counter)
+        for row in report["inventory"]:
+            targets[row["target"]][row["kind"]] += 1
+        yield f"Direct shared imports at {report['head'][:9]} | {len(targets)} modules with callers | static only"
+        for path, counts in sorted(targets.items(), key=lambda item: (-item[1]["lanes"], item[0]))[:args.limit]:
+            yield path + " | " + " ".join(f"{k}={counts[k]}" for k in
+                                         ("lanes", "templates", "tests", "infrastructure", "historical"))
         return
     if args.term == "blind":
         from _tools.blind_replay import display

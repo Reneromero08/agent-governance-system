@@ -1,12 +1,14 @@
 # Start a Lab experiment
 
-Preview four synthetic examples from the Lab root with `python -B -m _tools.lab run templates`.
+Preview six synthetic examples from the Lab root with `python -B -m _tools.lab run templates`.
 The preview compiles one Lean identity and prints output hashes without creating files.
 These examples test the wiring. They carry no research claim.
 
 | Starting point | Replace for your lane | Verification |
 |---|---|---|
 | [Measurement](measurement.py) | Ordered [readings](readings.json), pinned input bytes, parameters and metric | Compare all JSON fields, types and order within arrays |
+| [Paired](paired.py) | Replace example plan bytes, their independent pin, both arms, controls and costs | Keep every attempted trial and every holdout, even on a stop |
+| [Blind](blind.py) | Separate training IDs, frozen predictions and hidden labels | Compare complete groups and report repairs and regressions |
 | [Proof](proof.py) | [Lean source](Identity.lean), SHA-256 and declaration count | Compile pinned bytes and compare full ordered names and axiom lists |
 | [Figure](figure.py) | Drawing, scale and labels | Match the complete PNG, including encoder output |
 | [HOLO](cartridge.py) | Operator, carrier, coordinates and named source pins | Validate the canonical JSON seal and compare all fields. Binary cartridges need their native audit. |
@@ -49,7 +51,7 @@ relationships separately. Ordinary traces skip these on-demand reviews.
 
 From the Lab root preview a new package with
 `python -B -m _tools.lab scaffold measurement CAT_CAS/active/example_study`.
-Choose `measurement`, `proof`, `figure` or `cartridge`. Replace the example path with
+Choose `measurement`, `paired`, `blind`, `proof`, `figure` or `cartridge`. Replace the example path with
 your assigned study under an existing parent. Only `--create` writes the new
 package. The starter uses the [same replay function](../../_lib/experiments/starter.py)
 as the templates. It leaves out result files. Check imports before running.
@@ -69,7 +71,7 @@ Keep live proof checks separate. Avoid calling a historical writer in place.
 1. Create a new module inside the assigned experiment directory. Adapt [run.py](run.py) and the chosen example there. Keep only the targets you support. The figure and cartridge examples reuse the measurement reader. Run from the Lab root with the Lab interpreter.
 2. Pin reviewed inputs with `sha256sum`. Replace the synthetic data, parameters and claims. Store model revisions, ordered inputs, seeds and versions when relevant. Keep timing and machine metadata separate from deterministic output. Record the exact source revision and any working edits in the report.
 3. For tuning follow the [research gate](../RESEARCH_GATE.md), including the frozen plan and `--before` check. For CAT_CAS use the [mission templates](../../CAT_CAS/templates/EXPERIMENT.json) where required. These examples do not authorize a trial.
-4. For a module named `lane.study`, first run `python -B -m lane.study.run measurement --capture` to create one new file. Repeat with `python -B -m lane.study.run measurement` to verify it. Substitute `proof`, `figure` or `cartridge` as needed. The shared examples refuse command-line capture. Missing, changed or redirected evidence must fail.
+4. For a generated module named `lane.study`, first run `python -B -m lane.study.run --capture` to create one new file. Repeat with `python -B -m lane.study.run` to verify it. The generated runner already selects its recipe. The shared examples refuse command-line capture. Missing, changed or redirected evidence must fail.
 5. Commit the reviewed inputs, driver, results, report and receipt together within the lane. Keep the originals when adding a later interpretation. For a broadly reusable check, register a fixed target in [the launcher](../lab.py).
 
 ## Check imports before a first run

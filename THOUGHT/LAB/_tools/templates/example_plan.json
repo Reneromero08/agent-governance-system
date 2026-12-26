@@ -1,0 +1,20 @@
+{
+  "scope": "synthetic/weather",
+  "objective": "Reduce absolute forecast error on two withheld regions",
+  "metric": "absolute error in degrees",
+  "direction": "min",
+  "mechanism": "local trend",
+  "baseline": "seasonal average",
+  "baseline_reason": "lowest error on the calibration period",
+  "prediction": "reduce error in each region by at least one degree",
+  "falsifier": "either region misses the required reduction",
+  "intervention": "reverse observation order",
+  "negative_control": "shuffle station names",
+  "uncertainty_method": "exact finite example",
+  "min_effect": 1,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {"units": 4},
+  "trial_limit": 1,
+  "holdouts": ["coast", "hills"]
+}

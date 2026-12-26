@@ -12,7 +12,7 @@ CATOS = "_tools.catos_replay"
 PROOFS = "_tools.proof_replay"
 WITNESS = "_tools.witness_replay"
 TARGETS = {
-    "templates": Target("_tools.templates.run", "synthetic measurement, proof, figure and HOLO preview",
+    "templates": Target("_tools.templates.run", "synthetic measurement, proof, paired, blind, figure and HOLO preview",
                         ("preview",), ("PIL",), lean=True),
     "catos": Target(CATOS, "21 CatOS version sets, pinned inputs only"),
     "catos-lean": Target(CATOS, "21 CatOS sets, strict originals and separate companions",
@@ -63,7 +63,8 @@ def main(argv=None):
     seals = actions.add_parser("seals", help="check local ledger paths before editing a shared input")
     seals.add_argument("paths", nargs="+", help="Lab-relative file names to check")
     starter = actions.add_parser("scaffold", allow_abbrev=False, help="preview a shared Lab starter")
-    starter.add_argument("kind", choices=("measurement", "proof", "figure", "cartridge"))
+    from _tools.scaffold import RECIPES
+    starter.add_argument("kind", choices=tuple(RECIPES))
     starter.add_argument("path", type=Path, help="new package under an existing research lane")
     starter.add_argument("--like", help="review helpers in this committed Lab driver without importing it")
     starter.add_argument("--create", action="store_true", help="write only to a new folder")
