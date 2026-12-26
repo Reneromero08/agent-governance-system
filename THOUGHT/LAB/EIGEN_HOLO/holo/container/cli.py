@@ -67,6 +67,7 @@ from .compass_engine_v5 import run_phase27_compass_full_parity_suite
 from .compass_frontier_v5 import run_phase28_compass_frontier_audit
 from .compass_os_v5 import run_compass_os_suite
 from .compass_convergence_v5 import run_phase30_convergence_suite
+from .compass_gap_closure_v5 import run_phase31_gap_closure_suite
 from .compass_primon_v5 import run_phase26_compass_primon_suite
 from .spec_v5 import resolve_compress_codec
 from .universal import (
@@ -289,6 +290,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_ccv = sub.add_parser("compass-converge", help="Run Phase-30 Cross-Lane Compass Convergence Suite (QEMU DRMR v2 Dream-Steering + 4-Hyp Belief, Kinetic Higher-Order Gate, Zero-Anchor GW Kauri, CatOS O(2d) + QEMU, & Rivals EB + Primon -23)")
     p_ccv.add_argument("--no-kauri", action="store_true", help="Skip real frozen Kauri zero-anchor GW loop for fast smoke runs")
     p_ccv.add_argument("--tmp-dir", type=Path, default=None)
+
+    p_ccg = sub.add_parser("compass-close-gaps", help="Run Phase-31 Compass Gap-Closure Suite (Zero-Label QEMU Self-Heal, Kinetic Promise vs Multi-Deletion, Seeded Kauri-CB Closure, FP64->FP32 Shear Vault + Resolution Gate, & 512-vq Hyperbolic Constellation + Weyl Bank)")
+    p_ccg.add_argument("--no-kauri", action="store_true", help="Skip real frozen Kauri-CB seeded phase-transition sweep for fast smoke runs")
+    p_ccg.add_argument("--tmp-dir", type=Path, default=None)
 
     return p
 
@@ -533,6 +538,10 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
         import tempfile
         tdir = args.tmp_dir if args.tmp_dir is not None else Path(tempfile.mkdtemp(prefix="holo_compass_converge_"))
         res = run_phase30_convergence_suite(tdir, include_kauri=not args.no_kauri)
+    elif args.cmd == "compass-close-gaps":
+        import tempfile
+        tdir = args.tmp_dir if args.tmp_dir is not None else Path(tempfile.mkdtemp(prefix="holo_compass_close_gaps_"))
+        res = run_phase31_gap_closure_suite(tdir, include_kauri=not args.no_kauri)
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

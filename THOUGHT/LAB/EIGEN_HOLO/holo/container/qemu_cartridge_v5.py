@@ -1964,6 +1964,66 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
                 serial_puts("\",\"post_sha256\":\""); serial_put_hex(srep.post_sha256, 32u);
                 serial_puts("\"}\n");
             }
+        } else if (str_startswith(line, "COMPASS_DREAM_SELF_HEAL ")) {
+            const char *pp = line + 24;
+            uint32_t mode = parse_u32_next(&pp);
+            uint32_t kill_skip = parse_u32_next(&pp);
+            uint32_t rule_id = parse_u32_next(&pp);
+            uint32_t alive_thr = parse_u32_next(&pp);
+            if (rule_id == 0u) rule_id = 1u;
+            if (alive_thr == 0u) alive_thr = 6554u;
+            if (!dr_blk.found || !ed25519_ok || rep.first_4k_tensor_off == 0u || tok_len == 0u) {
+                serial_puts("{\"cmd\":\"COMPASS_DREAM_SELF_HEAL\",\"ok\":false,\"rc\":-12,\"ed25519_ok\":false,\"error\":\"unverified_or_missing_drmr\"}\n");
+            } else {
+                hfs5_drmr_self_heal_report_t hrep;
+                int hrc = hfs5_guest_compass_dream_self_heal(
+                    img + dr_blk.payload_off,
+                    dr_blk.raw_len,
+                    ed25519_ok,
+                    g_tok_buf,
+                    tok_len,
+                    img + rep.first_4k_tensor_off,
+                    rep.first_4k_tensor_len,
+                    &g_snap_arena[0],
+                    4096u,
+                    rule_id,
+                    alive_thr,
+                    (int)mode,
+                    (int)kill_skip,
+                    &hrep
+                );
+                serial_puts("{\"cmd\":\"COMPASS_DREAM_SELF_HEAL\",\"ok\":");
+                serial_puts(hrc == HFS5_GUEST_OK ? "true" : "false");
+                serial_puts(",\"rc\":"); serial_put_i32(hrc);
+                serial_puts(",\"ed25519_ok\":true,\"n_worlds\":"); serial_put_u32(hrep.n_worlds);
+                serial_puts(",\"n_steps\":"); serial_put_u32(hrep.n_steps);
+                serial_puts(",\"rule_id\":"); serial_put_u32(hrep.rule_id);
+                serial_puts(",\"raw_act_count\":"); serial_put_u32(hrep.raw_act_count);
+                serial_puts(",\"self_healed_act_count\":"); serial_put_u32(hrep.self_healed_act_count);
+                serial_puts(",\"rollback_events\":"); serial_put_u32(hrep.rollback_events);
+                serial_puts(",\"rollback_steps_total\":"); serial_put_u32(hrep.rollback_steps_total);
+                serial_puts(",\"pruned_worlds_count\":"); serial_put_u32(hrep.pruned_worlds_count);
+                serial_puts(",\"self_healed_commits\":"); serial_put_u32(hrep.self_healed_commits);
+                serial_puts(",\"singleton_guard_triggers\":"); serial_put_u32(hrep.singleton_guard_triggers);
+                serial_puts(",\"all_violated_conflict_events\":"); serial_put_u32(hrep.all_violated_conflict_events);
+                serial_puts(",\"total_law_violations\":[");
+                for (uint32_t w = 0u; w < hrep.n_worlds; ++w) {
+                    if (w > 0u) serial_putc(',');
+                    serial_put_u32(hrep.total_law_violations[w]);
+                }
+                serial_puts("],\"dream_state_err\":"); serial_put_u32(hrep.dream_state_err);
+                serial_puts(",\"max_state_err\":"); serial_put_u32(hrep.max_state_err);
+                serial_puts(",\"final_alive_mask\":"); serial_put_u32(hrep.final_alive_mask);
+                serial_puts(",\"final_pi_q16\":[");
+                for (uint32_t w = 0u; w < hrep.n_worlds; ++w) {
+                    if (w > 0u) serial_putc(',');
+                    serial_put_u32(hrep.final_pi_q16[w]);
+                }
+                serial_puts("],\"transcript_sha256\":\""); serial_put_hex(hrep.transcript_sha256, 32u);
+                serial_puts("\",\"pre_sha256\":\""); serial_put_hex(hrep.pre_sha256, 32u);
+                serial_puts("\",\"post_sha256\":\""); serial_put_hex(hrep.post_sha256, 32u);
+                serial_puts("\"}\n");
+            }
         } else {
             serial_puts("{\"ok\":false,\"error\":\"unknown_cmd\"}\n");
         }

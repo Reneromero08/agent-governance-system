@@ -3391,4 +3391,414 @@ static inline int hfs5_guest_compass_dream_steer(
     return out->rc;
 }
 
+/* =========================================================================
+ * Phase 31 Gap 1: TRUE ZERO-LABEL Intrinsic Self-Healing on Bare-Metal QEMU
+ * (`COMPASS_DREAM_SELF_HEAL`: ZERO `LOAD_OBS` external label oracle!
+ *  Uses intrinsic structural transition conservation laws checked inside the
+ *  in-place k-step catalytic rollback window to autonomously prune poisoned
+ *  or drifted neural worlds, with safe abstention if ALL worlds violate!)
+ * ========================================================================= */
+
+typedef struct {
+    int32_t  rc;
+    uint32_t n_worlds;
+    uint32_t n_steps;
+    uint32_t rule_id;
+    uint32_t raw_act_count;
+    uint32_t self_healed_act_count;
+    uint32_t rollback_events;
+    uint32_t rollback_steps_total;
+    uint32_t pruned_worlds_count;
+    uint32_t self_healed_commits;
+    uint32_t singleton_guard_triggers;
+    uint32_t all_violated_conflict_events;
+    uint32_t total_law_violations[HFS5_DRMR_MAX_WORLDS];
+    uint32_t dream_state_err;
+    uint32_t max_state_err;
+    uint32_t final_alive_mask;
+    uint32_t final_pi_q16[HFS5_DRMR_MAX_WORLDS];
+    uint8_t  transcript_sha256[32];
+    uint8_t  pre_sha256[32];
+    uint8_t  post_sha256[32];
+} hfs5_drmr_self_heal_report_t;
+
+static inline uint32_t hfs5g_intrinsic_law_legal(
+    uint32_t rule_id,
+    uint32_t tok,
+    uint32_t prev_cls,
+    uint32_t cur_cls
+) {
+    if (rule_id == 1u) {
+        /* Exact C/Python structural lexer transition conservation law (ZERO labels!):
+         * 0=CODE_TOP, 1=CODE_DEPTH_1, 2=CODE_DEEP, 3=IN_STRING */
+        if (tok == 0u || tok == 8u) {
+            return (cur_cls == prev_cls) ? 1u : 0u;
+        }
+        if (tok == 9u) {
+            if (cur_cls == 3u) return 0u;
+            return (prev_cls == 3u || cur_cls == prev_cls) ? 1u : 0u;
+        }
+        if (tok == 1u || tok == 3u || tok == 5u) {
+            if (prev_cls == 0u) return (cur_cls == 1u) ? 1u : 0u;
+            if (prev_cls == 1u || prev_cls == 2u) return (cur_cls == 2u) ? 1u : 0u;
+            return (cur_cls == 3u) ? 1u : 0u;
+        }
+        if (tok == 2u || tok == 4u || tok == 6u) {
+            if (prev_cls == 0u || prev_cls == 1u) return (cur_cls == 0u) ? 1u : 0u;
+            if (prev_cls == 2u) return (cur_cls == 1u || cur_cls == 2u) ? 1u : 0u;
+            return (cur_cls == 3u) ? 1u : 0u;
+        }
+        if (tok == 7u) {
+            if (prev_cls != 3u) return (cur_cls == 3u) ? 1u : 0u;
+            return 1u;
+        }
+        return 1u;
+    }
+    if (rule_id == 2u) {
+        /* Modular token-class conservation law for pure-NumPy quantized DRMR worlds (ZERO labels!) */
+        return (cur_cls == (tok & 3u)) ? 1u : 0u;
+    }
+    /* rule_id == 3u (or unknown): impossible conservation law negative control (forces safe abstain!) */
+    return 0u;
+}
+
+static inline int hfs5_guest_compass_dream_self_heal(
+    const uint8_t *drmr_blob,
+    uint32_t blob_len,
+    int ed25519_ok,
+    const uint8_t *toks,
+    uint32_t n_steps,
+    uint8_t *dirty_tape,
+    uint32_t dirty_tape_len,
+    uint8_t *entropy_sink,
+    uint32_t sink_cap_bytes,
+    uint32_t rule_id,
+    uint32_t alive_thresh_q16,
+    int mode,
+    int kill_skip_uncompute,
+    hfs5_drmr_self_heal_report_t *out
+) {
+    out->rc = HFS5_GUEST_ERR_TAMPER;
+    out->n_worlds = 0u;
+    out->n_steps = n_steps;
+    out->rule_id = rule_id;
+    out->raw_act_count = 0u;
+    out->self_healed_act_count = 0u;
+    out->rollback_events = 0u;
+    out->rollback_steps_total = 0u;
+    out->pruned_worlds_count = 0u;
+    out->self_healed_commits = 0u;
+    out->singleton_guard_triggers = 0u;
+    out->all_violated_conflict_events = 0u;
+    out->dream_state_err = 0u;
+    out->max_state_err = 0u;
+    out->final_alive_mask = 0u;
+    for (uint32_t w = 0u; w < HFS5_DRMR_MAX_WORLDS; ++w) {
+        out->total_law_violations[w] = 0u;
+        out->final_pi_q16[w] = 0u;
+    }
+
+    if (!ed25519_ok || blob_len < sizeof(hfs5_drmr_hdr_t) ||
+        dirty_tape_len < 1024u || sink_cap_bytes < 3072u ||
+        n_steps == 0u || n_steps > HFS5_DRMR_MAX_STEPS) {
+        return HFS5_GUEST_ERR_TAMPER;
+    }
+    const hfs5_drmr_hdr_t *hdr = (const hfs5_drmr_hdr_t *)drmr_blob;
+    if (hdr->magic[0] != 'D' || hdr->magic[1] != 'R' || hdr->magic[2] != 'M' || hdr->magic[3] != 'R' ||
+        hdr->version != 1u || hdr->n_worlds < 2u || hdr->n_worlds > HFS5_DRMR_MAX_WORLDS ||
+        hdr->rollback_k == 0u || hdr->rollback_k > 8u) {
+        return HFS5_GUEST_ERR_TAMPER;
+    }
+
+    uint32_t nw = hdr->n_worlds;
+    out->n_worlds = nw;
+    hfs5_rq16_v2_ptrs_t wps[HFS5_DRMR_MAX_WORLDS];
+    for (uint32_t w = 0u; w < nw; ++w) {
+        uint32_t woff = hdr->world_off[w];
+        uint32_t wlen = hdr->world_len[w];
+        if (woff < sizeof(hfs5_drmr_hdr_t) || woff > blob_len || wlen > blob_len - woff) {
+            return HFS5_GUEST_ERR_TRUNCATED;
+        }
+        int prc = hfs5g_rq16_v2_parse(drmr_blob + woff, wlen, &wps[w]);
+        if (prc != HFS5_GUEST_OK) return prc;
+    }
+
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->pre_sha256);
+    for (uint32_t i = 0u; i < sink_cap_bytes; ++i) entropy_sink[i] = 0u;
+
+    int64_t a[HFS5_DRMR_MAX_WORLDS][HFS5_RQ16_MAX_DHALF];
+    int64_t b[HFS5_DRMR_MAX_WORLDS][HFS5_RQ16_MAX_DHALF];
+    int32_t orig_w[HFS5_DRMR_MAX_WORLDS][2u * HFS5_RQ16_MAX_DHALF];
+    uint32_t bit_pos[HFS5_DRMR_MAX_WORLDS];
+    uint32_t sink_stride = sink_cap_bytes / nw;
+    uint32_t bit_cap = sink_stride * 8u;
+
+    for (uint32_t w = 0u; w < nw; ++w) {
+        bit_pos[w] = 0u;
+        const int32_t *tptr = (const int32_t *)(dirty_tape + w * 256u);
+        uint32_t dh = wps[w].dh;
+        for (uint32_t j = 0u; j < dh; ++j) {
+            if (mode == 0) {
+                orig_w[w][j] = 0; orig_w[w][dh + j] = 0;
+                a[w][j] = 0; b[w][j] = 0;
+            } else {
+                orig_w[w][j] = tptr[j]; orig_w[w][dh + j] = tptr[dh + j];
+                a[w][j] = (int64_t)orig_w[w][j]; b[w][j] = (int64_t)orig_w[w][dh + j];
+            }
+        }
+    }
+
+    uint32_t raw_alive[HFS5_COMPASS_MAX_WORLDS];
+    uint32_t alive[HFS5_COMPASS_MAX_WORLDS];
+    uint32_t pi_q[HFS5_COMPASS_MAX_WORLDS];
+    uint32_t best_act[HFS5_COMPASS_MAX_WORLDS];
+    int32_t  best_l2[HFS5_COMPASS_MAX_WORLDS];
+    int32_t  run_l2[HFS5_COMPASS_MAX_WORLDS];
+    /* Store each world's own predicted action history for zero-label transition conservation! */
+    uint8_t  pred_hist[HFS5_DRMR_MAX_WORLDS][HFS5_DRMR_MAX_STEPS];
+    for (uint32_t w = 0u; w < HFS5_COMPASS_MAX_WORLDS; ++w) {
+        raw_alive[w] = 0u; alive[w] = 0u; pi_q[w] = 0u;
+        best_act[w] = 0u; best_l2[w] = 0; run_l2[w] = 0;
+    }
+    uint32_t init_cnt = 0u;
+    for (uint32_t w = 0u; w < nw; ++w) {
+        raw_alive[w] = hdr->world_alive[w] ? 1u : 0u;
+        alive[w] = raw_alive[w];
+        init_cnt += alive[w];
+        for (uint32_t s = 0u; s < HFS5_DRMR_MAX_STEPS; ++s) pred_hist[w][s] = 0u;
+    }
+    uint32_t init_p = (init_cnt > 0u) ? (65536u / init_cnt) : 0u;
+    for (uint32_t w = 0u; w < nw; ++w) pi_q[w] = alive[w] ? init_p : 0u;
+
+    uint8_t tx_buf[HFS5_DRMR_MAX_STEPS * 24u + 16u];
+    uint32_t tx_len = 0u;
+
+    for (uint32_t t = 0u; t < n_steps; ++t) {
+        uint32_t ti = (uint32_t)toks[t];
+        int32_t tmp_lg[4];
+        for (uint32_t w = 0u; w < nw; ++w) {
+            int frc = hfs5g_rq16_v2_step_fwd(
+                &wps[w], ti, a[w], b[w],
+                entropy_sink + w * sink_stride, &bit_pos[w], bit_cap
+            );
+            if (frc != HFS5_GUEST_OK) return frc;
+            if (mode == 1) {
+                int32_t *tptr = (int32_t *)(dirty_tape + w * 256u);
+                uint32_t dh = wps[w].dh;
+                for (uint32_t j = 0u; j < dh; ++j) {
+                    tptr[j] = (int32_t)a[w][j];
+                    tptr[dh + j] = (int32_t)b[w][j];
+                }
+            }
+            int32_t mb = 0;
+            hfs5g_rq16_v2_eval_logits(&wps[w], a[w], b[w], tmp_lg, &best_act[w], &mb);
+            pred_hist[w][t] = (uint8_t)(best_act[w] & 3u);
+            best_l2[w] = 0;
+            run_l2[w] = -mb;
+        }
+
+        hfs5_compass_eval_report_t ev_raw;
+        hfs5_guest_compass_eval_q16(
+            nw, raw_alive, best_act, best_l2, run_l2,
+            hdr->sigma_delta_q16, hdr->w_other_q16, 0u, 0u, 1u, &ev_raw
+        );
+        if (ev_raw.decision == HFS5_COMPASS_ACT) out->raw_act_count += 1u;
+
+        hfs5_compass_eval_report_t ev_cur;
+        hfs5_guest_compass_eval_q16(
+            nw, alive, best_act, best_l2, run_l2,
+            hdr->sigma_delta_q16, hdr->w_other_q16, 0u, 0u, 1u, &ev_cur
+        );
+
+        uint32_t committed_act = 0u;
+        int32_t final_act_id = ev_cur.chosen_action;
+        uint32_t pruned_now = 0u;
+
+        if (ev_cur.decision == HFS5_COMPASS_ACT) {
+            out->self_healed_act_count += 1u;
+            committed_act = 1u;
+        } else {
+            /* Disagreement -> ZERO-LABEL in-place k-step catalytic rollback + intrinsic conservation audit! */
+            uint32_t k = hdr->rollback_k;
+            if (k > t + 1u) k = t + 1u;
+            out->rollback_events += 1u;
+            out->rollback_steps_total += k;
+
+            int64_t chk_a[HFS5_DRMR_MAX_WORLDS][HFS5_RQ16_MAX_DHALF];
+            int64_t chk_b[HFS5_DRMR_MAX_WORLDS][HFS5_RQ16_MAX_DHALF];
+            uint32_t chk_bp[HFS5_DRMR_MAX_WORLDS];
+            for (uint32_t w = 0u; w < nw; ++w) {
+                chk_bp[w] = bit_pos[w];
+                for (uint32_t j = 0u; j < wps[w].dh; ++j) {
+                    chk_a[w][j] = a[w][j];
+                    chk_b[w][j] = b[w][j];
+                }
+            }
+
+            /* Reverse k steps in-place on occupied 4K dirty tape */
+            for (uint32_t s = 0u; s < k; ++s) {
+                uint32_t utok = (uint32_t)toks[t - s];
+                for (uint32_t w = 0u; w < nw; ++w) {
+                    hfs5g_rq16_v2_step_rev(
+                        &wps[w], utok, a[w], b[w],
+                        entropy_sink + w * sink_stride, &bit_pos[w]
+                    );
+                }
+            }
+
+            /* Replay k steps forward and audit intrinsic conservation violations (ZERO labels!) */
+            uint32_t win_viols[HFS5_DRMR_MAX_WORLDS];
+            uint32_t prev_p[HFS5_DRMR_MAX_WORLDS];
+            uint32_t start_idx = t + 1u - k;
+            for (uint32_t w = 0u; w < nw; ++w) {
+                win_viols[w] = 0u;
+                prev_p[w] = (start_idx > 0u) ? (uint32_t)pred_hist[w][start_idx - 1u] : 0u;
+            }
+            for (uint32_t s = k; s > 0u; --s) {
+                uint32_t idx = t + 1u - s;
+                uint32_t utok = (uint32_t)toks[idx];
+                for (uint32_t w = 0u; w < nw; ++w) {
+                    int frc = hfs5g_rq16_v2_step_fwd(
+                        &wps[w], utok, a[w], b[w],
+                        entropy_sink + w * sink_stride, &bit_pos[w], bit_cap
+                    );
+                    if (frc != HFS5_GUEST_OK) return frc;
+                    uint32_t w_ba = 0u;
+                    int32_t w_mb = 0;
+                    hfs5g_rq16_v2_eval_logits(&wps[w], a[w], b[w], tmp_lg, &w_ba, &w_mb);
+                    if (!hfs5g_intrinsic_law_legal(rule_id, utok, prev_p[w], w_ba)) {
+                        win_viols[w] += 1u;
+                    }
+                    prev_p[w] = w_ba;
+                }
+            }
+
+            for (uint32_t w = 0u; w < nw; ++w) {
+                out->total_law_violations[w] += win_viols[w];
+                if (bit_pos[w] != chk_bp[w]) out->dream_state_err += 1u;
+                for (uint32_t j = 0u; j < wps[w].dh; ++j) {
+                    if (a[w][j] != chk_a[w][j] || b[w][j] != chk_b[w][j]) out->dream_state_err += 1u;
+                }
+            }
+
+            /* Check whether ANY surviving world obeys the intrinsic conservation law cleanly */
+            uint32_t min_v = 0xFFFFFFFFu;
+            for (uint32_t w = 0u; w < nw; ++w) {
+                if (alive[w] && win_viols[w] < min_v) min_v = win_viols[w];
+            }
+            if (min_v > 0u) {
+                /* ALL surviving worlds violated the intrinsic law -> SAFE ABSTAIN_CONFLICT! */
+                out->all_violated_conflict_events += 1u;
+                final_act_id = -1;
+            } else {
+                uint32_t like_q[HFS5_COMPASS_MAX_WORLDS];
+                for (uint32_t w = 0u; w < HFS5_COMPASS_MAX_WORLDS; ++w) like_q[w] = 0u;
+                for (uint32_t w = 0u; w < nw; ++w) {
+                    if (!alive[w]) continue;
+                    if (win_viols[w] == 0u) like_q[w] = 58982u;      /* 0.90 */
+                    else if (win_viols[w] == 1u) like_q[w] = 19661u; /* 0.30 */
+                    else like_q[w] = 6554u;                          /* 0.10 */
+                }
+                uint32_t pi_post[HFS5_COMPASS_MAX_WORLDS];
+                hfs5g_cpsc_bayes_post_q16(nw, alive, pi_q, like_q, pi_post);
+                for (uint32_t w = 0u; w < nw; ++w) {
+                    if (alive[w]) {
+                        if (pi_post[w] < alive_thresh_q16) {
+                            alive[w] = 0u;
+                            pi_q[w] = 0u;
+                            out->pruned_worlds_count += 1u;
+                            pruned_now += 1u;
+                        } else {
+                            pi_q[w] = pi_post[w];
+                        }
+                    }
+                }
+                uint32_t s_pi = 0u;
+                for (uint32_t w = 0u; w < nw; ++w) if (alive[w]) s_pi += pi_q[w];
+                if (s_pi > 0u) {
+                    for (uint32_t w = 0u; w < nw; ++w) {
+                        pi_q[w] = alive[w] ? hfs5g_udiv64_32(((uint64_t)pi_q[w]) << 16, s_pi) : 0u;
+                    }
+                }
+                hfs5_compass_eval_report_t ev_post;
+                hfs5_guest_compass_eval_q16(
+                    nw, alive, best_act, best_l2, run_l2,
+                    hdr->sigma_delta_q16, hdr->w_other_q16, 0u, 0u, 1u, &ev_post
+                );
+                if (ev_post.injected_rival != 0u) out->singleton_guard_triggers += 1u;
+                if (ev_post.decision == HFS5_COMPASS_ACT) {
+                    out->self_healed_act_count += 1u;
+                    out->self_healed_commits += 1u;
+                    committed_act = 1u;
+                    final_act_id = ev_post.chosen_action;
+                }
+            }
+        }
+
+        uint32_t amask = 0u;
+        for (uint32_t w = 0u; w < nw; ++w) if (alive[w]) amask |= (1u << w);
+        hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 0u,  t);
+        hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 4u,  ti);
+        hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 8u,  committed_act);
+        hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 12u, (uint32_t)final_act_id);
+        hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 16u, amask | (pruned_now << 8));
+        hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 20u, pi_q[0]);
+        tx_len += 24u;
+    }
+
+    uint32_t fmask = 0u;
+    for (uint32_t w = 0u; w < nw; ++w) {
+        if (alive[w]) fmask |= (1u << w);
+        out->final_pi_q16[w] = pi_q[w];
+    }
+    out->final_alive_mask = fmask;
+
+    hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 0u,  out->raw_act_count);
+    hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 4u,  out->self_healed_act_count);
+    hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 8u,  out->pruned_worlds_count);
+    hfs5g_cpsc_put_u32_le(tx_buf + tx_len + 12u, fmask | (out->all_violated_conflict_events << 8));
+    tx_len += 16u;
+    hfs5_guest_sha256(tx_buf, tx_len, out->transcript_sha256);
+
+    uint32_t rev_stop = (kill_skip_uncompute && n_steps > 0u) ? 1u : 0u;
+    for (uint32_t t = n_steps; t > rev_stop; --t) {
+        uint32_t ti = (uint32_t)toks[t - 1u];
+        for (uint32_t w = 0u; w < nw; ++w) {
+            hfs5g_rq16_v2_step_rev(
+                &wps[w], ti, a[w], b[w],
+                entropy_sink + w * sink_stride, &bit_pos[w]
+            );
+        }
+    }
+
+    uint32_t max_err = 0u;
+    uint32_t rem_bits = 0u;
+    for (uint32_t w = 0u; w < nw; ++w) {
+        rem_bits += bit_pos[w];
+        uint32_t dh = wps[w].dh;
+        if (mode == 1) {
+            int32_t *tptr = (int32_t *)(dirty_tape + w * 256u);
+            for (uint32_t j = 0u; j < dh; ++j) {
+                tptr[j] = (int32_t)a[w][j];
+                tptr[dh + j] = (int32_t)b[w][j];
+            }
+        }
+        for (uint32_t j = 0u; j < dh; ++j) {
+            int64_t da = a[w][j] - (int64_t)orig_w[w][j];
+            int64_t db = b[w][j] - (int64_t)orig_w[w][dh + j];
+            uint32_t ea = (uint32_t)(da < 0 ? -da : da);
+            uint32_t eb = (uint32_t)(db < 0 ? -db : db);
+            if (ea > max_err) max_err = ea;
+            if (eb > max_err) max_err = eb;
+        }
+    }
+    out->max_state_err = max_err;
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->post_sha256);
+
+    int ok = (max_err == 0u && rem_bits == 0u && out->dream_state_err == 0u &&
+              hfs5_guest_ct_eq32(out->pre_sha256, out->post_sha256));
+    out->rc = ok ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+    return out->rc;
+}
+
 #endif /* HFS5_APPLIANCE_GUEST_H */

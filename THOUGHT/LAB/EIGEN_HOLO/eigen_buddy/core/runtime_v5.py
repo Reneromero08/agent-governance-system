@@ -74,6 +74,12 @@ from EIGEN_HOLO.holo.container.compass_convergence_v5 import (
     run_phase30_convergence_suite,
     run_rivals_empirical_bayes_and_primon_gas_audit,
 )
+from EIGEN_HOLO.holo.container.compass_gap_closure_v5 import (
+    classify_law_resolution_vs_contradiction,
+    predict_shear_interchange_risk,
+    run_phase31_gap_closure_suite,
+    seal_lossless_reversible_vault_v5,
+)
 from EIGEN_HOLO.holo.container.field_lift_m_m_v5 import verify_track1_field_lift_obstruction_suite
 from EIGEN_HOLO.holo.container.proof_v5 import generate_ed25519_keypair
 from EIGEN_HOLO.holo.container.witness_compass_v5 import (
@@ -809,4 +815,37 @@ class EigenBuddyRuntimeV5:
         return run_phase30_convergence_suite(
             self.workspace_dir / "compass_convergence_v5",
             include_kauri=include_kauri,
+        )
+
+    def run_compass_gap_closure_suite(self, include_kauri: bool = True) -> Dict[str, Any]:
+        """Run all five Phase-31 Compass Gap-Closure audits with ZERO PyTorch and ZERO SciPy."""
+        return run_phase31_gap_closure_suite(
+            self.workspace_dir / "compass_gap_closure_v5",
+            include_kauri=include_kauri,
+        )
+
+    def seal_lossless_reversible_vault(
+        self,
+        shear_weights: Dict[str, np.ndarray],
+        filename: str = "lossless_reversible_vault_v5.holo",
+        allow_lossy_fp32_cast: bool = False,
+    ) -> Dict[str, Any]:
+        """Seal a fail-closed lossless FP64/int32 reversible Q16 shear vault in `.holo` v5."""
+        return seal_lossless_reversible_vault_v5(
+            self.workspace_dir / filename,
+            shear_weights=shear_weights,
+            allow_lossy_fp32_cast=allow_lossy_fp32_cast,
+        )
+
+    @staticmethod
+    def classify_resolution_vs_contradiction(
+        residual: float,
+        law_tol: float,
+        transport_noise_bound: float,
+    ) -> str:
+        """3-way Compass gate separating ACCEPT_LAW, ABSTAIN_INSUFFICIENT_RESOLUTION, and REJECT_CONTRADICTION."""
+        return classify_law_resolution_vs_contradiction(
+            residual=residual,
+            law_tol=law_tol,
+            transport_noise_bound=transport_noise_bound,
         )
