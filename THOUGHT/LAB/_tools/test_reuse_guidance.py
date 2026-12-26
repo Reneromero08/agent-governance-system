@@ -52,10 +52,16 @@ def test_review_edges_are_opt_in_and_do_not_forge_input_pins(monkeypatch, kind):
         for row in report["inventory"]:
             row.update(name="lane/001", status="STOP_LOCAL_TUNING", current=True,
                        prior=None, evidence=None, comparisons={"case": {}})
+    if kind == "blind":
+        report["inventory"][1]["result"] = dict(releases=dict(unit="case", count=3, calibrated=2))
     monkeypatch.setattr(lab_inventory, "audit", lambda db, mode: report)
     edge, = graph_audit.review_edges(None, kind)
     assert edge[:3] == ("THOUGHT/LAB/a", "THOUGHT/LAB/b", kind)
     assert edge[3] != "sha256"
+    if kind == "theorem_receipt":
+        assert edge[4] == 3
+    if kind == "blind":
+        assert "holdout unit=case, releases=3, calibrated=2" in edge[-1]
     if kind == "decision":
         assert "STOP_LOCAL_TUNING" in edge[-1] and "paired holdouts=1" in edge[-1]
     report["skipped"].append("a")

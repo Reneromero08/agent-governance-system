@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict
 
 from _lib.experiments import decode
-from _lib.experiments.blind import grouping, heldout
+from _lib.experiments.blind import grouping, grouped_heldout, heldout
 from _tools.lab_drift import blobs
 
 BASE = "CAT_CAS/active/birth_of_a_compass/"
@@ -42,6 +42,9 @@ def compass(data):
 
     forecasts, answers, training = map(index, ("forecasts", "answers", "calibration"))
     partitions, exact, changes = (defaultdict(Counter) for _ in range(3))
+    controls = ("modal", "nearest", "forest", "dense", "sparse", "unshared", "zero")
+    train, membership, actual = [], [], []
+    predictions = {name: [] for name in ("candidate", *controls)}
     for case in cases:
         seed, family = case["seed"], case["family"]
         fc, labels = forecasts[seed], answers[seed]["labels"]
@@ -58,6 +61,15 @@ def compass(data):
                 "Unexpected or duplicate Compass actions")
         require(arms["candidate"] == arms[fc["elected"]] and arms["unshared"] == arms[fc["simple"]],
                 "Changed forecast selection")
+        # An action belongs to a particular release. Both panels use the same
+        # calibration, so count a seed once when reporting release outcomes.
+        require(type(seed) is int, "Unexpected release key")
+        train.extend((f"{seed}:{k}", seed) for k in seen)
+        keys = [f"{seed}:{k}" for k in ids]
+        membership.extend((key, seed) for key in keys)
+        actual.extend(zip(keys, labels, strict=True))
+        for name in predictions:
+            predictions[name].extend(zip(keys, arms[name], strict=True))
         for start, stream in ((0, "new"), (256, "splice")):
             panel = f"{family}-{stream}-103"
             span = slice(start, start + 256)
@@ -68,7 +80,7 @@ def compass(data):
             exact[panel].update(scores["exact"])
             changes[panel].update(scores["paired"]["unshared"])
     require(exact.keys() == summaries.keys() == rows.keys() and len(rows) == 4, "Incomplete panels")
-    controls = ("modal", "nearest", "forest", "dense", "sparse", "unshared", "zero")
+    panel_controls = {}
     for panel, counts in exact.items():
         summary = summaries[panel]
         group = partitions[panel.split("-")[0]]
@@ -79,12 +91,25 @@ def compass(data):
         require(counts["candidate"] == rows[panel]["candidate"]["value"]
                 and max(counts[m] for m in controls) == rows[panel]["baseline"]["value"],
                 "Registered comparator mismatch")
+        panel_controls[panel] = [m for m in controls if counts[m] == rows[panel]["baseline"]["value"]]
     def total(counts):
         result = Counter()
         for row in counts.values():
             result.update(row)
         return dict(result)
-    return dict(groups=total(partitions), panels=dict(changes), forecasts=total(changes))
+    saved = grouped_heldout(training=train, groups=membership, actual=actual,
+                            predictions=predictions, candidate="candidate", unit="case")
+    require(saved["group_count"] == 12 and set(saved["training_overlap"]) == seeds
+            and all(group["count"] == 512 for group in saved["by_group"])
+            and saved["paired"]["unshared"] == total(changes)
+            and all(saved["exact"][name] == sum(c[name] for c in exact.values()) for name in predictions),
+            "Release and panel counts disagree")
+    releases = dict(unit=saved["unit"], count=saved["group_count"],
+                    calibrated=len(saved["training_overlap"]), outcomes=saved["group_outcomes"],
+                    unshared=[dict(seed=row["group"], **row["paired"]["unshared"])
+                              for row in saved["by_group"]])
+    return dict(groups=total(partitions), panels=dict(changes), forecasts=total(changes),
+                releases=releases, panel_controls=panel_controls)
 
 
 def primon(data):
@@ -141,3 +166,9 @@ def display(report):
             yield (f"  {sum(fc.values())} masks | candidate {fc['both'] + fc['repaired']} | "
                    f"unshared {fc['both'] + fc['regressed']} | "
                    f"repaired {fc['repaired']} | regressed {fc['regressed']}")
+            info = result["releases"]
+            paired = info["outcomes"]["unshared"]
+            yield (f"  Held-out actions on {info['calibrated']} calibrated releases | vs unshared "
+                   f"{paired['wins']} wins, {paired['ties']} ties, {paired['losses']} losses")
+            yield "  Best registered controls by panel | " + " | ".join(
+                f"{name} {','.join(names)}" for name, names in result["panel_controls"].items())

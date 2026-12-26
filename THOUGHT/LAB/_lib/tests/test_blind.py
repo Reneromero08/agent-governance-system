@@ -1,7 +1,7 @@
 """Blind evaluation controls and saved-study replay checks."""
 import pytest
 
-from _lib.experiments.blind import grouping, heldout
+from _lib.experiments.blind import grouping, grouped_heldout, heldout
 from _tools import blind_replay as replay
 from _tools.lab_drift import git
 
@@ -50,9 +50,55 @@ def test_recount_all_saved_forecasts():
     assert compass["groups"] == dict(correct=60, extra=0, missed=7)
     assert compass["forecasts"] == dict(repaired=685, regressed=325, both=3505, neither=1629)
     assert sorted(v["repaired"] - v["regressed"] for v in compass["panels"].values()) == [53, 80, 104, 123]
+    releases = compass["releases"]
+    assert releases["unit"] == "case" and releases["calibrated"] == releases["count"] == 12
+    assert releases["outcomes"]["unshared"] == dict(wins=12, ties=0, losses=0)
+    gains = [r["repaired"] - r["regressed"] for r in releases["unshared"]]
+    assert (min(gains), max(gains), sum(gains)) == (18, 60, 360)
+    assert all(names == ["sparse", "unshared"] for names in compass["panel_controls"].values())
     primon = results["Primon E19"]
     assert primon["groups"]["correct"] == 614
     assert primon["groups"]["extra"] == primon["groups"]["missed"] == 0
     assert primon["forecasts"] == 336 and primon["max_error"]["prediction"] < 1e-13
     with pytest.raises(ValueError, match="changed"):
         list(replay.links(head, {}))
+
+
+def test_thirty_actions_can_be_five_group_ties():
+    rows = list(enumerate(range(30)))
+    scores = grouped_heldout(training=[(-1, "fit")], groups=[(k, k % 5) for k, _ in rows],
+                             actual=rows, candidate="student",
+                             predictions={"student": rows, "closure": rows, "control": rows})
+    assert scores["count"] == 30 and scores["group_count"] == 5
+    assert scores["best_exact_controls"] == ["closure", "control"]
+    assert scores["group_outcomes"]["closure"] == dict(wins=0, ties=5, losses=0)
+    assert all(group["paired"]["closure"]["both"] == 6 for group in scores["by_group"])
+
+
+def grouped(**changes):
+    params = dict(training=[(0, "train")], groups=[(1, "a"), (2, "a"), (3, "b")],
+                  actual=[(1, 1), (2, 1), (3, 1)], candidate="test",
+                  predictions={"test": [(1, 1), (2, 1), (3, 0)], "base": [(1, 0), (2, 0), (3, 1)]})
+    return grouped_heldout(**{**params, **changes})
+
+
+def test_case_holdout_exposes_calibration_and_pooled_gain_can_hide_a_loss():
+    with pytest.raises(ValueError, match="groups overlap"):
+        grouped(training=[(0, "b")])
+    scores = grouped(training=[(0, "b")], unit="case")
+    assert scores["training_overlap"] == ["b"]
+    assert scores["exact"] == {"test": 2, "base": 1}
+    assert scores["group_outcomes"]["base"] == dict(wins=1, ties=0, losses=1)
+    assert scores["by_group"][1]["paired"]["base"]["regressed"] == 1
+
+
+@pytest.mark.parametrize("kwargs", [
+    dict(training=[(3, "train")], unit="case"), dict(training=[(0, "c"), (0, "d")]),
+    dict(unit="trial"), dict(groups=[(1, "a"), (2, "a")]),
+    dict(groups=[(1, "a"), (1, "a"), (3, "b")]), dict(groups=[(2, "b"), (1, "b"), (3, "a")]),
+    dict(groups=[(1, True), (2, "a"), (3, "b")]), dict(training=["ab"]),
+    dict(predictions={"test": [(3, 1), (1, 1), (2, 1)], "base": [(1, 1), (2, 1), (3, 1)]}),
+])
+def test_group_assignments_and_streams_fail_closed(kwargs):
+    with pytest.raises(ValueError):
+        grouped(**kwargs)

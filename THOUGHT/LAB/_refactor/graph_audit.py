@@ -442,8 +442,13 @@ def review_edges(db, kind):
         basis = {"adapter": "candidate", "behavior": "recorded", "blind": "saved",
                  "trial_receipt": "control" if row.get("arm") else "binding",
                  "theorem_receipt": "catalogue", "replay_drift": "difference"}[kind]
+        detail = row.get("reuse", row.get("name", row["kind"]))
+        if kind == "blind" and "releases" in row.get("result", {}):
+            releases = row["result"]["releases"]
+            detail += (f" | holdout unit={releases['unit']}, releases={releases['count']}, "
+                       f"calibrated={releases['calibrated']}")
         yield (LAB + row["path"], LAB + row["target"], kind, basis,
-               row["line"] if kind == "adapter" else 0, row.get("reuse", row.get("name", row["kind"])))
+               row["line"] if kind in ("adapter", "theorem_receipt") else 0, detail)
 
 
 def decorate(db, kind=None, ambiguous=False):

@@ -23,6 +23,14 @@ preregistered threshold. The caller is responsible for a complete training
 list, forecast chronology and keeping the hidden labels from the learner.
 Run `ags-graph audit blind` for the two [recorded examples](../_tools/blind_replay.py).
 
+When actions share a release or library, use `grouped_heldout` with ordered
+(case ID, source group) assignments for training and evaluation. Freeze the
+comparators and groups before seeing labels. Default `unit="group"` rejects
+any shared training group. For new actions on calibrated releases choose
+`unit="case"` and report the overlap. Report all control ties, per-group
+wins and losses and paired errors. A group label alone cannot establish
+independence. Compass 103 holds out actions within calibrated releases.
+
 For [registered studies](../_tools/RESEARCH_GATE.md), [paired](experiments/paired.py)
 builds evidence and checks costs, controls and uncertainty for each holdout.
 The research gate and the decision graph use the same comparison function.

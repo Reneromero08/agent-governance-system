@@ -8,7 +8,7 @@ These examples test the wiring. They carry no research claim.
 |---|---|---|
 | [Measurement](measurement.py) | Ordered [readings](readings.json), pinned input bytes, parameters and metric | Compare all JSON fields, types and order within arrays |
 | [Paired](paired.py) | Replace example plan bytes, their independent pin, both arms, controls and costs | Keep every attempted trial and every holdout, even on a stop |
-| [Blind](blind.py) | Separate training IDs, frozen predictions and hidden labels | Compare complete groups and report repairs and regressions |
+| [Blind](blind.py) | Map each training and test case to its source group before scoring | Check holdout separation, control ties and per-group repairs and regressions |
 | [Proof](proof.py) | [Lean source](Identity.lean), SHA-256 and declaration count | Compile pinned bytes and compare full ordered names and axiom lists |
 | [Figure](figure.py) | Drawing, scale and labels | Match the complete PNG, including encoder output |
 | [HOLO](cartridge.py) | Operator, carrier, coordinates and named source pins | Validate the canonical JSON seal and compare all fields. Binary cartridges need their native audit. |
