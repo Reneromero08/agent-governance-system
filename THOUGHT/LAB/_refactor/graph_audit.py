@@ -418,7 +418,7 @@ def git_citations(db):
                 yield edge[:6]
 
 
-REVIEW_KINDS = {"adapter": "adapters", "trial_receipt": "origins", "behavior": "behavior",
+REVIEW_KINDS = {"adapter": "adapters", "profile": "profiles", "trial_receipt": "origins", "behavior": "behavior",
                 "decision": "decisions", "blind": "blind", "consumer": "consumers",
                 "theorem_receipt": "theorems", "replay_drift": "history", "interval": "intervals"}
 
@@ -440,18 +440,19 @@ def review_edges(db, kind):
         if kind == "theorem_receipt" and not row["named"]:
             continue
         basis = {"adapter": "candidate", "behavior": "recorded", "blind": "saved", "consumer": "external",
-                 "interval": "boundary", "trial_receipt": "control" if row.get("arm") else "binding",
+                 "interval": "boundary", "profile": "candidate",
+                 "trial_receipt": "control" if row.get("arm") else "binding",
                  "theorem_receipt": "catalogue", "replay_drift": "difference"}[kind]
         if kind == "consumer" and row.get("companion"):
             yield (LAB + row["path"], LAB + row["replay"], kind, "replay", 0, row["reuse"])
             yield (LAB + row["replay"], LAB + row["companion"], kind, "comparison", 0, row["name"])
-        detail = row["name"] if kind == "consumer" else row.get("reuse", row.get("name", row["kind"]))
+        detail = row.get("name", row["kind"]) if kind == "consumer" else row.get("reuse", row.get("name", row["kind"]))
         if kind == "blind" and "releases" in row.get("result", {}):
             releases = row["result"]["releases"]
             detail += (f" | holdout unit={releases['unit']}, releases={releases['count']}, "
                        f"calibrated={releases['calibrated']}")
         yield (LAB + row["path"], LAB + row["target"], kind, basis,
-               row["line"] if kind in ("adapter", "theorem_receipt") else 0, detail)
+               row["line"] if kind in ("adapter", "profile", "theorem_receipt", "interval") else 0, detail)
 
 
 def decorate(db, kind=None, ambiguous=False):

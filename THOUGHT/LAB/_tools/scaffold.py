@@ -28,6 +28,7 @@ def sources(kind):
 
 def recommendations(kind, relative, like=None):
     from _tools import adapter_links as adapters
+    from _tools import compass_profiles as profiles
 
     # Keep the ordinary preview independent of repository size and graph freshness.
     tips = [(adapters.HASH, "sha256_file")]
@@ -56,6 +57,9 @@ def recommendations(kind, relative, like=None):
         tips.append((adapters.HAAR, "check the wave convention before drawing"))
     if relative.as_posix().startswith(adapters.BRIDGE):
         tips.append((adapters.GUEST, "scratch_parent"))
+        tips.append((profiles.RECORDS, "telemetry, chained_tape and tape_digest (check seed format)"))
+    if relative.as_posix().startswith(profiles.NEO):
+        tips.append((profiles.RECORDS, "audit_listing (explicit historical profile)"))
     if relative.as_posix().startswith(adapters.D07.split("/official/")[0] + "/"):
         tips.append((adapters.REVIEW, "check_inventory (saved verdict only)"))
     matches = adapters.for_driver(like) if like is not None else []

@@ -13,8 +13,10 @@ LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
 AUDITS = {"theorems": None, "history": None, "behavior": None, "decisions": None, "blind": None,
           "adoption": None, "consumers": None, "intervals": None,
+          "profiles": "def (_catalytic_tape_init|_tape_sha|_parse_kv_line|_audit_binary)[(]",
           "adapters": ("certify_lean_source|NumericalTestSpec|TMPDIR|1664525|TARGET_PREFLIGHT_CHECKS|"
                        "def make_hook[(]q_adapter|_DECL_THEOREM_RE|"
+                       "def (_catalytic_tape_init|_tape_sha|_parse_kv_line|_audit_binary)[(]|"
                        "def (record|save|seal)[(]name,|def record[(]mode,|getrusage|linalg[.]qr[(]|"
                        "relation_marginal_equality_proof|sha256.*read_bytes|[.]read[(]1024|1048576|from _lib.paths import"),
           "preflight": None, "tapes": None,
@@ -297,7 +299,16 @@ def functions(path, tree, indexed, *, numeric):
             continue
         anonymous = copy.copy(fn)
         anonymous.name = "_"
-        signature = sha256(ast.dump(anonymous, include_attributes=False).encode()).hexdigest()
+        syntax = ast.dump(anonymous, include_attributes=False).encode()
+        digest = sha256(syntax)
+        # Guest counters with identical bodies can implement different checks.
+        # Keep the reviewed module-level instruction and symbol patterns in their key.
+        if b"BANNED_INSN_RE" in syntax or b"SHM_SYM_RE" in syntax:
+            for stmt in tree.body:
+                if isinstance(stmt, ast.Assign) and any(isinstance(t, ast.Name) and
+                        t.id in ("BANNED_INSN_RE", "SHM_SYM_RE") for t in stmt.targets):
+                    digest.update(ast.dump(stmt, include_attributes=False).encode())
+        signature = digest.hexdigest()
         if not numeric:
             target, kind = signature, "same syntax"
         yield dict(path=path, line=fn.lineno, name=fn.name, sha256=indexed[path], signature=signature,
@@ -463,9 +474,11 @@ def audit(db, mode, scope=None):
         rows = evidence(files, scope)
     else:
         sources = _sources(head, files, AUDITS[mode], issues, scope)
-        if mode == "adapters":
+        if mode in ("adapters", "profiles"):
             from _tools.adapter_links import links, signatures
-            rows = list(links(sources, files, signatures(head, files)))
+            from _tools.compass_profiles import merged
+            routes = merged(head, files, signatures(head, files) if mode == "adapters" else {})
+            rows = list(links(sources, files, routes))
         elif mode == "helpers":
             rows = repeated(sources, files)
         elif mode == "numerics":

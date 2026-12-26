@@ -172,8 +172,9 @@ def drift(db, head, files, issues, against=None):
         return
     shared = {p for p in files if p.endswith(".py") and "_lib" in PurePosixPath(p).parts}
     from _tools.adapter_links import signatures
+    from _tools.compass_profiles import merged
     try:
-        routes = signatures(head, files)
+        routes = merged(head, files, signatures(head, files))
     except ValueError as exc:
         # Preserve every other drift check when a reviewed example is unavailable.
         issues.append(f"Adapter review unavailable: {exc}")
