@@ -56,6 +56,16 @@ from EIGEN_HOLO.holo.container.compass_frontier_v5 import (
     run_phase28_compass_frontier_audit,
     run_q34_consequence_inversion_audit,
 )
+from EIGEN_HOLO.holo.container.compass_os_v5 import (
+    pack_drmr_dreamer_blob,
+    run_bare_metal_qemu_catalytic_dreamer_audit,
+    run_compass_multilora_grh_plate_audit,
+    run_compass_os_suite,
+    run_kauri_quantile_auto_oof_audit,
+    run_rivals_depth3_signed_involution_audit,
+    run_zero_anchor_alien_alignment_q34_audit,
+    seal_drmr_dreamer_cartridge_v5,
+)
 from EIGEN_HOLO.holo.container.field_lift_m_m_v5 import verify_track1_field_lift_obstruction_suite
 from EIGEN_HOLO.holo.container.proof_v5 import generate_ed25519_keypair
 from EIGEN_HOLO.holo.container.witness_compass_v5 import (
@@ -759,5 +769,29 @@ class EigenBuddyRuntimeV5:
         Depth-3/4 autonomous invention, and Q34 consequence inversion) with ZERO PyTorch."""
         return run_phase28_compass_frontier_audit(
             self.workspace_dir / "compass_frontier_qemu",
+            include_kauri=include_kauri,
+        )
+
+    def seal_drmr_dreamer_cartridge(
+        self,
+        rq16_blobs: Sequence[bytes],
+        filename: str = "catalytic_dreamer_v5.holo",
+        rollback_k: int = 3,
+        privkey_pem: Optional[bytes] = None,
+    ) -> Dict[str, Any]:
+        """Seal an Ed25519-signed HFS5 DRMR Catalytic Dreamer cartridge for bare-metal QEMU."""
+        if privkey_pem is None:
+            privkey_pem, _pub = generate_ed25519_keypair()
+        drmr_blob = pack_drmr_dreamer_blob(rq16_blobs, rollback_k=rollback_k)
+        return seal_drmr_dreamer_cartridge_v5(
+            drmr_blob=drmr_blob,
+            out_path=self.workspace_dir / filename,
+            priv_pem=privkey_pem,
+        )
+
+    def run_compass_os_suite(self, include_kauri: bool = True) -> Dict[str, Any]:
+        """Run all four Phase-29 Unified Compass OS Step-Changes with ZERO PyTorch."""
+        return run_compass_os_suite(
+            self.workspace_dir / "compass_os_v5",
             include_kauri=include_kauri,
         )

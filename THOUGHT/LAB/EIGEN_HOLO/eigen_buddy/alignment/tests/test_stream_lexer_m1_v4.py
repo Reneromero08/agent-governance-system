@@ -179,3 +179,65 @@ def test_phase28_neural_q16_revgru_compass_rollback_controller() -> None:
         assert r["int64_rollback_sha256_restored"] is True
         assert r["int64_rollback_max_err_q16"] == 0
         assert r["int64_rollback_sink_bytes"] < 4096
+
+
+def test_phase29_trained_pytorch_q16_revgru_qemu_catalytic_dreamer(tmp_path: Path) -> None:
+    """Train TWO real PyTorch Q16RevConvexBilinearBuddy code-lexers (seeds 42 & 43), pack BOTH
+    into ONE Ed25519-signed HFS5 DRMR cartridge, and execute COMPASS_DREAM_RUN directly inside
+    bare-metal QEMU with 0-bit exact parity against Python."""
+    from EIGEN_HOLO.holo.container.compass_os_v5 import (
+        pack_drmr_dreamer_blob,
+        run_compass_dream_q16_reference,
+        seal_drmr_dreamer_cartridge_v5,
+    )
+
+    cdir = _container_dir()
+    x_tr, y_tr = extract_clean_boundary_windows(
+        [cdir / f for f in DEFAULT_TRAIN_FILES], win_len=24, stride=8, max_wins=160
+    )
+
+    rq16_blobs = []
+    for seed in (42, 43):
+        torch.manual_seed(seed)
+        model = Q16RevConvexBilinearBuddy(n_vocab=10, d_half=8, hid=16, n_classes=4)
+        opt = torch.optim.Adam(model.parameters(), lr=0.025)
+        for _ in range(45):
+            opt.zero_grad()
+            lg, _, gp, _ = model.forward_seq(x_tr)
+            loss = F.cross_entropy(lg.reshape(-1, 4), y_tr.reshape(-1)) + 0.05 * gp
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
+            opt.step()
+        rq16_blobs.append(model.export_q16_int32_blob())
+
+    drmr_blob = pack_drmr_dreamer_blob(rq16_blobs, rollback_k=3, sigma_delta_q16=16384, w_other_q16=0)
+    priv_pem, _ = generate_ed25519_keypair()
+    cart_path = tmp_path / "trained_pytorch_dreamer_m2.holo"
+    seal = seal_drmr_dreamer_cartridge_v5(drmr_blob, cart_path, priv_pem, dirty_tape_seed=29942)
+    h_toks, _ = lex_real_source_file(cdir / "hfs5_guest.h")
+    stream = h_toks[:32]
+    ref = run_compass_dream_q16_reference(drmr_blob, stream, seal["dirty_tape_bytes"], mode=1, kill_skip_uncompute=0)
+    assert ref["ok"] is True
+    assert ref["max_state_err"] == 0
+    assert ref["dream_state_err"] == 0
+    assert ref["pre_sha256"] == ref["post_sha256"]
+
+    if not qemu_toolchain_available():
+        pytest.skip("QEMU bare-metal toolchain unavailable")
+
+    tok_str = "".join(str(t) for t in stream)
+    qres = run_qemu_appliance_rpc(
+        cart_path,
+        commands=[f"LOAD_TOKENS {tok_str}", "COMPASS_DREAM_RUN 1 0", "COMPASS_DREAM_RUN 1 1"],
+    )
+    assert qres["ok"] is True and qres["boot"]["ed25519_ok"] is True and qres["boot"]["drmr_found"] is True
+    _r_ld, r_run, r_kill, _r_q = qres["responses"]
+    for k in (
+        "ok", "rc", "n_worlds", "n_steps", "act_count", "probe_count",
+        "rollback_events", "rollback_steps_total", "dream_resolved_count",
+        "dream_state_err", "max_state_err", "total_dumped_bits",
+        "final_logits_q16", "transcript_sha256", "pre_sha256", "post_sha256",
+    ):
+        assert r_run[k] == ref[k], f"Mismatch on {k}: qemu={r_run[k]} vs py={ref[k]}"
+    assert r_run["pre_sha256"] == r_run["post_sha256"]
+    assert r_kill["ok"] is False and r_kill["rc"] == -12
