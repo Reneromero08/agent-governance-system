@@ -133,6 +133,35 @@ Those paths cover compiler selection and reporting, plus the two links
 added to the new measurements README in `fe50c2353`. An altered receipt,
 recorded script or proof cannot qualify for this translation.
 
+### Compass after the December 24–25 FormalGen changes
+
+The strict migration check above still requires the December 23 dependency
+set. At `236215ea1`, four cases matched directly. Fifteen resolved to
+newer FormalGen tools, including seven that also used the CLI. The original
+command stops at the first mismatch in `blind_refinement`.
+
+For the newer dependency set, run this separate [history check](../_tools/compass_history.py).
+
+```sh
+python -B -m _tools.lab run compass-history
+```
+
+1. Check every live dependency against `405bac2de`, including the new
+   `abc_bridge.py` and the updated `equations.py`.
+2. For the 15 affected cases, reconstruct the previous tool inputs in
+   memory. Check them against `554999e7e`, which introduced parallel Lean
+   verification in the certifier, pipeline and CLI.
+3. Reconstruct those earlier tooling files and require the original
+   `f992d6467` check, the pinned compatibility review and the original
+   research manifests to pass. Recheck live file hashes before reporting.
+
+Only the named tooling changes can cross those revisions. Changes to
+measurements, proof sources, declared results and receipts remain errors.
+The December 25 check verified all 19 histories, including the 14 earlier
+receipt-only differences in the pinned review. It introduced no new receipt
+exceptions. This does not rerun the studies or establish that different
+FormalGen versions produce equivalent results.
+
 Run `python3 -B _refactor/paired_replay.py --verify-current` to check the
 pinned Compass proofs with the current compiler. Adding `--replay` with
 a lane name also reproduces the original receipt bytes on the historical
