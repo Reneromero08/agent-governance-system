@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "answer": [
+        1,
+        1
+      ],
+      "join_publish_ns": 516321,
+      "lookup": {
+        "traced_peak_bytes": 1968,
+        "wall_ns": 20959
+      },
+      "lookup_work": {
+        "probe_local_reads": 3,
+        "probe_local_writes": 6,
+        "probe_row_reads": 6,
+        "probe_steps": 3,
+        "probes": 7
+      },
+      "prepare_ns": 668782805,
+      "square_work": {
+        "complete_terms": 38,
+        "corners": 152,
+        "edge_writes": 152,
+        "nonzero_edges": 28,
+        "operations": 304,
+        "predicates": 152,
+        "probe_local_reads": 380,
+        "probe_local_writes": 912,
+        "probe_row_reads": 760,
+        "probe_steps": 456,
+        "probes": 532
+      },
+      "stage": {
+        "traced_peak_bytes": 3384,
+        "wall_ns": 1100401
+      }
+    },
+    {
+      "answer": [
+        0,
+        1
+      ],
+      "join_publish_ns": 689278,
+      "lookup": {
+        "traced_peak_bytes": 1912,
+        "wall_ns": 18765
+      },
+      "lookup_work": {
+        "probe_local_reads": 2,
+        "probe_local_writes": 6,
+        "probe_row_reads": 7,
+        "probe_steps": 3,
+        "probes": 7
+      },
+      "prepare_ns": 708860859,
+      "square_work": {
+        "complete_terms": 44,
+        "corners": 176,
+        "edge_writes": 176,
+        "nonzero_edges": 24,
+        "operations": 352,
+        "predicates": 176,
+        "probe_local_reads": 352,
+        "probe_local_writes": 1056,
+        "probe_row_reads": 968,
+        "probe_steps": 528,
+        "probes": 616
+      },
+      "stage": {
+        "traced_peak_bytes": 3288,
+        "wall_ns": 1221730
+      }
+    }
+  ],
+  "maxrss_KiB": 39568,
+  "python": "3.14.4",
+  "setup_ns": 244613378,
+  "sources": {
+    "cost_geometry.py": "5724d08f4f6d015971e6b70175cead64cd4f1f6b3b3309490b371d3a3a1930cd",
+    "cost_runtime.py": "d76590e0e8bee5e016a19abb4c5f4cc7649e0c894dedbc9f02be23ee49f4f435",
+    "runtime.py": "e5124ee2e7f506bf25bebb05067205ea40f9742c0e189e80f9759cbdd236362d",
+    "runtime_receipt.json": "0a3d3e5b032dfa70919b855e96d1e7e5bb0838c083de086112af6a3f0623317d"
+  }
+}
