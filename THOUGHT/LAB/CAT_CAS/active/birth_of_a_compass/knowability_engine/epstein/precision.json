@@ -1,0 +1,86 @@
+[
+  {
+    "c": 2,
+    "lower_units": 46571429307262,
+    "upper_units": 96162058930245,
+    "unit": "1e-14"
+  },
+  {
+    "c": 4,
+    "lower_units": 19062435032825,
+    "upper_units": 26440148017681,
+    "unit": "1e-14"
+  },
+  {
+    "c": 6,
+    "lower_units": 10715519258969,
+    "upper_units": 13249687795555,
+    "unit": "1e-14"
+  },
+  {
+    "c": 8,
+    "lower_units": 7056941611820,
+    "upper_units": 8258530852913,
+    "unit": "1e-14"
+  },
+  {
+    "c": 16,
+    "lower_units": 2541165891266,
+    "upper_units": 2745259599012,
+    "unit": "1e-14"
+  },
+  {
+    "c": 32,
+    "lower_units": 905812804496,
+    "upper_units": 941189163363,
+    "unit": "1e-14"
+  },
+  {
+    "c": 64,
+    "lower_units": 321491275977,
+    "upper_units": 327685042901,
+    "unit": "1e-14"
+  },
+  {
+    "c": 128,
+    "lower_units": 113877552215,
+    "upper_units": 114967532807,
+    "unit": "1e-14"
+  },
+  {
+    "c": 256,
+    "lower_units": 40298995305,
+    "upper_units": 40491354590,
+    "unit": "1e-14"
+  },
+  {
+    "c": 512,
+    "lower_units": 14254379439,
+    "upper_units": 14288394349,
+    "unit": "1e-14"
+  },
+  {
+    "c": 1024,
+    "lower_units": 5040835261,
+    "upper_units": 5046862933,
+    "unit": "1e-14"
+  },
+  {
+    "c": 2048,
+    "lower_units": 1782407546,
+    "upper_units": 1783479241,
+    "unit": "1e-14"
+  },
+  {
+    "c": 4096,
+    "lower_units": 630212113,
+    "upper_units": 630403822,
+    "unit": "1e-14"
+  },
+  {
+    "c": 8192,
+    "lower_units": 222819970,
+    "upper_units": 222854666,
+    "unit": "1e-14"
+  }
+]

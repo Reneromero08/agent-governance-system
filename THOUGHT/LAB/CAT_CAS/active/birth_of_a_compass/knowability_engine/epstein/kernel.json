@@ -1,0 +1,20 @@
+{
+  "status": "lean_kernel_verified",
+  "toolchain": "4.37.1",
+  "lock": "efd5f04b9fd653a6c07f8711ed36dac1f721896b92080f89206a8f2f6889aa36",
+  "statement_mutation_rejected": true,
+  "source": "4f18470154339096cca1e16428a5eb3206e496f746f081631660f6bae54903c1",
+  "kernel": [
+    "'Delay.insert' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Delay.oddForcesEven' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Delay.lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Delay.recover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Delay.back' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Delay.missed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Delay.arbitraryDelay' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Delay.squareResidue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Delay.noRectangle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Delay.noTwo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Delay.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

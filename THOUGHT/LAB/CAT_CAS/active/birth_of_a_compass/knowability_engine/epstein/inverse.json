@@ -1,0 +1,175 @@
+{
+  "forms": 520,
+  "distinct_families": 485,
+  "paired_families": 133,
+  "paired_inputs": 168,
+  "two_step_witness": [
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "max_odd_reads": 8193,
+  "last_eight": [
+    {
+      "key": [
+        0,
+        511
+      ],
+      "first": 511,
+      "candidates": [
+        [
+          1,
+          128
+        ],
+        [
+          0,
+          511
+        ]
+      ],
+      "odd_reads": 257,
+      "query": 128,
+      "prediction": [
+        2,
+        0
+      ]
+    },
+    {
+      "key": [
+        1,
+        511
+      ],
+      "first": 511,
+      "candidates": [
+        [
+          1,
+          511
+        ]
+      ],
+      "odd_reads": 257,
+      "query": null,
+      "prediction": []
+    },
+    {
+      "key": [
+        0,
+        1024
+      ],
+      "first": 1025,
+      "candidates": [
+        [
+          0,
+          1024
+        ]
+      ],
+      "odd_reads": 514,
+      "query": null,
+      "prediction": []
+    },
+    {
+      "key": [
+        1,
+        1024
+      ],
+      "first": 4095,
+      "candidates": [
+        [
+          1,
+          1024
+        ],
+        [
+          0,
+          4095
+        ]
+      ],
+      "odd_reads": 2049,
+      "query": 1024,
+      "prediction": [
+        3,
+        1
+      ]
+    },
+    {
+      "key": [
+        0,
+        4096
+      ],
+      "first": 4097,
+      "candidates": [
+        [
+          0,
+          4096
+        ]
+      ],
+      "odd_reads": 2050,
+      "query": null,
+      "prediction": []
+    },
+    {
+      "key": [
+        1,
+        4096
+      ],
+      "first": 16383,
+      "candidates": [
+        [
+          1,
+          4096
+        ],
+        [
+          0,
+          16383
+        ]
+      ],
+      "odd_reads": 8193,
+      "query": 4096,
+      "prediction": [
+        3,
+        1
+      ]
+    },
+    {
+      "key": [
+        0,
+        10007
+      ],
+      "first": 10007,
+      "candidates": [
+        [
+          1,
+          2502
+        ],
+        [
+          0,
+          10007
+        ]
+      ],
+      "odd_reads": 5005,
+      "query": 2502,
+      "prediction": [
+        2,
+        0
+      ]
+    },
+    {
+      "key": [
+        1,
+        10007
+      ],
+      "first": 10007,
+      "candidates": [
+        [
+          1,
+          10007
+        ]
+      ],
+      "odd_reads": 5005,
+      "query": null,
+      "prediction": []
+    }
+  ]
+}

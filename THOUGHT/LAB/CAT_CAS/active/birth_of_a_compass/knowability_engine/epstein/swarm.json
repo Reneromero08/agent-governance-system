@@ -1,0 +1,78 @@
+{
+  "mode": "complementary",
+  "source": "OpenCode Go text-only independent proposals and reviews",
+  "workers": [
+    {
+      "job": "rival",
+      "worker_ref": "d6a60f8c312db5109df4",
+      "helper_count": 0,
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "answer_sha256": "c0a96a9db155d1bb61f881cf4afbabccfd6c09533ad879b32fd7810b53fbf0af",
+      "input_sha256": "c0aec214bb8fb68845760efa4645d881e33103b2f3216d3f843dc2a816d0d983"
+    },
+    {
+      "job": "invariant",
+      "worker_ref": "06060fc24b4ec9e6b21c",
+      "helper_count": 0,
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "answer_sha256": "11e67ee89c7d276bebe96bccfce10dba15e21d460861074e4659b05abd9b55bf",
+      "input_sha256": "fb520845b4d9c2cee650364b65bbec6e992e4a4e8303ae9c775bf7fc92b8dfb3"
+    },
+    {
+      "job": "critic",
+      "worker_ref": "8f55abe29bbfc278f645",
+      "helper_count": 0,
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "answer_sha256": "bd448a4d81dafc6769766682da5f0bfd646b236889e9f664bbd514b9fdbe6505",
+      "input_sha256": "318034dbd2926a4c81a6778882f4e01d89912df1aef5b85d89416fe483612886"
+    },
+    {
+      "job": "phase",
+      "worker_ref": "e12cf12f80cb3e194ce6",
+      "helper_count": 0,
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "answer_sha256": "7ea995d0919f7be7d2360bd847caf435e927b052f326bd6ebcc2a16ac6a45913",
+      "input_sha256": "bba84338449e7b0c1bbebcf381dbba0c74836bd8795d6b53554d48a47e7e2201"
+    },
+    {
+      "job": "operator",
+      "worker_ref": "f3eed346586101cd86c7",
+      "helper_count": 0,
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "answer_sha256": "cd788303fb5a517e84fa5072670e6b3e679c4685e4ff16df39283ee9c9f38231",
+      "input_sha256": "ec7181b6b995f556f55f7a2989103f5a993ca0793a9d090df37b1851685bac74"
+    },
+    {
+      "job": "loss",
+      "worker_ref": "63bf3e7ee7fe03ce4189",
+      "helper_count": 0,
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "answer_sha256": "c1cf07f85d1af99968316a8c2ef2333c4fac75de193f224df9737454d5a00439",
+      "input_sha256": "9df62bd74aa96931af8c050bbef2eccb18ddd9b772db17f801c63d65a2d8472f"
+    },
+    {
+      "job": "transfer",
+      "worker_ref": "ffacd45cd44afe6c1810",
+      "helper_count": 0,
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "answer_sha256": "e1a32a031600b8b8fa75ae1a53fc8c7ccff436d1419c4b034a29819f467c9ae3",
+      "input_sha256": "b13dd1867e3bcdf43193145df9c99075a2509c03aaaaf5a75c99005ba126d402"
+    },
+    {
+      "job": "reduction",
+      "worker_ref": "b6e3c29ad0532627ced6",
+      "helper_count": 0,
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "answer_sha256": "85c0299c78a161185bda5b706895d615d3b6c2314d3e924440aec4728afe71c7",
+      "input_sha256": "e0ccd177e4c5d2d56caf1938d77fb929b2816d95ade96da832c2128be6e68f4b"
+    },
+    {
+      "job": "inverse",
+      "worker_ref": "f8e0d2cc7f3007e40e08",
+      "helper_count": 0,
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "answer_sha256": "8001ea51707244b378ef38d579bd43bf6a01998ac946d18bb0d01334257c652b",
+      "input_sha256": "56555cec99c2e93c58f70064e83abd1d9644e705ed1fc1b74dc9f847a04f8f38"
+    }
+  ]
+}
