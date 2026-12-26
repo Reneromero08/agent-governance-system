@@ -11,6 +11,7 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 | Trace NEO and CatOS measurements | [Wave and version maps, independent audits](NEO_BRIDGE.md) · [read-only CatOS checks](../_refactor/REPLAY_GUIDE.md#catos-frontier) |
 | Triage Compass .holo files | [Artifact inventory](../_refactor/REPLAY_GUIDE.md#compass-artifact-inventory) · `ags-graph audit holo` |
 | Find repeated Python harnesses | [Reuse review](#repeated-python-harnesses) · `ags-graph audit harnesses` |
+| Check for tracked result writers | `ags-graph audit writers --against QCAT_HOLO` · [Capture and replay](../_lib/README.md#recording-and-replaying-experiments) |
 | Find consumers of a file | [Graph commands](../_refactor/GRAPH_USAGE.md) · `ags-graph trace PATH` |
 | Check service health | [Graph operations](../_refactor/GRAPH_OPERATIONS.md) · `ags-graph status` |
 | Find an old location | [Recorded moves](../_refactor/path_aliases.json) · `ags-graph find OLD_PATH` |
@@ -22,6 +23,13 @@ See [cross-project research](../_research/README.md) for experiments and
 [shared code](../_lib/README.md) for importable implementations.
 
 ## Repeated Python harnesses
+
+The on-demand writer audit links literal `Path.write_text(json.dumps(...))`
+destinations to tracked Lab JSON. Use `--against` with a Lab folder to narrow
+the scan or omit it for the Lab. Add `--json` for all edges and skipped inputs.
+It uses the displayed graph revision and checks source hashes. Drafts, dynamic
+destinations and other writing APIs are outside this inventory. Each edge is
+a possible write. It does not prove the branch ran or authorize a replay.
 
 Use `ags-graph audit harnesses --limit 6` for the largest matching groups.
 Add `--json` for file hashes, lines and the full list of sites. This view

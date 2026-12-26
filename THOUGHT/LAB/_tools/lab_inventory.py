@@ -1,0 +1,161 @@
+"""On-demand graph audits over indexed, committed Python. Never import a driver."""
+import ast
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import warnings
+
+LAB = Path(__file__).resolve().parents[1]
+PREFIX = "THOUGHT/LAB/"
+AUDITS = {"writers": "write_text"}
+
+
+def _sources(head, indexed, pattern, issues, scope):
+    """Read exact Git objects, even if agents change the checkout during the scan."""
+    if not re.fullmatch("[0-9a-f]{40}", head):
+        raise ValueError("Expected the indexed Git revision")
+    if scope:
+        scope = PurePosixPath(scope.removeprefix(PREFIX))
+        if scope.is_absolute() or ".." in scope.parts:
+            raise ValueError("Use a Lab-relative path")
+    search = subprocess.run(["git", "grep", "--threads=2", "-lz", "-E", pattern, head, "--",
+                             ":(literal)" + str(scope) if scope else "*.py"],
+                            cwd=LAB, capture_output=True)
+    if search.returncode not in (0, 1):
+        raise ValueError("Cannot inspect the graph revision")
+    # Resolve paths once. Repeated revision:path lookups reread the same large trees.
+    listing = subprocess.check_output(["git", "ls-tree", "-rz", head, "--", "."], cwd=LAB)
+    objects = {}
+    for item in listing.split(b"\0")[:-1]:
+        metadata, name = item.split(b"\t", 1)
+        if metadata.startswith(b"100") and name.endswith(b".py"):
+            objects[name] = metadata.split()[-1]
+    with subprocess.Popen(["git", "cat-file", "--batch"], cwd=LAB,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as cat:
+        for raw in search.stdout.split(b"\0")[:-1]:
+            name = raw.split(b":", 1)[1]
+            if name not in objects:
+                continue
+            path = name.decode()
+            if path not in indexed or (scope and not PurePosixPath(path).is_relative_to(scope)):
+                continue
+            cat.stdin.write(objects[name] + b"\n")
+            cat.stdin.flush()
+            header = cat.stdout.readline().split()
+            if len(header) != 3 or header[1] != b"blob":
+                raise ValueError(f"Missing indexed source: {path}")
+            data = cat.stdout.read(int(header[2]))
+            if cat.stdout.read(1) != b"\n":
+                raise ValueError("Truncated Git output")
+            if sha256(data).hexdigest() != indexed[path]:
+                issues.append(path)
+                continue
+            if pattern == "write_text" and b"json.dumps" not in data:
+                continue
+            try:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", SyntaxWarning)
+                    tree = ast.parse(data, filename=path)
+            except (SyntaxError, ValueError):
+                issues.append(path)
+                continue
+            yield path, tree
+        cat.stdin.close()
+        if cat.wait():
+            raise ValueError("Could not finish reading indexed sources")
+
+
+def _bindings(body):
+    values = {}
+    for stmt in body:
+        if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1:
+            name = stmt.targets[0]
+        elif isinstance(stmt, ast.AnnAssign):
+            name = stmt.target
+        else:
+            continue
+        if isinstance(name, ast.Name):
+            values[name.id] = None if name.id in values else stmt.value
+    return values
+
+
+def _path(node, path, names, depth=0):
+    """Only literal Path(__file__) expressions. No evaluation or filesystem probes."""
+    if depth > 12:
+        raise ValueError
+    def resolve(child):
+        return _path(child, path, names, depth + 1)
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    if isinstance(node, ast.Name):
+        return PurePosixPath(path) if node.id == "__file__" else resolve(names.get(node.id))
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+        return resolve(node.left) / resolve(node.right)
+    if isinstance(node, ast.Attribute) and node.attr == "parent":
+        return resolve(node.value).parent
+    if (isinstance(node, ast.Subscript) and isinstance(node.value, ast.Attribute)
+            and node.value.attr == "parents" and isinstance(node.slice, ast.Constant)):
+        return resolve(node.value.value).parents[node.slice.value]
+    if isinstance(node, ast.Call) and not node.keywords:
+        fn = node.func
+        if ast.unparse(fn) in ("Path", "pathlib.Path") and len(node.args) == 1:
+            return resolve(node.args[0])
+        if isinstance(fn, ast.Attribute):
+            base = resolve(fn.value)
+            if isinstance(base, PurePosixPath):
+                if fn.attr in ("absolute", "resolve") and not node.args:
+                    return base
+                if fn.attr in ("with_name", "with_suffix", "joinpath"):
+                    return getattr(base, fn.attr)(*[resolve(arg) for arg in node.args])
+    raise ValueError
+
+
+def writers(path, tree, indexed):
+    """Report possible writes, never infer that a write happened or is safe."""
+    module = _bindings(tree.body)
+    for fn in [tree, *(x for x in ast.walk(tree) if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef)))]:
+        names = module | _bindings(fn.body)
+        stack = list(fn.body)
+        while stack:
+            node = stack.pop()
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                continue
+            stack.extend(ast.iter_child_nodes(node))
+            if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "write_text"
+                    and any(isinstance(x, ast.Call) and ast.unparse(x.func) == "json.dumps"
+                            for x in ast.walk(node))):
+                continue
+            try:
+                target = _path(node.func.value, path, names)
+            except (AttributeError, IndexError, TypeError, ValueError):
+                continue
+            if isinstance(target, PurePosixPath) and target.suffix == ".json" and str(target) in indexed:
+                yield dict(path=path, line=node.lineno, target=str(target), kind="possible JSON write")
+
+
+def audit(db, mode, scope=None):
+    head = dict(db.execute("SELECT * FROM meta"))["head"]
+    files = {p[len(PREFIX):]: sha for p, sha in db.execute(
+        "SELECT path,sha FROM files WHERE tracked=1 AND instr(path,?)=1", (PREFIX,))}
+    issues = []
+    sources = _sources(head, files, AUDITS[mode], issues, scope)
+    rows = [row for p, t in sources for row in writers(p, t, files)]
+    frequency = Counter(row["target"] for row in rows)
+    rows.sort(key=lambda r: (-frequency[r["target"]], r["target"], r["path"], r["line"]))
+    return dict(head=head, audit=mode, sources=len({x["path"] for x in rows}), targets=len(frequency),
+                skipped=issues, inventory=rows)
+
+
+def show(db, args):
+    report = audit(db, args.term, args.against)
+    if args.json:
+        yield json.dumps(report, ensure_ascii=False)
+        return
+    yield (f"{args.term} at {report['head'][:9]} | {report['sources']} sources | "
+           f"{report['targets']} targets | {len(report['skipped'])} changed or unreadable | static candidates")
+    for row in report["inventory"][:args.limit]:
+        yield f"{row['path']}:{row['line']} -> {row['target']} ({row['kind']})"

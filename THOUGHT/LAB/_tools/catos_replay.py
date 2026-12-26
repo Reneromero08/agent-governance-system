@@ -1,7 +1,6 @@
 """Verify CatOS 4.26-4.46 without running the historical result writers."""
 import argparse
 from hashlib import sha256
-import json
 from pathlib import Path
 import re
 import runpy
@@ -11,7 +10,7 @@ import tempfile
 
 from _lib import lean_replay
 from _lib.env_paths import lab_root
-from _lib.experiment_json import check_result
+from _lib.experiments import checked_bytes, compare_blocks, decode
 from _refactor.local_paths import local_path
 from _tools import catos_companions
 
@@ -55,10 +54,10 @@ def pins():
 
 
 def read_checked(path, digest):
-    data = path.read_bytes()
-    if sha256(data).hexdigest() != digest:
-        raise ValueError(f"Changed CatOS input: {path}")
-    return data
+    try:
+        return checked_bytes(path, digest)
+    except ValueError as error:
+        raise ValueError(f"Changed CatOS input: {path}") from error
 
 
 def suite(version, entries):
@@ -69,7 +68,7 @@ def suite(version, entries):
     proof, = [name for name in files if name.endswith(".lean") and name != BRIDGE]
     if len(files) != 3 + (version == 438) or (BRIDGE in files) != (version == 438):
         raise ValueError(f"Unexpected v{version} files")
-    receipt = json.loads(files[result])
+    receipt = decode(files[result])
     if version <= 441 and receipt.get("passed") is not True:
         raise ValueError(f"Failed v{version} receipt")
     if version in CALLBACKS:
@@ -143,10 +142,11 @@ def measurements(version, driver, receipt, entries):
     results = [key for key in receipt if key.startswith("part") and "_lean_" not in key]
     if len(results) != len(CALLBACKS[version]):
         raise ValueError("Unexpected number of measurement blocks")
+    selected = {}
     for index, callback in enumerate(CALLBACKS[version], 1):
         key, = [k for k in results if k.startswith(f"part{index}_")]
-        check_result(f"v{version} {key}", receipt[key], module[callback]())
-    return len(results)
+        selected[key] = module[callback]
+    return compare_blocks(f"v{version}", {k: receipt[k] for k in results}, selected)
 
 
 def main():

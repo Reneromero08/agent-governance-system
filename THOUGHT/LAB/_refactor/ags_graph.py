@@ -502,6 +502,10 @@ def research_hits(args, db, overlay):
 def query(args, db, stack):
     mode, term = args.command, args.term
     if mode == "audit":
+        from _tools import lab_inventory
+        if term in lab_inventory.AUDITS:
+            yield from lab_inventory.show(db, args)
+            return
         if term in ("holo", "harnesses"):
             if term == "holo":
                 from _tools import compass_inventory as audit

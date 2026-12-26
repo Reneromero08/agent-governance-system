@@ -7,12 +7,20 @@ and numerical conventions.
 
 ## Recording and replaying experiments
 
-For new Compass measurements use [experiment_json](experiment_json.py).
+For new measurements import `record`, `inputs` and `compare_blocks` from
+[_lib.experiments](experiments/__init__.py). The original
+[experiment_json](experiment_json.py) imports still work.
 `record(path, value)` checks the existing JSON. Only the first capture uses
 `record(path, value, check=False)`. It creates a new file exclusively in the
 Picard compact format. Use string keys and finite numbers. The comparison
 ignores object order and distinguishes `true`, `1` and `1.0`. It does not
 replace a byte-level checksum. Keep the original scripts for sealed studies.
+
+`inputs(root, pins)` checks a nonempty mapping of relative paths to SHA-256
+digests before use. Pass the exact recorded blocks and a matching mapping of
+zero-argument readers to `compare_blocks(label, blocks, readers)`. Every block
+must match. Keep timing metadata separate when designing new records.
+Never use a historical writer as a reader.
 
 For standalone Lean sources, [lean_replay](lean_replay.py) uses the shared
 FormalGen toolchain and checks every requested axiom report. The
