@@ -1,0 +1,33 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/086",
+  "change": "Replace anonymous determinant calibration with cross-observer program induction and active tests of real archive linkage. Reuse CAT_CHAT and the reversible CatOS bank. No rescoring of 085 or 086.",
+  "objective": "Predict the entire global definition set produced by each unseen link after one chosen calibration link per anonymous tool. Use an earlier induced program to create a new test on unfamiliar library pairs.",
+  "metric": "Number of exact unseen output sets across 12 roots, two orders and two tools per library pair (48). Every error or abstention costs one. Development and calibration charged per LINKAGE_TEST.md.",
+  "direction": "max",
+  "mechanism": "Transfer a synthesized graph operation from a single-archive observer via a capped CAT_CHAT message. Compose scoped operations on failed predictions. Use competing learned programs to choose a real distinguishing build. Commit to outputs before adjudication.",
+  "baseline": "Per panel strongest of an expert static linker simulation with one distinguishing query, fresh flat synthesis, shuffled transfer, no learned selection, passive calibration, global closure, ordered closure and root-blind constant.",
+  "baseline_reason": "The CAT_CHAT two-bit overlap summary can miss demand. A dependency simulator may already achieve perfect transfer. The fixed analytic expert receives no charges for discovery and makes the competitive test harder.",
+  "prediction": "In each library pair at least 44 of 48 exact sets, a distinguishing first probe, and at least two additional exact answers over the strongest comparator for external advantage. Test capability and causal reuse separately.",
+  "falsifier": "Any bad restoration, data leak, failed control, absent distinguishing test, missed dependency or missed margin stops the mechanism. A tie is a competitive failure. One falsification trial only.",
+  "intervention": "Per panel correct answers missed jointly by first program deletion with fresh same-budget synthesis, a wrong-color relay, and the recipient restricted to the original single operation.",
+  "negative_control": "Number of changed decoded program fields under an independent matched channel frame and cold .holo remount.",
+  "uncertainty_method": "Exact counts on two frozen toolchains and hashed subsets of package exports, no population inference. Score both archive orders and both real linkers separately.",
+  "min_effect": 2,
+  "min_signal": 2,
+  "max_noise": 0,
+  "caps": {
+    "source links": 8,
+    "pair development links": 40,
+    "target calibration links": 2,
+    "programs per search": 512,
+    "message bytes": 256,
+    "peak RSS MiB": 4096,
+    "wall seconds": 600
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "xext-x11-99087",
+    "gobject-glib-100087"
+  ]
+}
