@@ -16,7 +16,7 @@ AUDITS = {"theorems": None, "history": None,
           "preflight": None, "tapes": None,
           "state": r"state_dict|register_buffer|named_parameters|named_buffers",
           "drift": None, "seals": None, "outputs": "write_text", "writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
-          "lineage": None, "results": None, "evidence": None, "measurements": None, "guests": None, "locks": "verify_repair_preserves_lock",
+          "lineage": None, "origins": None, "results": None, "evidence": None, "measurements": None, "guests": None, "locks": "verify_repair_preserves_lock",
           "packages": r"sys[.]path|import .*sys|from sys",
           "imports": r"sys[.]path|import .*sys|from sys|from _lib|import _lib|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]",
           "numerics": r"def .*([qQ]16|[fF]2|bitsliced|popc64|weights_bytes|median_iqr)",
@@ -404,6 +404,9 @@ def audit(db, mode, scope=None):
     elif mode == "outputs":
         sources = _sources(head, files, AUDITS[mode], issues, None)
         rows = list(output_risks(db, sources, files, scope))
+    elif mode == "origins":
+        from _tools.compass_origins import origins
+        rows = _scoped_links(origins(db, head, files, issues), scope)
     elif mode == "lineage":
         from _tools.compass_inventory import lineage
         rows = _scoped_links(lineage(db, files, issues), scope)
@@ -485,6 +488,10 @@ def show(db, args):
                f"{len(rows)} pinned citations | run _tools.witness_replay --lean for live checks")
         for r in rows[:args.limit]:
             yield f"{r['witness']} -> {r['target']}:{r['line']} {r['theorem']} ({r['kind']})"
+        return
+    if args.term == "origins":
+        from _tools.compass_origins import display
+        yield from display(report, args.limit)
         return
     if args.term == "lineage":
         rows = report["inventory"]

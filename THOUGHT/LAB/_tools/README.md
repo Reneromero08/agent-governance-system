@@ -15,6 +15,7 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 | Trace NEO and CatOS measurements | [Wave and version maps, independent audits](NEO_BRIDGE.md) · [read-only CatOS checks](../_refactor/REPLAY_GUIDE.md#catos-frontier) |
 | Triage Compass .holo files | [Artifact inventory](../_refactor/REPLAY_GUIDE.md#compass-artifact-inventory) · `ags-graph audit holo` |
 | Trace nested Compass references | `ags-graph audit lineage --json` groups matching fields by source and target without inferring a producer |
+| Inspect cartridges without unique file matches | `ags-graph audit origins --json` lists sealed states, hashed consumers, saved trial bindings with input order, whole-control digests and the embedded recourse certificate. Control trials and intermediate ID arrays require the original replay for individual checks. |
 | Review model exports | `ags-graph audit state --against EIGEN_HOLO` · [compare registered tensors](../_lib/numerics/model_state.py) |
 | Reuse existing verification routines | `ags-graph audit adapters` links reviewed function bodies to shared helpers for new drivers |
 | Verify saved guest and D07 records | `ags-graph audit tapes` · `ags-graph audit preflight` · [offline checks](../_lib/README.md#offline-preflight-for-new-drivers) |
