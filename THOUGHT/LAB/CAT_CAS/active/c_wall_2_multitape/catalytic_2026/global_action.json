@@ -1,0 +1,184 @@
+{
+  "carrier": "catalytic_tape",
+  "charts": {
+    "four_bits": [
+      {
+        "ranks": {
+          "1": 1024,
+          "2": 9216,
+          "4": 6144
+        },
+        "selectors": 16384,
+        "trace_four_sum": 1835008
+      },
+      {
+        "ranks": {
+          "1": 1024,
+          "2": 9216,
+          "4": 6144
+        },
+        "selectors": 16384,
+        "trace_four_sum": 1835008
+      },
+      {
+        "ranks": {
+          "1": 128,
+          "2": 1664,
+          "3": 10240,
+          "4": 4352
+        },
+        "selectors": 16384,
+        "trace_four_sum": 1835008
+      },
+      {
+        "ranks": {
+          "1": 64,
+          "2": 2112,
+          "3": 9216,
+          "4": 4992
+        },
+        "selectors": 16384,
+        "trace_four_sum": 1835008
+      }
+    ],
+    "linear_identity": {
+      "ranks": {
+        "1": 16
+      },
+      "selectors": 16,
+      "trace_four_sum": 4096
+    },
+    "permutations": 40346,
+    "rectangles": 241944,
+    "reserved": [
+      [
+        5,
+        168
+      ],
+      [
+        6,
+        784
+      ],
+      [
+        7,
+        3360
+      ],
+      [
+        8,
+        14400
+      ]
+    ],
+    "words": 2046
+  },
+  "core_sha256": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+  "coupled_circuit": {
+    "controller_counts": [
+      4,
+      9,
+      16,
+      16
+    ],
+    "distinct_actions": 154,
+    "gate_identities": 745,
+    "inputs": 16,
+    "maximum_width": 4,
+    "output_widths": [
+      3,
+      4,
+      3,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      1,
+      3,
+      2,
+      3,
+      3
+    ]
+  },
+  "extra_plan_sha256": "bde304e2e5e5c0a52ea504bdf0f12ef7aacc06e8dd09c86e5861223def85d10e",
+  "features": {
+    "inputs_and_seeds": 16896,
+    "raw_symbol_queries": 491008,
+    "restored_products": 74752
+  },
+  "frame": "bridge",
+  "local": {
+    "digest": "71b47c062627ec645460cadbb11f03ad18e375a7c7048b32c9b6d396b36f50a9",
+    "families": [
+      [
+        "balanced",
+        20261207,
+        10,
+        43648
+      ],
+      [
+        "tree",
+        20261208,
+        10,
+        3968
+      ],
+      [
+        "coupled",
+        20261209,
+        8,
+        10880
+      ],
+      [
+        "balanced",
+        260220,
+        3,
+        1595
+      ],
+      [
+        "tree",
+        260220,
+        3,
+        488
+      ],
+      [
+        "coupled",
+        260220,
+        3,
+        1595
+      ]
+    ],
+    "joint_cell_ranks": [
+      0,
+      120
+    ]
+  },
+  "mixtures": {
+    "ambient": 128,
+    "average_trace": [
+      38,
+      56
+    ],
+    "lower_limit": 256,
+    "min_rank_sum_times_trace_sum": 1080,
+    "selectors": 16384,
+    "valid": 16
+  },
+  "nested": {
+    "all_four_bit_seeds": 128,
+    "matrix_splits": 21248,
+    "omitted_undo_failures": 64,
+    "prior_bit_requests": 50176,
+    "sources": 8
+  },
+  "plan_sha256": "8cae3671ac88a3e313364c5b8425c386410afd516bcaa8041317bf39220d4dbf",
+  "proposals": {
+    "distinct_trials": 12,
+    "hidden": 63,
+    "lost_by_signed_sum": 4,
+    "max_width": 2,
+    "squared_error": 1,
+    "tables": 256,
+    "weight_one_errors": 73
+  },
+  "scope": "diagnostic"
+}

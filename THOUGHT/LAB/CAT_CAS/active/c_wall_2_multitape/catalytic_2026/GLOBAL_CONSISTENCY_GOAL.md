@@ -237,3 +237,17 @@ accounting on two sweeping tapes. **Active.** Stop varying these
 cuts. Require a joint action that depends on what the program does
 with the symbols. A useful test must survive independent feedback,
 charge the generation of the action, and compare to direct simulation.
+
+[Twenty-first test](GLOBAL_ACTION.md) generates joint matrix actions
+from virtual rows, then verifies every local rule by exact contraction.
+With G-step intervals the conditional bit bound is
+O~(√G+a+h²+(1+T/G)(r+1)) for generator scratch a, trial descriptions
+of h bits and r-bit matrix indices. Releasing the generator at calls
+is essential. Even a mixture of different data encodings chosen for
+a late question can require exponential total rank. Rereading to
+regenerate overlapping features answers the same question in logarithmic
+space. **Active.** Stop seeking universally small ranks on the raw
+boundary. Require a charged rule for choosing derived queries and
+verifying their composition without reconstructing the entire row.
+The width-two check covers the complete circuit at its given start.
+Larger checks cover local substitutions only.

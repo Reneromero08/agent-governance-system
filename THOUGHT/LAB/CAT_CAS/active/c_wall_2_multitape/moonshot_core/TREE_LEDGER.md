@@ -374,3 +374,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-26 · KBQA · global_cones · BRANCH_STATUS: OPEN
 [Study](../catalytic_2026/GLOBAL_CONES.md) · Balanced S5 has a one-head O~(T^(2/5)) space reduction for a selected or streamed answer. Directed replay can use four names in a 128-name component. Explicit cell transfers still hit Ω(√T) in this model.
 [KBQA-20261226025233](../../../../_refactor/handoffs/KBQA-20261226025233.md) · No measured crossing. Prune layout and cell-cut tuning. The [general goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) needs the semantics of coupled updates.
+### 2026-12-26 · KBQA · global_action · BRANCH_STATUS: OPEN
+[Study](../catalytic_2026/GLOBAL_ACTION.md) · Joint action proposals admit exact gate checks without keeping the search state at calls. Even mixtures of incompatible encodings can require exponential rank for an easy late question.
+[KBQA-20261226031235](../../../../_refactor/handoffs/KBQA-20261226031235.md) · Stop direct boundary rank tuning. The [active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) needs uniform, verified regeneration of overlapping features under feedback.
