@@ -1,0 +1,6 @@
+{
+  "evidence": "QCAT_HOLO/q57_recovery/pairs.json",
+  "limits": "One finite paired draw with known gates, named erasures and a fixed decoder. The 64-site check operates on surviving exit wires. No hardware or optimality claim.",
+  "replay": "python3 -B -m QCAT_HOLO.q57_recovery.trial verify",
+  "sha256": "899c3520c46a694cb3536d9f7741ad63a5e9838a7371031e6bf08a0cc000f18c"
+}

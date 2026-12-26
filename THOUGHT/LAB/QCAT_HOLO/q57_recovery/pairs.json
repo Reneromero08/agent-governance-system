@@ -1,0 +1,80 @@
+{
+  "plan_sha256": "4f6fe59cfa9cf068ac2babdb96d5ebad4a2f77de7bccbcea17cb2460d9000c2e",
+  "rows": {
+    "ring16-burst4-q57": {
+      "baseline": {
+        "costs": {
+          "max channel error": 3.1086244689504383e-15,
+          "max cold seconds": 0.840718019,
+          "peak MiB": 41.44921875,
+          "wrong choices": 0
+        },
+        "value": 1.0
+      },
+      "candidate": {
+        "costs": {
+          "max channel error": 2.7755575615628914e-15,
+          "max cold seconds": 0.715118527,
+          "peak MiB": 41.9296875,
+          "wrong choices": 0
+        },
+        "value": 1.0210824080989993
+      },
+      "noise": 0.0,
+      "signal": 0.019147734039485914,
+      "uncertainty": 0.32589741617473433,
+      "valid": true
+    },
+    "ring16-split2-q57": {
+      "baseline": {
+        "costs": {
+          "max channel error": 2.886579864025407e-15,
+          "max cold seconds": 0.464582675,
+          "peak MiB": 41.3828125,
+          "wrong choices": 0
+        },
+        "value": 1.0
+      },
+      "candidate": {
+        "costs": {
+          "max channel error": 2.7030035544659184e-15,
+          "max cold seconds": 0.454604128,
+          "peak MiB": 41.87890625,
+          "wrong choices": 0
+        },
+        "value": 0.9966021646746878
+      },
+      "noise": 0.0,
+      "signal": 0.005326351871149169,
+      "uncertainty": 0.14647391287248823,
+      "valid": true
+    },
+    "ring64-burst4-q57": {
+      "baseline": {
+        "costs": {
+          "max channel error": 1.9984014443252818e-15,
+          "max cold seconds": 2.547223204,
+          "peak MiB": 162.61328125,
+          "wrong choices": 0
+        },
+        "value": 1.0
+      },
+      "candidate": {
+        "costs": {
+          "max channel error": 2.4138196360569256e-15,
+          "max cold seconds": 0.616065399,
+          "peak MiB": 41.734375,
+          "wrong choices": 0
+        },
+        "value": 0.49125149127859796
+      },
+      "noise": 0.0,
+      "signal": 0.0017488885751807774,
+      "uncertainty": 0.17369193328857163,
+      "valid": true
+    }
+  },
+  "trials": [
+    "9e21c223fcdcdf5294d14b1252173858d6948d3777083d3638574f3434222a60"
+  ]
+}

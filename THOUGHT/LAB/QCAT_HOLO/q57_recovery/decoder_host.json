@@ -1,0 +1,95 @@
+{
+  "elapsed_ns": 8897295257,
+  "panels": {
+    "ring16-burst4-q57": {
+      "base": {
+        "driver_ns": 1276303,
+        "elapsed_ns": 804522120,
+        "input_blocks": 0,
+        "output_blocks": 0,
+        "payload_hash": "d7eb6055df1828a213b9dcfeb789f2e62021c8c5c8275140c4320ed595529ba1",
+        "request": 135,
+        "response": 25645,
+        "result_bytes": 25516,
+        "rss_kib": 54620,
+        "solve_ns": 406297911,
+        "system": 0.095763,
+        "user": 0.670343
+      },
+      "controls": {
+        "driver_ns": 1681914,
+        "elapsed_ns": 965409508,
+        "input_blocks": 0,
+        "output_blocks": 0,
+        "payload_hash": "543267a2a97439b8d1b80544f618e52043a0e883323681190b61d8128b7736c5",
+        "request": 134,
+        "response": 23811,
+        "result_bytes": 23682,
+        "rss_kib": 54212,
+        "solve_ns": 437817966,
+        "system": 0.130908,
+        "user": 0.701156
+      }
+    },
+    "ring16-split2-q57": {
+      "base": {
+        "driver_ns": 2042130,
+        "elapsed_ns": 774326222,
+        "input_blocks": 0,
+        "output_blocks": 0,
+        "payload_hash": "650c2d01f2a05f637d6a6a5b3a7fc8ead44f93fb4ba903474467c556cbb6b73d",
+        "request": 135,
+        "response": 25777,
+        "result_bytes": 25648,
+        "rss_kib": 55028,
+        "solve_ns": 332761612,
+        "system": 0.103352,
+        "user": 0.605206
+      },
+      "controls": {
+        "driver_ns": 2202370,
+        "elapsed_ns": 986261038,
+        "input_blocks": 0,
+        "output_blocks": 0,
+        "payload_hash": "20bed551903e12db16086864fe997d1c047090730e063d7066e09ca3509fe59d",
+        "request": 134,
+        "response": 23901,
+        "result_bytes": 23762,
+        "rss_kib": 54668,
+        "solve_ns": 416157646,
+        "system": 0.134564,
+        "user": 0.6877759999999999
+      }
+    },
+    "ring64-burst4-q57": {
+      "base": {
+        "driver_ns": 1831554,
+        "elapsed_ns": 2847572758,
+        "input_blocks": 0,
+        "output_blocks": 0,
+        "payload_hash": "5c03d9bdb0ca276f787757297f065f7968cbd13ae9355df99416df5da2687cb7",
+        "request": 135,
+        "response": 22348,
+        "result_bytes": 22217,
+        "rss_kib": 207220,
+        "solve_ns": 2404802685,
+        "system": 0.489778,
+        "user": 2.315953
+      },
+      "controls": {
+        "driver_ns": 1147742,
+        "elapsed_ns": 2473713557,
+        "input_blocks": 0,
+        "output_blocks": 0,
+        "payload_hash": "81997e9f39a8195a652184da6a0a36641124555562a062f383892b497f36fd9c",
+        "request": 134,
+        "response": 24277,
+        "result_bytes": 24146,
+        "rss_kib": 206048,
+        "solve_ns": 1916459334,
+        "system": 0.437969,
+        "user": 1.948414
+      }
+    }
+  }
+}
