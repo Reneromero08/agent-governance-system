@@ -2,6 +2,8 @@
 
 **Active research program · Primon**
 
+**Resume here after a context reset** · [The big picture — states, questions and what survives measurement](BIG_PICTURE.md). Includes the E20–E22 results, Raúl's geometric hypothesis and the proposed E23 test of mixture dimension.
+
 Research-Gate: diagnostic theory and exact arithmetic checks. No promotion.
 
 The aim is to let a scientific instrument propose an alternative explanation while every observation still agrees with the current one, identify the information lost in measurement, and verify what remains true independently of its proposals.

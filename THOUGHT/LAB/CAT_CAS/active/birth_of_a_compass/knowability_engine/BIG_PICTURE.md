@@ -1,0 +1,48 @@
+# The geometry of knowability
+
+**Resumption note after E22** · [Engine index](README.md) · [E22 results](future/REPORT.md) · [Proofs and limits](future/LAW.md)
+
+Research-Gate: diagnostic synthesis and conditional theory. No new run, tuning or promotion.
+
+**The question to keep in view is which distinctions an observer can afford to forget before knowing what it will be asked.** Raúl's sketchbook idea of stacked dimensions and recurring phase motivated a search for one geometric account of the waves, their observations and the information lost in between. Keep looking for the invariant first. Use a computation to find where it fails.
+
+## The shape depends on what the axes represent
+
+* **States.** A normalized positive mixture of $n$ known modes is a point $w$ of the simplex $\Delta^{n-1}$. The smallest face containing it has dimension $k-1$ if exactly $k$ weights are positive. This describes the space of weights. A measurement can collapse different points of that space.
+* **Questions.** With each coefficient bounded in magnitude by one, the possible linear questions $c$ fill the cube $[-1,1]^n$. The answer is $c^\top w$. On six field totals the 64 corners contain two constant questions. Pairing each remaining sign vector with its negative gives the 31 complementary cuts of E21. A common additive offset changes no comparison between normalized states. The effective question geometry for comparisons is the cube projected along the all-ones direction.
+* **Knowability.** A record leaves a set of compatible states. A later question is exactly answerable if it agrees throughout that set wherever its promise applies. Its worst possible answer gap over a pair of states is measured by
+
+$$\sup_{\|c\|_\infty\le1}|c^\top(w-v)|=\|w-v\|_1.$$
+
+The revealing corner chooses the signs of $w-v$. This is where the cube and simplex meet. The same record can preserve every field question and erase a distinction that matters to the very next prime.
+
+**Entropy as boundary** is the working hypothesis. Operationally, a binary question has one bit of worst-case residual Hartley entropy if even one record admits both answers, and zero if every legal record settles it. For numerical questions use the compatible answer range at the required precision. Dimension, uncertainty diameter and bits measure different things. The repeated cube is explained here by the allowed questions. A universal physical polytope, thermodynamic interpretation and identification with the Ruliad remain philosophical hypotheses.
+
+## What survived the experiments
+
+| When the observer learns the question | Evidence |
+|---|---|
+| [E20 · Before measuring](entropy/REPORT.md) | Question-specific scalar projections preserved the earliest decisive full-complex prefix on all 20 cuts. |
+| [E21 · After recording, with field groups known](common_record/LAW.md) | Four affine coordinates suffice for every balanced split. Five are necessary and sufficient for every split. The five-total record admits a collision for each of 2,870 same-field mode pairs. |
+| [E22 · After recording, with the grouping withheld](future/REPORT.md) | The 256 prime sign groupings together force all 104 or 146 continuous mixture coordinates on the two calibrated panels at tolerance $1/8192$. At least one prime distinguishes each of the 2,870 pairs. The reader still needs the later arithmetic dictionary. |
+
+![How successive prime groupings expose independent directions](future/future.png)
+
+## Proposed E23 · Can arithmetic reveal the occupied face?
+
+**Conditional deduction. Experimental status open.** The [pure-mode multiplication law](menu/LAW.md) suggests a way to read mixture geometry directly. For distinct primes $p,q$, assume $a_{pq,i}=a_{p,i}a_{q,i}$ for each pure mode $i$. Write $\bar a_m=\sum_i w_i a_{m,i}$. Then
+
+$$\bar a_{pq}-\bar a_p\bar a_q
+=\sum_i w_i(a_{p,i}-\bar a_p)(a_{q,i}-\bar a_q).$$
+
+For two modes with weights $t,1-t$, this equals $t(1-t)(a_{p,1}-a_{p,2})(a_{q,1}-a_{q,2})$. One insensitive prime can hide a real mixture.
+
+Use **two disjoint prime sets** with response matrices $P,Q$ restricted to the $k$ active modes. Write the positive active weights as $w$. The rectangular matrix of these residuals is
+
+$$C=P\bigl(\operatorname{diag}(w)-ww^\top\bigr)Q^\top.$$
+
+The middle matrix has the all-ones vector as its kernel because its quadratic form is weighted variance. Its image is the zero-sum space. If both $P$ and $Q$ are injective on that space, the rank of $C$ is exactly **$k-1$**, the dimension of the occupied face. Otherwise the rank only gives a lower bound on that dimension. E22's full-bank certificate does not establish injectivity for two disjoint banks.
+
+**What could break this?** A repeated prime needs a separate prime-square law. Arbitrarily small weights can push genuine directions below the noise floor. A two-mode mixture gives zero residual if either bank sees both modes identically. An instrument fault can manufacture a residual. [Study 305](../automorphic_instruments/picard_phase305/STUDY305.md) is a related covariance example in a different model.
+
+**Decisive test.** Withhold active identities and weights. Obtain the mixed composite readings independently of the inferred mixture. Constructing them from the fitted weights would build the prediction into the test. Compare against direct inversion, pure modes and deliberately mismatched composite readings. Require a certified gap above uncertainty before naming a rank. If only a lower bound survives, report it. Keep the other E22 question open too — can anonymous calibration predict a fresh prime response before its arithmetic identity is disclosed?
