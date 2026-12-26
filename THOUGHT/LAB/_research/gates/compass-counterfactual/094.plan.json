@@ -1,0 +1,34 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/093",
+  "change": "Replace single-trajectory reflection with self-supervised program growth over counterfactual inverse maps. Two real failures give two known points. Simulated senders generate missing-answer tasks. Synthesize previously unreachable proposals, rank and certify with a third forward challenge.",
+  "objective": "Recover exact outstanding EigenBuddy loans that neither canonical inverse nor the signed repair returned. Learn the repair language from alternate sources with no further real practice calls.",
+  "metric": "Exact additional original returns on the third call after two common attempts across each entire panel. Report all 4096 incoming tapes, common successes and unrecoverable cases separately. No credit for simulated teachers.",
+  "direction": "max",
+  "mechanism": "Counterfactual teaching from FP32-compatible sibling senders, inductive closure of integer displacement programs on paired failed experiments, followed by evidence-gated selection of a corroborated return.",
+  "baseline": "Best of normalized one-tick inverse branch, repeated reflection, conditional model voting, transported inverse errors, retrained fixed language, sham, omission, cold and distinct rollback. Same observed pairs and one remaining test.",
+  "baseline_reason": "Direct rounding susceptibility can reveal a different true defect. A sampled sibling may already predict the original. A fixed transfer of an inverse error could explain all generated benefit.",
+  "prediction": "In each family grow the starting support by at least eight true tapes, certify at least two outside starting support, gain at least eight over the strongest fixed competitor and at least four over causal controls.",
+  "falsifier": "Stop after one trial on any false acceptance, missed support or transfer threshold, failure to use the second reply, smaller competitive gain or exhausted cap. Zero induced operations is a recorded loss.",
+  "intervention": "Minimum additional returns versus retrained primitive language, deleting new operations from the elected policy, removing second-reply innovations or rotating them across residual cases. Floor at zero.",
+  "negative_control": "Any corrupted frame, acceptance of a one-tick alteration, mismatch against original, speculative drift, generation or projection discrepancy invalidates the trial.",
+  "uncertainty_method": "Exact paired enumeration of all registered draws per panel. One set of independent native captures. No confidence interval beyond those draws.",
+  "min_effect": 8,
+  "min_signal": 4,
+  "max_noise": 0,
+  "caps": {
+    "simulated practice tapes": 4096,
+    "target tapes": 4096,
+    "siblings per task": 12,
+    "live forward rows": 12288,
+    "policy bytes": 256,
+    "new operations": 4,
+    "wall seconds": 1800,
+    "peak RSS MiB": 4096
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "euler-replant-201094",
+    "analytic-replant-205094"
+  ]
+}
