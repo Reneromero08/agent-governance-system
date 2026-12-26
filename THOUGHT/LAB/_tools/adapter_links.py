@@ -7,6 +7,7 @@ from _tools.lab_inventory import functions
 COMPASS = "CAT_CAS/active/birth_of_a_compass/"
 FORMAL = "_lib/verification/formalgen.py"
 MEASURE = "_lib/experiments/measurements.py"
+ACCOUNT = "_lib/experiments/accounting.py"
 HAAR = "_lib/numerics/haar.py"
 BRIDGE = COMPASS + "neon_compass_aids/knowability_bridge/"
 GUEST = "_lib/runtime/guest.py"
@@ -17,6 +18,16 @@ CAT_INPUT = "_lib/runtime/cat_cas.py"
 
 # Frozen examples define the syntax on the current interpreter. Names alone are insufficient.
 EXAMPLES = {
+    COMPASS + "knowability_reports/rebid_run.py": (
+        "3e4c2b84be558d910b9211fa341f06856508d066944a02c45ba1e7f1b54a6a77",
+        {"usage": (ACCOUNT, "usage (Linux, monotonic start)"),
+         "record": (ACCOUNT, "receipt (score/replay, full JSON filename)")}),
+    COMPASS + "knowability_reports/backcast_run.py": (
+        "eb520e254022257fbee43f835c0c0ea29d14bad1d37bf12a86b297f96ed709ac",
+        {"record": (ACCOUNT, "receipt (score/replay, full JSON filename)")}),
+    COMPASS + "knowability_engine/common_record/archive.py": (
+        "d723071f62112833de65b3bf32dfb1a9f680c2736677b173fc5a9ca1966004ef",
+        {"save": (ACCOUNT, "receipt (record/check, full JSON filename)")}),
     "QCAT_HOLO/wave4/qcat_v4_haar_qcspace_harmonics_suite.py": (
         "2ea1ac8f57793cd428424625ae2876e52dbeb7eb2917972bf67f12b7aff67325",
         {"haar_isometry": (HAAR, "wave4_isometry")}),

@@ -39,6 +39,8 @@ def recommendations(kind, relative, like=None):
             tips.append((adapters.FORMAL, "verify_pair"))
     if kind == "measurement":
         tips.append((adapters.MEASURE, "record (choose the evidence format)"))
+        if relative.as_posix().startswith(adapters.COMPASS):
+            tips.append((adapters.ACCOUNT, "usage and receipt (sorted compact JSON)"))
     if kind == "paired":
         tips.append(("_lib/experiments/paired.py", "build"))
     if kind == "blind":

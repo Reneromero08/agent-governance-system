@@ -111,6 +111,13 @@ and capture bytes offline. `ags-graph audit guests` links drivers to the
 launcher and captures. Neither step rebuilds guests or verifies research
 conclusions. Keep the individual parsers, cost bounds and controls.
 
+For Compass and Primon use [accounting](experiments/accounting.py).
+Pass a monotonic start to `usage` for wall seconds, cumulative CPU seconds and
+the larger Linux peak RSS in MiB across self and waited-for children.
+Call `receipt(root, "gate.json", result)` to check sorted compact JSON with
+a final newline. Only explicit `score` or `record` can create a new file.
+Keep live costs separate and replay against the saved cost record.
+
 For byte-exact output use [measurements.record](experiments/measurements.py)
 with a trusted root, a relative JSON name, a value and `style="observer"`
 (indented) or `style="picard"` (compact). It preserves key order and checks
