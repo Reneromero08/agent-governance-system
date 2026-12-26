@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/overtone_gate.json",
+  "sha256": "4e6397cb51dfed253696e6c2e2b3e8247f28cad737731a6b21d8a409dbd49528",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash overtone.sh replay && \"$(git rev-parse --show-toplevel)/.venv-linux/bin/python\" -B audit_overtone.py",
+  "limits": "One sealed trial on two fixed EigenBuddy initializations, continuous 2 by 2 linear parts. No hardware or weight change. All singles and pairs correct, every triple refused. Simpler repeat extraction tied 64 and a supplied analytic comparator reached 96 on each panel. Timings are shared run costs. An exact out-of-panel collision limits safe generalization even for the expert. See overtone.md. STOP_LOCAL_TUNING."
+}
