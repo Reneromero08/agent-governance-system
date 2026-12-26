@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/031",
+  "change": "Replace unrestricted within-loop storage with an enforced two-process checkpoint. A one-bit debt now crosses an information threshold before a fresh late update. Test an adaptive escape code and a full-source reread bound rather than timing the old transition loop.",
+  "objective": "Deliver the prefix population, updated 63-bit field and exactly restored arbitrary loan through a 63-clean-bit checkpoint faster than direct execution.",
+  "metric": "Total guest instructions over both QEMU processes and all 16 jobs of each critical stratum, divided by the lowest total of a single direct policy for that same stratum.",
+  "direction": "min",
+  "mechanism": "Repay once at the checkpoint to keep the entire observer field. Otherwise the independent orientation debt can force a fresh reduction across every input word.",
+  "baseline": "Loan-free direct normalization after one folded reduction. Permit the identical escape code, packed arithmetic, compiler-vectorized and explicit unrolled schedules. Also measure parity debt and original-bit snapshot with adaptive escapes.",
+  "baseline_reason": "Direct can carry the exact output at 63 bits. At 62 it may decline to replay on any input that fits a fixed codebook. No per-input choice of compiled binary can act as free storage.",
+  "prediction": "At 63 bits a real external gain requires repayment to remove enough full replays to cut total instructions by 5 percent against the strongest direct strategy on all four critical strata.",
+  "falsifier": "Stop if any paired stratum misses the margin, a handoff leaks storage, restoration fails, or a direct field labels all answers with zero rereads at the same capacity.",
+  "intervention": "Fraction of full source replays removed when the fixed parity-debt checkpoint gets its 64th clean bit instead of 63 on the matched panel.",
+  "negative_control": "Wrong first answers, late results, returned bytes, or noncanonical checkpoint padding across both initial loan values and the 62/63/64 capacity sweep.",
+  "uncertainty_method": "Exact deterministic QEMU instruction totals on the finite panel, no statistical extrapolation. Separately show process-inclusive uninstrumented time in three rotated rounds and do not promote on timing alone.",
+  "min_effect": 0.05,
+  "min_signal": 0.5,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 1,
+    "checkpoint_bits": 63,
+    "transient_clean_bytes": 1024,
+    "readonly_bytes": 61568
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "xor-64-47110",
+    "xor-4096-47120",
+    "carry-64-47130",
+    "carry-4096-47140"
+  ]
+}
