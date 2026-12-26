@@ -1,0 +1,204 @@
+[
+  {
+    "d": 151,
+    "h": 7,
+    "p": 5,
+    "q": 31,
+    "pass_list": [
+      31,
+      43,
+      59,
+      127,
+      137
+    ],
+    "wheel": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "next_prime": 7,
+    "next_split": 11,
+    "inert": 7,
+    "wrong": 11,
+    "reversed_pair": [
+      1,
+      2
+    ],
+    "candidates": 33,
+    "counts": 152,
+    "largest": 157,
+    "lower": "32505856/43094418620410269",
+    "amplification": "1",
+    "bits": 32
+  },
+  {
+    "d": 167,
+    "h": 11,
+    "p": 3,
+    "q": 61,
+    "pass_list": [
+      61,
+      89
+    ],
+    "wheel": [
+      0,
+      2,
+      5,
+      1,
+      4,
+      3
+    ],
+    "next_prime": 5,
+    "next_split": 7,
+    "inert": 5,
+    "wrong": 7,
+    "reversed_pair": [
+      1,
+      2
+    ],
+    "candidates": 35,
+    "counts": 246,
+    "largest": 243,
+    "lower": "3145728/94641476462713565",
+    "amplification": "1",
+    "bits": 36
+  },
+  {
+    "d": 191,
+    "h": 13,
+    "p": 3,
+    "q": 97,
+    "pass_list": [
+      97,
+      149
+    ],
+    "wheel": [
+      0,
+      2,
+      6,
+      1,
+      5,
+      4,
+      3
+    ],
+    "next_prime": 5,
+    "next_split": 5,
+    "inert": 7,
+    "wrong": 5,
+    "reversed_pair": [
+      1,
+      2
+    ],
+    "candidates": 35,
+    "counts": 294,
+    "largest": 729,
+    "lower": "305135616/63236784736650930041",
+    "amplification": "1",
+    "bits": 39
+  },
+  {
+    "d": 251,
+    "h": 7,
+    "p": 3,
+    "q": 23,
+    "pass_list": [
+      23,
+      31,
+      73,
+      89,
+      101,
+      149
+    ],
+    "wheel": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "next_prime": 5,
+    "next_split": 5,
+    "inert": 11,
+    "wrong": 5,
+    "reversed_pair": [
+      1,
+      2
+    ],
+    "candidates": 35,
+    "counts": 156,
+    "largest": 157,
+    "lower": "24117248/6861776606034147",
+    "amplification": "1",
+    "bits": 30
+  },
+  {
+    "d": 311,
+    "h": 19,
+    "p": 3,
+    "q": 109,
+    "pass_list": [
+      109,
+      137
+    ],
+    "wheel": [
+      0,
+      2,
+      9,
+      3,
+      7,
+      8,
+      4,
+      6,
+      1,
+      5
+    ],
+    "next_prime": 5,
+    "next_split": 5,
+    "inert": 11,
+    "wrong": 5,
+    "reversed_pair": [
+      1,
+      3
+    ],
+    "candidates": 35,
+    "counts": 450,
+    "largest": 19683,
+    "lower": "342884352/874552509106690444793",
+    "amplification": "1",
+    "bits": 43
+  },
+  {
+    "d": 383,
+    "h": 17,
+    "p": 3,
+    "q": 149,
+    "pass_list": [
+      149
+    ],
+    "wheel": [
+      0,
+      2,
+      8,
+      3,
+      7,
+      6,
+      4,
+      1,
+      5
+    ],
+    "next_prime": 5,
+    "next_split": 7,
+    "inert": 5,
+    "wrong": 7,
+    "reversed_pair": [
+      1,
+      3
+    ],
+    "candidates": 35,
+    "counts": 396,
+    "largest": 6561,
+    "lower": "156237824/382031150779027589259",
+    "amplification": "1",
+    "bits": 43
+  }
+]
