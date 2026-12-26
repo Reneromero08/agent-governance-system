@@ -14,6 +14,12 @@ from _tools import lab_inventory as inventory
 
 LAB = inventory.LAB
 PREFIX = inventory.PREFIX
+REPORTS = "CAT_CAS/active/birth_of_a_compass/knowability_reports/"
+# scientist_run.seal and kinetic_run.lock store p.name, including their
+# external plan. Never infer provenance from whichever file has matching bytes.
+LEGACY_MAPS = {REPORTS + "scientist_ledger.json": "085",
+               REPORTS + "scientist_records.json": "085",
+               REPORTS + "kinetic_ledger.json": "086"}
 
 
 def git(*args):
@@ -29,7 +35,19 @@ def lab_name(name):
     return name
 
 
-def seals(db, files, scope=None):
+def seal_target(src, key):
+    name = lab_name(key)
+    trial = LEGACY_MAPS.get(src)
+    if not trial or "/" in key:
+        return name
+    if name == trial + ".plan.json":
+        return "_research/gates/compass-counterfactual/" + name
+    if name.endswith(".plan.json"):
+        raise ValueError(f"Unexpected plan in {src}")
+    return REPORTS + name
+
+
+def seals(db, files, scope=None, *, drafts=None):
     """Find path pins even when the current digest can no longer resolve a hash edge."""
     base = PurePosixPath(lab_name(scope)) if scope else None
     for src, pin, ptr in db.execute(
@@ -38,12 +56,14 @@ def seals(db, files, scope=None):
         if "/" in key:
             continue
         try:
-            name = lab_name(key.replace("~1", "/").replace("~0", "~"))
+            name = seal_target(src[len(PREFIX):], key.replace("~1", "/").replace("~0", "~"))
         except ValueError:
-            continue
+            raise ValueError(f"Invalid named seal in {src} at {ptr}") from None
         if base and not PurePosixPath(name).is_relative_to(base):
             continue
         state = "sealed" if files.get(name) == pin else "seal mismatch or absent"
+        if name not in files and drafts and drafts.get(name) == pin:
+            state = "draft only (hash matches)"
         yield dict(path=src[len(PREFIX):], line=1, target=name, kind=state, pointer=ptr, sha256=pin)
 
 
@@ -51,7 +71,8 @@ def ledger_check(names):
     """Pre-edit check. Include unpublished ledgers and check them independently of graph freshness."""
     wanted = {lab_name(n) for n in names}
     matches = []
-    for raw in git("ls-files", "-co", "--exclude-standard", "-z", "--", "*_ledger.json").split(b"\0"):
+    records = [p for p in LEGACY_MAPS if p.endswith("_records.json")]
+    for raw in git("ls-files", "-co", "--exclude-standard", "-z", "--", "*_ledger.json", *records).split(b"\0"):
         if not raw:
             continue
         src = raw.decode()
@@ -64,9 +85,14 @@ def ledger_check(names):
         if not isinstance(seal, dict):
             raise ValueError(f"Inspect unrecognized seal in {src}")
         for key in seal:
-            name = key.removeprefix(PREFIX)
+            name = seal_target(src, key)
             if name in wanted:
                 matches.append((name, src))
+            elif "/" not in key and src not in LEGACY_MAPS:
+                # Unreviewed bare keys may refer to siblings or external paths.
+                # A matching basename is a hold, never evidence of a valid pin.
+                if any(PurePosixPath(p).name == key for p in wanted):
+                    raise ValueError(f"Ambiguous input {key} in {src}. Check its writer.")
     return sorted(matches)
 
 

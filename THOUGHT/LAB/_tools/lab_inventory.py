@@ -375,7 +375,12 @@ def audit(db, mode, scope=None):
     issues = []
     if mode in ("seals", "drift"):
         from _tools.lab_drift import drift, seals
-        rows = list(seals(db, files, scope) if mode == "seals" else drift(db, head, files, issues, scope))
+        if mode == "seals":
+            drafts = {p[len(PREFIX):]: sha for p, sha in db.execute(
+                "SELECT path,sha FROM files WHERE tracked=0 AND instr(path,?)=1", (PREFIX,))}
+            rows = list(seals(db, files, scope, drafts=drafts))
+        else:
+            rows = list(drift(db, head, files, issues, scope))
     elif mode == "outputs":
         sources = _sources(head, files, AUDITS[mode], issues, None)
         rows = list(output_risks(db, sources, files, scope))

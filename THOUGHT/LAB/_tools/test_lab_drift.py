@@ -65,3 +65,40 @@ def test_revision_and_name_injection_fail_before_git():
             list(drift.drift(None, "a" * 40, {}, [], "--help"))
         with pytest.raises(ValueError):
             drift.ledger_check(["a.py\nb.py"])
+
+
+def test_writer_paths_survive_missing_files_and_unrelated_hash_matches():
+    sibling = drift.REPORTS + "scientist_judge.py"
+    plan = "_research/gates/compass-counterfactual/085.plan.json"
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.execute("CREATE TABLE pins(path,sha,ptr)")
+        db.executemany("INSERT INTO pins VALUES(?,?,?)", [
+            (drift.PREFIX + drift.REPORTS + "scientist_records.json", "a", "/seal/085.plan.json"),
+            (drift.PREFIX + drift.REPORTS + "kinetic_ledger.json", "b", "/seal/scientist_judge.py")])
+        files = {plan: "a", "scientist_judge.py": "b", "unrelated/scientist_judge.py": "b"}
+        a, b = drift.seals(db, files)
+        assert a["target"] == plan and a["kind"] == "sealed"
+        assert b["target"] == sibling and "mismatch" in b["kind"]
+        row, = drift.seals(db, files, drift.REPORTS.rstrip("/"), drafts={sibling: "b"})
+        assert row["kind"] == "draft only (hash matches)"
+        files[sibling] = "wrong"
+        assert "mismatch" in list(drift.seals(db, files, drafts={sibling: "b"}))[1]["kind"]
+
+
+def test_legacy_preflight_holds_all_three_maps_and_does_not_guess():
+    paths = list(drift.LEGACY_MAPS)
+    raw = b"\0".join(p.encode() for p in paths)
+    with patch.object(drift, "git", return_value=raw) as git, \
+            patch.object(drift, "local_path", side_effect=lambda root, p: Path(p)), \
+            patch.object(Path, "read_bytes", return_value=b'{"seal":{"scientist_judge.py":"old"}}'):
+        assert len(drift.ledger_check([drift.REPORTS + "scientist_judge.py"])) == 3
+        assert drift.REPORTS + "scientist_records.json" in git.call_args.args
+        assert not drift.ledger_check(["other/scientist_judge.py"])
+        git.return_value = b"lane/unknown_ledger.json"
+        with pytest.raises(ValueError, match="Ambiguous"):
+            drift.ledger_check(["lane/scientist_judge.py"])
+    with pytest.raises(ValueError):
+        drift.seal_target(paths[0], "086.plan.json")
+    with pytest.raises(ValueError):
+        drift.seal_target(paths[0], "../outside")
+    assert drift.seal_target(paths[-1], "086.plan.json").endswith("/086.plan.json")

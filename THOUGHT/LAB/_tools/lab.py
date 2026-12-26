@@ -80,7 +80,7 @@ def main(argv=None):
         if matches:
             print("Keep the original bytes. Use a separate module for new behavior.")
             return 1
-        print("No named input in local *_ledger.json seal maps. Also check the board and active plans.")
+        print("No named input in local ledgers or legacy Scientist records. Also check the board and active plans.")
         return 0
     if args.action == "scaffold":
         from _tools.scaffold import scaffold
