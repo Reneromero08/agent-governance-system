@@ -1,0 +1,26 @@
+{
+  "scope": "QCAT_HOLO/wave7_storage",
+  "objective": "Recover complete, verifiable answers to late three-record questions on real Compass and shared agent memory after resident loss. Preserve exact bytes and return no false answers.",
+  "metric": "Percentage of the frozen 96 questions answered exactly across every mask in the stratum, in percentage points. Abstention counts as zero. Equal native file bytes, identical source batches, one wall, space and worst batch latency cap.",
+  "direction": "max",
+  "mechanism": "From successful one-hop checks learn a Renyi participation rank, project the query incidence spectrum, then choose variable replica depths and co-placement from the retained shared modes. No record approximation.",
+  "baseline": "Best complete policy per stratum of flat streaming, balanced replication, frequency per byte, direct co-access grouping, grouped pairwise Reed-Solomon, global Reed-Solomon and SVD-directed unequal Reed-Solomon.",
+  "baseline_reason": "Give the direct methods the same audit and training relations, capacity and deadlines including ordinary grouping. Credit a retrospective winner in each stratum. Test a loss regime within ordinary protection as a separate safety check.",
+  "prediction": "Low-dimensional sharing of evidence will deliver at least five additional completed jobs per hundred in each stratum beyond conventional protection. Replacing the trace with noise or shuffling its columns will reduce that advantage.",
+  "falsifier": "Stop on any missed margin, control, integrity, byte or deadline failure. No promotion from reconstruction error, one favorable panel, or retuning this workload.",
+  "intervention": "Candidate coverage minus coverage after a fixed random permutation of training columns, in points. Require at least two points.",
+  "negative_control": "Excess over candidate minus two points of the larger of matched iid white-noise trace coverage and flat streaming coverage. Clip below at zero. Also require zero false certificates and reject corrupted evidence.",
+  "uncertainty_method": "Exact finite panel. Enumerate all 56 three-loss masks and every cyclic four-loss burst separately on the same 96 distinct late questions per workload. Zero counting uncertainty for this finite population only. Show paired wins, ties, losses, mask range, costs and a healthy and two-loss reference. No inference to untested populations. Timings are measured limits, no timing-gain claim.",
+  "min_effect": 5,
+  "min_signal": 2,
+  "max_noise": 0,
+  "caps": {
+    "disk ratio to resident allowance": 1,
+    "cold pack plus all service seconds": 90,
+    "maximum 96-job recovery ms": 1000,
+    "peak process MiB": 512,
+    "incorrect certificates": 0
+  },
+  "trial_limit": 1,
+  "holdouts": ["reopen-three", "reopen-burst", "handoffs-three", "handoffs-burst"]
+}
