@@ -264,3 +264,17 @@ measurements, yet serial rereading escapes with logarithmic workspace.
 **Active.** The missing ingredient is a general program with small
 request state and enough distinct endings under independent feedback.
 Do not count the number of probes as simultaneous memory.
+
+[Twenty-third test](GLOBAL_VOTES.md) permits wrong predictions,
+fresh random choices between requests and a long reusable random
+word. Using the external acceptance-probability theorem, the
+deterministic bound is O(S+d+ceil(T/G)(h+c+b+a+log T)). Charge
+b for the logarithm of segment count and a for the precision of
+the signed advantage. A separate deterministic version tolerates
+wrong outcomes if sufficiently many more distinct correct endings
+remain. All 128 nested trials restored the tape. On 15 of 16
+coupled inputs no single tag got the entire history right.
+**Active.** Blind trials can lose one precision bit per unknown
+variable even on one actual S5 head bit. Seek an adaptive stochastic
+program that uses the transition rule during observation and prove
+its margin on all inputs. No general sub-square-root bound yet.

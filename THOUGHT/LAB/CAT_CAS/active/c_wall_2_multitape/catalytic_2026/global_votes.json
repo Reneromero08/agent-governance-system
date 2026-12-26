@@ -1,0 +1,86 @@
+{
+  "blind": {
+    "budgets": 164,
+    "cases": 18942,
+    "covered_trial_positions": 1340358
+  },
+  "nested": {
+    "accepted_key_0": 2,
+    "accepted_key_1": 10,
+    "accepted_key_4": 116,
+    "ballots": 129520,
+    "exact": 128,
+    "input_reads": 229788,
+    "inputs_without_perfect_tag": 15,
+    "missed_undo": 128,
+    "peak_depth": 4,
+    "rejected_key_0": 126,
+    "rejected_key_1": 116
+  },
+  "oracle": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+  "physical": {
+    "checks": [
+      {
+        "m": 1,
+        "positives": 2,
+        "tests": 12,
+        "width": 130
+      },
+      {
+        "m": 2,
+        "positives": 4,
+        "tests": 48,
+        "width": 442
+      },
+      {
+        "m": 4,
+        "positives": 16,
+        "tests": 768,
+        "width": 1690
+      },
+      {
+        "m": 8,
+        "positives": 24,
+        "tests": 144,
+        "width": 6682
+      },
+      {
+        "m": 16,
+        "positives": 24,
+        "tests": 144,
+        "width": 26650
+      }
+    ],
+    "cycles": 24,
+    "words": 120
+  },
+  "plan": "5a656b2decc70a25c093f7ccfc62e7e5b140610e6f3eefeb1844563b283836f7",
+  "preflight": {
+    "denominator": 256,
+    "inputs": 16,
+    "numerator": 16
+  },
+  "rolling_substitutions": {
+    "fresh": 9,
+    "registered": 28,
+    "virtual_evaluations": 436482,
+    "votes": 63534
+  },
+  "source": "cb69f5e48619bd5b144542639337953dfb91314c4f95f028cd940066618bd206",
+  "stochastic": {
+    "coarse_tie": true,
+    "error_bound": "3/16384",
+    "fine_positive": true,
+    "inputs": 16,
+    "max_loss": "58123558217876944767985073768562687/1361129467683753853853498429727072845824",
+    "precision": 19,
+    "segments": 8
+  },
+  "truth": {
+    "function_input_pairs": 2120,
+    "mask_evaluations": 132128,
+    "min_margin_1": "3/8",
+    "min_margin_2": "47/256",
+    "min_margin_3": "1259/13824"
+  }
+}

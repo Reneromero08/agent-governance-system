@@ -380,3 +380,6 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-26 · KBQA · global_return · BRANCH_STATUS: OPEN
 [Study](../catalytic_2026/GLOBAL_RETURN.md) · A destructive predictor can be made to restore every bank if enough different terminal states remain reachable. One short family of shifts covers all levels. Nested width-two replay passed on all 64 inputs and seeds.
 [KBQA-20261226033940](../../../../_refactor/handoffs/KBQA-20261226033940.md) · Stop one-batch forecasts with bounded overlapping probes. For the [active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) count both the state retained at a request and the shortage of distinct endings.
+### 2026-12-26 · KBQA · global_votes · BRANCH_STATUS: OPEN
+[Study](../catalytic_2026/GLOBAL_VOTES.md) · Fresh coins and erroneous tagged predictions can be certified with one shared family of shifts. No single tag sufficed on 15/16 coupled inputs. Nested verification and return passed on 128/128.
+[KBQA-20261226040900](../../../../_refactor/handoffs/KBQA-20261226040900.md) · Prune blind virtual rows. Use the program during observation and price both the margin and the requests for the [active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md).
