@@ -4,6 +4,7 @@ Founding sub-lab investigating the mathematical bridge between **Computational Q
 
 ## Layout
 
+- [ROADMAP.md](ROADMAP.md) - Unified priority-tiered roadmap (`P0`..`P4`) covering active frontier unlocks (`EIGEN_HOLO`/`NEO`, `CAT_CHAT`, `KBQA`, `PRIMONSWARM`/`Compass`), legacy `FORMULA v2_3` & `GR_DERIVATION` re-ignition, classic `CAT_CAS` upgrades (`Exp 07..33`, `25b`, `dormant_gold`), `feral_resident`/`turbo_swarm`, `PLATONIC_IDEALISM`, `ORACLE`, `ADELIC_GEOMETRY`, and `FORMALGEN`.
 - [MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md](MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md) - Full hypothesis-to-proof master report (`90/90` zero-Mathlib Lean `4.37.1` theorems across `v4.44`..`v4.46` + `QCAT_HOLO` Waves 1..6, cryptographic SHA-256 ledger, and one-command replay).
 - [EIGEN_HOLO_QUBIT_HARMONICS_BRIEF.md](EIGEN_HOLO_QUBIT_HARMONICS_BRIEF.md) - Architecture brief on virtual qubits (`n = log2(d)`), Weyl-Heisenberg `Z_q` catalytic harmonics, and Haar-random Polar multiplexing bounds (`1 - beta/4`) for `.holo` v5 and `eigen_buddy` v4.7.
 - [CHARTER.md](CHARTER.md) - Founding hypothesis, 3-regime taxonomy, lineage from `CatOS v4.44`..`v4.46`, and explicit falsification gates.
