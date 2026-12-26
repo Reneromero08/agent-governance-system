@@ -67,14 +67,14 @@ Add `--json` for the full ordered axiom lists, including wrapped lines.
 |---|---|
 | `python3 -B -m _tools.proof_replay qcat` | Wave 1, ten live Lean reports and three exact measurement blocks in the recorded RNG order. No historical writer. |
 | `python3 -B -m _tools.proof_replay qcat2` | Wave 2, its ten live reports and three independent measurement blocks with the Wave 2 seed. |
-| `python3 -B -m _tools.proof_replay eigen` | Boundary Law v5, 88 live Lean reports. This checks the proof file only. |
-| `python -B -m _tools.lab run qcat-proofs` | Waves 1–5. Recompile 50 pinned declarations and print complete lists. No measurement rerun. |
+| `python3 -B -m _tools.proof_replay eigen` | Boundary Law v5. Compile 88 reports from Phase 29 in Git and 92 from the pinned Phase 30 file. Require identical names and full axiom lists for the first 88. Proof scope only. |
+| `python -B -m _tools.lab run qcat-proofs` | Waves 1–6. Recompile 60 pinned declarations and print complete lists. No measurement rerun. |
 | `python -B -m _tools.lab run figure` | Reconstruct the Hidden Euler panel using the shared renderer and compare PNG bytes. |
 | `python -B -m _tools.lab run eigen-inference` | Seven scorers and four feature extractors on synthetic inputs, including draw counts and restored tapes. |
 | `ags-graph audit proofs --against QCAT_HOLO --json` | Locate personal Lean paths, local first-line parsers and assertion counts for review. |
 
 The original QCAT writers saved only the first line for 19 wrapped
-reports across Waves 1–5 (2, 7, 2, 5 and 3 respectively).
+reports across Waves 1–6 (2, 7, 2, 5, 3 and 0 respectively).
 The companion checks those exact lines and requires the full live reports
 to pass. It rejects optimized Python before executing the reviewed callbacks.
 The original writer remains historical. CatOS 443–446 use the same strict

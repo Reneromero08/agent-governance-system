@@ -455,7 +455,7 @@
       "topics": "Lean proof writer complete wrapped axioms QCAT receipts capture",
       "source": "_lib/verification/proof.py",
       "paragraph": "297f6ee010cc7a4c2f4f1c5778756cf8f8c2ce9516bc5eb4d5120e4fd5bd442b",
-      "finding": "Use verify for new standalone Lean receipts. The QCAT proof companion replays Waves 1-5 without rewriting measurements.",
+      "finding": "Use verify for new standalone Lean receipts. The QCAT proof companion replays Waves 1-6 without rewriting measurements.",
       "reuse": "_lib/verification/proof.py"
     },
     {

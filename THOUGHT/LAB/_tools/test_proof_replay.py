@@ -10,6 +10,28 @@ from _tools import lab_inventory, proof_replay as proof
 
 
 class ProofTests(unittest.TestCase):
+    def test_boundary_history_requires_both_exact_pins_and_retains_all_reports(self):
+        current = inputs(proof.LAB, proof.EIGEN)[proof.BOUNDARY]
+        first = dict(names=list(range(88)), axioms=list(range(88)))
+        latest = dict(names=list(range(92)), axioms=list(range(92)))
+        with patch.object(verification, "reports", side_effect=[first, latest]) as check:
+            result = proof.eigen_reports("lean", current)
+            self.assertEqual([c.kwargs["expected"] for c in check.call_args_list], [88, 92])
+            self.assertEqual(result["historical"]["commit"], proof.PHASE29)
+            self.assertEqual(result["names"], latest["names"])
+        for key in ("names", "axioms"):
+            bad = dict(latest, **{key: list(reversed(latest[key]))})
+            with patch.object(verification, "reports", side_effect=[first, bad]):
+                with self.assertRaisesRegex(ValueError, "original " + key):
+                    proof.eigen_reports("lean", current)
+        with patch.object(verification, "reports") as compile_reports:
+            with self.assertRaisesRegex(ValueError, "live source drift"):
+                proof.eigen_reports("lean", current + b" ")
+            with patch.object(proof.subprocess, "check_output", return_value=current):
+                with self.assertRaisesRegex(ValueError, "historical source drift"):
+                    proof.eigen_reports("lean", current)
+            compile_reports.assert_not_called()
+
     def test_wrapped_lines_must_be_checked_in_full(self):
         data = b"#print axioms Result\n"
         head = "'Result' depends on axioms: [propext,"

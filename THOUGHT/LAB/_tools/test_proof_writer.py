@@ -62,6 +62,6 @@ def test_recheck_source_after_compile(tmp_path, run):
 
 
 def test_every_original_pair_is_pinned():
-    assert len(qcat_proofs.WAVES) == 5
+    assert len(qcat_proofs.WAVES) == 6
     for source, sha, result, digest in qcat_proofs.WAVES:
         inputs(qcat_proofs.lab_root(), {source: sha, result: digest})

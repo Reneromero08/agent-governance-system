@@ -140,6 +140,8 @@ def main():
         for path, data in sources.items():
             if path.endswith(OLD.split("::")[0]):
                 catos_companions.verify(427, data, binary)
+            elif path == proofs.BOUNDARY:
+                proofs.eigen_reports(binary, data)
             else:
                 lean_replay.check(binary, data)
     if links() != (rows, sources):

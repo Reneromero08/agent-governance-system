@@ -6,7 +6,8 @@ from _lib.experiments import decode, inputs
 from _lib.verification import check_record, require_checks
 from _lib.verification.proof import receipt
 
-# Proof and original result bytes reviewed at ebc5ac62c. No experiment driver runs.
+# Proof and original result bytes reviewed at ebc5ac62c (1-5) and efdc0870a (6).
+# No experiment driver runs.
 WAVES = (
     (
         "QCAT_HOLO/wave1/qcat_v1_unitary_catalysis_and_renyi_cone.lean",
@@ -37,6 +38,12 @@ WAVES = (
         "cdba9f0972ae1d6067aefca855770907edd1486917ab5e5a9900f3777b2f61fa",
         "QCAT_HOLO/wave5/qcat_v5_hyperbolic_holo_stack_results.json",
         "90e512e9960ecdc92b65de631a24ed08848e204e11ecb602aa4e90b40240645a",
+    ),
+    (
+        "QCAT_HOLO/wave6/qcat_v6_mera_and_holo_bridge.lean",
+        "1821ef46f3b2b7209f6a1978657c83320d9dc9e6da7e2725d2b76fddb515b623",
+        "QCAT_HOLO/wave6/qcat_v6_mera_and_holo_bridge_results.json",
+        "e32e61d259323ed27db4a964b938151ef7169123b549a9cf25b1d8557cf20caf",
     ),
 )
 

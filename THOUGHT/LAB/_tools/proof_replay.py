@@ -1,6 +1,8 @@
 """Strict, read-only verification of QCAT Waves 1-2 and Eigen Buddy boundary proofs."""
 import argparse
+from hashlib import sha256
 import json
+import subprocess
 
 from _lib import lean_replay, verification
 from _lib.env_paths import lab_root
@@ -17,7 +19,10 @@ QCAT = {
     RESULT: "5874ebc1b712bce3087ef46987bcb629c0ed6a1d5060be10e39bfda8408ccd41",
     PROOF: "94d8b0be06206a3b1aca8029afd5b31372ebc917d4a893622894438843a5261a",
 }
-EIGEN = {BOUNDARY: "3030a75cfcdceb4c466a1d9f7ebb2a58d43becfe66c9af431910b7ffef502c5e"}
+PHASE29 = "828a386eafe9a769bcca17f5d838a8958370b60b"
+PHASE29_SHA = "3030a75cfcdceb4c466a1d9f7ebb2a58d43becfe66c9af431910b7ffef502c5e"
+# Phase 30 at 1ea3aec43 adds four declarations. Keep the historical pin independently.
+EIGEN = {BOUNDARY: "b8b513d0fded5daea70844d344096a992d6b26a7e00e6862b35670cc9209e248"}
 SECOND = "QCAT_HOLO/wave2/qcat_v2_multitile_happy"
 QCAT2 = {
     SECOND + "_suite.py": "8c0b1d39b1013604b1bb9615563bf9db68910627dc4bf097b6ec0f5222eb8085",
@@ -50,6 +55,23 @@ def qcat_blocks(data, result, lane="qcat"):
     return compare_blocks(lane, blocks, callbacks)
 
 
+def eigen_reports(binary, current):
+    """Require both reviewed sources and every original name and axiom list in order."""
+    verification.require_checks()
+    if sha256(current).hexdigest() != EIGEN[BOUNDARY]:
+        raise ValueError("Boundary Law live source drift")
+    old = subprocess.check_output(
+        ["git", "cat-file", "blob", f"{PHASE29}:THOUGHT/LAB/{BOUNDARY}"], cwd=LAB)
+    if sha256(old).hexdigest() != PHASE29_SHA:
+        raise ValueError("Boundary Law historical source drift")
+    first = verification.reports(binary, old, expected=88)
+    latest = verification.reports(binary, current, expected=92)
+    for key in ("names", "axioms"):
+        if first[key] != latest[key][:88]:
+            raise ValueError(f"Boundary Law original {key} changed")
+    return dict(latest, historical=dict(commit=PHASE29, **first))
+
+
 def verify(lane):
     verification.require_checks()
     pins = LANES[lane]
@@ -64,7 +86,7 @@ def verify(lane):
         report = verification.reports(binary, data[proof], expected=10, historical_lines=record["axioms"])
         blocks = qcat_blocks(data[suite], result, lane)
     else:
-        report = verification.reports(binary, data[BOUNDARY], expected=88)
+        report = eigen_reports(binary, data[BOUNDARY])
         blocks = 0
     inputs(LAB, pins)
     return dict(lane=lane, lean="4.37.1", measurements=blocks, **report)
