@@ -1,0 +1,16 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "6a1addddab9538ad2122a97cadd0fc3ee3fa6d77d05698a6b4ce633149902308",
+  "pin": "a20a59886b1087e303b0928cc8405147fb4d6381b5dd97ee8c5aafa8fef0a2e0",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Critical.signed_scale' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Critical.equal_line' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Critical.common_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Critical.complement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Critical.advance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Critical.centered' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Critical.separation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Critical.one_missing_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

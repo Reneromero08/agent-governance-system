@@ -163,3 +163,11 @@ For mixtures of at most three of seven known class waves the first complex respo
 [Report and controls](fields/REPORT.md) · [Proof and limits](fields/LAW.md) · [Chart](fields/fields.png) · [Replay](fields/replay.sh)
 
 With all 89 modes, 27 readings certified all 105 ordinary three-field cases. Every fixed ending tied. On 14 adversarial inputs the adaptive policy certified 3 and the best fixed ending certified 8. Its handling of unavailable joint solutions cost six avoidable refusals. The stronger obstruction survives any policy on this menu. Disjoint triples with 54 and 31 modes have a 25-dimensional family of identical exact records at all 29 heights. The first 26 sites still leave at most one line segment and finitely many isolated points. An unrestricted final height has a separate analytic argument with no guaranteed noise margin.
+
+### E19 · Can the Compass discover what distinguishes E18’s rivals?
+
+[Result and controls](critical/REPORT.md) · [Phase and positivity](critical/LAW.md) · [Chart](critical/critical.png) · [Replay](critical/replay.sh)
+
+A blind search recovered seven field directions from 89 anonymous columns. Its recurrence forecast the relative phase contrasts at 16 unseen heights. Keeping both components at 40 and 39 after E18’s 29 readings separates every nonnegative mixture on the two offending supports. Signed solutions still have 21 degrees of freedom. A descending scan ties the learned order, and the learned scalar alone costs three readings.
+
+**Open.** Can the observer predict separation of entire sets of positive mixtures on fresh arithmetic before paying to calibrate the full table?
