@@ -89,3 +89,11 @@ At −37363 three prime probes name each pure mode and five are necessary to dis
 Six positive mixtures from entirely different fields passed both chosen local primes, both ordinary values and one reflection of a pure wave. The other reflection exposed each. An ordered pair of defect slopes gives a uniform test for a common discriminant without an upper bound on outside levels. The same four-word reader detected 2,634 exact imitations under graph spin reversal. A single coefficient also caught every constructed imitation. The proof supplies a bound on hidden mass. Its analytic premises remain outside the seven Lean statements.
 
 **Open.** How much of this guarantee survives under realistic access near the central line? Four exact continued values can cost far more than four local readings.
+
+### E10 · Exact matches on the critical line
+
+[Report](line/REPORT.md) · [Interpolation argument](line/LAW.md) · [Phase diagram](line/phase.png) · [Rational check](line/rational.json) · [Replay](line/replay.sh)
+
+Five modes at −18,199 and six modes at two other fields match exactly at the center and three complex heights, with equal total weight and equal coefficient at 2. The forecast prime 18,199 separates the bank by exactly 1. A cheaper coefficient at 5 also breaks this example. The general argument examines how two phase directions and positive mixtures can imitate arbitrary finite critical observations when fields are unbounded. Eight Lean statements cover supporting algebra and the conditional logic of adaptive questions. Analytic formalization and independent external review remain open.
+
+**Open.** Locate the boundary between E10's critical-line ambiguity and E9's costly off-line support test. Include the cost and a physical source of any extra analytic access.

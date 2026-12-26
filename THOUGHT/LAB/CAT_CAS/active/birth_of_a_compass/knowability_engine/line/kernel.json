@@ -1,0 +1,16 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "a2d799bdb5f7e59b8e35fedee2fd8032bd306eab5fcce28c5e3823eb23a76872",
+  "pin": "25e8ca601fb7d38ba19b26a4bae65a7388e2e115f0b18470d42c8fa491c92ebf",
+  "mutation_rejected": true,
+  "theorems": [
+    "'PhaseLine.same_path' depends on axioms: [propext]",
+    "'PhaseLine.obstruction' depends on axioms: [propext]",
+    "'PhaseLine.mix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhaseLine.single' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhaseLine.projected' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhaseLine.density' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhaseLine.interior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhaseLine.prime_test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
