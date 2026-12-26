@@ -60,7 +60,7 @@ def main(argv=None):
     cat = actions.add_parser("cat-input", allow_abbrev=False, help="resolve a CAT_CAS input without running a driver")
     cat.add_argument("path")
     cat.add_argument("--sha256")
-    seals = actions.add_parser("seals", help="check local ledger paths before editing a shared input")
+    seals = actions.add_parser("seals", help="check ledger paths and registered external consumers before editing")
     seals.add_argument("paths", nargs="+", help="Lab-relative file names to check")
     starter = actions.add_parser("scaffold", allow_abbrev=False, help="preview a shared Lab starter")
     from _tools.scaffold import RECIPES
@@ -95,7 +95,8 @@ def main(argv=None):
         if matches:
             print("Keep the original bytes. Use a separate module for new behavior.")
             return 1
-        print("No named input in local ledgers or legacy Scientist records. Also check the board and active plans.")
+        print("No named input in local ledgers, legacy Scientist records or registered external consumers. "
+              "Also check the board and active plans.")
         return 0
     if args.action == "scaffold":
         from _tools.scaffold import scaffold

@@ -22,6 +22,7 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 | Review model exports | `ags-graph audit state --against EIGEN_HOLO` · [compare registered tensors](../_lib/numerics/model_state.py) |
 | Check behavior after a change | `ags-graph audit behavior` compares [saved Compass responses](behavior_replay.py) across two backgrounds. Use `--json` for pins and `ags-graph trace PATH --kind behavior` for the path back to the witness. |
 | Reuse existing verification routines | `ags-graph audit adapters` links reviewed function bodies to shared helpers for new drivers |
+| Check external pins before editing | `python -B -m _tools.lab seals PATH` also checks [registered consumers](external_consumers.py) offline. `ags-graph audit consumers` checks indexed card and helper hashes. `python -B -m _tools.external_consumers` explicitly verifies OP253 in the sibling Neo3000 Git objects. Keep pinned helpers intact and extend them through siblings. |
 | Verify saved guest and D07 records | `ags-graph audit tapes` · `ags-graph audit preflight` · [offline checks](../_lib/README.md#offline-preflight-for-new-drivers) |
 | Find repeated Python harnesses | [Reuse review](#repeated-python-harnesses) · `ags-graph audit harnesses` |
 | Find short or renamed helpers | `ags-graph audit helpers --against QCAT_HOLO --json` · `ags-graph audit numerics` · [shared conventions](../_lib/README.md#compass-neo-and-eigen-numerics) |

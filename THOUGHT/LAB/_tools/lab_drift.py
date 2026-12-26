@@ -70,7 +70,8 @@ def seals(db, files, scope=None, *, drafts=None):
 def ledger_check(names):
     """Pre-edit check. Include unpublished ledgers and check them independently of graph freshness."""
     wanted = {lab_name(n) for n in names}
-    matches = []
+    from _tools.external_consumers import holds
+    matches = holds(wanted)
     records = [p for p in LEGACY_MAPS if p.endswith("_records.json")]
     for raw in git("ls-files", "-co", "--exclude-standard", "-z", "--", "*_ledger.json", *records).split(b"\0"):
         if not raw:

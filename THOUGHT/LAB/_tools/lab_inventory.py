@@ -12,7 +12,7 @@ import warnings
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
 AUDITS = {"theorems": None, "history": None, "behavior": None, "decisions": None, "blind": None,
-          "adoption": None,
+          "adoption": None, "consumers": None,
           "adapters": ("certify_lean_source|NumericalTestSpec|TMPDIR|1664525|TARGET_PREFLIGHT_CHECKS|"
                        "def make_hook[(]q_adapter|_DECL_THEOREM_RE|"
                        "def (record|save|seal)[(]name,|def record[(]mode,|getrusage|linalg[.]qr[(]|"
@@ -424,6 +424,9 @@ def audit(db, mode, scope=None):
     issues = []
     if mode == "adoption":
         rows = _scoped_links(adoption(db, files), scope)
+    elif mode == "consumers":
+        from _tools.external_consumers import links
+        rows = _scoped_links(links(files, issues), scope)
     elif mode in ("seals", "drift"):
         from _tools.lab_drift import drift, seals
         if mode == "seals":
