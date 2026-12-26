@@ -22,6 +22,7 @@ TARGETS = {
     "qcat": Target(PROOFS, "QCAT Wave 1 measurements and Lean", ("qcat",), ("numpy",), lean=True),
     "qcat2": Target(PROOFS, "QCAT Wave 2 measurements and Lean", ("qcat2",), ("numpy",), lean=True),
     "qcat-proofs": Target("_tools.qcat_proofs", "QCAT Waves 1-11 complete Lean axiom lists", lean=True),
+    "formalgen-pair": Target("_tools.formalgen_replay", "two pinned 253 receipts from saved inputs", lean=True),
     "figure": Target("_tools.figure_replay", "Hidden Euler archived PNG byte comparison", packages=("PIL",)),
     "eigen": Target(PROOFS, "Eigen Buddy Boundary Law v5 proof", ("eigen",), lean=True),
     "compass-records": Target("_tools.compass_records", "nine Compass envelope and restoration replays",

@@ -1,0 +1,57 @@
+"""Reusable proof and numerical checks. No registration in a persistent catalogue."""
+from hashlib import sha256
+import math
+import re
+
+from _lib.experiments import checked_bytes
+from _lib.verification import require_checks
+
+
+def kernel(code, *, original_locked_source=None):
+    """Require a live kernel verdict bound to this exact certificate."""
+    from FORMALGEN.formalgen import certify_lean_source
+
+    require_checks()
+    result = certify_lean_source(code, original_locked_source=original_locked_source, timeout_seconds=180)
+    if (result.status != "lean_kernel_verified" or result.passed is not True
+            or not result.lean_binary_available or result.audit_errors
+            or result.certificate_sha256 != sha256(code.encode("utf-8")).hexdigest()):
+        raise ValueError((result.status, result.audit_errors, result.compiler_output[:1500]))
+    return result
+
+
+def _number(value):
+    return type(value) is int or (type(value) is float and math.isfinite(value))
+
+
+def issue(path, *, file_sha, mechanism_sha, values, evidence, previous=None):
+    """Issue an in-memory receipt for ordered exact (actual, predicted) pairs."""
+    from FORMALGEN import formalgen as fg
+
+    require_checks()
+    if previous is not None and not re.fullmatch("[0-9a-f]{64}", previous):
+        raise ValueError("Invalid upstream receipt hash")
+    if not values or {"receipt", "formalgen_certification"}.intersection(evidence):
+        raise ValueError("Expected measurements and unsigned evidence")
+    tests = []
+    for name, (actual, predicted) in values.items():
+        if not isinstance(name, str) or not name.strip() or not all(map(_number, (actual, predicted))):
+            raise ValueError("Expected finite named measurements")
+        tests.append(fg.NumericalTestSpec(name, "Replay " + name, lambda x=actual: x, predicted, rel_tol=0))
+    checked_bytes(path, file_sha)
+    record = fg.certify_mechanism_with_evidence(path, evidence, numerical_tests=tuple(tests),
+                                                 upstream_receipt_hash=previous, fail_on_reject=True)
+    checked_bytes(path, file_sha)
+    cert = record["formalgen_certification"]
+    rows = cert["numerical_results"]
+    if (cert["accepted"] is not True or cert["lean_status"] != "lean_kernel_verified"
+            or cert["record_sha256"] != mechanism_sha or cert["mechanism_file"] != path.name
+            or cert["upstream_receipt_hash"] != (previous or "") or len(rows) != len(tests)):
+        raise ValueError("Mechanism, chain, or test count mismatch")
+    for (name, (actual, predicted)), row in zip(values.items(), rows, strict=True):
+        if (row["test_id"] != name or row["passed"] is not True or row["error"] is not None
+                or not all(_number(row[k]) for k in ("actual", "predicted", "relative_error", "rel_tol"))
+                or row["rel_tol"] != 0 or row["relative_error"] != 0
+                or not actual == row["actual"] == row["predicted"] == predicted):
+            raise ValueError(f"Unverified exact measurement {name}")
+    return record

@@ -11,7 +11,8 @@ import warnings
 
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
-AUDITS = {"state": r"state_dict|register_buffer|named_parameters|named_buffers",
+AUDITS = {"adapters": "certify_lean_source|NumericalTestSpec",
+          "state": r"state_dict|register_buffer|named_parameters|named_buffers",
           "drift": None, "seals": None, "outputs": "write_text", "writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
           "lineage": None, "results": None, "evidence": None, "measurements": None, "guests": None, "locks": "verify_repair_preserves_lock",
           "packages": r"sys[.]path|import .*sys|from sys",
@@ -417,7 +418,10 @@ def audit(db, mode, scope=None):
         rows = evidence(files, scope)
     else:
         sources = _sources(head, files, AUDITS[mode], issues, scope)
-        if mode == "helpers":
+        if mode == "adapters":
+            from _tools.adapter_links import links, signatures
+            rows = list(links(sources, files, signatures(head, files)))
+        elif mode == "helpers":
             rows = repeated(sources, files)
         elif mode == "numerics":
             rows = [r for p, t in sources for r in functions(p, t, files, numeric=True)]

@@ -80,6 +80,17 @@ pinned historical receipt, `check_record` checks its fields and
 `historical_lines` compares its stored first lines against live output.
 Keep full reports for new work. See the [replay commands](../_refactor/REPLAY_GUIDE.md#shared-proof-checks).
 
+For new FormalGen drivers use [kernel and issue](verification/formalgen.py).
+`kernel` requires a live kernel verdict bound to the submitted source.
+Pass the original lock when checking a repair. `issue` takes a pinned
+mechanism file and record digest, an ordered mapping of test names to
+exact (actual, predicted) pairs, unsigned evidence and an optional prior
+receipt hash. [Replay study 253](../_tools/formalgen_replay.py) with
+`python -B -m _tools.lab run formalgen-pair`. It reconstructs two entire
+receipts from recorded values without rerunning the measurements.
+`ags-graph audit adapters` finds matching historical wrappers. Keep each
+original driver and its separate version, lock and chain checks intact.
+
 For a new pinned standalone source use [proof.verify](verification/proof.py).
 Pass a root, source name, SHA-256, JSON name and expected declaration count.
 The default checks the full saved names and axiom lists. Use `check=False`
