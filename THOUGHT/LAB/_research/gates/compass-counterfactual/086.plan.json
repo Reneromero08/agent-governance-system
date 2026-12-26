@@ -1,0 +1,30 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/085",
+  "change": "New sensor access and new families. Infer a congruence between difference operators from calibration contradictions, lift it to untested products before target access, then reuse the compiled measurement program. No schedule tuning or rescoring 085.",
+  "objective": "Recover complete failure laws on anonymous CatOS candidates with fewer paid measurements including calibration and model training.",
+  "metric": "Total distinct paid binary answers across each panel, including all setup and rejected proposals. Incomplete panel costs 120001. Compare to best exact fixed method separately per size. See KINETIC_TEST.md.",
+  "direction": "min",
+  "mechanism": "Use observed disagreements to split proposed identities. Compose surviving equalities to eliminate higher-order measurements. EigenBuddy proposes calibration contexts under a reversible validation gate. CatOS stores sealed programs and weights.",
+  "baseline": "Best of fixed random contexts with identical composition, fixed positive-anchor composition and an analytic union-of-forbidden-neighborhoods shortcut that probes only remaining possible nulls.",
+  "baseline_reason": "A fixed excitation or the zero pattern alone could reproduce the complete law without any learned selector or derivative substitution. Same black boxes, streams and budgets.",
+  "prediction": "Exact reconstruction on both panels including a previously unqueried nonzero product of order at least three per panel. Save at least 100 total queries against the strongest rival per panel.",
+  "falsifier": "Failed checks, an incomplete law, fewer than two distinct laws on a panel, no causal saving or missed external margin closes this mechanism. No retuning.",
+  "intervention": "Increase in panel loss after removing propagation above pairs with null pruning intact. Floor at zero for registry. Record signed effects, neural removal and rewire separately.",
+  "negative_control": "Number of changed instructions after cold remount of the sealed program. Wrong-frame controls must break exactness at least once per panel.",
+  "uncertainty_method": "Exact for the finite panels with fixed streams only. Deduplicate polynomial laws within each size. No population inference.",
+  "min_effect": 100,
+  "min_signal": 100,
+  "max_noise": 0,
+  "caps": {
+    "paid per panel": 120000,
+    "background rounds": 54,
+    "peak RSS MiB": 4096,
+    "wall seconds": 600
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "catos-m5-97086",
+    "catos-m6-98086"
+  ]
+}
