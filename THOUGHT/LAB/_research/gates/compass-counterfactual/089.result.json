@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/interchange_gate.json",
+  "sha256": "61e182c6bb7cb008fcfbc79e58ddba9501c4e9476c65864fd0b5bf357445db6e",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash interchange.sh replay && bash audit_interchange.sh",
+  "limits": "Two fresh block families, two untrained initializations each. Conditional on supplied scalar telemetry and a replay service. Full paired census for adjudication only. Both capability floors passed. The first expansion recovered the rounding-margin order. A fixed rule won on first choices and with the full allowance, and EigenBuddy head promotion was declined. Timings are shared. See interchange.md. STOP_LOCAL_TUNING."
+}
