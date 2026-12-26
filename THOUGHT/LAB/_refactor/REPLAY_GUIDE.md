@@ -57,6 +57,26 @@ table identities with `decide +kernel`. As negative controls, replacing
 the expected all-ones mask with zero in either proof failed compilation.
 Restoring one unused argument in 428 also failed strict replay.
 
+## Shared proof checks
+
+Use the Lab Python environment without optimization. The
+[proof companion](../_tools/proof_replay.py) reads pinned files in memory.
+Add `--json` for the full ordered axiom lists, including wrapped lines.
+
+| Command from the Lab | Coverage |
+|---|---|
+| `python3 -B -m _tools.proof_replay qcat` | Wave 1, ten live Lean reports and three exact measurement blocks in the recorded RNG order. No historical writer. |
+| `python3 -B -m _tools.proof_replay qcat2` | Wave 2, its ten live reports and three independent measurement blocks with the Wave 2 seed. |
+| `python3 -B -m _tools.proof_replay eigen` | Boundary Law v5, 88 live Lean reports. This checks the proof file only. |
+| `ags-graph audit proofs --against QCAT_HOLO --json` | Locate personal Lean paths, local first-line parsers and assertion counts for review. |
+
+The QCAT writers recorded only the first lines of two wrapped reports
+in Wave 1 and seven in Wave 2.
+The companion checks those exact lines and requires the full live reports
+to pass. It rejects optimized Python before executing the reviewed callbacks.
+The original writer remains historical. CatOS 443–446 use the same strict
+receipt comparison, with their original measurement and counter checks.
+
 ## Start here
 
 For Compass [anonymous modes](../CAT_CAS/active/birth_of_a_compass/automorphic_instruments/anonymous_modes/),

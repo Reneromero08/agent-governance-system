@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 
-from _lib import lean_replay
+from _lib import lean_replay, verification
 from _lib.env_paths import lab_root
 from _lib.experiments import checked_bytes, compare_blocks, decode
 from _refactor.local_paths import local_path
@@ -79,13 +79,7 @@ def suite(version, entries):
 def check_record(receipt, name, proof):
     """The newest receipts have no overall passed field. Check the actual counters."""
     record, = [v for k, v in receipt.items() if k.endswith("_lean_4371_verification")]
-    if (record["lean_sha256"] != sha256(proof).hexdigest()
-            or record["lean_file"] != str((FRONTIER / name).relative_to(LAB.parents[1]))
-            or record["bytes"] != len(proof) or not proof.isascii()
-            or record["non_ascii_bytes"] or record["exit_code"] or record["has_sorryAx"]
-            or record["has_warnings_or_errors"] or record["theorem_count"] != 10
-            or len(record["axioms"]) != 10):
-        raise ValueError(f"Failed Lean receipt for {name}")
+    verification.check_record(proof, str((FRONTIER / name).relative_to(LAB.parents[1])), record, 10)
 
     def counters(obj):
         if isinstance(obj, list):
@@ -113,13 +107,13 @@ def bridge_build(parent):
 
 
 def verify_lean(version, receipt, proof, files, binary, build_dir):
+    if version in CALLBACKS:
+        record, = [v for k, v in receipt.items() if k.endswith("_lean_4371_verification")]
+        result = verification.reports(binary, files[proof], expected=10, historical_lines=record["axioms"])
+        return len(result["names"])
     build = bridge_build(build_dir) if version == 438 else None
     names = lean_replay.check(binary, files[proof], imports=build,
                               output=Path(proof).stem if build else None)
-    if version in CALLBACKS:
-        record, = [v for k, v in receipt.items() if k.endswith("_lean_4371_verification")]
-        if [line.split("'")[1] for line in record["axioms"]] != names:
-            raise ValueError(f"Expected the exact ten recorded declarations for {proof}")
     if build:
         bridge = receipt["pillar_3_cross_lane_bus_and_lean_bridge"]["lean_437_cross_lane_import_bridge"]
         data = subprocess.check_output(["git", "show", f"{V438}:THOUGHT/LAB/{NEON}"], cwd=LAB)
@@ -131,6 +125,7 @@ def verify_lean(version, receipt, proof, files, binary, build_dir):
 
 
 def measurements(version, driver, receipt, entries):
+    verification.require_checks()
     read_checked(local_path(LAB, HARNESS), entries[HARNESS])
     saved = sys.path[:]
     try:

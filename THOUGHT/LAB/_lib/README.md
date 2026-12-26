@@ -22,10 +22,13 @@ zero-argument readers to `compare_blocks(label, blocks, readers)`. Every block
 must match. Keep timing metadata separate when designing new records.
 Never use a historical writer as a reader.
 
-For standalone Lean sources, [lean_replay](lean_replay.py) uses the shared
-FormalGen toolchain and checks every requested axiom report. The
-[CatOS replay](../_tools/catos_replay.py) shows how to run a pinned driver
-without calling its result writer.
+For standalone Lean proofs use [verification](verification/__init__.py)
+with the pinned binary from [lean_replay](lean_replay.py). Call
+`reports(binary, source_bytes, expected=count)` to collect the full ordered
+reports after checking every dependency with FormalGen. For an already
+pinned historical receipt, `check_record` checks its fields and
+`historical_lines` compares its stored first lines against live output.
+Keep full reports for new work. See the [replay commands](../_refactor/REPLAY_GUIDE.md#shared-proof-checks).
 
 ## Binary and prime-field rank
 

@@ -10,7 +10,7 @@ import warnings
 
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
-AUDITS = {"writers": "write_text"}
+AUDITS = {"writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan"}
 
 
 def _sources(head, indexed, pattern, issues, scope):
@@ -137,13 +137,30 @@ def writers(path, tree, indexed):
                 yield dict(path=path, line=node.lineno, target=str(target), kind="possible JSON write")
 
 
+def proofs(path, tree, indexed):
+    """Separate embedded machine paths, assertion sites and report parsing."""
+    nodes = list(ast.walk(tree))
+    assertions = sum(isinstance(n, ast.Assert) for n in nodes)
+    for n in nodes:
+        if isinstance(n, ast.Constant) and isinstance(n.value, str):
+            if ".elan/" in n.value and "/bin/lean" in n.value:
+                kind = "local Lean path"
+            elif n.value == "depends on axioms:":
+                kind = "local report parsing"
+            else:
+                continue
+            yield dict(path=path, line=n.lineno, target="_lib/verification", kind=kind,
+                       assertions=assertions)
+
+
 def audit(db, mode, scope=None):
     head = dict(db.execute("SELECT * FROM meta"))["head"]
     files = {p[len(PREFIX):]: sha for p, sha in db.execute(
         "SELECT path,sha FROM files WHERE tracked=1 AND instr(path,?)=1", (PREFIX,))}
     issues = []
     sources = _sources(head, files, AUDITS[mode], issues, scope)
-    rows = [row for p, t in sources for row in writers(p, t, files)]
+    scan = {"writers": writers, "proofs": proofs}[mode]
+    rows = [row for p, t in sources for row in scan(p, t, files)]
     frequency = Counter(row["target"] for row in rows)
     rows.sort(key=lambda r: (-frequency[r["target"]], r["target"], r["path"], r["line"]))
     return dict(head=head, audit=mode, sources=len({x["path"] for x in rows}), targets=len(frequency),
