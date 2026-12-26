@@ -5,6 +5,27 @@ three starting points. Keep the original implementation for historical
 replays. Before comparing results, match the input representation, estimator
 and numerical conventions.
 
+## Offline preflight for new drivers
+
+Use [preflight](verification/preflight.py) to check a complete named
+checklist, canonical JSON digests and ordered TSV blocks. Supply the
+expected checks separately from the report. A missing check, unexpected
+row or non-boolean pass flag stops review. Each experiment keeps its
+own live safety and authorization checks.
+
+The [D07 replay](../_tools/d07_replay.py) is a worked example for 17
+packages. Run `python -B -m _tools.lab run d07-preflight`. The original
+4,096 rows use eight-row blocks. The segmented 10,240 rows use four-row
+blocks. Both sample 256 pairs per row, giving 256 and 640 visits per
+line respectively. The audit checks both saved coverage digests. It
+checks the original run's 32 recorded preflight decisions once. The
+generated variants inherit the segmented schedule only.
+
+The old receipt binds CRLF bytes for the grammar and implementation
+manifest. The [input list](../_tools/d07_replay_pins.json) pins today's
+LF files independently. Only this receipt uses in-memory CRLF reconstruction.
+Neither a matching receipt nor a schedule grants live authority.
+
 ## Transform and covariance conventions
 
 Use [geometry](numerics/geometry.py) for Q17-style six-feature samples

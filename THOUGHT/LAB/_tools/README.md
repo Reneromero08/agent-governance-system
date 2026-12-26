@@ -12,6 +12,10 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 | Find a Knowability report or study | `ags-graph map knowability_reports --group kauri` · `ags-graph map one_digit --band 292` · [PRIMON synthesis](../CAT_CAS/active/birth_of_a_compass/knowability_reports/primon_synthesis/README.md) |
 | Trace NEO and CatOS measurements | [Wave and version maps, independent audits](NEO_BRIDGE.md) · [read-only CatOS checks](../_refactor/REPLAY_GUIDE.md#catos-frontier) |
 | Triage Compass .holo files | [Artifact inventory](../_refactor/REPLAY_GUIDE.md#compass-artifact-inventory) · `ags-graph audit holo` |
+| Trace nested Compass references | `ags-graph audit lineage --json` groups matching fields by source and target without inferring a producer |
+| Review model exports | `ags-graph audit state --against EIGEN_HOLO` · [compare registered tensors](../_lib/numerics/model_state.py) |
+| Reuse existing verification routines | `ags-graph audit adapters` links reviewed function bodies to shared helpers for new drivers |
+| Verify saved guest and D07 records | `ags-graph audit tapes` · `ags-graph audit preflight` · [offline checks](../_lib/README.md#offline-preflight-for-new-drivers) |
 | Find repeated Python harnesses | [Reuse review](#repeated-python-harnesses) · `ags-graph audit harnesses` |
 | Find short or renamed helpers | `ags-graph audit helpers --against QCAT_HOLO --json` · `ags-graph audit numerics` · [shared conventions](../_lib/README.md#compass-neo-and-eigen-numerics) |
 | Check for tracked result writers | `ags-graph audit writers --against QCAT_HOLO` · [Capture and replay](../_lib/README.md#recording-and-replaying-experiments) |

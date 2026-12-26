@@ -8,9 +8,17 @@ COMPASS = "CAT_CAS/active/birth_of_a_compass/"
 FORMAL = "_lib/verification/formalgen.py"
 BRIDGE = COMPASS + "neon_compass_aids/knowability_bridge/"
 GUEST = "_lib/runtime/guest.py"
+D07 = "CAT_CAS/dormant_gold/d07_pmu_carrier_tomography/official/family10h_relation_spatial_pair_readout_v1"
+REVIEW = "_lib/verification/preflight.py"
 
 # Frozen examples define the syntax on the current interpreter. Names alone are insufficient.
 EXAMPLES = {
+    D07 + "/relation_spatial_target.py": (
+        "3c0afd32f8ac621bc42ae9bb397afe690874a55df672cc62c313465468646aeb",
+        {"target_preflight": (REVIEW, "check_inventory (saved verdict only)")}),
+    D07 + "_1_segmented/relation_spatial_public.py": (
+        "d868540e474cd368e45a4d21799058b35d2967a5da5b3279f9ef91da826765ee",
+        {"validate_schedule": (REVIEW, "spatial_coverage (offline TSV)")}),
     BRIDGE + "compass_qemu_recursive_score27.py": (
         "ee3412a163fd6a40779576251a04a017022cd6f8181609c51097423357d9d400",
         {"_expected_tape_sha": (GUEST, "expected_tape_sha"), "_scratch_parent": (GUEST, "scratch_parent")}),

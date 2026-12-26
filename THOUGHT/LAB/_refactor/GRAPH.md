@@ -8,6 +8,8 @@ Pick one query below. Start with three hits and check the source before editing.
 |---|---|
 | Before editing shared code | `python -B -m _tools.lab seals _lib/experiments/__init__.py` checks local ledgers, drafts and Scientist records. Exit 1 means preserve the input. Resolve errors before editing. |
 | Inspect an indexed input even after drift | `ags-graph audit seals --against _lib/experiments/__init__.py` |
+| Locate reviewed helpers | `ags-graph audit adapters --json` matches syntax against pinned examples, with a new-caller suggestion for each match |
+| Check evidence before reuse | `ags-graph audit results`, `ags-graph audit tapes` and `ags-graph audit preflight` map inputs to records. Follow [the offline replay instructions](../_tools/README.md) for the actual checks. |
 | Check a legacy named input | `ags-graph audit seals --against CAT_CAS/active/birth_of_a_compass/knowability_reports/scientist_judge.py` follows [Scientist](../CAT_CAS/active/birth_of_a_compass/knowability_reports/scientist_run.py) and [Kinetic](../CAT_CAS/active/birth_of_a_compass/knowability_reports/kinetic_run.py) to their sibling files and external plans. A matching draft still needs a commit. |
 | Review recent architecture changes | `ags-graph audit drift` for the last indexed commit or add `--against COMMIT_ID` for a range |
 | Locate replay and capture risks | `ags-graph audit outputs` then `ags-graph audit results` |
