@@ -1,0 +1,31 @@
+{
+  "scope": "CAT_CAS/active/riemann_holtz_2612/observer_minimum",
+  "replaces": "observer-minimum/030",
+  "change": "From line alignment to the actual QCH two-tape service. Settle a loan at the last use of an overwritten symbol instead of carrying a return obligation across destructive transitions. Test the sharp FormalGen cut on a full run.",
+  "objective": "Reduce the full guest cost of delivering the final controller bit and left cell zero with exact return of the original loan, relative to the strongest loan-free solver.",
+  "metric": "QEMU x86-64 user-mode guest instructions per complete job, normalized to the minimum direct count for that exact job. Worst paired ratio within each stratum.",
+  "direction": "min",
+  "mechanism": "Immediate XOR settlement on a destructive two-tape transition. Both the dirty selection and the repaired phase select the next operation. Compare to deferring the same cancellation to the end.",
+  "baseline": "Best per instance of direct byte rows, packed tape registers, packed transition rows, branchless movement and the matched direct lookup with the loan algebra cancelled.",
+  "baseline_reason": "All arms get the same table and input. Direct can specialize layout, index by the unmasked symbol, keep both rows and remove all borrowing. Include multiple compiler optimization levels and pay any setup.",
+  "prediction": "Removing the live return obligation before the old symbol disappears must cut end-to-end guest instructions by at least 5 percent against every paired direct envelope and beat deferred repair to count as a benefit.",
+  "falsifier": "Stop at the first completed fixed panel if any stratum misses the margin, direct cancellation reproduces the benefit, either initial bit fails, or untraced batch time fails to corroborate a claimed speedup.",
+  "intervention": "Fraction of all local transitions with left input one that lose the correct successor or exact return when the early repayment is omitted, checked over both loan values.",
+  "negative_control": "Number of final answer or exact-return errors when toggling the arbitrary initial bit and complementing unused padding. Also check both deferred schedules with the same oracle.",
+  "uncertainty_method": "No statistical extrapolation. Trace each instruction in a deterministic static guest. Use the maximum ratio over paired seeds and both loan values. Report untraced elapsed times separately with paired medians and ranges.",
+  "min_effect": 0.05,
+  "min_signal": 1,
+  "max_noise": 0,
+  "caps": {
+    "dirty_bits": 1,
+    "clean_bytes": 1024,
+    "readonly_bytes": 61568
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "coupled-16-41971..41973",
+    "coupled-64-41981..41983",
+    "merging-16-41991..41993",
+    "merging-64-42001..42003"
+  ]
+}
