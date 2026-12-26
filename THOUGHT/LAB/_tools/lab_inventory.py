@@ -12,7 +12,8 @@ import warnings
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
 AUDITS = {"writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
-          "evidence": None, "imports": r"sys[.]path|import .*sys|from sys|from _lib|import _lib|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]",
+          "evidence": None, "locks": "verify_repair_preserves_lock",
+          "imports": r"sys[.]path|import .*sys|from sys|from _lib|import _lib|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]",
           "numerics": r"def .*([qQ]16|[fF]2|bitsliced|popc64|weights_bytes|median_iqr)",
           "helpers": "def[[:space:]]"}
 
@@ -157,6 +158,16 @@ def proofs(path, tree, indexed):
                        assertions=assertions)
 
 
+def locks(path, tree, indexed):
+    """Recognize the three calls even when imported through an earlier experiment."""
+    calls = {ast.unparse(n.func): n.lineno for n in ast.walk(tree) if isinstance(n, ast.Call)}
+    if {"extract_locked_skeleton", "verify_repair_preserves_lock", "certify_lean_source"} <= calls.keys():
+        via = next((n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)
+                    and any(a.name == "certify_lean_source" for a in n.names)), None)
+        yield dict(path=path, line=calls["certify_lean_source"], target="_lib/verification/locked.py",
+                   via=via, kind="statement lock")
+
+
 def imports(path, tree, indexed):
     """Find launch assumptions and the actual reviewed alternatives, without importing targets."""
     from _lib.runtime.imports import path_edits
@@ -273,7 +284,7 @@ def audit(db, mode, scope=None):
         elif mode == "numerics":
             rows = [r for p, t in sources for r in functions(p, t, files, numeric=True)]
         else:
-            scan = {"writers": writers, "proofs": proofs, "imports": imports}[mode]
+            scan = {"writers": writers, "proofs": proofs, "imports": imports, "locks": locks}[mode]
             rows = [row for p, t in sources for row in scan(p, t, files)]
     frequency = Counter(row["target"] for row in rows)
     rows.sort(key=lambda r: (-frequency[r["target"]], r["target"], r["path"], r["line"]))

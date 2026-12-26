@@ -736,6 +736,15 @@
       "paragraph": "7e2f03e0fa8e37aec198e8a748718bd3d9ecc1938093280b42847261613764ca",
       "finding": "Check python -E -s -B -m _tools.lab imports lane/study/run.py before a first run. Resolve siblings explicitly. The check does not execute the driver.",
       "reuse": "_lib/runtime/imports.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Compass statement locks FormalGen Lean negative controls mutations skeleton",
+      "source": "_lib/verification/locked.py",
+      "paragraph": "23bf97c1b9530bfa240e09a84d24fb8e7f0a1819ee086528152e4573ab316569",
+      "finding": "Use locked.verify with pinned Lean bytes, names and independent mutations. Run the locked replay and audit locks for consumers.",
+      "reuse": "_lib/verification/locked.py"
     }
   ]
 }

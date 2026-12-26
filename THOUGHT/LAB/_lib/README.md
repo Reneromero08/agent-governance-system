@@ -48,6 +48,14 @@ Pass a root, source name, SHA-256, JSON name and expected declaration count.
 The default checks the full saved names and axiom lists. Use `check=False`
 only for the first capture at a fresh path.
 
+For proofs with locked statements, pass the source SHA-256, skeleton hash, slot
+count, ordered declaration names and independent replacement triples to
+[locked.verify](verification/locked.py). Use 1 for the first match or -1 for
+all matches. Each mutation must violate the lock. Run `python -B -m _tools.lab
+run locked` for the [Climb example](../_tools/locked_proofs.py). Find existing
+consumers with `ags-graph audit locks --against CAT_CAS`. Keep study-specific
+checks and receipts alongside the original studies.
+
 ## Compass experiment files
 
 For new one_digit style drivers use [Files](experiments/compass.py) with the
