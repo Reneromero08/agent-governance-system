@@ -33,6 +33,8 @@ def recommendations(kind, relative, like=None):
     tips = [(adapters.HASH, "sha256_file")]
     if relative.parts[0] == "CAT_CAS":
         tips.append((adapters.CAT_INPUT, "resolve_input (readers only)"))
+    if kind in ("measurement", "proof") and relative.parts[0] in ("CAT_CAS", "EIGEN_HOLO"):
+        tips.append(("_lib/verification/interval.py", "certify_interval (measured residual with a proven error bound)"))
     if kind == "proof":
         tips.append((adapters.FORMAL, "kernel"))
         tips.append((adapters.LEAN_NAMES, "declarations (stripped source, navigation only)"))

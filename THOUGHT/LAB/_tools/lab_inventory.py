@@ -12,7 +12,7 @@ import warnings
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
 AUDITS = {"theorems": None, "history": None, "behavior": None, "decisions": None, "blind": None,
-          "adoption": None, "consumers": None,
+          "adoption": None, "consumers": None, "intervals": None,
           "adapters": ("certify_lean_source|NumericalTestSpec|TMPDIR|1664525|TARGET_PREFLIGHT_CHECKS|"
                        "def make_hook[(]q_adapter|_DECL_THEOREM_RE|"
                        "def (record|save|seal)[(]name,|def record[(]mode,|getrusage|linalg[.]qr[(]|"
@@ -452,6 +452,9 @@ def audit(db, mode, scope=None):
         rows = links(head, files, scope)
     elif mode == "behavior":
         from _tools.behavior_replay import links
+        rows = _scoped_links(links(head, files), scope)
+    elif mode == "intervals":
+        from _tools.interval_replay import links
         rows = _scoped_links(links(head, files), scope)
     elif mode == "history":
         from _tools.replay_links import review
