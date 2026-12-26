@@ -1,0 +1,423 @@
+{
+  "strata": {
+    "coupled-16-41971..41973": {
+      "per_job": {
+        "41971.0": {
+          "direct": 10393,
+          "early": 12697,
+          "parity": 12561,
+          "save": 11683,
+          "deferred": 11683
+        },
+        "41971.1": {
+          "direct": 10393,
+          "early": 12697,
+          "parity": 12561,
+          "save": 11683,
+          "deferred": 11683
+        },
+        "41972.0": {
+          "direct": 9743,
+          "early": 12047,
+          "parity": 11984,
+          "save": 11033,
+          "deferred": 11033
+        },
+        "41972.1": {
+          "direct": 9743,
+          "early": 12047,
+          "parity": 11984,
+          "save": 11033,
+          "deferred": 11033
+        },
+        "41973.0": {
+          "direct": 10414,
+          "early": 12718,
+          "parity": 12582,
+          "save": 11704,
+          "deferred": 11704
+        },
+        "41973.1": {
+          "direct": 10414,
+          "early": 12718,
+          "parity": 12582,
+          "save": 11704,
+          "deferred": 11704
+        }
+      },
+      "best_fixed": {
+        "direct": "direct-bytes-O3",
+        "early": "early_index-bytes-O3",
+        "parity": "parity_index-bytes-O3",
+        "save": "save_index-bytes-O3",
+        "deferred": "save_index-bytes-O3"
+      },
+      "fixed_instructions": {
+        "direct": 61100,
+        "early": 74924,
+        "parity": 74254,
+        "save": 68840,
+        "deferred": 68840
+      },
+      "paired_instruction_ratios": [
+        1.2216876743962282,
+        1.2216876743962282,
+        1.236477471004824,
+        1.236477471004824,
+        1.2212406376032263,
+        1.2212406376032263
+      ],
+      "early_over_deferred": [
+        1.0867927758281264,
+        1.0867927758281264,
+        1.0919060998821717,
+        1.0919060998821717,
+        1.0866370471633628,
+        1.0866370471633628
+      ],
+      "wall_winners": {
+        "direct": "direct-flat-O3",
+        "early": "early-flat-O3",
+        "parity": "parity-flat-O3",
+        "save": "save_index-wide-O3",
+        "deferred": "parity-flat-O3"
+      },
+      "wall_ratios": [
+        0.9060280378493499,
+        1.0454716532428159,
+        1.1384323424236993
+      ],
+      "fixed_wall_ratios": [
+        1.0135181335165302,
+        1.1613454745580338,
+        1.5619828575331238
+      ],
+      "median_ns_per_job": {
+        "direct": 7415.0947265625,
+        "early": 7952.660807291667,
+        "parity": 7056.179036458333,
+        "save": 7501.249674479167,
+        "deferred": 7056.179036458333
+      },
+      "wall_corroborated": false,
+      "beats_deferred": false,
+      "return_sha256": "13153604eb84d5925de54352c8d160abb0426863a5c1a7160badf81ce6998b8a"
+    },
+    "coupled-64-41981..41983": {
+      "per_job": {
+        "41981.0": {
+          "direct": 162288,
+          "early": 199152,
+          "parity": 197088,
+          "save": 182778,
+          "deferred": 182778
+        },
+        "41981.1": {
+          "direct": 162288,
+          "early": 199152,
+          "parity": 197088,
+          "save": 182778,
+          "deferred": 182778
+        },
+        "41982.0": {
+          "direct": 162534,
+          "early": 199398,
+          "parity": 197269,
+          "save": 183024,
+          "deferred": 183024
+        },
+        "41982.1": {
+          "direct": 162534,
+          "early": 199398,
+          "parity": 197269,
+          "save": 183024,
+          "deferred": 183024
+        },
+        "41983.0": {
+          "direct": 162544,
+          "early": 199408,
+          "parity": 197297,
+          "save": 183034,
+          "deferred": 183034
+        },
+        "41983.1": {
+          "direct": 162544,
+          "early": 199408,
+          "parity": 197297,
+          "save": 183034,
+          "deferred": 183034
+        }
+      },
+      "best_fixed": {
+        "direct": "direct-bytes-O3",
+        "early": "early_index-bytes-O3",
+        "parity": "parity_index-bytes-O3",
+        "save": "save_index-bytes-O3",
+        "deferred": "save_index-bytes-O3"
+      },
+      "fixed_instructions": {
+        "direct": 974732,
+        "early": 1195916,
+        "parity": 1183308,
+        "save": 1097672,
+        "deferred": 1097672
+      },
+      "paired_instruction_ratios": [
+        1.2271517302573203,
+        1.2271517302573203,
+        1.226807929417845,
+        1.226807929417845,
+        1.2267939757850181,
+        1.2267939757850181
+      ],
+      "early_over_deferred": [
+        1.089584085612054,
+        1.089584085612054,
+        1.0894636768948334,
+        1.0894636768948334,
+        1.0894587890774392,
+        1.0894587890774392
+      ],
+      "wall_winners": {
+        "direct": "direct-flat-O3",
+        "early": "early-flat-O2",
+        "parity": "parity_index-wide-O2",
+        "save": "save-flat-O3",
+        "deferred": "save-flat-O3"
+      },
+      "wall_ratios": [
+        0.8371215960370483,
+        1.0889261887419392,
+        5.209590573489058
+      ],
+      "fixed_wall_ratios": [
+        0.44636970579946156,
+        1.1082902028030917,
+        2.152914242861187
+      ],
+      "median_ns_per_job": {
+        "direct": 85561.88020833333,
+        "early": 92852.65104166667,
+        "parity": 88227.79166666667,
+        "save": 82156.08854166667,
+        "deferred": 82156.08854166667
+      },
+      "wall_corroborated": false,
+      "beats_deferred": false,
+      "return_sha256": "13153604eb84d5925de54352c8d160abb0426863a5c1a7160badf81ce6998b8a"
+    },
+    "merging-16-41991..41993": {
+      "per_job": {
+        "41991.0": {
+          "direct": 10205,
+          "early": 12509,
+          "parity": 12366,
+          "save": 11495,
+          "deferred": 11495
+        },
+        "41991.1": {
+          "direct": 10205,
+          "early": 12509,
+          "parity": 12366,
+          "save": 11495,
+          "deferred": 11495
+        },
+        "41992.0": {
+          "direct": 10299,
+          "early": 12603,
+          "parity": 12385,
+          "save": 11589,
+          "deferred": 11589
+        },
+        "41992.1": {
+          "direct": 10299,
+          "early": 12603,
+          "parity": 12385,
+          "save": 11589,
+          "deferred": 11589
+        },
+        "41993.0": {
+          "direct": 8398,
+          "early": 10702,
+          "parity": 10693,
+          "save": 9688,
+          "deferred": 9688
+        },
+        "41993.1": {
+          "direct": 8398,
+          "early": 10702,
+          "parity": 10693,
+          "save": 9688,
+          "deferred": 9688
+        }
+      },
+      "best_fixed": {
+        "direct": "direct-bytes-O3",
+        "early": "early_index-bytes-O3",
+        "parity": "parity_index-bytes-O3",
+        "save": "save_index-bytes-O3",
+        "deferred": "save_index-bytes-O3"
+      },
+      "fixed_instructions": {
+        "direct": 57804,
+        "early": 71628,
+        "parity": 70888,
+        "save": 65544,
+        "deferred": 65544
+      },
+      "paired_instruction_ratios": [
+        1.2257716805487506,
+        1.2257716805487506,
+        1.223711039906787,
+        1.223711039906787,
+        1.2743510359609431,
+        1.2743510359609431
+      ],
+      "early_over_deferred": [
+        1.0882122662026967,
+        1.0882122662026967,
+        1.0874967641729225,
+        1.0874967641729225,
+        1.1046655656482247,
+        1.1046655656482247
+      ],
+      "wall_winners": {
+        "direct": "direct-wide-O3",
+        "early": "early_index-flat-O2",
+        "parity": "parity_index-wide-O2",
+        "save": "save_index-flat-O2",
+        "deferred": "save_index-flat-O2"
+      },
+      "wall_ratios": [
+        1.259298296159225,
+        1.0738697815919296,
+        1.1017723904368069
+      ],
+      "fixed_wall_ratios": [
+        1.1182399984771232,
+        1.0176245095841083,
+        1.106682650459386
+      ],
+      "median_ns_per_job": {
+        "direct": 7963.243489583333,
+        "early": 8754.040690104166,
+        "parity": 8317.006184895834,
+        "save": 8121.543294270833,
+        "deferred": 8121.543294270833
+      },
+      "wall_corroborated": false,
+      "beats_deferred": false,
+      "return_sha256": "13153604eb84d5925de54352c8d160abb0426863a5c1a7160badf81ce6998b8a"
+    },
+    "merging-64-42001..42003": {
+      "per_job": {
+        "42001.0": {
+          "direct": 157225,
+          "early": 194089,
+          "parity": 193522,
+          "save": 177715,
+          "deferred": 177715
+        },
+        "42001.1": {
+          "direct": 157225,
+          "early": 194089,
+          "parity": 193522,
+          "save": 177715,
+          "deferred": 177715
+        },
+        "42002.0": {
+          "direct": 156652,
+          "early": 193516,
+          "parity": 191707,
+          "save": 177142,
+          "deferred": 177142
+        },
+        "42002.1": {
+          "direct": 156652,
+          "early": 193516,
+          "parity": 191707,
+          "save": 177142,
+          "deferred": 177142
+        },
+        "42003.0": {
+          "direct": 129038,
+          "early": 165902,
+          "parity": 165841,
+          "save": 149528,
+          "deferred": 149528
+        },
+        "42003.1": {
+          "direct": 129038,
+          "early": 165902,
+          "parity": 165841,
+          "save": 149528,
+          "deferred": 149528
+        }
+      },
+      "best_fixed": {
+        "direct": "direct-bytes-O3",
+        "early": "early_index-bytes-O3",
+        "parity": "parity_index-bytes-O3",
+        "save": "save_index-bytes-O3",
+        "deferred": "save_index-bytes-O3"
+      },
+      "fixed_instructions": {
+        "direct": 885830,
+        "early": 1107014,
+        "parity": 1102140,
+        "save": 1008770,
+        "deferred": 1008770
+      },
+      "paired_instruction_ratios": [
+        1.2344665288599141,
+        1.2344665288599141,
+        1.2353241580062815,
+        1.2353241580062815,
+        1.2856832870937243,
+        1.2856832870937243
+      ],
+      "early_over_deferred": [
+        1.0921362856258616,
+        1.0921362856258616,
+        1.092434318230572,
+        1.092434318230572,
+        1.1095045743940934,
+        1.1095045743940934
+      ],
+      "wall_winners": {
+        "direct": "direct-flat-O2",
+        "early": "early-flat-O3",
+        "parity": "parity_index-flat-O2",
+        "save": "save_index-flat-O2",
+        "deferred": "save_index-flat-O2"
+      },
+      "wall_ratios": [
+        0.9794029807766739,
+        0.7085896681555557,
+        0.9749458685952033
+      ],
+      "fixed_wall_ratios": [
+        0.7715530198214,
+        0.9324518428176586,
+        1.0943908514096434
+      ],
+      "median_ns_per_job": {
+        "direct": 103818.36979166667,
+        "early": 101680.02083333333,
+        "parity": 97013.72395833333,
+        "save": 89933.39583333333,
+        "deferred": 89933.39583333333
+      },
+      "wall_corroborated": false,
+      "beats_deferred": false,
+      "return_sha256": "13153604eb84d5925de54352c8d160abb0426863a5c1a7160badf81ce6998b8a"
+    }
+  },
+  "gate_stops": [
+    "coupled-16-41971..41973 external effect too small",
+    "coupled-64-41981..41983 external effect too small",
+    "merging-16-41991..41993 external effect too small",
+    "merging-64-42001..42003 external effect too small"
+  ],
+  "qualifies": false
+}

@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/settle_pairs.json",
+  "sha256": "1136bd63413dd493b9bc2ec68adbc3e62108cba4273091b6bbbfcac53e483c1f",
+  "replay": "python3 -B CAT_CAS/active/riemann_holtz_2612/observer_minimum/settle.py --verify",
+  "limits": "One-bit QCH guest, static x86-64 Linux user emulation. Raw SHA256 fe94987a331012f0d609aa1dfe11cea0fd70da4745dc49661005524d6dd7a26c summary SHA256 1f26899502880939b204f3b169a3ccc0e17e1f51aa9c194e511a47514261a682"
+}

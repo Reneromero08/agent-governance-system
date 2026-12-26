@@ -1,0 +1,96 @@
+{
+  "plan_sha256": "5c957307fa22ee79f52942d4e0729e7b44b77ea742b122a6bafd81722a52aecb",
+  "trials": [
+    "one frozen factorial panel"
+  ],
+  "rows": {
+    "coupled-16-41971..41973": {
+      "candidate": {
+        "value": 1.236477471004824,
+        "costs": {
+          "dirty_bits": 1,
+          "clean_bytes": 736,
+          "readonly_bytes": 1867
+        }
+      },
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "clean_bytes": 736,
+          "readonly_bytes": 1771
+        }
+      },
+      "signal": 1.0,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    },
+    "coupled-64-41981..41983": {
+      "candidate": {
+        "value": 1.2271517302573203,
+        "costs": {
+          "dirty_bits": 1,
+          "clean_bytes": 736,
+          "readonly_bytes": 1867
+        }
+      },
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "clean_bytes": 736,
+          "readonly_bytes": 1771
+        }
+      },
+      "signal": 1.0,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    },
+    "merging-16-41991..41993": {
+      "candidate": {
+        "value": 1.2743510359609431,
+        "costs": {
+          "dirty_bits": 1,
+          "clean_bytes": 736,
+          "readonly_bytes": 1867
+        }
+      },
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "clean_bytes": 736,
+          "readonly_bytes": 1771
+        }
+      },
+      "signal": 1.0,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    },
+    "merging-64-42001..42003": {
+      "candidate": {
+        "value": 1.2856832870937243,
+        "costs": {
+          "dirty_bits": 1,
+          "clean_bytes": 736,
+          "readonly_bytes": 1867
+        }
+      },
+      "baseline": {
+        "value": 1,
+        "costs": {
+          "dirty_bits": 0,
+          "clean_bytes": 736,
+          "readonly_bytes": 1771
+        }
+      },
+      "signal": 1.0,
+      "noise": 0,
+      "valid": true,
+      "uncertainty": 0
+    }
+  }
+}

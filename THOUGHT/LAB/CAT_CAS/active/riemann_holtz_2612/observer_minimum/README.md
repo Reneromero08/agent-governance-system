@@ -28,6 +28,7 @@ has a different replay from the nested calls study that uses `stack_receipt.json
 
 | Result | Design | Evidence | Replay sources |
 | --- | --- | --- | --- |
+| [Repaying a bit before overwrite in QEMU](SETTLE.md) | [Plan](SETTLE_PLAN.md) | [Counts](settle_summary.json) · [Lean cuts](settle_audit.json) | [Check](settle.py) · [Audit](settle_audit.py) |
 | [Nested calls and the return schedule](ADAPTIVE_STACK_RESULT.md) | [Plan](ADAPTIVE_STACK.md) | [Receipt](stack_receipt.json) | [Check](stack_check.py) |
 | [What survives a single subtree visit](SUBTREE_ONCE_RESULT.md) | [Plan](SUBTREE_ONCE.md) | [Receipt](subtree_once_receipt.json) | [Check](subtree_once_check.py) · [Rigidity](subtree_rigidity.py) |
 | [When a partial revisit works](REENTRY_RESULT.md) | [Plan](REENTRY.md) | [Receipt](reentry_receipt.json) | [Check](reentry_check.py) · [Audit](reentry_audit.py) |
