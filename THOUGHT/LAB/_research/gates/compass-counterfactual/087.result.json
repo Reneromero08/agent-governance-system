@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/linkage_gate.json",
+  "sha256": "2a0d8a07d1bba73d22eb1488cc6068cff151ae1539eb5fe37e868f7a161683de",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash audit_linkage.sh",
+  "limits": "One finite capability trial with two tools on pinned Linux libraries. Learned code and expert both got all 96. The registry takes the first tied best comparator (head removed). Expert needs zero development links. Cold synthesis recovers equivalent code beyond the search cap. See linkage.md for costs, typed alternative, inventory correction and managed scratch. STOP_LOCAL_TUNING."
+}
