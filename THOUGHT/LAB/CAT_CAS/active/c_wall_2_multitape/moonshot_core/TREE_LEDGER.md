@@ -383,3 +383,12 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-26 · KBQA · global_votes · BRANCH_STATUS: OPEN
 [Study](../catalytic_2026/GLOBAL_VOTES.md) · Fresh coins and erroneous tagged predictions can be certified with one shared family of shifts. No single tag sufficed on 15/16 coupled inputs. Nested verification and return passed on 128/128.
 [KBQA-20261226040900](../../../../_refactor/handoffs/KBQA-20261226040900.md) · Prune blind virtual rows. Use the program during observation and price both the margin and the requests for the [active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md).
+### 2026-12-26 · KBQA · global_stream · BRANCH_STATUS: OPEN
+[Study](../catalytic_2026/GLOBAL_STREAM.md) · General one-pass positive checking costs s(a+1) = Ω(T). Signed checking has cube-root overhead up to logs for constant valid mass. The adaptive row proposer still loses 4,479 bits in 4,096 steps.
+[KBQA-20261226044327](../../../../_refactor/handoffs/KBQA-20261226044327.md) · Stop the positive filter and blind return guesses. Charge generation separately.
+### 2026-12-26 · KBQA · global_harmonics · BRANCH_STATUS: OPEN
+[Study](../catalytic_2026/GLOBAL_HARMONICS.md) · QCH Waves 1–6 permit a local phase per time block for each fixed question. Full output 19/19. Breaking the incoming link preserves 19/19 counts but changes 14 outputs.
+[KBQA-20261226044328](../../../../_refactor/handoffs/KBQA-20261226044328.md) · Need a uniformly generated isometric tree with affordable bond indices and sufficient valid mass. Goal paused at user request.
+### 2026-12-26 · KBQA · global_qch_vote · BRANCH_STATUS: PRUNED
+[Study](../catalytic_2026/GLOBAL_QCH_VOTE.md) · All four fixed phases gave 7/64 worst signed margin on S5 and A5. Full averaging gave 16/64, equal to direct screening. Same requests and 512/512 exact returns.
+[KBQA-20261226044328](../../../../_refactor/handoffs/KBQA-20261226044328.md) · Stop phase-only tuning on the existing shift votes. [Persistent question](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md) stays open.

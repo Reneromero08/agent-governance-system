@@ -1,0 +1,168 @@
+{
+  "A5": [
+    {
+      "ballots_per_arm": 105728,
+      "initial_symbol_reads_per_arm": 185536,
+      "observed": 33,
+      "recursive_requests_per_arm": 25920,
+      "restored": 128,
+      "unique_event_bit_tests": 726,
+      "worst": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "ballots_per_arm": 8704,
+      "direct_row_reads_per_arm": 17408,
+      "observed": 242,
+      "restored": 128,
+      "unique_event_bit_tests": 6127,
+      "worst": [
+        7,
+        7,
+        7,
+        7
+      ]
+    }
+  ],
+  "S5": [
+    {
+      "ballots_per_arm": 40960,
+      "initial_symbol_reads_per_arm": 72192,
+      "observed": 45,
+      "recursive_requests_per_arm": 9728,
+      "restored": 128,
+      "unique_event_bit_tests": 990,
+      "worst": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "ballots_per_arm": 8704,
+      "direct_row_reads_per_arm": 17408,
+      "observed": 254,
+      "restored": 128,
+      "unique_event_bit_tests": 6406,
+      "worst": [
+        7,
+        7,
+        7,
+        7
+      ]
+    }
+  ],
+  "general": {
+    "averaged_and_screened": 16,
+    "changed_origin_signs": 48,
+    "denominator": 64,
+    "missing_inverse": 96,
+    "worst_by_table": [
+      [
+        25,
+        15,
+        15,
+        9
+      ],
+      [
+        7,
+        7,
+        7,
+        7
+      ],
+      [
+        7,
+        7,
+        7,
+        7
+      ],
+      [
+        15,
+        9,
+        25,
+        15
+      ],
+      [
+        7,
+        7,
+        7,
+        7
+      ],
+      [
+        15,
+        25,
+        9,
+        15
+      ],
+      [
+        9,
+        15,
+        15,
+        25
+      ],
+      [
+        7,
+        7,
+        7,
+        7
+      ],
+      [
+        7,
+        7,
+        7,
+        7
+      ],
+      [
+        9,
+        15,
+        15,
+        25
+      ],
+      [
+        15,
+        25,
+        9,
+        15
+      ],
+      [
+        7,
+        7,
+        7,
+        7
+      ],
+      [
+        15,
+        9,
+        25,
+        15
+      ],
+      [
+        7,
+        7,
+        7,
+        7
+      ],
+      [
+        7,
+        7,
+        7,
+        7
+      ],
+      [
+        25,
+        15,
+        15,
+        9
+      ]
+    ]
+  },
+  "oracle": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+  "plan": "88189ebef6e362dac920565b24eb8ecf42edbefb5347499e9a64718643ab2483",
+  "previous": "cb69f5e48619bd5b144542639337953dfb91314c4f95f028cd940066618bd206",
+  "source": "6f3e7e55aaad89d6171a80e1bc74e30c47b50052744dd9f915356d281acb7613"
+}

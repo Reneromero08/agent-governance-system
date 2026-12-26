@@ -1,0 +1,87 @@
+{
+  "local": {
+    "basis_with_inverse": 34067,
+    "crossing_rank": [
+      1,
+      2
+    ],
+    "equality_differences": 254,
+    "orthogonal_planes": 100,
+    "zero_vector_invisible": 1
+  },
+  "oracle": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+  "peer": [
+    {
+      "card": "CATOS-20261226020417",
+      "card_sha": "8c4abc5aa4ecdb4bbf7df819c3ed2ab1f6c0ecedb21fb11a087994ed49af7334",
+      "lean": "94d8b0be06206a3b1aca8029afd5b31372ebc917d4a893622894438843a5261a",
+      "receipt": "5874ebc1b712bce3087ef46987bcb629c0ed6a1d5060be10e39bfda8408ccd41",
+      "source": "014bb8bcbf18e44a787580ab9d57f33a2bb74a0fae2b2f5f572a55f03c51ec06"
+    },
+    {
+      "card": "CATOS-20261226023602",
+      "card_sha": "08f1d490697c8736a14fc11b50caa1aa194002f82e58a6b7474ba66431171be2",
+      "lean": "2634d6b7d77ebc9350ca5eacbf4e22d9aa8729160208f068f6ce4949c5a8c58d",
+      "receipt": "211b4fe333dc2ea99fa7a9c7637f1e7e1972cdee1bf31551c7d0bcf71fcc3ad5",
+      "source": "8c0b1d39b1013604b1bb9615563bf9db68910627dc4bf097b6ec0f5222eb8085"
+    },
+    {
+      "card": "CATOS-20261226024848",
+      "card_sha": "567188b99dba5068520e149836ed8ddd1c4b6b045038dc8a9b531dc7cd122fc1",
+      "lean": "67a14f3feed49ff50288b9d5d5d1903a48edd18a6775bd323fd0aa83dbaa6590",
+      "receipt": "dd3396ad2a1b88a16edd09d7105fb9bfe586ad4ce9190e1e7d9419dae7dcc0bd",
+      "source": "805add47f9e51bf697909c8f36f906becf4a21a84e970b1a29a38fd90c03d18e"
+    },
+    {
+      "card": "CATOS-20261226030530",
+      "card_sha": "da09836e114370a08321915658c07af602167a99faa8adbc63047d7d201d4d0c",
+      "lean": "88ef83a504ed1c1bc84222c3e69b5f576b36d7664ca8b40fcd5ffd6e8c528f58",
+      "receipt": "12453fde60d6bb4297781fb0479d9f6bde1834da1a935e1c0c4defaa49639dfc",
+      "source": "2ea1ac8f57793cd428424625ae2876e52dbeb7eb2917972bf67f12b7aff67325"
+    },
+    {
+      "card": "CATOS-20261226033513",
+      "card_sha": "e17d4a839362327677f48511f766e311950a8563412a84b420430473700bfcc6",
+      "lean": "cdba9f0972ae1d6067aefca855770907edd1486917ab5e5a9900f3777b2f61fa",
+      "receipt": "90e512e9960ecdc92b65de631a24ed08848e204e11ecb602aa4e90b40240645a",
+      "source": "56dd1461f83f01829baa9afa6336002efe9f12827827a4bc15f6de48d951f577"
+    },
+    {
+      "card": "CATOS-20261226040150",
+      "card_sha": "3d8c2f1650a5540a4c97586003865db7dd0f878fff91dd2179622f74d50f6b0e",
+      "lean": "1821ef46f3b2b7209f6a1978657c83320d9dc9e6da7e2725d2b76fddb515b623",
+      "receipt": "e32e61d259323ed27db4a964b938151ef7169123b549a9cf25b1d8557cf20caf",
+      "source": "b70657697af5e1bfaabd1a0054499f2117651ef409817cb381eea3452c34b863"
+    }
+  ],
+  "plan": "8d1b03205ab67e2fb19d5957416d2a71221cd5a8f43a22760a6723f393513a05",
+  "source": "0a869ab93cf456cf50c8a0e60f592bb264bc009a9a5b5e74ce67fe01f94196f8",
+  "width2": {
+    "complete_proposals": 4096,
+    "dropped_past_bad_bit": 2,
+    "dropped_past_bad_control": 6,
+    "dropped_past_bad_count": 0,
+    "dropped_past_bad_output": 12,
+    "exact_inputs": 16,
+    "max_live_controller_names_in_audit": 9,
+    "mode_groups": 7424,
+    "reused_mask_bad_count": 16,
+    "unsigned_bad_count": 16,
+    "valid": 16,
+    "yes": 6
+  },
+  "width3": {
+    "complete_proposals": 768,
+    "dropped_past_bad_bit": 0,
+    "dropped_past_bad_control": 1,
+    "dropped_past_bad_count": 0,
+    "dropped_past_bad_output": 2,
+    "exact_inputs": 3,
+    "max_live_controller_names_in_audit": 9,
+    "mode_groups": 5760,
+    "reused_mask_bad_count": 2,
+    "unsigned_bad_count": 3,
+    "valid": 3,
+    "yes": 1
+  }
+}

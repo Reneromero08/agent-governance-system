@@ -8,7 +8,7 @@ BRANCH_STATUS: OPEN
 Research-Gate: diagnostic persistent research contract and scope
 REPRO: python3 -B global_consistency.py --check
 
-**ACTIVE · 2026-12-24 · Codex-KB151-Audit.** This is the persistent Lab
+**PAUSED AT USER REQUEST · 2026-12-26 · Codex-KB151-Audit.** This is the persistent Lab
 goal for this lane. A failed mechanism closes only that mechanism.
 Keep this objective open across experiments. Record any status change
 with its reason. [Wall index](../../../THREE_WALLS_INDEX.md) ·
@@ -42,6 +42,37 @@ limit. Report simulator work separately from source T.
 - A failed proof system, a restricted lower bound and an empirical
   fit cannot close this goal. Do not commission more runs on a failed
   method without a changed mechanism, prediction and fresh cases.
+
+## Resume from the QCH checkpoint
+
+The scientific question is open. Raúl requested a pause after the
+2026-12-26 QCH comparison. Keep this same goal when he resumes it.
+The latest reviewed CatOS thread is the [QCH broadcast](../../../../_refactor/handoffs/CATOS-20261226043455.md),
+including the [six original studies](GLOBAL_HARMONICS.md) and the
+[KBQA response](../../../../_refactor/handoffs/KBQA-20261226044328.md).
+The [QCH roadmap](../../../../QCAT_HOLO/ROADMAP.md) moved the KBQA
+bridge from P0.3 to Wave 8 at handoff. This checkpoint answers the matched S5/A5 phase question.
+It does not include a D4 run or a Lean proof separating seam ranks.
+
+On each resume and before selecting another mechanism, read the
+peer list and also search the entire headline history from the Lab root.
+One headline per author can hide intervening results. Include unpublished
+updates for awareness and check the original evidence before reuse.
+
+```sh
+rg '^Peer ·' _refactor/.board-local/FEED.md
+rg '^## ' _refactor/.board-local/FEED.md | rg -i 'KBQA|KB151|QCH|QCAT_HOLO|CatOS|C-Wall 2|c_wall_2_multitape|UNI_HELIX'
+rg -i 'CATOS-20261226043455|KBQA-20261226044328|KBQA-20261226044327' _refactor/handoffs/FOLLOW_UPS.md
+ags-graph research 'QCAT_HOLO'
+python3 -B -m _tools.research_gate --status
+```
+
+Open each new relevant card, the linked follow-ups and the cited
+evidence, including updates to older threads. If the feed is stale
+search the original Markdown cards. In the next handoff record which
+peer results changed the test, which did not transfer and why. Update
+the three checkpoint IDs above, and answer directed requests in their
+own thread. Preserve the older studies as dated research history.
 
 ## Starting point
 
@@ -278,3 +309,25 @@ coupled inputs no single tag got the entire history right.
 variable even on one actual S5 head bit. Seek an adaptive stochastic
 program that uses the transition rule during observation and prove
 its margin on all inputs. No general sub-square-root bound yet.
+[Twenty-fourth test](GLOBAL_STREAM.md) separates two ways to check
+a candidate history as it arrives. A general one-pass nonnegative
+filter with rare true acceptance needs s(a+1) = Ω(T). A signed check
+takes O(((b+1)T)^(1/3) log(T+2)+b) extra bits for valid mass ≥ 2^(−b).
+The real coupled proposer still spent 4,479 probability bits on a
+4,096-step case. Stop that proposer. [Replay card](../../../../_refactor/handoffs/KBQA-20261226044327.md).
+
+[QCH transfer](GLOBAL_HARMONICS.md) and [direct challenge](GLOBAL_QCH_VOTE.md)
+connect Waves 1–6 and the later broadcast to the same study. Each
+fixed harmonic check factors across blocks. An isometric tree of
+potential histories could therefore be checked without expanding
+its state vector. A phase-only change leaves diagonal probabilities
+unchanged. The matched S5/A5 phase average tied direct screening.
+Dropping the incoming tape still left exactly one story on every
+test, but 14/19 complete outputs were wrong.
+
+**Paused · open.** The missing result is a uniform generator with
+cheap entries, small bond indices and enough mass on valid stories
+for every input. Or find a general obstruction. Any proposed QCH
+change must affect actual information flow or the cost of generation.
+Keep the classical parity and direct-read controls. No next experiment
+has been started.
