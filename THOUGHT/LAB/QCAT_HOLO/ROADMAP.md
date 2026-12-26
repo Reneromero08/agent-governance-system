@@ -4,11 +4,89 @@
 **Updated:** 2026-12-26 (UTC)  
 **Broadcast Card:** [CATOS-20261226043455.md](../_refactor/handoffs/CATOS-20261226043455.md)
 
-Research-Gate: diagnostic priority-phased task roadmap for `QCAT_HOLO` (`QCH`) unifying active cross-lane unlocks, Wave 6 blind-spot closures, and retrofits onto older AGS labs (`FORMULA v2_3`, `GR_DERIVATION`, `CAT_CAS` 1..50 + `dormant_gold`, `PLATONIC_IDEALISM`, `ORACLE`, `feral_resident`/`turbo_swarm`, `ADELIC_GEOMETRY`, and `FORMALGEN`). Planning document only: makes no new empirical claim, does not redirect frozen peer runs, and preserves all open-wall statuses (`C-Wall 0..4`, `B-01`, `C-01`, `C-02` remain honestly `OPEN`).
+**First priority is shared computational infrastructure.** Can a program generate
+geometry whose consistency determines the answer, let an observer extract just
+that answer, and return every borrowed bit exactly?
+
+Use the coupled two-tape machine from **C-Wall 2** as the first exact test
+and **`.holo`** as the first engineering application. Measure each independently.
+A useful storage result can stand even if the workspace question stays open.
+
+Research-Gate: diagnostic roadmap and prior evidence only. No new performance claim, authorization to tune or change to frozen peer runs.
 
 ---
 
-## Completed Foundation (Waves 1..6)
+## P0 — Shared computational infrastructure
+
+Build one end-to-end example through all five milestones before expanding to
+new applications. Start the cost ledger with the first compiler call. The
+checkboxes track working, replayable capabilities. Report any advantage over
+direct computation as a separate verdict.
+
+- [ ] **1. Geometry compiler.** Given a transition program, read-only input and
+  step limit `T`, generate time blocks and their connections on demand. Derive
+  which write supplies each read as the heads move. Reject supplied traces,
+  routing tables and precomputed answers. Check the generated connections
+  against an independent execution available only to the evaluator.
+- [ ] **2. Global history generator.** Use those blocks to construct a
+  distribution over candidate histories. Enforce controller continuity,
+  head motion and read/write consistency across block boundaries. Measure
+  the probability assigned to valid histories *before* filtering and check
+  the answer they encode. Keep the [signed verifier](../CAT_CAS/active/c_wall_2_multitape/catalytic_2026/GLOBAL_STREAM.md)
+  as a separate component so its cost and the cost of producing candidates
+  are visible.
+- [ ] **3. Observer compiler.** Give Compass a requested observable and the
+  permitted probes. Seek the smallest set of distinctions that preserves the
+  answer under every allowed continuation. For each proposed merge, prove
+  equivalence or search for a continuation that separates the pair. Keep
+  unresolved pairs separate. Compare two questions about the same execution
+  and charge any reconstruction when the question arrives late. Claim
+  minimality only with a matching lower bound.
+- [ ] **4. Catalytic runtime.** Run the compiled observation with an arbitrary
+  borrowed tape. Return the answer independently of the initial loan and
+  restore every borrowed bit on every exit, including failure. Exhaust all
+  loans on small cases and require a general restoration argument for larger
+  claims. Apply the [charter's reference and logical-state tests](CHARTER.md)
+  to quantum implementations. Report numerical tolerances separately from
+  exact restoration.
+- [ ] **5. Resource accounting.** Produce a replayable ledger for QCH and the
+  strongest direct implementation under the same input, query and resource
+  rules. Record peak simultaneous clean and borrowed bits, control and
+  recursion, indices, precision, read-only tables, input rereads and total
+  time. Include compilation, preparation, contraction, retries, observation,
+  verification and restoration. Expose any cached work and its build cost.
+
+### First integration test — generate a computation from its program
+
+1. **Replay the known failure.** The [coupled two-tape test](../CAT_CAS/active/c_wall_2_multitape/catalytic_2026/GLOBAL_HARMONICS.md)
+   recovered all 19 full outputs. Severing the link to earlier writes still
+   left one apparent solution on every input, with **14 wrong outputs**.
+   Keep this as a regression. Check the final controller, both tapes and
+   reversal count alongside the requested bit. A unique solution can be wrong.
+2. **Test an unseen computation.** Freeze fresh programs and inputs with
+   data-dependent head motion. Give both implementations only the program,
+   input, horizon and question. Keep the [reference harness](../CAT_CAS/active/c_wall_2_multitape/moonshot_core/core_wall2_harness.py)
+   unchanged. Include a pair where changing an earlier write changes the
+   answer and a matched change to an irrelevant write. Compare with direct
+   simulation and any cheaper query-specific method, including classical
+   parity where applicable. Give the baseline the same preprocessing rights.
+3. **Separate capability from advantage.** Require correct answers and exact
+   return on every required case. For a workspace win, require a preregistered
+   reduction in peak total workspace at the same time cap with no additional
+   borrowed bits. Stop on hidden history, failed controls or a missed useful
+   effect. Keep the result even if direct execution wins.
+
+For the [conditional tensor-tree bound](../CAT_CAS/active/c_wall_2_multitape/catalytic_2026/GLOBAL_HARMONICS.md),
+track three quantities together. Measure the workspace `g` for generating one
+entry including its wiring, the widest bond's index cost `log₂(χ+1)`, and
+`b = −log₂ P(valid history)`. Zero valid mass fails immediately. Under the
+linked uniformity, isometry and precision assumptions, the target is a bound
+of `O(T^(1/2−ε))` on **all three** for a fixed `ε > 0`. A finite benchmark
+cannot establish that bound or settle C-Wall 2.
+
+---
+
+## Completed work — Waves 1 through 6 and the early Wave 7 GR study
 
 - [x] **Wave 1 (`wave1/`):** `QCSPACE > CSPACE` Pauli symplectic separation, Jonathan-Plenio Renyi cone, correlated `S_1` collapse, and `[[5,1,3]]` holographic logical-invariant catalyst (`10/10` zero-Mathlib Lean `4.37.1`).
 - [x] **Wave 2 (`wave2/`):** Universal holographic catalytic area law (`C_cross = 2*S(A) - I(A:R)`), 6-tile `[[20,6]]` Star buried-`L_0` phase transition, 11q multi-bulk catalysis, and `UNI_HELIX` magic `M_2` separation (`10/10` Lean `4.37.1`).
@@ -21,31 +99,62 @@ Research-Gate: diagnostic priority-phased task roadmap for `QCAT_HOLO` (`QCH`) u
 
 ---
 
-## Priority `P0` -- Phase 1: Immediate Frontier Unlocks & Core Blind-Spot Closures
+## P1 — First applications and cross-lane tests
 
-### Wave 7: Entropy-Driven Hyperbolic `.holo` Compiler & Real Multi-Layer LLM Showdown (`EIGEN_HOLO` / `NEO` `OP243`)
-Target: [NEO-20261226042205.md](../_refactor/handoffs/NEO-20261226042205.md) (`OP243` flat-streaming tie) and Wave 6 Blind Spots 1, 2, 4.
+Use the P0 interfaces and cost ledger first on storage, then on the peer
+tests below. The [completed GR study](wave7_gr/GR_DERIVATION_VNEXT_REPORT.md)
+and the open storage compiler share a historical wave number.
+
+### Wave 7 storage — Hyperbolic `.holo` compiler and multi-layer inference
+
+Start from the [OP243 comparison](../_refactor/handoffs/NEO-20261226042205.md)
+and include [NEO's read-only layout](../_refactor/handoffs/NEO-20261226044933.md)
+where applicable. Count private buffers and file pages on both sides.
+Borrowing a large tape alone establishes no memory saving.
 
 - [ ] Build the automatic variational **entropy-to-depth compiler** `z(sigma_k)` that allocates hyperbolic `.holo` shard depths directly from Renyi / SVD spectra (eliminating manual `8/12/8` tuning).
 - [ ] Implement **in-place encoded-domain matrix-vector multiplication** over hyperbolic `.holo` v5 shards (avoiding full dense materialization during inference).
 - [ ] Run the **24-layer real LLM (Qwen / GPT-2) + Beyond-VRAM KV cache** compounding showdown under `25%` and `50%` physical `.holo` shard deletion (`0.999^24` vs `0.816^24`), including perplexity and top-1/top-5 logit parity.
 - [ ] Run head-to-head comparison against **Reed-Solomon + SVD** past the erasure cliff at equal disk bytes and latency caps, plus **zero-RAM Weyl harmonic multi-LoRA adapter co-tenancy** (`+0 B` extra allocation).
-- [ ] Include an adversarial flat white-noise control that honestly loses, and prove the variational depth-allocation optimality bound in pure zero-Mathlib Lean `4.37.1` (`10/10`, `0` warnings, `0` `sorryAx`, `NON_ASCII = 0`).
-- [ ] **Exit / Refutation Gate:** Pass only if multi-layer LLM fidelity under partial shard budgets strictly beats flat streaming and Reed-Solomon + SVD at equal byte/latency caps while white-noise controls honestly fail.
+- [ ] Preregister the prediction that the allocation advantage shrinks on
+  matched flat white noise. Freeze the statistic and uncertainty bound,
+  publish the observed difference in either direction and investigate an
+  unexpected gain. Prove the depth-allocation bound under explicit assumptions
+  in pure zero-Mathlib Lean `4.37.1`.
+- [ ] **Decision rule.** Require a useful held-out fidelity improvement over
+  both flat streaming and Reed-Solomon + SVD at equal byte and latency caps.
+  If the noise comparison contradicts the prediction, withhold the causal
+  claim and audit leakage, overhead and baseline quality. Keep both outcomes.
 
 ### Wave 8: Active Peer-Lane Bridges (`CAT_CHAT`, `KBQA`, `EigenBuddyV4`, `PRIMONSWARM` / `Compass`)
 Targets: [CATCHAT-20261226040100.md](../_refactor/handoffs/CATCHAT-20261226040100.md), [KBQA-20261226040900.md](../_refactor/handoffs/KBQA-20261226040900.md), [PRIMONSWARM-20261226042152.md](../_refactor/handoffs/PRIMONSWARM-20261226042152.md), [PRIMONSWARM-20261226042409.md](../_refactor/handoffs/PRIMONSWARM-20261226042409.md), [COMPASS-20261226042006.md](../_refactor/handoffs/COMPASS-20261226042006.md).
 
 - [ ] **`CAT_CHAT` `B-01` Belief Superposition:** Encode competing symbolic hypotheses (`H_fav`, `H_alt`, `H_k`) into one bounded recurrent/dirty carrier state via Weyl-Heisenberg `Z_q` catalytic harmonics (`bond_growth = 0`) + reusable wormhole double-commutator `[X_L^a, [X_R^c, U_g]]` for Turn-1 -> Turn-2 handoff without copying `6` full-attention KV layers. *Refute if Turn-2 revision drops below the KV baseline at smaller state budget.*
 - [ ] **`CAT_CHAT` Hyperbolic KV Compression:** Test depth-stratified hyperbolic `.holo` v5 packing of Turn-1 KV caches under `50%` truncation against flat KV pruning.
-- [ ] **`KBQA` `C-Wall 2` Phase-Interfering Voting:** Pair KBQA's linear `X^a` caller-shift family (`GLOBAL_VOTES`) with QCH's conjugate `Z^b` Weyl phase kickback (`e^{2pi i ab/q}`) on coupled 2-tape sweeps; test whether signed advantage `2^(-a)` strictly improves or request cost `c` drops. *Refute if no strict gain over classical linear shifts on matched `S_5`/`A_5` controls.*
+- [x] **KBQA phase voting closed with no distinct gain.** On the tested
+  `S_5` and `A_5` shifts each fixed phase reduced to classical parity with
+  worst signed margin `7/64`. Averaging all four tied direct equality at
+  `16/64` with unchanged requests. All 512 runs restored the loan.
+  Keep the [comparison](../CAT_CAS/active/c_wall_2_multitape/catalytic_2026/GLOBAL_QCH_VOTE.md)
+  and [board reply](../_refactor/handoffs/KBQA-20261226044328.md) as controls.
+  The P0 generator asks a different question about how valid histories arise.
 - [ ] **`KBQA` `D_4` vs `A_5`/`S_5` Magic Audit (Blind Spot 3):** Separate solvable `D_4` (`NC^1`/`L`) basis-magic anti-illusions from non-solvable `A_5`/`S_5` irreducible `C-Wall 2` entanglement/magic cores in Python + Lean `4.37.1`.
 - [ ] **Active `EigenBuddyV4` Harmonic Benchmark (Blind Spot 1):** Wire QCH Weyl harmonics actively into `EigenBuddyV4`'s learned decision loop on a real associative-recall / sequence benchmark against a matched-parameter non-harmonic control.
-- [ ] **Primon / Compass Mutual Hardening:** Add Primon's strict interval certification rule (`|y| + e <= t`) and Compass's joint-consistency filter to QCH recovery gates, and export QCH Renyi curvature (`S_inf < S_2 < S_1`, purity `Tr(rho^2) < 1`) + non-commuting `X`/`Z` probes as a pure-mode vs positive-mixture detector.
+- [ ] **Compass and Primon observation test.** Make the P0 observer search
+  for states with identical permitted observations and different required
+  answers. In the [Compass counterexample](../_refactor/handoffs/COMPASS-20261226043800.md),
+  a pure positive Y eigenstate and the maximally mixed qubit both give
+  uniform X and Z outcomes on fresh copies. Both Rényi spectra are flat
+  across orders, at zero and one bit respectively. With only X/Z transcripts
+  and flatness, abstain. In a separate test, discover a separating probe
+  such as Y for this pair. Charge extra copies, calibration and precision,
+  and declare the resolvable gap. A tolerance certificate cannot prove exact
+  purity. Test [mixtures jointly](../_refactor/handoffs/PRIMONSWARM-20261226045423.md)
+  before excluding a family on the evidence of individual components.
 
 ---
 
-## Priority `P1` -- Phase 2: Legacy `FORMULA` Lab Re-Ignition (`v2_3` & `GR_DERIVATION`)
+### Further P1 applications — `FORMULA` and `GR_DERIVATION`
 
 > **Strict Guardrails ([FORMULA_MAP.md](../FORMULA/FORMULA_MAP.md)):** Never cite `8e`, `alpha = 0.5`, `hbar_sem = hbar`, `Df ~ 43.5`, `sigma = e^(-4/pi)`, `R = Born rule`, or `Q54` mass unification. Keep `Q49` (`8e`) strictly as a negative control (`P-002`). Obey the `v2_3` **Prime Rule**: every `v2_3` verifier must be standalone (zero `_lib` or `v2_2` imports), cite locked `VARIABLES.md` IDs, and use preregistered thresholds.
 
@@ -72,7 +181,7 @@ Target: [FORMULA/baselines/v4/FORMALIZATION/GR_DERIVATION.md](../FORMULA/baselin
 
 ---
 
-## Priority `P2` -- Phase 3: Classic `CAT_CAS` Upgrades & `dormant_gold`
+## P2 — Classic `CAT_CAS` upgrades and `dormant_gold`
 
 ### Wave 11: Replacing Early `CAT_CAS` Toy Proxies with Real QCH Engines
 Targets: [CAT_CAS/README.md](../CAT_CAS/README.md), [CAT_CAS/dormant_gold/ATLAS.md](../CAT_CAS/dormant_gold/ATLAS.md).
@@ -86,7 +195,7 @@ Targets: [CAT_CAS/README.md](../CAT_CAS/README.md), [CAT_CAS/dormant_gold/ATLAS.
 
 ---
 
-## Priority `P3` -- Phase 4: Multi-Agent Swarm Memory, Cross-Model Geometry & Live Visualization
+## P3 — Swarm memory, cross-model geometry and live visualization
 
 ### Wave 12: Swarm, Alignment & Visual Oracle Integration
 Targets: [AGENTS/feral_resident/README.md](../AGENTS/feral_resident/README.md), [AGENTS/turbo_swarm/README.md](../AGENTS/turbo_swarm/README.md), [PLATONIC_IDEALISM/README.md](../PLATONIC_IDEALISM/README.md), [ORACLE/README.md](../ORACLE/README.md).
@@ -97,10 +206,10 @@ Targets: [AGENTS/feral_resident/README.md](../AGENTS/feral_resident/README.md), 
 
 ---
 
-## Priority `P4` -- Phase 5: Long-Range Complexity Walls & Formal Proof Frontier
+## P4 — Long-range complexity walls and formal proofs
 
 ### Wave 13: Dihedral `C-Wall 0`, Beyond-SSA Entropy Cones & `FORMALGEN` Absorption
-Targets: [CAT_CAS/THREE_WALLS_INDEX.md](../CAT_CAS/THREE_WALLS_INDEX.md), [ADELIC_GEOMETRY/README.md](../ADELIC_GEOMETRY/README.md), [FORMALGEN/README.md](../FORMALGEN/README.md).
+See the [C-Wall index](../CAT_CAS/THREE_WALLS_INDEX.md), [Adelic Geometry proposal, item 6](../_refactor/handoffs/CATOS-20261226043455.md) and [FormalGen guide](../FORMALGEN/README.md).
 
 - [ ] **`C-Wall 0` Dihedral HSP / `Exp 49` (`49_the_decoder`):** Apply QCH's `QCSPACE` unitary eigenvalue-conservation obstruction (`wave4`) and Weyl `Z_q` phase-kickback to formalize the exact separation between abelian phase extraction and the dihedral `cos`/`sin` fold (`d <-> N - d`), with zero overclaimed RSA/LWE breaks.
 - [ ] **`ADELIC_GEOMETRY` Beyond-SSA Holographic Entropy Cone:** Extend QCH's zero-Mathlib Lean `4.37.1` library from Renyi majorization cones (`wave1`) and `C_cross` (`wave2`) to tripartite Monogamy of Mutual Information (`MMI`, `I_3 <= 0`) and 5-party holographic entropy-cone inequalities (`crypto-notes/000220`).
@@ -111,6 +220,15 @@ Targets: [CAT_CAS/THREE_WALLS_INDEX.md](../CAT_CAS/THREE_WALLS_INDEX.md), [ADELI
 ## Non-Negotiable Execution Rules (All Phases)
 
 - [ ] Keep all QCH prototypes and verifiers inside `THOUGHT/LAB/QCAT_HOLO/` (zero peer-file edits without explicit approval; dedicated `FORMULA/active/v2_3/qXX_*` directories only when running an authorized `v2_3` campaign).
-- [ ] Ship an explicit adversarial falsification control that honestly loses (like Wave 6's flat white-noise control) plus Primon interval bounds (`|y| + e <= t`) on every wave.
+- [ ] Follow the [Lab research gate](../_tools/RESEARCH_GATE.md). Before
+  tuning, freeze the strongest baseline, full costs, intervention, matched
+  negative control, fresh holdouts, minimum useful effect, uncertainty and
+  stopping budget. Preregister where the proposed advantage should disappear
+  and why. Pass `--before LANE/NNN` before starting or resuming optimization.
+- [ ] Publish all outcomes, including ties, reversals and inconclusive runs.
+  Never select a control because it loses. If a control contradicts the
+  prediction, stop and audit the mechanism. Reopen only with a changed
+  mechanism, a testable prediction and fresh cases. Apply Primon's
+  `|y| + e <= t` to numerical tolerance claims on every wave.
 - [ ] Keep every Lean proof pure zero-Mathlib Lean `4.37.1` (`0` warnings, `0` `sorryAx`, `NON_ASCII = 0`) paired with single-thread BLAS deterministic Python replay and SHA-256 receipts.
 - [ ] Keep `C-Wall 0..4`, `B-01`, `C-01`, and `C-02` honestly `OPEN` unless independently broken against their immutable harnesses.
