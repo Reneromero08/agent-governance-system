@@ -199,9 +199,19 @@ def hashes(db, *, details=True):
         yield dict(row, status=status)
 
 
+CATOS_COHORT = ("CAT_CAS/active/birth_of_a_compass/neon_compass_aids/"
+                "catos/v4/tests/test_v43_eigen_buddy_v3.py")
+
+
 def selection_matches(entry):
-    """Recheck the two directory-dependent test selections without running code."""
+    """Recheck directory-dependent test selections without running code."""
     base = graph.ROOT / LAB
+    if entry["file"] == CATOS_COHORT:
+        folder = base / "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates"
+        if folder.resolve() != folder or len(entry["targets"]) != 20:
+            return False
+        selected = sorted(folder.glob("cand_*.py"))[:20]
+        return selected == [base / name for name in entry["targets"]]
     if entry["file"] == "FORMALGEN/tests/test_formalgen_boundaries.py":
         for name in entry["targets"]:
             path = base / name
@@ -227,12 +237,14 @@ def sites(db, registry=LOADERS):
         if key in reviewed:
             raise ValueError("Duplicate loader site")
         reviewed[key] = entry
-    sql = """SELECT DISTINCT src,line,sha FROM gaps JOIN files ON path=src
-             WHERE tracked AND reason='computed loader' AND src GLOB 'THOUGHT/LAB/*' ORDER BY src,line"""
+    sql = """SELECT DISTINCT src,line,sha,reason,detail FROM gaps JOIN files ON path=src
+             WHERE tracked AND reason IN ('computed loader','loader path absent')
+             AND src GLOB 'THOUGHT/LAB/*' ORDER BY src,line"""
     checked = {}
 
-    def source_pin(name):
-        if not graph.evidence_links.member(name, 0) or not name.endswith(".py"):
+    def source_pin(name, *, binding=False):
+        suffixes = (".py", ".sh", ".json") if binding else (".py",)
+        if not graph.evidence_links.member(name, 0) or not name.endswith(suffixes):
             raise ValueError("Invalid loader path")
         dst = LAB + name
         if dst not in checked:
@@ -240,9 +252,20 @@ def sites(db, registry=LOADERS):
             checked[dst] = file[0] if file and current(dst, file[0]) is not None else None
         return checked[dst]
 
-    for src, line, sha in db.execute(sql):
+    for src, line, sha, reason, detail in db.execute(sql):
         row = dict(src=src, line=line, targets=[])
         entry = reviewed.get((src, line))
+        if reason == "loader path absent":
+            if not entry:
+                continue  # Leave unrelated missing paths to the raw scanner.
+            if (not detail or entry.get("literal") != detail or not entry.get("bindings")
+                    or entry["targets"] != [str(Path(entry["file"]).parent / detail)]
+                    or not entry.get("pins", {}).get(entry["targets"][0])):
+                yield dict(row, status="changed relative loader")
+                continue
+        elif entry and "literal" in entry:
+            yield dict(row, status="changed relative loader")
+            continue
         if not entry:
             yield dict(row, status="unreviewed")
             continue
@@ -254,17 +277,21 @@ def sites(db, registry=LOADERS):
             continue
         if "note" in entry:
             row["note"] = entry["note"]
-        if any(not pin or source_pin(name) != pin for name, pin in entry.get("bindings", {}).items()):
+        if any(not pin or source_pin(name, binding=True) != pin
+               for name, pin in entry.get("bindings", {}).items()):
             yield dict(row, status="changed path binding")
+            continue
+        if "pins" in entry and set(entry["pins"]) != set(entry["targets"]):
+            yield dict(row, status="incomplete target pins")
             continue
         for name in entry["targets"]:
             dst = LAB + name
             observed = source_pin(name)
             pin = entry.get("pins", {}).get(name)
-            if observed and dst != src and (pin is None or observed == pin):
+            if observed and dst != src and ("pins" not in entry or observed == pin):
                 row["targets"].append(dst)
         if len(row["targets"]) != len(entry["targets"]):
-            yield dict(row, status="target unavailable or changed")
+            yield dict(row, targets=[], status="target unavailable or changed")
         else:
             yield dict(row, status="reviewed targets" if row["targets"] else "deferred")
 
@@ -444,7 +471,7 @@ def decorate(db, kind=None, ambiguous=False):
                 if kind in (None, "generated_by"):
                     extra.append((row["variant"], row["runners"][-1], "generated_by", "reviewed", 0, ""))
     if kind in (None, "loads"):
-        extra.extend((r["src"], dst, "loads", "reviewed", r["line"], "")
+        extra.extend((r["src"], dst, "loads", "reviewed", r["line"], r.get("note", ""))
                      for r in sites(db) for dst in r["targets"])
     db.execute("CREATE TEMP TABLE additions(src,dst,kind,basis,line,detail)")
     db.executemany("INSERT INTO additions VALUES(?,?,?,?,?,?)", extra)

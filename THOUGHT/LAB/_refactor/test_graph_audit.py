@@ -85,6 +85,10 @@ class ReviewTests(unittest.TestCase):
             return list(audit.sites(self.db, registry))[0]["targets"]
 
         self.assertEqual(targets(pins={"B.py": target}), [dst])
+        self.assertFalse(targets(pins={"B.py": None}))
+        self.assertFalse(targets(targets=["B.py", "C.py"], pins={"B.py": target}))
+        self.assertFalse(targets(targets=["B.py", "C.py"]))
+        self.assertFalse(targets(targets=["B.py", "C.py"], pins={"B.py": target, "C.py": target}))
         binding = self.file(audit.LAB + "provider.py", b"source path")
         self.assertEqual(targets(bindings={"provider.py": binding}), [dst])
         self.assertFalse(targets(bindings={"provider.py": caller}))
@@ -103,6 +107,37 @@ class ReviewTests(unittest.TestCase):
         self.data[dst] = b"module"
         self.data[src] = b"modified"
         self.assertFalse(targets())
+
+    def test_relative_loader_needs_exact_launcher_literal_and_sibling(self):
+        src = audit.LAB + "run/A.py"
+        caller = self.file(src, b"run")
+        dest = self.file(audit.LAB + "run/B.py", b"target")
+        launch = self.file(audit.LAB + "run/run.sh", b"cd run")
+        self.db.execute("INSERT INTO gaps VALUES(?,1,'loader path absent','B.py')", (src,))
+        entry = dict(file="run/A.py", line=1, sha256=caller, literal="B.py",
+                     targets=["run/B.py"], pins={"run/B.py": dest}, bindings={"run/run.sh": launch})
+
+        def targets(**change):
+            registry = Mock()
+            registry.read_bytes.return_value = json.dumps([dict(entry, **change)]).encode()
+            return list(audit.sites(self.db, registry))[0]["targets"]
+
+        self.assertEqual(targets(), [audit.LAB + "run/B.py"])
+        for change in (dict(literal="C.py"), dict(bindings={}), dict(pins={}),
+                       dict(targets=["B.py"]), dict(bindings={"run/run.sh": dest})):
+            self.assertFalse(targets(**change))
+        self.data[audit.LAB + "run/run.sh"] = b"changed"
+        self.assertFalse(targets())
+
+    def test_catos_only_uses_first_twenty_in_sorted_order(self):
+        base = audit.graph.ROOT / audit.LAB
+        folder = base / "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates"
+        paths = [folder / f"cand_{i:02}.py" for i in range(21)]
+        entry = dict(file=audit.CATOS_COHORT, targets=[str(p.relative_to(base)) for p in paths[:20]])
+        with patch.object(Path, "glob", return_value=paths[::-1]):
+            self.assertTrue(audit.selection_matches(entry))
+        with patch.object(Path, "glob", return_value=[folder / "cand_0.py", *paths]):
+            self.assertFalse(audit.selection_matches(entry))
 
     def test_packet_entry_count_is_absent_or_exact_int(self):
         sha = "a" * 64

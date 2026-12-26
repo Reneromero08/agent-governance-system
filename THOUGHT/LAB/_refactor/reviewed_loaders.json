@@ -1,5 +1,236 @@
 [
   {
+    "file": "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_translates/compare.py",
+    "line": 14,
+    "sha256": "3705506419e54e5e2b57760385cb0fcf92605582473466b6362d091a25490ed1",
+    "targets": [
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_direction/spatial.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_direction/spatial.py": "51e9ac2460a70d3029649df9a3f937d253d13340963b7350ea0cd47e38cb9afe"
+    },
+    "bindings": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/picard_translates/replay.sh": "56dfe8cc3c1c4987351d0f4816608681eb1f57b87435b009a03e8b3a15d1f687"
+    },
+    "note": "Relative to the replay script working directory."
+  },
+  {
+    "file": "CAT_CAS/active/birth_of_a_compass/knowability_reports/audit_kauri.py",
+    "line": 64,
+    "sha256": "27beba6a1199c6c59980e2ed3824cc29ca350be8563e7bd0df79866d694a744d",
+    "targets": [
+      "EIGEN_HOLO/eigen_buddy/vector_communication/lib/large_anchor_generator.py"
+    ],
+    "pins": {
+      "EIGEN_HOLO/eigen_buddy/vector_communication/lib/large_anchor_generator.py": "dbc30148a5c89749cc742806c595307b9e1786c840fdfb9843fca19d13bcf069"
+    },
+    "bindings": {
+      "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/geometry.py": "2afb39718124b6f1b935bb439f1b3b248e4cc340fe226b419f9b916a296e8908",
+      "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/ledger.py": "eb0ba2f3fa45ac4cec522ab3aba2d502610a1603fcf27024a32c7c868e4e0186"
+    }
+  },
+  {
+    "file": "CAT_CAS/active/birth_of_a_compass/knowability_reports/audit_octant.py",
+    "line": 32,
+    "sha256": "062d5e93fe915afb5ca2b0f3f587a9045a1739b1a481545d97a8532387542ae6",
+    "targets": [
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/blind_projection/model.py",
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/blind_projection/waves.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/blind_projection/model.py": "c139855c9f35c5d48bef9adea7d9ddb43416cb98ef25f75320a69e8bb40772ac",
+      "CAT_CAS/active/birth_of_a_compass/automorphic_instruments/blind_projection/waves.py": "c5126756eec8f17fb24e4322b16abaa65e2b4644252c73b4157f4e5b23d64eb8"
+    },
+    "bindings": {
+      "CAT_CAS/active/birth_of_a_compass/knowability_reports/audit_graft.py": "4a5673ddfaf95ed7babe6c13bf00d371da412d4be2da4d1e972dec7d54ba96ca",
+      "CAT_CAS/active/birth_of_a_compass/knowability_reports/audit_vantage.py": "9f54f30c36856948770892eee1fd8f78218e0343beeebbd44d8ad26fa8f253cb"
+    }
+  },
+  {
+    "file": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/tests/test_v43_eigen_buddy_v3.py",
+    "line": 853,
+    "sha256": "23ed9d7b1fe8f0ea9522d012d1739b5088bf983453199d9ddbc83ee6dfb1ce21",
+    "targets": [
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_action.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_block_commutator_folding.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_borrowed_point.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_bundle.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_changed.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_demand.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_dispersion.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_endpoint.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_feedback.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_live_dag.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_pebble.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_projection.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_pull.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_regen.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_reprobe.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_reread.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_retire.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_splice.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_sweep.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_temporal.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_action.py": "0784d9d68b7599dc3f86ae7ce9ae51b75c23bd83d63146670b3d28f1343d1563",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_block_commutator_folding.py": "a100f842b65f8facd7ad3320fbf4cf5237a5327d9edae346d274d70e8cb722a9",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_borrowed_point.py": "5cf67db355a2f235de81018a8d78945d567128edecad2cf7787ba9543a0c125f",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_bundle.py": "f7cf9cbdab8e421e6b3080025e0952e1b317259d67228411047bd9958aac93e2",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_changed.py": "9ee24fe0e5015004067a48bcbb740e85570f5963eec0f02006587565cb9132a9",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_demand.py": "fb03b8d6fe251a5901e44f4edb3fb97dd12327f844763e08940acce147d29093",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_dispersion.py": "6fd1e5b88d71b0b2a2220d7faa3ea0c702781fbca4ffd30b2916f00cacb51f70",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_endpoint.py": "49f097ca39f230271a5fcb4a3f78c0827f11b28a16a2854932cf1e412d91069f",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_feedback.py": "9063f8f60f72036a7c6ce42af247f2f10586ed8593c4038e0744399b2fc83b62",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_live_dag.py": "b7bc95cff781bf89b1bd40a8072e590d2c16684745b4f7e1533fbb57429438ad",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_pebble.py": "1d4ee3f4eb98958b608a2ed54e14fb610903371894dad70ddea6be5e4a16df7e",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_projection.py": "865ce941bdc0f534b8a2c167f11a820c2b3f1b57c06952856caa3f8fb1a05a46",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_pull.py": "591d76df11a4a515ba39cd81d26f460eb2f0ec8868a1702785af7b6d6532f42e",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_regen.py": "9b13a188b29bc6782bf6b2f0b1f5956a9c67919cf7f023acbece29bad3964a61",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_reprobe.py": "b20de740ca491af3f13fa5585b950e7c5e7b5e57dd178ec6fd337886ba2951e2",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_reread.py": "d42436aae615d627608569e31466a8a8c577d035a947bab85dc9cd83c587d266",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_retire.py": "92b0d937e79ab666b734188d8e31dbc413514249b1db5f2311802f7c5d105a38",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_splice.py": "1f2dc7680d8b4b9d33dc53aa70ed05b6de350486da6a876596892f53f75dbb70",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_sweep.py": "f494c907534e1d0d796eef948c545b60d06539312002710163ea64379f2dad0f",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_temporal.py": "826efa50a3f03bcb9cac38f2e4980eecba1dd3f48ee5fcedddc1ebebda48ebf5"
+    },
+    "note": "G4 selects the first 20 cand_*.py files in path order."
+  },
+  {
+    "file": "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/neo_catalytic_bridge/wave65b_live_wall2_frontier_hunt.py",
+    "line": 235,
+    "sha256": "c8a6912c71ab7122d8d0232c44d613ee3061e4003c45f3e59a33063ee15364f2",
+    "targets": [
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_action.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_block_commutator_folding.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_bundle.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_changed.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_demand.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_endpoint.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_live_dag.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_pebble.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_pull.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_regen.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_reread.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_retire.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_splice.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_sweep.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_unary.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_treeeval_single_entry.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_treeeval_reentry.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_treeeval_supernode_catalytic.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_treeeval_f2_lucas_coupled.py",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_treeeval_b3_nonlinear_catalytic.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_action.py": "0784d9d68b7599dc3f86ae7ce9ae51b75c23bd83d63146670b3d28f1343d1563",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_block_commutator_folding.py": "a100f842b65f8facd7ad3320fbf4cf5237a5327d9edae346d274d70e8cb722a9",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_bundle.py": "f7cf9cbdab8e421e6b3080025e0952e1b317259d67228411047bd9958aac93e2",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_changed.py": "9ee24fe0e5015004067a48bcbb740e85570f5963eec0f02006587565cb9132a9",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_demand.py": "fb03b8d6fe251a5901e44f4edb3fb97dd12327f844763e08940acce147d29093",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_endpoint.py": "49f097ca39f230271a5fcb4a3f78c0827f11b28a16a2854932cf1e412d91069f",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_live_dag.py": "b7bc95cff781bf89b1bd40a8072e590d2c16684745b4f7e1533fbb57429438ad",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_pebble.py": "1d4ee3f4eb98958b608a2ed54e14fb610903371894dad70ddea6be5e4a16df7e",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_pull.py": "591d76df11a4a515ba39cd81d26f460eb2f0ec8868a1702785af7b6d6532f42e",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_regen.py": "9b13a188b29bc6782bf6b2f0b1f5956a9c67919cf7f023acbece29bad3964a61",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_reread.py": "d42436aae615d627608569e31466a8a8c577d035a947bab85dc9cd83c587d266",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_retire.py": "92b0d937e79ab666b734188d8e31dbc413514249b1db5f2311802f7c5d105a38",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_splice.py": "1f2dc7680d8b4b9d33dc53aa70ed05b6de350486da6a876596892f53f75dbb70",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_sweep.py": "f494c907534e1d0d796eef948c545b60d06539312002710163ea64379f2dad0f",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_s5_unary.py": "8d832f2494224c6daa7e8652f40265ce52f5c1f79bf3c30bce917f897d337b7d",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_treeeval_single_entry.py": "15cd03f84484d75d5ae8c5d97879e69d18ba820ce85307b1a4947e9fc690281f",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_treeeval_reentry.py": "3e5feb56747afda815ae56bbc2f978e506bc68638faab6e207644d800d09d1fe",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_treeeval_supernode_catalytic.py": "cebeab2c8e354de52e3fe22d2173a8228e46998b7ac0db69ecc5bab8e12ce822",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_treeeval_f2_lucas_coupled.py": "ca62070dc7d6ee5d563268b1ebf37f7cb48219981255e5d8397c7b7a88b3e430",
+      "CAT_CAS/active/c_wall_2_multitape/moonshot_core/candidates/cand_treeeval_b3_nonlinear_catalytic.py": "4aef0ccb8b7039c51efd2a63ff54a61261c35a8de446302cd4d7d7401e15315d"
+    },
+    "note": "Fixed REAL_CANDIDATE_COHORT in the pinned driver."
+  },
+  {
+    "file": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_to_remember/package_history.py",
+    "line": 75,
+    "sha256": "d6b22b1811a7ed04acb2ba6390ef1a5c5d1c955ebca690a640c73f6b89f4ea6d",
+    "targets": [
+      "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_to_remember/reliable_history.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_to_remember/reliable_history.py": "393e564e5a1c4c237edf2841b1bcc1779deb03b71f6bff238a05922da6ec0b4d"
+    },
+    "bindings": {
+      "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_to_remember/run_reliability.py": "ee4ed7ee4ff081e9d414b9f58854453abda64a98f739f2762bf1aaad712ef2bd",
+      "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_to_remember/play.py": "2517bb5e70715a8e2a66e4599e575a827231a7f40dd809132fcd858aa9ae6534",
+      "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/learning_what_to_remember/evidence.py": "e921aa62a2845dae91346454588066b3f30be9e2d105b4bc71170636d482d65a"
+    },
+    "literal": "reliable_history.py",
+    "note": "Only under run_reliability, which launches via play in the evidence module directory."
+  },
+  {
+    "file": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/flags_guest.py",
+    "line": 118,
+    "sha256": "aa160413227c22da3f19cddd38df478c5a7f17544f787873e4a93c1c8a819eb3",
+    "targets": [
+      "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_causal/run.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_causal/run.py": "d27faabbd88166b685d98f3fe3a692546528dbe9a2f8567c9750490ad09fe631"
+    },
+    "bindings": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/joint_guest.py": "2b7cbc08dc0cf1f7c2a4285c082c11bea9d407243187ea97130e26c2c77c7815",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/surprise_guest.py": "6a16e16fa8273b2a34e1668469c6bbcd636f9d8e0a067d0f1b6f5750aacc8e02"
+    }
+  },
+  {
+    "file": "CAT_CAS/active/riemann_holtz_2612/observer_minimum/tight_guest.py",
+    "line": 117,
+    "sha256": "35dfb24bc51f0e7fb18de2b5fcd7e4133cff9f45b3e726d7876b22a908d0773b",
+    "targets": [
+      "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_causal/run.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/c_wall_2_multitape/catalytic_2026/geometry_causal/run.py": "d27faabbd88166b685d98f3fe3a692546528dbe9a2f8567c9750490ad09fe631"
+    },
+    "bindings": {
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/joint_guest.py": "2b7cbc08dc0cf1f7c2a4285c082c11bea9d407243187ea97130e26c2c77c7815",
+      "CAT_CAS/active/riemann_holtz_2612/observer_minimum/surprise_guest.py": "6a16e16fa8273b2a34e1668469c6bbcd636f9d8e0a067d0f1b6f5750aacc8e02"
+    }
+  },
+  {
+    "file": "EIGEN_HOLO/eigen_buddy/core/eigen_buddy_v4.py",
+    "line": 75,
+    "sha256": "f914404a826dbbbfd791b3b320d17693e9baad0f619cbd40c9fb2f4be288f370",
+    "targets": [
+      "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/python/triton_sl4_v410.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/python/triton_sl4_v410.py": "8c2d605c2d2f8d395b218ad6c69d7fbaa88746ba0c53c61c5d4a114ac972c42e"
+    },
+    "note": "Optional Triton backend."
+  },
+  {
+    "file": "_lib/verification/holo.py",
+    "line": 45,
+    "sha256": "1e238243b3ba5738eb2b446cbdaa9e6d3bbb859e4a4320b268b24f617cd01cc3",
+    "targets": [
+      "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/python/holo_drive_v4.py",
+      "EIGEN_HOLO/holo/container/spec_v5.py",
+      "EIGEN_HOLO/holo/container/phase_v5.py",
+      "EIGEN_HOLO/holo/container/records_v5.py",
+      "EIGEN_HOLO/holo/container/holo_v5.py"
+    ],
+    "pins": {
+      "CAT_CAS/active/birth_of_a_compass/neon_compass_aids/catos/v4/python/holo_drive_v4.py": "828c2c76b20b38c29bf542684bd47fbdd753eb49ad7716e3dcc423816e3c49e1",
+      "EIGEN_HOLO/holo/container/spec_v5.py": "0d5681f49ae54c1a276fdc493a23cf4adef58bbb03c2917af694473d0b3a959b",
+      "EIGEN_HOLO/holo/container/phase_v5.py": "2dacb5c63c6587939f4ed5296728faa31a4759abf14082d8339989234ab69bf6",
+      "EIGEN_HOLO/holo/container/records_v5.py": "acbb674bcbe6360afbe7301a7e36c8d3151027b834b975ba18322a463136b3fd",
+      "EIGEN_HOLO/holo/container/holo_v5.py": "59ad12f856bc12c42af517569514b37a52233682d69c051ff280964ce02e292f"
+    },
+    "bindings": {
+      "_tools/holo_native.py": "9c2776029fead660a53aa86d191b53ea62866ba5fa111b4024f20c5b6aa6be19",
+      "_tools/holo_native_sources.json": "e2e8add69940666de71d0b83e7d45b9f4bcd371c35f727d9323898f37e16043b"
+    },
+    "note": "Only for the native audit reader manifest passed by _tools/holo_native.py."
+  },
+  {
     "file": "AGENTS/cat_chat/archive/legacy/run_swarm_with_chat.py",
     "line": 23,
     "sha256": "0b7f566e2a70df66c0a22eb2776fdbc1362a4fafdb9910b1c696067ace8fb01d",
