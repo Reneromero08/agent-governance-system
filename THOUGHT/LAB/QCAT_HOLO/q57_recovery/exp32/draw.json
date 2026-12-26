@@ -1,0 +1,18 @@
+{
+  "files": {
+    "CAT_CAS/4_holographic/32_traversable_wormhole/2_wormhole_infinity.py": "27ceaa698159d216c76e259ac876cd5d238e1d9fac679974294055f1834eefcf",
+    "QCAT_HOLO/q57_recovery/circuits.py": "6e822de7877c8e598c95444f4f742c930c13ecc659c0210f0c74ae01238243ff",
+    "QCAT_HOLO/q57_recovery/exp32/GOAL.md": "ae809dc38f83c4d0188be086bca3c2efc89f024f8f50223122a5d404fefcca15",
+    "QCAT_HOLO/q57_recovery/exp32/PLAN.md": "9e49023d7adcd049729375b673d80a350b56b6f3f7d99feadee0efb65abd3fb6",
+    "QCAT_HOLO/q57_recovery/exp32/diary.py": "790c35d491edce7850ac1ea4664654c3efa4403be1c84fc2ecf74afb2ac136b9",
+    "QCAT_HOLO/q57_recovery/exp32/independent.py": "72cd429f8d49b6d65b94668332216a91ff737b5697ad97b06394a08f32cc549e",
+    "QCAT_HOLO/q57_recovery/exp32/receiver.py": "183303fec8846617bda51c4c01f1787b621ff54fd43ca1fd4280c02c18ae6013",
+    "QCAT_HOLO/q57_recovery/exp32/simulator.py": "41ef5cf79864de45c42e1a96b818c1b504b8b0904fb8f3314241642386e5fddd",
+    "QCAT_HOLO/q57_recovery/exp32/test_receiver.py": "7f14279486ab72aeda7b2741d4d3b4c2d4e013d2084c9d9852e5920b3ecc57e8",
+    "QCAT_HOLO/q57_recovery/exp32/trial.py": "dd082a8fb6d0f1ad28325fa1f29d76ccd45874f8d7d49e307f3d41c39fd78bcd",
+    "QCAT_HOLO/q57_recovery/exp32/worker.py": "04a092825b417e865b6b413ab70e6818aeef5caee65dca87be7342ef79b3bcb2",
+    "_research/gates/qch-recovery/002.plan.json": "2b2646360377d6fba6006559025bf2015fce5030af6dc35306d36d4922390049"
+  },
+  "revision": "5521af5c42d6eaaeea6dea4decce9880aa85bdef",
+  "seed": "e80ade8ef5d5bc7cf64a2c405a99b2f15029a5b00f0a038edc5c9e3a1f0f5501"
+}
