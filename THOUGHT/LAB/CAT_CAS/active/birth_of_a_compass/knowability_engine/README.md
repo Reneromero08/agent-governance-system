@@ -2,6 +2,8 @@
 
 **Active research program · Primon**
 
+Research-Gate: diagnostic theory and exact arithmetic checks. No promotion.
+
 The aim is to let a scientific instrument propose an alternative explanation while every observation still agrees with the current one, identify the information lost in measurement, and verify what remains true independently of its proposals.
 
 | Stage | What the first run establishes | What still needs evidence |
@@ -18,4 +20,12 @@ The aim is to let a scientific instrument propose an alternative explanation whi
 
 CatOS supplies the arithmetic source. The Q16 Compass ranks hypotheses and probes in a separate process. DeepSeek Flash and Sol supply independent conjectures and objections. Mathematical deductions remain the responsibility of the investigator. FormalGen checks only the submitted formal statements. EigenBuddy weight updates and NEO production integration remain separate experiments. Preserve previous studies and the frozen synthetic line.
 
-Test the next representation against a case where the single-lattice model provably fails. Can a new basis restore a multiplicative law without importing a table of forms or a list of eigenvalues? Start with the same geometry that caused the failure, and require predictions beyond the reconstruction data. Distinguish an eigenform from its altered local factor. [Strong multiplicity one](https://www.math.columbia.edu/~chaoli/docs/AutomorphicForm.html) constrains what agreement at almost all places can mean for cuspidal representations.
+### E2 · Companion lattices and the two-harmonic invariant
+
+[Derivation and limits](companion/REPORT.md) · [Exact checks](companion/audit.json) · [Gas predictions and formal receipt](companion/transport.json)
+
+The class combinations recover multiplicative channels at discriminants −23, −47 and −71. The program correctly withheld a global claim at −231. The shift in the statistic $a_{p^2}-a_p^2$ is exactly $p$ under the specified summed restriction of a class-character wave. Fifteen formal statements now pass across E1 and E2. The analytic arguments are separate.
+
+**Next falsifier.** Withhold both resolved coefficients and the class basis. Can the instrument certify the relevant distinction directly from a finite, noisy complex gas trace when a change of local factor can imitate a new zero? First try to construct rival traces inside the error disks. Compare against the simplest direct harmonic estimate and charge for every extra channel. Discovery of the underlying law and transfer beyond this arithmetic family remain open.
+
+An eigenform and its altered local factor have different interpretations. [Strong multiplicity one](https://www.math.columbia.edu/~chaoli/docs/AutomorphicForm.html) constrains what agreement at almost all places can mean for cuspidal representations.

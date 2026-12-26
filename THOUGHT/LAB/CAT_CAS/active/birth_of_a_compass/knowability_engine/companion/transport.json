@@ -1,0 +1,126 @@
+{
+  "rows": [
+    {
+      "p": 2,
+      "chi": 1,
+      "eigenvalue": -1,
+      "lines": 1,
+      "base": -1,
+      "transferred": 1,
+      "change": 2,
+      "checked": 64
+    },
+    {
+      "p": 3,
+      "chi": 1,
+      "eigenvalue": -1,
+      "lines": 2,
+      "base": -1,
+      "transferred": 2,
+      "change": 3,
+      "checked": 64
+    },
+    {
+      "p": 5,
+      "chi": -1,
+      "eigenvalue": 0,
+      "lines": 6,
+      "base": 1,
+      "transferred": 6,
+      "change": 5,
+      "checked": 64
+    },
+    {
+      "p": 7,
+      "chi": -1,
+      "eigenvalue": 0,
+      "lines": 8,
+      "base": 1,
+      "transferred": 8,
+      "change": 7,
+      "checked": 64
+    },
+    {
+      "p": 11,
+      "chi": -1,
+      "eigenvalue": 0,
+      "lines": 12,
+      "base": 1,
+      "transferred": 12,
+      "change": 11,
+      "checked": 121
+    },
+    {
+      "p": 13,
+      "chi": 1,
+      "eigenvalue": -1,
+      "lines": 12,
+      "base": -1,
+      "transferred": 12,
+      "change": 13,
+      "checked": 169
+    },
+    {
+      "p": 17,
+      "chi": -1,
+      "eigenvalue": 0,
+      "lines": 18,
+      "base": 1,
+      "transferred": 18,
+      "change": 17,
+      "checked": 289
+    },
+    {
+      "p": 19,
+      "chi": -1,
+      "eigenvalue": 0,
+      "lines": 20,
+      "base": 1,
+      "transferred": 20,
+      "change": 19,
+      "checked": 361
+    },
+    {
+      "p": 23,
+      "chi": 0,
+      "eigenvalue": 1,
+      "lines": 23,
+      "base": 0,
+      "transferred": 23,
+      "change": 23,
+      "checked": 529
+    },
+    {
+      "p": 29,
+      "chi": 1,
+      "eigenvalue": -1,
+      "lines": 28,
+      "base": -1,
+      "transferred": 28,
+      "change": 29,
+      "checked": 841
+    },
+    {
+      "p": 31,
+      "chi": 1,
+      "eigenvalue": -1,
+      "lines": 30,
+      "base": -1,
+      "transferred": 30,
+      "change": 31,
+      "checked": 961
+    }
+  ],
+  "kernel": {
+    "status": "lean_kernel_verified",
+    "source": "58bcc0bdcd51b5746ed2ed58160e8f6c61861a88ca529a95e684ec1545f46b44",
+    "pin": "03aedd579815850d384668c6fefb31a9d6db45fc362cfc7c8372ac109d15e2b0",
+    "mutation_rejected": true,
+    "theorems": [
+      "'Signature.defect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Signature.square_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Signature.separation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Signature.no_common_reading' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  }
+}

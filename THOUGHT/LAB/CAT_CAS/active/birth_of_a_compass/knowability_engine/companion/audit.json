@@ -1,0 +1,196 @@
+[
+  {
+    "discriminant": -23,
+    "dimension": 2,
+    "principal_first": 6,
+    "entire_bank_first": 2,
+    "edge_removal_failed": true,
+    "missing": 0,
+    "powers_checked": 9,
+    "columns_checked": 256,
+    "decision": "orbit_complete",
+    "charpoly": "(x - 2)*(x + 1)",
+    "coprime_pairs": 277,
+    "raw_first_failure": [
+      2,
+      3
+    ],
+    "projected": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "restricted": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "discriminant": -47,
+    "dimension": 3,
+    "principal_first": 12,
+    "entire_bank_first": 2,
+    "edge_removal_failed": true,
+    "missing": 0,
+    "powers_checked": 9,
+    "columns_checked": 256,
+    "decision": "orbit_complete",
+    "charpoly": "(x - 2)*(x**2 + x - 1)",
+    "coprime_pairs": 277,
+    "raw_first_failure": [
+      2,
+      7
+    ],
+    "projected": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        -2,
+        1,
+        1
+      ]
+    ],
+    "restricted": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "discriminant": -71,
+    "dimension": 4,
+    "principal_first": 18,
+    "entire_bank_first": 2,
+    "edge_removal_failed": true,
+    "missing": 0,
+    "powers_checked": 9,
+    "columns_checked": 256,
+    "decision": "orbit_complete",
+    "charpoly": "(x - 2)*(x**3 + x**2 - 2*x - 1)",
+    "coprime_pairs": 277,
+    "raw_first_failure": [
+      2,
+      9
+    ],
+    "projected": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        -1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        -2,
+        0,
+        1
+      ]
+    ],
+    "restricted": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "discriminant": -231,
+    "dimension": 4,
+    "principal_first": 58,
+    "entire_bank_first": 2,
+    "edge_removal_failed": true,
+    "missing": 4,
+    "powers_checked": 9,
+    "columns_checked": 256,
+    "decision": "abstain_global"
+  }
+]
