@@ -283,11 +283,38 @@ class EvidenceTests(unittest.TestCase):
         self.index()
         self.assertFalse(self.edges("hash_ref"))
         self.data[self.src] = self.data[copy]
-        for bad in (row + row, row.replace(b"reader", b"../reader")):
+        for bad in (row + row, *(row.replace(b"reader", prefix + b"reader") for prefix in
+                                 (b"../", b"part/../", b"/", b"part//", b"C:/", b"part\\"))):
             self.data[sums] = bad
             self.index()
             self.assertFalse(self.edges("hash_ref"))
             self.assertTrue(self.db.execute("SELECT 1 FROM gaps WHERE reason='invalid holo manifest'").fetchone())
+
+    def test_nested_manifest_upgrades_recheck_unchanged_bytes_and_expire_old_edges(self):
+        sums = self.home / "SHA256SUMS"
+        nested = self.home / "sessions/reader.holo"
+        self.data[nested] = self.data[self.src] = seal({})
+        sha = digest(self.data[nested])
+        self.data[sums] = (sha + "  reader.holo\n" + sha + "  sessions/reader.holo\n").encode()
+        # Simulate a v14 index in which a nested row invalidated the whole manifest.
+        with patch.object(links, "sums"), patch.object(live, "VERSION", "14"):
+            self.index()
+        self.database_upgrade()
+        self.assertEqual(self.edges("hash_ref"), {(sums, nested), (sums, self.src)})
+        self.data.pop(nested)
+        self.index()
+        self.assertEqual(self.edges("hash_ref"), {(sums, self.src)})
+        self.assertTrue(self.db.execute("SELECT 1 FROM gaps WHERE reason='receipt input drift'").fetchone())
+
+    def database_upgrade(self):
+        self.db.commit()
+        with patch.object(live, "inventory", return_value=("abc", {}, self.old)), \
+             patch.object(live, "boundary"), patch.object(live, "db_token", return_value=""), \
+             patch.object(live, "index", wraps=live.index) as run:
+            self.assertTrue(live.refresh(self.db))
+            self.assertTrue(run.call_args.args[2])
+            self.assertFalse(live.refresh(self.db))
+        self.assertEqual(dict(self.db.execute("SELECT * FROM meta"))["live"], live.VERSION)
 
     def test_sealed_paths_only_with_deltas_and_identical_bytes(self):
         sha = digest(self.data[self.driver])

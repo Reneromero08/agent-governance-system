@@ -211,11 +211,13 @@ def sums(graph, src, data):
     for line, item in enumerate(data.splitlines(), 1):
         if not item.rstrip().endswith(b".holo"):
             continue
-        m = re.fullmatch(rb"([0-9a-f]{64}) [ *]([^/\\\x00]+\.holo)", item)
+        m = re.fullmatch(rb"([0-9a-f]{64}) [ *]([^\\\x00]+\.holo)", item)
         if not m:
             graph.gap(src, line, "invalid holo manifest", "expected a local cartridge")
             return
         name = m[2].decode("utf-8", "replace")
+        # Nested sessions are relative to this manifest. member rejects
+        # absolute paths, empty components, traversal and Windows aliases.
         if not member(name, 0) or name in members or name.encode() != m[2]:
             graph.gap(src, line, "invalid holo manifest", "duplicate or unsafe name")
             return

@@ -21,7 +21,7 @@ BASE = Path.home() / ".local/share/ags-graph"
 STATE = BASE / "state"
 DB = STATE / "graph.db"
 CBM = BASE / "cbm/db/ags.db"
-VERSION = "14"  # Re-evaluate Compass content references, manifests and binary headers.
+VERSION = "15"  # Compass checksum manifests can also name nested session artifacts.
 
 
 def boundary():
@@ -264,13 +264,19 @@ def refresh(live, full=False):
         meta = dict(live.execute("SELECT * FROM meta"))
         due = (time.time() - int(meta.get("full", 0)) >= 21600 and
                meta.get("full_generation") != meta.get("generation"))
-        if meta.get("root") == str(ROOT) and meta.get("live") == VERSION and not due:
+        if meta.get("root") == str(ROOT) and meta.get("live") in ("14", VERSION) and not due:
             # Reuse inventory paths. Only deleted files need a new Path object.
             paths = {str(p): p for p in snapshot[2]}
             before = {paths.get(row[0]) or Path(row[0]): row[1:]
                       for row in live.execute("SELECT * FROM stamps")}
+            if meta.get("live") == "14":
+                # Identical schema. Only the parser for these manifests changed.
+                # Keep old keys so vanished paths and old links still expire.
+                for path in before:
+                    if path.name == "SHA256SUMS" and path.is_relative_to(graph.connections.COMPASS):
+                        before[path] = ()
     if before:
-        if (meta.get("cbm", "") == token
+        if (meta.get("live") == VERSION and meta.get("cbm", "") == token
                 and snapshot[1] == dict(live.execute("SELECT * FROM gitlinks")) and snapshot[2] == before):
             if snapshot[0] == meta["head"]:
                 return False
