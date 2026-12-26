@@ -41,8 +41,8 @@ Keep live proof checks separate. Avoid calling a historical writer in place.
 ## Check imports before a first run
 
 From the Lab root, try `python -E -s -B -m _tools.lab imports _tools/templates/run.py`.
-Substitute your new driver path. It prints direct local imports and the module
-command without importing your driver. Use the command with the target name,
+Substitute your new driver path. It checks transitive static Lab imports and package initializers, then prints
+the module command without importing your driver. Use the command with the target name,
 such as `measurement`. This check does not authorize a trial or validate outputs.
 
 Use `from .measurement import measure` for a sibling and
@@ -50,6 +50,10 @@ Use `from .measurement import measure` for a sibling and
 helpers. Keep package names importable and avoid modifying `sys.path`. The
 static check does not inspect dynamic imports or execute package initializers.
 Use `ags-graph audit imports --against _tools/templates` to see indexed routes.
+Use `ags-graph audit packages --against LANE` before adapting legacy helpers.
+A candidate with a working-directory assumption still needs its launch context
+checked. Dynamic edits stay unresolved. Leave frozen scripts unchanged and
+route new callers through explicit package imports.
 
 ## Plan outline
 

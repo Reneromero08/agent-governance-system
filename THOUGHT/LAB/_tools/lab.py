@@ -6,7 +6,7 @@ import sys
 
 from _lib.env_paths import lab_root
 from _lib.runtime import Target, launch, preflight
-from _lib.runtime.imports import plan
+from _lib.runtime.packages import package_plan
 
 CATOS = "_tools.catos_replay"
 PROOFS = "_tools.proof_replay"
@@ -85,13 +85,13 @@ def main(argv=None):
         return 0
     if args.action == "imports":
         try:
-            argv, origins = plan(lab_root(), args.path)
+            argv, origins = package_plan(lab_root(), args.path)
         except (OSError, SyntaxError, ValueError, ImportError) as exc:
             print(f"Import check failed: {exc}", file=sys.stderr)
             return 1
         for name, path in sorted(origins.items()):
             print(f"{name} -> {path}")
-        print("Static local imports only. Driver not run. From the Lab root use")
+        print("Static Lab import closure checked. Driver not run. From the Lab root use")
         print(shlex.join(argv))
         return 0
     target = TARGETS[args.name]

@@ -69,7 +69,15 @@ def plan(root, relative, *, search=None):
     module = ".".join(rel.parts)
     if origin(root, module, search=search) != path:
         raise ValueError(f"Module collision: {module}")
+    direct = _dependencies(root, path, module, search)
+    return [sys.executable, "-E", "-s", "-B", "-m", module], direct
+
+
+def _dependencies(root, path, module, search, *, package_branches=None):
+    relative = path.relative_to(root)
     tree = ast.parse(path.read_bytes(), filename=str(relative))
+    if package_branches:
+        package_branches(tree, module.rpartition(".")[0])
     edits = path_edits(tree)
     if edits:
         raise ValueError(f"sys.path mutation at {relative}:{edits[0]}")
@@ -92,7 +100,7 @@ def plan(root, relative, *, search=None):
             if path.parent != root and ((path.parent / (first + ".py")).is_file()
                                         or (path.parent / first / "__init__.py").is_file()):
                 raise ValueError(f"Use an explicit relative import for {name} at {relative}:{n.lineno}")
-            if (first in {"_lib", "_tools", "_refactor", rel.parts[0]} or
+            if (first in {"_lib", "_tools", "_refactor", relative.parts[0]} or
                     (root / first).is_dir() or (root / (first + ".py")).is_file()):
                 target = origin(root, name, search=search)
                 imports[name] = target.relative_to(root)
@@ -104,4 +112,4 @@ def plan(root, relative, *, search=None):
                         if child.with_suffix(".py").is_file() or child.is_dir():
                             qname = name + "." + alias.name
                             imports[qname] = origin(root, qname, search=search).relative_to(root)
-    return [sys.executable, "-E", "-s", "-B", "-m", module], imports
+    return imports

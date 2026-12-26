@@ -13,6 +13,7 @@ LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
 AUDITS = {"outputs": "write_text", "writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
           "results": None, "evidence": None, "measurements": None, "guests": None, "locks": "verify_repair_preserves_lock",
+          "packages": r"sys[.]path|import .*sys|from sys",
           "imports": r"sys[.]path|import .*sys|from sys|from _lib|import _lib|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]",
           "numerics": r"def .*([qQ]16|[fF]2|bitsliced|popc64|weights_bytes|median_iqr)",
           "helpers": "def[[:space:]]"}
@@ -214,6 +215,68 @@ def imports(path, tree, indexed):
                         yield dict(path=path, line=call.lineno, target=target, kind="launcher " + key.value)
 
 
+def packages(path, tree, indexed):
+    """Name possible imports after a path edit. Never assume the historical cwd."""
+    from _lib.runtime.imports import path_edits
+
+    edits = path_edits(tree)
+    if not edits:
+        return
+    names = _bindings(tree.body)
+    nodes = list(ast.walk(tree))
+    for line in edits:
+        roots = set()
+        for node in nodes:
+            if not (isinstance(node, ast.Call) and node.lineno == line and node.args
+                    and isinstance(node.func, ast.Attribute) and node.func.attr in {"append", "insert"}
+                    and ast.unparse(node.func.value) == "sys.path"):
+                continue
+            expr = node.args[-1]
+            if isinstance(expr, ast.Call) and ast.unparse(expr.func) == "str" and len(expr.args) == 1:
+                expr = expr.args[0]
+            try:
+                value = _path(expr, path, names)
+            except (IndexError, TypeError, ValueError, AttributeError):
+                if (isinstance(expr, ast.Call) and isinstance(expr.func, ast.Attribute)
+                        and expr.func.attr in ("absolute", "resolve") and not expr.args):
+                    try:
+                        value = _path(expr.func.value, path, names)
+                    except (IndexError, TypeError, ValueError, AttributeError):
+                        continue
+                else:
+                    continue
+            if not isinstance(value, (str, PurePosixPath)) or PurePosixPath(value).is_absolute():
+                continue
+            cwd = isinstance(value, str)
+            base = PurePosixPath(path).parent if cwd else PurePosixPath()
+            for part in PurePosixPath(value).parts:
+                if part == ".." and not base.parts:
+                    break
+                base = base.parent if part == ".." else base / part
+            else:
+                roots.add((base, cwd))
+        found = False
+        for base, cwd in sorted(roots):
+            for node in nodes:
+                if not isinstance(node, (ast.Import, ast.ImportFrom)) or node.lineno < line:
+                    continue
+                if isinstance(node, ast.ImportFrom) and (node.level or not node.module):
+                    continue
+                modules = [node.module] if isinstance(node, ast.ImportFrom) else [a.name for a in node.names]
+                for name in modules:
+                    stem = base.joinpath(*name.split("."))
+                    options = [str(p) for p in (stem.with_suffix(".py"), stem / "__init__.py") if str(p) in indexed]
+                    for target in options:
+                        found = True
+                        label = "assumes driver cwd" if cwd else "file-relative"
+                        if len(options) > 1:
+                            label = "ambiguous " + label
+                        yield dict(path=path, line=line, target=target, name=name, at=node.lineno,
+                                   kind=label + " candidate", module=".".join(stem.parts))
+        if not found:
+            yield dict(path=path, line=line, target="_lib/runtime/packages.py", kind="unresolved path edit")
+
+
 def functions(path, tree, indexed, *, numeric):
     """Keep signatures, decorators and operations intact. Normalize only the declared name."""
     if numeric and path in {"_lib/numerics/__init__.py", "_lib/modular_rank.py", "_tools/numeric_replay.py"}:
@@ -331,7 +394,8 @@ def audit(db, mode, scope=None):
         elif mode == "numerics":
             rows = [r for p, t in sources for r in functions(p, t, files, numeric=True)]
         else:
-            scan = {"writers": writers, "proofs": proofs, "imports": imports, "locks": locks}[mode]
+            scan = {"writers": writers, "proofs": proofs, "imports": imports,
+                    "packages": packages, "locks": locks}[mode]
             rows = [row for p, t in sources for row in scan(p, t, files)]
     frequency = Counter(row["target"] for row in rows)
     rows.sort(key=lambda r: (-frequency[r["target"]], r["target"], r["path"], r["line"]))
