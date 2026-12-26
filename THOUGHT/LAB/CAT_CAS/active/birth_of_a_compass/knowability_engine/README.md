@@ -171,3 +171,11 @@ With all 89 modes, 27 readings certified all 105 ordinary three-field cases. Eve
 A blind search recovered seven field directions from 89 anonymous columns. Its recurrence forecast the relative phase contrasts at 16 unseen heights. Keeping both components at 40 and 39 after E18’s 29 readings separates every nonnegative mixture on the two offending supports. Signed solutions still have 21 degrees of freedom. A descending scan ties the learned order, and the learned scalar alone costs three readings.
 
 **Open.** Can the observer predict separation of entire sets of positive mixtures on fresh arithmetic before paying to calibrate the full table?
+
+### E20 · How much of the wave answers one question?
+
+[Results](entropy/REPORT.md) · [Sign geometry](entropy/LAW.md) · [Chart](entropy/entropy.png) · [Replay](entropy/replay.sh)
+
+On 12 fresh fields and 252 modes, a different scalar direction per question and site preserved the first decisive full-complex prefix in 20/20 cases. Each shorter prefix had an exact positive rival. Two partitions with identical sizes, ranks and 5,402 vertices took 19 and 51 readings. The answer depends on the sign patterns the surviving directions permit. We charged full acquisition cost.
+
+**Open.** How many coordinates must a common recorder keep when the observer learns the question only after measurement?

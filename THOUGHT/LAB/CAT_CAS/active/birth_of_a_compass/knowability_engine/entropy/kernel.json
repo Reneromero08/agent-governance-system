@@ -1,0 +1,17 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "3cac2a4a5e622ac8946e512b0b059eb121ce49db0be8af52c0536d2925020d13",
+  "pin": "bb9c7eddffb4a970979fdf8a7f88bd9ea1ac8f2f136b0a411669f9f3a0f9dc8c",
+  "mutation_rejected": true,
+  "theorems": [
+    "'E20.shared_prevents_decision' does not depend on any axioms",
+    "'E20.discard' does not depend on any axioms",
+    "'E20.zero_bit' does not depend on any axioms",
+    "'E20.sensor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E20.phase' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E20.shear' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E20.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E20.convex_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E20.noise' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
