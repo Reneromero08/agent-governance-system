@@ -11,7 +11,7 @@ import warnings
 
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
-AUDITS = {"writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
+AUDITS = {"outputs": "write_text", "writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
           "evidence": None, "measurements": None, "guests": None, "locks": "verify_repair_preserves_lock",
           "imports": r"sys[.]path|import .*sys|from sys|from _lib|import _lib|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]",
           "numerics": r"def .*([qQ]16|[fF]2|bitsliced|popc64|weights_bytes|median_iqr)",
@@ -287,12 +287,33 @@ def _scoped_links(rows, scope):
                                    for k in ("path", "target"))]
 
 
+def output_risks(db, sources, files, scope):
+    """Include other lanes in writer and citation counts even for a scoped view."""
+    rows = [row for p, tree in sources for row in writers(p, tree, files)]
+    drivers = {}
+    for row in rows:
+        drivers.setdefault(row["target"], set()).add(row["path"])
+    citations = dict(db.execute(
+        "SELECT dst, count(DISTINCT src) FROM edges WHERE basis='sha256' GROUP BY dst"))
+    for row in rows:
+        if scope and not any(PurePosixPath(row[key]).is_relative_to(scope.removeprefix(PREFIX))
+                             for key in ("path", "target")):
+            continue
+        total = len(drivers[row["target"]])
+        count = citations.get(PREFIX + row["target"], 0)
+        yield dict(row, drivers=total, citations=count,
+                   kind=f"{total} possible drivers, {count} SHA sources, verify only")
+
+
 def audit(db, mode, scope=None):
     head = dict(db.execute("SELECT * FROM meta"))["head"]
     files = {p[len(PREFIX):]: sha for p, sha in db.execute(
         "SELECT path,sha FROM files WHERE tracked=1 AND instr(path,?)=1", (PREFIX,))}
     issues = []
-    if mode == "guests":
+    if mode == "outputs":
+        sources = _sources(head, files, AUDITS[mode], issues, None)
+        rows = list(output_risks(db, sources, files, scope))
+    elif mode == "guests":
         from _tools.guest_replay import links
         rows = _scoped_links(links(files), scope)
     elif mode == "measurements":
@@ -311,6 +332,8 @@ def audit(db, mode, scope=None):
             rows = [row for p, t in sources for row in scan(p, t, files)]
     frequency = Counter(row["target"] for row in rows)
     rows.sort(key=lambda r: (-frequency[r["target"]], r["target"], r["path"], r["line"]))
+    if mode == "outputs":
+        rows.sort(key=lambda r: (-r["drivers"], -r["citations"]))
     return dict(head=head, audit=mode, sources=len({x["path"] for x in rows}), targets=len(frequency),
                 skipped=issues, inventory=rows)
 

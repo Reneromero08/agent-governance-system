@@ -3,6 +3,7 @@ from hashlib import sha256
 import json
 
 from _lib.experiments import _compact, decode, _validate_keys
+from _lib.experiments.outputs import create_once
 from _refactor.local_paths import local_path
 
 
@@ -31,6 +32,5 @@ def record(root, name, value, *, style, check=True):
     path = local_path(root, name, require_file=check)
     if not check:
         data = encode(value, style=style)
-        with path.open("xb") as stream:
-            stream.write(data)
+        create_once(path, data)
     return verify(local_path(root, name).read_bytes(), value, style=style)

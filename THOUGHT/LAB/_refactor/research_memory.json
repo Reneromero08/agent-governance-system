@@ -508,7 +508,7 @@
       "kind": "reuse",
       "topics": "safe experiment capture replay JSON immutable output measurements tracked result writers",
       "source": "_lib/experiments/__init__.py",
-      "paragraph": "4cfc816199ce00e8e95c18e39578c23bf01539161c3ecedd1144ccddecfdbe01",
+      "paragraph": "58d5d96c28b0b30f8a4fcb2964d0afd66bc24ae98ac674218a5359c947bac09e",
       "finding": "Use record(path, value) for comparison. First capture needs check=False and an absent file. Use ags-graph audit writers to locate possible tracked writes.",
       "reuse": "_lib/experiments/__init__.py"
     },
@@ -799,6 +799,15 @@
       "paragraph": "7c761df53aef46a611601a35f4c582c37945aeb94d35e4b8fd5ea7d130d5274d",
       "finding": "Run prediction-inputs to check all 32 prediction seals, their extracted input fields and the exact paths of their dependencies. Use ags-graph audit holo --json for per-field status.",
       "reuse": "_tools/prediction_replay.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "protected first capture tracked results writers overwrite safety",
+      "source": "_lib/experiments/outputs.py",
+      "paragraph": "34039b3de8f7cc744e47884f915d459204e10c31db03193b3045794214d28c3a",
+      "finding": "Use create_once for new bytes. Run ags-graph audit outputs before replay. Existing experiment drivers can still overwrite recorded files.",
+      "reuse": "_lib/experiments/outputs.py"
     }
   ]
 }

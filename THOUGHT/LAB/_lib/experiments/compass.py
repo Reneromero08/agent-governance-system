@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 
 from _lib.experiments import decode, _validate_keys
+from _lib.experiments.outputs import create_once
 from _refactor.local_paths import local_path
 
 
@@ -66,6 +67,5 @@ class Files:
         need(type(write) is bool and isinstance(data, bytes), "Expected bytes and a boolean capture flag")
         path = local_path(self.root, name, require_file=not write)
         if write:
-            with path.open("xb") as stream:
-                stream.write(data)
+            create_once(path, data)
         need(local_path(self.root, name).read_bytes() == data, f"Replay mismatch for {name}")
