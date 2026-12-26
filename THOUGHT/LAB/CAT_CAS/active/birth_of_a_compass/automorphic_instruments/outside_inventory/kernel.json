@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "d8312f262e4794f5feb0b6c18f705e5735bb189974135bde0cf4623cb120eb91",
+ "source_hash": "828f83c36b77e00c8ffe0481e8074e9162f1418aa1ed49bd565d3dd5586bbbfa",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Orbit.cube' depends on axioms: [propext, Quot.sound]",
+  "'Orbit.gamma_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Orbit.charge' depends on axioms: [propext, Quot.sound]"
+ ]
+}

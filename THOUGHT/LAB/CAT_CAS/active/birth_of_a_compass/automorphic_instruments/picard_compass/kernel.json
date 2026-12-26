@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "704baf59a11aee5dbef820ff4fe97f86a0c38e32e55bbf653078b6ad0f684858",
+ "source_hash": "6f279793af529743c93159798229d2a47582b84245c7e83e86195c3c65b30577",
+ "mutation_rejected": true,
+ "axioms": [
+  "'PhaseLaw.collinear' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'PhaseLaw.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'PhaseLaw.propagation' does not depend on any axioms"
+ ]
+}

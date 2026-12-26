@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "d50a84176ceb3d8c979c61165905180c57a53a194d1248fc4db732240162b5bb",
+ "source_hash": "d9447e45de8b8d107a0f6d14247fc87616b313bc40bd390e3d68dfaf90efffd7",
+ "mutation_rejected": true,
+ "axioms": [
+  "'ShiftLaw.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'ShiftLaw.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'ShiftLaw.tilted' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}

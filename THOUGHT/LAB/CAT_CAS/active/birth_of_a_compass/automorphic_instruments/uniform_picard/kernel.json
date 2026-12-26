@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "61a25a60c11b6d6b144066b94734d8d65377b9aab570b06cd51cbe3c5ea8df25",
+ "source_hash": "4dc4da309af51893cdb251e23b708c02d0c659fe4193c4a6a618bed1e6a9c199",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Clock.square_residues' depends on axioms: [propext, Quot.sound]",
+  "'Clock.odd_norm' depends on axioms: [propext, Quot.sound]",
+  "'Clock.gap' depends on axioms: [propext, Quot.sound]"
+ ]
+}

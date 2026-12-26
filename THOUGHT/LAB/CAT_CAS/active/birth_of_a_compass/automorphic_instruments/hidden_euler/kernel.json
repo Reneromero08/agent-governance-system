@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "5692c134ec683d7f1d90606f1af17f09c9bca51e845691106a962939091fe68e",
+ "source_hash": "c2eb1b0623dd898ee0991fda6881acf3b44831a479f383b70a41b887facf8b5b",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Orbit.trace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Orbit.one_row' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Orbit.pure' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}

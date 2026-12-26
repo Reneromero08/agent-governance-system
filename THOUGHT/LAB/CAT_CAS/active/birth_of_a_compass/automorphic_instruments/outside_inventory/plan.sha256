@@ -1,0 +1,6 @@
+b359d5a098392cfd9a9806cddef0c2678d3b34c7544aa6155f5c5c84fadb0e2b  PLAN.md
+b5e1a287835ae32c38087478eb825eb0f3f3c5bcee368e4bac3fd92f18701fe5  ../hidden_euler/secret.json
+1861576bac1e9fc3b7836d096f6443ea3351a7e0685ce6f2e04363d580bc2012  ../hidden_euler/basis.json
+75330ae7854535d8b0b5739c37c13b49bee20669de8b3f9694238d586a37d8e9  ../hidden_euler/extension.json
+1b05085181ec1605e1978ec31ac117f18056b42644dfac72026f7d0d3374daed  ../hidden_euler/rigidity.json
+84805a2a4a7aef2af2ab14463894a10e7e16b45907ad559bad5067cb60665427  ../trace_return/common.py

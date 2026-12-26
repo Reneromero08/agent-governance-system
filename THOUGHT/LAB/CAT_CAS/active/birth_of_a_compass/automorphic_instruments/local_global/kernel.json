@@ -1,0 +1,11 @@
+{
+ "status": "lean_kernel_verified",
+ "statement_lock": "f1a97e533aabe6cd3872845b72cd224fc798aa0a14c8138be6aabbd342681f6e",
+ "source_hash": "60527cc0f9dc086977f81012b3eb7b8fe8451010131a3b71182fd1b348e7e0de",
+ "mutation_rejected": true,
+ "axioms": [
+  "'Orbit.square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Orbit.transport' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'Orbit.sign_lock' depends on axioms: [propext, Quot.sound]"
+ ]
+}
