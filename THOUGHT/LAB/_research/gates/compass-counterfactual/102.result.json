@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/recast_gate.json",
+  "sha256": "e5f4f42daa7cab9d59bd9c4483dccef778ef52b603ca4b07b490e3df69807926",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash recast.sh replay && bash audit_recast.sh",
+  "limits": "Exact restoration on exposed finite CPU records only. Future incidents reported separately. Caps on logical evaluations, no installation."
+}
