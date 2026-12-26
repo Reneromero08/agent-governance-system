@@ -1,0 +1,128 @@
+{
+  "python": "3.14.4",
+  "sources": {
+    "check_geometry.py": "84642e797a15edca6533a967be3f2257d3ba2bf0e06519d924e5c0320ff4bf0e",
+    "cost_geometry.py": "5724d08f4f6d015971e6b70175cead64cd4f1f6b3b3309490b371d3a3a1930cd",
+    "geometry.py": "90397b614d87598f02c57fa7644651afbd4c0780fc912307f7cf0eea2fc0a1ad",
+    "geometry_receipt.json": "00f0482e3a896f26325db8e28eee223892a5949eeffe055e2bd348b1e063bdc7"
+  },
+  "workers": {
+    "audit": {
+      "checks_452": {
+        "traced_peak_bytes": 337679,
+        "wall_ns": 665520488
+      },
+      "worker_maxrss_KiB": 21860
+    },
+    "cold_last": {
+      "dirty_bits": 0,
+      "execute_two": {
+        "traced_peak_bytes": 6585,
+        "wall_ns": 15351863
+      },
+      "fixtures": {
+        "traced_peak_bytes": 4695,
+        "wall_ns": 89698
+      },
+      "input_payload_bytes": 256,
+      "output_sha256": "9c5785e5cea54d4d262926b795ad1b02fb8b221060c17fe0be0a17d0885a1a08",
+      "prefix_replayed": 8184,
+      "program_payload_bytes": 960,
+      "setup_plus_execute_ns": 16668841,
+      "source_steps": 8192,
+      "table": {
+        "traced_peak_bytes": 4028,
+        "wall_ns": 1316978
+      },
+      "worker_maxrss_KiB": 21012
+    },
+    "compiled_bit": {
+      "dirty_bits": 0,
+      "execute_two": {
+        "traced_peak_bytes": 5225,
+        "wall_ns": 15192473
+      },
+      "fixtures": {
+        "traced_peak_bytes": 4695,
+        "wall_ns": 88657
+      },
+      "input_payload_bytes": 256,
+      "output_sha256": "fad748aa45cceb7106caff3dd83175c7d1c0a42e88e9faec3b815e53725e65a3",
+      "prefix_replayed": 0,
+      "program_payload_bytes": 960,
+      "setup_plus_execute_ns": 16490966,
+      "source_steps": 8192,
+      "table": {
+        "traced_peak_bytes": 4028,
+        "wall_ns": 1298493
+      },
+      "worker_maxrss_KiB": 20076
+    },
+    "compiled_full": {
+      "dirty_bits": 0,
+      "execute_two": {
+        "traced_peak_bytes": 6857,
+        "wall_ns": 16743703
+      },
+      "fixtures": {
+        "traced_peak_bytes": 4695,
+        "wall_ns": 104337
+      },
+      "input_payload_bytes": 256,
+      "output_sha256": "396f8bb37558c583e5474bedd9d34ad8dd60ef36fe858e82304d8f39915b6b0e",
+      "prefix_replayed": 0,
+      "program_payload_bytes": 960,
+      "setup_plus_execute_ns": 18144780,
+      "source_steps": 8192,
+      "table": {
+        "traced_peak_bytes": 4028,
+        "wall_ns": 1401077
+      },
+      "worker_maxrss_KiB": 20464
+    },
+    "direct_bit": {
+      "dirty_bits": 0,
+      "execute_two": {
+        "traced_peak_bytes": 1625,
+        "wall_ns": 7042745
+      },
+      "fixtures": {
+        "traced_peak_bytes": 4695,
+        "wall_ns": 87304
+      },
+      "input_payload_bytes": 256,
+      "output_sha256": "fad748aa45cceb7106caff3dd83175c7d1c0a42e88e9faec3b815e53725e65a3",
+      "prefix_replayed": 0,
+      "program_payload_bytes": 960,
+      "setup_plus_execute_ns": 8406772,
+      "source_steps": 8192,
+      "table": {
+        "traced_peak_bytes": 4028,
+        "wall_ns": 1364027
+      },
+      "worker_maxrss_KiB": 20336
+    },
+    "direct_full": {
+      "dirty_bits": 0,
+      "execute_two": {
+        "traced_peak_bytes": 4393,
+        "wall_ns": 7168512
+      },
+      "fixtures": {
+        "traced_peak_bytes": 4695,
+        "wall_ns": 140705
+      },
+      "input_payload_bytes": 256,
+      "output_sha256": "396f8bb37558c583e5474bedd9d34ad8dd60ef36fe858e82304d8f39915b6b0e",
+      "prefix_replayed": 0,
+      "program_payload_bytes": 960,
+      "setup_plus_execute_ns": 8421070,
+      "source_steps": 8192,
+      "table": {
+        "traced_peak_bytes": 4028,
+        "wall_ns": 1252558
+      },
+      "worker_maxrss_KiB": 20596
+    }
+  }
+}
