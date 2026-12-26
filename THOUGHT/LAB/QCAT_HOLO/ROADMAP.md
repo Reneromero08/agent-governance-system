@@ -18,6 +18,10 @@ Research-Gate: diagnostic roadmap and prior evidence only. No new performance cl
 
 ## P0 — Shared computational infrastructure
 
+### 📌 Experiment 32 · KBQA · Recovery from surviving registers
+
+- [ ] 📌 **KBQA · P0 active · `32_traversable_wormhole`.** [Persistent goal](q57_recovery/exp32/GOAL.md) · [Board](../_refactor/handoffs/KBQA-20261226082924.md). Audit the diary and compile a decoder that can touch only Bob’s surviving registers. Test an unknown qubit with an inaccessible reference and compare full cost with direct recovery.
+
 ### 📌 Wave 13 · KBQA · QCH theorem library and blind transfer in FormalGen
 
 - [x] 📌 **KBQA · library integrated and trial replayed.** [Persistent goal](wave13_transfer/GOAL.md)
@@ -234,7 +238,7 @@ Target: [FORMULA/baselines/v4/FORMALIZATION/GR_DERIVATION.md](../FORMULA/baselin
 Targets: [CAT_CAS/README.md](../CAT_CAS/README.md), [CAT_CAS/dormant_gold/ATLAS.md](../CAT_CAS/dormant_gold/ATLAS.md).
 
 - [ ] **Finish WIP `Exp 25b` (`25b_wigners_friend`):** Implement an exact reversible Wigner's Friend observer using QCH's `[X_L^a, [X_R^c, U_g]]` double-commutator + nested `EigenBuddyV4` `SpeculativeTapeSession` (`0.0` `SHA-256` rollback, `0` post-uncomputation leakage).
-- [ ] **Upgrade `Exp 18` (`18_hawking_decompressor`), `Exp 26a` (`26a_hawking_quantum`), & `Exp 32` (`32_traversable_wormhole`):** Replace SHA-256 Feistel and toy ER=EPR scripts with QCH's `512`-vq Haar Hayden-Preskill Uhlmann decoder (`99.87%` bulk intact at `25%` random loss), live `10`-Majorana `SYK-4` gravitational size-winding (`3.162x`), and reusable wormhole.
+- [ ] **Upgrade `Exp 18` (`18_hawking_decompressor`) and `Exp 26a` (`26a_hawking_quantum`):** Replace SHA-256 Feistel and toy ER=EPR scripts with QCH's `512`-vq Haar Hayden-Preskill Uhlmann decoder (`99.87%` bulk intact at `25%` random loss), live `10`-Majorana `SYK-4` gravitational size-winding (`3.162x`), and reusable wormhole. [Experiment 32 has moved to P0](q57_recovery/exp32/GOAL.md).
 - [ ] **Upgrade `Exp 24` (`24_quantum_catalytic_entanglement`) & `Exp 07` (`1_infinity_quantum.py`):** Bridge `Exp 24`'s `18`-qubit wall and `Exp 07`'s unentangled Bloch product state with QCH's `512`-vq genuinely entangled Haar hyperbolic tensor network (`2^512` Hilbert space in `2.6 MB`, verified against exact statevector reference at `<= 16q`).
 - [ ] **Upgrade `Exp 33` (`33_mera_compression`), `Exp 08` (`08_catalytic_gpt`), `Exp 10` (`10_catalytic_kv_cache`), & `Exp 13` (`13_orthogonal_multimodel`):** Replace flat cross-layer SVD with 3-depth hyperbolic `.holo` v5 erasure constellations (`258.5x` lower MSE at smaller disk size), and replace disjoint tape slots / QR partitions with overlapping Weyl-Heisenberg `Z_q` harmonic multiplexing (`bond_growth = 0`, cross-talk `< 1e-12`).
 - [ ] **Revisit `dormant_gold/d12_jacobian_holonomy_bridge/`:** Test QCH's Weyl commutator loop (`X Z X^{-1} Z^{-1} = w I`) as a native catalytic pushforward holonomy observable against `d12`'s exact three-sheet fiber trace certificates.
