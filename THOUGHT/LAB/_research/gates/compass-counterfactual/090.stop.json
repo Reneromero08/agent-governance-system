@@ -1,0 +1,4 @@
+{
+  "reason": "Exact recovery passed on 4096 tapes but total communication lost on both panels (350 vs 152 bytes and 1333 vs 889). The Euler intervention also failed. Preserved the original archive and resumed at a raw-copy comparison dtype error. Original-process peak RSS was not captured, so the resource record is incomplete. No promotion or further tuning.",
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/recoup.md and recoup_records.json. Run bash audit_recoup.sh from that folder for a read-only replay. recoup_gate.json contains diagnostic counts only, with continuation RSS. recoup_continuation.json binds the original 300672-byte prefix."
+}
