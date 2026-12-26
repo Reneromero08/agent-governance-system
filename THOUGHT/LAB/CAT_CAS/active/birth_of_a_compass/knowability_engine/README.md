@@ -53,3 +53,7 @@ A sparse rule selected on the E3 arithmetic bounds, the sign of $Y-X^2$, also se
 The Engine constructed 51 rival sums from anonymous prime columns and identified the active order on 50/50 paths by asking for square parity. The first separating prime-power baseline tied at 78 bits. Calibration alone can give identical evidence for conductors 5 and 7. For a fixed field and all squarefree subsets of $N$ admissible primes through a growing cutoff, this complete anonymous incidence record leaves $N-o(N)$ binary questions necessary in the worst case. Four Lean statements check parts of the argument.
 
 **Open.** The frozen engine kept the class ratio and missed the visible count of self-inverse descendants. Can it discover what information a representation throws away and choose an observation that changes the limit? Require fresh cases and compare to the proven two-statistic description.
+
+**[E5 extension · When to stop measuring](conductor/PRODUCTS.md)** · [Direct product checks](conductor/products.json) · [Lean proof](conductor/Closure.lean)
+
+Adding anonymous products exposed the conductor difference at −83. At −47, −103 and −283, the same relabeling survives every product in this family. Two more Lean statements establish why degree two suffices under the recurrence and coverage assumptions. The information bound survives even an abstract class multiplication table with its map to the fixed parent.

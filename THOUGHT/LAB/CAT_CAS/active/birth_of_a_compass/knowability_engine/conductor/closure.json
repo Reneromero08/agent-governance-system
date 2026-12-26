@@ -1,0 +1,10 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "f8c8c0682d264f1526ccaca0dff1a9628b7ba389f4b6b9621943200fd4ce4507",
+  "pin": "e7d8737addfc4b408cfa9a372b209c3e31e706ec8925d0ff0566bb21066f19d8",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Closure.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Closure.allWords' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
