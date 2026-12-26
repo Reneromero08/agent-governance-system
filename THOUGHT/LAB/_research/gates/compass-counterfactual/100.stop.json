@@ -1,0 +1,4 @@
+{
+  "reason": "Input drift at the final seal check after all eight forecasts. The shared _lib/experiments/__init__.py changed while the trial was running. No gate rows were emitted. The printed comparisons also missed both competitive margins. One trial spent, no replacement, no promotion.",
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/resound.md, resound_ledger.json, resound_interrupt.json and resound.holo. In that directory bash audit_resound.sh checks the stopped archive and its diagnostic reconstruction without a new trial."
+}
