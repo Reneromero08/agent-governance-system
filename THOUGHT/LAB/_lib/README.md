@@ -20,6 +20,15 @@ functions on synthetic inputs. The command never trains a model.
 Start with the [Lab templates](../_tools/templates/README.md) for new work.
 They include a plan, a report and runnable examples with synthetic inputs.
 
+The [guest harness](experiments/guest.py) checks saved C-Wall observer
+builds. Use `read_only_bytes` for the recorded ELF segments and pass the
+serial text returned by `check_boot` to the study's own parser. Use
+`replay` with the registered seed sequence and layout to check a group.
+`python -B -m _tools.lab run guests` checks pinned driver, launcher, source
+and capture bytes offline. `ags-graph audit guests` links drivers to the
+launcher and captures. Neither step rebuilds guests or verifies research
+conclusions. Keep the individual parsers, cost bounds and controls.
+
 For byte-exact output use [measurements.record](experiments/measurements.py)
 with a trusted root, a relative JSON name, a value and `style="observer"`
 (indented) or `style="picard"` (compact). It preserves key order and checks

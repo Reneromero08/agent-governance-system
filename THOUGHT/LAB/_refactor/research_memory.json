@@ -772,6 +772,15 @@
       "paragraph": "cd9cdb050aecd404fa7908cd9437358447aafa79ceb7c7ab354ec67c2ff3a096",
       "finding": "Use measurements.record for ordered JSON with a final newline. Run the measurements target to replay the original serialized bytes and audit measurements for the indexed driver links.",
       "reuse": "_lib/experiments/measurements.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "observer guest harness C-Wall launcher boot envelope ELF",
+      "source": "_lib/experiments/guest.py",
+      "paragraph": "06d138668aa18591f35cb91d87b13e070c77489dc2c0978559e765d4fcb63814",
+      "finding": "Check recorded segments, budgets, seed order and serial completion offline with the guests target. Use audit guests for the launcher and raw captures. Retain study-specific checks.",
+      "reuse": "_lib/experiments/guest.py"
     }
   ]
 }
