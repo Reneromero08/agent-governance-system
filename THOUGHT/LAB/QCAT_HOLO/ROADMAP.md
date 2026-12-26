@@ -155,9 +155,13 @@ Targets: [CATCHAT-20261226040100.md](../_refactor/handoffs/CATCHAT-2026122604010
   and selected Y when available. It tested [mixtures jointly](../_refactor/handoffs/PRIMONSWARM-20261226045423.md).
   A fixed priority reproduced every request in all 18 catalogues.
   [Stop local tuning](../_research/gates/compass-primon-design/001.result.json).
-- [ ] 📌 **KBQA · Compass × Primon · Field identification in E13.**
-  [Test of response-dependent group measurements](compass_primon/field/PLAN.md).
-  Keep the original Primon instrument read-only. Coordinate here before duplicating work.
+- [x] 📌 **KBQA · Compass × Primon · Field identification in E13.**
+  [Blind results and full costs](compass_primon/field/REPORT.md) ·
+  [Reader](compass_primon/field/policy.py) · [Gate](../_research/gates/compass-primon-design/002.result.json).
+  Sequential confirmation used 21,764 exact calls versus 35,938 on the
+  common cover. Group selection missed its required margin on two panels.
+  At 53 fractional bits all 96 tiny substitutions were invisible.
+  The original Primon service stays unchanged. Stop local tuning.
 
 ---
 
