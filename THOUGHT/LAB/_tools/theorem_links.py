@@ -6,7 +6,7 @@ import re
 from _lib.experiments import decode
 from _lib.verification.lean_names import declarations
 from _tools import catos_replay, qcat_proofs
-from _tools.lab_drift import blobs
+from _tools.indexed_inputs import verified
 
 PROVIDER = "FORMALGEN/formalgen/theorem_library.py"
 LIBRARY = "QCAT_HOLO/wave13_transfer/library.json"
@@ -15,11 +15,7 @@ CATOS = "_tools/catos_frontier.sha256"
 
 
 def _read(head, files, paths):
-    issues = []
-    data = dict(blobs(head, paths, issues, files))
-    if issues or set(data) != set(paths):
-        raise ValueError("Unverified theorem inputs at graph revision")
-    return data
+    return verified(head, files, paths)
 
 
 def _receipts(catos):

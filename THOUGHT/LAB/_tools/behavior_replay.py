@@ -1,7 +1,7 @@
 """Check a recorded Compass reversal on saved visible responses. No driver or model load."""
 from _lib.experiments import check_result, decode
 from _lib.numerics.behavior import capture, intervention
-from _tools.lab_drift import blobs
+from _tools.indexed_inputs import verified
 
 BASE = "CAT_CAS/active/birth_of_a_compass/knowability_reports/"
 RECORD = BASE + "recast_records.json"
@@ -49,12 +49,7 @@ def check(record, report):
 
 
 def links(head, files):
-    if any(files.get(p) != h for p, h in PINS.items()):
-        raise ValueError("Behavior evidence unavailable or changed")
-    issues = []
-    data = dict(blobs(head, PINS, issues, PINS))
-    if issues or data.keys() != PINS.keys():
-        raise ValueError("Behavior evidence bytes differ")
+    data = verified(head, files, PINS, pins=PINS)
     effects = check(decode(data[RECORD]), decode(data[SLABS]))
     for target in (RECORD, SLABS):
         yield dict(path=WITNESS, line=1, target=target, name="Compass 279102", pins=PINS,

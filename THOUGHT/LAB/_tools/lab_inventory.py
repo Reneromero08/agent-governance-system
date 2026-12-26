@@ -40,46 +40,28 @@ def _sources(head, indexed, pattern, issues, scope):
                             cwd=LAB, capture_output=True)
     if search.returncode not in (0, 1):
         raise ValueError("Cannot inspect the graph revision")
-    # Resolve paths once. Repeated revision:path lookups reread the same large trees.
-    listing = subprocess.check_output(["git", "ls-tree", "-rz", head, "--", "."], cwd=LAB)
-    objects = {}
-    for item in listing.split(b"\0")[:-1]:
-        metadata, name = item.split(b"\t", 1)
-        if metadata.startswith(b"100") and name.endswith(b".py"):
-            objects[name] = metadata.split()[-1]
-    with subprocess.Popen(["git", "cat-file", "--batch"], cwd=LAB,
-                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as cat:
-        for raw in search.stdout.split(b"\0")[:-1]:
-            name = raw.split(b":", 1)[1]
-            if name not in objects:
-                continue
-            path = name.decode()
-            if path not in indexed or (scope and not PurePosixPath(path).is_relative_to(scope)):
-                continue
-            cat.stdin.write(objects[name] + b"\n")
-            cat.stdin.flush()
-            header = cat.stdout.readline().split()
-            if len(header) != 3 or header[1] != b"blob":
-                raise ValueError(f"Missing indexed source: {path}")
-            data = cat.stdout.read(int(header[2]))
-            if cat.stdout.read(1) != b"\n":
-                raise ValueError("Truncated Git output")
-            if sha256(data).hexdigest() != indexed[path]:
-                issues.append(path)
-                continue
-            if pattern == "write_text" and b"json.dumps" not in data:
-                continue
-            try:
-                with warnings.catch_warnings():
-                    warnings.simplefilter("ignore", SyntaxWarning)
-                    tree = ast.parse(data, filename=path)
-            except (SyntaxError, ValueError):
-                issues.append(path)
-                continue
-            yield path, tree
-        cat.stdin.close()
-        if cat.wait():
-            raise ValueError("Could not finish reading indexed sources")
+    from _tools.indexed_inputs import stream
+    wanted = []
+    if search.stdout and not search.stdout.endswith(b"\0"):
+        raise ValueError("Truncated Git grep output")
+    for raw in search.stdout.split(b"\0")[:-1]:
+        rev, sep, name = raw.partition(b":")
+        if not sep or rev != head.encode():
+            raise ValueError("Unexpected Git grep revision")
+        path = name.decode()
+        if path.endswith(".py") and path in indexed and (not scope or PurePosixPath(path).is_relative_to(scope)):
+            wanted.append(path)
+    for path, data in stream(head, wanted, issues, indexed):
+        if pattern == "write_text" and b"json.dumps" not in data:
+            continue
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", SyntaxWarning)
+                tree = ast.parse(data, filename=path)
+        except (SyntaxError, ValueError):
+            issues.append(path)
+            continue
+        yield path, tree
 
 
 def _bindings(body):

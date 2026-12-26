@@ -13,7 +13,7 @@ def test_graph_boundary_requires_verified_inputs(monkeypatch):
     from hashlib import sha256
     data = {p: (LAB / p).read_bytes() for p in replay.PINS}
     assert {p: sha256(v).hexdigest() for p, v in data.items()} == replay.PINS
-    monkeypatch.setattr(replay, "blobs", lambda *_: data.items())
+    monkeypatch.setattr("_tools.indexed_inputs.stream", lambda *a, **k: data.items())
     row, = replay.links("head", replay.PINS)
     assert row["line"] == 1185 and not row["result"]["latent_law_certified"]
     with pytest.raises(ValueError):

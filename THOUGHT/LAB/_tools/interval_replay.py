@@ -4,7 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from _lib.verification.interval import certify_interval
-from _tools.lab_drift import blobs
+from _tools.indexed_inputs import verified
 
 SOURCE = "EIGEN_HOLO/holo/container/compass_harvest_v5.py"
 HELPER = "_lib/verification/interval.py"
@@ -13,12 +13,7 @@ PINS = {SOURCE: "5cae569b2f0d74ff250c5f5d117a81d8e1854da20ed1112cb1279fec4c75948
 
 
 def links(head, files):
-    if any(files.get(p) != h for p, h in PINS.items()):
-        raise ValueError("Phase 32 diagnostic unavailable or changed")
-    issues = []
-    data = dict(blobs(head, PINS, issues, PINS))
-    if issues or data.keys() != PINS.keys():
-        raise ValueError("Phase 32 evidence bytes differ")
+    data = verified(head, files, PINS, pins=PINS)
     if sha256((Path(__file__).resolve().parents[1] / HELPER).read_bytes()).hexdigest() != PINS[HELPER]:
         raise ValueError("Interval helper changed")
     fn, = [node for node in ast.parse(data[SOURCE]).body if isinstance(node, ast.FunctionDef)

@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 
 from _lib.experiments import decode
 from _lib.experiments.blind import grouping, grouped_heldout, heldout
-from _tools.lab_drift import blobs
+from _tools.indexed_inputs import verified
 
 BASE = "CAT_CAS/active/birth_of_a_compass/"
 REPORT = BASE + "knowability_reports/"
@@ -137,12 +137,7 @@ def primon(data):
 
 
 def links(head, files):
-    if any(files.get(p) != pin for p, pin in PINS.items()):
-        raise ValueError("Missing or changed blind evaluation input")
-    issues = []
-    raw = dict(blobs(head, PINS, issues, PINS))
-    if issues or raw.keys() != PINS.keys():
-        raise ValueError("Unverified blind evaluation bytes")
+    raw = verified(head, files, PINS, pins=PINS)
     for name, folder, src, analyze in (
             ("Compass 103", REPORT, "section_forecasts.json", compass),
             ("Primon E19", ENGINE, "critical/rule.json", primon)):

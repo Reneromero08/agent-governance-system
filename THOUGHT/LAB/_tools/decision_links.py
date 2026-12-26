@@ -4,23 +4,11 @@ from pathlib import PurePosixPath
 import re
 
 from _tools import research_gate as gate
+from _tools.indexed_inputs import verified
 
 
 def pinned(head, files, paths, *, registry=False):
-    if not paths and not registry:
-        return {}
-    args = [gate.REGISTRY] if registry else sorted(paths)
-    if sum(len(s.encode()) + 1 for s in args) >= 64000:
-        args = ["."]
-    listing = gate.git("ls-tree", "-r", "-z", head, "--", *args)
-    ids = gate.entries(listing, staged=False, names=None if registry else paths)
-    if ids.keys() != paths:
-        raise ValueError("registry differs from the indexed file set")
-    pool = gate.blobs(gate.LAB, ids)
-    for name, oid in ids.items():
-        if gate.digest(pool[oid]) != files.get(name):
-            raise ValueError(f"missing or stale indexed research input: {name}")
-    return {name: pool[oid] for name, oid in ids.items()}
+    return verified(head, files, paths, registry=gate.REGISTRY if registry else None, listing=gate.git)
 
 
 def replay(records, evidence):

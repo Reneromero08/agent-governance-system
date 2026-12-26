@@ -1,7 +1,6 @@
 """Review sealed paths and new architecture risks without executing a research driver."""
 import ast
 from collections import Counter, defaultdict
-from hashlib import sha256
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
@@ -11,6 +10,7 @@ from _lib.experiments import decode
 from _lib.runtime.imports import path_edits
 from _refactor.local_paths import local_path
 from _tools import lab_inventory as inventory
+from _tools.indexed_inputs import stream as blobs
 
 LAB = inventory.LAB
 PREFIX = inventory.PREFIX
@@ -95,35 +95,6 @@ def ledger_check(names):
                 if any(PurePosixPath(p).name == key for p in wanted):
                     raise ValueError(f"Ambiguous input {key} in {src}. Check its writer.")
     return sorted(matches)
-
-
-def blobs(rev, paths, issues, indexed=None):
-    """Read immutable blobs with a single batch process. Never use the checkout as a fallback."""
-    if not re.fullmatch("[a-f0-9]{40}", rev):
-        raise ValueError("Expected a full revision")
-    with subprocess.Popen(["git", "--no-optional-locks", "cat-file", "--batch"], cwd=LAB,
-                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as cat:
-        for name in sorted(paths):
-            name = lab_name(name)
-            cat.stdin.write(f"{rev}:{PREFIX}{name}\n".encode())
-            cat.stdin.flush()
-            header = cat.stdout.readline().split()
-            if header[-1:] == [b"missing"]:
-                if indexed is not None:
-                    issues.append(name)
-                continue
-            if len(header) != 3 or header[1] != b"blob":
-                raise ValueError(f"Unexpected Git object for {name}")
-            raw = cat.stdout.read(int(header[2]))
-            if cat.stdout.read(1) != b"\n":
-                raise ValueError("Short Git batch read")
-            if indexed is not None and sha256(raw).hexdigest() != indexed.get(name):
-                issues.append(name)
-                continue
-            yield name, raw
-        cat.stdin.close()
-        if cat.wait():
-            raise ValueError("Failed to read Git sources")
 
 
 def sources(rev, paths, issues, indexed=None):

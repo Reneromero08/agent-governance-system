@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+from io import BytesIO
 import re
 import subprocess
 
@@ -40,22 +41,30 @@ def blobs(lab, *indexes):
     raw = subprocess.check_output(
         ["git", "cat-file", "--batch"], cwd=lab,
         input=b"".join(oid + b"\n" for oid in ids))
-    pos = 0
-    result = {}
-    for oid in ids:
-        end = raw.index(b"\n", pos)
-        header = raw[pos:end].split(b" ")
-        if len(header) != 3 or header[:2] != [oid, b"blob"] or not header[2].isdigit():
-            raise ValueError(f"invalid Git blob header for {oid!r}")
-        pos = end + 1 + int(header[2])
-        data = raw[end + 1:pos]
-        if raw[pos:pos + 1] != b"\n":
-            raise ValueError(f"truncated Git blob for {oid!r}")
-        hasher = hashlib.sha1 if len(oid) == 40 else hashlib.sha256
-        if hasher(b"blob " + header[2] + b"\0" + data).hexdigest().encode() != oid:
-            raise ValueError(f"wrong Git blob content for {oid!r}")
-        result[oid] = data
-        pos += 1
-    if pos != len(raw):
+    stream = BytesIO(raw)
+    result = {oid: read_one(stream, oid) for oid in ids}
+    if stream.read(1):
         raise ValueError("trailing bytes in Git batch")
     return result
+
+
+def read_one(stream, oid):
+    """Check one ordered response, including identity, size, frame and raw Git digest."""
+    if not re.fullmatch(rb"(?:[a-f0-9]{40}|[a-f0-9]{64})", oid):
+        raise ValueError("Expected a full Git object ID")
+    prefix = oid + b" blob "
+    header = stream.readline(128)
+    if not header.startswith(prefix) or not header.endswith(b"\n"):
+        raise ValueError(f"invalid Git blob header for {oid!r}")
+    size = header[len(prefix):-1]
+    if not re.fullmatch(rb"0|[1-9][0-9]*", size):
+        raise ValueError("Invalid Git blob size")
+    length = int(size)
+    data = stream.read(length)
+    if len(data) != length or stream.read(1) != b"\n":
+        raise ValueError(f"truncated Git blob for {oid!r}")
+    digest = (hashlib.sha1 if len(oid) == 40 else hashlib.sha256)(b"blob " + size + b"\0")
+    digest.update(data)
+    if digest.hexdigest().encode() != oid:
+        raise ValueError(f"wrong Git blob content for {oid!r}")
+    return data
