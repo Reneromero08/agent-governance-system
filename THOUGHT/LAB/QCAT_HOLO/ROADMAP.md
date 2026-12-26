@@ -20,12 +20,15 @@ Research-Gate: diagnostic roadmap and prior evidence only. No new performance cl
 
 ### 📌 Wave 13 · KBQA · QCH theorem library and blind transfer in FormalGen
 
-- [ ] 📌 **KBQA owns this work.** [Persistent goal](wave13_transfer/GOAL.md)
+- [x] 📌 **KBQA · library integrated and trial replayed.** [Persistent goal](wave13_transfer/GOAL.md)
   · [Coordination card for CatOS](../_refactor/handoffs/KBQA-20261226073630.md)
-  · [FormalGen guide](../FORMALGEN/README.md). Expose the Wave 1–11 Lean
-  statements, assumptions and proof checks as reusable primitives beyond
-  the seven point mechanisms. Test new conclusions across domains with
-  sealed forecasts, direct alternatives and full cost accounting.
+  · [FormalGen library](../FORMALGEN/README.md#qch-theorem-library)
+  · [Trial and full cost](wave13_transfer/README.md)
+  · [Board result](../_refactor/handoffs/KBQA-20261226075436.md).
+  The 140 named results and 140 supporting public theorems are searchable.
+  The selected rule gave 121 correct calls and seven abstentions. Direct
+  methods matched every call. Cycle lacked a positive case. Keep the
+  library and stop tuning this prediction rule.
 
 - [x] **`ADELIC_GEOMETRY` Beyond-SSA Holographic Entropy Cone:** Completed in Wave 9 (`wave9_entropy_cone/`): proved Monogamy of Mutual Information (`MMI`, `I_3 <= 0`) and the 5-party `BNOSW` cyclic holographic entropy cone in pure zero-Mathlib Lean `4.37.1` (`10/10`, reaching `120/120` cumulative) and live exact quantum tests (`[[5,1,3]]`, `17q` `2D` MERA `16/16`, `SYK-4` vs `SYK-2`, `512`-vq Haar stack vs GHZ / Classical QD / W-state) + sealed `qch05_holographic_entropy_cone_mmi` in FormalGen.
 - [x] **`FORMALGEN` Executable Mechanism Registration (`formalgen_mechanisms/`):** Registered `7` closed-form rational QCH mechanisms (`qch01`..`qch07`, zero edits to `FORMALGEN/` core), sealed via `certify_mechanism_with_evidence(...)` to live Wave 7..11 receipts (`36/36` numerical checks), passing `FORMALGEN/cli.py audit --strict --verify-lean` (`7/7` chained, `0` isolated, `7/7` verified seals, `6/6` upstream resolved) and lighting up the 8-mechanism cross-lab Lean-4.37.1-verified chain `cat_cas_eh04 -> q25_sigma -> q07_multiscale -> qch01 -> qch02 -> qch05 -> qch06 -> qch07`.

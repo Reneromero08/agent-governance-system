@@ -1,0 +1,6 @@
+{
+  "evidence": "QCAT_HOLO/wave13_transfer/pairs.json",
+  "limits": "One cold four-panel draw, fixed instruments and hand-written adapters. Live reruns require fresh managed disk Scratch. No population claim.",
+  "replay": "python3 -B -m QCAT_HOLO.wave13_transfer.trial --verify",
+  "sha256": "c8bc2014255506cc38dc404553ff3d507097941ef1c68dd2f501f28a2953b741"
+}

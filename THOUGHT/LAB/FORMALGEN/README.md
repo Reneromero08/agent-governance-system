@@ -116,6 +116,29 @@ be checked again. Use `record_set_sha256` and `verified_witnesses_sha256`
 inside `verification` to compare runs. Rejected candidates are reported
 separately in `rejected_chain_count` and `rejected_samples`.
 
+### QCH theorem library
+
+From the Lab root, inspect the [Wave 13 library](formalgen/theorem_library.py)
+and ask the live kernel to recheck a source.
+
+```bash
+python3 -B -m FORMALGEN.formalgen.theorem_library --list
+python3 -B -m FORMALGEN.formalgen.theorem_library --show wave11.bulk_quorum_survival_bound
+python3 -B -m FORMALGEN.formalgen.theorem_library --verify wave7
+```
+
+`--list` shows the 140 designated results. Lookups also accept supporting
+theorems in the [catalogue](../QCAT_HOLO/wave13_transfer/catalogue.json).
+Read both the binders and the proposition, including any implications.
+The sample states a bound on the number of survivors. Recovery of particular
+records additionally depends on where those records reside.
+
+For a new application, pass trusted Lean source to
+`TheoremLibrary().certify(["wave7"], source)` to check the new argument with
+its dependency. The [worked example](../QCAT_HOLO/wave13_transfer/README.md)
+separates the proof from calibration and independent tests of the premises.
+Existing measured mechanisms still require their own evidence seals.
+
 ### Compass observations
 
 The [Compass experiments](../CAT_CAS/active/birth_of_a_compass/) have

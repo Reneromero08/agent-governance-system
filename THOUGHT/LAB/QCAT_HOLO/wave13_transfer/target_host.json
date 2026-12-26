@@ -1,0 +1,153 @@
+{
+  "elapsed_ns": 9321717017,
+  "panels": {
+    "compass384": {
+      "target": {
+        "child_cpu_s": 0.0,
+        "child_peak_kib": 0,
+        "driver_ns": 5912177,
+        "elapsed_ns": 7441833531,
+        "input_blocks": 0,
+        "jobs": 32,
+        "output_blocks": 0,
+        "peak_kib": 42896,
+        "request": 1211,
+        "response": 123694,
+        "system_s": 0.029976,
+        "user_s": 7.317336
+      }
+    },
+    "cycle101": {
+      "arithmetic": {
+        "child_cpu_s": 0.0,
+        "child_peak_kib": 0,
+        "driver_ns": 501479,
+        "elapsed_ns": 106752317,
+        "input_blocks": 0,
+        "jobs": 4,
+        "output_blocks": 0,
+        "peak_kib": 27636,
+        "request": 470,
+        "response": 11806,
+        "system_s": 0.010034,
+        "user_s": 0.083283
+      },
+      "direct": {
+        "child_cpu_s": 0.0,
+        "child_peak_kib": 0,
+        "driver_ns": 560300,
+        "elapsed_ns": 102170693,
+        "input_blocks": 0,
+        "jobs": 4,
+        "output_blocks": 0,
+        "peak_kib": 27636,
+        "request": 470,
+        "response": 11806,
+        "system_s": 0.012934,
+        "user_s": 0.076612
+      },
+      "formal": {
+        "child_cpu_s": 0.0,
+        "child_peak_kib": 0,
+        "driver_ns": 622076,
+        "elapsed_ns": 121057370,
+        "input_blocks": 0,
+        "jobs": 4,
+        "output_blocks": 0,
+        "peak_kib": 27636,
+        "request": 470,
+        "response": 11818,
+        "system_s": 0.011042999999999999,
+        "user_s": 0.095373
+      },
+      "target": {
+        "child_cpu_s": 0.0,
+        "child_peak_kib": 0,
+        "driver_ns": 1062101,
+        "elapsed_ns": 110879964,
+        "input_blocks": 0,
+        "jobs": 32,
+        "output_blocks": 0,
+        "peak_kib": 27444,
+        "request": 3744,
+        "response": 71052,
+        "system_s": 0.012369999999999999,
+        "user_s": 0.084533
+      }
+    },
+    "gas101": {
+      "arithmetic": {
+        "child_cpu_s": 0.0,
+        "child_peak_kib": 0,
+        "driver_ns": 406452,
+        "elapsed_ns": 122407160,
+        "input_blocks": 0,
+        "jobs": 3,
+        "output_blocks": 0,
+        "peak_kib": 27444,
+        "request": 353,
+        "response": 8859,
+        "system_s": 0.005952,
+        "user_s": 0.088298
+      },
+      "direct": {
+        "child_cpu_s": 0.0,
+        "child_peak_kib": 0,
+        "driver_ns": 446177,
+        "elapsed_ns": 108562055,
+        "input_blocks": 0,
+        "jobs": 3,
+        "output_blocks": 0,
+        "peak_kib": 27444,
+        "request": 353,
+        "response": 8859,
+        "system_s": 0.014175,
+        "user_s": 0.079992
+      },
+      "formal": {
+        "child_cpu_s": 0.0,
+        "child_peak_kib": 0,
+        "driver_ns": 448711,
+        "elapsed_ns": 162917604,
+        "input_blocks": 0,
+        "jobs": 3,
+        "output_blocks": 0,
+        "peak_kib": 27444,
+        "request": 353,
+        "response": 8882,
+        "system_s": 0.010034999999999999,
+        "user_s": 0.08931499999999999
+      },
+      "target": {
+        "child_cpu_s": 0.0,
+        "child_peak_kib": 0,
+        "driver_ns": 1032905,
+        "elapsed_ns": 225089869,
+        "input_blocks": 0,
+        "jobs": 32,
+        "output_blocks": 0,
+        "peak_kib": 27444,
+        "request": 3746,
+        "response": 70212,
+        "system_s": 0.015399999999999999,
+        "user_s": 0.10164
+      }
+    },
+    "resident24": {
+      "target": {
+        "child_cpu_s": 0.0,
+        "child_peak_kib": 0,
+        "driver_ns": 991969,
+        "elapsed_ns": 756971003,
+        "input_blocks": 0,
+        "jobs": 32,
+        "output_blocks": 768,
+        "peak_kib": 43948,
+        "request": 4398,
+        "response": 6355,
+        "system_s": 0.052308,
+        "user_s": 0.49893899999999997
+      }
+    }
+  }
+}

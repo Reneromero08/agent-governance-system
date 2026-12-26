@@ -1,0 +1,104 @@
+{
+  "plan_sha256": "bcf54383c6d85fb1800337bbfd1f22242ad16d9b70649e159c412d8156323376",
+  "rows": {
+    "compass384-v1": {
+      "baseline": {
+        "costs": {
+          "fallback cases": 0,
+          "process peak MiB": 42.01171875,
+          "standalone seconds": 0.525922998,
+          "wrong claims": 0
+        },
+        "value": 1.0
+      },
+      "candidate": {
+        "costs": {
+          "fallback cases": 0,
+          "process peak MiB": 893.453125,
+          "standalone seconds": 66.60799028699999,
+          "wrong claims": 0
+        },
+        "value": 35.65388591021456
+      },
+      "noise": 0,
+      "signal": 4,
+      "uncertainty": 0.1,
+      "valid": true
+    },
+    "cycle101-v1": {
+      "baseline": {
+        "costs": {
+          "fallback cases": 0,
+          "process peak MiB": 26.80078125,
+          "standalone seconds": 0.110879964,
+          "wrong claims": 0
+        },
+        "value": 1.0
+      },
+      "candidate": {
+        "costs": {
+          "fallback cases": 4,
+          "process peak MiB": 893.453125,
+          "standalone seconds": 65.556697575,
+          "wrong claims": 0
+        },
+        "value": 159.6312374005641
+      },
+      "noise": 0,
+      "signal": 0,
+      "uncertainty": 0.1,
+      "valid": false
+    },
+    "gas101-v1": {
+      "baseline": {
+        "costs": {
+          "fallback cases": 0,
+          "process peak MiB": 26.80078125,
+          "standalone seconds": 0.225089869,
+          "wrong claims": 0
+        },
+        "value": 1.0
+      },
+      "candidate": {
+        "costs": {
+          "fallback cases": 3,
+          "process peak MiB": 893.453125,
+          "standalone seconds": 65.648914314,
+          "wrong claims": 0
+        },
+        "value": 79.0445286333611
+      },
+      "noise": 0,
+      "signal": 2,
+      "uncertainty": 0.1,
+      "valid": true
+    },
+    "resident24-v1": {
+      "baseline": {
+        "costs": {
+          "fallback cases": 0,
+          "process peak MiB": 26.8671875,
+          "standalone seconds": 0.199231813,
+          "wrong claims": 0
+        },
+        "value": 1.0
+      },
+      "candidate": {
+        "costs": {
+          "fallback cases": 0,
+          "process peak MiB": 893.453125,
+          "standalone seconds": 65.355535796,
+          "wrong claims": 0
+        },
+        "value": 87.8310738318182
+      },
+      "noise": 0,
+      "signal": 16,
+      "uncertainty": 0.1,
+      "valid": true
+    }
+  },
+  "trials": [
+    "f36d7a0b8311c0931e544baf133535e9cafa3ba81c90f6ed98d9bef19fb665f4"
+  ]
+}
