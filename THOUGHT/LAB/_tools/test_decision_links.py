@@ -11,6 +11,8 @@ def test_verified_decision_has_both_edges_and_full_reasons():
     records, _, files = fixture()
     rows = links.replay(records, files)
     assert rows[0]["status"] == gate.REVIEW
+    assert rows[0]["comparisons"]["coast"]["adjusted"] == 1
+    assert rows[0]["comparisons"]["hills"]["costs"]["baseline"]["seconds"] == 1
     assert {(s, t, b) for s, t, _, b, *_ in links.edges(rows, "")} == {
         (RESULT, PLAN, "plan"), (RESULT, DATA, "evidence")}
     pairs = json.loads(files[DATA])

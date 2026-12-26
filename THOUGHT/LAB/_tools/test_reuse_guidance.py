@@ -45,10 +45,16 @@ def test_review_edges_are_opt_in_and_do_not_forge_input_pins(monkeypatch, kind):
     report = dict(audit=graph_audit.REVIEW_KINDS[kind], skipped=[], inventory=[
         dict(path="a", target="", kind="unmatched"),
         dict(path="a", target="b", kind="candidate", line=3, named=True)])
+    if kind == "decision":
+        for row in report["inventory"]:
+            row.update(name="lane/001", status="STOP_LOCAL_TUNING", current=True,
+                       prior=None, evidence=None, comparisons={"case": {}})
     monkeypatch.setattr(lab_inventory, "audit", lambda db, mode: report)
     edge, = graph_audit.review_edges(None, kind)
     assert edge[:3] == ("THOUGHT/LAB/a", "THOUGHT/LAB/b", kind)
     assert edge[3] != "sha256"
+    if kind == "decision":
+        assert "STOP_LOCAL_TUNING" in edge[-1] and "paired holdouts=1" in edge[-1]
     report["skipped"].append("a")
     with pytest.raises(ValueError, match="Incomplete"):
         list(graph_audit.review_edges(None, kind))

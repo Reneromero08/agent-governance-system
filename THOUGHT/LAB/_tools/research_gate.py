@@ -5,7 +5,6 @@ import argparse
 from collections import Counter
 import hashlib
 import json
-import math
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
@@ -15,6 +14,9 @@ if __package__:
     from .gate_inputs import blobs, entries
 else:
     from gate_inputs import blobs, entries
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from _lib.experiments.paired import assess, fields, label, number, require, score
 
 LAB = Path(__file__).resolve().parents[1]
 REGISTRY = "_research/gates"
@@ -23,11 +25,6 @@ EVENT = re.compile(rf"{REGISTRY}/({KEY})\.(plan|result|stop)\.json")
 REVIEW = "ELIGIBLE_FOR_REVIEW"
 STOP = "STOP_LOCAL_TUNING"
 OPEN = "PLANNED"
-
-
-def require(condition, message):
-    if not condition:
-        raise ValueError(message)
 
 
 def digest(data):
@@ -44,28 +41,11 @@ def decode(data):
     return json.loads(data.decode("utf-8"), object_pairs_hook=unique)
 
 
-def fields(obj, names):
-    require(isinstance(obj, dict) and set(obj) == set(names.split()), f"expected fields {names}")
-
-
-def label(value):
-    require(isinstance(value, str) and value.strip() == value and value
-            and value.casefold() not in {"todo", "tbd", "none", "n/a", "unknown", "?"},
-            f"missing or placeholder text {value!r}")
-    return " ".join(value.casefold().split())
-
-
 def relative(value):
     label(value)
     require(not PurePosixPath(value).is_absolute() and "\\" not in value
             and not set(value.split("/")) & {"", ".", "..", ".git"}
             and not value.startswith(REGISTRY), f"invalid Lab path {value!r}")
-    return value
-
-
-def number(value, minimum=None):
-    require(type(value) in (float, int) and math.isfinite(value)
-            and (minimum is None or value >= minimum), f"invalid measurement {value!r}")
     return value
 
 
@@ -105,41 +85,6 @@ def plan_check(plan, previous, used, mechanisms):
     mechanisms.add(mechanism)
 
 
-def score(plan, evidence):
-    """Compare each paired stratum directly. No pooling or internal score enters the decision."""
-    fields(evidence, "plan_sha256 trials rows")
-    trials = evidence["trials"]
-    require(isinstance(trials, list) and trials and len({label(t) for t in trials}) == len(trials),
-            "list unique trial IDs, including failed attempts")
-    reasons = ["trial budget"] if len(trials) > plan["trial_limit"] else []
-    rows = evidence["rows"]
-    require(isinstance(rows, dict) and set(rows) == set(plan["holdouts"]), "holdouts do not match")
-    direction = 1 if plan["direction"] == "max" else -1
-    for case, row in rows.items():
-        fields(row, "candidate baseline signal noise valid uncertainty")
-        for arm in ("candidate", "baseline"):
-            record = row[arm]
-            fields(record, "value costs")
-            number(record["value"])
-            costs = record["costs"]
-            require(isinstance(costs, dict) and costs.keys() == plan["caps"].keys(),
-                    f"{case} {arm} cost ledger mismatch")
-            for key, cap in plan["caps"].items():
-                if number(costs[key], 0) > cap:
-                    reasons.append(f"{case} {arm} over {key}")
-        require(type(row["valid"]) is bool, f"{case} needs a correctness check")
-        if not row["valid"]:
-            reasons.append(f"{case} failed correctness")
-        if number(row["signal"], 0) < plan["min_signal"]:
-            reasons.append(f"{case} weak intervention")
-        if number(row["noise"], 0) > plan["max_noise"]:
-            reasons.append(f"{case} negative control")
-        delta = number(row["candidate"]["value"] - row["baseline"]["value"])
-        if direction * delta - number(row["uncertainty"], 0) < plan["min_effect"]:
-            reasons.append(f"{case} external effect too small")
-    return reasons
-
-
 def evaluate(records, frozen, read, *, decisions=None):
     """Replay the append-only register from a single view (index or working files)."""
     for name, data in frozen.items():
@@ -157,6 +102,7 @@ def evaluate(records, frozen, read, *, decisions=None):
         expected = int(previous[0].split("/")[1]) + 1 if previous else 1
         require(int(sequence) == expected, f"{key} expected sequence {expected:03d}")
         reasons = []
+        comparisons = {}
         if set(event) == {"stop"}:
             plan = event["stop"]
             fields(plan, "scope mechanism prediction reason evidence holdouts")
@@ -195,7 +141,7 @@ def evaluate(records, frozen, read, *, decisions=None):
                 rows = decode(raw)
                 require(isinstance(rows, dict) and rows.get("plan_sha256") == digest(frozen[filename]),
                         f"{key} wrong plan digest")
-                reasons = score(plan, rows)
+                comparisons, reasons = assess(plan, rows)
                 status = STOP if reasons else REVIEW
         scope = plan["scope"]
         for other, owner in owners.items():
@@ -212,6 +158,7 @@ def evaluate(records, frozen, read, *, decisions=None):
             print(key, status, scope, *reasons[:4], sep=" | ")
         else:
             decisions.append(dict(name=key, status=status, scope=scope, reasons=reasons,
+                                  comparisons=comparisons,
                                   previous=previous[0] if previous else None))
     for key, status, plan in latest.values():
         lane = key.partition("/")[0]

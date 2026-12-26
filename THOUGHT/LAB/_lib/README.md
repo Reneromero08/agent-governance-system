@@ -7,6 +7,10 @@ and numerical conventions.
 
 ## Offline preflight for new drivers
 
+For [registered studies](../_tools/RESEARCH_GATE.md), [paired](experiments/paired.py)
+builds evidence and checks costs, controls and uncertainty for each holdout.
+The research gate and the decision graph use the same comparison function.
+
 Use [preflight](verification/preflight.py) to check a complete named
 checklist, canonical JSON digests and ordered TSV blocks. Supply the
 expected checks separately from the report. A missing check, unexpected

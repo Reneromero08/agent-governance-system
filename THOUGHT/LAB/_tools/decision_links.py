@@ -63,8 +63,9 @@ def edges(rows, prefix):
         for field, role in (("target", "plan"), ("prior", "successor"), ("evidence", "evidence")):
             if row[field] and row[field] != row["path"]:
                 state = "current" if row["current"] else "superseded"
+                count = len(row["comparisons"])
                 yield (prefix + row["path"], prefix + row[field], "decision", role, 0,
-                       f"{row['name']} {row['status']} ({state})")
+                       f"{row['name']} {row['status']} ({state}, paired holdouts={count})")
 
 
 def display(report, limit):

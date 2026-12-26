@@ -68,6 +68,14 @@ passed the same correctness and task constraints. Use the SHA-256 of the
 exact plan bytes from Git. Store underlying observations and the replay
 driver with the study. Include all attempted variants in `trials`.
 
+For new studies use [paired.build](../_lib/experiments/paired.py) after
+preflight. Pass the exact plan bytes, the independently pinned `plan_sha256`,
+all `trials` and `observations` as ordered (holdout, row) pairs in plan order.
+Keep the returned evidence even if the second return value lists stop reasons.
+The study computes its preregistered uncertainty and controls. The helper
+does no fitting, writing or authorization. Inspect `comparisons` with
+`ags-graph audit decisions --against LANE --json` after indexing.
+
 ```json
 {
   "plan_sha256": "REPLACE_WITH_PLAN_DIGEST",
