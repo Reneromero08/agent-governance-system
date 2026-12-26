@@ -120,7 +120,7 @@ def call_ignore_file():
 
 
 def source_rules(files):
-    """Freeze frontier source names independently of the hot content overlay."""
+    """Freeze Lab source names independently of the hot content overlay."""
     roots, suffixes = call_overlay.ROOTS, call_overlay.SUFFIXES
     # Only Git-visible regular paths can be named here. Refuse to form
     # patterns from metacharacters. Put original checkout rules last so an
@@ -238,7 +238,7 @@ def call_index(pins, rules, *, deadline, hot=None):
     return {k: result[k] for k in ("files_indexed", "nodes", "edges")}
 
 
-def document_paths(paths, *, with_stat=False):
+def document_paths(paths, *, with_stat=False, frozen=None):
     """Validate only the requested leaves and recheck their shared parents."""
     # The isolated XERJ subprocess has no checkout or sibling modules.
     if __package__:
@@ -248,6 +248,9 @@ def document_paths(paths, *, with_stat=False):
         import impact
     scan = None
     for path in paths:
+        if frozen and ROOT / path in frozen:
+            yield (path, frozen[ROOT / path][0]) if with_stat else path
+            continue
         if scan is None:
             scan = impact.InputScan(ROOT)
         info = scan.regular_stat(path)
@@ -256,18 +259,19 @@ def document_paths(paths, *, with_stat=False):
         scan.verify()
 
 
-def semantic_paths(files, suffixes, *, with_stat=False):
+def semantic_paths(files, suffixes, *, with_stat=False, frozen=None):
+    frozen = frozen or {}
     paths = (Path(name) for name in sorted(files) if name != "AGENTS.md")
     selected = (p for p in paths if p.suffix.lower() in suffixes)
-    for relative, info in document_paths(selected, with_stat=True):
+    for relative, info in document_paths(selected, with_stat=True, frozen=frozen):
         yield (ROOT / relative, info) if with_stat else ROOT / relative
 
 
-def semantic_text(path, files):
+def semantic_text(path, files, frozen=None):
     """Semble suppresses OSError during chunking. Never silently drop an input."""
     name = str(path.relative_to(ROOT))
     try:
-        data = path.read_bytes()
+        data = frozen[path][1] if frozen and path in frozen else path.read_bytes()
     except (FileNotFoundError, NotADirectoryError) as exc:
         raise call_overlay.InputMoved(name) from exc
     except OSError as exc:
@@ -277,11 +281,37 @@ def semantic_text(path, files):
     return data.decode(errors="replace").replace("\r\n", "\n").replace("\r", "\n")
 
 
-def semantic_stats(create, files, suffixes, display_root, previous, skipped):
+def capture_semantic(files, hot, limit):
+    """Pin recent inputs before loading the index and model. Never trust a timestamp alone."""
+    frozen = {}
+    remaining = 16 * limit  # opportunistic read cache only, overflow uses checked live reads
+    try:
+        for relative, info in document_paths(map(Path, hot), with_stat=True):
+            name = str(relative)
+            if info.st_size != hot[name]:
+                raise call_overlay.InputMoved(name)
+            if info.st_size > min(limit, remaining):
+                continue
+            path = ROOT / relative
+            fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+            with os.fdopen(fd, "rb") as stream:
+                if not os.path.samestat(info, os.fstat(fd)):
+                    raise call_overlay.InputMoved(name)
+                data = stream.read(info.st_size + 1)
+            if len(data) != info.st_size or hashlib.sha256(data).hexdigest() != files[name]:
+                raise call_overlay.InputMoved(name)
+            frozen[path] = info, data
+            remaining -= len(data)
+    except (FileNotFoundError, NotADirectoryError) as exc:
+        raise call_overlay.InputMoved(call_overlay.moved_path(ROOT, exc, hot)) from exc
+    return frozen
+
+
+def semantic_stats(create, files, suffixes, display_root, previous, skipped, frozen=None):
     """Use the validated lstat instead of Semble's second, error-suppressing stat."""
     rows = []
     try:
-        for path, info in semantic_paths(files, suffixes, with_stat=True):
+        for path, info in semantic_paths(files, suffixes, with_stat=True, frozen=frozen):
             status = create.get_file_status(path, info)
             if status is create.FileStatus.TOO_LARGE:
                 skipped.append(str(path))
@@ -316,17 +346,21 @@ def semantic(request):
         return [[x.chunk.file_path, x.chunk.start_line, hashes[x.chunk.file_path]]
                 for x in hits if x.chunk.file_path in hashes]
     files = request["files"]
+    try:
+        frozen = capture_semantic(files, request.get("hot", {}), file_io.MAX_FILE_BYTES)
+    except call_overlay.InputMoved as exc:
+        return {"moved": exc.args[0]}
 
     supported = set()
 
     def stats(root, extensions, display_root, previous_manifest, skipped_large):
         suffixes = set(extensions)
         supported.update(suffixes)
-        return semantic_stats(create, files, suffixes, display_root, previous_manifest, skipped_large)
+        return semantic_stats(create, files, suffixes, display_root, previous_manifest, skipped_large, frozen)
 
     # Private, single-use subprocess. Cover both empty-file checks and chunk reads.
     create._stat_files = stats
-    create.read_file_text = file_io.read_file_text = lambda path: semantic_text(path, files)
+    create.read_file_text = file_io.read_file_text = lambda path: semantic_text(path, files, frozen)
     previous = None
     if slot is not None:
         try:
@@ -529,7 +563,7 @@ def lexical(query):
                           (expr,)).fetchall()
 
 
-def snapshot(live, *, hot=None):
+def snapshot(live, *, hot=None, semantic_hot=None, extensions=()):
     with closing(live.graph.readonly(live.DB)) as db:
         db.execute("BEGIN")
         generation = db.execute("SELECT value FROM meta WHERE key='generation'").fetchone()[0]
@@ -537,6 +571,13 @@ def snapshot(live, *, hot=None):
         pins = dict(db.execute("SELECT * FROM gitlinks"))
         if hot is not None:
             hot.update(call_overlay.recent(db, files, time.time_ns() - CALL_SECONDS * 10**9))
+        if semantic_hot is not None and extensions:
+            suffixes = set(extensions)
+            cutoff = time.time_ns() - CALL_SECONDS * 10**9
+            semantic_hot.update((name, size) for name, size in db.execute(
+                "SELECT path,size FROM stamps WHERE max(mtime,ctime)>=? ORDER BY max(mtime,ctime) DESC,path",
+                (cutoff,)) if name in files and name.startswith(call_overlay.ROOTS)
+                and Path(name).suffix.lower() in suffixes)
     return generation, files, pins
 
 
@@ -771,11 +812,14 @@ def sync_documents(db, keep, indexed, cached, rows, old, start):
     return worker
 
 
-def semantic_batch(live, generation, files, old, start):
+def semantic_batch(live, generation, files, old, start, hot=None):
     for attempt in range(2):
         if defer_index("semantic", old, start):
             return None
-        summary = sem_run(dict(files=files, slot=old.get("slot")))
+        request = dict(files=files, slot=old.get("slot"))
+        if hot:
+            request["hot"] = hot
+        summary = sem_run(request)
         if "moved" not in summary:
             return semantic_generation(files, summary, generation), summary
         path = summary["moved"]
@@ -784,17 +828,19 @@ def semantic_batch(live, generation, files, old, start):
             print("semantic: inputs still changing. Keeping previous slot.", flush=True)
             return None
         start = memory_pressure()
-        generation, files, _ = snapshot(live)
+        hot = {}
+        generation, files, _ = snapshot(live, semantic_hot=hot, extensions=old.get("extensions"))
         if index_current("semantic", old, semantic_generation(files, old, generation)):
             return None
 
 
 def refresh_semantic(live, old):
     start = memory_pressure()
-    generation, files, _ = snapshot(live)
+    hot = {}
+    generation, files, _ = snapshot(live, semantic_hot=hot, extensions=old.get("extensions"))
     if index_current("semantic", old, semantic_generation(files, old, generation)):
         return False
-    batch = semantic_batch(live, generation, files, old, start)
+    batch = semantic_batch(live, generation, files, old, start, hot)
     if batch is not None:
         generation, summary = batch
         publish("semantic", summary, generation, old)

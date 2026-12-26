@@ -174,7 +174,7 @@ class SymbolPolicyTests(unittest.TestCase):
         names = [known, proof, "other/file.py", root + "report.md"]
         before = engines.source_rules(names)
         self.assertEqual(before, engines.source_rules(reversed(names)))
-        self.assertIn(b"/THOUGHT/LAB/CAT_CAS/active/**/*.py", before.splitlines())
+        self.assertIn(b"/THOUGHT/LAB/**/*.py", before.splitlines())
         self.assertIn(("!/" + proof).encode(), before.splitlines())
         self.assertIn(("!/" + known).encode(), before.splitlines())
         self.assertNotIn(new.encode(), before)

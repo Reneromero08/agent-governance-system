@@ -18,6 +18,22 @@ NAME = "THOUGHT/LAB/CAT_CAS/active/example/input.py"
 HOT = {NAME: hashlib.sha256(b"old").hexdigest()}
 
 
+@pytest.mark.parametrize("lane", ["_lib", "_tools", "QCAT_HOLO", "EIGEN_HOLO", "new lane"])
+def test_every_lab_lane_freezes_only_known_names_and_bytes(lane, tmp_path):
+    name = f"THOUGHT/LAB/{lane}/old.py"
+    source = tmp_path / name
+    source.parent.mkdir(parents=True)
+    source.write_bytes(b"old")
+    known = {name: HOT[NAME]}
+    rules = engines.source_rules(known).splitlines()
+    assert b"/THOUGHT/LAB/**/*.py" in rules and ("!/" + name).encode() in rules
+    with overlay.bindings(tmp_path, tmp_path / "cache", known, impact.InputScan(tmp_path)) as mounts:
+        source.write_bytes(b"new")
+        assert Path(mounts[1]).read_bytes() == b"old"
+        assert mounts[2] == str(source)
+    assert engines.call_generation(known, {}) != engines.call_generation({name: "new"}, {})
+
+
 def test_recent_inputs_are_exact_and_include_new_drafts():
     db = sqlite3.connect(":memory:")
     try:

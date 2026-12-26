@@ -83,6 +83,43 @@ def test_semantic_parent_move_and_replacement_are_never_silent(tmp_path, watcher
         graph.semantic_text(path, files)
 
 
+def test_semantic_capture_keeps_order_and_binds_text_to_starting_hash(tmp_path, watcher):
+    data = {"a.py": b"a", "b/note.md": b"x\r\n", "c.py": b"c", "d.py": b"d"}
+    files = {name: hashlib.sha256(value).hexdigest() for name, value in data.items()}
+    (tmp_path / "b").mkdir()
+    for name, value in data.items():
+        (tmp_path / name).write_bytes(value)
+    pinned = graph.capture_semantic(files, {"b/note.md": 3, "d.py": 1}, 3)
+    (tmp_path / "b").rename(tmp_path / "moved")
+    (tmp_path / "d.py").write_bytes(b"e")
+    paths = graph.semantic_paths(files, {".py", ".md"}, frozen=pinned)
+    assert [graph.semantic_text(p, files, pinned) for p in paths] == ["a", "x\n", "c", "d"]
+    with pytest.raises(graph.call_overlay.InputMoved):
+        graph.capture_semantic(files, {"d.py": 1}, 3)
+    with pytest.raises(graph.call_overlay.InputMoved):
+        graph.capture_semantic(files, {"a.py": 0}, 3)
+    (tmp_path / "c.py").write_bytes(b"z")
+    with pytest.raises(graph.call_overlay.InputMoved):
+        graph.semantic_text(tmp_path / "c.py", files, pinned)
+    (tmp_path / "link.py").symlink_to(tmp_path / "a.py")
+    with pytest.raises(ValueError):
+        graph.capture_semantic({"link.py": files["a.py"]}, {"link.py": 1}, 3)
+
+
+def test_semantic_recent_set_is_scoped_to_snapshot_and_supported_inputs(watcher):
+    with closing(sqlite3.connect(watcher.DB)) as db, db:
+        db.executescript("""CREATE TABLE stamps(path,size,mtime,ctime);
+            CREATE TABLE meta(key,value);
+            INSERT INTO meta VALUES ('generation','here');
+            CREATE TABLE gitlinks(path,sha);""")
+        for name in ["THOUGHT/LAB/a.md", "THOUGHT/LAB/b.bin", "elsewhere.py"]:
+            db.execute("INSERT INTO files VALUES (?, 'sha')", (name,))
+            db.execute("INSERT INTO stamps VALUES (?, 2, 0, ?)", (name, graph.time.time_ns()))
+    hot = {}
+    graph.snapshot(watcher, semantic_hot=hot, extensions=[".py", ".md"])
+    assert hot == {"THOUGHT/LAB/a.md": 2}
+
+
 @pytest.mark.parametrize("again", [True, False])
 def test_semantic_retry_keeps_original_slot_until_success(watcher, again):
     old = {"slot": 0, "generation": "original"}

@@ -6,7 +6,7 @@ from pathlib import Path
 import stat
 
 
-ROOTS = ("THOUGHT/LAB/CAT_CAS/active/", "THOUGHT/LAB/FORMALGEN/", "THOUGHT/LAB/_refactor/")
+ROOTS = ("THOUGHT/LAB/",)
 SUFFIXES = (".py", ".lean", ".c", ".h", ".S", ".cpp", ".rs", ".sh", ".inc", ".ld", ".hpp", ".cc", ".s", ".asm")
 
 

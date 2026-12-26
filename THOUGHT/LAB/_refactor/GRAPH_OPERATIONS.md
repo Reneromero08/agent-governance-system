@@ -114,7 +114,7 @@ native document references can decrease. Use the AGS file graph for report
 links, evidence, configuration files, mechanisms and replay hashes. The
 checkout and its Git rules stay unchanged.
 
-For active CAT_CAS, FormalGen and Lab maintenance, the worker fixes the
+Across the whole Lab, including new lanes and shared libraries, the worker fixes the
 list of Python, Lean, C, headers, generated includes, linker scripts, assembly, C++, Rust and shell source
 names at the start of a scan. This also covers additions in new experiment
 directories. New programs enter the next calls pass because their paths
@@ -145,6 +145,15 @@ normal attempt (900 seconds) receive a read-only bind mount in the worker
 only. The source bytes must match the graph SHA-256 before launch. The calls
 lock protects reusable private disk slots under `state/cache/calls`. Slots
 are emptied on exit. No Git checkout, branch or index is created.
+
+Semble uses that same time window across the Lab for extensions from its
+last successful build, including Markdown. Before loading previous vectors
+and models it captures recent files in memory after checking the path,
+size and SHA-256. The cache holds up to 16 times Semble's file size limit.
+Overflow and cold inputs follow the normal checked read path. The first
+build discovers extensions through that path too. Renames after capture
+retain the starting path, text and chunk order until the next generation.
+An input that already moved before capture still triggers a retry.
 
 Only the starting generation is credited for that pass. If the watcher
 has already seen a change to the symbol inputs, the worker spends its second
