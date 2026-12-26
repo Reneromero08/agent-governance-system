@@ -24,6 +24,27 @@ class GraphTests(unittest.TestCase):
     def rows(self, table="edges"):
         return self.db.execute("SELECT * FROM " + table).fetchall()
 
+    def test_compass_pins_and_theorem_use_the_same_physical_file(self):
+        old = rg.connections.COMPASS / "active_inquiry/Inquiry.lean"
+        proof = rg.connections.COMPASS / "studies/inquiry/active_inquiry/Inquiry.lean"
+        owner = proof.with_name("inquiry_span.mechanism.json")
+        manifest = rg.REPLAY_DIR / "example.json"
+        with sqlite3.connect(":memory:") as db:
+            self.addCleanup(db.close)
+            graph = rg.Graph(db, {owner, proof, manifest})
+            graph.records(owner, (rg.ROOT / owner).read_text())
+            self.assertIn((str(proof), "cites_theorem", "Inquiry.span"),
+                          db.execute("SELECT dst,kind,detail FROM edges").fetchall())
+            record = dict.fromkeys(rg.REPLAY_GROUPS, {})
+            record["support"] = {str(old.relative_to(rg.LAB)): rg.digest(proof)}
+            graph.records(manifest, json.dumps(dict(record, schema="lab.replay.v1")))
+            db.execute("INSERT INTO files(path,sha) VALUES(?,?)", (str(proof), rg.digest(proof)))
+            graph.link_pins()
+            self.assertEqual(db.execute("SELECT dst FROM edges WHERE kind='replay_pin'").fetchall(),
+                             [(str(proof),)])
+            with self.assertRaisesRegex(ValueError, "Ambiguous Compass"):
+                rg.Graph(db, {proof, old}, resume=True)
+
     def test_search_path_can_override_same_named_sibling(self):
         self.graph.code(self.source, b"""
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "other"))

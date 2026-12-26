@@ -289,7 +289,7 @@ def live(scope=COMPASS):
     info = Dependencies()
     db = sqlite3.connect(":memory:")
     try:
-        scanner = graph.Graph(db, paths)
+        scanner = graph.Graph(db, paths, proof_path=physical)
         scanner.resolver = graph.impact.ScriptImports(
             scanner.python, graph.ROOT, read=lambda p: (graph.ROOT / physical(p)).read_bytes()
             if graph.regular(physical(p)) and (graph.ROOT / physical(p)).stat().st_size <= 4 * 1024 * 1024

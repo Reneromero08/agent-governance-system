@@ -239,9 +239,24 @@ def relative(source, text, files):
 
 
 class Graph:
-    def __init__(self, db, paths, *, resume=False):
+    def __init__(self, db, paths, *, resume=False, proof_path=None):
         self.db = db
         self.paths = paths
+        self.proof_path = proof_path or (lambda path: path)
+        # Graph scans cannot import experiment code. Bind the old identifier
+        # only to an unambiguous tracked subject/study/relative-file tuple.
+        root = connections.COMPASS / "studies"
+        self.study_files = {}
+        for path in paths:
+            if not path.is_relative_to(root):
+                continue
+            parts = path.relative_to(root).parts
+            if len(parts) < 3:
+                continue
+            key = connections.COMPASS.joinpath(*parts[1:])
+            if key in paths or key in self.study_files:
+                raise ValueError(f"Ambiguous Compass file: {key}")
+            self.study_files[key] = path
         self.python = {p for p in paths if p.suffix == ".py"}
         self.resolver = impact.ScriptImports(self.python, ROOT)
         self.pins = {}
@@ -348,7 +363,7 @@ class Graph:
                                 or not isinstance(sha, str) or not SHA256.fullmatch(sha)):
                             self.gap(src, 0, "invalid replay pin", path)
                         else:
-                            self.replays.append((src, dst, sha, group))
+                            self.replays.append((src, self.study_files.get(dst, dst), sha, group))
                 return
             if src.is_relative_to(LAB):
                 if receipt:
@@ -394,9 +409,15 @@ class Graph:
             self.add(src, relative(src, cert["mechanism_file"], self.paths), "evidence_for", "explicit")
         if src.name.endswith(".mechanism.json") and isinstance(obj.get("source_ref"), str):
             lean = relative(src, obj["source_ref"], self.paths)
+            if lean is None:
+                lean = self.study_files.get(Path(obj["source_ref"]))
             if lean and lean.suffix == ".lean":
                 self.add(src, lean, "proof_source", "explicit")
-                declarations = (ROOT / lean).read_text(encoding="utf-8", errors="replace")
+                proof = self.proof_path(lean)
+                if not regular(proof):
+                    self.gap(src, 0, "missing proof source", lean)
+                    return
+                declarations = (ROOT / proof).read_text(encoding="utf-8", errors="replace")
                 for proof in re.findall(r'"domain_proof_id"\s*:\s*"([\w.]+)"', text):
                     name = re.escape(proof.rsplit(".", 1)[-1])
                     decl = re.search(r"(?m)^\s*(?:theorem|lemma)\s+" + name + r"\b", declarations)
