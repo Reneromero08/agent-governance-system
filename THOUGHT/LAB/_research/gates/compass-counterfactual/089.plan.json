@@ -1,0 +1,34 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/088",
+  "change": "Retire all spectral panels. Learn a diagnostic from full-precision production traces for behavioral drift after real CatOS V5 model promotion. No harmonic features, injected errors or phase panels.",
+  "objective": "Catch distinct EigenBuddy runs whose interrupted computation changes after remount despite perfect local undo. Choose the most revealing tape to replay from each bundle of 24 source traces.",
+  "metric": "Number of bundles with at least one verified cross-generation discrepancy, including all null bundles. Separate one-replay capability from equal combined source and target replay allowance. INTERCHANGE_TEST.md fixes all arms.",
+  "direction": "max",
+  "mechanism": "Grow a scalar measurement language by maximizing repairs of failed test selections on earlier deployments. Elect the depth and a reversible learned readout out of sample. Ship code across observers and test which interventions remove its effect.",
+  "baseline": "Strongest of analytic rounding margin and scaled variants, calibrated boundary score, uniform, amplitude, single channel, first expansion, shuffled supervision, rollback of expression, rollback of weights, and the same alternatives using their unused source allowances on the targets.",
+  "baseline_reason": "A fixed half-cell rule may already reveal most FP32 behavioral changes and can spend calibration savings on more replays. Exact offline remount simulation requires the unavailable model, outside the telemetry-only controller. Score full-access screening as a ceiling.",
+  "prediction": "On each panel select at least 64 confirmed discrepancies with one target call per bundle and gain at least 24 over rollback, then test for 12 additional bundles over the strongest total-budget alternative.",
+  "falsifier": "An invalid receipt, leaked holdout response, failed control, inadequate benefit, failure to grow the language or a tie stops this workflow. A local failure does not license additional tuning.",
+  "intervention": "Bundles hit by the deployed choice and missed by both the original raw-channel selector and the same search with outcomes cyclically shifted inside each source bundle.",
+  "negative_control": "Count exact behavioral or tape discrepancies when the receiver is the lossless prior generation of the same models. Also require matched frame, restored search tape and rejected poisoned update.",
+  "uncertainty_method": "Exact paired counts on all frozen bundles. Each family has two random model initializations. Correlated bundles are not independent population draws.",
+  "min_effect": 12,
+  "min_signal": 24,
+  "max_noise": 0,
+  "caps": {
+    "source replays": 2304,
+    "target replays": 3456,
+    "total replays": 3456,
+    "target traces": 27648,
+    "candidate expressions": 1000,
+    "channel bytes": 256,
+    "peak RSS MiB": 4096,
+    "wall seconds": 900
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "euler-catos-089",
+    "analytic-catos-089"
+  ]
+}
