@@ -1,0 +1,32 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/089",
+  "change": "Stop replay ranking. For already outstanding multi-step loans require zero-error repair at a separate remounted observer. Learn correction boundaries and executable conditional questions from paired trajectories on new captures. Charge all record bytes including program transport.",
+  "objective": "Restore every original Q16 tape from the interrupted endpoint, public conditioning, cold-mounted receiver weights and a compact message. No original parameter or tape access for the ordinary receiver.",
+  "metric": "Bytes crossing to receiver per family for exact restoration on 2048 tapes, including strategy and all correction records. See RECOUP_TEST.md.",
+  "direction": "min",
+  "mechanism": "Let a compiler choose how far back to undo between corrections and grow questions from costly counterexamples. Convert the diagnostic learned in 089 into a decoder-side variable. Transfer one executable codebook in a CAT_CHAT frame.",
+  "baseline": "Best per panel of end-only, step, half-step and individual shear residual coding, fixed conditional margin codes, cold recompilation without inherited instruments, shuffled feedback, direct transport of missing model precision or complete original tapes.",
+  "baseline_reason": "If the old generation is shared, return under it costs no new message. When it is absent a weight delta amortizes over loans. Simple signed rounding distances may already explain the residuals.",
+  "prediction": "All tapes restored, at least 64 divergent unassisted inversions per panel, at least 32 bytes saved jointly over end residuals and shifted supervision and at least 16 bytes less than the strongest alternative. Record inheritance separately.",
+  "falsifier": "Any inexact return, failed control, classification leak, budget exhaustion, tie or smaller gain closes this mechanism. No reruns for alternate seeds, architectures or compression parameters.",
+  "intervention": "Minimum bytes saved against coding one global residual at the endpoint and against the same search with residuals reassigned across training tapes, clipped below at zero. Also delete the imported program and recompile from scratch.",
+  "negative_control": "Count incorrect lossless same-generation undo operations. Require actual receiver-only decoding, matched channel, exact undo of native tapes and program recovery after remount.",
+  "uncertainty_method": "Count actual serialized bytes on two fixed finite panels. Capture each source once, replay from the archived states. No population or timing extrapolation.",
+  "min_effect": 16,
+  "min_signal": 32,
+  "max_noise": 0,
+  "caps": {
+    "source tapes": 3072,
+    "target tapes": 2048,
+    "frame bytes": 256,
+    "tree splits": 12,
+    "wall seconds": 1200,
+    "peak RSS MiB": 4096
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "euler-recovery-114090",
+    "analytic-recovery-116090"
+  ]
+}
