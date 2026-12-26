@@ -70,10 +70,16 @@ Add `--json` for the full ordered axiom lists, including wrapped lines.
 | `python3 -B -m _tools.proof_replay eigen` | Boundary Law v5. Compile Phases 29, 30 and 31 (88, 92 and 96 reports). Check the current source against Phase 31 and require every prior name and full axiom list in order. Proof scope only. |
 | `python -B -m _tools.lab run eigen-history` | During edits, compile all three pinned Git blobs with the same checks. The output identifies the three commits. This leaves the working file unchecked. Run `eigen` and `witness-lean` for live verification. |
 | `python -B -m _tools.lab run cw08` | The historical CW08 ID groups six v442 queries covering the fixed trajectory, restoration, basis, vector, degree-four bound and AND corollary. Check the mechanism and source hashes and compile all 12 queries. This mapping does not certify unrelated mechanism metadata. |
-| `python -B -m _tools.lab run qcat-proofs` | Waves 1–6. Recompile 60 pinned declarations and print complete lists. No measurement rerun. |
+| `python -B -m _tools.lab run qcat-proofs` | Waves 1–8. Check 60 earlier reports and all 24 declarations in Waves 7 and 8, including four helpers. No measurement rerun. |
 | `python -B -m _tools.lab run figure` | Reconstruct the Hidden Euler panel using the shared renderer and compare PNG bytes. |
 | `python -B -m _tools.lab run eigen-inference` | Seven scorers and four feature extractors on synthetic inputs, including draw counts and restored tapes. |
 | `ags-graph audit proofs --against QCAT_HOLO --json` | Locate personal Lean paths, local first-line parsers and assertion counts for review. |
+
+Waves 7 and 8 recorded silent kernel runs. Verify silence on the original
+bytes first. Both lack the FormalGen autoImplicit header. Keep that diagnostic
+in the original audit. Compare every axiom report from a query-only copy in
+memory with the stricter in-memory companion. Require the ten numbered
+theorems and two named helpers per wave separately.
 
 The original QCAT writers saved only the first line for 19 wrapped
 reports across Waves 1–6 (2, 7, 2, 5, 3 and 0 respectively).

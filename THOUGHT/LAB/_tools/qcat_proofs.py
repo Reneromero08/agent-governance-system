@@ -48,6 +48,38 @@ WAVES = (
 )
 
 
+SILENT_WAVES = (
+    ("QCAT_HOLO/wave7_gr/qcat_v7_holographic_gr_derivation.lean",
+     "738547b2a0d2e88ff6fccb2a5dd1067f6bb5bccd5369bb980c25209d2f1461e0",
+     "QCAT_HOLO/wave7_gr/qcat_v7_holographic_gr_results.json",
+     "ef8918a8c357e309ee33675df7b8655ffb7d8c52760410a34a3355a51ee18dac",
+     "QCatHoloV7GR", ("int_sq_nonneg", "fisherSurplus_nonneg"), 100),
+    ("QCAT_HOLO/wave8_meaning_waves/qcat_v8_meaning_waves_curved_space.lean",
+     "8b62bb7e63510002e53526b577f7246240f7e6fd847536f08dfcc412285687b4",
+     "QCAT_HOLO/wave8_meaning_waves/qcat_v8_meaning_waves_results.json",
+     "6f6fc004751d2ba3b527a39ca8193291a0e6496967e15776858a1834300c68f7",
+     "QCatHoloV8MeaningWaves", ("int_sq_le_of_abs_le", "pow_ge_two"), 110),
+)
+
+
+def kernel_companion(root, source, sha, result, digest, namespace, helpers, total):
+    from _lib.verification.silent import verify
+
+    pins = {source: sha, result: digest}
+    files = inputs(root, pins)
+    data = files[source]
+    record = decode(files[result])["part5_lean_4_37_1_kernel_proofs"]
+    expected = dict(file="THOUGHT/LAB/" + source, lean_version="4.37.1", sha256=sha,
+                    lines=len(data.splitlines()), bytes=len(data), warnings=0, sorry_count=0,
+                    non_ascii=0, theorems_verified=10, cumulative_zero_mathlib_theorems=total)
+    if any(type(record.get(k)) is not type(v) or record[k] != v for k, v in expected.items()):
+        raise ValueError("Silent kernel receipt mismatch")
+    proof = verify(data, sha, namespace, numbered=10, helpers=[namespace + "." + n for n in helpers])
+    if inputs(root, pins) != files:
+        raise ValueError("QCAT inputs changed during verification")
+    return dict(proof=proof, source=source, historical_result=result, historical_sha256=digest)
+
+
 def companion(root, source, sha, result, digest):
     pins = {source: sha, result: digest}
     files = inputs(root, pins)
@@ -63,6 +95,7 @@ def companion(root, source, sha, result, digest):
 def main():
     require_checks()
     results = [companion(lab_root(), *wave) for wave in WAVES]
+    results.extend(kernel_companion(lab_root(), *wave) for wave in SILENT_WAVES)
     print(json.dumps(results, indent=2))
 
 

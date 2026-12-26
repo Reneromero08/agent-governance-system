@@ -455,7 +455,7 @@
       "topics": "Lean proof writer complete wrapped axioms QCAT receipts capture",
       "source": "_lib/verification/proof.py",
       "paragraph": "297f6ee010cc7a4c2f4f1c5778756cf8f8c2ce9516bc5eb4d5120e4fd5bd442b",
-      "finding": "Use verify for new standalone Lean receipts. The QCAT proof companion replays Waves 1-6 without rewriting measurements.",
+      "finding": "Use verify for new standalone Lean receipts. The QCAT proof companion replays Waves 1-8 without rewriting measurements.",
       "reuse": "_lib/verification/proof.py"
     },
     {
@@ -754,6 +754,15 @@
       "paragraph": "897d7c9f915a9de618b6965ce3fb0fbf012f2be852e84dd700886994227144a5",
       "finding": "Run proof-guards for 13 historical drivers with assertion-dependent controls. This verifies statements and compiler output only.",
       "reuse": "_tools/proof_guards.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "QCAT silent proofs Wave 7 Wave 8 GR meaning waves Lean axiom reports",
+      "source": "_tools/qcat_proofs.py",
+      "paragraph": "d50bfc4aac7f083a5424528ba3281da6b49e2e14fd99ace49a162483f985d913",
+      "finding": "Run qcat-proofs for all eight waves. Silent originals and stricter companions have distinct audit outcomes.",
+      "reuse": "_tools/qcat_proofs.py"
     }
   ]
 }
