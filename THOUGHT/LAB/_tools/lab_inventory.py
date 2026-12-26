@@ -11,7 +11,7 @@ import warnings
 
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
-AUDITS = {"theorems": None,
+AUDITS = {"theorems": None, "history": None,
           "adapters": "certify_lean_source|NumericalTestSpec|TMPDIR|1664525|TARGET_PREFLIGHT_CHECKS|relation_marginal_equality_proof",
           "preflight": None, "tapes": None,
           "state": r"state_dict|register_buffer|named_parameters|named_buffers",
@@ -407,6 +407,9 @@ def audit(db, mode, scope=None):
     elif mode == "lineage":
         from _tools.compass_inventory import lineage
         rows = _scoped_links(lineage(db, files, issues), scope)
+    elif mode == "history":
+        from _tools.replay_links import review
+        rows = _scoped_links(review(db, head, files, issues), scope)
     elif mode == "theorems":
         from _tools.theorem_links import links
         rows = links(head, files, scope)
@@ -454,6 +457,18 @@ def show(db, args):
     report = audit(db, args.term, args.against)
     if args.json:
         yield json.dumps(report, ensure_ascii=False)
+        return
+    if args.term == "history":
+        rows = report["inventory"]
+        pins = {r["path"]: r["verified_pins"] for r in rows if r["verified_pins"]}
+        changes = [r for r in rows if r["role"] != "manifest"]
+        yield (f"Replay differences at {report['head'][:9]} | {len(changes)} current | "
+               f"{sum(pins.values())} original Git pins verified in {len(pins)} affected manifests | "
+               f"{len(report['skipped'])} unverified manifests")
+        yield " | ".join(f"{kind} {n}" for kind, n in Counter(r["kind"] for r in rows).most_common()) or "No differences"
+        for r in sorted(rows, key=lambda r: (not r["error"], r["role"] != "recorded",
+                                             not r["kind"].startswith("absent")))[:args.limit]:
+            yield f"{r['name']} -> {r['target']} ({r['kind']}) {r['error']}"
         return
     if args.term == "theorems":
         rows = report["inventory"]
