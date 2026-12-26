@@ -33,7 +33,12 @@ aside h2{margin:6px 0 14px}aside p{margin:12px 0}aside a{font-weight:600}
 summary{list-style:none;cursor:pointer;font-weight:650}summary::-webkit-details-marker{display:none}
 summary:before{content:'+';color:var(--sea);font-weight:bold;display:inline-block;width:26px}
 details[open]>summary:before{content:'−'}details{border-top:1px solid var(--line);padding:15px 0}
-summary small{float:right;letter-spacing:0}
+summary small{float:right;letter-spacing:0}details[open]>summary{margin-bottom:14px}
+details details{margin-left:clamp(8px,2vw,26px);padding:12px 0}details details>summary{font-size:15px}
+details>summary{display:flex;align-items:baseline;gap:10px;overflow-wrap:anywhere}
+details>summary:before{width:16px;flex-shrink:0}summary small{flex:none;margin-left:auto}
+details[open]>a{font-size:14px;display:inline-block;margin-bottom:8px}
+@media(max-width:550px){details>summary{display:block}details>summary small{float:none;display:block;margin-left:9px}}
 label{display:grid;gap:5px;color:var(--soft);font-size:13px;min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}select,input{width:100%;min-width:0}.filters label:nth-child(2){flex:1 1 215px}
 input,select,button{border:1px solid #acbcb8;padding:10px;background:#fff;border-radius:5px;color:var(--ink);font:inherit;min-height:43px}
 button{cursor:pointer;color:var(--sea);font-size:14px;font-weight:650}button:hover{background:#e3ece4}
@@ -67,9 +72,13 @@ const db=JSON.parse(document.getElementById('catalog').textContent);
 const view=document.getElementById('content');
 const core='compass-counterfactual', records='knowability_reports/', readers='self_expanding_compass/';
 const fileList=Object.entries(db.files).flatMap(([dir,names])=>names.map(name=>dir?dir+'/'+name:name));
-const areas=Object.values(db.folders).flat();
-const counts={};
-for(const path of fileList){const name=path.split('/')[0];counts[name]=(counts[name]||0)+1}
+const counts=Object.create(null);
+for(const [folder,names] of Object.entries(db.files)){
+  const parts=folder.split('/');
+  while(parts.length){
+    const dir=parts.join('/');counts[dir]=(counts[dir]||0)+names.length;parts.pop()
+  }
+}
 function node(tag,txt,cls){
   const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;
 }
@@ -107,17 +116,50 @@ function home(){
     block('quick',link('103 · Engineered',records+'section.md'),link('104 · Learned',records+'register.md')));
   view.append(block('cols',path,aside),
     block('quick',link('Original study','ORIGINS.md'),link('Illustrated review through 083',records+'Geometry_of_Knowability.pdf'),link('Methods and evidence',records+'README.md')),
-    block('row bar band',node('h2','Folder directory'),node('small',areas.length+' folders by question')),
-    node('p','Expand a topic for the entry reports. Follow a file count to browse the original folder and its subfolders.','intro'));
-  for(const [topic,dirs] of Object.entries(db.folders)){
-    const d=node('details'),s=node('summary',topic);s.append(node('small',dirs.length+' folders'));d.append(s);
-    for(const f of dirs){
-      const read=f+'/README.md';
-      const entry=read in db.titles?link(db.titles[read],read):link('Audits of the CatOS handoff and bridge','#files/'+f);
-      d.append(block('folder',block('',entry,node('span',f,'path')),link(counts[f].toLocaleString('en-US')+' files →','#files/'+f)))
-    }
-    view.append(d)
+    block('row bar band',node('h2','Browse the Compass'),link('Open the folder guide ↗','00_Browse/README.md')),
+    node('p','Choose a section, then a question. The file counts open the source directories. Gate numbers and reader numbers belong to separate series.','intro'));
+  const sections=Object.entries(db.folders);
+  const original=section(view,'01 · Origins','First observer');
+  original.append(block('quick',link('Study','ORIGINS.md'),link('Design','PROTOCOL.md'),
+    link('World','compass_world.py'),link('Policy','compass_policy.py'),link('Evaluation','compass_eval.py'),link('Results','results.json')));
+  folder(original,'verification');
+  const studies=section(view,'02 · Studies','Six questions');
+  for(const [title,dirs] of sections.slice(1,-1)){
+    const part=section(studies,title,dirs.length+' studies');
+    for(const dir of dirs)folder(part,dir);
   }
+  const learners=section(view,'03 · Readers','Eight topics');
+  folder(learners,'self_expanding_compass');
+  for(const [title,dirs] of Object.entries(db.readerTopics)){
+    const part=section(learners,title,dirs.length+' folders');
+    for(const dir of dirs)folder(part,readers+dir);
+  }
+  const gates=section(view,'04 · Gates','Controlled comparisons');
+  folder(gates,'knowability_reports');
+  const series=db.gates.filter(g=>g.key.startsWith(core+'/')).sort((a,b)=>a.key.localeCompare(b.key));
+  for(const [file,title] of Object.entries(db.titles)){
+    const range=file.match(/^00_Browse\/04_Gates\/(\d{3})-(\d{3})_/);
+    if(!range)continue;
+    const part=section(gates,title,range[1]+'–'+range[2]);
+    part.append(link('Chapter with plans and evidence ↗',file));
+    for(const row of series.filter(g=>g.key.slice(-3)>=range[1]&&g.key.slice(-3)<=range[2])){
+      const num=row.key.slice(-3),review=row.state==='ELIGIBLE_FOR_REVIEW';
+      const name=row.report?db.titles[row.report]:'Interrupted before scoring';
+      part.append(block('folder',link(num+' · '+name,'#gates/'+row.key),node('span',review?'Review':'Stop',review?'badge review':'badge')));
+    }
+  }
+  const parallel=section(view,'05 · Parallel','Research and audits');
+  for(const dir of sections.at(-1)[1])folder(parallel,dir)
+}
+function section(parent,title,note){
+  const d=node('details'),s=node('summary',title);
+  s.append(node('small',note));d.append(s);parent.append(d);return d
+}
+function folder(parent,dir){
+  const path=['REPORT.md','README.md'].map(f=>dir+'/'+f).find(p=>p in db.titles);
+  const name=dir.endsWith('/sessions')?'Saved sessions':'CatOS bridge audits';
+  const entry=path?link(db.titles[path],path):link(name,'#files/'+dir);
+  parent.append(block('folder',block('',entry,node('span',dir,'path')),link(counts[dir].toLocaleString('en-US')+' files →','#files/'+dir)))
 }
 
 const normalized=s=>s.toLowerCase().replace(/[_./-]+/g,' ');

@@ -34,6 +34,11 @@ class Layout(unittest.TestCase):
         with self.assertRaises(ValueError):
             nav.coverage(roots | {"fresh"}, roots, "topics")
 
+    def test_offline_chapters_match_filesystem(self):
+        self.assertEqual(list(self.db["readerTopics"].values()), list(nav.TOPICS.values()))
+        for path in self.pages:
+            self.assertIn(str(path.relative_to(nav.HOME)), self.db["titles"])
+
     def test_numbered_list_preserves_all_decisions(self):
         rows = [line for path, text in self.pages.items() if path.parent.name == "04_Gates"
                 for line in text.splitlines() if re.match(r"\| \d{3} \|", line)]

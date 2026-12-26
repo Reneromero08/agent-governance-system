@@ -131,6 +131,21 @@ def decisions(head, paths, index, docs):
                    why=r['reasons'][:3])
 
 
+def reader_topics(docs, catalog):
+    """Read the same chapter rows used by the local filesystem view."""
+    prefix = f'{ROOT}/{BROWSE}/03_Readers/'
+    topics = {}
+    for name, text in sorted(docs.items()):
+        if name.startswith(prefix) and name.endswith('/README.md') and name != prefix+'README.md':
+            title = heading(text, name)
+            topics[title] = re.findall(r'\]\(\.\./\.\./\.\./self_expanding_compass/(\w+)\)',
+                                       text.decode('utf-8'))
+    expected = {p.split('/')[1] for p in catalog if p.startswith('self_expanding_compass/')}
+    if Counter(d for dirs in topics.values() for d in dirs) != Counter(expected):
+        raise ValueError("Reader chapters do not match the source folders")
+    return topics
+
+
 def snapshot(head):
     index = listing(head, ROOT)
     index.pop(f'{ROOT}/{PAGE.name}', None)
@@ -151,7 +166,10 @@ def snapshot(head):
         for folder in d:
             if folder != 'knowability_bridge' and f'{folder}/README.md' not in titles:
                 raise ValueError('Missing entry for '+folder)
-    return dict(head=head, folders=areas, files=dict(catalog), titles=titles, gates=rows)
+    result = dict(head=head, folders=areas, files=dict(catalog), titles=titles, gates=rows)
+    if BROWSE in catalog:
+        result['readerTopics'] = reader_topics(data, catalog)
+    return result
 
 
 def encode(data):
