@@ -1,0 +1,32 @@
+{
+  "scope": "QCAT_HOLO/compass_primon",
+  "objective": "Reduce the paid observations needed to return every identifiable decision and abstain exactly at unresolved aliases in six blind finite panels. Protect each panel and expose computational overhead separately.",
+  "metric": "Total instrument batches for three exhaustive shuffled catalogues per panel including both spin reference calibrations per setting. Matched correctness and six diagnostic reads per case. No currency exchange between domains.",
+  "direction": "min",
+  "mechanism": "Exact adaptive decision tree over indistinguishability classes with finite response alphabets and a predicted outcome distribution committed at every internal node.",
+  "baseline": "Per catalogue minimum of optimal fixed priority with early stopping and redundant-test skipping, adaptive one-step resolution, adaptive cross-label separation, and a direct domain rule.",
+  "baseline_reason": "Exhaust all 720 fixed priorities and allow conditional skips. Adaptive greedy and direct controls can already exploit early stopping and the physical structure. Charge the best complete alternative per catalogue even if selected retrospectively.",
+  "prediction": "At least one fewer paid observation per catalogue on average in every panel, with identical final coverage, valid corrections and all costs within cap.",
+  "falsifier": "Any panel saving below three batches, failed intervention, unsupported answer, leakage, missed ambiguity or revision, calibration failure or cost overrun stops the mechanism. No local tuning.",
+  "intervention": "Total paid calls saved over the optimal fixed order with early stopping and constant tests skipped, disabling outcome-driven reordering.",
+  "negative_control": "Count failures of permutation invariance of optimal value, withheld-probe abstention, forward calibration, and the correction oracle. Require zero.",
+  "uncertainty_method": "Exact call differences on the complete finite paired panels, conditional on the committed menus and identical sensor realizations. One draw per world. Report a separate per-batch and simultaneous finite-shot risk bound. No population extrapolation.",
+  "min_effect": 3,
+  "min_signal": 3,
+  "max_noise": 0,
+  "caps": {
+    "diagnostic reads per case": 6,
+    "total paid batches": 700,
+    "per-arm worker wall seconds": 120,
+    "per-arm peak RSS MiB": 512
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "spin-axis-cp01",
+    "spin-diagonal-cp01",
+    "prime-half-cp01",
+    "prime-quarter-cp01",
+    "storage-ring-cp01",
+    "storage-rack-cp01"
+  ]
+}
