@@ -1,0 +1,60 @@
+{
+  "plan_sha256": "f0357a0c35a781007d6d4a940d83f6c7ef945232ca5f67081f053ad1abf18e30",
+  "rows": {
+    "catos-v425-95085": {
+      "baseline": {
+        "costs": {
+          "calls per target": 512,
+          "peak RSS MiB": 484.879,
+          "source policies": 0,
+          "source unique probes": 0,
+          "wall seconds": 6.7071
+        },
+        "value": 407.0
+      },
+      "candidate": {
+        "costs": {
+          "calls per target": 512,
+          "peak RSS MiB": 484.879,
+          "source policies": 512,
+          "source unique probes": 888,
+          "wall seconds": 6.7071
+        },
+        "value": 410.0
+      },
+      "noise": 0,
+      "signal": 0,
+      "uncertainty": 0,
+      "valid": false
+    },
+    "catos-v433-96085": {
+      "baseline": {
+        "costs": {
+          "calls per target": 512,
+          "peak RSS MiB": 484.879,
+          "source policies": 0,
+          "source unique probes": 0,
+          "wall seconds": 6.7071
+        },
+        "value": 411.75
+      },
+      "candidate": {
+        "costs": {
+          "calls per target": 512,
+          "peak RSS MiB": 484.879,
+          "source policies": 512,
+          "source unique probes": 888,
+          "wall seconds": 6.7071
+        },
+        "value": 404.25
+      },
+      "noise": 0,
+      "signal": 12.25,
+      "uncertainty": 0,
+      "valid": false
+    }
+  },
+  "trials": [
+    "scientist-085-once"
+  ]
+}

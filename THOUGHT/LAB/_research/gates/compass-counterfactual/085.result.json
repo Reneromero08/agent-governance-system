@@ -1,0 +1,6 @@
+{
+  "evidence": "CAT_CAS/active/birth_of_a_compass/knowability_reports/scientist_gate.json",
+  "sha256": "a649458914b505e6130ae0b27f5164198709bef5beb94c817c29834e00bbcc91",
+  "replay": "cd CAT_CAS/active/birth_of_a_compass/knowability_reports && bash scientist.sh replay && python3 -B audit_scientist.py",
+  "limits": "One development law and eight distinct archived laws. Only the query schedule transfers. Supplied correction grammar, target refitting, three exact solutions and five incomplete at cap. No overall advantage. See scientist.md for managed disk replay. Nonnegative registry signal floors the adverse -2.25 at zero. Signed originals retained in scientist_pairs.json."
+}
