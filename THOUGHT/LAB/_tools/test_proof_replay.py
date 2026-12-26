@@ -10,6 +10,28 @@ from _tools import lab_inventory, proof_replay as proof
 
 
 class ProofTests(unittest.TestCase):
+    def test_history_is_explicit_and_cannot_certify_a_changed_checkout(self):
+        results = [dict(names=list(range(n)), axioms=list(range(n))) for n in (88, 92)]
+        with patch.object(proof, "inputs", side_effect=ValueError("Changed input")) as live, \
+                patch.object(lean_replay, "compiler", return_value="lean"), \
+                patch.object(verification, "reports", side_effect=results) as reports:
+            with self.assertRaisesRegex(ValueError, "Changed input"):
+                proof.verify("eigen")
+            reports.assert_not_called()
+            result = proof.verify("eigen-history")
+        live.assert_called_once_with(proof.LAB, proof.EIGEN)
+        self.assertEqual(result["lane"], "eigen-history")
+        self.assertIs(result["checkout_verified"], False)
+        self.assertEqual((result["historical"]["commit"], result["commit"]), (proof.PHASE29, proof.PHASE30))
+        self.assertEqual([c.kwargs["expected"] for c in reports.call_args_list], [88, 92])
+
+    def test_history_rejects_an_unverified_git_blob_before_compiling(self):
+        with patch.object(proof.subprocess, "check_output", return_value=b"wrong"), \
+                patch.object(lean_replay, "compiler") as compiler:
+            with self.assertRaisesRegex(ValueError, "historical source drift at " + proof.PHASE30):
+                proof.verify("eigen-history")
+            compiler.assert_not_called()
+
     def test_boundary_history_requires_both_exact_pins_and_retains_all_reports(self):
         current = inputs(proof.LAB, proof.EIGEN)[proof.BOUNDARY]
         first = dict(names=list(range(88)), axioms=list(range(88)))

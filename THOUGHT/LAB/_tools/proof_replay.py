@@ -21,7 +21,7 @@ QCAT = {
 }
 PHASE29 = "828a386eafe9a769bcca17f5d838a8958370b60b"
 PHASE29_SHA = "3030a75cfcdceb4c466a1d9f7ebb2a58d43becfe66c9af431910b7ffef502c5e"
-# Phase 30 at 1ea3aec43 adds four declarations. Keep the historical pin independently.
+PHASE30 = "1ea3aec43d6a9d6f073c3f76eb21e8b5fe6e617b"
 EIGEN = {BOUNDARY: "b8b513d0fded5daea70844d344096a992d6b26a7e00e6862b35670cc9209e248"}
 SECOND = "QCAT_HOLO/wave2/qcat_v2_multitile_happy"
 QCAT2 = {
@@ -55,15 +55,20 @@ def qcat_blocks(data, result, lane="qcat"):
     return compare_blocks(lane, blocks, callbacks)
 
 
+def _boundary_blob(revision, digest):
+    data = subprocess.check_output(
+        ["git", "cat-file", "blob", f"{revision}:THOUGHT/LAB/{BOUNDARY}"], cwd=LAB)
+    if sha256(data).hexdigest() != digest:
+        raise ValueError(f"Boundary Law historical source drift at {revision}")
+    return data
+
+
 def eigen_reports(binary, current):
     """Require both reviewed sources and every original name and axiom list in order."""
     verification.require_checks()
     if sha256(current).hexdigest() != EIGEN[BOUNDARY]:
         raise ValueError("Boundary Law live source drift")
-    old = subprocess.check_output(
-        ["git", "cat-file", "blob", f"{PHASE29}:THOUGHT/LAB/{BOUNDARY}"], cwd=LAB)
-    if sha256(old).hexdigest() != PHASE29_SHA:
-        raise ValueError("Boundary Law historical source drift")
+    old = _boundary_blob(PHASE29, PHASE29_SHA)
     first = verification.reports(binary, old, expected=88)
     latest = verification.reports(binary, current, expected=92)
     for key in ("names", "axioms"):
@@ -74,6 +79,11 @@ def eigen_reports(binary, current):
 
 def verify(lane):
     verification.require_checks()
+    if lane == "eigen-history":
+        data = _boundary_blob(PHASE30, EIGEN[BOUNDARY])
+        report = eigen_reports(lean_replay.compiler("4.37.1"), data)
+        return dict(lane=lane, lean="4.37.1", measurements=0, commit=PHASE30,
+                    checkout_verified=False, **report)
     pins = LANES[lane]
     data = inputs(LAB, pins)
     binary = lean_replay.compiler("4.37.1")
@@ -94,12 +104,16 @@ def verify(lane):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("lane", choices=LANES)
+    parser.add_argument("lane", choices=(*LANES, "eigen-history"))
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     result = verify(args.lane)
     if args.json:
         print(json.dumps(result, indent=2))
+    elif args.lane == "eigen-history":
+        past = result["historical"]
+        print(f"eigen-history | {past['commit']} ({len(past['names'])}) -> "
+              f"{result['commit']} ({len(result['names'])}) | strict Lean reports | checkout unchecked")
     else:
         print(f"{args.lane} | {len(result['names'])} strict Lean reports | "
               f"{result['wrapped']} wrapped | {result['measurements']} measurement blocks")
