@@ -50,12 +50,17 @@ from .closure_geometry_v5 import (
 from .field_lift_m_m_v5 import verify_track1_field_lift_obstruction_suite
 from .holo_v5 import HoloDriveV5
 from .proof_v5 import (
+    PINNED_LEAN_VERSION,
     attach_proof_bundle,
+    find_verified_lean_binary,
     generate_ed25519_keypair,
     sign_holo_drive,
+    validate_lean_receipt,
     verify_holo_proof_and_signature,
+    verify_lean_source_file,
 )
-from .spec_v5 import resolve_compress_codec
+from .records_v5 import HoloIntegrityError
+from .spec_v5 import HFS5_TAMPER_DETECTED, resolve_compress_codec
 from .synergy_t5_t10_v5 import (
     run_real_primon_lfunction_mobius_audit,
     run_t5_t10_catalytic_synergy_audit,
@@ -97,12 +102,11 @@ _CATOS_V437_ALT8_CODES = (0x0, 0x218800, 0x250040, 0x168840, 0x120210, 0x3B1210,
 
 
 def _find_lean_bin(explicit: Optional[Path] = None) -> Optional[Path]:
-    if explicit is not None and Path(explicit).exists():
-        return Path(explicit)
-    if _DEFAULT_LEAN_BIN.exists():
-        return _DEFAULT_LEAN_BIN
-    found = shutil.which("lean")
-    return Path(found) if found else None
+    return find_verified_lean_binary(
+        explicit=explicit,
+        expected_version=PINNED_LEAN_VERSION,
+        fallback_candidates=(_DEFAULT_LEAN_BIN,),
+    )
 
 
 def _det_f2_batch(matrices: np.ndarray) -> np.ndarray:
@@ -1506,104 +1510,92 @@ def verify_boundary_law_lean(
     lean_bin: Optional[Path] = None,
     run_compiler: bool = True,
 ) -> Dict[str, Any]:
-    """Static + live Lean 4.37.1 kernel verification and axiom audit of `boundary_law_v5.lean`."""
+    """Static + live Lean 4.37.1 kernel verification and axiom audit of `boundary_law_v5.lean`.
+
+    Fail-closed (`INV-018`): never returns `ok=True` when `run_compiler=False` or when a
+    verified Lean 4.37.1 binary is unavailable or fails.
+    """
     lp = Path(lean_path) if lean_path is not None else _DEFAULT_LEAN_FILE
     if not lp.exists():
         raise FileNotFoundError(f"Lean source not found: {lp}")
-    raw_bytes = lp.read_bytes()
-    text = raw_bytes.decode("utf-8")
-    non_ascii = sum(1 for b in raw_bytes if b > 127)
-    sha256_hex = hashlib.sha256(raw_bytes).hexdigest()
 
-    stripped = re.sub(r"/\-.*?\-/", "", text, flags=re.S)
-    stripped = re.sub(r"--[^\n]*", "", stripped)
-    zero_sorry = not bool(re.search(r"\bsorry\b", stripped))
-    zero_native_decide = not bool(re.search(r"\bnative_decide\b", stripped))
-    zero_bv_decide = not bool(re.search(r"\bbv_decide\b", stripped))
-    declared_theorems = re.findall(r"(?m)^theorem\s+([A-Za-z0-9_']+)", stripped)
-
-    lbin = _find_lean_bin(lean_bin) if run_compiler else None
-    if lbin is None:
+    if run_compiler is not True:
+        raw_bytes = lp.read_bytes()
+        non_ascii = sum(1 for b in raw_bytes if b > 127)
+        sha256_hex = hashlib.sha256(raw_bytes).hexdigest()
         return {
             "lean_file": str(lp),
+            "lean_bin": None,
+            "lean_toolchain": PINNED_LEAN_VERSION,
+            "lean_version": None,
             "sha256": sha256_hex,
+            "source_sha256": sha256_hex,
+            "elapsed_sec": 0.0,
+            "returncode": None,
+            "stderr_lines": [],
+            "warning_count": None,
             "non_ascii_bytes": non_ascii,
-            "zero_sorry": zero_sorry,
-            "zero_native_decide": zero_native_decide,
-            "zero_bv_decide": zero_bv_decide,
-            "n_declared_theorems": len(declared_theorems),
+            "zero_sorry": False,
+            "zero_native_decide": False,
+            "zero_bv_decide": False,
+            "forbidden_source_constructs": [],
+            "n_declared_theorems": 0,
+            "n_theorems": 0,
+            "n_axiom_reports": 0,
+            "zero_sorryAx": False,
+            "zero_nonstandard_axioms": False,
+            "axioms_allowed": ["Classical.choice", "Quot.sound", "propext"],
+            "forbidden_axioms": [],
+            "axiom_reports": [],
+            "parse_errors": ["Lean 4.37.1 compiler execution is mandatory (run_compiler=False rejected)"],
             "lean_executed": False,
-            "ok": bool(non_ascii == 0 and zero_sorry and zero_native_decide and zero_bv_decide and len(declared_theorems) >= 96),
+            "ok": False,
+            "error": "Lean 4.37.1 compiler execution is mandatory (run_compiler=False rejected)",
         }
 
-    t0 = time.perf_counter()
-    proc = subprocess.run(
-        [str(lbin), str(lp)],
-        capture_output=True,
-        text=True,
-        check=False,
-        timeout=90.0,
+    lbin = _find_lean_bin(lean_bin)
+    if lbin is None:
+        raw_bytes = lp.read_bytes()
+        non_ascii = sum(1 for b in raw_bytes if b > 127)
+        sha256_hex = hashlib.sha256(raw_bytes).hexdigest()
+        return {
+            "lean_file": str(lp),
+            "lean_bin": None,
+            "lean_toolchain": PINNED_LEAN_VERSION,
+            "lean_version": None,
+            "sha256": sha256_hex,
+            "source_sha256": sha256_hex,
+            "elapsed_sec": 0.0,
+            "returncode": None,
+            "stderr_lines": [],
+            "warning_count": None,
+            "non_ascii_bytes": non_ascii,
+            "zero_sorry": False,
+            "zero_native_decide": False,
+            "zero_bv_decide": False,
+            "forbidden_source_constructs": [],
+            "n_declared_theorems": 0,
+            "n_theorems": 0,
+            "n_axiom_reports": 0,
+            "zero_sorryAx": False,
+            "zero_nonstandard_axioms": False,
+            "axioms_allowed": ["Classical.choice", "Quot.sound", "propext"],
+            "forbidden_axioms": [],
+            "axiom_reports": [],
+            "parse_errors": [f"Verified Lean {PINNED_LEAN_VERSION} binary unavailable"],
+            "lean_executed": False,
+            "ok": False,
+            "error": f"Verified Lean {PINNED_LEAN_VERSION} binary unavailable",
+        }
+
+    return verify_lean_source_file(
+        lp,
+        lean_bin=lbin,
+        expected_version=PINNED_LEAN_VERSION,
+        min_theorems=96,
+        timeout_sec=120.0,
+        fallback_candidates=(_DEFAULT_LEAN_BIN,),
     )
-    elapsed = round(time.perf_counter() - t0, 3)
-    stdout_lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
-    stderr_lines = [ln.strip() for ln in proc.stderr.splitlines() if ln.strip()]
-    warning_lines = [ln for ln in stdout_lines + stderr_lines if "warning:" in ln]
-
-    axiom_reports: List[str] = []
-    cur = ""
-    for ln in stdout_lines:
-        if ln.startswith("'UnifiedBoundaryLawV5."):
-            if cur:
-                axiom_reports.append(cur)
-            cur = ln
-        elif cur:
-            cur = cur + " " + ln
-    if cur:
-        axiom_reports.append(cur)
-
-    has_sorry_ax = any("sorryAx" in r for r in axiom_reports)
-    has_nonstandard_ax = False
-    allowed = {"propext", "Classical.choice", "Quot.sound"}
-    for rep in axiom_reports:
-        m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", rep)
-        if m:
-            toks = {t.strip() for t in m.group(1).split(",") if t.strip()}
-            if not toks.issubset(allowed):
-                has_nonstandard_ax = True
-
-    ok = bool(
-        proc.returncode == 0
-        and len(stderr_lines) == 0
-        and len(warning_lines) == 0
-        and non_ascii == 0
-        and zero_sorry
-        and zero_native_decide
-        and zero_bv_decide
-        and not has_sorry_ax
-        and not has_nonstandard_ax
-        and len(declared_theorems) >= 96
-        and len(axiom_reports) >= 96
-    )
-    return {
-        "lean_file": str(lp),
-        "lean_bin": str(lbin),
-        "sha256": sha256_hex,
-        "elapsed_sec": elapsed,
-        "returncode": proc.returncode,
-        "stderr_lines": stderr_lines,
-        "warning_count": len(warning_lines),
-        "non_ascii_bytes": non_ascii,
-        "zero_sorry": zero_sorry,
-        "zero_native_decide": zero_native_decide,
-        "zero_bv_decide": zero_bv_decide,
-        "n_declared_theorems": len(declared_theorems),
-        "n_axiom_reports": len(axiom_reports),
-        "zero_sorryAx": not has_sorry_ax,
-        "zero_nonstandard_axioms": not has_nonstandard_ax,
-        "axiom_reports": axiom_reports,
-        "lean_executed": True,
-        "ok": ok,
-    }
 
 
 def verify_unified_boundary_law(
@@ -1613,7 +1605,7 @@ def verify_unified_boundary_law(
     n_f7_samples: int = 300_000,
 ) -> Dict[str, Any]:
     """Execute the complete Track-3 Unified Boundary-Crossing Law audit across:
-      - Pure zero-Mathlib Lean 4.37.1 formal core (48/48 theorems)
+      - Pure zero-Mathlib Lean 4.37.1 formal core (96/96 theorems, mandatory live execution)
       - Law I:   Parity / Quadrature symmetry obstruction
       - Law II:  Four-point taxonomy, universal MET_4=CUT_4, & end-to-end Grain PGL(2,7)
       - Law III: Closure Extremality, universal Gibbs/KL & all-n Mobius wall, CatOS v4.36/v4.37,
@@ -1621,8 +1613,23 @@ def verify_unified_boundary_law(
       - Law IV:  Structured entropy primacy + arbitrary-dim SNF & scale-invariant height
       - Law V:   Any-K, any-D vector CAT(0) barycenter global optimality & strict uniqueness
     """
+    if run_lean is not True:
+        raise ValueError(
+            "run_lean=False is forbidden: HOLO v5 boundary-law verification requires live Lean 4.37.1 execution"
+        )
     t0 = time.perf_counter()
-    lean_res = verify_boundary_law_lean(run_compiler=run_lean)
+    lean_res = verify_boundary_law_lean(run_compiler=True)
+    if not (lean_res.get("ok") is True and lean_res.get("lean_executed") is True):
+        return {
+            "schema": "hfs5.phase23.unified_boundary_law_audit.v8",
+            "ok": False,
+            "lean_verified": False,
+            "c_wall_0_to_4_crossed": False,
+            "elapsed_sec": round(time.perf_counter() - t0, 3),
+            "error": lean_res.get("error") or "Live Lean 4.37.1 verification failed",
+            "lean_437_formal_core": lean_res,
+            "laws": {},
+        }
 
     fp = run_four_point_dictionary(n_random_metrics=40, seed=seed)
     census = run_cross_lane_defect_census(seed=seed)
@@ -1692,10 +1699,19 @@ def verify_unified_boundary_law(
         and cat0["sequential_non_associativity_frob"] > 1.0
     )
 
-    all_ok = bool(lean_res["ok"] and law1_ok and law2_ok and law3_ok and law4_ok and law5_ok)
+    all_ok = bool(
+        lean_res.get("ok") is True
+        and lean_res.get("lean_executed") is True
+        and law1_ok
+        and law2_ok
+        and law3_ok
+        and law4_ok
+        and law5_ok
+    )
     return {
         "schema": "hfs5.phase23.unified_boundary_law_audit.v8",
         "ok": all_ok,
+        "lean_verified": bool(lean_res.get("ok") is True and lean_res.get("lean_executed") is True),
         "c_wall_0_to_4_crossed": False,
         "elapsed_sec": round(time.perf_counter() - t0, 3),
         "lean_437_formal_core": lean_res,
@@ -1753,23 +1769,30 @@ def seal_boundary_law_proof_cartridge(
     codec: str = "auto",
     n_f7_samples: int = 300_000,
 ) -> Dict[str, Any]:
-    """Verify all 5 Boundary-Crossing Laws (48/48 Lean 4.37.1 + empirical falsifiers +
+    """Verify all 5 Boundary-Crossing Laws (96/96 live Lean 4.37.1 + empirical falsifiers +
     CatOS v4.36/v4.37 & F_5/F_7 E_4/E_5 ladder) and seal them into an Ed25519-signed
     Proof-Carrying `.holo` v5 Envelope verified end-to-end."""
+    if run_lean is not True:
+        raise ValueError(
+            "Refusing to seal proof cartridge with run_lean=False: live Lean 4.37.1 verification is mandatory"
+        )
     audit = verify_unified_boundary_law(
-        run_lean=run_lean,
+        run_lean=True,
         n_mc=n_mc,
         seed=seed,
         n_f7_samples=n_f7_samples,
     )
-    if not audit["ok"]:
-        raise RuntimeError("Refusing to seal proof cartridge: unified boundary law verification failed")
+    lean_core = audit.get("lean_437_formal_core") or {}
+    if not (audit.get("ok") is True and lean_core.get("ok") is True and lean_core.get("lean_executed") is True):
+        raise RuntimeError(
+            f"Refusing to seal proof cartridge: live Lean 4.37.1 verification failed "
+            f"({lean_core.get('error') or audit.get('error') or 'audit ok=False'})"
+        )
 
     if privkey_pem is None or pubkey_pem is None:
         privkey_pem, pubkey_pem = generate_ed25519_keypair()
 
     out_p = Path(out_holo)
-    lean_core = audit["lean_437_formal_core"]
     drv = HoloDriveV5.create(
         out_p,
         note="Track-3 Unified Boundary-Crossing Law v16 (96/96 Lean 4.37.1) Proof-Carrying Cartridge",
@@ -1805,12 +1828,23 @@ def seal_boundary_law_proof_cartridge(
                 "C-Wall 0..4 remain OPEN."
             ),
             lean_receipt={
-                "lean_toolchain": "4.37.1",
+                "lean_toolchain": lean_core["lean_toolchain"],
+                "lean_version": lean_core["lean_version"],
                 "source_sha256": lean_core["sha256"],
                 "n_theorems": lean_core["n_declared_theorems"],
-                "axioms_allowed": ["propext", "Classical.choice", "Quot.sound"],
-                "forbidden_axioms": [],
-                "lean_executed": lean_core["lean_executed"],
+                "n_axiom_reports": lean_core["n_axiom_reports"],
+                "returncode": lean_core["returncode"],
+                "warning_count": lean_core["warning_count"],
+                "non_ascii_bytes": lean_core["non_ascii_bytes"],
+                "zero_sorry": lean_core["zero_sorry"],
+                "zero_native_decide": lean_core["zero_native_decide"],
+                "zero_bv_decide": lean_core["zero_bv_decide"],
+                "zero_sorryAx": lean_core["zero_sorryAx"],
+                "zero_nonstandard_axioms": lean_core["zero_nonstandard_axioms"],
+                "axioms_allowed": ["Classical.choice", "Quot.sound", "propext"],
+                "forbidden_axioms": list(lean_core["forbidden_axioms"]),
+                "lean_executed": True,
+                "ok": True,
             },
             negative_controls=[
                 {"name": "law1_parity_quadrature", "passed": bool(audit["laws"]["law1_parity_quadrature_obstruction"]["ok"])},
@@ -1827,6 +1861,9 @@ def seal_boundary_law_proof_cartridge(
             ],
             replay_command="PYTHONPATH=THOUGHT/LAB .venv-linux/bin/python -B -m EIGEN_HOLO.holo.container.cli boundary-law",
             extra_artifacts={"lean_file": "boundary_law_v5.lean"},
+            require_lean_verified=True,
+            expected_lean_version=PINNED_LEAN_VERSION,
+            min_lean_theorems=96,
         )
         drv.append_verified_episode(
             {
@@ -1834,6 +1871,7 @@ def seal_boundary_law_proof_cartridge(
                 "kind": "unified_boundary_law_v5",
                 "n_lean_theorems": lean_core["n_declared_theorems"],
                 "lean_sha256": lean_core["sha256"],
+                "lean_executed": True,
                 "all_5_laws_ok": True,
                 "catos_v436_bridge_ok": True,
                 "catos_v437_bridge_ok": True,
@@ -1853,16 +1891,32 @@ def seal_boundary_law_proof_cartridge(
         signer_id=signer_id,
         note="Signed Track-3 Unified Boundary-Crossing Law v16 (96/96 Lean) proof-carrying .holo v5 cartridge",
     )
-    verify_res = verify_holo_proof_and_signature(out_p, pubkey_pem)
+    verify_res = verify_holo_proof_and_signature(
+        out_p,
+        pubkey_pem,
+        require_proof_bundle=True,
+        require_lean_verified=True,
+        expected_lean_version=PINNED_LEAN_VERSION,
+        expected_lean_source_sha256=lean_core["sha256"],
+        min_lean_theorems=96,
+    )
     pb = verify_res.get("proof_bundle") or {}
+    pb_verified = bool(
+        pb.get("controls_all_passed") is True
+        and pb.get("lean_verified") is True
+        and pb.get("lean_executed") is True
+        and len(pb.get("forbidden_axioms", [])) == 0
+    )
     return {
-        "ok": bool(verify_res["ok"]),
+        "ok": bool(verify_res["ok"] and pb_verified),
         "schema": "hfs5.phase31.boundary_law_proof_cartridge.v16",
         "out_holo": str(out_p),
         "bytes": out_p.stat().st_size,
         "signed_super_root_sha256": sign_res["signed_target_super_root_sha256"],
         "signature_verified": bool(verify_res["signature_valid"]),
-        "proof_bundle_verified": bool(pb.get("controls_all_passed") and len(pb.get("forbidden_axioms", [])) == 0),
+        "proof_bundle_verified": pb_verified,
+        "lean_verified": True,
+        "lean_executed": True,
         "proof_bundle": pb,
         "audit": audit,
     }
@@ -1871,36 +1925,92 @@ def seal_boundary_law_proof_cartridge(
 def load_and_verify_boundary_law_cartridge(
     holo_path: Path,
     pubkey_pem: bytes,
+    *,
+    verify_source_sha256: bool = True,
+    expected_lean_source_sha256: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Fail-closed loader for an Ed25519-signed Track-3 Proof-Carrying `.holo` v5 Cartridge.
 
     Verifies:
       1. Ed25519 asymmetric signature over the Merkle super-root (`verify_holo_proof_and_signature`)
-      2. Lean 4.37.1 proof-bundle axiom audit (0 forbidden axioms, all negative controls passed)
-      3. Full HFS5 Merkle integrity (`full_audit()`) and embedded `audit_json` + witness tensors.
-    Raises `ValueError` on any cryptographic, Merkle, or proof-bundle failure.
+      2. Mandatory live Lean 4.37.1 proof-bundle execution receipt (0 warnings, 0 forbidden axioms,
+         96/96 axiom reports, matching `boundary_law_v5.lean` SHA-256, and all negative controls passed)
+      3. Full HFS5 Merkle integrity (`full_audit()`) and cross-consistent embedded `audit_json` + witness tensors.
+    Raises `HoloIntegrityError` (a `ValueError` subclass) on any cryptographic, Merkle, or Lean proof failure.
     """
     p = Path(holo_path)
-    vres = verify_holo_proof_and_signature(p, pubkey_pem)
+    exp_sha = expected_lean_source_sha256
+    if exp_sha is None and verify_source_sha256:
+        if not _DEFAULT_LEAN_FILE.is_file():
+            raise HoloIntegrityError(
+                f"Cannot verify boundary-law source SHA-256: missing {_DEFAULT_LEAN_FILE}",
+                rc=HFS5_TAMPER_DETECTED,
+            )
+        exp_sha = hashlib.sha256(_DEFAULT_LEAN_FILE.read_bytes()).hexdigest()
+
+    vres = verify_holo_proof_and_signature(
+        p,
+        pubkey_pem,
+        require_proof_bundle=True,
+        require_lean_verified=True,
+        expected_lean_version=PINNED_LEAN_VERSION,
+        expected_lean_source_sha256=exp_sha,
+        min_lean_theorems=96,
+    )
     pb = vres.get("proof_bundle") or {}
-    pb_ok = bool(pb.get("controls_all_passed") and len(pb.get("forbidden_axioms", [])) == 0)
-    if not (vres.get("ok") and vres.get("signature_valid") and pb_ok):
-        raise ValueError(
+    pb_ok = bool(
+        pb.get("controls_all_passed") is True
+        and pb.get("lean_verified") is True
+        and pb.get("lean_executed") is True
+        and len(pb.get("forbidden_axioms", [])) == 0
+    )
+    if not (vres.get("ok") is True and vres.get("signature_valid") is True and pb_ok):
+        raise HoloIntegrityError(
             f"Boundary-law cartridge failed cryptographic/proof verification: "
-            f"ok={vres.get('ok')} sig={vres.get('signature_valid')} proof={pb_ok}"
+            f"ok={vres.get('ok')} sig={vres.get('signature_valid')} proof={pb_ok}",
+            rc=HFS5_TAMPER_DETECTED,
         )
 
     drv, _mount_info = HoloDriveV5.mount(p, full_audit=True)
     try:
         full_audit = drv.full_audit()
         if not full_audit.get("ok"):
-            raise ValueError("Boundary-law cartridge failed HFS5 Merkle full_audit()")
+            raise HoloIntegrityError(
+                "Boundary-law cartridge failed HFS5 Merkle full_audit()",
+                rc=HFS5_TAMPER_DETECTED,
+            )
         raw_audit = drv.get_slot("boundary_law", "audit_json")
         if raw_audit is None:
-            raise ValueError("Boundary-law cartridge missing required boundary_law/audit_json slot")
+            raise HoloIntegrityError(
+                "Boundary-law cartridge missing required boundary_law/audit_json slot",
+                rc=HFS5_TAMPER_DETECTED,
+            )
         audit = json.loads(raw_audit.decode("utf-8"))
-        if not audit.get("ok"):
-            raise ValueError("Embedded boundary-law audit reports ok=False")
+        if audit.get("ok") is not True:
+            raise HoloIntegrityError(
+                "Embedded boundary-law audit reports ok=False",
+                rc=HFS5_TAMPER_DETECTED,
+            )
+        lean_core = audit.get("lean_437_formal_core")
+        lean_checked = validate_lean_receipt(
+            lean_core,
+            expected_version=PINNED_LEAN_VERSION,
+            expected_source_sha256=exp_sha,
+            min_theorems=96,
+        )
+        if (
+            pb.get("source_sha256") != lean_checked["source_sha256"]
+            or int(pb.get("n_theorems", 0)) != lean_checked["n_theorems"]
+        ):
+            raise HoloIntegrityError(
+                "Proof bundle Lean receipt disagrees with embedded boundary_law/audit_json",
+                rc=HFS5_TAMPER_DETECTED,
+            )
+        if int(pb.get("n_negative_controls", 0)) < 11:
+            raise HoloIntegrityError(
+                f"Boundary-law cartridge has too few negative controls: {pb.get('n_negative_controls')}",
+                rc=HFS5_TAMPER_DETECTED,
+            )
         witness_tensors: Dict[str, List[int]] = {}
         for tname in (
             "boundary_law.witness_B_lattice",
@@ -1913,15 +2023,18 @@ def load_and_verify_boundary_law_cartridge(
                 witness_tensors[tname] = list(arr.shape)
             except KeyError:
                 pass
-        lean_core = audit.get("lean_437_formal_core") or {}
         return {
             "ok": True,
             "path": str(p),
             "signature_verified": True,
             "proof_bundle_verified": True,
+            "lean_verified": True,
+            "lean_executed": True,
+            "lean_version": lean_checked["lean_version"],
             "proof_id": pb.get("proof_id", ""),
-            "n_lean_theorems": int(lean_core.get("n_declared_theorems", 0)),
-            "lean_sha256": str(lean_core.get("sha256", "")),
+            "n_lean_theorems": lean_checked["n_theorems"],
+            "n_axiom_reports": lean_checked["n_axiom_reports"],
+            "lean_sha256": lean_checked["source_sha256"],
             "n_controls_passed": int(pb.get("n_negative_controls", 0)),
             "c_wall_0_to_4_crossed": bool(audit.get("c_wall_0_to_4_crossed", False)),
             "witness_tensor_shapes": witness_tensors,

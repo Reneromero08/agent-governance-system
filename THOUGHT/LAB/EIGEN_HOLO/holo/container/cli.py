@@ -201,9 +201,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_sg.add_argument("--signer", type=str, required=True)
     p_sg.add_argument("--note", type=str, default="")
 
-    p_vs = sub.add_parser("verify-sig", help="Verify an HFS5 drive Ed25519 signature and sealed proof bundle")
+    p_vs = sub.add_parser("verify-sig", help="Verify an HFS5 drive Ed25519 signature and sealed Lean-verified proof bundle")
     p_vs.add_argument("path", type=Path)
     p_vs.add_argument("pubkey_pem", type=Path)
+    p_vs.add_argument("--require-proof", action="store_true", help="Fail closed if no Lean-verified proof bundle is attached")
 
     p_qr = sub.add_parser("qemu-rpc", help="Run live serial RPC commands on the hardware-paged bare-metal QEMU .holo tape machine")
     p_qr.add_argument("path", type=Path)
@@ -255,10 +256,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_atg = sub.add_parser("atg-audit", help="Run ATG Vol I Smith-Normal-Form height, Prop 11.48-11.50 Plucker-abc, and CatOS v4.35 kappa_3/autopsy checks")
 
-    p_bl = sub.add_parser("boundary-law", help="Verify all 5 Track-3 Unified Boundary-Crossing Laws (62/62 Lean 4.37.1 + falsifiers) and optionally seal Ed25519 proof cartridge")
+    p_bl = sub.add_parser("boundary-law", help="Verify all 5 Track-3 Unified Boundary-Crossing Laws (96/96 mandatory live Lean 4.37.1 + falsifiers) and optionally seal Ed25519 proof cartridge")
     p_bl.add_argument("--seal-out", type=Path, default=None)
     p_bl.add_argument("--n-mc", type=int, default=50)
-    p_bl.add_argument("--no-lean", action="store_true")
 
     p_c3 = sub.add_parser("compass-3layer", help="Run Phase-20 3-Layer Support-Normalized Top-Shell Compass benchmark (Cook-Mertz, CatOS, & Track-2 CAT(0) decoy rejection)")
     p_c3.add_argument("--seed", type=int, default=20261225)
@@ -305,6 +305,8 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
         res = inspect_holo(args.path, full_audit=args.full_audit)
     elif args.cmd == "verify":
         res = verify_holo(args.path)
+        print(json.dumps(res, indent=2, sort_keys=True))
+        return 0 if res.get("ok") is True else 1
     elif args.cmd == "scan":
         res = scan_holo_directory(args.root, limit=args.limit)
     elif args.cmd == "diff":
@@ -430,7 +432,13 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
     elif args.cmd == "sign":
         res = sign_holo_drive(args.path, args.privkey_pem.read_bytes(), signer_id=args.signer, note=args.note)
     elif args.cmd == "verify-sig":
-        res = verify_holo_proof_and_signature(args.path, args.pubkey_pem.read_bytes())
+        res = verify_holo_proof_and_signature(
+            args.path,
+            args.pubkey_pem.read_bytes(),
+            require_proof_bundle=args.require_proof,
+        )
+        print(json.dumps(res, indent=2, sort_keys=True))
+        return 0 if res.get("ok") is True else 1
     elif args.cmd == "qemu-rpc":
         res = run_qemu_tape_rpc(args.path, args.commands)
     elif args.cmd == "adelic-audit":
@@ -498,14 +506,20 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
         if args.seal_out is not None:
             res = seal_boundary_law_proof_cartridge(
                 args.seal_out,
-                run_lean=not args.no_lean,
+                run_lean=True,
                 n_mc=args.n_mc,
             )
         else:
             res = verify_unified_boundary_law(
-                run_lean=not args.no_lean,
+                run_lean=True,
                 n_mc=args.n_mc,
             )
+        print(json.dumps(res, indent=2, sort_keys=True))
+        lean_ok = bool(
+            res.get("lean_verified") is True
+            or (res.get("lean_437_formal_core") or {}).get("lean_executed") is True
+        )
+        return 0 if (res.get("ok") is True and lean_ok) else 1
     elif args.cmd == "compass-3layer":
         res = run_three_layer_support_normalized_compass_benchmark(
             seed=args.seed,

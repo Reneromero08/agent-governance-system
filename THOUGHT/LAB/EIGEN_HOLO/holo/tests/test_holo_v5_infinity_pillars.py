@@ -36,7 +36,9 @@ from EIGEN_HOLO.holo.container import (
     spc_decode_packet,
     spc_diff_codebooks,
     spc_encode_pointers,
+    verify_holo,
     verify_holo_proof_and_signature,
+    verify_lean_source_file,
 )
 from EIGEN_HOLO.holo.container.cli import run_cli
 from EIGEN_HOLO.holo.container.spec_v5 import HFS5_TAMPER_DETECTED
@@ -335,6 +337,19 @@ def test_pillar4_ed25519_proof_carrying_holo_and_tamper_attacks(tmp_path: Path) 
     priv_pem, pub_pem = generate_ed25519_keypair()
     _other_priv, other_pub = generate_ed25519_keypair()
 
+    # Run real pinned Lean 4.37.1 on a minimal standalone theorem to produce a genuine receipt
+    demo_lean = tmp_path / "demo_hfs5.lean"
+    demo_lean.write_text(
+        "theorem hfs5_demo_add : 1 + 1 = 2 := rfl\n"
+        "#print axioms hfs5_demo_add\n",
+        encoding="utf-8",
+    )
+    real_receipt = verify_lean_source_file(demo_lean)
+    assert real_receipt["ok"] is True
+    assert real_receipt["lean_executed"] is True
+    assert real_receipt["lean_version"] == "4.37.1"
+    assert real_receipt["n_axiom_reports"] == 1
+
     p = tmp_path / "signed_proof.holo"
     drv = HoloDriveV5.create(p, note="proof carrying artifact")
     try:
@@ -342,8 +357,8 @@ def test_pillar4_ed25519_proof_carrying_holo_and_tamper_attacks(tmp_path: Path) 
         attach_proof_bundle(
             drv,
             proof_id="KB151-HFS5-DEMO",
-            claim="All 40 pinned sources pass zero-forbidden-axiom Lean 4.37.1 check",
-            lean_receipt={"lean_toolchain": "leanprover/lean4:v4.37.1", "forbidden_axioms": []},
+            claim="Minimal theorem passes pinned zero-forbidden-axiom Lean 4.37.1 check",
+            lean_receipt=real_receipt,
             negative_controls=[{"name": "shuffled_null", "passed": True}, {"name": "orthogonal_noise", "passed": True}],
             replay_command="python -B -m pytest tests/test_holo_v5_infinity_pillars.py",
         )
@@ -354,10 +369,16 @@ def test_pillar4_ed25519_proof_carrying_holo_and_tamper_attacks(tmp_path: Path) 
     sres = sign_holo_drive(p, priv_pem, signer_id="neon-lab-authority", note="verified replay")
     assert sres["ok"] is True
 
-    vres = verify_holo_proof_and_signature(p, pub_pem)
+    vres = verify_holo_proof_and_signature(p, pub_pem, require_proof_bundle=True)
     assert vres["ok"] is True
     assert vres["signature_valid"] is True
-    assert vres["proof_bundle"]["lean_toolchain"] == "leanprover/lean4:v4.37.1"
+    assert vres["lean_verified"] is True
+    assert vres["proof_bundle"]["lean_executed"] is True
+    assert vres["proof_bundle"]["lean_version"] == "4.37.1"
+
+    hres = verify_holo(p)
+    assert hres["ok"] is True
+    assert hres["lean_verified"] is True
 
     # Attack 1: Wrong public key -> fail closed
     with pytest.raises(HoloIntegrityError) as exc1:
@@ -376,23 +397,140 @@ def test_pillar4_ed25519_proof_carrying_holo_and_tamper_attacks(tmp_path: Path) 
     with pytest.raises(HoloIntegrityError):
         verify_holo_proof_and_signature(p_mut, pub_pem)
 
-    # Attack 3: Forbidden axiom (`sorryAx`) -> fail closed even with valid Ed25519 signature!
+    # Attack 3: Forbidden axiom (`sorryAx`) -> rejected at attach, sign, verify-sig, and verify!
     p_bad_ax = tmp_path / "bad_axiom.holo"
     dax = HoloDriveV5.create(p_bad_ax, note="bad axiom")
     try:
+        with pytest.raises(HoloIntegrityError, match="forbidden axioms"):
+            attach_proof_bundle(
+                dax,
+                proof_id="BAD-AX",
+                claim="unproven",
+                lean_receipt={"lean_toolchain": "4.37.1", "forbidden_axioms": ["sorryAx"]},
+                negative_controls=[{"name": "ctrl", "passed": True}],
+            )
         attach_proof_bundle(
             dax,
             proof_id="BAD-AX",
             claim="unproven",
-            lean_receipt={"lean_toolchain": "v4.37.1", "forbidden_axioms": ["sorryAx"]},
+            lean_receipt={"lean_toolchain": "4.37.1", "forbidden_axioms": ["sorryAx"]},
             negative_controls=[{"name": "ctrl", "passed": True}],
+            require_lean_verified=False,
         )
         dax.commit(note="commit bad axiom")
     finally:
         dax.close()
-    sign_holo_drive(p_bad_ax, priv_pem, signer_id="neon")
+    with pytest.raises(HoloIntegrityError, match="forbidden axioms"):
+        sign_holo_drive(p_bad_ax, priv_pem, signer_id="neon")
+    sign_holo_drive(p_bad_ax, priv_pem, signer_id="neon", require_valid_proof_bundle=False)
     with pytest.raises(HoloIntegrityError, match="forbidden axioms"):
         verify_holo_proof_and_signature(p_bad_ax, pub_pem)
+    with pytest.raises(HoloIntegrityError, match="forbidden axioms"):
+        verify_holo(p_bad_ax)
+
+    # Attack 4: Missing or unexecuted Lean receipt -> fail closed everywhere!
+    for idx, bad_receipt in enumerate(
+        (
+            None,
+            {},
+            {"lean_toolchain": "4.37.1", "forbidden_axioms": []},
+            {**real_receipt, "lean_executed": False},
+            {**real_receipt, "ok": False},
+            {**real_receipt, "returncode": 1},
+            {**real_receipt, "warning_count": 1},
+            {**real_receipt, "zero_sorryAx": False},
+            {**real_receipt, "n_axiom_reports": 0},
+            {**real_receipt, "lean_toolchain": "4.9.0", "lean_version": "4.9.0"},
+            {**real_receipt, "source_sha256": "not-a-valid-sha", "sha256": "not-a-valid-sha"},
+        )
+    ):
+        p_bad = tmp_path / f"bad_receipt_{idx}.holo"
+        dbad = HoloDriveV5.create(p_bad, note=f"bad receipt {idx}")
+        try:
+            with pytest.raises(HoloIntegrityError) as e_att:
+                attach_proof_bundle(
+                    dbad,
+                    proof_id=f"BAD-REC-{idx}",
+                    claim="forged",
+                    lean_receipt=bad_receipt,
+                    negative_controls=[{"name": "ctrl", "passed": True}],
+                )
+            assert e_att.value.rc == HFS5_TAMPER_DETECTED
+            attach_proof_bundle(
+                dbad,
+                proof_id=f"BAD-REC-{idx}",
+                claim="forged",
+                lean_receipt=bad_receipt,
+                negative_controls=[{"name": "ctrl", "passed": True}],
+                require_lean_verified=False,
+            )
+            dbad.commit(note="forged commit")
+        finally:
+            dbad.close()
+        with pytest.raises(HoloIntegrityError):
+            sign_holo_drive(p_bad, priv_pem, signer_id="forger")
+        sign_holo_drive(p_bad, priv_pem, signer_id="forger", require_valid_proof_bundle=False)
+        with pytest.raises(HoloIntegrityError) as e_ver:
+            verify_holo_proof_and_signature(p_bad, pub_pem)
+        assert e_ver.value.rc == HFS5_TAMPER_DETECTED
+        with pytest.raises(HoloIntegrityError):
+            verify_holo(p_bad)
+
+    # Syntactically valid receipt with wrong source SHA fails pinned source check!
+    p_wrong_sha = tmp_path / "wrong_source_sha.holo"
+    dwsha = HoloDriveV5.create(p_wrong_sha, note="wrong source sha")
+    try:
+        attach_proof_bundle(
+            dwsha,
+            proof_id="WRONG-SHA",
+            claim="different lean source",
+            lean_receipt={**real_receipt, "source_sha256": "0" * 64, "sha256": "0" * 64},
+            negative_controls=[{"name": "ctrl", "passed": True}],
+        )
+        dwsha.commit(note="commit wrong source sha")
+    finally:
+        dwsha.close()
+    sign_holo_drive(p_wrong_sha, priv_pem, signer_id="forger")
+    with pytest.raises(HoloIntegrityError, match="source_sha256 mismatch"):
+        verify_holo_proof_and_signature(
+            p_wrong_sha,
+            pub_pem,
+            expected_lean_source_sha256=real_receipt["sha256"],
+        )
+
+    # Attack 5: Slot mutated inside signature commit (preserving target_gen+1 & parent_commit_id) -> fail closed!
+    p_slot_tamper = tmp_path / "slot_mutated_in_sig_commit.holo"
+    drv_st = HoloDriveV5.create(p_slot_tamper, note="slot tamper base")
+    try:
+        drv_st.put_slot("custom", "meta", b'{"clean": true}')
+        attach_proof_bundle(
+            drv_st,
+            proof_id="SLOT-PARITY",
+            claim="slot parity check",
+            lean_receipt=real_receipt,
+            negative_controls=[{"name": "ctrl", "passed": True}],
+        )
+        drv_st.commit(note="base gen")
+    finally:
+        drv_st.close()
+    p_signed_ref = tmp_path / "slot_signed_ref.holo"
+    p_signed_ref.write_bytes(p_slot_tamper.read_bytes())
+    sign_holo_drive(p_signed_ref, priv_pem, signer_id="neon-lab-authority")
+    d_ref, _ = HoloDriveV5.mount(p_signed_ref, full_audit=True)
+    try:
+        sig_slot_raw = d_ref.get_slot("__hfs5_sig__", "ed25519_sig")
+    finally:
+        d_ref.close()
+    assert sig_slot_raw is not None
+    d_atk, _ = HoloDriveV5.mount(p_slot_tamper, full_audit=True)
+    try:
+        d_atk.put_slot("__hfs5_sig__", "ed25519_sig", sig_slot_raw, compress=True)
+        d_atk.put_slot("custom", "meta", b'{"clean": false}')
+        d_atk.commit(note="replay sig with mutated non-sig slot")
+    finally:
+        d_atk.close()
+    with pytest.raises(HoloIntegrityError, match="Content mutated inside signature commit"):
+        verify_holo_proof_and_signature(p_slot_tamper, pub_pem)
 
 
 def test_pillar5_hardware_paged_qemu_rpc_tape_machine_and_cli(
@@ -429,6 +567,9 @@ def test_pillar5_hardware_paged_qemu_rpc_tape_machine_and_cli(
     assert run_cli(["verify-sig", str(p), str(p_pub)]) == 0
     out_vs = json.loads(capsys.readouterr().out)
     assert out_vs["signature_valid"] is True
+    assert out_vs["lean_verified"] is False
+    with pytest.raises(HoloIntegrityError, match="no sealed proof bundle"):
+        run_cli(["verify-sig", str(p), str(p_pub), "--require-proof"])
 
     if not qemu_toolchain_available():
         pytest.skip("QEMU toolchain unavailable")

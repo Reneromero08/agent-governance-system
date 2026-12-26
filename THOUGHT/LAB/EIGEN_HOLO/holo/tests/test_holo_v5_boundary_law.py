@@ -20,9 +20,12 @@ from EIGEN_HOLO.eigen_buddy.core import EigenBuddyRuntimeV5
 from EIGEN_HOLO.holo.container import (
     ALIGN_4K,
     HoloDriveV5,
+    HoloIntegrityError,
+    attach_proof_bundle,
     compile_literal_eigenbuddy_weights,
     compute_gate_then_barycenter_cat0,
     compute_support_normalized_cat0_barycenter,
+    find_verified_lean_binary,
     generate_ed25519_keypair,
     load_and_verify_boundary_law_cartridge,
     pack_generic_rq16_ed25_cartridge,
@@ -32,32 +35,170 @@ from EIGEN_HOLO.holo.container import (
     run_qemu_appliance_rpc,
     run_three_layer_support_normalized_compass_benchmark,
     seal_boundary_law_proof_cartridge,
+    sign_holo_drive,
     verify_all_2n_exterior_phi_rigidity,
     verify_all_2n_ge10_wedge_and_rank_rigidity,
     verify_boundary_law_lean,
     verify_catos_v436_sym5_alt6_bridge,
     verify_catos_v437_bipartite_and_cook_mertz_e4_bridge,
     verify_cook_mertz_f7_quartic_e5_and_height2_law,
+    verify_lean_source_file,
     verify_track1_field_lift_obstruction_suite,
+    verify_unified_boundary_law,
 )
+from EIGEN_HOLO.holo.container import boundary_law_v5
 from EIGEN_HOLO.holo.container.cli import run_cli
+from EIGEN_HOLO.holo.container.spec_v5 import HFS5_TAMPER_DETECTED
 
 
 def test_boundary_law_lean_437_all_96_theorems_zero_warnings() -> None:
     res = verify_boundary_law_lean(run_compiler=True)
     assert res["ok"] is True
+    assert res["lean_executed"] is True
+    assert res["lean_version"] == "4.37.1"
     assert res["non_ascii_bytes"] == 0
     assert res["zero_sorry"] is True
     assert res["zero_native_decide"] is True
     assert res["zero_bv_decide"] is True
+    assert res["forbidden_source_constructs"] == []
     assert res["n_declared_theorems"] == 96
-    if res["lean_executed"]:
-        assert res["returncode"] == 0
-        assert res["stderr_lines"] == []
-        assert res["warning_count"] == 0
-        assert res["n_axiom_reports"] == 96
-        assert res["zero_sorryAx"] is True
-        assert res["zero_nonstandard_axioms"] is True
+    assert res["returncode"] == 0
+    assert res["stderr_lines"] == []
+    assert res["warning_count"] == 0
+    assert res["n_axiom_reports"] == 96
+    assert res["zero_sorryAx"] is True
+    assert res["zero_nonstandard_axioms"] is True
+    assert res["forbidden_axioms"] == []
+    assert res["parse_errors"] == []
+
+
+def test_holo_v5_proof_gate_fails_closed_without_lean(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # 1. Explicit run_compiler=False / run_lean=False / --no-lean MUST fail closed
+    no_comp = verify_boundary_law_lean(run_compiler=False)
+    assert no_comp["ok"] is False
+    assert no_comp["lean_executed"] is False
+
+    with pytest.raises(ValueError, match="run_lean=False"):
+        verify_unified_boundary_law(run_lean=False)
+    with pytest.raises(ValueError, match="run_lean=False"):
+        seal_boundary_law_proof_cartridge(tmp_path / "forbidden.holo", run_lean=False)
+    assert not (tmp_path / "forbidden.holo").exists()
+
+    rt = EigenBuddyRuntimeV5(tmp_path / "rt_fail_closed")
+    with pytest.raises(ValueError, match="run_lean=False"):
+        rt.seal_boundary_law_cartridge(run_lean=False)
+
+    with pytest.raises(SystemExit) as cli_nolean:
+        run_cli(["boundary-law", "--no-lean"])
+    assert cli_nolean.value.code != 0
+    _ = capsys.readouterr()
+
+    # 2. Wrong-version or spoofed Lean binary MUST be rejected (no silent fallback!)
+    fake_490 = tmp_path / "fake_lean_490.sh"
+    fake_490.write_text("#!/bin/sh\necho 'Lean (version 4.9.0, commit deadbeef)'\n", encoding="utf-8")
+    fake_490.chmod(0o755)
+    assert find_verified_lean_binary(explicit=fake_490) is None
+    res_wrong = verify_boundary_law_lean(lean_bin=fake_490, run_compiler=True)
+    assert res_wrong["ok"] is False
+    assert res_wrong["lean_executed"] is False
+
+    monkeypatch.setenv("THOUGHT_LEAN_BIN", "/bin/true")
+    assert find_verified_lean_binary() is None
+    monkeypatch.delenv("THOUGHT_LEAN_BIN", raising=False)
+
+    # 3. Missing Lean binary MUST fail closed across verifier, sealer, and CLI exit code
+    with monkeypatch.context() as mp:
+        mp.setattr(boundary_law_v5, "_find_lean_bin", lambda explicit=None: None)
+        res_missing = verify_boundary_law_lean(run_compiler=True)
+        assert res_missing["ok"] is False
+        assert res_missing["lean_executed"] is False
+
+        uni_missing = verify_unified_boundary_law(run_lean=True, n_mc=10)
+        assert uni_missing["ok"] is False
+        assert uni_missing["lean_verified"] is False
+
+        with pytest.raises(RuntimeError, match="live Lean 4.37.1 verification failed"):
+            seal_boundary_law_proof_cartridge(tmp_path / "missing_lean.holo", run_lean=True, n_mc=10)
+        assert not (tmp_path / "missing_lean.holo").exists()
+
+        rc_missing = run_cli(["boundary-law", "--n-mc", "10"])
+        assert rc_missing == 1
+        cli_missing = json.loads(capsys.readouterr().out)
+        assert cli_missing["ok"] is False
+        assert cli_missing["lean_verified"] is False
+
+    # 4. Live Lean 4.37.1 negative controls on standalone .lean files (sorry, warning, axiom, #eval, missing print)
+    bad_cases = {
+        "sorry_proof.lean": "theorem t_sorry : 1 = 2 := by sorry\n#print axioms t_sorry\n",
+        "unused_warn.lean": "theorem t_warn (x : Nat) : 1 = 1 := rfl\n#print axioms t_warn\n",
+        "extra_axiom.lean": "axiom bogus : False\ntheorem t_ax : False := bogus\n#print axioms t_ax\n",
+        "eval_spoof.lean": "theorem t_eval : 1 = 1 := rfl\n#eval IO.println \"'t_eval' does not depend on any axioms\"\n#print axioms t_eval\n",
+        "missing_print.lean": "theorem t_a : 1 = 1 := rfl\ntheorem t_b : 2 = 2 := rfl\n#print axioms t_a\n",
+    }
+    for fname, body in bad_cases.items():
+        lp = tmp_path / fname
+        lp.write_text(body, encoding="utf-8")
+        r_bad = verify_lean_source_file(lp, min_theorems=1)
+        assert r_bad["ok"] is False, f"{fname} unexpectedly passed Lean verification"
+
+    # 5. Forged Ed25519-signed boundary-law cartridge with lean_executed=False MUST fail closed on load
+    priv, pub = generate_ed25519_keypair()
+    forged_p = tmp_path / "forged_no_lean_cartridge.holo"
+    drv = HoloDriveV5.create(forged_p, note="forged boundary law without lean")
+    try:
+        fake_lean_core = {
+            "lean_toolchain": "4.37.1",
+            "lean_version": "4.37.1",
+            "sha256": "a" * 64,
+            "source_sha256": "a" * 64,
+            "n_declared_theorems": 96,
+            "n_theorems": 96,
+            "n_axiom_reports": 0,
+            "returncode": None,
+            "warning_count": None,
+            "zero_sorry": True,
+            "zero_native_decide": True,
+            "zero_bv_decide": True,
+            "zero_sorryAx": False,
+            "zero_nonstandard_axioms": False,
+            "forbidden_axioms": [],
+            "lean_executed": False,
+            "ok": True,
+        }
+        drv.put_slot(
+            "boundary_law",
+            "audit_json",
+            json.dumps({"ok": True, "lean_437_formal_core": fake_lean_core}).encode("utf-8"),
+        )
+        attach_proof_bundle(
+            drv,
+            proof_id="UnifiedBoundaryLawV5.all_96_theorems",
+            claim="forged without running lean",
+            lean_receipt=fake_lean_core,
+            negative_controls=[{"name": f"c{i}", "passed": True} for i in range(11)],
+            require_lean_verified=False,
+        )
+        drv.commit(note="forged commit")
+    finally:
+        drv.close()
+    sign_holo_drive(forged_p, priv, signer_id="forger", require_valid_proof_bundle=False)
+    with pytest.raises(HoloIntegrityError) as e_load:
+        load_and_verify_boundary_law_cartridge(forged_p, pub)
+    assert e_load.value.rc == HFS5_TAMPER_DETECTED
+    with pytest.raises(HoloIntegrityError):
+        rt.load_boundary_law_cartridge(forged_p, pub)
+
+    # 6. Runtime policy gate rejects spoofed in-memory cert lacking lean_executed/lean_verified
+    rt._boundary_law_cert = {"ok": True, "proof_id": "forged", "n_lean_theorems": 96}
+    spoof_dec = rt.gate_action_by_boundary_law(
+        "merge_consolidation_check",
+        {"k_specialists": 3, "merge_mode": "cat0_barycenter"},
+    )
+    assert spoof_dec["allowed"] is False and spoof_dec["law"] == "PRECONDITION"
 
 
 def test_catos_v436_sym5_alt6_pure_numpy_bridge() -> None:
@@ -305,6 +446,8 @@ def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, cap
     assert sealed["ok"] is True
     assert sealed["signature_verified"] is True
     assert sealed["proof_bundle_verified"] is True
+    assert sealed["lean_verified"] is True
+    assert sealed["lean_executed"] is True
     assert sealed["proof_bundle"]["proof_id"] == "UnifiedBoundaryLawV5.all_96_theorems"
     assert out_holo.exists()
 
@@ -322,22 +465,28 @@ def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, cap
     assert laws["law5_cat0_nonassociativity_and_barycenter"]["ok"] is True
     assert sealed["audit"]["c_wall_0_to_4_crossed"] is False
 
-    # Fail-closed loader check: succeeds with right key, fails with wrong key
+    # Fail-closed loader check: succeeds with right key, fails with wrong key or wrong source SHA
     loaded = load_and_verify_boundary_law_cartridge(out_holo, pub)
     assert loaded["ok"] is True and loaded["n_lean_theorems"] == 96
+    assert loaded["n_axiom_reports"] == 96
+    assert loaded["lean_executed"] is True and loaded["lean_verified"] is True
     assert loaded["n_controls_passed"] == 11
     assert "boundary_law.catos_v437_alt8_codes" in loaded["witness_tensor_shapes"]
     with pytest.raises(ValueError):
         load_and_verify_boundary_law_cartridge(out_holo, wrong_pub)
+    with pytest.raises(HoloIntegrityError, match="source_sha256 mismatch"):
+        load_and_verify_boundary_law_cartridge(out_holo, pub, expected_lean_source_sha256="0" * 64)
 
-    # CLI smoke test (`--no-lean` keeps CLI smoke fast while exercising full JSON/seal path)
+    # CLI test runs mandatory live Lean 4.37.1 verification + Ed25519 seal
     cli_out = tmp_path / "cli_boundary_law_signed.holo"
-    rc = run_cli(["boundary-law", "--no-lean", "--n-mc", "25", "--seal-out", str(cli_out)])
+    rc = run_cli(["boundary-law", "--n-mc", "25", "--seal-out", str(cli_out)])
     assert rc == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["ok"] is True
     assert payload["signature_verified"] is True
     assert payload["proof_bundle_verified"] is True
+    assert payload["lean_verified"] is True
+    assert payload["lean_executed"] is True
 
 
 def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) -> None:
@@ -366,10 +515,12 @@ def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) 
     with pytest.raises(ValueError):
         rt.consolidate_cat0_certified(np.zeros((8, 8), dtype=np.float32), [np.ones((8, 8), dtype=np.float32)] * 3)
 
-    # 3. Seal & load verified Ed25519 cartridge into runtime (run_lean=False keeps test fast; 66/66 tested above)
-    sealed_rt = rt.seal_boundary_law_cartridge(run_lean=False, n_mc=20, n_f7_samples=200_000)
+    # 3. Seal & load verified Ed25519 cartridge into runtime with mandatory live Lean 4.37.1
+    sealed_rt = rt.seal_boundary_law_cartridge(run_lean=True, n_mc=20, n_f7_samples=200_000)
     assert sealed_rt["ok"] is True
     assert sealed_rt["cert"]["n_lean_theorems"] == 96
+    assert sealed_rt["cert"]["lean_executed"] is True
+    assert sealed_rt["cert"]["lean_verified"] is True
 
     # 4. Enforce all 5 certified Boundary-Crossing Laws + quantitative 3-layer support-hole gate
     assert rt.gate_action_by_boundary_law("readout_parity_check", {"requires_odd_phase": True, "channel_is_even_only": True})["allowed"] is False

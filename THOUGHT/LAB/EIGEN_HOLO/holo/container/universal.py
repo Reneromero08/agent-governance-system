@@ -22,6 +22,7 @@ import numpy as np
 
 from .codecs_v5 import put_image_fourier, put_image_pca
 from .holo_v5 import HoloDriveV5, HoloIntegrityError
+from .proof_v5 import PROOF_SLOT_GROUP, validate_proof_bundle_dict
 from .spec_v5 import ALIGN_4K, HFS5_MAGIC, HFS5_TAMPER_DETECTED, sha256_bytes, sha256_hex
 
 # HFS4 binary constants (read-only mirror of catos/v4/include/catos_holo_v4.h)
@@ -321,6 +322,11 @@ def verify_holo(path: Path) -> Dict[str, Any]:
         drv, _ = HoloDriveV5.mount(p, full_audit=True)
         try:
             res = drv.full_audit()
+            pb_raw = drv.get_slot(PROOF_SLOT_GROUP, "bundle_json")
+            if pb_raw is not None:
+                pb = json.loads(pb_raw.decode("ascii"))
+                res["proof_bundle"] = validate_proof_bundle_dict(pb, require_lean_verified=True)
+                res["lean_verified"] = True
             res["format"] = "hfs5"
             res["path"] = str(p)
             return res

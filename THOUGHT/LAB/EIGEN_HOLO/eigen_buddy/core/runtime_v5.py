@@ -304,9 +304,13 @@ class EigenBuddyRuntimeV5:
         n_mc: int = 30,
         n_f7_samples: int = 300_000,
     ) -> Dict[str, Any]:
-        """Verify all 5 Track-3 Boundary-Crossing Laws (48/48 Lean 4.37.1 + falsifiers),
+        """Verify all 5 Track-3 Boundary-Crossing Laws (96/96 mandatory live Lean 4.37.1 + falsifiers),
         seal an Ed25519-signed Proof-Carrying `.holo` v5 Cartridge in this workspace,
         and load it fail-closed into the active EigenBuddy runtime."""
+        if run_lean is not True:
+            raise ValueError(
+                "run_lean=False is forbidden: EigenBuddyRuntimeV5 requires live Lean 4.37.1 verification"
+            )
         if privkey_pem is None or pubkey_pem is None:
             privkey_pem, pubkey_pem = generate_ed25519_keypair()
         out_p = self.workspace_dir / filename
@@ -314,7 +318,7 @@ class EigenBuddyRuntimeV5:
             out_holo=out_p,
             privkey_pem=privkey_pem,
             pubkey_pem=pubkey_pem,
-            run_lean=run_lean,
+            run_lean=True,
             n_mc=n_mc,
             n_f7_samples=n_f7_samples,
         )
@@ -356,11 +360,17 @@ class EigenBuddyRuntimeV5:
           - `merge_consolidation_check` (Law V): blocks sequential pairwise merges for K >= 3
         """
         cert = self._boundary_law_cert
-        if cert is None or not cert.get("ok"):
+        if (
+            cert is None
+            or cert.get("ok") is not True
+            or cert.get("lean_verified") is not True
+            or cert.get("lean_executed") is not True
+            or int(cert.get("n_lean_theorems", 0)) < 96
+        ):
             return {
                 "allowed": False,
                 "law": "PRECONDITION",
-                "reason": "No verified Ed25519 Track-3 boundary-law cartridge loaded in runtime",
+                "reason": "No Lean-verified Ed25519 Track-3 boundary-law cartridge loaded in runtime",
             }
         proof_id = str(cert.get("proof_id", ""))
         n_thm = int(cert.get("n_lean_theorems", 0))

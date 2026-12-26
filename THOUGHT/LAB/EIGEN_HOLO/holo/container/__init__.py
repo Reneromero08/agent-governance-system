@@ -124,10 +124,16 @@ from .optics_v5 import (
     recover_erasure_holo_shards,
 )
 from .proof_v5 import (
+    PINNED_LEAN_VERSION,
     attach_proof_bundle,
+    find_verified_lean_binary,
     generate_ed25519_keypair,
     sign_holo_drive,
+    validate_lean_receipt,
+    validate_proof_bundle_dict,
     verify_holo_proof_and_signature,
+    verify_lean_binary_version,
+    verify_lean_source_file,
 )
 from .spc_v5 import (
     SpcCodebookMismatchError,
@@ -519,8 +525,14 @@ __all__ = [
     "verify_catos_v437_bipartite_and_cook_mertz_e4_bridge",
     "verify_cook_mertz_f7_quartic_e5_and_height2_law",
     "verify_grain_pgl2_7_isomorphism",
+    "PINNED_LEAN_VERSION",
+    "find_verified_lean_binary",
+    "validate_lean_receipt",
+    "validate_proof_bundle_dict",
     "verify_holo",
     "verify_holo_proof_and_signature",
+    "verify_lean_binary_version",
+    "verify_lean_source_file",
     "verify_m5_full_symmetry_and_mixed_rank_census",
     "verify_spc_handshake",
     "verify_stella_parity_control_and_amari_decomposition",
