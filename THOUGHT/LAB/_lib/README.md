@@ -7,6 +7,9 @@ and numerical conventions.
 
 ## Recording and replaying experiments
 
+Start with the [Lab templates](../_tools/templates/README.md) for new work.
+They include a plan, a report and runnable examples with synthetic inputs.
+
 For new measurements import `record`, `inputs` and `compare_blocks` from
 [_lib.experiments](experiments/__init__.py). The original
 [experiment_json](experiment_json.py) imports still work.
@@ -29,6 +32,24 @@ reports after checking every dependency with FormalGen. For an already
 pinned historical receipt, `check_record` checks its fields and
 `historical_lines` compares its stored first lines against live output.
 Keep full reports for new work. See the [replay commands](../_refactor/REPLAY_GUIDE.md#shared-proof-checks).
+
+For a new pinned standalone source use [proof.verify](verification/proof.py).
+Pass a root, source name, SHA-256, JSON name and expected declaration count.
+The default checks the full saved names and axiom lists. Use `check=False`
+only for the first capture at a fresh path.
+
+## Figures and Eigen Buddy
+
+[Figure](figures.py) draws on a 2× RGB canvas using the Compass DejaVu font
+and palette. `Figure.record(path)` compares PNG bytes. The
+[Hidden Euler replay](../_tools/figure_replay.py) checks a complete archived
+panel against pinned inputs. Pillow and the DejaVu font files affect the bytes.
+
+[Eigen Buddy inference](eigen_inference.py) shares the scalar V3 scorer,
+walk register and 14-feature ordering. Supply the lane's own `flux` callback.
+The standalone C-Wall harness forbids importing this library in candidates.
+Keep its existing rules and use [the parity check](../_tools/eigen_parity.py)
+when comparing implementations.
 
 ## Compass, NEO and Eigen numerics
 

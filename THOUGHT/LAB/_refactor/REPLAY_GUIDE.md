@@ -68,10 +68,13 @@ Add `--json` for the full ordered axiom lists, including wrapped lines.
 | `python3 -B -m _tools.proof_replay qcat` | Wave 1, ten live Lean reports and three exact measurement blocks in the recorded RNG order. No historical writer. |
 | `python3 -B -m _tools.proof_replay qcat2` | Wave 2, its ten live reports and three independent measurement blocks with the Wave 2 seed. |
 | `python3 -B -m _tools.proof_replay eigen` | Boundary Law v5, 88 live Lean reports. This checks the proof file only. |
+| `python -B -m _tools.lab run qcat-proofs` | Waves 1–5. Recompile 50 pinned declarations and print complete lists. No measurement rerun. |
+| `python -B -m _tools.lab run figure` | Reconstruct the Hidden Euler panel using the shared renderer and compare PNG bytes. |
+| `python -B -m _tools.lab run eigen-inference` | Seven scorers and four feature extractors on synthetic inputs, including draw counts and restored tapes. |
 | `ags-graph audit proofs --against QCAT_HOLO --json` | Locate personal Lean paths, local first-line parsers and assertion counts for review. |
 
-The QCAT writers recorded only the first lines of two wrapped reports
-in Wave 1 and seven in Wave 2.
+The original QCAT writers saved only the first line for 19 wrapped
+reports across Waves 1–5 (2, 7, 2, 5 and 3 respectively).
 The companion checks those exact lines and requires the full live reports
 to pass. It rejects optimized Python before executing the reviewed callbacks.
 The original writer remains historical. CatOS 443–446 use the same strict
@@ -208,6 +211,13 @@ Run `ags-graph audit holo` for a summary of tracked Compass records. Add
 declared input, graph warning and known tracked consumer linked by hash.
 The graph includes working edits. Its head identifies the checkout at
 indexing time. Check `ags-graph status` before relying on a recent change.
+
+The inventory keeps input pins, content references and manifests separate.
+Named `source` entries join `sources` and `runtime` when the path and digest
+match. Scalar `source`, `parent` and `origin` hashes identify content only.
+A matching `SHA256SUMS` entry binds a specific local filename. It cannot
+identify the producer. An HFS4 or HFS5 header requires native verification.
+The graph does not mount cartridges or certify their contents.
 
 - **Inspect** means the graph found a warning or could not resolve a pin.
   A label such as `parent` may be a logical name. Inspect the writer before

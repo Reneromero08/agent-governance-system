@@ -9,6 +9,8 @@ CATOS = "_tools.catos_replay"
 PROOFS = "_tools.proof_replay"
 WITNESS = "_tools.witness_replay"
 TARGETS = {
+    "templates": Target("_tools.templates.run", "synthetic measurement, proof, figure and HOLO preview",
+                        ("preview",), ("PIL",), lean=True),
     "catos": Target(CATOS, "21 CatOS version sets, pinned inputs only"),
     "catos-lean": Target(CATOS, "21 CatOS sets, strict originals and separate companions",
                          ("--lean", "--companions"), lean=True, build=True),

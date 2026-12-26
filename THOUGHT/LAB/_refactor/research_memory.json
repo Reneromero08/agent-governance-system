@@ -452,6 +452,60 @@
     {
       "questions": [],
       "kind": "reuse",
+      "topics": "Lean proof writer complete wrapped axioms QCAT receipts capture",
+      "source": "_lib/verification/proof.py",
+      "paragraph": "297f6ee010cc7a4c2f4f1c5778756cf8f8c2ce9516bc5eb4d5120e4fd5bd442b",
+      "finding": "Use verify for new standalone Lean receipts. The QCAT proof companion replays Waves 1-5 without rewriting measurements.",
+      "reuse": "_lib/verification/proof.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Compass scientific visualization Pillow PNG charts graphics figures",
+      "source": "_lib/figures.py",
+      "paragraph": "aac44d519df656983a03227a41380c10ea2bea5c63de0bd7b571b3dd335493e4",
+      "finding": "Use Figure to draw with the Compass palette and verify exact PNG bytes. Run the figure target for a complete Hidden Euler comparison.",
+      "reuse": "_lib/figures.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Eigen Buddy inference distilled scorer feature C-Wall walk policy",
+      "source": "_lib/eigen_inference.py",
+      "paragraph": "e1192604eef65c0f77aa6f856e7137376151b4d7878c1c6b82d5e18dbf64c8d6",
+      "finding": "Use the V3 scorer with 14 ordered inputs. Pass the specific walk callback to local_features_v3. Keep sealed candidates standalone.",
+      "reuse": "_lib/eigen_inference.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "CAT_CHAT synthetic minimal bundle fixtures receipts index propagation",
+      "source": "AGENTS/cat_chat/tests/cat_chat_bundles.py",
+      "paragraph": "27ae5dcbdb5a9ad2b0076651ca9612b0e11ccb99e0435c063a50c38280f60178",
+      "finding": "Choose create_minimal_bundle for a single section or create_indexed_bundle for numbered steps. Both use the original independent fixture digests.",
+      "reuse": "AGENTS/cat_chat/tests/cat_chat_bundles.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "standard experiment templates plan measurement proof figure HOLO cartridge starter report",
+      "source": "_tools/templates/README.md",
+      "paragraph": "0113ad8e1f039c73b17f7a1943729d50299f968d0dc9178f96b89ffac4750885",
+      "finding": "Preview with python -B -m _tools.lab run templates. Capture only in a new lane. Replay checks the existing output.",
+      "reuse": "_tools/templates/README.md"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Compass cartridge provenance HOLO source origin parent SHA256SUMS binary HFS4 HFS5",
+      "source": "_tools/compass_inventory.py",
+      "paragraph": "45f84d46754419110f5fc3c3236f550a76949ff8af1ab9d23939b7aa7acd45a3",
+      "finding": "Run ags-graph audit holo --json. Content references and named checksums do not establish complete input provenance. HFS headers require native verification.",
+      "reuse": "_tools/compass_inventory.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
       "topics": "safe experiment capture replay JSON immutable output measurements tracked result writers",
       "source": "_lib/experiments/__init__.py",
       "paragraph": "4cfc816199ce00e8e95c18e39578c23bf01539161c3ecedd1144ccddecfdbe01",

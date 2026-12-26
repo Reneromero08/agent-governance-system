@@ -6,6 +6,7 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 | Task | Start here |
 |---|---|
 | Plan tuning or report empirical progress | [Lab research gate](RESEARCH_GATE.md) |
+| Start a measurement, proof, figure or HOLO study | [Standard experiment templates](templates/README.md) · `python -B -m _tools.lab run templates` |
 | Run a reviewed check | `python -B -m _tools.lab list` · [Lab launcher](#lab-launcher) |
 | Check research inputs or compatibility | [Replay checks](../_refactor/REPLAY_GUIDE.md) · `ags-graph replay` |
 | Find a Knowability report or study | `ags-graph map knowability_reports --group kauri` · `ags-graph map one_digit --band 292` · [PRIMON synthesis](../CAT_CAS/active/birth_of_a_compass/knowability_reports/primon_synthesis/README.md) |
@@ -28,6 +29,9 @@ python -B -m _tools.lab list
 python -B -m _tools.lab check qcat2
 python -B -m _tools.lab run qcat2
 python -B -m _tools.lab run witness
+python -B -m _tools.lab run qcat-proofs
+python -B -m _tools.lab run figure
+python -B -m _tools.lab run eigen-inference
 ags-graph audit imports --against _tools/lab.py
 ```
 
