@@ -847,11 +847,15 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
                     raise ValueError(f"Stale generated input at {src}. Recheck its sources.")
             if kind in evidence_links.TRANSFER_KINDS:
                 name = detail.split("/", 1)[0]
-                if name not in reviewed:
+                key = name, kind.startswith("historical_"), detail.partition("/")[2].partition("/")[0]
+                if key not in reviewed:
                     cards = evidence_links.registry(db, ROOT).get("transfers", [])
-                    reviewed[name] = any(c["id"] == name and evidence_links.current(
-                        c, lambda p, sha: current(str(p), sha)) for c in cards)
-                if not reviewed[name]:
+                    reviewed[key] = any(
+                        c["id"] == name and ("snapshot" in c) == key[1]
+                        and evidence_links.transfer_valid(c, lambda p, sha: current(str(p), sha), git)
+                        and (not key[1] or c["snapshot"]["revision"] == key[2])
+                        for c in cards)
+                if not reviewed[key]:
                     raise ValueError(f"Stale transfer {name}. Recheck its evidence.")
             seen.add(path)
             label = f"{kind}/{basis}"

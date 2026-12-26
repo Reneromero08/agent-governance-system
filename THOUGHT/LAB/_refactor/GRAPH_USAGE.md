@@ -231,13 +231,17 @@ per role. Untracked paths appear as drafts.
 family=CAT_CAS/active/birth_of_a_compass/self_expanding_compass
 ags-graph map "$family/joint_capacity/first_attempt.holo"
 ags-graph trace "$family/carrying_the_cut/families.holo" --out --kind holo_input
-ags-graph trace "$family/carrying_the_cut/wiring.py" --out --kind transfer_input
+ags-graph trace "$family/carrying_the_cut/wiring.py" --out --kind historical_transfer_input
 ags-graph research CAT_CAS --kind transfer --against FORMULA
 ```
 
 Under Compass, the graph checks the outer object digest of CAT_CAS geometry
 1.4.0 JSON records up to 16 MiB. It follows `geometry.coordinates.sources`
-and `runtime` only when the relative path and SHA-256 both match. Other
+and `runtime` when both the relative path and SHA-256 match. For 21 pinned
+Compass originals (52–68) the reviewed role map also resolves numbered lists
+and nested inputs. A `holo_generated` link points to the generator. Its digest
+checks the source bytes reconstructed from literal patches without importing
+the producer or running a compiler. Other
 state hashes do not establish file dependencies. Map the file to see input
 drift and verified historical revisions. The [first attempt](../CAT_CAS/active/birth_of_a_compass/self_expanding_compass/joint_capacity/REPORT.md)
 retains the writer from `46d96ca1`. Its historical reference stays separate
@@ -250,6 +254,13 @@ a receipt field, coordinate or literal Python constant and a pinned file.
 Changing a pin invalidates the transfer until reviewed. Experiments never
 run during indexing. Use `research --kind transfer` for tested results.
 `discover --kind transfer` still suggests hypotheses.
+
+Compass used Q57 before the FormalGen migration. The three edge kinds above
+carry a `historical_` prefix for this transfer. The verdict and driver must
+match their original Git bytes at `7512e6a19` and their reviewed replacements
+at `2a610d8c3`. The other 15 inputs and all nine bindings remain pinned.
+Missing history or live drift requires review. The 5,080 matches describe
+the historical translation only.
 
 ## Research map and memory
 

@@ -443,6 +443,51 @@ class EvidenceTests(unittest.TestCase):
         self.assertFalse(self.db.execute("SELECT 1 FROM holo_history").fetchone())
         self.assertTrue(self.db.execute("SELECT 1 FROM gaps WHERE reason='holo pin drift'").fetchone())
 
+    def test_historical_transfer_verifies_both_versions_and_never_becomes_live(self):
+        study = links.LAB / "FORMULA/study/VERDICT.md"
+        report = self.home / "REPORT.md"
+        self.data.update({study: b"new verdict", report: b"unchanged report"})
+        old = {study: b"old verdict", self.driver: b"first driver"}
+        self.data[self.src] = seal(dict(original=digest(old[self.driver])))
+        roles = dict(study=study, report=report, record=self.src, original=self.driver)
+        pins = {k: dict(path=research.relative(p), sha256=digest(old.get(p, self.data[p])))
+                for k, p in roles.items()}
+        snapshot = dict(revision="b" * 40, successor="c" * 40,
+                        replacements={k: digest(self.data[roles[k]]) for k in ("study", "original")})
+        card = dict(id="fixture", questions=[57], method="MERA", topics="graph", finding="sample",
+                    limit="toy", pins=pins, evidence=["record"], snapshot=snapshot,
+                    bindings=[["record", "original", "original"]])
+        self.data[links.REGISTRY] = json.dumps(dict(transfers=[card])).encode()
+        versions = {snapshot["revision"]: old, snapshot["successor"]: self.data.copy()}
+
+        def git(cmd, mode, name):
+            revision, path = name.split(":", 1)
+            data = versions[revision][Path(path)]
+            return str(len(data)).encode() if mode == "-s" else data
+
+        def search():
+            return next(research.transfers(self.db, "Q57", cli.valid))
+
+        with patch.object(live.graph, "git", git):
+            self.index()
+            self.assertFalse(self.edges("research_transfer"))
+            self.assertEqual(self.edges("historical_research_transfer"), {(report, study)})
+            self.assertIn("historical transfer", search())
+            self.assertFalse(links.current(card, lambda p, h: digest(self.data[p]) == h))
+            self.assertIn(snapshot["revision"], next(live.graph.trace(
+                self.db, str(self.driver), False, 1, ["historical_transfer_input"], 1)))
+            with patch.object(live.graph, "git", side_effect=OSError):
+                self.assertIn("recheck", search())
+            with patch.object(live.graph, "git", return_value=b"8"):
+                self.assertIn("recheck", search())
+            self.data[study] = b"later edit"
+            self.assertIn("recheck", search())
+            with self.assertRaisesRegex(ValueError, "Stale transfer"):
+                list(live.graph.trace(self.db, str(report), True, 1, ["historical_transfer_evidence"], 1))
+            self.index()
+            self.assertFalse(self.edges("historical_transfer_input"))
+            self.assertFalse(self.edges("historical_research_transfer"))
+
     def test_transfer_invalidates_if_any_reviewed_file_changes(self):
         study = links.LAB / "FORMULA/study/VERDICT.md"
         report = self.home / "REPORT.md"

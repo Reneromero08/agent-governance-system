@@ -497,10 +497,10 @@
     {
       "questions": [],
       "kind": "reuse",
-      "topics": "Compass cartridge provenance HOLO source origin parent SHA256SUMS binary HFS4 HFS5",
+      "topics": "Compass cartridge provenance HOLO source origin parent SHA256SUMS generated nested binary HFS4 HFS5",
       "source": "_tools/compass_inventory.py",
-      "paragraph": "45f84d46754419110f5fc3c3236f550a76949ff8af1ab9d23939b7aa7acd45a3",
-      "finding": "Run ags-graph audit holo --json. Content references and named checksums do not establish complete input provenance. HFS headers require native verification.",
+      "paragraph": "9b97cae8f9c2749ab371aa561ecf7075a705f2cb5131430443cd5404383d7777",
+      "finding": "Run ags-graph audit holo --json. Generated inputs reference the recipe and verify the reconstructed source digest. Content references and named checksums do not establish complete input provenance. HFS headers require native verification.",
       "reuse": "_tools/compass_inventory.py"
     },
     {

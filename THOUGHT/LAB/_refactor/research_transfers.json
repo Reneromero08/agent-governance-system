@@ -2,6 +2,14 @@
   "transfers": [
     {
       "id": "compass-q57",
+      "snapshot": {
+        "revision": "7512e6a19aec1991d71c5cbac96d1ec64f0298e2",
+        "successor": "2a610d8c3482e75ccef9ffca2cd05e51a64b9872",
+        "replacements": {
+          "study": "6d44b29b2539e724c36fc05016045af07b398fdef142a20af444ed599e1669a9",
+          "original": "3b0851ad8adc3c8fccbce102e7960baa039f5ba8da73916ec69b7c9ee36c2db9"
+        }
+      },
       "questions": [
         57
       ],

@@ -22,6 +22,7 @@ PACKETS = {"SOURCE_PACKAGE_RECEIPT.json", "DISCOVERY_CONTROLLER_RESULT.json",
            "FINAL_BINDINGS.json", "FINAL_EVIDENCE_INVENTORY.json", "TARGET_EVIDENCE_INVENTORY.json",
            "superseded_root_inventory.json", "negative_test_summary.json", "result.json"} | RECONCILIATIONS
 TRANSFER_KINDS = {"research_transfer", "transfer_evidence", "transfer_input"}
+TRANSFER_KINDS.update({"historical_" + kind for kind in TRANSFER_KINDS})
 SCHEMA = """
 CREATE TABLE holo_pins(src TEXT, dst TEXT, field TEXT, sha TEXT,
                         PRIMARY KEY(src, dst, field)) WITHOUT ROWID;
@@ -468,6 +469,41 @@ def current(card, valid):
     return all(valid(path, card["pins"][key]["sha256"]) for key, path in paths(card).items())
 
 
+def transfer_name(card):
+    return card["id"] + ("/" + card["snapshot"]["revision"] if "snapshot" in card else "")
+
+
+def transfer_valid(card, valid, git):
+    """Keep current() strict. Only a reviewed, dual-pinned migration can use history."""
+    if "snapshot" not in card:
+        return current(card, valid)
+    snapshot = card["snapshot"]
+    files = paths(card)
+    if not isinstance(snapshot, dict) or set(snapshot) != {"revision", "successor", "replacements"}:
+        return False
+    pair = snapshot["revision"], snapshot["successor"]
+    if pair[0] == pair[1] or any(not isinstance(r, str) or not re.fullmatch("[0-9a-f]{40}", r) for r in pair):
+        return False
+    changes = snapshot["replacements"]
+    # Binding sources (receipts, wiring constants) must remain contemporaneous.
+    if (not isinstance(changes, dict) or set(changes) != {"study", "original"}
+            or not changes.keys() <= files.keys() or any(b[0] in changes for b in card["bindings"])):
+        return False
+    for role, path in files.items():
+        original = card["pins"][role]["sha256"]
+        if role not in changes:
+            if not valid(path, original):
+                return False
+            continue
+        replacement = changes[role]
+        if (not isinstance(replacement, str) or not SHA.fullmatch(replacement)
+                or original == replacement or not valid(path, replacement)
+                or not historical(git, pair[0], path, original)
+                or not historical(git, pair[1], path, replacement)):
+            return False
+    return True
+
+
 def bindings(card, root):
     """Check reviewed field-to-file mappings against the actual receipts and constants."""
     files = paths(card)
@@ -582,17 +618,18 @@ def link(graph, root, git):
 
     for card in records.get("transfers", []):
         try:
-            if not current(card, valid):
+            if not transfer_valid(card, valid, git):
                 raise ValueError("transfer pins changed")
             files = paths(card)
-            name = card["id"]
+            name = transfer_name(card)
+            prefix = "historical_" if "snapshot" in card else ""
             edges = list(bindings(card, root))
             report = files["report"]
             evidence = [files[k] for k in card["evidence"]]
-            graph.add(report, files["study"], "research_transfer", "sha256", detail=name)
+            graph.add(report, files["study"], prefix + "research_transfer", "sha256", detail=name)
             for dst in evidence:
-                graph.add(report, dst, "transfer_evidence", "sha256", detail=name)
+                graph.add(report, dst, prefix + "transfer_evidence", "sha256", detail=name)
             for src, dst, field in edges:
-                graph.add(src, dst, "transfer_input", "sha256", detail=f"{name}/{field}")
+                graph.add(src, dst, prefix + "transfer_input", "sha256", detail=f"{name}/{field}")
         except errors as exc:
             graph.gap(REGISTRY, 0, "unverified transfer", str(exc)[:120])

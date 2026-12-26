@@ -196,13 +196,19 @@ def transfers(db, term, valid, against=None):
         if (not number and not words(term) <= tokens) or (against and not words(against) <= tokens):
             continue
         report = pins["report"]["path"]
-        if (not db.execute("SELECT 1 FROM edges WHERE src=? AND dst=? AND kind='research_transfer' "
-                           "AND detail=?", (str(LAB / report), str(LAB / pins["study"]["path"]),
-                                            card["id"])).fetchone()
-                or not evidence.current(card, lambda p, sha: valid(db, str(p), sha))):
+        historical = "snapshot" in card
+        kind = "historical_research_transfer" if historical else "research_transfer"
+        if (not evidence.transfer_valid(card, lambda p, sha: valid(db, str(p), sha), graph.git)
+                or not db.execute("SELECT 1 FROM edges WHERE src=? AND dst=? AND kind=? "
+                                  "AND detail=? AND basis='sha256'",
+                                  (str(LAB / report), str(LAB / pins["study"]["path"]), kind,
+                                   evidence.transfer_name(card))).fetchone()):
             yield f"[recheck] {report} · transfer inputs changed or unindexed"
             continue
-        yield (f"[transfer] {card['method']} · {card['finding']} · {card['limit']} · {report}")
+        label = "transfer"
+        if historical:
+            label = f"historical transfer @ {card['snapshot']['revision'][:9]} · current study not replayed"
+        yield (f"[{label}] {card['method']} · {card['finding']} · {card['limit']} · {report}")
 
 
 def paragraphs(text):
