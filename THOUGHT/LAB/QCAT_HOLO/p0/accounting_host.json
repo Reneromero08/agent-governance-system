@@ -1,0 +1,440 @@
+{
+  "python": "3.14.4",
+  "sources": {
+    "accounting_receipt.json": "b9ac0abeab98af3d24e626583ab5ea9746906bf6b20c022c29058586fb3c5b3a",
+    "cost_accounting.py": "fc3f07b8241e4751a62586426d6211349123755064d185d4fad22867470a0ed3"
+  },
+  "workers": {
+    "active_both": {
+      "time": {
+        "answers": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "build_ns": 1446923,
+        "cpu_ns": 2871243286,
+        "execute_ns": 1335803954,
+        "maxrss_KiB": 40224,
+        "process_ns": 2161082392,
+        "setup_cpu_ns": 1563057191,
+        "setup_ns": 655377253,
+        "wall_ns": 1992628130
+      },
+      "trace": {
+        "answers": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "borrowed_bits": 2,
+        "clean_bits": 101604734,
+        "compute_peak_bytes": 12471826,
+        "incremental_bytes": 81852,
+        "setup_live_bytes": 12389974,
+        "setup_peak_bytes": 12700592,
+        "total_bits": 101604736
+      }
+    },
+    "active_low": {
+      "time": {
+        "answers": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "build_ns": 1477682,
+        "cpu_ns": 2999112989,
+        "execute_ns": 1335643692,
+        "maxrss_KiB": 40592,
+        "process_ns": 2073260967,
+        "setup_cpu_ns": 1689812126,
+        "setup_ns": 564527426,
+        "wall_ns": 1901648800
+      },
+      "trace": {
+        "answers": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "borrowed_bits": 2,
+        "clean_bits": 101623942,
+        "compute_peak_bytes": 12478759,
+        "incremental_bytes": 86402,
+        "setup_live_bytes": 12392357,
+        "setup_peak_bytes": 12702993,
+        "total_bits": 101623944
+      }
+    },
+    "byte_both": {
+      "time": {
+        "answers": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "build_ns": 1325465,
+        "cpu_ns": 15279877,
+        "execute_ns": 1841176,
+        "maxrss_KiB": 20532,
+        "process_ns": 200663637,
+        "setup_cpu_ns": 12113880,
+        "setup_ns": 55384143,
+        "wall_ns": 58550784
+      },
+      "trace": {
+        "answers": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "borrowed_bits": 0,
+        "clean_bits": 17438288,
+        "compute_peak_bytes": 1949537,
+        "incremental_bytes": 2804,
+        "setup_live_bytes": 1946733,
+        "setup_peak_bytes": 2179786,
+        "total_bits": 17438288
+      }
+    },
+    "byte_low": {
+      "time": {
+        "answers": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "build_ns": 1350241,
+        "cpu_ns": 15973136,
+        "execute_ns": 2115161,
+        "maxrss_KiB": 20320,
+        "process_ns": 234489433,
+        "setup_cpu_ns": 12513940,
+        "setup_ns": 65291791,
+        "wall_ns": 68757193
+      },
+      "trace": {
+        "answers": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "borrowed_bits": 0,
+        "clean_bits": 17437224,
+        "compute_peak_bytes": 1949284,
+        "incremental_bytes": 2804,
+        "setup_live_bytes": 1946480,
+        "setup_peak_bytes": 2179653,
+        "total_bits": 17437224
+      }
+    },
+    "lookup_both": {
+      "time": {
+        "answers": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "build_ns": 1593009,
+        "cpu_ns": 2936287979,
+        "execute_ns": 1308902209,
+        "maxrss_KiB": 40460,
+        "process_ns": 2003669512,
+        "setup_cpu_ns": 1652059988,
+        "setup_ns": 535300626,
+        "wall_ns": 1845795844
+      },
+      "trace": {
+        "answers": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "borrowed_bits": 0,
+        "clean_bits": 101608040,
+        "compute_peak_bytes": 12471693,
+        "incremental_bytes": 81446,
+        "setup_live_bytes": 12390247,
+        "setup_peak_bytes": 12701005,
+        "total_bits": 101608040
+      }
+    },
+    "lookup_low": {
+      "time": {
+        "answers": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "build_ns": 1421125,
+        "cpu_ns": 2979064927,
+        "execute_ns": 1303953295,
+        "maxrss_KiB": 40412,
+        "process_ns": 2101286505,
+        "setup_cpu_ns": 1705352213,
+        "setup_ns": 621031989,
+        "wall_ns": 1926406409
+      },
+      "trace": {
+        "answers": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "borrowed_bits": 0,
+        "clean_bits": 101602640,
+        "compute_peak_bytes": 12475387,
+        "incremental_bytes": 85741,
+        "setup_live_bytes": 12389646,
+        "setup_peak_bytes": 12700330,
+        "total_bits": 101602640
+      }
+    },
+    "packed_both": {
+      "time": {
+        "answers": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "build_ns": 1577569,
+        "cpu_ns": 24695616,
+        "execute_ns": 7514434,
+        "maxrss_KiB": 20440,
+        "process_ns": 313819878,
+        "setup_cpu_ns": 15618064,
+        "setup_ns": 108932261,
+        "wall_ns": 118024264
+      },
+      "trace": {
+        "answers": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "borrowed_bits": 0,
+        "clean_bits": 20190776,
+        "compute_peak_bytes": 1995370,
+        "incremental_bytes": 2804,
+        "setup_live_bytes": 1992566,
+        "setup_peak_bytes": 2523847,
+        "total_bits": 20190776
+      }
+    },
+    "packed_low": {
+      "time": {
+        "answers": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "build_ns": 1574413,
+        "cpu_ns": 24736237,
+        "execute_ns": 7542176,
+        "maxrss_KiB": 21032,
+        "process_ns": 292008354,
+        "setup_cpu_ns": 15620875,
+        "setup_ns": 112001528,
+        "wall_ns": 121118117
+      },
+      "trace": {
+        "answers": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "borrowed_bits": 0,
+        "clean_bits": 20192072,
+        "compute_peak_bytes": 1995576,
+        "incremental_bytes": 2759,
+        "setup_live_bytes": 1992817,
+        "setup_peak_bytes": 2524009,
+        "total_bits": 20192072
+      }
+    },
+    "projected_both": {
+      "time": {
+        "answers": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "build_ns": 1307832,
+        "cpu_ns": 34094013,
+        "execute_ns": 12614763,
+        "maxrss_KiB": 21236,
+        "process_ns": 291380833,
+        "setup_cpu_ns": 20183259,
+        "setup_ns": 105827086,
+        "wall_ns": 119749681
+      },
+      "trace": {
+        "answers": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "borrowed_bits": 0,
+        "clean_bits": 24594728,
+        "compute_peak_bytes": 2687914,
+        "incremental_bytes": 48170,
+        "setup_live_bytes": 2639744,
+        "setup_peak_bytes": 3074341,
+        "total_bits": 24594728
+      }
+    },
+    "projected_low": {
+      "time": {
+        "answers": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "build_ns": 1421356,
+        "cpu_ns": 33495967,
+        "execute_ns": 14014437,
+        "maxrss_KiB": 22200,
+        "process_ns": 160257434,
+        "setup_cpu_ns": 18067046,
+        "setup_ns": 46304874,
+        "wall_ns": 61740667
+      },
+      "trace": {
+        "answers": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "borrowed_bits": 0,
+        "clean_bits": 24595944,
+        "compute_peak_bytes": 2688052,
+        "incremental_bytes": 47945,
+        "setup_live_bytes": 2640107,
+        "setup_peak_bytes": 3074493,
+        "total_bits": 24595944
+      }
+    },
+    "scored_both": {
+      "time": {
+        "answers": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "build_ns": 1492509,
+        "cpu_ns": 2912701878,
+        "execute_ns": 1364887334,
+        "maxrss_KiB": 39740,
+        "process_ns": 2188236241,
+        "setup_cpu_ns": 1600488762,
+        "setup_ns": 643432731,
+        "wall_ns": 2009812574
+      },
+      "trace": {
+        "answers": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "borrowed_bits": 2,
+        "clean_bits": 101598214,
+        "compute_peak_bytes": 12472062,
+        "incremental_bytes": 82924,
+        "setup_live_bytes": 12389138,
+        "setup_peak_bytes": 12699777,
+        "total_bits": 101598216
+      }
+    }
+  }
+}

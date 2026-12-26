@@ -23,33 +23,39 @@ new applications. Start the cost ledger with the first compiler call. The
 checkboxes track working, replayable capabilities. Report any advantage over
 direct computation as a separate verdict.
 
-- [ ] **1. Geometry compiler.** Given a transition program, read-only input and
+**P0 verified 2026-12-26.** [Run the complete service](p0/ACCOUNTING.md#run-it-from-the-lab-root)
+or open the [five milestone reports](p0/GOAL.md). The coupled test and
+two fresh programs passed 13,256 block checks across two questions.
+The active loan returned exactly. Direct execution won on cost. The
+current verifier still stores both rows, so C-Wall 2 remains open.
+
+- [x] **1. Geometry compiler.** Given a transition program, read-only input and
   step limit `T`, generate time blocks and their connections on demand. Derive
   which write supplies each read as the heads move. Reject supplied traces,
   routing tables and precomputed answers. Check the generated connections
   against an independent execution available only to the evaluator.
-- [ ] **2. Global history generator.** Use those blocks to construct a
+- [x] **2. Global history generator.** Use those blocks to construct a
   distribution over candidate histories. Enforce controller continuity,
   head motion and read/write consistency across block boundaries. Measure
   the probability assigned to valid histories *before* filtering and check
   the answer they encode. Keep the [signed verifier](../CAT_CAS/active/c_wall_2_multitape/catalytic_2026/GLOBAL_STREAM.md)
   as a separate component so its cost and the cost of producing candidates
   are visible.
-- [ ] **3. Observer compiler.** Give Compass a requested observable and the
+- [x] **3. Observer compiler.** Give Compass a requested observable and the
   permitted probes. Seek the smallest set of distinctions that preserves the
   answer under every allowed continuation. For each proposed merge, prove
   equivalence or search for a continuation that separates the pair. Keep
   unresolved pairs separate. Compare two questions about the same execution
   and charge any reconstruction when the question arrives late. Claim
   minimality only with a matching lower bound.
-- [ ] **4. Catalytic runtime.** Run the compiled observation with an arbitrary
+- [x] **4. Catalytic runtime.** Run the compiled observation with an arbitrary
   borrowed tape. Return the answer independently of the initial loan and
   restore every borrowed bit on every exit, including failure. Exhaust all
   loans on small cases and require a general restoration argument for larger
   claims. Apply the [charter's reference and logical-state tests](CHARTER.md)
   to quantum implementations. Report numerical tolerances separately from
   exact restoration.
-- [ ] **5. Resource accounting.** Produce a replayable ledger for QCH and the
+- [x] **5. Resource accounting.** Produce a replayable ledger for QCH and the
   strongest direct implementation under the same input, query and resource
   rules. Record peak simultaneous clean and borrowed bits, control and
   recursion, indices, precision, read-only tables, input rereads and total
