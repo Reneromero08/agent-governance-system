@@ -63,6 +63,7 @@ from .boundary_law_v5 import (
     verify_unified_boundary_law,
 )
 from .field_lift_m_m_v5 import verify_track1_field_lift_obstruction_suite
+from .compass_engine_v5 import run_phase27_compass_full_parity_suite
 from .compass_primon_v5 import run_phase26_compass_primon_suite
 from .spec_v5 import resolve_compress_codec
 from .universal import (
@@ -270,6 +271,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_cp = sub.add_parser("compass-primon", help="Run Phase-26 Compass & Primon Resurgence Suite (Maple Zero-Label Calibration, Q16 Active-Inquiry Kernel, & Primon Commit-Before-Challenge)")
     p_cp.add_argument("--seed", type=int, default=20261226)
+
+    p_cv5 = sub.add_parser("compass-v5", help="Run Phase-27 Full Compass Parity Suite (Maple Spectral Double-Centering, Kauri Sigma-Orthogonal MI, & Live Closed-Loop Code Controller)")
+    p_cv5.add_argument("--no-kauri", action="store_true", help="Skip 16-bit Kauri gallery loop for fast < 2s smoke runs")
 
     return p
 
@@ -500,6 +504,8 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
         )
     elif args.cmd == "compass-primon":
         res = run_phase26_compass_primon_suite(seed=args.seed)
+    elif args.cmd == "compass-v5":
+        res = run_phase27_compass_full_parity_suite(include_kauri=not args.no_kauri)
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

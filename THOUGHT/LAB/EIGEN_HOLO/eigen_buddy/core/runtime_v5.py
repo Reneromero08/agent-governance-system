@@ -31,6 +31,15 @@ from EIGEN_HOLO.holo.container.boundary_law_v5 import (
     seal_boundary_law_proof_cartridge,
 )
 from EIGEN_HOLO.holo.container.closure_geometry_v5 import audit_holo_drive_three_axis_acg
+from EIGEN_HOLO.holo.container.compass_engine_v5 import (
+    fit_zero_label_spectral_bridge,
+    pack_cpws_blob,
+    run_kauri_active_inquiry_audit,
+    run_live_compass_closed_loop_code_controller,
+    run_maple_double_centered_spectral_audit,
+    run_phase27_compass_full_parity_suite,
+    seal_compass_cartridge_v5,
+)
 from EIGEN_HOLO.holo.container.compass_primon_v5 import (
     compass_evaluate_state_q16,
     compass_score_probe_q16,
@@ -688,3 +697,52 @@ class EigenBuddyRuntimeV5:
     def run_compass_primon_suite(seed: int = 20261226) -> Dict[str, Any]:
         """Run all three Phase-26 Compass & Primon Resurgence pillars end-to-end."""
         return run_phase26_compass_primon_suite(seed=seed)
+
+    @staticmethod
+    def audit_maple_spectral_double_centered(
+        maple_dir: Optional[Path] = None,
+        alpha: float = -0.25,
+    ) -> Dict[str, Any]:
+        """Run Phase-27 consistent 8-fold anchor-OOF spectral double-centered Maple audit."""
+        return run_maple_double_centered_spectral_audit(maple_dir=maple_dir, alpha=alpha)
+
+    @staticmethod
+    def audit_kauri_sigma_orth_mi(
+        maple_dir: Optional[Path] = None,
+        include_controls: bool = True,
+    ) -> Dict[str, Any]:
+        """Run Phase-27 zero-receiver-label Sigma-orthogonal Compass MI active-inquiry Kauri audit."""
+        return run_kauri_active_inquiry_audit(maple_dir=maple_dir, include_controls=include_controls)
+
+    @staticmethod
+    def run_compass_closed_loop_code_controller(
+        max_train_tokens: int = 3000,
+        max_eval_tokens: int = 1024,
+    ) -> Dict[str, Any]:
+        """Run Phase-27 live closed-loop Q16 Compass controller over M=3 real code worlds."""
+        return run_live_compass_closed_loop_code_controller(
+            max_train_tokens=max_train_tokens,
+            max_eval_tokens=max_eval_tokens,
+        )
+
+    def seal_compass_cartridge(
+        self,
+        cpws_blob: bytes,
+        filename: str = "compass_cpws_v5.holo",
+        privkey_pem: Optional[bytes] = None,
+        transcript_notes: Optional[Sequence[str]] = None,
+    ) -> Dict[str, Any]:
+        """Seal a binary HFS5 CompassCartridgeV5 (CPWS + ED25 + 4K dirty tape + SPC) for QEMU boot."""
+        if privkey_pem is None:
+            privkey_pem, _pub = generate_ed25519_keypair()
+        return seal_compass_cartridge_v5(
+            out_path=self.workspace_dir / filename,
+            cpws_blob=cpws_blob,
+            private_key_pem=privkey_pem,
+            transcript_notes=transcript_notes,
+        )
+
+    @staticmethod
+    def run_compass_full_parity_suite(include_kauri: bool = True) -> Dict[str, Any]:
+        """Run all Phase-27 Compass Full-Parity benchmarks end-to-end (zero PyTorch)."""
+        return run_phase27_compass_full_parity_suite(include_kauri=include_kauri)

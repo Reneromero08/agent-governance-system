@@ -1806,4 +1806,132 @@ static inline int hfs5_guest_primon_commit_verify(
     return out->rc;
 }
 
+/* =========================================================================
+ * 7. Phase-27: Native Binary `CPWS` (Compass World-State) Cartridge Boot &
+ *    Catalytic Dirty-Tape `COMPASS_BOOT_STEP` (0-Bit Parity, ZERO Floats!)
+ * ========================================================================= */
+
+#define HFS5_CPWS_MAX_WORLDS  8u
+#define HFS5_CPWS_MAX_ACTIONS 4u
+
+typedef struct __attribute__((packed)) {
+    uint8_t  magic[4];         /* "CPWS" */
+    uint32_t version;          /* 1 */
+    uint32_t n_worlds;         /* 1..8 */
+    uint32_t n_actions;        /* 1..4 */
+    int32_t  sigma_delta_q16;
+    uint32_t w_other_q16;
+    uint32_t unchecked_conv;
+    uint32_t pages_contradict;
+    uint32_t can_probe;
+    uint32_t gamma_q16;
+    int32_t  eps_ev_q16;
+    uint32_t alive[HFS5_CPWS_MAX_WORLDS];
+    uint32_t pi_q16[HFS5_CPWS_MAX_WORLDS];
+    uint32_t best_action[HFS5_CPWS_MAX_WORLDS];
+    int32_t  best_log2p_q16[HFS5_CPWS_MAX_WORLDS];
+    int32_t  runnerup_log2p_q16[HFS5_CPWS_MAX_WORLDS];
+    uint32_t action_dist_q16[HFS5_CPWS_MAX_WORLDS][HFS5_CPWS_MAX_ACTIONS];
+    uint8_t  archive_sha256[32];
+} hfs5_cpws_t;
+
+typedef struct {
+    int32_t  rc;
+    uint32_t n_worlds;
+    uint32_t n_actions;
+    hfs5_compass_eval_report_t  eval_rep;
+    hfs5_compass_probe_report_t probe_rep;
+    uint8_t  pre_sha256[32];
+    uint8_t  post_sha256[32];
+} hfs5_cpws_boot_step_report_t;
+
+static inline int hfs5_guest_compass_boot_step(
+    const uint8_t *cpws_blob,
+    uint32_t blob_len,
+    int ed25519_ok,
+    uint8_t *dirty_tape,
+    uint32_t dirty_tape_len,
+    uint32_t relevant,
+    uint32_t causes_conflict,
+    int kill_skip_uncompute,
+    const uint32_t *p_c_q16,
+    const uint32_t *p_e_q16,
+    const uint32_t *p_n_q16,
+    hfs5_cpws_boot_step_report_t *out
+) {
+    out->rc = HFS5_GUEST_ERR_TAMPER;
+    out->n_worlds = 0u;
+    out->n_actions = 0u;
+    if (!ed25519_ok || blob_len < sizeof(hfs5_cpws_t) || dirty_tape_len < 64u) {
+        return HFS5_GUEST_ERR_TAMPER;
+    }
+    const hfs5_cpws_t *cp = (const hfs5_cpws_t *)cpws_blob;
+    if (cp->magic[0] != 'C' || cp->magic[1] != 'P' || cp->magic[2] != 'W' || cp->magic[3] != 'S') {
+        return HFS5_GUEST_ERR_TAMPER;
+    }
+    if (cp->version != 1u || cp->n_worlds == 0u || cp->n_worlds > HFS5_CPWS_MAX_WORLDS ||
+        cp->n_actions == 0u || cp->n_actions > HFS5_CPWS_MAX_ACTIONS) {
+        return HFS5_GUEST_ERR_TRUNCATED;
+    }
+    out->n_worlds = cp->n_worlds;
+    out->n_actions = cp->n_actions;
+
+    /* Snapshot catalytic 4K dirty tape before borrowing */
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->pre_sha256);
+
+    /* Borrow dirty tape in-place with deterministic witness XOR mask */
+    uint8_t mask = (uint8_t)(((cp->pi_q16[0] ^ p_e_q16[0]) & 0xFFu) | 1u);
+    for (uint32_t i = 0u; i < dirty_tape_len; ++i) {
+        dirty_tape[i] ^= mask;
+    }
+
+    /* Evaluate world-state directly from hardware-RO CPWS block in guest RAM */
+    hfs5_guest_compass_eval_q16(
+        cp->n_worlds,
+        cp->alive,
+        cp->best_action,
+        cp->best_log2p_q16,
+        cp->runnerup_log2p_q16,
+        cp->sigma_delta_q16,
+        cp->w_other_q16,
+        cp->unchecked_conv,
+        cp->pages_contradict,
+        cp->can_probe,
+        &out->eval_rep
+    );
+
+    uint32_t adist[HFS5_COMPASS_MAX_WORLDS][HFS5_COMPASS_MAX_ACTIONS];
+    for (uint32_t w = 0u; w < cp->n_worlds; ++w) {
+        for (uint32_t a = 0u; a < cp->n_actions; ++a) {
+            adist[w][a] = cp->action_dist_q16[w][a];
+        }
+    }
+    hfs5_guest_compass_score_probe_q16(
+        cp->n_worlds,
+        cp->n_actions,
+        cp->alive,
+        cp->pi_q16,
+        adist,
+        p_c_q16,
+        p_e_q16,
+        p_n_q16,
+        relevant,
+        causes_conflict,
+        cp->gamma_q16,
+        cp->eps_ev_q16,
+        &out->probe_rep
+    );
+
+    /* Exact catalytic dirty-tape uncomputation (skip final byte on kill control) */
+    uint32_t restore_len = kill_skip_uncompute ? (dirty_tape_len - 1u) : dirty_tape_len;
+    for (uint32_t i = 0u; i < restore_len; ++i) {
+        dirty_tape[i] ^= mask;
+    }
+    hfs5_guest_sha256(dirty_tape, dirty_tape_len, out->post_sha256);
+
+    int ok = hfs5_guest_ct_eq32(out->pre_sha256, out->post_sha256);
+    out->rc = ok ? HFS5_GUEST_OK : HFS5_GUEST_ERR_TAMPER;
+    return out->rc;
+}
+
 #endif /* HFS5_APPLIANCE_GUEST_H */

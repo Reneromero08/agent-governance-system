@@ -1288,15 +1288,17 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
     hfs5_guest_report_t rep;
     int init_rc = hfs5_guest_verify_image(img, img_len, &rep);
 
-    hfs5_magic_blk_t rq_blk, ed_blk, pm_blk;
+    hfs5_magic_blk_t rq_blk, ed_blk, pm_blk, cp_blk;
     (void)hfs5_guest_find_raw_magic_block(img, img_len, "RQ16", &rq_blk);
     (void)hfs5_guest_find_raw_magic_block(img, img_len, "ED25", &ed_blk);
     (void)hfs5_guest_find_raw_magic_block(img, img_len, "PMCM", &pm_blk);
+    (void)hfs5_guest_find_raw_magic_block(img, img_len, "CPWS", &cp_blk);
 
-    /* Bare-metal RFC-8032 Ed25519 verification BEFORE mounting model or Primon commit execution! */
+    /* Bare-metal RFC-8032 Ed25519 verification BEFORE mounting model, Primon, or Compass execution! */
     int ed25519_checked = 0;
     int ed25519_ok = 0;
-    const hfs5_magic_blk_t *signed_target = rq_blk.found ? &rq_blk : (pm_blk.found ? &pm_blk : (const hfs5_magic_blk_t *)0);
+    const hfs5_magic_blk_t *signed_target = rq_blk.found ? &rq_blk :
+        (pm_blk.found ? &pm_blk : (cp_blk.found ? &cp_blk : (const hfs5_magic_blk_t *)0));
     if (init_rc == HFS5_GUEST_OK && signed_target != (const hfs5_magic_blk_t *)0 && ed_blk.found && ed_blk.raw_len >= 132u) {
         ed25519_checked = 1;
         const uint8_t *ed = img + ed_blk.payload_off;
@@ -1337,6 +1339,7 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
     serial_puts(",\"guard_addr\":"); serial_put_u32(guard_addr);
     serial_puts(",\"rq16_found\":"); serial_puts(rq_blk.found ? "true" : "false");
     serial_puts(",\"pmcm_found\":"); serial_puts(pm_blk.found ? "true" : "false");
+    serial_puts(",\"cpws_found\":"); serial_puts(cp_blk.found ? "true" : "false");
     serial_puts(",\"ed25519_checked\":"); serial_puts(ed25519_checked ? "true" : "false");
     serial_puts(",\"ed25519_ok\":"); serial_puts(ed25519_ok ? "true" : "false");
     serial_puts("}\n");
@@ -1694,6 +1697,66 @@ void hfs5_kmain(uint32_t magic, uint32_t mbi_addr) {
                     serial_put_u32(pv.evals[k]);
                 }
                 serial_puts("]}\n");
+            }
+        } else if (str_startswith(line, "COMPASS_BOOT_STEP ")) {
+            const char *pp = line + 18;
+            uint32_t rel = parse_u32_next(&pp);
+            uint32_t c_con = parse_u32_next(&pp);
+            uint32_t kill_skip = parse_u32_next(&pp);
+            if (!cp_blk.found || !ed25519_ok || rep.first_4k_tensor_off == 0u) {
+                serial_puts("{\"cmd\":\"COMPASS_BOOT_STEP\",\"ok\":false,\"rc\":-12,\"ed25519_ok\":false,\"error\":\"unverified_or_missing_cpws\"}\n");
+            } else {
+                const hfs5_cpws_t *cp_hdr = (const hfs5_cpws_t *)(img + cp_blk.payload_off);
+                uint32_t nw = cp_hdr->n_worlds;
+                if (nw > HFS5_CPWS_MAX_WORLDS) nw = HFS5_CPWS_MAX_WORLDS;
+                uint32_t pc_q[HFS5_CPWS_MAX_WORLDS];
+                uint32_t pe_q[HFS5_CPWS_MAX_WORLDS];
+                uint32_t pn_q[HFS5_CPWS_MAX_WORLDS];
+                for (uint32_t w = 0u; w < nw; ++w) {
+                    pc_q[w] = parse_u32_next(&pp);
+                    pe_q[w] = parse_u32_next(&pp);
+                    pn_q[w] = parse_u32_next(&pp);
+                }
+                hfs5_cpws_boot_step_report_t bsr;
+                int brc = hfs5_guest_compass_boot_step(
+                    img + cp_blk.payload_off,
+                    cp_blk.raw_len,
+                    ed25519_ok,
+                    img + rep.first_4k_tensor_off,
+                    rep.first_4k_tensor_len,
+                    rel,
+                    c_con,
+                    (int)kill_skip,
+                    pc_q,
+                    pe_q,
+                    pn_q,
+                    &bsr
+                );
+                serial_puts("{\"cmd\":\"COMPASS_BOOT_STEP\",\"ok\":");
+                serial_puts(brc == HFS5_GUEST_OK ? "true" : "false");
+                serial_puts(",\"rc\":"); serial_put_i32(brc);
+                serial_puts(",\"ed25519_ok\":true,\"n_worlds\":"); serial_put_u32(bsr.n_worlds);
+                serial_puts(",\"decision\":"); serial_put_u32(bsr.eval_rep.decision);
+                serial_puts(",\"reason_code\":"); serial_put_u32(bsr.eval_rep.reason_code);
+                serial_puts(",\"m_alive\":"); serial_put_u32(bsr.eval_rep.m_alive);
+                serial_puts(",\"injected_rival\":"); serial_put_u32(bsr.eval_rep.injected_rival);
+                serial_puts(",\"unanimous\":"); serial_put_u32(bsr.eval_rep.unanimous);
+                serial_puts(",\"chosen_action\":"); serial_put_i32(bsr.eval_rep.chosen_action);
+                serial_puts(",\"s_min_q16\":"); serial_put_u32(bsr.eval_rep.s_min_q16);
+                serial_puts(",\"probe_accepted\":"); serial_put_u32(bsr.probe_rep.accepted);
+                serial_puts(",\"eg_q16\":"); serial_put_i32(bsr.probe_rep.eg_q16);
+                serial_puts(",\"d_pre_q16\":"); serial_put_i32(bsr.probe_rep.d_pre_q16);
+                serial_puts(",\"d_post_q16\":"); serial_put_i32(bsr.probe_rep.d_post_q16);
+                serial_puts(",\"delta_d_q16\":"); serial_put_i32(bsr.probe_rep.delta_d_q16);
+                serial_puts(",\"score_q16\":"); serial_put_i32(bsr.probe_rep.score_q16);
+                serial_puts(",\"pi_post_q16\":[");
+                for (uint32_t w = 0u; w < bsr.n_worlds; ++w) {
+                    if (w > 0u) serial_putc(',');
+                    serial_put_u32(bsr.probe_rep.pi_post_q16[w]);
+                }
+                serial_puts("],\"pre_sha256\":\""); serial_put_hex(bsr.pre_sha256, 32u);
+                serial_puts("\",\"post_sha256\":\""); serial_put_hex(bsr.post_sha256, 32u);
+                serial_puts("\"}\n");
             }
         } else {
             serial_puts("{\"ok\":false,\"error\":\"unknown_cmd\"}\n");
