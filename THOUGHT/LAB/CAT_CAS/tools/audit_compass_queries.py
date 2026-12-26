@@ -6,6 +6,7 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+from CAT_CAS._lib.compass_paths import study
 
 from CAT_CAS._lib.compass_query_audit import CHALLENGE, SCALE, TIMING, WORLDS, blind
 from CAT_CAS._lib.compass_query_scores import report
@@ -57,7 +58,7 @@ def selection(training):
 
 def check(name):
     streams, policies, blind_hash, audit_hash = CASES[name]
-    home = COMPASS / name
+    home = COMPASS / study(name)
     public = json.loads(pinned(home / "blind.json", blind_hash))
     inputs = public["hashes"]
     timing = policies == TIMING
@@ -92,7 +93,7 @@ def check(name):
         for relative, expected in mapping.items():
             path = Path(home, relative)
             if relative.startswith("../"):
-                path = home.parent / relative[3:]
+                path = COMPASS / study(relative[3:])
             pinned(path, expected)
     for key, expected in tape["libraries"].items():
         pinned(CAT / "_lib" / f"compass_{key}.py", expected)

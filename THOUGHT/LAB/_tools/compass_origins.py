@@ -28,7 +28,7 @@ def state(name, raw):
     data = coordinates(raw)  # verifies the original envelope seal
     evolution = decode(raw)["evolution"]
     post = evolution["path_history"][-1]["post_digest"]
-    if name == "autonomous_trust/trust.holo":
+    if name == "studies/memory/autonomous_trust/trust.holo":
         # memory_trust.checksum hashes the 21 probabilities as little-endian doubles.
         digest = sha256(struct.pack("<21d", *data)).hexdigest()
     else:

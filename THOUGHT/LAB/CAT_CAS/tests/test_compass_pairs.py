@@ -12,7 +12,7 @@ from _refactor import paired_replay
 def example(monkeypatch):
     # Only the live Lean and experiment calculations are stand-ins. Use the
     # actual loader, pair validation, byte comparison and strict chain audit.
-    folder = paired_replay.COMPASS / "online_map"
+    folder = paired_replay.COMPASS / "studies/memory/online_map"
     names = ("blend", "weight")
     records = [json.loads((folder / f"evidence_{name}.json").read_bytes()) for name in names]
     direct, bridge = records[0]["direct"], records[1]["bridge"]
@@ -95,10 +95,12 @@ def test_source_redirect_rejected_before_proof(example, tmp_path):
 
 def test_saved_pair_audit_rejects_redirect_before_parsing(tmp_path, monkeypatch):
     monkeypatch.setattr(paired_replay, "COMPASS", tmp_path)
-    folder = tmp_path / "lane"
-    folder.mkdir()
+    folder = tmp_path / paired_replay.study("online_map")
+    folder.mkdir(parents=True)
     (folder / "verify.py").write_text("")
     (folder / "evidence_first.json").write_text("{}")
     (folder / "evidence_second.json").symlink_to(folder / "evidence_first.json")
-    with pytest.raises(ValueError, match="local receipts"):
+    with pytest.raises(ValueError, match="redirected path"):
+        paired_replay.audit("online_map")
+    with pytest.raises(ValueError, match="Unknown Compass lane"):
         paired_replay.audit("lane")

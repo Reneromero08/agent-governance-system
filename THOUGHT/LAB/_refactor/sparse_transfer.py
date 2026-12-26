@@ -16,9 +16,10 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 LAB = HERE.parent
 COMPASS = LAB / "CAT_CAS/active/birth_of_a_compass"
-VALIDATION = COMPASS / "forecast_validation"
-REPAIR = COMPASS / "repair_geometry"
-sys.path[:0] = [str(VALIDATION), str(REPAIR), str(LAB)]
+sys.path.insert(0, str(LAB))
+from CAT_CAS._lib.compass_paths import sensor_paths, study
+
+sys.path[:0] = sensor_paths("forecast_validation")
 from _lib.clock_signatures import autocorrelation, signatures, sparse_signatures
 from _lib.likelihood import classes, exact_pool
 from _lib.qgt_lib.python.qgt_phase import compute_bispectrum
@@ -45,7 +46,7 @@ def verify():
     check(sha256(phase.read_bytes()).hexdigest() ==
           "93e6657e3c869499c1d9682a957f6b85a674cfd261734bfaa8c2e38dd8b25922", "Q51 drift")
     for folder, expected in LOCKS.items():
-        root = COMPASS / folder
+        root = COMPASS / study(folder)
         manifest = (root / "SHA256SUMS").read_bytes()
         check(sha256(manifest).hexdigest() == expected, "Different manifest")
         for line in manifest.decode().splitlines():

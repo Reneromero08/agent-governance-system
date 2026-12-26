@@ -11,7 +11,7 @@ OFF_MOONSHOT: software readout with a persistent route and exact replies
 
 Research-Gate: diagnostic protocol for compass-counterfactual/065
 
-[Registration](../../../../_research/gates/compass-counterfactual/065.plan.json) · [Fixed-script counterexample](suture.md) · [Repair](../repair_geometry/METHOD.md) · [Stride](../hidden_stride/README.md) · [Moonshot](GROWTH_TEST.md)
+[Registration](../../../../_research/gates/compass-counterfactual/065.plan.json) · [Fixed-script counterexample](suture.md) · [Repair](../studies/cooperation/repair_geometry/METHOD.md) · [Stride](../studies/phase/hidden_stride/README.md) · [Moonshot](GROWTH_TEST.md)
 
 ## New interface and transfer
 

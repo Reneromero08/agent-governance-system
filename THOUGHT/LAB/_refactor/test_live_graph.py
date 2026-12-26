@@ -385,7 +385,7 @@ class LiveTests(unittest.TestCase):
                          {str(self.source): 1, str(self.target): 0})
 
     def test_symbol_exclusions_retain_reports_and_hashed_evidence(self):
-        evidence = cli.research.COMPASS / "unknown_geometry/census.json"
+        evidence = cli.research.COMPASS / "studies/cooperation/unknown_geometry/census.json"
         report = evidence.with_name("REPORT.md")
         digest = hashlib.sha256(self.data[self.target]).hexdigest()
         self.data[evidence] = json.dumps({"sources": {"producer": digest}, "counts": [1, 2]}).encode()

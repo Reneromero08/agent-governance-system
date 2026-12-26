@@ -6,7 +6,7 @@ import json
 import pytest
 
 from CAT_CAS._lib import compass_generation as gen
-from CAT_CAS._lib.compass_measurements import COMPASS, disk
+from CAT_CAS._lib.compass_store import COMPASS, disk, generate
 from CAT_CAS._lib.compass_panels import mapped_row
 from CAT_CAS._lib.compass_replay import journal
 from CAT_CAS.tools import check_compass_generation as check
@@ -39,7 +39,7 @@ def test_generation_reads_only_pinned_inputs_and_honors_stream_order():
         opened.append(path)
         return disk(path)
 
-    batch = gen.generate([800, 801], 2_100_000_000, mapped_row, read=read, used_keys=keys)
+    batch = generate([800, 801], 2_100_000_000, mapped_row, read=read, used_keys=keys)
     assert opened == list(gen.TEMPLATES)
     assert len(batch.receipts) == 96
     assert len({id(log["phase"]) for log in batch.receipts}) == 96
@@ -49,7 +49,7 @@ def test_generation_reads_only_pinned_inputs_and_honors_stream_order():
     assert journal(batch.rows()) == b"".join(islice(recorded.splitlines(keepends=True), 192))
     for shift in (0, 40):  # loan vs. loan, then loan vs. first event
         with pytest.raises(ValueError, match="Overlapping"):
-            gen.generate([802], 2_100_000_000 + shift, mapped_row, used_keys=keys)
+            generate([802], 2_100_000_000 + shift, mapped_row, used_keys=keys)
         assert len(keys) == 96 * 7
 
 
@@ -59,13 +59,13 @@ def test_rejects_changed_input_before_acquisition(path):
         return disk(p) + (b" " if p == path else b"")
 
     with pytest.raises(ValueError, match="Changed Compass template"):
-        gen.generate([0], 0, check.prior, read=drift)
+        generate([0], 0, check.prior, read=drift)
 
 
 @pytest.mark.parametrize("streams", [[], [1, 1], [True], [-1], range(991)])
 def test_rejects_invalid_stream_keys(streams):
     with pytest.raises(ValueError, match="Invalid streams"):
-        gen.generate(streams, 0, check.prior, read=lambda p: pytest.fail("read before validation"))
+        generate(streams, 0, check.prior, read=lambda p: pytest.fail("read before validation"))
 
 
 @pytest.mark.parametrize("damaged", ["banks", "loan"])
@@ -84,7 +84,7 @@ def test_invalid_observations_never_reach_builder(monkeypatch, a, b, reason):
     monkeypatch.setattr(gen._Source, "sample", lambda self, pos: ([a] * 64, [b] * 64))
     keys = set()
     with pytest.raises(ValueError, match=reason):
-        gen.generate([0], 0, lambda *args: pytest.fail("issued invalid panel"), used_keys=keys)
+        generate([0], 0, lambda *args: pytest.fail("issued invalid panel"), used_keys=keys)
     assert not keys
 
 

@@ -86,7 +86,7 @@ def run():
     ranks = [rank_mod(a) for a in (model.a, pooled)]
     require(ranks == [12, 12], "Lost a calibrated sensor coordinate")
     dense = study(*trial.alphabet(), 6)
-    baseline = json.loads((trial.COMPASS / "autonomous_trust/spectrum.json").read_text())
+    baseline = json.loads((trial.COMPASS / "studies/memory/autonomous_trust/spectrum.json").read_text())
     for row in dense["profile"]:
         for h in (row["order"], row["order"]+1):
             require([row["pure"], row["rank"]] == [baseline["distinct"][h], baseline["rank"][h]],

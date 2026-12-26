@@ -6,6 +6,10 @@ From THOUGHT/LAB run python3 -B -m _tools.compass_review --check,
 import argparse
 from collections import Counter, defaultdict
 import json
+import posixpath
+from urllib.parse import unquote
+
+from CAT_CAS._lib.compass_paths import physical, recorded
 from pathlib import Path
 import re
 import sys
@@ -38,12 +42,18 @@ faultline recast section register
 """.split()
 
 
+def study_roots(directories):
+    return {'/'.join(d.split('/')[:3]) if d.startswith('studies/') else d.split('/')[0]
+            for d in directories if d and d != 'studies'} - {BROWSE}
+
+
 def groups(text, folders):
     area = text.split('## Folder directory\n', 1)[1].split('### Maintaining', 1)[0]
     sections = re.findall(r'<summary>(.*?) · (\d+)</summary>(.*?)</details>', area, re.S)
     out, seen = {}, Counter()
     for name, count, body in sections:
-        dirs = re.findall(r'\[\x60([\w-]+)\x60\]\(\1/(?:README.md)?\)', body)
+        dirs = [prefix+name for name, prefix in re.findall(
+            r'\[\x60([\w-]+)\x60\]\(((?:studies/\w+/)?)\1/(?:README.md)?\)', body)]
         if name in out or len(dirs) != int(count):
             raise ValueError(f'Check the README list and count in {name}')
         seen.update(dirs)
@@ -146,6 +156,42 @@ def reader_topics(docs, catalog):
     return topics
 
 
+def relocated_references(head, docs, index):
+    """Resolve old relative links without rewriting hash-bound Markdown.
+
+    Restrict destinations to tracked files in the same Lab revision. Expose
+    the original location in the index so a reader can search for a citation.
+    """
+    targets = defaultdict(dict)
+    external = set()
+    for name, data in docs.items():
+        original = recorded(name)
+        for href in re.findall(r'\]\(([^)\s]+)\)', data.decode(errors='replace')):
+            path = unquote(href.partition('#')[0])
+            if not path or path.startswith('/') or ':' in path:
+                continue
+            direct = posixpath.normpath(posixpath.join(posixpath.dirname(name), path))
+            if direct in index:
+                continue
+            old = posixpath.normpath(posixpath.join(str(original.parent), path))
+            if old.startswith(('../', '-', ':')) or old == '..':
+                continue
+            dest = physical(old).as_posix()
+            if dest == direct:
+                continue
+            if not dest.startswith(ROOT + '/'):
+                external.add(dest)
+            targets[name[len(ROOT)+1:]][href] = dest
+    known = index.keys() | (listing(head, *sorted(external)).keys() if external else set())
+    result = {}
+    for name, links in targets.items():
+        for href, dest in links.items():
+            if dest not in known:
+                raise ValueError(f'Missing relocated reference in {name}: {href} -> {dest}')
+        result[name] = {href: posixpath.relpath(dest, ROOT) for href, dest in links.items()}
+    return result
+
+
 def snapshot(head):
     index = listing(head, ROOT)
     index.pop(f'{ROOT}/{PAGE.name}', None)
@@ -158,7 +204,7 @@ def snapshot(head):
     titles = {k[len(ROOT)+1:]: heading(v, k.rsplit('/',1)[-1]) for k,v in data.items()}
     # Count research folders separately from the filesystem navigation pages.
     areas = groups(data[f'{ROOT}/README.md'].decode(),
-                   {d.split('/')[0] for d in catalog if d} - {BROWSE})
+                   study_roots(catalog))
     rows = list(decisions(head, titles, index, data))
     if not rows or not any(r['key'] == MAIN+'/104' for r in rows):
         raise ValueError('Missing decisions through Compass 104')
@@ -166,7 +212,8 @@ def snapshot(head):
         for folder in d:
             if folder != 'knowability_bridge' and f'{folder}/README.md' not in titles:
                 raise ValueError('Missing entry for '+folder)
-    result = dict(head=head, folders=areas, files=dict(catalog), titles=titles, gates=rows)
+    result = dict(head=head, folders=areas, files=dict(catalog), titles=titles, gates=rows,
+                  references=relocated_references(head, data, index))
     if BROWSE in catalog:
         result['readerTopics'] = reader_topics(data, catalog)
     return result

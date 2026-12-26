@@ -17,7 +17,7 @@ Research-Gate: diagnostic joint inference, linked access and failed probe compar
 
 ## What the Compass could do next
 
-On the [memory plot](../adaptive_memory/memory.png), the Compass used one distinction to conduct the next calibration four times in succession. Each line's receiver pair became the next line's sender pair. These row-major indices were restored for audit only. The controller saw anonymous counts. The two losses compare the whole field after the indicated round. The oracle rewrote both that round and the preceding round starting with the actual older history.
+On the [memory plot](../studies/memory/adaptive_memory/memory.png), the Compass used one distinction to conduct the next calibration four times in succession. Each line's receiver pair became the next line's sender pair. These row-major indices were restored for audit only. The controller saw anonymous counts. The two losses compare the whole field after the indicated round. The oracle rewrote both that round and the preceding round starting with the actual older history.
 
 | Round | Senders newly distinct in the preceding round | Pilots transmitting different bits | Newly distinguished receivers | Pairs still confused | Best two-step affine rewrite |
 | ---: | --- | --- | --- | ---: | ---: |

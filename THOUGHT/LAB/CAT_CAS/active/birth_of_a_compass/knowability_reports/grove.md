@@ -32,7 +32,7 @@ all its neighbors. It initially knows only its type, root flag and
 child count. It receives its parent's bit and an ordered list of child
 bits. It cannot see its own position among siblings.
 
-In [policy_dp.py](../checking_replay/policy_dp.py) the following pairs
+In [policy_dp.py](../studies/cooperation/checking_replay/policy_dp.py) the following pairs
 are indexed by zero-based AST preorder for audit only. The learner
 saw neither the indices nor the tree. In both views a discovery at
 one pair enabled the next pair to send different signals.

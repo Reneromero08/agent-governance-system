@@ -35,7 +35,7 @@ Since 127 exceeds 100, **no single third experiment works in all four circumstan
 
 ## What the learner saw
 
-The [Repair Geometry](../repair_geometry/METHOD.md) calibration admits 176 maps through triples and 352 through pairs. [Hidden Stride](../hidden_stride/README.md) contributes 110. Combine each repair support with Stride in standard coordinates, remove duplicate maps, then relabel. The 275 and 440 panels withhold which generator applied. They are related finite supports, not independent statistical samples.
+The [Repair Geometry](../studies/cooperation/repair_geometry/METHOD.md) calibration admits 176 maps through triples and 352 through pairs. [Hidden Stride](../studies/phase/hidden_stride/README.md) contributes 110. Combine each repair support with Stride in standard coordinates, remove duplicate maps, then relabel. The 275 and 440 panels withhold which generator applied. They are related finite supports, not independent statistical samples.
 
 The new interface assumes a persistent unknown map, exact binary replies, independent source and receiver names and a public singleton response table. The original noisy repair experiment drew a fresh map on each trial. No transfer of its alarms, sample prices or physical assumptions is claimed.
 

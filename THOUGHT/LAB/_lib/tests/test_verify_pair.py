@@ -11,7 +11,7 @@ from FORMALGEN.formalgen import loader
 
 
 def test_saved_pair_custody_only():
-    root = Path(__file__).resolve().parents[2] / "CAT_CAS/active/birth_of_a_compass/active_inquiry"
+    root = Path(__file__).resolve().parents[2] / "CAT_CAS/active/birth_of_a_compass/studies/inquiry/active_inquiry"
     names = ["span", "separates"]
     files = [root / f"inquiry_{s}.mechanism.json" for s in names]
     receipts = [(root / f"evidence_{s}.json").read_bytes() for s in names]

@@ -100,7 +100,7 @@ class DiscoveryTests(unittest.TestCase):
             c.discover(self.db, wrapper, lambda p, _: p != wrapper)
 
     def test_siblings_are_distinct_and_nested_files_share_a_lane(self):
-        sibling = c.COMPASS / "hidden_timescale/Timescale.lean"
+        sibling = c.COMPASS / "studies/phase/hidden_timescale/Timescale.lean"
         nested = self.seed.parent / "bench/another.py"
         self.assertEqual(c.project(sibling), c.project(self.seed))
         self.assertEqual(c.experiment(nested), c.experiment(self.seed))
@@ -246,11 +246,11 @@ Original text.
         self.assertEqual(posts[0][2], {"task_equivalence", "fault_depth"})
 
     def test_impact_limits_to_one_relevant_headline(self):
-        seed = c.COMPASS / "buying_stability/experiment.py"
+        seed = c.COMPASS / "studies/inquiry/buying_stability/experiment.py"
         with patch.object(board, "read", return_value=self.SAMPLE):
             self.assertIn("SEED-01", board.hint([seed]))
             self.assertIsNone(board.hint([c.COMPASS / "buying_stability_copy/x.py"]))
-            lines = list(graph.impact_hints([seed, c.COMPASS / "fault_depth/inspection.py"]))
+            lines = list(graph.impact_hints([seed, c.COMPASS / "studies/cooperation/fault_depth/inspection.py"]))
             self.assertEqual(sum(line.startswith("Lab board") for line in lines), 1)
         with patch.object(board, "read", side_effect=FileNotFoundError):
             self.assertIsNone(board.hint([seed]))
@@ -258,7 +258,7 @@ Original text.
     def test_routing_and_specificity(self):
         text = "## 2026-12-12 | ALL-01 - Project\n**For** `CAT_CAS`\n" + self.SAMPLE
         with patch.object(board, "read", return_value=text):
-            self.assertIn("SEED-01", board.hint([c.COMPASS / "buying_stability/experiment.py"]))
+            self.assertIn("SEED-01", board.hint([c.COMPASS / "studies/inquiry/buying_stability/experiment.py"]))
         broken = text + "## 2026-12-13 | ALL-01 - Missing\n"
         errors = list(board.problems(broken, {"CAT_CAS", "task_equivalence", "buying_stability"}))
         for expected in ("Missing post ID", "Duplicate", "needs one", "unknown folder fault_depth"):

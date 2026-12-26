@@ -5,6 +5,7 @@ import re
 import subprocess
 from collections import Counter
 from pathlib import Path
+import sys
 
 from .local_paths import local_path
 from .replay_audit import blob_hashes
@@ -78,12 +79,15 @@ def matches(required, versions):
 
 
 def proof_modules():
+    if not __package__:
+        sys.path.insert(0, str(LAB))
+    from CAT_CAS._lib.compass_paths import physical
     # Only this reviewed package and these three cases are executable.
     files = tree(PROOF_REV)
     digest = blob_hashes([files[AUDITOR]])[files[AUDITOR]]
     for case in CASES:
         path = f"{BASE}/{case}/proofs.json"
-        raw = local_path(LAB, path).read_bytes()
+        raw = local_path(LAB, physical(path)).read_bytes()
         if raw != git("show", f"{PROOF_REV}:THOUGHT/LAB/{path}") or pins(json.loads(raw, object_pairs_hook=unique_keys))[AUDITOR] != digest:
             raise ValueError(f"proof record mismatch: {path}")
     for path, oid in files.items():

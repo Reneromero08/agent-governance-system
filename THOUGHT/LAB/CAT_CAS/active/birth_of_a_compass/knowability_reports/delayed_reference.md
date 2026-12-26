@@ -22,7 +22,7 @@ Choose one of the 16 corners uniformly. Let x0,x1,x2,x3 be the bits for
 2,3,5,7. The target is x0. Each early query toggles a pair, compares the
 unsigned ratio with the product of the two primes and restores the original
 corner. The returned bit is 0 for agreement and 1 for disagreement. This
-uses the [divisor experiment](../divisor_tesseract/README.md). We introduce
+uses the [divisor experiment](../studies/geometry/divisor_tesseract/README.md). We introduce
 a new deadline. Keep one bit, then a uniform independent J in {1,2,3}
 arrives with a signed reading of xJ. Guess x0. No more queries.
 

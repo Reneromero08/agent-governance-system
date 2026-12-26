@@ -7,7 +7,9 @@ import sys
 import pytest
 
 from CAT_CAS._lib import compass_beliefs as model
-from CAT_CAS._lib.compass_replay import Evidence, buyer, journal, ordered_rows, public_rules, source_hashes
+from CAT_CAS._lib.compass_replay import buyer, journal, ordered_rows, public_rules
+from CAT_CAS._lib.compass_store import Evidence, source_hashes
+from CAT_CAS._lib.compass_paths import HOME, study
 from CAT_CAS.tools import replay_partial_trust as partial
 
 
@@ -26,7 +28,7 @@ def test_vote_thresholds_and_single_purchase():
 
 
 def test_integer_forecasts_and_refresh_preserve_ties():
-    from CAT_CAS.active.birth_of_a_compass.prior_revision import beliefs as original
+    from CAT_CAS.active.birth_of_a_compass.studies.memory.prior_revision import beliefs as original
 
     rules = model.Rules(0x238176594fed)
     assert rules.words == original.translations(0x238176594fed)
@@ -52,7 +54,7 @@ def test_integer_forecasts_and_refresh_preserve_ties():
 
 def test_source_inheritance_checks_and_rebases_every_parent_input():
     home = partial.HOME
-    parent = home.parent / "strategy_audit"
+    parent = HOME / study("strategy_audit")
     inherited = json.loads((parent / "fit.json").read_bytes())["hashes"]
     names = ["PROTOCOL.md", "surfaces.py", "../strategy_audit/records.jsonl"]
     actual = source_hashes(home, names, inherit=(parent, inherited))

@@ -17,8 +17,12 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 LAB = HERE.parent
-REPAIR = LAB / "CAT_CAS/active/birth_of_a_compass/repair_geometry"
-sys.path[:0] = [str(REPAIR), str(HERE), str(LAB)]
+REPAIR = LAB / "CAT_CAS/active/birth_of_a_compass/studies/cooperation/repair_geometry"
+sys.path[:0] = [str(HERE), str(LAB)]
+from CAT_CAS._lib.compass_paths import sensor_paths
+from CAT_CAS._lib.compass_store import source_hashes
+
+sys.path[:0] = sensor_paths("repair_geometry")
 from _lib.modular_rank import rank_mod
 from _lib.likelihood import classes, exact_pool, pool, proportional
 from clock_spectrum import profile
@@ -26,7 +30,7 @@ import blind_maps as bm
 import freeze_repair as freeze
 import learner_repair as learner
 import score_repair as score
-from repair_source import check, journal, read, rows, source_hashes
+from repair_source import check, journal, read, rows
 
 RESULTS = HERE / "compass_compression.json"
 # Independent from the published panels 0..31 and paid calibration 32..47.

@@ -325,8 +325,8 @@ GROUPS = {"parent": 61, "legacy": 62, "files": 62, "reuse": 63, "ancestor": 63,
           "source": 64, "src": 64, "frozen": 64, "current": 65, "old": 65, "hooks": 66,
           "local": 66, "grader": 67, "deps": 67}
 WALL_BENCH = COMPASS / "neon_compass_aids/wall_followups/wall4_noisy_3xor_lpn_benchmark.py"
-ROLES = {"history": SCHOOLS[61] / "oppose61.holo", "atlas": COMPASS / "discovery_law/independent.py",
-         "records": COMPASS / "checking_the_instrument/records.jsonl",
+ROLES = {"history": SCHOOLS[61] / "oppose61.holo", "atlas": COMPASS / "studies/geometry/discovery_law/independent.py",
+         "records": COMPASS / "studies/instruments/checking_the_instrument/records.jsonl",
          "triple": WALL_BENCH, "topology": WALL_BENCH, "result": SCHOOLS[65] / "results65.holo"}
 GENERATED = {"derived": GENERATORS[1][0], "compiled_source": GENERATORS[3][0], "engine": GENERATORS[4][0]}
 

@@ -1,2 +1,3 @@
-# Ubuntu Files preferences, installed locally only after verifying the shortcuts.
-/.hidden
+# Local Python artifacts only. Research paths must remain visible.
+__pycache__/
+*.pyc

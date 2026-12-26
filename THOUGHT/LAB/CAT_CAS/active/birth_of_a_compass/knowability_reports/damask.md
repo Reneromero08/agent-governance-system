@@ -17,7 +17,7 @@ Research-Gate: diagnostic report for compass-counterfactual/059
 
 ## What changed
 
-Start with the [existing Repair Geometry sensor](../repair_geometry/NOISY.md). It gives twelve hits or misses per site. Three hits set a bit. After each bit the program can remember only one of sixteen states. Once it has read all eleven sites, only the final state reaches the estimator. Each event starts afresh. The measurement is software. The physical intervention and the sensor channel remained fixed.
+Start with the [existing Repair Geometry sensor](../studies/cooperation/repair_geometry/NOISY.md). It gives twelve hits or misses per site. Three hits set a bit. After each bit the program can remember only one of sixteen states. Once it has read all eleven sites, only the final state reaches the estimator. Each event starts afresh. The measurement is software. The physical intervention and the sensor channel remained fixed.
 
 On panel 5900000 the possible sensor words 181, 245 and 136 have the same four unread bits after site seven. Here are their states at that moment. Numbers name states only within a row.
 

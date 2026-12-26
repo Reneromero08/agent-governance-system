@@ -86,7 +86,7 @@ def verify():
         except (ValueError, KeyError) as exc:
             raise ValueError(f"{name}: {exc}") from exc
     for path, digest in final.items():
-        checked_bytes(local_path(LAB, path), digest)
+        checked_bytes(local_path(LAB, replay.physical(path)), digest)
     return receipts
 
 

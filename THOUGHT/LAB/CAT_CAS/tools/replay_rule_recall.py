@@ -11,7 +11,7 @@ from statistics import median
 
 from CAT_CAS._lib import compass_beliefs as beliefs
 from CAT_CAS._lib.compass_map import DENOM, UNIT
-from CAT_CAS._lib.compass_measurements import ADAPTIVE, RECALL as HOME, Measurements
+from CAT_CAS._lib.compass_store import ADAPTIVE, RECALL as HOME, Measurements
 from CAT_CAS._lib.compass_recall import METHODS, RULES, THRESHOLDS, observer
 from CAT_CAS._lib.compass_recall_panels import ARMS, STREAMS, WARM, observation, schedule
 from CAT_CAS._lib.compass_replay import encode, journal, ordered_rows

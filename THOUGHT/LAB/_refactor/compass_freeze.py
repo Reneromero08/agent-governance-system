@@ -13,7 +13,9 @@ from pathlib import Path
 import subprocess
 import sys
 
-from CAT_CAS._lib.compass_measurements import COMPASS, EXTERNAL, LIB, Measurements, is_record
+from CAT_CAS._lib.compass_measurements import COMPASS, EXTERNAL, LIB, is_record
+from CAT_CAS._lib.compass_paths import physical, recorded
+from CAT_CAS._lib.compass_store import Measurements
 from . import repo_graph as graph
 
 
@@ -99,25 +101,39 @@ def dirty_scripts():
     return {Path(os.fsdecode(p)).relative_to(graph.LAB) for p in raw.split(b"\0") if p.endswith(b".py")}
 
 
-def import_warnings(pins, blobs, dirty, read):
+def import_targets(blobs, dirty, read):
+    """Parse each script once per snapshot. Each record still checks its own pins."""
+    files = {p for p in blobs if p.suffix == ".py"} | dirty
+    resolver = graph.impact.ScriptImports(files, graph.ROOT / graph.LAB,
+                                          read=lambda p: read(p) if p in blobs else b"")
+
+    @cache
+    def targets(source):
+        try:
+            tree = ast.parse(read(source), filename=str(source))
+        except (SyntaxError, ValueError):
+            return None
+        return tuple(resolver.targets(source, tree))
+    return targets
+
+
+def import_warnings(pins, blobs, dirty, read, *, targets=None):
     """Use staged Python bodies. A possible import cannot establish what ran."""
     suspect = dirty - pins.keys()
     if not suspect:
         return
-    files = {p for p in blobs if p.suffix == ".py"} | suspect
-    resolver = graph.impact.ScriptImports(files, graph.ROOT / graph.LAB,
-                                          read=lambda p: read(p) if p in blobs else b"")
+    if targets is None:
+        targets = import_targets(blobs, dirty, read)
     pending = {p for p in pins if p.suffix == ".py"}
     seen = set()
     while pending:
         source = pending.pop()
         seen.add(source)
-        try:
-            tree = ast.parse(read(source), filename=str(source))
-        except (SyntaxError, ValueError):
+        edges = targets(source)
+        if edges is None:
             yield f"Could not inspect imports of {source}"
             continue
-        for target, line, _ in resolver.targets(source, tree):
+        for target, line, _ in edges:
             if target in suspect:
                 state = "unstaged" if target in blobs else "untracked"
                 yield f"{source}:{line} may import {state} {target} without a recorded hash"
@@ -175,21 +191,31 @@ def check(roots, revision=None):
     if not roots:
         return True
     blobs = inventory(revision)
+    # A revision has one layout. Never fall back from a missing moved input
+    # to a stale flat copy, and never resolve a staged pin from the worktree.
+    grouped = any(p.is_relative_to(COMPASS / "studies") for p in blobs)
     label = revision or "Git index"
     dirty = dirty_scripts() if revision is None else set()
 
     @cache
     def read(path):
+        if grouped:
+            path = physical(path)
         if path not in blobs:
             raise ValueError(f"Missing regular file in {label}: {path}")
         return graph.git("cat-file", "blob", blobs[path])
 
     passed = True
     warnings = set()
+    targets = import_targets(blobs, dirty, read) if dirty else None
     for root in roots:
         try:
             if not is_record(root) or ".." in root.parts:
                 raise ValueError(f"Expected a Lab-relative Compass record: {root}")
+            if grouped:
+                if root in blobs and physical(root) != root:
+                    raise ValueError(f"Duplicate flat study in {label}: {root}")
+                root = recorded(root)
             restored = set()
             inputs = FrozenMeasurements(historical_reader(root, read, restored))
             inputs.record(root, sha256(read(root)).hexdigest())
@@ -199,7 +225,8 @@ def check(roots, revision=None):
             if len(inputs.pins) == 1:
                 print(f"[compass] SKIP {root}: no recognized file fields")
                 continue
-            warnings.update(import_warnings(inputs.pins, blobs, dirty, read))
+            sources = {physical(p): h for p, h in inputs.pins.items()} if grouped else inputs.pins
+            warnings.update(import_warnings(sources, blobs, dirty, read, targets=targets))
             print(f"[compass] OK {label} {root}: {len(inputs.pins) - 1} pinned inputs")
         except (KeyError, TypeError, ValueError) as error:
             passed = False

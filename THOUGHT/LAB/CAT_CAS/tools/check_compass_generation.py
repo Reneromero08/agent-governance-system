@@ -10,8 +10,9 @@ import json
 import numpy as np
 
 from CAT_CAS._lib.compass_beliefs import BASE, mix, vote
-from CAT_CAS._lib.compass_generation import SENSORS, generate
-from CAT_CAS._lib.compass_measurements import COMPASS, ADAPTIVE, RECALL, Measurements, disk
+from CAT_CAS._lib.compass_generation import SENSORS
+from CAT_CAS._lib.compass_store import generate
+from CAT_CAS._lib.compass_store import COMPASS, ADAPTIVE, RECALL, Measurements, disk
 from CAT_CAS._lib.compass_panels import faces, mapped_row, permute, plan, strata
 from CAT_CAS._lib import compass_recall_panels as recall
 from CAT_CAS._lib.compass_replay import buyer, journal, public_rules

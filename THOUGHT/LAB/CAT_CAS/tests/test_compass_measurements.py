@@ -6,7 +6,7 @@ import sys
 
 import pytest
 
-from CAT_CAS._lib import compass_measurements as measurement
+from CAT_CAS._lib import compass_store as measurement
 from CAT_CAS._lib.compass_map import AREA, UNIT, History
 from CAT_CAS._lib.compass_replay import encode, journal
 from CAT_CAS.tools import replay_adaptive_memory as adaptive

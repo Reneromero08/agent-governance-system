@@ -31,50 +31,50 @@ The [Lean and FormalGen verification](verification/README.md) proves the
 case below, recomputes the main training counts and checks the finite
 decision, transfer and restricted-access scores.
 
-The [discovery law](discovery_law/README.md) generalizes the prior chance
+The [discovery law](studies/geometry/discovery_law/README.md) generalizes the prior chance
 of settling a question to any finite number of signed ports. A separate
 observer learned a pair measurement from interactions. Lean proves when
 its repeated-button estimate is exact and why it can be too optimistic.
 
-[The Scientific Compass](scientific_compass/README.md) asks whether a
+[The Scientific Compass](studies/geometry/scientific_compass/README.md) asks whether a
 different standard of evidence changes the best experiment. None of 512
 fresh menus strictly reversed the choice. An exhaustive follow-up found
 opposite preferences on 3.20% of equally weighted ordinary ten-port
 matching menus. The report separates those cases from the overall gain.
 
-[The Geometry of Knowability](geometry_of_knowability/README.md) finds
+[The Geometry of Knowability](studies/geometry/geometry_of_knowability/README.md) finds
 the exact set of confidence curves for publicly randomized four-port
 probes. Two plans tie on every formula input yet differ by 58.33 points
 of coverage at a 75% requirement. Two trained observers recovered the
 same four vertices and passed useful predictions to fresh recipients.
 
-[Complementary observers](complementary_observers/README.md) tests what
+[Complementary observers](studies/geometry/complementary_observers/README.md) tests what
 becomes possible when two observers match their records and compose
 actions. Separate logs can be identical while the same program gives
 certainty in one world and a tie in the other. The report also derives
 the two regular tetrahedra in the six pair readings of a tesseract.
 
-[Blind geometry](blind_geometry/README.md) hides port and direction
+[Blind geometry](studies/geometry/blind_geometry/README.md) hides port and direction
 labels. Two observers independently recover all four cube coordinates
 and reject controls with identical old readings. Lean proves why old
 actions cannot separate opposite states and why one new bit suffices.
 
-[Instrument invention](instrument_invention/README.md) removes that
+[Instrument invention](studies/instruments/instrument_invention/README.md) removes that
 button. The observer assembles a new measurement from reversible steps
 and transfers its pattern to longer chains of borrowed bits. Sealing
 the hidden coupling restores the information limit in every control.
 
-[Teaching instrument discovery](teaching_invention/README.md) transfers
+[Teaching instrument discovery](studies/instruments/teaching_invention/README.md) transfers
 a search rule from eight-position rings to widths 16 and 32. A solver
 given the algebra ties the teacher. The report explains which ring
 lengths guarantee an instrument and where the cube appears in the rules.
 
-[Independent instruments](independent_instruments/README.md) compares
+[Independent instruments](studies/instruments/independent_instruments/README.md) compares
 a binary circuit with a continuous filter trained on separate samples.
 Their agreement depends on expressive capacity, a shared persistent
 distinction and the correspondence used to compare states.
 
-[Prediction and control](prediction_control/README.md) removes the
+[Prediction and control](studies/inquiry/prediction_control/README.md) removes the
 shared training objective. With full control the two optimal bits
 coincide from step two onward. Hiding half the starting states reveals
 how perfect training agreement can reverse on every test state.
@@ -89,53 +89,53 @@ matched all seven and predicted a withheld fourth zero.
 <details>
 <summary>Active inquiry and calibration</summary>
 
-[Active inquiry](active_inquiry/README.md) lets the forecaster choose
+[Active inquiry](studies/inquiry/active_inquiry/README.md) lets the forecaster choose
 between two unseen pairs. Its disagreement rule matches affine rank
 on these menus. Noisy observations can still produce a unique wrong
 answer, even after the learner picks the right question.
 
-[When to stop](when_to_stop/README.md) tests how long to sample that
+[When to stop](studies/inquiry/when_to_stop/README.md) tests how long to sample that
 question. Evidence can justify abstaining on shuffled feedback.
 A systematic reversal can instead look exactly like honest feedback
 from a different world.
 
-[Self-calibration](self_calibration/README.md) reuses the previously
+[Self-calibration](studies/instruments/self_calibration/README.md) reuses the previously
 rejected offer as a reference. Two forecasts are distinguishable
 under unknown groupwise reversals exactly when one group contains
 both an agreement and a disagreement.
 
-[Hidden groups](hidden_groups/README.md) removes the group labels.
+[Hidden groups](studies/geometry/hidden_groups/README.md) removes the group labels.
 With a paid shared pulse the Compass recovers 810 of 812 maps and
 proves that 119 comparisons are impossible on the available menu.
 Matching histories remain fallible. One false link gave a correct
 forecast by chance.
 
-[Who spends from the same supply?](new_measurements/RESOURCES.md)
+[Who spends from the same supply?](studies/instruments/new_measurements/RESOURCES.md)
 Eight observers traced the effects of their own spending in 64 worlds.
 Larger supplies gave the same readings. A paid refusal exposed an
 absolute limit, and a simple depletion strategy recovered it too.
 
-[Checking the instrument](checking_the_instrument/README.md) tests
+[Checking the instrument](studies/instruments/checking_the_instrument/README.md) tests
 claims of impossibility by temporarily changing a task channel.
 On a fresh panel the shorter intervention recovered all 692 solvable
 cases and withheld in the other 120 under a per-handle error bound.
 If the intervention follows the same faulty meter, two worlds can
 give identical evidence while requiring opposite judgments.
 
-[Independent routes](independent_routes/README.md) separates shared
+[Independent routes](studies/instruments/independent_routes/README.md) separates shared
 controls from access to the task. Local displays recover which
 switches share a register but leave attachment unresolved. With a
 trusted task response the Compass can combine two partial routes
 when neither reaches both disputed inputs.
 
-[Fresh outcomes](fresh_outcomes/README.md) removes the ability to
+[Fresh outcomes](studies/inquiry/fresh_outcomes/README.md) removes the ability to
 replay an event. Even when each sign is individually fair, the order
 of responses to random commands can reveal which switches reach the
 observed output. On new pairs the Compass predicted sign changes
 72.40% of the time in drifting worlds where it reported a connection.
 A responsive decoy still passes the same test.
 
-[Hidden timescale](hidden_timescale/README.md) asks how far back to
+[Hidden timescale](studies/phase/hidden_timescale/README.md) asks how far back to
 look. With 128 possible delays and eight possible switch subsets,
 the Compass identified both in 2,034 of 2,048 worlds by 512 readings.
 For delayed worlds where it answered by 256, forecasting changes
@@ -147,27 +147,27 @@ chosen separation. The search range and noise model were supplied.
 <details>
 <summary>Inventing and repairing coordinates</summary>
 
-[Autonomous expansion](autonomous_expansion/README.md) lets the
+[Autonomous expansion](studies/instruments/autonomous_expansion/README.md) lets the
 Compass pay to open longer delay ranges. It expanded on 1,982 of
 2,048 longer streams and on none of the 2,048 short or random streams.
 Fresh challenges helped it correct 42 proposals. Opening both ranges
 whenever stuck recovered 74 more answers at lower average cost here.
 
-[Coordinate invention](coordinate_invention/README.md) removes the
+[Coordinate invention](studies/instruments/coordinate_invention/README.md) removes the
 sign the previous search relied on. A learned formula recovered it on
 190 of 192 paired devices. The unchanged Compass recovered the switches
 and delay on all 190. In the harder cases seven questions distinguished
 128 formulas. Their predictions form 64 perpendicular pairs of opposite
 directions. A fresh check rejected all 96 out-of-family devices.
 
-[Coordinate repair](coordinate_repair/README.md) returns to those 96
+[Coordinate repair](studies/instruments/coordinate_repair/README.md) returns to those 96
 failures. Four-point comparisons exposed one missing interaction in
 each. Every repaired reading transferred to a fresh switch and delay
 task. Another 96 devices matched every fitting observation but needed
 different repairs. Independent checks stopped all 96. Using pilot
 votes directly tied the best score at lower cost in this run.
 
-[Language growth](language_growth/README.md) returns to the deceptive
+[Language growth](studies/instruments/language_growth/README.md) returns to the deceptive
 twins. On 75 of 96 it proved that fifth-order interactions were needed
 after 48 observations of distinct positions. None of its provisional
 formulas got all 16 remaining positions right. Measuring every position
@@ -179,64 +179,64 @@ what a known sign balance contributes.
 <details>
 <summary>Trust, memory and communication</summary>
 
-[Revising a learned prior](prior_revision/README.md) tests 96 possible
+[Revising a learned prior](studies/memory/prior_revision/README.md) tests 96 possible
 ways to complete a hidden face. The Compass learned a replacement rule
 and recovered the original in all 16 streams. In a control designed to
 hide eight changes from its chosen question, it made 7,768 confident
 errors. A random check exposed 491 of 971 such changes at the same cost.
 
-[When to audit a question](strategy_audit/README.md) learns from the
+[When to audit a question](studies/inquiry/strategy_audit/README.md) learns from the
 next paid observation. The selector chose uniform checks everywhere.
 A fixed half-audit mix scored better on 18 of 24 streams. With only two
 changed answers, the learned policy found the change in every stream
 and abandoned a rule that was still 87.5% correct in 23 of them.
 
-[Partial trust](partial_trust/README.md) estimates how much of a rule
+[Partial trust](studies/memory/partial_trust/README.md) estimates how much of a rule
 survives a contradiction. Tracking the agreement rate alone scored best
 on scattered exceptions. Two worlds then gave identical hit and miss
 histories. Using the sites of those errors, the Compass acquired a
 replacement rule in all 32 coherent streams and none of their shuffled
 twins. A single paid observation can estimate whether location helps.
 
-[Online trust in the map](online_map/README.md) puts that estimate
+[Online trust in the map](studies/memory/online_map/README.md) puts that estimate
 to work before the next reading. With one purchase per step and hidden
 changes, the Compass beat the full map on probability error in all 32
 paired streams. The advantage depended on persistence. When a fresh
 coin chose the pattern at each step, a fixed half blend did better.
 
-[Learning when to forget](adaptive_memory/README.md) changes how much
+[Learning when to forget](studies/memory/adaptive_memory/README.md) changes how much
 evidence the Compass keeps after a surprise. It lost trust faster when
 locations were shuffled and regained it more slowly when the rule
 returned. Average error improved slightly. Over the first four
 forecasts after a change, the learned policy beat the old one in
 16 of 32 paired streams, short of the 20 required for recovery.
 
-[Remembering a rule](rule_recall/README.md) separates a learned
+[Remembering a rule](studies/memory/rule_recall/README.md) separates a learned
 translation from current confidence in it. In 58 of 64 returns the
 Compass predicted all 16 signs on a new panel while more than one
 rule still fit the new observations. Under continued shuffling false
 recall affected 4.68% of forecasts and 42 of 64 streams.
 
-[Challenging a memory](challenge_memory/README.md) lets the Compass
+[Challenging a memory](studies/memory/challenge_memory/README.md) lets the Compass
 choose the one sign that would contradict its stored rule under the
 most surviving alternatives. False uses fell from 98 to 11 across two
 stable replacements. The tracker learned those replacements more
 slowly. A question that exposes a mistaken memory can leave every
 alternative indistinguishable.
 
-[Timing the question](timing_inquiry/README.md) tests memory just before
+[Timing the question](studies/memory/timing_inquiry/README.md) tests memory just before
 a fifth match can reactivate it. On fresh stable replacements this cut
 false uses from 69 to 33 compared with waiting for five and improved
 forecast accuracy. Random questions until four matches followed by a
 challenge gave 18 false uses at nearly the same forecast error.
 
-[Distance to commitment](commitment_distance/README.md) varies how many
+[Distance to commitment](studies/memory/commitment_distance/README.md) varies how many
 matches it takes to trust memory. The learned timing rule failed to
 beat a fixed start after one match. A supplied rule that challenges
 one match before activation beat starting at four in 62 of 64 histories.
 The threshold of three accounted for 98.4% of that gain.
 
-[What a question leaves hidden](future_questions/README.md) gives the
+[What a question leaves hidden](studies/inquiry/future_questions/README.md) gives the
 observer matched opportunities before memory takes over. Asking which
 discarded rules can return reduced ambiguity from 25.21% to 22.79%
 among questions that look equivalent now. Challenge still won with
@@ -244,7 +244,7 @@ all sites available. A second reader used a 24-byte summary of past
 constraints to reproduce 9,216 short paths under relabeled rules and
 sites, with the correspondence and tie order supplied.
 
-[What can one observer leave another?](anonymous_memory/README.md)
+[What can one observer leave another?](studies/memory/anonymous_memory/README.md)
 removes the supplied correspondence and memory schedule. A 60-byte
 message let a recipient choose among 27 ways of forgetting after the
 message arrived. Lean proves why the number of supported filters equals
@@ -252,14 +252,14 @@ the number of predictive states for this family. The observer could
 locate its own missing evidence, but its targeted choices repaired only
 6 of 18 refusals. Balanced splitting repaired 7.
 
-[Steering an inquiry](steering_inquiry/README.md) tests which questions
+[Steering an inquiry](studies/inquiry/steering_inquiry/README.md) tests which questions
 can expose the missing evidence. With fair signs the Compass matched
 the best expected repair rate available with advance knowledge of the
 public panels in 1,037 of 1,049 cases. Its gain on scrambled signs
 did not transfer to new schedules. A constructed pair of worlds shows
 when one bit from a second observer makes certainty possible.
 
-[When to ask for help](asking_for_help/README.md) prices that bit.
+[When to ask for help](studies/cooperation/asking_for_help/README.md) prices that bit.
 Selective requests narrowly beat declining and saved substantial
 fees over asking every time. A separate construction gives two
 families with identical scores for every pair of questions. A third
@@ -271,27 +271,27 @@ tables and found the one binary distinction that separates them.
 <details>
 <summary>Joint sampling and stability</summary>
 
-[Replaying a failure](joint_sampling/README.md) hides the score tables.
+[Replaying a failure](studies/cooperation/joint_sampling/README.md) hides the score tables.
 Independent noisy trials recognized only one of 320 useful upgrades.
 With controlled replay, a failure on one action can teach the reader
 how to test the next. Recalibrating on each panel saved 15.51% of
 the attempts against an early sweep. The local rule made 228 errors
 when the actions lost their shared wiring.
 
-[Checking a perfect reading](checking_replay/README.md) tests when
+[Checking a perfect reading](studies/cooperation/checking_replay/README.md) tests when
 to pay for a second look. With separate wiring per action the reader
 made 4,446 correct decisions and deferred 34. If wiring can change on
 every purchase, even six commands together cannot certify an upgrade.
 Seven suffice to test an action. The exact search recovers 27 possible
 faces of the three-action cube and prices the evidence for each decision.
 
-[Buying stability](buying_stability/README.md) gives the reader one
+[Buying stability](studies/inquiry/buying_stability/README.md) gives the reader one
 chance to see a third action during 20 paired observations. Choosing
 when to spend it raised conclusive decisions from 44.62% to 73.61%
 at equal cost. In a separate change of generator, planning around a
 deadline helped. Extra memory showed no clear average benefit.
 
-[Remembering repeats](frequency_memory/README.md) solves the
+[Remembering repeats](studies/memory/frequency_memory/README.md) solves the
 20-draw timing problem under the original uniform law. Two readers
 can have the same 39 possible worlds and need opposite actions.
 Keeping the surviving family and six counters reaches 77.63%
@@ -303,42 +303,42 @@ certification. A second rule reaches 76.91% while improving all
 <details>
 <summary>Timing and phase</summary>
 
-[Phase and future observations](phase_transfer/README.md) tracks
+[Phase and future observations](studies/phase/phase_transfer/README.md) tracks
 changes in relative phase. Two histories can end at the same phases
 and demand opposite actions. A recipient with a shared clock and
 codebook used up to three bytes to reproduce 30,882 exact three-draw
 probabilities. In this game, predicting each reading and its immediate
 repeat determines the full belief over worlds.
 
-[Noisy calibration](noisy_calibration/README.md) keeps all
+[Noisy calibration](studies/phase/noisy_calibration/README.md) keeps all
 translations consistent with at most one false reply. Two replies
 to the same query each leave 16 maps. One settles the move and the
 other settles the forecast of the offered symbol. In 128 of 173
 initially disputed trials the reader chose correctly before it
 learned the full translation.
 
-[Phase and confidence](phase_confidence/README.md) removes the cap on
+[Phase and confidence](studies/phase/phase_confidence/README.md) removes the cap on
 false replies. On 177 new disputed cases a reader with a relative
 clock chose correctly 155 times. Erasing tags left it unable to
 choose. A reader that learned the grouping made 149 correct moves
 even after a one-to-one renaming of the tags. The error bound
 requires uniform replies within each true group.
 
-[The hidden clock](hidden_phase/README.md) removes calibration tags
+[The hidden clock](studies/phase/hidden_phase/README.md) removes calibration tags
 and advances the sensor one tick per reading. From order alone the
 reader recovered 227 of 240 periods and made 153 correct moves in
 177 disputed transfers. It deferred on 24. Shuffling the same pairs
 left all 177 unresolved. In these cycles exact two-time laws identify
 the map, while the repeating pattern can require three-time laws.
 
-[Missing ticks](missing_ticks/README.md) hides elapsed intervals after
+[Missing ticks](studies/phase/missing_ticks/README.md) hides elapsed intervals after
 the initial clock fit. With a 1/16 chance of skipping a tick, feedback
 settled 98 of 177 disputed moves correctly. Counting arrivals settled
 12. A missing tick can be impossible to date even after the current
 offset becomes clear. A separate test challenges all fixed periodic
 patterns up to length 40 before raising a timing alarm.
 
-[Choosing when to look](active_cadence/README.md) lets the reader
+[Choosing when to look](studies/phase/active_cadence/README.md) lets the reader
 choose its next sampling interval. For a separate one-tick bet
 on 319,770 clocks, staying on the original rhythm can never earn
 positive expected value. With two more readings, initial records
@@ -347,25 +347,25 @@ The reply tells the reader which unseen position to measure.
 Feedback earns 5.20% more than planning both waits after the
 initial record. The absolute gain is 0.000383 units per opportunity.
 
-[Hidden order](hidden_order/README.md) removes the clock labels.
+[Hidden order](studies/phase/hidden_order/README.md) removes the clock labels.
 Paid three-tick prediction outcomes reveal enough links to infer
 every undirected distance on 32 of 32 charts at full budget. A
 two-tick target leaves 22 possible interleavings. Even perfect
 knowledge of all bits then gives zero expected value on the original
 one-tick ticket until a link is supplied. On a known ring, exactly
-[26 messages](hidden_order/PROFILES.md) suffice to quote the optimal
+[26 messages](studies/phase/hidden_order/PROFILES.md) suffice to quote the optimal
 two-probe value across ticket prices.
 
-[Which link to test](missing_link/README.md) replaces the free link
+[Which link to test](studies/inquiry/missing_link/README.md) replaces the free link
 with a noisy paid question. With two neighboring hits the best
 three-purchase plan starts on the opposite side of the loop. Two
 answers can favor a useful phase while both directions remain equally
 likely. Across all records, changing questions after replies earns
 0.000240257 units beyond a list with optimal early stopping. Quoting
 the known and hidden order menus from one message requires
-[36 distinct messages](missing_link/METHOD.md).
+[36 distinct messages](studies/inquiry/missing_link/METHOD.md).
 
-[Learning a connection](blind_landing/README.md) removes the supplied
+[Learning a connection](studies/instruments/blind_landing/README.md) removes the supplied
 link test. A reader can launch from a named position, wait without
 seeing the landing, and compare two readings on the same word.
 One tick reveals a matching. Two ticks reveal a direction that is
@@ -375,7 +375,7 @@ even perfect information could no longer pay earned 0.001589 per
 use after fees. Independently assigning the same training lengths
 earned 0.000510. For a single use, declining before training is optimal.
 
-[What survives a lost origin](lost_origin/README.md) separates detecting
+[What survives a lost origin](studies/phase/lost_origin/README.md) separates detecting
 a failure from explaining it. Every old pair gives the same law for
 a random origin on one word and two independent words. Holding a word
 fixed for four readings breaks the tie. With whole laps, a second test
@@ -383,7 +383,7 @@ isolates arrangement from counts. On fresh scrambled paths it recognized
 count-only agreement in 341 of 352 cases and improved predictions on
 new words, at the cost of more readings.
 
-[Arithmetic from anonymous marks](hidden_stride/README.md) hides the
+[Arithmetic from anonymous marks](studies/phase/hidden_stride/README.md) hides the
 order of both readers' sites and changes the step size on every trial.
 Pairs show no arrangement signal in this case. Triples split into two
 classes, and the learned maps determine a midpoint table under a
@@ -396,7 +396,7 @@ An explicit four-site example defeats every three-site summary tested.
 <details>
 <summary>Repair, transfer and expanding the reader</summary>
 
-[What a phase reference makes knowable](repair_geometry/README.md)
+[What a phase reference makes knowable](studies/cooperation/repair_geometry/README.md)
 recovers every wiring law consistent with that example's small-set
 observations. Eleven independent biases form a cube. Forgetting each
 output's orientation leaves only their average visible. With an exact
@@ -405,7 +405,7 @@ available prediction gain on a balanced fault, against 45.27% for
 random settings. Learning the baseline from scratch in a second study
 cost 110.5 times a full diagnosis.
 
-[When is a shared shape worth acting on?](forecast_validation/README.md)
+[When is a shared shape worth acting on?](studies/memory/forecast_validation/README.md)
 recovers an eleven-site cycle from overlaps in future predictions.
 For a known balanced family, a seven-bit message identifies a shape
 without any shared site names. On 256 fresh events with equal sensor
@@ -415,12 +415,12 @@ equal allocation and no messages. A simpler fixed step earned less
 gain but made fewer harmful changes. Stale messages hurt both metrics
 relative to equal allocation under the learned rule.
 
-[Can a reader learn when a message helps?](autonomous_trust/README.md)
+[Can a reader learn when a message helps?](studies/memory/autonomous_trust/README.md)
 swaps messages between streams without changing their frequencies.
 With no answer labels, online weights beat a fixed half weight in all
 16 pairs, recovering 55.77% of available gain against 54.35%. Against
 equal local sampling, online won the eight pairs with more intact
-events and lost the other eight. A [hybrid .holo handoff](autonomous_trust/HANDOFF.md)
+events and lost the other eight. A [hybrid .holo handoff](studies/memory/autonomous_trust/HANDOFF.md)
 preserved all 111,104 subsequent priors in replay. Keeping only the
 current mean can lose a distinction needed at the very next update.
 

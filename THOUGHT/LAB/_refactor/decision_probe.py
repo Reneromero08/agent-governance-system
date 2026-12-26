@@ -10,9 +10,10 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from CAT_CAS._lib.compass_paths import sensor_paths
 from _lib.observability import choose_probe, decision_overlap as score
 
-HOME = Path(__file__).resolve().parents[1] / "CAT_CAS/active/birth_of_a_compass"
+HOME = Path(__file__).resolve().parents[1] / "CAT_CAS/active/birth_of_a_compass/studies/phase"
 PINS = {
     "noisy_calibration": "ce088a9c771ccfef1e15834472ab780b8a7d5544ae55e664346ee2af472d573c",
     "phase_confidence": "3e4b93198b0ab3d2a2a52a16a5f34a3623a7d2d5d75c20a5317b057321f04b46",
@@ -35,7 +36,7 @@ def frozen():
                 raise ValueError("Changed experiment input " + name)
     saved = sys.path[:]
     try:
-        sys.path.insert(0, str(HOME / "phase_confidence"))
+        sys.path[:0] = sensor_paths("phase_confidence")
         import sensor
         import wagers
         for mod in (sensor, wagers):

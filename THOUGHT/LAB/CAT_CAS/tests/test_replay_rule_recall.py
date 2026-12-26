@@ -6,7 +6,7 @@ import sys
 import pytest
 
 from CAT_CAS._lib.compass_map import UNIT
-from CAT_CAS._lib.compass_measurements import ADAPTIVE, RECALL, Measurements, disk
+from CAT_CAS._lib.compass_store import ADAPTIVE, RECALL, Measurements, disk
 from CAT_CAS._lib.compass_recall import Archive, METHODS
 from CAT_CAS._lib.compass_recall_panels import observation, recall_row, schedule
 from CAT_CAS._lib.compass_replay import journal

@@ -10,7 +10,7 @@ from CAT_CAS.tools import audit_compass_proofs as audit
 def test_standalone_source_delegates_to_shared_policy(monkeypatch, capsys):
     src = "radical_readout/Radical.lean"
     def check(path, names):
-        assert path == audit.ROOT / src
+        assert path == audit.ROOT / audit.study(src)
         assert names == ["A.x", "A.y"]
         return {"status": "checked"}
     monkeypatch.setattr(audit, "proof", check)
@@ -36,7 +36,7 @@ def test_live_receipts(name, count):
 @pytest.mark.parametrize("file", ["verification.json", "verify.py", "Radical.lean", "results.json"])
 def test_changed_input_stops_before_lean(monkeypatch, file):
     read = Path.read_bytes
-    target = audit.ROOT / "radical_readout" / file
+    target = audit.ROOT / audit.study("radical_readout") / file
     monkeypatch.setattr(Path, "read_bytes", lambda p: read(p) + (b" " if p == target else b""))
     monkeypatch.setattr(audit, "proof", lambda *_: pytest.fail("Unexpected kernel invocation"))
     with pytest.raises(ValueError, match="Changed proof input"):
@@ -54,7 +54,7 @@ def test_changed_input_stops_before_lean(monkeypatch, file):
 ])
 def test_prior_inputs_checked_before_compilation(monkeypatch, case, relative):
     read = Path.read_bytes
-    target = audit.ROOT / relative
+    target = audit.ROOT / audit.study(relative)
     monkeypatch.setattr(Path, "read_bytes", lambda p: read(p) + (b" " if p == target else b""))
     monkeypatch.setattr(audit, "proof", lambda *_: pytest.fail("Unexpected standalone check"))
     monkeypatch.setattr(audit, "kernel", lambda *_: pytest.fail("Unexpected composed check"))
@@ -86,7 +86,7 @@ def test_composition_rejects_drift_before_kernel(monkeypatch, change, reason):
 
 @pytest.mark.parametrize("field", ["version", "dependencies", "status", "sha256", "lock_sha256"])
 def test_any_difference_from_the_pinned_kernel_output_fails(monkeypatch, field):
-    receipt = json.loads((audit.ROOT / "shared_world/verification.json").read_bytes())
+    receipt = json.loads((audit.ROOT / audit.study("shared_world/verification.json")).read_bytes())
 
     def changed(path, expected):
         assert set(expected) == {"SharedWorld." + s for s in receipt["dependencies"]}

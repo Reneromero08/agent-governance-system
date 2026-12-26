@@ -235,7 +235,7 @@ def test_shared_script_triggers_only_owners_with_matching_evidence():
 def test_manifest_changes_bind_the_indexed_records(monkeypatch, change, expected):
     root = cli.repo_root()
     manifest = root / cli.COMPASS_MANIFEST
-    source = "active_inquiry/Inquiry.lean"
+    source = "studies/inquiry/active_inquiry/Inquiry.lean"
     proof = root / cli.COMPASS_ROOT / source
     pins = {source: json.loads(manifest.read_bytes())[source]}
     previous = {} if change == "add" else deepcopy(pins)
@@ -278,7 +278,7 @@ def test_manifest_changes_bind_the_indexed_records(monkeypatch, change, expected
 def test_last_compass_record_cannot_disappear_without_retiring_the_group(monkeypatch):
     root = cli.repo_root()
     manifest = root / cli.COMPASS_MANIFEST
-    source = "active_inquiry/Inquiry.lean"
+    source = "studies/inquiry/active_inquiry/Inquiry.lean"
     proof = root / cli.COMPASS_ROOT / source
     previous = {source: json.loads(manifest.read_bytes())[source]}
     files = {manifest: json.dumps(previous), proof: proof.read_text()}
@@ -300,7 +300,7 @@ def test_last_compass_record_cannot_disappear_without_retiring_the_group(monkeyp
 
 @LIVE
 def test_full_check_missing_compass_pair_requires_retiring_its_pin(monkeypatch):
-    source = "active_inquiry/Inquiry.lean"
+    source = "studies/inquiry/active_inquiry/Inquiry.lean"
     study = (cli.repo_root() / cli.COMPASS_ROOT / source).parent
     group = deepcopy(cli._PINS[source])
     missing = study / "evidence_separates.json"

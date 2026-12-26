@@ -35,7 +35,7 @@ def test_frozen_measurements_and_exact_integer_mismatch():
     ("separates", "6159144903432169d8680f2a55320a2e9d18ff2fc2d446a3c787af673b7e2cb0", 18),
 ])
 def test_reconstruct_every_declared_result_from_saved_metrics(label, pin, count):
-    path = LAB / COMPASS / "active_inquiry" / f"evidence_{label}.json"
+    path = LAB / COMPASS / "studies/inquiry/active_inquiry" / f"evidence_{label}.json"
     evidence = decode(checked_bytes(path, pin))
     rows = evidence["formalgen_certification"]["numerical_results"]
     expected = {r["test_id"]: r["predicted"] for r in rows}

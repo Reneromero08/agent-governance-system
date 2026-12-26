@@ -7,6 +7,8 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+from CAT_CAS._lib.compass_paths import study
+from FORMALGEN.formalgen.lean_certifier import historical_compass_replay
 
 from CAT_CAS._lib.compass_verification import dependencies, kernel, proof
 
@@ -48,7 +50,7 @@ def compare(label, receipt, expected, actual):
 
 def standalone(name):
     namespace, digest = CASES[name]
-    home = ROOT / name
+    home = ROOT / study(name)
     receipt = json.loads(pinned(home / "verification.json", digest))
     if name == "moving_reference":
         for filename, sha in receipt["sources"].items():
@@ -66,7 +68,7 @@ def standalone(name):
 
 
 def stages(name):
-    home = ROOT / name
+    home = ROOT / study(name)
     chain = CHAINS[name]
     leaf, digest = CASES[name]
     if chain[-1][0] != leaf:
@@ -78,7 +80,7 @@ def stages(name):
         sources = receipt["sources"]
         inputs = {}
         for key, sha in sources.items():
-            path = home.parent / key[3:] if key.startswith("../") else home / key
+            path = ROOT / study(key[3:]) if key.startswith("../") else home / key
             inputs[key] = pinned(path, sha)
         result.append((namespace, inputs[namespace + ".lean"].decode("utf-8"), receipt))
         if i:
@@ -86,6 +88,7 @@ def stages(name):
     return reversed(result)
 
 
+@historical_compass_replay()
 def check(name):
     """Report distinct local declarations, counting inherited statements only at their origin."""
     if name not in CHAINS:
@@ -123,8 +126,10 @@ def main(argv=None):
     if args.source is not None:
         if args.cases or not args.theorem or len(set(args.theorem)) != len(args.theorem):
             parser.error("Supply distinct --theorem names with --source and omit historical cases")
-        path = ROOT / args.source
-        if (args.source.is_absolute() or ".." in args.source.parts or path.suffix != ".lean"
+        if args.source.is_absolute() or ".." in args.source.parts:
+            parser.error("Expected a relative study path")
+        path = ROOT / study(args.source)
+        if (path.suffix != ".lean"
                 or path.resolve() != path or not path.is_file()):
             parser.error("Expected a regular Compass-relative .lean source")
         print(json.dumps(proof(path, args.theorem), sort_keys=True))

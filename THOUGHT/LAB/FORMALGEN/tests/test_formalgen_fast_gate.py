@@ -291,8 +291,17 @@ def test_fast_changed_triggers_when_only_receipt_lib_staged(stage_blob):
     assert code == 0
 
 
-def test_fast_changed_checks_run_folders_but_excludes_archives(stage_blob, monkeypatch):
-    study = cli.repo_root() / cli.COMPASS_ROOT / "active_inquiry"
+@pytest.fixture
+def indexed_inquiry(stage_blob):
+    """stage_blob seeds its index from HEAD. Use the pins from that same tree."""
+    root = cli.repo_root()
+    pins = cli._committed_compass_pins(root)
+    source, = [name for name in pins if Path(name).name == "Inquiry.lean"]
+    return (root / cli.COMPASS_ROOT / source).parent, pins, source
+
+
+def test_fast_changed_checks_run_folders_but_excludes_archives(stage_blob, indexed_inquiry, monkeypatch):
+    study, _, _ = indexed_inquiry
     extra = study / "results/run_1/evidence_extra.json"
     stage_blob(study / "results/_archive/run_1/evidence_extra.json", b"{}")
     assert cli.run_check([], changed=True, skip_corpus=True)[1]["skipped"]
@@ -304,7 +313,7 @@ def test_fast_changed_checks_run_folders_but_excludes_archives(stage_blob, monke
 
 
 def test_fast_full_check_enforces_pins_even_without_a_discovered_study(monkeypatch):
-    source = "active_inquiry/Inquiry.lean"
+    source = "studies/inquiry/active_inquiry/Inquiry.lean"
     group = json.loads((cli.repo_root() / cli.COMPASS_MANIFEST).read_bytes())[source]
     monkeypatch.setattr(cli, "_PINS", {source: group})
     monkeypatch.setattr(cli, "discover_mechanism_files", lambda _: [])
@@ -329,8 +338,8 @@ def test_fast_changed_rejects_id_conflicting_with_unchanged_record(stage_blob, m
 
 
 @LIVE_LEAN
-def test_fast_changed_requires_retiring_the_pin_with_its_record(stage_blob, monkeypatch):
-    study = cli.repo_root() / cli.COMPASS_ROOT / "active_inquiry"
+def test_fast_changed_requires_retiring_the_pin_with_its_record(stage_blob, indexed_inquiry, monkeypatch):
+    study, _, _ = indexed_inquiry
     mechanism = study / "inquiry_separates.mechanism.json"
     evidence = study / "evidence_separates.json"
     stage_blob(mechanism, None)
@@ -340,12 +349,15 @@ def test_fast_changed_requires_retiring_the_pin_with_its_record(stage_blob, monk
     assert code == 1 and report["record_equations"]["verified"] == 1
     assert any("inquiry_separates" in msg for msg in report["failures"])
     assert any("evidence_separates.json" in msg for msg in report["failures"])
-    assert mechanism.is_file() and evidence.is_file()
+    # The private index deletion must leave the real files intact even if
+    # this commit moves the study to another directory.
+    live = cli.repo_root() / cli.COMPASS_ROOT / "studies/inquiry/active_inquiry"
+    assert (live / mechanism.name).is_file() and (live / evidence.name).is_file()
 
 
 def test_fast_compass_snapshot_preserves_bytes(stage_blob):
     root = cli.repo_root()
-    proof = root / cli.COMPASS_ROOT / "active_inquiry/Inquiry.lean"
+    proof = root / cli.COMPASS_ROOT / "studies/inquiry/active_inquiry/Inquiry.lean"
     packet = proof.with_name("fixture.holo")
     stage_blob(proof, b"-- comment\r\n")
     stage_blob(packet, b"\x00\xff\r\n")
@@ -356,7 +368,7 @@ def test_fast_compass_snapshot_preserves_bytes(stage_blob):
 
 @LIVE_LEAN
 def test_fast_staged_compass_lean_tampering_caught_from_index(tmp_path, monkeypatch):
-    compass_dir = LAB_ROOT / "CAT_CAS" / "active" / "birth_of_a_compass" / "active_inquiry"
+    compass_dir = LAB_ROOT / "CAT_CAS" / "active" / "birth_of_a_compass" / "studies/inquiry/active_inquiry"
     inquiry_mech = mechanism_from_json(compass_dir / "inquiry_span.mechanism.json")
     inquiry_lean = compass_dir / "Inquiry.lean"
 
@@ -380,7 +392,7 @@ def test_fast_staged_compass_lean_tampering_caught_from_index(tmp_path, monkeypa
 def test_fast_changed_requires_indexed_compass_inputs(monkeypatch, omitted):
     """An unstaged local copy must never repair an incomplete commit."""
     root = cli.repo_root()
-    study = LAB_ROOT / "CAT_CAS/active/birth_of_a_compass/active_inquiry"
+    study = LAB_ROOT / "CAT_CAS/active/birth_of_a_compass/studies/inquiry/active_inquiry"
     missing = study / omitted
     assert missing.is_file()
     files = {path: path.read_text(encoding="utf-8") for path in (
@@ -407,13 +419,13 @@ def test_fast_changed_requires_indexed_compass_inputs(monkeypatch, omitted):
 @LIVE_LEAN
 def test_fast_changed_uses_the_staged_compass_manifest(monkeypatch):
     root = cli.repo_root()
-    study = root / cli.COMPASS_ROOT / "active_inquiry"
+    study = root / cli.COMPASS_ROOT / "studies/inquiry/active_inquiry"
     manifest = root / cli.COMPASS_MANIFEST
     proof = study / "Inquiry.lean"
     mechanism = study / "inquiry_span.mechanism.json"
     evidence = study / "evidence_span.json"
     pins = json.loads(manifest.read_text())
-    pins["active_inquiry/Inquiry.lean"]["lean_sha256"] = "0" * 64
+    pins["studies/inquiry/active_inquiry/Inquiry.lean"]["lean_sha256"] = "0" * 64
     files = {p: p.read_text() for p in (proof, mechanism, evidence)}
     files[manifest] = json.dumps(pins)
     monkeypatch.setattr(cli, "staged_paths", lambda _: [mechanism.relative_to(root).as_posix()])
@@ -423,15 +435,14 @@ def test_fast_changed_uses_the_staged_compass_manifest(monkeypatch):
     assert source_review(mechanism_from_json(mechanism)).passed
 
 
-def test_fast_manifest_only_edit_rechecks_unchanged_owners(stage_blob, monkeypatch):
+def test_fast_manifest_only_edit_rechecks_unchanged_owners(stage_blob, indexed_inquiry, monkeypatch):
     manifest = cli.repo_root() / cli.COMPASS_MANIFEST
-    pins = json.loads(manifest.read_bytes())
-    group = pins["active_inquiry/Inquiry.lean"]
+    study, pins, source = indexed_inquiry
+    group = pins[source]
     group["lean_sha256"] = "0" * 64
     rel = stage_blob(manifest, json.dumps(pins).encode())
     # The worktree can already contain the edit. Compare with the committed pins.
     monkeypatch.setattr(cli, "_PINS", pins)
-    study = cli.repo_root() / cli.COMPASS_ROOT / "active_inquiry"
     monkeypatch.setattr(cli, "_indexed_lab_evidence", lambda root, files: [
         study / pin["evidence"] for pin in group["models"].values()
     ])

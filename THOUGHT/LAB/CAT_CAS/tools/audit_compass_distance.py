@@ -7,7 +7,7 @@ from hashlib import sha256
 
 from CAT_CAS._lib import compass_distance as distance
 from CAT_CAS._lib import compass_distance_scores as scores
-from CAT_CAS._lib.compass_measurements import COMPASS, LIB, Measurements, disk
+from CAT_CAS._lib.compass_store import COMPASS, LIB, Measurements, disk
 from CAT_CAS._lib.compass_replay import encode, journal
 
 

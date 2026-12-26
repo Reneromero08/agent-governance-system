@@ -159,6 +159,6 @@ I started out trying to put a dot on a map. Along the way I drew a second map, a
 
 [Explore the experiments and their limits in the Lab](README.md)
 
-[Compare the two measurement plans](../geometry_of_knowability/README.md) · [Inspect the saved results](../geometry_of_knowability/results.json)
+[Compare the two measurement plans](../studies/geometry/geometry_of_knowability/README.md) · [Inspect the saved results](../studies/geometry/geometry_of_knowability/results.json)
 
 *Adapted from the December 15, 2026 vault edition. The diagrams and essay text are preserved here with repository links.*

@@ -146,7 +146,7 @@ verification replays. See the per-arm costs in `results63.holo`.
 
 ## Four ports and a dangerous ambiguity
 
-The [existing atlas](../../discovery_law/independent.py) supplies
+The [existing atlas](../../studies/geometry/discovery_law/independent.py) supplies
 384 signed permutations of four ports. Conjugation leaves each map
 paired with its negative. We changed the goal to identifying the
 entire map and added access to triples of output signs at four

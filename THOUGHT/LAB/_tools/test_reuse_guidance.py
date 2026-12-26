@@ -9,12 +9,12 @@ from _tools import adapter_links as registry, lab, lab_drift, lab_inventory, sca
 
 def test_scaffold_consults_one_pinned_driver_before_creation(monkeypatch, capsys):
     monkeypatch.setattr(Path, "mkdir", lambda *_: pytest.fail("unexpected creation"))
-    driver = registry.COMPASS + "active_inquiry/verify.py"
+    driver = registry.COMPASS + "studies/inquiry/active_inquiry/verify.py"
     assert lab.main(["scaffold", "proof", "CAT_CAS/example_study", "--like", driver]) == 0
     preview = capsys.readouterr().out
     assert f"Consider {registry.FORMAL} · kernel" in preview
     assert f"Consider {registry.FORMAL} · verify_pair" in preview
-    assert (registry.FORMAL, "verify_pair") in registry.for_driver(registry.COMPASS + "blind_geometry/verify.py")
+    assert (registry.FORMAL, "verify_pair") in registry.for_driver(registry.COMPASS + "studies/geometry/blind_geometry/verify.py")
     for bad in ("../x.py", "CAT_CAS/no_such_driver.py", "_tools/README.md"):
         with pytest.raises(ValueError):
             scaffold.scaffold("proof", "CAT_CAS/example_study", create=True, like=bad)
@@ -48,6 +48,8 @@ def test_review_edges_are_opt_in_and_do_not_forge_input_pins(monkeypatch, kind):
     report = dict(audit=graph_audit.REVIEW_KINDS[kind], skipped=[], inventory=[
         dict(path="a", target="", kind="unmatched"),
         dict(path="a", target="b", kind="candidate", line=3, named=True)])
+    if kind == "consumer":
+        report["inventory"][1]["name"] = "external consumer"
     if kind == "decision":
         for row in report["inventory"]:
             row.update(name="lane/001", status="STOP_LOCAL_TUNING", current=True,
@@ -58,6 +60,8 @@ def test_review_edges_are_opt_in_and_do_not_forge_input_pins(monkeypatch, kind):
     edge, = graph_audit.review_edges(None, kind)
     assert edge[:3] == ("THOUGHT/LAB/a", "THOUGHT/LAB/b", kind)
     assert edge[3] != "sha256"
+    if kind == "consumer":
+        assert edge[3:] == ("external", 0, "external consumer")
     if kind == "theorem_receipt":
         assert edge[4] == 3
     if kind == "blind":

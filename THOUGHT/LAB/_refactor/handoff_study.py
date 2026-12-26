@@ -11,10 +11,10 @@ import sys
 HERE = Path(__file__).resolve().parent
 LAB = HERE.parent
 COMPASS = LAB / "CAT_CAS/active/birth_of_a_compass"
-SOURCE = COMPASS / "complementary_observers/results.json"
+SOURCE = COMPASS / "studies/geometry/complementary_observers/results.json"
 DIGEST = "55055f4325d4be07fa9f96b23c3dc385a30239f95e7a89a206504f13957e6170"
 RECEIPT = HERE / "handoff.json"
-sys.path[:0] = [str(LAB), str(COMPASS.parent), str(COMPASS / "discovery_law")]
+sys.path[:0] = [str(LAB), str(COMPASS.parent), str(COMPASS / "studies/geometry/discovery_law")]
 from _lib.handoff import Handoff
 from _lib.clock_signatures import sparse_signatures
 import independent
@@ -34,7 +34,7 @@ def load():
     data = json.loads(raw)
     for module, name in ((independent, "../discovery_law/independent.py"),
                          (world, "../../birth_of_a_distinction/world.py")):
-        path = (SOURCE.parent / name).resolve()
+        path = ((COMPASS / "complementary_observers" if module is world else SOURCE.parent) / name).resolve()
         require(Path(module.__file__).resolve() == path and
                 sha256(path.read_bytes()).hexdigest() == data["sha256"][name],
                 "Different sign or tape model")

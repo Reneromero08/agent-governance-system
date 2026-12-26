@@ -1,6 +1,5 @@
 """Read-only checks for the Compass filesystem view. No installation required."""
 from collections import Counter
-from pathlib import Path
 import re
 import unittest
 
@@ -11,23 +10,19 @@ class Layout(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.db = nav.catalog()
-        cls.pages, cls.links, cls.mask = nav.layout(cls.db)
+        cls.pages = nav.layout(cls.db)
 
     def test_clean_entry_and_access(self):
         sections = {p.name for p in nav.BROWSE.iterdir() if p.is_dir()}
         self.assertEqual(sections, {"01_Origins", "02_Studies", "03_Readers",
                                     "04_Gates", "05_Parallel"})
         nav.documents(self.pages)
-        self.assertGreater(nav.check_routes(self.mask), 0)
-        self.assertTrue(sections.isdisjoint(self.mask.splitlines()))
-        with self.assertRaisesRegex(ValueError, "No route"):
-            nav.check_routes(self.mask + "unreachable\n")
+        self.assertGreater(nav.check_routes(), 0)
 
     def test_each_reader_folder_once(self):
         roots = {p.split("/")[1] for p in self.db["files"]
                  if p.startswith(nav.READERS + "/")}
-        reader = nav.HOME / nav.READERS
-        self.assertEqual(Counter(p.name for p in self.links.values() if p.parent == reader),
+        self.assertEqual(Counter(p for names in nav.TOPICS.values() for p in names),
                          Counter(roots))
         with self.assertRaises(ValueError):
             nav.coverage(roots, [*roots, "sessions"], "topics")
@@ -48,21 +43,14 @@ class Layout(unittest.TestCase):
         self.assertNotIn("[Evidence]", rows[33])
         self.assertIn("register_gate.json", rows[103])
 
-    def test_shortcuts_optional_and_internal(self):
-        for alias, target in self.links.items():
-            self.assertTrue(alias.is_relative_to(nav.BROWSE))
-            self.assertTrue(target.is_relative_to(nav.HOME))
-            self.assertFalse(target.is_relative_to(nav.BROWSE))
-            self.assertTrue(target.exists())
-            if alias.is_symlink():
-                self.assertFalse(Path(alias.readlink()).is_absolute())
-                self.assertTrue(alias.samefile(target))
-        if (nav.HOME / ".hidden").exists():
-            nav.local(self.links, self.mask)
-            wrong = dict(self.links)
-            wrong[next(iter(wrong))] = nav.HOME / "README.md"
-            with self.assertRaisesRegex(ValueError, "Unexpected shortcut"):
-                nav.local(wrong, self.mask)
+    def test_physical_studies(self):
+        nav.check_storage()
+        self.assertEqual(len(nav.TOPIC), 84)
+        for name in nav.TOPIC:
+            path = nav.HOME / nav.study(name)
+            self.assertEqual(path.resolve(), path)
+            self.assertTrue((path / "README.md").is_file())
+            self.assertFalse((nav.HOME / name).exists())
 
 
 if __name__ == "__main__":

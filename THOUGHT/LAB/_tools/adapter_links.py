@@ -51,7 +51,7 @@ EXAMPLES = {
     COMPASS + "self_expanding_compass/beyond_calibration/bank_memory.py": (
         "4960ec826cbe156db7189c507a3fb04610d893b5f5cb9eea768f87a175471ecf",
         {"save": (MEASURE, "record (bank JSON or raw bytes)")}),
-    COMPASS + "active_cadence/cadence_source.py": (
+    COMPASS + "studies/phase/active_cadence/cadence_source.py": (
         "a740be12580177eb31963e3df52fa2e4501fee199ca71478c60a6f69630f807f",
         {"seal": (MEASURE, "record (cadence JSON or raw bytes)")}),
     "CAT_CAS/active/c_wall_0_dihedral/wall_and_dynamics_audit/experiments/E39_qpe.py": (
@@ -81,11 +81,11 @@ EXAMPLES = {
     BRIDGE + "compass_qemu_wave32_vm.py": (
         "bd968231fc927f7b452c2dbd8adacd9a6b1c6bde2bca6c8bc53861033880a208",
         {"_scratch_parent": (GUEST, "scratch_parent")}),
-    COMPASS + "active_inquiry/verify.py": (
+    COMPASS + "studies/inquiry/active_inquiry/verify.py": (
         "424d786f9065259dc31639c54b02b125e4992211011938c74bea75810d9ee25f",
         {"kernel": (FORMAL, "kernel"), "main": (FORMAL, "verify_pair"),
          "checks": (FORMAL, "exact_checks (select declared metrics explicitly)")}),
-    COMPASS + "blind_geometry/verify.py": (
+    COMPASS + "studies/geometry/blind_geometry/verify.py": (
         "c81489a55cff4cafaed73e439904475a7bdbab66f28974dcb9f7b9f9ac3955b4",
         {"main": (FORMAL, "verify_pair")}),
     COMPASS + "automorphic_instruments/one_digit/verify253.py": (

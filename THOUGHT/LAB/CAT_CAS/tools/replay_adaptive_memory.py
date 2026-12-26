@@ -14,7 +14,7 @@ import numpy as np
 
 from CAT_CAS._lib import compass_beliefs as beliefs
 from CAT_CAS._lib.compass_map import AREA, SCALE, UNIT, History, aligned, delay
-from CAT_CAS._lib.compass_measurements import ADAPTIVE as HOME, Measurements
+from CAT_CAS._lib.compass_store import ADAPTIVE as HOME, Measurements
 from CAT_CAS._lib.compass_replay import encode, journal
 
 

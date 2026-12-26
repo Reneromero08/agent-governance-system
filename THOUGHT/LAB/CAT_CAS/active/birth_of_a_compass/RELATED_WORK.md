@@ -7,8 +7,8 @@ could see at first?** This is a testable question within Generative
 Platonism. Q31 asks which experiment is worth buying. Q34 asks whether
 the resulting knowledge survives a change of observer.
 
-The [four-port atlas](geometry_of_knowability/README.md) measures how
-often a probe reaches a requested confidence. The [eleven-site clock](autonomous_trust/README.md)
+The [four-port atlas](studies/geometry/geometry_of_knowability/README.md) measures how
+often a probe reaches a requested confidence. The [eleven-site clock](studies/memory/autonomous_trust/README.md)
 asks which hidden patterns a measurement protocol can distinguish at all.
 Start with [LLM-IDEA](#1-when-should-a-scientist-change-the-experiment)
 for the limits of an instrument or [Plato’s Key](#6-does-geometric-alignment-let-one-model-use-anothers-memory)
@@ -30,7 +30,7 @@ They distinguish symbolic proofs from numerical evidence over sampled
 experiments. This is the closest precedent here for an agent diagnosing
 the limits of its own inquiry.
 
-In [Hidden groups](hidden_groups/README.md), the Compass recognized 119
+In [Hidden groups](studies/geometry/hidden_groups/README.md), the Compass recognized 119
 of 120 worlds with no usable comparison. In 86 other worlds a comparison
 existed but the budget ran out. The learner received a specific law
 relating calibration pulses to shared reversals. **Keep those two kinds
@@ -49,7 +49,7 @@ transformations. The authors connect the degree of invariant statistics
 to the number of noisy observations needed to recover an orbit in their
 Gaussian model.
 
-In the [Compass calculation](autonomous_trust/moments.py), the pattern
+In the [Compass calculation](studies/memory/autonomous_trust/moments.py), the pattern
 keeps its orientation within each event. The thresholds describe what
 we could learn from the **distribution of replies across many events**.
 
@@ -59,7 +59,7 @@ we could learn from the **distribution of replies across many events**.
 | 4 | We can tell whether the claimed shape is always correct. |
 | 6 | We can identify the proportions in any mixture of shapes. |
 
-The [ambiguity examples](autonomous_trust/spectrum.json) show why the
+The [ambiguity examples](studies/memory/autonomous_trust/spectrum.json) show why the
 last step matters. Two mixtures give identical distributions through
 five replies, yet a message claiming shape 12 is correct 20% of the
 time in one and never in the other. Six readings in a single event
@@ -77,7 +77,7 @@ The learner discovers a set of tests whose predicted outcomes describe
 the state of a dynamical system. It updates those predictions from a
 stream of actions and observations.
 
-[Anonymous memory](anonymous_memory/README.md) gives a concrete reason
+[Anonymous memory](studies/memory/anonymous_memory/README.md) gives a concrete reason
 to keep a distinction between two histories. Both can reject a rule
 today while only one will reinstate it after the next match. A 60-byte
 message supported 27 forgetting policies in the experiment. A useful
@@ -95,10 +95,10 @@ Different locations can produce the same observation. Given the
 observation probabilities, the authors’ eFeX algorithm chooses where to
 explore to recover the hidden transitions efficiently.
 
-[Blind geometry](blind_geometry/README.md) shows where exploration
+[Blind geometry](studies/geometry/blind_geometry/README.md) shows where exploration
 reaches a limit. Opposite corners give identical transcripts under every
 adaptive sequence of the old actions. A new reversible operation
-separates them. In [Instrument invention](instrument_invention/README.md)
+separates them. In [Instrument invention](studies/instruments/instrument_invention/README.md)
 the observer constructs a measurement from simpler operations. Sealing
 the coupling caused abstention in all 32 controls. Report the cost of
 exploration and the cost of changing the instrument separately.
@@ -116,7 +116,7 @@ broader class than symmetries of the environment. They report better
 coordination between independently trained agents meeting for the first
 time. Their method requires no list of the environment’s true symmetries.
 
-In [Independent instruments](independent_instruments/README.md), two
+In [Independent instruments](studies/instruments/independent_instruments/README.md), two
 learners agreed in only 5 of 32 runs when four coordinates were equally
 slow. Score **agreement on the coordinate** and **success on the task**
 independently. A fresh task on which the candidate coordinates disagree
@@ -133,19 +133,19 @@ language models. They test whether inserting a mapped state changes the
 recipient’s factual recall on held-out subjects. Geometric similarity
 alone was a poor guide to which layers would transfer well.
 
-In [Forecast validation](forecast_validation/README.md), readers share
+In [Forecast validation](studies/memory/forecast_validation/README.md), readers share
 a rule for constructing a seven-bit codebook while using private site
 names. A message names a shape. Local readings supply the orientation.
-The [anonymous memory study](anonymous_memory/README.md) tests whether
+The [anonymous memory study](studies/memory/anonymous_memory/README.md) tests whether
 a recipient can reuse a history. Both are finite models. Whether language
 models use the same mechanism remains open.
 
 ## A comparison that would advance the Compass
 
 The six sources establish precedents for parts of the proposed loop.
-This review leaves priority open. The [trust experiment](autonomous_trust/LEARNING.md)
+This review leaves priority open. The [trust experiment](studies/memory/autonomous_trust/LEARNING.md)
 asks how much weight a reader learns to give a message under a supplied
-model. At the [blind checkpoint](autonomous_trust/lock.json) the decisions
+model. At the [blind checkpoint](studies/memory/autonomous_trust/lock.json) the decisions
 were sealed and the outcomes were unscored.
 
 **Proposed follow-up.** Give two observers different site labels. Withhold
@@ -160,7 +160,7 @@ independent discovery at equal measurement budgets. Count calibration,
 search and communication separately. Require the recipient to succeed
 on fresh cases and to abstain when the coupling is sealed. Include a
 solver given the algebra. It tied the teacher on all 496 larger devices
-in [Teaching instrument discovery](teaching_invention/README.md).
+in [Teaching instrument discovery](studies/instruments/teaching_invention/README.md).
 Then ask whether the recipient can **build a further measurement**
 within budget. In [The Birth of a Distinction](../birth_of_a_distinction/README.md),
 two programs gave identical readings. Only the shorter one left room

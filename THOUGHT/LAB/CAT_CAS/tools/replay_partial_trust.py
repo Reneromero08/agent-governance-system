@@ -11,11 +11,11 @@ from pathlib import Path
 import numpy as np
 
 from CAT_CAS._lib.compass_beliefs import BASE, MODES, initialize, reference, vote
-from CAT_CAS._lib.compass_measurements import COMPASS, Measurements
+from CAT_CAS._lib.compass_store import COMPASS, Measurements
 from CAT_CAS._lib.compass_replay import buyer, encode, journal, ordered_rows, public_rules
 
 
-HOME = Path(__file__).resolve().parents[1] / "active/birth_of_a_compass/partial_trust"
+HOME = Path(__file__).resolve().parents[1] / "active/birth_of_a_compass/studies/memory/partial_trust"
 REPORT = "62e83ad39fe37c01f9c1178ec0706d79e02a89ce15cc0c83b77f0c024f54e759"
 STREAMS = range(600, 632)
 SENSORS = range(96)
@@ -145,7 +145,7 @@ def check():
     expected, records = evidence.journal(home, REPORT)
 
     # Reuse only the frozen pure metric functions, after verifying their bytes.
-    from CAT_CAS.active.birth_of_a_compass.partial_trust import scoring
+    from CAT_CAS.active.birth_of_a_compass.studies.memory.partial_trust import scoring
 
     forecasts, report = replay(records, expected["hashes"], scoring)
     evidence.compare(home / "forecasts.jsonl", forecasts)

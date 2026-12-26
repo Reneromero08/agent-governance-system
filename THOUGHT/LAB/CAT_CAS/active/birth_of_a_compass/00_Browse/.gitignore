@@ -1,10 +1,2 @@
-# Numbered local shortcuts only. Indexes, directories and new source stay visible.
-/01_Origins/01_verification
-/02_Studies/*/[0-9][0-9]_*
-/03_Readers/*/[0-9][0-9]_*
-/05_Parallel/[0-9][0-9]_*
-!*.*
-/01_Origins/02_Geometry_of_Knowability.pdf
-/04_Gates/103_comparison.png
-/04_Gates/104_comparison.png
-!*/
+# The review tree contains versioned chapter indexes.
+*.md~

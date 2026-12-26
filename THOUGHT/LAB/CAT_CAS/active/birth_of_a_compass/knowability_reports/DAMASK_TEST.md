@@ -11,7 +11,7 @@ OFF_MOONSHOT: software reference with the published simulated sensor
 
 Research-Gate: diagnostic preregistration for compass-counterfactual/059
 
-[Plan](../../../../_research/gates/compass-counterfactual/059.plan.json) · [Earlier compression audit](../../../../_refactor/COMPASS_COMPRESSION.md) · [Original trials](../repair_geometry/NOISY.md) · [Recovering lost distinctions](salvage.md)
+[Plan](../../../../_research/gates/compass-counterfactual/059.plan.json) · [Earlier compression audit](../../../../_refactor/COMPASS_COMPRESSION.md) · [Original trials](../studies/cooperation/repair_geometry/NOISY.md) · [Recovering lost distinctions](salvage.md)
 
 ## Handoff
 

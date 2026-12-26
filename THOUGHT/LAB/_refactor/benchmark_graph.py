@@ -14,7 +14,7 @@ def benchmark(db):
     cat = graph.CAT
     mera = cat / "4_holographic/33_mera_compression"
     holo = lab / "EIGEN_HOLO/holo"
-    geom = cat / "active/birth_of_a_compass/geometry_of_knowability"
+    geom = cat / "active/birth_of_a_compass/studies/geometry/geometry_of_knowability"
     bands = geom.parent / "automorphic_instruments"
     panel = bands / "spectral_150_160"
     replay = graph.REPLAY_DIR
@@ -193,8 +193,8 @@ def benchmark(db):
         "receipt_loader": has(lab / "FORMALGEN/formalgen/pipeline.py", lab / "_lib/receipt.py", "loads")
                           and has(lab / "_lib/receipt.py", cat / "_lib/evidence_custody.py", "imports"),
         "caller_path": has(bands / "spectral_100_110/recover.py", bands / "hardening/collocation.py", "imports"),
-        "deferred_import": has(geom.parent / "coordinate_invention/transfer.py",
-                               geom.parent / "autonomous_expansion/range_world.py", "imports"),
+        "deferred_import": has(geom.parents[1] / "instruments/coordinate_invention/transfer.py",
+                               geom.parents[1] / "instruments/autonomous_expansion/range_world.py", "imports"),
         "run_shadowing": has(bands / "spectral_60_70/transfer.py", bands / "spectral_40_50/run.py", "imports")
                          and not has(bands / "spectral_60_70/transfer.py", bands / "run.py", "imports"),
         "proof": has(geom / "knowability_bound.mechanism.json", geom / "Knowability.lean", "cites_theorem"),
@@ -208,7 +208,7 @@ def benchmark(db):
     check("Reference controls", set(controls), {key for key, value in controls.items() if value})
     # The original recall checks include ambiguous results. Check what
     # agents actually see separately, with both negative and positive controls.
-    book = str(geom.parent / "phase_transfer/book.py")
+    book = str(geom.parents[1] / "phase/phase_transfer/book.py")
     direct = {src for src, in db.execute(
         "SELECT src FROM edges WHERE dst=? AND kind='calls' AND basis='indexed'", (book,))}
     rust_python = db.execute("""SELECT count(*) FROM edges WHERE kind='imports'

@@ -659,7 +659,7 @@ def test_nested_receipt_and_int_key_payload_seal_and_verify(tmp_path):
 def test_is_science_path_covers_receipt_libs_and_compass_pins():
     assert cli.is_science_path("THOUGHT/LAB/_lib/receipt.py")
     assert cli.is_science_path("THOUGHT/LAB/EIGEN_HOLO/holo/weights/lib/holo_receipt.py")
-    assert cli.is_science_path("THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/active_inquiry/Inquiry.lean")
+    assert cli.is_science_path("THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/studies/inquiry/active_inquiry/Inquiry.lean")
     assert not cli.is_science_path("THOUGHT/LAB/CAT_CAS/README.md")
 
 

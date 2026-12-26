@@ -319,7 +319,7 @@ controls, and the paired observations and ledger let you inspect the evidence.
 
 The previous account brought together three failures that call for different repairs.
 
-1. **The sensor erased a sign.** Starting from 6 or 35, apply the same prime toggles. Every unsigned log-energy difference agrees. One signed edge separates those worlds. [Divisor experiment](../divisor_tesseract/README.md)
+1. **The sensor erased a sign.** Starting from 6 or 35, apply the same prime toggles. Every unsigned log-energy difference agrees. One signed edge separates those worlds. [Divisor experiment](../studies/geometry/divisor_tesseract/README.md)
 2. **The decision rule erased a distance.** The first three zero gaps for Maass candidates 1555 and 1590 were .017001, .016653 and .029802. A .03 tolerance admitted both even with exact readings. Keeping the distances and requiring reciprocal nearest neighbors repaired the known panel. The [original score](../automorphic_instruments/spectral_150_160/README.md) and [fresh transfer](../automorphic_instruments/spectral_160_170/README.md) answer different questions.
 3. **The record erased a relationship.** Two recorders retained accurate lists but lost the pairing. In the mixed Picard test, probe 6 left two actual ties. A replay using the position of the lowest x reading settled those ties, assuming the recorder had kept it. Charge the cost of keeping that position before comparing policies. [Study 241](../automorphic_instruments/one_digit/BUY241.md)
 
@@ -329,7 +329,7 @@ A fourth possibility is that the **check itself cannot see the error**. The orig
 
 | Earlier question | What the follow-up established |
 |---|---|
-| Can the observer discover the calibration groups? | [Hidden groups](../hidden_groups/README.md) adds a paid common fluctuation. Under this law a difference can exclude a shared channel. Matching finite records can be accidental. |
+| Can the observer discover the calibration groups? | [Hidden groups](../studies/geometry/hidden_groups/README.md) adds a paid common fluctuation. Under this law a difference can exclude a shared channel. Matching finite records can be accidental. |
 | Will the instrument know when to ask again? | [Study 240](../automorphic_instruments/one_digit/HORIZON240.md) supplied a retrospective rule. [241](../automorphic_instruments/one_digit/BUY241.md) predicted all four additional requests. The forecast that all ambiguity would disappear failed. |
 | Can a cue safely eliminate work? | [Spatial samples](../automorphic_instruments/one_digit/SPATIAL242.md) helped order checks. The [window argument](../automorphic_instruments/one_digit/WINDOW242.md) justified skipping comparisons among measured waves. Neither result licenses discarding an unmeasured spectral region. |
 | Does the prime-gas bound survive modular constraints? | The [lower witness](../automorphic_instruments/one_digit/BRACKETS224.md) permits independently varied Euler factors. A corresponding pair of admissible Maass states would need a separate construction. |

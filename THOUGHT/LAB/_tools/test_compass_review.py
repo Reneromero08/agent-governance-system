@@ -29,7 +29,7 @@ class Navigation(unittest.TestCase):
         self.assertEqual(sum(map(len, self.index['files'].values())), len(self.paths))
 
     def test_exact_coverage_and_no_duplicates(self):
-        folders = {p.split('/')[0] for p in self.paths if '/' in p} - {review.BROWSE}
+        folders = review.study_roots(self.index['files'])
         doc = (review.HOME/'README.md').read_text()
         self.assertEqual(review.groups(doc, folders), self.index['folders'])
         with self.assertRaises(ValueError):
@@ -64,6 +64,18 @@ class Navigation(unittest.TestCase):
                     continue
                 path = file.parent/unquote(target.split('#')[0])
                 self.assertTrue(path.exists(), (relative,target))
+
+    def test_historical_references_resolve_to_tracked_destinations(self):
+        refs = self.index['references']
+        self.assertEqual(refs['studies/phase/calibration_drift/README.md']
+                         ['../blind_refinement/README.md'],
+                         'studies/instruments/blind_refinement/README.md')
+        for source, links in refs.items():
+            self.assertIn(source, self.paths)
+            for href, dest in links.items():
+                path = (review.HOME / dest).resolve(strict=True)
+                self.assertTrue(path.is_relative_to(review.gate.LAB), (source, href))
+                self.assertTrue(path.is_file(), (source, href))
 
     def test_markup_in_titles_is_inert(self):
         content = ['</script><img src=x onerror=bad()>', 'signed ±1']

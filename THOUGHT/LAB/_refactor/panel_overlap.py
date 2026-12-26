@@ -16,7 +16,7 @@ else:
     from connection_checks import HOME, anonymous_scores
 
 
-STUDY = HOME / "unknown_geometry"
+STUDY = HOME / "studies/cooperation/unknown_geometry"
 CENSUS_SHA = "cb7e30603814efe54f0283a4a43a575c8d0316da0d83ab5c088d0b5305c5366b"
 CHECKER_SHA = "24e861cc7bc6f5bab3875d7e46b7cab059bf13b502bd992a6b44c5dcd0f7f603"
 

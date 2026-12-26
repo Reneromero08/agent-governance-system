@@ -107,7 +107,7 @@ The [adapter](geometry.py) uses the CAT_CAS_HOLO_GEOMETRY 1.4.0 hybrid
 schema. It checks the external digest and producer, validates the schema,
 and reconstructs each partition from its survey and trial history. A
 separate policy type carries the exact parameters. The earlier
-[trust record](../autonomous_trust/HANDOFF.md) has a dedicated check for
+[trust record](../studies/memory/autonomous_trust/HANDOFF.md) has a dedicated check for
 all 21 weights through a Fourier round trip and five updates. The model
 archive and these records have different formats. This experiment stores
 explicit coordinates and demonstrates continuation. It makes no claim

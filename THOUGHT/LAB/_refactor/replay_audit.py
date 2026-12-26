@@ -22,6 +22,10 @@ else:
     import repo_graph as graph, local_paths
 
 
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from CAT_CAS._lib.compass_paths import physical, recorded
+
 LAB = graph.LAB
 COMPASS = Path("CAT_CAS/active/birth_of_a_compass")
 BANDS = COMPASS / "automorphic_instruments"
@@ -212,8 +216,8 @@ CASES = {
 
 def local(path):
     """Reject paths outside the Lab, including traversal via a symlink."""
-    local_paths.local_path(graph.ROOT / LAB, path, require_file=False)
-    return Path(path)
+    local_paths.local_path(graph.ROOT / LAB, physical(path), require_file=False)
+    return recorded(path)
 
 
 def closure(seeds, links):
@@ -272,7 +276,9 @@ def replay_commands(text):
 def live(scope=COMPASS):
     """Build only the relevant part of the file graph, including live work."""
     names = graph.git("ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", str(LAB))
-    paths = {Path(os.fsdecode(name)) for name in names.split(b"\0") if name}
+    # Immutable manifests and source-relative references use the original
+    # study keys. Disk reads always select the unique current physical file.
+    paths = {recorded(Path(os.fsdecode(name))) for name in names.split(b"\0") if name}
     pending = {p for p in paths if p.is_relative_to(LAB / scope)
                or p.is_relative_to(LAB / COMPASS)
                or p.is_relative_to(LAB / "CAT_CAS/tests")}
@@ -284,13 +290,17 @@ def live(scope=COMPASS):
     db = sqlite3.connect(":memory:")
     try:
         scanner = graph.Graph(db, paths)
+        scanner.resolver = graph.impact.ScriptImports(
+            scanner.python, graph.ROOT, read=lambda p: (graph.ROOT / physical(p)).read_bytes()
+            if graph.regular(physical(p)) and (graph.ROOT / physical(p)).stat().st_size <= 4 * 1024 * 1024
+            else b"")
         # Parse Python dependencies outside the experiment tree on demand.
         while pending:
             src = pending.pop()
             path = src.relative_to(LAB)
-            if path in info.sha or src not in paths or not graph.regular(src):
+            if path in info.sha or src not in paths or not graph.regular(physical(src)):
                 continue
-            disk = graph.ROOT / src
+            disk = graph.ROOT / physical(src)
             parse = path.suffix in {".py", ".json"} or path.name == "README.md"
             if parse and disk.stat().st_size <= 4 * 1024 * 1024:
                 data = disk.read_bytes()
@@ -312,7 +322,7 @@ def live(scope=COMPASS):
                     for script, command in replay_commands(data.decode("utf-8", errors="replace")):
                         info.instructions[path.with_name(script)].append(command)
             else:
-                sha = graph.digest(src)
+                sha = graph.digest(physical(src))
                 if path.suffix in {".py", ".json"}:
                     info.gaps[path].add("metadata only over 4 MiB")
             info.sha[path] = sha
@@ -428,7 +438,7 @@ def verify_revision(manifest):
     blobs = revision_blobs(manifest["revision"], files)
     failed = []
     for path, sha in files.items():
-        data = (graph.ROOT / LAB / local(path)).read_bytes()
+        data = (graph.ROOT / LAB / physical(local(path))).read_bytes()
         oid = blobs.get(path, "")
         digest = hashlib.sha1 if len(oid) == 40 else hashlib.sha256
         if (digest(b"blob %d\0" % len(data) + data).hexdigest() != oid
@@ -500,11 +510,11 @@ def receipt_fields(before, after):
 
 def verified_receipt_fields(path, revision, expected, observed):
     """Return changed digest paths only for a byte-verified comparison."""
-    if not graph.regular(LAB / path):
+    if not graph.regular(LAB / physical(path)):
         raise ValueError("not a regular evidence file")
     oid = revision_blobs(revision, [path])[path]
     original = graph.git("cat-file", "blob", oid)
-    current = (graph.ROOT / LAB / path).read_bytes()
+    current = (graph.ROOT / LAB / physical(path)).read_bytes()
     if (hashlib.sha256(original).hexdigest() != expected or
             hashlib.sha256(current).hexdigest() != observed):
         return None
@@ -679,7 +689,7 @@ def main(argv=None):
             return 0 if audit(info, [args.case] if args.case else CASES, args.mode, args.details) else 1
         scope = getattr(args, "scope", None) or COMPASS
         scope = Path(".") if scope == "." else local(scope)
-        if not (graph.ROOT / LAB / scope).is_dir():
+        if not (graph.ROOT / LAB / physical(scope)).is_dir():
             raise ValueError(f"Unknown Lab directory: {scope}")
         info = live(scope)
         if args.command == "snapshot":

@@ -73,8 +73,9 @@ def forecast():
     """Pool named-lap rows only. Keep all 126 blind outcomes and the same sensor."""
     import numpy as np
 
-    lane = Path(__file__).resolve().parents[1] / "CAT_CAS/active/birth_of_a_compass/lost_origin"
-    sys.path.insert(0, str(lane))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from CAT_CAS._lib.compass_paths import sensor_paths
+    sys.path[:0] = sensor_paths("lost_origin")
     from lap_law import REP, joint, table_hash
     from origin_source import read
 

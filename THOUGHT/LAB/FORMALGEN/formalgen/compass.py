@@ -165,7 +165,10 @@ def observation(record: MechanismRecord, law: MorphismSpec, src: dict[str, Fract
         raise ValueError("Compass observation requested at a different input")
     # All paths and executable bytes come from the trusted local pin set.
     path = _ROOT / relative
-    if record.source_ref != f"THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/{relative}":
+    # The manifest locates the file. Issued records bind the pre-migration
+    # study identifier in their hash, independently of its storage location.
+    source = relative.split("/", 2)[2] if relative.startswith("studies/") else relative
+    if record.source_ref != f"THOUGHT/LAB/CAT_CAS/active/birth_of_a_compass/{source}":
         raise ValueError("Wrong Compass proof file")
     lean = _pinned(path, digest).decode("utf-8")
     evidence = json.loads(_pinned(path.with_name(pin["evidence"]), pin["evidence_sha256"]))

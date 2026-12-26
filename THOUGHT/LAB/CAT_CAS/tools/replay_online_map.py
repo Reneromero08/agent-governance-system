@@ -16,11 +16,11 @@ import numpy as np
 
 from CAT_CAS._lib import compass_beliefs as beliefs
 from CAT_CAS._lib.compass_map import AREA, DENOM, SCALE, UNIT, History, aligned, delay, nearest
-from CAT_CAS._lib.compass_measurements import Measurements, ONLINE
+from CAT_CAS._lib.compass_store import Measurements, ONLINE
 from CAT_CAS._lib.compass_replay import buyer, encode, journal, ordered_rows, public_rules
 
 
-HOME = Path(__file__).resolve().parents[1] / "active/birth_of_a_compass/online_map"
+HOME = Path(__file__).resolve().parents[1] / "active/birth_of_a_compass/studies/memory/online_map"
 REPORT = "c8ed84f71ca1151fb2fefab380f359e43cbde50976f0687a78ec8b42e51b23c1"
 BLIND = "c1504b989643facf22890764a5929f6da9c6d0b11b2c7137c04506630d89d900"
 STREAMS = range(800, 832)

@@ -13,8 +13,8 @@ PIPELINE = LAB / "EIGEN_HOLO/holo/weights/pipeline"
 OVERLAP = PIPELINE / "02_wormhole/2_subspace_overlap.py"
 WALSH = PIPELINE / "01_distill/holographic_cybernetic_engine.py"
 WORKED = (
-    (COMPASS / "fault_depth/synthesis.py", OVERLAP, "MERA", "XOR-align question spaces", "fault"),
-    (COMPASS / "joint_sampling/geometry.py", WALSH, "EIGEN_HOLO", "use Walsh products for shared seeds", "joint"),
+    (COMPASS / "studies/cooperation/fault_depth/synthesis.py", OVERLAP, "MERA", "XOR-align question spaces", "fault"),
+    (COMPASS / "studies/cooperation/joint_sampling/geometry.py", WALSH, "EIGEN_HOLO", "use Walsh products for shared seeds", "joint"),
 )
 SCHEMA = """
 CREATE TABLE signals(path TEXT, name TEXT, line INTEGER,
@@ -205,7 +205,7 @@ def hints(targets, available):
     for example, origin, label, method, probe in WORKED:
         folder = example.parent
         for path in targets:
-            if (probe == "fault" and path.is_relative_to(COMPASS / "task_equivalence")
+            if (probe == "fault" and path.is_relative_to(COMPASS / "studies/geometry/task_equivalence")
                     and available(origin) and available(example)):
                 yield ("Research lead | MERA <-> task_equivalence | compare anonymous symbol partitions | "
                        "synthetic control | python3 -B _refactor/connection_checks.py fault")

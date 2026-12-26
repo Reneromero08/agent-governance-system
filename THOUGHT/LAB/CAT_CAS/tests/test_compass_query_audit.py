@@ -18,7 +18,7 @@ def test_independent_calculation_has_no_experiment_or_live_learner_imports():
                      for alias in item.names)
         assert names <= {"argparse", "collections", "dataclasses", "functools", "hashlib",
                          "json", "numpy", "operator", "pathlib", "statistics", "compass_query_audit",
-                         "CAT_CAS._lib.compass_query_audit", "CAT_CAS._lib.compass_query_scores"}
+                         "CAT_CAS._lib.compass_paths", "CAT_CAS._lib.compass_query_audit", "CAT_CAS._lib.compass_query_scores"}
 
 
 def test_window_discards_sixth_answer_and_ties_wrap_at_site_fifteen():
@@ -59,7 +59,7 @@ def test_observers_split_after_payment_and_preserve_prior_forecasts():
 
 
 def test_public_journal_rejects_missing_rows_wrong_site_and_nonbinary_bit():
-    raw = (audit.COMPASS / "challenge_memory/observations.jsonl").read_bytes().splitlines()[:96]
+    raw = (audit.COMPASS / "studies/memory/challenge_memory/observations.jsonl").read_bytes().splitlines()[:96]
     with pytest.raises(ValueError, match="number of panels"):
         core.blind(b"".join(raw), core.CHALLENGE, [1500])
     for field in (0, 1):
@@ -72,7 +72,7 @@ def test_public_journal_rejects_missing_rows_wrong_site_and_nonbinary_bit():
 
 
 def test_frozen_training_selection_and_altered_coin():
-    training = json.loads((audit.COMPASS / "timing_inquiry/training.json").read_bytes())
+    training = json.loads((audit.COMPASS / "studies/memory/timing_inquiry/training.json").read_bytes())
     assert audit.selection(training) == (3, [2299, 12440])
     training["coin"][0] += 1
     with pytest.raises(ValueError, match="Training selection"):
@@ -80,7 +80,7 @@ def test_frozen_training_selection_and_altered_coin():
 
 
 def test_rejects_changed_hidden_pair_and_conflicting_pins():
-    path = audit.COMPASS / "challenge_memory/records.jsonl"
+    path = audit.COMPASS / "studies/memory/challenge_memory/records.jsonl"
     with pytest.raises(ValueError, match="Changed audit input"):
         audit.pinned(path, "0" * 64)
     row = json.loads(path.read_bytes().splitlines()[18])
@@ -92,7 +92,7 @@ def test_rejects_changed_hidden_pair_and_conflicting_pins():
 
 
 def test_randomized_control_requires_the_registered_coin():
-    path = audit.COMPASS / "timing_inquiry/observations.jsonl"
+    path = audit.COMPASS / "studies/memory/timing_inquiry/observations.jsonl"
     lines = path.read_bytes().splitlines()[:96]
     row = json.loads(lines[0])
     row[2] = not row[2]

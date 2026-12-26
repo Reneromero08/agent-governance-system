@@ -1,5 +1,5 @@
 {
-  "active_inquiry/Inquiry.lean": {
+  "studies/inquiry/active_inquiry/Inquiry.lean": {
     "lean_sha256": "b3e0d0bba58515670d7ce86a7f2bc887dd09c307c8bd003add388b45545b003a",
     "models": {
       "inquiry_separates": {
@@ -14,7 +14,7 @@
       }
     }
   },
-  "adaptive_memory/Retention.lean": {
+  "studies/memory/adaptive_memory/Retention.lean": {
     "lean_sha256": "ef904b76494a6526c4660ac37bef7e77e93a204a792ec38d30cca4f285919997",
     "models": {
       "memory_rebuild": {
@@ -59,7 +59,7 @@
       }
     }
   },
-  "autonomous_expansion/Expansion.lean": {
+  "studies/instruments/autonomous_expansion/Expansion.lean": {
     "lean_sha256": "fa19f69bc33382e99ee76b5d3f1ffd6e9abc25fe761d02eedb67247244044fd1",
     "models": {
       "expansion_challenge": {
@@ -74,7 +74,7 @@
       }
     }
   },
-  "blind_geometry/Blind.lean": {
+  "studies/geometry/blind_geometry/Blind.lean": {
     "lean_sha256": "e13d945a7c812cb624970ffe5302e9ce6439d00b2e018c1590489d961b77d775",
     "models": {
       "blind_fold": {
@@ -89,7 +89,7 @@
       }
     }
   },
-  "challenge_memory/Challenge.lean": {
+  "studies/memory/challenge_memory/Challenge.lean": {
     "lean_sha256": "84cd16d8ef8b8714edc41aa2501fa57b644bd078fe8b3760434393f102144dff",
     "models": {
       "challenge_counterexample": {
@@ -104,7 +104,7 @@
       }
     }
   },
-  "checking_the_instrument/Audit.lean": {
+  "studies/instruments/checking_the_instrument/Audit.lean": {
     "lean_sha256": "89e62115de6d04d64c620f3b21d57ed0f488a38d5ab2f43a10de7215b554b16e",
     "models": {
       "audit_exclusion": {
@@ -119,7 +119,7 @@
       }
     }
   },
-  "commitment_distance/Distance.lean": {
+  "studies/memory/commitment_distance/Distance.lean": {
     "lean_sha256": "cd6e3265d28252ee423f3100a94d5c377fcf6baaba7d83a09142cd60f0db1452",
     "models": {
       "distance_lead": {
@@ -134,7 +134,7 @@
       }
     }
   },
-  "complementary_observers/Complement.lean": {
+  "studies/geometry/complementary_observers/Complement.lean": {
     "lean_sha256": "b062e953b74414807bae94130a37984fef3d1fb02c7c665613f284e7cb4edee9",
     "models": {
       "complement_compose": {
@@ -149,7 +149,7 @@
       }
     }
   },
-  "coordinate_invention/Coordinate.lean": {
+  "studies/instruments/coordinate_invention/Coordinate.lean": {
     "lean_sha256": "cd9ae4545c5f6c950623e7ff04f140eb7c2d68c2f3d9a3d09fabad916be56ae8",
     "models": {
       "coordinate_blind": {
@@ -164,7 +164,7 @@
       }
     }
   },
-  "coordinate_repair/Repair.lean": {
+  "studies/instruments/coordinate_repair/Repair.lean": {
     "lean_sha256": "24571607e19700673246b8151a1da6149a03e48495fb1a82b49e1ecdb4c8eb5d",
     "models": {
       "repair_diagnosis": {
@@ -179,7 +179,7 @@
       }
     }
   },
-  "discovery_law/Discovery.lean": {
+  "studies/geometry/discovery_law/Discovery.lean": {
     "lean_sha256": "fa26cff5f469fb537edf2ff90cb2393d6aa998dcc12041845fba84aff985bf3f",
     "models": {
       "discovery_count": {
@@ -194,7 +194,7 @@
       }
     }
   },
-  "fresh_outcomes/Fresh.lean": {
+  "studies/inquiry/fresh_outcomes/Fresh.lean": {
     "lean_sha256": "7dafb2b80657e6117c29f900f13ee04915c8628daedab0ed76bd2686be7c18bf",
     "models": {
       "fresh_balanced": {
@@ -209,7 +209,7 @@
       }
     }
   },
-  "geometry_of_knowability/Knowability.lean": {
+  "studies/geometry/geometry_of_knowability/Knowability.lean": {
     "lean_sha256": "971c086f952ca462db53446b7d98c73fdb0380f8da80eead1a0058e79a054fc6",
     "models": {
       "knowability_bound": {
@@ -224,7 +224,7 @@
       }
     }
   },
-  "hidden_groups/Hidden.lean": {
+  "studies/geometry/hidden_groups/Hidden.lean": {
     "lean_sha256": "d96ab4d2c152361738856f2d948f84369c3206325d63b216cf8f79da93508c92",
     "models": {
       "hidden_compatible_iff": {
@@ -239,7 +239,7 @@
       }
     }
   },
-  "hidden_timescale/Timescale.lean": {
+  "studies/phase/hidden_timescale/Timescale.lean": {
     "lean_sha256": "3f0e2e80a77fff5ff4009b05563a212096697bfd0e43b824464794efbcf76e8b",
     "models": {
       "timescale_bound": {
@@ -254,7 +254,7 @@
       }
     }
   },
-  "independent_instruments/Independent.lean": {
+  "studies/instruments/independent_instruments/Independent.lean": {
     "lean_sha256": "c4e262f9b03f7d66edf811e677a84eb3f82b61f87e60896052cf0810e0cdc952",
     "models": {
       "independent_agreement": {
@@ -269,7 +269,7 @@
       }
     }
   },
-  "independent_routes/Routes.lean": {
+  "studies/instruments/independent_routes/Routes.lean": {
     "lean_sha256": "1c35ed6eda932848ef5c4a624a3cfaf6475d76978edcfd65c6bc797f0725e140",
     "models": {
       "routes_attachment": {
@@ -284,7 +284,7 @@
       }
     }
   },
-  "instrument_invention/Instrument.lean": {
+  "studies/instruments/instrument_invention/Instrument.lean": {
     "lean_sha256": "72e52286a7fadfe16683209efd2fc4aff009b4dc55a54567462a34552a97bb1d",
     "models": {
       "instrument_barrier": {
@@ -299,7 +299,7 @@
       }
     }
   },
-  "language_growth/Growth.lean": {
+  "studies/instruments/language_growth/Growth.lean": {
     "lean_sha256": "19e4a7044cf44e5075a469bd9d281596475a95beda39bfab96f2217c39d4992f",
     "models": {
       "growth_ambiguity": {
@@ -314,7 +314,7 @@
       }
     }
   },
-  "online_map/Online.lean": {
+  "studies/memory/online_map/Online.lean": {
     "lean_sha256": "1da10c28d71153c3939120ad01bf4f833d185935e982361221e2d1b8a59838e2",
     "models": {
       "map_blend": {
@@ -329,7 +329,7 @@
       }
     }
   },
-  "partial_trust/Trust.lean": {
+  "studies/memory/partial_trust/Trust.lean": {
     "lean_sha256": "bc241378328fce78ccb1ac005e808413c0ea67822b202e176d0affdb76b15aed",
     "models": {
       "trust_history": {
@@ -344,7 +344,7 @@
       }
     }
   },
-  "prediction_control/Objectives.lean": {
+  "studies/inquiry/prediction_control/Objectives.lean": {
     "lean_sha256": "4e0f603043f5b80d74ad9a228b61745fb8847c2217b4c6dc6fbd803f68801f8d",
     "models": {
       "objective_one": {
@@ -359,7 +359,7 @@
       }
     }
   },
-  "prior_revision/Prior.lean": {
+  "studies/memory/prior_revision/Prior.lean": {
     "lean_sha256": "ed17d8578c4e9033c9c4413ca0b19805fe27b92eb3c93c934fc4736177c332fe",
     "models": {
       "prior_matched": {
@@ -374,7 +374,7 @@
       }
     }
   },
-  "rule_recall/Recall.lean": {
+  "studies/memory/rule_recall/Recall.lean": {
     "lean_sha256": "3a63e4949fd7cea5657a9e602a77abf5dc34aba2df4005179ad6935fc11f5aac",
     "models": {
       "recall_activation": {
@@ -389,7 +389,7 @@
       }
     }
   },
-  "scientific_compass/Scientific.lean": {
+  "studies/geometry/scientific_compass/Scientific.lean": {
     "lean_sha256": "af886f92673a8708fd31ba623139f5c0c985fe5233687c5afb7d61c65694ce12",
     "models": {
       "scientific_qualify": {
@@ -404,7 +404,7 @@
       }
     }
   },
-  "self_calibration/Calibration.lean": {
+  "studies/instruments/self_calibration/Calibration.lean": {
     "lean_sha256": "4cc9d016466d33ae133b94d8488b32638f4743ff01b4b31b66755dca7cc7a653",
     "models": {
       "calibration_criterion": {
@@ -544,7 +544,7 @@
       }
     }
   },
-  "strategy_audit/Strategy.lean": {
+  "studies/inquiry/strategy_audit/Strategy.lean": {
     "lean_sha256": "517ef7d65a0045378ad30da02e16221ca9d51c9465428f5257cffecae4f1b0ed",
     "models": {
       "strategy_exposure": {
@@ -559,7 +559,7 @@
       }
     }
   },
-  "teaching_invention/Teaching.lean": {
+  "studies/instruments/teaching_invention/Teaching.lean": {
     "lean_sha256": "a27f8cce40f21d72acdf8b110b2d805c737cdc79b72ef47ecf26f3a669cbb6b1",
     "models": {
       "teaching_order": {
@@ -574,7 +574,7 @@
       }
     }
   },
-  "timing_inquiry/Timing.lean": {
+  "studies/memory/timing_inquiry/Timing.lean": {
     "lean_sha256": "065447c65306cf5d006de9f845aff617f799ec5f5776ad1aa351d2a66365569e",
     "models": {
       "timing_boundary": {
@@ -604,7 +604,7 @@
       }
     }
   },
-  "when_to_stop/Stopping.lean": {
+  "studies/inquiry/when_to_stop/Stopping.lean": {
     "lean_sha256": "92b3fdeb59f2ca60eaa376d96b59d445e2a5eb93e13cb73522598bdbcbe83eb5",
     "models": {
       "stopping_fair": {

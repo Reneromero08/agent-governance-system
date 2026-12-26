@@ -29,7 +29,7 @@ def test_trust_has_a_distinct_binary_encoding():
     data = [1.0] + [0.0] * 20
     post = sha256(struct.pack("<21d", *data)).hexdigest()
     raw = packet(data, post)
-    assert origins.state("autonomous_trust/trust.holo", raw)[2] == post
+    assert origins.state("studies/memory/autonomous_trust/trust.holo", raw)[2] == post
     with pytest.raises(ValueError):
         origins.state("ordinary", raw)
 

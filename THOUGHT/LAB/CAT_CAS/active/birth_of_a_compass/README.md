@@ -14,7 +14,7 @@ test predicted the effects of previously untried edits to archived CatOS models.
 | Plans, programs, evidence and decisions in experimental order | [04 · Gates](00_Browse/04_Gates/README.md) |
 | Other researchers' work and independent audits | [05 · Parallel](00_Browse/05_Parallel/README.md) |
 
-Open `00_Browse` directly in an editor or terminal. In Ubuntu Files, Ctrl+H reveals the original paths. Use the [source directory](#folder-directory) for exact names.
+The [studies directory](studies/README.md) contains the original experiments grouped by subject. Open the [folder directory](#folder-directory) for direct source links or the [replay instructions](studies/README.md#replay-a-frozen-study) to run archived code.
 
 Open the HTML file from the local checkout. It works offline. Search by question, filename, or gate number.
 
@@ -25,7 +25,7 @@ The [original study](ORIGINS.md) includes a [worked example](ORIGINS.md#one-case
 | Time | Question | Open | What to look for |
 |---|---|---|---|
 | 2 min | What does “knowable” mean here? | [Two worlds with the same readings](knowability_reports/THE_GEOMETRY_OF_KNOWABILITY.md) | Which observation could actually distinguish them? |
-| 3 min | Where do the shapes come from? | [Four confidence curves](geometry_of_knowability/README.md) and [blind geometry](blind_geometry/README.md) | The tetrahedron describes attainable confidence. The cube describes a different object, the hidden states. |
+| 3 min | Where do the shapes come from? | [Four confidence curves](studies/geometry/geometry_of_knowability/README.md) and [blind geometry](studies/geometry/blind_geometry/README.md) | The tetrahedron describes attainable confidence. The cube describes a different object, the hidden states. |
 | 3 min | What can the learner keep and reuse? | [A second measurement after restart](self_expanding_compass/README.md) | Separate the EIGEN_BUDDY proposal, the verifier, and the saved `.holo` state. |
 | 3 min | Can our metric fool us? | [A fixed script earns discovery links](knowability_reports/suture.md) | A long chain can survive even when feedback does no work. |
 | 4 min | What survived contact with CatOS? | [Privileged calculation](knowability_reports/phase_slabs.md) → [blind fit](knowability_reports/section.md) → [arithmetic search](knowability_reports/register.md) | Watch what the programmer supplied, what the learner inferred, and which failures went undetected. |
@@ -56,7 +56,7 @@ That is a proposal. No new protocol, goal or experiment has been started.
 
 ## Folder directory
 
-These original paths are used by replay scripts and saved evidence. The [five sections](00_Browse/README.md) group them for review. The parent folder `active` includes stopped experiments. Older “next step” sections describe plans at the time they were written.
+The folders below are the current locations. Earlier receipts and historical documents use the original study names. The [five sections](00_Browse/README.md) group them for review. The parent folder `active` includes stopped experiments. Older “next step” sections describe plans at the time they were written.
 
 <details>
 <summary>Compass experiments and reports · 3</summary>
@@ -70,120 +70,120 @@ These original paths are used by replay scripts and saved evidence. The [five se
 <details>
 <summary>Geometry and limits · 14</summary>
 
-[`geometry_of_knowability`](geometry_of_knowability/README.md) ·
-[`discovery_law`](discovery_law/README.md) ·
-[`scientific_compass`](scientific_compass/README.md) ·
-[`blind_geometry`](blind_geometry/README.md) ·
-[`complementary_observers`](complementary_observers/README.md) ·
-[`hidden_groups`](hidden_groups/README.md) ·
-[`collective_obstruction`](collective_obstruction/README.md) ·
-[`divisor_tesseract`](divisor_tesseract/README.md) ·
-[`diagnosing_ambiguity`](diagnosing_ambiguity/README.md) ·
-[`observer_capacity`](observer_capacity/README.md) ·
-[`radical_readout`](radical_readout/README.md) ·
-[`shared_world`](shared_world/README.md) ·
-[`task_equivalence`](task_equivalence/README.md) ·
-[`two_paths`](two_paths/README.md)
+[`geometry_of_knowability`](studies/geometry/geometry_of_knowability/README.md) ·
+[`discovery_law`](studies/geometry/discovery_law/README.md) ·
+[`scientific_compass`](studies/geometry/scientific_compass/README.md) ·
+[`blind_geometry`](studies/geometry/blind_geometry/README.md) ·
+[`complementary_observers`](studies/geometry/complementary_observers/README.md) ·
+[`hidden_groups`](studies/geometry/hidden_groups/README.md) ·
+[`collective_obstruction`](studies/geometry/collective_obstruction/README.md) ·
+[`divisor_tesseract`](studies/geometry/divisor_tesseract/README.md) ·
+[`diagnosing_ambiguity`](studies/geometry/diagnosing_ambiguity/README.md) ·
+[`observer_capacity`](studies/geometry/observer_capacity/README.md) ·
+[`radical_readout`](studies/geometry/radical_readout/README.md) ·
+[`shared_world`](studies/geometry/shared_world/README.md) ·
+[`task_equivalence`](studies/geometry/task_equivalence/README.md) ·
+[`two_paths`](studies/geometry/two_paths/README.md)
 
 </details>
 
 <details>
 <summary>Building and testing instruments · 16</summary>
 
-[`instrument_invention`](instrument_invention/README.md) ·
-[`teaching_invention`](teaching_invention/README.md) ·
-[`independent_instruments`](independent_instruments/README.md) ·
-[`independent_routes`](independent_routes/README.md) ·
-[`autonomous_expansion`](autonomous_expansion/README.md) ·
-[`coordinate_invention`](coordinate_invention/README.md) ·
-[`coordinate_repair`](coordinate_repair/README.md) ·
-[`language_growth`](language_growth/README.md) ·
-[`new_measurements`](new_measurements/README.md) ·
-[`blind_refinement`](blind_refinement/README.md) ·
-[`blind_landing`](blind_landing/README.md) ·
-[`coherent_substitution`](coherent_substitution/README.md) ·
-[`composition_audit`](composition_audit/README.md) ·
-[`checking_the_instrument`](checking_the_instrument/README.md) ·
-[`intervention_calibration`](intervention_calibration/README.md) ·
-[`self_calibration`](self_calibration/README.md)
+[`instrument_invention`](studies/instruments/instrument_invention/README.md) ·
+[`teaching_invention`](studies/instruments/teaching_invention/README.md) ·
+[`independent_instruments`](studies/instruments/independent_instruments/README.md) ·
+[`independent_routes`](studies/instruments/independent_routes/README.md) ·
+[`autonomous_expansion`](studies/instruments/autonomous_expansion/README.md) ·
+[`coordinate_invention`](studies/instruments/coordinate_invention/README.md) ·
+[`coordinate_repair`](studies/instruments/coordinate_repair/README.md) ·
+[`language_growth`](studies/instruments/language_growth/README.md) ·
+[`new_measurements`](studies/instruments/new_measurements/README.md) ·
+[`blind_refinement`](studies/instruments/blind_refinement/README.md) ·
+[`blind_landing`](studies/instruments/blind_landing/README.md) ·
+[`coherent_substitution`](studies/instruments/coherent_substitution/README.md) ·
+[`composition_audit`](studies/instruments/composition_audit/README.md) ·
+[`checking_the_instrument`](studies/instruments/checking_the_instrument/README.md) ·
+[`intervention_calibration`](studies/instruments/intervention_calibration/README.md) ·
+[`self_calibration`](studies/instruments/self_calibration/README.md)
 
 </details>
 
 <details>
 <summary>Choosing questions and spending a budget · 14</summary>
 
-[`active_inquiry`](active_inquiry/README.md) ·
-[`prediction_control`](prediction_control/README.md) ·
-[`when_to_stop`](when_to_stop/README.md) ·
-[`steering_inquiry`](steering_inquiry/README.md) ·
-[`future_questions`](future_questions/README.md) ·
-[`strategy_audit`](strategy_audit/README.md) ·
-[`arbitrary_pairs`](arbitrary_pairs/README.md) ·
-[`probing_cycles`](probing_cycles/README.md) ·
-[`buying_stability`](buying_stability/README.md) ·
-[`missing_link`](missing_link/README.md) ·
-[`selective_resolution`](selective_resolution/README.md) ·
-[`placement_advice`](placement_advice/README.md) ·
-[`placement_gap`](placement_gap/README.md) ·
-[`fresh_outcomes`](fresh_outcomes/README.md)
+[`active_inquiry`](studies/inquiry/active_inquiry/README.md) ·
+[`prediction_control`](studies/inquiry/prediction_control/README.md) ·
+[`when_to_stop`](studies/inquiry/when_to_stop/README.md) ·
+[`steering_inquiry`](studies/inquiry/steering_inquiry/README.md) ·
+[`future_questions`](studies/inquiry/future_questions/README.md) ·
+[`strategy_audit`](studies/inquiry/strategy_audit/README.md) ·
+[`arbitrary_pairs`](studies/inquiry/arbitrary_pairs/README.md) ·
+[`probing_cycles`](studies/inquiry/probing_cycles/README.md) ·
+[`buying_stability`](studies/inquiry/buying_stability/README.md) ·
+[`missing_link`](studies/inquiry/missing_link/README.md) ·
+[`selective_resolution`](studies/inquiry/selective_resolution/README.md) ·
+[`placement_advice`](studies/inquiry/placement_advice/README.md) ·
+[`placement_gap`](studies/inquiry/placement_gap/README.md) ·
+[`fresh_outcomes`](studies/inquiry/fresh_outcomes/README.md)
 
 </details>
 
 <details>
 <summary>Time, phase and reference frames · 13</summary>
 
-[`hidden_phase`](hidden_phase/README.md) ·
-[`hidden_stride`](hidden_stride/README.md) ·
-[`hidden_timescale`](hidden_timescale/README.md) ·
-[`hidden_order`](hidden_order/README.md) ·
-[`missing_ticks`](missing_ticks/README.md) ·
-[`lost_origin`](lost_origin/README.md) ·
-[`moving_reference`](moving_reference/README.md) ·
-[`active_cadence`](active_cadence/README.md) ·
-[`phase_transfer`](phase_transfer/README.md) ·
-[`phase_confidence`](phase_confidence/README.md) ·
-[`calibration_drift`](calibration_drift/README.md) ·
-[`calibration_stock`](calibration_stock/README.md) ·
-[`noisy_calibration`](noisy_calibration/README.md)
+[`hidden_phase`](studies/phase/hidden_phase/README.md) ·
+[`hidden_stride`](studies/phase/hidden_stride/README.md) ·
+[`hidden_timescale`](studies/phase/hidden_timescale/README.md) ·
+[`hidden_order`](studies/phase/hidden_order/README.md) ·
+[`missing_ticks`](studies/phase/missing_ticks/README.md) ·
+[`lost_origin`](studies/phase/lost_origin/README.md) ·
+[`moving_reference`](studies/phase/moving_reference/README.md) ·
+[`active_cadence`](studies/phase/active_cadence/README.md) ·
+[`phase_transfer`](studies/phase/phase_transfer/README.md) ·
+[`phase_confidence`](studies/phase/phase_confidence/README.md) ·
+[`calibration_drift`](studies/phase/calibration_drift/README.md) ·
+[`calibration_stock`](studies/phase/calibration_stock/README.md) ·
+[`noisy_calibration`](studies/phase/noisy_calibration/README.md)
 
 </details>
 
 <details>
 <summary>Memory, trust and revision · 13</summary>
 
-[`anonymous_memory`](anonymous_memory/README.md) ·
-[`frequency_memory`](frequency_memory/README.md) ·
-[`adaptive_memory`](adaptive_memory/README.md) ·
-[`challenge_memory`](challenge_memory/README.md) ·
-[`timing_inquiry`](timing_inquiry/README.md) ·
-[`commitment_distance`](commitment_distance/README.md) ·
-[`rule_recall`](rule_recall/README.md) ·
-[`prior_revision`](prior_revision/README.md) ·
-[`online_map`](online_map/README.md) ·
-[`partial_trust`](partial_trust/README.md) ·
-[`budgeted_trust`](budgeted_trust/README.md) ·
-[`autonomous_trust`](autonomous_trust/README.md) ·
-[`forecast_validation`](forecast_validation/README.md)
+[`anonymous_memory`](studies/memory/anonymous_memory/README.md) ·
+[`frequency_memory`](studies/memory/frequency_memory/README.md) ·
+[`adaptive_memory`](studies/memory/adaptive_memory/README.md) ·
+[`challenge_memory`](studies/memory/challenge_memory/README.md) ·
+[`timing_inquiry`](studies/memory/timing_inquiry/README.md) ·
+[`commitment_distance`](studies/memory/commitment_distance/README.md) ·
+[`rule_recall`](studies/memory/rule_recall/README.md) ·
+[`prior_revision`](studies/memory/prior_revision/README.md) ·
+[`online_map`](studies/memory/online_map/README.md) ·
+[`partial_trust`](studies/memory/partial_trust/README.md) ·
+[`budgeted_trust`](studies/memory/budgeted_trust/README.md) ·
+[`autonomous_trust`](studies/memory/autonomous_trust/README.md) ·
+[`forecast_validation`](studies/memory/forecast_validation/README.md)
 
 </details>
 
 <details>
 <summary>Cooperation and repair · 14</summary>
 
-[`asking_for_help`](asking_for_help/README.md) ·
-[`ambiguous_peers`](ambiguous_peers/README.md) ·
-[`peer_projection`](peer_projection/README.md) ·
-[`distributed_capacity`](distributed_capacity/README.md) ·
-[`partial_overlap`](partial_overlap/README.md) ·
-[`joint_sampling`](joint_sampling/README.md) ·
-[`checking_replay`](checking_replay/README.md) ·
-[`blind_supports`](blind_supports/README.md) ·
-[`blind_deployment`](blind_deployment/README.md) ·
-[`fault_depth`](fault_depth/README.md) ·
-[`recovery_vote`](recovery_vote/README.md) ·
-[`repair_geometry`](repair_geometry/README.md) ·
-[`unknown_geometry`](unknown_geometry/README.md) ·
-[`wiring_invariance`](wiring_invariance/README.md)
+[`asking_for_help`](studies/cooperation/asking_for_help/README.md) ·
+[`ambiguous_peers`](studies/cooperation/ambiguous_peers/README.md) ·
+[`peer_projection`](studies/cooperation/peer_projection/README.md) ·
+[`distributed_capacity`](studies/cooperation/distributed_capacity/README.md) ·
+[`partial_overlap`](studies/cooperation/partial_overlap/README.md) ·
+[`joint_sampling`](studies/cooperation/joint_sampling/README.md) ·
+[`checking_replay`](studies/cooperation/checking_replay/README.md) ·
+[`blind_supports`](studies/cooperation/blind_supports/README.md) ·
+[`blind_deployment`](studies/cooperation/blind_deployment/README.md) ·
+[`fault_depth`](studies/cooperation/fault_depth/README.md) ·
+[`recovery_vote`](studies/cooperation/recovery_vote/README.md) ·
+[`repair_geometry`](studies/cooperation/repair_geometry/README.md) ·
+[`unknown_geometry`](studies/cooperation/unknown_geometry/README.md) ·
+[`wiring_invariance`](studies/cooperation/wiring_invariance/README.md)
 
 </details>
 
@@ -201,4 +201,4 @@ These original paths are used by replay scripts and saved evidence. The [five se
 
 From the Lab root, use `python3 -B -m _tools.compass_review --check` to verify the saved page against its Git snapshot. Use `--changes` to list later changes in the Compass and registry, and `--write` to refresh from committed HEAD. Classify new research folders here first. The map excludes drafts and itself. Links open the current local files.
 
-Run `python3 -B -m _tools.compass_layout --check` to verify the chapters against the map. Use `--write` to rebuild the topic and gate tables, `--install` to add local shortcuts and `--check-local` to check them. Changes to reader groups and gate ranges go in [compass_layout.py](../../../_tools/compass_layout.py). Keep new studies inside an existing subject where possible and check frozen paths before moving any sources.
+The versioned [storage map](../../../CAT_CAS/_lib/compass_paths.py) resolves historical identifiers. Use `python3 -B -m _tools.compass_layout --check` to validate chapter tables and the physical layout. The [layout tool](../../../_tools/compass_layout.py) can rebuild the chapter tables with `--write`.

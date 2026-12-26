@@ -12,6 +12,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from CAT_CAS._lib.compass_paths import study
 from _lib.invariants import anonymous_scores, xor_joint_counts
 
 if __package__:
@@ -25,7 +26,7 @@ HOME = Path(__file__).resolve().parents[3] / COMPASS
 
 def evidence(folder, filename, key, *sources):
     def read(name):
-        path = HOME / folder / name
+        path = HOME / study(folder) / name
         if path.resolve() != path or not path.is_file():
             raise ValueError(f"Missing or indirect evidence: {path}")
         return path.read_bytes()

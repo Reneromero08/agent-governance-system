@@ -1,10 +1,9 @@
-"""Make the Compass review tree. Run from THOUGHT/LAB using python3 -B -m _tools.compass_layout.
+"""Check the physical Compass layout and rebuild the Markdown tables.
 
---write updates versioned chapter indexes, --install adds local directory shortcuts
-and an Ubuntu Files view. --check verifies indexes, --check-local checks both.
-Inputs are the existing offline catalog and its reviewed topic list. Nothing here
-runs a study, moves evidence, changes permissions or rewrites a shortcut.
+Run python3 -B -m _tools.compass_layout --check or --write from the Lab root.
+The review directory contains regular Markdown files only.
 """
+from CAT_CAS._lib.compass_paths import GROUPS, TOPIC, study
 import argparse
 from collections import Counter
 import json
@@ -145,31 +144,30 @@ def chapters(db):
 
 def layout(db):
     """Only the versioned indexes need to be present for all links to work."""
-    folders = {p.partition("/")[0] for p in db["files"] if p} - {review.BROWSE}
+    folders = review.study_roots(db["files"])
     groups = review.groups((HOME / "README.md").read_text(), folders)
     if groups != db["folders"]:
         raise ValueError("Refresh the offline catalog before updating the layout")
     roots = {p.name for p in HOME.iterdir() if p.is_dir() and not p.name.startswith((".", "__"))
              and p != BROWSE}
-    coverage(roots, folders, "study folders")
+    coverage(roots, {name.split("/")[0] for name in folders}, "top-level folders")
+    check_storage()
     readers = {p.name for p in (HOME / READERS).iterdir()
                if p.is_dir() and not p.name.startswith((".", "__"))}
     coverage(readers, (x for v in TOPICS.values() for x in v), "reader folders")
     main, *areas, peers = groups.values()
     coverage(main, (READERS, review.REPORTS, "verification"), "core folders")
     pages = dict(chapters(db))
-    shortcuts = {}
 
     def topic(directory, question, names, prefix=""):
         page = directory / "README.md"
         lines = ["# " + question, "", link(page, "Back to the Compass", BROWSE / "README.md"),
                  "", "| Open the study | Source folder |", "|---|---|"]
-        for number, name in enumerate(names, 1):
+        for name in names:
             folder = prefix + name
             path, title = entry(folder, db["titles"])
-            source = link(page, name, HOME / folder)
+            source = link(page, Path(name).name, HOME / folder)
             lines.append(f"| {link(page, title, HOME / path)} | {source} |")
-            shortcuts[directory / f"{number:02}_{name}"] = HOME / folder
         pages[page] = "\n".join(lines) + "\n"
 
     for d, title, names in zip(STUDIES, list(groups)[1:-1], areas, strict=True):
@@ -177,16 +175,21 @@ def layout(db):
     for name, dirs in TOPICS.items():
         topic(BROWSE / "03_Readers" / name, name[3:].replace("_", " "), dirs, READERS + "/")
     topic(BROWSE / "05_Parallel", "Parallel research and audits", peers)
-    shortcuts[BROWSE / "01_Origins" / "01_verification"] = HOME / "verification"
-    shortcuts[BROWSE / "01_Origins" / "02_Geometry_of_Knowability.pdf"] = (
-        HOME / review.REPORTS / "Geometry_of_Knowability.pdf")
-    shortcuts[BROWSE / "04_Gates" / "103_comparison.png"] = HOME / review.REPORTS / "section_evidence.png"
-    shortcuts[BROWSE / "04_Gates" / "104_comparison.png"] = HOME / review.REPORTS / "register_chart.png"
-    # Everything masked at the root has a direct route from the review tree.
-    masks = folders | set("FOLLOWUP.md PROTOCOL.md RELATED_WORK.md access.py access_records.jsonl "
-                          "access_results.json compass_eval.py compass_policy.py compass_world.py "
-                          "records.jsonl results.json run.py test_compass.py".split())
-    return pages, shortcuts, "".join(f"{x}\n" for x in sorted(masks))
+    return pages
+
+
+def check_storage():
+    root = HOME / "studies"
+    coverage(GROUPS, (p.name for p in root.iterdir() if p.is_dir()), "categories")
+    for key, names in GROUPS.items():
+        coverage(names, (p.name for p in (root/key).iterdir() if p.is_dir()
+                         and p.name != "__pycache__"), key)
+    for name in TOPIC:
+        path = HOME / study(name)
+        if not path.is_dir() or path.resolve() != path or os.path.lexists(HOME / name):
+            raise ValueError(f"Expected a unique physical directory: {path}")
+    if os.path.lexists(HOME / ".hidden") or any(p.is_symlink() for p in BROWSE.rglob("*")):
+        raise ValueError("Unexpected masking file or review shortcut")
 
 
 def documents(pages, write=False):
@@ -204,68 +207,30 @@ def documents(pages, write=False):
         path.write_text(text, encoding="utf8")
 
 
-def check_routes(mask):
-    """Every hidden path needs a working link independent of local shortcuts."""
-    reached = set()
+def check_routes():
     count = 0
-    for page in BROWSE.rglob("*.md"):
+    for page in [HOME / "README.md", HOME / "studies/README.md", *BROWSE.rglob("*.md")]:
         for href in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf8")):
+            if href.startswith(("http:", "https:", "#")):
+                continue
             target = Path(os.path.normpath(page.parent / href.partition("#")[0]))
             if not target.is_relative_to(review.gate.LAB) or not target.exists():
                 raise ValueError(f"Bad destination in {page}: {href}")
-            if target.is_relative_to(HOME) and target != HOME:
-                reached.add(target.relative_to(HOME).parts[0])
             count += 1
-    missing = set(mask.splitlines()) - reached
-    if missing:
-        raise ValueError(f"No route to: {sorted(missing)}")
     return count
-
-
-def local(shortcuts, mask, install=False):
-    """No replacement, no absolute shortcuts, no masking until all targets verify."""
-    hidden = HOME / ".hidden"
-    if hidden.is_symlink() or (hidden.exists() and hidden.read_text() != mask):
-        raise ValueError(f"Existing Files preferences differ, leaving {hidden} alone")
-    missing = []
-    for alias, target in shortcuts.items():
-        if not alias.parent.is_dir() or alias.parent.resolve() != alias.parent:
-            raise ValueError(f"Bad chapter: {alias.parent}")
-        if not target.is_relative_to(HOME) or target.resolve(strict=True) != target:
-            raise ValueError(f"Bad target: {target}")
-        value = Path(os.path.relpath(target, alias.parent))
-        if alias.is_symlink():
-            if alias.readlink() != value or not alias.samefile(target):
-                raise ValueError(f"Unexpected shortcut: {alias}")
-        elif alias.exists() or not install:
-            raise ValueError(f"Missing or occupied shortcut: {alias}")
-        else:
-            missing.append((alias, value))
-    for alias, value in missing:
-        alias.symlink_to(value)
-    if not hidden.exists():
-        if not install:
-            raise ValueError("Missing Ubuntu Files layout")
-        with hidden.open("x", encoding="utf8") as out:
-            out.write(mask)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
-    for name in ("write", "install", "check", "check-local"):
+    for name in ("write", "check"):
         mode.add_argument("--" + name, action="store_true")
     args = parser.parse_args()
-    pages, shortcuts, mask = layout(catalog())
+    pages = layout(catalog())
     documents(pages, args.write)
-    print(f"{check_routes(mask)} working links, {len(pages)} chapter indexes, "
+    print(f"{check_routes()} working links, {len(pages)} chapter indexes, "
           f"{sum(map(len, TOPICS.values()))} reader folders, "
           f"{CHAPTERS[-1][0]} counterfactual gates")
-    if args.install or args.check_local:
-        local(shortcuts, mask, args.install)
-        if args.install:
-            local(shortcuts, mask)
-        print(f"{len(shortcuts)} local shortcuts verified in {BROWSE}")
 
 
 if __name__ == "__main__":

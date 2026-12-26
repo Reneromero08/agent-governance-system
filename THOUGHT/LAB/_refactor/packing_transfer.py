@@ -12,7 +12,7 @@ from textwrap import dedent, indent
 from unittest.mock import patch
 
 CAT = Path(__file__).resolve().parents[1] / "CAT_CAS"
-OBS = CAT / "active/birth_of_a_compass/observer_capacity"
+OBS = CAT / "active/birth_of_a_compass/studies/geometry/observer_capacity"
 N12 = CAT / "baselines/b09_catalytic_register_records/n_stages/n12_door_a_nested_fm_catalysis/phase2_regime_a.py"
 PINS = {
     N12: "b44557238c5b74a77d40ba1c008444a494120ef7ceab1139777abb0b9bfc6a9a",

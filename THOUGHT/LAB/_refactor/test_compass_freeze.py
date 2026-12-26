@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import pytest
 
-from CAT_CAS._lib.compass_measurements import ADAPTIVE, COMPASS, LIB
+from CAT_CAS._lib.compass_store import ADAPTIVE, COMPASS, LIB
 from CAT_CAS.tools import lab_gate
 from _refactor import compass_freeze as freeze
 
@@ -90,6 +90,19 @@ def test_unpinned_imports_follow_candidate_code_only():
                                            {unstaged, new}, bodies.__getitem__))
 
 
+def test_cached_edges_still_check_each_records_own_pins():
+    home = COMPASS / "fixture"
+    root, child, other = (home / f"{name}.py" for name in ("main", "helper", "other"))
+    blobs = {root: b"import helper", child: b"pass"}
+    dirty = {child, other}
+    targets = freeze.import_targets(blobs, dirty, blobs.__getitem__)
+    def warnings(pins):
+        return list(freeze.import_warnings(pins, blobs, dirty, blobs.__getitem__, targets=targets))
+    assert not warnings({root: "", child: ""})
+    assert len(warnings({root: ""})) == 1
+    assert not warnings({root: "", child: ""})
+
+
 def test_bad_record_is_rejected():
     tape = COMPASS / "fixture/tape.json"
     for data in (b"{}", b"[]", b'{"x":0,"x":1}', b"invalid"):
@@ -137,7 +150,7 @@ def test_exact_historical_receipts_survive_reseal(name, rule, capsys):
 
 @pytest.mark.parametrize("tape", sorted(freeze.TAPES), ids=lambda p: p.parent.name)
 def test_frozen_tape_and_nested_inputs(tape):
-    from CAT_CAS._lib.compass_measurements import disk
+    from CAT_CAS._lib.compass_store import disk
 
     inputs = freeze.FrozenMeasurements()
     inputs.record(tape, digest(disk(tape)))
@@ -152,7 +165,7 @@ def test_frozen_tape_and_nested_inputs(tape):
 
 
 def test_bridge_lookups_are_scoped_and_keep_digest_checks():
-    from CAT_CAS._lib.compass_measurements import disk
+    from CAT_CAS._lib.compass_store import disk
 
     assert len(freeze.BRIDGE_ALIASES) == 16
     for (home, name), producer in freeze.BRIDGE_ALIASES.items():

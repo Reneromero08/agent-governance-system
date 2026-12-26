@@ -2341,7 +2341,7 @@ regimes actually require different actions before escalating model size.
 | --- | --- |
 | Scale | Increase the number of independent choices. At 40 choices there are 1,099,511,627,775 nonempty combinations. Store a compact executable family. Reveal only after sealing which restriction or feasibility question it has to answer. Charge construction, storage and answering. |
 | Access | Construct paired worlds with identical distributions for every experiment in the old interface and different correct decisions. Allow both competitors the same primitive interventions. Require the learner to construct a new measurement, independently verify the split and abstain on control pairs that remain indistinguishable. |
-| Transfer | Change the underlying law. The [third-question example](../asking_for_help/README.md) and [hidden clocks](../hidden_phase/README.md) offer development cases where pair summaries lose a relation. Use fresh generators and reserve the final family for an independent designer. |
+| Transfer | Change the underlying law. The [third-question example](../studies/cooperation/asking_for_help/README.md) and [hidden clocks](../studies/phase/hidden_phase/README.md) offer development cases where pair summaries lose a relation. Use fresh generators and reserve the final family for an independent designer. |
 
 Larger binary panels count as scale. They do not count as different laws.
 An access claim must identify the old observation set, establish its

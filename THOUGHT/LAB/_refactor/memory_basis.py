@@ -15,6 +15,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from _lib.invariants import walsh
+from CAT_CAS._lib.compass_paths import physical
 
 if __package__:
     from .draw_ten import EDGES, WORLDS, HORIZON
@@ -42,7 +43,7 @@ def check_reference():
     record = json.loads(REFERENCE.read_text())
     checked = []
     for name, digest in record["sha256"].items():
-        path = REFERENCE.parents[1] / name
+        path = REFERENCE.parents[1] / physical(name)
         if not path.exists() and name.endswith("/phase_transfer/book.json"):
             continue
         require(path.resolve() == path, "Unexpected link")
