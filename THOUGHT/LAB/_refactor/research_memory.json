@@ -745,6 +745,15 @@
       "paragraph": "23bf97c1b9530bfa240e09a84d24fb8e7f0a1819ee086528152e4573ab316569",
       "finding": "Use locked.verify with pinned Lean bytes, names and independent mutations. Run the locked replay and audit locks for consumers.",
       "reuse": "_lib/verification/locked.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "Compass proof guards optimized assertions mutation controls tampering proof71 Recourse",
+      "source": "_tools/proof_guards.py",
+      "paragraph": "897d7c9f915a9de618b6965ce3fb0fbf012f2be852e84dd700886994227144a5",
+      "finding": "Run proof-guards for 13 historical drivers with assertion-dependent controls. This verifies statements and compiler output only.",
+      "reuse": "_tools/proof_guards.py"
     }
   ]
 }

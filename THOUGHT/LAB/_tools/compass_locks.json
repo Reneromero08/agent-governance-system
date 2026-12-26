@@ -1,0 +1,544 @@
+{
+  "pins": {
+    "self_expanding_compass/discovering_the_phase_law/proof71.py": "b1e63983001cafd09f04249c2989a870fac08106640cae37cfece6c847a46fd4",
+    "self_expanding_compass/discovering_the_phase_law/Shift.lean": "a8fadeee0be14648e29dfe382f3f3d9600e654f34bbe402a4bd731d83f7266e2",
+    "self_expanding_compass/discovering_the_phase_law/Inventory.lean": "3412d815b3e129352413ecda89a52dd4c0654285da43aecc37658f8626b0541c",
+    "self_expanding_compass/choosing_which_symmetry_to_keep/proof72.py": "6eefb968fc437c163b9929a57fc16d3831eb59f725a1df1989915f82b7f49363",
+    "self_expanding_compass/choosing_which_symmetry_to_keep/Lines.lean": "bd7dcc1fb25172ae8bb68151f9b5a7661ed3283a88ecb7f054eb9b1436028a50",
+    "self_expanding_compass/learning_what_to_preserve/proof73.py": "ab5a37c57a71f49026be0915a5c2bd7bb6c2c32861ae102a7ec2b604193bc3db",
+    "self_expanding_compass/learning_what_to_preserve/Transfer.lean": "8135cf283688eb884eea22de236202eabbc6f5c1ec38aad62d04e59a632698a8",
+    "self_expanding_compass/learning_which_failures_to_reuse/proof74.py": "7bd07bdc31b44adb8e47bc66279f270639ecf3ee07772036cde649378fbc3519",
+    "self_expanding_compass/learning_which_failures_to_reuse/Phase.lean": "8251218a98930788359567a5c154e9abea33cddd8669bd62495c9141de3b6214",
+    "self_expanding_compass/finding_the_reference/proof75.py": "547b63c383adff60870887e7bfa4a93b89d5b0ad1c0503558d1b2cfbe91141d0",
+    "self_expanding_compass/finding_the_reference/Reference.lean": "16b252d3ab4d89ec5ab40ca92bdd65bcaecbf797b25dfd43d7204b3c35954f8c",
+    "self_expanding_compass/discovering_the_reset/proof76.py": "037dff17b012d313bb0ed2edd4a18727e75993e5893fce087a5333eb7629151b",
+    "self_expanding_compass/discovering_the_reset/Instrument.lean": "e0d37c3524069e80932c98ed58b9266661b23fec57f295feea6b99ed02de5a57",
+    "self_expanding_compass/learning_which_question_to_ask/proof77.py": "5089dad439e325d17c6feadfe8fdd337120037f3f618277d22426254b2a26ed7",
+    "self_expanding_compass/learning_which_question_to_ask/Question.lean": "2c091532510819ac4e366b53d91b796df9921aa06a74a8442bc59bd82c93a870",
+    "self_expanding_compass/learning_which_question_to_ask/gap77.py": "ea63e9d5093fc17e45d39ffd00034b722fd81110f571e84a9de9e9db53020d1c",
+    "self_expanding_compass/learning_which_question_to_ask/Gap.lean": "ece0c1bf8f5d3356601a853000ad3e32ebdda7eef201790083fd4cbb921eaa52",
+    "self_expanding_compass/discovering_the_reset/forced76.py": "2ee6b2d0500ddbc1ce0f6105da2de5a9c0b1369b5876fac2b14459bca0791c46",
+    "self_expanding_compass/discovering_the_reset/Forced.lean": "efdcdd7d5b0bcfad16725a285fdec61637f4a9eb8bc5e5177033d1af9ea7ed8a",
+    "knowability_reports/alloy_proof.py": "d132689c1d25c9c5420220989f39df1d7f49699f59eaa1a49e308180772f1448",
+    "knowability_reports/Alloy.lean": "b91890091502e7b3db0b488a7b88c5619762b5cf150fa5717609331f08afc228",
+    "knowability_reports/spool_proof.py": "e0f84f24f90daa2e6f0783914ab6e356204deb4b5efcde331c89e412057b3a1f",
+    "knowability_reports/Spool.lean": "d22c780d84ddd73c7513bb88d444c5671eacdc225c99dd79a40642d917744b31",
+    "knowability_reports/unison_proof.py": "9810af24cfa01cd2254edd784ff5ad535d4bca55d59d5433b2e05c288402019e",
+    "knowability_reports/Unison.lean": "1356b8522c07cf552b266557491ede65459ce0d20a56b3dc9059e7d46b2a2e1d",
+    "knowability_reports/recourse_proof.py": "77941ef1efe1b05a66c77876e03f1c88f0e5761e46a48c0195cfc8523bc7ae3c",
+    "knowability_reports/recourse_discovery.holo": "c609207be5b5d058192538ef7ef24d69e5446afa26c3340cbf3c541047507244"
+  },
+  "proofs": [
+    {
+      "driver": "self_expanding_compass/discovering_the_phase_law/proof71.py",
+      "source": "self_expanding_compass/discovering_the_phase_law/Shift.lean",
+      "compiled": "a8fadeee0be14648e29dfe382f3f3d9600e654f34bbe402a4bd731d83f7266e2",
+      "lock": "b05e5278c863af46358317bdf25a1a619a08534a19129bf8d2364b8defba7810",
+      "slots": 7,
+      "names": [
+        "Shift71.common_origin",
+        "Shift71.aligned_gap",
+        "Shift71.original",
+        "Shift71.indistinguishable",
+        "Shift71.forced",
+        "Shift71.aliases",
+        "Shift71.six"
+      ],
+      "edits": [
+        [
+          "x+d",
+          "x-d",
+          -1
+        ],
+        [
+          "(1-a)",
+          "(1+a)",
+          -1
+        ],
+        [
+          "(k-1)",
+          "(k+1)",
+          -1
+        ],
+        [
+          "input : x=y",
+          "input : x=x",
+          -1
+        ],
+        [
+          "step=2",
+          "step=3",
+          -1
+        ],
+        [
+          "(2*t)%4",
+          "(3*t)%4",
+          -1
+        ],
+        [
+          "Int)%6=0",
+          "Int)%5=0",
+          -1
+        ]
+      ]
+    },
+    {
+      "driver": "self_expanding_compass/discovering_the_phase_law/proof71.py",
+      "source": "self_expanding_compass/discovering_the_phase_law/Inventory.lean",
+      "compiled": "3412d815b3e129352413ecda89a52dd4c0654285da43aecc37658f8626b0541c",
+      "lock": "0f1674993311b59eb0b883c8c683ce012df2d2cef919ad3247f94d987fa6a136",
+      "slots": 3,
+      "names": [
+        "Inventory71.sum_perm",
+        "Inventory71.total",
+        "Inventory71.incompatible"
+      ],
+      "edits": [
+        [
+          "xs.sum=ys.sum",
+          "xs.sum=xs.sum",
+          -1
+        ],
+        [
+          "f x-b*x",
+          "f x+b*x",
+          -1
+        ],
+        [
+          "(b-c)%2=1",
+          "(b-c)%2=0",
+          -1
+        ]
+      ]
+    },
+    {
+      "driver": "self_expanding_compass/choosing_which_symmetry_to_keep/proof72.py",
+      "source": "self_expanding_compass/choosing_which_symmetry_to_keep/Lines.lean",
+      "compiled": "bd7dcc1fb25172ae8bb68151f9b5a7661ed3283a88ecb7f054eb9b1436028a50",
+      "lock": "1466e1c16ebe37c49006ef7718250c73714030a369b6b94bad10550b651b20bd",
+      "slots": 6,
+      "names": [
+        "Lines72.bezout_nat",
+        "Lines72.bezout",
+        "Lines72.crossing",
+        "Lines72.preserve",
+        "Lines72.fixed_gap",
+        "Lines72.calibration_twin"
+      ],
+      "edits": [
+        [
+          "Nat.gcd a b",
+          "Nat.gcd a a",
+          1
+        ],
+        [
+          "Int.gcd a b",
+          "Int.gcd b b",
+          1
+        ],
+        [
+          "(g-h) q",
+          "(g+h) q",
+          1
+        ],
+        [
+          "same : b \u2223 g-h",
+          "same : b \u2223 g+h",
+          1
+        ],
+        [
+          "=(z-w)%b",
+          "=(z+w)%b",
+          1
+        ],
+        [
+          "g*(x+1)+delta",
+          "g*(x+1)-delta",
+          1
+        ]
+      ]
+    },
+    {
+      "driver": "self_expanding_compass/learning_what_to_preserve/proof73.py",
+      "source": "self_expanding_compass/learning_what_to_preserve/Transfer.lean",
+      "compiled": "3bad6a44d207dbf87db86b789b8d23cd8cd53ce7b758cd6820d9a961a00ae4f2",
+      "lock": "8410449cc51c15c0dc29b918626378b6d926bd2652507acbf257e20ab7844080",
+      "slots": 11,
+      "names": [
+        "Lines72.bezout_nat",
+        "Lines72.bezout",
+        "Lines72.crossing",
+        "Lines72.preserve",
+        "Lines72.fixed_gap",
+        "Lines72.calibration_twin",
+        "Transfer73.block",
+        "Transfer73.multiples",
+        "Transfer73.kernel",
+        "Transfer73.agreement_count",
+        "Transfer73.transfer"
+      ],
+      "edits": [
+        [
+          "k*m+i+1",
+          "k*m+i+2",
+          1
+        ],
+        [
+          "x)) = k :=",
+          "x)) = k+1 :=",
+          1
+        ],
+        [
+          "d*x)",
+          "d+x)",
+          1
+        ],
+        [
+          "agreements q a b = Int.gcd (a-b)",
+          "agreements q a b = Int.gcd (a+b)",
+          1
+        ],
+        [
+          "(g (s i)) (g (s j))) :",
+          "(g (s i)) (g (s i))) :",
+          1
+        ]
+      ]
+    },
+    {
+      "driver": "self_expanding_compass/learning_which_failures_to_reuse/proof74.py",
+      "source": "self_expanding_compass/learning_which_failures_to_reuse/Phase.lean",
+      "compiled": "8251218a98930788359567a5c154e9abea33cddd8669bd62495c9141de3b6214",
+      "lock": "135756e6843ba0ba247ecb55759d20744265cdccbdcab1cdfd15f5d6b8e21688",
+      "slots": 6,
+      "names": [
+        "Phase74.contact_gap",
+        "Phase74.hardest",
+        "Phase74.representative",
+        "Phase74.compatible_meeting",
+        "Phase74.fewer_hits",
+        "Phase74.transfer"
+      ],
+      "edits": [
+        [
+          "(g-h)*r",
+          "(g+h)*r",
+          1
+        ],
+        [
+          "m=1",
+          "m=2",
+          1
+        ],
+        [
+          "k=0",
+          "k=1",
+          1
+        ],
+        [
+          "(r%a.lcm b)%a=s",
+          "(r%a.lcm b)%a=t",
+          1
+        ],
+        [
+          "w.countP atRep < quota",
+          "w.countP atRep > quota",
+          1
+        ],
+        [
+          "valid i \u2192 allowed i",
+          "allowed i \u2192 valid i",
+          1
+        ]
+      ]
+    },
+    {
+      "driver": "self_expanding_compass/finding_the_reference/proof75.py",
+      "source": "self_expanding_compass/finding_the_reference/Reference.lean",
+      "compiled": "16b252d3ab4d89ec5ab40ca92bdd65bcaecbf797b25dfd43d7204b3c35954f8c",
+      "lock": "3fabad481bdc640821357fc15cecd08093eb4749aea6851705030ef286fee420",
+      "slots": 6,
+      "names": [
+        "Reference75.one_row",
+        "Reference75.change_origin",
+        "Reference75.different_columns",
+        "Reference75.separated",
+        "Reference75.tight",
+        "Reference75.chord_room"
+      ],
+      "edits": [
+        [
+          "a m = b m",
+          "a m = t m",
+          1
+        ],
+        [
+          "div x a",
+          "div a x",
+          1
+        ],
+        [
+          "a j \u2260 b j",
+          "a j = b j",
+          1
+        ],
+        [
+          "3 \u2264 raw",
+          "4 \u2264 raw",
+          1
+        ],
+        [
+          "2*n \u2264 3*k",
+          "2*n \u2264 4*k",
+          1
+        ],
+        [
+          "4 \u2264 k",
+          "5 \u2264 k",
+          1
+        ]
+      ]
+    },
+    {
+      "driver": "self_expanding_compass/discovering_the_reset/proof76.py",
+      "source": "self_expanding_compass/discovering_the_reset/Instrument.lean",
+      "compiled": "e0d37c3524069e80932c98ed58b9266661b23fec57f295feea6b99ed02de5a57",
+      "lock": "06c76032a8c5081f1c64b7be4d4d0996a02f12980f1a99887c79c145648912fc",
+      "slots": 4,
+      "names": [
+        "Instrument76.cut",
+        "Instrument76.obstruction",
+        "Instrument76.contrast",
+        "Instrument76.combine"
+      ],
+      "edits": [
+        [
+          "m d (inv b) :=",
+          "m d (inv a) :=",
+          1
+        ],
+        [
+          "observe y y \u2260 constant",
+          "observe y y = constant",
+          1
+        ],
+        [
+          "moves : G x \u2260 G z",
+          "moves : G x = G z",
+          1
+        ],
+        [
+          "a - b = 1",
+          "a - b = 2",
+          1
+        ]
+      ]
+    },
+    {
+      "driver": "self_expanding_compass/learning_which_question_to_ask/proof77.py",
+      "source": "self_expanding_compass/learning_which_question_to_ask/Question.lean",
+      "compiled": "2c091532510819ac4e366b53d91b796df9921aa06a74a8442bc59bd82c93a870",
+      "lock": "09b2a02ba133f72a343b10010346991b9c6247de1aa997d1b410979fcdad0db7",
+      "slots": 8,
+      "names": [
+        "Question77.forced",
+        "Question77.attainable",
+        "Question77.strongest",
+        "Question77.project",
+        "Question77.loss",
+        "Question77.split",
+        "Question77.update",
+        "Question77.necessary"
+      ],
+      "edits": [
+        [
+          "q x = q z := by",
+          "q x = q x := by",
+          1
+        ],
+        [
+          "decode R t = token R w",
+          "token R w = decode R t",
+          1
+        ],
+        [
+          "token R z \u2194 Link R x z",
+          "token R x \u2194 Link R x z",
+          1
+        ],
+        [
+          "Link L x z \u2227 Link R x z",
+          "Link L x z \u2228 Link R x z",
+          1
+        ],
+        [
+          "Link left 0 1",
+          "Link left 0 2",
+          1
+        ],
+        [
+          "a + b = d",
+          "a + a = d",
+          1
+        ],
+        [
+          "need f d - k",
+          "need f d + k",
+          1
+        ],
+        [
+          "need f a = need f b",
+          "need f a = need f a",
+          1
+        ]
+      ]
+    },
+    {
+      "driver": "self_expanding_compass/learning_which_question_to_ask/gap77.py",
+      "source": "self_expanding_compass/learning_which_question_to_ask/Gap.lean",
+      "compiled": "ece0c1bf8f5d3356601a853000ad3e32ebdda7eef201790083fd4cbb921eaa52",
+      "lock": "189767cc4a938f9c92d2f991324b8ac5a6c56e8beaada9b0af7f45c974af4450",
+      "slots": 3,
+      "names": [
+        "Gap77.cancel",
+        "Gap77.gauge",
+        "Gap77.adjacent"
+      ],
+      "edits": [
+        [
+          "Function.Injective (m a)",
+          "Function.Injective (m e)",
+          1
+        ],
+        [
+          "inv (m q h)",
+          "inv (m p h)",
+          1
+        ],
+        [
+          "a+1 = b",
+          "a+2 = b",
+          1
+        ]
+      ]
+    },
+    {
+      "driver": "self_expanding_compass/discovering_the_reset/forced76.py",
+      "source": "self_expanding_compass/discovering_the_reset/Forced.lean",
+      "compiled": "efdcdd7d5b0bcfad16725a285fdec61637f4a9eb8bc5e5177033d1af9ea7ed8a",
+      "lock": "0d4fe4c055fb05e3242e842c0395ede6e1b33d10a8ef182044fc4e85a26831e9",
+      "slots": 5,
+      "names": [
+        "Forced76.clocks",
+        "Forced76.list_set",
+        "Forced76.collision",
+        "Forced76.diagonal",
+        "Forced76.lift"
+      ],
+      "edits": [
+        [
+          "PrimeClock 7",
+          "PrimeClock 8",
+          1
+        ],
+        [
+          "s.Nodup \u2227",
+          "s.Nodup \u2228",
+          1
+        ],
+        [
+          "D x \u2260 miss",
+          "D x = miss",
+          1
+        ],
+        [
+          "D (y,y) = (0,0)",
+          "D (y,y) \u2260 (0,0)",
+          1
+        ],
+        [
+          "z = 1 := by",
+          "z = 2 := by",
+          1
+        ]
+      ]
+    },
+    {
+      "driver": "knowability_reports/alloy_proof.py",
+      "source": "knowability_reports/Alloy.lean",
+      "compiled": "b91890091502e7b3db0b488a7b88c5619762b5cf150fa5717609331f08afc228",
+      "lock": "57afd7bb034199fd2fed15613d4ba26a5e8f6a1bb8cf2e721eab3e5adddc04d4",
+      "slots": 2,
+      "names": [
+        "Alloy.persists",
+        "Alloy.obstruction"
+      ],
+      "edits": [
+        [
+          "run a p = run b p",
+          "run a p = 0",
+          -1
+        ]
+      ]
+    },
+    {
+      "driver": "knowability_reports/spool_proof.py",
+      "source": "knowability_reports/Spool.lean",
+      "compiled": "d22c780d84ddd73c7513bb88d444c5671eacdc225c99dd79a40642d917744b31",
+      "lock": "e227419ccb5618053fb637a1a2def9e921021a7d46fdcd61bbb760a4a1bde647",
+      "slots": 5,
+      "names": [
+        "Spool.marginal",
+        "Spool.mask",
+        "Spool.same",
+        "Spool.contrast",
+        "Spool.alternative"
+      ],
+      "edits": [
+        [
+          "k < m",
+          "k <= m",
+          -1
+        ]
+      ]
+    },
+    {
+      "driver": "knowability_reports/unison_proof.py",
+      "source": "knowability_reports/Unison.lean",
+      "compiled": "1356b8522c07cf552b266557491ede65459ce0d20a56b3dc9059e7d46b2a2e1d",
+      "lock": "e9756e0dbd320938cad2e487a9f5d24b8252ed81b3d67563c3a317fe0c6fef00",
+      "slots": 4,
+      "names": [
+        "Unison.identity",
+        "Unison.positive",
+        "Unison.safe",
+        "Unison.converse"
+      ],
+      "edits": [
+        [
+          "p.1 = p.2 := by",
+          "p.1 = 0 := by",
+          -1
+        ]
+      ]
+    },
+    {
+      "driver": "knowability_reports/recourse_proof.py",
+      "source": "knowability_reports/recourse_discovery.holo",
+      "compiled": "a63519e64d2da8c8c93d2e6b771e4d6e304cb7960e8d33d1803d348ad9b10fb7",
+      "lock": "ca135b74ad72fefd0da2e02aef410d524e285d58b99973924cc5bc7fca3dd28c",
+      "slots": 2,
+      "names": [
+        "Recourse.rule0",
+        "Recourse.rule1"
+      ],
+      "edits": [
+        [
+          "a < b := by",
+          "a \u2264 b := by",
+          1
+        ]
+      ]
+    }
+  ]
+}

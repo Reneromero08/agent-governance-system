@@ -82,6 +82,18 @@ to pass. It rejects optimized Python before executing the reviewed callbacks.
 The original writer remains historical. CatOS 443–446 use the same strict
 receipt comparison, with their original measurement and counter checks.
 
+## Compass statement controls
+
+Run `python -B -m _tools.lab run proof-guards` for the 13 historical drivers in
+[the manifest](../_tools/compass_locks.json). The companion checks 57 mutations
+and 72 ordered declarations across 14 proof sets. Six declarations recur
+because Transfer includes Lines. Recourse supplies proof text in a sealed
+record. Original scripts remain historical and can lose assertions under
+Python optimization. The companion refuses optimized execution and verifies
+the pinned originals without running their writers or other measurements.
+Find covered drivers with `ags-graph audit locks --against CAT_CAS --json`.
+The graph reports static coverage only. Run the companion for live verification.
+
 ## Witness registry
 
 `ags-graph audit evidence --json` follows the reviewed CatOS manifest to

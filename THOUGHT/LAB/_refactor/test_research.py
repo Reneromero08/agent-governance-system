@@ -31,6 +31,7 @@ class SharedMathRoutes(unittest.TestCase):
             "Q17 geometry": "_lib/numerics/geometry.py",
             "Lab import plan": "_lib/runtime/imports.py",
             "Compass statement locks": "_lib/verification/locked.py",
+            "Compass proof guards": "_tools/proof_guards.py",
             "safe experiment capture": "_lib/experiments/__init__.py",
             "standard experiment templates": "_tools/templates/README.md",
             "QCAT proof writer": "_lib/verification/proof.py",

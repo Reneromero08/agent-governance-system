@@ -164,8 +164,15 @@ def locks(path, tree, indexed):
     if {"extract_locked_skeleton", "verify_repair_preserves_lock", "certify_lean_source"} <= calls.keys():
         via = next((n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)
                     and any(a.name == "certify_lean_source" for a in n.names)), None)
-        yield dict(path=path, line=calls["certify_lean_source"], target="_lib/verification/locked.py",
-                   via=via, kind="statement lock")
+        from _tools.proof_guards import covered
+
+        guarded = covered(path, indexed)
+        assertion = any(isinstance(n, ast.Assert) and any(
+            isinstance(c, ast.Call) and ast.unparse(c.func) == "verify_repair_preserves_lock"
+            for c in ast.walk(n.test)) for n in ast.walk(tree))
+        yield dict(path=path, line=calls["certify_lean_source"],
+                   target="_tools/proof_guards.py" if guarded else "_lib/verification/locked.py",
+                   via=via, assertion=assertion, kind="guarded replay" if guarded else "statement lock")
 
 
 def imports(path, tree, indexed):

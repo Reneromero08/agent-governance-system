@@ -27,6 +27,7 @@ TARGETS = {
     "compass-records": Target("_tools.compass_records", "nine Compass envelope and restoration replays",
                               packages=("numpy",)),
     "locked": Target("_tools.locked_proofs", "Climb statement lock and negative control", lean=True),
+    "proof-guards": Target("_tools.proof_guards", "13 Compass drivers and 57 lock mutations", lean=True),
     "compass-files": Target("_tools.compass_files", "one_digit input locks and JSON byte parity"),
     "cw08": Target("_tools.cw08", "CW08 compound citation and v442 proof queries", lean=True),
     "eigen-history": Target(PROOFS, "pinned Boundary Law proofs from Git only", ("eigen-history",), lean=True),
