@@ -13,10 +13,11 @@ LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
 AUDITS = {"theorems": None, "history": None, "behavior": None, "decisions": None, "blind": None,
           "adoption": None, "consumers": None, "intervals": None,
-          "profiles": "def (_catalytic_tape_init|_tape_sha|_parse_kv_line|_audit_binary)[(]",
+          "profiles": "def (_catalytic_tape_init|_tape_sha|_parse_kv_line|_audit_binary|font|txt|rect_?|axis|line|dot)[(]",
           "adapters": ("certify_lean_source|NumericalTestSpec|TMPDIR|1664525|TARGET_PREFLIGHT_CHECKS|"
                        "def make_hook[(]q_adapter|_DECL_THEOREM_RE|"
                        "def (_catalytic_tape_init|_tape_sha|_parse_kv_line|_audit_binary)[(]|"
+                       "def (font|txt|rect_?|axis|line|dot)[(]|"
                        "def (record|save|seal)[(]name,|def record[(]mode,|getrusage|linalg[.]qr[(]|"
                        "relation_marginal_equality_proof|sha256.*read_bytes|[.]read[(]1024|1048576|from _lib.paths import"),
           "preflight": None, "tapes": None,

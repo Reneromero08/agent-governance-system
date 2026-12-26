@@ -94,14 +94,15 @@ EXAMPLES = {
 }
 
 
-def signatures(head, files):
+def signatures(head, files, *, examples=None):
+    examples = EXAMPLES if examples is None else examples
     routes = {}
     issues = []
-    pins = {p: row[0] for p, row in EXAMPLES.items()}
+    pins = {p: row[0] for p, row in examples.items()}
     if any(files.get(p) != sha for p, sha in pins.items()):
         raise ValueError("Adapter example changed. Review the mapping before use")
     for p, tree in sources(head, pins, issues, pins):
-        wanted = EXAMPLES[p][1]
+        wanted = examples[p][1]
         found = Counter()
         for row in functions(p, tree, pins, numeric=False):
             if row["name"] in wanted:
@@ -136,13 +137,15 @@ def for_driver(name):
     from _lib.evidence.files import sha256_file
     from _refactor.local_paths import local_path
     from _tools.lab_drift import LAB, git, lab_name
+    from _tools import compass_profiles
 
     path = lab_name(str(name))
     if not path.endswith(".py"):
         raise ValueError("Expected a Lab Python driver")
     head = git("rev-parse", "HEAD").decode().strip()
     files = {p: spec[0] for p, spec in EXAMPLES.items()}
-    routes = signatures(head, files)
+    files.update({p: spec[0] for p, spec in compass_profiles.EXAMPLES.items()})
+    routes = compass_profiles.merged(head, files, signatures(head, files))
     files[path] = sha256_file(local_path(LAB, path))
     for target, _, _ in routes.values():
         if target not in files:

@@ -46,6 +46,10 @@ def recommendations(kind, relative, like=None):
         tips.append((adapters.MEASURE, "record (choose the evidence format)"))
         if relative.as_posix().startswith(adapters.COMPASS):
             tips.append((adapters.ACCOUNT, "usage and receipt (sorted compact JSON)"))
+    if kind == "figure":
+        tips.append((profiles.FIGURES, "Figure (2x DejaVu and byte-exact PNG checks)"))
+        if relative.as_posix().startswith(profiles.INSTRUMENTS):
+            tips.append((profiles.PANELS, "AngleFigure or InstrumentFigure (check text argument order)"))
     if kind == "paired":
         tips.append(("_lib/experiments/paired.py", "build"))
     if kind == "blind":

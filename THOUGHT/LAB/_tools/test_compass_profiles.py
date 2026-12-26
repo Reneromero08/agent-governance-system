@@ -26,3 +26,11 @@ def test_guest_profiles_require_both_reviewed_patterns():
         row, = functions("x", tree, {"x": "test"}, numeric=False)
         return row["signature"]
     assert len({identity("a", "b"), identity("a", "c"), identity("d", "b")}) == 3
+
+
+def test_figure_recommendation_preserves_color_and_weight_order():
+    from _tools.adapter_links import for_driver
+
+    example = profiles.INSTRUMENTS + "one_digit/plot290.py"
+    assert (profiles.PANELS, "InstrumentFigure.txt (bold then color)") in for_driver(example)
+    assert (profiles.FIGURES, "Figure.rect") in for_driver(profiles.INSTRUMENTS + "anonymous_angles/plot.py")

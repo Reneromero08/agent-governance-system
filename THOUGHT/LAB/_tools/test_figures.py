@@ -10,6 +10,34 @@ def test_replay_complete_archived_image():
     assert figure_replay.replay() == figure_replay.PINS["MODES.png"]
 
 
+def test_compass_profiles_reproduce_both_complete_pngs():
+    from _tools import compass_figure_replay as replay
+    assert replay.angles() == replay.ANGLES["ANGLES.png"]
+    assert replay.bridge() == replay.BRIDGE["BRIDGE290.png"]
+
+
+def test_color_bold_and_anchor_order_cannot_be_swapped():
+    from _lib.compass_figures import AngleFigure, InstrumentFigure
+    common = Figure(96, 48, "white")
+    angles = AngleFigure(96, 48, "white")
+    study = InstrumentFigure(96, 48, "white")
+    common.txt(48, 24, "Test", 12, "red", True, "mm")
+    angles.txt(48, 24, "Test", 12, "red", True, "mm")
+    study.txt(48, 24, "Test", 12, True, "red", "mm")
+    common.stroke(0, 40, 80, 40, "green", 1)
+    angles.axis(0, 40, 80, 40, "green")
+    study.line(0, 40, 80, 40, "green")
+    assert common.png() == angles.png() == study.png()
+
+
+def test_replay_rejects_changed_inputs_before_layout(monkeypatch):
+    from _tools import compass_figure_replay as replay
+    monkeypatch.setitem(replay.ANGLES, "plot.py", "0" * 64)
+    monkeypatch.setattr(replay, "_draw", lambda *_: pytest.fail("layout ran"))
+    with pytest.raises(ValueError, match="Changed input"):
+        replay.angles()
+
+
 def test_six_historical_panels_share_the_same_primitives():
     root = figure_replay.ROOT.parent
     for lane in ("blind_period", "hidden_euler", "local_global", "outside_inventory",

@@ -1,14 +1,26 @@
 """Pinned Compass call conventions. Graph reads use the indexed revision, never a driver's imports."""
-import ast
-
-from _tools.adapter_links import BRIDGE, COMPASS
-from _tools.indexed_inputs import verified
-from _tools.lab_inventory import functions
+from _tools.adapter_links import BRIDGE, COMPASS, signatures
 
 
 RECORDS = "_lib/runtime/guest_records.py"
+FIGURES = "_lib/figures.py"
+PANELS = "_lib/compass_figures.py"
+INSTRUMENTS = COMPASS + "automorphic_instruments/"
 NEO = COMPASS + "neon_compass_aids/neo_catalytic_bridge/"
 EXAMPLES = {
+    INSTRUMENTS + "anonymous_angles/plot.py": (
+        "3673b7d275d04ede8db0ec8331e23c19882d13def78aaa6fa7cfb0d9f273b11f",
+        {"txt": (PANELS, "AngleFigure.txt (color then bold)"),
+         "rect_": (FIGURES, "Figure.rect"), "axis": (PANELS, "AngleFigure.axis"),
+         "line": (PANELS, "AngleFigure.line"), "dot": (PANELS, "AngleFigure.dot")}),
+    INSTRUMENTS + "anonymous_modes/plot.py": (
+        "60c96b5b9d64b6eee64432fdcfe97dbec7bff28ba9ec4cdaaf25645030967bf4",
+        {"txt": (FIGURES, "Figure.txt (color then bold)"),
+         "dot": (FIGURES, "Figure.dot"), "font": (FIGURES, "font")}),
+    INSTRUMENTS + "one_digit/plot290.py": (
+        "72d8388e58c2b939513f54e83bf1e74c4695661455297e36cf092104ebc641a1",
+        {"txt": (PANELS, "InstrumentFigure.txt (bold then color)"),
+         "line": (PANELS, "InstrumentFigure.line")}),
     BRIDGE + "compass_wall3_slm2_sub140_million_input.py": (
         "c7752b33d0671b19bda20762e2e1e698d99d68de392f75ce9d80341f39eb336b",
         {"_catalytic_tape_init": (RECORDS, "chained_tape (SHA chain, little-endian words)"),
@@ -29,22 +41,7 @@ EXAMPLES = {
 
 
 def routes(head, files):
-    pins = {p: pin for p, (pin, _) in EXAMPLES.items()}
-    result = {}
-    for path, raw in verified(head, files, pins, pins=pins).items():
-        expected = EXAMPLES[path][1]
-        found = set()
-        for row in functions(path, ast.parse(raw, filename=path), pins, numeric=False):
-            name, key = row["name"], row["signature"]
-            if name not in expected:
-                continue
-            if name in found or key in result:
-                raise ValueError("Ambiguous Compass profile: " + path)
-            found.add(name)
-            result[key] = (*expected[name], path)
-        if found != expected.keys():
-            raise ValueError("Missing Compass profile: " + path)
-    return result
+    return signatures(head, files, examples=EXAMPLES)
 
 
 def merged(head, files, existing):
