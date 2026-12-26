@@ -14,7 +14,7 @@ else:
 
 LAB = Path(__file__).resolve().parents[1]
 CARDS = LAB / "_refactor/handoffs"
-ORIGINALS = sorted(set(hook.PINS) - {hook.CORRECTION})
+ORIGINALS = ["NEON-20261222223720.md", "NEON-20261225085052.md"]
 
 
 def read(path, result):
@@ -32,6 +32,41 @@ def run(payload):
 
 
 class ReadPilot(unittest.TestCase):
+    def test_neo_corrects_only_the_follow_up_on_direct_and_partial_reads(self):
+        for name in (hook.ORIGINAL, hook.FOLLOW_UP):
+            path = CARDS / name
+            body = path.read_text(encoding="utf-8")
+            lines = body.splitlines()
+            count = len(lines)
+            for result in (body, f"Showing lines 1-{count} of {count}\n" + body.rstrip("\n"),
+                           f"Showing lines 3-4 of {count}\n" + "\n".join(lines[2:4]),
+                           "Showing lines 4-4\n4: " + lines[3]):
+                event = read(path, result)
+                answer = run(json.dumps(event))
+                self.assertEqual(answer, {"overwriteResult": result + "\n\n" + hook.V11_NOTE})
+                self.assertIn(hook.FOLLOW_UP, hook.V11_NOTE)
+                self.assertIn(hook.NEO, hook.V11_NOTE)
+                self.assertNotIn(hook.ORIGINAL, hook.V11_NOTE)
+                event["result"] = answer["overwriteResult"]
+                self.assertEqual(run(json.dumps(event)), {})
+
+    def test_neo_requires_an_intact_chain_and_matching_read(self):
+        path = CARDS / hook.ORIGINAL
+        body = path.read_text(encoding="utf-8")
+        event = read(path, body)
+        for missing in (hook.ORIGINAL, hook.FOLLOW_UP, hook.NEO):
+            with patch.dict(hook.PINS, {missing: (hook.PINS[missing][0], "0" * 40)}):
+                self.assertEqual(hook.response(event, "pilot", str(LAB)), {})
+            partial = "".join(f"{hook.PINS[n][1]} {n}\n" for n in
+                              (hook.ORIGINAL, hook.FOLLOW_UP, hook.NEO) if n != missing)
+            with patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, partial)):
+                self.assertEqual(hook.response(event, "pilot", str(LAB)), {})
+        for change in ({"conversationId": "other"}, {"error": "read failed"},
+                       {"result": "Showing lines 1-1 of 36\nwrong body"},
+                       {"result": "Showing lines 2-2 of 36\n" + body.splitlines()[0]},
+                       read(CARDS / hook.NEO, (CARDS / hook.NEO).read_text(encoding="utf-8"))):
+            self.assertEqual(run(json.dumps({**event, **change})), {})
+
     def test_both_originals_and_numbered_partial_reads(self):
         for name in ORIGINALS:
             path = CARDS / name

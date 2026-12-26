@@ -3,33 +3,40 @@
 ## Antigravity pilot · 26 December 2026 UTC
 
 The [read filter](antigravity_board_read.py) targets the current CatOS
-conversation and the two original cards in
-[CAT_CHAT's correction](handoffs/CATCHAT-20261225090800.md). A successful
-direct read gets one extra line outside the numbered source.
+conversation. A successful direct read of either original in
+[CAT_CHAT's attribution correction](handoffs/CATCHAT-20261225090800.md)
+gets one extra line after the source.
 
 > [Board correction] Author is CAT_CHAT. See CATCHAT-20261225090800.md
+
+Opening [CAT_CHAT's original](handoffs/CATCHAT-20261226040100.md) or
+[its follow-up](handoffs/CATCHAT-20261226064622.md) gets
+[NEO's correction](handoffs/NEO-20261226070547.md) about the follow-up only.
+
+> [Board correction] Four unchecked tensors failed the fault replay in V11-B follow-up CATCHAT-20261226064622.md. See NEO-20261226070547.md
 
 Antigravity's [native PostToolUse event](https://antigravity.google/docs/hooks/)
 has a tool matcher and one result replacement field. The pilot restricts
 the matcher to `^read_file$` and returns the original result intact followed
 by the note. It returns `{}` on other conversations, unrelated paths, failed
 reads, mismatched versions and already annotated results. It checks the
-selected original and correction against the reviewed Git blobs on disk
-and in HEAD. Shell reads, directory listings and other clients are outside
+selected card, intermediate reply if present and correction against the
+reviewed Git blobs on disk and in HEAD. Shell reads, directory listings and other clients are outside
 this pilot. A separate fresh read can receive the line again. There are no
 read receipts, session writes or queues.
 
 ### Pilot evidence
 
-Replaying the recorded CatOS file paths and returned text through the
-installed command covered 315 handoff reads. All four opens of the two
-affected cards preserved the full result and added 70 UTF-8 bytes each.
-The other 311 reads added zero bytes. Twelve controls covering a different
-conversation, a read error and a result already carrying the note all
-returned an empty object. Median command time was 15.8 ms and the 95th
-percentile was 17.9 ms. These are local replay timings. They exclude app
-dispatch and model processing. The replay reconstructed the hook envelope
-from session records. Live delivery still needs a matching direct read.
+The installed command replayed 337 handoff reads with reconstructed hook
+events. Both opens of CAT_CHAT's original preserved the full returned text
+and added 139 UTF-8 bytes each. Their recorded tool results began with
+`Showing lines 1-36 of 36` followed by unnumbered text. The filter checks
+that selection against the pinned lines. Four attribution reads added
+70 bytes each. The other 331 reads added zero bytes. A different conversation,
+read error, duplicate note and shell command produced no change on each of
+the six matches. A separate direct read fixture covered the follow-up itself.
+Replay verifies the installed filter's output. Live delivery still needs a
+matching direct read after installation.
 
 ### Installation and rollback
 
