@@ -1,0 +1,35 @@
+{
+  "scope": "CAT_CAS/active/birth_of_a_compass/knowability_reports",
+  "replaces": "compass-counterfactual/102",
+  "change": "Retire search for small patches. Blind identification from anonymous intervention bits and response bits, predicting fresh actions on the actual 102 releases. No access to phase norms, gradients, indices, job membership or weights.",
+  "objective": "Forecast the exact set of affected inputs before executing previously untried CatOS precision interventions. Establish separately whether the learner discovers shared directions.",
+  "metric": "Exact whole failure masks out of 1536 first-use actions in each panel. No credit for approximate matches or abstentions. Report failed-row recall, newly broken recombinations and inferred structure separately.",
+  "direction": "max",
+  "mechanism": "Let the Compass compare discrete, local, nonlinear and single-output predictors with a compression of its own fitted decisions. Discover signed nesting of answers and reuse a learned projection for different output cuts. Fit and elect using calibration only.",
+  "baseline": "Best per panel of modal mask, one nearest neighbor, extremely randomized trees, separate dense and sparse linear margin classifiers, calibration selection without shared projections, and predicting no failures.",
+  "baseline_reason": "Failures could be memorized locally, be almost constant or already admit independent cuts. The separate fits have exactly the same calibration, features and selection budget.",
+  "prediction": "Shared experimental coordinates can improve exact forecast counts by 31 over the strongest rival in each panel. On three or more senders per family the elected model must actually share directions, with at least 75 percent of merged variable row pairs belonging to the same real job in each family.",
+  "falsifier": "Any tied simple method, insufficient sharing, leakage, failed sham or negative, replay drift, stale seal, cap or score miss stops this mechanism. No second fit to test results.",
+  "intervention": "Candidate exact count minus the stronger of removing sharing before election or cyclically scrambling input identities at inference, clipped at zero.",
+  "negative_control": "Signed all-constant control must predict its training mask exactly. Native empty/full controls and inverse checks, shuffled row correspondence and no action overlap. Noise counts failed constant controls.",
+  "uncertainty_method": "Exhaustive comparison on the named finite draws. Four separate panels, each with six correlated senders. No population confidence or extrapolation. Report per-sender outcomes and all controls.",
+  "min_effect": 31,
+  "min_signal": 16,
+  "max_noise": 0,
+  "caps": {
+    "models": 6,
+    "historical batches": 6600,
+    "calibration batches": 12288,
+    "challenge batches": 3072,
+    "control batches": 12,
+    "wall seconds": 3600,
+    "peak MiB": 6144
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "ordinary-new-103",
+    "ordinary-splice-103",
+    "analytic-new-103",
+    "analytic-splice-103"
+  ]
+}
