@@ -1,0 +1,29 @@
+{
+  "scope": "QCAT_HOLO/q57_recovery",
+  "objective": "Forecast the actual decoded quantum channel and choose the safer of two equal-size erasures before recovery, at lower full cost than the best simpler exact method and without forming the entire encoded state.",
+  "metric": "Cold forecast service seconds for twelve new encoders and both choices, normalized to the cheapest correct exact rival per panel. Compare medians of three cold measurements. Charge circuit creation, input and output, compilation, maps, both queries, normalization and verification. Report the additional control, execution and grading bills separately.",
+  "direction": "min",
+  "mechanism": "Propagate only the joint marginal of the reference and the past cone of the erased outputs, dropping unused sites after each scale. Derive the decoded channel from a small complementary Gram matrix.",
+  "baseline": "Cheapest correct service among a direct pure vector pruned by the same causal structure and, where it fits, one dense vector reused for both losses. Both use the same small Gram shortcut. Separately bound all wiring-only rules by giving them the best common score in hindsight.",
+  "baseline_reason": "Ordinary pure contraction can skip irrelevant gates just as well, can avoid matrix propagation and needs no decoder simulation. The full vector can share preparation. A graph-cut value alone cannot split a symmetry pair.",
+  "prediction": "With no global state, reproduce the executed decoder within 0.0000002, resolve useful route differences, react to relevant changes only and reduce cold forecast cost at least 10 percent on every held-out panel beyond timing sensitivity.",
+  "falsifier": "Stop on inaccurate channels, missed meaningful route choices, negligible route separation, invalid sham or root controls, cost cap, or failure to save the required time in any panel. Preserve the one draw with no retuning.",
+  "intervention": "Mean absolute change in predicted entanglement fidelity at the first mask after replacing only the root encoding isometry. Check every changed value against the independently applied decoder.",
+  "negative_control": "Maximum change in fidelity after replacing every gate outside the first erasure cone with independent same-shape gates. Require invariance and independent decoder agreement.",
+  "uncertainty_method": "Single finite draw, no population inference. Take the larger of zero and slowest candidate over fastest correct rival minus median ratio as the timing reserve. Three process-cold measurements per service. Any positive finding needs a separate replication.",
+  "min_effect": 0.1,
+  "min_signal": 0.00001,
+  "max_noise": 2e-7,
+  "caps": {
+    "max cold seconds": 90,
+    "peak MiB": 1536,
+    "max channel error": 2e-7,
+    "wrong choices": 0
+  },
+  "trial_limit": 1,
+  "holdouts": [
+    "ring16-burst4-q57",
+    "ring16-split2-q57",
+    "ring64-burst4-q57"
+  ]
+}
