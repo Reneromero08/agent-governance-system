@@ -1,0 +1,15 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "81b8eeac4defff0a4a96212f90d4410e2998ac1c6b03536384c82bcd107759e0",
+  "pin": "009a84437ee09b661198a10f3aec6fac261b429f2770632b984adc7911c795a1",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Echo.minor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Echo.impute' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Echo.expand' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Echo.variance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Echo.corner' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Echo.depth' does not depend on any axioms",
+    "'Echo.separation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

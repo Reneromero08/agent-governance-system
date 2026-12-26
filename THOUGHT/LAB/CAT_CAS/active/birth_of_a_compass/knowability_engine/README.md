@@ -65,3 +65,11 @@ Adding anonymous products exposed the conductor difference at −83. At −47, �
 Using only raw real heat traces, the energy center, absolute center and relative phase recovered all 200 scales. Even a wrong character partner can share exactly the same phase law. At full input precision a separate dilation test accepted all 33 valid relationships and rejected the 167 alternatives. Rounding the input to float32 lost 20 valid relationships. The written argument characterizes when finite positive real dilations can work at all. Four Lean statements check parts of the proof.
 
 **Open.** Can the observer distinguish inadequate measurement precision from an arithmetic contradiction, with error budgets established before new readings? The original panel and cutoff remain frozen.
+
+### E7 · Which primes add information?
+
+[Report](echo/REPORT.md) · [Proof and sharp support bound](echo/LAW.md) · [Forecast](echo/forecast.json) · [Figure](echo/moments.png) · [Replay](echo/replay.sh)
+
+Three real readings at one temperature distinguished all 40 single waves and 141 mixtures under a declared weight floor, using 30–43 fractional bits selected before reading the six fields. At two bits, 19 field-specific packets admitted both answers. A simpler two-value screen excluded singles on all 141 mixtures by 16 bits and left the 40 singles open. A distinct prime with the same folded class action adds a moment. More powers of a single prime do not. Seven Lean statements cover algebra and conditional implications.
+
+**Open.** Can an observer infer the right measurement algebra when no one supplies the moment representation? Test for hidden branches sharing a local response before trying to improve the bit count. In the exact normalized model a convex hull test identifies when one prime can be saved. Can it be used without a full calibration of the individual waves?
