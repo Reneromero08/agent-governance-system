@@ -121,3 +121,11 @@ For the promised band 4,096 through 8,192, the reader used a long ordinary coeff
 A catalogue of 2,490 fields admitted exact support certificates at 7 to 9 ordinary prime addresses per nominated field. The reader without a nomination used 213 to 565 distinct addresses on eight arithmetic challenges. Ascending primes beat greedy selection on shared acquisition. Two tiny foreign substitutions disappear at every prime under fixed-point rounding. The limiting argument for nonreal class characters identifies field mass with an average trace over principal primes.
 
 **Open.** What finite error can a complex-plane instrument guarantee when it has to pay to isolate the arithmetic information? Distinguish a selective observable from reading the prime coefficients directly.
+
+### E14 · Field weight from the complex wave
+
+[Report](mass/REPORT.md) · [Derivation and limits](mass/LAW.md) · [Chart](mass/phase.png) · [Independent audit](mass/independent.json) · [Replay](mass/replay.sh)
+
+The controller chose 40 complex heights before acquisition and bounded all 78 field shares to 0.0297 ppm per coordinate. All 468 decoded shares passed. Equally spaced sites also cleared the one-ppm target. Five packets admit an identical noisy reply at every height of the paired right line. The experiment requires raw reflected access. Strict multiples can hide at the same frequency, and arithmetic witnesses shift the read to an uncontaminated but potentially tiny signal. Disjoint blackbody mixtures give a precision obstruction even with the same log-phase geometry.
+
+**Open.** Recover field weight from a genuinely accessible gas measurement with finite pricing of the signal, the tail and the entire observation window.

@@ -1,0 +1,17 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "305b820f475643adb2f74811bceb98f0fc22f2b4386295661f8f4f85b30004d2",
+  "pin": "a7145f6199c76072e18947dff9f633427846d6ad7bd77f786af36f65c5435033",
+  "mutation_rejected": true,
+  "theorems": [
+    "'Shift.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Shift.target' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Shift.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Shift.case227' does not depend on any axioms",
+    "'Shift.product_needed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Shift.row' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Shift.certify' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Shift.shared_answer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Shift.fourth' does not depend on any axioms"
+  ]
+}
