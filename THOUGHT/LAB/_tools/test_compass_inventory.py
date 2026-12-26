@@ -37,3 +37,58 @@ class CompassInventory(unittest.TestCase):
         self.assertEqual(item["references"][0]["path"], a)
         self.assertEqual(item["status"], "no indexed pins")
         self.assertIn("1 content references", " ".join(audit.display(data, 5)))
+
+
+def test_lineage_preserves_pointers_and_refuses_collisions_drafts_or_changed_bytes(monkeypatch):
+    import json
+    from hashlib import sha256
+    from contextlib import closing
+    from _tools import lab_drift
+
+    prefix = lab_drift.PREFIX
+    name = audit.ROOT[len(prefix):] + "nested.holo"
+    def digest(data):
+        return sha256(data).hexdigest()
+    values = {"ok.py": b"one", "dup.py": b"two", "stale.py": b"three"}
+    pins = {p: digest(raw) for p, raw in values.items()}
+    obj = {"schema_family": "CAT_CAS_HOLO_GEOMETRY", "schema_version": "1.4.0",
+           "geometry": {"coordinates": {"a/b~": [pins["ok.py"], pins["ok.py"],
+                         pins["dup.py"], pins["stale.py"], digest(b"draft")]}}}
+    obj["object_digest"] = digest(json.dumps(obj, sort_keys=True, separators=(",", ":")).encode())
+    values[name] = json.dumps(obj).encode()
+    pins[name] = digest(values[name])
+    monkeypatch.setattr(audit, "inventory", lambda db: dict(head="f"*40, inventory=[
+        dict(path="nested.holo", consumers=["x"], status="no indexed pins")]))
+    def read(rev, paths, issues, indexed):
+        for path in paths:
+            if path == "stale.py":
+                issues.append(path)
+            else:
+                yield path, values[path]
+    monkeypatch.setattr(lab_drift, "blobs", read)
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.execute("CREATE TABLE files(path,sha)")
+        db.executemany("INSERT INTO files VALUES (?,?)", [(prefix + p, h) for p, h in pins.items()]
+                       + [(prefix+"other", pins["dup.py"]), (prefix+"draft", digest(b"draft"))])
+        issues = []
+        row, = audit.lineage(db, pins, issues)
+        assert issues == ["stale.py"] and row["target"] == "ok.py" and row["unresolved_fields"] == 3
+        assert row["fields"] == [f"/geometry/coordinates/a~1b~0/{i}" for i in range(2)]
+        db.execute("INSERT INTO files VALUES ('copy',?)", (pins["ok.py"],))
+        item, = audit.lineage(db, pins, [])
+        assert not item["target"] and item["unresolved_fields"] == 5
+        values[name] = values[name].replace(b'a/b~', b'changed')
+        issues = []
+        assert list(audit.lineage(db, pins, issues)) == [] and issues == [name]
+
+
+def test_lineage_summary_counts_distinct_sources(monkeypatch):
+    from types import SimpleNamespace
+    from _tools import lab_inventory
+    rows = [dict(path="used.holo", target=p, consumers=87) for p in ("a", "b")]
+    rows.append(dict(path="weights.holo", target="", consumers=6, kind="no unique content match"))
+    monkeypatch.setattr(lab_inventory, "audit", lambda *args: dict(
+        head="1"*40, sources=2, inventory=rows, skipped=[]))
+    request = SimpleNamespace(term="lineage", against=None, json=False, limit=2)
+    summary, linked, unlinked = lab_inventory.show(None, request)
+    assert "1/2" in summary and "2 matching files" in linked and "no unique" in unlinked

@@ -230,6 +230,14 @@ experiment's output.
 
 ### Compass artifact inventory
 
+Use `ags-graph audit lineage --json` to trace used cartridges without
+declared input pins. Each row groups all matching JSON pointers for one
+pair of files. An empty target means no unique match. The audit checks
+the outer seal, both Git blobs and their indexed hashes. Duplicate targets,
+drafts, self references and unknown digests stay unresolved. A content
+match cannot establish how an experiment used a file. Recheck its writer
+before treating the match as a dependency.
+
 Run `ags-graph audit holo` for a summary of tracked Compass records. Add
 `--json` for every indexed path, size, SHA-256, identical-content count,
 declared input, graph warning and known tracked consumer linked by hash.

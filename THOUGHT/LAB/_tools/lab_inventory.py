@@ -1,7 +1,7 @@
 """On-demand graph audits over indexed, committed Python. Never import a driver."""
 import ast
 import copy
-from collections import Counter
+from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path, PurePosixPath
@@ -13,7 +13,7 @@ LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
 AUDITS = {"state": r"state_dict|register_buffer|named_parameters|named_buffers",
           "drift": None, "seals": None, "outputs": "write_text", "writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
-          "results": None, "evidence": None, "measurements": None, "guests": None, "locks": "verify_repair_preserves_lock",
+          "lineage": None, "results": None, "evidence": None, "measurements": None, "guests": None, "locks": "verify_repair_preserves_lock",
           "packages": r"sys[.]path|import .*sys|from sys",
           "imports": r"sys[.]path|import .*sys|from sys|from _lib|import _lib|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]",
           "numerics": r"def .*([qQ]16|[fF]2|bitsliced|popc64|weights_bytes|median_iqr)",
@@ -401,6 +401,9 @@ def audit(db, mode, scope=None):
     elif mode == "outputs":
         sources = _sources(head, files, AUDITS[mode], issues, None)
         rows = list(output_risks(db, sources, files, scope))
+    elif mode == "lineage":
+        from _tools.compass_inventory import lineage
+        rows = _scoped_links(lineage(db, files, issues), scope)
     elif mode == "guests":
         from _tools.guest_replay import links
         rows = _scoped_links(links(files), scope)
@@ -426,6 +429,8 @@ def audit(db, mode, scope=None):
     rows.sort(key=lambda r: (-frequency[r["target"]], r["target"], r["path"], r["line"]))
     if mode == "outputs":
         rows.sort(key=lambda r: (-r["drivers"], -r["citations"]))
+    if mode == "lineage":
+        rows.sort(key=lambda r: (-r["consumers"], r["path"], r["target"]))
     return dict(head=head, audit=mode, sources=len({x["path"] for x in rows}), targets=len(frequency),
                 skipped=issues, inventory=rows)
 
@@ -441,6 +446,20 @@ def show(db, args):
                f"{len(rows)} pinned citations | run _tools.witness_replay --lean for live checks")
         for r in rows[:args.limit]:
             yield f"{r['witness']} -> {r['target']}:{r['line']} {r['theorem']} ({r['kind']})"
+        return
+    if args.term == "lineage":
+        rows = report["inventory"]
+        matched = {r["path"] for r in rows if r["target"]}
+        yield (f"Compass ancestry candidates at {report['head'][:9]} | "
+               f"{len(matched)}/{report['sources']} used cartridges with unique content matches | "
+               f"{len(report['skipped'])} skipped | no input pins inferred")
+        by_source = defaultdict(list)
+        for r in rows:
+            by_source[r["path"]].append(r)
+        for path, links in list(by_source.items())[:args.limit]:
+            r = links[0]
+            summary = f"{len(links)} matching files" if r["target"] else r["kind"]
+            yield f"{path} ({r['consumers']} consumers) | {summary} | --json for fields"
         return
     yield (f"{args.term} at {report['head'][:9]} | {report['sources']} sources | "
            f"{report['targets']} targets | {len(report['skipped'])} changed or unreadable | static candidates")

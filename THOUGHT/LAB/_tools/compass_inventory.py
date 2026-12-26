@@ -102,6 +102,7 @@ def display(report, limit):
         suffix = " --build-dir <disk-scratch>" if cmd == "native-holo" else ""
         yield f"{count} pinned native targets | python -B -m _tools.lab run {cmd}{suffix}"
     yield "Indexed input checks only. Replay and archive eligibility remain unverified."
+    yield "Inspect nested content references separately with ags-graph audit lineage."
     def priority(row):
         return (not any(i["state"] == "unresolved" for i in row["inputs"]), -row["bytes"])
     for row in sorted((r for r in report["inventory"] if r["status"] == "inspect"), key=priority)[:limit]:
@@ -110,3 +111,55 @@ def display(report, limit):
                           if w["reason"] == "binary holo requires native audit" else w["reason"]
                           for w in row["warnings"]})
         yield row["path"] + " | " + ", ".join(reasons + missing or ["check digest"])
+
+
+def _digest_fields(value, pointer="/geometry/coordinates"):
+    from _refactor.evidence_links import SHA
+
+    if isinstance(value, (dict, list)):
+        items = value.items() if isinstance(value, dict) else enumerate(value)
+        for key, child in items:
+            field = str(key).replace("~", "~0").replace("/", "~1")
+            yield from _digest_fields(child, pointer + "/" + field)
+    elif isinstance(value, str) and SHA.fullmatch(value):
+        yield pointer, value
+
+
+def lineage(db, files, issues):
+    """Content identity only. Never turn coordinate values into declared input pins."""
+    from _refactor.evidence_links import coordinates
+    from _tools.lab_drift import PREFIX, blobs
+
+    report = inventory(db)
+    used = {ROOT[len(PREFIX):] + r["path"]: r for r in report["inventory"]
+            if r["status"] == "no indexed pins" and r["consumers"]}
+    origins = defaultdict(list)
+    for path, digest in db.execute("SELECT path,sha FROM files"):
+        origins[digest].append(path)
+    candidates = {}
+    targets = set()
+    for src, raw in blobs(report["head"], used, issues, files):
+        try:
+            fields = list(_digest_fields(coordinates(raw)))
+        except (ValueError, TypeError, KeyError, RecursionError):
+            issues.append(src)
+            continue
+        links = defaultdict(list)
+        for field, digest in fields:
+            paths = origins.get(digest, ())
+            if len(paths) != 1 or not paths[0].startswith(PREFIX):
+                continue
+            dst = paths[0][len(PREFIX):]
+            if dst != src and files.get(dst) == digest:
+                links[dst].append(field)
+                targets.add(dst)
+        candidates[src] = links, len(fields)
+    checked = {p for p, _ in blobs(report["head"], targets, issues, files)}
+    for src, (links, total) in candidates.items():
+        matches = sorted(checked.intersection(links))
+        unresolved = total - sum(len(links[d]) for d in matches)
+        for dst in matches or [""]:
+            yield dict(path=src, line=1, target=dst, sha256=files.get(dst), source_sha256=files[src],
+                       fields=links.get(dst, []), unresolved_fields=unresolved,
+                       consumers=len(used[src]["consumers"]),
+                       kind="content match only" if dst else "no unique content match")

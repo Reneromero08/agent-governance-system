@@ -96,8 +96,10 @@ def ledger_check(names):
     return sorted(matches)
 
 
-def sources(rev, paths, issues, indexed=None):
+def blobs(rev, paths, issues, indexed=None):
     """Read immutable blobs with a single batch process. Never use the checkout as a fallback."""
+    if not re.fullmatch("[a-f0-9]{40}", rev):
+        raise ValueError("Expected a full revision")
     with subprocess.Popen(["git", "--no-optional-locks", "cat-file", "--batch"], cwd=LAB,
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE) as cat:
         for name in sorted(paths):
@@ -117,17 +119,22 @@ def sources(rev, paths, issues, indexed=None):
             if indexed is not None and sha256(raw).hexdigest() != indexed.get(name):
                 issues.append(name)
                 continue
-            try:
-                with warnings.catch_warnings():
-                    warnings.simplefilter("ignore", SyntaxWarning)
-                    tree = ast.parse(raw, filename=name)
-            except (ValueError, SyntaxError):
-                issues.append(name)
-                continue
-            yield name, tree
+            yield name, raw
         cat.stdin.close()
         if cat.wait():
             raise ValueError("Failed to read Git sources")
+
+
+def sources(rev, paths, issues, indexed=None):
+    for name, raw in blobs(rev, paths, issues, indexed):
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", SyntaxWarning)
+                tree = ast.parse(raw, filename=name)
+        except (ValueError, SyntaxError):
+            issues.append(name)
+            continue
+        yield name, tree
 
 
 def inspect(path, tree, files):
