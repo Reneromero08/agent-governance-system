@@ -37,6 +37,7 @@ def recommendations(kind, relative, like=None):
         tips.append((adapters.FORMAL, "kernel"))
         if relative.as_posix().startswith(adapters.COMPASS):
             tips.append((adapters.FORMAL, "verify_pair"))
+            tips.append((adapters.FORMAL, "exact_checks (declared metrics only)"))
     if kind == "measurement":
         tips.append((adapters.MEASURE, "record (choose the evidence format)"))
         if relative.as_posix().startswith(adapters.COMPASS):

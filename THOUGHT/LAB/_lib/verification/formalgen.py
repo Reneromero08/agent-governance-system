@@ -25,6 +25,31 @@ def _number(value):
     return type(value) is int or (type(value) is float and math.isfinite(value))
 
 
+def _exact_specs(pairs, prefix):
+    from FORMALGEN.formalgen import NumericalTestSpec
+
+    require_checks()
+    tests = []
+    for name, (actual, predicted) in pairs.items():
+        if not isinstance(name, str) or not name.strip() or not all(map(_number, (actual, predicted))):
+            raise ValueError("Expected finite named measurements")
+        tests.append(NumericalTestSpec(name, prefix + name, lambda x=actual: x, predicted, rel_tol=0))
+    if not tests:
+        raise ValueError("Expected at least one test")
+    return tuple(tests)
+
+
+def exact_checks(values, expected):
+    """Freeze one zero-tolerance test per prediction, in declared order.
+
+    Supply only the predeclared measurements. Keep extra observations in
+    the evidence record. A test specification still needs to be evaluated.
+    """
+    if type(values) is not dict or type(expected) is not dict or values.keys() != expected.keys():
+        raise ValueError("Measured and predicted keys must match exactly")
+    return _exact_specs({key: (values[key], pred) for key, pred in expected.items()}, "Exact replay of ")
+
+
 def issue(path, *, file_sha, mechanism_sha, values, evidence, previous=None):
     """Issue an in-memory receipt for ordered exact (actual, predicted) pairs."""
     from FORMALGEN import formalgen as fg
@@ -34,13 +59,9 @@ def issue(path, *, file_sha, mechanism_sha, values, evidence, previous=None):
         raise ValueError("Invalid upstream receipt hash")
     if not values or {"receipt", "formalgen_certification"}.intersection(evidence):
         raise ValueError("Expected measurements and unsigned evidence")
-    tests = []
-    for name, (actual, predicted) in values.items():
-        if not isinstance(name, str) or not name.strip() or not all(map(_number, (actual, predicted))):
-            raise ValueError("Expected finite named measurements")
-        tests.append(fg.NumericalTestSpec(name, "Replay " + name, lambda x=actual: x, predicted, rel_tol=0))
+    tests = _exact_specs(values, "Replay ")
     checked_bytes(path, file_sha)
-    record = fg.certify_mechanism_with_evidence(path, evidence, numerical_tests=tuple(tests),
+    record = fg.certify_mechanism_with_evidence(path, evidence, numerical_tests=tests,
                                                  upstream_receipt_hash=previous, fail_on_reject=True)
     checked_bytes(path, file_sha)
     cert = record["formalgen_certification"]

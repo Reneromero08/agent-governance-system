@@ -159,6 +159,10 @@ pinned historical receipt, `check_record` checks its fields and
 Keep full reports for new work. See the [replay commands](../_refactor/REPLAY_GUIDE.md#shared-proof-checks).
 
 For new FormalGen drivers use [kernel and issue](verification/formalgen.py).
+Use `exact_checks(measured, expected)` to construct ordered, zero-tolerance
+tests before certification. Pass matching keys. Select the preregistered
+measurements explicitly if a report also contains exploratory observations.
+The caller still has to evaluate all tests and verify the proof and receipt.
 `kernel` requires a live kernel verdict bound to the submitted source.
 Pass the original lock when checking a repair. `issue` takes a pinned
 mechanism file and record digest, an ordered mapping of test names to
