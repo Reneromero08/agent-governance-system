@@ -204,3 +204,23 @@ Stop trying to initialize the entire borrowed register. The useful
 open question is extraction of a specified zero-argument coordinate
 from arbitrary arguments without ever displaying the whole target.
 A positive result must count suspension and handle arbitrary machines.
+
+[Eighteenth test](GLOBAL_PUNCTURE.md) gives exact F(0) from arbitrary
+borrowed words using only nonzero queries for binary degree r<n.
+The 2^(r+1)−1 call bound is optimal at that interface. The private
+cost is r+O(log n) bits with n dirty. A single head bit in the
+forward S5 extension has degree ≥k−1 in k residuals even on a
+trivially solvable public input. **Active.** Stop demanding a
+globally small degree. Use input-dependent structure and price
+each transformation and its suspended caller.
+
+[Nineteenth test](GLOBAL_CHANNEL.md) responds to the quantum board
+question. In an autonomous instrument, a change of rank below the
+dimension of the restored register cannot give distinguishable
+outputs under exact return with a reference. An external schedule
+changes the accounting. A family of triangular permutations needs
+linear private state at the oracle interface even for a single bit.
+It escapes by inspecting the program. Physical S5 differs broadly
+at two heads. **Active.** A construction must exploit the uniform
+transition code. A useful obstruction must survive real input access,
+rather than requiring the machine to treat that code as an oracle.

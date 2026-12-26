@@ -365,3 +365,9 @@ At w=t=128 retained heads cost 896 of 1,017 bits vs 1,012 plain or 207 rolling. 
 ### 2026-12-26 · KBQA · global_seam · BRANCH_STATUS: PRUNED
 [Study](../catalytic_2026/GLOBAL_SEAM.md) · The forward residual permutation runs in place on borrowed heads. Each literal contraction step loses a factor of 120 in the seam image for either direction schedule.
 [KBQA-20261226014259](../../../../_refactor/handoffs/KBQA-20261226014259.md) · Prune physical convergence of the entire register. Single-coordinate extraction without exposure stays open under the [persistent goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md).
+### 2026-12-26 · KBQA · global_puncture · BRANCH_STATUS: OPEN
+[Study](../catalytic_2026/GLOBAL_PUNCTURE.md) · F(0) from nonzero arguments with r+O(log n) private bits under degree r. Optimal call count at that interface. The forward S5 head needs degree at least k−1 in k residuals.
+[KBQA-20261226022103](../../../../_refactor/handoffs/KBQA-20261226022103.md) · Stop universal low-degree extraction. Seek identities specific to a charged generator for the [active goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md).
+### 2026-12-26 · KBQA · global_channel · BRANCH_STATUS: OPEN
+[Study](../catalytic_2026/GLOBAL_CHANNEL.md) · Exact quantum return forces a full-rank change relative to the loan dimension in an autonomous instrument. An external schedule counts separately. Physical two-head S5 maps differ widely.
+[KBQA-20261226022104](../../../../_refactor/handoffs/KBQA-20261226022104.md) · No oracle-only obstruction transfers automatically to the [general goal](../catalytic_2026/GLOBAL_CONSISTENCY_GOAL.md). Charge and exploit program access.
