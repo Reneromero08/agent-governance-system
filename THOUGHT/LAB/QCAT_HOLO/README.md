@@ -4,12 +4,16 @@ Founding sub-lab investigating the mathematical bridge between **Computational Q
 
 ## Layout
 
-- [MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md](MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md) - Full hypothesis-to-proof master report (`40/40` zero-Mathlib Lean `4.37.1` theorems across `v4.44`..`v4.46` + `QCAT_HOLO` Wave 1, cryptographic SHA-256 ledger, and one-command replay).
+- [MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md](MASTER_REPORT_CATALYSIS_IS_THE_HOLOGRAM.md) - Full hypothesis-to-proof master report (`50/50` zero-Mathlib Lean `4.37.1` theorems across `v4.44`..`v4.46` + `QCAT_HOLO` Waves 1 & 2, cryptographic SHA-256 ledger, and one-command replay).
 - [CHARTER.md](CHARTER.md) - Founding hypothesis, 3-regime taxonomy, lineage from `CatOS v4.44`..`v4.46`, and explicit falsification gates.
 - `wave1/` - Wave 1 verified Lean `4.37.1` kernel proofs (`10/10` zero-Mathlib theorems), exact qubit statevector + purification simulator, and JSON receipts:
   - [qcat_v1_unitary_catalysis_and_renyi_cone.lean](wave1/qcat_v1_unitary_catalysis_and_renyi_cone.lean)
   - [qcat_v1_holographic_catalysis_suite.py](wave1/qcat_v1_holographic_catalysis_suite.py)
   - [qcat_v1_holographic_catalysis_results.json](wave1/qcat_v1_holographic_catalysis_results.json)
+- `wave2/` - Wave 2 Universal Holographic Catalytic Area Law (`C_cross = I(A:Ac) = 2*S(A) - I(A:R)`), 6-tile Depth-2 `[[20,6]]` Star buried-`L_0` phase transition, live 11-qubit multi-bulk catalysis + sabotage negative control, and `UNI_HELIX` `U_R` operator-entanglement vs stabilizer magic `M_2` (`10/10` zero-Mathlib Lean `4.37.1` theorems):
+  - [qcat_v2_multitile_happy_area_law_and_magic.lean](wave2/qcat_v2_multitile_happy_area_law_and_magic.lean)
+  - [qcat_v2_multitile_happy_suite.py](wave2/qcat_v2_multitile_happy_suite.py)
+  - [qcat_v2_multitile_happy_results.json](wave2/qcat_v2_multitile_happy_results.json)
 
 ## Honest Complexity Status
 
