@@ -1,0 +1,1086 @@
+{
+  "control_checks": {
+    "alternatives": 106,
+    "ambiguous_menus": 14,
+    "cases": 68,
+    "menus": 822,
+    "multiple": 35,
+    "ordered_completions": 106,
+    "public_answers": 612,
+    "smaller_sets_refuted": 22
+  },
+  "controls": {
+    "aliases": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "contracts": [
+      {
+        "complete": true,
+        "mask": 0,
+        "permit": 127,
+        "request": 1
+      },
+      {
+        "complete": true,
+        "mask": 16,
+        "permit": 127,
+        "request": 2
+      },
+      {
+        "complete": false,
+        "mask": 1,
+        "permit": 1,
+        "request": 2
+      },
+      {
+        "complete": true,
+        "mask": 1,
+        "permit": 127,
+        "request": 5
+      },
+      {
+        "complete": false,
+        "mask": 64,
+        "permit": 64,
+        "request": 5
+      },
+      {
+        "complete": true,
+        "mask": 5,
+        "permit": 127,
+        "request": 7
+      }
+    ],
+    "right": [
+      {
+        "classes": 2,
+        "frozen": false,
+        "lanes": 2,
+        "work": {
+          "independence_checks": 22,
+          "refinement_rows": 32,
+          "rounds": 4
+        }
+      },
+      {
+        "classes": 1,
+        "frozen": true,
+        "lanes": 0,
+        "work": {
+          "identity_checks": 8,
+          "independence_checks": 16,
+          "refinement_rows": 32,
+          "rounds": 4
+        }
+      },
+      {
+        "classes": 2,
+        "frozen": true,
+        "lanes": 2,
+        "work": {
+          "identity_checks": 8,
+          "independence_checks": 22,
+          "refinement_rows": 32,
+          "rounds": 4
+        }
+      }
+    ],
+    "single": [
+      {
+        "classes": 2,
+        "frozen": false,
+        "lanes": 1,
+        "work": {
+          "independence_checks": 20,
+          "refinement_rows": 64,
+          "rounds": 4
+        }
+      },
+      {
+        "classes": 2,
+        "frozen": false,
+        "lanes": 1,
+        "work": {
+          "identity_checks": 5,
+          "independence_checks": 16,
+          "refinement_rows": 64,
+          "rounds": 4
+        }
+      },
+      {
+        "classes": 2,
+        "frozen": false,
+        "lanes": 1,
+        "work": {
+          "identity_checks": 5,
+          "independence_checks": 16,
+          "refinement_rows": 32,
+          "rounds": 2
+        }
+      }
+    ],
+    "sweep": [
+      {
+        "classes": 1,
+        "frozen": false,
+        "lanes": 0,
+        "work": {
+          "independence_checks": 16,
+          "refinement_rows": 16,
+          "rounds": 4
+        }
+      },
+      {
+        "classes": 1,
+        "frozen": true,
+        "lanes": 0,
+        "work": {
+          "identity_checks": 4,
+          "independence_checks": 16,
+          "refinement_rows": 16,
+          "rounds": 4
+        }
+      },
+      {
+        "classes": 1,
+        "frozen": true,
+        "lanes": 0,
+        "work": {
+          "identity_checks": 4,
+          "independence_checks": 16,
+          "refinement_rows": 16,
+          "rounds": 4
+        }
+      }
+    ]
+  },
+  "coupled_projection": [
+    {
+      "classes": 120,
+      "frozen": false,
+      "lanes": 3,
+      "work": {
+        "independence_checks": 487,
+        "refinement_rows": 6240,
+        "rounds": 13
+      }
+    },
+    {
+      "classes": 120,
+      "frozen": false,
+      "lanes": 3,
+      "work": {
+        "identity_checks": 3,
+        "independence_checks": 483,
+        "refinement_rows": 2880,
+        "rounds": 6
+      }
+    },
+    {
+      "classes": 120,
+      "frozen": false,
+      "lanes": 3,
+      "work": {
+        "identity_checks": 3,
+        "independence_checks": 483,
+        "refinement_rows": 2880,
+        "rounds": 6
+      }
+    }
+  ],
+  "holdouts": [
+    {
+      "cases": [
+        {
+          "accesses": [
+            3,
+            0,
+            3
+          ],
+          "alternatives": 2,
+          "answer": [
+            0,
+            1
+          ],
+          "horizon": 28,
+          "probes": [
+            1,
+            0,
+            1
+          ],
+          "width": 5
+        },
+        {
+          "accesses": [
+            3,
+            1,
+            4
+          ],
+          "alternatives": 6,
+          "answer": [
+            0,
+            0
+          ],
+          "horizon": 28,
+          "probes": [
+            2,
+            1,
+            3
+          ],
+          "width": 5
+        },
+        {
+          "accesses": [
+            7,
+            1,
+            8
+          ],
+          "alternatives": 16,
+          "answer": [
+            1,
+            1
+          ],
+          "horizon": 124,
+          "probes": [
+            3,
+            1,
+            4
+          ],
+          "width": 11
+        },
+        {
+          "accesses": [
+            7,
+            1,
+            8
+          ],
+          "alternatives": 27,
+          "answer": [
+            1,
+            0
+          ],
+          "horizon": 124,
+          "probes": [
+            5,
+            1,
+            6
+          ],
+          "width": 11
+        },
+        {
+          "accesses": [
+            8,
+            1,
+            9
+          ],
+          "alternatives": 30,
+          "answer": [
+            0,
+            1
+          ],
+          "horizon": 628,
+          "probes": [
+            5,
+            1,
+            6
+          ],
+          "width": 25
+        },
+        {
+          "accesses": [
+            8,
+            1,
+            9
+          ],
+          "alternatives": 32,
+          "answer": [
+            0,
+            0
+          ],
+          "horizon": 628,
+          "probes": [
+            5,
+            1,
+            6
+          ],
+          "width": 25
+        },
+        {
+          "accesses": [
+            8,
+            1,
+            9
+          ],
+          "alternatives": 142,
+          "answer": [
+            0,
+            0
+          ],
+          "horizon": 2604,
+          "probes": [
+            8,
+            1,
+            9
+          ],
+          "width": 51
+        },
+        {
+          "accesses": [
+            8,
+            1,
+            9
+          ],
+          "alternatives": 112,
+          "answer": [
+            1,
+            1
+          ],
+          "horizon": 2604,
+          "probes": [
+            8,
+            1,
+            9
+          ],
+          "width": 51
+        }
+      ],
+      "projections": [
+        {
+          "classes": 13,
+          "frozen": false,
+          "lanes": 3,
+          "work": {
+            "independence_checks": 59,
+            "refinement_rows": 468,
+            "rounds": 9
+          }
+        },
+        {
+          "classes": 13,
+          "frozen": false,
+          "lanes": 3,
+          "work": {
+            "identity_checks": 1,
+            "independence_checks": 55,
+            "refinement_rows": 208,
+            "rounds": 4
+          }
+        },
+        {
+          "classes": 13,
+          "frozen": false,
+          "lanes": 3,
+          "work": {
+            "identity_checks": 1,
+            "independence_checks": 55,
+            "refinement_rows": 208,
+            "rounds": 4
+          }
+        }
+      ],
+      "seed": 26122201
+    },
+    {
+      "cases": [
+        {
+          "accesses": [
+            0,
+            0,
+            0
+          ],
+          "alternatives": 2,
+          "answer": [
+            1,
+            1
+          ],
+          "horizon": 28,
+          "probes": [
+            0,
+            0,
+            0
+          ],
+          "width": 5
+        },
+        {
+          "accesses": [
+            0,
+            0,
+            0
+          ],
+          "alternatives": 1,
+          "answer": [
+            0,
+            0
+          ],
+          "horizon": 28,
+          "probes": [
+            0,
+            0,
+            0
+          ],
+          "width": 5
+        },
+        {
+          "accesses": [
+            0,
+            1,
+            1
+          ],
+          "alternatives": 4,
+          "answer": [
+            0,
+            1
+          ],
+          "horizon": 124,
+          "probes": [
+            0,
+            1,
+            1
+          ],
+          "width": 11
+        },
+        {
+          "accesses": [
+            8,
+            1,
+            9
+          ],
+          "alternatives": 14,
+          "answer": [
+            0,
+            1
+          ],
+          "horizon": 124,
+          "probes": [
+            4,
+            1,
+            5
+          ],
+          "width": 11
+        },
+        {
+          "accesses": [
+            0,
+            1,
+            1
+          ],
+          "alternatives": 2,
+          "answer": [
+            0,
+            0
+          ],
+          "horizon": 628,
+          "probes": [
+            0,
+            1,
+            1
+          ],
+          "width": 25
+        },
+        {
+          "accesses": [
+            0,
+            0,
+            0
+          ],
+          "alternatives": 1,
+          "answer": [
+            0,
+            0
+          ],
+          "horizon": 628,
+          "probes": [
+            0,
+            0,
+            0
+          ],
+          "width": 25
+        },
+        {
+          "accesses": [
+            8,
+            1,
+            9
+          ],
+          "alternatives": 68,
+          "answer": [
+            0,
+            0
+          ],
+          "horizon": 2604,
+          "probes": [
+            7,
+            1,
+            8
+          ],
+          "width": 51
+        },
+        {
+          "accesses": [
+            8,
+            8,
+            8
+          ],
+          "alternatives": 17,
+          "answer": [
+            1,
+            1
+          ],
+          "horizon": 2604,
+          "probes": [
+            4,
+            4,
+            5
+          ],
+          "width": 51
+        }
+      ],
+      "projections": [
+        {
+          "classes": 29,
+          "frozen": false,
+          "lanes": 3,
+          "work": {
+            "independence_checks": 123,
+            "refinement_rows": 1044,
+            "rounds": 9
+          }
+        },
+        {
+          "classes": 29,
+          "frozen": false,
+          "lanes": 3,
+          "work": {
+            "identity_checks": 2,
+            "independence_checks": 119,
+            "refinement_rows": 464,
+            "rounds": 4
+          }
+        },
+        {
+          "classes": 29,
+          "frozen": false,
+          "lanes": 3,
+          "work": {
+            "identity_checks": 2,
+            "independence_checks": 119,
+            "refinement_rows": 464,
+            "rounds": 4
+          }
+        }
+      ],
+      "seed": 26122202
+    }
+  ],
+  "large": {
+    "alternatives": 926,
+    "cases": 24,
+    "menus": 72,
+    "multiple": 21,
+    "public_answers": 216,
+    "smaller_sets_refuted": 11411
+  },
+  "sources": {
+    "CAT_CAS/active/birth_of_a_compass/compass_policy.py": "9fe3f2976f6799fceb8764b9cb8ce6ef93a2a540f026325f071e1008ced13afa",
+    "CAT_CAS/active/birth_of_a_compass/compass_world.py": "f075d5f822aab1a9e0b166b1f023dfd4a61b2d9c51c474f73e3cd0e3b2477c05",
+    "CAT_CAS/active/birth_of_a_distinction/world.py": "e25317f7580c41d72736bce8455abe6596fc59ec4fcbca860c00d3deffad5f86",
+    "CAT_CAS/active/c_wall_2_multitape/moonshot_core/core_wall2_harness.py": "beb11727f7d5f6674272faa135d26280ff731e54c849a555df1661c288b07dcb",
+    "QCAT_HOLO/p0/OBSERVER_PLAN.md": "4433bab0775e6996aa9803d54d8006135f0b3395b5dd2bf66ef7af1b129fd1b0",
+    "QCAT_HOLO/p0/check_geometry.py": "84642e797a15edca6533a967be3f2257d3ba2bf0e06519d924e5c0320ff4bf0e",
+    "QCAT_HOLO/p0/check_observer.py": "f02c2331ec16fb7a991179e9cc686e8e176ef45346b090e804a6be216d783f96",
+    "QCAT_HOLO/p0/geometry.py": "90397b614d87598f02c57fa7644651afbd4c0780fc912307f7cf0eea2fc0a1ad",
+    "QCAT_HOLO/p0/history.py": "40e44a5c285a51541d87426eca627f45a1cc945f2d28ac0d2b813282ba7bb84a",
+    "QCAT_HOLO/p0/observer.py": "6538b2fed379d635d660f1870ecc5e331a99c120f9507d7dfc1ffe43df7b78c8",
+    "_lib/formula.py": "b270f267c935441c379b9c12ae4bd6ca22f9c31ab49d6c1fa792a067cb632fc4"
+  },
+  "tiny": {
+    "alternatives": 655,
+    "ambiguous_menus": 708,
+    "cases": 504,
+    "menus": 5040,
+    "multiple": 160,
+    "ordered_completions": 688,
+    "public_answers": 4536,
+    "smaller_sets_refuted": 884
+  },
+  "wall": [
+    {
+      "accesses": [
+        8,
+        1,
+        9
+      ],
+      "alternatives": 36,
+      "answer": [
+        1,
+        0
+      ],
+      "horizon": 64,
+      "probes": [
+        6,
+        1,
+        7
+      ],
+      "width": 8
+    },
+    {
+      "accesses": [
+        0,
+        0,
+        0
+      ],
+      "alternatives": 1,
+      "answer": [
+        0,
+        0
+      ],
+      "horizon": 64,
+      "probes": [
+        0,
+        0,
+        0
+      ],
+      "width": 8
+    },
+    {
+      "accesses": [
+        8,
+        1,
+        9
+      ],
+      "alternatives": 66,
+      "answer": [
+        0,
+        1
+      ],
+      "horizon": 256,
+      "probes": [
+        6,
+        1,
+        7
+      ],
+      "width": 16
+    },
+    {
+      "accesses": [
+        7,
+        0,
+        7
+      ],
+      "alternatives": 5,
+      "answer": [
+        1,
+        1
+      ],
+      "horizon": 256,
+      "probes": [
+        2,
+        0,
+        2
+      ],
+      "width": 16
+    },
+    {
+      "accesses": [
+        8,
+        1,
+        9
+      ],
+      "alternatives": 128,
+      "answer": [
+        1,
+        0
+      ],
+      "horizon": 1024,
+      "probes": [
+        7,
+        1,
+        8
+      ],
+      "width": 32
+    },
+    {
+      "accesses": [
+        8,
+        1,
+        9
+      ],
+      "alternatives": 124,
+      "answer": [
+        1,
+        0
+      ],
+      "horizon": 1024,
+      "probes": [
+        7,
+        1,
+        8
+      ],
+      "width": 32
+    },
+    {
+      "accesses": [
+        8,
+        1,
+        9
+      ],
+      "alternatives": 38,
+      "answer": [
+        1,
+        1
+      ],
+      "horizon": 4096,
+      "ledger": {
+        "compiler": [
+          {
+            "alternatives": 38,
+            "certificates": 19,
+            "classes": 120,
+            "differences": 116,
+            "entry_calls": 29053,
+            "hit_tests": 1264,
+            "independence_checks": 487,
+            "input_reads": 143,
+            "join_sum_operand_bits": 138,
+            "lanes": 3,
+            "masks": 399,
+            "max_offer_bits": 66,
+            "offers": 28321,
+            "packed_reads": 84776,
+            "packed_writes": 8184,
+            "packing_reads": 128,
+            "pairs": 703,
+            "probe_local_reads": 3,
+            "probe_local_writes": 6,
+            "probe_row_reads": 5,
+            "probe_steps": 3,
+            "probes": 6,
+            "projected_bytes": 960,
+            "proposal_steps": 116212,
+            "refinement_rows": 6240,
+            "rounds": 13,
+            "signed_entries": 38,
+            "validation_reads": 128,
+            "verifier_steps": 21252
+          },
+          {
+            "alternatives": 38,
+            "certificates": 2,
+            "classes": 120,
+            "differences": 83,
+            "entry_calls": 29053,
+            "hit_tests": 92,
+            "identity_checks": 3,
+            "independence_checks": 483,
+            "input_reads": 143,
+            "join_sum_operand_bits": 138,
+            "lanes": 3,
+            "masks": 10,
+            "max_offer_bits": 66,
+            "offers": 28321,
+            "packed_reads": 84776,
+            "packed_writes": 8184,
+            "packing_reads": 128,
+            "pairs": 703,
+            "probe_row_reads": 1,
+            "probes": 1,
+            "projected_bytes": 960,
+            "proposal_steps": 116212,
+            "refinement_rows": 2880,
+            "rounds": 6,
+            "signed_entries": 38,
+            "validation_reads": 128,
+            "verifier_steps": 21252
+          },
+          {
+            "alternatives": 38,
+            "certificates": 38,
+            "classes": 120,
+            "differences": 141,
+            "entry_calls": 29053,
+            "hit_tests": 2125,
+            "identity_checks": 3,
+            "independence_checks": 483,
+            "input_reads": 143,
+            "join_sum_operand_bits": 138,
+            "lanes": 3,
+            "masks": 491,
+            "max_offer_bits": 66,
+            "offers": 28321,
+            "packed_reads": 84776,
+            "packed_writes": 8184,
+            "packing_reads": 128,
+            "pairs": 703,
+            "probe_local_reads": 3,
+            "probe_local_writes": 6,
+            "probe_row_reads": 6,
+            "probe_steps": 3,
+            "probes": 7,
+            "projected_bytes": 960,
+            "proposal_steps": 116212,
+            "refinement_rows": 2880,
+            "rounds": 6,
+            "signed_entries": 76,
+            "validation_reads": 128,
+            "verifier_steps": 21252
+          }
+        ],
+        "direct": [
+          {
+            "direct_steps": 4096,
+            "packed_reads": 8192,
+            "packed_writes": 8190,
+            "packing_reads": 128
+          },
+          {
+            "direct_steps": 4096,
+            "packed_reads": 8193,
+            "packed_writes": 8190,
+            "packing_reads": 128
+          },
+          {
+            "direct_steps": 4096,
+            "packed_reads": 8193,
+            "packed_writes": 8190,
+            "packing_reads": 128
+          }
+        ],
+        "projected_direct": [
+          {
+            "classes": 120,
+            "direct_steps": 4096,
+            "independence_checks": 487,
+            "lanes": 3,
+            "packed_reads": 8192,
+            "packed_writes": 8190,
+            "packing_reads": 128,
+            "projected_bytes": 960,
+            "refinement_rows": 6240,
+            "rounds": 13
+          },
+          {
+            "classes": 120,
+            "direct_steps": 4096,
+            "identity_checks": 3,
+            "independence_checks": 483,
+            "lanes": 3,
+            "packed_reads": 8193,
+            "packed_writes": 8190,
+            "packing_reads": 128,
+            "projected_bytes": 960,
+            "refinement_rows": 2880,
+            "rounds": 6
+          },
+          {
+            "classes": 120,
+            "direct_steps": 4096,
+            "identity_checks": 3,
+            "independence_checks": 483,
+            "lanes": 3,
+            "packed_reads": 8193,
+            "packed_writes": 8190,
+            "packing_reads": 128,
+            "projected_bytes": 960,
+            "refinement_rows": 2880,
+            "rounds": 6
+          }
+        ]
+      },
+      "probes": [
+        6,
+        1,
+        7
+      ],
+      "width": 64
+    },
+    {
+      "accesses": [
+        8,
+        1,
+        9
+      ],
+      "alternatives": 52,
+      "answer": [
+        0,
+        1
+      ],
+      "horizon": 4096,
+      "ledger": {
+        "compiler": [
+          {
+            "alternatives": 52,
+            "certificates": 22,
+            "classes": 120,
+            "differences": 146,
+            "entry_calls": 29435,
+            "hit_tests": 1349,
+            "independence_checks": 487,
+            "input_reads": 149,
+            "join_sum_operand_bits": 136,
+            "lanes": 3,
+            "masks": 410,
+            "max_offer_bits": 68,
+            "offers": 28623,
+            "packed_reads": 84782,
+            "packed_writes": 8184,
+            "packing_reads": 128,
+            "pairs": 1326,
+            "probe_local_reads": 2,
+            "probe_local_writes": 6,
+            "probe_row_reads": 6,
+            "probe_steps": 3,
+            "probes": 6,
+            "projected_bytes": 960,
+            "proposal_steps": 117740,
+            "refinement_rows": 6240,
+            "rounds": 13,
+            "signed_entries": 52,
+            "validation_reads": 128,
+            "verifier_steps": 20907
+          },
+          {
+            "alternatives": 52,
+            "certificates": 2,
+            "classes": 120,
+            "differences": 88,
+            "entry_calls": 29435,
+            "hit_tests": 97,
+            "identity_checks": 3,
+            "independence_checks": 483,
+            "input_reads": 149,
+            "join_sum_operand_bits": 136,
+            "lanes": 3,
+            "masks": 10,
+            "max_offer_bits": 68,
+            "offers": 28623,
+            "packed_reads": 84782,
+            "packed_writes": 8184,
+            "packing_reads": 128,
+            "pairs": 1326,
+            "probe_row_reads": 1,
+            "probes": 1,
+            "projected_bytes": 960,
+            "proposal_steps": 117740,
+            "refinement_rows": 2880,
+            "rounds": 6,
+            "signed_entries": 52,
+            "validation_reads": 128,
+            "verifier_steps": 20907
+          },
+          {
+            "alternatives": 52,
+            "certificates": 44,
+            "classes": 120,
+            "differences": 161,
+            "entry_calls": 29435,
+            "hit_tests": 2159,
+            "identity_checks": 3,
+            "independence_checks": 483,
+            "input_reads": 149,
+            "join_sum_operand_bits": 136,
+            "lanes": 3,
+            "masks": 502,
+            "max_offer_bits": 68,
+            "offers": 28623,
+            "packed_reads": 84782,
+            "packed_writes": 8184,
+            "packing_reads": 128,
+            "pairs": 1326,
+            "probe_local_reads": 2,
+            "probe_local_writes": 6,
+            "probe_row_reads": 7,
+            "probe_steps": 3,
+            "probes": 7,
+            "projected_bytes": 960,
+            "proposal_steps": 117740,
+            "refinement_rows": 2880,
+            "rounds": 6,
+            "signed_entries": 104,
+            "validation_reads": 128,
+            "verifier_steps": 20907
+          }
+        ],
+        "direct": [
+          {
+            "direct_steps": 4096,
+            "packed_reads": 8192,
+            "packed_writes": 8190,
+            "packing_reads": 128
+          },
+          {
+            "direct_steps": 4096,
+            "packed_reads": 8193,
+            "packed_writes": 8190,
+            "packing_reads": 128
+          },
+          {
+            "direct_steps": 4096,
+            "packed_reads": 8193,
+            "packed_writes": 8190,
+            "packing_reads": 128
+          }
+        ],
+        "projected_direct": [
+          {
+            "classes": 120,
+            "direct_steps": 4096,
+            "independence_checks": 487,
+            "lanes": 3,
+            "packed_reads": 8192,
+            "packed_writes": 8190,
+            "packing_reads": 128,
+            "projected_bytes": 960,
+            "refinement_rows": 6240,
+            "rounds": 13
+          },
+          {
+            "classes": 120,
+            "direct_steps": 4096,
+            "identity_checks": 3,
+            "independence_checks": 483,
+            "lanes": 3,
+            "packed_reads": 8193,
+            "packed_writes": 8190,
+            "packing_reads": 128,
+            "projected_bytes": 960,
+            "refinement_rows": 2880,
+            "rounds": 6
+          },
+          {
+            "classes": 120,
+            "direct_steps": 4096,
+            "identity_checks": 3,
+            "independence_checks": 483,
+            "lanes": 3,
+            "packed_reads": 8193,
+            "packed_writes": 8190,
+            "packing_reads": 128,
+            "projected_bytes": 960,
+            "refinement_rows": 2880,
+            "rounds": 6
+          }
+        ]
+      },
+      "probes": [
+        6,
+        1,
+        7
+      ],
+      "width": 64
+    }
+  ]
+}
