@@ -1,0 +1,18 @@
+# E19 · What did the old readings forget?
+
+Research-Gate: diagnostic theory and one bounded arithmetic falsification. No optimization, promotion, weight updates, new bands or change to stopped trials.
+
+* carrier: software_orbit
+* geometry: complex measurements of infinite class-character series
+* tape-native loop: calibrate, anonymize, infer, seal, predict, challenge, verify
+* hardware dependency: none
+* repro: bash replay.sh
+
+## Freeze before the first new value
+
+Use the 89 E18 modes. The new instrument returns ordinary complex values on the critical line, with the E18 disk tolerance. This assumes independent access to analytic continuation. The humans know E10. The learner receives only 24 ordered records of pairs of real numbers per anonymous column (heights 1 to 24, stable shuffled columns), plus a request to forecast 16 steps. No field information, candidate answers, functional equation, preferred polynomial, cluster count or access to E18 measurements. Calibration and scoring live outside the learner. Freeze its output before computing the 16 new heights 25 through 40 or revealing any labels to the grader.
+
+1. For every pair search **all** monomials through total degree two including a constant. Recover the most frequent simple common null relation with integer coefficients of magnitude at most three. Require at least three edges and disjoint complete components including singletons. No relation counts as a loss. Against labels score every pair, including negatives. Destroy cross-column alignment independently by row. Compare a direct common linear fit.
+2. On each component pair use the median squared violation after unit scaling of each input. Find the lowest fitting affine recurrence of order zero to three. Rank future heights by the best available single reference component's minimum predicted violation against all others, using a fixed representative. Break ties by stable index. Compare forecasts to persistence and scrambled time. Require all pair predictions within $10^{-6}$ and correct component membership. Check invariance under signed rescaling and try a different real part. Any forecast failure stays recorded.
+3. Apply the discovered relation with one reference column to the new unknown response if it is linear in that response. Test the top site on the archived E18 interior witness allowing for its exact correction. Then check every normalized positive mixture on the two disjoint E18 supports for compatibility with the same old and new readings. Retain all 29 original complex measurements, then test prefixes up to 16 in the frozen order. Count each scalar projection as one complex acquisition. Require a strictly positive integer-verified separating gap including all disk and calibration errors. A missing certificate is inconclusive unless an explicit rival passes the error check. Compare raw real, raw complex, chronological critical sites and ordinary real-part 5/4 sites at the same new heights. Include the original rows alone. Credit a measurement saving only if it beats the simple full-complex controls by at least one site with an explicit rival at the smaller budget. Never infer that resolving this pair solves all 35 supports.
+4. Use two expansions on the new critical holdout, CatOS principal counts, an independent certificate checker and FormalGen for discrete implications. Account for calibration, all controls and unknown queries separately. One worker per script, 1,200 seconds each, target 1.6 GiB. One pass, no new sites or rule edits after reveal. Record the losses. Distinguish the analytic reason, the finite discovery and the instrument assumption.
