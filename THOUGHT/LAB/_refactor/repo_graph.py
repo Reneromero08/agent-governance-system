@@ -625,6 +625,7 @@ class Graph:
 
     def scan(self, tracked, *, only=None):
         catalog = None
+        inputs = None
         for src in sorted(self.paths if only is None else only):
             if not regular(src):
                 self.gap(src, 0, "not regular or missing")
@@ -643,7 +644,7 @@ class Graph:
             sha = hashlib.sha256(data).hexdigest() if data is not None else digest(src)
             self.db.execute("INSERT INTO files(path,sha,bytes,tracked) VALUES(?,?,?,?)",
                             (str(src), sha, size, src in tracked))
-            if src == evidence_links.PREDICTION_INDEX:
+            if src in (evidence_links.PREDICTION_INDEX, evidence_links.INPUT_INDEX):
                 continue  # A derived index cannot itself witness a research input.
             projected = False
             if src in evidence_links.PREDICTIONS and src in tracked:
@@ -662,7 +663,14 @@ class Graph:
             if data is None or src == evidence_links.REGISTRY:
                 continue
             if holo:
-                evidence_links.record(self, src, data)
+                if inputs is None:
+                    inputs = {}
+                    if evidence_links.INPUT_INDEX in tracked:
+                        try:
+                            inputs = evidence_links.input_catalog(ROOT)
+                        except (ValueError, OSError) as exc:
+                            self.gap(evidence_links.INPUT_INDEX, 0, "invalid Compass input index", str(exc))
+                evidence_links.record(self, src, data, index=inputs if src in tracked else None, sha=sha)
                 continue
             if sums:
                 evidence_links.sums(self, src, data)
@@ -856,6 +864,9 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
                 raise ValueError("Reviewed links changed since indexing. Refresh before tracing.")
             if kind == "holo_input":
                 source = Path(item if outward else path)
+                if detail.startswith(("inputs/", "skeleton/inputs/")) and not current(
+                        str(evidence_links.INPUT_INDEX), evidence_links.INPUT_PIN):
+                    raise ValueError("Stale Compass input index. Refresh before tracing.")
                 if source in evidence_links.PREDICTIONS and not current(
                         str(evidence_links.PREDICTION_INDEX), evidence_links.PREDICTION_PIN):
                     raise ValueError("Stale Compass prediction index. Refresh before tracing.")

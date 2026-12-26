@@ -21,7 +21,7 @@ BASE = Path.home() / ".local/share/ags-graph"
 STATE = BASE / "state"
 DB = STATE / "graph.db"
 CBM = BASE / "cbm/db/ags.db"
-VERSION = "17"  # Reviewed prediction inputs for Compass schools 58-61.
+VERSION = "18"  # Nested inputs in sealed Compass records.
 
 
 def boundary():
@@ -173,6 +173,16 @@ def index(db, snapshot, before=None, memory=None):
         retained = {p: sha for p, sha in db.execute("SELECT path,sha FROM files WHERE cbm=1")}
         # Re-evaluate consumers when a dependency or its resolution changes.
         affected = set(changed)
+        if graph.evidence_links.INPUT_INDEX in changed:
+            # Re-evaluate old consumers even if the sidecar was removed or corrupted.
+            affected.update(Path(p) for p, in db.execute(
+                "SELECT DISTINCT src FROM holo_pins WHERE field LIKE 'inputs/%' OR field LIKE 'skeleton/inputs/%'"))
+            if graph.evidence_links.INPUT_INDEX in tracked:
+                try:
+                    catalog = graph.evidence_links.input_catalog(ROOT)
+                    affected.update(paths & {graph.evidence_links.COMPASS / p for p in catalog["files"]})
+                except (ValueError, OSError):
+                    pass  # The scanner reports the invalid projection below.
         if graph.evidence_links.PREDICTION_INDEX in changed:
             affected.update(graph.evidence_links.PREDICTIONS.keys() & paths)
         if graph.impact.HOLO_SHIM in paths and any(
@@ -266,12 +276,14 @@ def refresh(live, full=False):
         meta = dict(live.execute("SELECT * FROM meta"))
         due = (time.time() - int(meta.get("full", 0)) >= 21600 and
                meta.get("full_generation") != meta.get("generation"))
-        if meta.get("root") == str(ROOT) and meta.get("live") in ("14", "15", "16", VERSION) and not due:
+        if meta.get("root") == str(ROOT) and meta.get("live") in ("14", "15", "16", "17", VERSION) and not due:
             # Reuse inventory paths. Only deleted files need a new Path object.
             paths = {str(p): p for p in snapshot[2]}
             before = {paths.get(row[0]) or Path(row[0]): row[1:]
                       for row in live.execute("SELECT * FROM stamps")}
-            if meta.get("live") != VERSION:
+            if meta.get("live") != VERSION and graph.evidence_links.INPUT_INDEX in before:
+                before[graph.evidence_links.INPUT_INDEX] = ()
+            if meta.get("live") in ("14", "15", "16"):
                 for path in (graph.evidence_links.PREDICTIONS.keys() |
                              {graph.evidence_links.PREDICTION_INDEX}) & before.keys():
                     before[path] = ()

@@ -410,7 +410,58 @@ def generated_sources(db, root):
     return outputs
 
 
-def record(graph, src, data):
+# This projection pins both ends of each reviewed nested input. A digest
+# under another field may denote a state, a proof skeleton or a scalar.
+INPUT_INDEX = LAB / "_refactor/compass_inputs.json"
+INPUT_PIN = "92b123fd636a547570fadc13c9879c574bdbcde64481525ce217afc51f71575a"
+
+
+def input_catalog(root):
+    path = root / INPUT_INDEX
+    if path.resolve() != path or not path.is_file() or path.stat().st_size > 256 * 1024:
+        raise ValueError("Missing or redirected Compass input index")
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != INPUT_PIN:
+        raise ValueError("Changed Compass input index")
+    return json.loads(data, object_pairs_hook=unique)
+
+
+def input_fields(node, trail="inputs"):
+    if isinstance(node, (dict, list)):
+        items = node.items() if isinstance(node, dict) else enumerate(node)
+        for key, item in items:
+            token = str(key).replace("~", "~0").replace("/", "~1")
+            yield from input_fields(item, trail + "/" + token)
+    elif isinstance(node, str) and SHA.fullmatch(node):
+        yield trail, node
+
+
+def reviewed_inputs(graph, src, body, sha, index):
+    want = index["files"].get(str(src.relative_to(COMPASS)))
+    if not want:
+        return
+    if sha != want:
+        graph.gap(src, 0, "reviewed input record changed")
+        return
+    rows = []
+    for field, pin in input_fields(body["inputs"]):
+        if pin in index["skeletons"]:
+            # The file SHA belongs to the Lean source. The lock has a
+            # different digest, replayed by _tools.compass_input_replay.
+            dest, raw = index["skeletons"][pin]
+            field = "skeleton/" + field
+        elif pin in index["history"]:
+            dest, raw = index["history"][pin], pin
+        elif pin in index["targets"]:
+            dest, raw = index["targets"][pin], pin
+        else:
+            graph.gap(src, 0, "unresolved Compass input", field)
+            continue
+        rows.append((str(src), str(LAB / dest), field, raw))
+    graph.db.executemany("INSERT INTO holo_pins VALUES(?,?,?,?)", rows)
+
+
+def record(graph, src, data, *, index=None, sha=None):
     """Only allow canonical paths relative to the producer, including sibling inputs."""
     for header, kind in ((b"HFS4\x04\0\0\0", "HFS4"), (b"HFS5\0\0\0\0\x05\0\0\0", "HFS5")):
         if data.startswith(header):
@@ -420,6 +471,8 @@ def record(graph, src, data):
         body = coordinates(data)
         if not isinstance(body, dict):
             return
+        if index:
+            reviewed_inputs(graph, src, body, sha, index)
         # A scalar digest identifies content only. Reuse the graph's unique-hash
         # resolver, including its ambiguity handling and incremental invalidation.
         for field in ("source", "parent", "origin"):

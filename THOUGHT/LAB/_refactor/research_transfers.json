@@ -149,6 +149,20 @@
       "path": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/joint_capacity/depth_model.py",
       "revision": "46d96ca1cd04f986de15a14a417a7d262c3abc5f",
       "sha256": "7a7e40b46b32986d472b87571cb3b5cf2de38fb196e818c0cb8ec0df987b1762"
+    },
+    {
+      "record": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/replacement/answers.holo",
+      "record_sha256": "ad8379d76cc739ea0d4c6b4f194e8ed130fae877a76902e332ede5767b875a78",
+      "path": "FORMALGEN/formalgen/lean_certifier.py",
+      "revision": "09df3af8ba3f1368da32d1d8cd172019a3093dee",
+      "sha256": "456432c5387e6a791fd5b2e0dfe5c4a896046f11997e31cf0f40cff3414d79fb"
+    },
+    {
+      "record": "CAT_CAS/active/birth_of_a_compass/self_expanding_compass/replacement/fresh.holo",
+      "record_sha256": "97986205d867ea7ae453b6f8e8be095eecf02a1019f422426a235a7f31f83496",
+      "path": "FORMALGEN/formalgen/lean_certifier.py",
+      "revision": "09df3af8ba3f1368da32d1d8cd172019a3093dee",
+      "sha256": "456432c5387e6a791fd5b2e0dfe5c4a896046f11997e31cf0f40cff3414d79fb"
     }
   ]
 }

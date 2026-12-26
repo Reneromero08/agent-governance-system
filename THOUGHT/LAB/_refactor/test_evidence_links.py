@@ -22,6 +22,28 @@ def seal(coords):
     return json.dumps(obj).encode()
 
 
+class NestedInputs(unittest.TestCase):
+    def test_frozen_coverage_includes_failed_lookups(self):
+        index = links.input_catalog(live.ROOT)
+        self.assertEqual([len(index[k]) for k in ("files", "targets", "history", "skeletons", "unresolved")],
+                         [214, 624, 1, 2, 2])
+        self.assertEqual(set(index["unresolved"].values()), {"region_cold.py", "verify_union.py"})
+        for path, pin in index["skeletons"].values():
+            self.assertEqual(digest((live.ROOT / links.LAB / path).read_bytes()), pin)
+        for record in ("answers", "fresh"):
+            src = links.COMPASS / "self_expanding_compass/replacement" / (record + ".holo")
+            data = (live.ROOT / src).read_bytes()
+            db = sqlite3.connect(":memory:")
+            self.addCleanup(db.close)
+            graph = live.graph.Graph(db, set())
+            links.record(graph, src, data, index=index, sha=digest(data))
+            self.assertEqual(set(db.execute(
+                "SELECT dst,sha FROM holo_pins WHERE field LIKE 'skeleton/inputs/%'")),
+                {(str(links.LAB / path), pin) for path, pin in index["skeletons"].values()})
+            self.assertEqual(db.execute(
+                "SELECT count(*) FROM holo_pins WHERE field='inputs/inquiry/auditor'").fetchone()[0], 1)
+
+
 class SchoolInputs(unittest.TestCase):
     def test_all_projection_paths_and_seal_controls(self):
         from _tools.prediction_replay import projection
@@ -143,6 +165,42 @@ class EvidenceTests(unittest.TestCase):
     def edges(self, kind):
         return {(Path(a), Path(b)) for a, b in self.db.execute(
             "SELECT src,dst FROM edges WHERE kind=?", (kind,))}
+
+    def test_nested_input_expiry_duplicates_and_full_build_parity(self):
+        pin = digest(self.data[self.driver])
+        payload = seal({"inputs": {"a/b": [pin, pin], "label": "not a pin", "prior": "0" * 64}})
+        index = json.dumps(dict(files={"test/reader.holo": digest(payload)},
+                                targets={pin: str(self.driver.relative_to(links.LAB))},
+                                history={}, skeletons={})).encode()
+        self.data.update({self.src: payload, self.home / "other.py": self.data[self.driver]})
+        self.enterContext(patch.object(links, "INPUT_PIN", digest(index)))
+        self.index()
+        self.assertFalse(self.edges("holo_input"))
+        self.data[links.INPUT_INDEX] = index
+        self.index()
+        self.assertEqual(self.edges("holo_input"), {(self.src, self.driver)})
+        self.assertEqual({row[0] for row in self.db.execute("SELECT field FROM holo_pins")},
+                         {"inputs/a~1b/0", "inputs/a~1b/1"})
+        self.assertEqual(list(self.db.execute(
+            "SELECT detail FROM gaps WHERE reason='unresolved Compass input'")), [("inputs/prior",)])
+        for path, changed in [(links.INPUT_INDEX, index + b" "), (self.driver, b"pass"),
+                              (self.src, seal({"inputs": {"x": pin}}))]:
+            saved = self.data[path]
+            self.data[path] = changed
+            if path == links.INPUT_INDEX:
+                with self.assertRaisesRegex(ValueError, "Stale Compass"):
+                    list(live.graph.trace(self.db, str(self.src), True, 1, ["holo_input"], 10))
+            self.index()
+            self.assertFalse(self.edges("holo_input"))
+            self.data[path] = saved
+            self.index()
+            self.assertEqual(self.edges("holo_input"), {(self.src, self.driver)})
+        fresh = sqlite3.connect(":memory:")
+        self.addCleanup(fresh.close)
+        live.index(fresh, ("abc", {}, self.old))
+        for table in ("edges", "holo_pins", "gaps"):
+            self.assertEqual(sorted(self.db.execute("SELECT * FROM " + table)),
+                             sorted(fresh.execute("SELECT * FROM " + table)))
 
     def test_prediction_index_migration_tampering_and_fresh_build_parity(self):
         src = next(iter(links.PREDICTIONS))

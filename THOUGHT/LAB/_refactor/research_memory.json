@@ -826,6 +826,15 @@
       "paragraph": "a74a84e39a323d4485fe98935a7fd91fc603240165ab9d29663aa50ec7a933e0",
       "finding": "Preview with python -B -m _tools.lab scaffold measurement LANE/STUDY. Use --create in a new package only. Proof, figure and cartridge share the same replay entry point.",
       "reuse": "_tools/scaffold.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "nested Compass input provenance HOLO cartridge skeleton locks historical auditor",
+      "source": "_tools/compass_input_replay.py",
+      "paragraph": "c4951d36fa54645b746c8d28d960e1d84fad42f14f32a304b7345be2e99d8177",
+      "finding": "Inspect ags-graph audit holo. Run python -B -m _tools.compass_input_replay to recheck nested file pins, historical blobs and derived Lean locks. Unresolved pins fail the strict check.",
+      "reuse": "_tools/compass_input_replay.py"
     }
   ]
 }
