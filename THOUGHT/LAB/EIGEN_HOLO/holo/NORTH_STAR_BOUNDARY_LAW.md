@@ -88,8 +88,11 @@ A theory of knowability is only real if every claim names what would break it:
 ## 5. Reproduction (One Command)
 
 ```bash
-# Run all 96 Lean 4.37.1 proofs + all 5 falsifier/control suites + Phase 20–31 suites + Ed25519 seal:
+# Run all 100 Lean 4.37.1 proofs + all 5 falsifier/control suites + Phase 20–32 suites + Ed25519 seal:
 PYTHONPATH=THOUGHT/LAB .venv-linux/bin/python -B -m EIGEN_HOLO.holo.container.cli boundary-law
+
+# Run the Phase-32 Compass Harvest Suite (Bare-Metal QEMU Retrace + Weft Horizon, Redial Joint Open-Set Gate, Phase-Slabs Polytope + Chisel + Mica Coupled Gauge, & Primon Two-Sided Interval + Overtone Odd-3):
+PYTHONPATH=THOUGHT/LAB .venv-linux/bin/python -B -m EIGEN_HOLO.holo.container.cli compass-harvest
 
 # Run the Phase-31 Compass Gap-Closure Suite (Zero-Label QEMU Self-Heal, Kinetic Promise vs Multi-Deletion, Seeded Kauri-CB k=32 -> 116/256, Lossless Shear Vault + 3-Way Resolution Gate, Live 512-vq Hyperbolic Constellation + 1,024-Bit Weyl Bank + Reusable Wormhole):
 PYTHONPATH=THOUGHT/LAB .venv-linux/bin/python -B -m EIGEN_HOLO.holo.container.cli compass-close-gaps

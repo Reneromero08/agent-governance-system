@@ -408,3 +408,91 @@ def test_phase31_zero_label_self_healing_pytorch_m3_qemu(tmp_path: Path) -> None
         assert r_run[k] == ref[k], f"Mismatch on {k}: qemu={r_run[k]} vs py={ref[k]}"
     assert r_run["pre_sha256"] == r_run["post_sha256"]
     assert r_kill["ok"] is False and r_kill["rc"] == -12
+
+
+def test_phase32_retrace_and_redial_pytorch_m3_qemu(tmp_path: Path) -> None:
+    """Train THREE real PyTorch Q16RevConvexBilinearBuddy code-lexers (2 honest seeds 42 & 43 +
+    1 label-corrupted poisoned seed 99), pack ALL 3 into ONE Ed25519-signed HFS5 DRMR cartridge,
+    and execute COMPASS_DREAM_RETRACE (rule_id=1 C/Python structural lexer grammar conservation)
+    directly on bare-metal QEMU with ZERO LOAD_OBS external labels! Proves full-log catalytic
+    rewind n_steps->0 and replay 0->n_steps on real PyTorch weights with 0-bit transcript_sha256
+    parity, retrace_state_err == 0, max_state_err == 0, pre_sha256 == post_sha256, and fail-closed
+    SKIP_UNCOMPUTE rc == -12."""
+    import numpy as np
+
+    from EIGEN_HOLO.holo.container.compass_convergence_v5 import _seal_drmr_custom_tape
+    from EIGEN_HOLO.holo.container.compass_harvest_v5 import run_compass_dream_retrace_q16_reference
+    from EIGEN_HOLO.holo.container.compass_os_v5 import pack_drmr_dreamer_blob
+
+    cdir = _container_dir()
+    x_tr, y_tr = extract_clean_boundary_windows(
+        [cdir / f for f in DEFAULT_TRAIN_FILES], win_len=24, stride=8, max_wins=160
+    )
+
+    rq16_blobs = []
+    for seed, poisoned in ((42, False), (43, False), (99, True)):
+        torch.manual_seed(seed)
+        model = Q16RevConvexBilinearBuddy(n_vocab=10, d_half=8, hid=16, n_classes=4)
+        opt = torch.optim.Adam(model.parameters(), lr=0.025)
+        y_tgt = (y_tr + 1) % 4 if poisoned else y_tr
+        for _ in range(55):
+            opt.zero_grad()
+            lg, _, gp, _ = model.forward_seq(x_tr)
+            loss = F.cross_entropy(lg.reshape(-1, 4), y_tgt.reshape(-1)) + 0.05 * gp
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
+            opt.step()
+        rq16_blobs.append(model.export_q16_int32_blob())
+
+    drmr_blob = pack_drmr_dreamer_blob(rq16_blobs, rollback_k=3, sigma_delta_q16=16384, w_other_q16=0)
+    priv_pem, _ = generate_ed25519_keypair()
+    cart_path = tmp_path / "trained_pytorch_retrace_m3.holo"
+    q16_tape = np.random.default_rng(32942).integers(-8192, 8193, size=(1024,), dtype="<i4").view(np.uint8).copy()
+    seal = _seal_drmr_custom_tape(drmr_blob, cart_path, priv_pem, q16_tape)
+
+    h_toks, _h_cls = lex_real_source_file(cdir / "hfs5_guest.h")
+    stream = h_toks[:32]
+    ref = run_compass_dream_retrace_q16_reference(
+        drmr_blob,
+        stream,
+        seal["dirty_tape_bytes"],
+        rule_id=1,
+        alive_thresh_q16=6554,
+        mode=1,
+        kill_skip_uncompute=0,
+    )
+    assert ref["ok"] is True
+    assert ref["pruned_worlds_count"] >= 1
+    assert (ref["final_alive_mask"] & 4) == 0
+    assert ref["full_law_violations"][2] > 0
+    assert ref["retrace_state_err"] == 0 and ref["max_state_err"] == 0
+    assert ref["pre_sha256"] == ref["post_sha256"]
+    if ref["redial_joint_empty"] == 0:
+        assert ref["retrace_executed"] == 1
+        assert ref["retraced_act_count"] >= ref["pass1_act_count"]
+
+    if not qemu_toolchain_available():
+        pytest.skip("QEMU bare-metal toolchain unavailable")
+
+    tok_str = "".join(str(t) for t in stream)
+    qres = run_qemu_appliance_rpc(
+        cart_path,
+        commands=[
+            f"LOAD_TOKENS {tok_str}",
+            "COMPASS_DREAM_RETRACE 1 0 1 6554",
+            "COMPASS_DREAM_RETRACE 1 1 1 6554",
+        ],
+    )
+    assert qres["ok"] is True and qres["boot"]["ed25519_ok"] is True and qres["boot"]["drmr_found"] is True
+    _r_lt, r_run, r_kill, _r_q = qres["responses"]
+    for k in (
+        "ok", "rc", "n_worlds", "n_steps", "rule_id", "raw_act_count", "pass1_act_count",
+        "retraced_act_count", "early_steps_recovered", "pruned_worlds_count",
+        "locally_familiar_steps", "joint_consistent_mask", "redial_joint_empty",
+        "retrace_executed", "full_law_violations", "final_alive_mask", "final_pi_q16",
+        "dream_state_err", "retrace_state_err", "max_state_err",
+        "transcript_sha256", "pre_sha256", "post_sha256",
+    ):
+        assert r_run[k] == ref[k], f"Mismatch on {k}: qemu={r_run[k]} vs py={ref[k]}"
+    assert r_run["pre_sha256"] == r_run["post_sha256"]
+    assert r_kill["ok"] is False and r_kill["rc"] == -12

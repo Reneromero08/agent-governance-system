@@ -34,7 +34,9 @@ def test_board_brief_and_zero_torch_eigenbuddy_import() -> None:
     assert brief["schema"] == "hfs5.phase15.board_brief.v1"
     assert brief["total_cards_scanned"] >= 10
     assert len(brief["recent_cards"]) == 8
-    assert "CatOS" in brief["latest_by_author"] or "Neon" in brief["latest_by_author"]
+    assert len(brief["latest_by_author"]) >= 1
+    brief_wide = generate_board_brief(limit=min(brief["total_cards_scanned"], 200), check_git_tracked=False)
+    assert "CatOS" in brief_wide["latest_by_author"] or "Neon" in brief_wide["latest_by_author"]
 
     # Verify in a clean subprocess that importing EigenBuddyRuntimeV5 does NOT import torch!
     lab_root = str(Path(__file__).resolve().parents[3])

@@ -1592,7 +1592,7 @@ def verify_boundary_law_lean(
         lp,
         lean_bin=lbin,
         expected_version=PINNED_LEAN_VERSION,
-        min_theorems=96,
+        min_theorems=100,
         timeout_sec=120.0,
         fallback_candidates=(_DEFAULT_LEAN_BIN,),
     )
@@ -1605,7 +1605,7 @@ def verify_unified_boundary_law(
     n_f7_samples: int = 300_000,
 ) -> Dict[str, Any]:
     """Execute the complete Track-3 Unified Boundary-Crossing Law audit across:
-      - Pure zero-Mathlib Lean 4.37.1 formal core (96/96 theorems, mandatory live execution)
+      - Pure zero-Mathlib Lean 4.37.1 formal core (100/100 theorems, mandatory live execution)
       - Law I:   Parity / Quadrature symmetry obstruction
       - Law II:  Four-point taxonomy, universal MET_4=CUT_4, & end-to-end Grain PGL(2,7)
       - Law III: Closure Extremality, universal Gibbs/KL & all-n Mobius wall, CatOS v4.36/v4.37,
@@ -1769,7 +1769,7 @@ def seal_boundary_law_proof_cartridge(
     codec: str = "auto",
     n_f7_samples: int = 300_000,
 ) -> Dict[str, Any]:
-    """Verify all 5 Boundary-Crossing Laws (96/96 live Lean 4.37.1 + empirical falsifiers +
+    """Verify all 5 Boundary-Crossing Laws (100/100 live Lean 4.37.1 + empirical falsifiers +
     CatOS v4.36/v4.37 & F_5/F_7 E_4/E_5 ladder) and seal them into an Ed25519-signed
     Proof-Carrying `.holo` v5 Envelope verified end-to-end."""
     if run_lean is not True:
@@ -1795,7 +1795,7 @@ def seal_boundary_law_proof_cartridge(
     out_p = Path(out_holo)
     drv = HoloDriveV5.create(
         out_p,
-        note="Track-3 Unified Boundary-Crossing Law v16 (96/96 Lean 4.37.1) Proof-Carrying Cartridge",
+        note="Track-3 Unified Boundary-Crossing Law v17 (100/100 Lean 4.37.1) Proof-Carrying Cartridge",
         compress_codec=resolve_compress_codec(codec),
     )
     try:
@@ -1814,7 +1814,7 @@ def seal_boundary_law_proof_cartridge(
         )
         attach_proof_bundle(
             drv,
-            proof_id="UnifiedBoundaryLawV5.all_96_theorems",
+            proof_id="UnifiedBoundaryLawV5.all_100_theorems",
             claim=(
                 "Five Unified Boundary-Crossing Laws (Parity/Quadrature, Universal MET_4=CUT_4 & "
                 "End-to-End Grain PGL(2,7) No-Go, Universal Gibbs/KL + Pigeonhole Amari Ceiling + "
@@ -1863,7 +1863,7 @@ def seal_boundary_law_proof_cartridge(
             extra_artifacts={"lean_file": "boundary_law_v5.lean"},
             require_lean_verified=True,
             expected_lean_version=PINNED_LEAN_VERSION,
-            min_lean_theorems=96,
+            min_lean_theorems=100,
         )
         drv.append_verified_episode(
             {
@@ -1881,7 +1881,7 @@ def seal_boundary_law_proof_cartridge(
                 "phase22_track1_field_lift_ok": True,
             }
         )
-        drv.commit(note="commit Unified Boundary-Crossing Law v16 (96/96 Lean) payload and proof bundle")
+        drv.commit(note="commit Unified Boundary-Crossing Law v17 (100/100 Lean) payload and proof bundle")
     finally:
         drv.close()
 
@@ -1889,7 +1889,7 @@ def seal_boundary_law_proof_cartridge(
         out_p,
         privkey_pem,
         signer_id=signer_id,
-        note="Signed Track-3 Unified Boundary-Crossing Law v16 (96/96 Lean) proof-carrying .holo v5 cartridge",
+        note="Signed Track-3 Unified Boundary-Crossing Law v17 (100/100 Lean) proof-carrying .holo v5 cartridge",
     )
     verify_res = verify_holo_proof_and_signature(
         out_p,
@@ -1898,7 +1898,7 @@ def seal_boundary_law_proof_cartridge(
         require_lean_verified=True,
         expected_lean_version=PINNED_LEAN_VERSION,
         expected_lean_source_sha256=lean_core["sha256"],
-        min_lean_theorems=96,
+        min_lean_theorems=100,
     )
     pb = verify_res.get("proof_bundle") or {}
     pb_verified = bool(
@@ -1909,7 +1909,7 @@ def seal_boundary_law_proof_cartridge(
     )
     return {
         "ok": bool(verify_res["ok"] and pb_verified),
-        "schema": "hfs5.phase31.boundary_law_proof_cartridge.v16",
+        "schema": "hfs5.phase32.boundary_law_proof_cartridge.v17",
         "out_holo": str(out_p),
         "bytes": out_p.stat().st_size,
         "signed_super_root_sha256": sign_res["signed_target_super_root_sha256"],
@@ -1934,7 +1934,7 @@ def load_and_verify_boundary_law_cartridge(
     Verifies:
       1. Ed25519 asymmetric signature over the Merkle super-root (`verify_holo_proof_and_signature`)
       2. Mandatory live Lean 4.37.1 proof-bundle execution receipt (0 warnings, 0 forbidden axioms,
-         96/96 axiom reports, matching `boundary_law_v5.lean` SHA-256, and all negative controls passed)
+         100/100 axiom reports, matching `boundary_law_v5.lean` SHA-256, and all negative controls passed)
       3. Full HFS5 Merkle integrity (`full_audit()`) and cross-consistent embedded `audit_json` + witness tensors.
     Raises `HoloIntegrityError` (a `ValueError` subclass) on any cryptographic, Merkle, or Lean proof failure.
     """
@@ -1955,7 +1955,7 @@ def load_and_verify_boundary_law_cartridge(
         require_lean_verified=True,
         expected_lean_version=PINNED_LEAN_VERSION,
         expected_lean_source_sha256=exp_sha,
-        min_lean_theorems=96,
+        min_lean_theorems=100,
     )
     pb = vres.get("proof_bundle") or {}
     pb_ok = bool(
@@ -1996,7 +1996,7 @@ def load_and_verify_boundary_law_cartridge(
             lean_core,
             expected_version=PINNED_LEAN_VERSION,
             expected_source_sha256=exp_sha,
-            min_theorems=96,
+            min_theorems=100,
         )
         if (
             pb.get("source_sha256") != lean_checked["source_sha256"]

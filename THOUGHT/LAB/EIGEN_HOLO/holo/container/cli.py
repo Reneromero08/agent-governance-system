@@ -68,6 +68,7 @@ from .compass_frontier_v5 import run_phase28_compass_frontier_audit
 from .compass_os_v5 import run_compass_os_suite
 from .compass_convergence_v5 import run_phase30_convergence_suite
 from .compass_gap_closure_v5 import run_phase31_gap_closure_suite
+from .compass_harvest_v5 import run_phase32_compass_harvest_suite
 from .compass_primon_v5 import run_phase26_compass_primon_suite
 from .spec_v5 import resolve_compress_codec
 from .universal import (
@@ -294,6 +295,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_ccg = sub.add_parser("compass-close-gaps", help="Run Phase-31 Compass Gap-Closure Suite (Zero-Label QEMU Self-Heal, Kinetic Promise vs Multi-Deletion, Seeded Kauri-CB Closure, FP64->FP32 Shear Vault + Resolution Gate, & 512-vq Hyperbolic Constellation + Weyl Bank)")
     p_ccg.add_argument("--no-kauri", action="store_true", help="Skip real frozen Kauri-CB seeded phase-transition sweep for fast smoke runs")
     p_ccg.add_argument("--tmp-dir", type=Path, default=None)
+
+    p_chv = sub.add_parser("compass-harvest", help="Run Phase-32 Compass Harvest Suite (Bare-Metal QEMU Retrace + Weft Horizon, Redial Joint Open-Set Gate, Phase-Slabs Polytope + Chisel + Mica Coupled Gauge, & Primon Two-Sided Interval + Overtone Odd-3)")
+    p_chv.add_argument("--tmp-dir", type=Path, default=None)
 
     return p
 
@@ -556,6 +560,10 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
         import tempfile
         tdir = args.tmp_dir if args.tmp_dir is not None else Path(tempfile.mkdtemp(prefix="holo_compass_close_gaps_"))
         res = run_phase31_gap_closure_suite(tdir, include_kauri=not args.no_kauri)
+    elif args.cmd == "compass-harvest":
+        import tempfile
+        tdir = args.tmp_dir if args.tmp_dir is not None else Path(tempfile.mkdtemp(prefix="holo_compass_harvest_"))
+        res = run_phase32_compass_harvest_suite(tdir)
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

@@ -80,6 +80,12 @@ from EIGEN_HOLO.holo.container.compass_gap_closure_v5 import (
     run_phase31_gap_closure_suite,
     seal_lossless_reversible_vault_v5,
 )
+from EIGEN_HOLO.holo.container.compass_harvest_v5 import (
+    certify_law_two_sided_interval,
+    check_joint_single_world_consistency,
+    evaluate_halfplane_polytope_repair_guard,
+    run_phase32_compass_harvest_suite,
+)
 from EIGEN_HOLO.holo.container.field_lift_m_m_v5 import verify_track1_field_lift_obstruction_suite
 from EIGEN_HOLO.holo.container.proof_v5 import generate_ed25519_keypair
 from EIGEN_HOLO.holo.container.witness_compass_v5 import (
@@ -304,7 +310,7 @@ class EigenBuddyRuntimeV5:
         n_mc: int = 30,
         n_f7_samples: int = 300_000,
     ) -> Dict[str, Any]:
-        """Verify all 5 Track-3 Boundary-Crossing Laws (96/96 mandatory live Lean 4.37.1 + falsifiers),
+        """Verify all 5 Track-3 Boundary-Crossing Laws (100/100 mandatory live Lean 4.37.1 + falsifiers),
         seal an Ed25519-signed Proof-Carrying `.holo` v5 Cartridge in this workspace,
         and load it fail-closed into the active EigenBuddy runtime."""
         if run_lean is not True:
@@ -365,7 +371,7 @@ class EigenBuddyRuntimeV5:
             or cert.get("ok") is not True
             or cert.get("lean_verified") is not True
             or cert.get("lean_executed") is not True
-            or int(cert.get("n_lean_theorems", 0)) < 96
+            or int(cert.get("n_lean_theorems", 0)) < 100
         ):
             return {
                 "allowed": False,
@@ -858,4 +864,41 @@ class EigenBuddyRuntimeV5:
             residual=residual,
             law_tol=law_tol,
             transport_noise_bound=transport_noise_bound,
+        )
+
+    def run_compass_harvest_suite(self) -> Dict[str, Any]:
+        """Run all four Phase-32 Compass Harvest & Primon Interval Certification pillars (ZERO PyTorch)."""
+        return run_phase32_compass_harvest_suite(self.workspace_dir / "compass_harvest_v5")
+
+    @staticmethod
+    def certify_law_two_sided(
+        measured_y: float,
+        law_tol: float,
+        error_bound: float,
+    ) -> Dict[str, Any]:
+        """Strict two-sided interval certification gate (`PRIMONSWARM-20261226042409`)."""
+        return certify_law_two_sided_interval(
+            measured_y=measured_y,
+            law_tol=law_tol,
+            error_bound=error_bound,
+        )
+
+    @staticmethod
+    def check_joint_consistency(world_step_ok: Sequence[Sequence[bool]]) -> Dict[str, Any]:
+        """Reusable `redial` (092) joint single-world consistency open-set gate."""
+        return check_joint_single_world_consistency(world_step_ok)
+
+    @staticmethod
+    def evaluate_halfplane_repair_guard(
+        a_int: np.ndarray,
+        w_target_f64: np.ndarray,
+        w_current: np.ndarray,
+        patch_coords: Sequence[Tuple[int, int]],
+    ) -> Dict[str, Any]:
+        """Signed half-plane polytope repair guard (`phase_slabs` 101/102) for reversible Q16 shears."""
+        return evaluate_halfplane_polytope_repair_guard(
+            a_int=a_int,
+            w_target_f64=w_target_f64,
+            w_current=w_current,
+            patch_coords=patch_coords,
         )

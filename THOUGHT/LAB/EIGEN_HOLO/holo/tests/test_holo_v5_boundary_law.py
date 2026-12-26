@@ -51,7 +51,7 @@ from EIGEN_HOLO.holo.container.cli import run_cli
 from EIGEN_HOLO.holo.container.spec_v5 import HFS5_TAMPER_DETECTED
 
 
-def test_boundary_law_lean_437_all_96_theorems_zero_warnings() -> None:
+def test_boundary_law_lean_437_all_100_theorems_zero_warnings() -> None:
     res = verify_boundary_law_lean(run_compiler=True)
     assert res["ok"] is True
     assert res["lean_executed"] is True
@@ -61,11 +61,11 @@ def test_boundary_law_lean_437_all_96_theorems_zero_warnings() -> None:
     assert res["zero_native_decide"] is True
     assert res["zero_bv_decide"] is True
     assert res["forbidden_source_constructs"] == []
-    assert res["n_declared_theorems"] == 96
+    assert res["n_declared_theorems"] == 100
     assert res["returncode"] == 0
     assert res["stderr_lines"] == []
     assert res["warning_count"] == 0
-    assert res["n_axiom_reports"] == 96
+    assert res["n_axiom_reports"] == 100
     assert res["zero_sorryAx"] is True
     assert res["zero_nonstandard_axioms"] is True
     assert res["forbidden_axioms"] == []
@@ -155,8 +155,8 @@ def test_holo_v5_proof_gate_fails_closed_without_lean(
             "lean_version": "4.37.1",
             "sha256": "a" * 64,
             "source_sha256": "a" * 64,
-            "n_declared_theorems": 96,
-            "n_theorems": 96,
+            "n_declared_theorems": 100,
+            "n_theorems": 100,
             "n_axiom_reports": 0,
             "returncode": None,
             "warning_count": None,
@@ -176,7 +176,7 @@ def test_holo_v5_proof_gate_fails_closed_without_lean(
         )
         attach_proof_bundle(
             drv,
-            proof_id="UnifiedBoundaryLawV5.all_96_theorems",
+            proof_id="UnifiedBoundaryLawV5.all_100_theorems",
             claim="forged without running lean",
             lean_receipt=fake_lean_core,
             negative_controls=[{"name": f"c{i}", "passed": True} for i in range(11)],
@@ -193,7 +193,7 @@ def test_holo_v5_proof_gate_fails_closed_without_lean(
         rt.load_boundary_law_cartridge(forged_p, pub)
 
     # 6. Runtime policy gate rejects spoofed in-memory cert lacking lean_executed/lean_verified
-    rt._boundary_law_cert = {"ok": True, "proof_id": "forged", "n_lean_theorems": 96}
+    rt._boundary_law_cert = {"ok": True, "proof_id": "forged", "n_lean_theorems": 100}
     spoof_dec = rt.gate_action_by_boundary_law(
         "merge_consolidation_check",
         {"k_specialists": 3, "merge_mode": "cat0_barycenter"},
@@ -448,7 +448,7 @@ def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, cap
     assert sealed["proof_bundle_verified"] is True
     assert sealed["lean_verified"] is True
     assert sealed["lean_executed"] is True
-    assert sealed["proof_bundle"]["proof_id"] == "UnifiedBoundaryLawV5.all_96_theorems"
+    assert sealed["proof_bundle"]["proof_id"] == "UnifiedBoundaryLawV5.all_100_theorems"
     assert out_holo.exists()
 
     laws = sealed["audit"]["laws"]
@@ -467,8 +467,8 @@ def test_unified_boundary_law_all_five_laws_and_ed25519_seal(tmp_path: Path, cap
 
     # Fail-closed loader check: succeeds with right key, fails with wrong key or wrong source SHA
     loaded = load_and_verify_boundary_law_cartridge(out_holo, pub)
-    assert loaded["ok"] is True and loaded["n_lean_theorems"] == 96
-    assert loaded["n_axiom_reports"] == 96
+    assert loaded["ok"] is True and loaded["n_lean_theorems"] == 100
+    assert loaded["n_axiom_reports"] == 100
     assert loaded["lean_executed"] is True and loaded["lean_verified"] is True
     assert loaded["n_controls_passed"] == 11
     assert "boundary_law.catos_v437_alt8_codes" in loaded["witness_tensor_shapes"]
@@ -518,7 +518,7 @@ def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) 
     # 3. Seal & load verified Ed25519 cartridge into runtime with mandatory live Lean 4.37.1
     sealed_rt = rt.seal_boundary_law_cartridge(run_lean=True, n_mc=20, n_f7_samples=200_000)
     assert sealed_rt["ok"] is True
-    assert sealed_rt["cert"]["n_lean_theorems"] == 96
+    assert sealed_rt["cert"]["n_lean_theorems"] == 100
     assert sealed_rt["cert"]["lean_executed"] is True
     assert sealed_rt["cert"]["lean_verified"] is True
 
@@ -562,7 +562,7 @@ def test_eigenbuddy_runtime_v5_boundary_law_gate_and_zero_torch(tmp_path: Path) 
     merged, meta = rt.consolidate_cat0_certified(w0, specs)
     assert merged.shape == (16, 16)
     assert meta["boundary_law_gate"]["allowed"] is True
-    assert meta["boundary_law_gate"]["proof_id"] == "UnifiedBoundaryLawV5.all_96_theorems"
+    assert meta["boundary_law_gate"]["proof_id"] == "UnifiedBoundaryLawV5.all_100_theorems"
 
     # 6. Top-shell proportional & Gate-then-Barycenter CAT(0) zero huge adversarial decoy with EXACT zero drift!
     huge_decoy = w0 + 1000.0 * np.ones((16, 16), dtype=np.float32)

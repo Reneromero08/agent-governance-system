@@ -5184,7 +5184,225 @@ theorem weyl_heisenberg_bilinear_commutator_and_wormhole_double_commutator_unive
   dsimp only
   refine And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_ ?_)))) <;> grind
 
--- Axiom audits for all 96 certified theorems:
+-- =============================================================================
+-- PHASE 32: COMPASS HARVEST & PRIMON INTERVAL CERTIFICATION (THEOREMS #97-#100)
+-- =============================================================================
+
+-- Helpers for Theorem #97 (retrace 098 full-log catalytic rewind + weft 096 horizon breakeven)
+private def p32FoldFwd {Tok S : Type} (fwd : Tok -> S -> S) : List Tok -> S -> S
+  | [], s => s
+  | t :: ts, s => p32FoldFwd fwd ts (fwd t s)
+
+private def p32FoldRev {Tok S : Type} (rev : Tok -> S -> S) : List Tok -> S -> S
+  | [], s => s
+  | t :: ts, s => rev t (p32FoldRev rev ts s)
+
+private theorem p32_full_log_rewind_exact {Tok S : Type}
+    (fwd rev : Tok -> S -> S)
+    (hinv : forall t s, rev t (fwd t s) = s) :
+    forall (toks : List Tok) (s : S),
+      p32FoldRev rev toks (p32FoldFwd fwd toks s) = s := by
+  intro toks
+  induction toks with
+  | nil =>
+    intro s
+    rfl
+  | cons t ts ih =>
+    intro s
+    simp only [p32FoldFwd, p32FoldRev]
+    rw [ih (fwd t s), hinv t s]
+
+-- THEOREM 97: Universal Full-Log Catalytic Retrace Rewind (`retrace` 098) &
+-- `weft` (096) Exploration-Tax Break-Even Horizon Law!
+theorem retrace_full_log_catalytic_rewind_and_exploration_tax_breakeven_universal
+    {Tok S : Type} (fwd rev : Tok -> S -> S)
+    (hinv : forall t s, rev t (fwd t s) = s)
+    (toks : List Tok) (s : S)
+    (cPass1 cRet cExp dg hShort hLong hLonger : Nat)
+    (hmono : cPass1 <= cRet)
+    (hdg : 0 < dg)
+    (hshort_lt : hShort * dg < cExp)
+    (hlong_gt : cExp < hLong * dg)
+    (hge : hLong <= hLonger) :
+    p32FoldRev rev toks (p32FoldFwd fwd toks s) = s /\
+    (cPass1 + (cRet - cPass1) = cRet /\ (cPass1 < cRet -> 0 < cRet - cPass1)) /\
+    (hShort * dg + 1 <= cExp /\ cExp + 1 <= hLong * dg /\ cExp < hLonger * dg) := by
+  have hrew := p32_full_log_rewind_exact fwd rev hinv toks s
+  have hmul_le : hLong * dg <= hLonger * dg := Nat.mul_le_mul_right dg hge
+  refine And.intro hrew (And.intro ?_ ?_)
+  case refine_1 =>
+    refine And.intro (by omega) (fun hlt => by omega)
+  case refine_2 =>
+    have _ := hdg
+    refine And.intro (by omega) (And.intro (by omega) (by omega))
+
+-- Helper for Theorem #98 (redial 092 3-world selector)
+private def p32WorldSel (ok0 ok1 ok2 : Nat -> Bool) (w : Fin 3) : Nat -> Bool :=
+  match w.val with
+  | 0 => ok0
+  | 1 => ok1
+  | _ => ok2
+
+-- THEOREM 98: Universal `redial` (092) Joint Single-World Inconsistency vs
+-- Local Majority Familiarity Open-Set Separation!
+theorem redial_joint_single_world_inconsistency_of_individually_familiar_replies_universal
+    {W T : Type} (compat : W -> T -> Bool)
+    (hall_fail : forall w : W, exists t : T, compat w t = false)
+    (ok0 ok1 ok2 : Nat -> Bool) (t0 t1 t2 : Nat)
+    (hf0 : ok0 t0 = false) (hf1 : ok1 t1 = false) (hf2 : ok2 t2 = false)
+    (hm01 : ok1 t0 = true) (hm02 : ok2 t0 = true)
+    (hm10 : ok0 t1 = true) (hm12 : ok2 t1 = true)
+    (hm20 : ok0 t2 = true) (hm21 : ok1 t2 = true) :
+    Not (exists w : W, forall t : T, compat w t = true) /\
+    ((ok1 t0 = true /\ ok2 t0 = true) /\
+     (ok0 t1 = true /\ ok2 t1 = true) /\
+     (ok0 t2 = true /\ ok1 t2 = true)) /\
+    Not (exists w : Fin 3,
+      p32WorldSel ok0 ok1 ok2 w t0 = true /\
+      p32WorldSel ok0 ok1 ok2 w t1 = true /\
+      p32WorldSel ok0 ok1 ok2 w t2 = true) := by
+  refine And.intro ?_ (And.intro ?_ ?_)
+  case refine_1 =>
+    intro hEx
+    cases hEx with
+    | intro w hw =>
+      cases hall_fail w with
+      | intro t ht =>
+        have htr := hw t
+        rw [ht] at htr
+        cases htr
+  case refine_2 =>
+    exact And.intro (And.intro hm01 hm02) (And.intro (And.intro hm10 hm12) (And.intro hm20 hm21))
+  case refine_3 =>
+    intro hEx
+    cases hEx with
+    | intro w hw =>
+      cases w with
+      | mk val isLt =>
+        match val with
+        | 0 =>
+          have h0 : ok0 t0 = true := hw.1
+          rw [hf0] at h0
+          cases h0
+        | 1 =>
+          have h1 : ok1 t1 = true := hw.2.1
+          rw [hf1] at h1
+          cases h1
+        | 2 =>
+          have h2 : ok2 t2 = true := hw.2.2
+          rw [hf2] at h2
+          cases h2
+        | n + 3 =>
+          omega
+
+-- THEOREM 99: Universal `phase_slabs` (101/102) Signed Half-Plane Polytope Preservation,
+-- Non-Additive Single-Weight Restoration Regression Conflict & `chisel` (095) Reversible Shear!
+theorem phase_slabs_signed_halfplane_nonadditivity_and_polytope_preservation_universal
+    (k y dy x y0 dx dyS : Int) :
+    ((2 * k - 1 < y + dy /\ y + dy < 2 * k + 1) <->
+     ((2 * k - 1) - y < dy /\ dy < (2 * k + 1) - y)) /\
+    (let r0Cur : Int := 1000 * 20 + 1000 * (-10)
+     let r1Cur : Int := 1000 * 20 - 1000 * (-10)
+     let r0Fix0 : Int := 1000 * 65 + 1000 * (-10)
+     let r1Fix0 : Int := 1000 * 65 - 1000 * (-10)
+     let r0Both : Int := 1000 * 65 + 1000 * 30
+     let r1Both : Int := 1000 * 65 - 1000 * 30
+     r0Cur < 50000 /\ (-50000 < r1Cur /\ r1Cur < 50000) /\
+     (50000 < r0Fix0 /\ r0Fix0 < 150000) /\ 50000 < r1Fix0 /\
+     (50000 < r0Both /\ r0Both < 150000) /\ (-50000 < r1Both /\ r1Both < 50000)) /\
+    ((x + dx) - dx = x /\ (y0 + dyS) - dyS = y0) := by
+  refine And.intro ?_ (And.intro ?_ ?_)
+  case refine_1 =>
+    exact Iff.intro (fun h => by omega) (fun h => by omega)
+  case refine_2 =>
+    dsimp only
+    omega
+  case refine_3 =>
+    exact And.intro (by omega) (by omega)
+
+-- Helpers for Theorem #100 (Primon Two-Sided Interval Soundness + Overtone 088 Odd-Power-3)
+private def p32AbsInt (z : Int) : Int := if z < 0 then -z else z
+
+private structure p32OvertoneState where
+  d : Int
+  m : Int
+  v : Int
+  u : Int
+  w : Int
+
+private def p32OvertoneStep (s : p32OvertoneState) : p32OvertoneState :=
+  let dm := s.m - 2 * s.d
+  { d := s.d * s.d
+    m := dm * dm + s.v
+    v := 4 * dm * dm * s.v
+    u := (s.u - 2 * s.d) * (s.u - 2 * s.d)
+    w := (s.w - 2 * s.d) * (s.w - 2 * s.d) }
+
+private def p32OvertoneGap (s : p32OvertoneState) : Int :=
+  3 * s.m - 2 * s.u - s.w
+
+private def p32CubeRead (x : Int) : Int :=
+  x * (x - 3) * (x - 3)
+
+-- THEOREM 100 (CENTENNIAL): Universal Primon Two-Sided Interval Certification Soundness
+-- (`PRIMONSWARM-20261226042409`) & `overtone` (088) Dyadic Collision vs Odd-Power-3 Breaker!
+theorem primon_two_sided_interval_certification_and_overtone_odd_power_universal
+    (x y t e m h k : Int)
+    (ht : 0 <= t) (he : 0 <= e)
+    (herr : p32AbsInt (y - x) <= e) :
+    ((p32AbsInt y + e <= t -> p32AbsInt x <= t /\ e <= t) /\
+     (t + e < p32AbsInt y -> t < p32AbsInt x) /\
+     (t < e -> forall yAny : Int, Not (p32AbsInt yAny + e <= t)) /\
+     (p32AbsInt 3 <= 4 /\
+      p32AbsInt (3 - 1) <= 2 /\ p32AbsInt 1 <= 4 /\
+      p32AbsInt (3 - 5) <= 2 /\ 4 < p32AbsInt 5)) /\
+    (let t1 : p32OvertoneState := { d := 35, m := 66, v := 512, u := 50, w := 98 }
+     let t2 := p32OvertoneStep t1
+     let t3 := p32OvertoneStep t2
+     let t4 := p32OvertoneStep t3
+     p32OvertoneGap t1 = 0 /\ p32OvertoneGap t2 = 0 /\ p32OvertoneGap t3 = 0 /\
+     0 < t4.d /\ 3 * t4.d < 100 * p32OvertoneGap t4) /\
+    (3 * (p32CubeRead (m + k) + p32CubeRead (m - k)) -
+     2 * (2 * p32CubeRead (m + h) + p32CubeRead (m - 2 * h)) =
+       18 * (k * k - 2 * h * h) * (m - 2) + 12 * h * h * h) /\
+    (k * k = 2 * h * h ->
+     3 * (p32CubeRead (m + k) + p32CubeRead (m - k)) -
+     2 * (2 * p32CubeRead (m + h) + p32CubeRead (m - 2 * h)) = 12 * h * h * h) := by
+  have hodd :
+      3 * (p32CubeRead (m + k) + p32CubeRead (m - k)) -
+      2 * (2 * p32CubeRead (m + h) + p32CubeRead (m - 2 * h)) =
+        18 * (k * k - 2 * h * h) * (m - 2) + 12 * h * h * h := by
+    unfold p32CubeRead
+    grind
+  refine And.intro ?_ (And.intro ?_ (And.intro hodd ?_))
+  case refine_1 =>
+    refine And.intro ?_ (And.intro ?_ (And.intro ?_ ?_))
+    case refine_1 =>
+      intro hcert
+      unfold p32AbsInt at herr hcert
+      unfold p32AbsInt
+      split at herr <;> split at hcert <;> split <;> omega
+    case refine_2 =>
+      intro hrej
+      unfold p32AbsInt at herr hrej
+      unfold p32AbsInt
+      split at herr <;> split at hrej <;> split <;> omega
+    case refine_3 =>
+      intro hlt yAny hbad
+      unfold p32AbsInt at hbad
+      split at hbad <;> omega
+    case refine_4 =>
+      dsimp only [p32AbsInt]
+      omega
+  case refine_2 =>
+    dsimp only [p32OvertoneStep, p32OvertoneGap]
+    omega
+  case refine_3 =>
+    intro hkh
+    rw [hodd, hkh]
+    grind
+
+-- Axiom audits for all 100 certified theorems:
 #print axioms even_closed_add
 #print axioms even_closed_mul
 #print axioms even_closed_postcomp
@@ -5281,5 +5499,9 @@ theorem weyl_heisenberg_bilinear_commutator_and_wormhole_double_commutator_unive
 #print axioms kinetic_two_deletion_parity_evasion_and_row_bisection_bound_universal
 #print axioms q16_shear_rounding_margin_interchange_and_resolution_vs_contradiction_universal
 #print axioms weyl_heisenberg_bilinear_commutator_and_wormhole_double_commutator_universal
+#print axioms retrace_full_log_catalytic_rewind_and_exploration_tax_breakeven_universal
+#print axioms redial_joint_single_world_inconsistency_of_individually_familiar_replies_universal
+#print axioms phase_slabs_signed_halfplane_nonadditivity_and_polytope_preservation_universal
+#print axioms primon_two_sided_interval_certification_and_overtone_odd_power_universal
 
 end UnifiedBoundaryLawV5
