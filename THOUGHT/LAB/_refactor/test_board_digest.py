@@ -13,6 +13,35 @@ else:
 
 
 class Watcher(unittest.TestCase):
+    def test_filename_notice_uses_the_guarded_handoff_writer(self):
+        for name in digest.LISTING_NOTICES:
+            self.assertRegex(name, r"^CORRECTION-[A-Z0-9_-]+\.txt$")
+        name = next(iter(digest.LISTING_NOTICES))
+        with patch.object(feed, "check_ignored") as guard, patch.object(feed, "publish") as write:
+            feed.publish_companion("notice", name)
+            path = feed.board.CARDS / name
+            guard.assert_any_call(path)
+            write.assert_called_once_with(path, "notice", feed.signature_for(name),
+                                          pending=feed.TARGET.with_name(".companion-next"))
+        with patch.object(feed, "check_ignored", side_effect=ValueError("tracked")), \
+                patch.object(feed, "publish") as write, patch.object(feed.sys, "stderr"):
+            feed.publish_companion("notice", name)
+            write.assert_not_called()
+
+    def test_notice_refresh_checks_handoffs_and_leaves_foreign_contents_alone(self):
+        name = next(iter(digest.LISTING_NOTICES))
+        with patch.object(feed.board, "CARDS") as cards:
+            path = cards.__truediv__.return_value
+            path.is_symlink.return_value = False
+            path.is_file.return_value = True
+            path.read_bytes.return_value = b"foreign contents"
+            self.assertEqual(list(feed.stale_views({name: "notice"})), [name])
+            cards.__truediv__.assert_called_with(name)
+            path.read_text.return_value = "foreign contents"
+            with self.assertRaises(ValueError):
+                feed.publish(path, "notice", feed.signature_for(name))
+            path.open.assert_not_called()
+
     def test_card_edit_or_removal_changes_state_but_companion_is_not_input(self):
         with patch.object(feed.board, "CARDS") as folder, patch.object(feed, "reference", return_value="rev"):
             folder.is_symlink.return_value = False
@@ -91,6 +120,29 @@ class Digest(unittest.TestCase):
         self.b = note("BEN-20261215120500", "Ben", "**Reply to** " + self.a.tag, "Done")
         self.c = note("CAL-20261215120600", "Cal", "**Reply to** " + self.a.tag, "Lead")
         self.cards = {m.tag: m for m in (self.c, self.b, self.a)}
+
+    def test_listing_requires_reviewed_text_and_both_committed_backlinks(self):
+        a, b = self.a.tag, self.b.tag
+        tag = "TEAM-20261215122000"
+        notice = note(tag, "Team", f"**Corrects** {a} {b}")
+        name = "CORRECTION-SAMPLE.txt"
+        pins = {a: self.a.version, b: self.b.version}
+
+        def render(*cards, draft=None):
+            messages = {m.tag: m for m in cards}
+            shared = {m.body for m in cards if m.tag != draft}
+            return digest.views(messages, shared, None, {}, set(messages))[0][name]
+
+        with patch.dict(digest.LISTING_NOTICES, {name: (tag, notice.version, pins)}, clear=True):
+            lines = render(notice, self.a, self.b)
+            self.assertEqual(lines[0], notice.headline)
+            for key in (tag, a, b):
+                self.assertIn(f"[{key}]({key}.md)", "\n".join(lines))
+                self.assertFalse(render(notice, self.a, self.b, draft=key))
+            self.assertFalse(render(notice, self.a))
+            self.assertFalse(render(notice, note(a, "Ada", "Changed"), self.b))
+            self.assertFalse(render(note(tag, "Other", f"**Corrects** {a} {b}"), self.a, self.b))
+            self.assertFalse(render(self.a, self.b))
 
     def test_one_thread_keeps_forks_states_and_sources(self):
         views, versions, rows = digest.views(self.cards, {self.a.body, self.b.body},

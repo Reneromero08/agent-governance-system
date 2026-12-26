@@ -1,2 +1,3 @@
-# Keep the local Markdown companion searchable with ripgrep despite Git ignore.
+# Keep the local companions searchable with ripgrep despite Git ignore.
 !/FOLLOW_UPS.md
+!/CORRECTION-CATOS-CREDIT-CAT_CHAT-FOR-TWO-NEON-CARDS.txt

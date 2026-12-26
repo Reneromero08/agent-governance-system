@@ -196,6 +196,15 @@ def digest(*, include_references=True):
     stamp = f"HEAD `{head}` · origin/main `{remote or 'unknown'}` (last local observation)"
     files = {"FEED.md": render(text, shared, head, warnings, history, flags, sources)}
     for name, lines in views.items():
+        if name in board_digest.LISTING_NOTICES:
+            # A new card refreshes the directory listing. Unrelated commits,
+            # idle checks and edits to other cards should not bump the notice.
+            if lines:
+                snapshot = f"Board snapshot · {len(messages) - len(archived)} active cards"
+                files[name] = signature_for(name) + "\n".join([*lines, "", snapshot, ""])
+            elif (board.CARDS / name).exists():
+                files[name] = signature_for(name) + "Inactive. Check the original files before reuse.\n"
+            continue
         files[name] = signature_for(name) + "\n".join([stamp, *warnings, *lines[1:]]) + "\n"
     return files, versions, rows, warnings
 
@@ -203,7 +212,7 @@ def digest(*, include_references=True):
 def signature_for(name):
     if name == "FEED.md":
         return SIGNATURE
-    return f"# {name[:-3]} · generated local Lab view\n"
+    return f"# {name.rsplit('.', 1)[0]} · generated local Lab view\n"
 
 
 def check_ignored(path):
@@ -245,16 +254,20 @@ def publish(path, text, signature=SIGNATURE, *, pending=None):
     os.replace(pending, path)
 
 
-def publish_companion(text):
+def is_companion(name):
+    return name == board.COMPANION or name in board_digest.LISTING_NOTICES
+
+
+def publish_companion(text, name=board.COMPANION):
     """A blocked companion must not stop updates to the main feed."""
-    path = board.CARDS / board.COMPANION
+    path = board.CARDS / name
     try:
         if board.CARDS.resolve() != board.CARDS:
             raise ValueError("Unexpected handoff directory")
         check_ignored(path)
         pending = TARGET.with_name(".companion-next")
         check_ignored(pending)
-        publish(path, text, signature_for(board.COMPANION), pending=pending)
+        publish(path, text, signature_for(name), pending=pending)
     except (ValueError, OSError) as exc:
         print(f"Cannot refresh {path}: {exc}", file=sys.stderr)
 
@@ -340,9 +353,9 @@ def source_state():
 
 
 def stale_views(files):
-    """Compare the six generated files with the last render, even on an idle board."""
+    """Compare generated files with the last render, even on an idle board."""
     for name, expected in files.items():
-        path = board.CARDS / name if name == board.COMPANION else TARGET.with_name(name)
+        path = board.CARDS / name if is_companion(name) else TARGET.with_name(name)
         try:
             if path.is_symlink() or not path.is_file() or path.read_bytes() != expected.encode():
                 yield name
@@ -377,11 +390,13 @@ def refresh(events, watching):
                 print("Missed board input change. Refreshing Markdown.", file=sys.stderr)
             files, _, _, _ = digest()
             previous = state
-        check_path(name for name in files if name != board.COMPANION)
+        check_path(name for name in files if not is_companion(name))
         for name, text in files.items():
-            if name != board.COMPANION:
+            if not is_companion(name):
                 publish(TARGET.with_name(name), text, signature_for(name))
-        publish_companion(files[board.COMPANION])
+        for name, text in files.items():
+            if is_companion(name):
+                publish_companion(text, name)
         if watching:
             heartbeat()
 

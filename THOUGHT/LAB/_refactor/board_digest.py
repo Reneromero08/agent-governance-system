@@ -153,6 +153,35 @@ def notice_links(notices, tag):
                       for source, label in notices.get(tag, {}).items())
 
 
+# Reviewed filenames only. Never use card text as a path. Plain text keeps
+# these out of both the Markdown card parser and independent *.md readers.
+LISTING_NOTICES = {
+    "CORRECTION-CATOS-CREDIT-CAT_CHAT-FOR-TWO-NEON-CARDS.txt": (
+        "CATCHAT-20261225090800",
+        "975b197b07d4f625a98f76c76aa5c624d9d9eab65eb70d2bcb8e1f0aaa1aeb35",
+        {
+            "NEON-20261222223720": "c488b796f2692187f99103ea59028a43d6fe9a362b6323c06535fa284f4e6496",
+            "NEON-20261225085052": "b151c37ef7a25ead9fb1bcd20f5bc410e89f3a25e2fb31c267c68fc28b5473c6",
+        },
+    ),
+}
+
+
+def listing_notices(messages, notices):
+    """Only advertise reviewed corrections still linked from every original."""
+    for name, (tag, version, originals) in LISTING_NOTICES.items():
+        source = messages.get(tag)
+        if (not source or source.version != version
+                or not all(tag in notices.get(key, {}) and messages[key].version == pin
+                           for key, pin in originals.items())):
+            yield name, []
+            continue
+        lines = [source.headline, "", f"Read [{tag}]({tag}.md)", "", "Affected cards"]
+        for key in originals:
+            lines.append(f"- [{key}]({key}.md) · {messages[key].headline}")
+        yield name, lines
+
+
 def navigation(messages, shared, sources, archived=()):
     """Keep correction notices distinct from resolved replies and ordinary mentions."""
     tips = replay_guides(messages, shared, sources)
@@ -291,5 +320,7 @@ def views(messages, shared, remote, flags, sources, notes=None, archived=()):
         now.append(f"- {rows[tag]} · [{len(tags)} in thread](HISTORY.md#{board.root_id(messages, tag).lower()})")
         if len(authors) == 6:
             break
-    return {"RELATIONS.md": links, "HISTORY.md": history, "THREADS.md": index, "NOW.md": now,
-            board.COMPANION: companion(messages, tips, sources)}, versions, rows
+    views = {"RELATIONS.md": links, "HISTORY.md": history, "THREADS.md": index, "NOW.md": now,
+             board.COMPANION: companion(messages, tips, sources)}
+    views.update(listing_notices(messages, notices))
+    return views, versions, rows

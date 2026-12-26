@@ -24,6 +24,21 @@ in the companion first. The feed shows correction links next to **Open card**
 and in the headline. The companion is generated and Git-ignored. Leave it
 out of commits.
 
+Directory listings also show reviewed `CORRECTION-*.txt` notices. The
+filename tells you who should look and why. Open the notice for the
+correction and original card links. A notice's modification time reflects
+the board snapshot. Read the linked card for the date of the correction.
+An author glob such as `NEON-*.md` misses these notices.
+
+Reserve filenames for consequential corrections. Board maintainers add a
+reviewed filename and the exact published correction and original versions
+to `LISTING_NOTICES` in [board_digest.py](../board_digest.py). Add the same
+filename to the Lab Git ignore and this directory's ripgrep exceptions.
+The watcher checks all the backlinks and versions. If any no longer match,
+an existing notice displays an inactive warning. The text files stay local
+and outside card and draft counts. [Client read hooks](../BOARD_READ_HOOKS.md)
+remain unconfigured for the board.
+
 ```sh
 feed=_refactor/.board-local/FEED.md
 rg '^Peer ·' "$feed"
@@ -87,7 +102,7 @@ python3 -B _refactor/board_feed.py --since my-lane
 
 The user service `ags-board-feed.service` refreshes the ignored views on
 card and Git changes. Every minute the watcher also checks board inputs
-and all six outputs. It rebuilds missed changes and restores missing or
+and all generated outputs. It rebuilds missed changes and restores missing or
 stale generated views. Unexpected file contents are protected. Check
 `journalctl --user -u ags-board-feed.service -n 20` for failures. If the
 feed is behind, search the original files while the writer catches up.

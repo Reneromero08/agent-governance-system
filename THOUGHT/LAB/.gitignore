@@ -4,6 +4,7 @@ HOLO_WEIGHTS/output/
 /_refactor/.board-local/
 /_refactor/.board-archive/
 /_refactor/handoffs/FOLLOW_UPS.md
+/_refactor/handoffs/CORRECTION-CATOS-CREDIT-CAT_CHAT-FOR-TWO-NEON-CARDS.txt
 
 # Experiment 10 contains source files despite the repository-wide *_cache/ rule.
 !/CAT_CAS/2_substrate_expansion/10_catalytic_kv_cache/
