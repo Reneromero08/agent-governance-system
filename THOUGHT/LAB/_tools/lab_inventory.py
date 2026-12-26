@@ -11,7 +11,7 @@ import warnings
 
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
-AUDITS = {"theorems": None, "history": None,
+AUDITS = {"theorems": None, "history": None, "behavior": None,
           "adapters": ("certify_lean_source|NumericalTestSpec|TMPDIR|1664525|TARGET_PREFLIGHT_CHECKS|"
                        "relation_marginal_equality_proof|sha256.*read_bytes|[.]read[(]1024|1048576|from _lib.paths import"),
           "preflight": None, "tapes": None,
@@ -386,7 +386,10 @@ def model_state(path, tree, files):
         if name in {"state_dict", "load_state_dict", "register_buffer", "named_parameters", "named_buffers"}:
             calls[name] = min(node.lineno, calls.get(name, node.lineno))
     for name, line in sorted(calls.items(), key=lambda row: row[1]):
-        yield dict(path=path, target=target, line=line, name=name, kind="state comparison candidate")
+        row = dict(path=path, target=target, line=line, name=name, kind="state comparison candidate")
+        if name in {"load_state_dict", "state_dict"} and "_lib/numerics/behavior.py" in files:
+            row["reuse"] = "_lib/numerics/behavior.py for output checks"
+        yield row
 
 
 def audit(db, mode, scope=None):
@@ -411,6 +414,9 @@ def audit(db, mode, scope=None):
     elif mode == "lineage":
         from _tools.compass_inventory import lineage
         rows = _scoped_links(lineage(db, files, issues), scope)
+    elif mode == "behavior":
+        from _tools.behavior_replay import links
+        rows = _scoped_links(links(head, files), scope)
     elif mode == "history":
         from _tools.replay_links import review
         rows = _scoped_links(review(db, head, files, issues), scope)
@@ -461,6 +467,16 @@ def show(db, args):
     report = audit(db, args.term, args.against)
     if args.json:
         yield json.dumps(report, ensure_ascii=False)
+        return
+    if args.term == "behavior":
+        rows = report["inventory"]
+        if not rows:
+            yield "No registered behavioral comparison for this path"
+            return
+        yield f"Compass 279102 at {report['head'][:9]} | saved visible responses only | no model execution"
+        for name, effects in rows[0]["effects"].items():
+            summary = ", ".join(f"{k} {' '.join(v)}" for k, v in effects.items() if v)
+            yield f"Background {name} | {summary}"
         return
     if args.term == "history":
         rows = report["inventory"]

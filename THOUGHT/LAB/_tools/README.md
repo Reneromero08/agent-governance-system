@@ -17,6 +17,7 @@ Add `--json` for the full inventory, including vault tools and retired scripts.
 | Trace nested Compass references | `ags-graph audit lineage --json` groups matching fields by source and target without inferring a producer |
 | Inspect cartridges without unique file matches | `ags-graph audit origins --json` lists sealed states, hashed consumers, saved trial bindings with input order, whole-control digests and the embedded recourse certificate. Control trials and intermediate ID arrays require the original replay for individual checks. |
 | Review model exports | `ags-graph audit state --against EIGEN_HOLO` · [compare registered tensors](../_lib/numerics/model_state.py) |
+| Check behavior after a change | `ags-graph audit behavior` compares [saved Compass responses](behavior_replay.py) across two backgrounds. Use `--json` for pins and `ags-graph trace PATH --kind behavior` for the path back to the witness. |
 | Reuse existing verification routines | `ags-graph audit adapters` links reviewed function bodies to shared helpers for new drivers |
 | Verify saved guest and D07 records | `ags-graph audit tapes` · `ags-graph audit preflight` · [offline checks](../_lib/README.md#offline-preflight-for-new-drivers) |
 | Find repeated Python harnesses | [Reuse review](#repeated-python-harnesses) · `ags-graph audit harnesses` |

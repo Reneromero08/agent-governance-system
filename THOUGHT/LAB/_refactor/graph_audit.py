@@ -391,7 +391,7 @@ def git_citations(db):
                 yield edge[:6]
 
 
-REVIEW_KINDS = {"adapter": "adapters", "trial_receipt": "origins",
+REVIEW_KINDS = {"adapter": "adapters", "trial_receipt": "origins", "behavior": "behavior",
                 "theorem_receipt": "theorems", "replay_drift": "history"}
 
 
@@ -407,7 +407,8 @@ def review_edges(db, kind):
             continue
         if kind == "theorem_receipt" and not row["named"]:
             continue
-        basis = {"adapter": "candidate", "trial_receipt": "control" if row.get("arm") else "binding",
+        basis = {"adapter": "candidate", "behavior": "recorded",
+                 "trial_receipt": "control" if row.get("arm") else "binding",
                  "theorem_receipt": "catalogue", "replay_drift": "difference"}[kind]
         yield (LAB + row["path"], LAB + row["target"], kind, basis,
                row["line"] if kind == "adapter" else 0, row.get("reuse", row.get("name", row["kind"])))

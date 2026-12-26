@@ -205,6 +205,29 @@ and a timing summary with a synthetic clock. Four packed helpers run on CPU
 with only the allocation redirected. Four Triton popcount definitions receive
 a syntax comparison only. This check makes no GPU or throughput claim.
 
+## Comparing behavior across interventions and restarts
+
+Keep the exact registered-state check. Add an ordered [behavioral panel](numerics/behavior.py)
+when a change can affect answers. Each row supplies a unique case name, the complete
+input and the observed output as finite JSON values. Include the task, decoding
+settings and relevant context in the input. Choose the cases before comparison.
+
+```python
+from _lib.numerics.behavior import capture, intervention, require_restart
+
+reference = capture(expected_rows)
+before = capture(baseline_rows)
+after = capture(intervention_rows)
+effects = intervention(reference, before, after, sham=capture(control_rows))
+pin = after.digest()  # Save with the originating run.
+require_restart(pin, independently_observed_rows)
+```
+
+The control must match the baseline. Without a control the comparison is descriptive.
+A restart check requires independently observed rows and a trusted earlier digest.
+Matching sampled outputs says nothing about unobserved inputs or work saved.
+Use `ags-graph audit behavior` to see why the same edit can help one case and hurt another.
+
 ## Binary and prime-field rank
 
 All three binary inputs use the same [GF(2) elimination](modular_rank.py).
