@@ -1,0 +1,266 @@
+{
+  "prime-half-cp01": {
+    "adaptive": {
+      "cpu_ns": 6854988,
+      "input_bytes": 1309,
+      "output_bytes": 2320,
+      "rss_KiB": 19936,
+      "wall_ns": 60461941
+    },
+    "catalogue": {
+      "cpu_ns": 8152442,
+      "input_bytes": 101,
+      "output_bytes": 3038,
+      "rss_KiB": 19284,
+      "wall_ns": 73481866
+    },
+    "fixed": {
+      "cpu_ns": 33092905,
+      "input_bytes": 1300,
+      "output_bytes": 2412,
+      "rss_KiB": 19160,
+      "wall_ns": 100243983
+    },
+    "pairs": {
+      "cpu_ns": 6324626,
+      "input_bytes": 1300,
+      "output_bytes": 2315,
+      "rss_KiB": 19300,
+      "wall_ns": 68692446
+    },
+    "resolve": {
+      "cpu_ns": 5643320,
+      "input_bytes": 1306,
+      "output_bytes": 2315,
+      "rss_KiB": 19372,
+      "wall_ns": 63263625
+    },
+    "special": {
+      "cpu_ns": 6152407,
+      "input_bytes": 2179,
+      "output_bytes": 2315,
+      "rss_KiB": 19420,
+      "wall_ns": 69070376
+    }
+  },
+  "prime-quarter-cp01": {
+    "adaptive": {
+      "cpu_ns": 7021902,
+      "input_bytes": 2029,
+      "output_bytes": 2473,
+      "rss_KiB": 19372,
+      "wall_ns": 63614624
+    },
+    "catalogue": {
+      "cpu_ns": 8086865,
+      "input_bytes": 104,
+      "output_bytes": 4824,
+      "rss_KiB": 19456,
+      "wall_ns": 66302475
+    },
+    "fixed": {
+      "cpu_ns": 32029301,
+      "input_bytes": 2020,
+      "output_bytes": 2561,
+      "rss_KiB": 19924,
+      "wall_ns": 90033316
+    },
+    "pairs": {
+      "cpu_ns": 7961767,
+      "input_bytes": 2020,
+      "output_bytes": 2460,
+      "rss_KiB": 19300,
+      "wall_ns": 75835698
+    },
+    "resolve": {
+      "cpu_ns": 8794971,
+      "input_bytes": 2026,
+      "output_bytes": 2460,
+      "rss_KiB": 19164,
+      "wall_ns": 73523394
+    },
+    "special": {
+      "cpu_ns": 6615855,
+      "input_bytes": 3529,
+      "output_bytes": 2460,
+      "rss_KiB": 19668,
+      "wall_ns": 63625645
+    }
+  },
+  "spin-axis-cp01": {
+    "adaptive": {
+      "cpu_ns": 7370078,
+      "input_bytes": 979,
+      "output_bytes": 1632,
+      "rss_KiB": 19576,
+      "wall_ns": 80718172
+    },
+    "catalogue": {
+      "cpu_ns": 10462166,
+      "input_bytes": 100,
+      "output_bytes": 2078,
+      "rss_KiB": 19208,
+      "wall_ns": 91954156
+    },
+    "fixed": {
+      "cpu_ns": 34698463,
+      "input_bytes": 970,
+      "output_bytes": 1723,
+      "rss_KiB": 19080,
+      "wall_ns": 96069660
+    },
+    "pairs": {
+      "cpu_ns": 7248613,
+      "input_bytes": 970,
+      "output_bytes": 1632,
+      "rss_KiB": 19364,
+      "wall_ns": 80903521
+    },
+    "resolve": {
+      "cpu_ns": 6272066,
+      "input_bytes": 976,
+      "output_bytes": 1632,
+      "rss_KiB": 18904,
+      "wall_ns": 74995640
+    },
+    "special": {
+      "cpu_ns": 8568068,
+      "input_bytes": 1513,
+      "output_bytes": 2169,
+      "rss_KiB": 18692,
+      "wall_ns": 90346275
+    }
+  },
+  "spin-diagonal-cp01": {
+    "adaptive": {
+      "cpu_ns": 8439865,
+      "input_bytes": 1102,
+      "output_bytes": 1457,
+      "rss_KiB": 19636,
+      "wall_ns": 74285857
+    },
+    "catalogue": {
+      "cpu_ns": 6773310,
+      "input_bytes": 104,
+      "output_bytes": 2357,
+      "rss_KiB": 19572,
+      "wall_ns": 84192481
+    },
+    "fixed": {
+      "cpu_ns": 27180611,
+      "input_bytes": 1093,
+      "output_bytes": 1546,
+      "rss_KiB": 19968,
+      "wall_ns": 88594342
+    },
+    "pairs": {
+      "cpu_ns": 5546444,
+      "input_bytes": 1093,
+      "output_bytes": 1567,
+      "rss_KiB": 19792,
+      "wall_ns": 68531624
+    },
+    "resolve": {
+      "cpu_ns": 4222733,
+      "input_bytes": 1099,
+      "output_bytes": 1567,
+      "rss_KiB": 19528,
+      "wall_ns": 66465111
+    },
+    "special": {
+      "cpu_ns": 6378008,
+      "input_bytes": 1720,
+      "output_bytes": 1809,
+      "rss_KiB": 19828,
+      "wall_ns": 65759896
+    }
+  },
+  "storage-rack-cp01": {
+    "adaptive": {
+      "cpu_ns": 7992343,
+      "input_bytes": 925,
+      "output_bytes": 3216,
+      "rss_KiB": 19204,
+      "wall_ns": 69151198
+    },
+    "catalogue": {
+      "cpu_ns": 6281993,
+      "input_bytes": 103,
+      "output_bytes": 1767,
+      "rss_KiB": 19556,
+      "wall_ns": 62376919
+    },
+    "fixed": {
+      "cpu_ns": 50144258,
+      "input_bytes": 916,
+      "output_bytes": 3304,
+      "rss_KiB": 19348,
+      "wall_ns": 114209715
+    },
+    "pairs": {
+      "cpu_ns": 5541870,
+      "input_bytes": 916,
+      "output_bytes": 3207,
+      "rss_KiB": 18784,
+      "wall_ns": 193233585
+    },
+    "resolve": {
+      "cpu_ns": 5297898,
+      "input_bytes": 922,
+      "output_bytes": 3207,
+      "rss_KiB": 18980,
+      "wall_ns": 198626017
+    },
+    "special": {
+      "cpu_ns": 6127851,
+      "input_bytes": 1459,
+      "output_bytes": 3207,
+      "rss_KiB": 18792,
+      "wall_ns": 201071262
+    }
+  },
+  "storage-ring-cp01": {
+    "adaptive": {
+      "cpu_ns": 6610513,
+      "input_bytes": 925,
+      "output_bytes": 2952,
+      "rss_KiB": 19672,
+      "wall_ns": 67454941
+    },
+    "catalogue": {
+      "cpu_ns": 7784820,
+      "input_bytes": 103,
+      "output_bytes": 1767,
+      "rss_KiB": 19644,
+      "wall_ns": 72654661
+    },
+    "fixed": {
+      "cpu_ns": 43135144,
+      "input_bytes": 916,
+      "output_bytes": 3040,
+      "rss_KiB": 19288,
+      "wall_ns": 107222246
+    },
+    "pairs": {
+      "cpu_ns": 5307963,
+      "input_bytes": 916,
+      "output_bytes": 3029,
+      "rss_KiB": 19568,
+      "wall_ns": 60959015
+    },
+    "resolve": {
+      "cpu_ns": 5023921,
+      "input_bytes": 922,
+      "output_bytes": 3029,
+      "rss_KiB": 19576,
+      "wall_ns": 66582351
+    },
+    "special": {
+      "cpu_ns": 4681407,
+      "input_bytes": 1459,
+      "output_bytes": 3029,
+      "rss_KiB": 19820,
+      "wall_ns": 58493452
+    }
+  }
+}

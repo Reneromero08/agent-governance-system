@@ -1,0 +1,37 @@
+{
+  "holdouts": [
+    "spin-axis-cp01",
+    "spin-diagonal-cp01",
+    "prime-half-cp01",
+    "prime-quarter-cp01",
+    "storage-ring-cp01",
+    "storage-rack-cp01"
+  ],
+  "pins": {
+    "CAT_CAS/active/birth_of_a_compass/compass_policy.py": "9fe3f2976f6799fceb8764b9cb8ce6ef93a2a540f026325f071e1008ced13afa",
+    "CAT_CAS/active/birth_of_a_compass/compass_world.py": "f075d5f822aab1a9e0b166b1f023dfd4a61b2d9c51c474f73e3cd0e3b2477c05",
+    "CAT_CAS/active/birth_of_a_compass/knowability_engine/conductor/bank.py": "4665c38f95a42832799c6edded43039749f2f4eb39b083eb27f6d001014568ae",
+    "CAT_CAS/active/birth_of_a_distinction/world.py": "e25317f7580c41d72736bce8455abe6596fc59ec4fcbca860c00d3deffad5f86",
+    "EIGEN_HOLO/holo/container/constellation_v5.py": "31b76123876acb29110a98309bc1b015fe0a2fc7eb81c3e2298d460815443977",
+    "QCAT_HOLO/compass_primon/PLAN.md": "c68cb536525a509b92ae97a2291a555068793b53b87770c84e0be4ce96949cc5",
+    "QCAT_HOLO/compass_primon/audit.py": "bf146936fecace234798db1d8b89ea850fb8cc88850152f0b0cf45c69373c197",
+    "QCAT_HOLO/compass_primon/catalogues.py": "64b60018b6b189b40e9cd5bfc646f5b2303e49ac739e8dfbab64862ce6bae8c6",
+    "QCAT_HOLO/compass_primon/designer.py": "52f0e67b188096f2518db659a0957e38372542aaf7fc4140f5f6921cbf19607e",
+    "QCAT_HOLO/compass_primon/judge.py": "f410dd80f336d4494e171d52599aacef1b252a4d7bc9c50404eeaf57434c890c",
+    "QCAT_HOLO/compass_primon/trial.py": "b63f1a8838347e81852be5ad715ea1bd884e8eb746dc075e5a86ed20e9a77761",
+    "QCAT_HOLO/formalgen_mechanisms/qch01_geff_depth_screening.mechanism.json": "640148f3d4a30cc18706bea8b0773f71bd33a2ffb42d9bee05d8f156374bef6c",
+    "QCAT_HOLO/formalgen_mechanisms/qch02_formula52_semiotic_channel.mechanism.json": "61b238731ea948c886365699f6033b9d17a7c8d02a40bfb81cd9707284872442",
+    "QCAT_HOLO/formalgen_mechanisms/qch03_holographic_first_law_clausius.mechanism.json": "3cfe8d73badc32305197340b315b67af326b0c9ad8954901e3f55599c54e641c",
+    "QCAT_HOLO/formalgen_mechanisms/qch04_kuramoto_curved_phase_lock.mechanism.json": "cb011e6c03104ab80801ada79eb42ff51c81fd7cb8a8cbb87b3355547fb181d1",
+    "QCAT_HOLO/p0/geometry.py": "90397b614d87598f02c57fa7644651afbd4c0780fc912307f7cf0eea2fc0a1ad",
+    "QCAT_HOLO/p0/history.py": "40e44a5c285a51541d87426eca627f45a1cc945f2d28ac0d2b813282ba7bb84a",
+    "QCAT_HOLO/p0/observer.py": "6538b2fed379d635d660f1870ecc5e331a99c120f9507d7dfc1ffe43df7b78c8",
+    "_lib/formula.py": "b270f267c935441c379b9c12ae4bd6ca22f9c31ab49d6c1fa792a067cb632fc4",
+    "_research/gates/compass-primon-design/001.plan.json": "d17547b70878bb8e61e6ce13ea64fc3a497a62aede7e0b0f88b6fed47d9023a1"
+  },
+  "protocol": "one public catalogue draw and one subsequent private opening",
+  "public_seed": "d2a5410fe17a23de73e3207f1903998b7354447d2f4fdc63386996b825e24eea",
+  "python": "3.14.4",
+  "source_commit": "6824030b0cb5486d1955bb3c33d53c137ce1bf50",
+  "trial": 1
+}
