@@ -1,6 +1,6 @@
 # The geometry of knowability
 
-**Resumption note after E23** · [Read the program ledger too](PROGRAM.md) · [E23 results](faces/REPORT.md) · [Engine index](README.md) · [E22 results](future/REPORT.md) · [Proofs and limits](future/LAW.md)
+**Resumption note after E24** · [E24](multiply/REPORT.md) · [Read the program ledger too](PROGRAM.md) · [E23 results](faces/REPORT.md) · [Engine index](README.md) · [E22 results](future/REPORT.md) · [Proofs and limits](future/LAW.md)
 
 Research-Gate: diagnostic synthesis and conditional theory. No new run, tuning or promotion.
 
@@ -57,4 +57,12 @@ The middle matrix has the all-ones vector as its kernel because its quadratic fo
 
 In [the panel B example](faces/REPORT.md#a-cube-inside-the-uncertainty-set) every normalized linear answer varies by less than $3.65\times10^{-7}$, while exact membership has 139 Hartley bits left and counting has 7.1293. The question cube of E22 and this cube have different axes. Here the axes are independent small additions to an eight-mode mixture. The polytope can be very narrow and still touch many faces. A known minimum weight moves the allowed states away from the boundary and resolves membership. Seek this distinction in every new representation.
 
-**Next.** Test measurement invention without naming the modes or supplying class labels. Require a target the additional reading really could settle. Tiny unrestricted weights can hide from every fixed finite collection of bounded readings with positive slack. Use a margin or a continuous target. Check against an independently computed withheld coefficient and a simpler alternative. Keep the route to anonymous critical-line observations explicit.
+**E23 handoff.** Test measurement invention without naming the modes or supplying class labels. Require a target the additional reading really could settle. Tiny unrestricted weights can hide from every fixed finite collection of bounded readings with positive slack. Use a margin or a continuous target. Check against an independently computed withheld coefficient and a simpler alternative. Keep the route to anonymous critical-line observations explicit.
+
+## E24 · The remaining questions have their own geometry
+
+Given observations $H$, let $K=\ker H$. Two linear questions that differ by a row combination of $H$ need the same extra information. At an interior point the space of unresolved linear questions is the dual of $K$. For a one-dimensional kernel with direction $d$, the ratio $fd/cd$ tells how the error of one new channel $c$ reaches target $f$. The ratio survives a joint change of coordinates. The [proof](multiply/LAW.md) treats exact and finite-resolution claims separately.
+
+On [two critical-line families](multiply/REPORT.md), the Compass used mixed calibration to learn how a prime acts, then selected the strongest of 96 products in each family without having measured any candidate. One extra scalar settled 32 future product questions on each of two simplices. Some of these were impossible to settle on the baseline, so one is also necessary. A single prime and another wave height tied. Even the first pair of active factors was sufficient. Stop ranking on these data.
+
+The result uses paid measurements of every individual factor and auxiliary products. **The unresolved question is how to hear a genuinely new prime in the waves.** At height 105 the complementary quadrature was redundant for one family and sufficient for the other. A common functional-equation phase can hide distinctions inside a subspace. Look for the dimension of this subspace in anonymous blends, test singleton identification against repeated-phase ambiguity and make predictions before seeing any prime channel. Separate what came from the model from what was learned.

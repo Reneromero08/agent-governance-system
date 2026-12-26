@@ -1,0 +1,14 @@
+{
+  "status": "lean_kernel_verified",
+  "source": "99eb9de3d11b11227e780b8b0449326bd4380f33717e438f47d4a000078c160f",
+  "pin": "f62e37f273179c18700e6b864f75bcaf2c5bfdc6ef12511f7888f01b33fd78de",
+  "mutation_rejected": true,
+  "theorems": [
+    "'E24.mixed_operator' does not depend on any axioms",
+    "'E24.transport' does not depend on any axioms",
+    "'E24.shared_product' does not depend on any axioms",
+    "'E24.separate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E24.lost_answer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E24.hyperplane' depends on axioms: [propext]"
+  ]
+}

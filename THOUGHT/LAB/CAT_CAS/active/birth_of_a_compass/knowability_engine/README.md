@@ -2,7 +2,7 @@
 
 **Active research program · Primon**
 
-**Resume here after a context reset** · [The big picture — states, questions and what survives measurement](BIG_PICTURE.md). [Program ledger](PROGRAM.md) · [E23](faces/REPORT.md) · [139 optional coordinates](faces/cube.png).
+**Resume here after a context reset** · [The big picture — states, questions and what survives measurement](BIG_PICTURE.md). [Program ledger](PROGRAM.md) · [E24](multiply/REPORT.md) · [E23](faces/REPORT.md) · [139 optional coordinates](faces/cube.png).
 
 Research-Gate: diagnostic theory and exact arithmetic checks. No promotion.
 
@@ -203,3 +203,9 @@ The anonymous writer retained every bounded linear question at absolute toleranc
 [Results](faces/REPORT.md) · [Class obstruction](faces/KERNEL.md) · [Rank chart](faces/faces.png) · [Entropy chart](faces/cube.png) · [Replay](faces/replay.sh)
 
 Cross-prime moments gave 11/22 certified counts under a weight promise. The second panel lost one contrast across 34 modes. With calibration, a single bank recovered 22/22 counts. Without a minimum weight the same measurement can admit all $2^{139}$ choices of additional modes while constraining every bounded linear answer to an interval narrower than $3.65\times10^{-7}$. Next test whether the observer can select a new measurement while the arithmetic key stays hidden.
+
+### E24 · Can an anonymous observer predict an unmeasured product?
+
+[Results](multiply/REPORT.md) · [Proof](multiply/LAW.md) · [Product map](multiply/channels.png) · [Replay](multiply/replay.sh)
+
+The observer used critical-line mixtures and mixed prime measurements to predict the strongest of 96 product channels on both the class-character and quadratic Dirichlet panels. One added scalar was necessary and sufficient to forecast 32 other products per panel. A calibrated prime or the next height worked equally well. Predicting a new prime before any arithmetic calibration is still open.
