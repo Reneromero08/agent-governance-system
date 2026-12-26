@@ -864,12 +864,12 @@ def trace(db, start, outward, depth, kinds, limit, to=None, overlay=None, *, inc
                 raise ValueError("Reviewed links changed since indexing. Refresh before tracing.")
             if kind == "holo_input":
                 source = Path(item if outward else path)
-                if detail.startswith(("inputs/", "skeleton/inputs/")) and not current(
+                if source in evidence_links.PREDICTIONS:
+                    if not current(str(evidence_links.PREDICTION_INDEX), evidence_links.PREDICTION_PIN):
+                        raise ValueError("Stale Compass prediction index. Refresh before tracing.")
+                elif detail.startswith(("inputs/", "skeleton/inputs/")) and not current(
                         str(evidence_links.INPUT_INDEX), evidence_links.INPUT_PIN):
                     raise ValueError("Stale Compass input index. Refresh before tracing.")
-                if source in evidence_links.PREDICTIONS and not current(
-                        str(evidence_links.PREDICTION_INDEX), evidence_links.PREDICTION_PIN):
-                    raise ValueError("Stale Compass prediction index. Refresh before tracing.")
             if kind == "holo_generated":
                 src, dst = (item, path) if outward else (path, item)
                 pin = db.execute("SELECT sha FROM holo_pins WHERE src=? AND dst=? AND field=?",

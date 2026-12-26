@@ -43,6 +43,7 @@ class SharedMathRoutes(unittest.TestCase):
             "nested Compass input provenance": "_tools/compass_input_replay.py",
             "HFS5 historical generation": "_lib/verification/holo_history.py",
             "transitive package origins": "_lib/runtime/packages.py",
+            "architecture drift": "_tools/lab_drift.py",
             "safe experiment capture": "_lib/experiments/__init__.py",
             "standard experiment templates": "_tools/templates/README.md",
             "QCAT proof writer": "_lib/verification/proof.py",

@@ -6,6 +6,11 @@ Pick one query below. Start with three hits and check the source before editing.
 
 | Task | First query |
 |---|---|
+| Before editing shared code | `python -B -m _tools.lab seals _lib/experiments/__init__.py` checks local ledgers, including drafts |
+| Inspect an indexed input even after drift | `ags-graph audit seals --against _lib/experiments/__init__.py` |
+| Review recent architecture changes | `ags-graph audit drift` for the last indexed commit or add `--against COMMIT_ID` for a range |
+| Locate replay and capture risks | `ags-graph audit outputs` then `ags-graph audit results` |
+| Inspect legacy search roots | `ags-graph audit packages --against CAT_CAS` |
 | Reuse [rank, spectrum or bootstrap code](../_lib/README.md) | `ags-graph research "shared math" --kind reuse` |
 | Navigate experiments and results | `ags-graph map one_digit --band 222` or `ags-graph map _research` |
 | Find an investigation inside a large family | `ags-graph map self_expanding_compass --topics` |

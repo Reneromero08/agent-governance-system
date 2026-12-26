@@ -535,7 +535,7 @@
       "kind": "reuse",
       "topics": "Lab launcher shared runtime paths import dependencies replay entry points",
       "source": "_tools/lab.py",
-      "paragraph": "5bec3b3b1645ad333fbc353cb45a40f7cd5bc484549bd7fbc401f50367ac613a",
+      "paragraph": "6405a03d3ce82ea94c45ad75851c13b85f2b8af6afd4d0ab78601c23cd42a9e8",
       "finding": "Start with python -B -m _tools.lab list. Check static imports with imports PATH, prerequisites with check NAME and replay with run NAME.",
       "reuse": "_tools/lab.py"
     },
@@ -853,6 +853,15 @@
       "paragraph": "d91e884363d3bf7126dfd2d8e725bb65a4ff48ccc5c74ac5439960d69d055a8e",
       "finding": "Run _tools.lab imports on the new module before execution. Use ags-graph audit packages for legacy search roots, including cwd assumptions and unresolved edits.",
       "reuse": "_lib/runtime/packages.py"
+    },
+    {
+      "questions": [],
+      "kind": "reuse",
+      "topics": "architecture drift pre-edit shared library sealed input duplicate helper",
+      "source": "_tools/lab_drift.py",
+      "paragraph": "2c3a6dd4e387d7dba2db0145dd3d428aad8a997b61e9beaf4f594cfe4567386b",
+      "finding": "Run _tools.lab seals PATH before editing a shared input and check the board. ags-graph audit drift compares the latest indexed change to its parent or a named ancestor.",
+      "reuse": "_tools/lab_drift.py"
     }
   ]
 }

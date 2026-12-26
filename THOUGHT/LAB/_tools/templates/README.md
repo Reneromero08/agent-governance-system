@@ -11,6 +11,22 @@ These examples test the wiring. They carry no research claim.
 | [Figure](figure.py) | Drawing, scale and labels | Match the complete PNG, including encoder output |
 | [HOLO](cartridge.py) | Operator, carrier, coordinates and named source pins | Validate the canonical JSON seal and compare all fields. Binary cartridges need their native audit. |
 
+## Before changing a shared file
+
+Read the board and the active plans for the lane. Run
+`python -B -m _tools.lab seals _lib/experiments/__init__.py` with the proposed
+paths. This checks named inputs in local `*_ledger.json` seal maps, including
+unpublished files visible to Git. A match stops the check even if the bytes
+have already changed. Add a separate module and preserve the pinned import.
+Other receipts and scalar seals may require their own checks.
+
+`ags-graph audit` includes an architecture summary for the latest indexed
+commit. Use `ags-graph audit drift --against COMMIT_ID` to review a range.
+It checks new static writers, path edits and numeric helpers. It compares
+helper syntax within the changes and against shared libraries. Use
+`ags-graph audit helpers` for the broader comparison. Results are leads.
+See `--json` for changed or unreadable sources skipped during inspection.
+
 ## Start with the shared libraries
 
 From the Lab root preview a new package with

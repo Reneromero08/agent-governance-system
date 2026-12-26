@@ -11,7 +11,7 @@ import warnings
 
 LAB = Path(__file__).resolve().parents[1]
 PREFIX = "THOUGHT/LAB/"
-AUDITS = {"outputs": "write_text", "writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
+AUDITS = {"drift": None, "seals": None, "outputs": "write_text", "writers": "write_text", "proofs": "lean_certifier|lean_replay|LEAN_BIN|#print axioms|\\.elan",
           "results": None, "evidence": None, "measurements": None, "guests": None, "locks": "verify_repair_preserves_lock",
           "packages": r"sys[.]path|import .*sys|from sys",
           "imports": r"sys[.]path|import .*sys|from sys|from _lib|import _lib|/home/|/run/media/|[A-Za-z]:[\\/]|Target[(]",
@@ -373,7 +373,10 @@ def audit(db, mode, scope=None):
     files = {p[len(PREFIX):]: sha for p, sha in db.execute(
         "SELECT path,sha FROM files WHERE tracked=1 AND instr(path,?)=1", (PREFIX,))}
     issues = []
-    if mode == "outputs":
+    if mode in ("seals", "drift"):
+        from _tools.lab_drift import drift, seals
+        rows = list(seals(db, files, scope) if mode == "seals" else drift(db, head, files, issues, scope))
+    elif mode == "outputs":
         sources = _sources(head, files, AUDITS[mode], issues, None)
         rows = list(output_risks(db, sources, files, scope))
     elif mode == "guests":
@@ -421,5 +424,7 @@ def show(db, args):
            f"{report['targets']} targets | {len(report['skipped'])} changed or unreadable | static candidates")
     for row in report["inventory"][:args.limit]:
         name = " " + row["name"] if "name" in row else ""
+        if row.get("reuse"):
+            name += " use " + row["reuse"]
         target = row["target"][:12] if args.term == "helpers" else row["target"]
         yield f"{row['path']}:{row['line']}{name} -> {target} ({row['kind']})"

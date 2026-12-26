@@ -228,6 +228,8 @@ class EvidenceTests(unittest.TestCase):
         self.database_upgrade()
         original = list(self.db.execute("SELECT * FROM holo_pins ORDER BY field"))
         self.assertEqual(len(original), 4)
+        # The older projection also calls its fields inputs/*. Its own seal is sufficient.
+        self.assertTrue(list(live.graph.trace(self.db, str(src), True, 1, ["holo_input"], 10)))
         self.assertEqual(self.edges("holo_input"), {(src, self.driver)})
         # A new projection, a changed target and a resealed archive all invalidate links.
         for path, value in [(links.PREDICTION_INDEX, index + b" "), (self.driver, b"pass"),

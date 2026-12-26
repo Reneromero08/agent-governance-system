@@ -518,10 +518,16 @@ def query(args, db, stack):
                 yield from audit.display(report, args.limit)
             return
         report = graph_audit.review(db)
+        if not term:
+            report["drift"] = lab_inventory.audit(db, "drift")
         if args.json:
             yield json.dumps(report, ensure_ascii=False)
         else:
             yield from graph_audit.display(report)
+            if "drift" in report:
+                drift = report["drift"]
+                yield (f"{len(drift['inventory'])} architecture candidates in the latest indexed commit, "
+                       f"{len(drift['skipped'])} unchecked. Inspect with ags-graph audit drift")
         return
     if mode == "brief":
         overlay = stack.enter_context(closing(vault_view(db))) if args.vault else None

@@ -54,6 +54,8 @@ TARGETS = {
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     actions = parser.add_subparsers(dest="action", required=True)
+    seals = actions.add_parser("seals", help="check local ledger paths before editing a shared input")
+    seals.add_argument("paths", nargs="+", help="Lab-relative file names to check")
     starter = actions.add_parser("scaffold", allow_abbrev=False, help="preview a shared Lab starter")
     starter.add_argument("kind", choices=("measurement", "proof", "figure", "cartridge"))
     starter.add_argument("path", type=Path, help="new package under an existing research lane")
@@ -67,6 +69,19 @@ def main(argv=None):
     run.add_argument("name", choices=TARGETS)
     run.add_argument("--build-dir", type=Path, help="disk-backed Scratch for build targets")
     args = parser.parse_args(argv)
+    if args.action == "seals":
+        from _tools.lab_drift import ledger_check
+        try:
+            matches = ledger_check(args.paths)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        for name, src in matches:
+            print(f"Sealed input {name} in {src}")
+        if matches:
+            print("Keep the original bytes. Use a separate module for new behavior.")
+            return 1
+        print("No named input in local *_ledger.json seal maps. Also check the board and active plans.")
+        return 0
     if args.action == "scaffold":
         from _tools.scaffold import scaffold
         try:
